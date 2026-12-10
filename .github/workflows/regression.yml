@@ -1,0 +1,106 @@
+name: Key-Build Full Regression
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install & Run Full Dual-Viewport Playwright Suite
+        id: e2e
+        run: |
+          npm ci || npm install
+          if [ -f playwright.config.ts ] || [ -f playwright.config.js ]; then
+            npx playwright install --with-deps chromium
+            set +e
+            npx playwright test --reporter=json > /tmp/pw-results.json 2> /tmp/pw-stderr.txt
+            PW_EXIT=$?
+            set -e
+            echo "pw_exit=$PW_EXIT" >> "$GITHUB_OUTPUT"
+          else
+            echo "pw_exit=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Feed Regressions Back to Autopilot (with 2-Strike Escalation)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PW_EXIT: ${{ steps.e2e.outputs.pw_exit }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "$PW_EXIT" = "0" ]; then
+            rm -f .autopilot/regression-failures.md
+            node -e "
+              const fs=require('fs');
+              const s=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
+              s.commits_since_regression=0;
+              s.regression_fix_attempts=0;
+              fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
+            "
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(regression): full dual-viewport regression passed"
+              git pull --rebase origin main && git push origin main
+            fi
+          else
+            node -e "
+              const fs=require('fs');
+              let lines=['# Regression Failures (Priority #0)\n'];
+              try {
+                const r=JSON.parse(fs.readFileSync('/tmp/pw-results.json','utf8'));
+                const walk=(suite)=>{
+                  for(const spec of suite.specs||[]){
+                    for(const t of spec.tests||[]){
+                      if(t.status==='unexpected' || t.status==='flaky'){
+                        const err=t.results?.[0]?.error?.message?.slice(0,260)||'failed';
+                        lines.push('- **' + spec.file + ' :: ' + spec.title + '** (' + (t.projectName||'default') + '): ' + err.replace(/\n/g,' '));
+                      }
+                    }
+                  }
+                  for(const sub of suite.suites||[]) walk(sub);
+                };
+                for(const s of r.suites||[]) walk(s);
+              } catch {
+                lines.push('- Playwright failed; see stderr:\n```\n' + fs.readFileSync('/tmp/pw-stderr.txt','utf8').slice(-1500) + '\n```');
+              }
+              fs.mkdirSync('.autopilot',{recursive:true});
+              fs.writeFileSync('.autopilot/regression-failures.md', lines.join('\n')+'\n');
+
+              const st=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
+              st.regression_fix_attempts=(st.regression_fix_attempts||0)+1;
+              if (st.regression_fix_attempts >= 2) {
+                st.paused=true;
+                st.pause_reason='Regression failed twice consecutively';
+              }
+              fs.writeFileSync('.autopilot/state.json', JSON.stringify(st,null,2)+'\n');
+            "
+
+            ESCALATE=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.autopilot/state.json','utf8')).paused ? 'yes' : 'no')")
+            if [ "$ESCALATE" = "yes" ]; then
+              node scripts/bundle-plan-context.mjs "REGRESSION-FIX" "Full regression failed twice consecutively."
+              gh label create "needs-human-plan" --color "D93F0B" 2>/dev/null || true
+              gh issue create --title "Regression Escalation: Needs Gemini Plan" --label "needs-human-plan" --body "Full regression failed twice. \`PLAN_REQUEST.md\` has been generated. Reply with \`/plan <plan>\` to resume."
+            fi
+
+            git add -A
+            git commit -m "chore(regression): record failing tests for Priority #0 auto-fix"
+            git pull --rebase origin main && git push origin main
+            exit 1
+          fi

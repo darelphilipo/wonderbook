@@ -1,0 +1,305 @@
+name: OpenCode Autopilot v2
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_hint:
+        description: "Optional specific task ID or instruction (e.g. T5)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "opencode-autopilot"
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.verify.outputs.pushed }}
+      run_regression: ${{ steps.verify.outputs.run_regression }}
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and OpenCode CLI
+        run: |
+          if [ -f package.json ]; then
+            npm ci || npm install
+          fi
+          npm install -g @opencode/cli@latest
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium (if configured)
+        run: |
+          if [ -f playwright.config.ts ] || [ -f playwright.config.js ]; then
+            if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+              npx playwright install --with-deps chromium
+            else
+              npx playwright install-deps chromium
+            fi
+          fi
+
+      - name: Pre-Flight Feature Research (Reddit & Web)
+        id: research
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+        run: |
+          node scripts/research-feature.mjs | tee /tmp/research-meta.txt
+          if grep -q "RESEARCH_NEEDED=true" /tmp/research-meta.txt; then
+            TASK_ID=$(grep "^RESEARCH_TASK_ID=" /tmp/research-meta.txt | cut -d= -f2)
+            BRIEF_PATH=$(grep "^RESEARCH_BRIEF_PATH=" /tmp/research-meta.txt | cut -d= -f2)
+            DISTILL_PROMPT="Read /tmp/research-raw.txt and write a strict <=25-line research brief to ${BRIEF_PATH} for WonderBook (offline kids encyclopedia, strictly ages 6-12, Phone + Tablet). Include sections: '## Top Real-World Pain Points', '## Concrete UX Tweaks (Fits 15m Scope)', '## Out of Scope (Defer)', and a final line 'NEEDS_PLAN: false' (or true only if major architecture redesign is required). Do not edit any other files."
+            timeout --signal=INT --kill-after=30s 3m               opencode run --model opencode/deepseek-v4.1-flash-free "$DISTILL_PROMPT" || true
+          fi
+
+      - name: Run OpenCode Autonomous Chunk (Soft-Capped at 22m)
+        id: opencode
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          TASK_HINT: ${{ github.event.inputs.task_hint }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          START_EPOCH=$(date +%s)
+
+          PROMPT="Follow AGENTS.md strictly. Step 0: Check .autopilot/regression-failures.md (Priority #0), .autopilot/review-fixes.md, PLAN_RESPONSE.md, CONTEXT.md, TASKS.md, and git log -n 5. Step 1: Resume In Progress or pick ONE small completable chunk (hint: '${TASK_HINT}'). Apply .autopilot/research/<id>.md if present. Respect the Complexity Gate: if schema/native-plugin/multi-file/2x-failure, run scripts/bundle-plan-context.mjs to create PLAN_REQUEST.md and stop. Step 2: Implement cleanly for BOTH Android Phone (390x844) and Tablet (1024x768) with useOverlayHistory Back support and dual-viewport Playwright tests. Step 3: Run npm run build, npm run typecheck, and ONLY your touched Playwright spec(s). Step 4-6: Update CONTEXT.md (<=3 bullets), README.md if user-facing, and TASKS.md. Never run git commit/push."
+
+          set +e
+          timeout --signal=INT --kill-after=60s 22m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT"             2>&1 | tee /tmp/opencode-run.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+
+          END_EPOCH=$(date +%s)
+          DURATION=$((END_EPOCH - START_EPOCH))
+          TIMED_OUT="no"
+          if [ "$EXIT_CODE" -eq 124 ] || [ "$EXIT_CODE" -eq 130 ] || [ "$EXIT_CODE" -eq 137 ]; then
+            TIMED_OUT="yes"
+          fi
+
+          RATE_LIMITED="no"
+          if grep -Eiq '429|rate.?limit|quota|limit.?exhausted|too many requests' /tmp/opencode-run.log; then
+            RATE_LIMITED="yes"
+          fi
+
+          TOKENS=$(grep -Eoi '([0-9,]+[kKmM]?[[:space:]]*(tokens|tok)|input[^,;\n]*output[^,;\n]*)' /tmp/opencode-run.log | tail -n 1 | tr '|' '/' | cut -c1-48 || true)
+          [ -z "$TOKENS" ] && TOKENS="n/a"
+
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          echo "duration=${DURATION}s" >> "$GITHUB_OUTPUT"
+          echo "timed_out=$TIMED_OUT" >> "$GITHUB_OUTPUT"
+          echo "rate_limited=$RATE_LIMITED" >> "$GITHUB_OUTPUT"
+          echo "tokens=$TOKENS" >> "$GITHUB_OUTPUT"
+
+      - name: Automated Pre-Merge Review Gate (4m Cap)
+        id: review
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+        run: |
+          if [ -f PLAN_REQUEST.md ]; then
+            echo "verdict=NEEDS_PLAN" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          CHANGED=$(git status --porcelain | wc -l | tr -d ' ')
+          if [ "$CHANGED" -eq 0 ]; then
+            echo "verdict=SKIP" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git diff > /tmp/review-diff.txt
+          git status --short > /tmp/review-status.txt
+
+          REVIEW_PROMPT="You are a strict Senior Code Reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Inspect /tmp/review-status.txt and /tmp/review-diff.txt (read-only; do NOT modify code files). Check: (1) no broken offline assumptions or login/ad leaks, (2) chunky 56px+ kid touch targets & dual-viewport support, (3) Android Back history handling on overlays, (4) clean non-redundant Playwright tests. Write your verdict as JSON to /tmp/review-verdict.json with keys: {"verdict": "APPROVE"|"FIX_NEEDED"|"NEEDS_PLAN", "notes": ["..."]}."
+
+          timeout --signal=INT --kill-after=30s 4m             opencode run --model opencode/deepseek-v4.1-flash-free "$REVIEW_PROMPT" || true
+
+          VERDICT=$(node -e "try{const j=JSON.parse(require('fs').readFileSync('/tmp/review-verdict.json','utf8'));console.log(j.verdict||'APPROVE')}catch{console.log('APPROVE')}")
+          echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
+
+          if [ "$VERDICT" = "FIX_NEEDED" ]; then
+            node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('/tmp/review-verdict.json','utf8'));fs.mkdirSync('.autopilot',{recursive:true});fs.writeFileSync('.autopilot/review-fixes.md','# Automated Review Fixes\n'+(j.notes||[]).map(n=>'- '+n).join('\n')+'\n')"
+            timeout --signal=INT --kill-after=30s 6m               opencode run --model opencode/deepseek-v4.1-flash-free "Fix every item in .autopilot/review-fixes.md, re-run npm run build and touched Playwright specs, then delete .autopilot/review-fixes.md." || true
+          elif [ "$VERDICT" = "NEEDS_PLAN" ] && [ ! -f PLAN_REQUEST.md ]; then
+            node scripts/bundle-plan-context.mjs "REVIEW-ESCALATION" "Automated Reviewer flagged architectural complexity."
+          fi
+
+      - name: Verify Build, Smoke E2E, Test Consolidation, State & Push
+        id: verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_DURATION: ${{ steps.opencode.outputs.duration }}
+          RUN_TIMED_OUT: ${{ steps.opencode.outputs.timed_out }}
+          RUN_RATE_LIMITED: ${{ steps.opencode.outputs.rate_limited }}
+          RUN_TOKENS: ${{ steps.opencode.outputs.tokens }}
+          RUN_EXIT: ${{ steps.opencode.outputs.exit_code }}
+          REVIEW_VERDICT: ${{ steps.review.outputs.verdict }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Always protect workflows
+          git checkout -- .github/workflows/ 2>/dev/null || true
+          git clean -fd .github/workflows/ 2>/dev/null || true
+
+          # Handle Complexity Gate / Gemini Planning Pause
+          if [ -f PLAN_REQUEST.md ]; then
+            node -e "
+              const fs=require('fs');
+              const s=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
+              s.paused=true; s.pause_reason='PLAN_REQUEST.md awaiting human Gemini plan';
+              s.last_run_at=new Date().toISOString(); s.last_outcome='paused-for-plan';
+              fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
+            "
+            git add PLAN_REQUEST.md .autopilot/state.json
+            git commit -m "chore(plan): pause autopilot and generate PLAN_REQUEST.md (#${{ github.run_number }})"
+            git pull --rebase origin main && git push origin main
+            gh label create "needs-human-plan" --color "D93F0B" --description "Autopilot paused awaiting Gemini plan" 2>/dev/null || true
+            gh issue create               --title "Autopilot Paused: Planning Needed (Run #${{ github.run_number }})"               --label "needs-human-plan"               --body "Autopilot hit the Complexity Gate and generated \`PLAN_REQUEST.md\` on \`main\`.\n\n1. Copy \`PLAN_REQUEST.md\` into Gemini.\n2. Reply to this issue with \`/plan <paste Gemini plan>\`.\n\nThe bot will save your plan, close this issue, and the Cloudflare Worker will automatically resume."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "run_regression=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          PRE_CHANGED=$(git status --porcelain | wc -l | tr -d ' ')
+          BUILD_STATUS="skip"
+          E2E_STATUS="skip"
+          OUTCOME="no-op"
+          E2E_SECS=0
+
+          if [ "$PRE_CHANGED" -gt 0 ]; then
+            if [ -f vite.config.ts ] || [ -f vite.config.js ]; then
+              npm run build && BUILD_STATUS="pass" || BUILD_STATUS="fail"
+            fi
+            if [ "$BUILD_STATUS" = "pass" ] && [ -f e2e/smoke.spec.ts ]; then
+              E2E_START=$(date +%s)
+              npx playwright test e2e/smoke.spec.ts && E2E_STATUS="pass" || E2E_STATUS="fail"
+              E2E_SECS=$(( $(date +%s) - E2E_START ))
+            fi
+          fi
+
+          # Auto-Consolidation Trigger for Playwright test sprawl
+          SPEC_COUNT=$(find e2e -name '*.spec.ts' 2>/dev/null | wc -l | tr -d ' ')
+          if { [ "$SPEC_COUNT" -gt 10 ] || [ "$E2E_SECS" -gt 150 ]; } && ! grep -q "T-CLEANUP" TASKS.md; then
+            node -e "
+              const fs=require('fs');
+              let t=fs.readFileSync('TASKS.md','utf8');
+              const item='- [ ] **T-CLEANUP:** Consolidate overlapping Playwright specs (currently ${SPEC_COUNT} files, ${E2E_SECS}s) into domain files (smoke, explore, sounds, top10, notebook, parents) and prune redundant tests without losing coverage.';
+              t=t.replace('## Queue\n', '## Queue\n'+item+'\n');
+              fs.writeFileSync('TASKS.md', t);
+            "
+          fi
+
+          if [ "$PRE_CHANGED" -gt 0 ]; then
+            if [ "$BUILD_STATUS" != "fail" ] && [ "$E2E_STATUS" != "fail" ] && [ "$RUN_TIMED_OUT" = "no" ]; then
+              OUTCOME="main"
+            else
+              OUTCOME="checkpoint"
+            fi
+          fi
+
+          # Update .autopilot/state.json with smart cooldowns
+          RUN_REG=$(node -e "
+            const fs=require('fs');
+            const s=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
+            const now=Date.now();
+            s.last_run_at=new Date(now).toISOString();
+            s.last_outcome='${OUTCOME}';
+            if ('${RUN_RATE_LIMITED}' === 'yes') {
+              s.cooldown_until=new Date(now + 2*60*60*1000).toISOString();
+            } else {
+              s.cooldown_until=new Date(now + 20*60*1000).toISOString();
+            }
+            if ('${OUTCOME}' === 'main') {
+              s.consecutive_failures=0;
+              s.commits_since_regression=(s.commits_since_regression||0)+1;
+            } else if ('${OUTCOME}' === 'checkpoint') {
+              s.consecutive_failures=(s.consecutive_failures||0)+1;
+            }
+            fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
+            console.log(s.commits_since_regression >= 5 ? 'true' : 'false');
+          ")
+
+          NOW_UTC=$(date -u +"%Y-%m-%d %H:%M")
+          if [ ! -f RUN_LOG.md ]; then
+            echo "| Date (UTC) | Run | Duration | Timeout | RateLimit | Tokens | Review | Build | Smoke E2E | Outcome |" > RUN_LOG.md
+            echo "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |" >> RUN_LOG.md
+          fi
+          echo "| ${NOW_UTC} | #${{ github.run_number }} | ${RUN_DURATION} | ${RUN_TIMED_OUT} | ${RUN_RATE_LIMITED} | ${RUN_TOKENS} | ${REVIEW_VERDICT} | ${BUILD_STATUS} | ${E2E_STATUS} | ${OUTCOME} |" >> RUN_LOG.md
+
+          {
+            echo "### WonderBook Autopilot Run #${{ github.run_number }}"
+            echo "- **Duration:** ${RUN_DURATION} | **Timeout:** ${RUN_TIMED_OUT} | **Rate Limited:** ${RUN_RATE_LIMITED}"
+            echo "- **Review:** ${REVIEW_VERDICT} | **Build:** ${BUILD_STATUS} | **Smoke E2E:** ${E2E_STATUS} (${E2E_SECS}s, ${SPEC_COUNT} specs)"
+            echo "- **Outcome:** ${OUTCOME}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$OUTCOME" = "main" ]; then
+            git add -A
+            git commit -m "feat(opencode): autonomous run #${{ github.run_number }} (${RUN_DURATION})"
+            git pull --rebase origin main && git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            echo "run_regression=${RUN_REG}" >> "$GITHUB_OUTPUT"
+          elif [ "$OUTCOME" = "checkpoint" ]; then
+            git checkout -B wip/opencode-checkpoint
+            git add -A
+            git commit -m "wip(opencode): checkpoint #${{ github.run_number }} (build=${BUILD_STATUS}, e2e=${E2E_STATUS})"
+            git push -f origin wip/opencode-checkpoint
+            git checkout main
+            git pull --rebase origin main 2>/dev/null || true
+            git checkout wip/opencode-checkpoint -- RUN_LOG.md .autopilot/state.json
+            git add RUN_LOG.md .autopilot/state.json
+            git commit -m "chore(telemetry): log checkpoint run #${{ github.run_number }}" || true
+            git push origin main || true
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "run_regression=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          else
+            git add RUN_LOG.md .autopilot/state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(telemetry): log no-op run #${{ github.run_number }}"
+              git pull --rebase origin main 2>/dev/null || true
+              git push origin main
+            fi
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "run_regression=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy_preview:
+    needs: autopilot
+    if: needs.autopilot.outputs.pushed == 'true'
+    uses: ./.github/workflows/deploy-pages.yml
+
+  key_build_regression:
+    needs: autopilot
+    if: needs.autopilot.outputs.run_regression == 'true'
+    uses: ./.github/workflows/regression.yml
+
+  rolling_apk:
+    needs: autopilot
+    if: needs.autopilot.outputs.run_regression == 'true'
+    uses: ./.github/workflows/build-apk.yml

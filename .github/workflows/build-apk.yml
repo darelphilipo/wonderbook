@@ -1,0 +1,48 @@
+name: Build Rolling Dev APK
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Web, Sync Capacitor & Compile APK
+        run: |
+          if [ ! -d android ]; then
+            echo "Android Capacitor project not initialized yet — skipping APK build."
+            exit 0
+          fi
+          npm ci || npm install
+          npm run build
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Publish Rolling Latest APK (Permanent URL)
+        if: hashFiles('android/app/build/outputs/apk/debug/app-debug.apk') != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: dev-latest
+          name: "WonderBook Latest Dev APK"
+          body: "Automated Android build from commit ${{ github.sha }}. Bookmark this URL for 1-tap sideloading or track with Obtainium."
+          prerelease: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk

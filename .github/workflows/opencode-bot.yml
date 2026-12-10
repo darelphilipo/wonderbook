@@ -1,0 +1,106 @@
+name: OpenCode & Gemini Plan Bot
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: "opencode-bot-${{ github.event.issue.number }}"
+  cancel-in-progress: false
+
+jobs:
+  handle_plan:
+    if: |
+      startsWith(github.event.comment.body, '/plan') &&
+      github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Save Gemini Plan & Resume Autopilot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          node -e "
+            const fs=require('fs');
+            const plan=process.env.COMMENT_BODY.replace(/^\/plan\s*/i, '').trim();
+            fs.writeFileSync('PLAN_RESPONSE.md', '# Human / Gemini Approved Plan (Issue #' + process.env.ISSUE_NUM + ')\n\n' + plan + '\n');
+            if (fs.existsSync('PLAN_REQUEST.md')) fs.unlinkSync('PLAN_REQUEST.md');
+            const s=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
+            s.paused=false;
+            s.pause_reason='';
+            s.consecutive_failures=0;
+            s.regression_fix_attempts=0;
+            s.cooldown_until='1970-01-01T00:00:00Z';
+            fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
+          "
+
+          git add -A
+          git commit -m "chore(plan): apply human Gemini plan from issue #${ISSUE_NUM} and resume autopilot"
+          git pull --rebase origin main && git push origin main
+
+          gh issue comment "${ISSUE_NUM}" --body "Saved your plan to \`PLAN_RESPONSE.md\`, cleared \`PLAN_REQUEST.md\`, and unpaused Autopilot. The Cloudflare Worker will kick off the next run automatically!"
+          gh issue close "${ISSUE_NUM}"
+
+  handle_opencode:
+    if: |
+      startsWith(github.event.comment.body, '/opencode') &&
+      github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and OpenCode CLI
+        run: |
+          if [ -f package.json ]; then npm ci || npm install; fi
+          npm install -g @opencode/cli@latest
+          if [ -f playwright.config.ts ] || [ -f playwright.config.js ]; then
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Execute /opencode command
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="opencode/issue-${{ github.event.issue.number }}"
+          git checkout -B "$BRANCH"
+
+          PROMPT="Follow AGENTS.md strictly. Fulfill GitHub Issue #${{ github.event.issue.number }} (${ISSUE_TITLE}): ${ISSUE_BODY}. Command: ${COMMENT_BODY}. Run npm run build and touched dual-viewport Playwright specs."
+          timeout --signal=INT --kill-after=60s 18m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT" || true
+
+          git checkout -- .github/workflows/ 2>/dev/null || true
+          if git status --porcelain | grep -q .; then
+            git add -A
+            git commit -m "feat(opencode): address issue #${{ github.event.issue.number }}"
+            git push -f origin "$BRANCH"
+            PR_URL=$(gh pr create --fill --base main --head "$BRANCH" --title "OpenCode: ${{ github.event.issue.title }}" || gh pr view "$BRANCH" --json url -q .url)
+            gh issue comment "${{ github.event.issue.number }}" --body "OpenCode finished and opened PR: ${PR_URL}"
+          else
+            gh issue comment "${{ github.event.issue.number }}" --body "OpenCode ran but no file changes were needed."
+          fi
