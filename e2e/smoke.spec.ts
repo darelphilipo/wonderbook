@@ -7,8 +7,21 @@ const copy: Copy = en;
 
 const PHONE = { width: 390, height: 844 };
 const TABLET = { width: 1024, height: 768 };
+const SETUP_KEY = 'wonderbook.preferences.v1';
 
 test.describe('WonderBook app shell', () => {
+  test.beforeEach(async ({ page }) => {
+    // Existing shell tests start in Kid Mode; the setup spec opts out with ?setup=1.
+    await page.addInitScript((key) => {
+      if (!window.location.search.includes('setup=1')) {
+        window.localStorage.setItem(
+          key,
+          JSON.stringify({ readingLevel: 'explorer', setupComplete: true }),
+        );
+      }
+    }, SETUP_KEY);
+  });
+
   test('shows the four kid tabs and switches sections', async ({ page }) => {
     await page.goto('/');
 
@@ -36,6 +49,80 @@ test.describe('WonderBook app shell', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toHaveCount(0);
+  });
+
+  test('first launch lets a grown-up pick a reading level, then hands to kid', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/?setup=1');
+
+    const setup = page.locator('[data-parent-setup]');
+    await expect(setup).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.setup.title }),
+    ).toBeVisible();
+    // No Kid Mode chrome leaks onto the grown-up setup screen.
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toHaveCount(0);
+    await expect(page.getByText(copy.setup.trust)).toBeVisible();
+
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+    const ctaBox = await cta.boundingBox();
+    expect(ctaBox).not.toBeNull();
+    expect(ctaBox!.height).toBeGreaterThanOrEqual(56);
+
+    const explorer = page.locator('.setup__level[data-level="explorer"]');
+    const scholar = page.locator('.setup__level[data-level="scholar"]');
+    const explorerBox = await explorer.boundingBox();
+    const scholarBox = await scholar.boundingBox();
+    expect(explorerBox).not.toBeNull();
+    expect(scholarBox).not.toBeNull();
+
+    if (testInfo.project.name === 'tablet') {
+      // Tablet lays the two reading levels side by side in the wide card.
+      expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
+      expect(scholarBox!.x).toBeGreaterThanOrEqual(
+        explorerBox!.x + explorerBox!.width,
+      );
+    } else {
+      // Phone stacks them in a single readable column.
+      expect(scholarBox!.y).toBeGreaterThanOrEqual(
+        explorerBox!.y + explorerBox!.height,
+      );
+    }
+
+    await scholar.click();
+    await expect(
+      page.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.scholar.label),
+      }),
+    ).toBeChecked();
+
+    await cta.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toBeVisible();
+    await expect(setup).toHaveCount(0);
+
+    // The grown-up's choice is remembered for the next cold start.
+    await page.reload();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(setup).toHaveCount(0);
+
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toEqual({
+      readingLevel: 'scholar',
+      setupComplete: true,
+    });
   });
 
   test('leads Explore with a framed real-photo discovery and no parent marketing', async ({

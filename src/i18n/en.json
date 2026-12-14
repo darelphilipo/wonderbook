@@ -4,6 +4,26 @@
     "tagline": "A calm field guide for curious kids",
     "skipToContent": "Skip to main content"
   },
+  "setup": {
+    "eyebrow": "Grown-ups' setup",
+    "title": "Welcome to WonderBook",
+    "subtitle": "Choose a starting reading level. You can change it any time in Parents' Corner.",
+    "levelsLabel": "Reading level",
+    "levels": {
+      "explorer": {
+        "label": "Explorer",
+        "age": "Ages 6–8",
+        "note": "Short sentences and bigger text for new readers."
+      },
+      "scholar": {
+        "label": "Scholar",
+        "age": "Ages 9–12",
+        "note": "Longer stories and richer words for confident readers."
+      }
+    },
+    "trust": "Works fully offline. No ads, no accounts, no tracking — everything stays on this device.",
+    "cta": "Hand to Kid"
+  },
   "tabs": {
     "label": "Main sections",
     "explore": {

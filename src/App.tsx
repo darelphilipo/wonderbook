@@ -6,19 +6,50 @@ import {
   Sparkle,
 } from '@phosphor-icons/react';
 import { DiscoveryStory } from './components/DiscoveryStory';
+import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { copy } from './i18n';
+import {
+  loadPreferences,
+  savePreferences,
+  type Preferences,
+  type ReadingLevel,
+} from './storage/preferences';
 import type { TabId } from './tabs';
 
 const heroPhoto = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
 
 export default function App() {
+  const [preferences, setPreferences] =
+    useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
   const [parentsOpen, setParentsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const closeParents = useCallback(() => setParentsOpen(false), []);
   const closeStory = useCallback(() => setStoryOpen(false), []);
+
+  const completeSetup = useCallback(
+    (readingLevel: ReadingLevel) => {
+      const next: Preferences = {
+        ...preferences,
+        readingLevel,
+        setupComplete: true,
+      };
+      savePreferences(next);
+      setPreferences(next);
+    },
+    [preferences],
+  );
+
+  if (!preferences.setupComplete) {
+    return (
+      <ParentSetup
+        initialReadingLevel={preferences.readingLevel}
+        onComplete={completeSetup}
+      />
+    );
+  }
 
   const tab = copy.tabs[activeTab];
 
