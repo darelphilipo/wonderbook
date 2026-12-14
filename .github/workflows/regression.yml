@@ -44,6 +44,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git fetch origin main && git reset --hard origin/main
+
           if [ "$PW_EXIT" = "0" ]; then
             rm -f .autopilot/regression-failures.md
             node -e "
