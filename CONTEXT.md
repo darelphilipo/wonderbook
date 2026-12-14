@@ -18,6 +18,7 @@
 - **Zero Accounts / Zero PII:** Local sibling profiles only; schema migrations must preserve stars, avatars, and drawings; Parents' Corner includes a Local Data Reset button.
 
 - **Shell (T1a):** React 19 + Vite 7 with relative `base: './'` (one bundle for GitHub Pages + Capacitor WebView); `Atkinson Hyperlegible` is bundled via `@fontsource` (zero font CDN). `useOverlayHistory` pushes one history entry per overlay so Android/Browser Back closes it; React StrictMode stays off because dev double-mount would duplicate overlay entries.
+- **Android Compliance (T1b-2):** `AndroidManifest.xml` strips `AD_ID` with `tools:node="remove"` (keeps `INTERNET`); `app/build.gradle` forces 16 KB alignment via `jniLibs.useLegacyPackaging = false` and accepts `-PversionCode` for CI AAB builds.
 - **Android Shell (T1b-1):** Capacitor `8.4.0` (not 9.x — the 9.x CLI hard-requires Node >= 24 while CI is pinned to Node 22); its Android template already ships `compileSdk/targetSdk 36` + AGP `8.13.0`. `android/` is committed; build outputs, keystores and `cap sync` web assets are gitignored. Use `npm run android:sync`; `@capacitor-community/sqlite` must be `8.1.1` (peer `core >=8`).
 
 ## Known Roadblocks & Gotchas

@@ -1,58 +1,45 @@
-# WonderBook Last Run Digest — Run #4
-- **Timestamp (UTC):** 2026-12-14T18:30:52.709Z
-- **Outcome:** `main` | **Duration:** 107s | **Exit:** 0
+# WonderBook Last Run Digest — Run #5
+- **Timestamp (UTC):** 2026-12-14T18:36:51.169Z
+- **Outcome:** `main` | **Duration:** 45s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
 M .autopilot/state.json
- M .gitignore
  M CONTEXT.md
- D PLAN_RESPONSE.md
- M README.md
  M TASKS.md
- M package-lock.json
- M package.json
- M tsconfig.json
-?? android/
-?? capacitor.config.ts
+ M android/app/build.gradle
+ M android/app/src/main/AndroidManifest.xml
 ```
 
 ## OpenCode Signal / Error Tail
 ```
 | Date (UTC) | Run | Duration | Timeout | RateLimit | Tokens | Review | Build | Smoke E2E | Outcome |
-  timeout: 30_000,
-  expect: { timeout: 5_000 },
-    timeout: 120_000,
-Capacitor CLI 9.2.0 hard-fails on Node 22, but CI pins Node 22 (and workflows are off-limits). Let me check the full workflows and whether any 9.x CLI supports Node 22 before deciding.
-networkTimeout=10000
+Step 0 complete: no `regression-failures.md`, no `review-fixes.md`, no `PLAN_RESPONSE.md`, no research files. Nothing in `In Progress`. Next queue item is **T1b-2** — a small, 3-file Android config hardening chunk (no schema, no new plugin). Let me inspect the current state.
 } catch(Exception e) {
-✗ Edit TASKS.md failed
-Error: No changes to apply: oldString and newString are identical.
-- The plan pinned `@capacitor/*@9.2.0`, but **every 9.x CLI hard-fails on Node < 24** (`[fatal] The Capacitor CLI requires NodeJS >=24.0.0`), while immutable `build-apk.yml`/`build-aab.yml` pin **Node 22**.
- M CONTEXT.md
- D PLAN_RESPONSE.md
- M README.md
- M TASKS.md
- M package-lock.json
- M package.json
- M tsconfig.json
-?? android/
-?? capacitor.config.ts
----FORBIDDEN---
+**Step 0 findings:** No `.autopilot/regression-failures.md`, no `review-fixes.md`, no `PLAN_RESPONSE.md`, no research files. `In Progress` was empty. Picked the next queue item, **T1b-2** — a 2-file config chunk (no schema, no new plugin, well under the 5-file gate).
+ - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
+ ## Done
++- [x] **T1b-2:** Hardened Android baseline: SDK 36 confirmed, `useLegacyPackaging = false` + `-PversionCode` support in `build.gradle`, and manifest strips `AD_ID` via `tools:node="remove"` while keeping `INTERNET`.
+ - [x] **T1b-1:** Capacitor Android shell committed (`capacitor.config.ts`, `android/`, `android:sync`); uses Capacitor 8.4.0 so CI's Node 22 works — its template already ships SDK 36 + AGP 8.13.0.
+ - [x] **T1a:** Vite/React/TS web shell — i18n copy, self-hosted Atkinson font, parchment 4-tab phone+tablet layout, Back-aware Parents' gate, dual-viewport smoke (10 pass).
+ ---
 > build · deepseek-v4.1-flash-free
-## Done — T1b-1: Capacitor Android Shell
-**Step 0 findings:** No regression/review-fix files. `PLAN_RESPONSE.md` contained the human-approved plan splitting `T1b` into **T1b-1…T1b-4**. I queued all four in `TASKS.md`, implemented T1b-1, and removed `PLAN_RESPONSE.md` (its plan is now captured in the queue).
-**⚠️ One plan-forced deviation (documented in `TASKS.md` + `CONTEXT.md`):**
-- Used **Capacitor `8.4.0`** (newest line supporting Node 22). Its Android template **already ships `compileSdk/targetSdk 36` and AGP `8.13.0`** (≥ 8.5.1), so every hard 2026-baseline constraint is preserved.
-- Adjusted queued **T1b-3** to `@capacitor-community/sqlite@8.1.1` (peer `core >=8`, ships `sqlcipher-android 4.17.0` ≥ 4.6.1) instead of 9.0.0.
+$ git status --short; echo '---'; wc -l CONTEXT.md
+M CONTEXT.md
+ M TASKS.md
+ M android/app/build.gradle
+ M android/app/src/main/AndroidManifest.xml
+---
+27 CONTEXT.md
+## Done — T1b-2: Harden Android Gradle & Manifest
 **Implemented:**
-- `capacitor.config.ts` — `com.darelphilipo.wonderbook`, `WonderBook`, `webDir: 'dist'`, `androidScheme: 'https'` (added to `tsconfig` include).
-- `android/` generated via `npx cap add android` and committed-ready (59 source files; build outputs/local.properties/synced assets ignored).
-- `.gitignore` — ignores Android build dirs, keystores, `local.properties`, and `cap sync` assets.
-- `package.json` — added `"android:sync": "npm run build && npx cap sync android"`.
-- `README.md` — local Android sync command; `CONTEXT.md` — 1 architecture bullet (26 lines total); `TASKS.md` — T1b-1 moved to **Done**, remaining chunks reconciled.
-**Verification:** `npm run typecheck` ✅ · `npm run build` ✅ · `npm run android:sync` ✅ · `npx playwright test e2e/smoke.spec.ts` → **10 passed, 2 skipped** (viewport-specific). No UI/overlays were added, so no new `page.goBack()` assertion was needed this chunk.
-**Not touched:** `.github/workflows/`, `RUN_LOG.md`, `.autopilot/state.json`. Nothing committed or pushed.
+- `android/app/build.gradle` — `packaging { jniLibs { useLegacyPackaging = false } }` (16 KB ELF alignment) and `versionCode project.hasProperty('versionCode') ? … : 1` so CI's `-PversionCode` works while the local default stays `1`.
+- `android/app/src/main/AndroidManifest.xml` — added `xmlns:tools` and `<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />`; `INTERNET` kept.
+- `android/variables.gradle` — already `compileSdkVersion`/`targetSdkVersion = 36`; AGP `8.13.0` already ≥ 8.5.1 (verified, unchanged).
+- `TASKS.md` — T1b-2 moved to **Done**; `CONTEXT.md` — one architecture bullet (27 lines).
+**Verification:** `npm run typecheck` ✅ · `npm run build` ✅ · `npx cap sync android` ✅ · `npx playwright test e2e/smoke.spec.ts` → **10 passed, 2 skipped**. Manifest XML well-formed. No UI/overlay changes, so no new `page.goBack()` assertion was required.
+**README:** skipped — Android config hardening is not user-facing.
+Not touched: `.github/workflows/`, `RUN_LOG.md`, `.autopilot/state.json`. Nothing committed or pushed — edits left unstaged for CI Verify.
 ```
