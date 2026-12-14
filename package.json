@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "android:sync": "npm run build && npx cap sync android",
+    "verify:android": "node scripts/verify-android-compliance.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

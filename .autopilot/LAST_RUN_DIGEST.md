@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #6
-- **Timestamp (UTC):** 2026-12-14T19:00:06.616Z
-- **Outcome:** `main` | **Duration:** 269s | **Exit:** 0
+# WonderBook Last Run Digest — Run #7
+- **Timestamp (UTC):** 2026-12-14T19:31:34.810Z
+- **Outcome:** `main` | **Duration:** 75s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,57 +8,46 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
- M e2e/smoke.spec.ts
- M package-lock.json
  M package.json
- M src/App.tsx
- M src/components/TabBar.tsx
- M src/components/TabIcon.tsx
- M src/i18n/en.json
- M src/styles/app.css
- M src/styles/theme.css
-?? public/media/
-?? src/components/DiscoveryStory.tsx
-?? src/styles/tokens.css
+?? scripts/verify-android-compliance.mjs
 ```
 
 ## OpenCode Signal / Error Tail
 ```
-            if [ "$BUILD_STATUS" != "fail" ] && [ "$E2E_STATUS" != "fail" ] && [ "$RUN_TIMED_OUT" = "no" ]; then
-  timeout: 30_000,
-  expect: { timeout: 5_000 },
-    timeout: 120_000,
-  throw new Error('WonderBook root container is missing from index.html');
 ModuleNotFoundError: No module named 'PIL'
 $ mkdir -p public/media/discovery && curl -sL --max-time 60 "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/960px-The_Blue_Marble_%28remastered%29.jpg" -o /tmp/blue-marble.jpg && node -e "const sharp=require('sharp'); sharp('/tmp/blue-marble.jpg').resize({width:800,height:800,fit:'cover',position:'centre'}).webp({quality:78}).toFile('public/media/discovery/blue-marble.webp').then(i=>console.log(i)).catch(e=>{console.error(e);process.exit(1)})" && ls -lh public/media/discovery/blue-marble.webp && file public/media/discovery/blue-marble.webp
 e2e/smoke.spec.ts(88,28): error TS2339: Property 'storyTitle' does not exist on type '{ eyebrow: string; title: string; hook: string; cta: string; photoAlt: string; factsLabel: string; facts: string[]; storyIntro: string; storyBody: string; close: string; }'.
 src/components/DiscoveryStory.tsx(59,31): error TS2339: Property 'storyTitle' does not exist on type '{ eyebrow: string; title: string; hook: string; cta: string; photoAlt: string; factsLabel: string; facts: string[]; storyIntro: string; storyBody: string; close: string; }'.
    await p.waitForTimeout(200);
-## Known Roadblocks & Gotchas
-- **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.
-- **Billing Testing:** Play Billing `>= 8.0` cannot be verified in debug builds or emulators—test via signed `.aab` on Play Console Internal Testing with License Testers.
-- **Offline TTS & Audio:** Handle missing offline Android TTS voice packs gracefully and verify `.ogg` Opus playback on real Android WebView.
----smoke duration summary---
-[15/16] [tablet] › e2e/smoke.spec.ts:161:3 › WonderBook app shell › parents corner is gated and closes with Android Back
-[16/16] [tablet] › e2e/smoke.spec.ts:206:3 › WonderBook app shell › loads with zero third-party network requests
-  2 skipped
-  14 passed (17.3s)
+} catch(Exception e) {
+4 passed, 1 warning(s), 0 failed
+2 passed, 0 warning(s), 3 failed
+Android compliance FAILED — fix the items above before building an AAB.
++- **Compliance Guard (T1b-4):** `npm run verify:android` (`scripts/verify-android-compliance.mjs`) statically asserts SDK 36, `AD_ID` `tools:node="remove"`, `jniLibs.useLegacyPackaging = false`, AGP `>= 8.5.1`, and `@capacitor-community/sqlite >= 7.0.1` (warns, not fails, until T1b-3 installs it); no Gradle/SDK needed.
+- **Step 0 audit:** No `.autopilot/regression-failures.md`, no `.autopilot/review-fixes.md`, no `PLAN_RESPONSE.md`, no `.autopilot/research/`. `In Progress` was empty.
+    4. `@capacitor-community/sqlite` ≥ 7.0.1 (warns “pending T1b-3” while absent, hard-fails once installed below 7.0.1)
+- [x] **T1a:** Vite/React/TS web shell — i18n copy, self-hosted Atkinson font, parchment 4-tab phone+tablet layout, Back-aware Parents' gate, dual-viewport smoke (10 pass).
+---
+=== CONTEXT lines ===
+29 CONTEXT.md
+=== STATUS ===
+ M CONTEXT.md
+ M TASKS.md
+ M package.json
+?? scripts/verify-android-compliance.mjs
 > build · deepseek-v4.1-flash-free
-Implemented **T2b** — applied the Encyclopedia 2000 × NatGeo Kids design system to the 4-tab shell.
-### What changed
-- **Design tokens:** Added `src/styles/tokens.css` with Storybook Library parchment/walnut/brass tokens, jewel-tone accents, tactile radii/touch sizing, and Deep Space theme tokens.
-- **Storybook header & tactile controls:** Rich walnut/brass top bar with brass medallion emblem, low-contrast Parents lock, and `.wb-btn` 3D press states with 56px+ targets.
-- **Jewel-toned medallions:** Added local `@phosphor-icons/react` (`weight="duotone"`) icons wrapped in glossy `.wb-medallion` tab buttons for `Explore`, `Sound Lab`, `Top 10`, and `Field Notebook`.
-- **Today's Discovery hero:** Added a framed circular NASA Public Domain Earth photo (`public/media/discovery/blue-marble.webp`, 800×800 WebP q78, attribution in `attribution.json`) with a curiosity hook and **Read Story** CTA.
-- **Back-aware story overlay:** `DiscoveryStory.tsx` opens an article preview dialog integrated with `useOverlayHistory`, Escape, and focus restore.
-- **Removed Kid Mode marketing copy:** Eliminated "100% offline", "Offline field guide", "Shelf being stocked", and "No ads…" from kid-facing strings and UI.
-- **Dual-viewport layout:** Phone chunky bottom bar + Tablet left rail, both with jewel medallions and responsive hero layout.
-- **Tests:** Extended `e2e/smoke.spec.ts` with hero/photo/circular-frame/no-marketing and story-overlay Back-navigation assertions for both viewports.
-### Verification
-- `npm run typecheck` ✅
-- `npm run build` ✅
-- `npx playwright test e2e/smoke.spec.ts` ✅ **14 passed, 2 skipped (platform-specific)** in ~17s
-Updated `CONTEXT.md` (28 lines), `README.md`, and moved `T2b` to `Done` in `TASKS.md`. No commit or push performed; edits left unstaged.
+**Run summary — T1b-4 completed**
+- **Task picked:** **T1b-4** (skipped T1b-3 deliberately — it installs a native Capacitor plugin, which trips the Complexity Gate and would require a Gemini plan request; T1b-4 is a small script-only chunk with no schema/plugin/multi-file edits).
+- **Implemented:**
+  - `scripts/verify-android-compliance.mjs` — dependency-free static checker (no Gradle/Android SDK required) that verifies:
+    1. `compileSdkVersion` / `targetSdkVersion` ≥ 36 in `android/variables.gradle`
+    2. `com.google.android.gms.permission.AD_ID` declared with `tools:node="remove"` (+ `xmlns:tools`)
+    3. `jniLibs.useLegacyPackaging = false` inside `packaging { }`
+    5. AGP ≥ 8.5.1
+  - Added `"verify:android"` script to `package.json`.
+  - Verified both the pass path and negative paths (simulated SDK 34, `useLegacyPackaging = true`, sqlite 6.0.0, missing `tools:node="remove"` → all correctly reported and exit 1).
+- **Tests:** `npm run verify:android` ✔ (4 pass, 1 expected warning), `npm run build` ✔, `npm run typecheck` ✔, `npx playwright test e2e/smoke.spec.ts` ✔ (14 passed, 2 viewport-skipped, 16.4s). No UI change → no e2e edits or README update.
+- **Docs:** `CONTEXT.md` gained 1 bullet (29 lines total); `TASKS.md` moved T1b-4 to Done.
+- **Not committed** — edits left unstaged for CI Verify. Next queue item is T1b-3 (note: adds a native plugin → Complexity Gate applies).
 ```
