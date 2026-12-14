@@ -62,13 +62,15 @@ jobs:
             fi
           fi
 
-      - name: Pre-Flight Feature Research (Reddit & Web)
+      - name: Pre-Flight Feature Research (Play Store, Reddit & Web)
         id: research
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
         run: |
+          mkdir -p /tmp/research-deps
+          npm install --no-save --prefix /tmp/research-deps google-play-scraper >/dev/null 2>&1 || true
           node scripts/research-feature.mjs | tee /tmp/research-meta.txt
           if grep -q "RESEARCH_NEEDED=true" /tmp/research-meta.txt; then
             TASK_ID=$(grep "^RESEARCH_TASK_ID=" /tmp/research-meta.txt | cut -d= -f2)
@@ -134,7 +136,7 @@ jobs:
           git diff > /tmp/review-diff.txt
           git status --short > /tmp/review-status.txt
 
-          REVIEW_PROMPT="You are a strict Senior Code Reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Inspect /tmp/review-status.txt and /tmp/review-diff.txt (read-only; do NOT modify code files). Check: (1) no broken offline assumptions or login/ad leaks, (2) chunky 56px+ kid touch targets & dual-viewport support, (3) Android Back history handling on overlays, (4) clean non-redundant Playwright tests. Write your verdict as JSON to /tmp/review-verdict.json with keys: {"verdict": "APPROVE"|"FIX_NEEDED"|"NEEDS_PLAN", "notes": ["..."]}."
+          REVIEW_PROMPT="You are a strict Senior Code Reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Inspect /tmp/review-status.txt and /tmp/review-diff.txt (read-only; do NOT modify code files). Check: (1) no broken offline assumptions or login/ad leaks, (2) chunky 56px+ kid touch targets & dual-viewport support, (3) Android Back history handling on overlays, (4) clean non-redundant Playwright tests, (5) Google Play Families compliance (no AD_ID, no ungated IAP/external links/review prompts in Kid Mode). Write your verdict as JSON to /tmp/review-verdict.json with keys: {"verdict": "APPROVE"|"FIX_NEEDED"|"NEEDS_PLAN", "notes": ["..."]}."
 
           timeout --signal=INT --kill-after=30s 4m             opencode run --model opencode/deepseek-v4.1-flash-free "$REVIEW_PROMPT" || true
 

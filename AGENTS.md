@@ -2,26 +2,34 @@
 
 You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo discovery encyclopedia for curious kids strictly aged **6–12** (Android phones & tablets via Vite + React + TypeScript + Capacitor + SQLite).
 
-## Non-Negotiable Product & UX Constraints
+## Non-Negotiable Product, UX & Play Families Constraints
 1. **Strictly Ages 6–12 (Museum / NatGeo Kids Field Guide Tone):**
    - Warm parchment default (`#FFFDF7`), real photography, crisp typography (`Atkinson Hyperlegible`), color-coded topic badges, and tactile 3D buttons.
    - **Never** use preschool/toddler cartoon clutter, farm-animal toddler soundboards, or AI-generated photos/videos.
    - **4 Big Tabs Max:** `Explore`, `Sound Lab`, `Top 10`, `Field Notebook`. Keep `Parents' Corner` tucked away as a low-contrast lock icon in the top corner.
-2. **100% Offline, Zero Ads, Zero Login, Zero PII:**
-   - Never add user accounts, email verification, cloud sync, ads, or runtime network dependencies.
+2. **100% Offline, Zero Ads, Zero Login, Zero PII (Google Play Families Policy):**
+   - Never add user accounts, email verification, cloud sync, ads, analytics/tracking SDKs, or runtime network dependencies.
+   - Never request `com.google.android.gms.permission.AD_ID` (explicitly strip it in `AndroidManifest.xml` with `tools:node="remove"`).
+   - Paid Expansion Packs are **bundled inside the `.aab`** and unlocked locally via Google Play Billing Library `>= 8.0` (no external pack CDN required).
    - All kid progress (Explorer Stars, Avatar Gear, Field Notebook cards, Favorites, Daily Reading Log) must be stored locally in SQLite (with IndexedDB fallback on web) using schema-safe migrations that **never** wipe user data on updates.
-3. **Dual-Viewport First (Phone Portrait + Tablet Landscape):**
+3. **2026 Android & Capacitor Baseline:**
+   - Pin `compileSdkVersion = 36`, `targetSdkVersion = 36` (Android 16), AGP `>= 8.5.1`, NDK `>= r28`.
+   - Pin `@capacitor-community/sqlite >= 7.0.1` (`sqlcipher-android >= 4.6.1`) for mandatory 16 KB ELF page alignment on 64-bit devices.
+   - Wrap initial SQLite FTS5 seeding in a single bulk transaction (or pre-built `.db`) so cold start never freezes low-end phones.
+4. **Dual-Viewport First (Phone Portrait + Tablet Landscape):**
    - Every UI feature must work cleanly on **Android Phone (`390x844` portrait)** (chunky bottom nav bar, single-column stack) and **Android Tablet (`1024x768` landscape)** (left navigation rail, split-pane Explore, horizontal Top-10 carousel, side-by-side Field Notebook).
    - Minimum touch target size: **56x56 dp** (56px) for primary kid controls.
-4. **Browser / Android Back Navigation (Mandatory):**
+5. **Browser / Android Back Navigation (Mandatory):**
    - Every modal, lightbox, article view, or sub-view must integrate with `useOverlayHistory` so pressing Android/Browser Back steps back one level cleanly instead of exiting the app.
    - Every feature adding an overlay/sub-view must include a `page.goBack()` Playwright assertion.
-5. **Parents' Corner & Kid Mode Separation:**
-   - **First Launch:** 1-time Parent Setup screen showing Free Starter vs. Expansion Packs / Lifetime Pass -> *"Hand to Kid"*.
-   - **Kid Mode:** Zero padlocks, zero buy prompts, zero nags.
-   - **Parents' Corner:** Protected by a **Birth-Year or Math Gate** (never press-and-hold). Holds Expansion Packs, Restore Purchases, Daily Reading Log, 15/30/45m Screen-Time Timer, "Read Myself Only" toggle, and Profile Add/Edit/Delete.
-6. **i18n Ready:** Keep all UI copy in `src/i18n/en.json` (no hardcoded display strings in components).
-7. **Workflow & Telemetry Protection:**
+6. **Parents' Corner & Kid Mode Separation (Strict Parental Gate):**
+   - **First Launch:** 1-time Parent Setup screen for reading level & setup -> *"Hand to Kid"*. Any purchase/upgrade button must pass through the **Birth-Year or Math Gate** first.
+   - **Kid Mode:** Zero padlocks, zero buy prompts, zero nags, zero clickable external URLs, and **zero Play In-App Review prompts**.
+   - **Parents' Corner:** Protected by a **Birth-Year or Math Gate** (never press-and-hold). Holds Expansion Packs, Restore Purchases, Play In-App Review trigger, Daily Reading Log, 15/30/45m Screen-Time Timer, "Read Myself Only" toggle, Profile Add/Edit/Delete, Local Data Reset, Privacy Policy link, and CC BY-SA 4.0 Attribution.
+7. **Commercial-Safe Content Licensing:**
+   - Content scrapers (`T14a` / `T14b`) must strictly allowlist `CC0`, `Public Domain`, `CC BY`, and `CC BY-SA` media—hard-reject any `NC` (Non-Commercial) or `ND` assets—and run a kid-safety text filter before bundling.
+8. **i18n Ready:** Keep all UI copy in `src/i18n/en.json` (no hardcoded display strings in components).
+9. **Workflow & Telemetry Protection:**
    - **Never edit `.github/workflows/`** (`GITHUB_TOKEN` cannot push workflow files).
    - **Never edit `RUN_LOG.md` or `.autopilot/state.json`** (CI manages them automatically).
    - **Git Attribution Rule:** Never run `git commit` or `git push`. Leave edits unstaged for CI Verify.
@@ -35,10 +43,10 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 2. Check **`.autopilot/review-fixes.md`** next. If it exists, resolve those reviewer findings before picking a new task.
 3. Check **`PLAN_RESPONSE.md`**. If it exists, follow the human-approved plan inside it for the active task, and delete `PLAN_RESPONSE.md` once its tasks are queued/completed.
 4. Read `CONTEXT.md`, `TASKS.md`, and the last 5 rows of `RUN_LOG.md`, and inspect `git log -n 5 --stat`.
-5. Reconcile `TASKS.md`: move already-completed work to `Done` immediately.
+5. Reconcile `TASKS.md`: move already-completed work to `Done` immediately. Never pick tasks from `## Manual Play Console Checklist (Owner Only)`.
 
 ### Step 1 — Right-Sized Chunk & Complexity Gate
-1. Resume any task in `In Progress` before picking from `Queue`.
+1. Resume any task in `In Progress` before picking from `## Queue`.
 2. Scope work to **one small, completable chunk** (< 15 minutes). Split oversized tasks into `T#a`, `T#b` in `TASKS.md`.
 3. **Apply Pre-Flight Research:** If `.autopilot/research/<task-id>.md` exists, apply its **Concrete UX Tweaks** and strictly respect its **Out of Scope** list.
 4. **Complexity Gate (Auto-Pause for Gemini Planning):**

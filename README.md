@@ -8,24 +8,37 @@
 - **Wild Sound Lab:** Exotic wildlife audio soundboard with acoustic facts and a timed Guess the Sound challenge.
 - **Top 10:** Curated Guinness-style Record-Breaker lists linked directly to offline articles.
 - **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker.
-- **Parents' Corner:** Birth-year/math gate with Daily Reading Log, Screen-Time Timer, Read Myself Only toggle, Profile Manager, and one-time Offline Expansion Packs.
+- **Parents' Corner:** Birth-year/math gate with Daily Reading Log, Screen-Time Timer, Read Myself Only toggle, Profile Manager, Local Data Reset, and one-time bundled Offline Expansion Packs.
 
 ---
 
 ## Quick Setup Checklist
 
 ### 1. Initialize GitHub Repo
-1. Create a new GitHub repository (e.g., `wonderbook`) and unzip this starter kit into the root.
-2. Push to `main`.
-3. Enable **GitHub Pages** → Source: **GitHub Actions** (for 30-second phone/tablet web previews).
+1. Push this repo to `main` on GitHub (`darelphilipo/wonderbook`).
+2. Enable **GitHub Pages** → Source: **GitHub Actions** (publishes your 30-second web preview and live Privacy Policy at `https://darelphilipo.github.io/wonderbook/privacy.html`).
 
 ### 2. Add GitHub Repository Secrets
 Go to **Settings → Secrets and variables → Actions** and add:
+
+**Autopilot Secrets:**
 - `OPENCODE_KEY` *(required)* — your OpenCode API key.
 - `TAVILY_API_KEY` *(optional, recommended)* — free tier (1,000 searches/mo) for Pre-Flight Reddit/Web UX research.
 - `BRAVE_API_KEY` *(optional fallback)* — if you prefer Brave Search over Tavily.
 
-### 3. Deploy the Cloudflare Worker Watchdog
+**Play Store Release Signing Secrets (for `build-aab.yml`):**
+- `ANDROID_KEYSTORE_BASE64` — base64-encoded `.jks` upload keystore (`base64 -w 0 upload-keystore.jks`).
+- `ANDROID_KEYSTORE_PASSWORD` — keystore password.
+- `ANDROID_KEY_ALIAS` — key alias.
+- `ANDROID_KEY_PASSWORD` — key password.
+
+### 3. Play Store Launch Prerequisites (Start on Day 1)
+1. **Target Audience:** Select **Ages 6–8** and **9–12** (Google Play Families Policy).
+2. **India Merchant KYC:** Complete your Play Console Payments Profile + RBI **BillDesk KYC verification** so international IAPs work.
+3. **Privacy Policy:** Link `https://darelphilipo.github.io/wonderbook/privacy.html` in Play Console Store Listing and Data Safety (declare zero data collected/shared).
+4. **12-Tester / 14-Day Closed Testing:** Run `build-aab.yml` right after `T5 + T14a + T11`, upload the signed `.aab` to Closed Testing, and onboard **15–16 testers** so the 14-day clock runs while you finish `T7`–`T12`.
+
+### 4. Deploy the Cloudflare Worker Watchdog
 ```bash
 cd cloudflare-worker
 npx wrangler secret put GH_PAT   # Fine-grained PAT with Actions:Write, Issues:Write, Contents:Read
@@ -34,8 +47,8 @@ npx wrangler deploy
 - Update `GH_OWNER` and `GH_REPO` in `cloudflare-worker/wrangler.toml` if your repo name differs.
 - Visit `https://wonderbook-watchdog.<your-subdomain>.workers.dev/status` anytime from your phone to check Autopilot state.
 
-### 4. Manual Gemini Planning Handoff
+### 5. Manual Gemini Planning Handoff
 When Autopilot hits a complex task (or 2 failed regression attempts), it opens a **`needs-human-plan`** issue and pauses:
 1. Copy `PLAN_REQUEST.md` from `main` into Gemini.
-2. Reply on the GitHub Issue with `/plan <paste Gemini output>`.
+2. Reply on the GitHub Issue with `/plan <paste Gemini plan>`.
 3. The bot saves `PLAN_RESPONSE.md`, closes the issue, and the Cloudflare Worker automatically resumes.

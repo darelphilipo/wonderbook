@@ -29,7 +29,10 @@ jobs:
         run: |
           if [ ! -f vite.config.ts ] && [ ! -f vite.config.js ]; then
             mkdir -p dist
-            echo "<h1>WonderBook preview initializing...</h1>" > dist/index.html
+            echo "<h1>WonderBook preview initializing...</h1><p><a href=\"./privacy.html\">Privacy Policy</a></p>" > dist/index.html
+            if [ -f public/privacy.html ]; then
+              cp public/privacy.html dist/privacy.html
+            fi
             exit 0
           fi
           npm ci || npm install
