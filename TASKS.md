@@ -6,8 +6,8 @@
 *(none)*
 
 ## Queue
-- [ ] **T1:** Scaffold Vite + React + TypeScript + Capacitor Android shell, `src/i18n/en.json`, `Atkinson Hyperlegible` font, warm parchment Storybook theme (`#FFFDF7`), 4-tab responsive layout (Phone `390x844` bottom nav + Tablet `1024x768` left rail), Playwright dual-viewport config, and **2026 Android baseline** (`targetSdkVersion = 36`, `compileSdkVersion = 36`, AGP `>= 8.5.1`, NDK `>= r28`, `@capacitor-community/sqlite >= 7.0.1` for 16 KB page alignment, and `tools:node="remove"` for `com.google.android.gms.permission.AD_ID` in `AndroidManifest.xml`).
-- [ ] **T2:** Implement `useOverlayHistory` Android Back handler, optional double-tap-to-exit guard, global 1-tap Mute button, `@capacitor/haptics` feedback, and fast Tier-1 `e2e/smoke.spec.ts` (< 45s).
+- [ ] **T1b [plan]:** Capacitor Android shell + **2026 baseline** (`targetSdkVersion = 36`, `compileSdkVersion = 36`, AGP `>= 8.5.1`, NDK `>= r28`), `@capacitor-community/sqlite >= 7.0.1` (16 KB ELF alignment), and `tools:node="remove"` for `com.google.android.gms.permission.AD_ID` in `AndroidManifest.xml`. Hits the Complexity Gate (native plugin, > 5 files) → generate `PLAN_REQUEST.md` instead of coding.
+- [ ] **T2:** Extend `useOverlayHistory` (exists in `src/hooks/useOverlayHistory.ts`) with optional double-tap-to-exit guard, global 1-tap Mute button, and `@capacitor/haptics` feedback; keep `e2e/smoke.spec.ts` < 45s.
 - [ ] **T3 [research]:** Build 1-Time Parent Setup onboarding (default reading level, font size, *"Start Free"* & *"Hand to Kid"* CTA, with any Expansion Pack / Lifetime Pass CTA routed strictly behind the Birth-Year/Math Parent Gate) ensuring Kid Mode stays 100% padlock-free and Families-compliant.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
 - [ ] **T5 [research]:** Build **Explore** tab: visual category grid, visible Search bar, Favorites shelf, and Article Reader with **Explorer (6–8)** / **Scholar (9–12)** reading toggle, `A- / A+` font controls, tap/pinch photo zoom lightbox, and opt-in Android TTS Read Aloud (`0.85x / 1.0x`) with graceful fallback when offline voice data is unavailable.
@@ -23,7 +23,7 @@
 - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
 
 ## Done
-*(completed tasks will be logged here as 1-line summaries)*
+- [x] **T1a:** Vite/React/TS web shell — i18n copy, self-hosted Atkinson font, parchment 4-tab phone+tablet layout, Back-aware Parents' gate, dual-viewport smoke (10 pass).
 
 ---
 

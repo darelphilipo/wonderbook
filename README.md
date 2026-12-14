@@ -10,6 +10,14 @@
 - **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker.
 - **Parents' Corner:** Birth-year/math gate with Daily Reading Log, Screen-Time Timer, Read Myself Only toggle, Profile Manager, Local Data Reset, and one-time bundled Offline Expansion Packs.
 
+### Run the Web Shell Locally
+```bash
+npm install
+npm run dev                              # warm parchment 4-tab shell (phone + tablet layouts)
+npm run typecheck && npm run build
+npx playwright test e2e/smoke.spec.ts    # dual-viewport: 390x844 phone + 1024x768 tablet
+```
+
 ---
 
 ## Quick Setup Checklist

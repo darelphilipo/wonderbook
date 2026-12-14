@@ -1,0 +1,54 @@
+{
+  "app": {
+    "name": "WonderBook",
+    "tagline": "A calm field guide for curious kids",
+    "skipToContent": "Skip to main content",
+    "offlinePill": "100% offline"
+  },
+  "tabs": {
+    "label": "Main sections",
+    "explore": {
+      "label": "Explore",
+      "title": "Explore",
+      "blurb": "Real photos and true stories about animals, space and history — all saved on this device.",
+      "chips": ["Search every article", "Zoom into photos", "Read aloud"]
+    },
+    "sounds": {
+      "label": "Sound Lab",
+      "title": "Wild Sound Lab",
+      "blurb": "Hear the wildest calls on Earth, then guess who made them.",
+      "chips": ["Wild calls", "Guess the sound", "Acoustic facts"]
+    },
+    "top10": {
+      "label": "Top 10",
+      "title": "Top 10",
+      "blurb": "Record-breakers ranked: fastest, biggest, deepest, hottest and strangest.",
+      "chips": ["Fastest", "Deepest", "Strangest"]
+    },
+    "notebook": {
+      "label": "Field Notebook",
+      "title": "Field Notebook",
+      "blurb": "Draw what you find and collect fact cards of your favourite creatures.",
+      "chips": ["Draw", "Fact cards", "My entries"]
+    }
+  },
+  "panel": {
+    "eyebrow": "Offline field guide",
+    "comingSoon": "Shelf being stocked",
+    "comingSoonNote": "This shelf gets its real photos and articles next. No ads, no accounts — ever."
+  },
+  "parents": {
+    "open": "Parents' Corner",
+    "eyebrow": "Grown-ups",
+    "title": "Parents' Corner",
+    "subtitle": "A quick check so only grown-ups open this area.",
+    "question": "What is {a} + {b}?",
+    "answerLabel": "Your answer",
+    "answerPlaceholder": "Type the sum",
+    "submit": "Open Parents' Corner",
+    "wrong": "That sum isn't right. Here's a new one.",
+    "welcomeTitle": "You're in the grown-ups' area",
+    "welcomeBody": "Reading logs, screen-time limits, sibling profiles and offline expansion packs arrive with the family tools.",
+    "close": "Back to exploring"
+  }
+}

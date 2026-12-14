@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light;
+  --parchment: #fffdf7;
+  --parchment-raised: #fff9ec;
+  --parchment-sunk: #f6eedb;
+  --ink: #2b2620;
+  --ink-soft: #675d4d;
+  --ink-faint: #8b8070;
+  --line: #e7dcc6;
+  --line-strong: #d5c8ac;
+  --forest: #1f6f5c;
+  --forest-deep: #155045;
+  --badge-animals: #2f7a4f;
+  --badge-space: #2f5f96;
+  --badge-history: #9a5a2a;
+  --badge-nature: #4d7a35;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --tap: 56px;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --shadow-card: 0 12px 28px rgba(58, 46, 24, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(223, 160, 58, 0.08), transparent 42%),
+    radial-gradient(circle at 92% 0%, rgba(31, 111, 92, 0.07), transparent 38%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  color: #fffdf7;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.button-primary {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 20px;
+  border: 1px solid var(--forest-deep);
+  border-radius: 14px;
+  background: var(--forest);
+  color: #fffdf7;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--forest-deep);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 160ms ease;
+}
+
+.button-primary:hover {
+  background: #247a66;
+}
+
+.button-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--forest-deep);
+}
+
+.button-ghost {
+  min-height: var(--tap);
+  padding: 12px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-ghost:hover {
+  background: var(--parchment-sunk);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

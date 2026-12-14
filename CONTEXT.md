@@ -17,6 +17,8 @@
 - **No Press-and-Hold Gates:** Parents' Corner uses Birth-Year / Math verification.
 - **Zero Accounts / Zero PII:** Local sibling profiles only; schema migrations must preserve stars, avatars, and drawings; Parents' Corner includes a Local Data Reset button.
 
+- **Shell (T1a):** React 19 + Vite 7 with relative `base: './'` (one bundle for GitHub Pages + Capacitor WebView); `Atkinson Hyperlegible` is bundled via `@fontsource` (zero font CDN). `useOverlayHistory` pushes one history entry per overlay so Android/Browser Back closes it; React StrictMode stays off because dev double-mount would duplicate overlay entries.
+
 ## Known Roadblocks & Gotchas
 - **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.
 - **Billing Testing:** Play Billing `>= 8.0` cannot be verified in debug builds or emulators—test via signed `.aab` on Play Console Internal Testing with License Testers.
