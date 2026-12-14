@@ -194,11 +194,11 @@ jobs:
 
           if [ "$PRE_CHANGED" -gt 0 ]; then
             if [ -f vite.config.ts ] || [ -f vite.config.js ]; then
-              npm run build && BUILD_STATUS="pass" || BUILD_STATUS="fail"
+              npm run build > /tmp/build.log 2>&1 && BUILD_STATUS="pass" || BUILD_STATUS="fail"
             fi
             if [ "$BUILD_STATUS" = "pass" ] && [ -f e2e/smoke.spec.ts ]; then
               E2E_START=$(date +%s)
-              npx playwright test e2e/smoke.spec.ts && E2E_STATUS="pass" || E2E_STATUS="fail"
+              npx playwright test e2e/smoke.spec.ts > /tmp/e2e.log 2>&1 && E2E_STATUS="pass" || E2E_STATUS="fail"
               E2E_SECS=$(( $(date +%s) - E2E_START ))
             fi
           fi
@@ -250,6 +250,7 @@ jobs:
             echo "| Date (UTC) | Run | Duration | Timeout | RateLimit | Tokens | Review | Build | Smoke E2E | Outcome |" > RUN_LOG.md
             echo "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |" >> RUN_LOG.md
           fi
+          RUN_NUMBER="${{ github.run_number }}" OUTCOME="${OUTCOME}" BUILD_STATUS="${BUILD_STATUS}" E2E_STATUS="${E2E_STATUS}" node scripts/write-run-digest.mjs || true
           echo "| ${NOW_UTC} | #${{ github.run_number }} | ${RUN_DURATION} | ${RUN_TIMED_OUT} | ${RUN_RATE_LIMITED} | ${RUN_TOKENS} | ${REVIEW_VERDICT} | ${BUILD_STATUS} | ${E2E_STATUS} | ${OUTCOME} |" >> RUN_LOG.md
 
           {
@@ -272,15 +273,15 @@ jobs:
             git push -f origin wip/opencode-checkpoint
             git checkout main
             git pull --rebase origin main 2>/dev/null || true
-            git checkout wip/opencode-checkpoint -- RUN_LOG.md .autopilot/state.json
-            git add RUN_LOG.md .autopilot/state.json
+            git checkout wip/opencode-checkpoint -- RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
+            git add RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
             git commit -m "chore(telemetry): log checkpoint run #${{ github.run_number }}" || true
             git push origin main || true
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             echo "run_regression=false" >> "$GITHUB_OUTPUT"
             exit 1
           else
-            git add RUN_LOG.md .autopilot/state.json
+            git add RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
             if ! git diff --cached --quiet; then
               git commit -m "chore(telemetry): log no-op run #${{ github.run_number }}"
               git pull --rebase origin main 2>/dev/null || true
