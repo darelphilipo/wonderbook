@@ -3,6 +3,7 @@
 You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo discovery encyclopedia for curious kids strictly aged **6–12** (Android phones & tablets via Vite + React + TypeScript + Capacitor + SQLite).
 
 ## Non-Negotiable Product, UX & Play Families Constraints
+0. **Follow `DESIGN_SYSTEM.md` strictly:** Warm Storybook Library header + parchment cards, jewel-toned glossy `.wb-medallion` icons, tactile 3D `.wb-btn` press states, framed circular Discovery-of-the-Day hero, commercial-safe CC0/MIT/CC BY assets, and ZERO parent marketing copy ("100% offline", "No ads") inside Kid Mode.
 1. **Strictly Ages 6–12 (Museum / NatGeo Kids Field Guide Tone):**
    - Warm parchment default (`#FFFDF7`), real photography, crisp typography (`Atkinson Hyperlegible`), color-coded topic badges, and tactile 3D buttons.
    - **Never** use preschool/toddler cartoon clutter, farm-animal toddler soundboards, or AI-generated photos/videos.
