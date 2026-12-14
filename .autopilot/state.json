@@ -1,9 +1,9 @@
 {
-  "paused": false,
-  "pause_reason": "",
+  "paused": true,
+  "pause_reason": "PLAN_REQUEST.md awaiting human Gemini plan",
   "cooldown_until": "2026-12-14T20:11:50.674Z",
-  "last_run_at": "2026-12-14T18:11:50.674Z",
-  "last_outcome": "main",
+  "last_run_at": "2026-12-14T18:21:36.595Z",
+  "last_outcome": "paused-for-plan",
   "consecutive_failures": 0,
   "commits_since_regression": 1,
   "regression_fix_attempts": 0
