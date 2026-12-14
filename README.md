@@ -16,6 +16,7 @@ npm install
 npm run dev                              # warm parchment 4-tab shell (phone + tablet layouts)
 npm run typecheck && npm run build
 npx playwright test e2e/smoke.spec.ts    # dual-viewport: 390x844 phone + 1024x768 tablet
+npm run android:sync                     # build web bundle + sync Capacitor android/ project
 ```
 
 ---

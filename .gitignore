@@ -6,3 +6,17 @@ dist-ssr/
 playwright-report/
 test-results/
 blob-report/
+
+# Capacitor Android build outputs, local SDK paths & signing material
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+*.jks
+*.keystore
+
+# Web assets synced into the native project by `npx cap sync`
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
