@@ -18,6 +18,7 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
             key={tabId}
             type="button"
             className={`tabbar__button${isActive ? ' is-active' : ''}`}
+            data-tab={tabId}
             aria-current={isActive ? 'page' : undefined}
             onClick={() => onChange(tabId)}
           >

@@ -2,40 +2,71 @@
   "app": {
     "name": "WonderBook",
     "tagline": "A calm field guide for curious kids",
-    "skipToContent": "Skip to main content",
-    "offlinePill": "100% offline"
+    "skipToContent": "Skip to main content"
   },
   "tabs": {
     "label": "Main sections",
     "explore": {
       "label": "Explore",
       "title": "Explore",
+      "kicker": "Field Guide",
       "blurb": "Real photos and true stories about animals, space and history — all saved on this device.",
-      "chips": ["Search every article", "Zoom into photos", "Read aloud"]
+      "chips": ["Search every article", "Zoom into photos", "Read aloud"],
+      "card": {
+        "badge": "Fresh stories on the way",
+        "note": "New photos and true tales are being packed for this shelf. Come back soon!"
+      }
     },
     "sounds": {
       "label": "Sound Lab",
       "title": "Wild Sound Lab",
+      "kicker": "Sound Cabinet",
       "blurb": "Hear the wildest calls on Earth, then guess who made them.",
-      "chips": ["Wild calls", "Guess the sound", "Acoustic facts"]
+      "chips": ["Wild calls", "Guess the sound", "Acoustic facts"],
+      "card": {
+        "badge": "New calls on the way",
+        "note": "More wild voices and guessing games are getting ready for the sound cabinet."
+      }
     },
     "top10": {
       "label": "Top 10",
       "title": "Top 10",
+      "kicker": "Hall of Records",
       "blurb": "Record-breakers ranked: fastest, biggest, deepest, hottest and strangest.",
-      "chips": ["Fastest", "Deepest", "Strangest"]
+      "chips": ["Fastest", "Deepest", "Strangest"],
+      "card": {
+        "badge": "New record-breakers on the way",
+        "note": "Champion lists with real photos are being lined up for the hall of records."
+      }
     },
     "notebook": {
       "label": "Field Notebook",
       "title": "Field Notebook",
+      "kicker": "Your Sketchbook",
       "blurb": "Draw what you find and collect fact cards of your favourite creatures.",
-      "chips": ["Draw", "Fact cards", "My entries"]
+      "chips": ["Draw", "Fact cards", "My entries"],
+      "card": {
+        "badge": "Fresh sketch pages on the way",
+        "note": "Colour pots, fact cards and stamp pages are being prepared for your notebook."
+      }
     }
   },
-  "panel": {
-    "eyebrow": "Offline field guide",
-    "comingSoon": "Shelf being stocked",
-    "comingSoonNote": "This shelf gets its real photos and articles next. No ads, no accounts — ever."
+  "discovery": {
+    "eyebrow": "Today's Discovery",
+    "title": "Our Blue Marble",
+    "hook": "This is home — a bright blue world floating in space.",
+    "cta": "Read Story",
+    "photoAlt": "Planet Earth seen from space, showing blue oceans and white swirling clouds",
+    "storyTitle": "Our Blue Marble",
+    "factsLabel": "Quick facts",
+    "facts": [
+      "One spin takes 24 hours.",
+      "It takes 365 days to travel around the Sun.",
+      "About 71% of Earth is covered by water."
+    ],
+    "storyIntro": "From far away in space, Earth looks like a calm blue marble. That blue is mostly ocean water, wrapped in a thin blanket of air.",
+    "storyBody": "Swirling white clouds drift over the oceans and continents. Everything that lives on Earth shares this one bright world, so keeping it clean and green is a job for everyone — including curious explorers like you.",
+    "close": "Back to exploring"
   },
   "parents": {
     "open": "Parents' Corner",

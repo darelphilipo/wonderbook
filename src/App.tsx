@@ -1,13 +1,24 @@
 import { useCallback, useState } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  LockKey,
+  Sparkle,
+} from '@phosphor-icons/react';
+import { DiscoveryStory } from './components/DiscoveryStory';
 import { ParentsGate } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { copy } from './i18n';
 import type { TabId } from './tabs';
 
+const heroPhoto = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('explore');
   const [parentsOpen, setParentsOpen] = useState(false);
+  const [storyOpen, setStoryOpen] = useState(false);
   const closeParents = useCallback(() => setParentsOpen(false), []);
+  const closeStory = useCallback(() => setStoryOpen(false), []);
 
   const tab = copy.tabs[activeTab];
 
@@ -19,22 +30,12 @@ export default function App() {
 
       <header className="topbar">
         <div className="wordmark">
-          <svg
-            className="wordmark__mark"
-            viewBox="0 0 32 32"
+          <span
+            className="wordmark__mark wb-medallion wb-medallion--brass"
             aria-hidden="true"
-            focusable="false"
           >
-            <circle
-              cx="16"
-              cy="16"
-              r="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <path d="M21.5 10.5l-2.8 7.9-7.9 2.8 2.8-7.9z" fill="currentColor" />
-          </svg>
+            <BookOpen weight="duotone" focusable="false" />
+          </span>
           <span className="wordmark__text">
             <span className="wordmark__name">{copy.app.name}</span>
             <span className="wordmark__tagline">{copy.app.tagline}</span>
@@ -43,25 +44,13 @@ export default function App() {
 
         <button
           type="button"
-          className="parents-trigger"
+          className="parents-trigger wb-btn wb-btn--ghost"
           data-parents-trigger
           aria-haspopup="dialog"
           aria-label={copy.parents.open}
           onClick={() => setParentsOpen(true)}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <rect x="5" y="10" width="14" height="10" rx="2" />
-            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-          </svg>
+          <LockKey weight="duotone" aria-hidden="true" focusable="false" />
         </button>
       </header>
 
@@ -71,15 +60,50 @@ export default function App() {
           data-tab={activeTab}
           aria-labelledby={`tab-title-${activeTab}`}
         >
-          <div className="panel__meta">
-            <p className="panel__eyebrow">{copy.panel.eyebrow}</p>
-            <p className="panel__pill">{copy.app.offlinePill}</p>
-          </div>
+          {activeTab === 'explore' && (
+            <section
+              className="hero-card"
+              data-discovery-hero
+              aria-labelledby="discovery-title"
+            >
+              <img
+                className="hero-card__photo wb-hero-frame"
+                src={heroPhoto}
+                alt={copy.discovery.photoAlt}
+                width="800"
+                height="800"
+                loading="eager"
+                decoding="async"
+              />
+              <div className="hero-card__body">
+                <p className="hero-card__eyebrow">
+                  {copy.discovery.eyebrow}
+                </p>
+                <h2 className="hero-card__title" id="discovery-title">
+                  {copy.discovery.title}
+                </h2>
+                <p className="hero-card__hook">{copy.discovery.hook}</p>
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--gold hero-card__cta"
+                  data-discovery-trigger
+                  aria-haspopup="dialog"
+                  onClick={() => setStoryOpen(true)}
+                >
+                  {copy.discovery.cta}
+                  <ArrowRight weight="bold" aria-hidden="true" />
+                </button>
+              </div>
+            </section>
+          )}
 
-          <h1 className="panel__title" id={`tab-title-${activeTab}`}>
-            {tab.title}
-          </h1>
-          <p className="panel__blurb">{tab.blurb}</p>
+          <div className="panel__head">
+            <p className="panel__eyebrow">{tab.kicker}</p>
+            <h1 className="panel__title" id={`tab-title-${activeTab}`}>
+              {tab.title}
+            </h1>
+            <p className="panel__blurb">{tab.blurb}</p>
+          </div>
 
           <ul className="panel__chips">
             {tab.chips.map((chip) => (
@@ -90,14 +114,20 @@ export default function App() {
           </ul>
 
           <div className="panel__card">
-            <p className="panel__card-badge">{copy.panel.comingSoon}</p>
-            <p className="panel__card-note">{copy.panel.comingSoonNote}</p>
+            <span className="wb-medallion panel__card-mark" aria-hidden="true">
+              <Sparkle weight="duotone" focusable="false" />
+            </span>
+            <div className="panel__card-text">
+              <p className="panel__card-badge">{tab.card.badge}</p>
+              <p className="panel__card-note">{tab.card.note}</p>
+            </div>
           </div>
         </section>
       </main>
 
       <TabBar activeTab={activeTab} onChange={setActiveTab} />
 
+      {storyOpen && <DiscoveryStory onClose={closeStory} />}
       {parentsOpen && <ParentsGate onClose={closeParents} />}
     </div>
   );

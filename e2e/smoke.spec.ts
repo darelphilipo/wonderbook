@@ -38,6 +38,73 @@ test.describe('WonderBook app shell', () => {
     ).toHaveCount(0);
   });
 
+  test('leads Explore with a framed real-photo discovery and no parent marketing', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(hero).toBeVisible();
+
+    const photo = hero.getByRole('img', { name: copy.discovery.photoAlt });
+    await expect(photo).toBeVisible();
+    const photoInfo = await photo.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        radius: style.borderRadius,
+      };
+    });
+    expect(photoInfo.loaded).toBe(true);
+    expect(photoInfo.radius).toBe('50%');
+
+    await expect(
+      hero.getByRole('button', { name: copy.discovery.cta }),
+    ).toBeVisible();
+
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await expect(nav.locator('.wb-medallion')).toHaveCount(TAB_IDS.length);
+    await expect(
+      page.locator('.wb-hero-frame'),
+    ).toBeVisible();
+
+    for (const phrase of [
+      '100% offline',
+      'Offline field guide',
+      'No ads',
+      'Shelf being stocked',
+    ]) {
+      await expect(page.getByText(phrase, { exact: false })).toHaveCount(0);
+    }
+  });
+
+  test('reads the discovery story and closes it with Android Back', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.discovery.storyTitle,
+    });
+    const trigger = page.getByRole('button', { name: copy.discovery.cta });
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(copy.discovery.facts[0])).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: copy.discovery.close }).click();
+    await expect(dialog).toBeHidden();
+  });
+
   test('keeps kid controls at least 56px', async ({ page }) => {
     await page.goto('/');
 

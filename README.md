@@ -4,7 +4,7 @@
 
 ## What WonderBook Does
 *(Updated automatically by OpenCode Autopilot as user-facing features ship.)*
-- **Explore:** 100% offline encyclopedia with Explorer (6–8) & Scholar (9–12) reading levels, visible search, zoomable real photos, and opt-in Read Aloud.
+- **Explore:** 100% offline encyclopedia with Explorer (6–8) & Scholar (9–12) reading levels, visible search, zoomable real photos, and opt-in Read Aloud — styled as a warm Storybook Library with a framed *Today's Discovery* hero and Back-aware story preview.
 - **Wild Sound Lab:** Exotic wildlife audio soundboard with acoustic facts and a timed Guess the Sound challenge.
 - **Top 10:** Curated Guinness-style Record-Breaker lists linked directly to offline articles.
 - **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker.

@@ -1,0 +1,94 @@
+/* WonderBook design tokens — Encyclopedia 2000 × NatGeo Kids (see DESIGN_SYSTEM.md) */
+
+:root {
+  color-scheme: light;
+
+  /* Storybook Library (default): warm parchment + walnut/brass */
+  --bg-canvas: #faf3e0;
+  --bg-header: #2c221e;
+  --bg-header-raised: #3a2c26;
+  --ink-on-header: #fffdf7;
+  --ink-on-header-soft: #e6d3b3;
+  --surface-card: #fffdf7;
+  --surface-raised: #fff9ec;
+  --surface-sunk: #f6eedb;
+  --border-card: #dfd3b8;
+  --lip-card: #d4c4a1;
+  --ink-primary: #1f1a17;
+  --ink-secondary: #5a4e42;
+  --ink-faint: #8b8070;
+  --accent-gold: #d99b26;
+  --accent-brass: #f4b942;
+  --accent-brass-deep: #b8860b;
+
+  /* Brand buttons (forest) */
+  --brand: #1f6f5c;
+  --brand-deep: #155045;
+  --brand-lip: #0c3a31;
+
+  /* Keep older aliases pointing at the same palette */
+  --parchment: var(--surface-card);
+  --parchment-raised: var(--surface-raised);
+  --parchment-sunk: var(--surface-sunk);
+  --ink: var(--ink-primary);
+  --ink-soft: var(--ink-secondary);
+  --line: var(--border-card);
+  --line-strong: var(--lip-card);
+  --forest: var(--brand);
+  --forest-deep: var(--brand-deep);
+
+  /* Jewel-tone accents: light -> dark gradient, with grounded lip */
+  --jewel-explore-light: #22c55e;
+  --jewel-explore-dark: #15803d;
+  --jewel-explore-lip: #14532d;
+
+  --jewel-sounds-light: #f97316;
+  --jewel-sounds-dark: #c2410c;
+  --jewel-sounds-lip: #9a3412;
+
+  --jewel-top10-light: #f59e0b;
+  --jewel-top10-dark: #b45309;
+  --jewel-top10-lip: #78350f;
+
+  --jewel-notebook-light: #3b82f6;
+  --jewel-notebook-dark: #1d4ed8;
+  --jewel-notebook-lip: #1e3a8a;
+
+  --jewel-dino-light: #14b8a6;
+  --jewel-dino-dark: #0f766e;
+  --jewel-dino-lip: #115e59;
+
+  --jewel-wonders-light: #f43f5e;
+  --jewel-wonders-dark: #be123c;
+  --jewel-wonders-lip: #881337;
+
+  --jewel-brass-light: #f4b942;
+  --jewel-brass-dark: #b45309;
+  --jewel-brass-lip: #78350f;
+
+  /* Shape, touch & type */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --tap: 56px;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --shadow-card: 0 12px 28px rgba(58, 46, 24, 0.08);
+  --shadow-float: 0 18px 42px rgba(31, 26, 23, 0.24);
+}
+
+/* Deep Space theme (Encarta Cosmic Navy) — wired up in T10 */
+:root[data-theme='space'] {
+  color-scheme: dark;
+  --bg-canvas: #0d1b38;
+  --surface-card: rgba(19, 36, 72, 0.88);
+  --surface-raised: rgba(19, 36, 72, 0.94);
+  --surface-sunk: rgba(11, 23, 48, 0.9);
+  --border-card: rgba(147, 197, 253, 0.28);
+  --lip-card: rgba(59, 130, 246, 0.35);
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-faint: #94a3b8;
+  --accent-gold: #fbbf24;
+  --accent-brass: #fbbf24;
+  --accent-brass-deep: #d97706;
+}

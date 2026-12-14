@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #5
-- **Timestamp (UTC):** 2026-12-14T18:36:51.169Z
-- **Outcome:** `main` | **Duration:** 45s | **Exit:** 0
+# WonderBook Last Run Digest — Run #6
+- **Timestamp (UTC):** 2026-12-14T19:00:06.616Z
+- **Outcome:** `main` | **Duration:** 269s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,38 +8,57 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
+ M README.md
  M TASKS.md
- M android/app/build.gradle
- M android/app/src/main/AndroidManifest.xml
+ M e2e/smoke.spec.ts
+ M package-lock.json
+ M package.json
+ M src/App.tsx
+ M src/components/TabBar.tsx
+ M src/components/TabIcon.tsx
+ M src/i18n/en.json
+ M src/styles/app.css
+ M src/styles/theme.css
+?? public/media/
+?? src/components/DiscoveryStory.tsx
+?? src/styles/tokens.css
 ```
 
 ## OpenCode Signal / Error Tail
 ```
-| Date (UTC) | Run | Duration | Timeout | RateLimit | Tokens | Review | Build | Smoke E2E | Outcome |
-Step 0 complete: no `regression-failures.md`, no `review-fixes.md`, no `PLAN_RESPONSE.md`, no research files. Nothing in `In Progress`. Next queue item is **T1b-2** — a small, 3-file Android config hardening chunk (no schema, no new plugin). Let me inspect the current state.
-} catch(Exception e) {
-**Step 0 findings:** No `.autopilot/regression-failures.md`, no `review-fixes.md`, no `PLAN_RESPONSE.md`, no research files. `In Progress` was empty. Picked the next queue item, **T1b-2** — a 2-file config chunk (no schema, no new plugin, well under the 5-file gate).
- - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
- ## Done
-+- [x] **T1b-2:** Hardened Android baseline: SDK 36 confirmed, `useLegacyPackaging = false` + `-PversionCode` support in `build.gradle`, and manifest strips `AD_ID` via `tools:node="remove"` while keeping `INTERNET`.
- - [x] **T1b-1:** Capacitor Android shell committed (`capacitor.config.ts`, `android/`, `android:sync`); uses Capacitor 8.4.0 so CI's Node 22 works — its template already ships SDK 36 + AGP 8.13.0.
- - [x] **T1a:** Vite/React/TS web shell — i18n copy, self-hosted Atkinson font, parchment 4-tab phone+tablet layout, Back-aware Parents' gate, dual-viewport smoke (10 pass).
- ---
+            if [ "$BUILD_STATUS" != "fail" ] && [ "$E2E_STATUS" != "fail" ] && [ "$RUN_TIMED_OUT" = "no" ]; then
+  timeout: 30_000,
+  expect: { timeout: 5_000 },
+    timeout: 120_000,
+  throw new Error('WonderBook root container is missing from index.html');
+ModuleNotFoundError: No module named 'PIL'
+$ mkdir -p public/media/discovery && curl -sL --max-time 60 "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/960px-The_Blue_Marble_%28remastered%29.jpg" -o /tmp/blue-marble.jpg && node -e "const sharp=require('sharp'); sharp('/tmp/blue-marble.jpg').resize({width:800,height:800,fit:'cover',position:'centre'}).webp({quality:78}).toFile('public/media/discovery/blue-marble.webp').then(i=>console.log(i)).catch(e=>{console.error(e);process.exit(1)})" && ls -lh public/media/discovery/blue-marble.webp && file public/media/discovery/blue-marble.webp
+e2e/smoke.spec.ts(88,28): error TS2339: Property 'storyTitle' does not exist on type '{ eyebrow: string; title: string; hook: string; cta: string; photoAlt: string; factsLabel: string; facts: string[]; storyIntro: string; storyBody: string; close: string; }'.
+src/components/DiscoveryStory.tsx(59,31): error TS2339: Property 'storyTitle' does not exist on type '{ eyebrow: string; title: string; hook: string; cta: string; photoAlt: string; factsLabel: string; facts: string[]; storyIntro: string; storyBody: string; close: string; }'.
+   await p.waitForTimeout(200);
+## Known Roadblocks & Gotchas
+- **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.
+- **Billing Testing:** Play Billing `>= 8.0` cannot be verified in debug builds or emulators—test via signed `.aab` on Play Console Internal Testing with License Testers.
+- **Offline TTS & Audio:** Handle missing offline Android TTS voice packs gracefully and verify `.ogg` Opus playback on real Android WebView.
+---smoke duration summary---
+[15/16] [tablet] › e2e/smoke.spec.ts:161:3 › WonderBook app shell › parents corner is gated and closes with Android Back
+[16/16] [tablet] › e2e/smoke.spec.ts:206:3 › WonderBook app shell › loads with zero third-party network requests
+  2 skipped
+  14 passed (17.3s)
 > build · deepseek-v4.1-flash-free
-$ git status --short; echo '---'; wc -l CONTEXT.md
-M CONTEXT.md
- M TASKS.md
- M android/app/build.gradle
- M android/app/src/main/AndroidManifest.xml
----
-27 CONTEXT.md
-## Done — T1b-2: Harden Android Gradle & Manifest
-**Implemented:**
-- `android/app/build.gradle` — `packaging { jniLibs { useLegacyPackaging = false } }` (16 KB ELF alignment) and `versionCode project.hasProperty('versionCode') ? … : 1` so CI's `-PversionCode` works while the local default stays `1`.
-- `android/app/src/main/AndroidManifest.xml` — added `xmlns:tools` and `<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />`; `INTERNET` kept.
-- `android/variables.gradle` — already `compileSdkVersion`/`targetSdkVersion = 36`; AGP `8.13.0` already ≥ 8.5.1 (verified, unchanged).
-- `TASKS.md` — T1b-2 moved to **Done**; `CONTEXT.md` — one architecture bullet (27 lines).
-**Verification:** `npm run typecheck` ✅ · `npm run build` ✅ · `npx cap sync android` ✅ · `npx playwright test e2e/smoke.spec.ts` → **10 passed, 2 skipped**. Manifest XML well-formed. No UI/overlay changes, so no new `page.goBack()` assertion was required.
-**README:** skipped — Android config hardening is not user-facing.
-Not touched: `.github/workflows/`, `RUN_LOG.md`, `.autopilot/state.json`. Nothing committed or pushed — edits left unstaged for CI Verify.
+Implemented **T2b** — applied the Encyclopedia 2000 × NatGeo Kids design system to the 4-tab shell.
+### What changed
+- **Design tokens:** Added `src/styles/tokens.css` with Storybook Library parchment/walnut/brass tokens, jewel-tone accents, tactile radii/touch sizing, and Deep Space theme tokens.
+- **Storybook header & tactile controls:** Rich walnut/brass top bar with brass medallion emblem, low-contrast Parents lock, and `.wb-btn` 3D press states with 56px+ targets.
+- **Jewel-toned medallions:** Added local `@phosphor-icons/react` (`weight="duotone"`) icons wrapped in glossy `.wb-medallion` tab buttons for `Explore`, `Sound Lab`, `Top 10`, and `Field Notebook`.
+- **Today's Discovery hero:** Added a framed circular NASA Public Domain Earth photo (`public/media/discovery/blue-marble.webp`, 800×800 WebP q78, attribution in `attribution.json`) with a curiosity hook and **Read Story** CTA.
+- **Back-aware story overlay:** `DiscoveryStory.tsx` opens an article preview dialog integrated with `useOverlayHistory`, Escape, and focus restore.
+- **Removed Kid Mode marketing copy:** Eliminated "100% offline", "Offline field guide", "Shelf being stocked", and "No ads…" from kid-facing strings and UI.
+- **Dual-viewport layout:** Phone chunky bottom bar + Tablet left rail, both with jewel medallions and responsive hero layout.
+- **Tests:** Extended `e2e/smoke.spec.ts` with hero/photo/circular-frame/no-marketing and story-overlay Back-navigation assertions for both viewports.
+### Verification
+- `npm run typecheck` ✅
+- `npm run build` ✅
+- `npx playwright test e2e/smoke.spec.ts` ✅ **14 passed, 2 skipped (platform-specific)** in ~17s
+Updated `CONTEXT.md` (28 lines), `README.md`, and moved `T2b` to `Done` in `TASKS.md`. No commit or push performed; edits left unstaged.
 ```
