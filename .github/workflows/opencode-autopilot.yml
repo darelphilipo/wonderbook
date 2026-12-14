@@ -25,6 +25,7 @@ jobs:
     outputs:
       pushed: ${{ steps.verify.outputs.pushed }}
       run_regression: ${{ steps.verify.outputs.run_regression }}
+      native_changed: ${{ steps.verify.outputs.native_changed }}
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -260,12 +261,17 @@ jobs:
             echo "- **Outcome:** ${OUTCOME}"
           } >> "$GITHUB_STEP_SUMMARY"
 
+          NATIVE_CHANGED="false"
+          if git status --porcelain | grep -Eq '(package\.json|capacitor\.config\.|android/)'; then
+            NATIVE_CHANGED="true"
+          fi
           if [ "$OUTCOME" = "main" ]; then
             git add -A
             git commit -m "feat(opencode): autonomous run #${{ github.run_number }} (${RUN_DURATION})"
             git pull --rebase origin main && git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
             echo "run_regression=${RUN_REG}" >> "$GITHUB_OUTPUT"
+            echo "native_changed=${NATIVE_CHANGED}" >> "$GITHUB_OUTPUT"
           elif [ "$OUTCOME" = "checkpoint" ]; then
             git checkout -B wip/opencode-checkpoint
             git add -A
@@ -303,5 +309,5 @@ jobs:
 
   rolling_apk:
     needs: autopilot
-    if: needs.autopilot.outputs.run_regression == 'true'
+    if: needs.autopilot.outputs.run_regression == 'true' || needs.autopilot.outputs.native_changed == 'true'
     uses: ./.github/workflows/build-apk.yml
