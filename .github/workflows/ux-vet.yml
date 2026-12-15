@@ -7,15 +7,6 @@ on:
         description: "UX question or tweak to vet (e.g. Should Wild Sound Lab autoplay?)"
         required: true
         type: string
-      model:
-        description: "OpenCode model for vetting"
-        required: true
-        type: choice
-        default: opencode/deepseek-v4.1-flash-free
-        options:
-          - opencode/deepseek-v4.1-flash-free
-          - opencode/muse-ember-1.1-free
-          - opencode/subq-savant-1.4-free
       capture_screenshots:
         description: "Capture fresh Phone + Tablet screenshots & layout metrics"
         required: false
@@ -35,24 +26,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install Dependencies & OpenCode CLI
+      - name: Install dependencies and OpenCode CLI
         run: |
-          if [ -f package.json ]; then npm ci || npm install; fi
+          if [ -f package.json ]; then
+            npm ci || npm install
+          fi
           npm install -g @opencode/cli@latest
           mkdir -p ux-vet-tmp
+
+      - name: Cache Playwright browsers
+        if: ${{ inputs.capture_screenshots }}
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Capture Compressed Phone & Tablet Screenshots + Layout Snapshot
         if: ${{ inputs.capture_screenshots }}
         run: |
-          npx playwright install --with-deps chromium
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install-deps chromium
+          fi
           npm run build
           npx vite preview --port 4173 --host 127.0.0.1 >/tmp/vite-ux.log 2>&1 &
           VITE_PID=$!
@@ -156,56 +163,25 @@ jobs:
           })();
           '
 
-      - name: Vet UX Question & Decide Scope (With Model Fallback)
+      - name: Vet UX Question & Decide Scope (Autopilot-Matched DeepSeek Call)
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           QUESTION: ${{ inputs.question }}
-          MODEL: ${{ inputs.model }}
           RUN_NUM: ${{ github.run_number }}
         run: |
-          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the compressed JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
+          echo "Runner egress IP: $(curl -s https://api.ipify.org || echo unknown)"
+          echo "OpenCode CLI version: $(opencode --version || echo unknown)"
 
-          CANDIDATES=("$MODEL")
-          for M in "opencode/deepseek-v4.1-flash-free" "opencode/muse-ember-1.1-free" "opencode/subq-savant-1.4-free"; do
-            if [ "$M" != "$MODEL" ]; then
-              CANDIDATES+=("$M")
-            fi
-          done
+          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
 
-          USED_MODEL="$MODEL"
-          EXIT_CODE=1
-          RATE_LIMIT_HITS=0
-
-          for M in "${CANDIDATES[@]}"; do
-            echo "Trying model: $M"
-            rm -f ux-vet-tmp/verdict.json
-            set +e
-            timeout --signal=INT --kill-after=30s 4m opencode run --model "$M" "$PROMPT" 2>&1 | tee ux-vet-tmp/opencode.log
-            EXIT_CODE=${PIPESTATUS[0]}
-            set -e
-            USED_MODEL="$M"
-
-            if [ -f ux-vet-tmp/verdict.json ] || grep -q '"decision"' ux-vet-tmp/opencode.log; then
-              break
-            fi
-
-            if grep -Eiq 'free usage limit|rate.?limit|429|quota|too many requests' ux-vet-tmp/opencode.log; then
-              RATE_LIMIT_HITS=$((RATE_LIMIT_HITS + 1))
-              echo "Rate limit hit on $M, trying next fallback model..."
-              continue
-            fi
-
-            break
-          done
-
-          ALL_RATE_LIMITED="false"
-          if [ "$RATE_LIMIT_HITS" -eq "${#CANDIDATES[@]}" ]; then
-            ALL_RATE_LIMITED="true"
-          fi
+          set +e
+          timeout --signal=INT --kill-after=30s 4m \
+            opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT" \
+            2>&1 | tee ux-vet-tmp/opencode.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
 
           echo "OPENCODE_EXIT=$EXIT_CODE" >> "$GITHUB_ENV"
-          echo "USED_MODEL=$USED_MODEL" >> "$GITHUB_ENV"
-          echo "ALL_RATE_LIMITED=$ALL_RATE_LIMITED" >> "$GITHUB_ENV"
 
       - name: Route Verdict (Auto-Queue Minor or Open Non-Blocking Issue)
         env:
@@ -257,9 +233,8 @@ jobs:
             };
           }
 
-          const modelLabel = process.env.USED_MODEL || "unknown";
           const bodyLines = [
-            "### UX Vet #" + process.env.RUN_NUM + " (`" + modelLabel + "`)",
+            "### UX Vet #" + process.env.RUN_NUM + " (`opencode/deepseek-v4.1-flash-free`)",
             "**Question:** " + process.env.QUESTION,
             "**Decision:** `" + (v.decision || "NEEDS_HUMAN") + "` | **Scope:** `" + (v.scope || "MAJOR") + "`",
             "",
@@ -279,8 +254,7 @@ jobs:
           fs.writeFileSync("/tmp/ux-vet-parsed.json", JSON.stringify({
             decision: v.decision || "NEEDS_HUMAN",
             scope: v.scope || "MAJOR",
-            task_line: v.task_line || "",
-            parse_failed: parseFailed
+            task_line: v.task_line || ""
           }));
           '
 
@@ -289,14 +263,8 @@ jobs:
           DECISION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).decision)')
           SCOPE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).scope)')
           TASK_LINE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line)')
-          PARSE_FAILED=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).parse_failed)')
 
           cat /tmp/ux-vet-body.md >> "$GITHUB_STEP_SUMMARY"
-
-          if [ "$PARSE_FAILED" = "true" ] && [ "$ALL_RATE_LIMITED" = "true" ]; then
-            echo "All 3 free models hit rate limits; skipping GitHub Issue creation." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
 
           if [ "$DECISION" = "AGREE" ] && [ "$SCOPE" = "MINOR" ] && [ -n "$TASK_LINE" ]; then
             git fetch origin main && git reset --hard origin/main
