@@ -213,7 +213,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('reader uses the grown-up level, grows type, then Back closes', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
@@ -255,6 +255,38 @@ test.describe('WonderBook explore feature', () => {
     expect(heroBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
     expect(heroBox!.y).toBeLessThan(titleBox!.y);
+
+    // Text sizes live in one compact top bar beside the X, above the photo.
+    const bar = dialog.locator('.reader__bar');
+    await expect(bar).toBeVisible();
+    await expect(
+      bar.getByRole('group', { name: copy.explore.readerTextLabel }),
+    ).toBeVisible();
+    const barBox = await bar.boundingBox();
+    const closeBox = await dialog.locator('[data-overlay-close]').boundingBox();
+    expect(barBox).not.toBeNull();
+    expect(closeBox).not.toBeNull();
+    expect(barBox!.y).toBeLessThan(heroBox!.y);
+    // The X shares the row with A−/A+ instead of floating on its own.
+    expect(closeBox!.y + closeBox!.height / 2).toBeGreaterThan(barBox!.y);
+    expect(closeBox!.y + closeBox!.height / 2).toBeLessThan(
+      barBox!.y + barBox!.height,
+    );
+
+    // No tool row between the hook and the story: the text starts right after.
+    const hookBox = await dialog.locator('.reader__hook').boundingBox();
+    const bodyBox = await dialog.locator('[data-reader-body]').boundingBox();
+    expect(hookBox).not.toBeNull();
+    expect(bodyBox).not.toBeNull();
+    expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
+    expect(dialog.locator('.reader__tools')).toHaveCount(0);
+
+    // On a 390x844 phone the story body sits inside the first half of the panel.
+    if (testInfo.project.name === 'phone') {
+      const panelBox = await dialog.boundingBox();
+      expect(panelBox).not.toBeNull();
+      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.45);
+    }
 
     // No per-story Explorer / Scholar row: the grown-up's level decides, so
     // the title and hook sit higher on a phone screen.
@@ -362,7 +394,8 @@ test.describe('WonderBook explore feature', () => {
     await expect(heading).toBeVisible();
 
     // The Explore reader carries the same X, and it keeps its place while a
-    // long story scrolls instead of sliding away with the text.
+    // long story scrolls instead of sliding away with the text. A short story
+    // now fits a phone screen, so cap the panel to force the sticky bar to work.
     const whale = STARTER_ARTICLES.find(
       (article) => article.id === 'blue-whale',
     )!;
@@ -371,6 +404,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeVisible();
 
     const scrolled = await reader.evaluate((panel) => {
+      (panel as HTMLElement).style.maxHeight = '300px';
       panel.scrollTop = panel.scrollHeight;
       return panel.scrollTop;
     });

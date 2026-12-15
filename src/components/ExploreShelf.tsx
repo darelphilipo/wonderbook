@@ -339,28 +339,12 @@ function ArticleReader({
         aria-modal="true"
         aria-labelledby="article-reader-title"
       >
-        <OverlayCloseButton onClose={onClose} />
-        <span className="reader__hero">
-          <img
-            className="reader__photo"
-            src={articlePhotoSrc(article)}
-            alt=""
-            width="800"
-            height="533"
-            decoding="async"
-            data-reader-photo={article.id}
-          />
-          <span className="reader__badge" data-category={article.category}>
-            {copy.explore.categories[article.category]}
-          </span>
-        </span>
-        <h2 className="overlay__title" id="article-reader-title">
-          {article.title}
-        </h2>
-        <p className="reader__hook">{article.hook}</p>
-
-        <div className="reader__tools">
-          <div className="reader__font">
+        <div className="reader__bar">
+          <div
+            className="reader__font"
+            role="group"
+            aria-label={copy.explore.readerTextLabel}
+          >
             <button
               type="button"
               className="reader__font-btn"
@@ -392,7 +376,26 @@ function ArticleReader({
               <span aria-hidden="true">A+</span>
             </button>
           </div>
+          <OverlayCloseButton onClose={onClose} />
         </div>
+        <span className="reader__hero">
+          <img
+            className="reader__photo"
+            src={articlePhotoSrc(article)}
+            alt=""
+            width="800"
+            height="533"
+            decoding="async"
+            data-reader-photo={article.id}
+          />
+          <span className="reader__badge" data-category={article.category}>
+            {copy.explore.categories[article.category]}
+          </span>
+        </span>
+        <h2 className="overlay__title" id="article-reader-title">
+          {article.title}
+        </h2>
+        <p className="reader__hook">{article.hook}</p>
 
         <div
           className="reader__text"

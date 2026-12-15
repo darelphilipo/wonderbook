@@ -432,6 +432,14 @@
   object-fit: cover;
 }
 
+/* Phone: a calm photo banner instead of a tall plate, so the story text starts
+   right under the hook. Tablets keep the taller 16:9 plate. */
+@media (max-width: 899px) {
+  .reader__photo {
+    max-height: 140px;
+  }
+}
+
 .reader__hero .reader__badge {
   position: absolute;
   top: 8px;
@@ -469,23 +477,37 @@
   margin-top: 16px;
 }
 
-/* Reader tools: A−/A+ text sizes. The reading level comes from the grown-up's
-   setup, so there is no per-story Explorer / Scholar row to scroll past. */
+/* Reader top bar: A−/A+ text sizes sit in one compact row beside the shared X,
+   so the story text starts higher on a 390x844 phone. The bar sticks to the top
+   of the scrolling panel with a solid parchment backing, so a long story never
+   slides its text under the buttons. */
 
-.reader__tools {
+.reader__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 10px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1.5px dashed var(--border-card);
+  margin: 0 0 10px;
+  padding: 4px 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: 0 8px 12px -10px rgba(31, 26, 23, 0.35);
+}
+
+/* The X keeps its 56px target but sits in the row instead of floating. */
+.reader__bar .overlay__close {
+  position: static;
+  margin: 0;
+  flex: none;
 }
 
 .reader__font {
   display: flex;
+  flex: 1;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .reader__font-btn {
@@ -523,6 +545,7 @@
 }
 
 .reader__font-value {
+  flex: 1;
   color: var(--ink-secondary);
   font-size: 0.8rem;
   font-weight: 700;
