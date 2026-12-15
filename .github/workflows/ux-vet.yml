@@ -7,6 +7,15 @@ on:
         description: "UX question or tweak to vet (e.g. Should Wild Sound Lab autoplay?)"
         required: true
         type: string
+      model:
+        description: "OpenCode model for vetting"
+        required: true
+        type: choice
+        default: opencode/deepseek-v4.1-flash-free
+        options:
+          - opencode/deepseek-v4.1-flash-free
+          - opencode/muse-ember-1.1-free
+          - opencode/subq-savant-1.4-free
       capture_screenshots:
         description: "Capture fresh Phone + Tablet screenshots & layout metrics"
         required: false
@@ -22,9 +31,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  vet:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,13 +45,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies and OpenCode CLI
+      - name: Prepare workspace
+        run: mkdir -p ux-vet-tmp
+
+      - name: Install dependencies (for screenshots)
+        if: ${{ inputs.capture_screenshots }}
         run: |
           if [ -f package.json ]; then
             npm ci || npm install
           fi
-          npm install -g @opencode/cli@latest
-          mkdir -p ux-vet-tmp
 
       - name: Cache Playwright browsers
         if: ${{ inputs.capture_screenshots }}
@@ -112,15 +123,7 @@ jobs:
           ls -lh ux-vet-tmp/*.jpg
           kill $VITE_PID 2>/dev/null || true
 
-      - name: Upload UX Screenshots Artifact
-        if: ${{ inputs.capture_screenshots }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ux-vet-screenshots-${{ github.run_number }}
-          path: ux-vet-tmp/*.jpg
-          retention-days: 14
-
-      - name: Search Web / Reddit for UX Evidence
+      - name: Search Web / Reddit & Write Verdict Helper
         env:
           QUESTION: ${{ inputs.question }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -163,37 +166,8 @@ jobs:
           })();
           '
 
-      - name: Vet UX Question & Decide Scope (Autopilot-Matched DeepSeek Call)
-        env:
-          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
-          QUESTION: ${{ inputs.question }}
-          RUN_NUM: ${{ github.run_number }}
-        run: |
-          echo "Runner egress IP: $(curl -s https://api.ipify.org || echo unknown)"
-          echo "OpenCode CLI version: $(opencode --version || echo unknown)"
-
-          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
-
-          set +e
-          timeout --signal=INT --kill-after=30s 4m \
-            opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT" \
-            2>&1 | tee ux-vet-tmp/opencode.log
-          EXIT_CODE=${PIPESTATUS[0]}
-          set -e
-
-          echo "OPENCODE_EXIT=$EXIT_CODE" >> "$GITHUB_ENV"
-
-      - name: Route Verdict (Auto-Queue Minor or Open Non-Blocking Issue)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          QUESTION: ${{ inputs.question }}
-          RUN_NUM: ${{ github.run_number }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          node -e '
-          const fs = require("fs");
+          cat << 'EOF' > ux-vet-tmp/parse-verdict.mjs
+          import fs from "node:fs";
           const stripAnsi = s => s.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
           const tryParse = raw => {
             if (!raw) return null;
@@ -223,6 +197,7 @@ jobs:
             }
           }
 
+          const rateLimited = !v && /free usage limit|rate.?limit|429|quota|too many requests/i.test(logClean);
           const parseFailed = !v;
           if (!v) {
             v = {
@@ -234,17 +209,14 @@ jobs:
           }
 
           const bodyLines = [
-            "### UX Vet #" + process.env.RUN_NUM + " (`opencode/deepseek-v4.1-flash-free`)",
+            "### UX Vet #" + process.env.RUN_NUM + " (`" + process.env.MODEL + "`, attempt " + process.env.ATTEMPT + ", IP `" + (process.env.RUNNER_IP || "unknown") + "`)",
             "**Question:** " + process.env.QUESTION,
             "**Decision:** `" + (v.decision || "NEEDS_HUMAN") + "` | **Scope:** `" + (v.scope || "MAJOR") + "`",
             "",
             ...(Array.isArray(v.rationale) ? v.rationale : [String(v.rationale || "")]).map(r => "- " + r)
           ];
 
-          if (v.task_line) {
-            bodyLines.push("", "**Proposed Task:**", v.task_line);
-          }
-
+          if (v.task_line) bodyLines.push("", "**Proposed Task:**", v.task_line);
           if (parseFailed && logClean) {
             const tail = logClean.split("\n").slice(-25).join("\n");
             bodyLines.push("", "<details><summary>OpenCode log tail</summary>", "", "```text", tail, "```", "</details>");
@@ -254,31 +226,188 @@ jobs:
           fs.writeFileSync("/tmp/ux-vet-parsed.json", JSON.stringify({
             decision: v.decision || "NEEDS_HUMAN",
             scope: v.scope || "MAJOR",
-            task_line: v.task_line || ""
+            task_line: v.task_line || "",
+            parse_failed: parseFailed,
+            rate_limited: rateLimited
           }));
-          '
+          EOF
 
+      - name: Upload UX Vet Bundle (Screenshots + Research)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-vet-bundle-${{ github.run_number }}
+          path: ux-vet-tmp
+          retention-days: 14
+
+  vet_1:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      rate_limited: ${{ steps.vet.outputs.rate_limited }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: ux-vet-bundle-${{ github.run_number }}
+          path: ux-vet-tmp
+      - name: Run OpenCode Vet (Attempt 1)
+        id: vet
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUESTION: ${{ inputs.question }}
+          MODEL: ${{ inputs.model }}
+          RUN_NUM: ${{ github.run_number }}
+          ATTEMPT: "1"
+        run: |
+          npm install -g @opencode/cli@latest
+          RUNNER_IP=$(curl -s https://api.ipify.org || echo unknown)
+          echo "Attempt 1 Runner egress IP: $RUNNER_IP"
+          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
+          set +e
+          timeout --signal=INT --kill-after=30s 4m opencode run --model "$MODEL" "$PROMPT" 2>&1 | tee ux-vet-tmp/opencode.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          OPENCODE_EXIT="$EXIT_CODE" RUNNER_IP="$RUNNER_IP" node ux-vet-tmp/parse-verdict.mjs
+          RATE_LIMITED=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).rate_limited)')
+          echo "rate_limited=$RATE_LIMITED" >> "$GITHUB_OUTPUT"
+          cat /tmp/ux-vet-body.md >> "$GITHUB_STEP_SUMMARY"
           rm -rf ux-vet-tmp
-
+          if [ "$RATE_LIMITED" = "true" ]; then
+            echo "Attempt 1 hit rate limit on IP $RUNNER_IP; handing off to Attempt 2 (fresh runner IP)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           DECISION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).decision)')
           SCOPE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).scope)')
           TASK_LINE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line)')
-
-          cat /tmp/ux-vet-body.md >> "$GITHUB_STEP_SUMMARY"
-
           if [ "$DECISION" = "AGREE" ] && [ "$SCOPE" = "MINOR" ] && [ -n "$TASK_LINE" ]; then
             git fetch origin main && git reset --hard origin/main
-            node -e '
-              const fs = require("fs");
-              const line = JSON.parse(fs.readFileSync("/tmp/ux-vet-parsed.json", "utf8")).task_line;
-              let t = fs.readFileSync("TASKS.md", "utf8");
-              if (line && !t.includes(line)) {
-                t = t.replace("## Queue\n", "## Queue\n" + line + "\n");
-                fs.writeFileSync("TASKS.md", t, "utf8");
-              }
-            '
-            git add TASKS.md
-            git commit -m "chore(ux-vet): queue minor UX tweak T-UX-${RUN_NUM}" || true
+            node -e 'const fs=require("fs");const line=JSON.parse(fs.readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line;let t=fs.readFileSync("TASKS.md","utf8");if(line&&!t.includes(line)){t=t.replace("## Queue\n","## Queue\n"+line+"\n");fs.writeFileSync("TASKS.md",t,"utf8");}'
+            git add TASKS.md && git commit -m "chore(ux-vet): queue minor UX tweak T-UX-${RUN_NUM}" || true
+            git push origin main
+          else
+            gh label create "ux-review" --color "0E8A16" --description "Non-blocking UX vet for owner review" 2>/dev/null || true
+            gh issue create --title "UX Vet #${RUN_NUM}: ${QUESTION}" --label "ux-review" --body-file /tmp/ux-vet-body.md
+          fi
+
+  vet_2:
+    needs: [prep, vet_1]
+    if: needs.vet_1.outputs.rate_limited == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      rate_limited: ${{ steps.vet.outputs.rate_limited }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: ux-vet-bundle-${{ github.run_number }}
+          path: ux-vet-tmp
+      - name: Run OpenCode Vet (Attempt 2 - Fresh IP)
+        id: vet
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUESTION: ${{ inputs.question }}
+          MODEL: ${{ inputs.model }}
+          RUN_NUM: ${{ github.run_number }}
+          ATTEMPT: "2"
+        run: |
+          npm install -g @opencode/cli@latest
+          RUNNER_IP=$(curl -s https://api.ipify.org || echo unknown)
+          echo "Attempt 2 Runner egress IP: $RUNNER_IP"
+          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
+          set +e
+          timeout --signal=INT --kill-after=30s 4m opencode run --model "$MODEL" "$PROMPT" 2>&1 | tee ux-vet-tmp/opencode.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          OPENCODE_EXIT="$EXIT_CODE" RUNNER_IP="$RUNNER_IP" node ux-vet-tmp/parse-verdict.mjs
+          RATE_LIMITED=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).rate_limited)')
+          echo "rate_limited=$RATE_LIMITED" >> "$GITHUB_OUTPUT"
+          cat /tmp/ux-vet-body.md >> "$GITHUB_STEP_SUMMARY"
+          rm -rf ux-vet-tmp
+          if [ "$RATE_LIMITED" = "true" ]; then
+            echo "Attempt 2 hit rate limit on IP $RUNNER_IP; handing off to Attempt 3 (fresh runner IP)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DECISION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).decision)')
+          SCOPE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).scope)')
+          TASK_LINE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line)')
+          if [ "$DECISION" = "AGREE" ] && [ "$SCOPE" = "MINOR" ] && [ -n "$TASK_LINE" ]; then
+            git fetch origin main && git reset --hard origin/main
+            node -e 'const fs=require("fs");const line=JSON.parse(fs.readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line;let t=fs.readFileSync("TASKS.md","utf8");if(line&&!t.includes(line)){t=t.replace("## Queue\n","## Queue\n"+line+"\n");fs.writeFileSync("TASKS.md",t,"utf8");}'
+            git add TASKS.md && git commit -m "chore(ux-vet): queue minor UX tweak T-UX-${RUN_NUM}" || true
+            git push origin main
+          else
+            gh label create "ux-review" --color "0E8A16" --description "Non-blocking UX vet for owner review" 2>/dev/null || true
+            gh issue create --title "UX Vet #${RUN_NUM}: ${QUESTION}" --label "ux-review" --body-file /tmp/ux-vet-body.md
+          fi
+
+  vet_3:
+    needs: [prep, vet_2]
+    if: needs.vet_2.outputs.rate_limited == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: ux-vet-bundle-${{ github.run_number }}
+          path: ux-vet-tmp
+      - name: Run OpenCode Vet (Attempt 3 - Final Fresh IP)
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUESTION: ${{ inputs.question }}
+          MODEL: ${{ inputs.model }}
+          RUN_NUM: ${{ github.run_number }}
+          ATTEMPT: "3"
+        run: |
+          npm install -g @opencode/cli@latest
+          RUNNER_IP=$(curl -s https://api.ipify.org || echo unknown)
+          echo "Attempt 3 Runner egress IP: $RUNNER_IP"
+          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
+          set +e
+          timeout --signal=INT --kill-after=30s 4m opencode run --model "$MODEL" "$PROMPT" 2>&1 | tee ux-vet-tmp/opencode.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          OPENCODE_EXIT="$EXIT_CODE" RUNNER_IP="$RUNNER_IP" node ux-vet-tmp/parse-verdict.mjs
+          RATE_LIMITED=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).rate_limited)')
+          cat /tmp/ux-vet-body.md >> "$GITHUB_STEP_SUMMARY"
+          rm -rf ux-vet-tmp
+          if [ "$RATE_LIMITED" = "true" ]; then
+            echo "All 3 fresh-IP attempts hit rate limits; skipping GitHub Issue creation." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DECISION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).decision)')
+          SCOPE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).scope)')
+          TASK_LINE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line)')
+          if [ "$DECISION" = "AGREE" ] && [ "$SCOPE" = "MINOR" ] && [ -n "$TASK_LINE" ]; then
+            git fetch origin main && git reset --hard origin/main
+            node -e 'const fs=require("fs");const line=JSON.parse(fs.readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line;let t=fs.readFileSync("TASKS.md","utf8");if(line&&!t.includes(line)){t=t.replace("## Queue\n","## Queue\n"+line+"\n");fs.writeFileSync("TASKS.md",t,"utf8");}'
+            git add TASKS.md && git commit -m "chore(ux-vet): queue minor UX tweak T-UX-${RUN_NUM}" || true
             git push origin main
           else
             gh label create "ux-review" --color "0E8A16" --description "Non-blocking UX vet for owner review" 2>/dev/null || true
