@@ -678,6 +678,15 @@ test.describe('WonderBook app shell', () => {
     await expect(cards).toHaveCount(
       STARTER_ARTICLES.filter((article) => article.category === 'space').length,
     );
+    // The honeybee story is an animal story, not a space story.
+    await expect(
+      shelf.locator('[data-article-card="honeybee-dance"]'),
+    ).toHaveCount(0);
+    await shelf.locator('.shelf-cat[data-category="animals"]').click();
+    await expect(
+      shelf.locator('[data-article-card="honeybee-dance"]'),
+    ).toBeVisible();
+    await shelf.locator('.shelf-cat[data-category="space"]').click();
 
     // Reading a story opens a Back-aware overlay.
     const saturn = STARTER_ARTICLES.find(

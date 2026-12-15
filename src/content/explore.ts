@@ -145,7 +145,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
   },
   {
     id: 'honeybee-dance',
-    category: 'space',
+    category: 'animals',
     title: 'The Honeybee Dance',
     hook: 'Bees give directions by dancing.',
     body: 'A honeybee that finds flowers flies home and dances in a figure of eight. The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',

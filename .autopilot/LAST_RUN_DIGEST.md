@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #18
-- **Timestamp (UTC):** 2026-12-15T10:06:18.180Z
-- **Outcome:** `main` | **Duration:** 580s | **Exit:** 0
+# WonderBook Last Run Digest — Run #19
+- **Timestamp (UTC):** 2026-12-15T12:33:57.591Z
+- **Outcome:** `main` | **Duration:** 69s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,50 +8,37 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
  M e2e/smoke.spec.ts
- M src/components/ExploreShelf.tsx
  M src/content/explore.ts
- M src/styles/app.css
-?? public/media/articles/
 ```
 
 ## OpenCode Signal / Error Tail
 ```
-    Error Context: test-results/smoke-WonderBook-app-shell-f8ce6-s-on-its-bundled-real-photo-tablet/error-context.md
-    Error: expect(received).toBeGreaterThan(expected)
-    Error Context: test-results/smoke-WonderBook-app-shell-f8ce6-s-on-its-bundled-real-photo-tablet-retry1/error-context.md
-  2 failed
-$ sed -n 190,235p src/styles/app.css; echo ==; grep -n "box-sizing" -A3 src/styles/*.css | head; echo ==; grep -n "shelf-card__photo\|shelf-card__media\|reader__photo" test-results/smoke-WonderBook-app-shell-f8ce6-s-on-its-bundled-real-photo-phone/error-context.md | head -20
-→ Read test-results/smoke-WonderBook-app-shell-f8ce6-s-on-its-bundled-real-photo-phone/error-context.md 
-+    // Decode each plate in the page so a missing or broken file fails loudly.
-  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@playwright/test' imported from /tmp/opencode/shot.mjs
-  code: 'ERR_MODULE_NOT_FOUND'
-No `.autopilot/regression-failures.md`, no `.autopilot/review-fixes.md`, no `PLAN_RESPONSE.md`, no research file. Queue top task picked; no `In Progress` work to resume.
- M CONTEXT.md
- M README.md
- M TASKS.md
- M e2e/smoke.spec.ts
- M src/components/ExploreShelf.tsx
- M src/content/explore.ts
- M src/styles/app.css
-?? public/media/articles/
+    chore(autopilot): trim rate-limit cooldown from 2h to 30m
+-- [ ] **T-FIX0e:** Move *The Honeybee Dance* story in `src/content/explore.ts` from the `space` shelf to `animals` (it currently shows a Space badge and planet medallion for a honeybee article).
+ - [ ] **T-FIX0d:** Surface the bundled photo credits (author + license) in Parents' Corner from `public/media/articles/attribution.json` as non-clickable text, so every CC BY / CC BY-SA plate is attributed inside the app while Kid Mode stays link-free (feeds T11/T13).
+ - [ ] **T-FIX1:** Harden `src/components/ParentsGate.tsx` math gate from single-digit addition to two-digit × single-digit multiplication (e.g., `12–19 × 3–8`) so ages 6–12 cannot casually bypass it, and upgrade `src/hooks/useOverlayHistory.ts` to a module-level overlay ID stack so nested overlays (e.g., ArticleReader -> Photo Lightbox) step back one level at a time instead of closing both. Add a nested-overlay `page.goBack()` E2E test.
+ - [ ] **T-FIX2:** Refactor `src/styles/app.css` (currently ~1,468 lines) into clean feature stylesheets (`shell.css`, `setup.css`, `explore.css`, `parents.css`) imported in `main.tsx`, and split detailed feature tests out of `e2e/smoke.spec.ts` into `e2e/explore.spec.ts` and `e2e/parents.spec.ts` so `e2e/smoke.spec.ts` stays a fast (< 15s) 6–8 test critical-path smoke check.
+ - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
+← Edit TASKS.md
+Index: TASKS.md
+===================================================================
+--- TASKS.md
++++ TASKS.md
+@@ -23,8 +23,9 @@
+ - [ ] **T13:** Wire native Google Play In-App Review prompt (**strictly triggered inside Parents' Corner behind the parental gate**, never in Kid Mode) + expanded Wikipedia CC BY-SA 4.0 & media attribution modal.
+ - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
+ ## Done
++- [x] **T-FIX0e:** *The Honeybee Dance* now sits on the `animals` shelf with its animal badge/medallion; dual-viewport smoke (30 pass, 41.6s) checks it is filtered out of Space and shown in Animals.
+ - [x] **T-FIX0c:** Every Explore card and the reader now open on a bundled real Wikimedia photo plate (12 CC0/PD/CC BY/CC BY-SA WebPs + `attribution.json`); dual-viewport smoke 30 pass (~46s), Back asserted.
+ - [x] **T-UX1:** Story reader drops the per-story Explorer/Scholar row and follows the grown-up's global level, keeping only `A−/A+`; dual-viewport E2E (30 pass, 41.6s) asserts the tier and Back.
+ - [x] **T2:** 56px one-tap Mute switch (persisted, `<html data-sound>`), native-only `@capacitor/haptics@8.0.2` taps, and a root double-tap-to-exit Back guard with a kid-simple hint; E2E 30 pass, 39.3s.
+ - [x] **T1b-3:** Installed `@capacitor-community/sqlite@8.1.1` (sqlcipher-android 4.17.0) + native-only lazy `src/storage/sqliteBridge.ts`; `cap sync` registers it, `verify:android` 5/5 pass, web stays a no-op.
 > build · deepseek-v4.1-flash-free
-Completed **T-FIX0c** (real photo hero slots) in one small chunk.
-## Step 0 findings
-## What shipped
-- **12 real, license-checked photographs** in `public/media/articles/` (800×533 WebP, q78, EXIF stripped, 800 KB total) for all Starter stories: blue whale, penguin, axolotl, cheetah, Saturn, Apollo bootprint, Olympus Mons, honeybee, Great Wall, Giza, Petra, Pont du Gard. Sources/authors/licenses recorded in `public/media/articles/attribution.json`; all are CC0 / Public Domain / CC BY / CC BY-SA with zero NC or ND.
-- **Cards:** `ExploreShelf` now leads each card with a full-bleed 3:2 photo, `loading="lazy"`, with the 56px favourite star on a frosted backdrop so it stays legible over photos.
-- **Reader:** `ArticleReader` opens on a 16:9 hero plate (capped at 220px) with the colour-coded category badge over it, then title/hook; the existing `useOverlayHistory` Back close, panel focus and `scrollTop = 0` behavior still hold.
-- `articlePhotoSrc()` resolves bundled paths through `BASE_URL` (works on GitHub Pages and Capacitor) with an optional `photo` override ready for T14a packs. Nothing is fetched at runtime.
-## Verification
-- `npm run build` ✅ (tsc + vite)
-- `npm run typecheck` ✅
-- `npx playwright test e2e/smoke.spec.ts` ✅ **30 passed, 2 skipped (~46s)** on both phone (390×844) and tablet (1024×768), including new assertions that every card points at its own local `.webp`, every plate decodes, the card crop stays 3:2, the reader hero loads above the title, and `page.goBack()` closes the photo reader.
-## Docs / backlog
-- `CONTEXT.md` +1 bullet (39 lines), `README.md` Explore bullet updated.
-- `TASKS.md`: T-FIX0c moved to **Done**; added **T-FIX0d** (surface photo credits in Parents' Corner per CC BY-SA) and **T-FIX0e** (honeybee story is miscategorised under Space).
-- No `git commit`/`git push`, no workflow, `RUN_LOG.md` or `state.json` edits.
+Done: **T-FIX0e**.
+- Moved *The Honeybee Dance* from `space` to `animals` in `src/content/explore.ts`.
+- Added dual-viewport smoke assertions: honeybee is absent from Space and visible under Animals.
+- Verified: `npm run build`, `npm run typecheck`, `npx playwright test e2e/smoke.spec.ts` (30 passed, 2 skipped).
+- Updated `TASKS.md` (moved to Done) and `CONTEXT.md`. No git commit or push.
 ```
