@@ -19,6 +19,7 @@ import {
   type ReadingLevel,
   type TextSize,
 } from './storage/preferences';
+import { storageMode } from './storage/sqliteBridge';
 import type { TabId } from './tabs';
 
 const heroPhoto = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
@@ -74,7 +75,7 @@ export default function App() {
   const tab = copy.tabs[activeTab];
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-storage-mode={storageMode()}>
       <a className="skip-link" href="#main">
         {copy.app.skipToContent}
       </a>

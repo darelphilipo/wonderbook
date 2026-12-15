@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #14
-- **Timestamp (UTC):** 2026-12-15T05:59:45.067Z
-- **Outcome:** `main` | **Duration:** 171s | **Exit:** 0
+# WonderBook Last Run Digest — Run #15
+- **Timestamp (UTC):** 2026-12-15T06:52:20.264Z
+- **Outcome:** `main` | **Duration:** 318s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,49 +8,51 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
+ M android/app/capacitor.build.gradle
+ M android/capacitor.settings.gradle
  M e2e/smoke.spec.ts
- M src/content/explore.ts
- M src/i18n/en.json
- M src/styles/app.css
+ M package-lock.json
+ M package.json
+ M src/App.tsx
+?? src/storage/sqliteBridge.ts
 ```
 
 ## OpenCode Signal / Error Tail
 ```
-⚙ execute {"code":"const paths = [\n  \".autopilot/regression-failures.md\",\n  \".autopilot/review-fixes.md\",\n  \"PLAN_RESPONSE.md\",\n  \"CONTEXT.md\",\n  \"TASKS.md\",\n];\nfor (const p of paths) {\n  try {\n    const r = await tools.read({ path: p });\n    console.log(\"=== \" + p + \" ===\");\n    console.log(r.slice(0, 4000));\n  } catch (e) {\n    console.log(\"=== \" + p + \" === MISSING\");\n  }\n}\n"} 
-| 2026-12-15 04:57 | #12 | 188s | no | yes | n/a | APPROVE | pass | fail | checkpoint |
-  "consecutive_failures": 0,
-- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
-## OpenCode Signal / Error Tail
-$ ls -la .autopilot/ 2>/dev/null; echo "---PLAN_RESPONSE---"; ls -la PLAN_RESPONSE.md 2>/dev/null; echo "---regression---"; cat .autopilot/regression-failures.md 2>/dev/null | head -50; echo "---review-fixes---"; cat .autopilot/review-fixes.md 2>/dev/null | head -50
-429-  display: grid;
   timeout: 30_000,
   expect: { timeout: 5_000 },
     timeout: 120_000,
-- `.autopilot/regression-failures.md`, `.autopilot/review-fixes.md`: absent (nothing to fix).
-src/i18n/en.json:0
-src/content/explore.ts:0
+-rw-r--r-- 1 runner runner  14292 Dec 15 06:47 atkinson-hyperlegible-latin-700-normal-BK6Glc0m.woff
+5 passed, 0 warning(s), 0 failed
+    Error Context: test-results/smoke-WonderBook-app-shell-246f8-idge-a-no-op-in-the-browser-tablet-retry1/error-context.md
+  2 failed
+✗ Edit CONTEXT.md failed
+Error: Could not find oldString in /home/runner/work/wonderbook/wonderbook/CONTEXT.md. It must match exactly, including whitespace and indentation.
+ - **Compliance Guard (T1b-4):** `npm run verify:android` (`scripts/verify-android-compliance.mjs`) statically asserts SDK 36, `AD_ID` `tools:node="remove"`, `jniLibs.useLegacyPackaging = false`, AGP `>= 8.5.1`, and `@capacitor-community/sqlite >= 7.0.1` (warns, not fails, until T1b-3 installs it); no Gradle/SDK needed.
+**Step 0 audit** — no `.autopilot/regression-failures.md`, no `.autopilot/review-fixes.md` (nothing at Priority #0). `PLAN_RESPONSE.md` exists and pre-approves **T1b-3** + **T2** for the Complexity Gate, so I took `T1b-3` as the one chunk (it was also the top actionable queue item after the flag/photo fixes).
+- [x] **T5a:** Explore shelf ships search, 3 jewel subject tiles, 12 bundled Starter stories, local Favorites and a Back-aware reader; dual-viewport E2E (22 pass, 36.6s).
+===STATUS===
+ M CONTEXT.md
+ M TASKS.md
+ M android/app/capacitor.build.gradle
+ M android/capacitor.settings.gradle
+ M e2e/smoke.spec.ts
+ M package-lock.json
+ M package.json
+ M src/App.tsx
+?? src/storage/sqliteBridge.ts
 > build · deepseek-v4.1-flash-free
-Done — shipped **T-FIX0b** (simplest Kid Mode copy + zero em dashes).
-## Step 0 audit
-- `PLAN_RESPONSE.md`: exists; it pre-approves queued `T1b-3` / `T2` only, so it stays in place for those tasks (not the active chunk).
-- `CONTEXT.md`, `TASKS.md`, `RUN_LOG.md`, `git log -n 5` reviewed; `In Progress` was empty, so I took the queue head **T-FIX0b** (2 content files, well under the Complexity Gate).
-## What changed
-- **`src/i18n/en.json`**
-  - Removed all 4 em dashes (`setup.trust`, `discovery.hook`, `discovery.storyBody`, `parents.saved`), replaced with plain periods/commas.
-  - Rewrote Kid Mode strings in short school-kid English: tagline, skip link, tab kickers/blurbs/chips/coming-soon notes, search label/placeholder, empty-results, reader size label (`"Size {step} of {total}"`), close buttons (`"Back to stories"`), and subject/category labels (`"Animals"`, `"Space"`, `"History"`).
-  - Renamed `explore.allSubjects` from `"Everything"` to `"All"` so the tile label no longer crowds its count badge. Parents' Corner / setup wording kept adult-friendly.
-- **`src/content/explore.ts`** — removed both em dashes from Blue Whale and Olympus Mons Explorer bodies (now two simple sentences each).
-- **`src/styles/app.css`** — `.shelf-cat__label` now clamps with `overflow: hidden` + `text-overflow: ellipsis` + `white-space: nowrap`, so no future label can slide under the count badge.
-- **`e2e/smoke.spec.ts`** — new test *"kid copy uses short words and no em dashes"*: statically walks `copy` + `STARTER_ARTICLES` asserting `—` never appears, asserts the "All" tile label fits its box (`scrollWidth <= clientWidth + 1`) on both phone and tablet, and checks rendered body text is em-dash free.
-## Verification
-- `npm run build` ✅ (tsc + vite)
-- `npm run typecheck` ✅
-- `npx playwright test e2e/smoke.spec.ts` ✅ **28 passed, 2 viewport skips (29.1s)** on phone `390x844` + tablet `1024x768`.
-## Bookkeeping
-- `TASKS.md`: T-FIX0b moved to **Done** with a one-line summary.
-- `CONTEXT.md`: one bullet on kid copy + em-dash guard (36 lines total).
-- `README.md`: Explore category list synced to `Animals / Space / History`.
-- No `git commit`/`git push`; changes left unstaged.
+All checks green. Summary of this run:
+**Implemented (T1b-3 — native SQLite bridge)**
+- Installed `@capacitor-community/sqlite@8.1.1` (bundles `sqlcipher-android 4.17.0`, i.e. 16 KB aligned).
+- New `src/storage/sqliteBridge.ts`: `isNativeSqliteAvailable()`, `storageMode()`, `openNativeDb()`, `runPendingMigrations()` (intentional no-op until T4). The plugin is **dynamic-imported**, so Vite emits it as a lazy chunk (`web-*.js` / `esm-*.js`, ~10 KB) that the web build never requests, and every call is gated on `Capacitor.isNativePlatform() && isPluginAvailable('CapacitorSQLite')`.
+- `src/App.tsx` exposes `data-storage-mode="sqlite|web"` on the shell so the fallback path is observable without any techy Kid Mode copy.
+- `npx cap sync android` registered the plugin (`capacitor.settings.gradle` + `capacitor.build.gradle` diffs are the generated wiring).
+**Tests (both viewports, 390x844 + 1024x768)**
+- Extended the offline/network smoke test: asserts `data-storage-mode="web"`, no `jeep-sqlite` element, and zero requests for the SQLCipher/plugin payload — merged into the existing test rather than adding a new one to keep smoke fast.
+**Verification**
+- `npm run typecheck` ✅ · `npm run build` ✅ · `npm run verify:android` 5/5 pass (sqlite now reports 8.1.1, no warning) ✅
+- `npx playwright test e2e/smoke.spec.ts` → **28 passed, 2 skipped, 47.1s**
+**Docs** — added one `CONTEXT.md` bullet (SQLite bridge decision), moved T1b-3 to Done in `TASKS.md`. No README change (internal infra, not user-facing). `PLAN_RESPONSE.md` intentionally kept because **T2** from the approved plan is still queued. No `git commit`/`push`; edits left unstaged for CI.
 ```

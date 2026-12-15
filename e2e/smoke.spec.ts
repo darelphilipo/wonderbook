@@ -779,11 +779,22 @@ test.describe('WonderBook app shell', () => {
     expect(await page.locator('body').innerText()).not.toContain('—');
   });
 
-  test('loads with zero third-party network requests', async ({ page }) => {    const externalRequests: string[] = [];
+  test('loads with zero third-party network requests', async ({ page }) => {
+    const externalRequests: string[] = [];
+    const sqliteRequests: string[] = [];
     page.on('request', (request) => {
       const url = new URL(request.url());
       if (!['127.0.0.1', 'localhost'].includes(url.hostname)) {
         externalRequests.push(request.url());
+      }
+      // The SQLite plugin and its SQLCipher / jeep-sqlite payload must never be
+      // fetched in the browser (our own sqliteBridge.ts module is expected).
+      if (
+        /jeep-sqlite|sqlcipher|capacitor-community.sqlite/i.test(
+          request.url(),
+        )
+      ) {
+        sqliteRequests.push(request.url());
       }
     });
 
@@ -792,5 +803,14 @@ test.describe('WonderBook app shell', () => {
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
     expect(externalRequests).toEqual([]);
+
+    // Web has no native SQLite bridge, so the app stays on the fallback store
+    // and never loads the web database shim.
+    await expect(page.locator('.app-shell')).toHaveAttribute(
+      'data-storage-mode',
+      'web',
+    );
+    await expect(page.locator('jeep-sqlite')).toHaveCount(0);
+    expect(sqliteRequests).toEqual([]);
   });
 });
