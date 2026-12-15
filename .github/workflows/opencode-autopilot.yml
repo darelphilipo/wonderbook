@@ -87,6 +87,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Runner egress IP: $(curl -s https://api.ipify.org || echo unknown)"
           START_EPOCH=$(date +%s)
 
           PROMPT="Follow AGENTS.md strictly. Step 0: Check .autopilot/regression-failures.md (Priority #0), .autopilot/review-fixes.md, PLAN_RESPONSE.md, CONTEXT.md, TASKS.md, and git log -n 5. Step 1: Resume In Progress or pick ONE small completable chunk (hint: '${TASK_HINT}'). Apply .autopilot/research/<id>.md if present. Respect the Complexity Gate: if schema/native-plugin/multi-file/2x-failure, run scripts/bundle-plan-context.mjs to create PLAN_REQUEST.md and stop. Step 2: Implement cleanly for BOTH Android Phone (390x844) and Tablet (1024x768) with useOverlayHistory Back support and dual-viewport Playwright tests. Step 3: Run npm run build, npm run typecheck, and ONLY your touched Playwright spec(s). Step 4-6: Update CONTEXT.md (<=3 bullets), README.md if user-facing, and TASKS.md. Never run git commit/push."
