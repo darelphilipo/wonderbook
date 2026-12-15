@@ -20,10 +20,20 @@ function createChallenge(): Challenge {
   return { a, b, answer: a + b };
 }
 
+type PhotoCredit = {
+  file: string;
+  article: string;
+  title: string;
+  author: string;
+  license: string;
+};
+
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
   textSize?: TextSize;
 };
+
+const CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
 
 type ParentsGateProps = {
   onClose: () => void;
@@ -49,10 +59,45 @@ export function ParentsGate({
   const [value, setValue] = useState('');
   const [wrongAttempt, setWrongAttempt] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
+  const [credits, setCredits] = useState<PhotoCredit[] | null>(null);
+  const [creditsError, setCreditsError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useOverlayHistory(true, onClose);
+
+  useEffect(() => {
+    // Bundled local JSON only: credits never touch the network beyond the app.
+    let cancelled = false;
+
+    const loadCredits = async () => {
+      try {
+        const response = await fetch(CREDITS_URL);
+        if (!response.ok) throw new Error(`Credits ${response.status}`);
+        const data: unknown = await response.json();
+        if (cancelled) return;
+        if (!Array.isArray(data)) throw new Error('Credits format');
+        setCredits(
+          data.filter(
+            (item): item is PhotoCredit =>
+              Boolean(item) &&
+              typeof item === 'object' &&
+              typeof (item as PhotoCredit).title === 'string' &&
+              typeof (item as PhotoCredit).author === 'string' &&
+              typeof (item as PhotoCredit).license === 'string' &&
+              typeof (item as PhotoCredit).article === 'string',
+          ),
+        );
+      } catch {
+        if (!cancelled) setCreditsError(true);
+      }
+    };
+
+    void loadCredits();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     // Focus the panel, not the text field: auto-focusing the field pops the
@@ -203,6 +248,50 @@ export function ParentsGate({
 
               <p className="parents-prefs__saved">{copy.parents.saved}</p>
             </div>
+
+            <section
+              className="parents-credits"
+              data-parents-credits
+              aria-labelledby="parents-credits-title"
+            >
+              <h3 className="parents-credits__title" id="parents-credits-title">
+                {copy.parents.creditsTitle}
+              </h3>
+              <p className="parents-credits__body">
+                {copy.parents.creditsBody}
+              </p>
+              {credits ? (
+                <ul className="parents-credits__list">
+                  {credits.map((credit) => (
+                    <li
+                      key={credit.article || credit.file}
+                      className="parents-credits__item"
+                      data-photo-credit={credit.article}
+                    >
+                      <span className="parents-credits__photo">
+                        {credit.title}
+                      </span>
+                      <span className="parents-credits__meta">
+                        {format(copy.parents.creditBy, {
+                          author: credit.author,
+                        })}
+                      </span>
+                      <span className="parents-credits__meta">
+                        {format(copy.parents.creditLicense, {
+                          license: credit.license,
+                        })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="parents-credits__body" role="status">
+                  {creditsError
+                    ? copy.parents.creditsError
+                    : copy.parents.creditsLoading}
+                </p>
+              )}
+            </section>
 
             <button type="button" className="button-primary" onClick={onClose}>
               {copy.parents.close}

@@ -4,6 +4,7 @@ import type { Copy } from '../src/i18n';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import { TAB_IDS } from '../src/tabs';
+import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 
 const copy: Copy = en;
 
@@ -415,6 +416,74 @@ test.describe('WonderBook app shell', () => {
     await dialog
       .getByRole('button', { name: copy.parents.close })
       .click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('parents corner lists bundled photo credits as plain text', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    // Credits stay out of Kid Mode until the parental gate is solved.
+    await expect(page.locator('[data-parents-credits]')).toHaveCount(0);
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-parents-credits]')).toHaveCount(0);
+
+    const input = dialog.getByRole('textbox');
+    const question = await dialog.locator('label').innerText();
+    const numbers = question.match(/(\d+)\s*\+\s*(\d+)/);
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) + Number(numbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+
+    const credits = page.locator('[data-parents-credits]');
+    await expect(credits).toBeVisible();
+    await expect(
+      credits.getByRole('heading', { name: copy.parents.creditsTitle }),
+    ).toBeVisible();
+
+    // Every bundled photo plate is credited with author and license.
+    const items = credits.locator('[data-photo-credit]');
+    await expect(items).toHaveCount(attribution.length);
+    for (const credit of attribution) {
+      const item = credits.locator(
+        `[data-photo-credit="${credit.article}"]`,
+      );
+      await expect(item).toContainText(credit.title);
+      await expect(item).toContainText(credit.author);
+      await expect(item).toContainText(credit.license);
+    }
+
+    // Attribution is plain, non-clickable text so Kid Mode stays link-free.
+    await expect(
+      credits.locator('a, button, [role="link"], [tabindex]'),
+    ).toHaveCount(0);
+    await expect(credits).not.toContainText('—');
+    const fit = await credits.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+
+    // Phone stacks the credit cards; tablet pairs them in two columns.
+    const firstBox = await items.nth(0).boundingBox();
+    const secondBox = await items.nth(1).boundingBox();
+    expect(firstBox).not.toBeNull();
+    expect(secondBox).not.toBeNull();
+    if (testInfo.project.name === 'tablet') {
+      expect(Math.abs(secondBox!.y - firstBox!.y)).toBeLessThan(4);
+      expect(secondBox!.x).toBeGreaterThanOrEqual(firstBox!.x + firstBox!.width);
+    } else {
+      expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
+    }
+
+    // Android / browser Back still closes the unlocked Parents' Corner.
+    await page.goBack();
     await expect(dialog).toBeHidden();
   });
 
