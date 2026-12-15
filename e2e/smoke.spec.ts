@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
+import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import { TAB_IDS } from '../src/tabs';
 
@@ -502,6 +503,111 @@ test.describe('WonderBook app shell', () => {
         .locator('[data-parents-prefs]')
         .getByRole('radio', { name: copy.setup.textSizes.xlarge }),
     ).toBeChecked();
+  });
+
+  test('explore shelf searches, filters, reads a story and keeps favorites', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+
+    const cards = shelf.locator('[data-article-card]');
+    await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+
+    // Every subject tile plus "Everything" is a 56px+ kid target.
+    const tiles = shelf.locator('.shelf-cat');
+    await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length + 1);
+    for (const tile of await tiles.all()) {
+      const box = await tile.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // Tablet lays the subject tiles in one row; phone wraps them 2x2.
+    const firstTile = await shelf
+      .locator('.shelf-cat[data-category="all"]')
+      .boundingBox();
+    const lastTile = await shelf
+      .locator('.shelf-cat[data-category="history"]')
+      .boundingBox();
+    expect(firstTile).not.toBeNull();
+    expect(lastTile).not.toBeNull();
+
+    if (testInfo.project.name === 'tablet') {
+      expect(Math.abs(lastTile!.y - firstTile!.y)).toBeLessThan(4);
+      expect(lastTile!.x).toBeGreaterThanOrEqual(
+        firstTile!.x + firstTile!.width,
+      );
+    } else {
+      expect(lastTile!.y).toBeGreaterThan(firstTile!.y + firstTile!.height);
+    }
+
+    // Search narrows the shelf and can come up empty without breaking.
+    const search = shelf.getByRole('searchbox');
+    await expect(search).toHaveAttribute('placeholder', copy.explore.searchPlaceholder);
+
+    await search.fill('whale');
+    await expect(cards).toHaveCount(1);
+    await expect(shelf.locator('[data-article-card="blue-whale"]')).toBeVisible();
+
+    await search.fill('zzzz');
+    await expect(cards).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
+
+    await shelf.getByRole('button', { name: copy.explore.clearSearch }).click();
+    await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+
+    // Subject tiles filter the shelves.
+    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await expect(
+      shelf.locator('.shelf-cat[data-category="space"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(
+      STARTER_ARTICLES.filter((article) => article.category === 'space').length,
+    );
+
+    // Reading a story opens a Back-aware overlay.
+    const saturn = STARTER_ARTICLES.find(
+      (article) => article.id === 'saturn-rings',
+    )!;
+    const saturnCard = shelf.locator('[data-article-card="saturn-rings"]');
+    await saturnCard.locator('[data-article-open]').click();
+
+    const dialog = page.getByRole('dialog', { name: saturn.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(saturn.facts[0])).toBeVisible();
+    await expect(
+      dialog.getByRole('button', { name: copy.explore.readerClose }),
+    ).toBeVisible();
+
+    // Android / browser Back closes the story instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(saturnCard).toBeVisible();
+    await expect(saturnCard.locator('[data-article-open]')).toBeFocused();
+
+    // Favorites are saved locally and survive a cold start.
+    const saturnFav = saturnCard.locator('[data-favorite-toggle]');
+    await expect(saturnFav).toHaveAttribute('aria-pressed', 'false');
+    await saturnFav.click();
+    await expect(saturnFav).toHaveAttribute('aria-pressed', 'true');
+
+    await page.reload();
+    const reloadedShelf = page.locator('[data-explore-shelf]');
+    await expect(reloadedShelf.locator('.shelf__fav-count')).toHaveText('1');
+    await expect(
+      reloadedShelf.locator('[data-article-card="saturn-rings"] [data-favorite-toggle]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    await reloadedShelf
+      .getByRole('button', { name: new RegExp(copy.explore.favorites) })
+      .click();
+    await expect(reloadedShelf.locator('[data-article-card]')).toHaveCount(1);
+    await expect(
+      reloadedShelf.locator('[data-article-card="saturn-rings"]'),
+    ).toBeVisible();
   });
 
   test('loads with zero third-party network requests', async ({ page }) => {    const externalRequests: string[] = [];

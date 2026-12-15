@@ -6,6 +6,7 @@ import {
   Sparkle,
 } from '@phosphor-icons/react';
 import { DiscoveryStory } from './components/DiscoveryStory';
+import { ExploreShelf } from './components/ExploreShelf';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
@@ -155,23 +156,31 @@ export default function App() {
             <p className="panel__blurb">{tab.blurb}</p>
           </div>
 
-          <ul className="panel__chips">
-            {tab.chips.map((chip) => (
-              <li key={chip} className="chip">
-                {chip}
-              </li>
-            ))}
-          </ul>
+          {/* Explore has real shelves now, so the feature chips only pad the
+              other tabs until T7/T8/T9 land their own content. */}
+          {activeTab !== 'explore' && (
+            <ul className="panel__chips">
+              {tab.chips.map((chip) => (
+                <li key={chip} className="chip">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+          )}
 
-          <div className="panel__card">
-            <span className="wb-medallion panel__card-mark" aria-hidden="true">
-              <Sparkle weight="duotone" focusable="false" />
-            </span>
-            <div className="panel__card-text">
-              <p className="panel__card-badge">{tab.card.badge}</p>
-              <p className="panel__card-note">{tab.card.note}</p>
+          {activeTab === 'explore' ? (
+            <ExploreShelf />
+          ) : (
+            <div className="panel__card">
+              <span className="wb-medallion panel__card-mark" aria-hidden="true">
+                <Sparkle weight="duotone" focusable="false" />
+              </span>
+              <div className="panel__card-text">
+                <p className="panel__card-badge">{tab.card.badge}</p>
+                <p className="panel__card-note">{tab.card.note}</p>
+              </div>
             </div>
-          </div>
+          )}
         </section>
       </main>
 

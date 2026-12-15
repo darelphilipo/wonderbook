@@ -1,0 +1,314 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Bank,
+  MagnifyingGlass,
+  PawPrint,
+  Planet,
+  SquaresFour,
+  Star,
+  X,
+} from '@phosphor-icons/react';
+import {
+  EXPLORE_CATEGORIES,
+  STARTER_ARTICLES,
+  countByCategory,
+  filterArticles,
+  loadFavorites,
+  saveFavorites,
+  type ExploreArticle,
+  type ExploreCategory,
+} from '../content/explore';
+import { useOverlayHistory } from '../hooks/useOverlayHistory';
+import { copy, format } from '../i18n';
+
+const CATEGORY_ICONS = {
+  animals: PawPrint,
+  space: Planet,
+  history: Bank,
+} as const;
+
+type CategoryFilter = ExploreCategory | 'all';
+
+/**
+ * Explore shelf: search, jewel category grid, story cards and a local Favorites
+ * shelf. Nothing is fetched at runtime — stories ship in the bundle, so this
+ * works with the radio off. The compact reader is Back-aware; the Explorer /
+ * Scholar toggle, photo zoom and Read Aloud arrive in T5b.
+ */
+export function ExploreShelf() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<CategoryFilter>('all');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>(loadFavorites);
+  const [openArticleId, setOpenArticleId] = useState<string | null>(null);
+
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const results = useMemo(
+    () => filterArticles({ query, category, favoritesOnly, favorites }),
+    [query, category, favoritesOnly, favorites],
+  );
+
+  const openArticle = STARTER_ARTICLES.find(
+    (article) => article.id === openArticleId,
+  );
+
+  const closeArticle = useCallback(() => setOpenArticleId(null), []);
+
+  const toggleFavorite = (id: string) => {
+    setFavorites((current) => {
+      const next = current.includes(id)
+        ? current.filter((saved) => saved !== id)
+        : [...current, id];
+      saveFavorites(next);
+      return next;
+    });
+  };
+
+  const clearSearch = () => {
+    setQuery('');
+    searchRef.current?.focus();
+  };
+
+  return (
+    <div className="shelf" data-explore-shelf>
+      <form
+        className="shelf__search"
+        role="search"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <label className="sr-only" htmlFor="explore-search">
+          {copy.explore.searchLabel}
+        </label>
+        <MagnifyingGlass
+          className="shelf__search-icon"
+          weight="bold"
+          aria-hidden="true"
+          focusable="false"
+        />
+        <input
+          ref={searchRef}
+          id="explore-search"
+          className="shelf__search-input"
+          type="search"
+          autoComplete="off"
+          enterKeyHint="search"
+          placeholder={copy.explore.searchPlaceholder}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {query && (
+          <button
+            type="button"
+            className="shelf__search-clear wb-btn wb-btn--ghost"
+            aria-label={copy.explore.clearSearch}
+            onClick={clearSearch}
+          >
+            <X weight="bold" aria-hidden="true" focusable="false" />
+          </button>
+        )}
+      </form>
+
+      <div className="shelf__cats" role="group" aria-label={copy.explore.categoriesLabel}>
+        <button
+          type="button"
+          className="shelf-cat"
+          data-category="all"
+          data-active={category === 'all'}
+          aria-pressed={category === 'all'}
+          onClick={() => setCategory('all')}
+        >
+          <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
+            <SquaresFour weight="duotone" focusable="false" />
+          </span>
+          <span className="shelf-cat__label">{copy.explore.allSubjects}</span>
+          <span className="shelf-cat__count">{STARTER_ARTICLES.length}</span>
+        </button>
+
+        {EXPLORE_CATEGORIES.map((id) => {
+          const Icon = CATEGORY_ICONS[id];
+
+          return (
+            <button
+              key={id}
+              type="button"
+              className="shelf-cat"
+              data-category={id}
+              data-active={category === id}
+              aria-pressed={category === id}
+              onClick={() => setCategory(id)}
+            >
+              <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
+                <Icon weight="duotone" focusable="false" />
+              </span>
+              <span className="shelf-cat__label">
+                {copy.explore.categories[id]}
+              </span>
+              <span className="shelf-cat__count">{countByCategory(id)}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="shelf__bar">
+        <button
+          type="button"
+          className="shelf__fav-filter"
+          data-active={favoritesOnly}
+          aria-pressed={favoritesOnly}
+          onClick={() => setFavoritesOnly((current) => !current)}
+        >
+          <Star
+            weight={favoritesOnly ? 'fill' : 'duotone'}
+            aria-hidden="true"
+            focusable="false"
+          />
+          <span>{copy.explore.favorites}</span>
+          <span className="shelf__fav-count">{favorites.length}</span>
+        </button>
+
+        <p className="shelf__results" data-shelf-results aria-live="polite">
+          {results.length === 1
+            ? copy.explore.resultOne
+            : format(copy.explore.results, { count: results.length })}
+        </p>
+      </div>
+
+      {results.length === 0 ? (
+        <p className="shelf__empty" data-shelf-empty>
+          {favoritesOnly && !query && category === 'all'
+            ? copy.explore.favoritesEmpty
+            : copy.explore.noResults}
+        </p>
+      ) : (
+        <ul className="shelf__grid">
+          {results.map((article) => (
+            <li
+              key={article.id}
+              className="shelf-card"
+              data-article-card={article.id}
+              data-category={article.category}
+            >
+              <button
+                type="button"
+                className="shelf-card__open"
+                data-article-open={article.id}
+                aria-haspopup="dialog"
+                onClick={() => setOpenArticleId(article.id)}
+              >
+                <span className="shelf-card__badge">
+                  {copy.explore.categories[article.category]}
+                </span>
+                <span className="shelf-card__title">{article.title}</span>
+                <span className="shelf-card__hook">{article.hook}</span>
+                <span className="shelf-card__more" aria-hidden="true">
+                  {copy.explore.openStory}
+                  <ArrowRight weight="bold" focusable="false" />
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="shelf-card__fav"
+                data-favorite-toggle={article.id}
+                aria-pressed={favorites.includes(article.id)}
+                aria-label={
+                  favorites.includes(article.id)
+                    ? format(copy.explore.removeFavorite, {
+                        title: article.title,
+                      })
+                    : format(copy.explore.saveFavorite, {
+                        title: article.title,
+                      })
+                }
+                onClick={() => toggleFavorite(article.id)}
+              >
+                <Star
+                  weight={
+                    favorites.includes(article.id) ? 'fill' : 'duotone'
+                  }
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {openArticle && (
+        <ArticleReader article={openArticle} onClose={closeArticle} />
+      )}
+    </div>
+  );
+}
+
+type ArticleReaderProps = {
+  article: ExploreArticle;
+  onClose: () => void;
+};
+
+function ArticleReader({ article, onClose }: ArticleReaderProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useOverlayHistory(true, onClose);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      document
+        .querySelector<HTMLElement>(`[data-article-open="${article.id}"]`)
+        ?.focus();
+    };
+  }, [article.id, onClose]);
+
+  return (
+    <div className="overlay">
+      <div
+        className="overlay__panel reader"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="article-reader-title"
+      >
+        <span className="reader__badge" data-category={article.category}>
+          {copy.explore.categories[article.category]}
+        </span>
+        <h2 className="overlay__title" id="article-reader-title">
+          {article.title}
+        </h2>
+        <p className="reader__hook">{article.hook}</p>
+        <p className="overlay__body">{article.body}</p>
+
+        <p className="story__facts-label">{copy.explore.factsLabel}</p>
+        <ul className="story__facts">
+          {article.facts.map((fact) => (
+            <li key={fact} className="story__fact">
+              {fact}
+            </li>
+          ))}
+        </ul>
+
+        <button
+          ref={closeRef}
+          type="button"
+          className="wb-btn wb-btn--gold reader__close"
+          onClick={onClose}
+        >
+          {copy.explore.readerClose}
+        </button>
+      </div>
+    </div>
+  );
+}
