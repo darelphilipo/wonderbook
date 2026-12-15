@@ -246,12 +246,20 @@
 }
 
 .shelf__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   padding: 20px 18px;
   border: 2px dashed var(--border-card);
   border-radius: var(--radius-lg);
   background: var(--surface-sunk);
   color: var(--ink-secondary);
   text-align: center;
+}
+
+.shelf__empty p {
+  margin: 0;
 }
 
 .shelf__grid {
@@ -534,6 +542,65 @@
   font-size: calc(1rem * var(--reader-scale, 1));
 }
 
+/* ---------- Rex the field-guide mascot (T-MASCOT1a) ---------- */
+
+/* One crisp pop-in, then Rex holds still: no looping while a kid reads. */
+.rex {
+  display: block;
+  height: auto;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: rex-pop-in 350ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  filter: drop-shadow(0 6px 10px rgba(31, 26, 23, 0.14));
+}
+
+@keyframes rex-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rex {
+    animation: none;
+  }
+}
+
+/* Reader: Rex teaches beside the Quick facts callouts. */
+.reader__facts {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.reader__facts .rex--facts {
+  width: 76px;
+  margin-top: -4px;
+}
+
+.reader__facts-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reader__facts-body .story__facts-label {
+  margin-top: 0;
+}
+
+/* Empty search: Rex lifts the fallback so a typo never feels like a dead end. */
+.shelf__empty .rex--empty {
+  width: 104px;
+  margin-bottom: -2px;
+}
+
 /* ---------- Tablet: Explore shelf grid ---------- */
 
 @media (min-width: 900px) {
@@ -553,5 +620,13 @@
   .shelf__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  .reader__facts .rex--facts {
+    width: 88px;
+  }
+
+  .shelf__empty .rex--empty {
+    width: 120px;
   }
 }

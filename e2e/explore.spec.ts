@@ -397,6 +397,108 @@ test.describe('WonderBook explore feature', () => {
     ).toBeLessThan(baseSize);
   });
 
+  test('Rex pops in once to teach facts and guide an empty search', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+
+    // Empty search: the magnifying Rex turns a typo into a next step.
+    await search.fill('zzzz');
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    const emptyRex = empty.locator('[data-rex-pose="magnifying"]');
+    await expect(emptyRex).toBeVisible();
+    await expect(emptyRex).toHaveAttribute('alt', '');
+    await expect(emptyRex).toHaveAttribute('aria-hidden', 'true');
+
+    const emptyInfo = await emptyRex.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.getAttribute('src') ?? '',
+        sameOrigin: new URL(img.currentSrc).origin === window.location.origin,
+        animation: style.animationName,
+        duration: style.animationDuration,
+        iterations: style.animationIterationCount,
+        // Layout width, not the shrinking pop-in transform.
+        width: parseFloat(style.width),
+      };
+    });
+    expect(emptyInfo.loaded).toBe(true);
+    expect(emptyInfo.src).toContain('media/mascot/rex-magnifying.webp');
+    expect(emptyInfo.src).not.toMatch(/^https?:/);
+    // The pose is bundled with the app, never fetched from a CDN.
+    expect(emptyInfo.sameOrigin).toBe(true);
+    // One crisp 350ms pop-in, never a looping cartoon.
+    expect(emptyInfo.animation).toBe('rex-pop-in');
+    expect(emptyInfo.duration).toBe('0.35s');
+    expect(emptyInfo.iterations).toBe('1');
+    expect(emptyInfo.width).toBeGreaterThanOrEqual(100);
+    if (testInfo.project.name === 'tablet') {
+      expect(emptyInfo.width).toBeGreaterThanOrEqual(120);
+    }
+
+    // Clearing the search removes the fallback and its mascot.
+    await search.fill('');
+    await expect(empty).toHaveCount(0);
+
+    // Reader: teaching Rex sits beside Quick facts, never over the story.
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const facts = reader.locator('[data-reader-facts]');
+    await expect(facts).toBeVisible();
+    await expect(reader.locator('[data-rex-pose]')).toHaveCount(1);
+    const teaching = facts.locator('[data-rex-pose="teaching"]');
+    await expect(teaching).toBeVisible();
+    await expect(teaching).toHaveAttribute('alt', '');
+
+    // Let the one-shot pop-in finish so the geometry below is settled.
+    await teaching.evaluate(async (node) => {
+      await Promise.all(
+        node.getAnimations().map((animation) =>
+          animation.finished.catch(() => undefined),
+        ),
+      );
+    });
+
+    const rexBox = await teaching.boundingBox();
+    const labelBox = await facts.locator('.story__facts-label').boundingBox();
+    const panelBox = await reader.boundingBox();
+    const bodyBox = await reader.locator('[data-reader-body]').boundingBox();
+    expect(rexBox).not.toBeNull();
+    expect(labelBox).not.toBeNull();
+    expect(panelBox).not.toBeNull();
+    expect(bodyBox).not.toBeNull();
+    // Side by side, and Rex stays inside the reading sheet on both viewports.
+    expect(rexBox!.x + rexBox!.width).toBeLessThanOrEqual(labelBox!.x + 1);
+    expect(rexBox!.x).toBeGreaterThanOrEqual(panelBox!.x);
+    expect(rexBox!.x + rexBox!.width).toBeLessThanOrEqual(
+      panelBox!.x + panelBox!.width,
+    );
+    // The story text still starts above the facts, so Rex never pushes it down.
+    expect(bodyBox!.y).toBeLessThan(rexBox!.y);
+
+    // Reduced motion turns the pop-in off completely.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(
+      await teaching.evaluate((node) => getComputedStyle(node).animationName),
+    ).toBe('none');
+
+    // Android / browser Back still closes the reader one level.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
   test('every dialog closes from a 56px X or a backdrop tap', async ({
     page,
   }, testInfo) => {

@@ -34,6 +34,7 @@ import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
+import { RexMascot } from './RexMascot';
 import type { ReadingLevel } from '../storage/preferences';
 
 const CATEGORY_ICONS = {
@@ -206,11 +207,14 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
       </div>
 
       {results.length === 0 ? (
-        <p className="shelf__empty" data-shelf-empty>
-          {favoritesOnly && !query && category === 'all'
-            ? copy.explore.favoritesEmpty
-            : copy.explore.noResults}
-        </p>
+        <div className="shelf__empty" data-shelf-empty>
+          <RexMascot pose="magnifying" className="rex--empty" />
+          <p>
+            {favoritesOnly && !query && category === 'all'
+              ? copy.explore.favoritesEmpty
+              : copy.explore.noResults}
+          </p>
+        </div>
       ) : (
         <ul className="shelf__grid">
           {results.map((article) => (
@@ -395,14 +399,19 @@ function ArticleReader({
           {readerBody(article, readingLevel)}
         </p>
 
-        <p className="story__facts-label">{copy.explore.factsLabel}</p>
-        <ul className="story__facts">
-          {article.facts.map((fact) => (
-            <li key={fact} className="story__fact">
-              {fact}
-            </li>
-          ))}
-        </ul>
+        <div className="reader__facts" data-reader-facts>
+          <RexMascot pose="teaching" className="rex--facts" />
+          <div className="reader__facts-body">
+            <p className="story__facts-label">{copy.explore.factsLabel}</p>
+            <ul className="story__facts">
+              {article.facts.map((fact) => (
+                <li key={fact} className="story__fact">
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
 
       <button
