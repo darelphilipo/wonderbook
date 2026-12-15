@@ -232,7 +232,7 @@ jobs:
             s.last_run_at=new Date(now).toISOString();
             s.last_outcome='${OUTCOME}';
             if ('${RUN_RATE_LIMITED}' === 'yes') {
-              s.cooldown_until=new Date(now + 2*60*60*1000).toISOString();
+              s.cooldown_until=new Date(now + 30*60*1000).toISOString();
             } else {
               s.cooldown_until=new Date(now + 20*60*1000).toISOString();
             }
