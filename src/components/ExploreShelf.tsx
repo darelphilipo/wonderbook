@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import {
   ArrowRight,
   Bank,
@@ -11,16 +18,22 @@ import {
 } from '@phosphor-icons/react';
 import {
   EXPLORE_CATEGORIES,
+  READER_FONT_SCALES,
   STARTER_ARTICLES,
   countByCategory,
   filterArticles,
   loadFavorites,
+  loadReaderSettings,
+  readerBody,
   saveFavorites,
+  saveReaderSettings,
   type ExploreArticle,
   type ExploreCategory,
+  type ReaderSettings,
 } from '../content/explore';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
+import { READING_LEVELS, type ReadingLevel } from '../storage/preferences';
 
 const CATEGORY_ICONS = {
   animals: PawPrint,
@@ -33,10 +46,11 @@ type CategoryFilter = ExploreCategory | 'all';
 /**
  * Explore shelf: search, jewel category grid, story cards and a local Favorites
  * shelf. Nothing is fetched at runtime — stories ship in the bundle, so this
- * works with the radio off. The compact reader is Back-aware; the Explorer /
- * Scholar toggle, photo zoom and Read Aloud arrive in T5b.
+ * works with the radio off. The compact reader is Back-aware and carries the
+ * Explorer / Scholar text toggle + A−/A+ sizes; photo zoom and Read Aloud
+ * arrive in T5b-2 / T5b-3.
  */
-export function ExploreShelf() {
+export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -238,7 +252,11 @@ export function ExploreShelf() {
       )}
 
       {openArticle && (
-        <ArticleReader article={openArticle} onClose={closeArticle} />
+        <ArticleReader
+          article={openArticle}
+          readingLevel={readingLevel}
+          onClose={closeArticle}
+        />
       )}
     </div>
   );
@@ -246,13 +264,29 @@ export function ExploreShelf() {
 
 type ArticleReaderProps = {
   article: ExploreArticle;
+  readingLevel: ReadingLevel;
   onClose: () => void;
 };
 
-function ArticleReader({ article, onClose }: ArticleReaderProps) {
+function ArticleReader({
+  article,
+  readingLevel,
+  onClose,
+}: ArticleReaderProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [settings, setSettings] = useState<ReaderSettings>(() =>
+    loadReaderSettings(readingLevel),
+  );
 
   useOverlayHistory(true, onClose);
+
+  const applySettings = (patch: Partial<ReaderSettings>) => {
+    setSettings((current) => {
+      const next: ReaderSettings = { ...current, ...patch };
+      saveReaderSettings(next);
+      return next;
+    });
+  };
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -274,6 +308,13 @@ function ArticleReader({ article, onClose }: ArticleReaderProps) {
     };
   }, [article.id, onClose]);
 
+  const lastScale = READER_FONT_SCALES.length - 1;
+  const scaleIndex = Math.min(
+    Math.max(settings.scaleIndex, 0),
+    lastScale,
+  );
+  const scale = READER_FONT_SCALES[scaleIndex];
+
   return (
     <div className="overlay">
       <div
@@ -289,16 +330,80 @@ function ArticleReader({ article, onClose }: ArticleReaderProps) {
           {article.title}
         </h2>
         <p className="reader__hook">{article.hook}</p>
-        <p className="overlay__body">{article.body}</p>
 
-        <p className="story__facts-label">{copy.explore.factsLabel}</p>
-        <ul className="story__facts">
-          {article.facts.map((fact) => (
-            <li key={fact} className="story__fact">
-              {fact}
-            </li>
-          ))}
-        </ul>
+        <div className="reader__tools">
+          <div
+            className="reader__levels"
+            role="group"
+            aria-label={copy.explore.readerLevelLabel}
+          >
+            {READING_LEVELS.map((level) => (
+              <button
+                key={level}
+                type="button"
+                className="reader__level"
+                data-reader-level={level}
+                data-level={level}
+                aria-pressed={settings.level === level}
+                onClick={() => applySettings({ level })}
+              >
+                {copy.explore.readerLevels[level]}
+              </button>
+            ))}
+          </div>
+
+          <div className="reader__font">
+            <button
+              type="button"
+              className="reader__font-btn"
+              data-reader-font="smaller"
+              aria-label={copy.explore.readerTextSmaller}
+              disabled={scaleIndex === 0}
+              onClick={() => applySettings({ scaleIndex: scaleIndex - 1 })}
+            >
+              <span aria-hidden="true">A−</span>
+            </button>
+            <span
+              className="reader__font-value"
+              data-reader-font-value
+              aria-live="polite"
+            >
+              {format(copy.explore.readerTextStep, {
+                step: scaleIndex + 1,
+                total: READER_FONT_SCALES.length,
+              })}
+            </span>
+            <button
+              type="button"
+              className="reader__font-btn"
+              data-reader-font="larger"
+              aria-label={copy.explore.readerTextLarger}
+              disabled={scaleIndex === lastScale}
+              onClick={() => applySettings({ scaleIndex: scaleIndex + 1 })}
+            >
+              <span aria-hidden="true">A+</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          className="reader__text"
+          data-reader-text
+          style={{ '--reader-scale': scale } as CSSProperties}
+        >
+          <p className="overlay__body reader__body" data-reader-body>
+            {readerBody(article, settings.level)}
+          </p>
+
+          <p className="story__facts-label">{copy.explore.factsLabel}</p>
+          <ul className="story__facts">
+            {article.facts.map((fact) => (
+              <li key={fact} className="story__fact">
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <button
           ref={closeRef}

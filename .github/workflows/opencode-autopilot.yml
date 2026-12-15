@@ -199,7 +199,7 @@ jobs:
             fi
             if [ "$BUILD_STATUS" = "pass" ] && [ -f e2e/smoke.spec.ts ]; then
               E2E_START=$(date +%s)
-              npx playwright test e2e/smoke.spec.ts > /tmp/e2e.log 2>&1 && E2E_STATUS="pass" || E2E_STATUS="fail"
+              (fuser -k 4173/tcp || pkill -f "vite.*4173" || true) 2>/dev/null; sleep 1; npx playwright test e2e/smoke.spec.ts > /tmp/e2e.log 2>&1 && E2E_STATUS="pass" || E2E_STATUS="fail"
               E2E_SECS=$(( $(date +%s) - E2E_START ))
             fi
           fi

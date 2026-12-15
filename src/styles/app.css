@@ -1237,6 +1237,121 @@
   margin-top: 16px;
 }
 
+/* Reader tools: kid-switchable Explorer / Scholar text + A−/A+ sizes. */
+
+.reader__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--border-card);
+}
+
+.reader__levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reader__level {
+  --level-light: var(--jewel-explore-light);
+  --level-dark: var(--jewel-explore-dark);
+  --level-lip: var(--jewel-explore-lip);
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+
+.reader__level[data-level='scholar'] {
+  --level-light: var(--jewel-notebook-light);
+  --level-dark: var(--jewel-notebook-dark);
+  --level-lip: var(--jewel-notebook-lip);
+}
+
+.reader__level[aria-pressed='true'] {
+  border-color: var(--level-dark);
+  background: color-mix(in srgb, var(--level-light) 16%, var(--surface-card));
+  box-shadow: 0 3px 0 var(--level-lip);
+  color: var(--level-dark);
+}
+
+.reader__level:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader__level:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.reader__font {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reader__font-btn {
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.reader__font-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader__font-btn:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.reader__font-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.reader__font-value {
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.reader__text {
+  font-size: calc(1rem * var(--reader-scale, 1));
+}
+
 /* ---------- Tablet: left navigation rail beside content ---------- */
 
 @media (min-width: 900px) {

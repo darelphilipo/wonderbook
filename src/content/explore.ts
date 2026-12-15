@@ -9,6 +9,11 @@
  * migrates them into SQLite without wiping a family's saved stories.
  */
 
+import {
+  READING_LEVELS,
+  type ReadingLevel,
+} from '../storage/preferences';
+
 export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
 
 export type ExploreCategory = (typeof EXPLORE_CATEGORIES)[number];
@@ -18,7 +23,10 @@ export type ExploreArticle = {
   category: ExploreCategory;
   title: string;
   hook: string;
+  /** Explorer (6–8) text: short sentences, one idea at a time. */
   body: string;
+  /** Scholar (9–12) text: longer sentences and richer vocabulary. */
+  scholarBody: string;
   facts: string[];
 };
 
@@ -29,6 +37,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Blue Whale',
     hook: 'The biggest animal that has ever lived.',
     body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill — thousands of them every single day.',
+    scholarBody:
+      'The blue whale is the largest animal known to have existed, stretching beyond 30 metres and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tonnes in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',
     facts: [
       'Its heart is about the size of a small car.',
       'Its deep call can travel for hundreds of kilometres underwater.',
@@ -41,6 +51,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Emperor Penguin',
     hook: 'A dad keeps the egg warm on his feet.',
     body: 'In the coldest Antarctic winter, father penguins balance a single egg on their feet under a warm fold of skin. They stand like that for about two months without eating.',
+    scholarBody:
+      'Emperor penguins breed during the Antarctic winter, when temperatures plunge below −50 °C and blizzards scour the ice. Males balance the egg on their feet beneath a brood pouch for roughly 65 days, huddling in rotating groups so each bird takes a turn on the freezing outside edge. Both parents feed the chick until it grows a waterproof coat and can hunt for itself.',
     facts: [
       'They can dive deeper than 500 metres.',
       'Mothers cross far across the ice to bring back food.',
@@ -53,6 +65,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Axolotl',
     hook: 'A salamander that grows back its legs.',
     body: 'Axolotls live in the canals of one lake in Mexico. If one loses a leg, or even part of its heart, it slowly grows a new one.',
+    scholarBody:
+      'Axolotls never fully metamorphose, so adults keep feathery external gills and a finned tail for their whole lives. Their ability to regrow limbs, spinal cord tissue and even heart muscle makes them a focus for medical research. Wild populations survive in only a few remaining canals near Mexico City, where habitat loss and introduced fish are serious threats.',
     facts: [
       'Feathery gills stay outside its body for life.',
       'Its name comes from an Aztec word for “water monster”.',
@@ -65,6 +79,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Cheetah',
     hook: 'The fastest runner on land.',
     body: 'A cheetah can go from standing still to highway speed in about three seconds. It can only hold that pace for a short sprint.',
+    scholarBody:
+      'Cheetahs accelerate to roughly 100 km/h in about three seconds, using a flexible spine and a long tail like a rudder to steer while sprinting. Unlike other big cats they cannot roar; they purr and chirp instead. Their spotted coats break up their outline in tall grass, and dark tear marks under each eye cut the sun’s glare so prey stands out from far away.',
     facts: [
       'Its top speed is around 100 km/h.',
       'Black “tear lines” help cut the glare of the sun.',
@@ -77,6 +93,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Saturn’s Rings',
     hook: 'A planet wearing a hat of ice.',
     body: 'Saturn’s rings are made of countless pieces of ice and rock. Some are as small as grains of sand, and others are as big as a house.',
+    scholarBody:
+      'Saturn’s rings are made of billions of ice fragments, from dust grains to boulders the size of a bus, all orbiting in thin bands shaped by gravity. The Cassini spacecraft found that the planet’s north pole hosts a six-sided jet stream wider than Earth. Ring particles may be the remains of shattered moons, endlessly colliding and clustering again.',
     facts: [
       'The rings stretch about 280,000 km wide.',
       'They are often only about 10 metres thick.',
@@ -89,6 +107,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Footprints on the Moon',
     hook: 'Prints that stay for millions of years.',
     body: 'The Moon has no wind and almost no air, so nothing blows footprints away. Marks left by Apollo astronauts may last for millions of years.',
+    scholarBody:
+      'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface. That is why boot prints from the Apollo missions of 1969–1972 still look sharp, and they may survive for millions of years before micrometeorites slowly wear them away. Lunar dust is sharp and clingy, which made it a nuisance for astronauts inside their spacecraft.',
     facts: [
       'Twelve people have walked on the Moon.',
       'The Moon is about 384,000 km from Earth.',
@@ -101,6 +121,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'The Tallest Volcano',
     hook: 'A mountain so wide you cannot see its edge.',
     body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometres above the land around it — nearly three times the height of Mount Everest.',
+    scholarBody:
+      'Olympus Mons rises about 22 kilometres above the surrounding plains and spreads roughly 600 kilometres across, making it the largest volcano in the Solar System. Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years. A vast cliff rings its base, and its summit caldera holds several overlapping craters.',
     facts: [
       'It is about as wide as the country of Italy.',
       'Its slopes are so gentle you could walk up them.',
@@ -113,6 +135,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'The Honeybee Dance',
     hook: 'Bees give directions by dancing.',
     body: 'A honeybee that finds flowers flies home and dances in a figure of eight. The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
+    scholarBody:
+      'Honeybees share directions through a “waggle dance” performed in total darkness on the comb. The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are. Studies have shown that bees can learn to recognise human faces and even count small numbers of landmarks.',
     facts: [
       'The dance happens in the dark inside the hive.',
       'Bees can recognise human faces.',
@@ -125,6 +149,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'The Great Wall of China',
     hook: 'Walls longer than a trip around the Earth.',
     body: 'The Great Wall is not one wall but many, built over more than 2,000 years. Together the walls stretch more than 20,000 kilometres.',
+    scholarBody:
+      'The Great Wall is a network of walls, trenches and watchtowers built by many dynasties across more than 2,000 years. Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel. Sticky rice was mixed into some Ming-era mortar, helping those walls survive centuries of wind and rain.',
     facts: [
       'Watchtowers sent smoke signals to each other.',
       'Sticky rice was mixed into some of the mortar.',
@@ -137,6 +163,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'The Pyramids of Giza',
     hook: 'Stone buildings older than any other wonder.',
     body: 'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks. For almost 4,000 years it was the tallest building in the world.',
+    scholarBody:
+      'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks. Its sides line up almost perfectly with the compass points, and its immense weight rests on a carefully levelled base. Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
     facts: [
       'It was built as a tomb for a king named Khufu.',
       'Its sides line up almost perfectly with north.',
@@ -149,6 +177,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'The Rose-Red City',
     hook: 'A city carved into pink cliffs.',
     body: 'In Jordan, the city of Petra was cut straight into sandstone cliffs by the Nabataean people. Traders once carried spices and incense through its narrow entrance.',
+    scholarBody:
+      'Petra was the capital of the Nabataean kingdom, a trading power that grew wealthy from spices, incense and frankincense. Its builders carved monuments directly into the sandstone cliffs, creating tall facades that look like buildings but are solid rock behind. A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
     facts: [
       'The entrance is a gorge only a few metres wide.',
       'Its buildings have stood for more than 2,000 years.',
@@ -161,6 +191,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     title: 'Roman Water Bridges',
     hook: 'Water that ran downhill for a hundred kilometres.',
     body: 'Roman engineers carried water into cities through stone channels called aqueducts. The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
+    scholarBody:
+      'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a metre every kilometre. Engineers checked the gradient with a levelling tool called a chorobates, and covered stretches ran underground to keep water cool and clean. Some aqueducts still feed fountains in modern cities such as Rome and Segovia.',
     facts: [
       'Some aqueducts ran more than 100 km.',
       'Arches let them cross valleys without thick walls.',
@@ -210,7 +242,7 @@ export type ShelfFilter = {
   favorites: string[];
 };
 
-/** Case-insensitive search across title, hook, body and quick facts. */
+/** Case-insensitive search across both reading tiers, hook and quick facts. */
 export function filterArticles({
   query,
   category,
@@ -224,7 +256,13 @@ export function filterArticles({
     if (favoritesOnly && !favorites.includes(article.id)) return false;
     if (!needle) return true;
 
-    return [article.title, article.hook, article.body, ...article.facts]
+    return [
+      article.title,
+      article.hook,
+      article.body,
+      article.scholarBody,
+      ...article.facts,
+    ]
       .join(' ')
       .toLowerCase()
       .includes(needle);
@@ -234,4 +272,80 @@ export function filterArticles({
 export function countByCategory(category: ExploreCategory): number {
   return STARTER_ARTICLES.filter((article) => article.category === category)
     .length;
+}
+
+/** The story text for the reading tier the kid picked in the reader. */
+export function readerBody(
+  article: ExploreArticle,
+  level: ReadingLevel,
+): string {
+  return level === 'scholar' ? article.scholarBody : article.body;
+}
+
+/** Reader text sizes measured in root ems; index 1 matches the app baseline. */
+export const READER_FONT_SCALES = [0.9, 1, 1.15, 1.3] as const;
+
+export const READER_SCALE_DEFAULT = 1;
+
+export type ReaderSettings = {
+  level: ReadingLevel;
+  scaleIndex: number;
+  /** The grown-up's level when these settings were saved. */
+  baseLevel: ReadingLevel;
+};
+
+const READER_KEY = 'wonderbook.reader.v1';
+
+function isReadingLevel(value: unknown): value is ReadingLevel {
+  return READING_LEVELS.includes(value as ReadingLevel);
+}
+
+/**
+ * Loads the kid's reader choices, defaulting to the grown-up's reading level.
+ * When a grown-up changes the level in Parents' Corner the saved override is
+ * dropped, so the new level actually takes effect instead of being ignored.
+ */
+export function loadReaderSettings(baseLevel: ReadingLevel): ReaderSettings {
+  const fallback: ReaderSettings = {
+    level: baseLevel,
+    scaleIndex: READER_SCALE_DEFAULT,
+    baseLevel,
+  };
+
+  try {
+    const raw = window.localStorage.getItem(READER_KEY);
+    if (!raw) return fallback;
+
+    const parsed = JSON.parse(raw) as Partial<ReaderSettings> | null;
+    if (!parsed || typeof parsed !== 'object') return fallback;
+
+    const level: ReadingLevel =
+      parsed.baseLevel === baseLevel && isReadingLevel(parsed.level)
+        ? parsed.level
+        : baseLevel;
+
+    const scaleIndex =
+      typeof parsed.scaleIndex === 'number' &&
+      Number.isInteger(parsed.scaleIndex) &&
+      parsed.scaleIndex >= 0 &&
+      parsed.scaleIndex < READER_FONT_SCALES.length
+        ? parsed.scaleIndex
+        : READER_SCALE_DEFAULT;
+
+    return {
+      level,
+      scaleIndex,
+      baseLevel,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveReaderSettings(settings: ReaderSettings): void {
+  try {
+    window.localStorage.setItem(READER_KEY, JSON.stringify(settings));
+  } catch {
+    // Storage unavailable: keep this session usable, just don't persist.
+  }
 }

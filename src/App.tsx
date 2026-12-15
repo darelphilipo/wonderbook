@@ -169,7 +169,7 @@ export default function App() {
           )}
 
           {activeTab === 'explore' ? (
-            <ExploreShelf />
+            <ExploreShelf readingLevel={preferences.readingLevel} />
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">

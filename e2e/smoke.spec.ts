@@ -610,6 +610,90 @@ test.describe('WonderBook app shell', () => {
     ).toBeVisible();
   });
 
+  test('reader toggles Explorer / Scholar text and grows type, then Back closes', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    let dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // Explorer text is the default because that is the grown-up's level.
+    const body = dialog.locator('[data-reader-body]');
+    await expect(body).toHaveText(whale.body);
+    await expect(dialog.locator('[data-reader-level="explorer"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    // Both tier buttons and both A−/A+ buttons are 56px+ kid targets.
+    for (const level of ['explorer', 'scholar'] as const) {
+      const box = await dialog
+        .locator(`[data-reader-level="${level}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    for (const size of ['smaller', 'larger'] as const) {
+      const box = await dialog
+        .locator(`[data-reader-font="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // The Scholar tier serves genuinely longer copy, not the same paragraph.
+    await dialog.locator('[data-reader-level="scholar"]').click();
+    await expect(dialog.locator('[data-reader-level="scholar"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(body).toHaveText(whale.scholarBody);
+
+    // A+ scales the story text; A− steps it back down below the baseline.
+    const fontSize = () =>
+      body.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    const baseSize = await fontSize();
+
+    await dialog.locator('[data-reader-font="larger"]').click();
+    expect(await fontSize()).toBeGreaterThan(baseSize);
+
+    await dialog.locator('[data-reader-font="smaller"]').click();
+    await dialog.locator('[data-reader-font="smaller"]').click();
+    expect(await fontSize()).toBeLessThan(baseSize);
+
+    // Android / browser Back closes the reader instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // The kid's tier + size choices are local-only and survive reopening.
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-reader-level="scholar"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(
+      await dialog
+        .locator('[data-reader-body]')
+        .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
+    ).toBeLessThan(baseSize);
+  });
+
   test('loads with zero third-party network requests', async ({ page }) => {    const externalRequests: string[] = [];
     page.on('request', (request) => {
       const url = new URL(request.url());

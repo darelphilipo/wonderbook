@@ -93,6 +93,15 @@
     "removeFavorite": "Remove {title} from favorites",
     "factsLabel": "Quick facts",
     "readerClose": "Back to exploring",
+    "readerLevelLabel": "Reading level",
+    "readerLevels": {
+      "explorer": "Explorer",
+      "scholar": "Scholar"
+    },
+    "readerTextLabel": "Text size",
+    "readerTextSmaller": "Smaller text",
+    "readerTextLarger": "Bigger text",
+    "readerTextStep": "Text {step} of {total}",
     "categories": {
       "animals": "Animals",
       "space": "Space & Science",
