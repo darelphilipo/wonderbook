@@ -1,0 +1,268 @@
+/* ---------- First-launch grown-up setup ---------- */
+
+.setup {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: calc(20px + env(safe-area-inset-top)) 16px
+    calc(20px + env(safe-area-inset-bottom));
+}
+
+.setup__card {
+  width: min(560px, 100%);
+  padding: 24px 22px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-card);
+}
+
+.setup__eyebrow {
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.setup__title {
+  margin-top: 4px;
+  color: var(--ink-primary);
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.setup__subtitle {
+  margin-top: 8px;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.setup__levels {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.setup__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setup__legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.setup__level {
+  --level-light: var(--jewel-explore-light);
+  --level-dark: var(--jewel-explore-dark);
+  --level-lip: var(--jewel-explore-lip);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.setup__level[data-level='scholar'] {
+  --level-light: var(--jewel-notebook-light);
+  --level-dark: var(--jewel-notebook-dark);
+  --level-lip: var(--jewel-notebook-lip);
+}
+
+.setup__level[data-selected='true'] {
+  border-color: var(--level-dark);
+  background: color-mix(in srgb, var(--level-light) 12%, var(--surface-card));
+  box-shadow: 0 3px 0 var(--level-lip);
+}
+
+.setup__level:focus-within {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.setup__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.setup__level-mark {
+  --medallion-light: var(--level-light);
+  --medallion-dark: var(--level-dark);
+  --medallion-lip: var(--level-lip);
+}
+
+.setup__level-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setup__level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.setup__level-name {
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.setup__level-age {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--level-light) 16%, var(--surface-card));
+  color: var(--level-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.setup__level-note {
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.setup__sizes {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.setup__size-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.setup__size {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--tap);
+  padding: 10px 6px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.setup__size[data-selected='true'] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface-card));
+  box-shadow: 0 3px 0 var(--brand-lip);
+}
+
+.setup__size:focus-within {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.setup__size-sample {
+  color: var(--ink-primary);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.setup__size[data-size='regular'] .setup__size-sample {
+  font-size: 1.1rem;
+}
+
+.setup__size[data-size='large'] .setup__size-sample {
+  font-size: 1.4rem;
+}
+
+.setup__size[data-size='xlarge'] .setup__size-sample {
+  font-size: 1.75rem;
+}
+
+.setup__size-name {
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.setup__size[data-selected='true'] .setup__size-name {
+  color: var(--brand-deep);
+}
+
+.setup__trust {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1.5px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.setup__cta {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.setup__cta svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Tablet: two-up grown-up setup ---------- */
+
+@media (min-width: 900px) {
+  .setup {
+    padding: 40px 32px;
+  }
+
+  .setup__card {
+    width: min(680px, 100%);
+    padding: 32px;
+  }
+
+  /* Two-up reading levels: setup card and Parents' Corner both use this. */
+  .setup__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
