@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -11,10 +11,12 @@ import { ParentsGate } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { copy } from './i18n';
 import {
+  applyTextSize,
   loadPreferences,
   savePreferences,
   type Preferences,
   type ReadingLevel,
+  type TextSize,
 } from './storage/preferences';
 import type { TabId } from './tabs';
 
@@ -30,10 +32,11 @@ export default function App() {
   const closeStory = useCallback(() => setStoryOpen(false), []);
 
   const completeSetup = useCallback(
-    (readingLevel: ReadingLevel) => {
+    (readingLevel: ReadingLevel, textSize: TextSize) => {
       const next: Preferences = {
         ...preferences,
         readingLevel,
+        textSize,
         setupComplete: true,
       };
       savePreferences(next);
@@ -42,10 +45,16 @@ export default function App() {
     [preferences],
   );
 
+  // Keep <html data-text-size> in sync with the grown-up's saved choice.
+  useEffect(() => {
+    applyTextSize(preferences.textSize);
+  }, [preferences.textSize]);
+
   if (!preferences.setupComplete) {
     return (
       <ParentSetup
         initialReadingLevel={preferences.readingLevel}
+        initialTextSize={preferences.textSize}
         onComplete={completeSetup}
       />
     );

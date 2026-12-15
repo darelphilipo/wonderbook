@@ -1,6 +1,7 @@
 # WonderBook — Autonomous Build Queue (v1.0 Beta — Ages 6–12)
 
 > Tasks tagged with `[research]` trigger Pre-Flight Reddit/Web UX research (`.autopilot/research/<id>.md`) automatically before coding.
+> **Complexity Gate:** `T1b-3` (native SQLite plugin) and `T2` (`@capacitor/haptics`) install/replace Capacitor native plugins, so they need `scripts/bundle-plan-context.mjs` + a human plan — small pure-web chunks are taken first.
 
 ## In Progress
 *(none)*
@@ -8,7 +9,7 @@
 ## Queue
 - [ ] **T1b-3:** Install `@capacitor-community/sqlite@8.1.1` (peer `core >=8`; ships `sqlcipher-android 4.17.0`; no `jeep-sqlite`); create `src/storage/sqliteBridge.ts` exporting lazy native-only `isNativeSqliteAvailable()`, `openNativeDb(dbName)`, and no-op `runPendingMigrations()` gated behind `Capacitor.isNativePlatform()`. Verify `npx cap sync android` + build + typecheck + smoke.
 - [ ] **T2:** Extend `useOverlayHistory` (exists in `src/hooks/useOverlayHistory.ts`) with optional double-tap-to-exit guard, global 1-tap Mute button, and `@capacitor/haptics` feedback; keep `e2e/smoke.spec.ts` < 45s.
-- [ ] **T3b [research]:** Extend Parent Setup with a font-size choice, a re-open/edit entry inside Parents' Corner, and route any Expansion Pack / Lifetime Pass CTA strictly behind the Birth-Year/Math Parent Gate; keep Kid Mode 100% padlock-free.
+- [ ] **T3b-2:** Add a re-open/edit entry inside Parents' Corner (behind the Birth-Year/Math gate) for reading level + text size, and route any Expansion Pack / Lifetime Pass CTA strictly behind the same gate; keep Kid Mode 100% padlock-free.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
 - [ ] **T5 [research]:** Build **Explore** tab: visual category grid, visible Search bar, Favorites shelf, and Article Reader with **Explorer (6–8)** / **Scholar (9–12)** reading toggle, `A- / A+` font controls, tap/pinch photo zoom lightbox, and opt-in Android TTS Read Aloud (`0.85x / 1.0x`) with graceful fallback when offline voice data is unavailable.
 - [ ] **T14a:** Create `scripts/build-starter-pack.mjs` to fetch 60 curated Starter articles (4 × 15) from Wikimedia REST + Action API (with NASA Public Domain & Smithsonian Open Access CC0 photo fallbacks), simplify into Explorer/Scholar tiers, WebP-compress real photos (`max 800px`, `q=78`, EXIF stripped), enforce a **strict commercial-safe license allowlist** (`CC0`, `Public Domain`, `CC BY`, `CC BY-SA` — hard-reject `NC`/`ND`), run a kid-safety text filter, and output `public/packs/starter/` with attribution metadata.
@@ -23,6 +24,7 @@
 - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
 
 ## Done
+- [x] **T3b-1:** Parent Setup adds a Regular / Large / Extra large text-size choice that live-previews and scales Kid Mode app-wide via `<html data-text-size>`; dual-viewport E2E (18 pass, 19.4s).
 - [x] **T3a:** First-launch Parent Setup picks Explorer/Scholar, saves locally, and hands to Kid Mode with zero purchase prompts; dual-viewport E2E (18 pass).
 - [x] **T1b-4:** `npm run verify:android` statically guards SDK 36, `AD_ID` removal, 16 KB `useLegacyPackaging = false`, AGP >= 8.5.1 and sqlite >= 7.0.1.
 - [x] **T2b:** Applied DESIGN_SYSTEM tokens + walnut/brass bar, Phosphor medallions, tactile buttons, Today's Discovery hero + Back-aware story; removed Kid Mode marketing copy.

@@ -7,8 +7,14 @@
   "setup": {
     "eyebrow": "Grown-ups' setup",
     "title": "Welcome to WonderBook",
-    "subtitle": "Choose a starting reading level. You can change it any time in Parents' Corner.",
+    "subtitle": "Choose a starting reading level and text size. You can change both any time in Parents' Corner.",
     "levelsLabel": "Reading level",
+    "textSizeLabel": "Text size",
+    "textSizes": {
+      "regular": "Regular",
+      "large": "Large",
+      "xlarge": "Extra large"
+    },
     "levels": {
       "explorer": {
         "label": "Explorer",

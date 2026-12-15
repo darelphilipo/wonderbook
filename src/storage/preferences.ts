@@ -1,9 +1,9 @@
 /**
- * Local-only app preferences (first-launch setup + reading level).
+ * Local-only app preferences (first-launch setup: reading level + text size).
  *
  * Stored under a versioned key so T4 can migrate it into SQLite without
- * wiping a family's chosen reading level. Every access is guarded because
- * private-mode WebViews can throw on localStorage.
+ * wiping a family's chosen reading level or text size. Every access is guarded
+ * because private-mode WebViews can throw on localStorage.
  */
 const STORAGE_KEY = 'wonderbook.preferences.v1';
 
@@ -11,18 +11,37 @@ export const READING_LEVELS = ['explorer', 'scholar'] as const;
 
 export type ReadingLevel = (typeof READING_LEVELS)[number];
 
+/** Grown-up text-size choice; scales every rem-based size in Kid Mode. */
+export const TEXT_SIZES = ['regular', 'large', 'xlarge'] as const;
+
+export type TextSize = (typeof TEXT_SIZES)[number];
+
 export type Preferences = {
   readingLevel: ReadingLevel;
+  textSize: TextSize;
   setupComplete: boolean;
 };
 
 export const DEFAULT_PREFERENCES: Preferences = {
   readingLevel: 'explorer',
+  textSize: 'regular',
   setupComplete: false,
 };
 
 function isReadingLevel(value: unknown): value is ReadingLevel {
   return READING_LEVELS.includes(value as ReadingLevel);
+}
+
+function isTextSize(value: unknown): value is TextSize {
+  return TEXT_SIZES.includes(value as TextSize);
+}
+
+/**
+ * Paints the text-size choice onto <html> so CSS can scale the whole app.
+ * Old saves without a `textSize` simply fall back to `regular`.
+ */
+export function applyTextSize(textSize: TextSize): void {
+  document.documentElement.dataset.textSize = textSize;
 }
 
 export function loadPreferences(): Preferences {
@@ -37,6 +56,9 @@ export function loadPreferences(): Preferences {
       readingLevel: isReadingLevel(parsed.readingLevel)
         ? parsed.readingLevel
         : DEFAULT_PREFERENCES.readingLevel,
+      textSize: isTextSize(parsed.textSize)
+        ? parsed.textSize
+        : DEFAULT_PREFERENCES.textSize,
       setupComplete: parsed.setupComplete === true,
     };
   } catch {

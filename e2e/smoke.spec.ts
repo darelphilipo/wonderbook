@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
+import { TEXT_SIZES } from '../src/storage/preferences';
 import { TAB_IDS } from '../src/tabs';
 
 const copy: Copy = en;
@@ -121,6 +122,84 @@ test.describe('WonderBook app shell', () => {
     );
     expect(JSON.parse(stored ?? '{}')).toEqual({
       readingLevel: 'scholar',
+      textSize: 'regular',
+      setupComplete: true,
+    });
+  });
+
+  test('grown-ups can pick a bigger text size that scales kid mode', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+
+    await expect(page.locator('.setup__size')).toHaveCount(TEXT_SIZES.length);
+
+    // Every size choice is a 56px+ touch target.
+    for (const size of TEXT_SIZES) {
+      const box = await page
+        .locator(`.setup__size[data-size="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // The three choices share one row on phone and tablet alike.
+    const regularBox = await page
+      .locator('.setup__size[data-size="regular"]')
+      .boundingBox();
+    const xlargeBox = await page
+      .locator('.setup__size[data-size="xlarge"]')
+      .boundingBox();
+    expect(Math.abs(xlargeBox!.y - regularBox!.y)).toBeLessThan(4);
+    expect(xlargeBox!.x).toBeGreaterThanOrEqual(
+      regularBox!.x + regularBox!.width,
+    );
+
+    const titleFontSize = () =>
+      page
+        .locator('.setup__title')
+        .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const regularTitleSize = await titleFontSize();
+
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    await expect(
+      page.getByRole('radio', { name: copy.setup.textSizes.xlarge }),
+    ).toBeChecked();
+
+    // Live preview scales the card before the hand-off.
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    expect(await titleFontSize()).toBeGreaterThan(regularTitleSize);
+
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    // Kid Mode body copy is measurably larger than the 17px baseline.
+    const bodyFontSize = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.body).fontSize),
+    );
+    expect(bodyFontSize).toBeGreaterThan(20);
+
+    // The choice survives a cold start.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toMatchObject({
+      textSize: 'xlarge',
       setupComplete: true,
     });
   });
