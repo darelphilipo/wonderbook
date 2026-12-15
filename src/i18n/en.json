@@ -130,7 +130,7 @@
     "eyebrow": "Grown-ups",
     "title": "Parents' Corner",
     "subtitle": "A quick check so only grown-ups open this area.",
-    "question": "What is {a} + {b}?",
+    "question": "What is {a} × {b}?",
     "answerLabel": "Your answer",
     "answerPlaceholder": "Type the sum",
     "submit": "Open Parents' Corner",

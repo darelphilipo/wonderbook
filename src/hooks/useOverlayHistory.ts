@@ -9,9 +9,10 @@ const EXIT_HINT_MS = 2000;
 /**
  * Module-level overlay bookkeeping shared by every overlay and the root guard.
  * Keeping it outside React avoids stale closures when two hooks react to the
- * same `popstate` event in the same tick.
+ * same `popstate` event in the same tick. The stack is ordered oldest-to-newest
+ * so nested overlays close one level per Back press.
  */
-let openOverlays = 0;
+let overlayStack: string[] = [];
 let exitGuardMounted = false;
 /** `history.back()` calls we made ourselves, so the guard stays quiet for them. */
 let programmaticBacks = 0;
@@ -42,13 +43,19 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
 
     const entryId = makeEntryId(OVERLAY_KEY);
     entryIdRef.current = entryId;
-    openOverlays += 1;
+    overlayStack.push(entryId);
 
     const { history } = window;
     history.pushState({ [OVERLAY_KEY]: entryId }, '');
 
     const handlePopState = () => {
-      // Browser/Android Back landed on the entry we pushed: dismiss the overlay.
+      const state = currentState();
+      // A programmatic Back from a child overlay landed on this overlay's own
+      // history entry, so this overlay must stay open.
+      if (state && state[OVERLAY_KEY] === entryId) return;
+      // Only the topmost overlay reacts to a single Back press.
+      if (overlayStack[overlayStack.length - 1] !== entryId) return;
+      // Browser/Android Back moved off the entry we pushed: dismiss this overlay.
       onCloseRef.current();
     };
 
@@ -56,11 +63,11 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
-      openOverlays = Math.max(0, openOverlays - 1);
+      overlayStack = overlayStack.filter((id) => id !== entryId);
       const state = currentState();
       // Closed from UI (not via Back): drop the entry we pushed. Tell the root
       // guard this Back is ours so it does not show "press Back again to leave".
-      if (state && state[OVERLAY_KEY] === entryIdRef.current) {
+      if (state && state[OVERLAY_KEY] === entryId) {
         if (exitGuardMounted) programmaticBacks += 1;
         history.back();
       }
@@ -119,7 +126,7 @@ export function useBackExitGuard(
       // Landed on a guard entry: an overlay just closed, so stay quiet.
       if (state && typeof state[EXIT_GUARD_KEY] === 'string') return;
       // An overlay is still open and owns this Back press.
-      if (openOverlays > 0) return;
+      if (overlayStack.length > 0) return;
 
       const now = Date.now();
       const isSecondTap = now - lastBackAtRef.current <= EXIT_HINT_MS;

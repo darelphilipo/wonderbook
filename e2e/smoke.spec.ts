@@ -402,11 +402,16 @@ test.describe('WonderBook app shell', () => {
       .click();
     await expect(dialog.getByRole('alert')).toBeVisible();
 
-    // Solving the fresh sum unlocks the grown-ups area.
+    // Solving the fresh product unlocks the grown-ups area.
     const question = await dialog.locator('label').innerText();
-    const numbers = question.match(/(\d+)\s*\+\s*(\d+)/);
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
     expect(numbers).not.toBeNull();
-    await input.fill(String(Number(numbers![1]) + Number(numbers![2])));
+    // Two-digit x single-digit multiplication, harder than simple addition.
+    expect(Number(numbers![1])).toBeGreaterThanOrEqual(12);
+    expect(Number(numbers![1])).toBeLessThanOrEqual(19);
+    expect(Number(numbers![2])).toBeGreaterThanOrEqual(3);
+    expect(Number(numbers![2])).toBeLessThanOrEqual(8);
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await dialog
       .getByRole('button', { name: copy.parents.submit })
       .click();
@@ -417,6 +422,33 @@ test.describe('WonderBook app shell', () => {
       .getByRole('button', { name: copy.parents.close })
       .click();
     await expect(dialog).toBeHidden();
+  });
+
+  test('nested overlays step back one level at a time', async ({ page }) => {
+    await page.goto('/');
+
+    // Open the Discovery story, then stack Parents' Corner on top of it.
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    await expect(story).toBeVisible();
+
+    await page.locator('[data-parents-trigger]').evaluate((node) => {
+      (node as HTMLButtonElement).click();
+    });
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+
+    // First Back closes only the top overlay, leaving the story open.
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(story).toBeVisible();
+
+    // The next Back closes the story itself instead of leaving the app.
+    await page.goBack();
+    await expect(story).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
   });
 
   test('parents corner lists bundled photo credits as plain text', async ({
@@ -434,9 +466,9 @@ test.describe('WonderBook app shell', () => {
 
     const input = dialog.getByRole('textbox');
     const question = await dialog.locator('label').innerText();
-    const numbers = question.match(/(\d+)\s*\+\s*(\d+)/);
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
     expect(numbers).not.toBeNull();
-    await input.fill(String(Number(numbers![1]) + Number(numbers![2])));
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await dialog
       .getByRole('button', { name: copy.parents.submit })
       .click();
@@ -514,9 +546,9 @@ test.describe('WonderBook app shell', () => {
 
     const input = dialog.getByRole('textbox');
     const question = await dialog.locator('label').innerText();
-    const numbers = question.match(/(\d+)\s*\+\s*(\d+)/);
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
     expect(numbers).not.toBeNull();
-    await input.fill(String(Number(numbers![1]) + Number(numbers![2])));
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await dialog
       .getByRole('button', { name: copy.parents.submit })
       .click();
@@ -621,10 +653,11 @@ test.describe('WonderBook app shell', () => {
     );
     await trigger.click();
     const freshQuestion = await dialog.locator('label').innerText();
-    const freshNumbers = freshQuestion.match(/(\d+)\s*\+\s*(\d+)/);
+    const freshNumbers = freshQuestion.match(/(\d+)\s*×\s*(\d+)/);
+    expect(freshNumbers).not.toBeNull();
     await dialog
       .getByRole('textbox')
-      .fill(String(Number(freshNumbers![1]) + Number(freshNumbers![2])));
+      .fill(String(Number(freshNumbers![1]) * Number(freshNumbers![2])));
     await dialog
       .getByRole('button', { name: copy.parents.submit })
       .click();

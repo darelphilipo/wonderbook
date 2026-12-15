@@ -15,9 +15,11 @@ type Challenge = {
 };
 
 function createChallenge(): Challenge {
-  const a = 3 + Math.floor(Math.random() * 7);
-  const b = 4 + Math.floor(Math.random() * 6);
-  return { a, b, answer: a + b };
+  // Two-digit x single-digit multiplication is hard enough for young kids to
+  // need a grown-up's help, while staying quick for adults to solve.
+  const a = 12 + Math.floor(Math.random() * 8);
+  const b = 3 + Math.floor(Math.random() * 6);
+  return { a, b, answer: a * b };
 }
 
 type PhotoCredit = {
