@@ -13,13 +13,14 @@ const SETUP_KEY = 'wonderbook.preferences.v1';
 test.describe('WonderBook app shell', () => {
   test.beforeEach(async ({ page }) => {
     // Existing shell tests start in Kid Mode; the setup spec opts out with ?setup=1.
+    // Seed only when absent so a grown-up's edit survives page.reload().
     await page.addInitScript((key) => {
-      if (!window.location.search.includes('setup=1')) {
-        window.localStorage.setItem(
-          key,
-          JSON.stringify({ readingLevel: 'explorer', setupComplete: true }),
-        );
-      }
+      if (window.location.search.includes('setup=1')) return;
+      if (window.localStorage.getItem(key)) return;
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({ readingLevel: 'explorer', setupComplete: true }),
+      );
     }, SETUP_KEY);
   });
 
@@ -369,8 +370,141 @@ test.describe('WonderBook app shell', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('loads with zero third-party network requests', async ({ page }) => {
-    const externalRequests: string[] = [];
+  test('grown-ups re-edit reading level and text size behind the gate', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    // Kid Mode never shows a purchase, upgrade or padlock prompt.
+    for (const phrase of [
+      'Expansion Pack',
+      'Lifetime Pass',
+      'Buy now',
+      'Upgrade',
+    ]) {
+      await expect(page.getByText(phrase, { exact: false })).toHaveCount(0);
+    }
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+
+    // The settings are gated: no editable controls until the sum is solved.
+    await expect(dialog.getByRole('radio')).toHaveCount(0);
+    await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
+
+    const input = dialog.getByRole('textbox');
+    const question = await dialog.locator('label').innerText();
+    const numbers = question.match(/(\d+)\s*\+\s*(\d+)/);
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) + Number(numbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+
+    const prefs = page.locator('[data-parents-prefs]');
+    await expect(prefs).toBeVisible();
+
+    // Current values are pre-selected, and every control is a 56px+ target.
+    await expect(
+      prefs.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.explorer.label),
+      }),
+    ).toBeChecked();
+    await expect(
+      prefs.getByRole('radio', { name: copy.setup.textSizes.regular }),
+    ).toBeChecked();
+
+    for (const size of TEXT_SIZES) {
+      const box = await prefs
+        .locator(`.setup__size[data-size="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    const explorerBox = await prefs
+      .locator('.setup__level[data-level="explorer"]')
+      .boundingBox();
+    const scholarBox = await prefs
+      .locator('.setup__level[data-level="scholar"]')
+      .boundingBox();
+    expect(explorerBox).not.toBeNull();
+    expect(scholarBox).not.toBeNull();
+
+    if (testInfo.project.name === 'tablet') {
+      expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
+      expect(scholarBox!.x).toBeGreaterThanOrEqual(
+        explorerBox!.x + explorerBox!.width,
+      );
+    } else {
+      expect(scholarBox!.y).toBeGreaterThanOrEqual(
+        explorerBox!.y + explorerBox!.height,
+      );
+    }
+
+    // Edits apply instantly to Kid Mode and persist locally.
+    await prefs.locator('.setup__size[data-size="xlarge"]').click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await prefs.locator('.setup__level[data-level="scholar"]').click();
+    await expect(
+      prefs.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.scholar.label),
+      }),
+    ).toBeChecked();
+
+    // Android / browser Back closes the overlay instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toMatchObject({
+      readingLevel: 'scholar',
+      textSize: 'xlarge',
+      setupComplete: true,
+    });
+
+    // The edits survive a cold start and the panel reopens on the new values.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await trigger.click();
+    const freshQuestion = await dialog.locator('label').innerText();
+    const freshNumbers = freshQuestion.match(/(\d+)\s*\+\s*(\d+)/);
+    await dialog
+      .getByRole('textbox')
+      .fill(String(Number(freshNumbers![1]) + Number(freshNumbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+    await expect(
+      page
+        .locator('[data-parents-prefs]')
+        .getByRole('radio', {
+          name: new RegExp(copy.setup.levels.scholar.label),
+        }),
+    ).toBeChecked();
+    await expect(
+      page
+        .locator('[data-parents-prefs]')
+        .getByRole('radio', { name: copy.setup.textSizes.xlarge }),
+    ).toBeChecked();
+  });
+
+  test('loads with zero third-party network requests', async ({ page }) => {    const externalRequests: string[] = [];
     page.on('request', (request) => {
       const url = new URL(request.url());
       if (!['127.0.0.1', 'localhost'].includes(url.hostname)) {

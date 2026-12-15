@@ -7,7 +7,7 @@ import {
 } from '@phosphor-icons/react';
 import { DiscoveryStory } from './components/DiscoveryStory';
 import { ParentSetup } from './components/ParentSetup';
-import { ParentsGate } from './components/ParentsGate';
+import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { copy } from './i18n';
 import {
@@ -44,6 +44,16 @@ export default function App() {
     },
     [preferences],
   );
+
+  // Grown-ups' edits from Parents' Corner (reading level + text size) persist
+  // immediately so the next cold start keeps the same choices.
+  const updatePreferences = useCallback((patch: PreferencePatch) => {
+    setPreferences((current) => {
+      const next: Preferences = { ...current, ...patch };
+      savePreferences(next);
+      return next;
+    });
+  }, []);
 
   // Keep <html data-text-size> in sync with the grown-up's saved choice.
   useEffect(() => {
@@ -168,7 +178,14 @@ export default function App() {
       <TabBar activeTab={activeTab} onChange={setActiveTab} />
 
       {storyOpen && <DiscoveryStory onClose={closeStory} />}
-      {parentsOpen && <ParentsGate onClose={closeParents} />}
+      {parentsOpen && (
+        <ParentsGate
+          onClose={closeParents}
+          readingLevel={preferences.readingLevel}
+          textSize={preferences.textSize}
+          onPreferencesChange={updatePreferences}
+        />
+      )}
     </div>
   );
 }

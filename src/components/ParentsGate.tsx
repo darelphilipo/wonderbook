@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
+import {
+  READING_LEVELS,
+  TEXT_SIZES,
+  type ReadingLevel,
+  type TextSize,
+} from '../storage/preferences';
 
 type Challenge = {
   a: number;
@@ -14,15 +20,31 @@ function createChallenge(): Challenge {
   return { a, b, answer: a + b };
 }
 
+export type PreferencePatch = {
+  readingLevel?: ReadingLevel;
+  textSize?: TextSize;
+};
+
 type ParentsGateProps = {
   onClose: () => void;
+  readingLevel: ReadingLevel;
+  textSize: TextSize;
+  onPreferencesChange: (patch: PreferencePatch) => void;
 };
 
 /**
  * Parental gate (never press-and-hold): a birth-year style math check keeps
- * kids out of Parents' Corner. Back navigation is handled by useOverlayHistory.
+ * kids out of Parents' Corner. Only after the sum is solved does the grown-ups
+ * area open, where reading level and text size can be re-edited. Every
+ * purchase, restore or review CTA belongs behind this same gate — Kid Mode
+ * never renders one. Back navigation is handled by useOverlayHistory.
  */
-export function ParentsGate({ onClose }: ParentsGateProps) {
+export function ParentsGate({
+  onClose,
+  readingLevel,
+  textSize,
+  onPreferencesChange,
+}: ParentsGateProps) {
   const [challenge, setChallenge] = useState<Challenge>(createChallenge);
   const [value, setValue] = useState('');
   const [wrongAttempt, setWrongAttempt] = useState(false);
@@ -85,12 +107,90 @@ export function ParentsGate({ onClose }: ParentsGateProps) {
             <p className="overlay__subtitle" id="parents-subtitle">
               {copy.parents.welcomeTitle}
             </p>
-            <p className="overlay__body">{copy.parents.welcomeBody}</p>
-            <button
-              type="button"
-              className="button-primary"
-              onClick={onClose}
-            >
+            <p className="overlay__body">{copy.parents.settingsBody}</p>
+
+            <div className="parents-prefs" data-parents-prefs>
+              <fieldset className="setup__levels">
+                <legend className="setup__legend">
+                  {copy.parents.readingLevelLabel}
+                </legend>
+                <div className="setup__options">
+                  {READING_LEVELS.map((level) => {
+                    const levelCopy = copy.setup.levels[level];
+                    const isSelected = readingLevel === level;
+
+                    return (
+                      <label
+                        key={level}
+                        className="setup__level"
+                        data-level={level}
+                        data-selected={isSelected}
+                      >
+                        <input
+                          className="setup__radio"
+                          type="radio"
+                          name="parents-reading-level"
+                          value={level}
+                          checked={isSelected}
+                          onChange={() =>
+                            onPreferencesChange({ readingLevel: level })
+                          }
+                        />
+                        <span className="setup__level-text">
+                          <span className="setup__level-head">
+                            <span className="setup__level-name">
+                              {levelCopy.label}
+                            </span>
+                            <span className="setup__level-age">
+                              {levelCopy.age}
+                            </span>
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="setup__sizes">
+                <legend className="setup__legend">
+                  {copy.parents.textSizeLabel}
+                </legend>
+                <div className="setup__size-options">
+                  {TEXT_SIZES.map((size) => {
+                    const isSelected = textSize === size;
+
+                    return (
+                      <label
+                        key={size}
+                        className="setup__size"
+                        data-size={size}
+                        data-selected={isSelected}
+                      >
+                        <input
+                          className="setup__radio"
+                          type="radio"
+                          name="parents-text-size"
+                          value={size}
+                          checked={isSelected}
+                          onChange={() => onPreferencesChange({ textSize: size })}
+                        />
+                        <span className="setup__size-sample" aria-hidden="true">
+                          Aa
+                        </span>
+                        <span className="setup__size-name">
+                          {copy.setup.textSizes[size]}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <p className="parents-prefs__saved">{copy.parents.saved}</p>
+            </div>
+
+            <button type="button" className="button-primary" onClick={onClose}>
               {copy.parents.close}
             </button>
           </>

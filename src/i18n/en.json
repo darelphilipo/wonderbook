@@ -105,7 +105,10 @@
     "submit": "Open Parents' Corner",
     "wrong": "That sum isn't right. Here's a new one.",
     "welcomeTitle": "You're in the grown-ups' area",
-    "welcomeBody": "Reading logs, screen-time limits, sibling profiles and offline expansion packs arrive with the family tools.",
+    "settingsBody": "Pick a reading level or text size and Kid Mode updates straight away. Expansion packs, reading logs, screen-time limits and profile tools stay behind this same gate.",
+    "readingLevelLabel": "Reading level",
+    "textSizeLabel": "Text size",
+    "saved": "Saved on this device only — no accounts, no cloud, no tracking.",
     "close": "Back to exploring"
   }
 }
