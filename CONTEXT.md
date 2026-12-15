@@ -39,6 +39,7 @@
 
 - **Reader top bar (T-FIX3c):** `ArticleReader` puts A−/A+ in one sticky `.reader__bar` beside the shared 56px X above the hero, so the story text follows the hook with no tool row in between; on phones the hero plate caps at 140px (`max-height`) and the body starts inside the first half of the panel.
 - **Overlay close chrome (T-FIX3a):** `src/components/OverlayChrome.tsx` exports one `OverlayCloseButton` (56px sticky top-right X, `aria-label` `copy.app.closeOverlay`, `data-overlay-close`) and `dismissOnBackdrop()` (pointer-down on the dim backdrop only, so a drag never closes a story). All three dialogs use both; the X sits inside the scrolling panel so long stories never hide the way out, and `.story__head` reserves 48px so its title stays clear of it.
+- **Dialog polish (T-FIX3b):** Gate copy uses "Type the answer" / "That answer isn't right" and US "Colors"; ParentsGate buttons use `.wb-btn`, unlock calls `hapticSuccess()`, Explore cards/categories/favorites call `hapticTap()`, and parents credits load only after unlock with both article + Blue Marble attributions.
 
 ## Known Roadblocks & Gotchas
 - **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.

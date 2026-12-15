@@ -79,7 +79,7 @@
       "chips": ["Draw", "Fact cards", "My entries"],
       "card": {
         "badge": "New pages coming",
-        "note": "Colours, fact cards and stamps are on the way."
+        "note": "Colors, fact cards and stamps are on the way."
       }
     }
   },
@@ -133,9 +133,9 @@
     "subtitle": "A quick check so only grown-ups open this area.",
     "question": "What is {a} × {b}?",
     "answerLabel": "Your answer",
-    "answerPlaceholder": "Type the sum",
+    "answerPlaceholder": "Type the answer",
     "submit": "Open Parents' Corner",
-    "wrong": "That sum isn't right. Here's a new one.",
+    "wrong": "That answer isn't right. Here's a new one.",
     "welcomeTitle": "You're in the grown-ups' area",
     "settingsBody": "Pick a reading level or text size and Kid Mode updates straight away. Expansion packs, reading logs, screen-time limits and profile tools stay behind this same gate.",
     "readingLevelLabel": "Reading level",

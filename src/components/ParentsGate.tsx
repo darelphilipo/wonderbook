@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
+import { hapticSuccess } from '../platform/haptics';
 import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
 import {
   READING_LEVELS,
@@ -24,7 +25,6 @@ function createChallenge(): Challenge {
 }
 
 type PhotoCredit = {
-  file: string;
   article: string;
   title: string;
   author: string;
@@ -36,7 +36,33 @@ export type PreferencePatch = {
   textSize?: TextSize;
 };
 
-const CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
+const ARTICLES_CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
+const DISCOVERY_CREDITS_URL = `${import.meta.env.BASE_URL}media/discovery/attribution.json`;
+
+function toPhotoCredit(raw: unknown): PhotoCredit | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const record = raw as Record<string, unknown>;
+  if (
+    typeof record.title !== 'string' ||
+    typeof record.author !== 'string' ||
+    typeof record.license !== 'string'
+  ) {
+    return null;
+  }
+  const article =
+    typeof record.article === 'string'
+      ? record.article
+      : typeof record.file === 'string'
+        ? (record.file.split('/').pop()?.replace(/\.[^.]+$/, '') ?? '')
+        : '';
+  if (!article) return null;
+  return {
+    article,
+    title: record.title,
+    author: record.author,
+    license: record.license,
+  };
+}
 
 type ParentsGateProps = {
   onClose: () => void;
@@ -70,27 +96,32 @@ export function ParentsGate({
   useOverlayHistory(true, onClose);
 
   useEffect(() => {
-    // Bundled local JSON only: credits never touch the network beyond the app.
+    // Bundled local JSON only, and only after the gate is solved so credits
+    // never load while the locked gate is on screen.
+    if (!unlocked) return;
     let cancelled = false;
 
     const loadCredits = async () => {
       try {
-        const response = await fetch(CREDITS_URL);
-        if (!response.ok) throw new Error(`Credits ${response.status}`);
-        const data: unknown = await response.json();
-        if (cancelled) return;
-        if (!Array.isArray(data)) throw new Error('Credits format');
-        setCredits(
-          data.filter(
-            (item): item is PhotoCredit =>
-              Boolean(item) &&
-              typeof item === 'object' &&
-              typeof (item as PhotoCredit).title === 'string' &&
-              typeof (item as PhotoCredit).author === 'string' &&
-              typeof (item as PhotoCredit).license === 'string' &&
-              typeof (item as PhotoCredit).article === 'string',
-          ),
+        const responses = await Promise.all([
+          fetch(ARTICLES_CREDITS_URL),
+          fetch(DISCOVERY_CREDITS_URL),
+        ]);
+        for (const response of responses) {
+          if (!response.ok) throw new Error(`Credits ${response.status}`);
+        }
+        const creditPayloads: unknown[] = await Promise.all(
+          responses.map((response) => response.json()),
         );
+        const [articlesData, discoveryData] = creditPayloads;
+        if (!Array.isArray(articlesData)) throw new Error('Credits format');
+        const rawCredits: unknown[] = [...articlesData, discoveryData];
+        const parsed = rawCredits.map(toPhotoCredit);
+        if (parsed.some((credit) => credit === null)) {
+          throw new Error('Credits format');
+        }
+        if (cancelled) return;
+        setCredits(parsed as PhotoCredit[]);
       } catch {
         if (!cancelled) setCreditsError(true);
       }
@@ -100,7 +131,7 @@ export function ParentsGate({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [unlocked]);
 
   useEffect(() => {
     // Focus the panel, not the text field: auto-focusing the field pops the
@@ -140,6 +171,7 @@ export function ParentsGate({
     if (Number(value) === challenge.answer) {
       setWrongAttempt(false);
       setUnlocked(true);
+      void hapticSuccess();
       return;
     }
     setWrongAttempt(true);
@@ -268,7 +300,7 @@ export function ParentsGate({
                 <ul className="parents-credits__list">
                   {credits.map((credit) => (
                     <li
-                      key={credit.article || credit.file}
+                      key={credit.article}
                       className="parents-credits__item"
                       data-photo-credit={credit.article}
                     >
@@ -297,7 +329,11 @@ export function ParentsGate({
               )}
             </section>
 
-            <button type="button" className="button-primary" onClick={onClose}>
+            <button
+              type="button"
+              className="wb-btn wb-btn--gold overlay__dismiss"
+              onClick={onClose}
+            >
               {copy.parents.close}
             </button>
           </>
@@ -333,7 +369,7 @@ export function ParentsGate({
                   {copy.parents.wrong}
                 </p>
               )}
-              <button type="submit" className="button-primary">
+              <button type="submit" className="wb-btn wb-btn--gold gate__submit">
                 {copy.parents.submit}
               </button>
             </form>
@@ -343,7 +379,7 @@ export function ParentsGate({
         {!unlocked && (
           <button
             type="button"
-            className="button-ghost overlay__dismiss"
+            className="wb-btn wb-btn--ghost overlay__dismiss"
             onClick={onClose}
           >
             {copy.parents.close}

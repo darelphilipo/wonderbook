@@ -10,7 +10,7 @@
 - **Wild Sound Lab:** Exotic wildlife audio soundboard with acoustic facts and a timed Guess the Sound challenge.
 - **Top 10:** Curated Guinness-style Record-Breaker lists linked directly to offline articles.
 - **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker.
-- **Parents' Corner:** Birth-year/math gate using two-digit × single-digit multiplication (re-edit reading level + text size inside it, plus the bundled photo credits as plain text) with Daily Reading Log, Screen-Time Timer, Read Myself Only toggle, Profile Manager, Local Data Reset, and one-time bundled Offline Expansion Packs — every purchase CTA stays behind the same gate, so Kid Mode has zero padlocks.
+- **Parents' Corner:** Birth-year/math gate using two-digit × single-digit multiplication (re-edit reading level + text size inside it, plus the bundled article and Today's Discovery photo credits as plain text, loaded only after unlock) with Daily Reading Log, Screen-Time Timer, Read Myself Only toggle, Profile Manager, Local Data Reset, and one-time bundled Offline Expansion Packs — every purchase CTA stays behind the same gate, so Kid Mode has zero padlocks.
 
 ### Run the Web Shell Locally
 ```bash

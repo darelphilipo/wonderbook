@@ -442,6 +442,10 @@ test.describe('WonderBook explore feature', () => {
     };
     walk({ copy, articles: STARTER_ARTICLES }, 'bundled');
 
+    // US spelling stays consistent across Kid Mode copy.
+    expect(JSON.stringify(copy)).not.toContain('Colour');
+    expect(copy.tabs.notebook.card.note).toContain('Colors');
+
     await page.goto('/');
 
     // The shortest shelf label, so it never slides under the count badge.

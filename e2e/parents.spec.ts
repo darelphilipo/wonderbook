@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
+import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
 import { SETUP_KEY, copy, seedKidMode } from './helpers';
 
 test.describe('WonderBook grown-up setup and Parents Corner', () => {
@@ -191,17 +192,34 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('parents corner lists bundled photo credits as plain text', async ({
     page,
   }, testInfo) => {
+    const creditRequests: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('attribution.json')) {
+        creditRequests.push(request.url());
+      }
+    });
+
     await page.goto('/');
 
     // Credits stay out of Kid Mode until the parental gate is solved.
     await expect(page.locator('[data-parents-credits]')).toHaveCount(0);
+    expect(creditRequests).toEqual([]);
 
     await page.getByRole('button', { name: copy.parents.open }).click();
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('[data-parents-credits]')).toHaveCount(0);
+    expect(creditRequests).toEqual([]);
 
     const input = dialog.getByRole('textbox');
+    await expect(input).toHaveAttribute(
+      'placeholder',
+      copy.parents.answerPlaceholder,
+    );
+    expect(copy.parents.answerPlaceholder).toBe('Type the answer');
+    expect(copy.parents.wrong).toBe(
+      "That answer isn't right. Here's a new one.",
+    );
     const question = await dialog.locator('label').innerText();
     const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
     expect(numbers).not.toBeNull();
@@ -215,10 +233,17 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       credits.getByRole('heading', { name: copy.parents.creditsTitle }),
     ).toBeVisible();
+    expect(creditRequests).toHaveLength(2);
+    expect(creditRequests.some((url) => url.includes('/media/articles/'))).toBe(
+      true,
+    );
+    expect(creditRequests.some((url) => url.includes('/media/discovery/'))).toBe(
+      true,
+    );
 
-    // Every bundled photo plate is credited with author and license.
+    // Every bundled photo plate plus the Discovery hero is credited.
     const items = credits.locator('[data-photo-credit]');
-    await expect(items).toHaveCount(attribution.length);
+    await expect(items).toHaveCount(attribution.length + 1);
     for (const credit of attribution) {
       const item = credits.locator(
         `[data-photo-credit="${credit.article}"]`,
@@ -227,6 +252,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await expect(item).toContainText(credit.author);
       await expect(item).toContainText(credit.license);
     }
+    const discoveryCredit = credits.locator(
+      '[data-photo-credit="blue-marble"]',
+    );
+    await expect(discoveryCredit).toContainText(discoveryAttribution.title);
+    await expect(discoveryCredit).toContainText(discoveryAttribution.author);
+    await expect(discoveryCredit).toContainText(discoveryAttribution.license);
 
     // Attribution is plain, non-clickable text so Kid Mode stays link-free.
     await expect(
@@ -266,6 +297,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await trigger.click();
     await expect(dialog).toBeVisible();
+
+    // Parents' Corner buttons share the tactile .wb-btn styling.
+    await expect(
+      dialog.getByRole('button', { name: copy.parents.submit }),
+    ).toHaveClass(/wb-btn/);
+    await expect(
+      dialog.getByRole('button', { name: copy.parents.close }),
+    ).toHaveClass(/wb-btn/);
 
     // The X is the same 56px kid target the story dialogs use.
     const close = dialog.locator('[data-overlay-close]');

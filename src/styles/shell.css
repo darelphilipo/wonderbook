@@ -666,6 +666,10 @@
   font-weight: 700;
 }
 
+.gate__submit {
+  width: 100%;
+}
+
 .overlay__panel .button-ghost {
   width: 100%;
   margin-top: 14px;

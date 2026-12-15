@@ -33,6 +33,7 @@ import {
 } from '../content/explore';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
+import { hapticTap } from '../platform/haptics';
 import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
 import type { ReadingLevel } from '../storage/preferences';
 
@@ -73,6 +74,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const closeArticle = useCallback(() => setOpenArticleId(null), []);
 
   const toggleFavorite = (id: string) => {
+    void hapticTap();
     setFavorites((current) => {
       const next = current.includes(id)
         ? current.filter((saved) => saved !== id)
@@ -133,7 +135,10 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           data-category="all"
           data-active={category === 'all'}
           aria-pressed={category === 'all'}
-          onClick={() => setCategory('all')}
+          onClick={() => {
+            void hapticTap();
+            setCategory('all');
+          }}
         >
           <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
             <SquaresFour weight="duotone" focusable="false" />
@@ -153,7 +158,10 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
               data-category={id}
               data-active={category === id}
               aria-pressed={category === id}
-              onClick={() => setCategory(id)}
+              onClick={() => {
+                void hapticTap();
+                setCategory(id);
+              }}
             >
               <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
                 <Icon weight="duotone" focusable="false" />
@@ -211,7 +219,10 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
                 className="shelf-card__open"
                 data-article-open={article.id}
                 aria-haspopup="dialog"
-                onClick={() => setOpenArticleId(article.id)}
+                onClick={() => {
+                  void hapticTap();
+                  setOpenArticleId(article.id);
+                }}
               >
                 <span className="shelf-card__media">
                   <img
