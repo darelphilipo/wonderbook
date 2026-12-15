@@ -1,0 +1,414 @@
+import { expect, test } from '@playwright/test';
+import { STARTER_ARTICLES } from '../src/content/explore';
+import { TEXT_SIZES } from '../src/storage/preferences';
+import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
+import { SETUP_KEY, copy, seedKidMode } from './helpers';
+
+test.describe('WonderBook grown-up setup and Parents Corner', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('first launch lets a grown-up pick a reading level, then hands to kid', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/?setup=1');
+
+    const setup = page.locator('[data-parent-setup]');
+    await expect(setup).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.setup.title }),
+    ).toBeVisible();
+    // No Kid Mode chrome leaks onto the grown-up setup screen.
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toHaveCount(0);
+    await expect(page.getByText(copy.setup.trust)).toBeVisible();
+
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+    const ctaBox = await cta.boundingBox();
+    expect(ctaBox).not.toBeNull();
+    expect(ctaBox!.height).toBeGreaterThanOrEqual(56);
+
+    const explorer = page.locator('.setup__level[data-level="explorer"]');
+    const scholar = page.locator('.setup__level[data-level="scholar"]');
+    const explorerBox = await explorer.boundingBox();
+    const scholarBox = await scholar.boundingBox();
+    expect(explorerBox).not.toBeNull();
+    expect(scholarBox).not.toBeNull();
+
+    if (testInfo.project.name === 'tablet') {
+      // Tablet lays the two reading levels side by side in the wide card.
+      expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
+      expect(scholarBox!.x).toBeGreaterThanOrEqual(
+        explorerBox!.x + explorerBox!.width,
+      );
+    } else {
+      // Phone stacks them in a single readable column.
+      expect(scholarBox!.y).toBeGreaterThanOrEqual(
+        explorerBox!.y + explorerBox!.height,
+      );
+    }
+
+    await scholar.click();
+    await expect(
+      page.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.scholar.label),
+      }),
+    ).toBeChecked();
+
+    await cta.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toBeVisible();
+    await expect(setup).toHaveCount(0);
+
+    // The grown-up's choice is remembered for the next cold start.
+    await page.reload();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(setup).toHaveCount(0);
+
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toEqual({
+      readingLevel: 'scholar',
+      textSize: 'regular',
+      setupComplete: true,
+    });
+  });
+
+  test('grown-ups can pick a bigger text size that scales kid mode', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+
+    await expect(page.locator('.setup__size')).toHaveCount(TEXT_SIZES.length);
+
+    // Every size choice is a 56px+ touch target.
+    for (const size of TEXT_SIZES) {
+      const box = await page
+        .locator(`.setup__size[data-size="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // The three choices share one row on phone and tablet alike.
+    const regularBox = await page
+      .locator('.setup__size[data-size="regular"]')
+      .boundingBox();
+    const xlargeBox = await page
+      .locator('.setup__size[data-size="xlarge"]')
+      .boundingBox();
+    expect(Math.abs(xlargeBox!.y - regularBox!.y)).toBeLessThan(4);
+    expect(xlargeBox!.x).toBeGreaterThanOrEqual(
+      regularBox!.x + regularBox!.width,
+    );
+
+    const titleFontSize = () =>
+      page
+        .locator('.setup__title')
+        .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const regularTitleSize = await titleFontSize();
+
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    await expect(
+      page.getByRole('radio', { name: copy.setup.textSizes.xlarge }),
+    ).toBeChecked();
+
+    // Live preview scales the card before the hand-off.
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    expect(await titleFontSize()).toBeGreaterThan(regularTitleSize);
+
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    // Kid Mode body copy is measurably larger than the 17px baseline.
+    const bodyFontSize = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.body).fontSize),
+    );
+    expect(bodyFontSize).toBeGreaterThan(20);
+
+    // The choice survives a cold start.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toMatchObject({
+      textSize: 'xlarge',
+      setupComplete: true,
+    });
+  });
+
+  test('nested overlays step back one level at a time', async ({ page }) => {
+    await page.goto('/');
+
+    // Open the Discovery story, then stack Parents' Corner on top of it.
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    await expect(story).toBeVisible();
+
+    await page.locator('[data-parents-trigger]').evaluate((node) => {
+      (node as HTMLButtonElement).click();
+    });
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+
+    // First Back closes only the top overlay, leaving the story open.
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(story).toBeVisible();
+
+    // The next Back closes the story itself instead of leaving the app.
+    await page.goBack();
+    await expect(story).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+  });
+
+  test('parents corner lists bundled photo credits as plain text', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    // Credits stay out of Kid Mode until the parental gate is solved.
+    await expect(page.locator('[data-parents-credits]')).toHaveCount(0);
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-parents-credits]')).toHaveCount(0);
+
+    const input = dialog.getByRole('textbox');
+    const question = await dialog.locator('label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+
+    const credits = page.locator('[data-parents-credits]');
+    await expect(credits).toBeVisible();
+    await expect(
+      credits.getByRole('heading', { name: copy.parents.creditsTitle }),
+    ).toBeVisible();
+
+    // Every bundled photo plate is credited with author and license.
+    const items = credits.locator('[data-photo-credit]');
+    await expect(items).toHaveCount(attribution.length);
+    for (const credit of attribution) {
+      const item = credits.locator(
+        `[data-photo-credit="${credit.article}"]`,
+      );
+      await expect(item).toContainText(credit.title);
+      await expect(item).toContainText(credit.author);
+      await expect(item).toContainText(credit.license);
+    }
+
+    // Attribution is plain, non-clickable text so Kid Mode stays link-free.
+    await expect(
+      credits.locator('a, button, [role="link"], [tabindex]'),
+    ).toHaveCount(0);
+    await expect(credits).not.toContainText('—');
+    const fit = await credits.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+
+    // Phone stacks the credit cards; tablet pairs them in two columns.
+    const firstBox = await items.nth(0).boundingBox();
+    const secondBox = await items.nth(1).boundingBox();
+    expect(firstBox).not.toBeNull();
+    expect(secondBox).not.toBeNull();
+    if (testInfo.project.name === 'tablet') {
+      expect(Math.abs(secondBox!.y - firstBox!.y)).toBeLessThan(4);
+      expect(secondBox!.x).toBeGreaterThanOrEqual(firstBox!.x + firstBox!.width);
+    } else {
+      expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
+    }
+
+    // Android / browser Back still closes the unlocked Parents' Corner.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('grown-ups re-edit reading level and text size behind the gate', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    // Kid Mode never shows a purchase, upgrade or padlock prompt.
+    for (const phrase of [
+      'Expansion Pack',
+      'Lifetime Pass',
+      'Buy now',
+      'Upgrade',
+    ]) {
+      await expect(page.getByText(phrase, { exact: false })).toHaveCount(0);
+    }
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+
+    // The settings are gated: no editable controls until the sum is solved.
+    await expect(dialog.getByRole('radio')).toHaveCount(0);
+    await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
+
+    const input = dialog.getByRole('textbox');
+    const question = await dialog.locator('label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+
+    const prefs = page.locator('[data-parents-prefs]');
+    await expect(prefs).toBeVisible();
+
+    // Current values are pre-selected, and every control is a 56px+ target.
+    await expect(
+      prefs.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.explorer.label),
+      }),
+    ).toBeChecked();
+    await expect(
+      prefs.getByRole('radio', { name: copy.setup.textSizes.regular }),
+    ).toBeChecked();
+
+    for (const size of TEXT_SIZES) {
+      const box = await prefs
+        .locator(`.setup__size[data-size="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    const explorerBox = await prefs
+      .locator('.setup__level[data-level="explorer"]')
+      .boundingBox();
+    const scholarBox = await prefs
+      .locator('.setup__level[data-level="scholar"]')
+      .boundingBox();
+    expect(explorerBox).not.toBeNull();
+    expect(scholarBox).not.toBeNull();
+
+    if (testInfo.project.name === 'tablet') {
+      expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
+      expect(scholarBox!.x).toBeGreaterThanOrEqual(
+        explorerBox!.x + explorerBox!.width,
+      );
+    } else {
+      expect(scholarBox!.y).toBeGreaterThanOrEqual(
+        explorerBox!.y + explorerBox!.height,
+      );
+    }
+
+    // Edits apply instantly to Kid Mode and persist locally.
+    await prefs.locator('.setup__size[data-size="xlarge"]').click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await prefs.locator('.setup__level[data-level="scholar"]').click();
+    await expect(
+      prefs.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.scholar.label),
+      }),
+    ).toBeChecked();
+
+    // Android / browser Back closes the overlay instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+
+    // The new level flows straight into the reader: no per-story switch, and
+    // the taller Explorer / Scholar row no longer pushes the title down.
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(reader.locator('[data-reader-body]')).toHaveText(
+      whale.scholarBody,
+    );
+    await expect(reader.locator('[data-reader-level]')).toHaveCount(0);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toMatchObject({
+      readingLevel: 'scholar',
+      textSize: 'xlarge',
+      setupComplete: true,
+    });
+
+    // The edits survive a cold start and the panel reopens on the new values.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await trigger.click();
+    const freshQuestion = await dialog.locator('label').innerText();
+    const freshNumbers = freshQuestion.match(/(\d+)\s*×\s*(\d+)/);
+    expect(freshNumbers).not.toBeNull();
+    await dialog
+      .getByRole('textbox')
+      .fill(String(Number(freshNumbers![1]) * Number(freshNumbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+    await expect(
+      page
+        .locator('[data-parents-prefs]')
+        .getByRole('radio', {
+          name: new RegExp(copy.setup.levels.scholar.label),
+        }),
+    ).toBeChecked();
+    await expect(
+      page
+        .locator('[data-parents-prefs]')
+        .getByRole('radio', { name: copy.setup.textSizes.xlarge }),
+    ).toBeChecked();
+  });
+});

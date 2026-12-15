@@ -6,7 +6,7 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX2:** Refactor `src/styles/app.css` (currently ~1,468 lines) into clean feature stylesheets (`shell.css`, `setup.css`, `explore.css`, `parents.css`) imported in `main.tsx`, and split detailed feature tests out of `e2e/smoke.spec.ts` into `e2e/explore.spec.ts` and `e2e/parents.spec.ts` so `e2e/smoke.spec.ts` stays a fast (< 15s) 6–8 test critical-path smoke check.
+- [ ] **T-FIX2a:** Refactor `src/styles/app.css` (~1,640 lines) into clean feature stylesheets (`shell.css`, `setup.css`, `explore.css`, `parents.css`) imported in `main.tsx` (CSS-only refactor; no visual changes).
 - [ ] **T-FIX3 (Dialog UX, Haptics & Copy Polish):** Add backdrop-tap dismissal and a 56px top-right X close button to DiscoveryStory, ArticleReader, and ParentsGate; tuck ArticleReader A-/A+ into a compact top bar so story text sits higher on 390x844 phones; fix stale multiplication gate copy in src/i18n/en.json ("Type the answer" / "That answer isn't right") and align US spelling ("Colors"); call hapticSuccess() on ParentsGate unlock and hapticTap() on Explore cards/categories/favorites; style ParentsGate buttons with wb-btn classes; load photo credits only after unlock and include public/media/discovery/attribution.json (Blue Marble). Update dual-viewport Playwright tests.
 - [ ] **T-LEARN1 (Curiosity Loop, Daily Discovery & Word to Know):** Rotate Today's Discovery deterministically by local date from bundled stories (100% offline); add 2 "Keep exploring" related story cards at the bottom of ArticleReader (tapping opens the next story at scrollTop 0); add a "Word to know" mini-glossary field (`glossary: { word, meaning }[]`) to ExploreArticle, populate 1-2 kid-simple definitions for all 12 Starter stories, and render them in ArticleReader. Update dual-viewport Playwright tests (Phone 390x844 + Tablet 1024x768). Zero em dashes in Kid Mode copy.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
@@ -25,6 +25,7 @@
 - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
 
 ## Done
+- [x] **T-FIX2b:** Split detailed tests into `e2e/explore.spec.ts` + `e2e/parents.spec.ts` with shared helpers; 7-test dual-viewport smoke runs in 14.2s (all 34 pass).
 - [x] **T-FIX1:** Parents' gate now asks two-digit × single-digit multiplication; `useOverlayHistory` keeps an overlay ID stack so nested overlays step Back one level at a time.
 - [x] **T-FIX0d:** Parents' Corner lists all 12 bundled photo credits (title, author, license) as plain non-clickable text; dual-viewport smoke (32 pass, 54.6s) asserts credits and Back.
 - [x] **T-FIX0e:** *The Honeybee Dance* now sits on the `animals` shelf with its animal badge/medallion; dual-viewport smoke (30 pass, 41.6s) checks it is filtered out of Space and shown in Animals.

@@ -10,7 +10,7 @@
 - **Frontend:** Vite + React + TypeScript (`src/i18n/en.json` for all UI copy; `public/privacy.html` hosted on GitHub Pages).
 - **Android Native:** Capacitor (`targetSdk 36`, `compileSdk 36`, AGP `>= 8.5.1`, NDK `>= r28`) + `@capacitor-community/sqlite >= 7.0.1` (16 KB ELF aligned; IndexedDB web fallback) + `@capacitor-community/text-to-speech` + `@capacitor/haptics`.
 - **Manifest Compliance:** Explicitly strip `com.google.android.gms.permission.AD_ID` via `tools:node="remove"`; verified automatically in `build-aab.yml`.
-- **Testing:** Playwright dual-viewport (`phone` `390x844`, `tablet` `1024x768`). Tier-1 `e2e/smoke.spec.ts` runs every push; full regression + debug APK runs every 5th push; signed `.aab` builds via `build-aab.yml`.
+- **Testing:** Playwright dual-viewport (`phone` `390x844`, `tablet` `1024x768`). Tier-1 `e2e/smoke.spec.ts` (7 critical-path tests) runs every push; detailed features live in `e2e/explore.spec.ts` and `e2e/parents.spec.ts` with shared `e2e/helpers.ts`; full regression + debug APK runs every 5th push; signed `.aab` builds via `build-aab.yml`.
 
 ## Key Architectural Decisions
 - **Real Media Only (Commercial-Safe):** Wikimedia Commons photos (`.webp`) and wildlife audio (`.ogg`) strictly filtered to `CC0` / `Public Domain` / `CC BY` / `CC BY-SA` (zero `NC`/`ND`, zero AI media).

@@ -1,0 +1,389 @@
+import { expect, test } from '@playwright/test';
+import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
+import { TAB_IDS } from '../src/tabs';
+import { PHONE, TABLET, copy, seedKidMode } from './helpers';
+
+test.describe('WonderBook explore feature', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('leads Explore with a framed real-photo discovery and no parent marketing', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(hero).toBeVisible();
+
+    const photo = hero.getByRole('img', { name: copy.discovery.photoAlt });
+    await expect(photo).toBeVisible();
+    const photoInfo = await photo.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        radius: style.borderRadius,
+      };
+    });
+    expect(photoInfo.loaded).toBe(true);
+    expect(photoInfo.radius).toBe('50%');
+
+    await expect(
+      hero.getByRole('button', { name: copy.discovery.cta }),
+    ).toBeVisible();
+
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await expect(nav.locator('.wb-medallion')).toHaveCount(TAB_IDS.length);
+    await expect(page.locator('.wb-hero-frame')).toBeVisible();
+
+    for (const phrase of [
+      '100% offline',
+      'Offline field guide',
+      'No ads',
+      'Shelf being stocked',
+    ]) {
+      await expect(page.getByText(phrase, { exact: false })).toHaveCount(0);
+    }
+  });
+
+  test('explore shelf searches, filters, reads a story and keeps favorites', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+
+    const cards = shelf.locator('[data-article-card]');
+    await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+
+    // Every card leads with its own bundled real photo, never a remote URL.
+    const plates = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        id: node.getAttribute('data-article-card') ?? '',
+        src:
+          node.querySelector('[data-article-photo]')?.getAttribute('src') ?? '',
+      })),
+    );
+    for (const plate of plates) {
+      expect(plate.src).toContain(`media/articles/${plate.id}.webp`);
+      expect(plate.src).not.toMatch(/^https?:/);
+    }
+
+    // Decode each plate in the page so a missing or broken file fails loudly.
+    const brokenPlates = await page.evaluate(
+      async (sources) =>
+        (
+          await Promise.all(
+            sources.map(
+              (src) =>
+                new Promise<string | null>((resolve) => {
+                  const probe = new Image();
+                  probe.onload = () => resolve(null);
+                  probe.onerror = () => resolve(src);
+                  probe.src = src;
+                }),
+            ),
+          )
+        ).filter((src): src is string => src !== null),
+      plates.map((plate) => plate.src),
+    );
+    expect(brokenPlates).toEqual([]);
+
+    // The card plate is a calm 3:2 field-guide crop, not a squashed image.
+    const firstPlate = shelf.locator(
+      '[data-article-card="blue-whale"] [data-article-photo]',
+    );
+    await expect(firstPlate).toBeVisible();
+    const plateBox = await firstPlate.boundingBox();
+    expect(plateBox).not.toBeNull();
+    expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.42);
+    expect(plateBox!.width / plateBox!.height).toBeLessThan(1.58);
+
+    // Every subject tile plus "All" is a 56px+ kid target.
+    const tiles = shelf.locator('.shelf-cat');
+    await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length + 1);
+    for (const tile of await tiles.all()) {
+      const box = await tile.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // Tablet lays the subject tiles in one row; phone wraps them 2x2.
+    const firstTile = await shelf
+      .locator('.shelf-cat[data-category="all"]')
+      .boundingBox();
+    const lastTile = await shelf
+      .locator('.shelf-cat[data-category="history"]')
+      .boundingBox();
+    expect(firstTile).not.toBeNull();
+    expect(lastTile).not.toBeNull();
+
+    if (testInfo.project.name === 'tablet') {
+      expect(Math.abs(lastTile!.y - firstTile!.y)).toBeLessThan(4);
+      expect(lastTile!.x).toBeGreaterThanOrEqual(
+        firstTile!.x + firstTile!.width,
+      );
+    } else {
+      expect(lastTile!.y).toBeGreaterThan(firstTile!.y + firstTile!.height);
+    }
+
+    // Search narrows the shelf and can come up empty without breaking.
+    const search = shelf.getByRole('searchbox');
+    await expect(search).toHaveAttribute(
+      'placeholder',
+      copy.explore.searchPlaceholder,
+    );
+
+    await search.fill('whale');
+    await expect(cards).toHaveCount(1);
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+
+    await search.fill('zzzz');
+    await expect(cards).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
+
+    await shelf.getByRole('button', { name: copy.explore.clearSearch }).click();
+    await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+
+    // Subject tiles filter the shelves.
+    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await expect(
+      shelf.locator('.shelf-cat[data-category="space"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(
+      STARTER_ARTICLES.filter((article) => article.category === 'space').length,
+    );
+    // The honeybee story is an animal story, not a space story.
+    await expect(
+      shelf.locator('[data-article-card="honeybee-dance"]'),
+    ).toHaveCount(0);
+    await shelf.locator('.shelf-cat[data-category="animals"]').click();
+    await expect(
+      shelf.locator('[data-article-card="honeybee-dance"]'),
+    ).toBeVisible();
+    await shelf.locator('.shelf-cat[data-category="space"]').click();
+
+    // Reading a story opens a Back-aware overlay.
+    const saturn = STARTER_ARTICLES.find(
+      (article) => article.id === 'saturn-rings',
+    )!;
+    const saturnCard = shelf.locator('[data-article-card="saturn-rings"]');
+    await saturnCard.locator('[data-article-open]').click();
+
+    const dialog = page.getByRole('dialog', { name: saturn.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(saturn.facts[0])).toBeVisible();
+    await expect(
+      dialog.getByRole('button', { name: copy.explore.readerClose }),
+    ).toBeVisible();
+
+    // Android / browser Back closes the story instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(saturnCard).toBeVisible();
+    await expect(saturnCard.locator('[data-article-open]')).toBeFocused();
+
+    // Favorites are saved locally and survive a cold start.
+    const saturnFav = saturnCard.locator('[data-favorite-toggle]');
+    await expect(saturnFav).toHaveAttribute('aria-pressed', 'false');
+    await saturnFav.click();
+    await expect(saturnFav).toHaveAttribute('aria-pressed', 'true');
+
+    await page.reload();
+    const reloadedShelf = page.locator('[data-explore-shelf]');
+    await expect(reloadedShelf.locator('.shelf__fav-count')).toHaveText('1');
+    await expect(
+      reloadedShelf.locator(
+        '[data-article-card="saturn-rings"] [data-favorite-toggle]',
+      ),
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    await reloadedShelf
+      .getByRole('button', { name: new RegExp(copy.explore.favorites) })
+      .click();
+    await expect(reloadedShelf.locator('[data-article-card]')).toHaveCount(1);
+    await expect(
+      reloadedShelf.locator('[data-article-card="saturn-rings"]'),
+    ).toBeVisible();
+  });
+
+  test('reader uses the grown-up level, grows type, then Back closes', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    let dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // The reader opens on the story's real photo, with the title below it.
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    await expect(hero).toBeVisible();
+    const heroInfo = await hero.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const box = img.getBoundingClientRect();
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.currentSrc,
+        width: box.width,
+        height: box.height,
+        fitted: getComputedStyle(img).objectFit,
+      };
+    });
+    expect(heroInfo.loaded).toBe(true);
+    expect(heroInfo.src).toContain('media/articles/blue-whale.webp');
+    expect(heroInfo.fitted).toBe('cover');
+    expect(heroInfo.width).toBeLessThanOrEqual(480);
+    expect(heroInfo.height).toBeLessThanOrEqual(220);
+
+    const heroBox = await hero.boundingBox();
+    const titleBox = await dialog
+      .locator('#article-reader-title')
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(heroBox!.y).toBeLessThan(titleBox!.y);
+
+    // No per-story Explorer / Scholar row: the grown-up's level decides, so
+    // the title and hook sit higher on a phone screen.
+    await expect(dialog.locator('[data-reader-level]')).toHaveCount(0);
+    await expect(dialog.locator('.reader__levels')).toHaveCount(0);
+
+    // Explorer text is the default because that is the grown-up's level.
+    const body = dialog.locator('[data-reader-body]');
+    await expect(body).toHaveText(whale.body);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+
+    // Both A−/A+ buttons are 56px+ kid targets.
+    for (const size of ['smaller', 'larger'] as const) {
+      const box = await dialog
+        .locator(`[data-reader-font="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // A+ scales the story text; A− steps it back down below the baseline.
+    const fontSize = () =>
+      body.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    const baseSize = await fontSize();
+
+    await dialog.locator('[data-reader-font="larger"]').click();
+    expect(await fontSize()).toBeGreaterThan(baseSize);
+
+    await dialog.locator('[data-reader-font="smaller"]').click();
+    await dialog.locator('[data-reader-font="smaller"]').click();
+    expect(await fontSize()).toBeLessThan(baseSize);
+
+    // Android / browser Back closes the reader instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // The kid's text size is local-only and survives reopening, while the
+    // story text still follows the grown-up's level.
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(whale.body);
+    expect(
+      await dialog
+        .locator('[data-reader-body]')
+        .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
+    ).toBeLessThan(baseSize);
+  });
+
+  test('kid copy uses short words and no em dashes', async ({ page }) => {
+    // Static guard: no bundled display string may use an em dash.
+    const walk = (value: unknown, path: string): void => {
+      if (typeof value === 'string') {
+        expect(value, path).not.toContain('—');
+        return;
+      }
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => walk(item, `${path}[${index}]`));
+        return;
+      }
+      if (value && typeof value === 'object') {
+        for (const [key, item] of Object.entries(value)) {
+          walk(item, `${path}.${key}`);
+        }
+      }
+    };
+    walk({ copy, articles: STARTER_ARTICLES }, 'bundled');
+
+    await page.goto('/');
+
+    // The shortest shelf label, so it never slides under the count badge.
+    const allTile = page.locator('.shelf-cat[data-category="all"]');
+    await expect(allTile.locator('.shelf-cat__label')).toHaveText(
+      copy.explore.allSubjects,
+    );
+    const labelFit = await allTile
+      .locator('.shelf-cat__label')
+      .evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+    expect(labelFit.scrollWidth).toBeLessThanOrEqual(labelFit.clientWidth + 1);
+
+    // Whatever the tab renders for a kid stays em-dash free too.
+    expect(await page.locator('body').innerText()).not.toContain('—');
+  });
+
+  test('phone keeps navigation in a chunky bottom bar', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.goto('/');
+
+    const navBox = await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .boundingBox();
+    expect(navBox).not.toBeNull();
+    expect(navBox!.y).toBeGreaterThan(PHONE.height * 0.7);
+    expect(navBox!.width).toBeGreaterThanOrEqual(PHONE.width - 10);
+  });
+
+  test('tablet moves navigation to a left rail beside content', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
+    await page.goto('/');
+
+    const navBox = await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .boundingBox();
+    const titleBox = await page
+      .getByRole('heading', { level: 1 })
+      .boundingBox();
+
+    expect(navBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(navBox!.x).toBeLessThan(8);
+    expect(navBox!.width).toBeLessThan(200);
+    expect(navBox!.height).toBeGreaterThanOrEqual(TABLET.height - 20);
+    expect(titleBox!.x).toBeGreaterThan(navBox!.x + navBox!.width);
+  });
+});
