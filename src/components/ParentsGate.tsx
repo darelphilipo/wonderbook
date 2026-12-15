@@ -50,11 +50,18 @@ export function ParentsGate({
   const [wrongAttempt, setWrongAttempt] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useOverlayHistory(true, onClose);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    // Focus the panel, not the text field: auto-focusing the field pops the
+    // Android keyboard and can scroll the gate's title out of view.
+    const panel = panelRef.current;
+    if (panel) {
+      panel.scrollTop = 0;
+      panel.focus({ preventScroll: true });
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -66,6 +73,11 @@ export function ParentsGate({
         ?.focus();
     };
   }, []);
+
+  useEffect(() => {
+    // Solving the sum swaps the gate for the settings list; start at the top.
+    if (unlocked) panelRef.current?.scrollTo({ top: 0 });
+  }, [unlocked]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -91,6 +103,8 @@ export function ParentsGate({
   return (
     <div className="overlay">
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className="overlay__panel"
         role="dialog"
         aria-modal="true"

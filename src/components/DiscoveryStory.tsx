@@ -13,12 +13,18 @@ type DiscoveryStoryProps = {
  * useOverlayHistory so Android/Browser Back dismisses it before leaving the app.
  */
 export function DiscoveryStory({ onClose }: DiscoveryStoryProps) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useOverlayHistory(true, onClose);
 
   useEffect(() => {
-    closeRef.current?.focus();
+    // Focus the panel itself (never the bottom close button) and reset its
+    // scroll so a tall story always opens showing its title on real phones.
+    const panel = panelRef.current;
+    if (panel) {
+      panel.scrollTop = 0;
+      panel.focus({ preventScroll: true });
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -40,6 +46,8 @@ export function DiscoveryStory({ onClose }: DiscoveryStoryProps) {
   return (
     <div className="overlay">
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className="overlay__panel story"
         role="dialog"
         aria-modal="true"
@@ -74,7 +82,6 @@ export function DiscoveryStory({ onClose }: DiscoveryStoryProps) {
         </ul>
 
         <button
-          ref={closeRef}
           type="button"
           className="wb-btn wb-btn--gold overlay__dismiss"
           onClick={onClose}

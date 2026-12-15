@@ -273,7 +273,7 @@ function ArticleReader({
   readingLevel,
   onClose,
 }: ArticleReaderProps) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [settings, setSettings] = useState<ReaderSettings>(() =>
     loadReaderSettings(readingLevel),
   );
@@ -289,7 +289,13 @@ function ArticleReader({
   };
 
   useEffect(() => {
-    closeRef.current?.focus();
+    // Focus the panel itself (never the bottom close button) and reset its
+    // scroll so long articles open at the title instead of mid-page.
+    const panel = panelRef.current;
+    if (panel) {
+      panel.scrollTop = 0;
+      panel.focus({ preventScroll: true });
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -318,6 +324,8 @@ function ArticleReader({
   return (
     <div className="overlay">
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className="overlay__panel reader"
         role="dialog"
         aria-modal="true"
@@ -406,7 +414,6 @@ function ArticleReader({
         </div>
 
         <button
-          ref={closeRef}
           type="button"
           className="wb-btn wb-btn--gold reader__close"
           onClick={onClose}

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
@@ -273,9 +273,56 @@ test.describe('WonderBook app shell', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('keeps kid controls at least 56px', async ({ page }) => {
+  test('every dialog opens at the top with its panel focused', async ({
+    page,
+  }) => {
     await page.goto('/');
 
+    // Real-device bug: focusing the bottom close button scrolled the dialog
+    // down so its title was clipped. Every overlay must open at scrollTop 0
+    // with the panel itself focused, on both phone and tablet.
+    const expectOpensAtTop = async (dialog: Locator) => {
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toBeFocused();
+      expect(await dialog.evaluate((panel) => panel.scrollTop)).toBe(0);
+
+      const panelBox = await dialog.boundingBox();
+      const titleBox = await dialog
+        .getByRole('heading', { level: 2 })
+        .first()
+        .boundingBox();
+      expect(panelBox).not.toBeNull();
+      expect(titleBox).not.toBeNull();
+      expect(panelBox!.y).toBeGreaterThanOrEqual(0);
+      expect(titleBox!.y).toBeGreaterThanOrEqual(panelBox!.y);
+    };
+
+    // Today's Discovery story.
+    const storyTrigger = page.getByRole('button', { name: copy.discovery.cta });
+    await storyTrigger.click();
+    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    await expectOpensAtTop(story);
+    await story.getByRole('button', { name: copy.discovery.close }).click();
+    await expect(story).toBeHidden();
+
+    // Explore story reader.
+    const article = STARTER_ARTICLES[0];
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expectOpensAtTop(reader);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Parents' Corner gate.
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expectOpensAtTop(gate);
+    await gate.getByRole('button', { name: copy.parents.close }).click();
+    await expect(gate).toBeHidden();
+  });
+
+  test('keeps kid controls at least 56px', async ({ page }) => {
+    await page.goto('/');
     const controls = [
       ...TAB_IDS.map((tabId) =>
         page.getByRole('button', { name: copy.tabs[tabId].label }),
