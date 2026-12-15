@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy } from '../i18n';
+import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
 
 const photoSrc = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
 
@@ -44,7 +45,7 @@ export function DiscoveryStory({ onClose }: DiscoveryStoryProps) {
   }, [onClose]);
 
   return (
-    <div className="overlay">
+    <div className="overlay" onPointerDown={dismissOnBackdrop(onClose)}>
       <div
         ref={panelRef}
         tabIndex={-1}
@@ -53,6 +54,7 @@ export function DiscoveryStory({ onClose }: DiscoveryStoryProps) {
         aria-modal="true"
         aria-labelledby="discovery-story-title"
       >
+        <OverlayCloseButton onClose={onClose} />
         <div className="story__head">
           <img
             className="story__photo wb-hero-frame"

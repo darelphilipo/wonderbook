@@ -549,10 +549,54 @@
   margin-top: 16px;
 }
 
+/* One-tap 56px close target shared by every dialog (T-FIX3a). It sits in the
+   panel's top-right corner and sticks there, so a long story never hides the
+   way out. Negative margins absorb its height, so the un-scrolled layout is
+   exactly as tall as before. */
+.overlay__close {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: -14px -14px -42px auto;
+  padding: 0;
+  border: 2px solid var(--border-card);
+  border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    0 12px 24px rgba(31, 26, 23, 0.28);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.overlay__close svg {
+  width: 26px;
+  height: 26px;
+}
+
+.overlay__close:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.overlay__close:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
 .story__head {
   display: flex;
   align-items: center;
   gap: 14px;
+  /* Keep the title clear of the shared top-right X button. */
+  padding-right: 48px;
   margin-bottom: 8px;
 }
 

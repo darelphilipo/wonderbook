@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
+import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
 import {
   READING_LEVELS,
   TEXT_SIZES,
@@ -148,7 +149,7 @@ export function ParentsGate({
   };
 
   return (
-    <div className="overlay">
+    <div className="overlay" onPointerDown={dismissOnBackdrop(onClose)}>
       <div
         ref={panelRef}
         tabIndex={-1}
@@ -158,6 +159,7 @@ export function ParentsGate({
         aria-labelledby="parents-title"
         aria-describedby="parents-subtitle"
       >
+        <OverlayCloseButton onClose={onClose} />
         <p className="overlay__eyebrow">{copy.parents.eyebrow}</p>
         <h2 className="overlay__title" id="parents-title">
           {copy.parents.title}

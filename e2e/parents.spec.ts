@@ -256,6 +256,40 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('gate closes from the shared X or a backdrop tap before unlock', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+
+    // The X is the same 56px kid target the story dialogs use.
+    const close = dialog.locator('[data-overlay-close]');
+    await expect(close).toHaveAttribute('aria-label', copy.app.closeOverlay);
+    const box = await close.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+
+    await close.click();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // A backdrop tap closes the locked gate too, never unlocking it.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+  });
+
   test('grown-ups re-edit reading level and text size behind the gate', async ({
     page,
   }, testInfo) => {

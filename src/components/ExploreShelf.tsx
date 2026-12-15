@@ -33,6 +33,7 @@ import {
 } from '../content/explore';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
+import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
 import type { ReadingLevel } from '../storage/preferences';
 
 const CATEGORY_ICONS = {
@@ -329,7 +330,7 @@ function ArticleReader({
   const scale = READER_FONT_SCALES[clampedScale];
 
   return (
-    <div className="overlay">
+    <div className="overlay" onPointerDown={dismissOnBackdrop(onClose)}>
       <div
         ref={panelRef}
         tabIndex={-1}
@@ -338,6 +339,7 @@ function ArticleReader({
         aria-modal="true"
         aria-labelledby="article-reader-title"
       >
+        <OverlayCloseButton onClose={onClose} />
         <span className="reader__hero">
           <img
             className="reader__photo"

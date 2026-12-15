@@ -314,6 +314,81 @@ test.describe('WonderBook explore feature', () => {
     ).toBeLessThan(baseSize);
   });
 
+  test('every dialog closes from a 56px X or a backdrop tap', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const heading = page.getByRole('heading', {
+      level: 1,
+      name: copy.tabs.explore.title,
+    });
+
+    // Today's Discovery: one tap on the X leaves the story.
+    const trigger = page.getByRole('button', { name: copy.discovery.cta });
+    const story = page.getByRole('dialog', {
+      name: copy.discovery.storyTitle,
+    });
+
+    await trigger.click();
+    await expect(story).toBeVisible();
+
+    const close = story.locator('[data-overlay-close]');
+    await expect(close).toHaveAttribute('aria-label', copy.app.closeOverlay);
+
+    const closeBox = await close.boundingBox();
+    const panelBox = await story.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(panelBox).not.toBeNull();
+    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+    // Pinned inside the panel's top-right corner on phone and tablet alike.
+    expect(closeBox!.x).toBeGreaterThan(panelBox!.x + panelBox!.width / 2);
+    expect(closeBox!.x + closeBox!.width).toBeGreaterThan(
+      panelBox!.x + panelBox!.width - 30,
+    );
+    expect(closeBox!.y).toBeLessThan(panelBox!.y + 64);
+
+    await close.click();
+    await expect(story).toBeHidden();
+    await expect(heading).toBeVisible();
+    await expect(trigger).toBeFocused();
+
+    // Tapping the dimmed backdrop closes the dialog without leaving the app.
+    await trigger.click();
+    await expect(story).toBeVisible();
+    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await expect(story).toBeHidden();
+    await expect(heading).toBeVisible();
+
+    // The Explore reader carries the same X, and it keeps its place while a
+    // long story scrolls instead of sliding away with the text.
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const scrolled = await reader.evaluate((panel) => {
+      panel.scrollTop = panel.scrollHeight;
+      return panel.scrollTop;
+    });
+    expect(scrolled).toBeGreaterThan(0);
+
+    const readerPanel = await reader.boundingBox();
+    const readerClose = await reader
+      .locator('[data-overlay-close]')
+      .boundingBox();
+    expect(readerPanel).not.toBeNull();
+    expect(readerClose).not.toBeNull();
+    expect(readerClose!.y).toBeLessThan(readerPanel!.y + 64);
+
+    await reader.locator('[data-overlay-close]').click();
+    await expect(reader).toBeHidden();
+    await expect(heading).toBeVisible();
+  });
+
   test('kid copy uses short words and no em dashes', async ({ page }) => {
     // Static guard: no bundled display string may use an em dash.
     const walk = (value: unknown, path: string): void => {

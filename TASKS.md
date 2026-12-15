@@ -6,7 +6,8 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX3 (Dialog UX, Haptics & Copy Polish):** Add backdrop-tap dismissal and a 56px top-right X close button to DiscoveryStory, ArticleReader, and ParentsGate; tuck ArticleReader A-/A+ into a compact top bar so story text sits higher on 390x844 phones; fix stale multiplication gate copy in src/i18n/en.json ("Type the answer" / "That answer isn't right") and align US spelling ("Colors"); call hapticSuccess() on ParentsGate unlock and hapticTap() on Explore cards/categories/favorites; style ParentsGate buttons with wb-btn classes; load photo credits only after unlock and include public/media/discovery/attribution.json (Blue Marble). Update dual-viewport Playwright tests.
+- [ ] **T-FIX3b (Dialog Copy, Haptics & Credits Polish):** Fix stale multiplication gate copy in src/i18n/en.json ("Type the answer" / "That answer isn't right") and align US spelling ("Colors"); call hapticSuccess() on ParentsGate unlock and hapticTap() on Explore cards/categories/favorites; style ParentsGate buttons with wb-btn classes; load photo credits only after unlock and include public/media/discovery/attribution.json (Blue Marble). Update dual-viewport Playwright tests.
+- [ ] **T-FIX3c (Reader Top Bar):** Tuck ArticleReader A-/A+ into a compact top bar beside the X so story text sits higher on 390x844 phones. Update dual-viewport Playwright tests.
 - [ ] **T-LEARN1 (Curiosity Loop, Daily Discovery & Word to Know):** Rotate Today's Discovery deterministically by local date from bundled stories (100% offline); add 2 "Keep exploring" related story cards at the bottom of ArticleReader (tapping opens the next story at scrollTop 0); add a "Word to know" mini-glossary field (`glossary: { word, meaning }[]`) to ExploreArticle, populate 1-2 kid-simple definitions for all 12 Starter stories, and render them in ArticleReader. Update dual-viewport Playwright tests (Phone 390x844 + Tablet 1024x768). Zero em dashes in Kid Mode copy.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
 - [ ] **T5b-2 [research]:** Add the tap/pinch photo zoom lightbox to the Explore reader (Back-aware, 56px close target); needs the real `.webp` plates from T14a.
@@ -24,6 +25,7 @@
 - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
 
 ## Done
+- [x] **T-FIX3a:** Every dialog (DiscoveryStory, ArticleReader, ParentsGate) now closes from one shared sticky 56px top-right X or a backdrop tap; dual-viewport explore + parents specs 24 pass, smoke 14 pass.
 - [x] **T-FIX2a-2:** Finished the CSS split into `explore.css` (shelf + reader + tablet grid) and `parents.css`, deleted `app.css`, imported all sheets in `main.tsx`; smoke + explore + parents specs 34 pass.
 - [x] **T-FIX2a-1:** Extracted `shell.css` + `setup.css` from `app.css` (with their tablet media rules) and imported them in `main.tsx`; smoke 14/14 pass.
 - [x] **T-FIX2b:** Split detailed tests into `e2e/explore.spec.ts` + `e2e/parents.spec.ts` with shared helpers; 7-test dual-viewport smoke runs in 14.2s (all 34 pass).
