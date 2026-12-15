@@ -59,3 +59,9 @@
 - **Badges, Gear & Stamps (T6, T9):** PhyloPic (`CC0`), Arcadia Organism Library (`CC0`), Kenney UI Pack (`CC0`), and Game-icons.net (`CC BY 3.0`, credited in Parents' Corner Attribution).
 - **Offline World Map (Post-Beta):** Natural Earth / `world-atlas` (`ISC` / Public Domain).
 - **License Rule:** Never copy source code from GPL v3 projects (e.g., `encyclopedia-2000`); match only the visual grammar using clean original code + CC0/MIT/CC BY assets.
+
+## 5. Kid UI Copy & Dialog Rules
+- **Simplest School-Kid English:** Keep all Kid Mode UI copy short, plain, and direct (e.g., "All" instead of "Everything", "Pick a topic" instead of poetic taglines). Parents' Corner may use normal adult English.
+- **Zero Em Dashes:** Never use `—` anywhere in UI copy.
+- **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount—never `.focus()` a bottom button.
+- **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
