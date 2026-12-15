@@ -28,8 +28,9 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - **First Launch:** 1-time Parent Setup screen for reading level & setup -> *"Hand to Kid"*. Any purchase/upgrade button must pass through the **Birth-Year or Math Gate** first.
    - **Kid Mode:** Zero padlocks, zero buy prompts, zero nags, zero clickable external URLs, and **zero Play In-App Review prompts**.
    - **Parents' Corner:** Protected by a **Birth-Year or Math Gate** (never press-and-hold). Holds Expansion Packs, Restore Purchases, Play In-App Review trigger, Daily Reading Log, 15/30/45m Screen-Time Timer, "Read Myself Only" toggle, Profile Add/Edit/Delete, Local Data Reset, Privacy Policy link, and CC BY-SA 4.0 Attribution.
-7. **Commercial-Safe Content Licensing:**
-   - Content scrapers (`T14a` / `T14b`) must strictly allowlist `CC0`, `Public Domain`, `CC BY`, and `CC BY-SA` media—hard-reject any `NC` (Non-Commercial) or `ND` assets—and run a kid-safety text filter before bundling.
+7. **Commercial-Safe Content & Media Rules (`CONTENT_RULES.md`):**
+   - Any task touching articles, photos, or Sound Lab audio (`T14a`, `T14b`, `T7`, `T-LEARN1`) MUST read and follow `CONTENT_RULES.md` and `content/manifest.json`.
+   - Strictly allowlist `CC0`, `Public Domain`, `CC BY`, and `CC BY-SA` (hard-reject `NC`/`ND`/AI-generated media), enforce zero em dashes and readability bounds, and wire `scripts/validate-content.mjs` into `npm run build` as a hard QA gate.
 8. **i18n Ready:** Keep all UI copy in `src/i18n/en.json` (no hardcoded display strings in components).
 9. **Workflow & Telemetry Protection:**
    - **Never edit `.github/workflows/`** (`GITHUB_TOKEN` cannot push workflow files).
