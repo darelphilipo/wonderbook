@@ -28,31 +28,73 @@
   line-height: 1.4;
 }
 
-/* ---------- Parents' Corner: bundled photo credits (plain text only) ---------- */
+/* ---------- Parents' Corner: quiet photo credits accordion (plain text) ---------- */
 
 .parents-credits {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1.5px solid var(--border-card);
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-card);
 }
 
-.parents-credits__title {
-  color: var(--ink-primary);
-  font-size: 1.05rem;
+.parents-credits__summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.parents-credits__summary::-webkit-details-marker {
+  display: none;
+}
+
+.parents-credits__summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+
+.parents-credits[open] .parents-credits__summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.parents-credits__summary-count {
+  margin-left: auto;
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 400;
+}
+
+.parents-credits__panel {
+  padding: 10px 2px 0;
 }
 
 .parents-credits__body {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--ink-secondary);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   line-height: 1.45;
 }
 
 .parents-credits__list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 9px;
+  margin-top: 10px;
   padding: 0;
   list-style: none;
 }
@@ -60,29 +102,18 @@
 .parents-credits__item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border: 1.5px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
+  gap: 1px;
   overflow-wrap: anywhere;
 }
 
 .parents-credits__photo {
   color: var(--ink-primary);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
 .parents-credits__meta {
   color: var(--ink-secondary);
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-@media (min-width: 760px) {
-  .parents-credits__list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  font-size: 0.78rem;
+  line-height: 1.35;
 }

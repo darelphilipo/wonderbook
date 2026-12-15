@@ -177,6 +177,16 @@ test.describe('WonderBook explore feature', () => {
     const dialog = page.getByRole('dialog', { name: saturn.title });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText(saturn.facts[0])).toBeVisible();
+    // Quick Facts are calm flat callouts, never 3D tappable buttons.
+    const factStyle = await dialog
+      .locator('.story__fact')
+      .first()
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { shadow: style.boxShadow, borderLeft: style.borderLeftWidth };
+      });
+    expect(factStyle.shadow).toBe('none');
+    expect(parseFloat(factStyle.borderLeft)).toBeGreaterThanOrEqual(2);
     await expect(
       dialog.getByRole('button', { name: copy.explore.readerClose }),
     ).toBeVisible();

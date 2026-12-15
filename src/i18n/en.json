@@ -141,12 +141,12 @@
     "readingLevelLabel": "Reading level",
     "textSizeLabel": "Text size",
     "saved": "Saved on this device only. No accounts, no cloud, no tracking.",
-    "creditsTitle": "Photo credits",
+    "creditsTitle": "Photo & Media Credits",
+    "creditsCount": "{count} photos",
     "creditsBody": "Photos in WonderBook come from Wikimedia Commons, NASA and other open sources. Used under CC0, Public Domain, CC BY or CC BY-SA.",
     "creditsLoading": "Loading photo credits...",
     "creditsError": "Photo credits could not be loaded right now.",
-    "creditBy": "by {author}",
-    "creditLicense": "License: {license}",
+    "creditMeta": "by {author} · {license}",
     "close": "Back to stories"
   }
 }

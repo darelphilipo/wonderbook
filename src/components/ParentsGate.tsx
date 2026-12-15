@@ -3,6 +3,7 @@ import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
 import { hapticSuccess } from '../platform/haptics';
 import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
+import { STARTER_ARTICLES } from '../content/explore';
 import {
   READING_LEVELS,
   TEXT_SIZES,
@@ -38,6 +39,16 @@ export type PreferencePatch = {
 
 const ARTICLES_CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
 const DISCOVERY_CREDITS_URL = `${import.meta.env.BASE_URL}media/discovery/attribution.json`;
+
+/** Story titles keep the credit list quiet; raw Wikimedia file names stay out. */
+const STORY_TITLES = new Map(
+  STARTER_ARTICLES.map((article) => [article.id, article.title]),
+);
+
+function creditStoryTitle(credit: PhotoCredit): string {
+  if (credit.article === 'blue-marble') return copy.discovery.storyTitle;
+  return STORY_TITLES.get(credit.article) ?? credit.title;
+}
 
 function toPhotoCredit(raw: unknown): PhotoCredit | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -285,49 +296,56 @@ export function ParentsGate({
               <p className="parents-prefs__saved">{copy.parents.saved}</p>
             </div>
 
-            <section
-              className="parents-credits"
-              data-parents-credits
-              aria-labelledby="parents-credits-title"
-            >
-              <h3 className="parents-credits__title" id="parents-credits-title">
-                {copy.parents.creditsTitle}
-              </h3>
-              <p className="parents-credits__body">
-                {copy.parents.creditsBody}
-              </p>
-              {credits ? (
-                <ul className="parents-credits__list">
-                  {credits.map((credit) => (
-                    <li
-                      key={credit.article}
-                      className="parents-credits__item"
-                      data-photo-credit={credit.article}
-                    >
-                      <span className="parents-credits__photo">
-                        {credit.title}
-                      </span>
-                      <span className="parents-credits__meta">
-                        {format(copy.parents.creditBy, {
-                          author: credit.author,
-                        })}
-                      </span>
-                      <span className="parents-credits__meta">
-                        {format(copy.parents.creditLicense, {
-                          license: credit.license,
-                        })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="parents-credits__body" role="status">
-                  {creditsError
-                    ? copy.parents.creditsError
-                    : copy.parents.creditsLoading}
+            <details className="parents-credits" data-parents-credits>
+              <summary
+                className="parents-credits__summary"
+                data-parents-credits-summary
+              >
+                <span className="parents-credits__summary-text">
+                  {copy.parents.creditsTitle}
+                </span>
+                {credits && (
+                  <span className="parents-credits__summary-count">
+                    {format(copy.parents.creditsCount, {
+                      count: credits.length,
+                    })}
+                  </span>
+                )}
+              </summary>
+
+              <div className="parents-credits__panel">
+                <p className="parents-credits__body">
+                  {copy.parents.creditsBody}
                 </p>
-              )}
-            </section>
+                {credits ? (
+                  <ul className="parents-credits__list">
+                    {credits.map((credit) => (
+                      <li
+                        key={credit.article}
+                        className="parents-credits__item"
+                        data-photo-credit={credit.article}
+                      >
+                        <span className="parents-credits__photo">
+                          {creditStoryTitle(credit)}
+                        </span>
+                        <span className="parents-credits__meta">
+                          {format(copy.parents.creditMeta, {
+                            author: credit.author,
+                            license: credit.license,
+                          })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="parents-credits__body" role="status">
+                    {creditsError
+                      ? copy.parents.creditsError
+                      : copy.parents.creditsLoading}
+                  </p>
+                )}
+              </div>
+            </details>
 
             <button
               type="button"

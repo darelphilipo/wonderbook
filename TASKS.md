@@ -31,6 +31,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-FIX-R1:** Collapsed all 13 photo credits into a closed-by-default "Photo & Media Credits" accordion (clean story titles, plain single-column list) and flattened Quick Facts to calm tinted callouts; Parents + Explore dual-viewport specs 24 pass, Back asserted.
 - [x] **T-FIX3b:** Fixed gate copy + US "Colors", added unlock/Explore haptics, moved ParentsGate buttons to `.wb-btn`, and load article + Blue Marble credits only after unlock; dual-viewport explore + parents 24 pass, Back asserted.
 - [x] **T-FIX3c:** Reader A−/A+ now sit in one sticky top bar beside the 56px X (hero capped at 140px on phones); dual-viewport explore 12 pass + smoke 14 pass, Back asserted.
 - [x] **T-FIX3a:** Every dialog (DiscoveryStory, ArticleReader, ParentsGate) now closes from one shared sticky 56px top-right X or a backdrop tap; dual-viewport explore + parents specs 24 pass, smoke 14 pass.

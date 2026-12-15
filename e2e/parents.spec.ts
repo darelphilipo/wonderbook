@@ -191,7 +191,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
   test('parents corner lists bundled photo credits as plain text', async ({
     page,
-  }, testInfo) => {
+  }) => {
     const creditRequests: string[] = [];
     page.on('request', (request) => {
       if (request.url().includes('attribution.json')) {
@@ -230,9 +230,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     const credits = page.locator('[data-parents-credits]');
     await expect(credits).toBeVisible();
-    await expect(
-      credits.getByRole('heading', { name: copy.parents.creditsTitle }),
-    ).toBeVisible();
+    const summary = credits.locator('[data-parents-credits-summary]');
+    await expect(summary).toContainText(copy.parents.creditsTitle);
+    expect(copy.parents.creditsTitle).toBe('Photo & Media Credits');
     expect(creditRequests).toHaveLength(2);
     expect(creditRequests.some((url) => url.includes('/media/articles/'))).toBe(
       true,
@@ -241,23 +241,48 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       true,
     );
 
-    // Every bundled photo plate plus the Discovery hero is credited.
+    // Credits stay collapsed in one quiet accordion until a grown-up opens it.
     const items = credits.locator('[data-photo-credit]');
     await expect(items).toHaveCount(attribution.length + 1);
+    const isOpen = () =>
+      credits.evaluate((node) => (node as HTMLDetailsElement).open);
+    expect(await isOpen()).toBe(false);
+    await expect(items.first()).toBeHidden();
+
+    await summary.click();
+    expect(await isOpen()).toBe(true);
+    await expect(items.first()).toBeVisible();
+    await expect(summary).toContainText(String(attribution.length + 1));
+
+    // Every bundled photo plate plus the Discovery hero is credited with a
+    // clean story title (no raw Wikimedia file names) plus author and license.
     for (const credit of attribution) {
       const item = credits.locator(
         `[data-photo-credit="${credit.article}"]`,
       );
-      await expect(item).toContainText(credit.title);
+      const storyTitle =
+        STARTER_ARTICLES.find((article) => article.id === credit.article)
+          ?.title ?? credit.article;
+      await expect(item).toContainText(storyTitle);
       await expect(item).toContainText(credit.author);
       await expect(item).toContainText(credit.license);
     }
     const discoveryCredit = credits.locator(
       '[data-photo-credit="blue-marble"]',
     );
-    await expect(discoveryCredit).toContainText(discoveryAttribution.title);
+    await expect(discoveryCredit).toContainText(copy.discovery.storyTitle);
     await expect(discoveryCredit).toContainText(discoveryAttribution.author);
     await expect(discoveryCredit).toContainText(discoveryAttribution.license);
+
+    for (const rawName of [
+      'Bluewhale877',
+      'Axolotl ganz',
+      'Bee October 2007-1',
+      'Al Khazneh Petra edit 2',
+      'Pont du Gard BLS',
+    ]) {
+      await expect(credits).not.toContainText(rawName);
+    }
 
     // Attribution is plain, non-clickable text so Kid Mode stays link-free.
     await expect(
@@ -270,17 +295,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }));
     expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
 
-    // Phone stacks the credit cards; tablet pairs them in two columns.
+    // The compact list stacks in one column on both phone and tablet.
     const firstBox = await items.nth(0).boundingBox();
     const secondBox = await items.nth(1).boundingBox();
     expect(firstBox).not.toBeNull();
     expect(secondBox).not.toBeNull();
-    if (testInfo.project.name === 'tablet') {
-      expect(Math.abs(secondBox!.y - firstBox!.y)).toBeLessThan(4);
-      expect(secondBox!.x).toBeGreaterThanOrEqual(firstBox!.x + firstBox!.width);
-    } else {
-      expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
-    }
+    expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
 
     // Android / browser Back still closes the unlocked Parents' Corner.
     await page.goBack();

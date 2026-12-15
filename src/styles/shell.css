@@ -624,12 +624,13 @@
 
 .story__fact {
   padding: 10px 14px;
-  border: 1.5px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: 0 2px 0 var(--lip-card);
+  border: 0;
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  box-shadow: none;
   color: var(--ink-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .gate {
