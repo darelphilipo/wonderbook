@@ -8,7 +8,8 @@ import App from './App';
 import './styles/theme.css';
 import './styles/shell.css';
 import './styles/setup.css';
-import './styles/app.css';
+import './styles/explore.css';
+import './styles/parents.css';
 
 const container = document.getElementById('root');
 if (!container) {
