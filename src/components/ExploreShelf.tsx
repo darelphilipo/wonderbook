@@ -32,6 +32,7 @@ import {
 } from '../content/explore';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
+import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
 import type { ReadingLevel } from '../storage/preferences';
 
@@ -72,17 +73,18 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const closeArticle = useCallback(() => setOpenArticleId(null), []);
 
   const toggleFavorite = (id: string) => {
+    const wasSaved = favorites.includes(id);
+    const next = wasSaved
+      ? favorites.filter((saved) => saved !== id)
+      : [...favorites, id];
+    saveFavorites(next);
+    setFavorites(next);
+    playSound(wasSaved ? 'favorite-off' : 'favorite-on');
     void hapticTap();
-    setFavorites((current) => {
-      const next = current.includes(id)
-        ? current.filter((saved) => saved !== id)
-        : [...current, id];
-      saveFavorites(next);
-      return next;
-    });
   };
 
   const clearSearch = () => {
+    playSound('tap');
     setQuery('');
     searchRef.current?.focus();
   };
@@ -134,6 +136,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           data-active={category === 'all'}
           aria-pressed={category === 'all'}
           onClick={() => {
+            playSound('tap');
             void hapticTap();
             setCategory('all');
           }}
@@ -157,6 +160,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
               data-active={category === id}
               aria-pressed={category === id}
               onClick={() => {
+                playSound('tap');
                 void hapticTap();
                 setCategory(id);
               }}
@@ -179,7 +183,11 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           className="shelf__fav-filter"
           data-active={favoritesOnly}
           aria-pressed={favoritesOnly}
-          onClick={() => setFavoritesOnly((current) => !current)}
+          onClick={() => {
+            playSound('tap');
+            void hapticTap();
+            setFavoritesOnly((current) => !current);
+          }}
         >
           <Star
             weight={favoritesOnly ? 'fill' : 'duotone'}
@@ -218,6 +226,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
                 data-article-open={article.id}
                 aria-haspopup="dialog"
                 onClick={() => {
+                  playSound('story-open');
                   void hapticTap();
                   setOpenArticleId(article.id);
                 }}
@@ -301,6 +310,8 @@ function ArticleReader({
   );
 
   const applyScale = (next: number) => {
+    playSound('tap');
+    void hapticTap();
     setScaleIndex(next);
     saveReaderSettings({ scaleIndex: next });
   };
@@ -397,7 +408,10 @@ function ArticleReader({
       <button
         type="button"
         className="wb-btn wb-btn--gold reader__close"
-        onClick={onClose}
+        onClick={() => {
+          playSound('tap');
+          onClose();
+        }}
       >
         {copy.explore.readerClose}
       </button>

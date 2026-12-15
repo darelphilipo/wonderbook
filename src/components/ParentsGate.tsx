@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { copy, format } from '../i18n';
 import { hapticSuccess } from '../platform/haptics';
+import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
 import { STARTER_ARTICLES } from '../content/explore';
 import {
@@ -145,12 +146,14 @@ export function ParentsGate({
     if (Number(value) === challenge.answer) {
       setWrongAttempt(false);
       setUnlocked(true);
+      playSound('gate-unlock');
       void hapticSuccess();
       return;
     }
     setWrongAttempt(true);
     setValue('');
     setChallenge(createChallenge());
+    playSound('gentle-try-again');
     inputRef.current?.focus();
   };
 

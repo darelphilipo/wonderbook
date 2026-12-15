@@ -15,6 +15,7 @@ import { TabBar } from './components/TabBar';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { copy } from './i18n';
 import { hapticTap } from './platform/haptics';
+import { playSound, preloadSounds } from './platform/sound';
 import {
   applyTextSize,
   loadPreferences,
@@ -50,22 +51,31 @@ export default function App() {
 
   // One obvious sound switch for the whole app, remembered on device.
   const toggleSound = useCallback(() => {
-    setSoundMuted((current) => {
-      const next = !current;
-      saveSoundMuted(next);
-      return next;
-    });
+    const next = !soundMuted;
+    saveSoundMuted(next);
+    applySoundMuted(next);
+    setSoundMuted(next);
+    // Turning sound back on plays a small confirmation tap.
+    if (!next) playSound('tap');
     void hapticTap();
-  }, []);
+  }, [soundMuted]);
 
   const changeTab = useCallback((next: TabId) => {
+    playSound('tap');
     void hapticTap();
     setActiveTab(next);
   }, []);
 
   const openStory = useCallback(() => {
+    playSound('discovery-twinkle');
     void hapticTap();
     setStoryOpen(true);
+  }, []);
+
+  const openParents = useCallback(() => {
+    playSound('tap');
+    void hapticTap();
+    setParentsOpen(true);
   }, []);
 
   const hideBackHint = useCallback(() => {
@@ -103,6 +113,11 @@ export default function App() {
     [],
   );
 
+  // Warm the bundled earcons once so the first kid tap is instant.
+  useEffect(() => {
+    preloadSounds();
+  }, []);
+
   const completeSetup = useCallback(
     (readingLevel: ReadingLevel, textSize: TextSize) => {
       const next: Preferences = {
@@ -119,13 +134,14 @@ export default function App() {
 
   // Grown-ups' edits from Parents' Corner (reading level + text size) persist
   // immediately so the next cold start keeps the same choices.
-  const updatePreferences = useCallback((patch: PreferencePatch) => {
-    setPreferences((current) => {
-      const next: Preferences = { ...current, ...patch };
+  const updatePreferences = useCallback(
+    (patch: PreferencePatch) => {
+      const next: Preferences = { ...preferences, ...patch };
       savePreferences(next);
-      return next;
-    });
-  }, []);
+      setPreferences(next);
+    },
+    [preferences],
+  );
 
   // Keep <html data-text-size> in sync with the grown-up's saved choice.
   useEffect(() => {
@@ -174,6 +190,7 @@ export default function App() {
             type="button"
             className="sound-toggle wb-btn wb-btn--ghost"
             data-sound-toggle
+            data-sound-state={soundMuted ? 'muted' : 'on'}
             aria-pressed={soundMuted}
             aria-label={
               soundMuted ? copy.sound.turnOn : copy.sound.turnOff
@@ -193,7 +210,7 @@ export default function App() {
             data-parents-trigger
             aria-haspopup="dialog"
             aria-label={copy.parents.open}
-            onClick={() => setParentsOpen(true)}
+            onClick={openParents}
           >
             <LockKey weight="duotone" aria-hidden="true" focusable="false" />
           </button>

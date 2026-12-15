@@ -109,14 +109,31 @@
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
 }
 
-/* Muted: quieter brass so the state reads at a glance without a label. */
-.sound-toggle[aria-pressed='true'] {
+/* On: bright brass ring shows sound is active. */
+.sound-toggle[data-sound-state='on'] {
+  border-color: rgba(244, 185, 66, 0.9);
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(244, 185, 66, 0.22);
+}
+
+.sound-toggle[data-sound-state='on']:active {
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(244, 185, 66, 0.22);
+}
+
+/* Muted: quieter gray so the state reads at a glance without a label. */
+.sound-toggle[aria-pressed='true'],
+.sound-toggle[data-sound-state='muted'] {
   border-color: rgba(255, 253, 247, 0.2);
   background: rgba(255, 253, 247, 0.06);
   color: rgba(255, 253, 247, 0.55);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
 }
 
-.sound-toggle[aria-pressed='true']:hover {
+.sound-toggle[aria-pressed='true']:hover,
+.sound-toggle[data-sound-state='muted']:hover {
   background: rgba(255, 253, 247, 0.12);
   color: rgba(255, 253, 247, 0.8);
 }
