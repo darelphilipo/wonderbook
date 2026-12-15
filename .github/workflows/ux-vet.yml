@@ -49,7 +49,7 @@ jobs:
           npm install -g @opencode/cli@latest
           mkdir -p .ux-vet-tmp
 
-      - name: Capture Phone & Tablet Screenshots + Layout Snapshot
+      - name: Capture Compressed Phone & Tablet Screenshots + Layout Snapshot
         if: ${{ inputs.capture_screenshots }}
         run: |
           npx playwright install --with-deps chromium
@@ -70,14 +70,17 @@ jobs:
             { name: "phone", width: 390, height: 844 },
             { name: "tablet", width: 1024, height: 768 }
           ]) {
-            const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+            const page = await browser.newPage({
+              viewport: { width: vp.width, height: vp.height },
+              deviceScaleFactor: 1
+            });
             await page.addInitScript(() => {
               localStorage.setItem("wonderbook.preferences.v1", JSON.stringify({
                 readingLevel: "explorer", textSize: "regular", setupComplete: true
               }));
             });
             await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
-            await page.screenshot({ path: `.ux-vet-tmp/${vp.name}-explore.png` });
+            await page.screenshot({ path: `.ux-vet-tmp/${vp.name}-explore.jpg`, type: "jpeg", quality: 60 });
             const info = await page.evaluate(() => ({
               overflowX: document.documentElement.scrollWidth > window.innerWidth,
               buttons: Array.from(document.querySelectorAll("button")).slice(0, 15).map(b => {
@@ -90,7 +93,7 @@ jobs:
             if (await firstStory.count()) {
               await firstStory.click();
               await page.waitForTimeout(250);
-              await page.screenshot({ path: `.ux-vet-tmp/${vp.name}-reader.png` });
+              await page.screenshot({ path: `.ux-vet-tmp/${vp.name}-reader.jpg`, type: "jpeg", quality: 60 });
               const scrollTop = await page.locator(".overlay__panel").first().evaluate(el => el.scrollTop).catch(() => -1);
               metrics.push({ viewport: vp.name, screen: "reader", panelScrollTop: scrollTop });
             }
@@ -99,6 +102,7 @@ jobs:
           await browser.close();
           fs.writeFileSync(".ux-vet-tmp/layout-metrics.json", JSON.stringify(metrics, null, 2));
           '
+          ls -lh .ux-vet-tmp/*.jpg
           kill $VITE_PID 2>/dev/null || true
 
       - name: Upload UX Screenshots Artifact
@@ -106,7 +110,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ux-vet-screenshots-${{ github.run_number }}
-          path: .ux-vet-tmp/*.png
+          path: .ux-vet-tmp/*.jpg
           retention-days: 14
 
       - name: Search Web / Reddit for UX Evidence
@@ -159,7 +163,7 @@ jobs:
           MODEL: ${{ inputs.model }}
           RUN_NUM: ${{ github.run_number }}
         run: |
-          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, .ux-vet-tmp/research.txt, and if present inspect .ux-vet-tmp/layout-metrics.json and the PNG screenshots in .ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to .ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
+          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, .ux-vet-tmp/research.txt, and if present inspect .ux-vet-tmp/layout-metrics.json and the compressed JPEG screenshots in .ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to .ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
           set +e
           timeout --signal=INT --kill-after=30s 4m opencode run --model "$MODEL" "$PROMPT" 2>&1 | tee .ux-vet-tmp/opencode.log
           EXIT_CODE=${PIPESTATUS[0]}
