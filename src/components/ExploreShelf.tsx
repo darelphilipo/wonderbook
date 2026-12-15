@@ -29,11 +29,10 @@ import {
   saveReaderSettings,
   type ExploreArticle,
   type ExploreCategory,
-  type ReaderSettings,
 } from '../content/explore';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
-import { READING_LEVELS, type ReadingLevel } from '../storage/preferences';
+import type { ReadingLevel } from '../storage/preferences';
 
 const CATEGORY_ICONS = {
   animals: PawPrint,
@@ -45,10 +44,11 @@ type CategoryFilter = ExploreCategory | 'all';
 
 /**
  * Explore shelf: search, jewel category grid, story cards and a local Favorites
- * shelf. Nothing is fetched at runtime — stories ship in the bundle, so this
- * works with the radio off. The compact reader is Back-aware and carries the
- * Explorer / Scholar text toggle + A−/A+ sizes; photo zoom and Read Aloud
- * arrive in T5b-2 / T5b-3.
+ * shelf. Nothing is fetched at runtime: stories ship in the bundle, so this
+ * works with the radio off. The compact reader is Back-aware and carries A−/A+
+ * text sizes only; the reading level comes from the grown-up's setup, so no
+ * Explorer / Scholar row eats the top of the phone screen. Photo zoom and Read
+ * Aloud arrive in T5b-2 / T5b-3.
  */
 export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [query, setQuery] = useState('');
@@ -274,18 +274,15 @@ function ArticleReader({
   onClose,
 }: ArticleReaderProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const [settings, setSettings] = useState<ReaderSettings>(() =>
-    loadReaderSettings(readingLevel),
+  const [scaleIndex, setScaleIndex] = useState<number>(
+    () => loadReaderSettings().scaleIndex,
   );
 
   useOverlayHistory(true, onClose);
 
-  const applySettings = (patch: Partial<ReaderSettings>) => {
-    setSettings((current) => {
-      const next: ReaderSettings = { ...current, ...patch };
-      saveReaderSettings(next);
-      return next;
-    });
+  const applyScale = (next: number) => {
+    setScaleIndex(next);
+    saveReaderSettings({ scaleIndex: next });
   };
 
   useEffect(() => {
@@ -315,11 +312,8 @@ function ArticleReader({
   }, [article.id, onClose]);
 
   const lastScale = READER_FONT_SCALES.length - 1;
-  const scaleIndex = Math.min(
-    Math.max(settings.scaleIndex, 0),
-    lastScale,
-  );
-  const scale = READER_FONT_SCALES[scaleIndex];
+  const clampedScale = Math.min(Math.max(scaleIndex, 0), lastScale);
+  const scale = READER_FONT_SCALES[clampedScale];
 
   return (
     <div className="overlay">
@@ -340,34 +334,14 @@ function ArticleReader({
         <p className="reader__hook">{article.hook}</p>
 
         <div className="reader__tools">
-          <div
-            className="reader__levels"
-            role="group"
-            aria-label={copy.explore.readerLevelLabel}
-          >
-            {READING_LEVELS.map((level) => (
-              <button
-                key={level}
-                type="button"
-                className="reader__level"
-                data-reader-level={level}
-                data-level={level}
-                aria-pressed={settings.level === level}
-                onClick={() => applySettings({ level })}
-              >
-                {copy.explore.readerLevels[level]}
-              </button>
-            ))}
-          </div>
-
           <div className="reader__font">
             <button
               type="button"
               className="reader__font-btn"
               data-reader-font="smaller"
               aria-label={copy.explore.readerTextSmaller}
-              disabled={scaleIndex === 0}
-              onClick={() => applySettings({ scaleIndex: scaleIndex - 1 })}
+              disabled={clampedScale === 0}
+              onClick={() => applyScale(clampedScale - 1)}
             >
               <span aria-hidden="true">A−</span>
             </button>
@@ -377,7 +351,7 @@ function ArticleReader({
               aria-live="polite"
             >
               {format(copy.explore.readerTextStep, {
-                step: scaleIndex + 1,
+                step: clampedScale + 1,
                 total: READER_FONT_SCALES.length,
               })}
             </span>
@@ -386,8 +360,8 @@ function ArticleReader({
               className="reader__font-btn"
               data-reader-font="larger"
               aria-label={copy.explore.readerTextLarger}
-              disabled={scaleIndex === lastScale}
-              onClick={() => applySettings({ scaleIndex: scaleIndex + 1 })}
+              disabled={clampedScale === lastScale}
+              onClick={() => applyScale(clampedScale + 1)}
             >
               <span aria-hidden="true">A+</span>
             </button>
@@ -397,10 +371,11 @@ function ArticleReader({
         <div
           className="reader__text"
           data-reader-text
+          data-reader-tier={readingLevel}
           style={{ '--reader-scale': scale } as CSSProperties}
         >
           <p className="overlay__body reader__body" data-reader-body>
-            {readerBody(article, settings.level)}
+            {readerBody(article, readingLevel)}
           </p>
 
           <p className="story__facts-label">{copy.explore.factsLabel}</p>

@@ -9,10 +9,7 @@
  * migrates them into SQLite without wiping a family's saved stories.
  */
 
-import {
-  READING_LEVELS,
-  type ReadingLevel,
-} from '../storage/preferences';
+import type { ReadingLevel } from '../storage/preferences';
 
 export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
 
@@ -274,7 +271,7 @@ export function countByCategory(category: ExploreCategory): number {
     .length;
 }
 
-/** The story text for the reading tier the kid picked in the reader. */
+/** The story text for the grown-up's global reading level. */
 export function readerBody(
   article: ExploreArticle,
   level: ReadingLevel,
@@ -287,30 +284,23 @@ export const READER_FONT_SCALES = [0.9, 1, 1.15, 1.3] as const;
 
 export const READER_SCALE_DEFAULT = 1;
 
+/**
+ * The kid's local reader text size. The reading level is no longer stored per
+ * story: it always comes from the grown-up's global preference, so the reader
+ * has no Explorer / Scholar switch to take up vertical space.
+ */
 export type ReaderSettings = {
-  level: ReadingLevel;
   scaleIndex: number;
-  /** The grown-up's level when these settings were saved. */
-  baseLevel: ReadingLevel;
 };
 
 const READER_KEY = 'wonderbook.reader.v1';
 
-function isReadingLevel(value: unknown): value is ReadingLevel {
-  return READING_LEVELS.includes(value as ReadingLevel);
-}
-
 /**
- * Loads the kid's reader choices, defaulting to the grown-up's reading level.
- * When a grown-up changes the level in Parents' Corner the saved override is
- * dropped, so the new level actually takes effect instead of being ignored.
+ * Loads the kid's text size. Saves written before T-UX1 also carried `level`
+ * and `baseLevel`; those extra fields are ignored instead of wiping the size.
  */
-export function loadReaderSettings(baseLevel: ReadingLevel): ReaderSettings {
-  const fallback: ReaderSettings = {
-    level: baseLevel,
-    scaleIndex: READER_SCALE_DEFAULT,
-    baseLevel,
-  };
+export function loadReaderSettings(): ReaderSettings {
+  const fallback: ReaderSettings = { scaleIndex: READER_SCALE_DEFAULT };
 
   try {
     const raw = window.localStorage.getItem(READER_KEY);
@@ -318,11 +308,6 @@ export function loadReaderSettings(baseLevel: ReadingLevel): ReaderSettings {
 
     const parsed = JSON.parse(raw) as Partial<ReaderSettings> | null;
     if (!parsed || typeof parsed !== 'object') return fallback;
-
-    const level: ReadingLevel =
-      parsed.baseLevel === baseLevel && isReadingLevel(parsed.level)
-        ? parsed.level
-        : baseLevel;
 
     const scaleIndex =
       typeof parsed.scaleIndex === 'number' &&
@@ -332,11 +317,7 @@ export function loadReaderSettings(baseLevel: ReadingLevel): ReaderSettings {
         ? parsed.scaleIndex
         : READER_SCALE_DEFAULT;
 
-    return {
-      level,
-      scaleIndex,
-      baseLevel,
-    };
+    return { scaleIndex };
   } catch {
     return fallback;
   }

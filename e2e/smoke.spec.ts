@@ -513,6 +513,27 @@ test.describe('WonderBook app shell', () => {
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
 
+    // The new level flows straight into the reader: no per-story switch, and
+    // the taller Explorer / Scholar row no longer pushes the title down.
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(reader.locator('[data-reader-body]')).toHaveText(
+      whale.scholarBody,
+    );
+    await expect(reader.locator('[data-reader-level]')).toHaveCount(0);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
     const stored = await page.evaluate(
       (key) => window.localStorage.getItem(key),
       SETUP_KEY,
@@ -657,7 +678,7 @@ test.describe('WonderBook app shell', () => {
     ).toBeVisible();
   });
 
-  test('reader toggles Explorer / Scholar text and grows type, then Back closes', async ({
+  test('reader uses the grown-up level, grows type, then Back closes', async ({
     page,
   }) => {
     await page.goto('/');
@@ -674,23 +695,20 @@ test.describe('WonderBook app shell', () => {
     let dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
 
+    // No per-story Explorer / Scholar row: the grown-up's level decides, so
+    // the title and hook sit higher on a phone screen.
+    await expect(dialog.locator('[data-reader-level]')).toHaveCount(0);
+    await expect(dialog.locator('.reader__levels')).toHaveCount(0);
+
     // Explorer text is the default because that is the grown-up's level.
     const body = dialog.locator('[data-reader-body]');
     await expect(body).toHaveText(whale.body);
-    await expect(dialog.locator('[data-reader-level="explorer"]')).toHaveAttribute(
-      'aria-pressed',
-      'true',
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
     );
 
-    // Both tier buttons and both A−/A+ buttons are 56px+ kid targets.
-    for (const level of ['explorer', 'scholar'] as const) {
-      const box = await dialog
-        .locator(`[data-reader-level="${level}"]`)
-        .boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.width).toBeGreaterThanOrEqual(56);
-      expect(box!.height).toBeGreaterThanOrEqual(56);
-    }
+    // Both A−/A+ buttons are 56px+ kid targets.
     for (const size of ['smaller', 'larger'] as const) {
       const box = await dialog
         .locator(`[data-reader-font="${size}"]`)
@@ -699,14 +717,6 @@ test.describe('WonderBook app shell', () => {
       expect(box!.width).toBeGreaterThanOrEqual(56);
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
-
-    // The Scholar tier serves genuinely longer copy, not the same paragraph.
-    await dialog.locator('[data-reader-level="scholar"]').click();
-    await expect(dialog.locator('[data-reader-level="scholar"]')).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await expect(body).toHaveText(whale.scholarBody);
 
     // A+ scales the story text; A− steps it back down below the baseline.
     const fontSize = () =>
@@ -724,16 +734,18 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
 
-    // The kid's tier + size choices are local-only and survive reopening.
+    // The kid's text size is local-only and survives reopening, while the
+    // story text still follows the grown-up's level.
     await shelf
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
     dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('[data-reader-level="scholar"]')).toHaveAttribute(
-      'aria-pressed',
-      'true',
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
     );
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(whale.body);
     expect(
       await dialog
         .locator('[data-reader-body]')
