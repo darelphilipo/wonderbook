@@ -1,0 +1,206 @@
+name: UX Vetting Sidecar (Non-Blocking)
+
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: "UX question or tweak to vet (e.g. Should Wild Sound Lab autoplay?)"
+        required: true
+        type: string
+      model:
+        description: "OpenCode model for vetting"
+        required: true
+        type: choice
+        default: opencode/deepseek-v4.1-flash-free
+        options:
+          - opencode/deepseek-v4.1-flash-free
+          - opencode/muse-ember-1.1-free
+          - opencode/subq-savant-1.4-free
+      capture_screenshots:
+        description: "Capture fresh Phone + Tablet screenshots & layout metrics"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: "ux-vet"
+  cancel-in-progress: false
+
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies & OpenCode CLI
+        run: |
+          if [ -f package.json ]; then npm ci || npm install; fi
+          npm install -g @opencode/cli@latest
+
+      - name: Capture Phone & Tablet Screenshots + Layout Snapshot
+        if: ${{ inputs.capture_screenshots }}
+        run: |
+          npx playwright install --with-deps chromium
+          mkdir -p /tmp/ux-shots
+          npm run build
+          npx vite preview --port 4173 --host 127.0.0.1 >/tmp/vite-ux.log 2>&1 &
+          VITE_PID=$!
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:4173 >/dev/null && break
+            sleep 0.5
+          done
+
+          node --input-type=module -e '
+          import fs from "node:fs";
+          import { chromium } from "@playwright/test";
+          const browser = await chromium.launch();
+          const metrics = [];
+          for (const vp of [
+            { name: "phone", width: 390, height: 844 },
+            { name: "tablet", width: 1024, height: 768 }
+          ]) {
+            const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+            await page.addInitScript(() => {
+              localStorage.setItem("wonderbook.preferences.v1", JSON.stringify({
+                readingLevel: "explorer", textSize: "regular", setupComplete: true
+              }));
+            });
+            await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
+            await page.screenshot({ path: `/tmp/ux-shots/${vp.name}-explore.png` });
+            const info = await page.evaluate(() => ({
+              overflowX: document.documentElement.scrollWidth > window.innerWidth,
+              buttons: Array.from(document.querySelectorAll("button")).slice(0, 15).map(b => {
+                const r = b.getBoundingClientRect();
+                return { text: b.innerText.trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) };
+              })
+            }));
+            metrics.push({ viewport: vp.name, screen: "explore", ...info });
+            const firstStory = page.locator("[data-article-open]").first();
+            if (await firstStory.count()) {
+              await firstStory.click();
+              await page.waitForTimeout(250);
+              await page.screenshot({ path: `/tmp/ux-shots/${vp.name}-reader.png` });
+              const scrollTop = await page.locator(".overlay__panel").first().evaluate(el => el.scrollTop).catch(() => -1);
+              metrics.push({ viewport: vp.name, screen: "reader", panelScrollTop: scrollTop });
+            }
+            await page.close();
+          }
+          await browser.close();
+          fs.writeFileSync("/tmp/ux-shots/layout-metrics.json", JSON.stringify(metrics, null, 2));
+          '
+          kill $VITE_PID 2>/dev/null || true
+
+      - name: Upload UX Screenshots Artifact
+        if: ${{ inputs.capture_screenshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-vet-screenshots-${{ github.run_number }}
+          path: /tmp/ux-shots
+          retention-days: 14
+
+      - name: Search Web / Reddit for UX Evidence
+        env:
+          QUESTION: ${{ inputs.question }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const q = process.env.QUESTION;
+          const tavily = process.env.TAVILY_API_KEY || "";
+          const brave = process.env.BRAVE_API_KEY || "";
+          (async () => {
+            const lines = ["# UX Question: " + q + "\n"];
+            const queries = [
+              q + " kids app ages 6-12 UX best practices",
+              "site:reddit.com (r/Parenting OR r/UXDesign OR r/AndroidApps) " + q
+            ];
+            for (const query of queries) {
+              try {
+                if (tavily) {
+                  const r = await fetch("https://api.tavily.com/search", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ api_key: tavily, query, search_depth: "basic", max_results: 4 })
+                  });
+                  const d = await r.json();
+                  lines.push("## " + query, ...(d.results || []).map(x => "- " + x.title + ": " + (x.content || "").slice(0, 260)), "");
+                } else if (brave) {
+                  const r = await fetch("https://api.search.brave.com/res/v1/web/search?q=" + encodeURIComponent(query) + "&count=4", {
+                    headers: { Accept: "application/json", "X-Subscription-Token": brave }
+                  });
+                  const d = await r.json();
+                  lines.push("## " + query, ...(d.web?.results || []).map(x => "- " + x.title + ": " + (x.description || "").slice(0, 260)), "");
+                } else {
+                  lines.push("- No search API key set; evaluate from UX principles, screenshots, and CONTEXT.md.\n");
+                  break;
+                }
+              } catch (e) { lines.push("- Search error: " + e.message); }
+            }
+            fs.writeFileSync("/tmp/ux-vet-raw.txt", lines.join("\n"));
+          })();
+          '
+
+      - name: Vet UX Question & Decide Scope
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          QUESTION: ${{ inputs.question }}
+          MODEL: ${{ inputs.model }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          PROMPT="Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, /tmp/ux-vet-raw.txt, and if present inspect /tmp/ux-shots/layout-metrics.json and PNGs in /tmp/ux-shots/ (read-only; do NOT modify repo files). Vet this UX proposal for WonderBook (offline kids encyclopedia, ages 6-12): '${QUESTION}'. Write strictly valid JSON to /tmp/ux-vet-verdict.json with keys: decision ('AGREE'|'KEEP_CURRENT'|'NEEDS_HUMAN'), scope ('MINOR'|'MAJOR' — MINOR only if <=3 files, no DB schema change, no new native plugin), rationale (array of 2-3 short strings), task_line (string starting with '- [ ] **T-UX-${RUN_NUM}:** ' if AGREE+MINOR, else '')."
+          timeout --signal=INT --kill-after=30s 3m opencode run --model "$MODEL" "$PROMPT" || true
+
+      - name: Route Verdict (Auto-Queue Minor or Open Non-Blocking Issue)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUESTION: ${{ inputs.question }}
+          MODEL: ${{ inputs.model }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          node -e '
+          const fs = require("fs");
+          let v = { decision: "NEEDS_HUMAN", scope: "MAJOR", rationale: ["Could not parse verdict JSON."], task_line: "" };
+          try { v = JSON.parse(fs.readFileSync("/tmp/ux-vet-verdict.json", "utf8")); } catch {}
+          fs.writeFileSync("/tmp/ux-vet-action.env", [
+            "DECISION=" + (v.decision || "NEEDS_HUMAN"),
+            "SCOPE=" + (v.scope || "MAJOR"),
+            "TASK_LINE=" + JSON.stringify(v.task_line || ""),
+            "BODY=" + JSON.stringify("### UX Vet #" + process.env.RUN_NUM + " (" + process.env.MODEL + ")\n**Question:** " + process.env.QUESTION + "\n- **Decision:** " + v.decision + " | **Scope:** " + v.scope + "\n\n" + (v.rationale || []).map(r => "- " + r).join("\n") + (v.task_line ? "\n\n**Queued Task:**\n" + v.task_line : ""))
+          ].join("\n"));
+          '
+          source /tmp/ux-vet-action.env
+
+          if [ "$DECISION" = "AGREE" ] && [ "$SCOPE" = "MINOR" ] && [ -n "$TASK_LINE" ]; then
+            git fetch origin main && git reset --hard origin/main
+            node -e '
+              const fs = require("fs");
+              const line = process.env.TASK_LINE;
+              let t = fs.readFileSync("TASKS.md", "utf8");
+              if (!t.includes(line)) {
+                t = t.replace("## Queue\n", "## Queue\n" + line + "\n");
+                fs.writeFileSync("TASKS.md", t, "utf8");
+              }
+            '
+            git add TASKS.md
+            git commit -m "chore(ux-vet): queue minor UX tweak T-UX-${RUN_NUM}" || true
+            git push origin main
+            echo "$BODY" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh label create "ux-review" --color "0E8A16" --description "Non-blocking UX vet for owner review" 2>/dev/null || true
+            gh issue create --title "UX Vet #${RUN_NUM}: ${QUESTION}" --label "ux-review" --body "$BODY"
+          fi
