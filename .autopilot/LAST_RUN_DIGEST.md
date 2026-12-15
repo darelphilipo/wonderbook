@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #13
-- **Timestamp (UTC):** 2026-12-15T05:48:51.818Z
-- **Outcome:** `main` | **Duration:** 176s | **Exit:** 0
+# WonderBook Last Run Digest — Run #14
+- **Timestamp (UTC):** 2026-12-15T05:59:45.067Z
+- **Outcome:** `main` | **Duration:** 171s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,44 +8,49 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
+ M README.md
  M TASKS.md
  M e2e/smoke.spec.ts
- M src/components/DiscoveryStory.tsx
- M src/components/ExploreShelf.tsx
- M src/components/ParentsGate.tsx
+ M src/content/explore.ts
+ M src/i18n/en.json
  M src/styles/app.css
 ```
 
 ## OpenCode Signal / Error Tail
 ```
+⚙ execute {"code":"const paths = [\n  \".autopilot/regression-failures.md\",\n  \".autopilot/review-fixes.md\",\n  \"PLAN_RESPONSE.md\",\n  \"CONTEXT.md\",\n  \"TASKS.md\",\n];\nfor (const p of paths) {\n  try {\n    const r = await tools.read({ path: p });\n    console.log(\"=== \" + p + \" ===\");\n    console.log(r.slice(0, 4000));\n  } catch (e) {\n    console.log(\"=== \" + p + \" === MISSING\");\n  }\n}\n"} 
+| 2026-12-15 04:57 | #12 | 188s | no | yes | n/a | APPROVE | pass | fail | checkpoint |
+  "consecutive_failures": 0,
+- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
+## OpenCode Signal / Error Tail
 $ ls -la .autopilot/ 2>/dev/null; echo "---PLAN_RESPONSE---"; ls -la PLAN_RESPONSE.md 2>/dev/null; echo "---regression---"; cat .autopilot/regression-failures.md 2>/dev/null | head -50; echo "---review-fixes---"; cat .autopilot/review-fixes.md 2>/dev/null | head -50
 429-  display: grid;
   timeout: 30_000,
   expect: { timeout: 5_000 },
     timeout: 120_000,
-## Queue
-- [ ] **T-FIX0b:** Simplify all Kid Mode strings in `src/i18n/en.json` to the simplest school-kid English with zero fluff (rename "Everything" -> "All" so the text stops clipping behind the count badge, trim taglines/blurbs, keep Parents' Corner adult-friendly) and remove **all em dashes (`—`)** from `src/i18n/en.json` (4) and `src/content/explore.ts` (2).
-- [ ] **T-FIX0c:** Add a real photo hero slot to `ExploreArticle` story cards and the top of `ArticleReader` (bundled Wikimedia `.webp` placeholders ready for `T14a`).
-- [ ] **T-FIX1:** Harden `src/components/ParentsGate.tsx` math gate from single-digit addition to two-digit × single-digit multiplication (e.g., `12–19 × 3–8`) so ages 6–12 cannot casually bypass it, and upgrade `src/hooks/useOverlayHistory.ts` to a module-level overlay ID stack so nested overlays (e.g., ArticleReader -> Photo Lightbox) step back one level at a time instead of closing both. Add a nested-overlay `page.goBack()` E2E test.
-- [ ] **T-FIX2:** Refactor `src/styles/app.css` (currently ~1,468 lines) into clean feature stylesheets (`shell.css`, `setup.css`, `explore.css`, `parents.css`) imported in `main.tsx`, and split detailed feature tests out of `e2e/smoke.spec.ts` into `e2e/explore.spec.ts` and `e2e/parents.spec.ts` so `e2e/smoke.spec.ts` stays a fast (< 15s) 6–8 test critical-path smoke check.
-- [ ] **T1b-3:** Install `@capacitor-community/sqlite@8.1.1` (peer `core >=8`; ships `sqlcipher-android 4.17.0`; no `jeep-sqlite`); create `src/storage/sqliteBridge.ts` exporting lazy native-only `isNativeSqliteAvailable()`, `openNativeDb(dbName)`, and no-op `runPendingMigrations()` gated behind `Capacitor.isNativePlatform()`. Verify `npx cap sync android` + build + typecheck + smoke.
-- [ ] **T2:** Extend `useOverlayHistory` (exists in `src/hooks/useOverlayHistory.ts`) with optional double-tap-to-exit guard, global 1-tap Mute button, and `@capacitor/haptics` feedback; keep `e2e/smoke.spec.ts` < 45s.
-35 CONTEXT.md
+- `.autopilot/regression-failures.md`, `.autopilot/review-fixes.md`: absent (nothing to fix).
+src/i18n/en.json:0
+src/content/explore.ts:0
 > build · deepseek-v4.1-flash-free
-Done. Shipped **T-FIX0a** (split out of the oversized T-FIX0 per the Step 1 chunk rule).
+Done — shipped **T-FIX0b** (simplest Kid Mode copy + zero em dashes).
+## Step 0 audit
+- `PLAN_RESPONSE.md`: exists; it pre-approves queued `T1b-3` / `T2` only, so it stays in place for those tasks (not the active chunk).
+- `CONTEXT.md`, `TASKS.md`, `RUN_LOG.md`, `git log -n 5` reviewed; `In Progress` was empty, so I took the queue head **T-FIX0b** (2 content files, well under the Complexity Gate).
 ## What changed
-**Top-clipped dialogs fixed** — the bottom close button was being focused on open, which scrolled tall overlays down and cut off the title:
-- `src/components/DiscoveryStory.tsx`, `src/components/ExploreShelf.tsx` (`ArticleReader`), `src/components/ParentsGate.tsx`: each panel now gets `ref` + `tabIndex={-1}`, `scrollTop = 0`, and `focus({ preventScroll: true })` on open. Parents' gate no longer auto-focuses the answer field (that popped the Android keyboard), and resets to the top when the sum unlocks the settings.
-- `src/styles/app.css`: `.overlay` pads with `env(safe-area-inset-top/bottom)`, the panel caps at `100dvh` minus those insets, adds `overscroll-behavior: contain`, and only shows a gold focus ring for keyboard focus.
-- `e2e/smoke.spec.ts`: new dual-viewport test **"every dialog opens at the top with its panel focused"** asserts panel focus, `scrollTop === 0`, and the title is inside the panel for Discovery story, ArticleReader, and Parents' gate.
+- **`src/i18n/en.json`**
+  - Removed all 4 em dashes (`setup.trust`, `discovery.hook`, `discovery.storyBody`, `parents.saved`), replaced with plain periods/commas.
+  - Rewrote Kid Mode strings in short school-kid English: tagline, skip link, tab kickers/blurbs/chips/coming-soon notes, search label/placeholder, empty-results, reader size label (`"Size {step} of {total}"`), close buttons (`"Back to stories"`), and subject/category labels (`"Animals"`, `"Space"`, `"History"`).
+  - Renamed `explore.allSubjects` from `"Everything"` to `"All"` so the tile label no longer crowds its count badge. Parents' Corner / setup wording kept adult-friendly.
+- **`src/content/explore.ts`** — removed both em dashes from Blue Whale and Olympus Mons Explorer bodies (now two simple sentences each).
+- **`src/styles/app.css`** — `.shelf-cat__label` now clamps with `overflow: hidden` + `text-overflow: ellipsis` + `white-space: nowrap`, so no future label can slide under the count badge.
+- **`e2e/smoke.spec.ts`** — new test *"kid copy uses short words and no em dashes"*: statically walks `copy` + `STARTER_ARTICLES` asserting `—` never appears, asserts the "All" tile label fits its box (`scrollWidth <= clientWidth + 1`) on both phone and tablet, and checks rendered body text is em-dash free.
 ## Verification
-- `npm run build` ✅ (includes `tsc`)
+- `npm run build` ✅ (tsc + vite)
 - `npm run typecheck` ✅
-- `npx playwright test e2e/smoke.spec.ts` ✅ **26 passed, 2 viewport-skips** (46.2s), including Back-close paths
+- `npx playwright test e2e/smoke.spec.ts` ✅ **28 passed, 2 viewport skips (29.1s)** on phone `390x844` + tablet `1024x768`.
 ## Bookkeeping
-- `TASKS.md`: T-FIX0 split into **T-FIX0a (Done)**, **T-FIX0b** (kid English + 6 em dashes still in `en.json`/`explore.ts`), **T-FIX0c** (hero photos) at the queue head.
-- `CONTEXT.md`: one bullet on overlay focus/safe-area behavior (35 lines total).
-- `README.md` untouched (bug fix, not a new user-facing feature).
-- `PLAN_RESPONSE.md` kept: its T1b-3 and T2 work is still queued, so it can't be deleted yet.
-- No `git commit`/`git push`; edits left unstaged for CI.
+- `TASKS.md`: T-FIX0b moved to **Done** with a one-line summary.
+- `CONTEXT.md`: one bullet on kid copy + em-dash guard (36 lines total).
+- `README.md`: Explore category list synced to `Animals / Space / History`.
+- No `git commit`/`git push`; changes left unstaged.
 ```

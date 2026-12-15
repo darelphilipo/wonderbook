@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX0b:** Simplify all Kid Mode strings in `src/i18n/en.json` to the simplest school-kid English with zero fluff (rename "Everything" -> "All" so the text stops clipping behind the count badge, trim taglines/blurbs, keep Parents' Corner adult-friendly) and remove **all em dashes (`—`)** from `src/i18n/en.json` (4) and `src/content/explore.ts` (2).
 - [ ] **T-FIX0c:** Add a real photo hero slot to `ExploreArticle` story cards and the top of `ArticleReader` (bundled Wikimedia `.webp` placeholders ready for `T14a`).
 - [ ] **T-FIX1:** Harden `src/components/ParentsGate.tsx` math gate from single-digit addition to two-digit × single-digit multiplication (e.g., `12–19 × 3–8`) so ages 6–12 cannot casually bypass it, and upgrade `src/hooks/useOverlayHistory.ts` to a module-level overlay ID stack so nested overlays (e.g., ArticleReader -> Photo Lightbox) step back one level at a time instead of closing both. Add a nested-overlay `page.goBack()` E2E test.
 - [ ] **T-FIX2:** Refactor `src/styles/app.css` (currently ~1,468 lines) into clean feature stylesheets (`shell.css`, `setup.css`, `explore.css`, `parents.css`) imported in `main.tsx`, and split detailed feature tests out of `e2e/smoke.spec.ts` into `e2e/explore.spec.ts` and `e2e/parents.spec.ts` so `e2e/smoke.spec.ts` stays a fast (< 15s) 6–8 test critical-path smoke check.
@@ -27,6 +26,7 @@
 - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit.
 
 ## Done
+- [x] **T-FIX0b:** Kid Mode copy rewritten in the simplest school-kid words ("All" shelf label, shorter blurb/chip text), all 6 em dashes gone from `src/i18n/en.json` + `src/content/explore.ts`, shelf label ellipsis guard, and a dual-viewport smoke test asserting em-dash-free copy plus a non-clipping "All" tile.
 - [x] **T-FIX0a:** Dialogs (Discovery, ArticleReader, ParentsGate) now focus the panel with `scrollTop = 0` instead of the bottom close button and carry safe-area top/bottom padding; dual-viewport E2E asserts the panel is focused and `scrollTop === 0` (26 pass, 46.2s).
 - [x] **T5b-1:** Explore reader now switches real Explorer/Scholar story text and steps `A−/A+` type locally (56px targets, parent level change resets override); dual-viewport E2E (24 pass, 26.4s, Back asserted).
 - [x] **T5a:** Explore shelf ships search, 3 jewel subject tiles, 12 bundled Starter stories, local Favorites and a Back-aware reader; dual-viewport E2E (22 pass, 36.6s).

@@ -36,7 +36,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'animals',
     title: 'Blue Whale',
     hook: 'The biggest animal that has ever lived.',
-    body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill — thousands of them every single day.',
+    body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill. It can eat thousands of them every day.',
     scholarBody:
       'The blue whale is the largest animal known to have existed, stretching beyond 30 metres and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tonnes in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',
     facts: [
@@ -120,7 +120,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'space',
     title: 'The Tallest Volcano',
     hook: 'A mountain so wide you cannot see its edge.',
-    body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometres above the land around it — nearly three times the height of Mount Everest.',
+    body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometres above the land around it. That is nearly three times the height of Mount Everest.',
     scholarBody:
       'Olympus Mons rises about 22 kilometres above the surrounding plains and spreads roughly 600 kilometres across, making it the largest volcano in the Solar System. Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years. A vast cliff rings its base, and its summit caldera holds several overlapping craters.',
     facts: [

@@ -563,7 +563,7 @@ test.describe('WonderBook app shell', () => {
     const cards = shelf.locator('[data-article-card]');
     await expect(cards).toHaveCount(STARTER_ARTICLES.length);
 
-    // Every subject tile plus "Everything" is a 56px+ kid target.
+    // Every subject tile plus "All" is a 56px+ kid target.
     const tiles = shelf.locator('.shelf-cat');
     await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length + 1);
     for (const tile of await tiles.all()) {
@@ -739,6 +739,44 @@ test.describe('WonderBook app shell', () => {
         .locator('[data-reader-body]')
         .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
     ).toBeLessThan(baseSize);
+  });
+
+  test('kid copy uses short words and no em dashes', async ({ page }) => {
+    // Static guard: no bundled display string may use an em dash.
+    const walk = (value: unknown, path: string): void => {
+      if (typeof value === 'string') {
+        expect(value, path).not.toContain('—');
+        return;
+      }
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => walk(item, `${path}[${index}]`));
+        return;
+      }
+      if (value && typeof value === 'object') {
+        for (const [key, item] of Object.entries(value)) {
+          walk(item, `${path}.${key}`);
+        }
+      }
+    };
+    walk({ copy, articles: STARTER_ARTICLES }, 'bundled');
+
+    await page.goto('/');
+
+    // The shortest shelf label, so it never slides under the count badge.
+    const allTile = page.locator('.shelf-cat[data-category="all"]');
+    await expect(allTile.locator('.shelf-cat__label')).toHaveText(
+      copy.explore.allSubjects,
+    );
+    const labelFit = await allTile
+      .locator('.shelf-cat__label')
+      .evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+    expect(labelFit.scrollWidth).toBeLessThanOrEqual(labelFit.clientWidth + 1);
+
+    // Whatever the tab renders for a kid stays em-dash free too.
+    expect(await page.locator('body').innerText()).not.toContain('—');
   });
 
   test('loads with zero third-party network requests', async ({ page }) => {    const externalRequests: string[] = [];

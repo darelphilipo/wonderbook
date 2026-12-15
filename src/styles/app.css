@@ -1023,9 +1023,12 @@
 .shelf-cat__label {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .shelf-cat__count {

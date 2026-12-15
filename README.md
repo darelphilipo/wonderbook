@@ -5,7 +5,7 @@
 ## What WonderBook Does
 *(Updated automatically by OpenCode Autopilot as user-facing features ship.)*
 - **First Launch:** one-time grown-up Parent Setup (Explorer 6–8 / Scholar 9–12 reading level plus Regular / Large / Extra large text size, remembered on device) with a single *Hand to Kid* hand-off — no purchases, accounts, or links.
-- **Explore:** browse Animals / Space & Science / World History shelves with a visible search bar, save stories to *My favorites*, and read any bundled Starter story with quick facts in a Back-aware reader. Every story carries separate Explorer (6–8) and Scholar (9–12) text — kids can switch tier and tap `A− / A+` for bigger type, remembered on device. Sits under a framed *Today's Discovery* hero in the warm Storybook Library style.
+- **Explore:** browse Animals / Space / History shelves with a visible search bar, save stories to *My favorites*, and read any bundled Starter story with quick facts in a Back-aware reader. Every story carries separate Explorer (6–8) and Scholar (9–12) text — kids can switch tier and tap `A− / A+` for bigger type, remembered on device. Sits under a framed *Today's Discovery* hero in the warm Storybook Library style.
 - **Wild Sound Lab:** Exotic wildlife audio soundboard with acoustic facts and a timed Guess the Sound challenge.
 - **Top 10:** Curated Guinness-style Record-Breaker lists linked directly to offline articles.
 - **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker.
