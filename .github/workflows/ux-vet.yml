@@ -33,7 +33,7 @@ concurrency:
 jobs:
   vet:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +47,7 @@ jobs:
         run: |
           if [ -f package.json ]; then npm ci || npm install; fi
           npm install -g @opencode/cli@latest
-          mkdir -p .ux-vet-tmp
+          mkdir -p ux-vet-tmp
 
       - name: Capture Compressed Phone & Tablet Screenshots + Layout Snapshot
         if: ${{ inputs.capture_screenshots }}
@@ -80,7 +80,7 @@ jobs:
               }));
             });
             await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
-            await page.screenshot({ path: `.ux-vet-tmp/${vp.name}-explore.jpg`, type: "jpeg", quality: 60 });
+            await page.screenshot({ path: `ux-vet-tmp/${vp.name}-explore.jpg`, type: "jpeg", quality: 60 });
             const info = await page.evaluate(() => ({
               overflowX: document.documentElement.scrollWidth > window.innerWidth,
               buttons: Array.from(document.querySelectorAll("button")).slice(0, 15).map(b => {
@@ -93,16 +93,16 @@ jobs:
             if (await firstStory.count()) {
               await firstStory.click();
               await page.waitForTimeout(250);
-              await page.screenshot({ path: `.ux-vet-tmp/${vp.name}-reader.jpg`, type: "jpeg", quality: 60 });
+              await page.screenshot({ path: `ux-vet-tmp/${vp.name}-reader.jpg`, type: "jpeg", quality: 60 });
               const scrollTop = await page.locator(".overlay__panel").first().evaluate(el => el.scrollTop).catch(() => -1);
               metrics.push({ viewport: vp.name, screen: "reader", panelScrollTop: scrollTop });
             }
             await page.close();
           }
           await browser.close();
-          fs.writeFileSync(".ux-vet-tmp/layout-metrics.json", JSON.stringify(metrics, null, 2));
+          fs.writeFileSync("ux-vet-tmp/layout-metrics.json", JSON.stringify(metrics, null, 2));
           '
-          ls -lh .ux-vet-tmp/*.jpg
+          ls -lh ux-vet-tmp/*.jpg
           kill $VITE_PID 2>/dev/null || true
 
       - name: Upload UX Screenshots Artifact
@@ -110,7 +110,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ux-vet-screenshots-${{ github.run_number }}
-          path: .ux-vet-tmp/*.jpg
+          path: ux-vet-tmp/*.jpg
           retention-days: 14
 
       - name: Search Web / Reddit for UX Evidence
@@ -152,29 +152,65 @@ jobs:
                 }
               } catch (e) { lines.push("- Search error: " + e.message); }
             }
-            fs.writeFileSync(".ux-vet-tmp/research.txt", lines.join("\n"));
+            fs.writeFileSync("ux-vet-tmp/research.txt", lines.join("\n"));
           })();
           '
 
-      - name: Vet UX Question & Decide Scope
+      - name: Vet UX Question & Decide Scope (With Model Fallback)
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           QUESTION: ${{ inputs.question }}
           MODEL: ${{ inputs.model }}
           RUN_NUM: ${{ github.run_number }}
         run: |
-          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, .ux-vet-tmp/research.txt, and if present inspect .ux-vet-tmp/layout-metrics.json and the compressed JPEG screenshots in .ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to .ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
-          set +e
-          timeout --signal=INT --kill-after=30s 4m opencode run --model "$MODEL" "$PROMPT" 2>&1 | tee .ux-vet-tmp/opencode.log
-          EXIT_CODE=${PIPESTATUS[0]}
-          set -e
+          PROMPT="You are a UX reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Read CONTEXT.md, DESIGN_SYSTEM.md, TASKS.md, ux-vet-tmp/research.txt, and if present inspect ux-vet-tmp/layout-metrics.json and the compressed JPEG screenshots in ux-vet-tmp/. Do NOT modify any tracked repo files. Vet this UX question/proposal: '${QUESTION}'. Write strictly valid JSON (no markdown fences) to ux-vet-tmp/verdict.json AND print the exact same JSON object on its own line at the end of your reply. Schema: {\"decision\": \"AGREE\"|\"KEEP_CURRENT\"|\"NEEDS_HUMAN\", \"scope\": \"MINOR\"|\"MAJOR\", \"rationale\": [\"short point 1\", \"short point 2\", \"short point 3\"], \"task_line\": \"- [ ] **T-UX-${RUN_NUM}:** ...\" (only if decision=AGREE and scope=MINOR, otherwise empty string)}. Rule: scope is MINOR only if <=3 files, no DB schema change, and no new native plugin."
+
+          CANDIDATES=("$MODEL")
+          for M in "opencode/deepseek-v4.1-flash-free" "opencode/muse-ember-1.1-free" "opencode/subq-savant-1.4-free"; do
+            if [ "$M" != "$MODEL" ]; then
+              CANDIDATES+=("$M")
+            fi
+          done
+
+          USED_MODEL="$MODEL"
+          EXIT_CODE=1
+          RATE_LIMIT_HITS=0
+
+          for M in "${CANDIDATES[@]}"; do
+            echo "Trying model: $M"
+            rm -f ux-vet-tmp/verdict.json
+            set +e
+            timeout --signal=INT --kill-after=30s 4m opencode run --model "$M" "$PROMPT" 2>&1 | tee ux-vet-tmp/opencode.log
+            EXIT_CODE=${PIPESTATUS[0]}
+            set -e
+            USED_MODEL="$M"
+
+            if [ -f ux-vet-tmp/verdict.json ] || grep -q '"decision"' ux-vet-tmp/opencode.log; then
+              break
+            fi
+
+            if grep -Eiq 'free usage limit|rate.?limit|429|quota|too many requests' ux-vet-tmp/opencode.log; then
+              RATE_LIMIT_HITS=$((RATE_LIMIT_HITS + 1))
+              echo "Rate limit hit on $M, trying next fallback model..."
+              continue
+            fi
+
+            break
+          done
+
+          ALL_RATE_LIMITED="false"
+          if [ "$RATE_LIMIT_HITS" -eq "${#CANDIDATES[@]}" ]; then
+            ALL_RATE_LIMITED="true"
+          fi
+
           echo "OPENCODE_EXIT=$EXIT_CODE" >> "$GITHUB_ENV"
+          echo "USED_MODEL=$USED_MODEL" >> "$GITHUB_ENV"
+          echo "ALL_RATE_LIMITED=$ALL_RATE_LIMITED" >> "$GITHUB_ENV"
 
       - name: Route Verdict (Auto-Queue Minor or Open Non-Blocking Issue)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUESTION: ${{ inputs.question }}
-          MODEL: ${{ inputs.model }}
           RUN_NUM: ${{ github.run_number }}
         run: |
           git config user.name "github-actions[bot]"
@@ -194,13 +230,13 @@ jobs:
           };
 
           let v = null;
-          if (fs.existsSync(".ux-vet-tmp/verdict.json")) {
-            v = tryParse(fs.readFileSync(".ux-vet-tmp/verdict.json", "utf8"));
+          if (fs.existsSync("ux-vet-tmp/verdict.json")) {
+            v = tryParse(fs.readFileSync("ux-vet-tmp/verdict.json", "utf8"));
           }
 
           let logClean = "";
-          if (fs.existsSync(".ux-vet-tmp/opencode.log")) {
-            logClean = stripAnsi(fs.readFileSync(".ux-vet-tmp/opencode.log", "utf8"));
+          if (fs.existsSync("ux-vet-tmp/opencode.log")) {
+            logClean = stripAnsi(fs.readFileSync("ux-vet-tmp/opencode.log", "utf8"));
           }
 
           if (!v && logClean) {
@@ -221,8 +257,9 @@ jobs:
             };
           }
 
+          const modelLabel = process.env.USED_MODEL || "unknown";
           const bodyLines = [
-            "### UX Vet #" + process.env.RUN_NUM + " (`" + process.env.MODEL + "`)",
+            "### UX Vet #" + process.env.RUN_NUM + " (`" + modelLabel + "`)",
             "**Question:** " + process.env.QUESTION,
             "**Decision:** `" + (v.decision || "NEEDS_HUMAN") + "` | **Scope:** `" + (v.scope || "MAJOR") + "`",
             "",
@@ -242,17 +279,24 @@ jobs:
           fs.writeFileSync("/tmp/ux-vet-parsed.json", JSON.stringify({
             decision: v.decision || "NEEDS_HUMAN",
             scope: v.scope || "MAJOR",
-            task_line: v.task_line || ""
+            task_line: v.task_line || "",
+            parse_failed: parseFailed
           }));
           '
 
-          rm -rf .ux-vet-tmp
+          rm -rf ux-vet-tmp
 
           DECISION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).decision)')
           SCOPE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).scope)')
           TASK_LINE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).task_line)')
+          PARSE_FAILED=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ux-vet-parsed.json","utf8")).parse_failed)')
 
           cat /tmp/ux-vet-body.md >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$PARSE_FAILED" = "true" ] && [ "$ALL_RATE_LIMITED" = "true" ]; then
+            echo "All 3 free models hit rate limits; skipping GitHub Issue creation." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
 
           if [ "$DECISION" = "AGREE" ] && [ "$SCOPE" = "MINOR" ] && [ -n "$TASK_LINE" ]; then
             git fetch origin main && git reset --hard origin/main
