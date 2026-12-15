@@ -1,6 +1,5 @@
 import {
   useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -31,10 +30,9 @@ import {
   type ExploreArticle,
   type ExploreCategory,
 } from '../content/explore';
-import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
-import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
+import { Modal } from './Modal';
 import type { ReadingLevel } from '../storage/preferences';
 
 const CATEGORY_ICONS = {
@@ -298,144 +296,111 @@ function ArticleReader({
   readingLevel,
   onClose,
 }: ArticleReaderProps) {
-  const panelRef = useRef<HTMLDivElement>(null);
   const [scaleIndex, setScaleIndex] = useState<number>(
     () => loadReaderSettings().scaleIndex,
   );
-
-  useOverlayHistory(true, onClose);
 
   const applyScale = (next: number) => {
     setScaleIndex(next);
     saveReaderSettings({ scaleIndex: next });
   };
 
-  useEffect(() => {
-    // Focus the panel itself (never the bottom close button) and reset its
-    // scroll so long articles open at the title instead of mid-page.
-    const panel = panelRef.current;
-    if (panel) {
-      panel.scrollTop = 0;
-      panel.focus({ preventScroll: true });
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      document
-        .querySelector<HTMLElement>(`[data-article-open="${article.id}"]`)
-        ?.focus();
-    };
-  }, [article.id, onClose]);
-
   const lastScale = READER_FONT_SCALES.length - 1;
   const clampedScale = Math.min(Math.max(scaleIndex, 0), lastScale);
   const scale = READER_FONT_SCALES[clampedScale];
 
   return (
-    <div className="overlay" onPointerDown={dismissOnBackdrop(onClose)}>
-      <div
-        ref={panelRef}
-        tabIndex={-1}
-        className="overlay__panel reader"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="article-reader-title"
-      >
-        <div className="reader__bar">
-          <div
-            className="reader__font"
-            role="group"
-            aria-label={copy.explore.readerTextLabel}
-          >
-            <button
-              type="button"
-              className="reader__font-btn"
-              data-reader-font="smaller"
-              aria-label={copy.explore.readerTextSmaller}
-              disabled={clampedScale === 0}
-              onClick={() => applyScale(clampedScale - 1)}
-            >
-              <span aria-hidden="true">A−</span>
-            </button>
-            <span
-              className="reader__font-value"
-              data-reader-font-value
-              aria-live="polite"
-            >
-              {format(copy.explore.readerTextStep, {
-                step: clampedScale + 1,
-                total: READER_FONT_SCALES.length,
-              })}
-            </span>
-            <button
-              type="button"
-              className="reader__font-btn"
-              data-reader-font="larger"
-              aria-label={copy.explore.readerTextLarger}
-              disabled={clampedScale === lastScale}
-              onClick={() => applyScale(clampedScale + 1)}
-            >
-              <span aria-hidden="true">A+</span>
-            </button>
-          </div>
-          <OverlayCloseButton onClose={onClose} />
-        </div>
-        <span className="reader__hero">
-          <img
-            className="reader__photo"
-            src={articlePhotoSrc(article)}
-            alt=""
-            width="800"
-            height="533"
-            decoding="async"
-            data-reader-photo={article.id}
-          />
-          <span className="reader__badge" data-category={article.category}>
-            {copy.explore.categories[article.category]}
-          </span>
-        </span>
-        <h2 className="overlay__title" id="article-reader-title">
-          {article.title}
-        </h2>
-        <p className="reader__hook">{article.hook}</p>
-
+    <Modal
+      variant="fullscreen"
+      labelledBy="article-reader-title"
+      onClose={onClose}
+      resetKey={article.id}
+      barClassName="reader__bar"
+      topBar={
         <div
-          className="reader__text"
-          data-reader-text
-          data-reader-tier={readingLevel}
-          style={{ '--reader-scale': scale } as CSSProperties}
+          className="reader__font"
+          role="group"
+          aria-label={copy.explore.readerTextLabel}
         >
-          <p className="overlay__body reader__body" data-reader-body>
-            {readerBody(article, readingLevel)}
-          </p>
-
-          <p className="story__facts-label">{copy.explore.factsLabel}</p>
-          <ul className="story__facts">
-            {article.facts.map((fact) => (
-              <li key={fact} className="story__fact">
-                {fact}
-              </li>
-            ))}
-          </ul>
+          <button
+            type="button"
+            className="reader__font-btn"
+            data-reader-font="smaller"
+            aria-label={copy.explore.readerTextSmaller}
+            disabled={clampedScale === 0}
+            onClick={() => applyScale(clampedScale - 1)}
+          >
+            <span aria-hidden="true">A−</span>
+          </button>
+          <span
+            className="reader__font-value"
+            data-reader-font-value
+            aria-live="polite"
+          >
+            {format(copy.explore.readerTextStep, {
+              step: clampedScale + 1,
+              total: READER_FONT_SCALES.length,
+            })}
+          </span>
+          <button
+            type="button"
+            className="reader__font-btn"
+            data-reader-font="larger"
+            aria-label={copy.explore.readerTextLarger}
+            disabled={clampedScale === lastScale}
+            onClick={() => applyScale(clampedScale + 1)}
+          >
+            <span aria-hidden="true">A+</span>
+          </button>
         </div>
+      }
+    >
+      <span className="reader__hero">
+        <img
+          className="reader__photo"
+          src={articlePhotoSrc(article)}
+          alt=""
+          width="800"
+          height="533"
+          decoding="async"
+          data-reader-photo={article.id}
+        />
+        <span className="reader__badge" data-category={article.category}>
+          {copy.explore.categories[article.category]}
+        </span>
+      </span>
+      <h2 className="overlay__title" id="article-reader-title">
+        {article.title}
+      </h2>
+      <p className="reader__hook">{article.hook}</p>
 
-        <button
-          type="button"
-          className="wb-btn wb-btn--gold reader__close"
-          onClick={onClose}
-        >
-          {copy.explore.readerClose}
-        </button>
+      <div
+        className="reader__text"
+        data-reader-text
+        data-reader-tier={readingLevel}
+        style={{ '--reader-scale': scale } as CSSProperties}
+      >
+        <p className="overlay__body reader__body" data-reader-body>
+          {readerBody(article, readingLevel)}
+        </p>
+
+        <p className="story__facts-label">{copy.explore.factsLabel}</p>
+        <ul className="story__facts">
+          {article.facts.map((fact) => (
+            <li key={fact} className="story__fact">
+              {fact}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+
+      <button
+        type="button"
+        className="wb-btn wb-btn--gold reader__close"
+        onClick={onClose}
+      >
+        {copy.explore.readerClose}
+      </button>
+    </Modal>
   );
 }

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy, format } from '../i18n';
 import { hapticSuccess } from '../platform/haptics';
-import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
+import { Modal } from './Modal';
 import { STARTER_ARTICLES } from '../content/explore';
 import {
   READING_LEVELS,
@@ -102,9 +101,6 @@ export function ParentsGate({
   const [credits, setCredits] = useState<PhotoCredit[] | null>(null);
   const [creditsError, setCreditsError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  useOverlayHistory(true, onClose);
 
   useEffect(() => {
     // Bundled local JSON only, and only after the gate is solved so credits
@@ -144,39 +140,6 @@ export function ParentsGate({
     };
   }, [unlocked]);
 
-  useEffect(() => {
-    // Focus the panel, not the text field: auto-focusing the field pops the
-    // Android keyboard and can scroll the gate's title out of view.
-    const panel = panelRef.current;
-    if (panel) {
-      panel.scrollTop = 0;
-      panel.focus({ preventScroll: true });
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document
-        .querySelector<HTMLElement>('[data-parents-trigger]')
-        ?.focus();
-    };
-  }, []);
-
-  useEffect(() => {
-    // Solving the sum swaps the gate for the settings list; start at the top.
-    if (unlocked) panelRef.current?.scrollTo({ top: 0 });
-  }, [unlocked]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (Number(value) === challenge.answer) {
@@ -192,17 +155,13 @@ export function ParentsGate({
   };
 
   return (
-    <div className="overlay" onPointerDown={dismissOnBackdrop(onClose)}>
-      <div
-        ref={panelRef}
-        tabIndex={-1}
-        className="overlay__panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="parents-title"
-        aria-describedby="parents-subtitle"
-      >
-        <OverlayCloseButton onClose={onClose} />
+    <Modal
+      variant={unlocked ? 'fullscreen' : 'dialog'}
+      labelledBy="parents-title"
+      describedBy="parents-subtitle"
+      onClose={onClose}
+      resetKey={unlocked}
+    >
         <p className="overlay__eyebrow">{copy.parents.eyebrow}</p>
         <h2 className="overlay__title" id="parents-title">
           {copy.parents.title}
@@ -403,7 +362,6 @@ export function ParentsGate({
             {copy.parents.close}
           </button>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }

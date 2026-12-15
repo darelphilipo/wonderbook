@@ -3,7 +3,7 @@ import { STARTER_ARTICLES } from '../src/content/explore';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
-import { SETUP_KEY, copy, seedKidMode } from './helpers';
+import { PHONE, SETUP_KEY, TABLET, copy, seedKidMode } from './helpers';
 
 test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test.beforeEach(async ({ page }) => {
@@ -191,7 +191,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
   test('parents corner lists bundled photo credits as plain text', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const creditRequests: string[] = [];
     page.on('request', (request) => {
       if (request.url().includes('attribution.json')) {
@@ -227,6 +227,19 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await dialog
       .getByRole('button', { name: copy.parents.submit })
       .click();
+
+    // Unlocking swaps the compact gate for the full-screen Parents' Corner.
+    await expect(dialog).toHaveAttribute('data-modal-variant', 'fullscreen');
+    const dialogBox = await dialog.boundingBox();
+    expect(dialogBox).not.toBeNull();
+    if (testInfo.project.name === 'phone') {
+      expect(dialogBox!.x).toBeLessThanOrEqual(1);
+      expect(dialogBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
+      expect(dialogBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
+    } else {
+      expect(dialogBox!.width).toBeLessThanOrEqual(760);
+      expect(dialogBox!.height).toBeGreaterThanOrEqual(TABLET.height - 1);
+    }
 
     const credits = page.locator('[data-parents-credits]');
     await expect(credits).toBeVisible();
@@ -301,6 +314,38 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(firstBox).not.toBeNull();
     expect(secondBox).not.toBeNull();
     expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
+
+    // Scrolling the credits body keeps the pinned top bar and its close button
+    // clear of the credit list, even at the very bottom of the long list.
+    const dialogBody = dialog.locator('[data-modal-body]');
+    const dialogBar = dialog.locator('[data-modal-bar]');
+    await dialogBody.evaluate((body) => {
+      body.scrollTop = body.scrollHeight;
+    });
+    expect(await dialogBody.evaluate((body) => body.scrollTop)).toBeGreaterThan(
+      0,
+    );
+    const barBox = await dialogBar.boundingBox();
+    const bodyBox = await dialogBody.boundingBox();
+    const closeBox = await dialog.locator('[data-overlay-close]').boundingBox();
+    const lastCreditBox = await items.last().boundingBox();
+    expect(barBox).not.toBeNull();
+    expect(bodyBox).not.toBeNull();
+    expect(closeBox).not.toBeNull();
+    expect(lastCreditBox).not.toBeNull();
+    expect(barBox!.y + barBox!.height).toBeLessThanOrEqual(bodyBox!.y + 1);
+    expect(closeBox!.y + closeBox!.height).toBeLessThanOrEqual(bodyBox!.y + 1);
+    const overlaps = (a: NonNullable<typeof closeBox>, b: NonNullable<typeof closeBox>) =>
+      !(
+        a.x + a.width <= b.x ||
+        b.x + b.width <= a.x ||
+        a.y + a.height <= b.y ||
+        b.y + b.height <= a.y
+      );
+    expect(overlaps(closeBox!, lastCreditBox!)).toBe(false);
+    await expect(
+      credits.locator('[data-photo-credit="blue-marble"]'),
+    ).toBeVisible();
 
     // Android / browser Back still closes the unlocked Parents' Corner.
     await page.goBack();

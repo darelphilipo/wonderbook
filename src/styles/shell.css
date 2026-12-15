@@ -519,6 +519,55 @@
   outline-offset: 3px;
 }
 
+/* Full-screen reading views: fill the phone screen, then become a centered
+   full-height 760px sheet on tablets. The pinned top bar never scrolls, and
+   the body wrapper owns all reading/credits scrolling below it. */
+
+.overlay--fullscreen {
+  padding: 0;
+}
+
+.overlay__panel--fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.modal__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: calc(72px + env(safe-area-inset-top, 0px));
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal__bar .overlay__close {
+  position: static;
+  flex: none;
+  margin: 0 0 0 auto;
+}
+
+.modal__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-surface);
+}
+
 .overlay__eyebrow {
   color: var(--accent-gold);
   font-size: 0.72rem;
@@ -783,5 +832,18 @@
   .toast {
     left: calc(50% + 74px);
     bottom: 32px;
+  }
+
+  /* Reading views stay full-height but narrow to a centered 760px sheet. */
+  .overlay__panel--fullscreen {
+    width: min(760px, 100%);
+    max-width: 760px;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    box-shadow: 0 26px 60px rgba(31, 26, 23, 0.35);
+  }
+
+  .modal__body {
+    padding: 24px 32px 40px;
   }
 }

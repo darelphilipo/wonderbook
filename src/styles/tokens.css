@@ -12,6 +12,8 @@
   --surface-card: #fffdf7;
   --surface-raised: #fff9ec;
   --surface-sunk: #f6eedb;
+  --bg-surface: var(--surface-card);
+  --border-subtle: var(--border-card);
   --border-card: #dfd3b8;
   --lip-card: #d4c4a1;
   --ink-primary: #1f1a17;

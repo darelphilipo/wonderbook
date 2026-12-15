@@ -238,6 +238,47 @@ test.describe('WonderBook explore feature', () => {
     let dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
 
+    // Full-screen reading view: fills a phone, a centered 760px sheet on
+    // tablets, with a pinned solid top bar above a separate scrolling body.
+    await expect(dialog).toHaveAttribute('data-modal-variant', 'fullscreen');
+    const sheetBox = await dialog.boundingBox();
+    expect(sheetBox).not.toBeNull();
+    expect(
+      await dialog.evaluate((node) => getComputedStyle(node).borderRadius),
+    ).toBe('0px');
+    if (testInfo.project.name === 'phone') {
+      expect(sheetBox!.x).toBeLessThanOrEqual(1);
+      expect(sheetBox!.y).toBeLessThanOrEqual(1);
+      expect(sheetBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
+      expect(sheetBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
+    } else {
+      expect(sheetBox!.width).toBeLessThanOrEqual(760);
+      expect(sheetBox!.height).toBeGreaterThanOrEqual(TABLET.height - 1);
+      expect(
+        Math.abs(sheetBox!.x - (TABLET.width - sheetBox!.width) / 2),
+      ).toBeLessThan(2);
+    }
+    const modalBar = dialog.locator('[data-modal-bar]');
+    const modalBody = dialog.locator('[data-modal-body]');
+    const barChrome = await modalBar.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        background: style.backgroundColor,
+        borderBottomWidth: style.borderBottomWidth,
+        borderBottomStyle: style.borderBottomStyle,
+      };
+    });
+    expect(barChrome.background).toBe('rgb(255, 253, 247)');
+    expect(barChrome.borderBottomWidth).toBe('1px');
+    expect(barChrome.borderBottomStyle).toBe('solid');
+    const modalBarBox = await modalBar.boundingBox();
+    const modalBodyBox = await modalBody.boundingBox();
+    expect(modalBarBox).not.toBeNull();
+    expect(modalBodyBox).not.toBeNull();
+    expect(modalBarBox!.y + modalBarBox!.height).toBeLessThanOrEqual(
+      modalBodyBox!.y + 1,
+    );
+
     // The reader opens on the story's real photo, with the title below it.
     const hero = dialog.locator('[data-reader-photo="blue-whale"]');
     await expect(hero).toBeVisible();
@@ -255,7 +296,7 @@ test.describe('WonderBook explore feature', () => {
     expect(heroInfo.loaded).toBe(true);
     expect(heroInfo.src).toContain('media/articles/blue-whale.webp');
     expect(heroInfo.fitted).toBe('cover');
-    expect(heroInfo.width).toBeLessThanOrEqual(480);
+    expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
     expect(heroInfo.height).toBeLessThanOrEqual(220);
 
     const heroBox = await hero.boundingBox();
@@ -358,7 +399,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('every dialog closes from a 56px X or a backdrop tap', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
 
     const heading = page.getByRole('heading', {
@@ -374,6 +415,14 @@ test.describe('WonderBook explore feature', () => {
 
     await trigger.click();
     await expect(story).toBeVisible();
+    await expect(story).toHaveAttribute('data-modal-variant', 'fullscreen');
+    if (testInfo.project.name === 'phone') {
+      const storyBox = await story.boundingBox();
+      expect(storyBox).not.toBeNull();
+      expect(storyBox!.x).toBeLessThanOrEqual(1);
+      expect(storyBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
+      expect(storyBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
+    }
 
     const close = story.locator('[data-overlay-close]');
     await expect(close).toHaveAttribute('aria-label', copy.app.closeOverlay);
@@ -397,15 +446,22 @@ test.describe('WonderBook explore feature', () => {
     await expect(trigger).toBeFocused();
 
     // Tapping the dimmed backdrop closes the dialog without leaving the app.
+    // A full-screen phone story fills the screen, so only tablets show a gutter.
     await trigger.click();
     await expect(story).toBeVisible();
-    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
-    await expect(story).toBeHidden();
-    await expect(heading).toBeVisible();
+    if (testInfo.project.name === 'tablet') {
+      await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+      await expect(story).toBeHidden();
+      await expect(heading).toBeVisible();
+    } else {
+      await story.locator('[data-overlay-close]').click();
+      await expect(story).toBeHidden();
+      await expect(heading).toBeVisible();
+    }
 
-    // The Explore reader carries the same X, and it keeps its place while a
-    // long story scrolls instead of sliding away with the text. A short story
-    // now fits a phone screen, so cap the panel to force the sticky bar to work.
+    // The Explore reader carries the same X, and the pinned top bar keeps its
+    // place while a long story scrolls underneath in the dedicated body wrapper.
+    // A short story fits a phone screen, so cap the body to force scrolling.
     const whale = STARTER_ARTICLES.find(
       (article) => article.id === 'blue-whale',
     )!;
@@ -413,20 +469,33 @@ test.describe('WonderBook explore feature', () => {
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
 
-    const scrolled = await reader.evaluate((panel) => {
-      (panel as HTMLElement).style.maxHeight = '300px';
-      panel.scrollTop = panel.scrollHeight;
-      return panel.scrollTop;
+    const readerBody = reader.locator('[data-modal-body]');
+    const scrolled = await readerBody.evaluate((body) => {
+      (body as HTMLElement).style.maxHeight = '300px';
+      body.scrollTop = body.scrollHeight;
+      return body.scrollTop;
     });
     expect(scrolled).toBeGreaterThan(0);
 
     const readerPanel = await reader.boundingBox();
+    const readerBar = await reader.locator('[data-modal-bar]').boundingBox();
+    const readerBodyBox = await readerBody.boundingBox();
     const readerClose = await reader
       .locator('[data-overlay-close]')
       .boundingBox();
     expect(readerPanel).not.toBeNull();
+    expect(readerBar).not.toBeNull();
+    expect(readerBodyBox).not.toBeNull();
     expect(readerClose).not.toBeNull();
     expect(readerClose!.y).toBeLessThan(readerPanel!.y + 64);
+    // The pinned bar ends before the scrollable body begins, so scrolled body
+    // text can never slide under the top controls.
+    expect(readerBar!.y + readerBar!.height).toBeLessThanOrEqual(
+      readerBodyBox!.y + 1,
+    );
+    expect(readerClose!.y + readerClose!.height).toBeLessThanOrEqual(
+      readerBodyBox!.y + 1,
+    );
 
     await reader.locator('[data-overlay-close]').click();
     await expect(reader).toBeHidden();
@@ -473,6 +542,16 @@ test.describe('WonderBook explore feature', () => {
 
     // Whatever the tab renders for a kid stays em-dash free too.
     expect(await page.locator('body').innerText()).not.toContain('—');
+
+    // US "Colors" renders cleanly on the Field Notebook tab.
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.getByText(copy.tabs.notebook.card.note)).toContainText(
+      'Colors',
+    );
+    expect(await page.locator('body').innerText()).not.toContain('Colours');
   });
 
   test('phone keeps navigation in a chunky bottom bar', async ({
