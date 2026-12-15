@@ -20,6 +20,7 @@ import {
   EXPLORE_CATEGORIES,
   READER_FONT_SCALES,
   STARTER_ARTICLES,
+  articlePhotoSrc,
   countByCategory,
   filterArticles,
   loadFavorites,
@@ -211,6 +212,18 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
                 aria-haspopup="dialog"
                 onClick={() => setOpenArticleId(article.id)}
               >
+                <span className="shelf-card__media">
+                  <img
+                    className="shelf-card__photo"
+                    src={articlePhotoSrc(article)}
+                    alt=""
+                    width="800"
+                    height="533"
+                    loading="lazy"
+                    decoding="async"
+                    data-article-photo={article.id}
+                  />
+                </span>
                 <span className="shelf-card__badge">
                   {copy.explore.categories[article.category]}
                 </span>
@@ -325,8 +338,19 @@ function ArticleReader({
         aria-modal="true"
         aria-labelledby="article-reader-title"
       >
-        <span className="reader__badge" data-category={article.category}>
-          {copy.explore.categories[article.category]}
+        <span className="reader__hero">
+          <img
+            className="reader__photo"
+            src={articlePhotoSrc(article)}
+            alt=""
+            width="800"
+            height="533"
+            decoding="async"
+            data-reader-photo={article.id}
+          />
+          <span className="reader__badge" data-category={article.category}>
+            {copy.explore.categories[article.category]}
+          </span>
         </span>
         <h2 className="overlay__title" id="article-reader-title">
           {article.title}

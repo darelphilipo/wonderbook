@@ -1181,10 +1181,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 0;
   width: 100%;
   min-height: var(--tap);
-  padding: 14px 72px 14px 16px;
+  padding: 0 0 14px;
   border: 0;
   border-radius: inherit;
   background: transparent;
@@ -1199,8 +1199,31 @@
   outline-offset: -3px;
 }
 
+/* Real field-guide plate at the top of every card; bundled, never fetched. */
+.shelf-card__media {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0 0;
+  background: var(--surface-sunk);
+}
+
+.shelf-card__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+
+.shelf-card__open:active .shelf-card__photo {
+  transform: scale(1.02);
+}
+
 .shelf-card__badge {
   display: inline-block;
+  margin: 12px 16px 0;
   padding: 3px 10px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
@@ -1212,6 +1235,7 @@
 }
 
 .shelf-card__title {
+  margin: 6px 16px 0;
   color: var(--ink-primary);
   font-size: 1.1rem;
   font-weight: 700;
@@ -1219,6 +1243,7 @@
 }
 
 .shelf-card__hook {
+  margin: 4px 16px 0;
   color: var(--ink-secondary);
   font-size: 0.92rem;
   line-height: 1.35;
@@ -1228,7 +1253,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 2px;
+  margin: 8px 16px 0;
   color: var(--accent-gold);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1255,8 +1280,12 @@
   padding: 0;
   border: 2px solid var(--border-card);
   border-radius: 50%;
-  background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
+  /* Sits on top of a real photo, so keep the 56px target legible. */
+  background: rgba(255, 253, 247, 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 3px 0 var(--lip-card),
+    0 6px 14px rgba(31, 26, 23, 0.25);
   color: var(--ink-faint);
   cursor: pointer;
   transition:
@@ -1287,6 +1316,38 @@
 }
 
 /* ---------- Story reader overlay ---------- */
+
+/* Reader hero plate: the article opens on a real photo, then its title. */
+.reader__hero {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.reader__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.reader__hero .reader__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(255, 253, 247, 0.94);
+  box-shadow: 0 2px 6px rgba(31, 26, 23, 0.22);
+}
+
+.reader__hero + .overlay__title {
+  margin-top: 12px;
+}
 
 .reader__badge {
   display: inline-block;

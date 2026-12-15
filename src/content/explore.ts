@@ -25,7 +25,24 @@ export type ExploreArticle = {
   /** Scholar (9–12) text: longer sentences and richer vocabulary. */
   scholarBody: string;
   facts: string[];
+  /**
+   * Optional file name inside `public/media/articles/`. Starter stories ship
+   * `<id>.webp`, so a generated T14a/T14b pack can point at any bundled plate
+   * without touching the shelf UI. Never a remote URL: Explore stays offline.
+   */
+  photo?: string;
 };
+
+/**
+ * Local photo path for a story. Bundled with the app, so the radio can stay
+ * off; every plate is a real CC0 / PD / CC BY / CC BY-SA photograph listed in
+ * `public/media/articles/attribution.json`.
+ */
+export function articlePhotoSrc(article: ExploreArticle): string {
+  return `${import.meta.env.BASE_URL}media/articles/${
+    article.photo ?? `${article.id}.webp`
+  }`;
+}
 
 export const STARTER_ARTICLES: ExploreArticle[] = [
   {

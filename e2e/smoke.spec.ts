@@ -584,6 +584,49 @@ test.describe('WonderBook app shell', () => {
     const cards = shelf.locator('[data-article-card]');
     await expect(cards).toHaveCount(STARTER_ARTICLES.length);
 
+    // Every card leads with its own bundled real photo, never a remote URL.
+    const plates = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        id: node.getAttribute('data-article-card') ?? '',
+        src:
+          node.querySelector('[data-article-photo]')?.getAttribute('src') ?? '',
+      })),
+    );
+    for (const plate of plates) {
+      expect(plate.src).toContain(`media/articles/${plate.id}.webp`);
+      expect(plate.src).not.toMatch(/^https?:/);
+    }
+
+    // Decode each plate in the page so a missing or broken file fails loudly.
+    const brokenPlates = await page.evaluate(
+      async (sources) =>
+        (
+          await Promise.all(
+            sources.map(
+              (src) =>
+                new Promise<string | null>((resolve) => {
+                  const probe = new Image();
+                  probe.onload = () => resolve(null);
+                  probe.onerror = () => resolve(src);
+                  probe.src = src;
+                }),
+            ),
+          )
+        ).filter((src): src is string => src !== null),
+      plates.map((plate) => plate.src),
+    );
+    expect(brokenPlates).toEqual([]);
+
+    // The card plate is a calm 3:2 field-guide crop, not a squashed image.
+    const firstPlate = shelf.locator(
+      '[data-article-card="blue-whale"] [data-article-photo]',
+    );
+    await expect(firstPlate).toBeVisible();
+    const plateBox = await firstPlate.boundingBox();
+    expect(plateBox).not.toBeNull();
+    expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.42);
+    expect(plateBox!.width / plateBox!.height).toBeLessThan(1.58);
+
     // Every subject tile plus "All" is a 56px+ kid target.
     const tiles = shelf.locator('.shelf-cat');
     await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length + 1);
@@ -694,6 +737,34 @@ test.describe('WonderBook app shell', () => {
 
     let dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
+
+    // The reader opens on the story's real photo, with the title below it.
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    await expect(hero).toBeVisible();
+    const heroInfo = await hero.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const box = img.getBoundingClientRect();
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.currentSrc,
+        width: box.width,
+        height: box.height,
+        fitted: getComputedStyle(img).objectFit,
+      };
+    });
+    expect(heroInfo.loaded).toBe(true);
+    expect(heroInfo.src).toContain('media/articles/blue-whale.webp');
+    expect(heroInfo.fitted).toBe('cover');
+    expect(heroInfo.width).toBeLessThanOrEqual(480);
+    expect(heroInfo.height).toBeLessThanOrEqual(220);
+
+    const heroBox = await hero.boundingBox();
+    const titleBox = await dialog
+      .locator('#article-reader-title')
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(heroBox!.y).toBeLessThan(titleBox!.y);
 
     // No per-story Explorer / Scholar row: the grown-up's level decides, so
     // the title and hook sit higher on a phone screen.
