@@ -1,6 +1,28 @@
 import { useEffect, useRef } from 'react';
 
 const OVERLAY_KEY = 'wonderbookOverlay';
+const EXIT_GUARD_KEY = 'wonderbookExitGuard';
+
+/** How long a second root Back press still counts as the same double tap. */
+const EXIT_HINT_MS = 2000;
+
+/**
+ * Module-level overlay bookkeeping shared by every overlay and the root guard.
+ * Keeping it outside React avoids stale closures when two hooks react to the
+ * same `popstate` event in the same tick.
+ */
+let openOverlays = 0;
+let exitGuardMounted = false;
+/** `history.back()` calls we made ourselves, so the guard stays quiet for them. */
+let programmaticBacks = 0;
+
+function makeEntryId(prefix: string): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function currentState(): Record<string, unknown> | null {
+  return window.history.state as Record<string, unknown> | null;
+}
 
 /**
  * Wires an overlay into browser/Android Back navigation.
@@ -18,10 +40,9 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
   useEffect(() => {
     if (!isOpen) return;
 
-    const entryId = `${OVERLAY_KEY}-${Date.now()}-${Math.random()
-      .toString(36)
-      .slice(2, 8)}`;
+    const entryId = makeEntryId(OVERLAY_KEY);
     entryIdRef.current = entryId;
+    openOverlays += 1;
 
     const { history } = window;
     history.pushState({ [OVERLAY_KEY]: entryId }, '');
@@ -35,11 +56,96 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
-      const state = history.state as Record<string, unknown> | null;
-      // Closed from UI (not via Back): drop the entry we pushed.
+      openOverlays = Math.max(0, openOverlays - 1);
+      const state = currentState();
+      // Closed from UI (not via Back): drop the entry we pushed. Tell the root
+      // guard this Back is ours so it does not show "press Back again to leave".
       if (state && state[OVERLAY_KEY] === entryIdRef.current) {
+        if (exitGuardMounted) programmaticBacks += 1;
         history.back();
       }
     };
   }, [isOpen]);
+}
+
+export type BackExitHandlers = {
+  /** First root Back press: stay in the app and show a short hint. */
+  onFirstBack: () => void;
+  /** Second root Back press inside the window: let the app leave. */
+  onExit: () => void;
+};
+
+/**
+ * Double-tap-to-exit guard for the app root (T2).
+ *
+ * With no overlay open, Android/Browser Back would leave WonderBook. This hook
+ * keeps one guard history entry so the first Back press only shows a hint, and
+ * a second press within `EXIT_HINT_MS` is allowed through. It reuses an
+ * existing guard entry after a reload so cold starts never stack duplicates,
+ * and it ignores Back presses that close an overlay.
+ */
+export function useBackExitGuard(
+  enabled: boolean,
+  handlers: BackExitHandlers,
+): void {
+  const handlersRef = useRef(handlers);
+  handlersRef.current = handlers;
+  const lastBackAtRef = useRef(0);
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    const { history } = window;
+    const existing = currentState();
+    const reusedId =
+      existing && typeof existing[EXIT_GUARD_KEY] === 'string'
+        ? (existing[EXIT_GUARD_KEY] as string)
+        : '';
+    const entryId = reusedId || makeEntryId(EXIT_GUARD_KEY);
+
+    if (!reusedId) {
+      history.pushState({ [EXIT_GUARD_KEY]: entryId }, '');
+    }
+
+    exitGuardMounted = true;
+
+    const handlePopState = () => {
+      if (programmaticBacks > 0) {
+        programmaticBacks -= 1;
+        return;
+      }
+
+      const state = currentState();
+      // Landed on a guard entry: an overlay just closed, so stay quiet.
+      if (state && typeof state[EXIT_GUARD_KEY] === 'string') return;
+      // An overlay is still open and owns this Back press.
+      if (openOverlays > 0) return;
+
+      const now = Date.now();
+      const isSecondTap = now - lastBackAtRef.current <= EXIT_HINT_MS;
+      lastBackAtRef.current = isSecondTap ? 0 : now;
+
+      if (!isSecondTap) {
+        // Hold the app open and re-arm the guard for the next press.
+        history.pushState({ [EXIT_GUARD_KEY]: entryId }, '');
+        handlersRef.current.onFirstBack();
+        return;
+      }
+
+      handlersRef.current.onExit();
+    };
+
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      exitGuardMounted = false;
+      programmaticBacks = 0;
+      const state = currentState();
+      // Only our own guard entry is dropped; anything below it is real history.
+      if (state && state[EXIT_GUARD_KEY] === entryId) {
+        history.back();
+      }
+    };
+  }, [enabled]);
 }

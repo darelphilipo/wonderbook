@@ -779,6 +779,72 @@ test.describe('WonderBook app shell', () => {
     expect(await page.locator('body').innerText()).not.toContain('—');
   });
 
+  test('mute switch flips with one tap and Back asks once before leaving', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const mute = page.locator('[data-sound-toggle]');
+    const parentsLock = page.getByRole('button', { name: copy.parents.open });
+    await expect(mute).toBeVisible();
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.turnOff);
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+
+    // Both topbar controls stay chunky 56px targets and share one row.
+    const muteBox = await mute.boundingBox();
+    const lockBox = await parentsLock.boundingBox();
+    expect(muteBox).not.toBeNull();
+    expect(lockBox).not.toBeNull();
+    expect(muteBox!.width).toBeGreaterThanOrEqual(56);
+    expect(muteBox!.height).toBeGreaterThanOrEqual(56);
+    expect(Math.abs(lockBox!.y - muteBox!.y)).toBeLessThan(4);
+    expect(muteBox!.x + muteBox!.width).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+
+    // One tap mutes the whole app and the label describes the next action.
+    await mute.click();
+    await expect(mute).toHaveAttribute('aria-pressed', 'true');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.turnOn);
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+
+    // Mute is saved locally so the next cold start keeps it.
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.sound.v1'),
+      ),
+    ).toBe('off');
+
+    // Root Back asks once instead of dropping a kid out of the app.
+    const hint = page.locator('[data-back-hint]');
+    const shell = page.locator('.app-shell');
+    const heading = page.getByRole('heading', {
+      level: 1,
+      name: copy.tabs.explore.title,
+    });
+
+    // Closing a story with its own button must not disarm the guard: only a
+    // kid pressing Back may trigger the hint.
+    const article = STARTER_ARTICLES[0];
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expect(reader).toBeVisible();
+    await reader.getByRole('button', { name: copy.explore.readerClose }).click();
+    await expect(reader).toBeHidden();
+    await expect(hint).toHaveCount(0);
+
+    await page.goBack();
+    await expect(hint).toHaveText(copy.app.backHint);
+    await expect(shell).toBeVisible();
+
+    // A quick second Back lets the press through without nagging twice.
+    await page.goBack();
+    await expect(hint).toHaveCount(0);
+    await expect(shell).toBeVisible();
+    await expect(heading).toBeVisible();
+  });
+
   test('loads with zero third-party network requests', async ({ page }) => {
     const externalRequests: string[] = [];
     const sqliteRequests: string[] = [];

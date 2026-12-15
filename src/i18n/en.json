@@ -2,7 +2,12 @@
   "app": {
     "name": "WonderBook",
     "tagline": "A guide for curious kids",
-    "skipToContent": "Skip to the main part"
+    "skipToContent": "Skip to the main part",
+    "backHint": "Press Back again to leave"
+  },
+  "sound": {
+    "turnOn": "Turn sound on",
+    "turnOff": "Turn sound off"
   },
   "setup": {
     "eyebrow": "Grown-ups' setup",

@@ -1,16 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   LockKey,
   Sparkle,
+  SpeakerHigh,
+  SpeakerSlash,
 } from '@phosphor-icons/react';
 import { DiscoveryStory } from './components/DiscoveryStory';
 import { ExploreShelf } from './components/ExploreShelf';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
+import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { copy } from './i18n';
+import { hapticTap } from './platform/haptics';
 import {
   applyTextSize,
   loadPreferences,
@@ -19,10 +23,18 @@ import {
   type ReadingLevel,
   type TextSize,
 } from './storage/preferences';
+import {
+  applySoundMuted,
+  loadSoundMuted,
+  saveSoundMuted,
+} from './storage/sound';
 import { storageMode } from './storage/sqliteBridge';
 import type { TabId } from './tabs';
 
 const heroPhoto = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
+
+/** How long the root "press Back again" hint stays on screen. */
+const BACK_HINT_MS = 2000;
 
 export default function App() {
   const [preferences, setPreferences] =
@@ -30,8 +42,66 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('explore');
   const [parentsOpen, setParentsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
+  const [backHint, setBackHint] = useState(false);
+  const backHintTimer = useRef<number | null>(null);
   const closeParents = useCallback(() => setParentsOpen(false), []);
   const closeStory = useCallback(() => setStoryOpen(false), []);
+
+  // One obvious sound switch for the whole app, remembered on device.
+  const toggleSound = useCallback(() => {
+    setSoundMuted((current) => {
+      const next = !current;
+      saveSoundMuted(next);
+      return next;
+    });
+    void hapticTap();
+  }, []);
+
+  const changeTab = useCallback((next: TabId) => {
+    void hapticTap();
+    setActiveTab(next);
+  }, []);
+
+  const openStory = useCallback(() => {
+    void hapticTap();
+    setStoryOpen(true);
+  }, []);
+
+  const hideBackHint = useCallback(() => {
+    if (backHintTimer.current !== null) {
+      window.clearTimeout(backHintTimer.current);
+      backHintTimer.current = null;
+    }
+    setBackHint(false);
+  }, []);
+
+  // First root Back press keeps the app open and shows a short, kid-simple hint.
+  const showBackHint = useCallback(() => {
+    setBackHint(true);
+    void hapticTap();
+    if (backHintTimer.current !== null) {
+      window.clearTimeout(backHintTimer.current);
+    }
+    backHintTimer.current = window.setTimeout(() => {
+      backHintTimer.current = null;
+      setBackHint(false);
+    }, BACK_HINT_MS);
+  }, []);
+
+  useBackExitGuard(preferences.setupComplete, {
+    onFirstBack: showBackHint,
+    onExit: hideBackHint,
+  });
+
+  useEffect(
+    () => () => {
+      if (backHintTimer.current !== null) {
+        window.clearTimeout(backHintTimer.current);
+      }
+    },
+    [],
+  );
 
   const completeSetup = useCallback(
     (readingLevel: ReadingLevel, textSize: TextSize) => {
@@ -61,6 +131,11 @@ export default function App() {
   useEffect(() => {
     applyTextSize(preferences.textSize);
   }, [preferences.textSize]);
+
+  // Same for the global mute switch: <html data-sound="on|off">.
+  useEffect(() => {
+    applySoundMuted(soundMuted);
+  }, [soundMuted]);
 
   if (!preferences.setupComplete) {
     return (
@@ -94,16 +169,35 @@ export default function App() {
           </span>
         </div>
 
-        <button
-          type="button"
-          className="parents-trigger wb-btn wb-btn--ghost"
-          data-parents-trigger
-          aria-haspopup="dialog"
-          aria-label={copy.parents.open}
-          onClick={() => setParentsOpen(true)}
-        >
-          <LockKey weight="duotone" aria-hidden="true" focusable="false" />
-        </button>
+        <div className="topbar__actions">
+          <button
+            type="button"
+            className="sound-toggle wb-btn wb-btn--ghost"
+            data-sound-toggle
+            aria-pressed={soundMuted}
+            aria-label={
+              soundMuted ? copy.sound.turnOn : copy.sound.turnOff
+            }
+            onClick={toggleSound}
+          >
+            {soundMuted ? (
+              <SpeakerSlash weight="duotone" aria-hidden="true" focusable="false" />
+            ) : (
+              <SpeakerHigh weight="duotone" aria-hidden="true" focusable="false" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="parents-trigger wb-btn wb-btn--ghost"
+            data-parents-trigger
+            aria-haspopup="dialog"
+            aria-label={copy.parents.open}
+            onClick={() => setParentsOpen(true)}
+          >
+            <LockKey weight="duotone" aria-hidden="true" focusable="false" />
+          </button>
+        </div>
       </header>
 
       <main id="main" className="content" tabIndex={-1}>
@@ -140,7 +234,7 @@ export default function App() {
                   className="wb-btn wb-btn--gold hero-card__cta"
                   data-discovery-trigger
                   aria-haspopup="dialog"
-                  onClick={() => setStoryOpen(true)}
+                  onClick={openStory}
                 >
                   {copy.discovery.cta}
                   <ArrowRight weight="bold" aria-hidden="true" />
@@ -185,7 +279,7 @@ export default function App() {
         </section>
       </main>
 
-      <TabBar activeTab={activeTab} onChange={setActiveTab} />
+      <TabBar activeTab={activeTab} onChange={changeTab} />
 
       {storyOpen && <DiscoveryStory onClose={closeStory} />}
       {parentsOpen && (
@@ -195,6 +289,12 @@ export default function App() {
           textSize={preferences.textSize}
           onPreferencesChange={updatePreferences}
         />
+      )}
+
+      {backHint && (
+        <p className="toast" role="status" data-back-hint>
+          {copy.app.backHint}
+        </p>
       )}
     </div>
   );
