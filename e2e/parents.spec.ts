@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { STARTER_ARTICLES } from '../src/content/explore';
+import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
@@ -225,7 +225,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Open the Discovery story, then stack Parents' Corner on top of it.
     await page.getByRole('button', { name: copy.discovery.cta }).click();
-    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    const story = page.getByRole('dialog', { name: todaysDiscovery().title });
     await expect(story).toBeVisible();
 
     await page.locator('[data-parents-trigger]').evaluate((node) => {

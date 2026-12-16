@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
-import { STARTER_ARTICLES } from '../src/content/explore';
+import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { TAB_IDS, VISIBLE_TAB_IDS, isTabReady } from '../src/tabs';
 import {
   computedToken,
@@ -40,7 +40,7 @@ test.describe('WonderBook app shell', () => {
     }
 
     await expect(
-      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+      page.getByRole('heading', { level: 2, name: todaysDiscovery().title }),
     ).toBeVisible();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
@@ -119,18 +119,18 @@ test.describe('WonderBook app shell', () => {
     await page.goto('/');
 
     const dialog = page.getByRole('dialog', {
-      name: copy.discovery.storyTitle,
+      name: todaysDiscovery().title,
     });
     const trigger = page.getByRole('button', { name: copy.discovery.cta });
 
     await trigger.click();
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText(copy.discovery.facts[0])).toBeVisible();
+    await expect(dialog.getByText(todaysDiscovery().facts[0])).toBeVisible();
 
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(
-      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+      page.getByRole('heading', { level: 2, name: todaysDiscovery().title }),
     ).toBeVisible();
 
     await trigger.click();
@@ -166,7 +166,7 @@ test.describe('WonderBook app shell', () => {
     // Today's Discovery story.
     const storyTrigger = page.getByRole('button', { name: copy.discovery.cta });
     await storyTrigger.click();
-    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    const story = page.getByRole('dialog', { name: todaysDiscovery().title });
     await expectOpensAtTop(story);
     await story.getByRole('button', { name: copy.discovery.close }).click();
     await expect(story).toBeHidden();
@@ -218,7 +218,7 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(
-      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+      page.getByRole('heading', { level: 2, name: todaysDiscovery().title }),
     ).toBeVisible();
 
     await trigger.click();
@@ -297,7 +297,7 @@ test.describe('WonderBook app shell', () => {
     const html = page.locator('html');
     const heading = page.getByRole('heading', {
       level: 2,
-      name: copy.discovery.title,
+      name: todaysDiscovery().title,
     });
 
     // Closing a story with its own button must not disarm the guard: only a
@@ -394,7 +394,7 @@ test.describe('WonderBook app shell', () => {
 
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+      page.getByRole('heading', { level: 2, name: todaysDiscovery().title }),
     ).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
 

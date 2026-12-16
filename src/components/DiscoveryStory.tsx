@@ -1,9 +1,11 @@
+import type { DiscoveryPick } from '../content/explore';
 import { copy } from '../i18n';
+import type { ReadingLevel } from '../storage/preferences';
 import { Modal } from './Modal';
 
-const photoSrc = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
-
 type DiscoveryStoryProps = {
+  story: DiscoveryPick;
+  readingLevel: ReadingLevel;
   onClose: () => void;
 };
 
@@ -11,35 +13,41 @@ type DiscoveryStoryProps = {
  * Kid-facing preview of Today's Discovery. Back navigation is handled by
  * useOverlayHistory so Android/Browser Back dismisses it before leaving the app.
  */
-export function DiscoveryStory({ onClose }: DiscoveryStoryProps) {
+export function DiscoveryStory({
+  story,
+  readingLevel,
+  onClose,
+}: DiscoveryStoryProps) {
+  const body =
+    readingLevel === 'scholar' ? story.scholarBody : story.explorerBody;
+
   return (
     <Modal
       variant="fullscreen"
       labelledBy="discovery-story-title"
       onClose={onClose}
     >
-      <div className="story__head">
+      <div className="story__head" data-discovery-story={story.id}>
         <img
           className="story__photo wb-hero-frame"
-          src={photoSrc}
-          alt=""
+          src={story.photoSrc}
+          alt={story.photoAlt}
           width="120"
           height="120"
         />
         <div>
           <p className="overlay__eyebrow">{copy.discovery.eyebrow}</p>
           <h2 className="overlay__title" id="discovery-story-title">
-            {copy.discovery.storyTitle}
+            {story.title}
           </h2>
         </div>
       </div>
 
-      <p className="overlay__body">{copy.discovery.storyIntro}</p>
-      <p className="overlay__body">{copy.discovery.storyBody}</p>
+      <p className="overlay__body">{body}</p>
 
       <p className="story__facts-label">{copy.discovery.factsLabel}</p>
       <ul className="story__facts">
-        {copy.discovery.facts.map((fact) => (
+        {story.facts.map((fact) => (
           <li key={fact} className="story__fact">
             {fact}
           </li>

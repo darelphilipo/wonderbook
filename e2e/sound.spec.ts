@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { STARTER_ARTICLES } from '../src/content/explore';
+import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { SOUND_IDS } from '../src/platform/sound';
 import { copy, seedKidMode } from './helpers';
 
@@ -109,7 +109,7 @@ test.describe('WonderBook bundled earcons', () => {
     await pauseBetweenTaps();
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     const discovery = page.getByRole('dialog', {
-      name: copy.discovery.storyTitle,
+      name: todaysDiscovery().title,
     });
     await expect(discovery).toBeVisible();
     await hasPlayed('/media/sfx/discovery-twinkle.mp3');
@@ -226,7 +226,7 @@ test.describe('WonderBook bundled earcons', () => {
     await page.waitForTimeout(90);
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     const discovery = page.getByRole('dialog', {
-      name: copy.discovery.storyTitle,
+      name: todaysDiscovery().title,
     });
     await expect(discovery).toBeVisible();
     await page.goBack();

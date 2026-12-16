@@ -9,6 +9,7 @@
  * migrates them into SQLite without wiping a family's saved stories.
  */
 
+import { copy } from '../i18n';
 import type { ReadingLevel } from '../storage/preferences';
 
 export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
@@ -60,9 +61,14 @@ export type ExploreArticle = {
  * `public/media/articles/attribution.json`.
  */
 export function articlePhotoSrc(article: ExploreArticle): string {
-  return `${import.meta.env.BASE_URL}media/articles/${
+  return `${assetBase()}media/articles/${
     article.photo ?? `${article.id}.webp`
   }`;
+}
+
+/** Vite serves assets from a base URL; tests importing content run without it. */
+function assetBase(): string {
+  return import.meta.env?.BASE_URL ?? '/';
 }
 
 /**
@@ -411,6 +417,64 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     ],
   },
 ];
+
+/**
+ * One bundled story in the Today's Discovery rotation, with its own photo,
+ * reading-level text and quick facts so the banner and overlay always match.
+ */
+export type DiscoveryPick = {
+  id: string;
+  title: string;
+  hook: string;
+  photoSrc: string;
+  photoAlt: string;
+  explorerBody: string;
+  scholarBody: string;
+  facts: string[];
+};
+
+const EARTH_DISCOVERY: DiscoveryPick = {
+  id: 'blue-marble',
+  title: copy.discovery.storyTitle,
+  hook: copy.discovery.hook,
+  photoSrc: `${assetBase()}media/discovery/blue-marble.webp`,
+  photoAlt: copy.discovery.photoAlt,
+  explorerBody: `${copy.discovery.storyIntro} ${copy.discovery.storyBody}`,
+  scholarBody: `${copy.discovery.storyIntro} ${copy.discovery.storyBody}`,
+  facts: copy.discovery.facts,
+};
+
+/** Every bundled Discovery pick: Earth plus all Starter stories. */
+export const DISCOVERY_ROTATION: DiscoveryPick[] = [
+  EARTH_DISCOVERY,
+  ...STARTER_ARTICLES.map((article) => ({
+    id: article.id,
+    title: article.title,
+    hook: article.hook,
+    photoSrc: articlePhotoSrc(article),
+    photoAlt: articlePhotoAlt(article),
+    explorerBody: article.body,
+    scholarBody: article.scholarBody,
+    facts: article.facts,
+  })),
+];
+
+/**
+ * Local calendar day number so the pick flips at the kid's local midnight
+ * (not UTC midnight) and stays stable across cold starts on the same day.
+ */
+function localDayNumber(date: Date): number {
+  return Math.floor(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000,
+  );
+}
+
+/** Today's Discovery, deterministic for a local calendar date and offline. */
+export function todaysDiscovery(date: Date = new Date()): DiscoveryPick {
+  const count = DISCOVERY_ROTATION.length;
+  const index = ((localDayNumber(date) % count) + count) % count;
+  return DISCOVERY_ROTATION[index];
+}
 
 const FAVORITES_KEY = 'wonderbook.favorites.v1';
 

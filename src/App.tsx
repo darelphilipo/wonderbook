@@ -8,6 +8,7 @@ import {
   SpeakerSlash,
 } from '@phosphor-icons/react';
 import { DiscoveryStory } from './components/DiscoveryStory';
+import { todaysDiscovery } from './content/explore';
 import { ExploreShelf } from './components/ExploreShelf';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
@@ -32,8 +33,6 @@ import {
 } from './storage/sound';
 import { storageMode } from './storage/sqliteBridge';
 import { isTabReady, type TabId } from './tabs';
-
-const heroPhoto = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
 
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
@@ -182,6 +181,7 @@ export default function App() {
 
   const tabId: TabId = isTabReady(activeTab) ? activeTab : 'explore';
   const tab = copy.tabs[tabId];
+  const discovery = todaysDiscovery();
 
   return (
     <div className="app-shell" data-storage-mode={storageMode()}>
@@ -256,8 +256,8 @@ export default function App() {
             >
               <img
                 className="hero-card__photo wb-hero-frame"
-                src={heroPhoto}
-                alt={copy.discovery.photoAlt}
+                src={discovery.photoSrc}
+                alt={discovery.photoAlt}
                 width="800"
                 height="800"
                 loading="eager"
@@ -268,9 +268,9 @@ export default function App() {
                   {copy.discovery.eyebrow}
                 </p>
                 <h2 className="hero-card__title" id="discovery-title">
-                  {copy.discovery.title}
+                  {discovery.title}
                 </h2>
-                <p className="hero-card__hook">{copy.discovery.hook}</p>
+                <p className="hero-card__hook">{discovery.hook}</p>
                 <button
                   type="button"
                   className="wb-btn wb-btn--gold hero-card__cta"
@@ -325,7 +325,13 @@ export default function App() {
 
       <TabBar activeTab={tabId} onChange={changeTab} />
 
-      {storyOpen && <DiscoveryStory onClose={closeStory} />}
+      {storyOpen && (
+        <DiscoveryStory
+          story={discovery}
+          readingLevel={preferences.readingLevel}
+          onClose={closeStory}
+        />
+      )}
       {parentsOpen && (
         <ParentsGate
           onClose={closeParents}

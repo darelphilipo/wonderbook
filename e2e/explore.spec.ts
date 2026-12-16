@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
+import {
+  DISCOVERY_ROTATION,
+  EXPLORE_CATEGORIES,
+  STARTER_ARTICLES,
+  todaysDiscovery,
+} from '../src/content/explore';
 import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
   PHONE,
@@ -18,12 +23,13 @@ test.describe('WonderBook explore feature', () => {
   test('leads Explore with a framed real-photo discovery and no parent marketing', async ({
     page,
   }) => {
+    const discovery = todaysDiscovery();
     await page.goto('/');
 
     const hero = page.locator('[data-discovery-hero]');
     await expect(hero).toBeVisible();
 
-    const photo = hero.getByRole('img', { name: copy.discovery.photoAlt });
+    const photo = hero.getByRole('img', { name: discovery.photoAlt });
     await expect(photo).toBeVisible();
     const photoInfo = await photo.evaluate((node) => {
       const img = node as HTMLImageElement;
@@ -60,6 +66,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    const discovery = todaysDiscovery();
     await page.goto('/');
 
     // The redundant "Explore" kicker, title and blurb are gone, so the search
@@ -89,7 +96,7 @@ test.describe('WonderBook explore feature', () => {
       clipPath: 'inset(50%)',
     });
     await expect(
-      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+      page.getByRole('heading', { level: 2, name: discovery.title }),
     ).toBeVisible();
 
     const structure = await page.locator('h1, h2, h3').evaluateAll((nodes) =>
@@ -108,7 +115,7 @@ test.describe('WonderBook explore feature', () => {
     expect(h2Index).toBeGreaterThan(h1Index);
     expect(structure[h2Index]).toMatchObject({
       level: 'H2',
-      text: copy.discovery.title,
+      text: discovery.title,
     });
 
     // Search sits directly under the discovery banner, above the cards.
@@ -124,13 +131,14 @@ test.describe('WonderBook explore feature', () => {
   test('discovery banner stays compact so stories show above the fold', async ({
     page,
   }, testInfo) => {
+    const discovery = todaysDiscovery();
     await page.goto('/');
 
     const hero = page.locator('[data-discovery-hero]');
     await expect(hero).toBeVisible();
     const heroBox = await hero.boundingBox();
     const photoBox = await hero
-      .getByRole('img', { name: copy.discovery.photoAlt })
+      .getByRole('img', { name: discovery.photoAlt })
       .boundingBox();
     const titleBox = await hero.locator('.hero-card__title').boundingBox();
     const ctaBox = await hero
@@ -164,6 +172,72 @@ test.describe('WonderBook explore feature', () => {
       expect(heroBox!.height).toBeGreaterThanOrEqual(200);
       expect(photoBox!.width).toBeGreaterThanOrEqual(150);
     }
+  });
+
+  test('rotates Today\'s Discovery by local date from bundled stories', async ({
+    page,
+  }) => {
+    // Pure date math: same local day is stable, the next local day advances
+    // by one, and a full cycle visits every bundled pick without repeats.
+    const morning = new Date(2026, 0, 1, 0, 30);
+    const lateNight = new Date(2026, 0, 1, 23, 30);
+    const nextMorning = new Date(2026, 0, 2, 0, 30);
+    expect(todaysDiscovery(morning)).toBe(todaysDiscovery(lateNight));
+    const first = todaysDiscovery(morning);
+    const second = todaysDiscovery(nextMorning);
+    expect(second).not.toBe(first);
+
+    const firstIndex = DISCOVERY_ROTATION.indexOf(first);
+    expect(DISCOVERY_ROTATION.indexOf(second)).toBe(
+      (firstIndex + 1) % DISCOVERY_ROTATION.length,
+    );
+
+    const bundledIds = new Set([
+      'blue-marble',
+      ...STARTER_ARTICLES.map((article) => article.id),
+    ]);
+    expect(DISCOVERY_ROTATION).toHaveLength(bundledIds.size);
+    const seen = new Set<string>();
+    for (let day = 0; day < DISCOVERY_ROTATION.length; day++) {
+      const pick = todaysDiscovery(new Date(2026, 0, 1 + day, 12));
+      expect(bundledIds.has(pick.id)).toBe(true);
+      expect(pick.facts.length).toBeGreaterThanOrEqual(3);
+      expect(JSON.stringify(pick)).not.toContain('—');
+      seen.add(pick.id);
+    }
+    expect(seen.size).toBe(DISCOVERY_ROTATION.length);
+
+    // The banner and the overlay both show today's pick, and Back closes it.
+    const discovery = todaysDiscovery();
+    await page.goto('/');
+
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(
+      hero.getByRole('heading', { level: 2, name: discovery.title }),
+    ).toBeVisible();
+    await expect(hero).toContainText(discovery.hook);
+    const heroPhoto = hero.getByRole('img', { name: discovery.photoAlt });
+    await expect(heroPhoto).toBeVisible();
+    const expectedPath = discovery.photoSrc.replace(/^\.?\//, '');
+    expect(await heroPhoto.getAttribute('src')).toContain(expectedPath);
+
+    await hero.getByRole('button', { name: copy.discovery.cta }).click();
+    const dialog = page.getByRole('dialog', { name: discovery.title });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.locator(`[data-discovery-story="${discovery.id}"]`),
+    ).toBeVisible();
+    await expect(dialog).toContainText(discovery.explorerBody);
+    await expect(dialog).toContainText(discovery.facts[0]);
+    const dialogPhoto = dialog.getByRole('img', { name: discovery.photoAlt });
+    await expect(dialogPhoto).toBeVisible();
+    expect(await dialogPhoto.getAttribute('src')).toContain(expectedPath);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      hero.getByRole('heading', { level: 2, name: discovery.title }),
+    ).toBeVisible();
   });
 
   test('explore shelf searches, filters, reads a story and keeps favorites', async ({
@@ -1008,9 +1082,10 @@ test.describe('WonderBook explore feature', () => {
     });
 
     // Today's Discovery: one tap on the X leaves the story.
+    const discovery = todaysDiscovery();
     const trigger = page.getByRole('button', { name: copy.discovery.cta });
     const story = page.getByRole('dialog', {
-      name: copy.discovery.storyTitle,
+      name: discovery.title,
     });
 
     await trigger.click();
@@ -1221,8 +1296,9 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
 
     // Today's Discovery overlay shares the same dark gold eyebrow.
+    const discovery = todaysDiscovery();
     await page.getByRole('button', { name: copy.discovery.cta }).click();
-    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    const story = page.getByRole('dialog', { name: discovery.title });
     await expect(story).toBeVisible();
     const overlayEyebrow = await story.locator('.overlay__eyebrow').evaluate(
       (node) => getComputedStyle(node).color,
