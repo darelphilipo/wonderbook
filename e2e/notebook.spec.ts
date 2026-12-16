@@ -14,6 +14,45 @@ async function openNotebook(page: Page): Promise<void> {
   await expect(page.locator('[data-notebook]')).toBeVisible();
 }
 
+const savedEntries = [
+  {
+    id: 'card-1',
+    title: 'Snow Leopard',
+    speed: 4,
+    size: 2,
+    habitat: 'High mountains',
+    funFact: 'It can leap far across the rocks.',
+    createdAt: 1000,
+  },
+  {
+    id: 'card-2',
+    title: 'Blue Whale',
+    speed: 3,
+    size: 5,
+    habitat: 'Open ocean',
+    funFact: 'It is the biggest animal on Earth.',
+    createdAt: 2000,
+  },
+];
+
+/** Seed two saved Fact Cards, open the notebook and open My Entries. */
+async function openSavedEntries(page: Page): Promise<void> {
+  await seedKidMode(page);
+  await page.addInitScript((cards) => {
+    if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+    window.localStorage.setItem(
+      'wonderbook.cards.v1',
+      JSON.stringify({ version: 1, cards }),
+    );
+  }, savedEntries);
+  await page.goto('/');
+  await page
+    .getByRole('navigation', { name: copy.tabs.label })
+    .getByRole('button', { name: copy.tabs.notebook.label })
+    .click();
+  await page.locator('[data-notebook-entries]').click();
+}
+
 async function drawStroke(page: Page): Promise<void> {
   const canvas = page.locator('[data-notebook-canvas]');
   const box = await canvas.boundingBox();
@@ -179,6 +218,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ...(await page.locator('[data-notebook-undo]').all()),
       ...(await page.locator('[data-notebook-new]').all()),
       ...(await page.locator('[data-notebook-card-open]').all()),
+      ...(await page.locator('[data-notebook-entries]').all()),
     ];
     expect(controls.length).toBeGreaterThanOrEqual(16);
     for (const control of controls) {
@@ -396,6 +436,137 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     );
     expect(afterReload.cards).toHaveLength(1);
     expect(afterReload.cards[0].title).toBe('Snow Leopard');
+  });
+
+  test('my entries lists saved cards newest first', async ({ page }) => {
+    await openSavedEntries(page);
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText(copy.notebook.entriesIntro);
+
+    const snow = page.locator('[data-entry-card="card-1"]');
+    const whale = page.locator('[data-entry-card="card-2"]');
+    await expect(snow).toBeVisible();
+    await expect(whale).toBeVisible();
+    await expect(snow).toContainText('Snow Leopard');
+    await expect(snow).toContainText('High mountains');
+    await expect(snow).toContainText('It can leap far across the rocks.');
+    await expect(whale).toContainText('Blue Whale');
+    await expect(snow.locator('[data-filled="true"]')).toHaveCount(6);
+
+    // card-2 is newer (createdAt 2000), so it must render above card-1 (1000).
+    const listed = await page
+      .locator('[data-entry-card]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-entry-card')),
+      );
+    expect(listed).toEqual(['card-2', 'card-1']);
+
+    const viewport = page.viewportSize();
+    expect(viewport).not.toBeNull();
+    const cardBox = await snow.boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(cardBox!.x).toBeGreaterThanOrEqual(0);
+    expect(cardBox!.x + cardBox!.width).toBeLessThanOrEqual(viewport!.width);
+
+    const deleteBox = await page
+      .locator('[data-entry-delete="card-1"]')
+      .boundingBox();
+    expect(deleteBox).not.toBeNull();
+    expect(deleteBox!.width).toBeGreaterThanOrEqual(56);
+    expect(deleteBox!.height).toBeGreaterThanOrEqual(56);
+
+    // The panel Back button closes only this overlay.
+    await page.locator('[data-notebook-entries-back]').click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
+  test('two-tap delete persists and Back never deletes', async ({ page }) => {
+    await openSavedEntries(page);
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(dialog).toBeVisible();
+
+    const snow = page.locator('[data-entry-card="card-1"]');
+    const whale = page.locator('[data-entry-card="card-2"]');
+    const deleteSnow = snow.locator('[data-entry-delete="card-1"]');
+    const deleteWhale = whale.locator('[data-entry-delete="card-2"]');
+
+    // First tap arms the delete, second tap on the same card removes it.
+    await deleteSnow.click();
+    await expect(deleteSnow).toHaveAttribute('data-armed', 'true');
+    await expect(deleteSnow).toContainText(copy.notebook.deleteCardConfirm);
+    await expect(snow).toBeVisible();
+
+    await deleteWhale.click();
+    await expect(deleteWhale).toHaveAttribute('data-armed', 'true');
+    await expect(deleteSnow).toHaveAttribute('data-armed', 'false');
+    await expect(snow).toBeVisible();
+
+    await deleteWhale.click();
+    await expect(whale).toHaveCount(0);
+    await expect(snow).toBeVisible();
+
+    const storedAfterDelete = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(storedAfterDelete.cards).toHaveLength(1);
+    expect(storedAfterDelete.cards[0].id).toBe('card-1');
+
+    // Android / browser Back closes My Entries and returns to the notebook.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    // The removal stayed saved across close and reopen.
+    await page.locator('[data-notebook-entries]').click();
+    await expect(snow).toBeVisible();
+    await expect(whale).toHaveCount(0);
+
+    // Arming a card and pressing Back must never delete it.
+    await page.locator('[data-entry-delete="card-1"]').click();
+    await expect(page.locator('[data-entry-delete="card-1"]')).toHaveAttribute(
+      'data-armed',
+      'true',
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    await page.locator('[data-notebook-entries]').click();
+    await expect(snow).toBeVisible();
+    await expect(page.locator('[data-entry-delete="card-1"]')).toHaveAttribute(
+      'data-armed',
+      'false',
+    );
+
+    await page.locator('[data-entry-delete="card-1"]').click();
+    await page.locator('[data-entry-delete="card-1"]').click();
+    await expect(page.locator('[data-entry-card="card-1"]')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-entries-empty]')).toHaveText(
+      copy.notebook.entriesEmpty,
+    );
+
+    const storedEmpty = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(storedEmpty.cards).toHaveLength(0);
+
+    await page.locator('[data-notebook-entries-back]').click();
+    await expect(dialog).toBeHidden();
+
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-notebook-entries-empty]')).toBeVisible();
   });
 
   test('notebook copy stays kid-simple with zero em dashes', () => {

@@ -9,6 +9,7 @@ import {
 import {
   ArrowCounterClockwise,
   Eraser,
+  Notebook,
   NotePencil,
   PaintBucket,
   Plus,
@@ -18,6 +19,7 @@ import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { addNotebookCard, CARD_STAT_MAX, CARD_STAT_MIN } from '../storage/cards';
 import { Modal } from './Modal';
+import { MyEntries } from './MyEntries';
 
 /** Local page key. T4 will move this into SQLite without wiping saved art. */
 const NOTEBOOK_KEY = 'wonderbook.notebook.v1';
@@ -360,6 +362,7 @@ export function FieldNotebook() {
   const [color, setColor] = useState<string>(COLORS[0].value);
   const [newCardOpen, setNewCardOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
+  const [entriesOpen, setEntriesOpen] = useState(false);
   const [cardSaved, setCardSaved] = useState(false);
   const [cardError, setCardError] = useState(false);
   const [cardName, setCardName] = useState('');
@@ -379,6 +382,7 @@ export function FieldNotebook() {
     setCardError(false);
     setCardOpen(false);
   }, []);
+  const closeEntries = useCallback(() => setEntriesOpen(false), []);
 
   // Autosave after each stroke or paper change, debounced.
   useEffect(() => {
@@ -611,6 +615,13 @@ export function FieldNotebook() {
     setCardOpen(true);
   };
 
+  const openEntries = () => {
+    playSound('tap');
+    void hapticTap();
+    setCardSaved(false);
+    setEntriesOpen(true);
+  };
+
   const saveCard = () => {
     if (!cardName.trim()) return;
     const { saved } = addNotebookCard({
@@ -804,6 +815,20 @@ export function FieldNotebook() {
                 focusable="false"
               />
               <span>{copy.notebook.factCard}</span>
+            </button>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost notebook__action"
+              data-notebook-entries
+              aria-haspopup="dialog"
+              onClick={openEntries}
+            >
+              <Notebook
+                weight="duotone"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.notebook.entries}</span>
             </button>
           </div>
         </div>
@@ -1015,6 +1040,8 @@ export function FieldNotebook() {
           </form>
         </Modal>
       )}
+
+      {entriesOpen && <MyEntries onClose={closeEntries} />}
 
       {newCardOpen && (
         <Modal
