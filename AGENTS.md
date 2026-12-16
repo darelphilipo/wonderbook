@@ -73,7 +73,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
   - Keep the task in `In Progress` in `TASKS.md` with a `**Handoff:**` bullet stating what is done, what remains, and exact file/line to resume from.
 
 ### Step 5 — Concise `CONTEXT.md` & `README.md` Sync
-- Keep `CONTEXT.md` **under 120 lines**: make at most 1 edit per run adding <= 3 concise bullets; prune obsolete notes.
+- Keep `CONTEXT.md` **under 80 lines AND under 6 KB**: update existing bullets in place (1 line, <= 160 chars) instead of appending per-task history paragraphs; prune obsolete notes.
 - Update `README.md` (`## What WonderBook Does`) when shipping user-facing features.
 
 ### Step 6 — Close Out Task
