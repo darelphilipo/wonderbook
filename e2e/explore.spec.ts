@@ -2106,4 +2106,173 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
     await expect(shelf).toBeVisible();
   });
+
+  test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
+    page,
+  }, testInfo) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const viewport = testInfo.project.name === 'phone' ? PHONE : TABLET;
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    // The reader hero is a chunky tappable photo button, not a flat picture.
+    const photoButton = reader.locator('[data-reader-photo-open]');
+    await expect(photoButton).toBeVisible();
+    await expect(photoButton).toHaveAccessibleName(
+      copy.explore.openPhoto.replace('{title}', whale.title),
+    );
+    const photoButtonBox = await photoButton.boundingBox();
+    expect(photoButtonBox).not.toBeNull();
+    expect(photoButtonBox!.height).toBeGreaterThanOrEqual(56);
+    await photoButton.click();
+
+    const lightbox = page.locator('.overlay__panel--lightbox');
+    await expect(lightbox).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(2);
+    expect(await lightbox.innerText()).not.toContain('—');
+
+    // Caption sits in dark primary ink on a solid parchment strip under the photo.
+    const strip = lightbox.locator('[data-lightbox-caption-wrap]');
+    const caption = lightbox.locator('[data-lightbox-caption]');
+    await expect(caption).toHaveText(whale.photoAlt!);
+    const inkPrimary = await computedToken(page, '--ink-primary');
+    const cardSurface = await computedToken(page, '--surface-card');
+    const stripStyle = await strip.evaluate((node) => {
+      const figcaption = node.querySelector('figcaption');
+      return {
+        background: getComputedStyle(node).backgroundColor,
+        color: figcaption ? getComputedStyle(figcaption).color : '',
+      };
+    });
+    expect(stripStyle.background).toBe(cardSurface);
+    expect(stripStyle.color).toBe(inkPrimary);
+    expect(contrastRatio(stripStyle.color, stripStyle.background)).toBeGreaterThanOrEqual(4.5);
+
+    // Small credit line names the author and license from the bundled credits.
+    await expect(lightbox.locator('[data-lightbox-credit]')).toContainText(
+      'NMFS Northeast Fisheries Science Center (NOAA)',
+    );
+    await expect(lightbox.locator('[data-lightbox-credit]')).toContainText(
+      'Public domain',
+    );
+    await expect(lightbox.locator('[data-lightbox-hint]')).toHaveText(
+      copy.explore.photoZoomHint,
+    );
+
+    // 56px close X in the top-right corner of the dark stage.
+    const close = lightbox.locator('[data-overlay-close]');
+    const closeBox = await close.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.x).toBeGreaterThan(viewport.width / 2);
+    expect(closeBox!.y).toBeLessThan(70);
+
+    // Photo loads at 1x; tapping the dark area leaves the lightbox open.
+    const stage = lightbox.locator('[data-lightbox-stage]');
+    const photo = lightbox.locator('[data-lightbox-photo="blue-whale"]');
+    expect(
+      await photo.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0;
+      }),
+    ).toBe(true);
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '1.00');
+    await stage.click({ position: { x: 6, y: 6 } });
+    await expect(lightbox).toBeVisible();
+
+    // Double-tap / double-click toggles 2.5x, then back to 1x.
+    await stage.dblclick();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '2.50');
+    expect(
+      await photo.evaluate(
+        (node) => new DOMMatrixReadOnly(getComputedStyle(node).transform).a,
+      ),
+    ).toBeCloseTo(2.5, 1);
+    await stage.dblclick();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '1.00');
+
+    // Pinch zooms past 2.5x and stops at 4x; panning stays inside the photo edges.
+    const stageBox = await stage.boundingBox();
+    expect(stageBox).not.toBeNull();
+    const cx = stageBox!.x + stageBox!.width / 2;
+    const cy = stageBox!.y + stageBox!.height / 2;
+    const sendPointer = async (
+      type: string,
+      pointerId: number,
+      x: number,
+      y: number,
+    ) => {
+      await stage.evaluate((node, event) => {
+        node.dispatchEvent(
+          new PointerEvent(event.type, {
+            bubbles: true,
+            cancelable: true,
+            pointerId: event.pointerId,
+            pointerType: 'touch',
+            isPrimary: event.pointerId === 11,
+            button: 0,
+            buttons: event.type === 'pointerup' ? 0 : 1,
+            clientX: event.x,
+            clientY: event.y,
+          }),
+        );
+      }, { type, pointerId, x, y });
+    };
+    await sendPointer('pointerdown', 11, cx - 30, cy);
+    await sendPointer('pointerdown', 12, cx + 30, cy);
+    await sendPointer('pointermove', 11, cx - 220, cy);
+    await sendPointer('pointermove', 12, cx + 220, cy);
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '4.00');
+    await sendPointer('pointerup', 11, cx - 220, cy);
+    await sendPointer('pointermove', 12, cx + 3000, cy + 3000);
+    await sendPointer('pointerup', 12, cx + 3000, cy + 3000);
+    const panCheck = await photo.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const stageEl = img.closest('[data-lightbox-stage]') as HTMLElement;
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(img).transform);
+      return {
+        x: matrix.e,
+        y: matrix.f,
+        scale: matrix.a,
+        maxX: Math.max(0, (img.offsetWidth * matrix.a - stageEl.clientWidth) / 2),
+        maxY: Math.max(0, (img.offsetHeight * matrix.a - stageEl.clientHeight) / 2),
+      };
+    });
+    expect(panCheck.scale).toBeCloseTo(4, 1);
+    expect(Math.abs(panCheck.x)).toBeLessThanOrEqual(panCheck.maxX + 1);
+    expect(Math.abs(panCheck.y)).toBeLessThanOrEqual(panCheck.maxY + 1);
+
+    // Back closes only the lightbox, leaving the reader open underneath.
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    // Focus lands back on the reader panel underneath the closed lightbox.
+    await expect(reader).toBeFocused();
+
+    // Reopening resets to 1x, and Escape also closes only the lightbox.
+    await photoButton.click();
+    await expect(lightbox).toBeVisible();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '1.00');
+    await page.keyboard.press('Escape');
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // The close X closes only the lightbox too, then a second Back leaves the story.
+    await photoButton.click();
+    await expect(lightbox).toBeVisible();
+    await lightbox.locator('[data-overlay-close]').click();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
 });

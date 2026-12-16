@@ -35,6 +35,8 @@ const FOCUSABLE_SELECTOR = [
 /** Counts open modals so the app shell stays inert until the last one closes. */
 let openModalCount = 0;
 let previousBodyOverflow = '';
+/** Open modals oldest-to-newest so stacked overlays react one level at a time. */
+let openModalStack: symbol[] = [];
 
 function setAppShellInert(inert: boolean): void {
   const shell = document.querySelector<HTMLElement>('.app-shell');
@@ -64,6 +66,8 @@ export function Modal({
   const bodyRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const backdropPressRef = useRef(createBackdropPressState());
+  const modalIdRef = useRef<symbol | null>(null);
+  if (modalIdRef.current === null) modalIdRef.current = Symbol('modal');
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -83,6 +87,8 @@ export function Modal({
       panel.focus({ preventScroll: true });
     }
 
+    const modalId = modalIdRef.current;
+    openModalStack.push(modalId as symbol);
     openModalCount += 1;
     if (openModalCount === 1) {
       previousBodyOverflow = document.body.style.overflow;
@@ -91,10 +97,15 @@ export function Modal({
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      // A stacked overlay (for example the photo lightbox over a story) owns
+      // Escape and Tab until it closes, so one press never shuts two levels.
+      const isTopModal =
+        openModalStack[openModalStack.length - 1] === modalIdRef.current;
       if (event.key === 'Escape') {
-        onCloseRef.current();
+        if (isTopModal) onCloseRef.current();
         return;
       }
+      if (!isTopModal) return;
       if (event.key !== 'Tab' || !panel) return;
 
       const focusable = Array.from(
@@ -124,6 +135,7 @@ export function Modal({
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      openModalStack = openModalStack.filter((id) => id !== modalIdRef.current);
       openModalCount = Math.max(0, openModalCount - 1);
       if (openModalCount === 0) {
         document.body.style.overflow = previousBodyOverflow;

@@ -500,6 +500,43 @@
   object-position: center 25%;
 }
 
+/* Reader hero is a tappable photo button (T5b-2): tapping opens the photo
+   zoom lightbox. Keep the same framed plate look, with a small zoom badge. */
+.reader__hero--zoom {
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.reader__hero--zoom:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.reader__zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--border-card);
+  border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow: 0 3px 0 var(--lip-card);
+  color: var(--ink-primary);
+  pointer-events: none;
+}
+
+.reader__zoom-hint svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* Phone: a calm photo banner instead of a tall plate, so the story text starts
    right under the hook. Tablets keep the taller 16:9 plate. */
 @media (max-width: 899px) {
@@ -927,4 +964,128 @@
   .shelf__empty .rex--empty {
     width: 120px;
   }
+}
+
+/* ---------- Photo zoom lightbox (T5b-2) ---------- */
+
+/* Full-screen dark stage over the reader, with a solid parchment caption
+   strip below. The panel fills the whole viewport on phone and tablet, so the
+   dark area is the panel itself and tapping it never closes mid-pinch. */
+.overlay__panel--lightbox {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  background: #1c1512;
+  box-shadow: none;
+}
+
+.overlay__panel--lightbox .modal__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #1c1512;
+}
+
+.lightbox {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The shared 56px close X floats over the top-right corner of the dark stage. */
+.lightbox__bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: calc(8px + var(--wb-safe-top)) calc(12px + var(--wb-safe-right)) 8px
+    calc(12px + var(--wb-safe-left));
+  border-bottom: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.lightbox__bar .overlay__close {
+  position: static;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.lightbox__stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #1c1512;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lightbox__stage:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: -4px;
+}
+
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.lightbox__caption {
+  flex: none;
+  margin: 0;
+  padding: 12px calc(16px + var(--wb-safe-right))
+    calc(14px + var(--wb-safe-bottom))
+    calc(16px + var(--wb-safe-left));
+  border-top: 2px solid var(--border-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+}
+
+.lightbox__caption figcaption {
+  color: var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lightbox__hint {
+  margin-top: 4px;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lightbox__credit {
+  margin-top: 4px;
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+  line-height: 1.3;
 }

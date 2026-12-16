@@ -12,6 +12,7 @@ import {
   Bank,
   Heart,
   MagnifyingGlass,
+  MagnifyingGlassPlus,
   PawPrint,
   Planet,
   Shuffle,
@@ -43,6 +44,7 @@ import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
+import { PhotoLightbox } from './PhotoLightbox';
 import { RexMascot } from './RexMascot';
 import type { ReadingLevel } from '../storage/preferences';
 
@@ -60,8 +62,8 @@ type CategoryFilter = ExploreCategory | 'all';
  * works with the radio off. The compact reader is Back-aware, keeps one Back
  * button on the left plus a favorite heart and a small `Aa` size popover on the
  * right; the reading level comes from the grown-up's setup, so no Explorer /
- * Scholar row eats the top of the phone screen. Photo zoom and Read Aloud
- * arrive in T5b-2 / T5b-3.
+ * Scholar row eats the top of the phone screen. Tapping the hero photo opens
+ * the T5b-2 photo zoom lightbox; Read Aloud arrives in T5b-3.
  */
 export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [query, setQuery] = useState('');
@@ -395,12 +397,15 @@ function ArticleReader({
     () => loadReaderSettings().scaleIndex,
   );
   const [sizeOpen, setSizeOpen] = useState(false);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
 
-  // A story swap should not leave the text-size popover open over the new one.
+  // A story swap should not leave the text-size popover or a photo lightbox
+  // open over the new one.
   useEffect(() => {
     setSizeOpen(false);
+    setPhotoOpen(false);
   }, [article.id]);
 
   useEffect(() => {
@@ -433,14 +438,15 @@ function ArticleReader({
   const nextStories = relatedStories(article);
 
   return (
-    <Modal
-      variant="fullscreen"
-      labelledBy="article-reader-title"
-      onClose={onClose}
-      resetKey={article.id}
-      barClassName="reader__bar"
-      panelClassName="overlay__panel--reader"
-      topBar={
+    <>
+      <Modal
+        variant="fullscreen"
+        labelledBy="article-reader-title"
+        onClose={onClose}
+        resetKey={article.id}
+        barClassName="reader__bar"
+        panelClassName="overlay__panel--reader"
+        topBar={
         <div className="reader__nav">
           <button
             type="button"
@@ -547,7 +553,20 @@ function ArticleReader({
         className="reader"
         style={{ '--reader-scale': scale } as CSSProperties}
       >
-        <span className="reader__hero">
+        <button
+          type="button"
+          className="reader__hero reader__hero--zoom"
+          data-reader-photo-open
+          aria-haspopup="dialog"
+          aria-label={format(copy.explore.openPhoto, {
+            title: article.title,
+          })}
+          onClick={() => {
+            playSound('tap');
+            void hapticTap();
+            setPhotoOpen(true);
+          }}
+        >
           <img
             className="reader__photo"
             src={articlePhotoSrc(article)}
@@ -557,7 +576,10 @@ function ArticleReader({
             decoding="async"
             data-reader-photo={article.id}
           />
-        </span>
+          <span className="reader__zoom-hint" aria-hidden="true">
+            <MagnifyingGlassPlus weight="bold" focusable="false" />
+          </span>
+        </button>
         <p
           className="overlay__eyebrow reader__eyebrow"
           data-reader-eyebrow
@@ -673,6 +695,14 @@ function ArticleReader({
           {copy.explore.readerClose}
         </button>
       </div>
-    </Modal>
+      </Modal>
+
+      {photoOpen && (
+        <PhotoLightbox
+          article={article}
+          onClose={() => setPhotoOpen(false)}
+        />
+      )}
+    </>
   );
 }
