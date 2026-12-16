@@ -11,6 +11,51 @@ export const SETUP_KEY = 'wonderbook.preferences.v1';
  * Seed an already-completed grown-up setup so feature tests start in Kid Mode.
  * The setup spec opts out with ?setup=1 and keeps its own storage writes.
  */
+/** Resolve a CSS custom property to the browser's computed color string. */
+export async function computedToken(page: Page, token: string): Promise<string> {
+  return page.evaluate((name) => {
+    const probe = document.createElement('span');
+    probe.style.color = `var(${name})`;
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, token);
+}
+
+export function parseCssColor(value: string): number[] {
+  const hex = value.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
+  if (hex) {
+    const full =
+      hex.length === 3
+        ? hex
+            .split('')
+            .map((char) => char + char)
+            .join('')
+        : hex;
+    return [0, 2, 4].map((index) =>
+      parseInt(full.slice(index, index + 2), 16),
+    );
+  }
+  return value.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
+}
+
+export function relativeLuminance(value: string): number {
+  const channels = parseCssColor(value).map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return (
+    0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+  );
+}
+
+export function contrastRatio(foreground: string, background: string): number {
+  const a = relativeLuminance(foreground);
+  const b = relativeLuminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 export async function seedKidMode(page: Page): Promise<void> {
   await page.addInitScript((key) => {
     if (window.location.search.includes('setup=1')) return;

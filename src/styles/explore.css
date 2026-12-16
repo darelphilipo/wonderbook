@@ -128,7 +128,7 @@
   align-items: center;
   gap: 8px;
   min-height: var(--tap);
-  padding: 10px 12px;
+  padding: 8px 10px;
   /* Quiet 1.5px edge so only the chosen subject reads as the raised tile. */
   border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);
@@ -158,13 +158,13 @@
   --medallion-dark: var(--cat-dark);
   --medallion-lip: var(--cat-lip);
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
 }
 
 .shelf-cat__mark svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 .shelf-cat__label {
@@ -248,6 +248,7 @@
 }
 
 .shelf__results {
+  margin: -4px 0 0;
   color: var(--ink-secondary);
   font-size: 0.84rem;
   font-weight: 700;
@@ -390,15 +391,14 @@
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0;
-  border: 2px solid var(--border-card);
+  border: 2px solid var(--ink-secondary);
   border-radius: 50%;
-  /* Sits on top of a real photo, so keep the 56px target legible. */
-  background: rgba(255, 253, 247, 0.94);
-  backdrop-filter: blur(6px);
+  /* Sits on top of a real photo, so give it a clear opaque button edge. */
+  background: var(--surface-card);
   box-shadow:
     0 3px 0 var(--lip-card),
     0 6px 14px rgba(31, 26, 23, 0.25);
-  color: var(--ink-faint);
+  color: var(--ink-secondary);
   cursor: pointer;
   transition:
     border-color 160ms ease,
@@ -422,9 +422,9 @@
 }
 
 .shelf-card__fav[aria-pressed='true'] {
-  border-color: var(--accent-gold);
+  border-color: var(--accent-gold-ink);
   background: color-mix(in srgb, var(--accent-gold) 18%, var(--surface-card));
-  color: var(--accent-brass-deep);
+  color: var(--accent-gold-ink);
 }
 
 /* ---------- Story reader overlay ---------- */
@@ -623,7 +623,7 @@
   }
 
   .shelf-cat {
-    padding: 12px 14px;
+    padding: 8px 12px;
   }
 
   .shelf__grid {

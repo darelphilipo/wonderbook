@@ -199,12 +199,15 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           <span className="shelf__fav-count">{favorites.length}</span>
         </button>
 
+      </div>
+
+      {results.length > 0 && (
         <p className="shelf__results" data-shelf-results aria-live="polite">
           {results.length === 1
             ? copy.explore.resultOne
             : format(copy.explore.results, { count: results.length })}
         </p>
-      </div>
+      )}
 
       {results.length === 0 ? (
         <div className="shelf__empty" data-shelf-empty>

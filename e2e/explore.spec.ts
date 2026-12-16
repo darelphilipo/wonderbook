@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
 import { TAB_IDS } from '../src/tabs';
-import { PHONE, TABLET, copy, seedKidMode } from './helpers';
+import {
+  PHONE,
+  TABLET,
+  computedToken,
+  contrastRatio,
+  copy,
+  seedKidMode,
+} from './helpers';
 
 test.describe('WonderBook explore feature', () => {
   test.beforeEach(async ({ page }) => {
@@ -144,10 +151,12 @@ test.describe('WonderBook explore feature', () => {
 
     await search.fill('zzzz');
     await expect(cards).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
     await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
 
     await shelf.getByRole('button', { name: copy.explore.clearSearch }).click();
     await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+    await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
 
     // Subject tiles filter the shelves.
     await shelf.locator('.shelf-cat[data-category="space"]').click();
@@ -661,41 +670,28 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     await page.goto('/');
 
-    const measure = (selector: string) =>
-      page.locator(selector).first().evaluate((node) => {
-        const parse = (value: string) => {
-          const channels = value.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
-          return channels.slice(0, 3);
-        };
-        const luminance = (rgb: number[]) => {
-          const [r, g, b] = rgb.map((channel) => {
-            const c = channel / 255;
-            return c <= 0.03928
-              ? c / 12.92
-              : Math.pow((c + 0.055) / 1.055, 2.4);
-          });
-          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        };
-        const fg = parse(getComputedStyle(node).color);
-        let bg = [255, 253, 247];
+    const measure = async (selector: string) => {
+      const raw = await page.locator(selector).first().evaluate((node) => {
+        let background = getComputedStyle(document.documentElement)
+          .getPropertyValue('--surface-card')
+          .trim();
         let current: Element | null = node;
         while (current) {
           const value = getComputedStyle(current).backgroundColor;
           if (value && !value.startsWith('rgba(0, 0, 0, 0)')) {
-            bg = parse(value);
+            background = value;
             break;
           }
           current = current.parentElement;
         }
-        const a = luminance(fg);
-        const b = luminance(bg);
-        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
         return {
           color: getComputedStyle(node).color,
-          ratio,
+          background,
           text: node.textContent?.trim() ?? '',
         };
       });
+      return { ...raw, ratio: contrastRatio(raw.color, raw.background) };
+    };
 
     const gold = 'rgb(135, 101, 37)';
     for (const selector of [
@@ -708,33 +704,16 @@ test.describe('WonderBook explore feature', () => {
       expect(result.ratio, selector).toBeGreaterThanOrEqual(4.5);
     }
 
+    const surfaceCard = await computedToken(page, '--surface-card');
     const placeholder = await page
       .locator('#explore-search')
       .evaluate((node) => ({
         color: getComputedStyle(node, '::placeholder').color,
         background: getComputedStyle(node).backgroundColor,
       }));
-    expect(placeholder.background).toBe('rgb(255, 253, 247)');
+    expect(placeholder.background).toBe(surfaceCard);
     expect(placeholder.color).toBe('rgb(118, 109, 96)');
-    const faintInfo = await page.evaluate(
-      ({ fg, bg }) => {
-        const parse = (value: string) =>
-          value.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
-        const lum = (rgb: number[]) => {
-          const [r, g, b] = rgb.map((channel) => {
-            const c = channel / 255;
-            return c <= 0.03928
-              ? c / 12.92
-              : Math.pow((c + 0.055) / 1.055, 2.4);
-          });
-          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        };
-        const a = lum(parse(fg));
-        const b = lum(parse(bg));
-        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-      },
-      { fg: placeholder.color, bg: placeholder.background },
-    );
+    const faintInfo = contrastRatio(placeholder.color, placeholder.background);
     expect(faintInfo).toBeGreaterThanOrEqual(4.8);
 
     const whale = STARTER_ARTICLES.find(
@@ -844,6 +823,86 @@ test.describe('WonderBook explore feature', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(quietChip).toBeVisible();
+  });
+
+  test('category tiles stay compact, count sits above grid, favorites read as buttons', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+
+    // Compact category tiles: the 56px floor is covered above; verify the
+    // new upper bounds and compact medallion footprint here.
+    for (const tile of await shelf.locator('.shelf-cat').all()) {
+      const box = await tile.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeLessThanOrEqual(60);
+      const mark = await tile.locator('.shelf-cat__mark').boundingBox();
+      expect(mark).not.toBeNull();
+      expect(mark!.width).toBeLessThanOrEqual(38);
+      expect(mark!.height).toBeLessThanOrEqual(38);
+    }
+
+    // Count label sits directly above the story grid, not beside favorites.
+    const results = shelf.locator('[data-shelf-results]');
+    await expect(results).toHaveText(
+      `Showing ${STARTER_ARTICLES.length} stories`,
+    );
+    const readResults = () =>
+      results.evaluate((node) => {
+        const grid = node.parentElement!.querySelector('.shelf__grid')!;
+        const box = node.getBoundingClientRect();
+        const gridBox = grid.getBoundingClientRect();
+        return {
+          directlyBeforeGrid: node.nextElementSibling === grid,
+          gap: gridBox.top - box.bottom,
+        };
+      });
+    const order = await readResults();
+    expect(order.directlyBeforeGrid).toBe(true);
+    expect(order.gap).toBeGreaterThanOrEqual(0);
+    expect(order.gap).toBeLessThanOrEqual(20);
+
+    // Filtering updates the count and keeps it above the shorter grid.
+    const spaceCount = STARTER_ARTICLES.filter(
+      (article) => article.category === 'space',
+    ).length;
+    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await expect(results).toHaveText(`Showing ${spaceCount} stories`);
+    expect(await readResults()).toMatchObject({ directlyBeforeGrid: true });
+
+    // Favorite star is an opaque 56px bordered button with a clear edge.
+    const card = shelf.locator('[data-article-card]').first();
+    const fav = card.locator('[data-favorite-toggle]');
+    const favBox = await fav.boundingBox();
+    expect(favBox).not.toBeNull();
+    expect(favBox!.width).toBeGreaterThanOrEqual(56);
+    expect(favBox!.height).toBeGreaterThanOrEqual(56);
+    const surfaceCard = await computedToken(page, '--surface-card');
+    const inkSecondary = await computedToken(page, '--ink-secondary');
+    const goldInk = await computedToken(page, '--accent-gold-ink');
+    const readFav = () =>
+      fav.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          borderWidth: style.borderTopWidth,
+          borderColor: style.borderTopColor,
+          background: style.backgroundColor,
+        };
+      });
+    const idle = await readFav();
+    expect(parseFloat(idle.borderWidth)).toBeGreaterThanOrEqual(2);
+    expect(idle.background).toBe(surfaceCard);
+    expect(idle.borderColor).toBe(inkSecondary);
+    expect(contrastRatio(idle.borderColor, surfaceCard)).toBeGreaterThanOrEqual(
+      3,
+    );
+    await fav.click();
+    await expect(fav).toHaveAttribute('aria-pressed', 'true');
+    // The border eases to the saved gold edge; wait out the 160ms transition.
+    await expect
+      .poll(async () => (await readFav()).borderColor)
+      .toBe(goldInk);
   });
 
   test('phone keeps navigation in a chunky bottom bar', async ({
