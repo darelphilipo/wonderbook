@@ -1,16 +1,19 @@
-# WonderBook Last Run Digest — Run #42
-- **Timestamp (UTC):** 2026-12-16T07:01:51.642Z
-- **Outcome:** `no-op` | **Duration:** 1s | **Exit:** 1
-- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
-- **Review:** SKIP | **Build:** skip | **Smoke E2E:** skip
+# WonderBook Last Run Digest — Run #43
+- **Timestamp (UTC):** 2026-12-16T08:06:19.008Z
+- **Outcome:** `main` | **Duration:** 240s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** 43 tokens
+- **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
 M .autopilot/state.json
-```
-
-## OpenCode Signal / Error Tail
-```
-Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
-> build · deepseek-v4.1-flash-free
+ M CONTEXT.md
+ M README.md
+ M TASKS.md
+ M e2e/explore.spec.ts
+ M e2e/smoke.spec.ts
+ M src/App.tsx
+ M src/components/TabBar.tsx
+ M src/styles/shell.css
+ M src/tabs.ts
 ```

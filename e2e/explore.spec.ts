@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
-import { TAB_IDS } from '../src/tabs';
+import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
   PHONE,
   TABLET,
@@ -41,7 +41,9 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
 
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
-    await expect(nav.locator('.wb-medallion')).toHaveCount(TAB_IDS.length);
+    await expect(nav.locator('.wb-medallion')).toHaveCount(
+      VISIBLE_TAB_IDS.length,
+    );
     await expect(page.locator('.wb-hero-frame')).toBeVisible();
 
     for (const phrase of [
@@ -794,14 +796,9 @@ test.describe('WonderBook explore feature', () => {
     // Whatever the tab renders for a kid stays em-dash free too.
     expect(await page.locator('body').innerText()).not.toContain('—');
 
-    // US "Colors" renders cleanly on the Field Notebook tab.
-    const nav = page.getByRole('navigation', { name: copy.tabs.label });
-    await nav
-      .getByRole('button', { name: copy.tabs.notebook.label })
-      .click();
-    await expect(page.getByText(copy.tabs.notebook.card.note)).toContainText(
-      'Colors',
-    );
+    // The Field Notebook room is hidden until T9 ships, so its "Colors" copy
+    // is bundled but must never reach a kid's screen.
+    await expect(page.getByText(copy.tabs.notebook.card.note)).toHaveCount(0);
     expect(await page.locator('body').innerText()).not.toContain('Colours');
   });
 

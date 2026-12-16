@@ -3,7 +3,7 @@
 ## Product Lock
 - **Target:** Ages 6–12 (Google Play Families Policy). Museum / NatGeo Kids Field Guide aesthetic (`#FFFDF7` parchment default).
 - **Store Claim:** `Ad-Free Offline Kids Encyclopedia`
-- **4 Tabs:** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + low-contrast `Parents' Corner` lock.
+- **4 Tabs (gated):** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + low-contrast `Parents' Corner` lock. Only tabs with real content render in Kid Mode (Explore today).
 - **Monetization:** Generous Free Starter + one-time Offline Expansion Packs + All-Access Lifetime Pass **bundled inside `.aab`** and unlocked locally via Google Play Billing Library `>= 8.0` (100% offline, zero CDN/server). Every purchase/restore/review/external link stays behind the Math/Birth-Year Parent Gate.
 
 ## Tech Stack & 2026 Android Baseline
@@ -51,6 +51,8 @@
 - **Reader type hierarchy (T-FIX6b-9):** `ArticleReader` now sets one `--reader-scale` on a `.reader` wrapper, so `--reader-font-size` drives a 1.65x title (line-height 1.15), a 1.12x hook and the body from the same `A−/A+` step; the category badge left the hero photo for a flat uppercase `overlay__eyebrow` above the title (jewel `--cat-dark`, no pill or bevel, >=4.5:1 on parchment). Explore spec asserts ordering, flat styling, scale ratios and Back on phone + tablet.
 - **Mascot follow-ups (T-FIX6b/c):** Remaining Explore/Kid Mode polish is split in `TASKS.md` (discovery banner, reader header, reader type scaling). Shipped T-FIX6c-1: quiet 1.5px chip edge, tight count badges. T-FIX6c-2: compact 56px subject tiles (36px medallions), opaque 56px bordered Favorite button with gold pressed edge, and "Showing N stories" directly above the grid; explore spec asserts both viewports + Back.
 - **Wide tablet & safe areas (T-TABLET1):** `shell.css` wraps `env(safe-area-inset-*)` into `--safe-area-inset-*` custom properties (overridable by tests) so the header, left rail, overlays, modal bar/body and Back-hint toast all pad away from Android 15/16 cutouts; on `>= 900px` `.content` grows to a centred `max-width: 1320px` and `.shelf__grid` uses `auto-fill minmax(260px, 1fr)` (3 cards at 1280), stories open a 920px `.overlay__panel--reader` sheet (settings/story sheets stay 760px), and `.reader__photo` uses `object-position: center 25%` so animal heads stay in frame. `playwright.config.ts` adds a `tablet-wide` 1280x800 project that only runs `e2e/tablet-wide.spec.ts`: simulated insets, >=85% width usage, 3 grid columns, wide reader and Back close.
+
+- **No Empty Rooms gate (T-LEARN2):** `src/tabs.ts` exports `TAB_READY` / `isTabReady()` / `VISIBLE_TAB_IDS`; only `explore` is on today, so `TabBar` renders just Explore and `changeTab` ignores unready ids (placeholder chips/cards stay for T7/T8/T9, flip a flag when that tab's real UI lands). `.tabbar` uses adaptive `grid-auto-flow: column`; smoke asserts the hidden rooms and the single active pill on phone + tablet.
 
 ## Known Roadblocks & Gotchas
 - **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.

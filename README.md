@@ -5,17 +5,18 @@
 ## What WonderBook Does
 *(Updated automatically by OpenCode Autopilot as user-facing features ship.)*
 - **First Launch:** one-time grown-up Parent Setup (Explorer 6–8 / Scholar 9–12 reading level plus Regular / Large / Extra large text size, remembered on device) with a single *Hand to Kid* hand-off — no purchases, accounts, or links.
+- **Kid Tabs:** only rooms with real content show in Kid Mode. Explore is live today; Wild Sound Lab, Top 10 and Field Notebook stay hidden until they ship, so a kid never taps into a "coming soon" room (one tab flag in `src/tabs.ts` flips each one on).
 - **Explore:** browse Animals / Space / History shelves with a visible search bar, save stories to *My favorites*, and read any bundled Starter story with quick facts in a Back-aware reader. Every card and the reader open on a real bundled field-guide photo (CC0 / Public Domain / CC BY / CC BY-SA, sources listed in `public/media/articles/attribution.json`), so Explore works with the radio off. On landscape tablets the shelf grows to three story cards per row and the header, left rail and reading views pad themselves away from Android 15/16 status bars, notches and gesture bars. Stories and *Today's Discovery* open in a calm full-screen reading view with a pinned top bar, separate scrolling body, and a 920px centered reading sheet on landscape tablets. Every story carries separate Explorer (6–8) and Scholar (9–12) text, chosen once by the grown-up in setup or Parents' Corner, so the reader skips the tier row and shows the title sooner; kids tap `A− / A+` for bigger type, remembered on device (the title, hook and story body all step together, with a flat category eyebrow above the title). Sits under a framed *Today's Discovery* hero in the warm Storybook Library style. Rex the field-guide dinosaur pops in once beside Quick facts and on an empty search, then stays still. Compact 56px subject tiles keep focus on the stories, a "Showing N stories" count sits right above the grid, and each story card has a clear bordered Favorite button. On phones *Today's Discovery* shrinks to one slim banner so the first story card shows above the fold.
 - **Kid Controls:** one 56px brass Mute switch in the header with a dark speaker icon on the gold fill while sound is on and a dim icon while muted (remembered on device), gentle bundled offline earcons for taps, favorite stars, stories and the parent gate (60ms anti-spam throttle), and a double-tap Back guard, so a single accidental Android / browser Back press shows a short hint instead of closing the app, plus gentle haptic taps on real Android devices.
-- **Wild Sound Lab:** Exotic wildlife audio soundboard with acoustic facts and a timed Guess the Sound challenge.
-- **Top 10:** Curated Guinness-style Record-Breaker lists linked directly to offline articles.
-- **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker.
+- **Wild Sound Lab:** Exotic wildlife audio soundboard with acoustic facts and a timed Guess the Sound challenge. *(Hidden in Kid Mode until it ships.)*
+- **Top 10:** Curated Guinness-style Record-Breaker lists linked directly to offline articles. *(Hidden in Kid Mode until it ships.)*
+- **Field Notebook:** Touch-friendly drawing canvas + collectible creature/fact card maker. *(Hidden in Kid Mode until it ships.)*
 - **Parents' Corner:** Birth-year/math gate using two-digit × single-digit multiplication (re-edit reading level + text size inside it, plus a quiet closed-by-default *Photo & Media Credits* accordion listing all 13 bundled photo plates with clean story titles, loaded only after unlock) with Daily Reading Log, Screen-Time Timer, Read Myself Only toggle, Profile Manager, Local Data Reset, and one-time bundled Offline Expansion Packs — every purchase CTA stays behind the same gate, so Kid Mode has zero padlocks.
 
 ### Run the Web Shell Locally
 ```bash
 npm install
-npm run dev                              # warm parchment 4-tab shell (phone + tablet layouts)
+npm run dev                              # warm parchment shell (only rooms with real content show)
 npm run typecheck && npm run build
 npx playwright test e2e/smoke.spec.ts    # dual-viewport 390x844 phone + 1024x768 tablet, plus e2e/tablet-wide.spec.ts at 1280x800
 npm run android:sync                     # build web bundle + sync Capacitor android/ project

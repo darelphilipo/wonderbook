@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
-import { TAB_IDS, type TabId } from '../src/tabs';
+import { TAB_IDS, VISIBLE_TAB_IDS, isTabReady } from '../src/tabs';
 import {
   computedToken,
   contrastRatio,
@@ -13,88 +13,75 @@ test.describe('WonderBook app shell', () => {
     await seedKidMode(page);
   });
 
-  test('shows the four kid tabs and switches sections', async ({ page }) => {
+  test('shows only the kid tabs that have real content', async ({ page }) => {
     await page.goto('/');
 
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
     await expect(nav).toBeVisible();
+    await expect(nav).toHaveAttribute(
+      'data-tab-count',
+      String(VISIBLE_TAB_IDS.length),
+    );
 
-    for (const tabId of TAB_IDS) {
+    for (const tabId of VISIBLE_TAB_IDS) {
       await expect(
         nav.getByRole('button', { name: copy.tabs[tabId].label }),
       ).toBeVisible();
     }
 
+    // No Empty Rooms gate: Sound Lab, Top 10 and Field Notebook only say "on
+    // the way", so a kid never gets a button into an empty room.
+    for (const tabId of TAB_IDS.filter((id) => !isTabReady(id))) {
+      await expect(
+        nav.getByRole('button', { name: copy.tabs[tabId].label }),
+      ).toHaveCount(0);
+      await expect(page.getByText(copy.tabs[tabId].card.badge)).toHaveCount(0);
+      await expect(page.getByText(copy.tabs[tabId].card.note)).toHaveCount(0);
+    }
+
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
-    await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: copy.tabs.sounds.title }),
-    ).toBeVisible();
-    await expect(
-      nav.getByRole('button', { name: copy.tabs.sounds.label }),
-    ).toHaveAttribute('aria-current', 'page');
-    await expect(
-      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
-    ).toHaveCount(0);
+    // The tab bar keeps the same 56px minimum target on phone and tablet.
+    for (const button of await nav.locator('.tabbar__button').all()) {
+      const box = await button.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
   });
 
-  test('keeps only the selected tab highlighted', async ({ page }) => {
+  test('keeps only the ready tab highlighted', async ({ page }) => {
     await page.goto('/');
 
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
-    const tabButton = (tabId: TabId) =>
-      page.locator(`.tabbar__button[data-tab="${tabId}"]`);
-    const readTabStyle = (tabId: TabId) =>
-      tabButton(tabId).evaluate((button) => {
-        const style = getComputedStyle(button);
-        return {
-          background: style.backgroundColor,
-          border: style.borderTopColor,
-        };
-      });
+    const active = page.locator('.tabbar__button.is-active');
 
-    const expectOnlyActive = async (activeTab: TabId) => {
-      await expect(page.locator('.tabbar__button.is-active')).toHaveCount(1);
-      await expect(page.locator('.tabbar__button.is-active')).toHaveAttribute(
-        'data-tab',
-        activeTab,
-      );
-      await expect(
-        nav.getByRole('button', { name: copy.tabs[activeTab].label }),
-      ).toHaveAttribute('aria-current', 'page');
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveAttribute('data-tab', 'explore');
+    await expect(
+      nav.getByRole('button', { name: copy.tabs.explore.label }),
+    ).toHaveAttribute('aria-current', 'page');
 
-      for (const other of TAB_IDS.filter((id) => id !== activeTab)) {
-        await expect(
-          nav.getByRole('button', { name: copy.tabs[other].label }),
-        ).not.toHaveAttribute('aria-current', 'page');
-      }
-    };
+    // The active pill is a real tinted surface, never a transparent button.
+    const style = await active.evaluate((button) => {
+      const css = getComputedStyle(button);
+      return { background: css.backgroundColor, border: css.borderTopColor };
+    });
+    expect(style.background).not.toBe('rgba(0, 0, 0, 0)');
+    expect(style.border).not.toBe('rgba(0, 0, 0, 0)');
 
-    await expectOnlyActive('explore');
-    expect((await readTabStyle('explore')).background).not.toBe(
-      'rgba(0, 0, 0, 0)',
-    );
+    // Tapping it again keeps the same single highlight and adds no history
+    // entry, so Android Back still leaves the app in one press pair.
+    await nav.getByRole('button', { name: copy.tabs.explore.label }).click();
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveAttribute('data-tab', 'explore');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
-    // Real-device bug: tapping Field Notebook left Explore's green pill on
-    // screen. Read the old tab straight after the tap, with no polling, so a
-    // lingering fade would fail here.
-    await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
-    expect((await readTabStyle('explore')).background).toBe('rgba(0, 0, 0, 0)');
-    expect((await readTabStyle('explore')).border).toBe('rgba(0, 0, 0, 0)');
-    await expectOnlyActive('notebook');
-
-    await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
-    expect((await readTabStyle('notebook')).background).toBe(
-      'rgba(0, 0, 0, 0)',
-    );
-    await expectOnlyActive('sounds');
-
-    await nav.getByRole('button', { name: copy.tabs.top10.label }).click();
-    await expectOnlyActive('top10');
+    await page.goBack();
+    await expect(page.locator('[data-back-hint]')).toBeVisible();
   });
 
   test('sound-on button uses a dark speaker icon on brass', async ({ page }) => {
@@ -203,7 +190,7 @@ test.describe('WonderBook app shell', () => {
   test('keeps kid controls at least 56px', async ({ page }) => {
     await page.goto('/');
     const controls = [
-      ...TAB_IDS.map((tabId) =>
+      ...VISIBLE_TAB_IDS.map((tabId) =>
         page.getByRole('button', { name: copy.tabs[tabId].label }),
       ),
       page.getByRole('button', { name: copy.parents.open }),

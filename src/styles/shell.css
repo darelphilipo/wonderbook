@@ -414,7 +414,9 @@
   inset: auto 0 0 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Adaptive columns: one roomy button today, four when T7/T8/T9 ship. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 8px calc(8px + var(--wb-safe-right))
     calc(8px + var(--wb-safe-bottom))

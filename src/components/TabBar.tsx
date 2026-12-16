@@ -1,5 +1,5 @@
 import { copy } from '../i18n';
-import { TAB_IDS, type TabId } from '../tabs';
+import { VISIBLE_TAB_IDS, type TabId } from '../tabs';
 import { TabIcon } from './TabIcon';
 
 type TabBarProps = {
@@ -9,8 +9,12 @@ type TabBarProps = {
 
 export function TabBar({ activeTab, onChange }: TabBarProps) {
   return (
-    <nav className="tabbar" aria-label={copy.tabs.label}>
-      {TAB_IDS.map((tabId) => {
+    <nav
+      className="tabbar"
+      aria-label={copy.tabs.label}
+      data-tab-count={VISIBLE_TAB_IDS.length}
+    >
+      {VISIBLE_TAB_IDS.map((tabId) => {
         const tab = copy.tabs[tabId];
         const isActive = tabId === activeTab;
         return (

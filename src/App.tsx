@@ -30,7 +30,7 @@ import {
   saveSoundMuted,
 } from './storage/sound';
 import { storageMode } from './storage/sqliteBridge';
-import type { TabId } from './tabs';
+import { isTabReady, type TabId } from './tabs';
 
 const heroPhoto = `${import.meta.env.BASE_URL}media/discovery/blue-marble.webp`;
 
@@ -61,6 +61,9 @@ export default function App() {
   }, [soundMuted]);
 
   const changeTab = useCallback((next: TabId) => {
+    // Tabs still on placeholder copy stay shut, so a kid never opens an
+    // empty room. They appear once their tab flag flips (T7/T8/T9).
+    if (!isTabReady(next)) return;
     playSound('tap');
     void hapticTap();
     setActiveTab(next);
@@ -163,7 +166,8 @@ export default function App() {
     );
   }
 
-  const tab = copy.tabs[activeTab];
+  const tabId: TabId = isTabReady(activeTab) ? activeTab : 'explore';
+  const tab = copy.tabs[tabId];
 
   return (
     <div className="app-shell" data-storage-mode={storageMode()}>
@@ -220,10 +224,10 @@ export default function App() {
       <main id="main" className="content" tabIndex={-1}>
         <section
           className="panel"
-          data-tab={activeTab}
-          aria-labelledby={`tab-title-${activeTab}`}
+          data-tab={tabId}
+          aria-labelledby={`tab-title-${tabId}`}
         >
-          {activeTab === 'explore' && (
+          {tabId === 'explore' && (
             <section
               className="hero-card"
               data-discovery-hero
@@ -262,7 +266,7 @@ export default function App() {
 
           <div className="panel__head">
             <p className="panel__eyebrow">{tab.kicker}</p>
-            <h1 className="panel__title" id={`tab-title-${activeTab}`}>
+            <h1 className="panel__title" id={`tab-title-${tabId}`}>
               {tab.title}
             </h1>
             <p className="panel__blurb">{tab.blurb}</p>
@@ -270,7 +274,7 @@ export default function App() {
 
           {/* Explore has real shelves now, so the feature chips only pad the
               other tabs until T7/T8/T9 land their own content. */}
-          {activeTab !== 'explore' && (
+          {tabId !== 'explore' && (
             <ul className="panel__chips">
               {tab.chips.map((chip) => (
                 <li key={chip} className="chip">
@@ -280,7 +284,7 @@ export default function App() {
             </ul>
           )}
 
-          {activeTab === 'explore' ? (
+          {tabId === 'explore' ? (
             <ExploreShelf readingLevel={preferences.readingLevel} />
           ) : (
             <div className="panel__card">
@@ -296,7 +300,7 @@ export default function App() {
         </section>
       </main>
 
-      <TabBar activeTab={activeTab} onChange={changeTab} />
+      <TabBar activeTab={tabId} onChange={changeTab} />
 
       {storyOpen && <DiscoveryStory onClose={closeStory} />}
       {parentsOpen && (
