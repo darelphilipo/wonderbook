@@ -9,11 +9,14 @@ import {
 import {
   ArrowCounterClockwise,
   Eraser,
+  NotePencil,
+  PaintBucket,
   Plus,
 } from '@phosphor-icons/react';
-import { copy } from '../i18n';
+import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { addNotebookCard, CARD_STAT_MAX, CARD_STAT_MIN } from '../storage/cards';
 import { Modal } from './Modal';
 
 /** Local page key. T4 will move this into SQLite without wiping saved art. */
@@ -36,6 +39,8 @@ type Stroke = {
   color: string;
   width: number;
   erase: boolean;
+  /** A fill-bucket click stores one normalized point and floods at repaint. */
+  fill?: boolean;
   points: Point[];
 };
 
@@ -44,7 +49,13 @@ type Page = {
   strokes: Stroke[];
 };
 
-type Tool = 'sketch' | 'thin' | 'medium' | 'thick' | 'eraser';
+type Tool = 'sketch' | 'thin' | 'medium' | 'thick' | 'eraser' | 'fill';
+
+/** One tap on a stat bar picks 1 to 5. */
+const STAT_LEVELS = Array.from(
+  { length: CARD_STAT_MAX - CARD_STAT_MIN + 1 },
+  (_unused, index) => CARD_STAT_MIN + index,
+);
 
 type SaveState = 'saved' | 'saving' | 'error';
 
@@ -69,7 +80,7 @@ const PAPERS = [
 type PaperId = (typeof PAPERS)[number]['id'];
 
 const BRUSHES: ReadonlyArray<{
-  id: Exclude<Tool, 'eraser'>;
+  id: Exclude<Tool, 'eraser' | 'fill'>;
   width: number;
   label: string;
 }> = [
@@ -111,6 +122,7 @@ function isStroke(value: unknown): value is Stroke {
     stroke.width > 0 &&
     stroke.width <= 64 &&
     typeof stroke.erase === 'boolean' &&
+    (typeof stroke.fill === 'undefined' || typeof stroke.fill === 'boolean') &&
     Array.isArray(stroke.points) &&
     stroke.points.length > 0 &&
     stroke.points.every(isPoint)
@@ -150,6 +162,132 @@ function toPixels(point: Point, width: number, height: number) {
   return { x: point.x * width, y: point.y * height };
 }
 
+/** Parse a `#rrggbb` color into RGB channels for the bucket flood fill. */
+function hexToRgb(value: string): [number, number, number] | null {
+  const match = /^#([\da-f]{6})$/i.exec(value.trim());
+  if (!match) return null;
+  const hex = match[1];
+  return [
+    parseInt(hex.slice(0, 2), 16),
+    parseInt(hex.slice(2, 4), 16),
+    parseInt(hex.slice(4, 6), 16),
+  ];
+}
+
+/**
+ * Flood the connected paper region under a normalized point with one color.
+ * Runs on the bitmap pixels directly so it works at any device pixel ratio;
+ * a typed-array queue keeps memory low on older tablets.
+ */
+function floodFill(
+  ctx: CanvasRenderingContext2D,
+  point: Point,
+  fillColor: string,
+): void {
+  const { width, height } = ctx.canvas;
+  if (width === 0 || height === 0) return;
+  const rgb = hexToRgb(fillColor);
+  if (!rgb) return;
+  const [fillR, fillG, fillB] = rgb;
+  const x = Math.min(
+    width - 1,
+    Math.max(0, Math.round(point.x * (width - 1))),
+  );
+  const y = Math.min(
+    height - 1,
+    Math.max(0, Math.round(point.y * (height - 1))),
+  );
+
+  let image: ImageData;
+  try {
+    image = ctx.getImageData(0, 0, width, height);
+  } catch {
+    return;
+  }
+  const data = image.data;
+  const startOffset = (y * width + x) * 4;
+  const targetR = data[startOffset];
+  const targetG = data[startOffset + 1];
+  const targetB = data[startOffset + 2];
+  const targetA = data[startOffset + 3];
+  if (
+    Math.abs(targetR - fillR) <= 3 &&
+    Math.abs(targetG - fillG) <= 3 &&
+    Math.abs(targetB - fillB) <= 3 &&
+    targetA === 255
+  ) {
+    return;
+  }
+
+  // A small tolerance catches soft antialias edges without crossing a line.
+  const tolerance = 32;
+  const matches = (offset: number): boolean =>
+    Math.abs(data[offset] - targetR) <= tolerance &&
+    Math.abs(data[offset + 1] - targetG) <= tolerance &&
+    Math.abs(data[offset + 2] - targetB) <= tolerance &&
+    Math.abs(data[offset + 3] - targetA) <= tolerance;
+
+  const paint = (offset: number) => {
+    data[offset] = fillR;
+    data[offset + 1] = fillG;
+    data[offset + 2] = fillB;
+    data[offset + 3] = 255;
+  };
+
+  const queue = new Int32Array(width * height);
+  let head = 0;
+  let tail = 0;
+  paint(startOffset);
+  queue[tail] = y * width + x;
+  tail += 1;
+
+  while (head < tail) {
+    const index = queue[head];
+    head += 1;
+    const px = index % width;
+    const py = (index - px) / width;
+
+    if (px > 0) {
+      const neighbor = index - 1;
+      const offset = neighbor * 4;
+      if (matches(offset)) {
+        paint(offset);
+        queue[tail] = neighbor;
+        tail += 1;
+      }
+    }
+    if (px < width - 1) {
+      const neighbor = index + 1;
+      const offset = neighbor * 4;
+      if (matches(offset)) {
+        paint(offset);
+        queue[tail] = neighbor;
+        tail += 1;
+      }
+    }
+    if (py > 0) {
+      const neighbor = index - width;
+      const offset = neighbor * 4;
+      if (matches(offset)) {
+        paint(offset);
+        queue[tail] = neighbor;
+        tail += 1;
+      }
+    }
+    if (py < height - 1) {
+      const neighbor = index + width;
+      const offset = neighbor * 4;
+      if (matches(offset)) {
+        paint(offset);
+        queue[tail] = neighbor;
+        tail += 1;
+      }
+    }
+  }
+
+  ctx.putImageData(image, 0, 0);
+}
+
 function drawStroke(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -159,6 +297,11 @@ function drawStroke(
 ): void {
   const { points } = stroke;
   if (points.length === 0) return;
+
+  if (stroke.fill) {
+    floodFill(ctx, points[0], stroke.color);
+    return;
+  }
 
   ctx.strokeStyle = stroke.erase ? paper : stroke.color;
   ctx.fillStyle = ctx.strokeStyle;
@@ -216,6 +359,14 @@ export function FieldNotebook() {
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
   const [newCardOpen, setNewCardOpen] = useState(false);
+  const [cardOpen, setCardOpen] = useState(false);
+  const [cardSaved, setCardSaved] = useState(false);
+  const [cardError, setCardError] = useState(false);
+  const [cardName, setCardName] = useState('');
+  const [cardSpeed, setCardSpeed] = useState(3);
+  const [cardSize, setCardSize] = useState(3);
+  const [cardHabitat, setCardHabitat] = useState('');
+  const [cardFact, setCardFact] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
@@ -224,6 +375,10 @@ export function FieldNotebook() {
   const firstSaveRef = useRef(true);
 
   const closeNewCard = useCallback(() => setNewCardOpen(false), []);
+  const closeCard = useCallback(() => {
+    setCardError(false);
+    setCardOpen(false);
+  }, []);
 
   // Autosave after each stroke or paper change, debounced.
   useEffect(() => {
@@ -299,6 +454,7 @@ export function FieldNotebook() {
     };
   };
 
+
   const pointFromEvent = (
     event: ReactPointerEvent<HTMLCanvasElement>,
   ): Point => {
@@ -317,6 +473,24 @@ export function FieldNotebook() {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (size.width === 0 || size.height === 0) return;
 
+    const point = pointFromEvent(event);
+    if (tool === 'fill') {
+      playSound('tap');
+      void hapticTap();
+      const fillStroke: Stroke = {
+        color,
+        width: 1,
+        erase: false,
+        fill: true,
+        points: [point],
+      };
+      setPage((prev) => ({
+        ...prev,
+        strokes: [...prev.strokes, fillStroke].slice(-MAX_STROKES),
+      }));
+      return;
+    }
+
     const canvas = event.currentTarget;
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -326,7 +500,7 @@ export function FieldNotebook() {
 
     const stroke: Stroke = {
       ...activeStroke(),
-      points: [pointFromEvent(event)],
+      points: [point],
     };
     draftRef.current = stroke;
 
@@ -430,6 +604,38 @@ export function FieldNotebook() {
     setNewCardOpen(true);
   };
 
+  const openCard = () => {
+    playSound('tap');
+    void hapticTap();
+    setCardError(false);
+    setCardOpen(true);
+  };
+
+  const saveCard = () => {
+    if (!cardName.trim()) return;
+    const { saved } = addNotebookCard({
+      title: cardName,
+      speed: cardSpeed,
+      size: cardSize,
+      habitat: cardHabitat,
+      funFact: cardFact,
+    });
+    playSound(saved ? 'favorite-on' : 'tap');
+    void hapticTap();
+    if (!saved) {
+      setCardError(true);
+      return;
+    }
+    setCardError(false);
+    setCardSaved(true);
+    setCardName('');
+    setCardSpeed(3);
+    setCardSize(3);
+    setCardHabitat('');
+    setCardFact('');
+    setCardOpen(false);
+  };
+
   const statusText =
     saveState === 'error'
       ? copy.notebook.saveFailed
@@ -521,6 +727,21 @@ export function FieldNotebook() {
             >
               <Eraser weight="duotone" aria-hidden="true" focusable="false" />
             </button>
+            <button
+              type="button"
+              className="notebook__tool wb-btn wb-btn--ghost"
+              data-notebook-brush="fill"
+              data-notebook-fill
+              aria-pressed={tool === 'fill'}
+              aria-label={copy.notebook.fillBucket}
+              onClick={() => pickTool('fill')}
+            >
+              <PaintBucket
+                weight="duotone"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
           </div>
 
           <div
@@ -570,6 +791,20 @@ export function FieldNotebook() {
               <Plus weight="bold" aria-hidden="true" focusable="false" />
               <span>{copy.notebook.newCard}</span>
             </button>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost notebook__action"
+              data-notebook-card-open
+              aria-haspopup="dialog"
+              onClick={openCard}
+            >
+              <NotePencil
+                weight="duotone"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.notebook.factCard}</span>
+            </button>
           </div>
         </div>
 
@@ -603,6 +838,183 @@ export function FieldNotebook() {
       >
         {statusText}
       </p>
+
+      {cardSaved && (
+        <p
+          className="notebook__card-saved"
+          role="status"
+          data-notebook-card-status="saved"
+        >
+          {copy.notebook.cardSaved}
+        </p>
+      )}
+
+      {cardOpen && (
+        <Modal
+          variant="dialog"
+          labelledBy="notebook-card-title"
+          describedBy="notebook-card-intro"
+          onClose={closeCard}
+        >
+          <h2 className="overlay__title" id="notebook-card-title">
+            {copy.notebook.cardTitle}
+          </h2>
+          <p className="overlay__body" id="notebook-card-intro">
+            {copy.notebook.cardIntro}
+          </p>
+          <form
+            className="notebook__card-form"
+            data-notebook-card-form
+            onSubmit={(event) => {
+              event.preventDefault();
+              saveCard();
+            }}
+          >
+            {cardError && (
+              <p
+                className="notebook__card-error"
+                role="alert"
+                data-notebook-card-error
+              >
+                {copy.notebook.cardSaveFailed}
+              </p>
+            )}
+
+            <label className="notebook__field">
+              <span className="notebook__field-label">
+                {copy.notebook.cardNameLabel}
+              </span>
+              <input
+                className="notebook__input"
+                data-notebook-card-name
+                type="text"
+                autoComplete="off"
+                maxLength={40}
+                placeholder={copy.notebook.cardNamePlaceholder}
+                value={cardName}
+                onChange={(event) => setCardName(event.target.value)}
+                required
+              />
+            </label>
+
+            <fieldset className="notebook__stat">
+              <legend className="notebook__field-label">
+                {copy.notebook.cardSpeed}
+              </legend>
+              <div
+                className="notebook__stat-bar"
+                role="group"
+                aria-label={copy.notebook.cardSpeed}
+              >
+                {STAT_LEVELS.map((level) => (
+                  <button
+                    key={level}
+                    type="button"
+                    className="notebook__stat-pip"
+                    data-notebook-speed={level}
+                    data-filled={level <= cardSpeed}
+                    aria-pressed={cardSpeed === level}
+                    aria-label={format(copy.notebook.cardStatLevel, {
+                      stat: copy.notebook.cardSpeed,
+                      level,
+                    })}
+                    onClick={() => {
+                      playSound('tap');
+                      void hapticTap();
+                      setCardSpeed(level);
+                    }}
+                  >
+                    <span className="notebook__stat-mark" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="notebook__stat">
+              <legend className="notebook__field-label">
+                {copy.notebook.cardSize}
+              </legend>
+              <div
+                className="notebook__stat-bar"
+                role="group"
+                aria-label={copy.notebook.cardSize}
+              >
+                {STAT_LEVELS.map((level) => (
+                  <button
+                    key={level}
+                    type="button"
+                    className="notebook__stat-pip"
+                    data-notebook-size={level}
+                    data-filled={level <= cardSize}
+                    aria-pressed={cardSize === level}
+                    aria-label={format(copy.notebook.cardStatLevel, {
+                      stat: copy.notebook.cardSize,
+                      level,
+                    })}
+                    onClick={() => {
+                      playSound('tap');
+                      void hapticTap();
+                      setCardSize(level);
+                    }}
+                  >
+                    <span className="notebook__stat-mark" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <label className="notebook__field">
+              <span className="notebook__field-label">
+                {copy.notebook.cardHabitatLabel}
+              </span>
+              <input
+                className="notebook__input"
+                data-notebook-card-habitat
+                type="text"
+                autoComplete="off"
+                maxLength={60}
+                placeholder={copy.notebook.cardHabitatPlaceholder}
+                value={cardHabitat}
+                onChange={(event) => setCardHabitat(event.target.value)}
+              />
+            </label>
+
+            <label className="notebook__field">
+              <span className="notebook__field-label">
+                {copy.notebook.cardFactLabel}
+              </span>
+              <textarea
+                className="notebook__input notebook__input--fact"
+                data-notebook-card-fact
+                rows={2}
+                maxLength={180}
+                placeholder={copy.notebook.cardFactPlaceholder}
+                value={cardFact}
+                onChange={(event) => setCardFact(event.target.value)}
+              />
+            </label>
+
+            <div className="notebook__confirm">
+              <button
+                type="submit"
+                className="wb-btn wb-btn--gold notebook__confirm-btn"
+                data-notebook-card-save
+                disabled={!cardName.trim()}
+              >
+                {copy.notebook.cardSave}
+              </button>
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost notebook__confirm-btn"
+                data-notebook-card-cancel
+                onClick={closeCard}
+              >
+                {copy.notebook.cardCancel}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
 
       {newCardOpen && (
         <Modal

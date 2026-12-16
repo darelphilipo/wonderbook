@@ -45,6 +45,35 @@ async function strokePixel(page: Page): Promise<number[]> {
   });
 }
 
+/** Sample one canvas pixel at a normalized point (0 to 1). */
+async function pixelAt(page: Page, nx: number, ny: number): Promise<number[]> {
+  return page.locator('[data-notebook-canvas]').evaluate(
+    (node, { x, y }) => {
+      const canvas = node as HTMLCanvasElement;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return [];
+      return Array.from(
+        ctx.getImageData(
+          Math.round(canvas.width * x),
+          Math.round(canvas.height * y),
+          1,
+          1,
+        ).data,
+      );
+    },
+    { x: nx, y: ny },
+  );
+}
+
+function isRedInk(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 200) <= 6 &&
+    Math.abs(pixel[1] - 29) <= 6 &&
+    Math.abs(pixel[2] - 58) <= 6
+  );
+}
+
 test.describe('WonderBook Field Notebook drawing page', () => {
   test('draws ink, undoes it and restores the page after reload', async ({
     page,
@@ -149,6 +178,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ...(await page.locator('[data-notebook-paper-swatch]').all()),
       ...(await page.locator('[data-notebook-undo]').all()),
       ...(await page.locator('[data-notebook-new]').all()),
+      ...(await page.locator('[data-notebook-card-open]').all()),
     ];
     expect(controls.length).toBeGreaterThanOrEqual(16);
     for (const control of controls) {
@@ -235,6 +265,137 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
     expect(c.x + c.width).toBeLessThanOrEqual(viewport!.width);
+  });
+
+  test('fill bucket floods the paper and remembers it after reload', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+
+    const board = page.locator('[data-notebook-board]');
+    const fill = page.locator('[data-notebook-fill]');
+    const red = page.locator('[data-notebook-color="red"]');
+
+    await fill.click();
+    await expect(fill).toHaveAttribute('aria-pressed', 'true');
+
+    // Picking a color keeps the bucket ready for the next tap.
+    await red.click();
+    await expect(red).toHaveAttribute('aria-pressed', 'true');
+    await expect(fill).toHaveAttribute('aria-pressed', 'true');
+
+    const canvas = page.locator('[data-notebook-canvas]');
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    const b = box!;
+    await page.mouse.click(b.x + b.width * 0.5, b.y + b.height * 0.5);
+
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect
+      .poll(async () => isRedInk(await pixelAt(page, 0.8, 0.2)))
+      .toBe(true);
+    await waitForSaved(page);
+
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect
+      .poll(async () => isRedInk(await pixelAt(page, 0.8, 0.2)))
+      .toBe(true);
+  });
+
+  test('fact card closes on Back and saves safely on device', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    const openCard = page.locator('[data-notebook-card-open]');
+
+    await openCard.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-card-save]')).toBeDisabled();
+
+    // Android / browser Back closes the form without saving anything.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.cards.v1'),
+      ),
+    ).toBeNull();
+
+    await openCard.click();
+    await expect(dialog).toBeVisible();
+
+    const pips = [
+      ...(await page.locator('[data-notebook-speed]').all()),
+      ...(await page.locator('[data-notebook-size]').all()),
+    ];
+    expect(pips.length).toBe(10);
+    for (const pip of pips) {
+      const pipBox = await pip.boundingBox();
+      expect(pipBox).not.toBeNull();
+      expect(pipBox!.width).toBeGreaterThanOrEqual(56);
+      expect(pipBox!.height).toBeGreaterThanOrEqual(56);
+    }
+    const cancelBox = await page
+      .locator('[data-notebook-card-cancel]')
+      .boundingBox();
+    expect(cancelBox).not.toBeNull();
+    expect(cancelBox!.height).toBeGreaterThanOrEqual(56);
+
+    await page.locator('[data-notebook-card-name]').fill('Snow Leopard');
+    await page
+      .locator('[data-notebook-card-habitat]')
+      .fill('High mountains');
+    await page
+      .locator('[data-notebook-card-fact]')
+      .fill('It can leap far across the rocks.');
+    await page.locator('[data-notebook-speed="4"]').click();
+    await page.locator('[data-notebook-size="2"]').click();
+    await expect(page.locator('[data-notebook-speed="4"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('[data-notebook-size="2"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    const save = page.locator('[data-notebook-card-save]');
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook-card-status]')).toHaveText(
+      copy.notebook.cardSaved,
+    );
+
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(stored.version).toBe(1);
+    expect(stored.cards).toHaveLength(1);
+    expect(stored.cards[0]).toMatchObject({
+      title: 'Snow Leopard',
+      speed: 4,
+      size: 2,
+      habitat: 'High mountains',
+      funFact: 'It can leap far across the rocks.',
+    });
+    expect(typeof stored.cards[0].id).toBe('string');
+
+    // Saved cards stay intact across a cold start.
+    await page.reload();
+    const afterReload = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(afterReload.cards).toHaveLength(1);
+    expect(afterReload.cards[0].title).toBe('Snow Leopard');
   });
 
   test('notebook copy stays kid-simple with zero em dashes', () => {
