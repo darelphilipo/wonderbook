@@ -2,18 +2,6 @@
 
 /* ---------- Explore shelf: search, jewel categories, story cards ---------- */
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  border: 0;
-  white-space: nowrap;
-}
-
 .shelf {
   display: flex;
   flex-direction: column;

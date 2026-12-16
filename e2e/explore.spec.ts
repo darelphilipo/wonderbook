@@ -56,6 +56,71 @@ test.describe('WonderBook explore feature', () => {
     }
   });
 
+  test('phone drops the old page title so search leads Explore under one h1', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.goto('/');
+
+    // The redundant "Explore" kicker, title and blurb are gone, so the search
+    // bar and first story row move up on a phone.
+    await expect(page.locator('.panel__head')).toHaveCount(0);
+    await expect(page.getByText(copy.tabs.explore.blurb)).toHaveCount(0);
+
+    // One visually hidden h1 for assistive tech, then the visible h2.
+    const h1 = page.locator('#tab-title-explore');
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toHaveText(copy.tabs.explore.title);
+    const srStyle = await h1.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        position: style.position,
+        width: style.width,
+        height: style.height,
+        overflow: style.overflow,
+        clipPath: style.clipPath,
+      };
+    });
+    expect(srStyle).toEqual({
+      position: 'absolute',
+      width: '1px',
+      height: '1px',
+      overflow: 'hidden',
+      clipPath: 'inset(50%)',
+    });
+    await expect(
+      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+    ).toBeVisible();
+
+    const structure = await page.locator('h1, h2, h3').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        level: node.tagName,
+        text: (node.textContent ?? '').trim(),
+      })),
+    );
+    expect(structure.filter((item) => item.level === 'H1')).toHaveLength(1);
+    const h1Index = structure.findIndex((item) => item.level === 'H1');
+    const h2Index = structure.findIndex((item) => item.level === 'H2');
+    expect(structure[h1Index]).toMatchObject({
+      level: 'H1',
+      text: copy.tabs.explore.title,
+    });
+    expect(h2Index).toBeGreaterThan(h1Index);
+    expect(structure[h2Index]).toMatchObject({
+      level: 'H2',
+      text: copy.discovery.title,
+    });
+
+    // Search sits directly under the discovery banner, above the cards.
+    const heroBox = await page.locator('[data-discovery-hero]').boundingBox();
+    const searchBox = await page
+      .locator('[data-explore-shelf] form')
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(searchBox).not.toBeNull();
+    expect(searchBox!.y).toBeGreaterThanOrEqual(heroBox!.y + heroBox!.height - 1);
+  });
+
   test('discovery banner stays compact so stories show above the fold', async ({
     page,
   }, testInfo) => {
@@ -831,11 +896,7 @@ test.describe('WonderBook explore feature', () => {
     };
 
     const gold = 'rgb(135, 101, 37)';
-    for (const selector of [
-      '.hero-card__eyebrow',
-      '.panel__eyebrow',
-      '.shelf-card__more',
-    ]) {
+    for (const selector of ['.hero-card__eyebrow', '.shelf-card__more']) {
       const result = await measure(selector);
       expect(result.color, selector).toBe(gold);
       expect(result.ratio, selector).toBeGreaterThanOrEqual(4.5);
@@ -1042,18 +1103,56 @@ test.describe('WonderBook explore feature', () => {
       .toBe(goldInk);
   });
 
-  test('phone keeps navigation in a chunky bottom bar', async ({
+  test('phone keeps navigation in a slim bottom bar with big labels', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
     await page.goto('/');
+    // Pretend a real Android gesture bar sits below the bar.
+    const safeBottom = 24;
+    await page.addStyleTag({
+      content: `:root { --safe-area-inset-bottom: ${safeBottom}px; }`,
+    });
 
-    const navBox = await page
-      .getByRole('navigation', { name: copy.tabs.label })
-      .boundingBox();
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    const navBox = await nav.boundingBox();
     expect(navBox).not.toBeNull();
     expect(navBox!.y).toBeGreaterThan(PHONE.height * 0.7);
     expect(navBox!.width).toBeGreaterThanOrEqual(PHONE.width - 10);
+
+    const barMetrics = await nav.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        height: node.getBoundingClientRect().height,
+        paddingBottom: parseFloat(style.paddingBottom),
+      };
+    });
+    expect(barMetrics.paddingBottom).toBeGreaterThanOrEqual(safeBottom);
+    // Slim bar content stays ~71px even with a gesture bar inset.
+    const intrinsicHeight = barMetrics.height - safeBottom;
+    expect(intrinsicHeight).toBeGreaterThanOrEqual(64);
+    expect(intrinsicHeight).toBeLessThanOrEqual(72);
+
+    // The shell reserves the slim bar plus a ~24px gap at scroll end.
+    const shellPadding = await page
+      .locator('.app-shell')
+      .evaluate((node) => parseFloat(getComputedStyle(node).paddingBottom));
+    const gapAboveBar = shellPadding - safeBottom - intrinsicHeight;
+    expect(gapAboveBar).toBeGreaterThanOrEqual(18);
+    expect(gapAboveBar).toBeLessThanOrEqual(30);
+
+    // Every tab keeps a 56px target and a 6-8 year old sized label.
+    for (const button of await nav.locator('.tabbar__button').all()) {
+      const box = await button.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    const labelSize = await nav
+      .locator('.tabbar__label')
+      .first()
+      .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    expect(labelSize).toBeGreaterThanOrEqual(13.6);
   });
 
   test('tablet moves navigation to a left rail beside content', async ({
@@ -1066,7 +1165,7 @@ test.describe('WonderBook explore feature', () => {
       .getByRole('navigation', { name: copy.tabs.label })
       .boundingBox();
     const titleBox = await page
-      .getByRole('heading', { level: 1 })
+      .locator('[data-discovery-hero]')
       .boundingBox();
 
     expect(navBox).not.toBeNull();

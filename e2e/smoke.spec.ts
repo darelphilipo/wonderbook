@@ -40,7 +40,7 @@ test.describe('WonderBook app shell', () => {
     }
 
     await expect(
-      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
     ).toBeVisible();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
@@ -130,7 +130,7 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(
-      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
     ).toBeVisible();
 
     await trigger.click();
@@ -218,7 +218,7 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(
-      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
     ).toBeVisible();
 
     await trigger.click();
@@ -295,8 +295,8 @@ test.describe('WonderBook app shell', () => {
     const hint = page.locator('[data-back-hint]');
     const shell = page.locator('.app-shell');
     const heading = page.getByRole('heading', {
-      level: 1,
-      name: copy.tabs.explore.title,
+      level: 2,
+      name: copy.discovery.title,
     });
 
     // Closing a story with its own button must not disarm the guard: only a
@@ -340,7 +340,9 @@ test.describe('WonderBook app shell', () => {
     });
 
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 2, name: copy.discovery.title }),
+    ).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
     expect(externalRequests).toEqual([]);

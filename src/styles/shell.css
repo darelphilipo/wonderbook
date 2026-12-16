@@ -33,7 +33,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  padding-bottom: calc(124px + var(--wb-safe-bottom));
+  /* 71px slim bar + 24px breathing room; safe-area padding is extra. */
+  padding-bottom: calc(95px + var(--wb-safe-bottom));
 }
 
 /* ---------- Rich walnut & brass library header ---------- */
@@ -418,8 +419,9 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
-  padding: 8px calc(8px + var(--wb-safe-right))
-    calc(8px + var(--wb-safe-bottom))
+  /* A slim ~70px bar keeps one more story row on a 390x844 phone. */
+  padding: 4px calc(8px + var(--wb-safe-right))
+    calc(4px + var(--wb-safe-bottom))
     calc(8px + var(--wb-safe-left));
   border-top: 2px solid var(--border-card);
   background: var(--surface-raised);
@@ -431,10 +433,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   min-width: var(--tap);
-  min-height: 84px;
-  padding: 6px 2px;
+  min-height: var(--tap);
+  padding: 3px 2px;
   border: 2px solid transparent;
   border-radius: var(--radius-md);
   background: transparent;
@@ -469,8 +471,21 @@
   --medallion-lip: var(--jewel-notebook-lip);
 }
 
+/* Compact medallions keep the phone bar short while every button still
+   holds a 56x56 target; the tablet rail restores the full 56px medallion. */
 .tabbar__button .wb-medallion {
+  width: 34px;
+  height: 34px;
+  border-width: 2px;
+  box-shadow:
+    0 3px 0 var(--medallion-lip),
+    0 4px 9px rgba(0, 0, 0, 0.16);
   transition: transform 120ms ease;
+}
+
+.tabbar__button .wb-medallion svg {
+  width: 20px;
+  height: 20px;
 }
 
 .tabbar__button:active {
@@ -502,7 +517,7 @@
 }
 
 .tabbar__label {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -896,8 +911,23 @@
     padding: 8px 4px;
   }
 
+  /* The rail has room, so tabs get the full 56px jewel medallion back. */
+  .tabbar__button .wb-medallion {
+    width: 56px;
+    height: 56px;
+    border-width: 2.5px;
+    box-shadow:
+      0 4px 0 var(--medallion-lip),
+      0 6px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .tabbar__button .wb-medallion svg {
+    width: 30px;
+    height: 30px;
+  }
+
   .tabbar__label {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
   }
 
   /* The rail takes 148px, so centre the hint inside the content column. */

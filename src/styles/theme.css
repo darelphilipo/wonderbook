@@ -70,6 +70,20 @@ button {
   transform: none;
 }
 
+/* Visually hidden text for screen readers (kept global so moving explore
+   styles can never unhide the Explore page heading). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
 /* ---------- Tactile 3D buttons (.wb-btn) ---------- */
 
 .wb-btn,
