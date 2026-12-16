@@ -21,12 +21,23 @@ jobs:
         with:
           node-version: 22
 
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Install & Run Full Dual-Viewport Playwright Suite
         id: e2e
         run: |
           npm ci || npm install
           if [ -f playwright.config.ts ] || [ -f playwright.config.js ]; then
-            npx playwright install --with-deps chromium
+            if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+              npx playwright install --with-deps chromium
+            else
+              npx playwright install-deps chromium
+            fi
             set +e
             npx playwright test --reporter=json > /tmp/pw-results.json 2> /tmp/pw-stderr.txt
             PW_EXIT=$?

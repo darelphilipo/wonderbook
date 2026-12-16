@@ -19,20 +19,21 @@
 }
 
 /* Android 15/16 draws edge to edge, so every pinned bar pads itself away from
-   the status bar, notch, gesture bar and side insets. The custom properties
-   wrap env() once so tests can simulate a cutout screen with one style tag. */
+   the status bar, notch, gesture bar and side insets. Never redefine Capacitor
+   8's --safe-area-inset-* on :root; alias them with env() fallbacks instead so
+   SystemBars' runtime insets and Playwright test overrides both win cleanly. */
 :root {
-  --safe-area-inset-top: env(safe-area-inset-top, 0px);
-  --safe-area-inset-right: env(safe-area-inset-right, 0px);
-  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --wb-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --wb-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --wb-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --wb-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
 }
 
 .app-shell {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  padding-bottom: calc(124px + var(--safe-area-inset-bottom));
+  padding-bottom: calc(124px + var(--wb-safe-bottom));
 }
 
 /* ---------- Rich walnut & brass library header ---------- */
@@ -45,9 +46,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: calc(8px + var(--safe-area-inset-top))
-    calc(16px + var(--safe-area-inset-right)) 8px
-    calc(16px + var(--safe-area-inset-left));
+  padding: calc(8px + var(--wb-safe-top))
+    calc(16px + var(--wb-safe-right)) 8px
+    calc(16px + var(--wb-safe-left));
   border-bottom: 3px solid var(--accent-brass);
   background: linear-gradient(180deg, var(--bg-header-raised), var(--bg-header));
   box-shadow: 0 6px 18px rgba(31, 26, 23, 0.26);
@@ -415,9 +416,9 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
-  padding: 8px calc(8px + var(--safe-area-inset-right))
-    calc(8px + var(--safe-area-inset-bottom))
-    calc(8px + var(--safe-area-inset-left));
+  padding: 8px calc(8px + var(--wb-safe-right))
+    calc(8px + var(--wb-safe-bottom))
+    calc(8px + var(--wb-safe-left));
   border-top: 2px solid var(--border-card);
   background: var(--surface-raised);
   box-shadow: 0 -10px 26px rgba(58, 46, 24, 0.12);
@@ -511,10 +512,10 @@
 .overlay {
   /* Keep tall dialogs clear of phone notches, status bars and gesture bars. */
   --overlay-gutter: 16px;
-  --overlay-safe-top: max(var(--overlay-gutter), var(--safe-area-inset-top));
+  --overlay-safe-top: max(var(--overlay-gutter), var(--wb-safe-top));
   --overlay-safe-bottom: max(
     var(--overlay-gutter),
-    var(--safe-area-inset-bottom)
+    var(--wb-safe-bottom)
   );
   position: fixed;
   inset: 0;
@@ -582,10 +583,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: calc(72px + var(--safe-area-inset-top));
-  padding: calc(8px + var(--safe-area-inset-top))
-    calc(14px + var(--safe-area-inset-right)) 8px
-    calc(14px + var(--safe-area-inset-left));
+  min-height: calc(72px + var(--wb-safe-top));
+  padding: calc(8px + var(--wb-safe-top))
+    calc(14px + var(--wb-safe-right)) 8px
+    calc(14px + var(--wb-safe-left));
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -601,9 +602,9 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px calc(18px + var(--safe-area-inset-right))
-    calc(24px + var(--safe-area-inset-bottom))
-    calc(18px + var(--safe-area-inset-left));
+  padding: 18px calc(18px + var(--wb-safe-right))
+    calc(24px + var(--wb-safe-bottom))
+    calc(18px + var(--wb-safe-left));
   background: var(--bg-surface);
 }
 
@@ -770,7 +771,7 @@
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(142px + var(--safe-area-inset-bottom));
+  bottom: calc(142px + var(--wb-safe-bottom));
   z-index: 80;
   max-width: min(92vw, 420px);
   padding: 10px 18px;
@@ -799,9 +800,9 @@
   .topbar {
     grid-column: 2;
     grid-row: 1;
-    padding: calc(12px + var(--safe-area-inset-top))
-      calc(32px + var(--safe-area-inset-right)) 12px
-      calc(32px + var(--safe-area-inset-left));
+    padding: calc(12px + var(--wb-safe-top))
+      calc(32px + var(--wb-safe-right)) 12px
+      calc(32px + var(--wb-safe-left));
   }
 
   .wordmark__tagline {
@@ -879,9 +880,9 @@
     justify-content: flex-start;
     gap: 10px;
     height: 100dvh;
-    padding: calc(18px + var(--safe-area-inset-top)) 10px
-      calc(18px + var(--safe-area-inset-bottom))
-      calc(10px + var(--safe-area-inset-left));
+    padding: calc(18px + var(--wb-safe-top)) 10px
+      calc(18px + var(--wb-safe-bottom))
+      calc(10px + var(--wb-safe-left));
     border-top: 0;
     border-right: 2px solid var(--border-card);
     box-shadow: 8px 0 24px rgba(58, 46, 24, 0.08);
@@ -920,8 +921,8 @@
   }
 
   .modal__body {
-    padding: 24px calc(32px + var(--safe-area-inset-right))
-      calc(40px + var(--safe-area-inset-bottom))
-      calc(32px + var(--safe-area-inset-left));
+    padding: 24px calc(32px + var(--wb-safe-right))
+      calc(40px + var(--wb-safe-bottom))
+      calc(32px + var(--wb-safe-left));
   }
 }

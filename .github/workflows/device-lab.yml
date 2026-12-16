@@ -1,6 +1,7 @@
 name: Firebase Device Lab (Phone + Tablet Robo)
 
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       timeout_mins:
@@ -21,6 +22,7 @@ concurrency:
 jobs:
   robo-test:
     if: >-
+      github.event_name == 'workflow_call' ||
       github.event_name == 'workflow_dispatch' ||
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest

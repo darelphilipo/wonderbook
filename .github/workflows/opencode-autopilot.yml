@@ -105,11 +105,14 @@ jobs:
           fi
 
           RATE_LIMITED="no"
-          if grep -Eiq '429|rate.?limit|quota|limit.?exhausted|too many requests' /tmp/opencode-run.log; then
-            RATE_LIMITED="yes"
+          CHANGED_NOW=$(git status --porcelain | wc -l | tr -d ' ')
+          if [ "$EXIT_CODE" -ne 0 ] || [ "$CHANGED_NOW" -eq 0 ]; then
+            if grep -Eiq 'free usage limit|HTTP[[:space:]]*429|status[[:space:]]*429|rate_limit_exceeded|too many requests|limit.?exhausted' /tmp/opencode-run.log; then
+              RATE_LIMITED="yes"
+            fi
           fi
 
-          TOKENS=$(grep -Eoi '([0-9,]+[kKmM]?[[:space:]]*(tokens|tok)|input[^,;\n]*output[^,;\n]*)' /tmp/opencode-run.log | tail -n 1 | tr '|' '/' | cut -c1-48 || true)
+          TOKENS=$(grep -Eoi '([0-9][0-9,.]*[kKmM]?[[:space:]]*(tokens|tok)\b|input[^,;\n]*output[^,;\n]*)' /tmp/opencode-run.log | tail -n 1 | tr '|' '/' | cut -c1-48 || true)
           [ -z "$TOKENS" ] && TOKENS="n/a"
 
           echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
@@ -312,3 +315,8 @@ jobs:
     needs: autopilot
     if: needs.autopilot.outputs.run_regression == 'true' || needs.autopilot.outputs.native_changed == 'true'
     uses: ./.github/workflows/build-apk.yml
+
+  device_lab:
+    needs: rolling_apk
+    uses: ./.github/workflows/device-lab.yml
+    secrets: inherit
