@@ -181,9 +181,9 @@ jobs:
               s.last_run_at=new Date().toISOString(); s.last_outcome='paused-for-plan';
               fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
             "
-            git add PLAN_REQUEST.md .autopilot/state.json
+            git add PLAN_REQUEST.md .autopilot/state.json TASKS.md
             git commit -m "chore(plan): pause autopilot and generate PLAN_REQUEST.md (#${{ github.run_number }})"
-            git pull --rebase origin main && git push origin main
+            git pull --rebase --autostash origin main && git push origin main
             gh label create "needs-human-plan" --color "D93F0B" --description "Autopilot paused awaiting Gemini plan" 2>/dev/null || true
             gh issue create               --title "Autopilot Paused: Planning Needed (Run #${{ github.run_number }})"               --label "needs-human-plan"               --body "Autopilot hit the Complexity Gate and generated \`PLAN_REQUEST.md\` on \`main\`.\n\n1. Copy \`PLAN_REQUEST.md\` into Gemini.\n2. Reply to this issue with \`/plan <paste Gemini plan>\`.\n\nThe bot will save your plan, close this issue, and the Cloudflare Worker will automatically resume."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
