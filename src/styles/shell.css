@@ -248,7 +248,7 @@
 }
 
 .hero-card__eyebrow {
-  color: var(--accent-gold);
+  color: var(--accent-gold-ink);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -291,7 +291,7 @@
 }
 
 .panel__eyebrow {
-  color: var(--accent-gold);
+  color: var(--accent-gold-ink);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -586,7 +586,7 @@
 }
 
 .overlay__eyebrow {
-  color: var(--accent-gold);
+  color: var(--accent-gold-ink);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -674,7 +674,7 @@
 
 .story__facts-label {
   margin-top: 14px;
-  color: var(--accent-gold);
+  color: var(--accent-gold-ink);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;

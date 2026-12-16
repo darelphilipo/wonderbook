@@ -18,8 +18,9 @@
   --lip-card: #d4c4a1;
   --ink-primary: #1f1a17;
   --ink-secondary: #5a4e42;
-  --ink-faint: #8b8070;
+  --ink-faint: #766d60;
   --accent-gold: #d99b26;
+  --accent-gold-ink: #876525;
   --accent-brass: #f4b942;
   --accent-brass-deep: #b8860b;
 
@@ -91,6 +92,7 @@
   --ink-secondary: #cbd5e1;
   --ink-faint: #94a3b8;
   --accent-gold: #fbbf24;
+  --accent-gold-ink: #fbbf24;
   --accent-brass: #fbbf24;
   --accent-brass-deep: #d97706;
 }

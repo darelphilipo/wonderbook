@@ -656,6 +656,112 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.locator('body').innerText()).not.toContain('Colours');
   });
 
+  test('eyebrow labels and faint ink meet WCAG AA contrast', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const measure = (selector: string) =>
+      page.locator(selector).first().evaluate((node) => {
+        const parse = (value: string) => {
+          const channels = value.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
+          return channels.slice(0, 3);
+        };
+        const luminance = (rgb: number[]) => {
+          const [r, g, b] = rgb.map((channel) => {
+            const c = channel / 255;
+            return c <= 0.03928
+              ? c / 12.92
+              : Math.pow((c + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const fg = parse(getComputedStyle(node).color);
+        let bg = [255, 253, 247];
+        let current: Element | null = node;
+        while (current) {
+          const value = getComputedStyle(current).backgroundColor;
+          if (value && !value.startsWith('rgba(0, 0, 0, 0)')) {
+            bg = parse(value);
+            break;
+          }
+          current = current.parentElement;
+        }
+        const a = luminance(fg);
+        const b = luminance(bg);
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return {
+          color: getComputedStyle(node).color,
+          ratio,
+          text: node.textContent?.trim() ?? '',
+        };
+      });
+
+    const gold = 'rgb(135, 101, 37)';
+    for (const selector of [
+      '.hero-card__eyebrow',
+      '.panel__eyebrow',
+      '.shelf-card__more',
+    ]) {
+      const result = await measure(selector);
+      expect(result.color, selector).toBe(gold);
+      expect(result.ratio, selector).toBeGreaterThanOrEqual(4.5);
+    }
+
+    const placeholder = await page
+      .locator('#explore-search')
+      .evaluate((node) => ({
+        color: getComputedStyle(node, '::placeholder').color,
+        background: getComputedStyle(node).backgroundColor,
+      }));
+    expect(placeholder.background).toBe('rgb(255, 253, 247)');
+    expect(placeholder.color).toBe('rgb(118, 109, 96)');
+    const faintInfo = await page.evaluate(
+      ({ fg, bg }) => {
+        const parse = (value: string) =>
+          value.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
+        const lum = (rgb: number[]) => {
+          const [r, g, b] = rgb.map((channel) => {
+            const c = channel / 255;
+            return c <= 0.03928
+              ? c / 12.92
+              : Math.pow((c + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const a = lum(parse(fg));
+        const b = lum(parse(bg));
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      },
+      { fg: placeholder.color, bg: placeholder.background },
+    );
+    expect(faintInfo).toBeGreaterThanOrEqual(4.8);
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const factsLabel = await reader.locator('.story__facts-label').evaluate(
+      (node) => getComputedStyle(node).color,
+    );
+    expect(factsLabel).toBe(gold);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Today's Discovery overlay shares the same dark gold eyebrow.
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const story = page.getByRole('dialog', { name: copy.discovery.storyTitle });
+    await expect(story).toBeVisible();
+    const overlayEyebrow = await story.locator('.overlay__eyebrow').evaluate(
+      (node) => getComputedStyle(node).color,
+    );
+    expect(overlayEyebrow).toBe(gold);
+    await page.goBack();
+    await expect(story).toBeHidden();
+  });
+
   test('phone keeps navigation in a chunky bottom bar', async ({
     page,
   }, testInfo) => {
