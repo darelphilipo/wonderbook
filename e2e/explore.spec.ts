@@ -5,6 +5,8 @@ import {
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
   filterArticles,
+  markStoryRead,
+  pickUnreadArticle,
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
@@ -551,6 +553,93 @@ test.describe('WonderBook explore feature', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('Surprise Me opens a random unread story and stays Back-aware', async ({
+    page,
+  }) => {
+    // Pure helpers: only unread stories are picked, an all-read shelf still
+    // falls back to a story, and finishing the shelf starts a fresh cycle.
+    const onlyUnread = STARTER_ARTICLES[3];
+    const allButOne = STARTER_ARTICLES.filter(
+      (article) => article.id !== onlyUnread.id,
+    ).map((article) => article.id);
+    expect(pickUnreadArticle(allButOne, () => 0.5).id).toBe(onlyUnread.id);
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    expect(allIds).toContain(pickUnreadArticle(allIds, () => 0.99).id);
+    expect(markStoryRead(allButOne, onlyUnread.id)).toEqual([onlyUnread.id]);
+    expect(markStoryRead([], onlyUnread.id)).toEqual([onlyUnread.id]);
+    expect(markStoryRead([onlyUnread.id], onlyUnread.id)).toEqual([
+      onlyUnread.id,
+    ]);
+
+    // Seed 11 read stories so the only unread one is guaranteed to open.
+    const target = STARTER_ARTICLES[5];
+    const seededRead = STARTER_ARTICLES.filter(
+      (article) => article.id !== target.id,
+    ).map((article) => article.id);
+    await page.addInitScript((ids) => {
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seededRead);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const favorites = shelf.locator('.shelf__fav-filter');
+    const surprise = shelf.locator('[data-surprise-me]');
+    await expect(favorites).toBeVisible();
+    await expect(surprise).toBeVisible();
+    await expect(surprise).toHaveText(copy.explore.surpriseMe);
+    expect(copy.explore.surpriseMe).not.toContain('—');
+
+    // Both chunky shelf buttons sit next to each other as 56px+ kid targets.
+    const favBox = await favorites.boundingBox();
+    const surpriseBox = await surprise.boundingBox();
+    const barBox = await shelf.locator('.shelf__bar').boundingBox();
+    expect(favBox).not.toBeNull();
+    expect(surpriseBox).not.toBeNull();
+    expect(barBox).not.toBeNull();
+    for (const box of [favBox!, surpriseBox!]) {
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+      expect(box.x + box.width).toBeLessThanOrEqual(
+        barBox!.x + barBox!.width + 1,
+      );
+    }
+    expect(favBox!.x + favBox!.width).toBeLessThanOrEqual(surpriseBox!.x + 1);
+
+    await surprise.click();
+    const dialog = page.getByRole('dialog', { name: target.title });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.locator(`[data-reader-photo="${target.id}"]`),
+    ).toBeVisible();
+
+    // Opening the last unread story resets the local read list to a new cycle.
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            window.localStorage.getItem('wonderbook.read.v1') ?? '[]',
+          ),
+        ),
+      )
+      .toEqual([target.id]);
+
+    // Android / browser Back closes the surprise story one level.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // The next Surprise Me pick skips the story that was just read.
+    await surprise.click();
+    const nextDialog = page.getByRole('dialog');
+    await expect(nextDialog).toBeVisible();
+    await expect(nextDialog.locator('#article-reader-title')).not.toHaveText(
+      target.title,
+    );
+    await page.goBack();
+    await expect(nextDialog).toBeHidden();
   });
 
   test('a heart tap keeps saved favorites from stories not loaded now', async ({
