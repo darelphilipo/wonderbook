@@ -373,60 +373,67 @@ function ArticleReader({
         </div>
       }
     >
-      <span className="reader__hero">
-        <img
-          className="reader__photo"
-          src={articlePhotoSrc(article)}
-          alt=""
-          width="800"
-          height="533"
-          decoding="async"
-          data-reader-photo={article.id}
-        />
-        <span className="reader__badge" data-category={article.category}>
-          {copy.explore.categories[article.category]}
-        </span>
-      </span>
-      <h2 className="overlay__title" id="article-reader-title">
-        {article.title}
-      </h2>
-      <p className="reader__hook">{article.hook}</p>
-
       <div
-        className="reader__text"
-        data-reader-text
-        data-reader-tier={readingLevel}
+        className="reader"
         style={{ '--reader-scale': scale } as CSSProperties}
       >
-        <p className="overlay__body reader__body" data-reader-body>
-          {readerBody(article, readingLevel)}
+        <span className="reader__hero">
+          <img
+            className="reader__photo"
+            src={articlePhotoSrc(article)}
+            alt=""
+            width="800"
+            height="533"
+            decoding="async"
+            data-reader-photo={article.id}
+          />
+        </span>
+        <p
+          className="overlay__eyebrow reader__eyebrow"
+          data-reader-eyebrow
+          data-category={article.category}
+        >
+          {copy.explore.categories[article.category]}
         </p>
+        <h2
+          className="overlay__title reader__title"
+          id="article-reader-title"
+        >
+          {article.title}
+        </h2>
+        <p className="reader__hook">{article.hook}</p>
 
-        <div className="reader__facts" data-reader-facts>
-          <RexMascot pose="teaching" className="rex--facts" />
-          <div className="reader__facts-body">
-            <p className="story__facts-label">{copy.explore.factsLabel}</p>
-            <ul className="story__facts">
-              {article.facts.map((fact) => (
-                <li key={fact} className="story__fact">
-                  {fact}
-                </li>
-              ))}
-            </ul>
+        <div className="reader__text" data-reader-text data-reader-tier={readingLevel}>
+          <p className="overlay__body reader__body" data-reader-body>
+            {readerBody(article, readingLevel)}
+          </p>
+
+          <div className="reader__facts" data-reader-facts>
+            <RexMascot pose="teaching" className="rex--facts" />
+            <div className="reader__facts-body">
+              <p className="story__facts-label">{copy.explore.factsLabel}</p>
+              <ul className="story__facts">
+                {article.facts.map((fact) => (
+                  <li key={fact} className="story__fact">
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <button
-        type="button"
-        className="wb-btn wb-btn--gold reader__close"
-        onClick={() => {
-          playSound('tap');
-          onClose();
-        }}
-      >
-        {copy.explore.readerClose}
-      </button>
+        <button
+          type="button"
+          className="wb-btn wb-btn--gold reader__close"
+          onClick={() => {
+            playSound('tap');
+            onClose();
+          }}
+        >
+          {copy.explore.readerClose}
+        </button>
+      </div>
     </Modal>
   );
 }

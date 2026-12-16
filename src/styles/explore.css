@@ -93,7 +93,7 @@
 
 .shelf-cat[data-category='all'],
 .shelf-card[data-category='all'],
-.reader__badge[data-category='all'] {
+.reader__eyebrow[data-category='all'] {
   --cat-light: var(--jewel-dino-light);
   --cat-dark: var(--jewel-dino-dark);
   --cat-lip: var(--jewel-dino-lip);
@@ -101,7 +101,7 @@
 
 .shelf-cat[data-category='animals'],
 .shelf-card[data-category='animals'],
-.reader__badge[data-category='animals'] {
+.reader__eyebrow[data-category='animals'] {
   --cat-light: var(--jewel-explore-light);
   --cat-dark: var(--jewel-explore-dark);
   --cat-lip: var(--jewel-explore-lip);
@@ -109,7 +109,7 @@
 
 .shelf-cat[data-category='space'],
 .shelf-card[data-category='space'],
-.reader__badge[data-category='space'] {
+.reader__eyebrow[data-category='space'] {
   --cat-light: var(--jewel-notebook-light);
   --cat-dark: var(--jewel-notebook-dark);
   --cat-lip: var(--jewel-notebook-lip);
@@ -117,7 +117,7 @@
 
 .shelf-cat[data-category='history'],
 .shelf-card[data-category='history'],
-.reader__badge[data-category='history'] {
+.reader__eyebrow[data-category='history'] {
   --cat-light: var(--jewel-wonders-light);
   --cat-dark: var(--jewel-wonders-dark);
   --cat-lip: var(--jewel-wonders-lip);
@@ -429,6 +429,12 @@
 
 /* ---------- Story reader overlay ---------- */
 
+/* One reading-size scale for the whole story: the eyebrow, title, hook and
+   body all step together with A−/A+, so the page never looks mismatched. */
+.reader {
+  --reader-font-size: calc(1rem * var(--reader-scale, 1));
+}
+
 /* Reader hero plate: the article opens on a real photo, then its title. */
 .reader__hero {
   position: relative;
@@ -457,34 +463,26 @@
   }
 }
 
-.reader__hero .reader__badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: rgba(255, 253, 247, 0.94);
-  box-shadow: 0 2px 6px rgba(31, 26, 23, 0.22);
-}
-
-.reader__hero + .overlay__title {
+/* Flat uppercase category eyebrow above the title. No pill, no bevel: it is a
+   read-only label, so only tappable controls keep the 3D press look. */
+.reader .reader__eyebrow {
   margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cat-dark);
 }
 
-.reader__badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: var(--cat-dark);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.reader .reader__title {
+  margin-top: 6px;
+  font-size: calc(var(--reader-font-size) * 1.65);
+  line-height: 1.15;
 }
 
 .reader__hook {
   margin-top: 6px;
   color: var(--ink-secondary);
-  font-size: 1rem;
+  font-size: calc(var(--reader-font-size) * 1.12);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -548,7 +546,7 @@
 }
 
 .reader__text {
-  font-size: calc(1rem * var(--reader-scale, 1));
+  font-size: var(--reader-font-size);
 }
 
 /* ---------- Rex the field-guide mascot (T-MASCOT1a) ---------- */

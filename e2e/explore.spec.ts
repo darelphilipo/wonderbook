@@ -451,6 +451,101 @@ test.describe('WonderBook explore feature', () => {
     ).toBeLessThan(baseSize);
   });
 
+  test('reader title and hook step with the text size under a flat eyebrow', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // The category label left the photo: it is a flat uppercase eyebrow
+    // between the hero plate and the title.
+    const eyebrow = dialog.locator('[data-reader-eyebrow]');
+    await expect(eyebrow).toHaveText(copy.explore.categories.animals);
+    const eyebrowStyle = await eyebrow.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        transform: style.textTransform,
+        background: style.backgroundColor,
+        radius: style.borderTopLeftRadius,
+        borderWidth: style.borderTopWidth,
+        color: style.color,
+        surface: getComputedStyle(
+          node.closest('[data-modal-body]') ?? document.body,
+        ).backgroundColor,
+      };
+    });
+    expect(eyebrowStyle.transform).toBe('uppercase');
+    expect(eyebrowStyle.background).toBe('rgba(0, 0, 0, 0)');
+    expect(parseFloat(eyebrowStyle.radius)).toBe(0);
+    expect(parseFloat(eyebrowStyle.borderWidth)).toBe(0);
+    expect(
+      contrastRatio(eyebrowStyle.color, eyebrowStyle.surface),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const heroBox = await dialog
+      .locator('[data-reader-photo="blue-whale"]')
+      .boundingBox();
+    const eyebrowBox = await eyebrow.boundingBox();
+    const titleBox = await dialog
+      .locator('#article-reader-title')
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(eyebrowBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(
+      eyebrowBox!.y + 1,
+    );
+    expect(eyebrowBox!.y + eyebrowBox!.height).toBeLessThanOrEqual(
+      titleBox!.y + 1,
+    );
+
+    // Title, hook and body share one scale: a readable 1.65x title with a
+    // tight 1.15 line height and a 1.12x hook.
+    const metrics = () =>
+      dialog.evaluate((node) => {
+        const size = (selector: string) =>
+          parseFloat(
+            getComputedStyle(node.querySelector(selector)!).fontSize,
+          );
+        const title = node.querySelector('#article-reader-title')!;
+        const titleSize = parseFloat(getComputedStyle(title).fontSize);
+        return {
+          body: size('[data-reader-body]'),
+          title: titleSize,
+          titleLine: parseFloat(getComputedStyle(title).lineHeight),
+          hook: size('.reader__hook'),
+        };
+      });
+
+    const base = await metrics();
+    expect(base.title / base.body).toBeCloseTo(1.65, 1);
+    expect(base.titleLine / base.title).toBeCloseTo(1.15, 1);
+    expect(base.hook / base.body).toBeCloseTo(1.12, 2);
+
+    // A+ grows the whole hierarchy, so the page keeps the same rhythm.
+    await dialog.locator('[data-reader-font="larger"]').click();
+    const bigger = await metrics();
+    expect(bigger.body).toBeGreaterThan(base.body);
+    expect(bigger.title).toBeGreaterThan(base.title);
+    expect(bigger.title / bigger.body).toBeCloseTo(1.65, 1);
+    expect(bigger.hook / bigger.body).toBeCloseTo(1.12, 2);
+
+    // Android / browser Back still closes the reader one level.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('Rex pops in once to teach facts and guide an empty search', async ({
     page,
   }, testInfo) => {

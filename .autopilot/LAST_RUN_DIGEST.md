@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #37
-- **Timestamp (UTC):** 2026-12-16T03:06:24.728Z
-- **Outcome:** `main` | **Duration:** 236s | **Exit:** 0
+# WonderBook Last Run Digest — Run #38
+- **Timestamp (UTC):** 2026-12-16T04:04:32.616Z
+- **Outcome:** `main` | **Duration:** 140s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** yes | **Tokens:** , tok
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -11,12 +11,12 @@ M .autopilot/state.json
  M README.md
  M TASKS.md
  M e2e/explore.spec.ts
- M src/styles/shell.css
+ M src/components/ExploreShelf.tsx
+ M src/styles/explore.css
 ```
 
 ## OpenCode Signal / Error Tail
 ```
-    Error Context: test-results/explore-WonderBook-explore-1b745-d-favorites-read-as-buttons-phone/error-context.md
     Error Context: test-results/explore-WonderBook-explore-1b745-d-favorites-read-as-buttons-phone-retry1/error-context.md
     Error Context: test-results/explore-WonderBook-explore-1b745-d-favorites-read-as-buttons-tablet/error-context.md
     Error Context: test-results/explore-WonderBook-explore-1b745-d-favorites-read-as-buttons-tablet-retry1/error-context.md
@@ -26,29 +26,30 @@ M .autopilot/state.json
   expect: { timeout: 5_000 },
     timeout: 120_000,
 Error: http://127.0.0.1:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
-← Edit TASKS.md
-Index: TASKS.md
-===================================================================
---- TASKS.md
-+++ TASKS.md
-@@ -31,8 +31,9 @@
- - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
- - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
- ## Done
-+- [x] **T-FIX6b-1:** Today's Discovery is now a slim horizontal phone banner (64px photo, 56px Read story, 93px tall) so the first story card sits above the fold; dual-viewport explore 22 pass, Back asserted.
- - [x] **T-FIX6c-2:** Compact 56px subject tiles, opaque 56px bordered favorite button, and a "Showing N stories" count directly above the grid; dual-viewport explore 20 pass, Back asserted.
- - [x] **T-FIX6c-1:** Subject chips now use a quiet 1.5px unselected edge (2px jewel edge on the active tile) with tighter tabular count badges; dual-viewport explore 18 pass, Back asserted.
- - [x] **T-FIX6a:** Darkened `--ink-faint` to `#766d60` and added `--accent-gold-ink` (`#876525`) for eyebrow/facts/read-story labels; dual-viewport explore contrast test 16 pass, Back asserted.
- - [x] **T-MASCOT1a:** Added reusable `RexMascot` (4 bundled poses, one 350ms pop-in, reduced-motion safe) teaching beside Quick facts and magnifying on empty search; dual-viewport explore 14 pass.
+✗ Read src/components/ArticleReader.tsx failed
+Error: File not found: src/components/ArticleReader.tsx
 > build · deepseek-v4.1-flash-free
-Completed one scoped chunk: **T-FIX6b-1** (compact phone Discovery banner).
-**Changes**
-- `src/styles/shell.css`: turned `Today's Discovery` into a slim horizontal phone banner (64px framed photo, clamped hook, 56px `Read story` button, 93px tall on `390x844`) while the tablet media query restores the roomy 196px card.
-- `e2e/explore.spec.ts`: added a dual-viewport test asserting phone compactness + first story card visible above the bottom nav bar, and roomy tablet layout.
-- `TASKS.md`, `CONTEXT.md`, `README.md`: moved `T-FIX6b-1` to Done, left remaining T-FIX6b items queued, synced project notes and user-facing docs.
+$ cd /home/runner/work/wonderbook/wonderbook && grep -rn "reader__badge" src/ e2e/ || echo "no reader__badge left"; git diff --stat
+no reader__badge left
+ CONTEXT.md                      |  1 +
+ README.md                       |  2 +-
+ TASKS.md                        |  3 +-
+ e2e/explore.spec.ts             | 95 +++++++++++++++++++++++++++++++++++++++
+ src/components/ExploreShelf.tsx | 99 ++++++++++++++++++++++-------------------
+ src/styles/explore.css          | 48 ++++++++++----------
+ 6 files changed, 175 insertions(+), 73 deletions(-)
+Completed one scoped chunk: **T-FIX6b-9** (reader type hierarchy + flat category eyebrow).
+**What changed**
+- `src/components/ExploreShelf.tsx`: `ArticleReader` content now sits in a single `.reader` wrapper carrying `--reader-scale`, so one font scale drives eyebrow, title, hook, facts and body. The category pill left the hero photo and became a flat `overlay__eyebrow reader__eyebrow` with `data-category` between the photo and the title.
+- `src/styles/explore.css`: `--reader-font-size` drives a `1.65x` title with `line-height: 1.15`, a `1.12x` hook, and the body; the eyebrow is a zero-padding, zero-border, transparent jewel-toned (`--cat-dark`) uppercase label (no 3D bevel), with old `.reader__badge` hero rules removed.
+- `e2e/explore.spec.ts`: new dual-viewport test asserts eyebrow text/flat styling/contrast, hero → eyebrow → title ordering, title `1.65x` + `1.15` line height, hook `1.12x`, that `A+` steps the whole hierarchy, and that `page.goBack()` closes the reader.
 **Verification**
-- `npm run build`: passed
 - `npm run typecheck`: passed
-- `npx playwright test e2e/explore.spec.ts`: **22 passed**, 2 viewport skips (phone + tablet green)
-All edits are unstaged; no git commit or push was run.
+- `npm run build`: passed
+- `npx playwright test e2e/explore.spec.ts`: **24 passed**, 2 viewport skips (phone `390x844` + tablet `1024x768` green)
+**Docs**
+- `CONTEXT.md`: one new bullet describing the reader scale/eyebrow (still under 120 lines).
+- `README.md`: noted that title, hook and body step together under a flat category eyebrow.
+- `TASKS.md`: moved T-FIX6b-9 to Done; remaining T-FIX6b items (2, 3, 4, 5) stay queued.
+No schema, native plugin, or workflow changes; all edits are unstaged and no `git commit`/`push` was run.
 ```
