@@ -516,6 +516,69 @@ export function saveFavorites(ids: string[]): void {
   }
 }
 
+const READ_KEY = 'wonderbook.read.v1';
+
+/** Reads opened story ids, dropping anything the current pack no longer ships. */
+export function loadReadIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(READ_KEY);
+    if (!raw) return [];
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    const seen = new Set<string>();
+    return parsed.filter((id): id is string => {
+      if (typeof id !== 'string' || !ARTICLE_IDS.has(id) || seen.has(id)) {
+        return false;
+      }
+      seen.add(id);
+      return true;
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function saveReadIds(ids: string[]): void {
+  try {
+    window.localStorage.setItem(READ_KEY, JSON.stringify(ids));
+  } catch {
+    // Storage unavailable: keep this session usable, just don't persist.
+  }
+}
+
+/**
+ * Adds a story to the read list. When that finishes the whole shelf, the list
+ * starts a fresh cycle with this story, so Surprise Me keeps finding new reads.
+ */
+export function markStoryRead(readIds: string[], id: string): string[] {
+  if (!ARTICLE_IDS.has(id) || readIds.includes(id)) return readIds;
+  const next = [...readIds, id];
+  if (STARTER_ARTICLES.every((article) => next.includes(article.id))) {
+    return [id];
+  }
+  return next;
+}
+
+/**
+ * Picks one unread Starter story for Surprise Me. When every story is read it
+ * falls back to the whole shelf instead of ever leaving a kid with no button.
+ */
+export function pickUnreadArticle(
+  readIds: string[],
+  random: () => number = Math.random,
+): ExploreArticle {
+  const read = new Set(readIds);
+  const unread = STARTER_ARTICLES.filter((article) => !read.has(article.id));
+  const pool = unread.length > 0 ? unread : STARTER_ARTICLES;
+  const raw = random();
+  const safe = Number.isFinite(raw)
+    ? Math.min(Math.max(raw, 0), 0.999999)
+    : 0;
+  return pool[Math.floor(safe * pool.length)];
+}
+
 export type ShelfFilter = {
   query: string;
   category: ExploreCategory | 'all';

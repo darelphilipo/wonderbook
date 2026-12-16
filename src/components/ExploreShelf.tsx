@@ -14,6 +14,7 @@ import {
   MagnifyingGlass,
   PawPrint,
   Planet,
+  Shuffle,
   SquaresFour,
   X,
 } from '@phosphor-icons/react';
@@ -26,10 +27,14 @@ import {
   countByCategory,
   filterArticles,
   loadFavorites,
+  loadReadIds,
   loadReaderSettings,
+  markStoryRead,
+  pickUnreadArticle,
   readerBody,
   relatedStories,
   saveFavorites,
+  saveReadIds,
   saveReaderSettings,
   type ExploreArticle,
   type ExploreCategory,
@@ -63,6 +68,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
+  const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
@@ -86,7 +92,17 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const showArticle = (id: string) => {
     playSound('story-open');
     void hapticTap();
+    const nextRead = markStoryRead(readIds, id);
+    if (nextRead !== readIds) {
+      saveReadIds(nextRead);
+      setReadIds(nextRead);
+    }
     setOpenArticleId(id);
+  };
+
+  const surpriseMe = () => {
+    const article = pickUnreadArticle(readIds);
+    showArticle(article.id);
   };
 
   const closeArticle = useCallback(() => setOpenArticleId(null), []);
@@ -227,6 +243,19 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           <span className="shelf__fav-count">{favorites.length}</span>
         </button>
 
+        <button
+          type="button"
+          className="shelf__surprise"
+          data-surprise-me
+          onClick={surpriseMe}
+        >
+          <Shuffle
+            weight="duotone"
+            aria-hidden="true"
+            focusable="false"
+          />
+          <span>{copy.explore.surpriseMe}</span>
+        </button>
       </div>
 
       {results.length > 0 && (

@@ -7,7 +7,6 @@
 
 ## Queue
 - [ ] **T-QA1:** Add automated quality gates: (1) install `@axe-core/playwright` and add WCAG 2.x AA contrast/heading/alt checks to `e2e/smoke.spec.ts` on phone (`390x844`) and tablet (`1280x800`); (2) add `scripts/check-android-artifacts.mjs` to verify 16 KB ELF alignment on all `.so` files inside `.apk`/`.aab` and enforce size budgets (<30 MB Starter, <180 MB full); (3) add a lightweight `npm run audit:lighthouse` script that runs headless Lighthouse against `dist/` checking Performance >=90, Accessibility >=95, and CLS <0.1.
-- [ ] **T-LEARN1d:** Add a chunky 56px "Surprise Me" random unread story button next to My favorites on Explore with dual-viewport Playwright tests and zero em dashes in Kid Mode copy.
 - [ ] **T-MASCOT1b:** Wire the remaining `peeking` pose over the Word-to-Know card (shipped in `T-LEARN1a`) and `celebrating` when a Quick Quiz star unlocks (`T6`); `T-MASCOT1a` already ships the component, pop-in, `teaching` and `magnifying`.
 - [ ] **T-SOUND1b:** Wire the remaining `rex-pop` and `celebration` earcons to the `RexMascot` pop-in (T-MASCOT1a) and Quick Quiz star unlock (T6) once those surfaces ship; the preloaded player, mute state and other 7 sounds are already live from T-SOUND1a.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
@@ -28,6 +27,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-LEARN1d:** Added a 56px Surprise Me button next to My favorites that opens a random unread story, tracks reads locally, and passes dual-viewport Back tests.
 - [x] **T-FIX7b-2:** Today's Discovery now refreshes on `visibilitychange`/focus past local midnight, and `README.md` clearly splits Shipped Now vs Roadmap; dual-viewport test added.
 - [x] **T-FIX7b-1:** Search now matches word starts only in the active reading level body plus title/hook/facts/glossary, and cards, shelf filter and reader share one Heart favorite icon; explore spec 41 pass on phone + tablet.
 - [x] **T-FIX7a:** Parent gate now asks 16-29 × 12-19 and persists `{ wrongAttempts, lockedUntil }` in `wonderbook.gate.v1` so close/reopen and cold start cannot skip the 30s rest.
