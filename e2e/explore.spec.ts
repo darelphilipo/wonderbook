@@ -1464,4 +1464,97 @@ test.describe('WonderBook explore feature', () => {
     expect(navBox!.height).toBeGreaterThanOrEqual(TABLET.height - 20);
     expect(titleBox!.x).toBeGreaterThan(navBox!.x + navBox!.width);
   });
+
+  test('read-only preview pills stay flat while tappable controls keep 3D bevels', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+
+    // Read-only pills on cards, subject tiles and the favorites filter are
+    // flat tinted labels: no hard bottom lip, gloss dot or shadow.
+    for (const selector of [
+      '.shelf-card__badge',
+      '.shelf-cat__count',
+      '.shelf__fav-count',
+    ]) {
+      const pill = await shelf
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const style = getComputedStyle(node);
+          return {
+            boxShadow: style.boxShadow,
+            background: style.backgroundColor,
+            radius: parseFloat(style.borderTopLeftRadius),
+          };
+        });
+      expect(pill.boxShadow, selector).toBe('none');
+      expect(pill.background, selector).not.toBe('rgba(0, 0, 0, 0)');
+      expect(pill.radius, selector).toBeGreaterThan(100);
+    }
+
+    // Placeholder preview chips and cards bundled for later rooms are flat
+    // too, so only real tap targets carry the pressable bevel.
+    const preview = await page.evaluate(() => {
+      const host = document.createElement('div');
+      host.className = 'panel';
+      host.innerHTML =
+        '<ul class="panel__chips"><li class="chip">Search every story</li></ul>' +
+        '<div class="panel__card"><p class="panel__card-badge">Soon</p></div>';
+      document.body.append(host);
+      const chip = host.querySelector('.chip')!;
+      const dot = getComputedStyle(chip, '::before');
+      const card = host.querySelector('.panel__card')!;
+      const styles = {
+        chipShadow: getComputedStyle(chip).boxShadow,
+        chipDotShadow: dot.boxShadow,
+        chipDotBackground: dot.backgroundImage,
+        cardShadow: getComputedStyle(card).boxShadow,
+      };
+      host.remove();
+      return styles;
+    });
+    expect(preview.chipShadow).toBe('none');
+    expect(preview.chipDotShadow).toBe('none');
+    expect(preview.chipDotBackground).toBe('none');
+    expect(preview.cardShadow).not.toMatch(/0px 4px 0px/);
+
+    // Tappable controls keep their tactile 3D bottom lip.
+    for (const selector of [
+      '.shelf-cat[data-category="all"]',
+      '.shelf__fav-filter',
+      '.shelf-card',
+    ]) {
+      const shadow = await page
+        .locator(selector)
+        .first()
+        .evaluate((node) => getComputedStyle(node).boxShadow);
+      expect(shadow, selector).not.toBe('none');
+      expect(shadow, selector).toMatch(/0px [234]px 0px/);
+    }
+
+    // Empty-search story chips are 56px tappable buttons with a real bevel.
+    await shelf.getByRole('searchbox').fill('zzzz');
+    const tryChip = shelf.locator('button[data-shelf-try]').first();
+    await expect(tryChip).toBeVisible();
+    const tryChipStyle = await tryChip.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return {
+        shadow: getComputedStyle(node).boxShadow,
+        height: box.height,
+      };
+    });
+    expect(tryChipStyle.shadow).toMatch(/0px [234]px 0px/);
+    expect(tryChipStyle.height).toBeGreaterThanOrEqual(56);
+
+    // A suggested story still opens and Android / browser Back closes it.
+    await tryChip.click();
+    await shelf.locator('[data-article-open]').first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
 });
