@@ -1,7 +1,11 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
-import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
+import {
+  OverlayCloseButton,
+  backdropDismissHandlers,
+  createBackdropPressState,
+} from './OverlayChrome';
 
 export type ModalVariant = 'fullscreen' | 'dialog';
 
@@ -59,6 +63,7 @@ export function Modal({
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const backdropPressRef = useRef(createBackdropPressState());
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -154,12 +159,16 @@ export function Modal({
     .filter(Boolean)
     .join(' ');
   const barClass = ['modal__bar', barClassName].filter(Boolean).join(' ');
+  const backdropHandlers = backdropDismissHandlers(
+    backdropPressRef.current,
+    onClose,
+  );
 
   return createPortal(
     <div
       className={`overlay${isFullscreen ? ' overlay--fullscreen' : ''}`}
       data-modal-variant={variant}
-      onPointerDown={dismissOnBackdrop(onClose)}
+      {...backdropHandlers}
     >
       <div
         ref={panelRef}

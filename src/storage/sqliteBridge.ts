@@ -63,11 +63,11 @@ export async function openNativeDb(
 
   const { CapacitorSQLite } = await import('@capacitor-community/sqlite');
 
-  // Reuse an already created connection so a remount cannot duplicate handles.
-  const existing = await CapacitorSQLite.isDBExists({ database: dbName }).catch(
-    () => null,
-  );
-  if (!existing?.result) {
+  // Always ensure the native connection exists before opening. Checking the
+  // database file with isDBExists skips createConnection on cold start #2+,
+  // leaving open() with no handle. createConnection is idempotent here: an
+  // existing connection rejects with "already exists" and is safely reused.
+  try {
     await CapacitorSQLite.createConnection({
       database: dbName,
       version: NATIVE_DB_VERSION,
@@ -75,6 +75,9 @@ export async function openNativeDb(
       mode: 'no-encryption',
       readonly: false,
     });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/already exists/i.test(message)) throw error;
   }
 
   const open = await CapacitorSQLite.isDBOpen({ database: dbName }).catch(

@@ -499,6 +499,39 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
+
+    // A drag from inside the panel onto the backdrop never closes the dialog.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    const panelBox = await dialog.boundingBox();
+    const overlayBox = await page.locator('.overlay').boundingBox();
+    expect(panelBox).not.toBeNull();
+    expect(overlayBox).not.toBeNull();
+    const panelCenter = {
+      x: panelBox!.x + panelBox!.width / 2,
+      y: panelBox!.y + panelBox!.height - 12,
+    };
+    const backdropCorner = {
+      x: overlayBox!.x + 4,
+      y: overlayBox!.y + 4,
+    };
+
+    await page.mouse.move(panelCenter.x, panelCenter.y);
+    await page.mouse.down();
+    await page.mouse.move(backdropCorner.x, backdropCorner.y, { steps: 6 });
+    await page.mouse.up();
+    await expect(dialog).toBeVisible();
+
+    // A press that starts on the backdrop and releases over the panel stays open.
+    await page.mouse.move(backdropCorner.x, backdropCorner.y);
+    await page.mouse.down();
+    await page.mouse.move(panelCenter.x, panelCenter.y, { steps: 6 });
+    await page.mouse.up();
+    await expect(dialog).toBeVisible();
+
+    // A clean backdrop click still closes it.
+    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await expect(dialog).toBeHidden();
   });
 
   test('gate rests for 30 seconds after three wrong answers', async ({

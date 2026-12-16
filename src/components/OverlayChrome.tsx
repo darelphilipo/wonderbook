@@ -1,17 +1,52 @@
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type {
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react';
 import { X } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 
+type BackdropPressState = {
+  downOnBackdrop: boolean;
+  upOnBackdrop: boolean;
+};
+
+type BackdropDismissHandlers = {
+  onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void;
+  onPointerUp: (event: ReactPointerEvent<HTMLDivElement>) => void;
+  onClick: (event: ReactMouseEvent<HTMLDivElement>) => void;
+};
+
+export function createBackdropPressState(): BackdropPressState {
+  return { downOnBackdrop: false, upOnBackdrop: false };
+}
+
 /**
- * Closes a dialog when a tap lands on the dimmed backdrop instead of inside the
- * panel. Uses pointer-down so a drag that happens to end on the backdrop never
- * closes a story by accident.
+ * Closes a dialog only when both the pointer-down and the pointer-up landed on
+ * the dimmed backdrop. A drag that starts or ends inside the panel never closes
+ * a story, and Android WebView ghost-clicks after a panel tap cannot dismiss
+ * the overlay underneath.
  */
-export function dismissOnBackdrop(
+export function backdropDismissHandlers(
+  press: BackdropPressState,
   onClose: () => void,
-): (event: ReactPointerEvent<HTMLDivElement>) => void {
-  return (event) => {
-    if (event.target === event.currentTarget) onClose();
+): BackdropDismissHandlers {
+  return {
+    onPointerDown: (event) => {
+      press.downOnBackdrop = event.target === event.currentTarget;
+      press.upOnBackdrop = false;
+    },
+    onPointerUp: (event) => {
+      press.upOnBackdrop = event.target === event.currentTarget;
+    },
+    onClick: (event) => {
+      const cleanTap =
+        press.downOnBackdrop &&
+        press.upOnBackdrop &&
+        event.target === event.currentTarget;
+      press.downOnBackdrop = false;
+      press.upOnBackdrop = false;
+      if (cleanTap) onClose();
+    },
   };
 }
 
