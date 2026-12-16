@@ -420,6 +420,14 @@ test.describe('WonderBook explore feature', () => {
     expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
     expect(heroInfo.height).toBeLessThanOrEqual(220);
 
+    // The reader hero describes what the photo shows for screen readers, and
+    // every Starter story ships a real description instead of an empty alt.
+    await expect(hero).toHaveAttribute('alt', whale.photoAlt!);
+    for (const article of STARTER_ARTICLES) {
+      expect(article.photoAlt?.trim().length ?? 0).toBeGreaterThan(12);
+      expect(article.photoAlt).not.toContain('—');
+    }
+
     const heroBox = await hero.boundingBox();
     const titleBox = await dialog
       .locator('#article-reader-title')

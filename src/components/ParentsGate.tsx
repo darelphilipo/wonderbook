@@ -37,6 +37,21 @@ export type PreferencePatch = {
   textSize?: TextSize;
 };
 
+/** Wrong answers allowed before the gate rests, and how long it stays shut. */
+const MAX_WRONG_TRIES = 3;
+const LOCKOUT_MS = 30_000;
+
+/**
+ * Lockout end time kept for the whole app session, so closing and reopening
+ * the gate does not skip the short rest. Cleared once the rest is over.
+ */
+let gateLockedUntil = 0;
+
+function currentLockSeconds(): number {
+  const msLeft = gateLockedUntil - Date.now();
+  return msLeft > 0 ? Math.ceil(msLeft / 1000) : 0;
+}
+
 const ARTICLES_CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
 const DISCOVERY_CREDITS_URL = `${import.meta.env.BASE_URL}media/discovery/attribution.json`;
 
@@ -98,10 +113,36 @@ export function ParentsGate({
   const [challenge, setChallenge] = useState<Challenge>(createChallenge);
   const [value, setValue] = useState('');
   const [wrongAttempt, setWrongAttempt] = useState(false);
+  const [wrongTries, setWrongTries] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(() =>
+    gateLockedUntil > Date.now() ? gateLockedUntil : null,
+  );
+  const [lockSeconds, setLockSeconds] = useState(currentLockSeconds);
   const [unlocked, setUnlocked] = useState(false);
   const [credits, setCredits] = useState<PhotoCredit[] | null>(null);
   const [creditsError, setCreditsError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const locked = lockedUntil !== null;
+
+  // Count down the short rest after repeated wrong answers, then let the
+  // grown-up try a fresh sum.
+  useEffect(() => {
+    if (lockedUntil === null) return;
+    const tick = () => {
+      const msLeft = lockedUntil - Date.now();
+      if (msLeft <= 0) {
+        gateLockedUntil = 0;
+        setLockedUntil(null);
+        setLockSeconds(0);
+        return;
+      }
+      setLockSeconds(Math.ceil(msLeft / 1000));
+    };
+    tick();
+    const timer = window.setInterval(tick, 250);
+    return () => window.clearInterval(timer);
+  }, [lockedUntil]);
 
   useEffect(() => {
     // Bundled local JSON only, and only after the gate is solved so credits
@@ -143,17 +184,31 @@ export function ParentsGate({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (locked) return;
     if (Number(value) === challenge.answer) {
       setWrongAttempt(false);
+      setWrongTries(0);
+      gateLockedUntil = 0;
+      setLockedUntil(null);
       setUnlocked(true);
       playSound('gate-unlock');
       void hapticSuccess();
       return;
     }
+    const tries = wrongTries + 1;
     setWrongAttempt(true);
     setValue('');
     setChallenge(createChallenge());
     playSound('gentle-try-again');
+    if (tries >= MAX_WRONG_TRIES) {
+      setWrongTries(0);
+      const until = Date.now() + LOCKOUT_MS;
+      gateLockedUntil = until;
+      setLockedUntil(until);
+      setLockSeconds(Math.ceil(LOCKOUT_MS / 1000));
+      return;
+    }
+    setWrongTries(tries);
     inputRef.current?.focus();
   };
 
@@ -322,7 +377,11 @@ export function ParentsGate({
             <p className="overlay__subtitle" id="parents-subtitle">
               {copy.parents.subtitle}
             </p>
-            <form className="gate" onSubmit={handleSubmit}>
+            <form
+              className="gate"
+              data-gate-locked={locked}
+              onSubmit={handleSubmit}
+            >
               <label className="gate__label" htmlFor="parents-answer">
                 {format(copy.parents.question, {
                   a: challenge.a,
@@ -338,18 +397,36 @@ export function ParentsGate({
                 pattern="[0-9]*"
                 autoComplete="off"
                 placeholder={copy.parents.answerPlaceholder}
-                aria-describedby={wrongAttempt ? 'parents-error' : undefined}
+                disabled={locked}
+                aria-describedby={
+                  locked || wrongAttempt ? 'parents-error' : undefined
+                }
                 value={value}
                 onChange={(event) =>
                   setValue(event.target.value.replace(/[^0-9]/g, ''))
                 }
               />
-              {wrongAttempt && (
-                <p className="gate__error" id="parents-error" role="alert">
-                  {copy.parents.wrong}
+              {locked ? (
+                <p
+                  className="gate__error"
+                  id="parents-error"
+                  role="status"
+                  data-gate-lock-message
+                >
+                  {format(copy.parents.locked, { seconds: lockSeconds })}
                 </p>
+              ) : (
+                wrongAttempt && (
+                  <p className="gate__error" id="parents-error" role="alert">
+                    {copy.parents.wrong}
+                  </p>
+                )
               )}
-              <button type="submit" className="wb-btn wb-btn--gold gate__submit">
+              <button
+                type="submit"
+                className="wb-btn wb-btn--gold gate__submit"
+                disabled={locked}
+              >
                 {copy.parents.submit}
               </button>
             </form>

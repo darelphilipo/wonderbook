@@ -394,6 +394,62 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
   });
 
+  test('gate rests for 30 seconds after three wrong answers', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto('/');
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+
+    const form = dialog.locator('form.gate');
+    const input = dialog.getByRole('textbox');
+    const submit = dialog.getByRole('button', { name: copy.parents.submit });
+
+    // Three wrong tries in a row put the gate to rest.
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      const question = await dialog.locator('.gate__label').innerText();
+      const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+      expect(numbers).not.toBeNull();
+      await input.fill(String(Number(numbers![1]) * Number(numbers![2]) + 1));
+      await submit.click();
+      if (attempt < 3) {
+        await expect(form).toHaveAttribute('data-gate-locked', 'false');
+      }
+    }
+
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await expect(input).toBeDisabled();
+    await expect(submit).toBeDisabled();
+    await expect(dialog.locator('[data-gate-lock-message]')).toContainText(
+      '30 seconds',
+    );
+    await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
+
+    // Closing with Back and reopening does not skip the rest.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await expect(input).toBeDisabled();
+
+    // Once the 30 seconds pass a fresh sum works again.
+    await page.clock.fastForward(31_000);
+    await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    await expect(input).toBeEnabled();
+    await expect(submit).toBeEnabled();
+
+    const question = await dialog.locator('.gate__label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+    await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
+    await submit.click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+  });
+
   test('grown-ups re-edit reading level and text size behind the gate', async ({
     page,
   }, testInfo) => {

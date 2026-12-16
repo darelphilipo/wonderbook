@@ -136,6 +136,7 @@
     "answerPlaceholder": "Type the answer",
     "submit": "Open Parents' Corner",
     "wrong": "That answer isn't right. Here's a new one.",
+    "locked": "Too many wrong tries. Try again in {seconds} seconds.",
     "welcomeTitle": "You're in the grown-ups' area",
     "settingsBody": "Pick a reading level or text size and Kid Mode updates straight away. Expansion packs, reading logs, screen-time limits and profile tools stay behind this same gate.",
     "readingLevelLabel": "Reading level",

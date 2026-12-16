@@ -31,6 +31,12 @@ export type ExploreArticle = {
    * without touching the shelf UI. Never a remote URL: Explore stays offline.
    */
   photo?: string;
+  /**
+   * Kid-simple description of what the bundled photo shows, read aloud by
+   * screen readers in the reader hero. Packs that omit it fall back to the
+   * story title via `articlePhotoAlt`.
+   */
+  photoAlt?: string;
 };
 
 /**
@@ -44,12 +50,24 @@ export function articlePhotoSrc(article: ExploreArticle): string {
   }`;
 }
 
+/**
+ * Screen-reader description for a story photo. Stories ship a hand-written
+ * `photoAlt`; a pack that omits it still gets a spoken label from the title
+ * instead of an empty image.
+ */
+export function articlePhotoAlt(article: ExploreArticle): string {
+  const alt = article.photoAlt?.trim();
+  return alt ? alt : `${article.title} photo`;
+}
+
 export const STARTER_ARTICLES: ExploreArticle[] = [
   {
     id: 'blue-whale',
     category: 'animals',
     title: 'Blue Whale',
     hook: 'The biggest animal that has ever lived.',
+    photoAlt:
+      'A blue whale swimming near the ocean surface',
     body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill. It can eat thousands of them every day.',
     scholarBody:
       'The blue whale is the largest animal known to have existed, stretching beyond 30 metres and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tonnes in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',
@@ -64,6 +82,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'animals',
     title: 'Emperor Penguin',
     hook: 'A dad keeps the egg warm on his feet.',
+    photoAlt:
+      'Two adult emperor penguins and a fluffy gray chick standing on snow',
     body: 'In the coldest Antarctic winter, father penguins balance a single egg on their feet under a warm fold of skin. They stand like that for about two months without eating.',
     scholarBody:
       'Emperor penguins breed during the Antarctic winter, when temperatures plunge below −50 °C and blizzards scour the ice. Males balance the egg on their feet beneath a brood pouch for roughly 65 days, huddling in rotating groups so each bird takes a turn on the freezing outside edge. Both parents feed the chick until it grows a waterproof coat and can hunt for itself.',
@@ -78,6 +98,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'animals',
     title: 'Axolotl',
     hook: 'A salamander that grows back its legs.',
+    photoAlt:
+      'A pale pink axolotl resting with feathery gills on its head',
     body: 'Axolotls live in the canals of one lake in Mexico. If one loses a leg, or even part of its heart, it slowly grows a new one.',
     scholarBody:
       'Axolotls never fully metamorphose, so adults keep feathery external gills and a finned tail for their whole lives. Their ability to regrow limbs, spinal cord tissue and even heart muscle makes them a focus for medical research. Wild populations survive in only a few remaining canals near Mexico City, where habitat loss and introduced fish are serious threats.',
@@ -92,6 +114,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'animals',
     title: 'Cheetah',
     hook: 'The fastest runner on land.',
+    photoAlt:
+      'A cheetah standing in dry grass with dark spots and tear lines',
     body: 'A cheetah can go from standing still to highway speed in about three seconds. It can only hold that pace for a short sprint.',
     scholarBody:
       'Cheetahs accelerate to roughly 100 km/h in about three seconds, using a flexible spine and a long tail like a rudder to steer while sprinting. Unlike other big cats they cannot roar; they purr and chirp instead. Their spotted coats break up their outline in tall grass, and dark tear marks under each eye cut the sun’s glare so prey stands out from far away.',
@@ -106,6 +130,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'space',
     title: 'Saturn’s Rings',
     hook: 'A planet wearing a hat of ice.',
+    photoAlt:
+      'Saturn seen from space with thin bright rings around the planet',
     body: 'Saturn’s rings are made of countless pieces of ice and rock. Some are as small as grains of sand, and others are as big as a house.',
     scholarBody:
       'Saturn’s rings are made of billions of ice fragments, from dust grains to boulders the size of a bus, all orbiting in thin bands shaped by gravity. The Cassini spacecraft found that the planet’s north pole hosts a six-sided jet stream wider than Earth. Ring particles may be the remains of shattered moons, endlessly colliding and clustering again.',
@@ -120,6 +146,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'space',
     title: 'Footprints on the Moon',
     hook: 'Prints that stay for millions of years.',
+    photoAlt:
+      'A boot print left by an Apollo 11 astronaut in gray Moon dust',
     body: 'The Moon has no wind and almost no air, so nothing blows footprints away. Marks left by Apollo astronauts may last for millions of years.',
     scholarBody:
       'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface. That is why boot prints from the Apollo missions of 1969–1972 still look sharp, and they may survive for millions of years before micrometeorites slowly wear them away. Lunar dust is sharp and clingy, which made it a nuisance for astronauts inside their spacecraft.',
@@ -134,6 +162,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'space',
     title: 'The Tallest Volcano',
     hook: 'A mountain so wide you cannot see its edge.',
+    photoAlt:
+      'Olympus Mons, a huge flat volcano on Mars seen from space',
     body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometres above the land around it. That is nearly three times the height of Mount Everest.',
     scholarBody:
       'Olympus Mons rises about 22 kilometres above the surrounding plains and spreads roughly 600 kilometres across, making it the largest volcano in the Solar System. Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years. A vast cliff rings its base, and its summit caldera holds several overlapping craters.',
@@ -148,6 +178,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'animals',
     title: 'The Honeybee Dance',
     hook: 'Bees give directions by dancing.',
+    photoAlt:
+      'A honeybee resting on a yellow flower',
     body: 'A honeybee that finds flowers flies home and dances in a figure of eight. The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
     scholarBody:
       'Honeybees share directions through a “waggle dance” performed in total darkness on the comb. The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are. Studies have shown that bees can learn to recognise human faces and even count small numbers of landmarks.',
@@ -162,6 +194,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'history',
     title: 'The Great Wall of China',
     hook: 'Walls longer than a trip around the Earth.',
+    photoAlt:
+      'The Great Wall of China winding over green mountain ridges',
     body: 'The Great Wall is not one wall but many, built over more than 2,000 years. Together the walls stretch more than 20,000 kilometres.',
     scholarBody:
       'The Great Wall is a network of walls, trenches and watchtowers built by many dynasties across more than 2,000 years. Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel. Sticky rice was mixed into some Ming-era mortar, helping those walls survive centuries of wind and rain.',
@@ -176,6 +210,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'history',
     title: 'The Pyramids of Giza',
     hook: 'Stone buildings older than any other wonder.',
+    photoAlt:
+      'The Great Pyramid of Giza rising above the desert sand',
     body: 'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks. For almost 4,000 years it was the tallest building in the world.',
     scholarBody:
       'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks. Its sides line up almost perfectly with the compass points, and its immense weight rests on a carefully levelled base. Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
@@ -190,6 +226,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'history',
     title: 'The Rose-Red City',
     hook: 'A city carved into pink cliffs.',
+    photoAlt:
+      'The carved pink rock front of the Treasury building in Petra',
     body: 'In Jordan, the city of Petra was cut straight into sandstone cliffs by the Nabataean people. Traders once carried spices and incense through its narrow entrance.',
     scholarBody:
       'Petra was the capital of the Nabataean kingdom, a trading power that grew wealthy from spices, incense and frankincense. Its builders carved monuments directly into the sandstone cliffs, creating tall facades that look like buildings but are solid rock behind. A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
@@ -204,6 +242,8 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     category: 'history',
     title: 'Roman Water Bridges',
     hook: 'Water that ran downhill for a hundred kilometres.',
+    photoAlt:
+      'The Pont du Gard, a tall Roman aqueduct with rows of stone arches',
     body: 'Roman engineers carried water into cities through stone channels called aqueducts. The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
     scholarBody:
       'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a metre every kilometre. Engineers checked the gradient with a levelling tool called a chorobates, and covered stretches ran underground to keep water cool and clean. Some aqueducts still feed fountains in modern cities such as Rome and Segovia.',

@@ -19,6 +19,7 @@ import {
   EXPLORE_CATEGORIES,
   READER_FONT_SCALES,
   STARTER_ARTICLES,
+  articlePhotoAlt,
   articlePhotoSrc,
   countByCategory,
   filterArticles,
@@ -382,7 +383,7 @@ function ArticleReader({
           <img
             className="reader__photo"
             src={articlePhotoSrc(article)}
-            alt=""
+            alt={articlePhotoAlt(article)}
             width="800"
             height="533"
             decoding="async"
