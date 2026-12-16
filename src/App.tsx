@@ -44,6 +44,7 @@ export default function App() {
   const [parentsOpen, setParentsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
+  const [discovery, setDiscovery] = useState(() => todaysDiscovery());
   const [backHint, setBackHint] = useState(false);
   const backHintTimer = useRef<number | null>(null);
   const closeParents = useCallback(() => setParentsOpen(false), []);
@@ -128,6 +129,24 @@ export default function App() {
     preloadSounds();
   }, []);
 
+  // An app left open past local midnight refreshes Today's Discovery as soon
+  // as the kid comes back to the screen.
+  useEffect(() => {
+    const refreshDiscovery = () => {
+      if (document.visibilityState === 'hidden') return;
+      setDiscovery((current) => {
+        const next = todaysDiscovery();
+        return next.id === current.id ? current : next;
+      });
+    };
+    document.addEventListener('visibilitychange', refreshDiscovery);
+    window.addEventListener('focus', refreshDiscovery);
+    return () => {
+      document.removeEventListener('visibilitychange', refreshDiscovery);
+      window.removeEventListener('focus', refreshDiscovery);
+    };
+  }, []);
+
   const completeSetup = useCallback(
     (readingLevel: ReadingLevel, textSize: TextSize, soundMuted: boolean) => {
       const next: Preferences = {
@@ -181,7 +200,6 @@ export default function App() {
 
   const tabId: TabId = isTabReady(activeTab) ? activeTab : 'explore';
   const tab = copy.tabs[tabId];
-  const discovery = todaysDiscovery();
 
   return (
     <div className="app-shell" data-storage-mode={storageMode()}>

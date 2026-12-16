@@ -248,6 +248,56 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
   });
 
+  test('refreshes Today\'s Discovery when returning after local midnight', async ({
+    page,
+  }) => {
+    const beforeMidnight = new Date(2026, 0, 1, 23, 59, 30);
+    const first = todaysDiscovery(beforeMidnight);
+    const second = todaysDiscovery(new Date(2026, 0, 2, 0, 0, 30));
+    expect(second.id).not.toBe(first.id);
+
+    await page.clock.install({ time: beforeMidnight.getTime() });
+    await page.goto('/');
+
+    const hero = page.locator('[data-discovery-hero]');
+    const heading = hero.getByRole('heading', { level: 2 });
+    await expect(heading).toHaveText(first.title);
+    await expect(
+      hero.getByRole('img', { name: first.photoAlt }),
+    ).toBeVisible();
+
+    // Simulate a phone locked overnight: hidden at midnight, visible next day.
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.clock.fastForward(60_000);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'visible',
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+
+    await expect(heading).toHaveText(second.title);
+    await expect(hero).toContainText(second.hook);
+    await expect(
+      hero.getByRole('img', { name: second.photoAlt }),
+    ).toBeVisible();
+
+    await hero.getByRole('button', { name: copy.discovery.cta }).click();
+    const dialog = page.getByRole('dialog', { name: second.title });
+    await expect(
+      dialog.locator(`[data-discovery-story="${second.id}"]`),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('explore shelf searches, filters, reads a story and keeps favorites', async ({
     page,
   }, testInfo) => {
