@@ -237,10 +237,10 @@ test.describe('WonderBook app shell', () => {
     const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
     expect(numbers).not.toBeNull();
     // Two-digit x single-digit multiplication, harder than simple addition.
-    expect(Number(numbers![1])).toBeGreaterThanOrEqual(12);
-    expect(Number(numbers![1])).toBeLessThanOrEqual(19);
-    expect(Number(numbers![2])).toBeGreaterThanOrEqual(3);
-    expect(Number(numbers![2])).toBeLessThanOrEqual(8);
+    expect(Number(numbers![1])).toBeGreaterThanOrEqual(16);
+    expect(Number(numbers![1])).toBeLessThanOrEqual(29);
+    expect(Number(numbers![2])).toBeGreaterThanOrEqual(12);
+    expect(Number(numbers![2])).toBeLessThanOrEqual(19);
     await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await dialog
       .getByRole('button', { name: copy.parents.submit })

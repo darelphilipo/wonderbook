@@ -10,6 +10,7 @@ import {
   type ReadingLevel,
   type TextSize,
 } from '../storage/preferences';
+import { clearGateState, loadGateState, saveGateState } from '../storage/gate';
 
 type Challenge = {
   a: number;
@@ -18,10 +19,10 @@ type Challenge = {
 };
 
 function createChallenge(): Challenge {
-  // Two-digit x single-digit multiplication is hard enough for young kids to
-  // need a grown-up's help, while staying quick for adults to solve.
-  const a = 12 + Math.floor(Math.random() * 8);
-  const b = 3 + Math.floor(Math.random() * 6);
+  // Two-digit x two-digit multiplication (16-29 x 12-19) is hard enough for
+  // young kids to need a grown-up's help, while staying quick for adults.
+  const a = 16 + Math.floor(Math.random() * 14);
+  const b = 12 + Math.floor(Math.random() * 8);
   return { a, b, answer: a * b };
 }
 
@@ -41,14 +42,9 @@ export type PreferencePatch = {
 const MAX_WRONG_TRIES = 3;
 const LOCKOUT_MS = 30_000;
 
-/**
- * Lockout end time kept for the whole app session, so closing and reopening
- * the gate does not skip the short rest. Cleared once the rest is over.
- */
-let gateLockedUntil = 0;
-
-function currentLockSeconds(): number {
-  const msLeft = gateLockedUntil - Date.now();
+/** Milliseconds left in the persisted rest, or 0 when the gate is open. */
+function lockSecondsLeft(lockedUntil: number): number {
+  const msLeft = lockedUntil - Date.now();
   return msLeft > 0 ? Math.ceil(msLeft / 1000) : 0;
 }
 
@@ -113,11 +109,20 @@ export function ParentsGate({
   const [challenge, setChallenge] = useState<Challenge>(createChallenge);
   const [value, setValue] = useState('');
   const [wrongAttempt, setWrongAttempt] = useState(false);
-  const [wrongTries, setWrongTries] = useState(0);
-  const [lockedUntil, setLockedUntil] = useState<number | null>(() =>
-    gateLockedUntil > Date.now() ? gateLockedUntil : null,
-  );
-  const [lockSeconds, setLockSeconds] = useState(currentLockSeconds);
+  const [wrongTries, setWrongTries] = useState(() => {
+    const stored = loadGateState();
+    return stored.lockedUntil > Date.now() ? 0 : stored.wrongAttempts;
+  });
+  const [lockedUntil, setLockedUntil] = useState<number | null>(() => {
+    const stored = loadGateState();
+    return stored.lockedUntil > Date.now() ? stored.lockedUntil : null;
+  });
+  const [lockSeconds, setLockSeconds] = useState(() => {
+    const stored = loadGateState();
+    return stored.lockedUntil > Date.now()
+      ? lockSecondsLeft(stored.lockedUntil)
+      : 0;
+  });
   const [unlocked, setUnlocked] = useState(false);
   const [credits, setCredits] = useState<PhotoCredit[] | null>(null);
   const [creditsError, setCreditsError] = useState(false);
@@ -132,7 +137,7 @@ export function ParentsGate({
     const tick = () => {
       const msLeft = lockedUntil - Date.now();
       if (msLeft <= 0) {
-        gateLockedUntil = 0;
+        clearGateState();
         setLockedUntil(null);
         setLockSeconds(0);
         return;
@@ -189,7 +194,7 @@ export function ParentsGate({
     if (Number(value) === challenge.answer) {
       setWrongAttempt(false);
       setWrongTries(0);
-      gateLockedUntil = 0;
+      clearGateState();
       setLockedUntil(null);
       setUnlocked(true);
       playSound('gate-unlock');
@@ -204,12 +209,13 @@ export function ParentsGate({
     if (tries >= MAX_WRONG_TRIES) {
       setWrongTries(0);
       const until = Date.now() + LOCKOUT_MS;
-      gateLockedUntil = until;
+      saveGateState({ wrongAttempts: 0, lockedUntil: until });
       setLockedUntil(until);
       setLockSeconds(Math.ceil(LOCKOUT_MS / 1000));
       return;
     }
     setWrongTries(tries);
+    saveGateState({ wrongAttempts: tries, lockedUntil: 0 });
     inputRef.current?.focus();
   };
 

@@ -515,18 +515,43 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const form = dialog.locator('form.gate');
     const input = dialog.getByRole('textbox');
     const submit = dialog.getByRole('button', { name: copy.parents.submit });
-
-    // Three wrong tries in a row put the gate to rest.
-    for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const readQuestion = async () => {
       const question = await dialog.locator('.gate__label').innerText();
       const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
       expect(numbers).not.toBeNull();
-      await input.fill(String(Number(numbers![1]) * Number(numbers![2]) + 1));
+      return { a: Number(numbers![1]), b: Number(numbers![2]) };
+    };
+    const storedGate = () =>
+      page.evaluate(() => window.localStorage.getItem('wonderbook.gate.v1'));
+
+    // The sum is two-digit x two-digit, hard enough to need a grown-up.
+    const first = await readQuestion();
+    expect(first.a).toBeGreaterThanOrEqual(16);
+    expect(first.a).toBeLessThanOrEqual(29);
+    expect(first.b).toBeGreaterThanOrEqual(12);
+    expect(first.b).toBeLessThanOrEqual(19);
+
+    // Two wrong tries, then a close and reopen: the tries are remembered.
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const { a, b } = await readQuestion();
+      await input.fill(String(a * b + 1));
       await submit.click();
-      if (attempt < 3) {
-        await expect(form).toHaveAttribute('data-gate-locked', 'false');
-      }
+      await expect(form).toHaveAttribute('data-gate-locked', 'false');
     }
+    expect(JSON.parse((await storedGate()) ?? '{}')).toEqual({
+      wrongAttempts: 2,
+      lockedUntil: 0,
+    });
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+
+    // The third wrong answer still puts the gate to rest after reopening.
+    const last = await readQuestion();
+    await input.fill(String(last.a * last.b + 1));
+    await submit.click();
 
     await expect(form).toHaveAttribute('data-gate-locked', 'true');
     await expect(input).toBeDisabled();
@@ -536,6 +561,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
 
+    const storedLock = JSON.parse((await storedGate()) ?? '{}');
+    expect(storedLock.wrongAttempts).toBe(0);
+    expect(storedLock.lockedUntil).toBeGreaterThan(0);
+
     // Closing with Back and reopening does not skip the rest.
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -544,11 +573,22 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(form).toHaveAttribute('data-gate-locked', 'true');
     await expect(input).toBeDisabled();
 
-    // Once the 30 seconds pass a fresh sum works again.
+    // A full cold start cannot skip the rest either.
+    await page.reload();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await expect(input).toBeDisabled();
+
+    // Once the 30 seconds pass a fresh sum works again and the rest is cleared.
     await page.clock.fastForward(31_000);
     await expect(form).toHaveAttribute('data-gate-locked', 'false');
     await expect(input).toBeEnabled();
     await expect(submit).toBeEnabled();
+    expect(await storedGate()).toBeNull();
 
     const question = await dialog.locator('.gate__label').innerText();
     const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
