@@ -165,12 +165,13 @@ export function ParentsGate({
         const [articlesData, discoveryData] = creditPayloads;
         if (!Array.isArray(articlesData)) throw new Error('Credits format');
         const rawCredits: unknown[] = [...articlesData, discoveryData];
-        const parsed = rawCredits.map(toPhotoCredit);
-        if (parsed.some((credit) => credit === null)) {
-          throw new Error('Credits format');
-        }
+        // One bad entry must never hide the valid photo credits around it.
+        const parsed = rawCredits
+          .map(toPhotoCredit)
+          .filter((credit): credit is PhotoCredit => credit !== null);
+        if (parsed.length === 0) throw new Error('Credits format');
         if (cancelled) return;
-        setCredits(parsed as PhotoCredit[]);
+        setCredits(parsed);
       } catch {
         if (!cancelled) setCreditsError(true);
       }

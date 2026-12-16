@@ -847,9 +847,20 @@ test.describe('WonderBook explore feature', () => {
     };
     walk({ copy, articles: STARTER_ARTICLES }, 'bundled');
 
-    // US spelling stays consistent across Kid Mode copy.
+    // US spelling stays consistent across Kid Mode copy and stories.
     expect(JSON.stringify(copy)).not.toContain('Colour');
     expect(copy.tabs.notebook.card.note).toContain('Colors');
+    const articleText = JSON.stringify(STARTER_ARTICLES).toLowerCase();
+    for (const ukSpelling of [
+      'metres',
+      'kilometres',
+      'tonnes',
+      'levelled',
+      'levelling',
+      'recognise',
+    ]) {
+      expect(articleText).not.toContain(ukSpelling);
+    }
 
     await page.goto('/');
 

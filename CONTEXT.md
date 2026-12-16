@@ -57,6 +57,8 @@
 
 - **Reader photo alt & gate rest (T-FIX4b):** Every Starter story ships a kid-simple `photoAlt` (read by `articlePhotoAlt()` with a title fallback), and `ArticleReader` now passes it to the hero image instead of `alt=""` (card photos stay decorative beside the card title). `ParentsGate` counts wrong answers and, after 3 in a row, disables the input/submit for 30 seconds with a `role="status"` countdown; the lockout end time lives in a module-level `gateLockedUntil` so closing/Back and reopening the gate does not skip it, and it clears on expiry or unlock.
 
+- **US spelling & credit resilience (T-POLISH1a):** Starter story text now uses US spellings (`meters`, `kilometers`, `tons`, `leveled`, `recognize`); Explore's copy test statically rejects British variants. `ParentsGate` parses each bundled photo credit independently and skips malformed entries (error only when no valid credits remain), asserted on phone + tablet with Back close.
+
 ## Known Roadblocks & Gotchas
 - **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.
 - **Billing Testing:** Play Billing `>= 8.0` cannot be verified in debug builds or emulators—test via signed `.aab` on Play Console Internal Testing with License Testers.

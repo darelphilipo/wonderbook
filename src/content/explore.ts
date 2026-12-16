@@ -70,10 +70,10 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'A blue whale swimming near the ocean surface',
     body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill. It can eat thousands of them every day.',
     scholarBody:
-      'The blue whale is the largest animal known to have existed, stretching beyond 30 metres and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tonnes in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',
+      'The blue whale is the largest animal known to have existed, stretching beyond 30 meters and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',
     facts: [
       'Its heart is about the size of a small car.',
-      'Its deep call can travel for hundreds of kilometres underwater.',
+      'Its deep call can travel for hundreds of kilometers underwater.',
       'A newborn calf gains about 90 kg every day on its mother’s milk.',
     ],
   },
@@ -88,7 +88,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     scholarBody:
       'Emperor penguins breed during the Antarctic winter, when temperatures plunge below −50 °C and blizzards scour the ice. Males balance the egg on their feet beneath a brood pouch for roughly 65 days, huddling in rotating groups so each bird takes a turn on the freezing outside edge. Both parents feed the chick until it grows a waterproof coat and can hunt for itself.',
     facts: [
-      'They can dive deeper than 500 metres.',
+      'They can dive deeper than 500 meters.',
       'Mothers cross far across the ice to bring back food.',
       'Penguin huddles take turns standing on the windy side.',
     ],
@@ -137,7 +137,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Saturn’s rings are made of billions of ice fragments, from dust grains to boulders the size of a bus, all orbiting in thin bands shaped by gravity. The Cassini spacecraft found that the planet’s north pole hosts a six-sided jet stream wider than Earth. Ring particles may be the remains of shattered moons, endlessly colliding and clustering again.',
     facts: [
       'The rings stretch about 280,000 km wide.',
-      'They are often only about 10 metres thick.',
+      'They are often only about 10 meters thick.',
       'Saturn is so light that it would float in water.',
     ],
   },
@@ -164,9 +164,9 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     hook: 'A mountain so wide you cannot see its edge.',
     photoAlt:
       'Olympus Mons, a huge flat volcano on Mars seen from space',
-    body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometres above the land around it. That is nearly three times the height of Mount Everest.',
+    body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometers above the land around it. That is nearly three times the height of Mount Everest.',
     scholarBody:
-      'Olympus Mons rises about 22 kilometres above the surrounding plains and spreads roughly 600 kilometres across, making it the largest volcano in the Solar System. Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years. A vast cliff rings its base, and its summit caldera holds several overlapping craters.',
+      'Olympus Mons rises about 22 kilometers above the surrounding plains and spreads roughly 600 kilometers across, making it the largest volcano in the Solar System. Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years. A vast cliff rings its base, and its summit caldera holds several overlapping craters.',
     facts: [
       'It is about as wide as the country of Italy.',
       'Its slopes are so gentle you could walk up them.',
@@ -182,10 +182,10 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'A honeybee resting on a yellow flower',
     body: 'A honeybee that finds flowers flies home and dances in a figure of eight. The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
     scholarBody:
-      'Honeybees share directions through a “waggle dance” performed in total darkness on the comb. The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are. Studies have shown that bees can learn to recognise human faces and even count small numbers of landmarks.',
+      'Honeybees share directions through a “waggle dance” performed in total darkness on the comb. The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are. Studies have shown that bees can learn to recognize human faces and even count small numbers of landmarks.',
     facts: [
       'The dance happens in the dark inside the hive.',
-      'Bees can recognise human faces.',
+      'Bees can recognize human faces.',
       'One bee visits about 100 flowers on a single trip.',
     ],
   },
@@ -196,7 +196,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     hook: 'Walls longer than a trip around the Earth.',
     photoAlt:
       'The Great Wall of China winding over green mountain ridges',
-    body: 'The Great Wall is not one wall but many, built over more than 2,000 years. Together the walls stretch more than 20,000 kilometres.',
+    body: 'The Great Wall is not one wall but many, built over more than 2,000 years. Together the walls stretch more than 20,000 kilometers.',
     scholarBody:
       'The Great Wall is a network of walls, trenches and watchtowers built by many dynasties across more than 2,000 years. Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel. Sticky rice was mixed into some Ming-era mortar, helping those walls survive centuries of wind and rain.',
     facts: [
@@ -214,7 +214,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'The Great Pyramid of Giza rising above the desert sand',
     body: 'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks. For almost 4,000 years it was the tallest building in the world.',
     scholarBody:
-      'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks. Its sides line up almost perfectly with the compass points, and its immense weight rests on a carefully levelled base. Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
+      'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks. Its sides line up almost perfectly with the compass points, and its immense weight rests on a carefully leveled base. Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
     facts: [
       'It was built as a tomb for a king named Khufu.',
       'Its sides line up almost perfectly with north.',
@@ -232,7 +232,7 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     scholarBody:
       'Petra was the capital of the Nabataean kingdom, a trading power that grew wealthy from spices, incense and frankincense. Its builders carved monuments directly into the sandstone cliffs, creating tall facades that look like buildings but are solid rock behind. A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
     facts: [
-      'The entrance is a gorge only a few metres wide.',
+      'The entrance is a gorge only a few meters wide.',
       'Its buildings have stood for more than 2,000 years.',
       'Water channels kept the desert city supplied.',
     ],
@@ -241,12 +241,12 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
     id: 'roman-aqueducts',
     category: 'history',
     title: 'Roman Water Bridges',
-    hook: 'Water that ran downhill for a hundred kilometres.',
+    hook: 'Water that ran downhill for a hundred kilometers.',
     photoAlt:
       'The Pont du Gard, a tall Roman aqueduct with rows of stone arches',
     body: 'Roman engineers carried water into cities through stone channels called aqueducts. The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
     scholarBody:
-      'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a metre every kilometre. Engineers checked the gradient with a levelling tool called a chorobates, and covered stretches ran underground to keep water cool and clean. Some aqueducts still feed fountains in modern cities such as Rome and Segovia.',
+      'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a meter every kilometer. Engineers checked the gradient with a leveling tool called a chorobates, and covered stretches ran underground to keep water cool and clean. Some aqueducts still feed fountains in modern cities such as Rome and Segovia.',
     facts: [
       'Some aqueducts ran more than 100 km.',
       'Arches let them cross valleys without thick walls.',

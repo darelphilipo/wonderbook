@@ -352,6 +352,55 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('one malformed photo credit is skipped instead of hiding valid credits', async ({
+    page,
+  }) => {
+    await page.route('**/media/articles/attribution.json', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          ...attribution,
+          { article: 'broken-plate', title: 'Broken plate' },
+        ]),
+      });
+    });
+
+    await page.goto('/');
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    const input = dialog.getByRole('textbox');
+    const numbers = (await dialog.locator('label').innerText()).match(
+      /(\d+)\s*×\s*(\d+)/,
+    );
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+
+    const credits = page.locator('[data-parents-credits]');
+    await expect(credits).toBeVisible();
+    await credits.locator('[data-parents-credits-summary]').click();
+    const items = credits.locator('[data-photo-credit]');
+    await expect(items).toHaveCount(attribution.length + 1);
+    await expect(
+      credits.locator('[data-photo-credit="broken-plate"]'),
+    ).toHaveCount(0);
+    await expect(
+      credits.locator('[data-photo-credit="blue-whale"]'),
+    ).toContainText(attribution[0].author);
+    await expect(credits).not.toContainText(copy.parents.creditsError);
+    const fit = await credits.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('gate closes from the shared X or a backdrop tap before unlock', async ({
     page,
   }) => {
