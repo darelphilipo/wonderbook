@@ -1,7 +1,12 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
-import { TAB_IDS } from '../src/tabs';
-import { copy, seedKidMode } from './helpers';
+import { TAB_IDS, type TabId } from '../src/tabs';
+import {
+  computedToken,
+  contrastRatio,
+  copy,
+  seedKidMode,
+} from './helpers';
 
 test.describe('WonderBook app shell', () => {
   test.beforeEach(async ({ page }) => {
@@ -35,6 +40,90 @@ test.describe('WonderBook app shell', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toHaveCount(0);
+  });
+
+  test('keeps only the selected tab highlighted', async ({ page }) => {
+    await page.goto('/');
+
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    const tabButton = (tabId: TabId) =>
+      page.locator(`.tabbar__button[data-tab="${tabId}"]`);
+    const readTabStyle = (tabId: TabId) =>
+      tabButton(tabId).evaluate((button) => {
+        const style = getComputedStyle(button);
+        return {
+          background: style.backgroundColor,
+          border: style.borderTopColor,
+        };
+      });
+
+    const expectOnlyActive = async (activeTab: TabId) => {
+      await expect(page.locator('.tabbar__button.is-active')).toHaveCount(1);
+      await expect(page.locator('.tabbar__button.is-active')).toHaveAttribute(
+        'data-tab',
+        activeTab,
+      );
+      await expect(
+        nav.getByRole('button', { name: copy.tabs[activeTab].label }),
+      ).toHaveAttribute('aria-current', 'page');
+
+      for (const other of TAB_IDS.filter((id) => id !== activeTab)) {
+        await expect(
+          nav.getByRole('button', { name: copy.tabs[other].label }),
+        ).not.toHaveAttribute('aria-current', 'page');
+      }
+    };
+
+    await expectOnlyActive('explore');
+    expect((await readTabStyle('explore')).background).not.toBe(
+      'rgba(0, 0, 0, 0)',
+    );
+
+    // Real-device bug: tapping Field Notebook left Explore's green pill on
+    // screen. Read the old tab straight after the tap, with no polling, so a
+    // lingering fade would fail here.
+    await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
+    expect((await readTabStyle('explore')).background).toBe('rgba(0, 0, 0, 0)');
+    expect((await readTabStyle('explore')).border).toBe('rgba(0, 0, 0, 0)');
+    await expectOnlyActive('notebook');
+
+    await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
+    expect((await readTabStyle('notebook')).background).toBe(
+      'rgba(0, 0, 0, 0)',
+    );
+    await expectOnlyActive('sounds');
+
+    await nav.getByRole('button', { name: copy.tabs.top10.label }).click();
+    await expectOnlyActive('top10');
+  });
+
+  test('sound-on button uses a dark speaker icon on brass', async ({ page }) => {
+    await page.goto('/');
+
+    const mute = page.locator('[data-sound-toggle]');
+    await expect(mute).toHaveAttribute('data-sound-state', 'on');
+
+    const fill = await mute.evaluate(
+      (button) => getComputedStyle(button).backgroundImage,
+    );
+    // Solid brass fill, not the old 28%-alpha gold wash.
+    expect(fill).toContain('rgb(247, 200, 92)');
+
+    const iconColor = await mute.evaluate(
+      (button) => getComputedStyle(button).color,
+    );
+    // Dark ink instead of light brass on gold.
+    expect(iconColor).toBe('rgb(31, 25, 18)');
+    const brass = await computedToken(page, '--jewel-brass-light');
+    expect(contrastRatio(iconColor, brass)).toBeGreaterThanOrEqual(7);
+
+    // Muting keeps a light icon so the off state still reads on the header.
+    await mute.click();
+    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    const mutedColor = await mute.evaluate(
+      (button) => getComputedStyle(button).color,
+    );
+    expect(mutedColor).toContain('255, 253, 247');
   });
 
   test('reads the discovery story and closes it with Android Back', async ({

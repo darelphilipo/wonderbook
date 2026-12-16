@@ -33,6 +33,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-FIX-R3:** Sound-on header button is solid brass with `#1f1912` ink (9.8:1) and the active tab pill snaps so only one tab is ever highlighted; smoke 18 pass on phone + tablet.
 - [x] **T-FIX6b-9:** Reader title (1.65x, line-height 1.15), hook (1.12x) and body now step together with `A−/A+`, and the category label is a flat uppercase eyebrow above the title; dual-viewport explore 24 pass, Back asserted.
 - [x] **T-FIX6b-1:** Today's Discovery is now a slim horizontal phone banner (64px photo, 56px Read story, 93px tall) so the first story card sits above the fold; dual-viewport explore 22 pass, Back asserted.
 - [x] **T-FIX6c-2:** Compact 56px subject tiles, opaque 56px bordered favorite button, and a "Showing N stories" count directly above the grid; dual-viewport explore 20 pass, Back asserted.

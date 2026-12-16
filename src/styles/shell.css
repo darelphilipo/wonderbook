@@ -83,44 +83,32 @@
   gap: 8px;
 }
 
+/* Sound on: solid brass fill carries a dark speaker icon so the state reads
+   at roughly 9.8:1 instead of light brass on gold (around 3.8:1). */
 .sound-toggle {
   width: var(--tap);
   height: var(--tap);
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0;
-  border: 2px solid rgba(244, 185, 66, 0.6);
+  border: 2px solid var(--jewel-brass-lip);
   border-radius: var(--radius-md);
-  background: linear-gradient(
-    180deg,
-    rgba(244, 185, 66, 0.28),
-    rgba(244, 185, 66, 0.1)
-  );
-  color: var(--accent-brass);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  background: linear-gradient(180deg, #f7c85c, var(--jewel-brass-light));
+  color: var(--ink-on-gold);
+  box-shadow:
+    0 4px 0 var(--accent-brass-deep),
+    0 6px 12px rgba(120, 53, 15, 0.25);
 }
 
 .sound-toggle:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.05);
 }
 
 .sound-toggle:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-}
-
-/* On: bright brass ring shows sound is active. */
-.sound-toggle[data-sound-state='on'] {
-  border-color: rgba(244, 185, 66, 0.9);
   box-shadow:
-    0 4px 0 rgba(0, 0, 0, 0.3),
-    0 0 0 2px rgba(244, 185, 66, 0.22);
-}
-
-.sound-toggle[data-sound-state='on']:active {
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.3),
-    0 0 0 2px rgba(244, 185, 66, 0.22);
+    0 1px 0 var(--accent-brass-deep),
+    0 2px 4px rgba(120, 53, 15, 0.2);
 }
 
 /* Muted: quieter gray so the state reads at a glance without a label. */
@@ -435,11 +423,9 @@
   background: transparent;
   color: var(--ink-secondary);
   cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 120ms ease;
+  /* The selected pill snaps instantly so the old tab never looks highlighted
+     while the next one fades in. Only the press itself animates. */
+  transition: transform 120ms ease;
 }
 
 .tabbar__button[data-tab='explore'] {
@@ -467,9 +453,7 @@
 }
 
 .tabbar__button .wb-medallion {
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease;
+  transition: transform 120ms ease;
 }
 
 .tabbar__button:active {

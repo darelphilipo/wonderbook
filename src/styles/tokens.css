@@ -23,6 +23,8 @@
   --accent-gold-ink: #876525;
   --accent-brass: #f4b942;
   --accent-brass-deep: #b8860b;
+  /* Dark ink for icons/labels that sit on a solid brass fill (9.8:1). */
+  --ink-on-gold: #1f1912;
 
   /* Brand buttons (forest) */
   --brand: #1f6f5c;
