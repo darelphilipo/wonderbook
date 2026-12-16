@@ -1,13 +1,16 @@
 import {
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   Bank,
+  Heart,
   MagnifyingGlass,
   PawPrint,
   Planet,
@@ -49,10 +52,11 @@ type CategoryFilter = ExploreCategory | 'all';
 /**
  * Explore shelf: search, jewel category grid, story cards and a local Favorites
  * shelf. Nothing is fetched at runtime: stories ship in the bundle, so this
- * works with the radio off. The compact reader is Back-aware and carries A−/A+
- * text sizes only; the reading level comes from the grown-up's setup, so no
- * Explorer / Scholar row eats the top of the phone screen. Photo zoom and Read
- * Aloud arrive in T5b-2 / T5b-3.
+ * works with the radio off. The compact reader is Back-aware, keeps one Back
+ * button on the left plus a favorite heart and a small `Aa` size popover on the
+ * right; the reading level comes from the grown-up's setup, so no Explorer /
+ * Scholar row eats the top of the phone screen. Photo zoom and Read Aloud
+ * arrive in T5b-2 / T5b-3.
  */
 export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [query, setQuery] = useState('');
@@ -295,6 +299,8 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
         <ArticleReader
           article={openArticle}
           readingLevel={readingLevel}
+          isFavorite={favorites.includes(openArticle.id)}
+          onToggleFavorite={() => toggleFavorite(openArticle.id)}
           onClose={closeArticle}
         />
       )}
@@ -305,17 +311,36 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
 type ArticleReaderProps = {
   article: ExploreArticle;
   readingLevel: ReadingLevel;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
   onClose: () => void;
 };
 
 function ArticleReader({
   article,
   readingLevel,
+  isFavorite,
+  onToggleFavorite,
   onClose,
 }: ArticleReaderProps) {
   const [scaleIndex, setScaleIndex] = useState<number>(
     () => loadReaderSettings().scaleIndex,
   );
+  const [sizeOpen, setSizeOpen] = useState(false);
+  const sizeRef = useRef<HTMLDivElement>(null);
+  const sizeToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!sizeOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const root = sizeRef.current;
+      if (root && event.target instanceof Node && !root.contains(event.target)) {
+        setSizeOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [sizeOpen]);
 
   const applyScale = (next: number) => {
     playSound('tap');
@@ -328,6 +353,10 @@ function ArticleReader({
   const clampedScale = Math.min(Math.max(scaleIndex, 0), lastScale);
   const scale = READER_FONT_SCALES[clampedScale];
 
+  const favoriteLabel = isFavorite
+    ? format(copy.explore.removeFavorite, { title: article.title })
+    : format(copy.explore.saveFavorite, { title: article.title });
+
   return (
     <Modal
       variant="fullscreen"
@@ -337,41 +366,105 @@ function ArticleReader({
       barClassName="reader__bar"
       panelClassName="overlay__panel--reader"
       topBar={
-        <div
-          className="reader__font"
-          role="group"
-          aria-label={copy.explore.readerTextLabel}
-        >
+        <div className="reader__nav">
           <button
             type="button"
-            className="reader__font-btn"
-            data-reader-font="smaller"
-            aria-label={copy.explore.readerTextSmaller}
-            disabled={clampedScale === 0}
-            onClick={() => applyScale(clampedScale - 1)}
+            className="wb-btn wb-btn--ghost reader__back"
+            data-reader-back
+            onClick={() => {
+              playSound('tap');
+              onClose();
+            }}
           >
-            <span aria-hidden="true">A−</span>
+            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+            <span>{copy.explore.readerBack}</span>
           </button>
-          <span
-            className="reader__font-value"
-            data-reader-font-value
-            aria-live="polite"
-          >
-            {format(copy.explore.readerTextStep, {
-              step: clampedScale + 1,
-              total: READER_FONT_SCALES.length,
-            })}
-          </span>
-          <button
-            type="button"
-            className="reader__font-btn"
-            data-reader-font="larger"
-            aria-label={copy.explore.readerTextLarger}
-            disabled={clampedScale === lastScale}
-            onClick={() => applyScale(clampedScale + 1)}
-          >
-            <span aria-hidden="true">A+</span>
-          </button>
+
+          <div className="reader__bar-tools">
+            <button
+              type="button"
+              className="reader__tool"
+              data-reader-favorite
+              aria-pressed={isFavorite}
+              aria-label={favoriteLabel}
+              onClick={onToggleFavorite}
+            >
+              <Heart
+                weight={isFavorite ? 'fill' : 'duotone'}
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
+
+            <div
+              className="reader__size"
+              ref={sizeRef}
+              data-reader-size
+              onKeyDown={(event) => {
+                if (event.key !== 'Escape' || !sizeOpen) return;
+                event.stopPropagation();
+                setSizeOpen(false);
+                sizeToggleRef.current?.focus();
+              }}
+            >
+              <button
+                type="button"
+                ref={sizeToggleRef}
+                className="reader__tool reader__size-toggle"
+                data-reader-size-toggle
+                aria-expanded={sizeOpen}
+                aria-controls="reader-size-popover"
+                aria-label={copy.explore.readerTextLabel}
+                onClick={() => {
+                  playSound('tap');
+                  setSizeOpen((open) => !open);
+                }}
+              >
+                <span aria-hidden="true">Aa</span>
+              </button>
+
+              {sizeOpen && (
+                <div
+                  id="reader-size-popover"
+                  className="reader__size-pop"
+                  data-reader-size-pop
+                  role="group"
+                  aria-label={copy.explore.readerTextLabel}
+                >
+                  <button
+                    type="button"
+                    className="reader__font-btn"
+                    data-reader-font="smaller"
+                    aria-label={copy.explore.readerTextSmaller}
+                    disabled={clampedScale === 0}
+                    onClick={() => applyScale(clampedScale - 1)}
+                  >
+                    <span aria-hidden="true">A−</span>
+                  </button>
+                  <span
+                    className="reader__font-value"
+                    data-reader-font-value
+                    aria-live="polite"
+                  >
+                    {format(copy.explore.readerTextStep, {
+                      step: clampedScale + 1,
+                      total: READER_FONT_SCALES.length,
+                    })}
+                  </span>
+                  <button
+                    type="button"
+                    className="reader__font-btn"
+                    data-reader-font="larger"
+                    aria-label={copy.explore.readerTextLarger}
+                    disabled={clampedScale === lastScale}
+                    onClick={() => applyScale(clampedScale + 1)}
+                  >
+                    <span aria-hidden="true">A+</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       }
     >

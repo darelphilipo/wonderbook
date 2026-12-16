@@ -436,21 +436,53 @@ test.describe('WonderBook explore feature', () => {
     expect(titleBox).not.toBeNull();
     expect(heroBox!.y).toBeLessThan(titleBox!.y);
 
-    // Text sizes live in one compact top bar beside the X, above the photo.
+    // The reader bar leads with one Back button on the left and keeps a
+    // favorite heart plus a compact Aa size toggle on the right, above the photo.
     const bar = dialog.locator('.reader__bar');
     await expect(bar).toBeVisible();
-    await expect(
-      bar.getByRole('group', { name: copy.explore.readerTextLabel }),
-    ).toBeVisible();
+    const back = bar.locator('[data-reader-back]');
+    const heart = bar.locator('[data-reader-favorite]');
+    const sizeToggle = bar.locator('[data-reader-size-toggle]');
+    await expect(back).toBeVisible();
+    await expect(back).toHaveText(copy.explore.readerBack);
+    await expect(heart).toBeVisible();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(sizeToggle).toBeVisible();
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    // The old 3-button A-/Size/A+ bar is gone until the Aa toggle is tapped.
+    await expect(dialog.locator('[data-reader-size-pop]')).toHaveCount(0);
+    await expect(dialog.locator('[data-reader-font]')).toHaveCount(0);
+
     const barBox = await bar.boundingBox();
     const closeBox = await dialog.locator('[data-overlay-close]').boundingBox();
     expect(barBox).not.toBeNull();
     expect(closeBox).not.toBeNull();
     expect(barBox!.y).toBeLessThan(heroBox!.y);
-    // The X shares the row with A−/A+ instead of floating on its own.
+    // The X shares the row with the bar controls instead of floating on its own.
     expect(closeBox!.y + closeBox!.height / 2).toBeGreaterThan(barBox!.y);
     expect(closeBox!.y + closeBox!.height / 2).toBeLessThan(
       barBox!.y + barBox!.height,
+    );
+
+    // Back on the left, then heart and Aa, then the X: all 56px kid targets
+    // that sit on one row without overlapping.
+    const backBox = await back.boundingBox();
+    const heartBox = await heart.boundingBox();
+    const sizeToggleBox = await sizeToggle.boundingBox();
+    expect(backBox).not.toBeNull();
+    expect(heartBox).not.toBeNull();
+    expect(sizeToggleBox).not.toBeNull();
+    expect(backBox!.x).toBeLessThan(heartBox!.x);
+    expect(heartBox!.x).toBeLessThan(sizeToggleBox!.x);
+    expect(sizeToggleBox!.x).toBeLessThan(closeBox!.x);
+    for (const box of [backBox!, heartBox!, sizeToggleBox!]) {
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.y + box.height).toBeLessThanOrEqual(barBox!.y + barBox!.height + 1);
+    }
+    expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(heartBox!.x + 1);
+    expect(heartBox!.x + heartBox!.width).toBeLessThanOrEqual(
+      sizeToggleBox!.x + 1,
     );
 
     // No tool row between the hook and the story: the text starts right after.
@@ -481,7 +513,20 @@ test.describe('WonderBook explore feature', () => {
       'explorer',
     );
 
-    // Both A−/A+ buttons are 56px+ kid targets.
+    // Compact Aa popover: one tap opens the size group with both 56px targets.
+    await sizeToggle.click();
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'true');
+    const pop = dialog.locator('[data-reader-size-pop]');
+    await expect(pop).toBeVisible();
+    await expect(
+      dialog.getByRole('group', { name: copy.explore.readerTextLabel }),
+    ).toBeVisible();
+    const popBox = await pop.boundingBox();
+    expect(popBox).not.toBeNull();
+    expect(popBox!.width).toBeLessThanOrEqual(sheetBox!.width);
+    await expect(dialog.locator('[data-reader-font-value]')).toHaveText(
+      'Size 2 of 4',
+    );
     for (const size of ['smaller', 'larger'] as const) {
       const box = await dialog
         .locator(`[data-reader-font="${size}"]`)
@@ -491,17 +536,45 @@ test.describe('WonderBook explore feature', () => {
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
 
+    // Escape closes only the popover, not the story.
+    await dialog.locator('[data-modal-bar]').click({ position: { x: 1, y: 1 } });
+    await expect(pop).toHaveCount(0);
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await sizeToggle.focus();
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(sizeToggle).toBeFocused();
+
     // A+ scales the story text; A− steps it back down below the baseline.
     const fontSize = () =>
       body.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
     const baseSize = await fontSize();
 
+    await sizeToggle.click();
     await dialog.locator('[data-reader-font="larger"]').click();
     expect(await fontSize()).toBeGreaterThan(baseSize);
 
     await dialog.locator('[data-reader-font="smaller"]').click();
     await dialog.locator('[data-reader-font="smaller"]').click();
     expect(await fontSize()).toBeLessThan(baseSize);
+
+    // Heart saves the story to favorites and the card star follows along; a
+    // tap outside the popover closes it without touching the story.
+    await expect(pop).toBeVisible();
+    await heart.click();
+    await expect(pop).toHaveCount(0);
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      shelf.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(
+      shelf.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'false');
 
     // Android / browser Back closes the reader instead of leaving the app.
     await page.goBack();
@@ -524,6 +597,13 @@ test.describe('WonderBook explore feature', () => {
         .locator('[data-reader-body]')
         .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
     ).toBeLessThan(baseSize);
+
+    // The left Back button closes the reader the same way Android Back does.
+    await dialog.locator('[data-reader-back]').click();
+    await expect(dialog).toBeHidden();
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"] [data-article-open]'),
+    ).toBeFocused();
   });
 
   test('modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text', async ({
@@ -711,6 +791,7 @@ test.describe('WonderBook explore feature', () => {
     expect(base.hook / base.body).toBeCloseTo(1.12, 2);
 
     // A+ grows the whole hierarchy, so the page keeps the same rhythm.
+    await dialog.locator('[data-reader-size-toggle]').click();
     await dialog.locator('[data-reader-font="larger"]').click();
     const bigger = await metrics();
     expect(bigger.body).toBeGreaterThan(base.body);

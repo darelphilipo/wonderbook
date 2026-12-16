@@ -6,7 +6,9 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX6b:** Polish Kid Mode ergonomics & affordances (remaining): (2) replace the 3-button `A-/Size/A+` reader header with `← Back` on the left plus a **Favorite heart** and compact **`Aa`** text-size toggle popover on the right; (4) flatten read-only preview pills so only tappable controls use 3D bevels; (5) add 3-4 tappable "Try these stories" chips on empty search results; add dual-viewport Playwright assertions. *(9) shipped as T-FIX6b-9.*
+- [ ] **T-FIX6b:** Polish Kid Mode ergonomics & affordances (remaining, split into the two small chunks below): (4) flatten read-only preview pills so only tappable controls use 3D bevels (tracked as T-FIX6b-11); (5) add 3-4 tappable "Try these stories" chips on empty search results (tracked as T-FIX6b-12). *(2 shipped as T-FIX6b-10; 9 shipped as T-FIX6b-9.)*
+- [ ] **T-FIX6b-11:** Flatten read-only preview pills in Kid Mode so only tappable controls use 3D bevels; add dual-viewport Playwright assertions. *(split from T-FIX6b item 4)*
+- [ ] **T-FIX6b-12:** Add 3-4 tappable "Try these stories" chips on empty search results (search text fills the query and shows stories); add dual-viewport Playwright assertions. *(split from T-FIX6b item 5)*
 - [ ] **T-QA1:** Add automated quality gates: (1) install `@axe-core/playwright` and add WCAG 2.x AA contrast/heading/alt checks to `e2e/smoke.spec.ts` on phone (`390x844`) and tablet (`1280x800`); (2) add `scripts/check-android-artifacts.mjs` to verify 16 KB ELF alignment on all `.so` files inside `.apk`/`.aab` and enforce size budgets (<30 MB Starter, <180 MB full); (3) add a lightweight `npm run audit:lighthouse` script that runs headless Lighthouse against `dist/` checking Performance >=90, Accessibility >=95, and CLS <0.1.
 - [ ] **T-LEARN1 (Curiosity Loop, Daily Discovery & Word to Know):** Rotate Today's Discovery deterministically by local date from bundled stories (100% offline); add 2 "Keep exploring" related story cards at the bottom of ArticleReader (tapping opens the next story at scrollTop 0); add a "Word to know" mini-glossary field (`glossary: { word, meaning }[]`) to ExploreArticle, populate 1-2 kid-simple definitions for all 12 Starter stories, and render them in ArticleReader. Add a chunky 56px "Surprise Me" random unread story button next to My favorites on Explore. Update dual-viewport Playwright tests (Phone 390x844 + Tablet 1024x768). Zero em dashes in Kid Mode copy.
 - [ ] **T-MASCOT1b:** Wire the remaining `peeking` pose over the Word-to-Know card once `T-LEARN1` ships and `celebrating` when a Quick Quiz star unlocks (`T6`); `T-MASCOT1a` already ships the component, pop-in, `teaching` and `magnifying`.
@@ -29,6 +31,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-FIX6b-10:** Reader bar now has a 56px `← Back` on the left plus a favorite heart and `Aa` size popover on the right; explore dual-viewport 27 pass, Back asserted.
 - [x] **T-POLISH1b-2b:** Parent Setup adds a 2-up Sound effects On/Off choice wired to `wonderbook.sound.v1` + `<html data-sound>`; parents dual-viewport 18 pass.
 - [x] **T-POLISH1b-2a:** `loadSoundMuted()` now caches the saved mute flag in memory (updated by `saveSoundMuted()`), so taps never re-read `localStorage`; sound spec asserts one boot read + zero tap reads on phone + tablet.
 - [x] **T-POLISH1b-1:** `Modal` now portals to `body` and marks `.app-shell` inert with stable `onClose` ref; sound button has static label + correct `aria-pressed`; reader text is primary ink; explore/sound/smoke pass.

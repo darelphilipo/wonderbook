@@ -482,14 +482,101 @@
   margin-top: 16px;
 }
 
-/* Reader top bar: A−/A+ text sizes sit in the pinned Modal bar beside the
-   shared 56px X, so long stories never slide text under the controls. */
-
-.reader__font {
+/* Reader top bar (T-FIX6b-10): one Back button on the left, then a favorite
+   heart and a compact Aa size toggle on the right. The A−/A+ controls stay
+   tucked in one small popover so the bar never crowds a phone screen. */
+.reader__nav {
   display: flex;
   flex: 1;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  min-width: 0;
+}
+
+.reader__back {
+  flex: none;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.reader__back svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.reader__bar-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.reader__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.reader__tool svg {
+  width: 22px;
+  height: 22px;
+}
+
+.reader__tool:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader__tool:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.reader__tool[aria-pressed='true'] {
+  border-color: var(--accent-gold-ink);
+  color: var(--accent-gold-ink);
+}
+
+.reader__size {
+  position: relative;
+  flex: none;
+}
+
+.reader__size-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: 0 8px 18px rgba(31, 26, 23, 0.18);
 }
 
 .reader__font-btn {
@@ -528,10 +615,12 @@
 
 .reader__font-value {
   flex: 1;
+  min-width: 78px;
   color: var(--ink-secondary);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   text-align: center;
 }
 
