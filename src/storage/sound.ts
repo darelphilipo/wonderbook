@@ -10,8 +10,18 @@ const STORAGE_KEY = 'wonderbook.sound.v1';
 
 export type SoundState = 'on' | 'off';
 
-/** `true` when the kid (or a grown-up) muted the whole app. */
-export function loadSoundMuted(): boolean {
+/**
+ * In-memory mirror of the saved flag (T-POLISH1b-2a).
+ *
+ * Every kid tap asks `playSound()` whether audio is muted, so reading
+ * `localStorage` each time would add synchronous main-thread work to the exact
+ * moment a low-end phone should feel instant. We read storage once, keep the
+ * answer here, and update it whenever the switch is saved. `null` means
+ * "not read yet", so a cold start still honours the saved choice.
+ */
+let cachedMuted: boolean | null = null;
+
+function readStoredMuted(): boolean {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === 'off';
   } catch {
@@ -19,7 +29,14 @@ export function loadSoundMuted(): boolean {
   }
 }
 
+/** `true` when the kid (or a grown-up) muted the whole app. */
+export function loadSoundMuted(): boolean {
+  if (cachedMuted === null) cachedMuted = readStoredMuted();
+  return cachedMuted;
+}
+
 export function saveSoundMuted(muted: boolean): void {
+  cachedMuted = muted;
   try {
     window.localStorage.setItem(STORAGE_KEY, muted ? 'off' : 'on');
   } catch {

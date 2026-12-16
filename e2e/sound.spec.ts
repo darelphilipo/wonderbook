@@ -8,6 +8,10 @@ type SoundProbe = {
   __soundErrors: string[];
 };
 
+type ReadProbe = {
+  __soundKeyReads: number;
+};
+
 const article = STARTER_ARTICLES[0];
 
 test.describe('WonderBook bundled earcons', () => {
@@ -179,5 +183,63 @@ test.describe('WonderBook bundled earcons', () => {
 
     expect(pageErrors).toEqual([]);
     expect((await getProbe()).errors).toEqual([]);
+  });
+
+  test('keeps the mute flag in memory so taps never re-read storage', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as ReadProbe;
+      probe.__soundKeyReads = 0;
+
+      const originalGetItem = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (key: string) {
+        if (key === 'wonderbook.sound.v1') probe.__soundKeyReads += 1;
+        return originalGetItem.call(this, key);
+      };
+    });
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const mute = page.locator('[data-sound-toggle]');
+    await expect(mute).toHaveAttribute('data-sound-state', 'on');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+
+    const readCount = () =>
+      page.evaluate(
+        () => (window as unknown as ReadProbe).__soundKeyReads,
+      );
+    const readsAtBoot = await readCount();
+    // The saved choice is read once at cold start, not on every sound check.
+    expect(readsAtBoot).toBeLessThanOrEqual(1);
+
+    // A handful of real taps (favorite, story, discovery, mute) play audio.
+    const favorite = page.locator(`[data-favorite-toggle="${article.id}"]`);
+    await favorite.click();
+    await page.waitForTimeout(90);
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    await page.waitForTimeout(90);
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const discovery = page.getByRole('dialog', {
+      name: copy.discovery.storyTitle,
+    });
+    await expect(discovery).toBeVisible();
+    await page.goBack();
+    await expect(discovery).toBeHidden();
+
+    // Muting + unmuting updates the memory cache instead of reading it back.
+    await mute.click();
+    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    await mute.click();
+    await expect(mute).toHaveAttribute('data-sound-state', 'on');
+    await page.waitForTimeout(90);
+    await favorite.click();
+
+    expect(await readCount()).toBe(readsAtBoot);
   });
 });

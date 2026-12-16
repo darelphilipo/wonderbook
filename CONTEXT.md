@@ -60,6 +60,7 @@
 - **Modal portal & sound semantics (T-POLISH1b-1):** `Modal` renders via `createPortal(..., document.body)` and toggles `inert` on `.app-shell` only while any modal is open, with `onClose` held in a ref (deps `[]`) so re-renders never break opener focus return; the header sound toggle keeps a static `aria-label` ("Sound") and `aria-pressed` mirrors sound-on (`data-sound-state` drives CSS), and `.reader__text`/body use `--ink-primary`; explore test asserts portal/inert/focus + X alignment at Extra large text.
 
 - **US spelling & credit resilience (T-POLISH1a):** Starter story text now uses US spellings (`meters`, `kilometers`, `tons`, `leveled`, `recognize`); Explore's copy test statically rejects British variants. `ParentsGate` parses each bundled photo credit independently and skips malformed entries (error only when no valid credits remain), asserted on phone + tablet with Back close.
+- **Sound cache (T-POLISH1b-2a):** `src/storage/sound.ts` keeps a module-level `cachedMuted` (`null` until first read) so `playSound()` never hits `localStorage` on each tap; `saveSoundMuted()` updates the cache before persisting and still swallows storage errors. `e2e/sound.spec.ts` spies on `Storage.prototype.getItem` to assert one cold-start read and zero during taps/mute toggles on phone + tablet.
 
 ## Known Roadblocks & Gotchas
 - **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.
