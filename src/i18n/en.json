@@ -264,6 +264,13 @@
     "creditsLoading": "Loading photo credits...",
     "creditsError": "Photo credits could not be loaded right now.",
     "creditMeta": "by {author} · {license}",
+    "resetTitle": "Reset local data",
+    "resetBody": "Delete all saved stories, favorites, drawings, fact cards and grown-up settings from this device.",
+    "resetButton": "Reset local data",
+    "resetConfirm": "Delete all saved data on this device? This cannot be undone.",
+    "resetConfirmButton": "Yes, delete all",
+    "resetCancelButton": "Keep my data",
+    "resetError": "Could not reset saved data right now.",
     "close": "Back to stories"
   }
 }

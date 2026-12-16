@@ -817,4 +817,161 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         .getByRole('radio', { name: copy.setup.textSizes.xlarge }),
     ).toBeChecked();
   });
+
+  test('local data reset asks first, clears every WonderBook key and returns to setup', async ({
+    page,
+  }) => {
+    const seededKeys = [
+      'wonderbook.favorites.v1',
+      'wonderbook.read.v1',
+      'wonderbook.sound.v1',
+      'wonderbook.notebook.v1',
+      'wonderbook.cards.v1',
+    ];
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem('wonderbook.sound.v1', 'off');
+      window.localStorage.setItem(
+        'wonderbook.notebook.v1',
+        JSON.stringify({ paper: 'cream', strokes: [] }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({
+          version: 1,
+          cards: [
+            {
+              id: 'card-1',
+              title: 'Snow Leopard',
+              speed: 4,
+              size: 3,
+              habitat: 'High mountains',
+              funFact: 'It can leap far across the rocks.',
+              createdAt: 1000,
+            },
+          ],
+        }),
+      );
+      window.localStorage.setItem('unrelated.key', 'keep me');
+    });
+    await page.goto('/');
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    const unlock = async () => {
+      await trigger.click();
+      await expect(dialog).toBeVisible();
+      const input = dialog.getByRole('textbox');
+      const question = await dialog.locator('label').innerText();
+      const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+      expect(numbers).not.toBeNull();
+      await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+      await dialog
+        .getByRole('button', { name: copy.parents.submit })
+        .click();
+      await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    };
+    const storedKeys = () =>
+      page.evaluate(() =>
+        Object.keys(window.localStorage).filter((key) =>
+          key.startsWith('wonderbook.'),
+        ),
+      );
+
+    await unlock();
+
+    const reset = page.locator('[data-parents-reset]');
+    await expect(reset).toBeVisible();
+    await expect(reset).not.toContainText('—');
+    await expect(reset).toContainText(copy.parents.resetBody);
+
+    const resetButton = page.locator('[data-parents-reset-button]');
+    const buttonBox = await resetButton.boundingBox();
+    expect(buttonBox).not.toBeNull();
+    expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
+    const resetBox = await reset.boundingBox();
+    const viewport = page.viewportSize();
+    expect(resetBox).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(resetBox!.x).toBeGreaterThanOrEqual(0);
+    expect(resetBox!.x + resetBox!.width).toBeLessThanOrEqual(viewport!.width);
+    expect(
+      await dialog
+        .locator('[data-modal-body]')
+        .evaluate((node) => node.scrollWidth - node.clientWidth),
+    ).toBeLessThanOrEqual(1);
+
+    // First tap only asks; cancel keeps every saved key in place.
+    await resetButton.click();
+    const confirm = page.locator('[data-parents-reset-confirm]');
+    await expect(confirm).toBeVisible();
+    await expect(confirm).toContainText(copy.parents.resetConfirm);
+    await expect(page.locator('[data-parents-reset-cancel]')).toBeFocused();
+    const cancel = page.locator('[data-parents-reset-cancel]');
+    const confirmButton = page.locator('[data-parents-reset-confirm-button]');
+    for (const control of [cancel, confirmButton]) {
+      const box = await control.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    expect(await storedKeys()).toEqual(expect.arrayContaining(seededKeys));
+
+    await cancel.click();
+    await expect(confirm).toHaveCount(0);
+    await expect(confirmButton).toHaveCount(0);
+    expect(await storedKeys()).toEqual(
+      expect.arrayContaining(seededKeys),
+    );
+
+    // Arming the reset and pressing Back closes Parents' Corner, never deletes.
+    await resetButton.click();
+    await expect(confirm).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    expect(await storedKeys()).toEqual(
+      expect.arrayContaining(seededKeys),
+    );
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+
+    // Reopen behind the gate, confirm, and every WonderBook key is cleared.
+    await unlock();
+    await resetButton.click();
+    await confirmButton.click();
+
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'regular',
+    );
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+    expect(await storedKeys()).toEqual([]);
+    expect(
+      await page.evaluate(() => window.localStorage.getItem('unrelated.key')),
+    ).toBe('keep me');
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.preferences.v1'),
+      ),
+    ).toBeNull();
+
+    // A fresh cold start on the same device opens first-launch setup again.
+    const freshPage = await page.context().newPage();
+    await freshPage.goto('/');
+    const freshSetup = freshPage.locator('[data-parent-setup]');
+    await expect(freshSetup).toBeVisible();
+    await expect(
+      freshPage.getByRole('heading', { level: 1, name: copy.setup.title }),
+    ).toBeVisible();
+    await freshPage.close();
+  });
 });

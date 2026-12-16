@@ -20,6 +20,7 @@ import { requestAppExit } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
 import { playSound, preloadSounds } from './platform/sound';
 import {
+  DEFAULT_PREFERENCES,
   applyTextSize,
   loadPreferences,
   savePreferences,
@@ -177,6 +178,16 @@ export default function App() {
     },
     [preferences],
   );
+
+  // Local data reset clears storage in Parents' Corner; mirror that in memory
+  // so the app returns to first-launch setup without keeping stale preferences.
+  const resetLocalData = useCallback(() => {
+    setStoryOpen(false);
+    setActiveTab('explore');
+    setSoundMuted(false);
+    setPreferences({ ...DEFAULT_PREFERENCES });
+    setParentsOpen(false);
+  }, []);
 
   // Keep <html data-text-size> in sync with the grown-up's saved choice.
   useEffect(() => {
@@ -359,6 +370,7 @@ export default function App() {
           readingLevel={preferences.readingLevel}
           textSize={preferences.textSize}
           onPreferencesChange={updatePreferences}
+          onLocalReset={resetLocalData}
         />
       )}
 
