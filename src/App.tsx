@@ -10,6 +10,7 @@ import {
 import { DiscoveryStory } from './components/DiscoveryStory';
 import { todaysDiscovery } from './content/explore';
 import { ExploreShelf } from './components/ExploreShelf';
+import { FieldNotebook } from './components/FieldNotebook';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
@@ -314,8 +315,8 @@ export default function App() {
           )}
 
           {/* Explore has real shelves now, so the feature chips only pad the
-              other tabs until T7/T8/T9 land their own content. */}
-          {tabId !== 'explore' && (
+              tabs still waiting on their own content (T7/T8). */}
+          {tabId !== 'explore' && tabId !== 'notebook' && (
             <ul className="panel__chips">
               {tab.chips.map((chip) => (
                 <li key={chip} className="chip">
@@ -327,6 +328,8 @@ export default function App() {
 
           {tabId === 'explore' ? (
             <ExploreShelf readingLevel={preferences.readingLevel} />
+          ) : tabId === 'notebook' ? (
+            <FieldNotebook />
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">

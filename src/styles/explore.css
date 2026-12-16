@@ -1341,3 +1341,207 @@
     font-size: 3rem;
   }
 }
+
+/* ---------- Field Notebook drawing page (T9a) ---------- */
+
+.notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notebook__board {
+  display: flex;
+  /* Phone: paper on top, tool rows below so thumbs rest near the tools. */
+  flex-direction: column-reverse;
+  gap: 12px;
+  min-width: 0;
+}
+
+.notebook__stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--paper, var(--surface-card));
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.notebook__canvas {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 38vh, 420px);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.notebook__hint {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+.notebook__rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.notebook__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.notebook__group--actions {
+  flex: 1 1 100%;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.notebook__swatch,
+.notebook__tool {
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border-radius: 50%;
+}
+
+.notebook__swatch--paper {
+  border-radius: 16px;
+}
+
+.notebook__swatch-dot {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(31, 26, 23, 0.28);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4);
+}
+
+.notebook__swatch--paper .notebook__swatch-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.notebook__swatch[aria-pressed='true'],
+.notebook__tool[aria-pressed='true'] {
+  border-color: var(--accent-gold-ink);
+  background: var(--surface-raised);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    0 0 0 3px color-mix(in srgb, var(--accent-gold) 55%, transparent);
+}
+
+.notebook__tool {
+  color: var(--ink-secondary);
+}
+
+.notebook__tool svg {
+  width: 24px;
+  height: 24px;
+}
+
+.notebook__brush-dot {
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.notebook__action {
+  flex: 1 1 0;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.notebook__action svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notebook__action:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.notebook__action:disabled:active {
+  transform: none;
+}
+
+.notebook button:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.notebook__status {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.notebook__confirm {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.notebook__confirm-btn {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .notebook__board {
+    display: grid;
+    grid-template-columns: 238px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .notebook__rail {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .notebook__group {
+    gap: 6px;
+  }
+
+  .notebook__group--actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    margin-top: 0;
+  }
+
+  .notebook__action {
+    flex: 1 1 0;
+    padding: 10px 8px;
+    font-size: 0.88rem;
+  }
+
+  .notebook__stage {
+    display: flex;
+  }
+
+  .notebook__canvas {
+    height: clamp(420px, 58vh, 620px);
+  }
+}
