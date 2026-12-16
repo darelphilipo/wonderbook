@@ -54,6 +54,51 @@ test.describe('WonderBook explore feature', () => {
     }
   });
 
+  test('discovery banner stays compact so stories show above the fold', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(hero).toBeVisible();
+    const heroBox = await hero.boundingBox();
+    const photoBox = await hero
+      .getByRole('img', { name: copy.discovery.photoAlt })
+      .boundingBox();
+    const titleBox = await hero.locator('.hero-card__title').boundingBox();
+    const ctaBox = await hero
+      .getByRole('button', { name: copy.discovery.cta })
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(photoBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(ctaBox).not.toBeNull();
+
+    // The banner stays a horizontal strip with a 56px Read story target.
+    expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
+    expect(ctaBox!.height).toBeGreaterThanOrEqual(56);
+
+    if (testInfo.project.name === 'phone') {
+      expect(heroBox!.height).toBeLessThanOrEqual(110);
+      expect(photoBox!.width).toBeLessThanOrEqual(72);
+
+      // The first story card peeks above the bottom bar on a 390x844 phone.
+      const navBox = await page.locator('.tabbar').boundingBox();
+      const firstCardBox = await page
+        .locator('[data-article-card]')
+        .first()
+        .boundingBox();
+      expect(navBox).not.toBeNull();
+      expect(firstCardBox).not.toBeNull();
+      expect(firstCardBox!.y).toBeLessThan(navBox!.y);
+      expect(navBox!.y - firstCardBox!.y).toBeGreaterThanOrEqual(56);
+    } else {
+      // Tablet keeps the roomy Discovery card with its large framed photo.
+      expect(heroBox!.height).toBeGreaterThanOrEqual(200);
+      expect(photoBox!.width).toBeGreaterThanOrEqual(150);
+    }
+  });
+
   test('explore shelf searches, filters, reads a story and keeps favorites', async ({
     page,
   }, testInfo) => {
