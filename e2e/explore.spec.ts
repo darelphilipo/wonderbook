@@ -292,8 +292,8 @@ test.describe('WonderBook explore feature', () => {
     let dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
 
-    // Full-screen reading view: fills a phone, a centered 760px sheet on
-    // tablets, with a pinned solid top bar above a separate scrolling body.
+    // Full-screen reading view: fills a phone, a centered 920px reading sheet
+    // on tablets, with a pinned solid top bar above a separate scrolling body.
     await expect(dialog).toHaveAttribute('data-modal-variant', 'fullscreen');
     const sheetBox = await dialog.boundingBox();
     expect(sheetBox).not.toBeNull();
@@ -306,7 +306,7 @@ test.describe('WonderBook explore feature', () => {
       expect(sheetBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
       expect(sheetBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
     } else {
-      expect(sheetBox!.width).toBeLessThanOrEqual(760);
+      expect(sheetBox!.width).toBeLessThanOrEqual(920);
       expect(sheetBox!.height).toBeGreaterThanOrEqual(TABLET.height - 1);
       expect(
         Math.abs(sheetBox!.x - (TABLET.width - sheetBox!.width) / 2),

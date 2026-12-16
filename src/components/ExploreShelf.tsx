@@ -334,6 +334,7 @@ function ArticleReader({
       onClose={onClose}
       resetKey={article.id}
       barClassName="reader__bar"
+      panelClassName="overlay__panel--reader"
       topBar={
         <div
           className="reader__font"

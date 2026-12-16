@@ -18,6 +18,7 @@ export default defineConfig({
   projects: [
     {
       name: 'phone',
+      testIgnore: /tablet-wide\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 390, height: 844 },
@@ -28,11 +29,24 @@ export default defineConfig({
     },
     {
       name: 'tablet',
+      testIgnore: /tablet-wide\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1024, height: 768 },
         deviceScaleFactor: 1,
         isMobile: true,
+        hasTouch: true,
+      },
+    },
+    {
+      /* 1280x800 landscape Android tablet: only the wide-layout spec runs here
+         so the rest of the suite keeps its fast phone + tablet matrix. */
+      name: 'tablet-wide',
+      testMatch: /tablet-wide\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        deviceScaleFactor: 1,
         hasTouch: true,
       },
     },

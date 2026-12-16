@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-TABLET1:** Fix Android 15/16 edge-to-edge safe areas and tablet landscape layout: (1) apply `var(--safe-area-inset-top, env(safe-area-inset-top, 0px))` padding to the top header, left nav rail, and full-screen overlays, and `var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))` + extra bottom padding to scroll containers so status bar/lock/taskbar never overlap; (2) expand Explore main content on `>= 900px` to `width: 100%; max-width: 1320px; margin: 0 auto` with `grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))` (eliminating right-side dead space); (3) widen tablet `ArticleReader` (`max-width: 920px` or 2-column spread) and set hero photo `object-position: center 25%` so animal heads are not cropped; (4) add a `1280x800` Playwright tablet-wide assertion with simulated safe-area insets verifying zero header/taskbar overlap and >=85% horizontal width usage.
 - [ ] **T-MASCOT1b:** Wire the remaining `peeking` pose over the Word-to-Know card once `T-LEARN1` ships and `celebrating` when a Quick Quiz star unlocks (`T6`); `T-MASCOT1a` already ships the component, pop-in, `teaching` and `magnifying`.
 - [ ] **T-SOUND1b:** Wire the remaining `rex-pop` and `celebration` earcons to the `RexMascot` pop-in (T-MASCOT1a) and Quick Quiz star unlock (T6) once those surfaces ship; the preloaded player, mute state and other 7 sounds are already live from T-SOUND1a.
 - [ ] **T-FIX6b:** Polish Kid Mode ergonomics & affordances (remaining): (2) replace the 3-button `A-/Size/A+` reader header with `← Back` on the left plus a **Favorite heart** and compact **`Aa`** text-size toggle popover on the right; (3) hide the Kid Mode header Mute button until audio (`T5b-3`/`T7`) ships (reconcile with T-SOUND1a earcons/tests); (4) flatten read-only preview pills so only tappable controls use 3D bevels; (5) add 3-4 tappable "Try these stories" chips on empty search results; add dual-viewport Playwright assertions. *(9) shipped as T-FIX6b-9.*
@@ -33,6 +32,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-TABLET1:** Edge-to-edge safe-area padding on header, left rail and overlays, 1320px Explore column with auto-fill cards, 920px tablet reader with head-safe hero crop; new `tablet-wide` 1280x800 spec passes with simulated insets.
 - [x] **T-FIX-R3:** Sound-on header button is solid brass with `#1f1912` ink (9.8:1) and the active tab pill snaps so only one tab is ever highlighted; smoke 18 pass on phone + tablet.
 - [x] **T-FIX6b-9:** Reader title (1.65x, line-height 1.15), hook (1.12x) and body now step together with `A−/A+`, and the category label is a flat uppercase eyebrow above the title; dual-viewport explore 24 pass, Back asserted.
 - [x] **T-FIX6b-1:** Today's Discovery is now a slim horizontal phone banner (64px photo, 56px Read story, 93px tall) so the first story card sits above the fold; dual-viewport explore 22 pass, Back asserted.

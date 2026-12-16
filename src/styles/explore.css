@@ -453,6 +453,8 @@
   aspect-ratio: 16 / 9;
   max-height: 220px;
   object-fit: cover;
+  /* Keep tall animal heads in frame instead of cropping at the eyes. */
+  object-position: center 25%;
 }
 
 /* Phone: a calm photo banner instead of a tall plate, so the story text starts
@@ -625,7 +627,9 @@
   }
 
   .shelf__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Fill the wider tablet column instead of leaving dead space on the right:
+       2 cards at 1024px, 3 at 1280px. */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 16px;
   }
 

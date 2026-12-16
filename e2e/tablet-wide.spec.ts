@@ -1,0 +1,145 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { STARTER_ARTICLES } from '../src/content/explore';
+import { copy, seedKidMode } from './helpers';
+
+/** 1280x800 landscape Android tablet, run only by the `tablet-wide` project. */
+const WIDE = { width: 1280, height: 800 };
+
+/** Pretend the screen has a status bar, gesture bar and side cutouts. */
+const SIMULATED_INSETS = {
+  top: '32px',
+  right: '16px',
+  bottom: '28px',
+  left: '16px',
+};
+
+async function applyInsetSimulation(page: Page) {
+  await page.addStyleTag({
+    content: `
+      :root {
+        --safe-area-inset-top: ${SIMULATED_INSETS.top};
+        --safe-area-inset-right: ${SIMULATED_INSETS.right};
+        --safe-area-inset-bottom: ${SIMULATED_INSETS.bottom};
+        --safe-area-inset-left: ${SIMULATED_INSETS.left};
+      }
+    `,
+  });
+}
+
+test.describe('WonderBook wide tablet layout', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('keeps header, rail and content clear of safe areas and fills the width', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await applyInsetSimulation(page);
+
+    const topbar = page.locator('.topbar');
+    const wordmark = page.locator('.wordmark');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    const content = page.locator('.content');
+
+    const barBox = (await topbar.boundingBox())!;
+    const markBox = (await wordmark.boundingBox())!;
+    const navBox = (await nav.boundingBox())!;
+    const contentBox = (await content.boundingBox())!;
+
+    // Status bar: the header pads its own height and its wordmark sits below it.
+    const barPadding = await topbar.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        top: parseFloat(style.paddingTop),
+        left: parseFloat(style.paddingLeft),
+      };
+    });
+    expect(barPadding.top).toBeGreaterThanOrEqual(32);
+    expect(barPadding.left).toBeGreaterThanOrEqual(16);
+    expect(markBox.y).toBeGreaterThanOrEqual(barBox.y + 32);
+
+    // Left rail: clear of the status bar, side cutout and gesture bar.
+    const navPadding = await nav.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        top: parseFloat(style.paddingTop),
+        bottom: parseFloat(style.paddingBottom),
+        left: parseFloat(style.paddingLeft),
+      };
+    });
+    expect(navPadding.top).toBeGreaterThanOrEqual(32);
+    expect(navPadding.bottom).toBeGreaterThanOrEqual(28);
+    expect(navPadding.left).toBeGreaterThanOrEqual(16);
+
+    const firstTab = (await nav
+      .locator('.tabbar__button')
+      .first()
+      .boundingBox())!;
+    const lastTab = (await nav.locator('.tabbar__button').last().boundingBox())!;
+    expect(firstTab.y).toBeGreaterThanOrEqual(navBox.y + 32);
+    expect(lastTab.y + lastTab.height).toBeLessThanOrEqual(
+      navBox.y + navBox.height - 28,
+    );
+
+    // No dead space: Explore uses at least 85% of the screen width and the page
+    // never scrolls sideways.
+    expect(contentBox.width / WIDE.width).toBeGreaterThanOrEqual(0.85);
+    const shelfBox = (await page.locator('[data-explore-shelf]').boundingBox())!;
+    expect(shelfBox.x + shelfBox.width).toBeLessThanOrEqual(WIDE.width - 16);
+    const overflow = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      width: window.innerWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
+
+    // A 1280px column fits three story cards side by side, not two.
+    const columns = await page
+      .locator('.shelf__grid')
+      .evaluate((node) => {
+        const value = getComputedStyle(node).gridTemplateColumns;
+        return value.split(' ').filter(Boolean).length;
+      });
+    expect(columns).toBeGreaterThanOrEqual(3);
+
+    // Subject tiles stay on one row so the first story card rides high.
+    await expect(page.locator('.shelf-cat')).toHaveCount(4);
+  });
+
+  test('opens a wide reading sheet with uncropped heads and Back closes it', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    const sheet = (await dialog.boundingBox())!;
+    expect(sheet.width).toBeGreaterThan(880);
+    expect(sheet.width).toBeLessThanOrEqual(921);
+    expect(
+      Math.abs(sheet.x - (WIDE.width - sheet.width) / 2),
+    ).toBeLessThan(2);
+    expect(sheet.height).toBeGreaterThanOrEqual(WIDE.height - 1);
+
+    // Hero photo keeps animal heads in frame instead of cropping at the eyes.
+    const position = await page
+      .locator('[data-reader-photo="blue-whale"]')
+      .evaluate((node) => getComputedStyle(node).objectPosition);
+    expect(position.startsWith('50% 25%')).toBe(true);
+
+    await page.goBack();
+    await expect(dialog).toHaveCount(0);
+    await expect(shelf).toBeVisible();
+  });
+});
