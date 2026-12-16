@@ -77,11 +77,11 @@ test.describe('WonderBook bundled earcons', () => {
       expect(clip.size, `${clip.id}.mp3 should not be empty`).toBeGreaterThan(0);
     }
 
-    // Sound starts on and the header button reads as active.
+    // Sound starts on and the header button reads as pressed with one label.
     const mute = page.locator('[data-sound-toggle]');
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.turnOff);
+    await expect(mute).toHaveAttribute('aria-pressed', 'true');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
 
     // Favorite on/off uses two distinct clips.
     const favorite = page.locator(
@@ -138,8 +138,8 @@ test.describe('WonderBook bundled earcons', () => {
     // Muting flips the clear header state and silences every earcon.
     await mute.click();
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(mute).toHaveAttribute('aria-pressed', 'true');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.turnOn);
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
     const playsWhileMuted = (await getProbe()).plays.length;
 
@@ -156,7 +156,8 @@ test.describe('WonderBook bundled earcons', () => {
     // Mute survives a cold reload, still playing nothing.
     await page.reload();
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(mute).toHaveAttribute('aria-pressed', 'true');
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
 
     await favorite.click();
@@ -166,7 +167,8 @@ test.describe('WonderBook bundled earcons', () => {
     // Unmuting saves 'on' and confirms with a quiet tap.
     await mute.click();
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(mute).toHaveAttribute('aria-pressed', 'true');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
     expect(
       await page.evaluate(() =>

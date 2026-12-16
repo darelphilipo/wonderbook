@@ -262,8 +262,8 @@ test.describe('WonderBook app shell', () => {
     const mute = page.locator('[data-sound-toggle]');
     const parentsLock = page.getByRole('button', { name: copy.parents.open });
     await expect(mute).toBeVisible();
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.turnOff);
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
+    await expect(mute).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
 
     // Both topbar controls stay chunky 56px targets and share one row.
@@ -278,10 +278,10 @@ test.describe('WonderBook app shell', () => {
       page.viewportSize()!.width,
     );
 
-    // One tap mutes the whole app and the label describes the next action.
+    // One tap mutes the whole app; the label stays static and pressed flips.
     await mute.click();
-    await expect(mute).toHaveAttribute('aria-pressed', 'true');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.turnOn);
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
 
     // Mute is saved locally so the next cold start keeps it.

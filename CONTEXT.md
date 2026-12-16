@@ -57,6 +57,8 @@
 
 - **Reader photo alt & gate rest (T-FIX4b):** Every Starter story ships a kid-simple `photoAlt` (read by `articlePhotoAlt()` with a title fallback), and `ArticleReader` now passes it to the hero image instead of `alt=""` (card photos stay decorative beside the card title). `ParentsGate` counts wrong answers and, after 3 in a row, disables the input/submit for 30 seconds with a `role="status"` countdown; the lockout end time lives in a module-level `gateLockedUntil` so closing/Back and reopening the gate does not skip it, and it clears on expiry or unlock.
 
+- **Modal portal & sound semantics (T-POLISH1b-1):** `Modal` renders via `createPortal(..., document.body)` and toggles `inert` on `.app-shell` only while any modal is open, with `onClose` held in a ref (deps `[]`) so re-renders never break opener focus return; the header sound toggle keeps a static `aria-label` ("Sound") and `aria-pressed` mirrors sound-on (`data-sound-state` drives CSS), and `.reader__text`/body use `--ink-primary`; explore test asserts portal/inert/focus + X alignment at Extra large text.
+
 - **US spelling & credit resilience (T-POLISH1a):** Starter story text now uses US spellings (`meters`, `kilometers`, `tons`, `leveled`, `recognize`); Explore's copy test statically rejects British variants. `ParentsGate` parses each bundled photo credit independently and skips malformed entries (error only when no valid credits remain), asserted on phone + tablet with Back close.
 
 ## Known Roadblocks & Gotchas

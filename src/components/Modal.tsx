@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { OverlayCloseButton, dismissOnBackdrop } from './OverlayChrome';
 
@@ -27,6 +28,17 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+/** Counts open modals so the app shell stays inert until the last one closes. */
+let openModalCount = 0;
+let previousBodyOverflow = '';
+
+function setAppShellInert(inert: boolean): void {
+  const shell = document.querySelector<HTMLElement>('.app-shell');
+  if (!shell) return;
+  if (inert) shell.setAttribute('inert', '');
+  else shell.removeAttribute('inert');
+}
+
 /**
  * One shared accessible overlay for stories, the reader and Parents' Corner.
  * `fullscreen` fills the phone screen and shows a centered full-height sheet on
@@ -47,6 +59,8 @@ export function Modal({
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useOverlayHistory(true, onClose);
 
@@ -64,12 +78,16 @@ export function Modal({
       panel.focus({ preventScroll: true });
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    openModalCount += 1;
+    if (openModalCount === 1) {
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      setAppShellInert(true);
+    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== 'Tab' || !panel) return;
@@ -101,11 +119,20 @@ export function Modal({
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      const opener = openerRef.current;
-      if (opener?.isConnected) opener.focus();
+      openModalCount = Math.max(0, openModalCount - 1);
+      if (openModalCount === 0) {
+        document.body.style.overflow = previousBodyOverflow;
+        setAppShellInert(false);
+        const opener = openerRef.current;
+        if (opener?.isConnected) opener.focus();
+      } else {
+        // Another modal is still stacked below: hand focus back to its panel.
+        const panels =
+          document.querySelectorAll<HTMLElement>('.overlay__panel');
+        panels[panels.length - 1]?.focus({ preventScroll: true });
+      }
     };
-  }, [onClose]);
+  }, []);
 
   useEffect(() => {
     if (resetKey === undefined) return;
@@ -128,7 +155,7 @@ export function Modal({
     .join(' ');
   const barClass = ['modal__bar', barClassName].filter(Boolean).join(' ');
 
-  return (
+  return createPortal(
     <div
       className={`overlay${isFullscreen ? ' overlay--fullscreen' : ''}`}
       data-modal-variant={variant}
@@ -161,6 +188,7 @@ export function Modal({
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

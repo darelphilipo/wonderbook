@@ -7,8 +7,7 @@
     "closeOverlay": "Close"
   },
   "sound": {
-    "turnOn": "Turn sound on",
-    "turnOff": "Turn sound off"
+    "label": "Sound"
   },
   "setup": {
     "eyebrow": "Grown-ups' setup",

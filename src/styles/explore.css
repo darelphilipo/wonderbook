@@ -536,7 +536,12 @@
 }
 
 .reader__text {
+  color: var(--ink-primary);
   font-size: var(--reader-font-size);
+}
+
+.reader__text .reader__body {
+  color: inherit;
 }
 
 /* ---------- Rex the field-guide mascot (T-MASCOT1a) ---------- */

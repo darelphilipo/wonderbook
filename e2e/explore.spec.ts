@@ -526,6 +526,108 @@ test.describe('WonderBook explore feature', () => {
     ).toBeLessThan(baseSize);
   });
 
+  test('modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const opener = page.locator(
+      '[data-article-card="blue-whale"] [data-article-open]',
+    );
+    await opener.click();
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // The portal sits outside the shell, so marking the shell inert never
+    // locks out the open dialog while background controls stay unreachable.
+    const placement = await dialog.evaluate((panel) => ({
+      insideShell: panel.closest('.app-shell') !== null,
+      portalParentIsBody: panel.parentElement?.parentElement === document.body,
+      shellInert:
+        document.querySelector('.app-shell')?.hasAttribute('inert') ?? false,
+      dialogInert: panel.closest('[inert]') !== null,
+    }));
+    expect(placement.insideShell).toBe(false);
+    expect(placement.portalParentIsBody).toBe(true);
+    expect(placement.shellInert).toBe(true);
+    expect(placement.dialogInert).toBe(false);
+
+    // Story text reads in primary ink instead of faded secondary ink.
+    const inkPrimary = await computedToken(page, '--ink-primary');
+    await expect
+      .poll(() =>
+        dialog
+          .locator('[data-reader-text]')
+          .evaluate((node) => getComputedStyle(node).color),
+      )
+      .toBe(inkPrimary);
+    expect(
+      await dialog
+        .locator('[data-reader-body]')
+        .evaluate((node) => getComputedStyle(node).color),
+    ).toBe(inkPrimary);
+
+    // At Extra large text the shared 56px X stays aligned in the top bar.
+    const close = dialog.locator('[data-overlay-close]');
+    const closeBox = await close.boundingBox();
+    const barBox = await dialog.locator('[data-modal-bar]').boundingBox();
+    const panelBox = await dialog.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(barBox).not.toBeNull();
+    expect(panelBox).not.toBeNull();
+    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.x).toBeGreaterThanOrEqual(panelBox!.x - 1);
+    expect(closeBox!.x + closeBox!.width).toBeLessThanOrEqual(
+      panelBox!.x + panelBox!.width + 1,
+    );
+    expect(closeBox!.y).toBeGreaterThanOrEqual(barBox!.y - 1);
+    expect(closeBox!.y + closeBox!.height).toBeLessThanOrEqual(
+      barBox!.y + barBox!.height + 1,
+    );
+    expect(
+      Math.abs(
+        closeBox!.y +
+          closeBox!.height / 2 -
+          (barBox!.y + barBox!.height / 2),
+      ),
+    ).toBeLessThanOrEqual(2);
+
+    // Escape closes the portal, lifts inert, and returns focus to the opener.
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+    expect(
+      await page
+        .locator('.app-shell')
+        .evaluate((shell) => shell.hasAttribute('inert')),
+    ).toBe(false);
+
+    // Android/browser Back still closes the portal and restores focus.
+    await opener.click();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+
   test('reader title and hook step with the text size under a flat eyebrow', async ({
     page,
   }) => {

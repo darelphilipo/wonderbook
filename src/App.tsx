@@ -203,10 +203,8 @@ export default function App() {
             className="sound-toggle wb-btn wb-btn--ghost"
             data-sound-toggle
             data-sound-state={soundMuted ? 'muted' : 'on'}
-            aria-pressed={soundMuted}
-            aria-label={
-              soundMuted ? copy.sound.turnOn : copy.sound.turnOff
-            }
+            aria-pressed={!soundMuted}
+            aria-label={copy.sound.label}
             onClick={toggleSound}
           >
             {soundMuted ? (
