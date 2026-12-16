@@ -1,0 +1,147 @@
+name: Firebase Device Lab (Phone + Tablet Robo)
+
+on:
+  workflow_dispatch:
+    inputs:
+      timeout_mins:
+        description: "Robo crawl duration per device (e.g. 2m)"
+        required: false
+        default: "2m"
+  workflow_run:
+    workflows: ["Build Rolling Dev APK"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: firebase-device-lab
+  cancel-in-progress: true
+
+jobs:
+  robo-test:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Firebase secrets are configured
+        id: check_secrets
+        env:
+          PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$PROJECT_ID" ] || [ -z "$SA_KEY" ]; then
+            echo "FIREBASE_PROJECT_ID or FIREBASE_SERVICE_ACCOUNT secret is missing — skipping." >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download latest rolling dev APK
+        if: steps.check_secrets.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/apk
+          gh release download dev-latest -p "app-debug.apk" -D /tmp/apk --clobber
+          ls -lh /tmp/apk/app-debug.apk
+
+      - name: Authenticate to Google Cloud
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.FIREBASE_PROJECT_ID }}
+
+      - name: Pick best available Phone + Tablet virtual models
+        if: steps.check_secrets.outputs.ready == 'true'
+        id: devices
+        run: |
+          MODELS_JSON=$(gcloud firebase test android models list --format=json)
+          node -e '
+            const models = JSON.parse(process.argv[1]);
+            const pick = (preferredIds, fallbackFilter) => {
+              for (const id of preferredIds) {
+                const m = models.find(x => x.id === id && Array.isArray(x.supportedVersionIds) && x.supportedVersionIds.length);
+                if (m) {
+                  const v = m.supportedVersionIds.map(Number).filter(n => !isNaN(n)).sort((a,b) => b - a)[0];
+                  return { id: m.id, version: String(v) };
+                }
+              }
+              const alt = models.find(x => fallbackFilter(x) && Array.isArray(x.supportedVersionIds) && x.supportedVersionIds.length);
+              if (!alt) throw new Error("No matching Test Lab device found");
+              const v = alt.supportedVersionIds.map(Number).filter(n => !isNaN(n)).sort((a,b) => b - a)[0];
+              return { id: alt.id, version: String(v) };
+            };
+            const phone = pick(["MediumPhone.arm", "Pixel6.arm", "SmallPhone.arm"], m => m.form === "VIRTUAL" && m.formFactor === "PHONE");
+            const tablet = pick(["MediumTablet.arm", "PixelTablet.arm", "LargeTablet.arm"], m => m.form === "VIRTUAL" && m.formFactor === "TABLET");
+            const fs = require("fs");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `phone_model=${phone.id}\nphone_version=${phone.version}\ntablet_model=${tablet.id}\ntablet_version=${tablet.version}\n`);
+            console.log("Selected Phone:", phone, "Selected Tablet:", tablet);
+          ' "$MODELS_JSON"
+
+      - name: Run Firebase Test Lab Robo crawl (Phone Portrait + Tablet Landscape)
+        if: steps.check_secrets.outputs.ready == 'true'
+        id: testlab
+        env:
+          TIMEOUT_VAL: ${{ inputs.timeout_mins || '2m' }}
+        run: |
+          set +e
+          gcloud firebase test android run \
+            --type robo \
+            --app /tmp/apk/app-debug.apk \
+            --device model=${{ steps.devices.outputs.phone_model }},version=${{ steps.devices.outputs.phone_version }},locale=en,orientation=portrait \
+            --device model=${{ steps.devices.outputs.tablet_model }},version=${{ steps.devices.outputs.tablet_version }},locale=en,orientation=landscape \
+            --timeout "$TIMEOUT_VAL" \
+            --no-record-video 2>&1 | tee /tmp/testlab.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          RESULTS_URL=$(grep -Eo 'https://console\.firebase\.google\.com/[^ ]+' /tmp/testlab.log | head -n 1 || true)
+          echo "results_url=$RESULTS_URL" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Firebase Test Lab Results"
+            echo "- **Phone:** \`${{ steps.devices.outputs.phone_model }}\` (API ${{ steps.devices.outputs.phone_version }}, portrait)"
+            echo "- **Tablet:** \`${{ steps.devices.outputs.tablet_model }}\` (API ${{ steps.devices.outputs.tablet_version }}, landscape)"
+            echo "- **Exit code:** \`$EXIT_CODE\`"
+            if [ -n "$RESULTS_URL" ]; then
+              echo "- **Screenshots & Logs:** [Open in Firebase Console]($RESULTS_URL)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Feed Test Lab failures back to next Autopilot run (Priority #0)
+        if: steps.check_secrets.outputs.ready == 'true' && steps.testlab.outputs.exit_code != '0'
+        run: |
+          mkdir -p .autopilot
+          {
+            echo "# Priority #0 — Firebase Test Lab Android Crash/Failure"
+            echo ""
+            echo "Firebase Test Lab Robo crawl failed (exit code \`${{ steps.testlab.outputs.exit_code }}\`) on commit \`${{ github.sha }}\`."
+            echo "- **Devices tested:** \`${{ steps.devices.outputs.phone_model }}\` (API ${{ steps.devices.outputs.phone_version }} portrait), \`${{ steps.devices.outputs.tablet_model }}\` (API ${{ steps.devices.outputs.tablet_version }} landscape)"
+            if [ -n "${{ steps.testlab.outputs.results_url }}" ]; then
+              echo "- **Firebase Console (screenshots & logcat):** ${{ steps.testlab.outputs.results_url }}"
+            fi
+            echo ""
+            echo "## Test Lab Output Tail"
+            echo '```text'
+            tail -n 60 /tmp/testlab.log
+            echo '```'
+            echo ""
+            echo "Diagnose and fix the Android crash/ANR/WebView issue, verify \`npm run build\` + Playwright smoke pass, and delete this file."
+          } > .autopilot/regression-failures.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+          git add .autopilot/regression-failures.md
+          git commit -m "chore(test-lab): log Priority #0 Android device failure from Firebase Test Lab" || true
+          git push origin main
+          exit 1
