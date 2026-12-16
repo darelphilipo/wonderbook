@@ -15,6 +15,15 @@ export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
 
 export type ExploreCategory = (typeof EXPLORE_CATEGORIES)[number];
 
+/**
+ * One "Word to know" entry: a science or history word used in the story plus a
+ * kid-simple meaning (CONTENT_RULES.md `word_to_know`, Grade 3 to 5).
+ */
+export type GlossaryEntry = {
+  word: string;
+  meaning: string;
+};
+
 export type ExploreArticle = {
   id: string;
   category: ExploreCategory;
@@ -25,6 +34,12 @@ export type ExploreArticle = {
   /** Scholar (9–12) text: longer sentences and richer vocabulary. */
   scholarBody: string;
   facts: string[];
+  /**
+   * Mini-glossary shown near the end of the reader. Starter stories ship one
+   * or two entries; a generated pack may omit it, and the reader then shows no
+   * glossary card at all.
+   */
+  glossary?: GlossaryEntry[];
   /**
    * Optional file name inside `public/media/articles/`. Starter stories ship
    * `<id>.webp`, so a generated T14a/T14b pack can point at any bundled plate
@@ -76,6 +91,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Its deep call can travel for hundreds of kilometers underwater.',
       'A newborn calf gains about 90 kg every day on its mother’s milk.',
     ],
+    glossary: [
+      {
+        word: 'Krill',
+        meaning:
+          'Krill are tiny shrimp-like animals that swim in huge groups in the ocean.',
+      },
+      {
+        word: 'Baleen',
+        meaning:
+          'Baleen are brushy plates in a whale mouth that strain food out of the water.',
+      },
+    ],
   },
   {
     id: 'emperor-penguin',
@@ -91,6 +118,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'They can dive deeper than 500 meters.',
       'Mothers cross far across the ice to bring back food.',
       'Penguin huddles take turns standing on the windy side.',
+    ],
+    glossary: [
+      {
+        word: 'Brood pouch',
+        meaning:
+          'A brood pouch is a warm fold of skin on a penguin belly where an egg rests.',
+      },
+      {
+        word: 'Huddle',
+        meaning:
+          'A huddle is a tight group that shares body heat in cold wind.',
+      },
     ],
   },
   {
@@ -108,6 +147,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Its name comes from an Aztec word for “water monster”.',
       'Wild axolotls are endangered, but many live in aquariums.',
     ],
+    glossary: [
+      {
+        word: 'Gills',
+        meaning:
+          'Gills are soft, feathery parts that help an animal take in air from the water.',
+      },
+      {
+        word: 'Metamorphose',
+        meaning:
+          'To metamorphose means to change body shape as an animal grows up.',
+      },
+    ],
   },
   {
     id: 'cheetah',
@@ -123,6 +174,17 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Its top speed is around 100 km/h.',
       'Black “tear lines” help cut the glare of the sun.',
       'Its long tail works like a steering wheel.',
+    ],
+    glossary: [
+      {
+        word: 'Sprint',
+        meaning: 'A sprint is a short, very fast run.',
+      },
+      {
+        word: 'Rudder',
+        meaning:
+          'A rudder is a part that steers, like a cheetah tail while it runs.',
+      },
     ],
   },
   {
@@ -140,6 +202,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'They are often only about 10 meters thick.',
       'Saturn is so light that it would float in water.',
     ],
+    glossary: [
+      {
+        word: 'Orbit',
+        meaning:
+          'To orbit means to travel in a circle around something, like a moon around a planet.',
+      },
+      {
+        word: 'Gravity',
+        meaning:
+          'Gravity is a force that pulls things toward each other.',
+      },
+    ],
   },
   {
     id: 'moon-footprints',
@@ -155,6 +229,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Twelve people have walked on the Moon.',
       'The Moon is about 384,000 km from Earth.',
       'Astronauts said Moon dust smells like spent fireworks.',
+    ],
+    glossary: [
+      {
+        word: 'Atmosphere',
+        meaning:
+          'An atmosphere is the blanket of air around a planet or moon.',
+      },
+      {
+        word: 'Micrometeorite',
+        meaning:
+          'A micrometeorite is a tiny speck of space rock that hits a surface very fast.',
+      },
     ],
   },
   {
@@ -172,6 +258,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Its slopes are so gentle you could walk up them.',
       'Mars has no drifting plates, so lava kept piling up.',
     ],
+    glossary: [
+      {
+        word: 'Caldera',
+        meaning:
+          'A caldera is a large bowl-shaped pit at the top of a volcano.',
+      },
+      {
+        word: 'Tectonic plates',
+        meaning:
+          'Tectonic plates are huge moving slabs of rock that make up a planet outer shell.',
+      },
+    ],
   },
   {
     id: 'honeybee-dance',
@@ -187,6 +285,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'The dance happens in the dark inside the hive.',
       'Bees can recognize human faces.',
       'One bee visits about 100 flowers on a single trip.',
+    ],
+    glossary: [
+      {
+        word: 'Waggle dance',
+        meaning:
+          'A waggle dance is a figure of eight bee dance that shows the way to flowers.',
+      },
+      {
+        word: 'Comb',
+        meaning:
+          'A comb is the grid of wax cells inside a hive where bees store honey.',
+      },
     ],
   },
   {
@@ -204,6 +314,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Sticky rice was mixed into some of the mortar.',
       'Some walls are now repaired; others are crumbling away.',
     ],
+    glossary: [
+      {
+        word: 'Dynasties',
+        meaning:
+          'Dynasties are families that ruled China one after another over many years.',
+      },
+      {
+        word: 'Mortar',
+        meaning:
+          'Mortar is a paste that holds bricks or stones together as it dries.',
+      },
+    ],
   },
   {
     id: 'pyramids-of-giza',
@@ -219,6 +341,17 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'It was built as a tomb for a king named Khufu.',
       'Its sides line up almost perfectly with north.',
       'Builders used ramps, sledges and river boats.',
+    ],
+    glossary: [
+      {
+        word: 'Pharaoh',
+        meaning: 'A pharaoh was the king of ancient Egypt.',
+      },
+      {
+        word: 'Limestone',
+        meaning:
+          'Limestone is a pale rock that builders cut into large blocks.',
+      },
     ],
   },
   {
@@ -236,6 +369,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Its buildings have stood for more than 2,000 years.',
       'Water channels kept the desert city supplied.',
     ],
+    glossary: [
+      {
+        word: 'Sandstone',
+        meaning:
+          'Sandstone is a rock made of packed sand that people can carve into cliffs.',
+      },
+      {
+        word: 'Cistern',
+        meaning:
+          'A cistern is a tank or pool built to hold rainwater.',
+      },
+    ],
   },
   {
     id: 'roman-aqueducts',
@@ -251,6 +396,18 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
       'Some aqueducts ran more than 100 km.',
       'Arches let them cross valleys without thick walls.',
       'A few still carry water today.',
+    ],
+    glossary: [
+      {
+        word: 'Aqueduct',
+        meaning:
+          'An aqueduct is a stone channel or bridge that carries water to a city.',
+      },
+      {
+        word: 'Gradient',
+        meaning:
+          'A gradient is the amount a surface slopes or drops over a distance.',
+      },
     ],
   },
 ];
@@ -316,6 +473,7 @@ export function filterArticles({
       article.body,
       article.scholarBody,
       ...article.facts,
+      ...(article.glossary ?? []).flatMap((entry) => [entry.word, entry.meaning]),
     ]
       .join(' ')
       .toLowerCase()

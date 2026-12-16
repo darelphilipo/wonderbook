@@ -716,6 +716,56 @@
   margin-top: 0;
 }
 
+/* ---------- Reader: Word to know mini-glossary (T-LEARN1a) ---------- */
+
+/* A flat read-only card: no press bevel, just a quiet brass edge. */
+.reader__glossary {
+  margin-top: 18px;
+  padding: 12px 14px 14px;
+  border: 0;
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  box-shadow: none;
+}
+
+.reader__glossary-label {
+  margin: 0;
+  color: var(--accent-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader__glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.reader__glossary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reader__glossary-word {
+  color: var(--ink-primary);
+  font-size: calc(var(--reader-font-size) * 0.86);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.reader__glossary-meaning {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: calc(var(--reader-font-size) * 0.8);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
 /* Empty search: Rex lifts the fallback so a typo never feels like a dead end. */
 .shelf__empty .rex--empty {
   width: 104px;

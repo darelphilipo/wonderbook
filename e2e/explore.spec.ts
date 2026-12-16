@@ -861,6 +861,10 @@ test.describe('WonderBook explore feature', () => {
         article.body,
         article.scholarBody,
         ...article.facts,
+        ...(article.glossary ?? []).flatMap((entry) => [
+          entry.word,
+          entry.meaning,
+        ]),
       ]
         .join(' ')
         .toLowerCase()
@@ -1554,6 +1558,93 @@ test.describe('WonderBook explore feature', () => {
     await shelf.locator('[data-article-open]').first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('reader shows a Word to know glossary that search can reach', async ({
+    page,
+  }) => {
+    // Every Starter story ships at least one word, so no reader ends empty.
+    for (const article of STARTER_ARTICLES) {
+      expect(article.glossary?.length, article.id).toBeGreaterThan(0);
+      for (const entry of article.glossary ?? []) {
+        expect(entry.word.trim(), article.id).not.toBe('');
+        expect(entry.meaning.trim(), article.id).not.toBe('');
+        expect(entry.meaning, article.id).not.toContain('—');
+      }
+    }
+
+    const petra = STARTER_ARTICLES.find((article) => article.id === 'petra')!;
+    const glossary = petra.glossary ?? [];
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+
+    // "packed" appears only in Petra's glossary meaning, so a hit proves the
+    // mini-glossary is part of search and not just reader decoration.
+    await search.fill('packed');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
+    await expect(
+      shelf.locator('[data-article-card="petra"]'),
+    ).toBeVisible();
+    await search.fill('');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(
+      STARTER_ARTICLES.length,
+    );
+
+    await shelf
+      .locator('[data-article-card="petra"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    const card = dialog.locator('[data-reader-glossary]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-reader-glossary-label]')).toHaveText(
+      copy.explore.wordToKnow,
+    );
+
+    const items = card.locator('.reader__glossary-item');
+    await expect(items).toHaveCount(glossary.length);
+    for (const entry of glossary) {
+      const item = card.locator(`[data-glossary-word="${entry.word}"]`);
+      await expect(item).toBeVisible();
+      await expect(item.locator('dt')).toHaveText(entry.word);
+      await expect(item.locator('dd')).toHaveText(entry.meaning);
+    }
+    expect(await card.innerText()).not.toContain('—');
+
+    // A flat read-only card with a readable word/meaning step, never a
+    // pressable bevel, and no sideways overflow on either viewport.
+    const layout = await card.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const word = node.querySelector('dt')!;
+      const meaning = node.querySelector('dd')!;
+      return {
+        shadow: style.boxShadow,
+        overflow: node.scrollWidth - node.clientWidth,
+        width: node.getBoundingClientRect().width,
+        wordSize: parseFloat(getComputedStyle(word).fontSize),
+        meaningSize: parseFloat(getComputedStyle(meaning).fontSize),
+        meaningColor: getComputedStyle(meaning).color,
+        background: getComputedStyle(node).backgroundColor,
+      };
+    });
+    expect(layout.shadow).toBe('none');
+    expect(layout.overflow).toBeLessThanOrEqual(1);
+    expect(layout.wordSize).toBeGreaterThan(layout.meaningSize);
+    expect(layout.meaningSize).toBeGreaterThanOrEqual(12);
+    expect(
+      contrastRatio(layout.meaningColor, layout.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const panelBox = await dialog.boundingBox();
+    expect(panelBox).not.toBeNull();
+    expect(layout.width).toBeLessThanOrEqual(panelBox!.width);
+
+    // Back steps out of the story instead of leaving the app.
     await page.goBack();
     await expect(dialog).toBeHidden();
   });

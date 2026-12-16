@@ -545,6 +545,30 @@ function ArticleReader({
           </div>
         </div>
 
+        {article.glossary && article.glossary.length > 0 && (
+          <section
+            className="reader__glossary"
+            data-reader-glossary
+            aria-label={copy.explore.wordToKnow}
+          >
+            <p className="reader__glossary-label" data-reader-glossary-label>
+              {copy.explore.wordToKnow}
+            </p>
+            <dl className="reader__glossary-list">
+              {article.glossary.map((entry) => (
+                <div
+                  key={entry.word}
+                  className="reader__glossary-item"
+                  data-glossary-word={entry.word}
+                >
+                  <dt className="reader__glossary-word">{entry.word}</dt>
+                  <dd className="reader__glossary-meaning">{entry.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         <button
           type="button"
           className="wb-btn wb-btn--gold reader__close"
