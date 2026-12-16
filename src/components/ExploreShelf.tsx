@@ -68,7 +68,19 @@ type CategoryFilter = ExploreCategory | 'all';
  * the T5b-2 photo zoom lightbox; the Days Old mini-activity opens from the
  * shelf bar; Read Aloud arrives in T5b-3.
  */
-export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
+type ExploreShelfProps = {
+  readingLevel: ReadingLevel;
+  readingBlocked: boolean;
+  onReadingChange: (open: boolean) => void;
+  onReadingBlocked: () => void;
+};
+
+export function ExploreShelf({
+  readingLevel,
+  readingBlocked,
+  onReadingChange,
+  onReadingBlocked,
+}: ExploreShelfProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -95,7 +107,24 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
     (article) => article.id === openArticleId,
   );
 
+  // Let App count reading minutes and enforce the grown-up's daily limit.
+  useEffect(() => {
+    const reading = openArticleId !== null;
+    onReadingChange(reading);
+    return () => {
+      if (reading) onReadingChange(false);
+    };
+  }, [openArticleId, onReadingChange]);
+
+  useEffect(() => {
+    if (readingBlocked) setOpenArticleId(null);
+  }, [readingBlocked]);
+
   const showArticle = (id: string) => {
+    if (readingBlocked) {
+      onReadingBlocked();
+      return;
+    }
     playSound('story-open');
     void hapticTap();
     const nextRead = markStoryRead(readIds, id);

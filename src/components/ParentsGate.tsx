@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -16,6 +16,11 @@ import {
   loadGateState,
   saveGateState,
 } from '../storage/gate';
+import { readingLogLastDays } from '../storage/readingLog';
+import {
+  SCREEN_TIME_LIMITS,
+  type ScreenTimeLimit,
+} from '../storage/screenTime';
 
 type Challenge = {
   a: number;
@@ -94,7 +99,10 @@ type ParentsGateProps = {
   onClose: () => void;
   readingLevel: ReadingLevel;
   textSize: TextSize;
+  screenLimit: ScreenTimeLimit;
+  usedSeconds: number;
   onPreferencesChange: (patch: PreferencePatch) => void;
+  onScreenLimitChange: (limit: ScreenTimeLimit) => void;
   onLocalReset: () => void;
 };
 
@@ -124,14 +132,17 @@ function clearLocalData(): boolean {
  * Parental gate (never press-and-hold): a birth-year style math check keeps
  * kids out of Parents' Corner. Only after the sum is solved does the grown-ups
  * area open, where reading level and text size can be re-edited. Every
- * purchase, restore or review CTA belongs behind this same gate — Kid Mode
- * never renders one. Back navigation is handled by useOverlayHistory.
+ * purchase, restore or review CTA belongs behind this same gate, and Kid
+ * Mode never renders one. Back navigation is handled by useOverlayHistory.
  */
 export function ParentsGate({
   onClose,
   readingLevel,
   textSize,
+  screenLimit,
+  usedSeconds,
   onPreferencesChange,
+  onScreenLimitChange,
   onLocalReset,
 }: ParentsGateProps) {
   const [challenge, setChallenge] = useState<Challenge>(createChallenge);
@@ -160,6 +171,18 @@ export function ParentsGate({
   const keepDataRef = useRef<HTMLButtonElement>(null);
 
   const locked = lockedUntil !== null;
+
+  // Read the 7-day log only once the gate is solved; nothing loads before.
+  const logDays = useMemo(
+    () => (unlocked ? readingLogLastDays(7) : []),
+    [unlocked],
+  );
+  const logToday = logDays.length > 0 ? logDays[logDays.length - 1] : null;
+  const logMaxMinutes = Math.max(1, ...logDays.map((day) => day.minutes));
+  const remainingMinutes =
+    screenLimit > 0
+      ? Math.max(0, Math.ceil((screenLimit * 60 - usedSeconds) / 60))
+      : 0;
 
   // Count down the short rest after repeated wrong answers, then let the
   // grown-up try a fresh sum.
@@ -377,6 +400,107 @@ export function ParentsGate({
 
               <p className="parents-prefs__saved">{copy.parents.saved}</p>
             </div>
+
+            <section
+              className="parents-log"
+              data-parents-log
+              aria-labelledby="parents-log-title"
+            >
+              <h3 className="parents-log__title" id="parents-log-title">
+                {copy.parents.readingLogTitle}
+              </h3>
+              <p className="parents-log__body">{copy.parents.readingLogBody}</p>
+              <p className="parents-log__today" data-parents-log-today>
+                {format(copy.parents.readingLogToday, {
+                  minutes: logToday?.minutes ?? 0,
+                })}
+              </p>
+              <ul className="parents-log__bars">
+                {logDays.map((day) => {
+                  const dayName = copy.parents.readingLogDays[day.dayIndex];
+                  const height =
+                    day.minutes > 0
+                      ? Math.max(8, Math.round((day.minutes / logMaxMinutes) * 100))
+                      : 4;
+                  return (
+                    <li
+                      key={day.dateKey}
+                      className="parents-log__day"
+                      data-log-bar={day.dateKey}
+                      data-minutes={day.minutes}
+                    >
+                      <span className="parents-log__track" aria-hidden="true">
+                        <span
+                          className="parents-log__fill"
+                          style={{ height: `${height}%` }}
+                        />
+                      </span>
+                      <span className="parents-log__count" aria-hidden="true">
+                        {day.minutes}
+                      </span>
+                      <span className="parents-log__label" aria-hidden="true">
+                        {dayName}
+                      </span>
+                      <span className="sr-only">
+                        {format(copy.parents.readingLogBar, {
+                          day: dayName,
+                          minutes: day.minutes,
+                        })}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+
+            <section
+              className="parents-timer"
+              data-parents-timer
+              aria-labelledby="parents-timer-title"
+            >
+              <h3 className="parents-timer__title" id="parents-timer-title">
+                {copy.parents.screenTimeTitle}
+              </h3>
+              <p className="parents-timer__body">{copy.parents.screenTimeBody}</p>
+              <div
+                className="parents-timer__options"
+                role="group"
+                aria-label={copy.parents.screenTimeTitle}
+              >
+                {SCREEN_TIME_LIMITS.map((limit) => (
+                  <button
+                    key={limit}
+                    type="button"
+                    className="wb-btn wb-btn--ghost parents-timer__option"
+                    data-parents-limit={limit}
+                    data-selected={screenLimit === limit}
+                    aria-pressed={screenLimit === limit}
+                    onClick={() => {
+                      playSound('tap');
+                      void hapticTap();
+                      onScreenLimitChange(limit);
+                    }}
+                  >
+                    {limit === 0
+                      ? copy.parents.screenTimeOff
+                      : format(copy.parents.screenTimeMinutes, {
+                          minutes: limit,
+                        })}
+                  </button>
+                ))}
+              </div>
+              <p
+                className="parents-timer__status"
+                data-parents-timer-status
+                aria-live="polite"
+              >
+                {screenLimit === 0
+                  ? copy.parents.screenTimeOffNote
+                  : format(copy.parents.screenTimeRemaining, {
+                      minutes: remainingMinutes,
+                    })}
+              </p>
+            </section>
 
             <details className="parents-credits" data-parents-credits>
               <summary

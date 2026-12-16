@@ -818,6 +818,191 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeChecked();
   });
 
+  test('daily reading log counts minutes with a story open and shows seven bars', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto('/');
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await page.clock.runFor(120_000);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    // Log and timer stay hidden until the parental gate is solved.
+    await expect(page.locator('[data-parents-log]')).toHaveCount(0);
+    await expect(page.locator('[data-parents-timer]')).toHaveCount(0);
+    const input = dialog.getByRole('textbox');
+    const question = await dialog.locator('label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+    await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
+    await dialog
+      .getByRole('button', { name: copy.parents.submit })
+      .click();
+
+    const log = page.locator('[data-parents-log]');
+    await expect(log).toBeVisible();
+    await expect(log).toContainText(copy.parents.readingLogTitle);
+    await expect(page.locator('[data-parents-log-today]')).toHaveText(
+      copy.parents.readingLogToday.replace('{minutes}', '2'),
+    );
+    const bars = log.locator('[data-log-bar]');
+    await expect(bars).toHaveCount(7);
+    await expect(bars.last()).toHaveAttribute('data-minutes', '2');
+
+    // Seven bars fit in one quiet row with no sideways overflow.
+    const boxes = await bars.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x, y: rect.y };
+      }),
+    );
+    for (let i = 1; i < boxes.length; i += 1) {
+      expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x);
+    }
+    expect(Math.abs(boxes[0].y - boxes[6].y)).toBeLessThan(4);
+    const fit = await log.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+
+    // Timer choices are chunky 56px targets; off by default.
+    const timer = page.locator('[data-parents-timer]');
+    await expect(timer).toBeVisible();
+    const options = timer.locator('[data-parents-limit]');
+    await expect(options).toHaveCount(4);
+    for (let i = 0; i < 4; i += 1) {
+      const box = await options.nth(i).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    await expect(timer.locator('[data-parents-limit="0"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(timer.locator('[data-parents-timer-status]')).toHaveText(
+      copy.parents.screenTimeOffNote,
+    );
+    await expect(log).not.toContainText('—');
+    await expect(timer).not.toContainText('—');
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('screen-time timer pauses stories after the limit and extra time works right away', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto('/');
+
+    const unlock = async () => {
+      await page.getByRole('button', { name: copy.parents.open }).click();
+      const dialog = page.getByRole('dialog', { name: copy.parents.title });
+      const input = dialog.getByRole('textbox');
+      const question = await dialog.locator('label').innerText();
+      const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+      await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
+      await dialog
+        .getByRole('button', { name: copy.parents.submit })
+        .click();
+      await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    };
+
+    await unlock();
+    await page.locator('[data-parents-limit="15"]').click();
+    await expect(page.locator('[data-parents-limit="15"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('[data-parents-timer-status]')).toContainText(
+      copy.parents.screenTimeRemaining.replace('{minutes}', '15'),
+    );
+    await page.goBack();
+    await expect(
+      page.getByRole('dialog', { name: copy.parents.title }),
+    ).toBeHidden();
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(reader).toBeVisible();
+
+    // 15 minutes plus the 1-minute finish-the-sentence grace ends the session.
+    await page.clock.runFor(960_000);
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    await expect(timeUp).toBeVisible();
+    await expect(timeUp).toContainText(copy.timeUp.body.split('{')[0]);
+    await expect(reader).toBeHidden();
+    const timeUpClose = timeUp.locator('[data-time-up-close]');
+    const timeUpBox = await timeUpClose.boundingBox();
+    expect(timeUpBox).not.toBeNull();
+    expect(timeUpBox!.height).toBeGreaterThanOrEqual(56);
+    await expect(timeUp).not.toContainText('—');
+
+    // Back dismisses the friendly card and leaves the kid on Explore.
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+
+    // Trying to read again shows Time's Up instead of a story.
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(timeUp).toBeVisible();
+    await expect(reader).toBeHidden();
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+
+    // A cold start cannot reset the daily limit.
+    await page.reload();
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(timeUp).toBeVisible();
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+
+    // Extra time added in Parents' Corner works right away.
+    await unlock();
+    await page.locator('[data-parents-limit="30"]').click();
+    await expect(page.locator('[data-parents-limit="30"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('[data-parents-timer-status]')).toContainText(
+      copy.parents.screenTimeRemaining.replace('{minutes}', '').trim(),
+    );
+    await page.goBack();
+    await expect(
+      page.getByRole('dialog', { name: copy.parents.title }),
+    ).toBeHidden();
+
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(reader).toBeVisible();
+    await expect(page.locator('[data-time-up]')).toHaveCount(0);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('local data reset asks first, clears every WonderBook key and returns to setup', async ({
     page,
   }) => {

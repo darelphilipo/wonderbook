@@ -961,6 +961,30 @@
   flex: none;
 }
 
+/* Time's Up card: friendly end-of-limit note with Rex. */
+.timeup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.timeup__rex {
+  width: 128px;
+  height: 128px;
+  margin: 2px auto 4px;
+}
+
+.timeup .overlay__eyebrow,
+.timeup .overlay__title,
+.timeup .overlay__body {
+  text-align: center;
+}
+
+.timeup .overlay__dismiss {
+  width: 100%;
+}
+
 /* Empty search: Rex lifts the fallback so a typo never feels like a dead end. */
 .shelf__empty .rex--empty {
   width: 104px;

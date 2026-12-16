@@ -14,7 +14,9 @@ import { FieldNotebook } from './components/FieldNotebook';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
+import { TimeUp } from './components/TimeUp';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
+import { useReadingTime } from './hooks/useReadingTime';
 import { copy } from './i18n';
 import { requestAppExit } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
@@ -45,12 +47,29 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('explore');
   const [parentsOpen, setParentsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [shelfReading, setShelfReading] = useState(false);
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
   const [discovery, setDiscovery] = useState(() => todaysDiscovery());
   const [backHint, setBackHint] = useState(false);
   const backHintTimer = useRef<number | null>(null);
   const closeParents = useCallback(() => setParentsOpen(false), []);
   const closeStory = useCallback(() => setStoryOpen(false), []);
+  const handleShelfReading = useCallback(
+    (open: boolean) => setShelfReading(open),
+    [],
+  );
+  const readingTime = useReadingTime(storyOpen || shelfReading);
+  const {
+    overLimit: readingOverLimit,
+    forceTimeUp,
+    dismissTimeUp,
+    resetReadingTime,
+  } = readingTime;
+
+  // Reaching the daily limit closes the open story under the Time's Up card.
+  useEffect(() => {
+    if (readingTime.timeUp) setStoryOpen(false);
+  }, [readingTime.timeUp]);
 
   // One obvious sound switch for the whole app, remembered on device.
   const toggleSound = useCallback(() => {
@@ -73,10 +92,14 @@ export default function App() {
   }, []);
 
   const openStory = useCallback(() => {
+    if (readingOverLimit) {
+      forceTimeUp();
+      return;
+    }
     playSound('discovery-twinkle');
     void hapticTap();
     setStoryOpen(true);
-  }, []);
+  }, [readingOverLimit, forceTimeUp]);
 
   const openParents = useCallback(() => {
     playSound('tap');
@@ -183,11 +206,13 @@ export default function App() {
   // so the app returns to first-launch setup without keeping stale preferences.
   const resetLocalData = useCallback(() => {
     setStoryOpen(false);
+    setShelfReading(false);
     setActiveTab('explore');
     setSoundMuted(false);
     setPreferences({ ...DEFAULT_PREFERENCES });
     setParentsOpen(false);
-  }, []);
+    resetReadingTime();
+  }, [resetReadingTime]);
 
   // Keep <html data-text-size> in sync with the grown-up's saved choice.
   useEffect(() => {
@@ -338,7 +363,12 @@ export default function App() {
           )}
 
           {tabId === 'explore' ? (
-            <ExploreShelf readingLevel={preferences.readingLevel} />
+            <ExploreShelf
+              readingLevel={preferences.readingLevel}
+              readingBlocked={readingOverLimit}
+              onReadingChange={handleShelfReading}
+              onReadingBlocked={forceTimeUp}
+            />
           ) : tabId === 'notebook' ? (
             <FieldNotebook />
           ) : (
@@ -369,8 +399,18 @@ export default function App() {
           onClose={closeParents}
           readingLevel={preferences.readingLevel}
           textSize={preferences.textSize}
+          screenLimit={readingTime.limitMinutes}
+          usedSeconds={readingTime.usedSeconds}
           onPreferencesChange={updatePreferences}
+          onScreenLimitChange={readingTime.setLimitMinutes}
           onLocalReset={resetLocalData}
+        />
+      )}
+
+      {readingTime.timeUp && (
+        <TimeUp
+          minutes={readingTime.usedMinutes}
+          onClose={dismissTimeUp}
         />
       )}
 
