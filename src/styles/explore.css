@@ -260,6 +260,36 @@
   margin: 0;
 }
 
+/* Empty search: chunky kid-simple ideas that fill the search box. */
+.shelf__try {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.shelf__try-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.shelf__try-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf__try-chip {
+  padding: 10px 18px;
+  font-size: 0.95rem;
+}
+
 .shelf__grid {
   display: grid;
   gap: 12px;

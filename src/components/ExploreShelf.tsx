@@ -95,6 +95,16 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
     searchRef.current?.focus();
   };
 
+  const tryWord = (word: string) => {
+    playSound('tap');
+    void hapticTap();
+    // A chip always lands on real stories, even from the favorites shelf.
+    setFavoritesOnly(false);
+    setCategory('all');
+    setQuery(word);
+    searchRef.current?.focus();
+  };
+
   return (
     <div className="shelf" data-explore-shelf>
       <form
@@ -222,6 +232,23 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
               ? copy.explore.favoritesEmpty
               : copy.explore.noResults}
           </p>
+          <div className="shelf__try" data-shelf-try>
+            <p className="shelf__try-label">{copy.explore.tryThese}</p>
+            <ul className="shelf__try-list">
+              {copy.explore.tryWords.map((word) => (
+                <li key={word}>
+                  <button
+                    type="button"
+                    className="wb-btn wb-btn--ghost shelf__try-chip"
+                    data-shelf-try={word}
+                    onClick={() => tryWord(word)}
+                  >
+                    {word}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       ) : (
         <ul className="shelf__grid">

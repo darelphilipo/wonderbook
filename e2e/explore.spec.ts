@@ -804,6 +804,93 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('empty search offers tappable story ideas that show real stories', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const cards = shelf.locator('[data-article-card]');
+
+    await search.fill('zzzz');
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    await expect(empty.getByText(copy.explore.tryThese)).toBeVisible();
+
+    const chips = empty.locator('[data-shelf-try] button');
+    await expect(chips).toHaveCount(copy.explore.tryWords.length);
+    expect(copy.explore.tryWords.length).toBeGreaterThanOrEqual(3);
+
+    const emptyBox = await empty.boundingBox();
+    expect(emptyBox).not.toBeNull();
+    const chipBoxes: { x: number; y: number; width: number; height: number }[] =
+      [];
+    for (let i = 0; i < copy.explore.tryWords.length; i++) {
+      const box = await chips.nth(i).boundingBox();
+      expect(box).not.toBeNull();
+      // 56px kid-sized targets that stay inside the empty card.
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.x).toBeGreaterThanOrEqual(emptyBox!.x - 1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        emptyBox!.x + emptyBox!.width + 1,
+      );
+      chipBoxes.push(box!);
+    }
+
+    if (testInfo.project.name === 'tablet') {
+      // Roomy tablet card keeps the ideas on one tidy row.
+      expect(Math.abs(chipBoxes[0].y - chipBoxes[1].y)).toBeLessThan(4);
+    } else {
+      // Phone wraps the ideas instead of spilling off the screen.
+      expect(
+        Math.max(...chipBoxes.map((box) => box.x + box.width)),
+      ).toBeLessThanOrEqual(emptyBox!.x + emptyBox!.width + 1);
+    }
+
+    // Tapping a chip fills the search box and shows matching stories.
+    const firstWord = copy.explore.tryWords[0];
+    await empty.locator(`[data-shelf-try="${firstWord}"]`).click();
+    await expect(search).toHaveValue(firstWord);
+    await expect(search).toBeFocused();
+    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
+    const expected = STARTER_ARTICLES.filter((article) =>
+      [
+        article.title,
+        article.hook,
+        article.body,
+        article.scholarBody,
+        ...article.facts,
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(firstWord.toLowerCase()),
+    );
+    expect(expected.length).toBeGreaterThan(0);
+    await expect(cards).toHaveCount(expected.length);
+    await expect(cards.first()).toBeVisible();
+
+    // The favorites-empty state also offers ideas that escape to real stories.
+    await search.fill('');
+    await shelf.locator('.shelf__fav-filter').click();
+    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
+    const lastWord = copy.explore.tryWords[copy.explore.tryWords.length - 1];
+    await shelf.locator(`[data-shelf-try="${lastWord}"]`).click();
+    await expect(search).toHaveValue(lastWord);
+    await expect(shelf.locator('.shelf__fav-filter')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    expect(await cards.count()).toBeGreaterThan(0);
+
+    // A suggested story still opens and Android / browser Back closes it.
+    await cards.first().locator('[data-article-open]').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('Rex pops in once to teach facts and guide an empty search', async ({
     page,
   }, testInfo) => {
