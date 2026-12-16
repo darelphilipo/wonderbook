@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 import {
   DISCOVERY_ROTATION,
   EXPLORE_CATEGORIES,
+  READER_RELATED_COUNT,
   STARTER_ARTICLES,
+  relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
 import { VISIBLE_TAB_IDS } from '../src/tabs';
@@ -14,6 +16,11 @@ import {
   copy,
   seedKidMode,
 } from './helpers';
+
+/** Escapes visible copy so it can be matched inside an accessible-name RegExp. */
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 test.describe('WonderBook explore feature', () => {
   test.beforeEach(async ({ page }) => {
@@ -1723,5 +1730,137 @@ test.describe('WonderBook explore feature', () => {
     // Back steps out of the story instead of leaving the app.
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('reader ends with two Keep exploring cards that open the next story at the top', async ({
+    page,
+  }, testInfo) => {
+    // Every Starter story suggests two other real stories, never itself.
+    for (const article of STARTER_ARTICLES) {
+      const picks = relatedStories(article);
+      expect(picks).toHaveLength(READER_RELATED_COUNT);
+      expect(new Set(picks.map((pick) => pick.id)).size).toBe(
+        READER_RELATED_COUNT,
+      );
+      for (const pick of picks) {
+        expect(pick.id).not.toBe(article.id);
+      }
+      // Stable order so reopening a story never shuffles its cards.
+      expect(relatedStories(article).map((pick) => pick.id)).toEqual(
+        picks.map((pick) => pick.id),
+      );
+    }
+
+    // A pack's own `related` ids lead, and unknown ids fill from the shelf.
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const custom = relatedStories({
+      ...whale,
+      related: ['petra', 'not-a-real-story'],
+    });
+    expect(custom[0].id).toBe('petra');
+    expect(custom).toHaveLength(READER_RELATED_COUNT);
+    expect(custom[1].id).not.toBe('petra');
+    expect(custom[1].id).not.toBe('blue-whale');
+    expect(STARTER_ARTICLES.map((article) => article.id)).toContain(
+      custom[1].id,
+    );
+
+    const next = relatedStories(whale);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    const section = dialog.locator('[data-reader-next]');
+    await expect(section).toBeVisible();
+    await expect(section.locator('[data-reader-next-label]')).toHaveText(
+      copy.explore.keepExploring,
+    );
+    expect(await section.innerText()).not.toContain('—');
+
+    const cards = section.locator('[data-reader-next-story]');
+    await expect(cards).toHaveCount(READER_RELATED_COUNT);
+    for (const pick of next) {
+      const card = section.locator(`[data-reader-next-story="${pick.id}"]`);
+      await expect(card).toBeVisible();
+      const badge = copy.explore.categories[pick.category];
+      // The accessible name comes from the visible badge, title and CTA, so
+      // speech-input users can read what is on screen (WCAG 2.5.3).
+      expect(await card.getAttribute('aria-label')).toBeNull();
+      await expect(card).toHaveAccessibleName(
+        new RegExp(
+          `${escapeRegExp(badge)}.*${escapeRegExp(pick.title)}.*${escapeRegExp(
+            copy.explore.openStory,
+          )}`,
+        ),
+      );
+      await expect(card).toContainText(badge);
+      await expect(card).toContainText(pick.title);
+      await expect(card).toContainText(pick.hook);
+    }
+
+    // Both cards are chunky 56px targets that fit the reading sheet.
+    const panelBox = await dialog.boundingBox();
+    const firstBox = await cards.nth(0).boundingBox();
+    const secondBox = await cards.nth(1).boundingBox();
+    expect(panelBox).not.toBeNull();
+    expect(firstBox).not.toBeNull();
+    expect(secondBox).not.toBeNull();
+    for (const box of [firstBox!, secondBox!]) {
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.width).toBeLessThanOrEqual(panelBox!.width);
+    }
+    const overflow = await section.evaluate(
+      (node) => node.scrollWidth - node.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    // Phone stacks the cards; tablet puts them side by side.
+    if (testInfo.project.name === 'phone') {
+      expect(secondBox!.y).toBeGreaterThanOrEqual(
+        firstBox!.y + firstBox!.height - 1,
+      );
+    } else {
+      expect(Math.abs(secondBox!.y - firstBox!.y)).toBeLessThan(2);
+      expect(secondBox!.x).toBeGreaterThanOrEqual(
+        firstBox!.x + firstBox!.width - 1,
+      );
+    }
+
+    // Reading down the story, then tapping a card swaps the story and lands
+    // back at the top of the new one in the same single dialog.
+    const modalBody = dialog.locator('[data-modal-body]');
+    await modalBody.evaluate((node) => {
+      node.scrollTop = 300;
+    });
+    expect(
+      await modalBody.evaluate((node) => node.scrollTop),
+    ).toBeGreaterThan(0);
+
+    const pick = next[1];
+    await section.locator(`[data-reader-next-story="${pick.id}"]`).click();
+
+    await expect(dialog.locator('#article-reader-title')).toHaveText(pick.title);
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(pick.body);
+    await expect(
+      dialog.locator(`[data-reader-photo="${pick.id}"]`),
+    ).toBeVisible();
+    expect(await page.getByRole('dialog').count()).toBe(1);
+    await expect
+      .poll(() => modalBody.evaluate((node) => node.scrollTop))
+      .toBe(0);
+    expect(await modalBody.innerText()).not.toContain('—');
+
+    // One Back closes the reader instead of stacking a history entry per swap.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
   });
 });

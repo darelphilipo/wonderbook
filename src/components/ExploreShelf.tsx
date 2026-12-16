@@ -29,6 +29,7 @@ import {
   loadFavorites,
   loadReaderSettings,
   readerBody,
+  relatedStories,
   saveFavorites,
   saveReaderSettings,
   type ExploreArticle,
@@ -72,9 +73,15 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
     [query, category, favoritesOnly, favorites],
   );
 
-  const openArticle = STARTER_ARTICLES.find(
+  const activeArticle = STARTER_ARTICLES.find(
     (article) => article.id === openArticleId,
   );
+
+  const showArticle = (id: string) => {
+    playSound('story-open');
+    void hapticTap();
+    setOpenArticleId(id);
+  };
 
   const closeArticle = useCallback(() => setOpenArticleId(null), []);
 
@@ -264,11 +271,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
                 className="shelf-card__open"
                 data-article-open={article.id}
                 aria-haspopup="dialog"
-                onClick={() => {
-                  playSound('story-open');
-                  void hapticTap();
-                  setOpenArticleId(article.id);
-                }}
+                onClick={() => showArticle(article.id)}
               >
                 <span className="shelf-card__media">
                   <img
@@ -322,12 +325,13 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
         </ul>
       )}
 
-      {openArticle && (
+      {activeArticle && (
         <ArticleReader
-          article={openArticle}
+          article={activeArticle}
           readingLevel={readingLevel}
-          isFavorite={favorites.includes(openArticle.id)}
-          onToggleFavorite={() => toggleFavorite(openArticle.id)}
+          isFavorite={favorites.includes(activeArticle.id)}
+          onToggleFavorite={() => toggleFavorite(activeArticle.id)}
+          onOpenArticle={showArticle}
           onClose={closeArticle}
         />
       )}
@@ -340,6 +344,7 @@ type ArticleReaderProps = {
   readingLevel: ReadingLevel;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  onOpenArticle: (id: string) => void;
   onClose: () => void;
 };
 
@@ -348,6 +353,7 @@ function ArticleReader({
   readingLevel,
   isFavorite,
   onToggleFavorite,
+  onOpenArticle,
   onClose,
 }: ArticleReaderProps) {
   const [scaleIndex, setScaleIndex] = useState<number>(
@@ -356,6 +362,11 @@ function ArticleReader({
   const [sizeOpen, setSizeOpen] = useState(false);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
+
+  // A story swap should not leave the text-size popover open over the new one.
+  useEffect(() => {
+    setSizeOpen(false);
+  }, [article.id]);
 
   useEffect(() => {
     if (!sizeOpen) return;
@@ -383,6 +394,8 @@ function ArticleReader({
   const favoriteLabel = isFavorite
     ? format(copy.explore.removeFavorite, { title: article.title })
     : format(copy.explore.saveFavorite, { title: article.title });
+
+  const nextStories = relatedStories(article);
 
   return (
     <Modal
@@ -566,6 +579,51 @@ function ArticleReader({
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {nextStories.length > 0 && (
+          <section
+            className="reader__next"
+            data-reader-next
+            aria-labelledby="reader-next-label"
+          >
+            <p
+              className="reader__next-label"
+              id="reader-next-label"
+              data-reader-next-label
+            >
+              {copy.explore.keepExploring}
+            </p>
+            <ul className="reader__next-list">
+              {nextStories.map((next) => (
+                <li key={next.id}>
+                  <button
+                    type="button"
+                    className="reader__next-card"
+                    data-reader-next-story={next.id}
+                    onClick={() => onOpenArticle(next.id)}
+                  >
+                    <span
+                      className="reader__next-badge"
+                      data-category={next.category}
+                    >
+                      {copy.explore.categories[next.category]}
+                    </span>
+                    <span className="reader__next-title">{next.title}</span>
+                    <span className="reader__next-hook">{next.hook}</span>
+                    <span className="reader__next-more">
+                      {copy.explore.openStory}
+                      <ArrowRight
+                        weight="bold"
+                        aria-hidden="true"
+                        focusable="false"
+                      />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

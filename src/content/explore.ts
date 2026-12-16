@@ -53,6 +53,12 @@ export type ExploreArticle = {
    * story title via `articlePhotoAlt`.
    */
   photoAlt?: string;
+  /**
+   * Optional next-read ids for the "Keep exploring" cards at the end of the
+   * reader. Unknown ids are skipped and any empty slot fills from the shelf,
+   * so a story always offers two real next reads.
+   */
+  related?: string[];
 };
 
 /**
@@ -548,6 +554,51 @@ export function filterArticles({
 export function countByCategory(category: ExploreCategory): number {
   return STARTER_ARTICLES.filter((article) => article.category === category)
     .length;
+}
+
+/** How many "Keep exploring" next-read cards the reader shows. */
+export const READER_RELATED_COUNT = 2;
+
+/**
+ * Two calm next-read cards for the end of a story. A pack can name ids in
+ * `related`; any gap fills from the same subject first, then the rest of the
+ * shelf. The order is stable for a story, so reopening it never shuffles the
+ * cards, and the current story is never suggested back.
+ */
+export function relatedStories(
+  article: ExploreArticle,
+  count: number = READER_RELATED_COUNT,
+): ExploreArticle[] {
+  const picked: ExploreArticle[] = [];
+  const seen = new Set<string>([article.id]);
+
+  const add = (candidate: ExploreArticle | undefined) => {
+    if (!candidate || picked.length >= count || seen.has(candidate.id)) return;
+    seen.add(candidate.id);
+    picked.push(candidate);
+  };
+
+  const byId = new Map(
+    STARTER_ARTICLES.map((candidate) => [candidate.id, candidate]),
+  );
+  for (const id of article.related ?? []) add(byId.get(id));
+
+  const sameSubject = STARTER_ARTICLES.filter(
+    (candidate) =>
+      candidate.category === article.category && candidate.id !== article.id,
+  );
+  const articleIndex = Math.max(
+    0,
+    STARTER_ARTICLES.findIndex((candidate) => candidate.id === article.id),
+  );
+  for (let step = 0; step < sameSubject.length; step += 1) {
+    add(sameSubject[(articleIndex + step) % sameSubject.length]);
+  }
+
+  // A tiny pack with one story per subject still fills both cards.
+  for (const candidate of STARTER_ARTICLES) add(candidate);
+
+  return picked;
 }
 
 /** The story text for the grown-up's global reading level. */

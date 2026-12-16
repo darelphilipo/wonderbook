@@ -81,7 +81,8 @@
 
 .shelf-cat[data-category='all'],
 .shelf-card[data-category='all'],
-.reader__eyebrow[data-category='all'] {
+.reader__eyebrow[data-category='all'],
+.reader__next-badge[data-category='all'] {
   --cat-light: var(--jewel-dino-light);
   --cat-dark: var(--jewel-dino-dark);
   --cat-lip: var(--jewel-dino-lip);
@@ -89,7 +90,8 @@
 
 .shelf-cat[data-category='animals'],
 .shelf-card[data-category='animals'],
-.reader__eyebrow[data-category='animals'] {
+.reader__eyebrow[data-category='animals'],
+.reader__next-badge[data-category='animals'] {
   --cat-light: var(--jewel-explore-light);
   --cat-dark: var(--jewel-explore-dark);
   --cat-lip: var(--jewel-explore-lip);
@@ -97,7 +99,8 @@
 
 .shelf-cat[data-category='space'],
 .shelf-card[data-category='space'],
-.reader__eyebrow[data-category='space'] {
+.reader__eyebrow[data-category='space'],
+.reader__next-badge[data-category='space'] {
   --cat-light: var(--jewel-notebook-light);
   --cat-dark: var(--jewel-notebook-dark);
   --cat-lip: var(--jewel-notebook-lip);
@@ -105,7 +108,8 @@
 
 .shelf-cat[data-category='history'],
 .shelf-card[data-category='history'],
-.reader__eyebrow[data-category='history'] {
+.reader__eyebrow[data-category='history'],
+.reader__next-badge[data-category='history'] {
   --cat-light: var(--jewel-wonders-light);
   --cat-dark: var(--jewel-wonders-dark);
   --cat-lip: var(--jewel-wonders-lip);
@@ -766,6 +770,101 @@
   line-height: 1.45;
 }
 
+/* ---------- Reader: Keep exploring next-read cards (T-LEARN1c) ---------- */
+
+/* Two calm next reads at the end of a story: one column on a phone, two on a
+   tablet. Tapping one swaps the story and resets the scroll to the top. */
+.reader__next {
+  margin-top: 20px;
+}
+
+.reader__next-label {
+  margin: 0;
+  color: var(--accent-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader__next-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader__next-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: 0 4px 0 var(--lip-card);
+  color: var(--ink-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.reader__next-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader__next-card:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+/* Read-only subject tag: flat ink, no bevel, so only the card presses. */
+.reader__next-badge {
+  color: var(--cat-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reader__next-title {
+  color: var(--ink-primary);
+  font-size: calc(var(--reader-font-size, 1rem) * 1.08);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.reader__next-hook {
+  color: var(--ink-secondary);
+  font-size: calc(var(--reader-font-size, 1rem) * 0.88);
+  line-height: 1.35;
+}
+
+.reader__next-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--accent-gold-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.reader__next-more svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 /* Empty search: Rex lifts the fallback so a typo never feels like a dead end. */
 .shelf__empty .rex--empty {
   width: 104px;
@@ -797,6 +896,11 @@
 
   .reader__facts .rex--facts {
     width: 88px;
+  }
+
+  .reader__next-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .shelf__empty .rex--empty {

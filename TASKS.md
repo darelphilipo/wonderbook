@@ -7,7 +7,6 @@
 
 ## Queue
 - [ ] **T-QA1:** Add automated quality gates: (1) install `@axe-core/playwright` and add WCAG 2.x AA contrast/heading/alt checks to `e2e/smoke.spec.ts` on phone (`390x844`) and tablet (`1280x800`); (2) add `scripts/check-android-artifacts.mjs` to verify 16 KB ELF alignment on all `.so` files inside `.apk`/`.aab` and enforce size budgets (<30 MB Starter, <180 MB full); (3) add a lightweight `npm run audit:lighthouse` script that runs headless Lighthouse against `dist/` checking Performance >=90, Accessibility >=95, and CLS <0.1.
-- [ ] **T-LEARN1c:** Add 2 "Keep exploring" related story cards at the bottom of ArticleReader (tapping opens the next story at scrollTop 0) with dual-viewport Playwright tests and zero em dashes in Kid Mode copy.
 - [ ] **T-LEARN1d:** Add a chunky 56px "Surprise Me" random unread story button next to My favorites on Explore with dual-viewport Playwright tests and zero em dashes in Kid Mode copy.
 - [ ] **T-MASCOT1b:** Wire the remaining `peeking` pose over the Word-to-Know card (shipped in `T-LEARN1a`) and `celebrating` when a Quick Quiz star unlocks (`T6`); `T-MASCOT1a` already ships the component, pop-in, `teaching` and `magnifying`.
 - [ ] **T-SOUND1b:** Wire the remaining `rex-pop` and `celebration` earcons to the `RexMascot` pop-in (T-MASCOT1a) and Quick Quiz star unlock (T6) once those surfaces ship; the preloaded player, mute state and other 7 sounds are already live from T-SOUND1a.
@@ -29,6 +28,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-LEARN1c:** Reader now ends with two stable *Keep exploring* next-read cards (shelf fallback via `relatedStories`) that swap the story at scrollTop 0 and stay Back-aware.
 - [x] **T-LEARN1b:** Today's Discovery now rotates daily by local date across Earth + 12 bundled stories with matching photo/text/facts and dual-viewport Back test.
 - [x] **T-LEARN1a:** Added `glossary` (2 kid-simple words) to all 12 Starter stories, a flat Word to know reader card, glossary-aware search, and a dual-viewport explore test with Back.
 - [x] **T-FIX6b:** Kid Mode ergonomics polish wrapped: compact phone Discovery banner, Back/heart/Aa reader bar, empty-search story idea chips, and flat read-only preview pills with beveled tappable controls only.
