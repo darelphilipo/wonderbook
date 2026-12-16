@@ -14,8 +14,15 @@ const EXIT_HINT_MS = 2000;
  */
 let overlayStack: string[] = [];
 let exitGuardMounted = false;
-/** `history.back()` calls we made ourselves, so the guard stays quiet for them. */
-let programmaticBacks = 0;
+let exitGuardEntryId = '';
+/**
+ * True while we walk history back over entries pushed by closed overlays.
+ * Rather than trusting a counter to stay balanced, every programmatic pop
+ * reconciles the top of history with the live overlay stack.
+ */
+let syncingHistory = false;
+/** True for the duration of a `popstate` event caused by our own trim. */
+let programmaticPopEvent = false;
 
 function makeEntryId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -23,6 +30,75 @@ function makeEntryId(prefix: string): string {
 
 function currentState(): Record<string, unknown> | null {
   return window.history.state as Record<string, unknown> | null;
+}
+
+function overlayEntryId(state: Record<string, unknown> | null): string | null {
+  const id = state?.[OVERLAY_KEY];
+  return typeof id === 'string' ? id : null;
+}
+
+function guardEntryId(state: Record<string, unknown> | null): string | null {
+  const id = state?.[EXIT_GUARD_KEY];
+  return typeof id === 'string' ? id : null;
+}
+
+function isStaleOverlayEntry(state: Record<string, unknown> | null): boolean {
+  const id = overlayEntryId(state);
+  return id !== null && !overlayStack.includes(id);
+}
+
+function pushOverlayEntry(id: string): void {
+  window.history.pushState({ [OVERLAY_KEY]: id }, '');
+}
+
+function ensureGuardEntry(): void {
+  if (!exitGuardMounted || !exitGuardEntryId) return;
+  if (guardEntryId(currentState()) === exitGuardEntryId) return;
+  window.history.pushState({ [EXIT_GUARD_KEY]: exitGuardEntryId }, '');
+}
+
+/**
+ * Brings the browser history back in line after one of our own Back steps.
+ *
+ * Rapidly closing and reopening an overlay can leave a pending `history.back`
+ * landing below the new overlay (or even truncating its freshly pushed entry).
+ * We step back over stale closed-overlay entries, and otherwise rebuild only
+ * the live overlay entries (plus the root guard) above where we landed.
+ */
+function reconcileHistoryAfterTrim(): void {
+  const state = currentState();
+
+  if (isStaleOverlayEntry(state)) {
+    window.history.back();
+    return;
+  }
+
+  const topId = overlayStack[overlayStack.length - 1];
+  if (topId) {
+    const currentOverlay = overlayEntryId(state);
+    if (currentOverlay === topId) {
+      syncingHistory = false;
+      return;
+    }
+
+    const currentIndex =
+      currentOverlay === null ? -1 : overlayStack.indexOf(currentOverlay);
+    if (currentIndex === -1) {
+      ensureGuardEntry();
+      for (const id of overlayStack) pushOverlayEntry(id);
+    } else {
+      for (let i = currentIndex + 1; i < overlayStack.length; i += 1) {
+        pushOverlayEntry(overlayStack[i]);
+      }
+    }
+    syncingHistory = false;
+    return;
+  }
+
+  // No overlays left: keep the exit guard on top so a later Back still only
+  // asks once instead of dropping a kid out of the app.
+  ensureGuardEntry();
+  syncingHistory = false;
 }
 
 /**
@@ -45,14 +121,17 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
     entryIdRef.current = entryId;
     overlayStack.push(entryId);
 
-    const { history } = window;
-    history.pushState({ [OVERLAY_KEY]: entryId }, '');
+    pushOverlayEntry(entryId);
 
     const handlePopState = () => {
+      // Our own history trim can land below this overlay (for instance when a
+      // new one opened while the programmatic Back was still in flight). Only
+      // a real kid/grown-up Back press may dismiss an open overlay.
+      if (programmaticPopEvent || syncingHistory) return;
       const state = currentState();
       // A programmatic Back from a child overlay landed on this overlay's own
       // history entry, so this overlay must stay open.
-      if (state && state[OVERLAY_KEY] === entryId) return;
+      if (overlayEntryId(state) === entryId) return;
       // Only the topmost overlay reacts to a single Back press.
       if (overlayStack[overlayStack.length - 1] !== entryId) return;
       // Browser/Android Back moved off the entry we pushed: dismiss this overlay.
@@ -65,11 +144,12 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
       window.removeEventListener('popstate', handlePopState);
       overlayStack = overlayStack.filter((id) => id !== entryId);
       const state = currentState();
-      // Closed from UI (not via Back): drop the entry we pushed. Tell the root
-      // guard this Back is ours so it does not show "press Back again to leave".
-      if (state && state[OVERLAY_KEY] === entryId) {
-        if (exitGuardMounted) programmaticBacks += 1;
-        history.back();
+      // Closed from UI (not via Back): drop the entry we pushed. One trim is
+      // enough even for overlapping close/open calls; reconciliation repairs
+      // any entries that landed out of order once the traversal completes.
+      if (overlayEntryId(state) === entryId && !syncingHistory) {
+        syncingHistory = true;
+        window.history.back();
       }
     };
   }, [isOpen]);
@@ -87,9 +167,10 @@ export type BackExitHandlers = {
  *
  * With no overlay open, Android/Browser Back would leave WonderBook. This hook
  * keeps one guard history entry so the first Back press only shows a hint, and
- * a second press within `EXIT_HINT_MS` is allowed through. It reuses an
- * existing guard entry after a reload so cold starts never stack duplicates,
- * and it ignores Back presses that close an overlay.
+ * a second press within `EXIT_HINT_MS` is allowed through (on Android it asks
+ * the native shell to exit). It reuses an existing guard entry after a reload
+ * so cold starts never stack duplicates, and it ignores Back presses that
+ * close an overlay.
  */
 export function useBackExitGuard(
   enabled: boolean,
@@ -104,10 +185,7 @@ export function useBackExitGuard(
 
     const { history } = window;
     const existing = currentState();
-    const reusedId =
-      existing && typeof existing[EXIT_GUARD_KEY] === 'string'
-        ? (existing[EXIT_GUARD_KEY] as string)
-        : '';
+    const reusedId = guardEntryId(existing) ?? '';
     const entryId = reusedId || makeEntryId(EXIT_GUARD_KEY);
 
     if (!reusedId) {
@@ -115,16 +193,23 @@ export function useBackExitGuard(
     }
 
     exitGuardMounted = true;
+    exitGuardEntryId = entryId;
 
     const handlePopState = () => {
-      if (programmaticBacks > 0) {
-        programmaticBacks -= 1;
+      if (syncingHistory) {
+        // This pop belongs to our own overlay-close trim: never show the exit
+        // hint for it, and let the reconciler restore the right top entry.
+        programmaticPopEvent = true;
+        queueMicrotask(() => {
+          programmaticPopEvent = false;
+        });
+        reconcileHistoryAfterTrim();
         return;
       }
 
       const state = currentState();
       // Landed on a guard entry: an overlay just closed, so stay quiet.
-      if (state && typeof state[EXIT_GUARD_KEY] === 'string') return;
+      if (guardEntryId(state) !== null) return;
       // An overlay is still open and owns this Back press.
       if (overlayStack.length > 0) return;
 
@@ -147,10 +232,11 @@ export function useBackExitGuard(
     return () => {
       window.removeEventListener('popstate', handlePopState);
       exitGuardMounted = false;
-      programmaticBacks = 0;
+      exitGuardEntryId = '';
+      syncingHistory = false;
       const state = currentState();
       // Only our own guard entry is dropped; anything below it is real history.
-      if (state && state[EXIT_GUARD_KEY] === entryId) {
+      if (guardEntryId(state) === entryId) {
         history.back();
       }
     };

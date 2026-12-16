@@ -294,6 +294,7 @@ test.describe('WonderBook app shell', () => {
     // Root Back asks once instead of dropping a kid out of the app.
     const hint = page.locator('[data-back-hint]');
     const shell = page.locator('.app-shell');
+    const html = page.locator('html');
     const heading = page.getByRole('heading', {
       level: 2,
       name: copy.discovery.title,
@@ -309,15 +310,67 @@ test.describe('WonderBook app shell', () => {
     await expect(reader).toBeHidden();
     await expect(hint).toHaveCount(0);
 
+    await expect(html).not.toHaveAttribute('data-exit-requested', 'true');
     await page.goBack();
     await expect(hint).toHaveText(copy.app.backHint);
     await expect(shell).toBeVisible();
+    // One Back only asks; it never requests an app exit yet.
+    await expect(html).not.toHaveAttribute('data-exit-requested', 'true');
 
-    // A quick second Back lets the press through without nagging twice.
+    // A quick second Back requests exit immediately (not a third press) and
+    // hides the hint without nagging twice.
     await page.goBack();
     await expect(hint).toHaveCount(0);
     await expect(shell).toBeVisible();
     await expect(heading).toBeVisible();
+    await expect(html).toHaveAttribute('data-exit-requested', 'true');
+  });
+
+  test('rapid overlay close and reopen keeps Back navigation balanced', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const first = STARTER_ARTICLES[0];
+    const second = STARTER_ARTICLES[1];
+    const firstReader = page.getByRole('dialog', { name: first.title });
+    const secondReader = page.getByRole('dialog', { name: second.title });
+
+    await page.locator(`[data-article-open="${first.id}"]`).click();
+    await expect(firstReader).toBeVisible();
+
+    // Close the story and open another in the same task, before the pending
+    // programmatic Back finishes, to exercise rapid open/close history repair.
+    await page.evaluate((nextId) => {
+      (
+        document.querySelector('[data-overlay-close]') as HTMLElement | null
+      )?.click();
+      (
+        document.querySelector(
+          `[data-article-open="${nextId}"]`,
+        ) as HTMLElement | null
+      )?.click();
+    }, second.id);
+
+    await expect(secondReader).toBeVisible();
+    await expect(firstReader).toBeHidden();
+    // The delayed trim Back must not close the new story.
+    await page.waitForTimeout(150);
+    await expect(secondReader).toBeVisible();
+
+    // A normal Back now closes the reopened story, and the root guard still
+    // asks once before requesting an actual app exit.
+    await page.goBack();
+    await expect(secondReader).toBeHidden();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+    await page.goBack();
+    await expect(page.locator('[data-back-hint]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
   });
 
   test('loads with zero third-party network requests', async ({ page }) => {

@@ -14,6 +14,7 @@ import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { copy } from './i18n';
+import { requestAppExit } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
 import { playSound, preloadSounds } from './platform/sound';
 import {
@@ -102,9 +103,16 @@ export default function App() {
     }, BACK_HINT_MS);
   }, []);
 
+  // Second root Back inside the window: leave on Android instead of asking
+  // for a third press. Web records the request for Playwright only.
+  const exitApp = useCallback(() => {
+    hideBackHint();
+    void requestAppExit();
+  }, [hideBackHint]);
+
   useBackExitGuard(preferences.setupComplete, {
     onFirstBack: showBackHint,
-    onExit: hideBackHint,
+    onExit: exitApp,
   });
 
   useEffect(
