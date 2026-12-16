@@ -10,7 +10,12 @@ import {
   type ReadingLevel,
   type TextSize,
 } from '../storage/preferences';
-import { clearGateState, loadGateState, saveGateState } from '../storage/gate';
+import {
+  LOCKOUT_MS,
+  clearGateState,
+  loadGateState,
+  saveGateState,
+} from '../storage/gate';
 
 type Challenge = {
   a: number;
@@ -40,7 +45,6 @@ export type PreferencePatch = {
 
 /** Wrong answers allowed before the gate rests, and how long it stays shut. */
 const MAX_WRONG_TRIES = 3;
-const LOCKOUT_MS = 30_000;
 
 /** Milliseconds left in the persisted rest, or 0 when the gate is open. */
 function lockSecondsLeft(lockedUntil: number): number {

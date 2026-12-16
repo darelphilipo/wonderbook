@@ -42,7 +42,7 @@ function findNextResearchTask() {
     }
     if (section === 'In Progress' || section === 'Queue') {
       if (!line.startsWith('- [ ]')) continue;
-      const m = line.match(/^- \[ \] \*\*(T\w+)\s+\[research\]:\*\*\s*(.+)$/);
+      const m = line.match(/^- \[ \] \*\*(T[\w-]+)\s+\[research\]:\*\*\s*(.+)$/);
       if (m) {
         return { id: m[1], desc: m[2].trim() };
       }

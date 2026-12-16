@@ -597,6 +597,38 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-prefs]')).toBeVisible();
   });
 
+  test('a rest saved before the clock moved back never lasts past 30 seconds', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    // A rest that ends a full day from now, as if the clock was set back a day.
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.gate.v1',
+        JSON.stringify({
+          wrongAttempts: 0,
+          lockedUntil: Date.now() + 24 * 60 * 60 * 1000,
+        }),
+      );
+    });
+    await page.goto('/');
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    const form = dialog.locator('form.gate');
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await expect(dialog.locator('[data-gate-lock-message]')).toContainText(
+      '30 seconds',
+    );
+
+    await page.clock.fastForward(31_000);
+    await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    await expect(dialog.getByRole('textbox')).toBeEnabled();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('grown-ups re-edit reading level and text size behind the gate', async ({
     page,
   }, testInfo) => {

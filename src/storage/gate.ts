@@ -7,6 +7,9 @@
  */
 const STORAGE_KEY = 'wonderbook.gate.v1';
 
+/** How long the gate rests after too many wrong answers. */
+export const LOCKOUT_MS = 30_000;
+
 export type GateState = {
   wrongAttempts: number;
   lockedUntil: number;
@@ -33,8 +36,10 @@ export function loadGateState(): GateState {
       wrongAttempts: isNonNegativeNumber(parsed.wrongAttempts)
         ? Math.floor(parsed.wrongAttempts)
         : 0,
+      // A rest can never end more than LOCKOUT_MS from now. If the device clock
+      // moved back after saving, cap it so the grown-up is not locked out for days.
       lockedUntil: isNonNegativeNumber(parsed.lockedUntil)
-        ? parsed.lockedUntil
+        ? Math.min(parsed.lockedUntil, Date.now() + LOCKOUT_MS)
         : 0,
     };
   } catch {

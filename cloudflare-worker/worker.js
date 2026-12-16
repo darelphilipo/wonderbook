@@ -20,7 +20,9 @@ async function ghFetch(env, path, opts = {}) {
   });
   if (!res.ok) {
     const txt = await res.text();
-    throw new Error(`GitHub API ${res.status} on ${path}: ${txt.slice(0, 200)}`);
+    const err = new Error(`GitHub API ${res.status} on ${path}: ${txt.slice(0, 200)}`);
+    err.status = res.status;
+    throw err;
   }
   return res.status === 204 ? null : res.json();
 }
@@ -28,9 +30,9 @@ async function ghFetch(env, path, opts = {}) {
 async function checkAndTrigger(env) {
   // 1. Check if autopilot is already running or queued
   const runs = await ghFetch(env, '/actions/workflows/opencode-autopilot.yml/runs?per_page=3');
-  const active = (runs.workflow_runs || []).find(
-    (r) => r.status === 'in_progress' || r.status === 'queued'
-  );
+  // Anything not finished counts as active: GitHub also uses waiting, pending
+  // and requested for runs that have not started yet.
+  const active = (runs.workflow_runs || []).find((r) => r.status !== 'completed');
   if (active) {
     return { action: 'skip', reason: `Run #${active.run_number} is currently ${active.status}` };
   }
@@ -46,8 +48,12 @@ async function checkAndTrigger(env) {
   try {
     const file = await ghFetch(env, '/contents/.autopilot/state.json?ref=main');
     state = JSON.parse(atob(file.content.replace(/\n/g, '')));
-  } catch {
-    // First boot before state file exists
+  } catch (err) {
+    // Only a missing file (first boot) may use the default state. Any other
+    // failure could hide a pause, cooldown or tripped breaker, so do not run.
+    if (err.status !== 404) {
+      return { action: 'skip', reason: `Could not read state.json: ${err.message}` };
+    }
   }
 
   if (state.paused) {
