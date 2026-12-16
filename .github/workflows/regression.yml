@@ -116,3 +116,37 @@ jobs:
             git pull --rebase origin main && git push origin main
             exit 1
           fi
+
+      - name: Build dist/ for Lighthouse Audit
+        if: always()
+        run: npm run build || true
+
+      - name: Lighthouse CI Audit (Performance, Accessibility, Best Practices)
+        if: hashFiles('dist/index.html') != ''
+        id: lhci
+        continue-on-error: true
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ''
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+          runs: 1
+          staticDistDir: ./dist
+
+      - name: Summarize Lighthouse Scores
+        if: always() && steps.lhci.outputs.manifest != ''
+        env:
+          LH_MANIFEST: ${{ steps.lhci.outputs.manifest }}
+        run: |
+          node -e '
+            try {
+              const m = JSON.parse(process.env.LH_MANIFEST || "[]");
+              const s = m[0]?.summary || {};
+              const pct = (v) => (typeof v === "number" ? Math.round(v * 100) : "n/a");
+              const lines = [
+                "### Lighthouse Audit (`dist/`)",
+                `- **Performance:** ${pct(s.performance)} | **Accessibility:** ${pct(s.accessibility)} | **Best Practices:** ${pct(s["best-practices"])}`
+              ];
+              require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            } catch {}
+          '

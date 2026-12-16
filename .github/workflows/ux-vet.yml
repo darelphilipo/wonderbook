@@ -82,6 +82,8 @@ jobs:
           node --input-type=module -e '
           import fs from "node:fs";
           import { chromium } from "@playwright/test";
+          let AxeBuilder = null;
+          try { ({ default: AxeBuilder } = await import("@axe-core/playwright")); } catch {}
           const browser = await chromium.launch();
           const metrics = [];
           for (const vp of [
@@ -106,14 +108,28 @@ jobs:
                 return { text: b.innerText.trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) };
               })
             }));
-            metrics.push({ viewport: vp.name, screen: "explore", ...info });
+            let axeExplore = [];
+            if (AxeBuilder) {
+              try {
+                const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+                axeExplore = res.violations.slice(0, 8).map(v => ({ id: v.id, impact: v.impact, count: v.nodes.length }));
+              } catch {}
+            }
+            metrics.push({ viewport: vp.name, screen: "explore", ...info, axeViolations: axeExplore });
             const firstStory = page.locator("[data-article-open]").first();
             if (await firstStory.count()) {
               await firstStory.click();
               await page.waitForTimeout(250);
               await page.screenshot({ path: `ux-vet-tmp/${vp.name}-reader.jpg`, type: "jpeg", quality: 60 });
               const scrollTop = await page.locator(".overlay__panel").first().evaluate(el => el.scrollTop).catch(() => -1);
-              metrics.push({ viewport: vp.name, screen: "reader", panelScrollTop: scrollTop });
+              let axeReader = [];
+              if (AxeBuilder) {
+                try {
+                  const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+                  axeReader = res.violations.slice(0, 8).map(v => ({ id: v.id, impact: v.impact, count: v.nodes.length }));
+                } catch {}
+              }
+              metrics.push({ viewport: vp.name, screen: "reader", panelScrollTop: scrollTop, axeViolations: axeReader });
             }
             await page.close();
           }
@@ -316,13 +332,13 @@ jobs:
         with:
           name: ux-vet-bundle-${{ github.run_number }}
           path: ux-vet-tmp
-      - name: Run OpenCode Vet (Attempt 2 - Fresh IP)
+      - name: Run OpenCode Vet (Attempt 2 - Fallback Model + Fresh IP)
         id: vet
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUESTION: ${{ inputs.question }}
-          MODEL: ${{ inputs.model }}
+          MODEL: ${{ inputs.model == 'opencode/muse-ember-1.1-free' && 'opencode/deepseek-v4.1-flash-free' || 'opencode/muse-ember-1.1-free' }}
           RUN_NUM: ${{ github.run_number }}
           ATTEMPT: "2"
         run: |
@@ -374,12 +390,12 @@ jobs:
         with:
           name: ux-vet-bundle-${{ github.run_number }}
           path: ux-vet-tmp
-      - name: Run OpenCode Vet (Attempt 3 - Final Fresh IP)
+      - name: Run OpenCode Vet (Attempt 3 - Second Fallback Model + Fresh IP)
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUESTION: ${{ inputs.question }}
-          MODEL: ${{ inputs.model }}
+          MODEL: ${{ inputs.model == 'opencode/subq-savant-1.4-free' && 'opencode/deepseek-v4.1-flash-free' || 'opencode/subq-savant-1.4-free' }}
           RUN_NUM: ${{ github.run_number }}
           ATTEMPT: "3"
         run: |

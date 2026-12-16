@@ -110,6 +110,19 @@ jobs:
           echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
           RESULTS_URL=$(grep -Eo 'https://console\.firebase\.google\.com/[^ ]+' /tmp/testlab.log | head -n 1 || true)
           echo "results_url=$RESULTS_URL" >> "$GITHUB_OUTPUT"
+          GCS_URL=$(grep -Eo 'https://console\.developers\.google\.com/storage/browser/[^] ]+' /tmp/testlab.log | head -n 1 || true)
+          GCS_PATH=""
+          if [ -n "$GCS_URL" ]; then
+            GCS_PATH="gs://${GCS_URL#https://console.developers.google.com/storage/browser/}"
+          fi
+          A11Y_NOTE="Check the **Accessibility** tab in Firebase Console for full Android Accessibility Scanner checks."
+          if [ -n "$GCS_PATH" ]; then
+            A11Y_FILES=$(gcloud storage ls -r "${GCS_PATH}**" 2>/dev/null | grep -iE 'accessibility|a11y' | head -n 5 || true)
+            if [ -n "$A11Y_FILES" ]; then
+              A11Y_COUNT=$(echo "$A11Y_FILES" | wc -l | tr -d ' ')
+              A11Y_NOTE="Found ${A11Y_COUNT} Android Accessibility Scanner report file(s) in GCS — review the **Accessibility** tab in Firebase Console."
+            fi
+          fi
           {
             echo "## Firebase Test Lab Results"
             echo "- **Phone:** \`${{ steps.devices.outputs.phone_model }}\` (API ${{ steps.devices.outputs.phone_version }}, portrait)"
@@ -117,6 +130,7 @@ jobs:
             echo "- **Exit code:** \`$EXIT_CODE\`"
             if [ -n "$RESULTS_URL" ]; then
               echo "- **Screenshots & Logs:** [Open in Firebase Console]($RESULTS_URL)"
+              echo "- **Android Accessibility Scanner:** $A11Y_NOTE"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
