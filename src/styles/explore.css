@@ -782,6 +782,9 @@
 
 /* A flat read-only card: no press bevel, just a quiet brass edge. */
 .reader__glossary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   margin-top: 18px;
   padding: 12px 14px 14px;
   border: 0;
@@ -791,6 +794,11 @@
   box-shadow: none;
 }
 
+.reader__glossary-body {
+  flex: 1;
+  min-width: 0;
+}
+
 .reader__glossary-label {
   margin: 0;
   color: var(--accent-gold-ink);
@@ -798,6 +806,12 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* Rex peeks over the corner of the card in his own column, never over text. */
+.reader__glossary .rex--glossary {
+  width: 56px;
+  margin: -18px -4px 0 0;
 }
 
 .reader__glossary-list {
@@ -954,6 +968,11 @@
 
   .reader__facts .rex--facts {
     width: 88px;
+  }
+
+  .reader__glossary .rex--glossary {
+    width: 68px;
+    margin-top: -22px;
   }
 
   .reader__next-list {

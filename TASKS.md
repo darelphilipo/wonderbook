@@ -7,7 +7,7 @@
 
 ## Queue
 - [ ] **T-QA1:** Add automated quality gates: (1) install `@axe-core/playwright` and add WCAG 2.x AA contrast/heading/alt checks to `e2e/smoke.spec.ts` on phone (`390x844`) and tablet (`1280x800`); (2) add `scripts/check-android-artifacts.mjs` to verify 16 KB ELF alignment on all `.so` files inside `.apk`/`.aab` and enforce size budgets (<30 MB Starter, <180 MB full); (3) add a lightweight `npm run audit:lighthouse` script that runs headless Lighthouse against `dist/` checking Performance >=90, Accessibility >=95, and CLS <0.1.
-- [ ] **T-MASCOT1b:** Wire the remaining `peeking` pose over the Word-to-Know card (shipped in `T-LEARN1a`) and `celebrating` when a Quick Quiz star unlocks (`T6`); `T-MASCOT1a` already ships the component, pop-in, `teaching` and `magnifying`.
+- [ ] **T-MASCOT1c:** Wire the `celebrating` Rex pose when a Quick Quiz star unlocks once `T6` ships; `T-MASCOT1a`/`T-MASCOT1b` already ship the component, pop-in, `teaching`, `magnifying` and `peeking`.
 - [ ] **T-SOUND1b:** Wire the remaining `rex-pop` and `celebration` earcons to the `RexMascot` pop-in (T-MASCOT1a) and Quick Quiz star unlock (T6) once those surfaces ship; the preloaded player, mute state and other 7 sounds are already live from T-SOUND1a.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
 - [ ] **T5b-3 [research]:** Add opt-in Android TTS Read Aloud (`0.85x / 1.0x`) via a Capacitor speech plugin with graceful fallback when offline voice data is unavailable — **Complexity Gate:** native plugin install needs `bundle-plan-context.mjs`.
@@ -26,6 +26,7 @@
 - [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T-MASCOT1b:** Word-to-know card now shows the decorative peeking Rex in its own side column on phone and tablet, with geometry, one-shot pop-in and Back tests; explore spec 52 pass.
 - [x] **T5b-2:** Reader hero tap opens a Back-aware photo lightbox with double-tap/pinch zoom (max 4x), clamped pan, parchment caption strip, small bundled credit, 56px X; explore spec 49 pass.
 - [x] **T-FIX8:** `openNativeDb` now always creates/reuses its SQLite connection idempotently before open, and overlays close on backdrop only when pointer-down and pointer-up both land there; parents dual-viewport 20 pass.
 - [x] **T-LEARN1d:** Added a 56px Surprise Me button next to My favorites that opens a random unread story, tracks reads locally, and passes dual-viewport Back tests.

@@ -1278,7 +1278,10 @@ test.describe('WonderBook explore feature', () => {
 
     const facts = reader.locator('[data-reader-facts]');
     await expect(facts).toBeVisible();
-    await expect(reader.locator('[data-rex-pose]')).toHaveCount(1);
+    await expect(reader.locator('[data-rex-pose]')).toHaveCount(2);
+    await expect(
+      reader.locator('[data-reader-glossary] [data-rex-pose="peeking"]'),
+    ).toBeVisible();
     const teaching = facts.locator('[data-rex-pose="teaching"]');
     await expect(teaching).toBeVisible();
     await expect(teaching).toHaveAttribute('alt', '');
@@ -1969,6 +1972,58 @@ test.describe('WonderBook explore feature', () => {
     const panelBox = await dialog.boundingBox();
     expect(panelBox).not.toBeNull();
     expect(layout.width).toBeLessThanOrEqual(panelBox!.width);
+
+    // Rex peeks over the Word to know card, bundled and decorative.
+    const peek = card.locator('[data-rex-pose="peeking"]');
+    await expect(peek).toBeVisible();
+    await expect(peek).toHaveAttribute('alt', '');
+    await expect(peek).toHaveAttribute('aria-hidden', 'true');
+    const peekInfo = await peek.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.getAttribute('src') ?? '',
+        animation: style.animationName,
+        iterations: style.animationIterationCount,
+        width: parseFloat(style.width),
+      };
+    });
+    expect(peekInfo.loaded).toBe(true);
+    expect(peekInfo.src).toContain('media/mascot/rex-peeking.webp');
+    expect(peekInfo.src).not.toMatch(/^https?:/);
+    expect(peekInfo.animation).toBe('rex-pop-in');
+    expect(peekInfo.iterations).toBe('1');
+    expect(peekInfo.width).toBeGreaterThanOrEqual(56);
+
+    // Let the one-shot pop-in settle, then check Rex never covers the meanings.
+    await peek.evaluate(async (node) => {
+      await Promise.all(
+        node.getAnimations().map((animation) =>
+          animation.finished.catch(() => undefined),
+        ),
+      );
+    });
+    const peekBox = await peek.boundingBox();
+    const cardBox = await card.boundingBox();
+    expect(peekBox).not.toBeNull();
+    expect(cardBox).not.toBeNull();
+    expect(peekBox!.x).toBeGreaterThanOrEqual(panelBox!.x);
+    expect(peekBox!.x + peekBox!.width).toBeLessThanOrEqual(
+      panelBox!.x + panelBox!.width,
+    );
+    for (const entry of glossary) {
+      const itemBox = await card
+        .locator(`[data-glossary-word="${entry.word}"]`)
+        .boundingBox();
+      expect(itemBox).not.toBeNull();
+      const overlaps =
+        peekBox!.x < itemBox!.x + itemBox!.width &&
+        itemBox!.x < peekBox!.x + peekBox!.width &&
+        peekBox!.y < itemBox!.y + itemBox!.height &&
+        itemBox!.y < peekBox!.y + peekBox!.height;
+      expect(overlaps).toBe(false);
+    }
 
     // Back steps out of the story instead of leaving the app.
     await page.goBack();

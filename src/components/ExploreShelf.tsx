@@ -621,21 +621,24 @@ function ArticleReader({
             data-reader-glossary
             aria-label={copy.explore.wordToKnow}
           >
-            <p className="reader__glossary-label" data-reader-glossary-label>
-              {copy.explore.wordToKnow}
-            </p>
-            <dl className="reader__glossary-list">
-              {article.glossary.map((entry) => (
-                <div
-                  key={entry.word}
-                  className="reader__glossary-item"
-                  data-glossary-word={entry.word}
-                >
-                  <dt className="reader__glossary-word">{entry.word}</dt>
-                  <dd className="reader__glossary-meaning">{entry.meaning}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="reader__glossary-body">
+              <p className="reader__glossary-label" data-reader-glossary-label>
+                {copy.explore.wordToKnow}
+              </p>
+              <dl className="reader__glossary-list">
+                {article.glossary.map((entry) => (
+                  <div
+                    key={entry.word}
+                    className="reader__glossary-item"
+                    data-glossary-word={entry.word}
+                  >
+                    <dt className="reader__glossary-word">{entry.word}</dt>
+                    <dd className="reader__glossary-meaning">{entry.meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <RexMascot pose="peeking" className="rex--glossary" />
           </section>
         )}
 
