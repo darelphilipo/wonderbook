@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bank,
+  Cake,
   Heart,
   MagnifyingGlass,
   MagnifyingGlassPlus,
@@ -43,6 +44,7 @@ import {
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { DaysOld } from './DaysOld';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { RexMascot } from './RexMascot';
@@ -63,7 +65,8 @@ type CategoryFilter = ExploreCategory | 'all';
  * button on the left plus a favorite heart and a small `Aa` size popover on the
  * right; the reading level comes from the grown-up's setup, so no Explorer /
  * Scholar row eats the top of the phone screen. Tapping the hero photo opens
- * the T5b-2 photo zoom lightbox; Read Aloud arrives in T5b-3.
+ * the T5b-2 photo zoom lightbox; the Days Old mini-activity opens from the
+ * shelf bar; Read Aloud arrives in T5b-3.
  */
 export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [query, setQuery] = useState('');
@@ -72,6 +75,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
+  const [daysOldOpen, setDaysOldOpen] = useState(false);
 
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -108,6 +112,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   };
 
   const closeArticle = useCallback(() => setOpenArticleId(null), []);
+  const closeDaysOld = useCallback(() => setDaysOldOpen(false), []);
 
   const toggleFavorite = (id: string) => {
     const wasSaved = favorites.includes(id);
@@ -258,6 +263,21 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           />
           <span>{copy.explore.surpriseMe}</span>
         </button>
+
+        <button
+          type="button"
+          className="shelf__days-old"
+          data-days-old-open
+          aria-haspopup="dialog"
+          onClick={() => {
+            playSound('tap');
+            void hapticTap();
+            setDaysOldOpen(true);
+          }}
+        >
+          <Cake weight="duotone" aria-hidden="true" focusable="false" />
+          <span>{copy.daysOld.open}</span>
+        </button>
       </div>
 
       {results.length > 0 && (
@@ -372,6 +392,8 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
           onClose={closeArticle}
         />
       )}
+
+      {daysOldOpen && <DaysOld onClose={closeDaysOld} />}
     </div>
   );
 }

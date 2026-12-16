@@ -23,9 +23,9 @@
 - [ ] **T14b:** Scale content pipeline (`scripts/build-expansion-packs.mjs`) to bundle 300–500 Explorer/Scholar articles across Starter + paid bundled Expansion Packs while keeping total `.aab` size safely under Play Store's 200 MB base limit. Strictly follow `CONTENT_RULES.md`, `content/manifest.json` (`planned_expansion_packs`), and pass `scripts/validate-content.mjs`.
 - [ ] **T15 [research]:** Build **Interactive Solar System Orrery** (Space Pack centerpiece, 100% offline SVG/Canvas): animated orbiting planets with Play/Pause and speed toggle; tapping any planet opens its NASA photo, structured stats (e.g. Earths-inside scale), and full WonderBook story (Phone + Tablet).
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
-- [ ] **T17:** Build **"How Many Days Old Am I?"** offline mini-activity: pure local date math in memory only (zero PII stored) showing days on Earth, next birthday countdown, and a kid-safe science/history fact for that month and day (Phone + Tablet).
 
 ## Done
+- [x] **T17:** Added offline Days Old activity with 56px month/day/year steppers, local calendar math, next birthday countdown, date fact, zero saving, dual-viewport Back tests.
 - [x] **T-MASCOT1b:** Word-to-know card now shows the decorative peeking Rex in its own side column on phone and tablet, with geometry, one-shot pop-in and Back tests; explore spec 52 pass.
 - [x] **T5b-2:** Reader hero tap opens a Back-aware photo lightbox with double-tap/pinch zoom (max 4x), clamped pan, parchment caption strip, small bundled credit, 56px X; explore spec 49 pass.
 - [x] **T-FIX8:** `openNativeDb` now always creates/reuses its SQLite connection idempotently before open, and overlays close on backdrop only when pointer-down and pointer-up both land there; parents dual-viewport 20 pass.
