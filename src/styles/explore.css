@@ -126,10 +126,11 @@
 .shelf-cat {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: var(--tap);
   padding: 10px 12px;
-  border: 2px solid var(--border-card);
+  /* Quiet 1.5px edge so only the chosen subject reads as the raised tile. */
+  border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
   box-shadow: 0 3px 0 var(--lip-card);
@@ -179,15 +180,23 @@
 
 .shelf-cat__count {
   flex: none;
-  padding: 1px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  margin-left: 2px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-dark);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
+  line-height: 1.35;
 }
 
 .shelf-cat[data-active='true'] {
+  border-width: 2px;
   border-color: var(--cat-dark);
   background: color-mix(in srgb, var(--cat-light) 12%, var(--surface-card));
   box-shadow: 0 3px 0 var(--cat-lip);

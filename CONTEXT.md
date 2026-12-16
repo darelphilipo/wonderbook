@@ -46,7 +46,7 @@
 - **Rex mascot (T-MASCOT1a):** `src/components/RexMascot.tsx` renders the bundled transparent 319px `public/media/mascot/rex-*.webp` poses as decorative images (`alt=""`, `aria-hidden`) with one 350ms `.rex` pop-in that then holds still; `prefers-reduced-motion` disables it. `ExploreShelf` places `teaching` Rex beside Quick facts and `magnifying` Rex in the empty-search fallback; `peeking` waits on T-LEARN1 and `celebrating` on T6. Explore spec asserts local files, single non-looping pop-in, reduced motion, layout containment and Back close on phone + tablet.
 
 - **Contrast tokens (T-FIX6a):** `tokens.css` darkens `--ink-faint` to `#766d60` (search placeholder and faint icons, 5.0:1 on cards) and adds `--accent-gold-ink` (`#876525`) for uppercase eyebrow/facts/read-story text (>=4.64:1); `--accent-gold` stays for borders and decorative stars. Explore spec measures live contrast on phone + tablet.
-- **Mascot follow-ups (T-FIX6b/c):** Remaining Explore/Kid Mode polish is split in `TASKS.md` (discovery banner, reader header, tile density, count label, reader type scaling).
+- **Mascot follow-ups (T-FIX6b/c):** Remaining Explore/Kid Mode polish is split in `TASKS.md` (discovery banner, reader header, tile density, count label, reader type scaling). Shipped T-FIX6c-1: subject chips use a quiet 1.5px edge (2px jewel edge only on the active tile) and smaller tabular count badges; explore spec asserts chip edges/badge fit on phone + tablet.
 
 ## Known Roadblocks & Gotchas
 - **Closed Testing Gate:** Personal Play Console accounts need 12+ active testers opted in for 14 consecutive days before Production/Open Testing—upload first signed `.aab` right after `T5 + T14a + T11`.

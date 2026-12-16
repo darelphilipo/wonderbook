@@ -762,6 +762,90 @@ test.describe('WonderBook explore feature', () => {
     await expect(story).toBeHidden();
   });
 
+  test('subject chips keep quiet edges with tight count badges', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const activeChip = page.locator('.shelf-cat[data-category="all"]');
+    const quietChip = page.locator('.shelf-cat[data-category="space"]');
+    await expect(activeChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(quietChip).toHaveAttribute('aria-pressed', 'false');
+
+    const readChip = (selector: string) =>
+      page.locator(selector).evaluate((node) => {
+        const style = getComputedStyle(node);
+        const badge = node.querySelector('.shelf-cat__count')!;
+        const label = node.querySelector('.shelf-cat__label')!;
+        const badgeStyle = getComputedStyle(badge);
+        const chip = node.getBoundingClientRect();
+        const badgeBox = badge.getBoundingClientRect();
+        const labelBox = label.getBoundingClientRect();
+        return {
+          borderWidth: style.borderTopWidth,
+          borderColor: style.borderTopColor,
+          badgeText: badge.textContent?.trim() ?? '',
+          badgeFontSize: parseFloat(badgeStyle.fontSize),
+          badgePadding: parseFloat(badgeStyle.paddingRight),
+          badgeHeight: badgeBox.height,
+          badgeWidth: badgeBox.width,
+          // The badge hugs the label and stays inside the tile.
+          gapFromLabel: badgeBox.left - labelBox.right,
+          rightInset: chip.right - badgeBox.right,
+          centerOffset: Math.abs(
+            badgeBox.top + badgeBox.height / 2 - (chip.top + chip.height / 2),
+          ),
+        };
+      });
+
+    const active = await readChip('.shelf-cat[data-category="all"]');
+    const quiet = await readChip('.shelf-cat[data-category="space"]');
+
+    // Unselected tiles carry a lighter 1.5px edge; the chosen one is 2px + jewel color.
+    // Chromium floors fractional border widths, so a 1.5px quiet edge computes to 1px.
+    expect(parseFloat(quiet.borderWidth)).toBeGreaterThanOrEqual(1);
+    expect(parseFloat(quiet.borderWidth)).toBeLessThan(2);
+    expect(active.borderWidth).toBe('2px');
+    expect(active.borderColor).not.toBe(quiet.borderColor);
+
+    for (const chip of [active, quiet]) {
+      // Count badges stay small, centered and right next to their label.
+      expect(Number(chip.badgeText)).toBeGreaterThan(0);
+      expect(chip.badgeFontSize).toBeLessThanOrEqual(11.5);
+      expect(chip.badgePadding).toBeLessThanOrEqual(6.5);
+      expect(chip.badgeHeight).toBeLessThanOrEqual(22);
+      expect(chip.badgeWidth).toBeLessThanOrEqual(40);
+      expect(chip.gapFromLabel).toBeGreaterThanOrEqual(-1);
+      expect(chip.gapFromLabel).toBeLessThanOrEqual(12);
+      expect(chip.rightInset).toBeGreaterThanOrEqual(4);
+      expect(chip.centerOffset).toBeLessThanOrEqual(2.5);
+    }
+
+    // Picking another subject moves the raised edge to that tile.
+    await quietChip.click();
+    await expect(quietChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(activeChip).toHaveAttribute('aria-pressed', 'false');
+    expect(await readChip('.shelf-cat[data-category="space"]')).toMatchObject({
+      borderWidth: '2px',
+    });
+    expect(
+      parseFloat(
+        (await readChip('.shelf-cat[data-category="all"]')).borderWidth,
+      ),
+    ).toBeLessThan(2);
+
+    // A chip still opens a Back-aware story reader.
+    await page.locator('[data-article-open="saturn-rings"]').click();
+    const dialog = page.getByRole('dialog', {
+      name: STARTER_ARTICLES.find((article) => article.id === 'saturn-rings')!
+        .title,
+    });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(quietChip).toBeVisible();
+  });
+
   test('phone keeps navigation in a chunky bottom bar', async ({
     page,
   }, testInfo) => {
