@@ -521,33 +521,44 @@ export type ShelfFilter = {
   category: ExploreCategory | 'all';
   favoritesOnly: boolean;
   favorites: string[];
+  readingLevel: ReadingLevel;
 };
 
-/** Case-insensitive search across both reading tiers, hook and quick facts. */
+/** Escapes regex metacharacters so a kid's typing can never break the match. */
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Case-insensitive search that only matches the start of a word, so a short
+ * query like `ant` never lands on `elephants` in the middle of a word. It reads
+ * the story text for the grown-up's reading level plus the shared title, hook,
+ * quick facts and glossary, so the shelf matches what the kid can see.
+ */
 export function filterArticles({
   query,
   category,
   favoritesOnly,
   favorites,
+  readingLevel,
 }: ShelfFilter): ExploreArticle[] {
   const needle = query.trim().toLowerCase();
+  const wordStart = needle
+    ? new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(needle)}`, 'i')
+    : null;
 
   return STARTER_ARTICLES.filter((article) => {
     if (category !== 'all' && article.category !== category) return false;
     if (favoritesOnly && !favorites.includes(article.id)) return false;
-    if (!needle) return true;
+    if (!wordStart) return true;
 
     return [
       article.title,
       article.hook,
-      article.body,
-      article.scholarBody,
+      readerBody(article, readingLevel),
       ...article.facts,
       ...(article.glossary ?? []).flatMap((entry) => [entry.word, entry.meaning]),
-    ]
-      .join(' ')
-      .toLowerCase()
-      .includes(needle);
+    ].some((field) => wordStart.test(field));
   });
 }
 

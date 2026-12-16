@@ -4,6 +4,7 @@ import {
   EXPLORE_CATEGORIES,
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
+  filterArticles,
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
@@ -423,6 +424,85 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
   });
 
+  test('search matches word starts and only reads the active reading level', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const cards = shelf.locator('[data-article-card]');
+
+    // "ant" starts "Antarctic" in the penguin story, but must never land
+    // mid-word on "elephants" in the whale story.
+    await search.fill('ant');
+    await expect(cards).toHaveCount(1);
+    await expect(
+      shelf.locator('[data-article-card="emperor-penguin"]'),
+    ).toBeVisible();
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toHaveCount(0);
+
+    // Whole words still find their story.
+    await search.fill('whale');
+    await expect(cards).toHaveCount(1);
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+
+    // A Scholar-tier-only word stays out of an Explorer shelf.
+    await search.fill('honeybees');
+    await expect(cards).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
+
+    // Switching the grown-up's level to Scholar makes that same word match.
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'scholar',
+          textSize: 'regular',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.reload();
+    await shelf.getByRole('searchbox').fill('honeybees');
+    await expect(
+      shelf.locator('[data-article-card="honeybee-dance"]'),
+    ).toBeVisible();
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
+  });
+
+  test('favorites use the same heart on cards, filter and reader', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const cardHeart = shelf.locator(
+      '[data-favorite-toggle="blue-whale"] svg',
+    );
+    const filterHeart = shelf.locator('.shelf__fav-filter svg');
+    await expect(cardHeart).toBeVisible();
+    await expect(filterHeart).toBeVisible();
+    const pathMarkup = (locator: typeof cardHeart) =>
+      locator.evaluate((node) => node.innerHTML);
+    expect(await pathMarkup(filterHeart)).toBe(await pathMarkup(cardHeart));
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog');
+    const readerHeart = dialog.locator('[data-reader-favorite] svg');
+    await expect(readerHeart).toBeVisible();
+    expect(await pathMarkup(readerHeart)).toBe(await pathMarkup(cardHeart));
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('reader uses the grown-up level, grows type, then Back closes', async ({
     page,
   }, testInfo) => {
@@ -641,7 +721,7 @@ test.describe('WonderBook explore feature', () => {
     await dialog.locator('[data-reader-font="smaller"]').click();
     expect(await fontSize()).toBeLessThan(baseSize);
 
-    // Heart saves the story to favorites and the card star follows along; a
+    // Heart saves the story to favorites and the card heart follows along; a
     // tap outside the popover closes it without touching the story.
     await expect(pop).toBeVisible();
     await heart.click();
@@ -935,22 +1015,13 @@ test.describe('WonderBook explore feature', () => {
     await expect(search).toHaveValue(firstWord);
     await expect(search).toBeFocused();
     await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
-    const expected = STARTER_ARTICLES.filter((article) =>
-      [
-        article.title,
-        article.hook,
-        article.body,
-        article.scholarBody,
-        ...article.facts,
-        ...(article.glossary ?? []).flatMap((entry) => [
-          entry.word,
-          entry.meaning,
-        ]),
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(firstWord.toLowerCase()),
-    );
+    const expected = filterArticles({
+      query: firstWord,
+      category: 'all',
+      favoritesOnly: false,
+      favorites: [],
+      readingLevel: 'explorer',
+    });
     expect(expected.length).toBeGreaterThan(0);
     await expect(cards).toHaveCount(expected.length);
     await expect(cards.first()).toBeVisible();

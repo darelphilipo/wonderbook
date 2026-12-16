@@ -15,7 +15,6 @@ import {
   PawPrint,
   Planet,
   SquaresFour,
-  Star,
   X,
 } from '@phosphor-icons/react';
 import {
@@ -69,8 +68,15 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
   const searchRef = useRef<HTMLInputElement>(null);
 
   const results = useMemo(
-    () => filterArticles({ query, category, favoritesOnly, favorites }),
-    [query, category, favoritesOnly, favorites],
+    () =>
+      filterArticles({
+        query,
+        category,
+        favoritesOnly,
+        favorites,
+        readingLevel,
+      }),
+    [query, category, favoritesOnly, favorites, readingLevel],
   );
 
   const activeArticle = STARTER_ARTICLES.find(
@@ -212,7 +218,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
             setFavoritesOnly((current) => !current);
           }}
         >
-          <Star
+          <Heart
             weight={favoritesOnly ? 'fill' : 'duotone'}
             aria-hidden="true"
             focusable="false"
@@ -312,7 +318,7 @@ export function ExploreShelf({ readingLevel }: { readingLevel: ReadingLevel }) {
                 }
                 onClick={() => toggleFavorite(article.id)}
               >
-                <Star
+                <Heart
                   weight={
                     favorites.includes(article.id) ? 'fill' : 'duotone'
                   }
