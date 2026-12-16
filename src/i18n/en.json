@@ -289,6 +289,18 @@
     "creditsLoading": "Loading photo credits...",
     "creditsError": "Photo credits could not be loaded right now.",
     "creditMeta": "by {author} · {license}",
+    "privacyTitle": "Privacy Policy",
+    "privacyBody": "See what stays on this device and what never leaves it.",
+    "privacyButton": "Read the Privacy Policy",
+    "privacyIntro": "This short summary is the in-app Privacy Policy for WonderBook.",
+    "privacyPoints": [
+      "WonderBook collects no personal data. There are no accounts, no ads and no tracking.",
+      "Reading level, text size, favorites, drawings, fact cards, the reading log and the screen-time timer stay on this device only.",
+      "Kid Mode has no sign in, no buy buttons and no links to other sites.",
+      "Reset local data in this area deletes every saved WonderBook record on this device.",
+      "Story text is written for WonderBook. Photos are CC0, Public Domain, CC BY or CC BY-SA. Photo credits are listed above."
+    ],
+    "privacyClose": "Back to Parents' Corner",
     "resetTitle": "Reset local data",
     "resetBody": "Delete all saved stories, favorites, drawings, fact cards and grown-up settings from this device.",
     "resetButton": "Reset local data",

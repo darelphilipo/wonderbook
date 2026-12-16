@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
 
@@ -65,4 +65,27 @@ export async function seedKidMode(page: Page): Promise<void> {
       JSON.stringify({ readingLevel: 'explorer', setupComplete: true }),
     );
   }, SETUP_KEY);
+}
+
+/**
+ * Open Parents' Corner (unless its gate is already open), solve the math
+ * gate, and wait for the unlocked settings panel. Returns the dialog locator.
+ */
+export async function unlockParents(
+  page: Page,
+  options: { gateOpen?: boolean } = {},
+): Promise<Locator> {
+  const dialog = page.getByRole('dialog', { name: copy.parents.title });
+  if (!options.gateOpen) {
+    await page.getByRole('button', { name: copy.parents.open }).click();
+  }
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole('textbox');
+  const question = await dialog.locator('label').innerText();
+  const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+  expect(numbers).not.toBeNull();
+  await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+  await dialog.getByRole('button', { name: copy.parents.submit }).click();
+  await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+  return dialog;
 }

@@ -3,7 +3,14 @@ import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
-import { PHONE, SETUP_KEY, TABLET, copy, seedKidMode } from './helpers';
+import {
+  PHONE,
+  SETUP_KEY,
+  TABLET,
+  copy,
+  seedKidMode,
+  unlockParents,
+} from './helpers';
 
 test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test.beforeEach(async ({ page }) => {
@@ -278,13 +285,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(copy.parents.wrong).toBe(
       "That answer isn't right. Here's a new one.",
     );
-    const question = await dialog.locator('label').innerText();
-    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
-    expect(numbers).not.toBeNull();
-    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
-    await dialog
-      .getByRole('button', { name: copy.parents.submit })
-      .click();
+    await unlockParents(page, { gateOpen: true });
 
     // Unlocking swaps the compact gate for the full-screen Parents' Corner.
     await expect(dialog).toHaveAttribute('data-modal-variant', 'fullscreen');
@@ -425,17 +426,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
 
     await page.goto('/');
-    await page.getByRole('button', { name: copy.parents.open }).click();
-    const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    const input = dialog.getByRole('textbox');
-    const numbers = (await dialog.locator('label').innerText()).match(
-      /(\d+)\s*×\s*(\d+)/,
-    );
-    expect(numbers).not.toBeNull();
-    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
-    await dialog
-      .getByRole('button', { name: copy.parents.submit })
-      .click();
+    const dialog = await unlockParents(page);
 
     const credits = page.locator('[data-parents-credits]');
     await expect(credits).toBeVisible();
@@ -623,11 +614,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(submit).toBeEnabled();
     expect(await storedGate()).toBeNull();
 
-    const question = await dialog.locator('.gate__label').innerText();
-    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
-    await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
-    await submit.click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await unlockParents(page, { gateOpen: true });
   });
 
   test('a rest saved before the clock moved back never lasts past 30 seconds', async ({
@@ -687,14 +674,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(dialog.getByRole('radio')).toHaveCount(0);
     await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
 
-    const input = dialog.getByRole('textbox');
-    const question = await dialog.locator('label').innerText();
-    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
-    expect(numbers).not.toBeNull();
-    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
-    await dialog
-      .getByRole('button', { name: copy.parents.submit })
-      .click();
+    await unlockParents(page, { gateOpen: true });
 
     const prefs = page.locator('[data-parents-prefs]');
     await expect(prefs).toBeVisible();
@@ -795,15 +775,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'xlarge',
     );
     await trigger.click();
-    const freshQuestion = await dialog.locator('label').innerText();
-    const freshNumbers = freshQuestion.match(/(\d+)\s*×\s*(\d+)/);
-    expect(freshNumbers).not.toBeNull();
-    await dialog
-      .getByRole('textbox')
-      .fill(String(Number(freshNumbers![1]) * Number(freshNumbers![2])));
-    await dialog
-      .getByRole('button', { name: copy.parents.submit })
-      .click();
+    await unlockParents(page, { gateOpen: true });
     await expect(
       page
         .locator('[data-parents-prefs]')
@@ -841,13 +813,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Log and timer stay hidden until the parental gate is solved.
     await expect(page.locator('[data-parents-log]')).toHaveCount(0);
     await expect(page.locator('[data-parents-timer]')).toHaveCount(0);
-    const input = dialog.getByRole('textbox');
-    const question = await dialog.locator('label').innerText();
-    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
-    await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
-    await dialog
-      .getByRole('button', { name: copy.parents.submit })
-      .click();
+    await unlockParents(page, { gateOpen: true });
 
     const log = page.locator('[data-parents-log]');
     await expect(log).toBeVisible();
@@ -906,20 +872,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.clock.install();
     await page.goto('/');
 
-    const unlock = async () => {
-      await page.getByRole('button', { name: copy.parents.open }).click();
-      const dialog = page.getByRole('dialog', { name: copy.parents.title });
-      const input = dialog.getByRole('textbox');
-      const question = await dialog.locator('label').innerText();
-      const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
-      await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
-      await dialog
-        .getByRole('button', { name: copy.parents.submit })
-        .click();
-      await expect(page.locator('[data-parents-prefs]')).toBeVisible();
-    };
-
-    await unlock();
+    await unlockParents(page);
     await page.locator('[data-parents-limit="15"]').click();
     await expect(page.locator('[data-parents-limit="15"]')).toHaveAttribute(
       'aria-pressed',
@@ -980,7 +933,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(timeUp).toBeHidden();
 
     // Extra time added in Parents' Corner works right away.
-    await unlock();
+    await unlockParents(page);
     await page.locator('[data-parents-limit="30"]').click();
     await expect(page.locator('[data-parents-limit="30"]')).toHaveAttribute(
       'aria-pressed',
@@ -1001,6 +954,78 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-time-up]')).toHaveCount(0);
     await page.goBack();
     await expect(reader).toBeHidden();
+  });
+
+  test('privacy policy opens only behind the gate and Back steps one level', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    // Kid Mode never renders the privacy entry point.
+    await expect(page.locator('[data-parents-privacy]')).toHaveCount(0);
+
+    const dialog = await unlockParents(page);
+
+    const section = page.locator('[data-parents-privacy]');
+    await expect(section).toBeVisible();
+    await expect(section).toContainText(copy.parents.privacyTitle);
+    await expect(section).not.toContainText('—');
+    const privacyButton = section.locator('[data-parents-privacy-button]');
+    await expect(privacyButton).toHaveAttribute('aria-haspopup', 'dialog');
+    const buttonBox = await privacyButton.boundingBox();
+    expect(buttonBox).not.toBeNull();
+    expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
+
+    // A grown-up opens the short summary as a nested dialog.
+    await privacyButton.click();
+    const privacy = page.getByRole('dialog', {
+      name: copy.parents.privacyTitle,
+    });
+    await expect(privacy).toBeVisible();
+    await expect(privacy).toHaveAttribute('data-modal-variant', 'dialog');
+    const points = privacy.locator('[data-parents-privacy-points] > li');
+    await expect(points).toHaveCount(copy.parents.privacyPoints.length);
+    expect(copy.parents.privacyPoints.length).toBeGreaterThanOrEqual(4);
+    await expect(privacy).not.toContainText('—');
+
+    const privacyBox = await privacy.boundingBox();
+    const viewport = page.viewportSize();
+    expect(privacyBox).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(privacyBox!.x).toBeGreaterThanOrEqual(0);
+    expect(privacyBox!.x + privacyBox!.width).toBeLessThanOrEqual(
+      viewport!.width,
+    );
+    if (testInfo.project.name === 'tablet') {
+      expect(privacyBox!.width).toBeLessThanOrEqual(560);
+    }
+    expect(
+      await privacy.evaluate((node) => node.scrollWidth - node.clientWidth),
+    ).toBeLessThanOrEqual(1);
+
+    const close = privacy.locator('[data-parents-privacy-close]');
+    const closeBox = await close.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+
+    // Back closes the summary only, leaving Parents' Corner open.
+    await page.goBack();
+    await expect(privacy).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(section).toBeVisible();
+
+    // The in-app close button does the same, then Back leaves the area.
+    await privacyButton.click();
+    await expect(privacy).toBeVisible();
+    await close.click();
+    await expect(privacy).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
   });
 
   test('local data reset asks first, clears every WonderBook key and returns to setup', async ({
@@ -1048,21 +1073,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await page.goto('/');
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    const unlock = async () => {
-      await trigger.click();
-      await expect(dialog).toBeVisible();
-      const input = dialog.getByRole('textbox');
-      const question = await dialog.locator('label').innerText();
-      const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
-      expect(numbers).not.toBeNull();
-      await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
-      await dialog
-        .getByRole('button', { name: copy.parents.submit })
-        .click();
-      await expect(page.locator('[data-parents-prefs]')).toBeVisible();
-    };
     const storedKeys = () =>
       page.evaluate(() =>
         Object.keys(window.localStorage).filter((key) =>
@@ -1070,7 +1081,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         ),
       );
 
-    await unlock();
+    await unlockParents(page);
 
     const reset = page.locator('[data-parents-reset]');
     await expect(reset).toBeVisible();
@@ -1128,7 +1139,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
 
     // Reopen behind the gate, confirm, and every WonderBook key is cleared.
-    await unlock();
+    await unlockParents(page);
     await resetButton.click();
     await confirmButton.click();
 

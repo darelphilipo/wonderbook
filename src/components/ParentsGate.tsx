@@ -167,6 +167,7 @@ export function ParentsGate({
   const [creditsError, setCreditsError] = useState(false);
   const [resetArmed, setResetArmed] = useState(false);
   const [resetError, setResetError] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const keepDataRef = useRef<HTMLButtonElement>(null);
 
@@ -257,6 +258,16 @@ export function ParentsGate({
     playSound('tap');
     void hapticTap();
     setResetArmed(false);
+  };
+
+  const openPrivacy = () => {
+    playSound('tap');
+    void hapticTap();
+    setPrivacyOpen(true);
+  };
+
+  const closePrivacy = () => {
+    setPrivacyOpen(false);
   };
 
   const confirmReset = () => {
@@ -552,6 +563,59 @@ export function ParentsGate({
                 )}
               </div>
             </details>
+
+            <section
+              className="parents-privacy"
+              data-parents-privacy
+              aria-labelledby="parents-privacy-heading"
+            >
+              <h3 className="parents-privacy__title" id="parents-privacy-heading">
+                {copy.parents.privacyTitle}
+              </h3>
+              <p className="parents-privacy__body">{copy.parents.privacyBody}</p>
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost parents-privacy__button"
+                data-parents-privacy-button
+                aria-haspopup="dialog"
+                onClick={openPrivacy}
+              >
+                {copy.parents.privacyButton}
+              </button>
+            </section>
+
+            {privacyOpen && (
+              <Modal
+                variant="dialog"
+                labelledBy="parents-privacy-title"
+                describedBy="parents-privacy-subtitle"
+                onClose={closePrivacy}
+                panelClassName="parents-privacy__panel"
+              >
+                <p className="overlay__eyebrow">{copy.parents.eyebrow}</p>
+                <h2 className="overlay__title" id="parents-privacy-title">
+                  {copy.parents.privacyTitle}
+                </h2>
+                <p className="overlay__subtitle" id="parents-privacy-subtitle">
+                  {copy.parents.privacyIntro}
+                </p>
+                <ul className="parents-privacy__points" data-parents-privacy-points>
+                  {copy.parents.privacyPoints.map((point) => (
+                    <li key={point} className="parents-privacy__point">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--gold overlay__dismiss"
+                  data-parents-privacy-close
+                  onClick={closePrivacy}
+                >
+                  {copy.parents.privacyClose}
+                </button>
+              </Modal>
+            )}
 
             <section
               className="parents-reset"
