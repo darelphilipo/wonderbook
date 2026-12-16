@@ -162,6 +162,64 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
   });
 
+  test('grown-ups can turn sound effects off before handing to the kid', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+
+    const soundOptions = page.locator('.setup__sound');
+    await expect(soundOptions).toHaveCount(2);
+
+    // Both choices are chunky 56px targets that sit side by side.
+    const onBox = await page
+      .locator('.setup__sound[data-sound-option="on"]')
+      .boundingBox();
+    const offBox = await page
+      .locator('.setup__sound[data-sound-option="off"]')
+      .boundingBox();
+    expect(onBox).not.toBeNull();
+    expect(offBox).not.toBeNull();
+    expect(onBox!.height).toBeGreaterThanOrEqual(56);
+    expect(offBox!.height).toBeGreaterThanOrEqual(56);
+    expect(Math.abs(offBox!.y - onBox!.y)).toBeLessThan(4);
+    expect(offBox!.x).toBeGreaterThanOrEqual(onBox!.x + onBox!.width);
+
+    // Sound starts on, matching the header switch Kid Mode will show.
+    await expect(
+      page.getByRole('radio', { name: copy.setup.sounds.on, exact: true }),
+    ).toBeChecked();
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+
+    // Picking Off previews instantly, before the hand-off.
+    await page.locator('.setup__sound[data-sound-option="off"]').click();
+    await expect(
+      page.getByRole('radio', { name: copy.setup.sounds.off, exact: true }),
+    ).toBeChecked();
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(
+      page.getByRole('navigation', { name: copy.tabs.label }),
+    ).toBeVisible();
+
+    // Kid Mode opens with the same muted state, saved under the sound key.
+    const mute = page.locator('[data-sound-toggle]');
+    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.sound.v1'),
+      ),
+    ).toBe('off');
+
+    // The choice survives a cold start.
+    await page.reload();
+    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+  });
+
   test('nested overlays step back one level at a time', async ({ page }) => {
     await page.goto('/');
 

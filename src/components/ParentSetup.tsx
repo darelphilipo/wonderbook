@@ -3,6 +3,8 @@ import {
   ArrowRight,
   BookOpenText,
   Compass,
+  SpeakerHigh,
+  SpeakerSlash,
 } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 import {
@@ -12,37 +14,60 @@ import {
   type ReadingLevel,
   type TextSize,
 } from '../storage/preferences';
+import { applySoundMuted, type SoundState } from '../storage/sound';
 
 const LEVEL_ICONS = {
   explorer: Compass,
   scholar: BookOpenText,
 } as const;
 
+const SOUND_STATES: SoundState[] = ['on', 'off'];
+
+const SOUND_ICONS = {
+  on: SpeakerHigh,
+  off: SpeakerSlash,
+} as const;
+
 type ParentSetupProps = {
   initialReadingLevel: ReadingLevel;
   initialTextSize: TextSize;
-  onComplete: (readingLevel: ReadingLevel, textSize: TextSize) => void;
+  initialSoundMuted: boolean;
+  onComplete: (
+    readingLevel: ReadingLevel,
+    textSize: TextSize,
+    soundMuted: boolean,
+  ) => void;
 };
 
 /**
  * One-time grown-up setup shown before Kid Mode on first launch. It only
- * chooses a reading level + text size and hands the device to the kid — no
- * purchases, no links, no account prompts. The choice is saved locally by the
- * caller.
+ * chooses a reading level, text size + sound effects and hands the device to
+ * the kid. No purchases, no links, no account prompts. The choice is saved
+ * locally by the caller.
  */
 export function ParentSetup({
   initialReadingLevel,
   initialTextSize,
+  initialSoundMuted,
   onComplete,
 }: ParentSetupProps) {
   const [readingLevel, setReadingLevel] =
     useState<ReadingLevel>(initialReadingLevel);
   const [textSize, setTextSize] = useState<TextSize>(initialTextSize);
+  const [soundState, setSoundState] = useState<SoundState>(
+    initialSoundMuted ? 'off' : 'on',
+  );
+  const soundMuted = soundState === 'off';
 
   // Live preview: picking a size scales this card before it is handed over.
   useEffect(() => {
     applyTextSize(textSize);
   }, [textSize]);
+
+  // Same for sound: the saved mute flag paints before the kid gets the app.
+  useEffect(() => {
+    applySoundMuted(soundMuted);
+  }, [soundMuted]);
 
   return (
     <main className="setup" data-parent-setup>
@@ -134,12 +159,46 @@ export function ParentSetup({
           </div>
         </fieldset>
 
+        <fieldset className="setup__sounds">
+          <legend className="setup__legend">{copy.setup.soundLabel}</legend>
+          <div className="setup__sound-options">
+            {SOUND_STATES.map((state) => {
+              const Icon = SOUND_ICONS[state];
+              const isSelected = soundState === state;
+
+              return (
+                <label
+                  key={state}
+                  className="setup__sound"
+                  data-sound-option={state}
+                  data-selected={isSelected}
+                >
+                  <input
+                    className="setup__radio"
+                    type="radio"
+                    name="sound-effects"
+                    value={state}
+                    checked={isSelected}
+                    onChange={() => setSoundState(state)}
+                  />
+                  <span className="setup__sound-mark" aria-hidden="true">
+                    <Icon weight="duotone" focusable="false" />
+                  </span>
+                  <span className="setup__sound-name">
+                    {copy.setup.sounds[state]}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+
         <p className="setup__trust">{copy.setup.trust}</p>
 
         <button
           type="button"
           className="wb-btn wb-btn--gold setup__cta"
-          onClick={() => onComplete(readingLevel, textSize)}
+          onClick={() => onComplete(readingLevel, textSize, soundMuted)}
         >
           {copy.setup.cta}
           <ArrowRight weight="bold" aria-hidden="true" />

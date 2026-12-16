@@ -130,7 +130,7 @@ export default function App() {
   }, []);
 
   const completeSetup = useCallback(
-    (readingLevel: ReadingLevel, textSize: TextSize) => {
+    (readingLevel: ReadingLevel, textSize: TextSize, soundMuted: boolean) => {
       const next: Preferences = {
         ...preferences,
         readingLevel,
@@ -139,6 +139,11 @@ export default function App() {
       };
       savePreferences(next);
       setPreferences(next);
+      // The sound choice lives under `wonderbook.sound.v1`, same as the header
+      // mute switch, so setting it here starts Kid Mode in the same state.
+      saveSoundMuted(soundMuted);
+      applySoundMuted(soundMuted);
+      setSoundMuted(soundMuted);
     },
     [preferences],
   );
@@ -169,6 +174,7 @@ export default function App() {
       <ParentSetup
         initialReadingLevel={preferences.readingLevel}
         initialTextSize={preferences.textSize}
+        initialSoundMuted={soundMuted}
         onComplete={completeSetup}
       />
     );
