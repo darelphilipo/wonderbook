@@ -957,6 +957,86 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('screen-time recovers when a stored day is in the future', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    // Seed a day three days ahead, as if the clock was set forward and then
+    // fixed. The old code kept that key and locked the kid out every day.
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey: '2026-12-20',
+          usedSeconds: 16 * 60,
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+
+    // Today starts fresh instead of inheriting the future day's used time.
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(reader).toBeVisible();
+    await expect(timeUp).toBeHidden();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // The next real day is also a clean start, so no lockout piles up.
+    await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
+    await page.reload();
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(reader).toBeVisible();
+    await expect(timeUp).toBeHidden();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  test('screen-time starts fresh when the stored day is in the past', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey: '2026-12-01',
+          usedSeconds: 16 * 60,
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await expect(reader).toBeVisible();
+    await expect(timeUp).toBeHidden();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('full attribution modal explains CC BY-SA text and media licenses behind the gate', async ({
     page,
   }, testInfo) => {

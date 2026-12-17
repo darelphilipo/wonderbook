@@ -4,8 +4,9 @@
  * Stores the grown-up's daily limit plus seconds used today under a versioned
  * localStorage key. Keeping used time (not just an in-memory countdown) means
  * closing, force-stopping or rebooting never resets the limit. Day rollover
- * compares local date keys and never moves backwards, so changing the device
- * clock back cannot skip today's limit.
+ * compares local date keys: a newer day starts fresh, and a stored future day
+ * (clock set ahead, then fixed) falls back to a fresh today so the timer can
+ * never stay stuck.
  */
 import { localDateKey } from './readingLog';
 
@@ -65,9 +66,20 @@ export function loadScreenTime(now: Date = new Date()): ScreenTimeState {
       ? parsed.usedSeconds
       : 0;
 
-    // Newer local day starts fresh. If the device clock moved backwards to an
-    // earlier date, keep the stored day so the limit cannot be skipped.
+    // Newer local day starts fresh.
     if (todayKey > storedKey) {
+      return {
+        version: 1,
+        limitMinutes,
+        dateKey: todayKey,
+        usedSeconds: 0,
+      };
+    }
+    // A stored day in the future means the device clock was set ahead and then
+    // fixed. A future day cannot be trusted, so treat today as a fresh day and
+    // switch the key to today. Otherwise the timer would stay stuck until that
+    // date arrives and the kid would hit Time's Up straight away every day.
+    if (storedKey > todayKey) {
       return {
         version: 1,
         limitMinutes,
