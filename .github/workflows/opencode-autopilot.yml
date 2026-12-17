@@ -200,11 +200,13 @@ jobs:
           if [ "$PRE_CHANGED" -gt 0 ]; then
             if [ -f vite.config.ts ] || [ -f vite.config.js ]; then
               npm run build > /tmp/build.log 2>&1 && BUILD_STATUS="pass" || BUILD_STATUS="fail"
+              if [ "$BUILD_STATUS" = "fail" ]; then echo "::group::Build failed: last 60 lines"; tail -n 60 /tmp/build.log; echo "::endgroup::"; fi
             fi
             if [ "$BUILD_STATUS" = "pass" ] && [ -f e2e/smoke.spec.ts ]; then
               E2E_START=$(date +%s)
               (fuser -k 4173/tcp || pkill -f "vite.*4173" || true) 2>/dev/null; sleep 1; npx playwright test e2e/smoke.spec.ts > /tmp/e2e.log 2>&1 && E2E_STATUS="pass" || E2E_STATUS="fail"
               E2E_SECS=$(( $(date +%s) - E2E_START ))
+              if [ "$E2E_STATUS" = "fail" ]; then echo "::group::Smoke E2E failed: last 80 lines"; tail -n 80 /tmp/e2e.log; echo "::endgroup::"; echo "::error title=Smoke E2E failed::$(grep -E '^ +[0-9]+ failed|›' /tmp/e2e.log | tail -n 3 | tr '\n' ' ')"; fi
             fi
           fi
 
