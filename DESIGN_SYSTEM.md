@@ -89,6 +89,7 @@
 - **One Rex Per Screen:** At most one mascot per screen, only at moments that matter (empty states, celebrations, one teaching moment per story).
 
 ## 8. Tablet Layout Rules (1024x768 and Wider)
+- **Stories Are Pages, Not Pop-ups:** A story opens as a full page (phone) or fills the content area beside the rail (tablet). Pop-up dialogs are only for small choices, like the parent gate or a confirm.
 - **Use the Width on Purpose:** Every tablet layout either splits into panes (Explore list + story, notebook tools + canvas) or caps its content width. Never just stretch the phone layout.
 - **No Orphans or Holes:** Grids never leave an empty cell or a single wrapped item (for example 3 quiz answers go in 1 column or 3 across, never a 2x2 with a hole; swatch rows divide evenly).
 - **Header Spans the Top:** The walnut header runs the full width, above the left navigation rail.
@@ -112,4 +113,6 @@
 - **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens.
 - **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column.
 - **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the `:active` 3D press is the feedback.
+- **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar.
+- **Slim Chrome:** The header stays at most 64px tall plus the status bar, so the content gets the space.
 - **No Empty Zeros:** Hide counters that are `0` (favorites, badges). A zero gives a kid nothing to do.
