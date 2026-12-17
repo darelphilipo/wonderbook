@@ -289,6 +289,37 @@
     "creditsLoading": "Loading photo credits...",
     "creditsError": "Photo credits could not be loaded right now.",
     "creditMeta": "by {author} · {license}",
+    "attributionTitle": "Attribution & Licenses",
+    "attributionBody": "See how story text, photos and app artwork are sourced and licensed.",
+    "attributionButton": "Read full attribution",
+    "attributionIntro": "WonderBook uses open content and open tools. Here is the full credit list.",
+    "attributionGroups": [
+      {
+        "title": "Story text",
+        "points": [
+          "Stories are simplified and written for WonderBook from open sources, including Simple English Wikipedia and English Wikipedia.",
+          "Wikipedia text is used under CC BY-SA 4.0. WonderBook changed and shortened the text. Wikipedia does not endorse WonderBook.",
+          "Every story is checked for simple, kid-safe school English with zero em dashes."
+        ]
+      },
+      {
+        "title": "Photos and media",
+        "points": [
+          "Photos come from Wikimedia Commons, NASA, NOAA and Smithsonian Open Access.",
+          "Every photo uses CC0, Public Domain, CC BY or CC BY-SA. Photos with NC or ND licenses are never used.",
+          "All photos are real photographs, not AI images. Each photo license is listed in Photo & Media Credits above."
+        ]
+      },
+      {
+        "title": "App tools",
+        "points": [
+          "Atkinson Hyperlegible font is used under the SIL Open Font License 1.1.",
+          "Phosphor Icons is used under the MIT License.",
+          "WonderBook works fully offline with no ads and no accounts."
+        ]
+      }
+    ],
+    "attributionClose": "Back to Parents' Corner",
     "privacyTitle": "Privacy Policy",
     "privacyBody": "See what stays on this device and what never leaves it.",
     "privacyButton": "Read the Privacy Policy",

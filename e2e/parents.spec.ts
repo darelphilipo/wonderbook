@@ -956,6 +956,124 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('full attribution modal explains CC BY-SA text and media licenses behind the gate', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    // Kid Mode never renders the attribution entry point.
+    await expect(page.locator('[data-parents-attribution]')).toHaveCount(0);
+
+    const dialog = await unlockParents(page);
+
+    const section = page.locator('[data-parents-attribution]');
+    await expect(section).toBeVisible();
+    await expect(section).toContainText(copy.parents.attributionTitle);
+    await expect(section).toContainText(copy.parents.attributionBody);
+    await expect(section).not.toContainText('—');
+
+    const attributionButton = section.locator(
+      '[data-parents-attribution-button]',
+    );
+    await expect(attributionButton).toHaveAttribute('aria-haspopup', 'dialog');
+    const buttonBox = await attributionButton.boundingBox();
+    expect(buttonBox).not.toBeNull();
+    expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
+
+    // A grown-up opens the full credit list as a nested dialog.
+    await attributionButton.click();
+    const attribution = page.getByRole('dialog', {
+      name: copy.parents.attributionTitle,
+    });
+    await expect(attribution).toBeVisible();
+    await expect(attribution).toHaveAttribute('data-modal-variant', 'dialog');
+
+    // Only the top dialog stays modal while Parents' Corner is covered.
+    const overlays = page.locator('.overlay');
+    await expect(overlays).toHaveCount(2);
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await expect(overlays.first()).toHaveAttribute('aria-hidden', 'true');
+    await expect(overlays.first()).toHaveAttribute('inert');
+    await expect(attribution).toHaveAttribute('aria-modal', 'true');
+
+    // Every license group and point is present, including Wikipedia CC BY-SA.
+    const groups = attribution.locator('[data-attribution-group]');
+    await expect(groups).toHaveCount(copy.parents.attributionGroups.length);
+    expect(copy.parents.attributionGroups.length).toBe(3);
+    for (const group of copy.parents.attributionGroups) {
+      const node = attribution.locator(
+        `[data-attribution-group="${group.title}"]`,
+      );
+      await expect(node).toContainText(group.title);
+      for (const point of group.points) {
+        await expect(node).toContainText(point);
+      }
+    }
+    await expect(attribution).toContainText('CC BY-SA 4.0');
+    await expect(attribution).toContainText('Wikipedia');
+    await expect(attribution).toContainText('SIL Open Font License');
+    await expect(attribution).toContainText('MIT License');
+    await expect(attribution).not.toContainText('—');
+
+    // Attribution stays plain text with no links or external URLs.
+    await expect(
+      attribution.locator('a, [role="link"]'),
+    ).toHaveCount(0);
+    await expect(attribution).not.toContainText('http');
+
+    // The dialog fits both phone and tablet without sideways scrolling.
+    const attributionBox = await attribution.boundingBox();
+    const viewport = page.viewportSize();
+    expect(attributionBox).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(attributionBox!.x).toBeGreaterThanOrEqual(0);
+    expect(attributionBox!.x + attributionBox!.width).toBeLessThanOrEqual(
+      viewport!.width,
+    );
+    if (testInfo.project.name === 'tablet') {
+      expect(attributionBox!.width).toBeLessThanOrEqual(560);
+    }
+    expect(
+      await attribution.evaluate(
+        (node) => node.scrollWidth - node.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+    const groupBox = await groups.first().boundingBox();
+    expect(groupBox).not.toBeNull();
+    expect(groupBox!.x).toBeGreaterThanOrEqual(attributionBox!.x);
+    expect(groupBox!.x + groupBox!.width).toBeLessThanOrEqual(
+      attributionBox!.x + attributionBox!.width,
+    );
+
+    const close = attribution.locator('[data-parents-attribution-close]');
+    const closeBox = await close.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+
+    // Back closes the credit list only, leaving Parents' Corner open.
+    await page.goBack();
+    await expect(attribution).toHaveCount(0);
+    await expect(overlays).toHaveCount(1);
+    await expect(overlays.first()).not.toHaveAttribute('aria-hidden');
+    await expect(overlays.first()).not.toHaveAttribute('inert');
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await expect(dialog).toBeVisible();
+    await expect(section).toBeVisible();
+
+    // The in-app close button does the same, then Back leaves the area.
+    await attributionButton.click();
+    await expect(attribution).toBeVisible();
+    await close.click();
+    await expect(attribution).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+  });
+
   test('privacy policy opens only behind the gate and Back steps one level', async ({
     page,
   }, testInfo) => {
