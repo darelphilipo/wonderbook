@@ -415,10 +415,9 @@ export default function App() {
           data-tab={tabId}
           aria-labelledby={`tab-title-${tabId}`}
         >
-          {/* Explore leads with the discovery banner and search bar instead of
-              the old title + blurb block, so one screen-reader-only h1 keeps
-              the page heading ahead of the hero's h2. */}
-          {tabId === 'explore' && (
+          {/* Explore leads with the discovery banner and Notebook fills the
+              screen, so one screen-reader-only h1 keeps the page heading. */}
+          {(tabId === 'explore' || tabId === 'notebook') && (
             <h1 className="sr-only" id={`tab-title-${tabId}`}>
               {tab.title}
             </h1>
@@ -461,7 +460,7 @@ export default function App() {
             </section>
           )}
 
-          {tabId !== 'explore' && (
+          {tabId !== 'explore' && tabId !== 'notebook' && (
             <div className="panel__head">
               <p className="panel__eyebrow">{tab.kicker}</p>
               <h1 className="panel__title" id={`tab-title-${tabId}`}>

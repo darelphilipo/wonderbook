@@ -1771,8 +1771,8 @@
 }
 
 .notebook__action svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .notebook__action:disabled {
@@ -2264,18 +2264,9 @@
 }
 
 @media (max-width: 899px) {
-  /* Phone: keep the title only so the drawing page owns the screen. */
+  /* Phone: the drawing page owns the screen. */
   .panel[data-tab='notebook'] {
     gap: 10px;
-  }
-
-  .panel[data-tab='notebook'] .panel__eyebrow,
-  .panel[data-tab='notebook'] .panel__blurb {
-    display: none;
-  }
-
-  .panel[data-tab='notebook'] .panel__title {
-    font-size: var(--text-md);
   }
 }
 
@@ -2317,7 +2308,15 @@
   }
 
   .notebook__canvas {
-    height: clamp(420px, 58vh, 620px);
+    /* Fill the rest of the tablet screen under the topbar, leaving room for
+       the status line, board gap/border and content padding. */
+    height: max(
+      420px,
+      calc(
+        100dvh - var(--topbar-height) - 30px - 24px - 21px - 8px - 4px -
+          var(--wb-safe-bottom)
+      )
+    );
   }
 
   .drawing-viewer__actions {

@@ -33,7 +33,7 @@
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader (`ExploreShelf.tsx`, `DiscoveryStory.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px); daily Discovery opens as a `page` Modal (120px framed photo, 640px column, no backdrop); word-search; favorites; Surprise Me; read pills; full-page reader; `photoFocus`, one Rex.
 - **Quick Quiz:** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
-- **Field Notebook:** autosave, 60 IndexedDB pages, Fact Cards optional drawing pageId, My entries picture or medallion, Keep drawing, two-tap delete.
+- **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label (`Field Notebook` aria-label); autosave, 60 pages, Fact Cards.
 - **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.

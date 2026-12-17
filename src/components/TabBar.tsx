@@ -23,11 +23,12 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
             type="button"
             className={`tabbar__button${isActive ? ' is-active' : ''}`}
             data-tab={tabId}
+            aria-label={tab.label}
             aria-current={isActive ? 'page' : undefined}
             onClick={() => onChange(tabId)}
           >
             <TabIcon tab={tabId} />
-            <span className="tabbar__label">{tab.label}</span>
+            <span className="tabbar__label">{tab.shortLabel}</span>
           </button>
         );
       })}

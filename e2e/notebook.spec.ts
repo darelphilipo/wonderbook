@@ -8,9 +8,13 @@ async function openNotebook(page: Page): Promise<void> {
     .getByRole('navigation', { name: copy.tabs.label })
     .getByRole('button', { name: copy.tabs.notebook.label })
     .click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: copy.tabs.notebook.title }),
-  ).toBeVisible();
+  const heading = page.getByRole('heading', {
+    level: 1,
+    name: copy.tabs.notebook.title,
+  });
+  await expect(heading).toHaveClass(/sr-only/);
+  await expect(page.getByText(copy.tabs.notebook.kicker)).toHaveCount(0);
+  await expect(page.getByText(copy.tabs.notebook.blurb)).toHaveCount(0);
   await expect(page.locator('[data-notebook]')).toBeVisible();
 }
 
@@ -710,6 +714,19 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(t.x + t.width).toBeLessThanOrEqual(c.x + 1);
       expect(c.width).toBeGreaterThan(500);
       expect(c.height).toBeGreaterThanOrEqual(420);
+      // The canvas reaches near the bottom of the screen and the status line
+      // stays above the system bar.
+      const v = viewport!;
+      const canvasBottom = c.y + c.height;
+      expect(canvasBottom).toBeLessThanOrEqual(v.height);
+      expect(v.height - canvasBottom).toBeLessThanOrEqual(80);
+      const statusBox = await page
+        .locator('[data-notebook-status]')
+        .boundingBox();
+      expect(statusBox).not.toBeNull();
+      expect(statusBox!.y + statusBox!.height).toBeLessThanOrEqual(
+        v.height - 20,
+      );
       // All four paper tiles share one row so no swatch wraps alone.
       const paperYs = await page
         .locator('[data-notebook-paper-swatch]')
@@ -721,6 +738,44 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     }
 
     expect(c.x + c.width).toBeLessThanOrEqual(viewport!.width);
+  });
+
+  test('tab uses a short one-line label with the full name, and action icons match', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    const notebookTab = nav.getByRole('button', {
+      name: copy.tabs.notebook.label,
+    });
+    await expect(notebookTab).toBeVisible();
+    await expect(notebookTab.locator('.tabbar__label')).toHaveText(
+      copy.tabs.notebook.shortLabel,
+    );
+
+    // Every tab label stays on one line on phone and tablet.
+    const lineCounts = await nav.locator('.tabbar__label').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getClientRects().length;
+      }),
+    );
+    expect(lineCounts.length).toBeGreaterThan(0);
+    for (const count of lineCounts) expect(count).toBe(1);
+
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    const icons = page.locator('.notebook__action svg');
+    await expect(icons).toHaveCount(4);
+    for (const icon of await icons.all()) {
+      const box = await icon.boundingBox();
+      expect(box).not.toBeNull();
+      expect(Math.round(box!.width)).toBe(22);
+      expect(Math.round(box!.height)).toBe(22);
+    }
   });
 
   test('fill bucket floods the paper and remembers it after reload', async ({

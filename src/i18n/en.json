@@ -43,6 +43,7 @@
     "label": "Main sections",
     "explore": {
       "label": "Explore",
+      "shortLabel": "Explore",
       "title": "Explore",
       "kicker": "Field Guide",
       "blurb": "Pick a shelf. Read real stories about animals, space and history.",
@@ -54,6 +55,7 @@
     },
     "sounds": {
       "label": "Sound Lab",
+      "shortLabel": "Sound Lab",
       "title": "Wild Sound Lab",
       "kicker": "Sound Room",
       "blurb": "Hear wild animal calls. Then guess who made them.",
@@ -65,6 +67,7 @@
     },
     "top10": {
       "label": "Top 10",
+      "shortLabel": "Top 10",
       "title": "Top 10",
       "kicker": "Big Records",
       "blurb": "The fastest, biggest and strangest things in the world.",
@@ -76,6 +79,7 @@
     },
     "notebook": {
       "label": "Field Notebook",
+      "shortLabel": "Notebook",
       "title": "Field Notebook",
       "kicker": "Draw and Save",
       "blurb": "Draw what you see.",

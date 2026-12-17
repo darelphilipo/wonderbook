@@ -8,8 +8,8 @@ import {
 } from 'react';
 import {
   ArrowCounterClockwise,
+  Books,
   Eraser,
-  Notebook,
   NotePencil,
   PaintBucket,
   Plus,
@@ -1007,7 +1007,7 @@ export function FieldNotebook() {
               onClick={openCard}
             >
               <NotePencil
-                weight="duotone"
+                weight="bold"
                 aria-hidden="true"
                 focusable="false"
               />
@@ -1020,8 +1020,8 @@ export function FieldNotebook() {
               aria-haspopup="dialog"
               onClick={openEntries}
             >
-              <Notebook
-                weight="duotone"
+              <Books
+                weight="bold"
                 aria-hidden="true"
                 focusable="false"
               />
