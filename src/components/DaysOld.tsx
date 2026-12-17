@@ -254,8 +254,6 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             </section>
           </>
         )}
-
-        <p className="days-old__note">{copy.daysOld.privacyNote}</p>
       </div>
     </Modal>
   );

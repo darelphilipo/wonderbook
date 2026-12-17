@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH3a (Kid Copy Cleanup):** Remove every parent privacy line from Kid Mode (any `on this device` text, incl. `notebook.blurb`, `saved`, `cardSaved`, `entriesIntro`, `quizEarnedNote`, plus `Nothing is saved. Leaving clears it.`) and keep them only in Parent Setup and Parents Corner; change the notebook hint to `Draw with your finger`. Edit `src/i18n/en.json` and update dual-viewport Playwright tests.
 - [ ] **T-POLISH3b (Field Notebook Phone Canvas):** Compact the Field Notebook tools on phone so the canvas gets more than 55% of the viewport height; add `aria-label` names to the paper color swatches; fix the lone wrapped swatch on tablet. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH4a (Phone Home Card & Header):** On phones (`max-width: 599px`), stack the Today's Discovery card: photo `80px`, then eyebrow, title and hook, then a full-width `Read story ->` button, so `TODAY'S DISCOVERY` never runs under the button. Hide `.wordmark__tagline` on phones so it never truncates. Hide the `My favorites` count while it is `0`. Add a Playwright test at `360x740` and `390x844` that fails if the Discovery text box overlaps the button, plus the usual tablet check.
 - [ ] **T-POLISH4b (Reader One Column):** In `ArticleReader` and `DiscoveryStory`, put the category, title, hook, Quick Quiz and Keep Exploring in the same centered `640px` column as the story text, so every block shares one left edge (the hero photo may stay wide). On phones, let Word to Know definitions use the full width below Rex instead of keeping an empty strip beside him. Add a tablet test that the left edges of title, prose, Quick Facts and quiz match within `2px`.
@@ -32,6 +31,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-POLISH3a:** Removed parent privacy lines from Kid Mode copy (notebook, quiz, Days Old) and set notebook hint to "Draw with your finger"; dual-viewport specs pass.
 - [x] **T-POLISH2e:** Explore buttons share gold primary + cream ghost secondary styles; Days Old moved to a compact Try this card; favorites + Surprise Me left-aligned 10px; card Read story links pinned; dual-viewport spec passes.
 - [x] **T-POLISH2d:** Tablet walnut header now spans full width above the left rail, sound toggle uses calm brass, gold buttons brighten for dark-ink contrast, search clear is 56px; explore, smoke and tablet-wide specs pass on phone + tablet (also refreshed a stale Blue Whale focus assertion).
 - [x] **T-POLISH2c:** Full-screen views now show only a left `<- Back` exit (X and bottom close removed); locked gate keeps only the 56px X; explore, parents, smoke, sound and days-old specs 115 pass on phone + tablet.

@@ -154,7 +154,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(done.locator('[data-quiz-earned]')).toHaveText(
       copy.explore.quizEarned,
     );
-    await expect(done).toContainText(copy.explore.quizEarnedNote);
+    await expect(done).not.toContainText('on this device');
 
     // T-MASCOT1c: celebrating Rex pops in beside the earned star, decorative
     // only, and fits inside the quiz card on both viewports.

@@ -973,9 +973,6 @@ function QuickQuiz({
                 <Star weight="fill" aria-hidden="true" focusable="false" />
                 <span>{copy.explore.quizEarned}</span>
               </p>
-              <p className="reader__quiz-note">
-                {copy.explore.quizEarnedNote}
-              </p>
             </div>
             {/* T-MASCOT1c: Rex celebrates only when the star just unlocked. */}
             {earnedNow && (

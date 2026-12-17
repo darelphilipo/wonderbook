@@ -1088,13 +1088,6 @@
   color: var(--accent-brass-deep);
 }
 
-.reader__quiz-note {
-  margin: 4px 0 0;
-  color: var(--ink-secondary);
-  font-size: var(--text-sm);
-  line-height: 1.4;
-}
-
 /* ---------- Reader: Keep exploring next-read cards (T-LEARN1c) ---------- */
 
 /* Two calm next reads at the end of a story: one column on a phone, two on a
@@ -1570,12 +1563,6 @@
   background: var(--surface-sunk);
   color: var(--ink-secondary);
   font-weight: 700;
-  text-align: center;
-}
-
-.days-old__note {
-  color: var(--ink-faint);
-  font-size: var(--text-sm);
   text-align: center;
 }
 

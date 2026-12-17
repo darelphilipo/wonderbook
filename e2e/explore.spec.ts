@@ -1721,7 +1721,6 @@ test.describe('WonderBook explore feature', () => {
       '.days-old__unit-label',
       '.days-old__result-label',
       '.days-old__fact-text',
-      '.days-old__note',
     ]) {
       await expectScaleSize(selector);
     }

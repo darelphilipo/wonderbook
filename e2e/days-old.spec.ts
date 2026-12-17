@@ -103,6 +103,9 @@ test.describe('WonderBook Days Old activity', () => {
     const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
     await expect(dialog).toBeVisible();
     expect(await dialog.innerText()).not.toContain('—');
+    await expect(dialog).not.toContainText('Nothing is saved');
+    await expect(dialog).not.toContainText('on this device');
+    await expect(dialog.locator('.days-old__note')).toHaveCount(0);
 
     // Default birthday starts at Jan 1 eight years back.
     await expect(dialog.locator('[data-days-value="month"]')).toHaveText(

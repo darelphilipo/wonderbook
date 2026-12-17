@@ -125,6 +125,8 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
     await expect(hint).toBeVisible();
+    await expect(hint).toHaveText(copy.notebook.emptyHint);
+    await expect(page.locator('body')).not.toContainText('on this device');
     await expect(undo).toBeDisabled();
 
     await drawStroke(page);
@@ -411,9 +413,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(save).toBeEnabled();
     await save.click();
     await expect(dialog).toBeHidden();
-    await expect(page.locator('[data-notebook-card-status]')).toHaveText(
-      copy.notebook.cardSaved,
-    );
+    const cardSaved = page.locator('[data-notebook-card-status]');
+    await expect(cardSaved).toHaveText(copy.notebook.cardSaved);
+    await expect(cardSaved).not.toContainText('on this device');
 
     const stored = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
@@ -446,6 +448,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(copy.notebook.entriesIntro);
+    await expect(dialog).not.toContainText('on this device');
 
     const snow = page.locator('[data-entry-card="card-1"]');
     const whale = page.locator('[data-entry-card="card-2"]');

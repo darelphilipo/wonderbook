@@ -79,7 +79,7 @@
       "label": "Field Notebook",
       "title": "Field Notebook",
       "kicker": "Draw and Save",
-      "blurb": "Draw what you see. Your page stays on this device.",
+      "blurb": "Draw what you see.",
       "chips": ["Draw", "Fact cards", "My entries"],
       "card": {
         "badge": "New pages coming",
@@ -126,7 +126,6 @@
     "quizNext": "Next question",
     "quizTryAgain": "Try again",
     "quizEarned": "You earned a star!",
-    "quizEarnedNote": "This story star is saved on this device.",
     "quizSaved": "Star earned for this story.",
     "categories": {
       "animals": "Animals",
@@ -171,12 +170,11 @@
     "birthdayToday": "Happy birthday today!",
     "future": "That day is not here yet. Pick an earlier day.",
     "factLabel": "Fact for your birthday",
-    "privacyNote": "Nothing is saved. Leaving clears it.",
     "close": "Back to stories"
   },
   "notebook": {
     "canvasLabel": "Drawing page",
-    "emptyHint": "Draw with your finger or a mouse.",
+    "emptyHint": "Draw with your finger",
     "toolsLabel": "Drawing tools",
     "colorsLabel": "Pick a color",
     "brushesLabel": "Pick a brush",
@@ -207,7 +205,7 @@
     "cardFactPlaceholder": "It can leap far across the rocks.",
     "cardSave": "Save card",
     "cardCancel": "Keep drawing",
-    "cardSaved": "Card saved on this device.",
+    "cardSaved": "Card saved.",
     "cardSaveFailed": "Could not save this card. Try again.",
     "confirmTitle": "Start a new card?",
     "confirmBody": "Your drawing goes away. You can keep drawing on this card.",
@@ -215,7 +213,7 @@
     "confirmStart": "Start new card",
     "entries": "My entries",
     "entriesTitle": "My entries",
-    "entriesIntro": "Fact cards you saved on this device.",
+    "entriesIntro": "Your fact cards.",
     "entriesEmpty": "No fact cards yet. Make one with Fact card.",
     "entriesBack": "Back",
     "cardStatValue": "{stat}: {value} out of 5",
@@ -224,7 +222,7 @@
     "deleteCardLabel": "Delete {title}",
     "deleteCardConfirmLabel": "Tap again to delete {title}",
     "cardDeleteFailed": "Could not delete this card. Try again.",
-    "saved": "Saved on this device",
+    "saved": "Saved",
     "saving": "Saving...",
     "saveFailed": "Could not save this page.",
     "colors": {
