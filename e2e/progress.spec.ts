@@ -9,7 +9,7 @@ import {
   type ProgressReport,
   type ProgressSnapshot,
 } from '../src/content/progress';
-import { copy, seedKidMode } from './helpers';
+import { contrastRatio, copy, seedKidMode } from './helpers';
 
 const EMPTY: ProgressSnapshot = {
   readIds: [],
@@ -294,6 +294,75 @@ test.describe('WonderBook progress model', () => {
         `${id} stays earned`,
       ).toBe(true);
     }
+  });
+
+  test('every story ends with a Story read stamp on phone and tablet', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const article = animals[0];
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+
+    const stamp = dialog.locator('[data-story-read-stamp]');
+    await stamp.scrollIntoViewIfNeeded();
+    await expect(stamp).toBeVisible();
+    await expect(stamp.locator('.reader__stamp-text')).toHaveText(
+      copy.explore.storyReadStamp,
+    );
+    expect(copy.explore.storyReadStamp).not.toContain('—');
+
+    // The stamp closes the story text: under the word to know card and above
+    // the Quick Quiz, so a kid meets it when the reading is done.
+    const glossary = dialog.locator('[data-reader-glossary]');
+    const quiz = dialog.locator('[data-reader-quiz]');
+    const stampBox = await stamp.boundingBox();
+    const glossaryBox = await glossary.boundingBox();
+    expect(stampBox).not.toBeNull();
+    expect(glossaryBox).not.toBeNull();
+    expect(stampBox!.y).toBeGreaterThanOrEqual(
+      glossaryBox!.y + glossaryBox!.height - 1,
+    );
+    if ((await quiz.count()) > 0) {
+      const quizBox = await quiz.boundingBox();
+      expect(quizBox).not.toBeNull();
+      expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(quizBox!.y + 1);
+    }
+
+    // The mark is a round 40px forest badge with a bold cream check.
+    const mark = await stamp.locator('.reader__stamp-mark').evaluate((node) => {
+      const style = getComputedStyle(node);
+      const icon = node.querySelector('svg') as SVGElement;
+      return {
+        width: style.width,
+        height: style.height,
+        radius: parseFloat(style.borderTopLeftRadius),
+        iconWidth: icon.getBoundingClientRect().width,
+      };
+    });
+    expect(mark.width).toBe('40px');
+    expect(mark.height).toBe('40px');
+    expect(mark.radius).toBeGreaterThanOrEqual(20);
+    expect(mark.iconWidth).toBeGreaterThanOrEqual(20);
+
+    // Stamp text passes WCAG AA contrast on its parchment tint.
+    const colors = await stamp.evaluate((node) => {
+      const text = node.querySelector('.reader__stamp-text') as HTMLElement;
+      return {
+        color: getComputedStyle(text).color,
+        background: getComputedStyle(node).backgroundColor,
+      };
+    });
+    expect(
+      contrastRatio(colors.color, colors.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    // Android Back still closes the story after scrolling to the stamp.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 
   test('badge copy is short, simple and free of em dashes', () => {

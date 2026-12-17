@@ -716,6 +716,15 @@ function ArticleReader({
           </section>
         )}
 
+        <p className="reader__stamp" data-story-read-stamp>
+          <span className="reader__stamp-mark" aria-hidden="true">
+            <CheckCircle weight="fill" focusable="false" />
+          </span>
+          <span className="reader__stamp-text">
+            {copy.explore.storyReadStamp}
+          </span>
+        </p>
+
         {article.quiz && article.quiz.length > 0 && (
           <QuickQuiz
             key={article.id}
