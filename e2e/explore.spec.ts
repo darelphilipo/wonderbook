@@ -810,25 +810,51 @@ test.describe('WonderBook explore feature', () => {
     let dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
 
-    // Full-screen reading view: fills a phone, a centered 920px reading sheet
-    // on tablets, with a pinned solid top bar above a separate scrolling body.
-    await expect(dialog).toHaveAttribute('data-modal-variant', 'fullscreen');
+    // T-READER1a: the reader is a real full page, not a dimmed pop-up. It
+    // sits below the slim header with no backdrop or sheet rounding and no
+    // top-right X: a pinned solid bar above a separate scrolling body.
+    await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
+    const overlayChrome = await dialog.evaluate((panel) => {
+      const style = getComputedStyle(panel.parentElement!);
+      return {
+        background: style.backgroundColor,
+        backdropFilter: style.backdropFilter,
+      };
+    });
+    expect(overlayChrome.background).toBe('rgba(0, 0, 0, 0)');
+    expect(overlayChrome.backdropFilter).toBe('none');
+
+    const topbarBox = (await page.locator('.topbar').boundingBox())!;
+    const viewport = page.viewportSize()!;
     const sheetBox = await dialog.boundingBox();
     expect(sheetBox).not.toBeNull();
     expect(
       await dialog.evaluate((node) => getComputedStyle(node).borderRadius),
     ).toBe('0px');
+    expect(sheetBox!.y).toBeGreaterThanOrEqual(
+      topbarBox.y + topbarBox.height - 1,
+    );
+    expect(sheetBox!.y).toBeLessThanOrEqual(
+      topbarBox.y + topbarBox.height + 1,
+    );
+    expect(sheetBox!.y + sheetBox!.height).toBeGreaterThanOrEqual(
+      viewport.height - 1,
+    );
     if (testInfo.project.name === 'phone') {
       expect(sheetBox!.x).toBeLessThanOrEqual(1);
-      expect(sheetBox!.y).toBeLessThanOrEqual(1);
       expect(sheetBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
-      expect(sheetBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
     } else {
-      expect(sheetBox!.width).toBeLessThanOrEqual(920);
-      expect(sheetBox!.height).toBeGreaterThanOrEqual(TABLET.height - 1);
-      expect(
-        Math.abs(sheetBox!.x - (TABLET.width - sheetBox!.width) / 2),
-      ).toBeLessThan(2);
+      // Tablet: fills the content area beside the left navigation rail.
+      const railBox = (await page.locator('.tabbar').boundingBox())!;
+      expect(sheetBox!.x).toBeGreaterThanOrEqual(
+        railBox.x + railBox.width - 1,
+      );
+      expect(sheetBox!.x).toBeLessThanOrEqual(
+        railBox.x + railBox.width + 1,
+      );
+      expect(sheetBox!.width).toBeGreaterThanOrEqual(
+        TABLET.width - 148 - 1,
+      );
     }
     const modalBar = dialog.locator('[data-modal-bar]');
     const modalBody = dialog.locator('[data-modal-body]');
@@ -870,6 +896,10 @@ test.describe('WonderBook explore feature', () => {
     expect(heroInfo.fitted).toBe('cover');
     expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
     expect(heroInfo.height).toBeLessThanOrEqual(220);
+    if (testInfo.project.name === 'tablet') {
+      // The hero photo stretches wider than the centered 640px text column.
+      expect(heroInfo.width).toBeGreaterThan(640);
+    }
 
     // The reader hero describes what the photo shows for screen readers, and
     // every Starter story ships a real description instead of an empty alt.
@@ -941,11 +971,11 @@ test.describe('WonderBook explore feature', () => {
     expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
     expect(dialog.locator('.reader__tools')).toHaveCount(0);
 
-    // On a 390x844 phone the story body sits inside the first half of the panel.
+    // On a 390x844 phone the story body sits inside the first half of the page.
     if (testInfo.project.name === 'phone') {
       const panelBox = await dialog.boundingBox();
       expect(panelBox).not.toBeNull();
-      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.45);
+      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.5);
     }
 
     // No per-story Explorer / Scholar row: the grown-up's level decides, so
@@ -1052,6 +1082,38 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       shelf.locator('[data-article-card="blue-whale"] [data-article-open]'),
     ).toBeFocused();
+
+    // T-READER1a: Android/browser Back returns to the shelf at the same scroll
+    // position instead of jumping to the top.
+    const scrolledTo = await page.evaluate(() => {
+      const first = document.querySelector<HTMLElement>('[data-article-open]');
+      const firstTop = first
+        ? first.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, firstTop - 110));
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+    const visibleStory = await page.evaluate(() => {
+      const bottomLimit =
+        window.innerHeight -
+        (window.matchMedia('(min-width: 900px)').matches ? 8 : 88);
+      const cards = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-article-open]'),
+      );
+      const card = cards.find((node) => {
+        const box = node.getBoundingClientRect();
+        return box.top >= 70 && box.bottom <= bottomLimit;
+      });
+      return card?.getAttribute('data-article-open') ?? null;
+    });
+    expect(visibleStory).not.toBeNull();
+    await page.locator(`[data-article-open="${visibleStory}"]`).click();
+    const reopened = page.getByRole('dialog');
+    await expect(reopened).toBeVisible();
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
   });
 
   test('modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text', async ({

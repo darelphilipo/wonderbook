@@ -538,12 +538,11 @@ function ArticleReader({
   return (
     <>
       <Modal
-        variant="fullscreen"
+        variant="page"
         labelledBy="article-reader-title"
         onClose={onClose}
         resetKey={article.id}
         barClassName="reader__bar"
-        panelClassName="overlay__panel--reader"
         topBar={
         <div className="reader__nav">
           <button

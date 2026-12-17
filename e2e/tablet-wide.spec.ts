@@ -114,7 +114,7 @@ test.describe('WonderBook wide tablet layout', () => {
     await expect(page.locator('.shelf-cat')).toHaveCount(4);
   });
 
-  test('opens a wide reading sheet with uncropped heads and Back closes it', async ({
+  test('opens a wide full-page story with uncropped heads and Back closes it', async ({
     page,
   }) => {
     await page.goto('/');
@@ -129,14 +129,25 @@ test.describe('WonderBook wide tablet layout', () => {
 
     const dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
 
+    // T-READER1a: the story fills the content area beside the rail below the
+    // header (no centered 920px sheet) and its hero photo stretches wide.
+    const topbarBox = (await page.locator('.topbar').boundingBox())!;
+    const railBox = (await page.locator('.tabbar').boundingBox())!;
     const sheet = (await dialog.boundingBox())!;
-    expect(sheet.width).toBeGreaterThan(880);
-    expect(sheet.width).toBeLessThanOrEqual(921);
-    expect(
-      Math.abs(sheet.x - (WIDE.width - sheet.width) / 2),
-    ).toBeLessThan(2);
-    expect(sheet.height).toBeGreaterThanOrEqual(WIDE.height - 1);
+    expect(sheet.x).toBeGreaterThanOrEqual(railBox.x + railBox.width - 1);
+    expect(sheet.x).toBeLessThanOrEqual(railBox.x + railBox.width + 1);
+    expect(sheet.width).toBeGreaterThanOrEqual(WIDE.width - 148 - 1);
+    expect(sheet.y).toBeGreaterThanOrEqual(
+      topbarBox.y + topbarBox.height - 1,
+    );
+    expect(sheet.y).toBeLessThanOrEqual(topbarBox.y + topbarBox.height + 1);
+    expect(sheet.y + sheet.height).toBeGreaterThanOrEqual(WIDE.height - 1);
+    const heroWidth = await page
+      .locator('[data-reader-photo="blue-whale"]')
+      .evaluate((node) => node.getBoundingClientRect().width);
+    expect(heroWidth).toBeGreaterThan(640);
 
     // Hero photo keeps animal heads in frame instead of cropping at the eyes.
     const position = await page

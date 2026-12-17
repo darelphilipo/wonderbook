@@ -1010,3 +1010,41 @@
       calc(32px + var(--wb-safe-left));
   }
 }
+
+/* ---------- Full-page stories (T-READER1a) ---------- */
+
+/* A story reads like a real page instead of a dimmed pop-up: it sits below
+   the slim header on phones and beside the 148px rail under the header on
+   tablets, with no backdrop and no sheet rounding. The overlay still portals
+   to body so the app shell stays inert until Back closes the page. */
+.overlay.overlay--page {
+  inset: calc(64px + var(--wb-safe-top)) 0 0 0;
+  display: block;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.overlay__panel--fullscreen.overlay__panel--page {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The page already sits under the header, so its pinned bar needs no
+   status-bar padding of its own. */
+.overlay__panel--page .modal__bar {
+  min-height: 72px;
+  padding: 8px calc(14px + var(--wb-safe-right)) 8px
+    calc(14px + var(--wb-safe-left));
+}
+
+@media (min-width: 900px) {
+  .overlay.overlay--page {
+    left: 148px;
+  }
+}

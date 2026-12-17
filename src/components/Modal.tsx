@@ -7,7 +7,7 @@ import {
   createBackdropPressState,
 } from './OverlayChrome';
 
-export type ModalVariant = 'fullscreen' | 'dialog';
+export type ModalVariant = 'fullscreen' | 'dialog' | 'page';
 
 type ModalProps = {
   variant?: ModalVariant;
@@ -76,7 +76,9 @@ function syncModalAccessibility(): void {
  * One shared accessible overlay for stories, the reader and Parents' Corner.
  * `fullscreen` fills the phone screen and shows a centered full-height sheet on
  * tablets, with a pinned non-scrolling top bar above a dedicated scrolling
- * body. `dialog` stays a compact centered card for the parental gate.
+ * body. `page` is the same layout without the dimmed backdrop, placed below
+ * the header (and beside the rail on tablets) so stories read like a real page.
+ * `dialog` stays a compact centered card for the parental gate.
  */
 export function Modal({
   variant = 'dialog',
@@ -193,10 +195,12 @@ export function Modal({
     }
   }, [resetKey]);
 
-  const isFullscreen = variant === 'fullscreen';
+  const isFullscreen = variant === 'fullscreen' || variant === 'page';
+  const isPage = variant === 'page';
   const panelClass = [
     'overlay__panel',
     isFullscreen ? 'overlay__panel--fullscreen' : '',
+    isPage ? 'overlay__panel--page' : '',
     panelClassName ?? '',
   ]
     .filter(Boolean)
@@ -210,7 +214,9 @@ export function Modal({
   return createPortal(
     <div
       ref={overlayRef}
-      className={`overlay${isFullscreen ? ' overlay--fullscreen' : ''}`}
+      className={`overlay${isFullscreen ? ' overlay--fullscreen' : ''}${
+        isPage ? ' overlay--page' : ''
+      }`}
       data-modal-variant={variant}
       {...backdropHandlers}
     >
