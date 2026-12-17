@@ -25,6 +25,20 @@ export type GlossaryEntry = {
   meaning: string;
 };
 
+/**
+ * One Quick Quiz question (T6a). Every Starter story ships three questions
+ * answered only by the story the kid just read. `because` is a short gentle
+ * line copied from the story so a wrong pick teaches without a buzzer.
+ */
+export type QuizQuestion = {
+  prompt: string;
+  choices: string[];
+  /** Index of the correct choice in `choices`. */
+  answer: number;
+  /** Kid-simple "why" sentence quoted from the story. */
+  because: string;
+};
+
 export type ExploreArticle = {
   id: string;
   category: ExploreCategory;
@@ -41,6 +55,8 @@ export type ExploreArticle = {
    * glossary card at all.
    */
   glossary?: GlossaryEntry[];
+  /** Optional Quick Quiz shown at the end of the story (T6a). */
+  quiz?: QuizQuestion[];
   /**
    * Optional file name inside `public/media/articles/`. Starter stories ship
    * `<id>.webp`, so a generated T14a/T14b pack can point at any bundled plate
@@ -87,7 +103,7 @@ export function articlePhotoAlt(article: ExploreArticle): string {
   return alt ? alt : `${article.title} photo`;
 }
 
-export const STARTER_ARTICLES: ExploreArticle[] = [
+const STARTER_ARTICLES_BASE: ExploreArticle[] = [
   {
     id: 'blue-whale',
     category: 'animals',
@@ -425,7 +441,344 @@ export const STARTER_ARTICLES: ExploreArticle[] = [
 ];
 
 /**
- * One bundled story in the Today's Discovery rotation, with its own photo,
+ * Three Quick Quiz questions for every Starter story (T6a). Each answer comes
+ * from the story the kid just read, and `because` is an exact sentence from
+ * the story text or quick facts. Answers use the child-friendly 3-choice form;
+ * the reader shuffles them on Try again so retries stay fresh.
+ */
+const STARTER_QUIZZES: Record<string, QuizQuestion[]> = {
+  'blue-whale': [
+    {
+      prompt: 'What does a blue whale eat?',
+      choices: ['Krill', 'Seaweed', 'Small fish'],
+      answer: 0,
+      because: 'It eats tiny shrimp-like animals called krill.',
+    },
+    {
+      prompt: 'What does a blue whale use instead of teeth?',
+      choices: ['Long tusks', 'Plates of baleen', 'A sticky tongue'],
+      answer: 1,
+      because:
+        'Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day.',
+    },
+    {
+      prompt: 'How big is a blue whale\'s heart?',
+      choices: [
+        'About the size of a marble',
+        'About the size of a house',
+        'About the size of a small car',
+      ],
+      answer: 2,
+      because: 'Its heart is about the size of a small car.',
+    },
+  ],
+  'emperor-penguin': [
+    {
+      prompt: 'Which penguin keeps the egg warm on its feet?',
+      choices: ['Mother penguins', 'Father penguins', 'The chick'],
+      answer: 1,
+      because:
+        'In the coldest Antarctic winter, father penguins balance a single egg on their feet under a warm fold of skin.',
+    },
+    {
+      prompt:
+        'For about how long does a father penguin hold the egg without eating?',
+      choices: ['About two days', 'About two months', 'About two years'],
+      answer: 1,
+      because: 'They stand like that for about two months without eating.',
+    },
+    {
+      prompt: 'How deep can emperor penguins dive?',
+      choices: [
+        'Deeper than 500 meters',
+        'Deeper than 50 meters',
+        'Deeper than 5 meters',
+      ],
+      answer: 0,
+      because: 'They can dive deeper than 500 meters.',
+    },
+  ],
+  axolotl: [
+    {
+      prompt: 'What can an axolotl grow back?',
+      choices: [
+        'Only its tail',
+        'Nothing at all',
+        'A lost leg or part of its heart',
+      ],
+      answer: 2,
+      because:
+        'If one loses a leg, or even part of its heart, it slowly grows a new one.',
+    },
+    {
+      prompt: 'Where do wild axolotls live?',
+      choices: [
+        'In canals of one lake in Mexico',
+        'In rivers in Canada',
+        'In deserts of Africa',
+      ],
+      answer: 0,
+      because: 'Axolotls live in the canals of one lake in Mexico.',
+    },
+    {
+      prompt: 'What stays outside an axolotl\'s body for life?',
+      choices: ['Hard scales', 'Feathery gills', 'Long whiskers'],
+      answer: 1,
+      because:
+        'Axolotls never fully metamorphose, so adults keep feathery external gills and a finned tail for their whole lives.',
+    },
+  ],
+  cheetah: [
+    {
+      prompt: 'How fast can a cheetah run?',
+      choices: ['Around 20 km/h', 'Around 100 km/h', 'Around 300 km/h'],
+      answer: 1,
+      because: 'Its top speed is around 100 km/h.',
+    },
+    {
+      prompt: 'What sound does a cheetah make instead of roaring?',
+      choices: [
+        'It purrs and chirps',
+        'It barks like a dog',
+        'It howls at the moon',
+      ],
+      answer: 0,
+      because:
+        'Unlike other big cats they cannot roar; they purr and chirp instead.',
+    },
+    {
+      prompt: 'What are the black lines under a cheetah\'s eyes for?',
+      choices: [
+        'They help it smell',
+        'They keep it cool',
+        'They cut the glare of the sun',
+      ],
+      answer: 2,
+      because: 'Black “tear lines” help cut the glare of the sun.',
+    },
+  ],
+  'saturn-rings': [
+    {
+      prompt: 'What are Saturn\'s rings made of?',
+      choices: ['Clouds and gas', 'Ice and rock', 'Dry sand only'],
+      answer: 1,
+      because: 'Saturn’s rings are made of countless pieces of ice and rock.',
+    },
+    {
+      prompt: 'What shape is the jet stream at Saturn\'s north pole?',
+      choices: ['Six-sided', 'Triangle', 'Perfect circle'],
+      answer: 0,
+      because:
+        'The Cassini spacecraft found that the planet’s north pole hosts a six-sided jet stream wider than Earth.',
+    },
+    {
+      prompt: 'What would Saturn do if you put it in water?',
+      choices: ['Float', 'Sink fast', 'Melt'],
+      answer: 0,
+      because: 'Saturn is so light that it would float in water.',
+    },
+  ],
+  'moon-footprints': [
+    {
+      prompt: 'Why do footprints stay on the Moon?',
+      choices: [
+        'There is always rain',
+        'There is no wind or rain',
+        'The dust is frozen solid',
+      ],
+      answer: 1,
+      because:
+        'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface.',
+    },
+    {
+      prompt: 'How many people have walked on the Moon?',
+      choices: ['Twelve', 'Two', 'One hundred'],
+      answer: 0,
+      because: 'Twelve people have walked on the Moon.',
+    },
+    {
+      prompt: 'What did astronauts say Moon dust smells like?',
+      choices: ['Fresh bread', 'Garden flowers', 'Spent fireworks'],
+      answer: 2,
+      because: 'Astronauts said Moon dust smells like spent fireworks.',
+    },
+  ],
+  'olympus-mons': [
+    {
+      prompt: 'On which planet is Olympus Mons?',
+      choices: ['Mars', 'Earth', 'Venus'],
+      answer: 0,
+      because: 'Mars is home to Olympus Mons, the tallest volcano we know of.',
+    },
+    {
+      prompt: 'How tall is Olympus Mons?',
+      choices: [
+        'About 2 kilometers',
+        'About 22 kilometers',
+        'About 220 kilometers',
+      ],
+      answer: 1,
+      because: 'It rises about 22 kilometers above the land around it.',
+    },
+    {
+      prompt: 'Why did lava keep piling up in one spot on Mars?',
+      choices: [
+        'Mars has no drifting plates',
+        'Mars has no gravity',
+        'Mars is always cold',
+      ],
+      answer: 0,
+      because: 'Mars has no drifting plates, so lava kept piling up.',
+    },
+  ],
+  'honeybee-dance': [
+    {
+      prompt: 'What shape does a honeybee dance?',
+      choices: ['A straight line', 'A big circle', 'A figure of eight'],
+      answer: 2,
+      because:
+        'A honeybee that finds flowers flies home and dances in a figure of eight.',
+    },
+    {
+      prompt: 'What does the wiggling in the dance show?',
+      choices: [
+        'How far away the flowers are',
+        'What color the flowers are',
+        'How many bees can come',
+      ],
+      answer: 0,
+      because:
+        'The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
+    },
+    {
+      prompt: 'Where does the waggle dance happen?',
+      choices: [
+        'In bright sunlight outside',
+        'In the dark on the comb',
+        'On top of a flower',
+      ],
+      answer: 1,
+      because:
+        'Honeybees share directions through a “waggle dance” performed in total darkness on the comb.',
+    },
+  ],
+  'great-wall': [
+    {
+      prompt: 'How long did it take to build the Great Wall?',
+      choices: ['More than 2,000 years', 'About 20 years', 'About 200 days'],
+      answer: 0,
+      because:
+        'The Great Wall is not one wall but many, built over more than 2,000 years.',
+    },
+    {
+      prompt: 'What did soldiers send from watchtowers?',
+      choices: [
+        'Bells and horns',
+        'Painted signs',
+        'Smoke by day and fire by night',
+      ],
+      answer: 2,
+      because:
+        'Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel.',
+    },
+    {
+      prompt: 'What unusual thing was mixed into some mortar?',
+      choices: ['Sticky rice', 'Honey', 'Sea salt'],
+      answer: 0,
+      because:
+        'Sticky rice was mixed into some Ming-era mortar, helping those walls survive centuries of wind and rain.',
+    },
+  ],
+  'pyramids-of-giza': [
+    {
+      prompt: 'Who was the Great Pyramid built for?',
+      choices: ['Queen Cleopatra', 'Pharaoh Khufu', 'A Roman emperor'],
+      answer: 1,
+      because:
+        'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks.',
+    },
+    {
+      prompt: 'About how many stone blocks hold up the Great Pyramid?',
+      choices: [
+        'More than two million',
+        'About two hundred',
+        'About five thousand',
+      ],
+      answer: 0,
+      because:
+        'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks.',
+    },
+    {
+      prompt: 'What did builders use to drag the heavy stones?',
+      choices: ['Carts with wheels', 'Boats with sails', 'Sledges along ramps'],
+      answer: 2,
+      because:
+        'Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
+    },
+  ],
+  petra: [
+    {
+      prompt: 'Where is Petra?',
+      choices: ['Jordan', 'Egypt', 'Greece'],
+      answer: 0,
+      because:
+        'In Jordan, the city of Petra was cut straight into sandstone cliffs by the Nabataean people.',
+    },
+    {
+      prompt: 'What was Petra carved into?',
+      choices: ['A snowy mountain', 'Sandstone cliffs', 'A thick forest'],
+      answer: 1,
+      because:
+        'Its builders carved monuments directly into the sandstone cliffs, creating tall facades that look like buildings but are solid rock behind.',
+    },
+    {
+      prompt: 'What did the water channels and cisterns do for Petra?',
+      choices: [
+        'Made the buildings taller',
+        'Carried spices to the sea',
+        'Kept a desert city supplied with water',
+      ],
+      answer: 2,
+      because:
+        'A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
+    },
+  ],
+  'roman-aqueducts': [
+    {
+      prompt: 'How did water move through a Roman aqueduct?',
+      choices: [
+        'It was pumped uphill',
+        'It flowed downhill',
+        'It was carried in buckets',
+      ],
+      answer: 1,
+      because:
+        'The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
+    },
+    {
+      prompt: 'What tool did engineers use to check the slope?',
+      choices: ['A chorobates', 'A compass', 'A sundial'],
+      answer: 0,
+      because:
+        'Engineers checked the gradient with a leveling tool called a chorobates, and covered stretches ran underground to keep water cool and clean.',
+    },
+    {
+      prompt: 'About how much did the channel drop every kilometer?',
+      choices: ['About 100 meters', 'Not at all', 'About a meter'],
+      answer: 2,
+      because:
+        'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a meter every kilometer.',
+    },
+  ],
+};
+
+/** Bundled Starter stories with their Quick Quiz attached. */
+export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
+  (article) => ({ ...article, quiz: STARTER_QUIZZES[article.id] }),
+);
+
+/**
+ * One bundled story in Today's Discovery rotation, with its own photo,
  * reading-level text and quick facts so the banner and overlay always match.
  */
 export type DiscoveryPick = {
@@ -567,6 +920,61 @@ export function markStoryRead(readIds: string[], id: string): string[] {
   const next = [...readIds, id];
   if (STARTER_ARTICLES.every((article) => next.includes(article.id))) {
     return [id];
+  }
+  return next;
+}
+
+const STARS_KEY = 'wonderbook.stars.v1';
+
+type StarStore = {
+  version: 1;
+  stars: string[];
+};
+
+function cleanStarIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  return value.filter((id): id is string => {
+    if (typeof id !== 'string' || !id.trim() || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+/** Every story star saved on this device, including pack ids not loaded now. */
+export function loadStarIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(STARS_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) return cleanStarIds(parsed);
+    if (parsed && typeof parsed === 'object') {
+      return cleanStarIds((parsed as Partial<StarStore>).stars);
+    }
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+export function hasEarnedStar(id: string): boolean {
+  return loadStarIds().includes(id);
+}
+
+/**
+ * Saves a Quick Quiz star immediately. Call this on the third answer pick so
+ * a freeze or Back press never loses the star; repeating it is harmless.
+ */
+export function earnStar(id: string): string[] {
+  const current = loadStarIds();
+  const next = current.includes(id) ? current : [...current, id];
+  if (next !== current) {
+    try {
+      const store: StarStore = { version: 1, stars: next };
+      window.localStorage.setItem(STARS_KEY, JSON.stringify(store));
+    } catch {
+      // Storage unavailable: keep this session usable, just don't persist.
+    }
   }
   return next;
 }
