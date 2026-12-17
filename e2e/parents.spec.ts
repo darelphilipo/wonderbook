@@ -983,6 +983,18 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await expect(privacy).toBeVisible();
     await expect(privacy).toHaveAttribute('data-modal-variant', 'dialog');
+
+    // Only the top dialog stays modal: the covered Parents panel is inert and
+    // hidden from TalkBack so a screen reader cannot wander underneath.
+    const overlays = page.locator('.overlay');
+    await expect(overlays).toHaveCount(2);
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await expect(overlays.first()).toHaveAttribute('aria-hidden', 'true');
+    await expect(overlays.first()).toHaveAttribute('inert');
+    await expect(
+      overlays.first().locator('[role="dialog"]'),
+    ).not.toHaveAttribute('aria-modal', 'true');
+    await expect(privacy).toHaveAttribute('aria-modal', 'true');
     const points = privacy.locator('[data-parents-privacy-points] > li');
     await expect(points).toHaveCount(copy.parents.privacyPoints.length);
     expect(copy.parents.privacyPoints.length).toBeGreaterThanOrEqual(4);
@@ -1011,6 +1023,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back closes the summary only, leaving Parents' Corner open.
     await page.goBack();
     await expect(privacy).toHaveCount(0);
+    await expect(overlays).toHaveCount(1);
+    await expect(overlays.first()).not.toHaveAttribute('aria-hidden');
+    await expect(overlays.first()).not.toHaveAttribute('inert');
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
     await expect(dialog).toBeVisible();
     await expect(section).toBeVisible();
 

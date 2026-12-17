@@ -32,17 +32,44 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+type OpenModal = {
+  id: symbol;
+  overlay: HTMLElement;
+  panel: HTMLElement;
+};
+
 /** Counts open modals so the app shell stays inert until the last one closes. */
 let openModalCount = 0;
 let previousBodyOverflow = '';
 /** Open modals oldest-to-newest so stacked overlays react one level at a time. */
-let openModalStack: symbol[] = [];
+let openModalStack: OpenModal[] = [];
 
 function setAppShellInert(inert: boolean): void {
   const shell = document.querySelector<HTMLElement>('.app-shell');
   if (!shell) return;
   if (inert) shell.setAttribute('inert', '');
   else shell.removeAttribute('inert');
+}
+
+/**
+ * Only the topmost dialog may announce itself as modal. Covered panels are
+ * hidden from the accessibility tree and made inert so TalkBack cannot land on
+ * controls the kid cannot see or tap. Closing the top dialog restores the one
+ * below before focus is handed back to it.
+ */
+function syncModalAccessibility(): void {
+  const topId = openModalStack[openModalStack.length - 1]?.id;
+  for (const modal of openModalStack) {
+    if (modal.id === topId) {
+      modal.overlay.removeAttribute('inert');
+      modal.overlay.removeAttribute('aria-hidden');
+      modal.panel.setAttribute('aria-modal', 'true');
+    } else {
+      modal.overlay.setAttribute('inert', '');
+      modal.overlay.setAttribute('aria-hidden', 'true');
+      modal.panel.removeAttribute('aria-modal');
+    }
+  }
 }
 
 /**
@@ -63,6 +90,7 @@ export function Modal({
   resetKey,
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const backdropPressRef = useRef(createBackdropPressState());
@@ -80,27 +108,27 @@ export function Modal({
         : null;
 
     const panel = panelRef.current;
+    const overlay = overlayRef.current;
     const body = bodyRef.current;
     if (body) body.scrollTop = 0;
-    if (panel) {
-      panel.scrollTop = 0;
-      panel.focus({ preventScroll: true });
-    }
+    if (panel) panel.scrollTop = 0;
 
-    const modalId = modalIdRef.current;
-    openModalStack.push(modalId as symbol);
+    const modalId = modalIdRef.current as symbol;
+    if (panel && overlay) openModalStack.push({ id: modalId, overlay, panel });
     openModalCount += 1;
     if (openModalCount === 1) {
       previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       setAppShellInert(true);
     }
+    syncModalAccessibility();
+    if (panel) panel.focus({ preventScroll: true });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       // A stacked overlay (for example the photo lightbox over a story) owns
       // Escape and Tab until it closes, so one press never shuts two levels.
       const isTopModal =
-        openModalStack[openModalStack.length - 1] === modalIdRef.current;
+        openModalStack[openModalStack.length - 1]?.id === modalIdRef.current;
       if (event.key === 'Escape') {
         if (isTopModal) onCloseRef.current();
         return;
@@ -135,8 +163,11 @@ export function Modal({
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      openModalStack = openModalStack.filter((id) => id !== modalIdRef.current);
+      openModalStack = openModalStack.filter(
+        (modal) => modal.id !== modalIdRef.current,
+      );
       openModalCount = Math.max(0, openModalCount - 1);
+      syncModalAccessibility();
       if (openModalCount === 0) {
         document.body.style.overflow = previousBodyOverflow;
         setAppShellInert(false);
@@ -144,9 +175,9 @@ export function Modal({
         if (opener?.isConnected) opener.focus();
       } else {
         // Another modal is still stacked below: hand focus back to its panel.
-        const panels =
-          document.querySelectorAll<HTMLElement>('.overlay__panel');
-        panels[panels.length - 1]?.focus({ preventScroll: true });
+        openModalStack[openModalStack.length - 1]?.panel.focus({
+          preventScroll: true,
+        });
       }
     };
   }, []);
@@ -178,6 +209,7 @@ export function Modal({
 
   return createPortal(
     <div
+      ref={overlayRef}
       className={`overlay${isFullscreen ? ' overlay--fullscreen' : ''}`}
       data-modal-variant={variant}
       {...backdropHandlers}

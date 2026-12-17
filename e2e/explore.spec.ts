@@ -2189,7 +2189,17 @@ test.describe('WonderBook explore feature', () => {
 
     const lightbox = page.locator('.overlay__panel--lightbox');
     await expect(lightbox).toBeVisible();
-    await expect(page.getByRole('dialog')).toHaveCount(2);
+    // Only the top lightbox is exposed as a modal: the covered reader is inert
+    // and hidden from TalkBack while the zoom plate is open.
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    const stackedOverlays = page.locator('.overlay');
+    await expect(stackedOverlays).toHaveCount(2);
+    await expect(stackedOverlays.first()).toHaveAttribute('aria-hidden', 'true');
+    await expect(stackedOverlays.first()).toHaveAttribute('inert');
+    await expect(
+      stackedOverlays.first().locator('[role="dialog"]'),
+    ).not.toHaveAttribute('aria-modal', 'true');
+    await expect(lightbox).toHaveAttribute('aria-modal', 'true');
     expect(await lightbox.innerText()).not.toContain('—');
 
     // Caption sits in dark primary ink on a solid parchment strip under the photo.
@@ -2309,6 +2319,12 @@ test.describe('WonderBook explore feature', () => {
     await expect(lightbox).toBeHidden();
     await expect(reader).toBeVisible();
     await expect(page.getByRole('dialog')).toHaveCount(1);
+    // The reader is exposed as a modal again once the lightbox is gone.
+    await expect(page.locator('.overlay').first()).not.toHaveAttribute(
+      'aria-hidden',
+    );
+    await expect(page.locator('.overlay').first()).not.toHaveAttribute('inert');
+    await expect(reader).toHaveAttribute('aria-modal', 'true');
     // Focus lands back on the reader panel underneath the closed lightbox.
     await expect(reader).toBeFocused();
 
