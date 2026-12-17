@@ -21,6 +21,8 @@ export type NotebookCard = {
   habitat: string;
   funFact: string;
   createdAt: number;
+  /** T9c-2: optional saved drawing page id used as the card picture. */
+  pageId?: string;
 };
 
 export type NotebookCardDraft = {
@@ -29,6 +31,7 @@ export type NotebookCardDraft = {
   size: number;
   habitat: string;
   funFact: string;
+  pageId?: string;
 };
 
 type CardStore = {
@@ -67,6 +70,7 @@ function normalizeCard(value: unknown): NotebookCard | null {
     value.createdAt > 0
       ? value.createdAt
       : Date.now();
+  const pageId = cleanText(value.pageId, 80);
   return {
     id,
     title,
@@ -75,6 +79,7 @@ function normalizeCard(value: unknown): NotebookCard | null {
     habitat: cleanText(value.habitat, 60),
     funFact: cleanText(value.funFact, 180),
     createdAt,
+    ...(pageId ? { pageId } : {}),
   };
 }
 
@@ -119,6 +124,7 @@ export function saveNotebookCards(cards: NotebookCard[]): boolean {
 export function createNotebookCard(draft: NotebookCardDraft): NotebookCard {
   const now = Date.now();
   cardSequence += 1;
+  const pageId = cleanText(draft.pageId, 80);
   return {
     id: `card-${now.toString(36)}-${cardSequence.toString(36)}`,
     title: cleanText(draft.title, 40),
@@ -127,6 +133,7 @@ export function createNotebookCard(draft: NotebookCardDraft): NotebookCard {
     habitat: cleanText(draft.habitat, 60),
     funFact: cleanText(draft.funFact, 180),
     createdAt: now,
+    ...(pageId ? { pageId } : {}),
   };
 }
 

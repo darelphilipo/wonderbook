@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Trash } from '@phosphor-icons/react';
+import { ArrowLeft, NotePencil, Trash } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -275,6 +275,10 @@ export function MyEntries({
 
                 const { card } = entry;
                 const armed = armedId === card.id;
+                const picturePage = card.pageId
+                  ? pages.find((page) => page.id === card.pageId)
+                  : undefined;
+                const picture = picturePage?.thumbnail ?? '';
                 return (
                   <li
                     key={card.id}
@@ -282,6 +286,23 @@ export function MyEntries({
                     data-entry-card={card.id}
                   >
                     <h3 className="entries__card-title">{card.title}</h3>
+
+                    {picture ? (
+                      <img
+                        className="entries__card-picture"
+                        data-entry-card-picture={card.id}
+                        src={picture}
+                        alt={copy.notebook.cardPictureAlt}
+                      />
+                    ) : (
+                      <span
+                        className="wb-medallion entries__card-medallion"
+                        data-entry-card-medallion={card.id}
+                        aria-hidden="true"
+                      >
+                        <NotePencil weight="duotone" focusable="false" />
+                      </span>
+                    )}
 
                     <div className="entries__stats">
                       <div className="entries__stat">

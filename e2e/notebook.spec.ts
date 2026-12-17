@@ -874,6 +874,12 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(whale).toContainText('Blue Whale');
     await expect(snow.locator('[data-filled="true"]')).toHaveCount(6);
 
+    // Older cards without a saved drawing show a soft medallion instead.
+    await expect(
+      snow.locator('[data-entry-card-medallion="card-1"]'),
+    ).toBeVisible();
+    await expect(snow.locator('[data-entry-card-picture]')).toHaveCount(0);
+
     // card-2 is newer (createdAt 2000), so it must render above card-1 (1000).
     const listed = await page
       .locator('[data-entry-card]')
@@ -984,6 +990,160 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .click();
     await page.locator('[data-notebook-entries]').click();
     await expect(page.locator('[data-notebook-entries-empty]')).toBeVisible();
+  });
+
+  test('fact card uses the current drawing and My entries shows it above the stats', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    const openCard = page.locator('[data-notebook-card-open]');
+
+    // With no drawing yet the form has no picture and no toggle.
+    await openCard.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-card-preview]')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-card-use-drawing]')).toHaveCount(0);
+    await page.locator('[data-notebook-card-cancel]').click();
+    await expect(dialog).toBeHidden();
+
+    await drawStroke(page);
+    await waitForSaved(page);
+
+    // The form previews the current drawing with the switch on by default.
+    await openCard.click();
+    await expect(dialog).toBeVisible();
+    const preview = page.locator('[data-notebook-card-preview]');
+    await expect(preview).toBeVisible();
+    const previewSrc = (await preview.getAttribute('src')) ?? '';
+    expect(
+      previewSrc.startsWith('data:image/webp') ||
+        previewSrc.startsWith('data:image/jpeg'),
+    ).toBe(true);
+    await expect(preview).toHaveAttribute('alt', copy.notebook.cardPictureAlt);
+    const toggle = page.locator('[data-notebook-card-use-drawing]');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+    await expect(toggle).toContainText(copy.notebook.cardUseDrawing);
+    const toggleBox = await toggle.boundingBox();
+    expect(toggleBox).not.toBeNull();
+    expect(toggleBox!.width).toBeGreaterThanOrEqual(56);
+    expect(toggleBox!.height).toBeGreaterThanOrEqual(56);
+
+    // Back closes the form without saving; reopening defaults on again.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await openCard.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+
+    // Toggling off dims the preview and on keeps the picture ready.
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await expect(preview).toHaveAttribute('data-enabled', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+    await expect(preview).toHaveAttribute('data-enabled', 'true');
+
+    await page.locator('[data-notebook-card-name]').fill('My Dino');
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(dialog).toBeHidden();
+
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(stored.cards).toHaveLength(1);
+    const pageId = stored.cards[0].pageId;
+    expect(typeof pageId).toBe('string');
+    expect(pageId.length).toBeGreaterThan(0);
+
+    // The picture is saved as a T9c-1 page and referenced by its page id.
+    const savedPage = (await page.evaluate(async (id) => {
+      return await new Promise((resolve, reject) => {
+        const request = indexedDB.open('wonderbook-notebook', 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('pages', 'readonly');
+          const get = tx.objectStore('pages').get(id);
+          get.onsuccess = () => resolve(get.result ?? null);
+          get.onerror = () => reject(get.error);
+        };
+      });
+    }, pageId)) as { thumbnail: string; strokes: unknown[] } | null;
+    expect(savedPage).not.toBeNull();
+    expect(savedPage!.thumbnail).toBe(previewSrc);
+    expect(savedPage!.strokes).toHaveLength(1);
+
+    // Saving with the switch off stores no pageId.
+    await openCard.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await page.locator('[data-notebook-card-name]').fill('Dino Ref');
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(dialog).toBeHidden();
+    const storedBoth = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    const noPictureCard = storedBoth.cards.find(
+      (card: { title: string }) => card.title === 'Dino Ref',
+    );
+    expect(noPictureCard).toBeTruthy();
+    expect(noPictureCard.pageId).toBeUndefined();
+
+    // My entries shows the picture above the stats and a medallion when off.
+    await page.locator('[data-notebook-entries]').click();
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    const withPicture = page
+      .locator('[data-entry-card]')
+      .filter({ hasText: 'My Dino' });
+    const picture = withPicture.locator('[data-entry-card-picture]');
+    await expect(picture).toBeVisible();
+    await expect(picture).toHaveAttribute('src', previewSrc);
+    await expect(picture).toHaveAttribute('alt', copy.notebook.cardPictureAlt);
+    await expect(
+      withPicture.locator('[data-entry-card-medallion]'),
+    ).toHaveCount(0);
+    const pictureBox = await picture.boundingBox();
+    const statsBox = await withPicture.locator('.entries__stats').boundingBox();
+    expect(pictureBox).not.toBeNull();
+    expect(statsBox).not.toBeNull();
+    expect(pictureBox!.y + pictureBox!.height).toBeLessThanOrEqual(
+      statsBox!.y + 1,
+    );
+    await expect
+      .poll(() =>
+        picture.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBe(600);
+    const statsBelowOnTablet = await withPicture.evaluate((node) => {
+      const img = node.querySelector('[data-entry-card-picture]');
+      const stats = node.querySelector('.entries__stats');
+      if (!img || !stats) return false;
+      return (
+        img.getBoundingClientRect().bottom <=
+        stats.getBoundingClientRect().top + 1
+      );
+    });
+    expect(statsBelowOnTablet).toBe(true);
+
+    const noPicture = page
+      .locator('[data-entry-card]')
+      .filter({ hasText: 'Dino Ref' });
+    await expect(
+      noPicture.locator('[data-entry-card-medallion]'),
+    ).toBeVisible();
+    await expect(noPicture.locator('[data-entry-card-picture]')).toHaveCount(0);
+
+    // Back closes My entries and returns to the notebook canvas.
+    await page.goBack();
+    await expect(entriesDialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
   });
 
   test('notebook copy stays kid-simple with zero em dashes', () => {

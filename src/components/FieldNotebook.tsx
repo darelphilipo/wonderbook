@@ -431,6 +431,8 @@ export function FieldNotebook() {
   const [cardSize, setCardSize] = useState(3);
   const [cardHabitat, setCardHabitat] = useState('');
   const [cardFact, setCardFact] = useState('');
+  const [cardPreview, setCardPreview] = useState('');
+  const [useDrawing, setUseDrawing] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
@@ -443,6 +445,7 @@ export function FieldNotebook() {
   const saveTimerRef = useRef<number | null>(null);
   const migratingRef = useRef(false);
   const savingPageRef = useRef(false);
+  const savingCardRef = useRef(false);
 
   const closeCard = useCallback(() => {
     setCardError(false);
@@ -771,6 +774,14 @@ export function FieldNotebook() {
   const openCard = () => {
     playSound('tap');
     void hapticTap();
+    const current = pageRef.current;
+    const hasDrawing = current.strokes.length > 0;
+    const preview =
+      hasDrawing && size.width > 0 && size.height > 0
+        ? makeThumbnail(current, size.width, size.height)
+        : '';
+    setCardPreview(preview);
+    setUseDrawing(preview !== '');
     setCardError(false);
     setCardOpen(true);
   };
@@ -782,15 +793,36 @@ export function FieldNotebook() {
     setEntriesOpen(true);
   };
 
-  const saveCard = () => {
-    if (!cardName.trim()) return;
+  const saveCard = async () => {
+    if (!cardName.trim() || savingCardRef.current) return;
+    savingCardRef.current = true;
+    setCardError(false);
+    const current = pageRef.current;
+    let pageId: string | undefined;
+    if (
+      useDrawing &&
+      cardPreview &&
+      current.strokes.length > 0 &&
+      size.width > 0 &&
+      size.height > 0
+    ) {
+      const snapshot = compactPage(current);
+      const savedPage = await saveNotebookPage({
+        paper: snapshot.paper,
+        strokes: snapshot.strokes,
+        thumbnail: cardPreview,
+      });
+      if (savedPage) pageId = savedPage.id;
+    }
     const { saved } = addNotebookCard({
       title: cardName,
       speed: cardSpeed,
       size: cardSize,
       habitat: cardHabitat,
       funFact: cardFact,
+      pageId,
     });
+    savingCardRef.current = false;
     playSound(saved ? 'favorite-on' : 'tap');
     void hapticTap();
     if (!saved) {
@@ -804,6 +836,8 @@ export function FieldNotebook() {
     setCardSize(3);
     setCardHabitat('');
     setCardFact('');
+    setCardPreview('');
+    setUseDrawing(false);
     setCardOpen(false);
   };
 
@@ -1055,7 +1089,7 @@ export function FieldNotebook() {
             data-notebook-card-form
             onSubmit={(event) => {
               event.preventDefault();
-              saveCard();
+              void saveCard();
             }}
           >
             {cardError && (
@@ -1066,6 +1100,38 @@ export function FieldNotebook() {
               >
                 {copy.notebook.cardSaveFailed}
               </p>
+            )}
+
+            {cardPreview && strokeCount > 0 && (
+              <div className="notebook__card-picture" data-notebook-card-picture>
+                <span className="notebook__field-label">
+                  {copy.notebook.cardPictureLabel}
+                </span>
+                <img
+                  className="notebook__card-preview"
+                  data-notebook-card-preview
+                  data-enabled={useDrawing}
+                  src={cardPreview}
+                  alt={copy.notebook.cardPictureAlt}
+                />
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={useDrawing}
+                  className="notebook__switch"
+                  data-notebook-card-use-drawing
+                  onClick={() => {
+                    playSound('tap');
+                    void hapticTap();
+                    setUseDrawing((value) => !value);
+                  }}
+                >
+                  <span className="notebook__switch-track" aria-hidden="true">
+                    <span className="notebook__switch-thumb" />
+                  </span>
+                  <span>{copy.notebook.cardUseDrawing}</span>
+                </button>
+              </div>
             )}
 
             <label className="notebook__field">

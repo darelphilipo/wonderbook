@@ -32,7 +32,7 @@
 - **Photo Lightbox (`PhotoLightbox.tsx`, T5b-2):** Hero tap opens a dark Back-aware zoom plate (double-tap 2.5x, pinch 4x, clamped pan) with caption + credit.
 - **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px, facts, `Aa`); Discovery refreshes past midnight; word-start search; heart favorites; 56px Surprise Me; gold primary + cream ghost; Days Old card; 640px column; `photoFocus`, one Rex, no privacy copy.
 - **Quick Quiz (T6a/T-MASCOT1c):** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
-- **Field Notebook (T9a/T9b/3b/T9c-1):** 56vh phone canvas, 260px tablet rail, swatches, autosave flushes on hide, no stroke cap, Back-aware forms/entries; `New page` saves drawings to IndexedDB (max 60); `My entries` mixes drawings + cards newest first, viewer with `Keep drawing` + two-tap delete.
+- **Field Notebook (T9c-2):** autosave, 60 IndexedDB pages, Fact Cards optional drawing pageId, My entries picture or medallion, Keep drawing, two-tap delete.
 - **Parents' Corner (`ParentsGate.tsx`, `ParentSetup.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest, `wonderbook.gate.v1`) opens reading level, text size, 7-day Reading Log, Screen-Time Timer (Off/15/30/45m), Back-aware Privacy Policy/Attribution and two-step Reset (`wonderbook.*` + IndexedDB pages).
 - **Reading Log & Timer (T11b/T-FIX10):** `useReadingTime` counts story-open seconds and shows Back-aware `TimeUp` after limit + 60s grace; extra time unlocks instantly; a future `dateKey` resets to today instead of locking the kid out.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
