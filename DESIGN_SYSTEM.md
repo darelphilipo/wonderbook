@@ -115,4 +115,7 @@
 - **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the `:active` 3D press is the feedback.
 - **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar.
 - **Slim Chrome:** The header stays at most 64px tall plus the status bar, so the content gets the space.
+- **One Home for Each Tool:** The Explore home holds only Discovery, search, shelves and stories. Small tools (like `Days Old`) live on their own page, never as a lone card on the home screen.
+- **Tools Get the Room:** On a drawing or tool page, the tool fills the space left on screen. No 3-line page heading above a canvas.
+- **Labels Fit on One Line:** Nav labels fit on one line in the 148px tablet rail and the phone bar. Use a short label (and keep the full name in `aria-label`). Icons in one row share the same weight and size.
 - **No Empty Zeros:** Hide counters that are `0` (favorites, badges). A zero gives a kid nothing to do.
