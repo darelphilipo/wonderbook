@@ -236,6 +236,23 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const sketch = page.locator('[data-notebook-brush="sketch"]');
     const eraser = page.locator('[data-notebook-brush="eraser"]');
 
+    // Every paper tile has its own spoken name for screen readers.
+    await expect(
+      page.getByRole('group', { name: copy.notebook.paperLabel }),
+    ).toBeVisible();
+    for (const name of [
+      copy.notebook.paperCream,
+      copy.notebook.paperSand,
+      copy.notebook.paperSky,
+      copy.notebook.paperMint,
+    ]) {
+      await expect(
+        page.locator('[data-notebook-paper-swatch]').and(
+          page.getByRole('button', { name, exact: true }),
+        ),
+      ).toHaveCount(1);
+    }
+
     await expect(medium).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-notebook-color="charcoal"]')).toHaveAttribute(
       'aria-pressed',
@@ -292,20 +309,41 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const c = canvasBox!;
     const t = toolsBox!;
 
+    const viewport = page.viewportSize();
+    expect(viewport).not.toBeNull();
+
     if (testInfo.project.name === 'phone') {
+      const v = viewport!;
       // Phone: canvas spans the content width with the tools below it.
       expect(c.width).toBeGreaterThanOrEqual(340);
       expect(c.height).toBeGreaterThanOrEqual(240);
       expect(t.y).toBeGreaterThanOrEqual(c.y + c.height);
+      // The paper takes more than 55% of the screen, and the tools are compact.
+      expect(c.height / v.height).toBeGreaterThan(0.55);
+      expect(t.height).toBeLessThanOrEqual(260);
+      // The four actions sit on one slim row below the swatches.
+      const actionYs = await page
+        .locator('.notebook__action')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
+        );
+      expect(actionYs).toHaveLength(4);
+      expect(new Set(actionYs).size).toBe(1);
     } else {
       // Tablet: tools sit in a left rail, canvas fills the rest.
       expect(t.x + t.width).toBeLessThanOrEqual(c.x + 1);
       expect(c.width).toBeGreaterThan(500);
       expect(c.height).toBeGreaterThanOrEqual(420);
+      // All four paper tiles share one row so no swatch wraps alone.
+      const paperYs = await page
+        .locator('[data-notebook-paper-swatch]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
+        );
+      expect(paperYs).toHaveLength(4);
+      expect(new Set(paperYs).size).toBe(1);
     }
 
-    const viewport = page.viewportSize();
-    expect(viewport).not.toBeNull();
     expect(c.x + c.width).toBeLessThanOrEqual(viewport!.width);
   });
 

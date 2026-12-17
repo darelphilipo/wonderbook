@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH3b (Field Notebook Phone Canvas):** Compact the Field Notebook tools on phone so the canvas gets more than 55% of the viewport height; add `aria-label` names to the paper color swatches; fix the lone wrapped swatch on tablet. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH4b (Reader One Column):** In `ArticleReader` and `DiscoveryStory`, put the category, title, hook, Quick Quiz and Keep Exploring in the same centered `640px` column as the story text, so every block shares one left edge (the hero photo may stay wide). On phones, let Word to Know definitions use the full width below Rex instead of keeping an empty strip beside him. Add a tablet test that the left edges of title, prose, Quick Facts and quiz match within `2px`.
 - [ ] **T-POLISH4c (Touch-Safe Hover):** Wrap the 7 `:hover` rules in `src/styles/theme.css` and `src/styles/shell.css` in `@media (hover: hover) and (pointer: fine)` so tapped buttons do not stay highlighted on Android; keep the `:active` 3D press as the touch feedback. CSS only. Run the existing dual-viewport specs.
 - [ ] **T-PROG1 (Progress Model & Badges):** Add `src/content/progress.ts` with pure functions that read the existing `read.v1`, `stars.v1`, `cards.v1`, `notebook.v1` and `readinglog.v1` data and return: stories read (total and per shelf), quiz stars, fact cards, drawings and days explored (a running total that never resets). Define about 15 badges in `en.json` (first story; 5, 10, 25, 50 stories; Animals/Space/History/Dinosaurs Expert for a whole shelf; first quiz star; 10 quiz stars; first drawing; first fact card; 3, 7, 14 days explored) plus a `nextBadge()` helper (`3 more stories to go`). Save the date each badge is earned in `wonderbook.badges.v1` so earned badges are never taken away, even if content changes (T4 must migrate this key). Add Playwright tests that seed localStorage and check the counts on both viewports.
@@ -30,6 +29,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-POLISH3b:** Phone notebook canvas now 56vh (>55% screen) with compact one-row actions, named paper swatches and a 260px tablet rail so all 4 papers sit in one row; notebook spec 18 pass.
 - [x] **T-POLISH4a:** Phone Discovery stacks text over a full-width Read story beside the 80px photo, hides the header tagline and zero favorites count; dual-viewport tests pass at 360x740, 390x844 and tablet.
 - [x] **T-POLISH3a:** Removed parent privacy lines from Kid Mode copy (notebook, quiz, Days Old) and set notebook hint to "Draw with your finger"; dual-viewport specs pass.
 - [x] **T-POLISH2e:** Explore buttons share gold primary + cream ghost secondary styles; Days Old moved to a compact Try this card; favorites + Surprise Me left-aligned 10px; card Read story links pinned; dual-viewport spec passes.

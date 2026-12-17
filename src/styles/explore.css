@@ -1598,14 +1598,14 @@
 .notebook {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .notebook__board {
   display: flex;
   /* Phone: paper on top, tool rows below so thumbs rest near the tools. */
   flex-direction: column-reverse;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -1622,7 +1622,8 @@
 .notebook__canvas {
   display: block;
   width: 100%;
-  height: clamp(240px, 38vh, 420px);
+  /* Phone: the paper takes more than 55% of the screen so kids have room. */
+  height: clamp(300px, 56vh, 560px);
   cursor: crosshair;
   touch-action: none;
 }
@@ -1643,7 +1644,7 @@
 .notebook__rail {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -1656,8 +1657,7 @@
 
 .notebook__group--actions {
   flex: 1 1 100%;
-  gap: 8px;
-  margin-top: 2px;
+  gap: 6px;
 }
 
 .notebook__swatch,
@@ -1712,11 +1712,15 @@
   border-radius: 50%;
 }
 
+/* Phone keeps the four actions on one slim row with the icon over the word. */
 .notebook__action {
-  flex: 1 1 calc(50% - 4px);
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
   min-height: var(--tap);
-  padding: 10px 14px;
-  font-size: var(--text-base);
+  padding: 4px 2px;
+  font-size: var(--text-sm);
+  line-height: 1.15;
   white-space: nowrap;
 }
 
@@ -2002,10 +2006,27 @@
   background: color-mix(in srgb, var(--danger-ink, #b42318) 12%, var(--surface-raised));
 }
 
+@media (max-width: 899px) {
+  /* Phone: keep the title only so the drawing page owns the screen. */
+  .panel[data-tab='notebook'] {
+    gap: 10px;
+  }
+
+  .panel[data-tab='notebook'] .panel__eyebrow,
+  .panel[data-tab='notebook'] .panel__blurb {
+    display: none;
+  }
+
+  .panel[data-tab='notebook'] .panel__title {
+    font-size: var(--text-md);
+  }
+}
+
 @media (min-width: 900px) {
   .notebook__board {
     display: grid;
-    grid-template-columns: 238px minmax(0, 1fr);
+    /* Room for four paper tiles in one row without a lone wrap. */
+    grid-template-columns: 260px minmax(0, 1fr);
     gap: 16px;
     align-items: stretch;
   }
@@ -2028,6 +2049,8 @@
 
   .notebook__action {
     flex: 1 1 calc(50% - 3px);
+    flex-direction: row;
+    gap: 8px;
     padding: 10px 8px;
     font-size: var(--text-sm);
   }
