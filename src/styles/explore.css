@@ -255,51 +255,6 @@
   font-size: var(--text-sm);
 }
 
-/* T-POLISH2e: Days Old is a short activity, so it lives in its own compact
-   "Try this" card instead of crowding the filter row. */
-.shelf-try {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 7px 8px 7px 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
-}
-
-.shelf-try__label {
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.shelf-try__open {
-  gap: 8px;
-  min-height: var(--tap);
-  padding: 0 16px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.shelf-try__open svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  color: var(--ink-secondary);
-}
-
-.shelf-try__open:focus-visible {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: 2px;
-}
-
 .shelf__results {
   margin: -4px 0 0;
   color: var(--ink-secondary);
@@ -2539,6 +2494,50 @@
 
 .trophies .overlay__body {
   margin-top: 0;
+}
+
+/* T-POLISH6: Days Old now lives at the top of My Trophies. */
+.trophies__about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 8px 7px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.trophies__about-label {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trophies__days-old {
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trophies__days-old svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--ink-secondary);
+}
+
+.trophies__days-old:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
 }
 
 .trophies__layout {

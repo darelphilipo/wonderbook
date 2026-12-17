@@ -88,16 +88,20 @@ test.describe('WonderBook Days Old activity', () => {
     await page.clock.setFixedTime(fixedToday);
     await page.goto('/');
 
-    const shelf = page.locator('[data-explore-shelf]');
-    const opener = shelf.locator('[data-days-old-open]');
+    const keysBefore = await page.evaluate(() =>
+      Object.keys(localStorage).sort(),
+    );
+
+    // Days Old now opens from the All about me card in My Trophies.
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    const opener = trophies.locator('[data-days-old-open]');
     await expect(opener).toBeVisible();
     const openerBox = await opener.boundingBox();
     expect(openerBox).not.toBeNull();
     expect(openerBox!.height).toBeGreaterThanOrEqual(56);
 
-    const keysBefore = await page.evaluate(() =>
-      Object.keys(localStorage).sort(),
-    );
     await opener.click();
 
     const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
@@ -172,10 +176,10 @@ test.describe('WonderBook Days Old activity', () => {
       String(afterYear.status === 'ok' ? afterYear.daysOld : 0),
     );
 
-    // Android / browser Back closes one level and leaves the shelf visible.
+    // Android / browser Back closes one level and leaves My Trophies open.
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await expect(shelf).toBeVisible();
+    await expect(trophies).toBeVisible();
 
     // Nothing is saved: reopening starts fresh and storage keys are unchanged.
     await opener.click();
@@ -188,6 +192,7 @@ test.describe('WonderBook Days Old activity', () => {
     await expect(reopened.locator('[data-days-value="year"]')).toHaveText('2018');
     await reopened.locator('[data-days-old-back]').click();
     await expect(reopened).toBeHidden();
+    await expect(trophies).toBeVisible();
 
     const keysAfter = await page.evaluate(() =>
       Object.keys(localStorage).sort(),

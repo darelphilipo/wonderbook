@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   Books,
+  Cake,
   CalendarDots,
   CastleTurret,
   Compass,
@@ -26,6 +27,7 @@ import {
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { DaysOld } from './DaysOld';
 import { Modal } from './Modal';
 
 /** One jewel medallion icon for each local badge, keyed by badge id. */
@@ -79,6 +81,7 @@ function friendlyDate(dateKey: string | null): string {
 export function MyTrophies({ onClose }: { onClose: () => void }) {
   const [report, setReport] = useState<ProgressReport | null>(null);
   const [failed, setFailed] = useState(false);
+  const [daysOldOpen, setDaysOldOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -100,6 +103,8 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
     onClose();
   };
 
+  const closeDaysOld = useCallback(() => setDaysOldOpen(false), []);
+
   // Empty shelves (a future pack) keep their badge hidden until they ship,
   // while any badge already earned stays on the shelf forever.
   const badges = report
@@ -113,6 +118,7 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
     : [];
 
   return (
+    <>
     <Modal
       variant="fullscreen"
       labelledBy="trophies-title"
@@ -142,6 +148,30 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
         <p className="overlay__body" id="trophies-intro">
           {copy.trophies.intro}
         </p>
+
+        <section
+          className="trophies__about"
+          data-trophies-about
+          aria-labelledby="trophies-about-label"
+        >
+          <p className="trophies__about-label" id="trophies-about-label">
+            {copy.trophies.allAboutMe}
+          </p>
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost trophies__days-old"
+            data-days-old-open
+            aria-haspopup="dialog"
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              setDaysOldOpen(true);
+            }}
+          >
+            <Cake weight="duotone" aria-hidden="true" focusable="false" />
+            <span>{copy.daysOld.open}</span>
+          </button>
+        </section>
 
         {failed ? (
           <p
@@ -321,5 +351,8 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
         )}
       </div>
     </Modal>
+
+    {daysOldOpen && <DaysOld onClose={closeDaysOld} />}
+    </>
   );
 }

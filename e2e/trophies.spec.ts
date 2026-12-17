@@ -158,6 +158,50 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('All about me card opens Days Old and Back returns to My Trophies', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    // All about me card sits at the top with a 56px Days Old button.
+    const card = dialog.locator('[data-trophies-about]');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText(copy.trophies.allAboutMe);
+    const stats = dialog.locator('.trophies__stats');
+    const cardBox = (await card.boundingBox())!;
+    const statsBox = (await stats.boundingBox())!;
+    expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(statsBox.y + 1);
+    const daysButton = card.locator('[data-days-old-open]');
+    await expect(daysButton).toHaveText(copy.daysOld.open);
+    const daysBox = (await daysButton.boundingBox())!;
+    expect(daysBox.height).toBeGreaterThanOrEqual(56);
+
+    await daysButton.click();
+    const days = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(days).toBeVisible();
+
+    // One Back closes Days Old only and leaves My Trophies open.
+    await page.goBack();
+    await expect(days).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await expect(card).toBeVisible();
+
+    // The in-view Back button also closes Days Old back to the trophies.
+    await daysButton.click();
+    await expect(days).toBeVisible();
+    await days.locator('[data-days-old-back]').click();
+    await expect(days).toBeHidden();
+    await expect(dialog).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('header star count refreshes when a new quiz star is saved', async ({
     page,
   }) => {

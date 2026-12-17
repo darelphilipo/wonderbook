@@ -210,15 +210,18 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   });
 
   test('Days Old activity follows the rules with one exit', async ({ page }) => {
-    await page.locator('[data-days-old-open]').click();
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.locator('[data-trophies-panel] [data-days-old-open]').click();
     await expect(page.locator('[data-days-old]')).toBeVisible();
 
-    const result = await scan(page, '[role="dialog"]');
+    const result = await scan(page, '[role="dialog"][aria-modal="true"]');
     expectCleanScreen(result);
     expect.soft(result.exits, 'Exactly one exit in Days Old').toHaveLength(1);
 
     await page.goBack();
     await expect(page.locator('[data-days-old]')).toBeHidden();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
   });
 
   test('My Trophies follows the rules with one exit', async ({ page }) => {
@@ -299,18 +302,20 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    // Days Old full-screen activity.
-    await page.locator('[data-days-old-open]').click();
-    await expect(page.locator('[data-days-old]')).toBeVisible();
-    expect(await lowestAtEnd('[data-days-old]')).toBeLessThan(limit);
-    await page.goBack();
-    await expect(page.locator('[data-days-old]')).toBeHidden();
-
     // My Trophies full-screen page.
     await page.locator('[data-trophies-trigger]').click();
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
     expect(await lowestAtEnd('[data-trophies-panel]')).toBeLessThan(limit);
+
+    // Days Old full-screen activity opens from the All about me card.
+    await page.locator('[data-trophies-panel] [data-days-old-open]').click();
+    await expect(page.locator('[data-days-old]')).toBeVisible();
+    expect(await lowestAtEnd('[data-days-old]')).toBeLessThan(limit);
+    await page.goBack();
+    await expect(page.locator('[data-days-old]')).toBeHidden();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+
     await page.goBack();
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
 

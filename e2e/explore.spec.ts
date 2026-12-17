@@ -1891,8 +1891,11 @@ test.describe('WonderBook explore feature', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    // Days Old Month / Day / Year labels and hint copy.
-    await page.locator('[data-days-old-open]').click();
+    // Days Old Month / Day / Year labels and hint copy (opens from My Trophies).
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    await trophies.locator('[data-days-old-open]').click();
     const days = page.getByRole('dialog', { name: copy.daysOld.title });
     await expect(days).toBeVisible();
     for (const selector of [
@@ -1913,6 +1916,9 @@ test.describe('WonderBook explore feature', () => {
     ).toHaveCount(0);
     await days.locator('[data-days-old-back]').click();
     await expect(days).toBeHidden();
+    await expect(trophies).toBeVisible();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
   });
 
   test('subject chips keep quiet edges with read progress pills', async ({
@@ -2094,7 +2100,7 @@ test.describe('WonderBook explore feature', () => {
       .toBe(goldInk);
   });
 
-  test('Explore uses one primary and one secondary style, a Try this card, and pinned Read story links', async ({
+  test('Explore uses one primary and one secondary style, no Try this card, and pinned Read story links', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -2109,7 +2115,6 @@ test.describe('WonderBook explore feature', () => {
     for (const selector of [
       '.shelf__fav-filter',
       '[data-surprise-me]',
-      '.shelf-try__open',
       '.shelf-card__fav',
     ]) {
       const control = shelf.locator(selector).first();
@@ -2131,7 +2136,6 @@ test.describe('WonderBook explore feature', () => {
     const secondaryStyles = await Promise.all([
       readButtonStyle('.shelf__fav-filter'),
       readButtonStyle('[data-surprise-me]'),
-      readButtonStyle('.shelf-try__open'),
     ]);
     for (const style of secondaryStyles) {
       expect(style).toEqual(secondaryStyles[0]);
@@ -2150,17 +2154,9 @@ test.describe('WonderBook explore feature', () => {
     expect(gap).toBeGreaterThanOrEqual(9);
     expect(gap).toBeLessThanOrEqual(11);
 
-    // Days Old lives in its own compact Try this card, not the filter row.
-    await expect(bar.locator('[data-days-old-open]')).toHaveCount(0);
-    const tryCard = shelf.locator('[data-shelf-try-card]');
-    await expect(tryCard).toBeVisible();
-    await expect(tryCard).toContainText(copy.explore.tryThis);
-    const tryCardBox = (await tryCard.boundingBox())!;
-    expect(tryCardBox.height).toBeLessThanOrEqual(88);
-    const daysOld = tryCard.locator('[data-days-old-open]');
-    await expect(daysOld).toHaveText(copy.daysOld.open);
-    const daysOldBox = (await daysOld.boundingBox())!;
-    expect(daysOldBox.height).toBeGreaterThanOrEqual(56);
+    // Days Old moved to My Trophies, so Explore has no Try this card.
+    await expect(shelf.locator('[data-shelf-try-card]')).toHaveCount(0);
+    await expect(shelf.locator('[data-days-old-open]')).toHaveCount(0);
 
     // The Read story link sits at the bottom of every card.
     const firstCard = shelf.locator('[data-article-card]').first();
@@ -2191,13 +2187,6 @@ test.describe('WonderBook explore feature', () => {
       ).toBeLessThanOrEqual(1);
     }
 
-    // The compact card still opens Days Old and Back closes it one level.
-    await daysOld.click();
-    const days = page.getByRole('dialog', { name: copy.daysOld.title });
-    await expect(days).toBeVisible();
-    await page.goBack();
-    await expect(days).toBeHidden();
-    await expect(tryCard).toBeVisible();
   });
 
   test('phone keeps navigation in a slim bottom bar with big labels', async ({

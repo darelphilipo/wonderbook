@@ -31,11 +31,11 @@
   - `wonderbook.readinglog.v1` (local-day seconds/profile, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; newer day resets, stored future day falls back to a fresh today).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back. `useBackExitGuard()` hints on 1st root Back, exits via `App.exitApp()`/`data-exit-requested` on 2nd in 2s. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only. Full-screen uses left `<- Back`; dialogs a 56px X.
 - **Photo Lightbox (`PhotoLightbox.tsx`, T5b-2):** Hero tap opens a dark Back-aware zoom plate + credit.
-- **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px); Discovery refreshes daily; word-start search; heart favorites; 56px Surprise Me; Days Old card; shelf tiles show `2 of 6` reads; 640px column; `photoFocus`, one Rex.
+- **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px); Discovery refreshes daily; word-start search; heart favorites; 56px Surprise Me; no Try this card; shelf tiles show `2 of 6` reads; 640px column; `photoFocus`, one Rex.
 - **Quick Quiz (T6a/T-MASCOT1c):** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Field Notebook (T9c-2):** autosave, 60 IndexedDB pages, Fact Cards optional drawing pageId, My entries picture or medallion, Keep drawing, two-tap delete.
 - **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
-- **Days Old (T17):** `DaysOld.tsx` + `content/daysOld.ts`: local calendar math, 56px steppers, birthday fact, Back-aware, no saving.
-- **Progress & Trophies (T-PROG1/2/3a/c/T-FIX11/13):** `progress.ts` 16 badges (`wonderbook.badges.v1`); gold star opens `MyTrophies.tsx`; `BadgeCelebration.tsx` one calm Rex card with praise; story ends with 56px gold `I read it!` -> `You read this story!` badge.
+- **Days Old (T17):** `DaysOld.tsx` + `content/daysOld.ts`: local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card (T-POLISH6).
+- **Progress & Trophies (T-PROG1/2/3a/c/T-FIX11/13/T-POLISH6):** `progress.ts` 16 badges (`wonderbook.badges.v1`); gold star opens `MyTrophies.tsx` with top `All about me` card; `BadgeCelebration.tsx` one calm Rex card with praise; story ends with 56px gold `I read it!` -> `You read this story!` badge.
