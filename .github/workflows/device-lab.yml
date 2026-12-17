@@ -164,4 +164,9 @@ jobs:
 
       - name: Fail job on infra error
         if: steps.check_secrets.outputs.ready == 'true' && steps.testlab.outputs.exit_code != '0' && steps.testlab.outputs.exit_code != '10'
-        run: exit ${{ steps.testlab.outputs.exit_code }}
+        run: |
+          if grep -q "TEST_QUOTA_EXCEEDED" /tmp/testlab.log; then
+            echo "Spark daily quota reached — skipping until reset." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit ${{ steps.testlab.outputs.exit_code }}

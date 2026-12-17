@@ -317,6 +317,7 @@ jobs:
     uses: ./.github/workflows/build-apk.yml
 
   device_lab:
-    needs: rolling_apk
+    needs: [autopilot, rolling_apk]
+    if: needs.autopilot.outputs.run_regression == 'true'
     uses: ./.github/workflows/device-lab.yml
     secrets: inherit
