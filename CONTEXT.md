@@ -12,6 +12,7 @@
 - **Native:** Capacitor `8.4.0` (Node 22 CI; `compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy dynamic import in `src/storage/sqliteBridge.ts`; `jniLibs.useLegacyPackaging = false` for 16 KB alignment), `@capacitor/haptics@8.0.2`, `@capacitor/app@8.1.2`.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, sets `allowBackup="false"`. Verified by `npm run verify:android` and `build-aab.yml`.
 - **Testing & CI:** Playwright `phone` (`390x844`), `tablet` (`1024x768`), `tablet-wide` (`1280x800`). `e2e/smoke.spec.ts` runs every push; full regression + rolling APK + Test Lab Robo crawl run every 5th push or native change.
+- **Artifact Gate (`scripts/check-android-artifacts.mjs`):** `npm run verify:artifacts` checks `.so` STORED 16 KB ZIP/ELF alignment and budgets (<30 MB APK, <180 MB AAB).
 
 ## Active Architecture & State Keys
 - **Styles (`src/styles/`):** `tokens.css`, `theme.css`, `shell.css`, `setup.css`, `explore.css`, `parents.css`. Edge-to-edge safe areas use `--wb-safe-*` over Capacitor 8 `--safe-area-inset-*`.
