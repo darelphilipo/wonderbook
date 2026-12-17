@@ -97,6 +97,18 @@ test.describe('WonderBook bundled earcons', () => {
     await favorite.click();
     await hasPlayed('/media/sfx/favorite-off.mp3');
 
+    // Rex pops in on an empty search and plays the quiet rex-pop earcon.
+    await pauseBetweenTaps();
+    const search = page.getByRole('searchbox');
+    await search.fill('zzzz');
+    await expect(
+      page.locator('[data-shelf-empty] [data-rex-pose="magnifying"]'),
+    ).toBeVisible();
+    await hasPlayed('/media/sfx/rex-pop.mp3');
+    await pauseBetweenTaps();
+    await page.getByRole('button', { name: copy.explore.clearSearch }).click();
+    await expect(page.locator('[data-shelf-empty]')).toHaveCount(0);
+
     // Opening a story and the discovery story uses their own earcons.
     await pauseBetweenTaps();
     await page.locator(`[data-article-open="${article.id}"]`).click();
