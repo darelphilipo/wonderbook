@@ -163,6 +163,14 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(celebrateRex).toBeVisible();
     await expect(celebrateRex).toHaveAttribute('alt', '');
     await expect(celebrateRex).toHaveAttribute('aria-hidden', 'true');
+    // Let the one-shot pop-in settle before measuring the mascot box.
+    await celebrateRex.evaluate(async (node) => {
+      await Promise.all(
+        node.getAnimations().map((animation) =>
+          animation.finished.catch(() => undefined),
+        ),
+      );
+    });
     const celebrateBox = await celebrateRex.boundingBox();
     const quizFrame = await quiz.boundingBox();
     expect(celebrateBox).not.toBeNull();
@@ -193,7 +201,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
   });
 
-  test('Try again shuffles answers, resets progress, keeps the star, and uses a 2 x 2 grid on tablet', async ({
+  test('Try again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
     page,
   }, testInfo) => {
     const whale = STARTER_ARTICLES.find(
@@ -248,7 +256,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
     ).not.toBeNull();
 
-    // Choice layout: single full-width column on phone, 2 x 2 grid on tablet.
+    // Choice layout: single full-width column on phone, 3 across on tablet.
     const buttons = quiz.locator('[data-quiz-choice]');
     await expect(buttons).toHaveCount(3);
     const boxes = await Promise.all(
@@ -270,14 +278,15 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
         boxes[0]!.y + boxes[0]!.height - 1,
       );
     } else {
-      expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThan(2);
+      for (const box of boxes) {
+        expect(Math.abs(box!.y - boxes[0]!.y)).toBeLessThan(2);
+      }
       expect(boxes[1]!.x).toBeGreaterThanOrEqual(
         boxes[0]!.x + boxes[0]!.width - 1,
       );
-      expect(boxes[2]!.y).toBeGreaterThanOrEqual(
-        boxes[0]!.y + boxes[0]!.height - 1,
+      expect(boxes[2]!.x).toBeGreaterThanOrEqual(
+        boxes[1]!.x + boxes[1]!.width - 1,
       );
-      expect(Math.abs(boxes[2]!.x - boxes[0]!.x)).toBeLessThan(2);
     }
     const overflow = await quiz.evaluate(
       (node) => node.scrollWidth - node.clientWidth,

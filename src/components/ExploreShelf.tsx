@@ -374,6 +374,7 @@ export function ExploreShelf({
                     height="533"
                     loading="lazy"
                     decoding="async"
+                    style={photoFocusStyle(article)}
                     data-article-photo={article.id}
                   />
                 </span>
@@ -431,6 +432,12 @@ export function ExploreShelf({
       {daysOldOpen && <DaysOld onClose={closeDaysOld} />}
     </div>
   );
+}
+
+function photoFocusStyle(article: ExploreArticle): CSSProperties | undefined {
+  return article.photoFocus
+    ? { objectPosition: article.photoFocus }
+    : undefined;
 }
 
 type ArticleReaderProps = {
@@ -631,6 +638,7 @@ function ArticleReader({
             width="800"
             height="533"
             decoding="async"
+            style={photoFocusStyle(article)}
             data-reader-photo={article.id}
           />
           <span className="reader__zoom-hint" aria-hidden="true">
@@ -658,17 +666,14 @@ function ArticleReader({
           </p>
 
           <div className="reader__facts" data-reader-facts>
-            <RexMascot pose="teaching" className="rex--facts" />
-            <div className="reader__facts-body">
-              <p className="story__facts-label">{copy.explore.factsLabel}</p>
-              <ul className="story__facts">
-                {article.facts.map((fact) => (
-                  <li key={fact} className="story__fact">
-                    {fact}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="story__facts-label">{copy.explore.factsLabel}</p>
+            <ul className="story__facts">
+              {article.facts.map((fact) => (
+                <li key={fact} className="story__fact">
+                  {fact}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

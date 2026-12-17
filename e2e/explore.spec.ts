@@ -1139,6 +1139,93 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('reader caps line length, matches facts weight, focuses Blue Whale and keeps meanings readable', async ({
+    page,
+  }, testInfo) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    expect(whale.photoFocus).toBe('65% 60%');
+
+    await page.goto('/');
+    // The shelf card and the reader hero both honor the story focus point.
+    const cardPhoto = page.locator('[data-article-photo="blue-whale"]');
+    expect(
+      await cardPhoto.evaluate((node) => getComputedStyle(node).objectPosition),
+    ).toBe('65% 60%');
+
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+    expect(
+      await dialog
+        .locator('[data-reader-photo]')
+        .evaluate((node) => getComputedStyle(node).objectPosition),
+    ).toBe('65% 60%');
+
+    // A story without photoFocus keeps the default calm focus point.
+    const otherCard = page.locator('[data-article-photo="petra"]');
+    expect(
+      await otherCard.evaluate((node) => getComputedStyle(node).objectPosition),
+    ).not.toBe('65% 60%');
+
+    // Story prose and Word to know cap at 640px, centered in the sheet.
+    const textBox = await dialog
+      .locator('[data-reader-text]')
+      .boundingBox();
+    const glossaryBox = await dialog
+      .locator('[data-reader-glossary]')
+      .boundingBox();
+    const sheetBox = await dialog.locator('.modal__body').boundingBox();
+    expect(textBox).not.toBeNull();
+    expect(glossaryBox).not.toBeNull();
+    expect(sheetBox).not.toBeNull();
+    expect(textBox!.width).toBeLessThanOrEqual(640.5);
+    expect(glossaryBox!.width).toBeLessThanOrEqual(640.5);
+    if (testInfo.project.name === 'tablet') {
+      expect(textBox!.width).toBeGreaterThanOrEqual(639);
+      expect(glossaryBox!.width).toBeGreaterThanOrEqual(639);
+    }
+    const sheetCenter = sheetBox!.x + sheetBox!.width / 2;
+    expect(
+      Math.abs(textBox!.x + textBox!.width / 2 - sheetCenter),
+    ).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(glossaryBox!.x + glossaryBox!.width / 2 - sheetCenter),
+    ).toBeLessThanOrEqual(2);
+
+    // Quick facts read with the same weight and size as the story body, and
+    // Word to know meanings never drop under 16px.
+    const type = await dialog.evaluate((node) => {
+      const body = node.querySelector('[data-reader-body]')!;
+      const fact = node.querySelector('[data-reader-facts] .story__fact')!;
+      const meaning = node.querySelector('.reader__glossary-meaning')!;
+      const bodyStyle = getComputedStyle(body);
+      const factStyle = getComputedStyle(fact);
+      return {
+        bodyWeight: bodyStyle.fontWeight,
+        factWeight: factStyle.fontWeight,
+        bodySize: parseFloat(bodyStyle.fontSize),
+        factSize: parseFloat(factStyle.fontSize),
+        meaningSize: parseFloat(getComputedStyle(meaning).fontSize),
+      };
+    });
+    expect(type.factWeight).toBe(type.bodyWeight);
+    expect(type.factSize).toBe(type.bodySize);
+    expect(type.meaningSize).toBeGreaterThanOrEqual(16);
+
+    // The dialog body scrolls with a thin scrollbar on every viewport.
+    expect(
+      await dialog
+        .locator('.modal__body')
+        .evaluate((node) => getComputedStyle(node).scrollbarWidth),
+    ).toBe('thin');
+
+    // Android / browser Back still closes the reader one level.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('empty search offers tappable story ideas that show real stories', async ({
     page,
   }, testInfo) => {
@@ -1221,7 +1308,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Rex pops in once to teach facts and guide an empty search', async ({
+  test('Rex pops in once on Word to know and guide an empty search', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -1270,7 +1357,8 @@ test.describe('WonderBook explore feature', () => {
     await search.fill('');
     await expect(empty).toHaveCount(0);
 
-    // Reader: teaching Rex sits beside Quick facts, never over the story.
+    // Reader: one Rex per story. The peeking mascot on Word to know stays;
+    // Quick facts carry no mascot at all.
     const whale = STARTER_ARTICLES.find(
       (article) => article.id === 'blue-whale',
     )!;
@@ -1280,44 +1368,18 @@ test.describe('WonderBook explore feature', () => {
 
     const facts = reader.locator('[data-reader-facts]');
     await expect(facts).toBeVisible();
-    await expect(reader.locator('[data-rex-pose]')).toHaveCount(2);
-    await expect(
-      reader.locator('[data-reader-glossary] [data-rex-pose="peeking"]'),
-    ).toBeVisible();
-    const teaching = facts.locator('[data-rex-pose="teaching"]');
-    await expect(teaching).toBeVisible();
-    await expect(teaching).toHaveAttribute('alt', '');
-
-    // Let the one-shot pop-in finish so the geometry below is settled.
-    await teaching.evaluate(async (node) => {
-      await Promise.all(
-        node.getAnimations().map((animation) =>
-          animation.finished.catch(() => undefined),
-        ),
-      );
-    });
-
-    const rexBox = await teaching.boundingBox();
-    const labelBox = await facts.locator('.story__facts-label').boundingBox();
-    const panelBox = await reader.boundingBox();
-    const bodyBox = await reader.locator('[data-reader-body]').boundingBox();
-    expect(rexBox).not.toBeNull();
-    expect(labelBox).not.toBeNull();
-    expect(panelBox).not.toBeNull();
-    expect(bodyBox).not.toBeNull();
-    // Side by side, and Rex stays inside the reading sheet on both viewports.
-    expect(rexBox!.x + rexBox!.width).toBeLessThanOrEqual(labelBox!.x + 1);
-    expect(rexBox!.x).toBeGreaterThanOrEqual(panelBox!.x);
-    expect(rexBox!.x + rexBox!.width).toBeLessThanOrEqual(
-      panelBox!.x + panelBox!.width,
+    await expect(reader.locator('[data-rex-pose]')).toHaveCount(1);
+    await expect(facts.locator('[data-rex-pose]')).toHaveCount(0);
+    const peek = reader.locator(
+      '[data-reader-glossary] [data-rex-pose="peeking"]',
     );
-    // The story text still starts above the facts, so Rex never pushes it down.
-    expect(bodyBox!.y).toBeLessThan(rexBox!.y);
+    await expect(peek).toBeVisible();
+    await expect(peek).toHaveAttribute('alt', '');
 
     // Reduced motion turns the pop-in off completely.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     expect(
-      await teaching.evaluate((node) => getComputedStyle(node).animationName),
+      await peek.evaluate((node) => getComputedStyle(node).animationName),
     ).toBe('none');
 
     // Android / browser Back still closes the reader one level.

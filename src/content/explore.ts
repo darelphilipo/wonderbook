@@ -70,6 +70,11 @@ export type ExploreArticle = {
    */
   photoAlt?: string;
   /**
+   * Optional CSS `object-position` focus point (for example `65% 60%`) so a
+   * cropped photo keeps its subject in frame in cards and the reader banner.
+   */
+  photoFocus?: string;
+  /**
    * Optional next-read ids for the "Keep exploring" cards at the end of the
    * reader. Unknown ids are skipped and any empty slot fills from the shelf,
    * so a story always offers two real next reads.
@@ -111,6 +116,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     hook: 'The biggest animal that has ever lived.',
     photoAlt:
       'A blue whale swimming near the ocean surface',
+    photoFocus: '65% 60%',
     body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill. It can eat thousands of them every day.',
     scholarBody:
       'The blue whale is the largest animal known to have existed, stretching beyond 30 meters and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',

@@ -610,6 +610,7 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding: 18px calc(18px + var(--wb-safe-right))
     calc(24px + var(--wb-safe-bottom))
     calc(18px + var(--wb-safe-left));

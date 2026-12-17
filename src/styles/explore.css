@@ -518,7 +518,8 @@
   aspect-ratio: 16 / 9;
   max-height: 220px;
   object-fit: cover;
-  /* Keep tall animal heads in frame instead of cropping at the eyes. */
+  /* Keep tall animal heads in frame instead of cropping at the eyes. A story
+     may override this inline with its own `photoFocus` (object-position). */
   object-position: center 25%;
 }
 
@@ -739,6 +740,9 @@
 }
 
 .reader__text {
+  max-width: 640px;
+  margin-right: auto;
+  margin-left: auto;
   color: var(--ink-primary);
   font-size: var(--text-base);
 }
@@ -750,6 +754,20 @@
 
 .reader__text .reader__body {
   color: inherit;
+}
+
+/* Reader: Quick facts carry the same reading weight as the story body. */
+.reader__facts {
+  margin-top: 16px;
+}
+
+.reader__facts .story__facts-label {
+  margin-top: 0;
+}
+
+.reader__facts .story__fact {
+  font-size: inherit;
+  font-weight: 400;
 }
 
 /* ---------- Rex the field-guide mascot (T-MASCOT1a) ---------- */
@@ -783,36 +801,16 @@
   }
 }
 
-/* Reader: Rex teaches beside the Quick facts callouts. */
-.reader__facts {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.reader__facts .rex--facts {
-  width: 76px;
-  margin-top: -4px;
-}
-
-.reader__facts-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.reader__facts-body .story__facts-label {
-  margin-top: 0;
-}
-
 /* ---------- Reader: Word to know mini-glossary (T-LEARN1a) ---------- */
 
-/* A flat read-only card: no press bevel, just a quiet brass edge. */
+/* A flat read-only card: no press bevel, just a quiet brass edge. Like the
+   story prose, it caps at 640px so lines stay comfortable on wide tablets. */
 .reader__glossary {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-top: 18px;
+  max-width: 640px;
+  margin: 18px auto 0;
   padding: 12px 14px 14px;
   border: 0;
   border-left: 3px solid var(--accent-brass);
@@ -1235,10 +1233,6 @@
     gap: 16px;
   }
 
-  .reader__facts .rex--facts {
-    width: 88px;
-  }
-
   .reader__glossary .rex--glossary {
     width: 68px;
     margin-top: -22px;
@@ -1258,8 +1252,9 @@
     padding: 18px;
   }
 
+  /* Three quiz answers sit in one row of three on tablet (no 2 x 2 hole). */
   .reader__quiz-choices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 
