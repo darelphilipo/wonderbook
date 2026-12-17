@@ -1,0 +1,77 @@
+import type { BadgeId } from '../content/progress';
+import { useOverlayHistory } from '../hooks/useOverlayHistory';
+import { copy } from '../i18n';
+import { hapticTap } from '../platform/haptics';
+import { playSound } from '../platform/sound';
+
+type BadgeCelebrationProps = {
+  badgeId: BadgeId;
+  onDismiss: () => void;
+};
+
+/**
+ * T-PROG3c: one calm celebration card for a newly earned badge.
+ *
+ * It sits in the Explore column instead of a dialog, so a kid can keep
+ * tapping stories while it is up and reading is never blocked. The card closes
+ * with one tap on `Got it` or Android/Browser Back through `useOverlayHistory`.
+ * The celebrating Rex pose renders directly (without the rex-pop earcon) so
+ * only the milestone `celebration` earcon plays. `App` marks the badge shown in
+ * `wonderbook.badges.v1` so each card appears at most once per badge.
+ */
+export function BadgeCelebration({
+  badgeId,
+  onDismiss,
+}: BadgeCelebrationProps) {
+  const badge = copy.progress.badges[badgeId];
+
+  const close = () => {
+    playSound('tap');
+    void hapticTap();
+    onDismiss();
+  };
+
+  useOverlayHistory(true, close);
+
+  return (
+    <aside
+      className="badge-card"
+      aria-labelledby="badge-celebration-title"
+      data-badge-celebration={badgeId}
+    >
+      <p className="sr-only" role="status">
+        {copy.progress.celebration.eyebrow}: {badge.title}. {badge.praise}
+      </p>
+      <img
+        className="rex rex--celebrating badge-card__rex"
+        src={`${import.meta.env.BASE_URL}media/mascot/rex-celebrating.webp`}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        width="319"
+        height="319"
+        decoding="async"
+        data-rex-pose="celebrating"
+      />
+      <div className="badge-card__body">
+        <p className="badge-card__eyebrow">
+          {copy.progress.celebration.eyebrow}
+        </p>
+        <h2 className="badge-card__title" id="badge-celebration-title">
+          {badge.title}
+        </h2>
+        <p className="badge-card__praise" data-badge-praise>
+          {badge.praise}
+        </p>
+      </div>
+      <button
+        type="button"
+        className="wb-btn wb-btn--gold badge-card__dismiss"
+        data-badge-dismiss
+        onClick={close}
+      >
+        {copy.progress.celebration.dismiss}
+      </button>
+    </aside>
+  );
+}

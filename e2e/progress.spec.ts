@@ -6,6 +6,7 @@ import {
   calculateProgress,
   evaluateBadges,
   nextBadge,
+  uncelebratedBadges,
   type ProgressReport,
   type ProgressSnapshot,
 } from '../src/content/progress';
@@ -576,16 +577,172 @@ test.describe('WonderBook progress model', () => {
     expect(stored).toHaveLength(allIds.length);
   });
 
+  test('a new badge shows one celebration card with praise and celebrating Rex', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as { __badgePlays: string[] };
+      probe.__badgePlays = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__badgePlays.push(this.src);
+        return originalPlay.call(this);
+      };
+    });
+    const seededRead = [
+      animals[0].id,
+      animals[1].id,
+      animals[2].id,
+      space[0].id,
+      space[1].id,
+    ];
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seededRead);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const first = page.locator('[data-badge-celebration="first-story"]');
+    await expect(first).toBeVisible();
+    await expect(first.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['first-story'].praise,
+    );
+    await expect(
+      first.getByRole('heading', { level: 2, name: copy.progress.badges['first-story'].title }),
+    ).toBeVisible();
+    const rex = first.locator('[data-rex-pose="celebrating"]');
+    await expect(rex).toBeVisible();
+    await expect(rex).toHaveAttribute('alt', '');
+    await expect(rex).toHaveAttribute('aria-hidden', 'true');
+
+    // It is a calm non-blocking card, never a modal dialog, with a 56px
+    // one-tap button and no em dash.
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const dismiss = first.locator('[data-badge-dismiss]');
+    expect((await dismiss.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    expect(await first.innerText()).not.toContain('—');
+
+    const celebrationPlays = () =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as { __badgePlays: string[] }
+          ).__badgePlays.filter((src) => src.includes('/media/sfx/celebration.mp3'))
+            .length,
+      );
+    await expect.poll(celebrationPlays).toBeGreaterThanOrEqual(1);
+
+    // The badge is recorded as celebrated, and one tap shows the next queued
+    // badge with its own praise line and earcon.
+    await expect
+      .poll(() =>
+        page.evaluate((key) => {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw).celebrated : null;
+        }, BADGES_KEY),
+      )
+      .toContain('first-story');
+    await dismiss.click();
+    await expect(first).toHaveCount(0);
+    const second = page.locator('[data-badge-celebration="stories-5"]');
+    await expect(second).toBeVisible();
+    await expect(second.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['stories-5'].praise,
+    );
+    await expect.poll(celebrationPlays).toBeGreaterThanOrEqual(2);
+
+    await second.locator('[data-badge-dismiss]').click();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    // Each badge stays celebrated after a cold reload, and earned dates remain.
+    await page.reload();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    const stored = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }, BADGES_KEY);
+    expect(stored?.version).toBe(1);
+    expect(stored?.celebrated).toEqual(
+      expect.arrayContaining(['first-story', 'stories-5']),
+    );
+    expect(stored?.earned?.['first-story']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  test('Back closes the badge card one level and it never blocks a story', async ({
+    page,
+  }) => {
+    const seededRead = [animals[0].id];
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seededRead);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+    // Wait for the card's history entry to be in place before pressing Back.
+    await expect
+      .poll(() =>
+        page.evaluate((key) => {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw).celebrated : null;
+        }, BADGES_KEY),
+      )
+      .toContain('first-story');
+
+    // A story still opens above the non-blocking card, and Back closes only
+    // the story first.
+    const fresh = animals[1];
+    await page.locator(`[data-article-open="${fresh.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: fresh.title });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(card).toBeVisible();
+
+    // Back dismisses the card and keeps the kid on Explore with no exit request.
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('only uncelebrated earned badges wait for a card', () => {
+    const report = evaluateBadges(
+      calculateProgress({
+        ...EMPTY,
+        readIds: [animals[0].id],
+        starIds: ['blue-whale'],
+      }),
+    );
+    const pending = uncelebratedBadges(report, ['first-story']);
+    expect(pending.map((badge) => badge.id)).toEqual(['first-star']);
+    expect(uncelebratedBadges(report, ['first-story', 'first-star'])).toEqual(
+      [],
+    );
+  });
+
   test('badge copy is short, simple and free of em dashes', () => {
     for (const rule of BADGE_RULES) {
       const badge = copy.progress.badges[rule.id];
       expect(badge.title.length).toBeGreaterThan(0);
       expect(badge.hint.length).toBeGreaterThan(0);
+      expect(badge.praise.length).toBeGreaterThan(0);
       expect(badge.title).not.toContain('—');
       expect(badge.hint).not.toContain('—');
+      expect(badge.praise).not.toContain('—');
       expect(badge.title.length).toBeLessThanOrEqual(20);
       expect(badge.hint.length).toBeLessThanOrEqual(32);
+      expect(badge.praise.length).toBeLessThanOrEqual(40);
     }
     expect(copy.progress.moreToGo).not.toContain('—');
+    expect(copy.progress.celebration.eyebrow).not.toContain('—');
+    expect(copy.progress.celebration.dismiss).not.toContain('—');
   });
 });

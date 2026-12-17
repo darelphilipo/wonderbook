@@ -139,6 +139,13 @@ export type ProgressReport = {
 type BadgeStore = {
   version: 1;
   earned: Record<string, string>;
+  /** Badge ids that already showed their one-time celebration card. */
+  celebrated: string[];
+};
+
+type BadgeState = {
+  earned: Record<string, string>;
+  celebrated: string[];
 };
 
 function emptyShelfCounts(): ShelfCounts {
@@ -283,46 +290,136 @@ function cleanDate(value: unknown): string {
   return typeof value === 'string' ? value.trim().slice(0, 20) : '';
 }
 
-/**
- * Read saved badge dates. Unknown badge ids are kept untouched so a future
- * pack can add badges without this version wiping them on save.
- */
-export function loadBadgeDates(): Record<string, string> {
-  try {
-    const raw = window.localStorage.getItem(BADGES_KEY);
-    if (!raw) return {};
-    const parsed: unknown = JSON.parse(raw);
-    const earned = isRecord(parsed) && isRecord(parsed.earned)
-      ? parsed.earned
-      : isRecord(parsed)
-        ? parsed
-        : {};
-    const clean: Record<string, string> = {};
-    for (const [id, date] of Object.entries(earned)) {
-      const badgeId = id.trim().slice(0, 60);
-      const dateKey = cleanDate(date);
-      if (badgeId && dateKey) clean[badgeId] = dateKey;
-    }
-    return clean;
-  } catch {
-    return {};
-  }
-}
-
-export function saveBadgeDates(earned: Record<string, string>): boolean {
+function cleanEarnedDates(
+  earned: Record<string, unknown>,
+): Record<string, string> {
   const clean: Record<string, string> = {};
   for (const [id, date] of Object.entries(earned)) {
     const badgeId = id.trim().slice(0, 60);
     const dateKey = cleanDate(date);
     if (badgeId && dateKey) clean[badgeId] = dateKey;
   }
-  const store: BadgeStore = { version: 1, earned: clean };
+  return clean;
+}
+
+function cleanCelebratedIds(ids: unknown): string[] {
+  if (!Array.isArray(ids)) return [];
+  const seen = new Set<string>();
+  const clean: string[] = [];
+  for (const value of ids) {
+    if (typeof value !== 'string') continue;
+    const badgeId = value.trim().slice(0, 60);
+    if (!badgeId || seen.has(badgeId)) continue;
+    seen.add(badgeId);
+    clean.push(badgeId);
+  }
+  return clean;
+}
+
+/**
+ * Read the whole badge store in one pass so saving dates never drops the
+ * one-time celebration list (and vice versa). Unknown badge ids are kept
+ * untouched so a future pack can add badges without wiping saved dates.
+ */
+function readBadgeState(): BadgeState {
+  try {
+    const raw = window.localStorage.getItem(BADGES_KEY);
+    if (!raw) return { earned: {}, celebrated: [] };
+    const parsed: unknown = JSON.parse(raw);
+    const earnedSource =
+      isRecord(parsed) && isRecord(parsed.earned)
+        ? parsed.earned
+        : isRecord(parsed)
+          ? parsed
+          : {};
+    return {
+      earned: cleanEarnedDates(earnedSource),
+      celebrated:
+        isRecord(parsed) && Array.isArray(parsed.celebrated)
+          ? cleanCelebratedIds(parsed.celebrated)
+          : [],
+    };
+  } catch {
+    return { earned: {}, celebrated: [] };
+  }
+}
+
+function writeBadgeState(state: BadgeState): boolean {
+  const store: BadgeStore = {
+    version: 1,
+    earned: state.earned,
+    celebrated: state.celebrated,
+  };
   try {
     window.localStorage.setItem(BADGES_KEY, JSON.stringify(store));
     return true;
   } catch {
     return false;
   }
+}
+
+/** Read saved badge dates. */
+export function loadBadgeDates(): Record<string, string> {
+  return readBadgeState().earned;
+}
+
+export function saveBadgeDates(earned: Record<string, string>): boolean {
+  return writeBadgeState({
+    earned: cleanEarnedDates(earned),
+    celebrated: readBadgeState().celebrated,
+  });
+}
+
+/** Badge ids whose one-time celebration card was already shown. */
+export function loadCelebratedBadges(): string[] {
+  return readBadgeState().celebrated;
+}
+
+/** Remember that these badge cards were shown so they never appear twice. */
+export function markBadgesCelebrated(ids: string[]): boolean {
+  const state = readBadgeState();
+  return writeBadgeState({
+    earned: state.earned,
+    celebrated: cleanCelebratedIds([...state.celebrated, ...ids]),
+  });
+}
+
+/** Earned badges still waiting for their one-time celebration card. */
+export function uncelebratedBadges(
+  badges: BadgeStatus[],
+  celebrated: string[],
+): BadgeStatus[] {
+  const shown = new Set(celebrated);
+  return badges.filter((badge) => badge.earned && !shown.has(badge.id));
+}
+
+/**
+ * Look for newly earned badges without touching the badge store yet. The
+ * celebration card records its badge date when the kid dismisses it, so a
+ * passive check on app open never consumes `newlyEarned` from My Trophies.
+ */
+export async function findUncelebratedBadges(): Promise<BadgeStatus[]> {
+  const stats = calculateProgress(await loadProgressSnapshot());
+  const badges = evaluateBadges(stats, loadBadgeDates());
+  return uncelebratedBadges(badges, loadCelebratedBadges());
+}
+
+/** Save today's local date for celebrated badge ids that have none yet. */
+export function recordBadgeEarnedDates(
+  ids: string[],
+  now: Date = new Date(),
+): boolean {
+  const state = readBadgeState();
+  const today = localDateKey(now);
+  let changed = false;
+  for (const value of ids) {
+    const badgeId = value.trim().slice(0, 60);
+    if (!badgeId || state.earned[badgeId]) continue;
+    state.earned[badgeId] = today;
+    changed = true;
+  }
+  if (!changed) return true;
+  return writeBadgeState(state);
 }
 
 /** Save today's local date for every badge newly reached, never removing one. */

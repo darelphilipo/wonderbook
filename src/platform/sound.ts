@@ -67,13 +67,16 @@ function isMuted(): boolean {
   }
 }
 
-/** Play one bundled earcon. Never throws and never awaits. */
-export function playSound(id: SoundId): void {
+/**
+ * Play one bundled earcon. Never throws and never awaits. Milestone sounds
+ * such as a new-badge card pass `force` so an earlier tap never swallows them.
+ */
+export function playSound(id: SoundId, options: { force?: boolean } = {}): void {
   if (isMuted()) return;
 
   const now =
     typeof performance !== 'undefined' ? performance.now() : Date.now();
-  if (now - lastPlayedAt < THROTTLE_MS) return;
+  if (!options.force && now - lastPlayedAt < THROTTLE_MS) return;
 
   const audio = getAudio(id);
   if (!audio) return;

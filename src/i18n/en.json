@@ -138,100 +138,120 @@
   "progress": {
     "moreToGo": "{count} more {unit} to go",
     "allDone": "Every badge earned. Great exploring!",
+    "celebration": {
+      "eyebrow": "New badge",
+      "dismiss": "Got it"
+    },
     "badges": {
       "first-story": {
         "title": "First Story",
         "hint": "Read your first story",
+        "praise": "You read your first story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "stories-5": {
         "title": "Five Stories",
         "hint": "Read 5 stories",
+        "praise": "You read 5 stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "stories-10": {
         "title": "Ten Stories",
         "hint": "Read 10 stories",
+        "praise": "You read 10 stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "stories-25": {
         "title": "Story Explorer",
         "hint": "Read 25 stories",
+        "praise": "You read 25 stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "stories-50": {
         "title": "Story Master",
         "hint": "Read 50 stories",
+        "praise": "You read 50 stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "animals-expert": {
         "title": "Animal Expert",
         "hint": "Read every Animals story",
+        "praise": "You read every Animals story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "space-expert": {
         "title": "Space Expert",
         "hint": "Read every Space story",
+        "praise": "You read every Space story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "history-expert": {
         "title": "History Expert",
         "hint": "Read every History story",
+        "praise": "You read every History story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "dinosaurs-expert": {
         "title": "Dinosaur Expert",
         "hint": "Read every Dinosaurs story",
+        "praise": "You read every Dinosaurs story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "first-star": {
         "title": "First Star",
         "hint": "Earn your first quiz star",
+        "praise": "You earned your first quiz star!",
         "unitOne": "star",
         "unitMany": "stars"
       },
       "stars-10": {
         "title": "Star Collector",
         "hint": "Earn 10 quiz stars",
+        "praise": "You earned 10 quiz stars!",
         "unitOne": "star",
         "unitMany": "stars"
       },
       "first-drawing": {
         "title": "First Drawing",
         "hint": "Make your first drawing",
+        "praise": "You made your first drawing!",
         "unitOne": "drawing",
         "unitMany": "drawings"
       },
       "first-card": {
         "title": "First Fact Card",
         "hint": "Make your first fact card",
+        "praise": "You made your first fact card!",
         "unitOne": "fact card",
         "unitMany": "fact cards"
       },
       "days-3": {
         "title": "Three Days",
         "hint": "Explore on 3 days",
+        "praise": "You explored on 3 days!",
         "unitOne": "day",
         "unitMany": "days"
       },
       "days-7": {
         "title": "Seven Days",
         "hint": "Explore on 7 days",
+        "praise": "You explored on 7 days!",
         "unitOne": "day",
         "unitMany": "days"
       },
       "days-14": {
         "title": "Two Weeks",
         "hint": "Explore on 14 days",
+        "praise": "You explored on 14 days!",
         "unitOne": "day",
         "unitMany": "days"
       }

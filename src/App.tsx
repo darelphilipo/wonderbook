@@ -8,8 +8,15 @@ import {
   SpeakerSlash,
   Star,
 } from '@phosphor-icons/react';
+import { BadgeCelebration } from './components/BadgeCelebration';
 import { DiscoveryStory } from './components/DiscoveryStory';
 import { loadStarIds, todaysDiscovery } from './content/explore';
+import {
+  findUncelebratedBadges,
+  markBadgesCelebrated,
+  recordBadgeEarnedDates,
+  type BadgeId,
+} from './content/progress';
 import { ExploreShelf } from './components/ExploreShelf';
 import { FieldNotebook } from './components/FieldNotebook';
 import { MyTrophies } from './components/MyTrophies';
@@ -56,17 +63,66 @@ export default function App() {
   const [discovery, setDiscovery] = useState(() => todaysDiscovery());
   const [backHint, setBackHint] = useState(false);
   const backHintTimer = useRef<number | null>(null);
+  const [badgeQueue, setBadgeQueue] = useState<BadgeId[]>([]);
+  const badgeCheckRef = useRef(0);
+  const announcedBadgesRef = useRef<Set<string>>(new Set());
+
+  // Check local progress for uncelebrated earned badges without blocking the
+  // current screen or syncing badge dates yet. A newer check cancels an older
+  // in-flight one.
+  const refreshBadges = useCallback(() => {
+    if (!preferences.setupComplete) return;
+    const ticket = badgeCheckRef.current + 1;
+    badgeCheckRef.current = ticket;
+    void findUncelebratedBadges()
+      .then((pending) => {
+        if (ticket !== badgeCheckRef.current) return;
+        if (pending.length === 0) return;
+        setBadgeQueue((current) => {
+          const have = new Set(current);
+          const next = [...current];
+          for (const badge of pending) {
+            if (have.has(badge.id)) continue;
+            have.add(badge.id);
+            next.push(badge.id);
+          }
+          return next.length === current.length ? current : next;
+        });
+      })
+      .catch(() => {
+        // Badges are a calm extra; a storage hiccup never interrupts Explore.
+      });
+  }, [preferences.setupComplete]);
+
+  const dismissBadge = useCallback((id: BadgeId) => {
+    recordBadgeEarnedDates([id]);
+    setBadgeQueue((current) => {
+      if (current[0] !== id) return current.filter((item) => item !== id);
+      return current.slice(1);
+    });
+  }, []);
+
   const closeParents = useCallback(() => setParentsOpen(false), []);
   const closeStory = useCallback(() => {
     setStoryOpen(false);
-    // A quiz star may have been earned inside the story, so refresh the header.
+    // A quiz star or read story may have been earned inside, so refresh.
     setStarCount(loadStarIds().length);
-  }, []);
-  const closeTrophies = useCallback(() => setTrophiesOpen(false), []);
-  const handleShelfReading = useCallback((open: boolean) => {
-    setShelfReading(open);
-    if (!open) setStarCount(loadStarIds().length);
-  }, []);
+    refreshBadges();
+  }, [refreshBadges]);
+  const closeTrophies = useCallback(() => {
+    setTrophiesOpen(false);
+    refreshBadges();
+  }, [refreshBadges]);
+  const handleShelfReading = useCallback(
+    (open: boolean) => {
+      setShelfReading(open);
+      if (!open) {
+        setStarCount(loadStarIds().length);
+        refreshBadges();
+      }
+    },
+    [refreshBadges],
+  );
   const readingTime = useReadingTime(storyOpen || shelfReading);
   const {
     overLimit: readingOverLimit,
@@ -99,7 +155,8 @@ export default function App() {
     void hapticTap();
     setActiveTab(next);
     setStarCount(loadStarIds().length);
-  }, []);
+    refreshBadges();
+  }, [refreshBadges]);
 
   const openStory = useCallback(() => {
     if (readingOverLimit) {
@@ -171,6 +228,27 @@ export default function App() {
     preloadSounds();
   }, []);
 
+  // Look for badges already earned on this device when Kid Mode first opens.
+  useEffect(() => {
+    if (!preferences.setupComplete) return;
+    refreshBadges();
+  }, [preferences.setupComplete, refreshBadges]);
+
+  const currentBadgeId =
+    preferences.setupComplete && activeTab === 'explore'
+      ? badgeQueue[0]
+      : undefined;
+
+  // Show each badge card once and play the milestone earcon on its first
+  // appearance. Marking it in `wonderbook.badges.v1` prevents repeats.
+  useEffect(() => {
+    if (!currentBadgeId) return;
+    if (announcedBadgesRef.current.has(currentBadgeId)) return;
+    announcedBadgesRef.current.add(currentBadgeId);
+    markBadgesCelebrated([currentBadgeId]);
+    playSound('celebration', { force: true });
+  }, [currentBadgeId]);
+
   // An app left open past local midnight refreshes Today's Discovery as soon
   // as the kid comes back to the screen.
   useEffect(() => {
@@ -228,6 +306,9 @@ export default function App() {
     setStarCount(0);
     setActiveTab('explore');
     setSoundMuted(false);
+    badgeCheckRef.current += 1;
+    setBadgeQueue([]);
+    announcedBadgesRef.current.clear();
     setPreferences({ ...DEFAULT_PREFERENCES });
     setParentsOpen(false);
     resetReadingTime();
@@ -323,6 +404,13 @@ export default function App() {
       </header>
 
       <main id="main" className="content" tabIndex={-1}>
+        {currentBadgeId && (
+          <BadgeCelebration
+            key={currentBadgeId}
+            badgeId={currentBadgeId}
+            onDismiss={() => dismissBadge(currentBadgeId)}
+          />
+        )}
         <section
           className="panel"
           data-tab={tabId}
