@@ -16,7 +16,7 @@
 - **Lighthouse Gate (`scripts/audit-lighthouse.mjs`):** `npm run audit:lighthouse` serves `dist/` and gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1 (Playwright Chromium or `CHROME_PATH`).
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`. Edge-to-edge safe areas use `--wb-safe-*` over Capacitor 8 `--safe-area-inset-*`.
+- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`. Edge-to-edge safe areas use `--wb-safe-*` over Capacitor 8 `--safe-area-inset-*`. Kid Mode type uses only `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`, 14px floor); `.reader` scales them with `--reader-scale`.
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
@@ -29,7 +29,7 @@
   - `wonderbook.readinglog.v1` (local-day seconds/profile, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`, backward-clock guard).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Overlay ID stack closes nested dialogs one level per Back. `useBackExitGuard()` shows back hint on 1st root Back, exits via `App.exitApp()`/`data-exit-requested` on 2nd in 2s. `Modal`: focus trap, opener restore, Escape, backdrop-only tap; stacked dialogs keep `aria-modal` + inert only on top.
 - **Photo Lightbox (`PhotoLightbox.tsx`, T5b-2):** Hero tap opens a dark Back-aware zoom plate (double-tap 2.5x, pinch 4x, clamped pan) with caption + credit.
-- **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (`.webp` plates, Explorer + Scholar bodies, Quick Facts, `Aa` popover); `Today's Discovery` rotates daily by local date and refreshes past midnight. Search matches word starts in active level body + title/hook/facts/glossary. Shared Heart favorites; 56px Surprise Me opens a random unread story. All overlays Back-aware.
+- **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (`.webp` plates, Explorer 19px + Scholar 16px bodies, Quick Facts, `Aa` popover); `Today's Discovery` rotates daily by local date and refreshes past midnight. Search matches word starts in active level body + title/hook/facts/glossary. Shared Heart favorites; 56px Surprise Me opens a random unread story. All overlays Back-aware.
 - **Quick Quiz (T6a/T-MASCOT1c):** 3 questions per story, why line on a wrong pick, free shuffled retry, local star on pick 3 with `celebrating` Rex + earcon.
 - **Field Notebook (T9a/T9b):** Canvas: 6 colors, sketch pencil, 3 brushes, eraser, fill bucket, 4 papers, Undo, autosave, Back-aware New card confirm & Fact Card form (`wonderbook.cards.v1`); `MyEntries.tsx` lists cards newest first with 56px two-tap delete.
 - **Parents' Corner (`ParentsGate.tsx`, `ParentSetup.tsx`):** First launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest in `wonderbook.gate.v1`) opens reading level, text size, 7-day Reading Log, Screen-Time Timer (Off/15/30/45m), closed photo credits, Back-aware Privacy Policy and Attribution dialogs, and two-step Reset (clears `wonderbook.*`).

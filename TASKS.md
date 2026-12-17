@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH2a (Type Scale):** Add a 5-step type scale to `src/styles/tokens.css` (`14, 16, 19, 24, 32px`) and switch Kid Mode text to it, with a strict `>= 14px` floor (Today's Discovery eyebrow, category labels and counts, `Question 1 of 3`, Days Old Month/Day/Year labels, header tagline). CSS only. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH2b (Tablet Reader Polish):** In the ArticleReader, cap prose, Quick Facts and Word to Know at `max-width: 640px` centered inside the sheet; give Quick Facts the same weight as body text; make Word to Know definitions `>= 16px`; show one Rex per story (keep the peeking Rex on Word to Know, remove the teaching Rex beside Quick Facts); add optional `photoFocus` (`object-position`) to articles, set for Blue Whale; add `scrollbar-width: thin` to `.modal__body`; lay out 3 quiz answers as 1 column on phone and 3 across on tablet (no 2x2 empty cell). Update dual-viewport Playwright tests.
 - [ ] **T-POLISH2c (One Exit Rule):** Full-screen views (ArticleReader, Days Old, DiscoveryStory, unlocked Parents Corner) keep only the `<- Back` button on the left; remove their top-right X and bottom `Back to stories`. Compact pop-ups (locked ParentsGate) keep only the X. Android Back must still close one level. Update the `data-overlay-close` assertions in explore, parents and smoke specs on both viewports.
 - [ ] **T-POLISH2d (Shell Polish):** Span the walnut `.topbar` full width above the tablet left rail (`grid-column: 1 / -1`); soften `.sound-toggle` to a calmer brass so it no longer outshines Today's Discovery; brighten `.wb-btn--gold` for stronger dark-ink contrast; make the search clear button `56px`. Update dual-viewport Playwright tests.
@@ -30,6 +29,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-POLISH2a:** Added 5-step Kid Mode type tokens (`14/16/19/24/32px`, 14px floor), switched shell/explore/theme CSS to them, Explorer reader body 19px; explore + parents dual-viewport specs pass.
 - [x] **T-MASCOT1c:** Quick Quiz star unlock now pops in the `celebrating` Rex beside the earned-star lines and plays the `celebration` earcon; quiz spec 6 pass on phone + tablet.
 - [x] **T6a:** Reader now ends with a 3-question Quick Quiz per Starter story with gentle why lines, shuffled free retry and `wonderbook.stars.v1` star saved on pick 3; quiz spec 6 pass.
 - [x] **T-QA1c:** Added `npm run audit:lighthouse` (`scripts/audit-lighthouse.mjs`) serving `dist/` and auditing phone + tablet for Performance >=90, A11y >=95, CLS <0.1; both pass 100/100/0.003.

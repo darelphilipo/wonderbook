@@ -1100,8 +1100,8 @@ test.describe('WonderBook explore feature', () => {
       titleBox!.y + 1,
     );
 
-    // Title, hook and body share one scale: a readable 1.65x title with a
-    // tight 1.15 line height and a 1.12x hook.
+    // Title, hook and body use the shared type scale: a 32px title, a 24px
+    // line box (1.15 ratio) and a bold 19px hook over the 19px Explorer body.
     const metrics = () =>
       dialog.evaluate((node) => {
         const size = (selector: string) =>
@@ -1119,9 +1119,11 @@ test.describe('WonderBook explore feature', () => {
       });
 
     const base = await metrics();
-    expect(base.title / base.body).toBeCloseTo(1.65, 1);
+    expect(base.body).toBeCloseTo(19, 0);
+    expect(base.title).toBeCloseTo(32, 0);
+    expect(base.title / base.body).toBeCloseTo(32 / 19, 2);
     expect(base.titleLine / base.title).toBeCloseTo(1.15, 1);
-    expect(base.hook / base.body).toBeCloseTo(1.12, 2);
+    expect(base.hook).toBeCloseTo(19, 0);
 
     // A+ grows the whole hierarchy, so the page keeps the same rhythm.
     await dialog.locator('[data-reader-size-toggle]').click();
@@ -1129,8 +1131,8 @@ test.describe('WonderBook explore feature', () => {
     const bigger = await metrics();
     expect(bigger.body).toBeGreaterThan(base.body);
     expect(bigger.title).toBeGreaterThan(base.title);
-    expect(bigger.title / bigger.body).toBeCloseTo(1.65, 1);
-    expect(bigger.hook / bigger.body).toBeCloseTo(1.12, 2);
+    expect(bigger.title / bigger.body).toBeCloseTo(32 / 19, 2);
+    expect(bigger.hook).toBeGreaterThan(base.hook);
 
     // Android / browser Back still closes the reader one level.
     await page.goBack();
@@ -1561,6 +1563,106 @@ test.describe('WonderBook explore feature', () => {
     await expect(story).toBeHidden();
   });
 
+  test('kid text uses the five-step type scale with a 14px floor', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const tokens = await page.evaluate(() => {
+      const names = [
+        '--text-sm',
+        '--text-base',
+        '--text-md',
+        '--text-lg',
+        '--text-xl',
+      ];
+      return names.map((name) => {
+        const probe = document.createElement('span');
+        probe.style.fontSize = `var(${name})`;
+        document.body.append(probe);
+        const size = parseFloat(getComputedStyle(probe).fontSize);
+        probe.remove();
+        return size;
+      });
+    });
+    expect(tokens).toEqual([14, 16, 19, 24, 32]);
+
+    const scale = [14, 16, 19, 24, 32];
+    const sizeOf = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    const expectScaleSize = async (selector: string) => {
+      const size = await sizeOf(selector);
+      expect(size, selector).toBeGreaterThanOrEqual(14);
+      expect(scale, selector).toContain(size);
+    };
+
+    // Header tagline, Today's Discovery eyebrow and category labels/counts.
+    for (const selector of [
+      '.wordmark__tagline',
+      '.hero-card__eyebrow',
+      '.hero-card__hook',
+      '.shelf-cat__label',
+      '.shelf-cat__count',
+      '.shelf__results',
+      '.shelf-card__badge',
+      '.shelf-card__more',
+      '.tabbar__label',
+    ]) {
+      await expectScaleSize(selector);
+    }
+    expect(await sizeOf('.hero-card__eyebrow')).toBeGreaterThanOrEqual(14);
+    expect(await sizeOf('.shelf-cat__label')).toBeGreaterThanOrEqual(14);
+    expect(await sizeOf('.shelf-cat__count')).toBeGreaterThanOrEqual(14);
+
+    // Reader text, Word to know and "Question 1 of 3".
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    for (const selector of [
+      '.reader__back',
+      '.reader__eyebrow',
+      '#article-reader-title',
+      '.reader__hook',
+      '[data-reader-body]',
+      '.story__facts-label',
+      '.reader__glossary-label',
+      '.reader__glossary-word',
+      '.reader__glossary-meaning',
+      '[data-quiz-progress]',
+    ]) {
+      await expectScaleSize(selector);
+    }
+    expect(await sizeOf('[data-quiz-progress]')).toBeGreaterThanOrEqual(14);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Days Old Month / Day / Year labels and hint copy.
+    await page.locator('[data-days-old-open]').click();
+    const days = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(days).toBeVisible();
+    for (const selector of [
+      '.days-old__unit-label',
+      '.days-old__result-label',
+      '.days-old__fact-text',
+      '.days-old__note',
+    ]) {
+      await expectScaleSize(selector);
+    }
+    const unitLabel = await days
+      .locator('.days-old__unit-label')
+      .first()
+      .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    expect(unitLabel).toBeGreaterThanOrEqual(14);
+    await days.locator('[data-days-old-close]').click();
+    await expect(days).toBeHidden();
+  });
+
   test('subject chips keep quiet edges with tight count badges', async ({
     page,
   }) => {
@@ -1608,11 +1710,11 @@ test.describe('WonderBook explore feature', () => {
     expect(active.borderColor).not.toBe(quiet.borderColor);
 
     for (const chip of [active, quiet]) {
-      // Count badges stay small, centered and right next to their label.
+      // Count badges stay readable (14px floor), centered and next to label.
       expect(Number(chip.badgeText)).toBeGreaterThan(0);
-      expect(chip.badgeFontSize).toBeLessThanOrEqual(11.5);
+      expect(chip.badgeFontSize).toBeGreaterThanOrEqual(14);
       expect(chip.badgePadding).toBeLessThanOrEqual(6.5);
-      expect(chip.badgeHeight).toBeLessThanOrEqual(22);
+      expect(chip.badgeHeight).toBeLessThanOrEqual(26);
       expect(chip.badgeWidth).toBeLessThanOrEqual(40);
       expect(chip.gapFromLabel).toBeGreaterThanOrEqual(-1);
       expect(chip.gapFromLabel).toBeLessThanOrEqual(12);
@@ -1964,7 +2066,7 @@ test.describe('WonderBook explore feature', () => {
     expect(layout.shadow).toBe('none');
     expect(layout.overflow).toBeLessThanOrEqual(1);
     expect(layout.wordSize).toBeGreaterThan(layout.meaningSize);
-    expect(layout.meaningSize).toBeGreaterThanOrEqual(12);
+    expect(layout.meaningSize).toBeGreaterThanOrEqual(16);
     expect(
       contrastRatio(layout.meaningColor, layout.background),
     ).toBeGreaterThanOrEqual(4.5);

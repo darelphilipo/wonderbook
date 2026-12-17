@@ -76,9 +76,25 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --tap: 56px;
+  /* Five-step Kid Mode type scale: 14, 16, 19, 24, 32px at the 16px root. */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
   --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --shadow-card: 0 12px 28px rgba(58, 46, 24, 0.08);
   --shadow-float: 0 18px 42px rgba(31, 26, 23, 0.24);
+}
+
+/* The story Aa size steps the whole reading type scale together, never below
+   the 14px floor (story body copy stays at least 16px). */
+.reader {
+  --text-sm: max(0.875rem, calc(0.875rem * var(--reader-scale, 1)));
+  --text-base: max(1rem, calc(1rem * var(--reader-scale, 1)));
+  --text-md: max(1rem, calc(1.1875rem * var(--reader-scale, 1)));
+  --text-lg: max(1rem, calc(1.5rem * var(--reader-scale, 1)));
+  --text-xl: max(1rem, calc(2rem * var(--reader-scale, 1)));
 }
 
 /* Deep Space theme (Encarta Cosmic Navy) — wired up in T10 */

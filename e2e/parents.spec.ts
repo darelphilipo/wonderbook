@@ -147,11 +147,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'xlarge',
     );
 
-    // Kid Mode body copy is measurably larger than the 17px baseline.
+    // Kid Mode body copy is measurably larger than the 16px baseline.
     const bodyFontSize = await page.evaluate(() =>
       parseFloat(getComputedStyle(document.body).fontSize),
     );
-    expect(bodyFontSize).toBeGreaterThan(20);
+    expect(bodyFontSize).toBeGreaterThanOrEqual(20);
 
     // The choice survives a cold start.
     await page.reload();

@@ -34,7 +34,7 @@
   box-shadow: 0 3px 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .shelf__search-input::placeholder {
@@ -163,7 +163,7 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -181,7 +181,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);
-  font-size: 0.7rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.35;
@@ -216,7 +216,7 @@
   box-shadow: 0 3px 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
 }
@@ -281,13 +281,13 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-raised));
   color: var(--accent-brass-deep);
-  font-size: 0.74rem;
+  font-size: var(--text-sm);
 }
 
 .shelf__results {
   margin: -4px 0 0;
   color: var(--ink-secondary);
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -319,7 +319,7 @@
 }
 
 .shelf__try-label {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--ink-secondary);
 }
@@ -336,7 +336,7 @@
 
 .shelf__try-chip {
   padding: 10px 18px;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .shelf__grid {
@@ -408,7 +408,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);
-  font-size: 0.68rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -417,7 +417,7 @@
 .shelf-card__title {
   margin: 6px 16px 0;
   color: var(--ink-primary);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -425,7 +425,7 @@
 .shelf-card__hook {
   margin: 4px 16px 0;
   color: var(--ink-secondary);
-  font-size: 0.92rem;
+  font-size: var(--text-base);
   line-height: 1.35;
 }
 
@@ -435,7 +435,7 @@
   gap: 6px;
   margin: 8px 16px 0;
   color: var(--accent-gold-ink);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -497,10 +497,8 @@
 /* ---------- Story reader overlay ---------- */
 
 /* One reading-size scale for the whole story: the eyebrow, title, hook and
-   body all step together with A−/A+, so the page never looks mismatched. */
-.reader {
-  --reader-font-size: calc(1rem * var(--reader-scale, 1));
-}
+   body all step together with A−/A+ via the type tokens scaled on .reader
+   in tokens.css, so the page never looks mismatched. */
 
 /* Reader hero plate: the article opens on a real photo, then its title. */
 .reader__hero {
@@ -581,14 +579,14 @@
 
 .reader .reader__title {
   margin-top: 6px;
-  font-size: calc(var(--reader-font-size) * 1.65);
+  font-size: var(--text-xl);
   line-height: 1.15;
 }
 
 .reader__hook {
   margin-top: 6px;
   color: var(--ink-secondary);
-  font-size: calc(var(--reader-font-size) * 1.12);
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -616,7 +614,7 @@
   min-height: var(--tap);
   padding: 0 16px 0 12px;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .reader__back svg {
@@ -647,7 +645,7 @@
   box-shadow: 0 3px 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -706,7 +704,7 @@
   box-shadow: 0 3px 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -733,7 +731,7 @@
   flex: 1;
   min-width: 78px;
   color: var(--ink-secondary);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -742,7 +740,12 @@
 
 .reader__text {
   color: var(--ink-primary);
-  font-size: var(--reader-font-size);
+  font-size: var(--text-base);
+}
+
+/* Explorer stories (ages 6 to 8) use the next step up: 19px at regular size. */
+.reader__text[data-reader-tier='explorer'] {
+  font-size: var(--text-md);
 }
 
 .reader__text .reader__body {
@@ -826,7 +829,7 @@
 .reader__glossary-label {
   margin: 0;
   color: var(--accent-gold-ink);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -853,7 +856,7 @@
 
 .reader__glossary-word {
   color: var(--ink-primary);
-  font-size: calc(var(--reader-font-size) * 0.86);
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -861,7 +864,7 @@
 .reader__glossary-meaning {
   margin: 0;
   color: var(--ink-primary);
-  font-size: calc(var(--reader-font-size) * 0.8);
+  font-size: var(--text-md);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -888,7 +891,7 @@
 .reader__quiz-title {
   margin: 0;
   color: var(--accent-gold-ink);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -897,7 +900,7 @@
 .reader__quiz-progress {
   margin: 0;
   color: var(--ink-secondary);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -907,7 +910,7 @@
   gap: 6px;
   margin: 8px 0 0;
   color: var(--accent-gold-ink);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -920,7 +923,7 @@
 .reader__quiz-question {
   margin: 10px 0 0;
   color: var(--ink-primary);
-  font-size: calc(var(--reader-font-size) * 1.02);
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -946,7 +949,7 @@
   box-shadow: 0 4px 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: calc(var(--reader-font-size) * 0.92);
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.3;
   text-align: left;
@@ -1005,7 +1008,7 @@
 .reader__quiz-result {
   margin: 0;
   color: var(--ink-primary);
-  font-size: calc(var(--reader-font-size) * 0.92);
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -1013,7 +1016,7 @@
 .reader__quiz-why {
   margin: 6px 0 0;
   color: var(--ink-primary);
-  font-size: calc(var(--reader-font-size) * 0.86);
+  font-size: var(--text-md);
   line-height: 1.45;
 }
 
@@ -1066,7 +1069,7 @@
   gap: 8px;
   margin: 0;
   color: var(--accent-gold-ink);
-  font-size: calc(var(--reader-font-size) * 1rem);
+  font-size: var(--text-md);
   font-weight: 700;
 }
 
@@ -1080,7 +1083,7 @@
 .reader__quiz-note {
   margin: 4px 0 0;
   color: var(--ink-secondary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
 }
 
@@ -1095,7 +1098,7 @@
 .reader__next-label {
   margin: 0;
   color: var(--accent-gold-ink);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1144,7 +1147,7 @@
 /* Read-only subject tag: flat ink, no bevel, so only the card presses. */
 .reader__next-badge {
   color: var(--cat-dark);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1152,14 +1155,14 @@
 
 .reader__next-title {
   color: var(--ink-primary);
-  font-size: calc(var(--reader-font-size, 1rem) * 1.08);
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.25;
 }
 
 .reader__next-hook {
   color: var(--ink-secondary);
-  font-size: calc(var(--reader-font-size, 1rem) * 0.88);
+  font-size: var(--text-base);
   line-height: 1.35;
 }
 
@@ -1169,7 +1172,7 @@
   gap: 4px;
   margin-top: 4px;
   color: var(--accent-gold-ink);
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
@@ -1370,7 +1373,7 @@
 
 .lightbox__caption figcaption {
   color: var(--ink-primary);
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -1378,14 +1381,14 @@
 .lightbox__hint {
   margin-top: 4px;
   color: var(--ink-secondary);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
 .lightbox__credit {
   margin-top: 4px;
   color: var(--ink-faint);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   line-height: 1.3;
 }
 
@@ -1410,7 +1413,7 @@
 
 .days-old__subtitle {
   color: var(--ink-secondary);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.4;
 }
 
@@ -1435,7 +1438,7 @@
 
 .days-old__unit-label {
   color: var(--ink-secondary);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1467,7 +1470,7 @@
   place-items: center;
   min-height: 2.1rem;
   color: var(--ink-primary);
-  font-size: 1.45rem;
+  font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.1;
@@ -1475,7 +1478,7 @@
 }
 
 .days-old__value--month {
-  font-size: 1.02rem;
+  font-size: var(--text-base);
 }
 
 .days-old__result {
@@ -1498,7 +1501,7 @@
 
 .days-old__result-label {
   color: var(--ink-secondary);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1514,7 +1517,7 @@
 
 .days-old__count {
   color: var(--brand-deep);
-  font-size: 2.6rem;
+  font-size: var(--text-xl);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.05;
@@ -1522,13 +1525,13 @@
 
 .days-old__days-unit {
   color: var(--ink-primary);
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 
 .days-old__next {
   color: var(--accent-gold-ink);
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
@@ -1542,7 +1545,7 @@
 
 .days-old__fact-label {
   color: var(--accent-gold-ink);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1551,7 +1554,7 @@
 .days-old__fact-text {
   margin-top: 4px;
   color: var(--ink-primary);
-  font-size: 0.98rem;
+  font-size: var(--text-base);
   line-height: 1.45;
 }
 
@@ -1567,7 +1570,7 @@
 
 .days-old__note {
   color: var(--ink-faint);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   text-align: center;
 }
 
@@ -1590,11 +1593,11 @@
   }
 
   .days-old__value--month {
-    font-size: 1.15rem;
+    font-size: var(--text-md);
   }
 
   .days-old__count {
-    font-size: 3rem;
+    font-size: var(--text-xl);
   }
 }
 
@@ -1639,7 +1642,7 @@
   left: 16px;
   margin: 0;
   color: var(--ink-faint);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
   pointer-events: none;
@@ -1721,7 +1724,7 @@
   flex: 1 1 calc(50% - 4px);
   min-height: var(--tap);
   padding: 10px 14px;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   white-space: nowrap;
 }
 
@@ -1748,7 +1751,7 @@
 .notebook__status {
   margin: 0;
   color: var(--ink-faint);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
 }
@@ -1766,7 +1769,7 @@
 .notebook__card-saved {
   margin: 0;
   color: var(--brand-deep);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
 }
@@ -1784,7 +1787,7 @@
 .notebook__card-error {
   margin: 0;
   color: var(--danger-ink, #b42318);
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
@@ -1797,7 +1800,7 @@
 .notebook__field-label {
   padding: 0;
   color: var(--ink-secondary);
-  font-size: 0.92rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
@@ -1811,7 +1814,7 @@
   background: var(--surface-raised);
   color: var(--ink-primary);
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
@@ -1926,7 +1929,7 @@
 .entries__card-title {
   margin: 0;
   color: var(--ink-primary);
-  font-size: 1.15rem;
+  font-size: var(--text-md);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1946,7 +1949,7 @@
 
 .entries__stat-label {
   color: var(--ink-secondary);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -1971,14 +1974,14 @@
 .entries__line {
   margin: 0;
   color: var(--ink-primary);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .entries__line-label {
   color: var(--ink-secondary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2034,7 +2037,7 @@
   .notebook__action {
     flex: 1 1 calc(50% - 3px);
     padding: 10px 8px;
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
   }
 
   .notebook__stage {

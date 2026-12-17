@@ -19,7 +19,7 @@ body {
   background-attachment: fixed;
   color: var(--ink-primary);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: var(--text-base);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
@@ -99,7 +99,7 @@ button {
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, var(--brand), var(--brand-deep));
   color: #fffdf7;
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.01em;
