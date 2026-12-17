@@ -92,7 +92,7 @@
 - **Use the Width on Purpose:** Every tablet layout either splits into panes (Explore list + story, notebook tools + canvas) or caps its content width. Never just stretch the phone layout.
 - **No Orphans or Holes:** Grids never leave an empty cell or a single wrapped item (for example 3 quiz answers go in 1 column or 3 across, never a 2x2 with a hole; swatch rows divide evenly).
 - **Header Spans the Top:** The walnut header runs the full width, above the left navigation rail.
-- **Check Both Viewports:** Every UI change is looked at on phone (390x844) and tablet (1024x768) before it ships.
+- **Check Three Sizes:** Every UI change is looked at on a small phone (360x740), a phone (390x844) and a tablet (1024x768) before it ships. Many Android phones are 360px wide.
 
 ## 9. Automated Design Checks
 - `e2e/design-rules.spec.ts` checks sections 5 to 8 on the main Kid Mode screens for both viewports: no kid text under 14px, no kid control under 56px, one exit per full-screen view, story text no wider than 680px, no em dashes, no parent copy. Keep it passing; if a rule must change, change this document and the spec together.
@@ -105,3 +105,11 @@
 - **Reminders Live Inside the App:** Encouragement appears when the kid opens the app or finishes something. No push notifications, no messages outside the app.
 - **Celebrate Once, Then Get Out of the Way:** A badge celebration plays once, closes with one tap and never blocks reading. One Rex per celebration (section 7).
 - **Respect the Grown-Up's Limits:** Rewards never encourage going past the Screen-Time Timer. The Time's Up card shows today's wins, not a reason to keep going.
+
+## 11. Fit & Alignment Rules (Every Size)
+- **Nothing Overlaps:** Text never runs under a button, badge, photo or Rex. If it does not fit, the layout changes; the text never gets covered.
+- **Stack Before You Squeeze:** Below 400px wide, a row with text and a button stacks (text on top, full-width button below). Never shrink text or crush a photo to keep things side by side.
+- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens.
+- **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column.
+- **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the `:active` 3D press is the feedback.
+- **No Empty Zeros:** Hide counters that are `0` (favorites, badges). A zero gives a kid nothing to do.
