@@ -1902,6 +1902,112 @@ test.describe('WonderBook explore feature', () => {
       .toBe(goldInk);
   });
 
+  test('Explore uses one primary and one secondary style, a Try this card, and pinned Read story links', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+
+    // One primary button in Explore: Today's Discovery's gold Read story.
+    const gold = page.locator('.wb-btn--gold');
+    await expect(gold).toHaveCount(1);
+    await expect(gold).toHaveText(copy.discovery.cta);
+
+    // Every other Explore action shares the cream .wb-btn--ghost style.
+    for (const selector of [
+      '.shelf__fav-filter',
+      '[data-surprise-me]',
+      '.shelf-try__open',
+      '.shelf-card__fav',
+    ]) {
+      const control = shelf.locator(selector).first();
+      await expect(control).toHaveClass(/\bwb-btn\b/);
+      await expect(control).toHaveClass(/\bwb-btn--ghost\b/);
+    }
+    const readButtonStyle = (selector: string) =>
+      shelf
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const style = getComputedStyle(node);
+          return {
+            background: style.backgroundColor,
+            border: style.borderTopColor,
+            shadow: style.boxShadow,
+          };
+        });
+    const secondaryStyles = await Promise.all([
+      readButtonStyle('.shelf__fav-filter'),
+      readButtonStyle('[data-surprise-me]'),
+      readButtonStyle('.shelf-try__open'),
+    ]);
+    for (const style of secondaryStyles) {
+      expect(style).toEqual(secondaryStyles[0]);
+    }
+
+    // My favorites + Surprise Me are left aligned in one row with a 10px gap.
+    const bar = shelf.locator('.shelf__bar');
+    const barBox = (await bar.boundingBox())!;
+    const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
+    const surpriseBox = (await shelf
+      .locator('[data-surprise-me]')
+      .boundingBox())!;
+    expect(Math.abs(favBox.x - barBox.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(surpriseBox.y - favBox.y)).toBeLessThanOrEqual(1);
+    const gap = surpriseBox.x - (favBox.x + favBox.width);
+    expect(gap).toBeGreaterThanOrEqual(9);
+    expect(gap).toBeLessThanOrEqual(11);
+
+    // Days Old lives in its own compact Try this card, not the filter row.
+    await expect(bar.locator('[data-days-old-open]')).toHaveCount(0);
+    const tryCard = shelf.locator('[data-shelf-try-card]');
+    await expect(tryCard).toBeVisible();
+    await expect(tryCard).toContainText(copy.explore.tryThis);
+    const tryCardBox = (await tryCard.boundingBox())!;
+    expect(tryCardBox.height).toBeLessThanOrEqual(88);
+    const daysOld = tryCard.locator('[data-days-old-open]');
+    await expect(daysOld).toHaveText(copy.daysOld.open);
+    const daysOldBox = (await daysOld.boundingBox())!;
+    expect(daysOldBox.height).toBeGreaterThanOrEqual(56);
+
+    // The Read story link sits at the bottom of every card.
+    const firstCard = shelf.locator('[data-article-card]').first();
+    const cardBox = (await firstCard.boundingBox())!;
+    const moreBox = (await firstCard.locator('.shelf-card__more').boundingBox())!;
+    const bottomGap = cardBox.y + cardBox.height - (moreBox.y + moreBox.height);
+    expect(bottomGap).toBeGreaterThanOrEqual(10);
+    expect(bottomGap).toBeLessThanOrEqual(20);
+
+    // On tablet cards share a row, so the pinned links line up too.
+    if (testInfo.project.name === 'tablet') {
+      const rowLinks = await Promise.all(
+        [0, 1].map(async (index) => {
+          const card = shelf.locator('[data-article-card]').nth(index);
+          const cardBox = (await card.boundingBox())!;
+          const linkBox = (await card.locator('.shelf-card__more').boundingBox())!;
+          return {
+            cardY: cardBox.y,
+            linkBottom: linkBox.y + linkBox.height,
+          };
+        }),
+      );
+      expect(
+        Math.abs(rowLinks[0].cardY - rowLinks[1].cardY),
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(rowLinks[0].linkBottom - rowLinks[1].linkBottom),
+      ).toBeLessThanOrEqual(1);
+    }
+
+    // The compact card still opens Days Old and Back closes it one level.
+    await daysOld.click();
+    const days = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(days).toBeVisible();
+    await page.goBack();
+    await expect(days).toBeHidden();
+    await expect(tryCard).toBeVisible();
+  });
+
   test('phone keeps navigation in a slim bottom bar with big labels', async ({
     page,
   }, testInfo) => {

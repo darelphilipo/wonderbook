@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH2e (Explore Controls):** Use one primary and one secondary button style across Explore; pin the card `READ STORY ->` link with `margin-top: auto`; move `Days Old` out of the filter row into its own compact `Try this` card; left-align `My favorites` + `Surprise Me` with `gap: 10px`. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH3a (Kid Copy Cleanup):** Remove every parent privacy line from Kid Mode (any `on this device` text, incl. `notebook.blurb`, `saved`, `cardSaved`, `entriesIntro`, `quizEarnedNote`, plus `Nothing is saved. Leaving clears it.`) and keep them only in Parent Setup and Parents Corner; change the notebook hint to `Draw with your finger`. Edit `src/i18n/en.json` and update dual-viewport Playwright tests.
 - [ ] **T-POLISH3b (Field Notebook Phone Canvas):** Compact the Field Notebook tools on phone so the canvas gets more than 55% of the viewport height; add `aria-label` names to the paper color swatches; fix the lone wrapped swatch on tablet. Update dual-viewport Playwright tests.
 - [ ] **T-PROG1 (Progress Model & Badges):** Add `src/content/progress.ts` with pure functions that read the existing `read.v1`, `stars.v1`, `cards.v1`, `notebook.v1` and `readinglog.v1` data and return: stories read (total and per shelf), quiz stars, fact cards, drawings and days explored (a running total that never resets). Define about 15 badges in `en.json` (first story; 5, 10, 25, 50 stories; Animals/Space/History/Dinosaurs Expert for a whole shelf; first quiz star; 10 quiz stars; first drawing; first fact card; 3, 7, 14 days explored) plus a `nextBadge()` helper (`3 more stories to go`). Save the date each badge is earned in `wonderbook.badges.v1` so earned badges are never taken away, even if content changes (T4 must migrate this key). Add Playwright tests that seed localStorage and check the counts on both viewports.
@@ -30,6 +29,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-POLISH2e:** Explore buttons share gold primary + cream ghost secondary styles; Days Old moved to a compact Try this card; favorites + Surprise Me left-aligned 10px; card Read story links pinned; dual-viewport spec passes.
 - [x] **T-POLISH2d:** Tablet walnut header now spans full width above the left rail, sound toggle uses calm brass, gold buttons brighten for dark-ink contrast, search clear is 56px; explore, smoke and tablet-wide specs pass on phone + tablet (also refreshed a stale Blue Whale focus assertion).
 - [x] **T-POLISH2c:** Full-screen views now show only a left `<- Back` exit (X and bottom close removed); locked gate keeps only the 56px X; explore, parents, smoke, sound and days-old specs 115 pass on phone + tablet.
 - [x] **T-SOUND1b:** `RexMascot` now plays the bundled `rex-pop` earcon on pop-in (silent under reduced motion); dual-viewport sound spec 4 pass.

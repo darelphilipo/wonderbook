@@ -267,7 +267,7 @@ export function ExploreShelf({
       <div className="shelf__bar">
         <button
           type="button"
-          className="shelf__fav-filter"
+          className="wb-btn wb-btn--ghost shelf__fav-filter"
           data-active={favoritesOnly}
           aria-pressed={favoritesOnly}
           onClick={() => {
@@ -287,7 +287,7 @@ export function ExploreShelf({
 
         <button
           type="button"
-          className="shelf__surprise"
+          className="wb-btn wb-btn--ghost shelf__surprise"
           data-surprise-me
           onClick={surpriseMe}
         >
@@ -298,10 +298,19 @@ export function ExploreShelf({
           />
           <span>{copy.explore.surpriseMe}</span>
         </button>
+      </div>
 
+      <section
+        className="shelf-try"
+        data-shelf-try-card
+        aria-labelledby="shelf-try-label"
+      >
+        <p className="shelf-try__label" id="shelf-try-label">
+          {copy.explore.tryThis}
+        </p>
         <button
           type="button"
-          className="shelf__days-old"
+          className="wb-btn wb-btn--ghost shelf-try__open"
           data-days-old-open
           aria-haspopup="dialog"
           onClick={() => {
@@ -313,7 +322,7 @@ export function ExploreShelf({
           <Cake weight="duotone" aria-hidden="true" focusable="false" />
           <span>{copy.daysOld.open}</span>
         </button>
-      </div>
+      </section>
 
       {results.length > 0 && (
         <p className="shelf__results" data-shelf-results aria-live="polite">
@@ -391,7 +400,7 @@ export function ExploreShelf({
 
               <button
                 type="button"
-                className="shelf-card__fav"
+                className="wb-btn wb-btn--ghost shelf-card__fav"
                 data-favorite-toggle={article.id}
                 aria-pressed={favorites.includes(article.id)}
                 aria-label={
