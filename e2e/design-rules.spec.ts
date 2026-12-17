@@ -1,0 +1,183 @@
+import { expect, test, type Page } from '@playwright/test';
+import { copy, seedKidMode } from './helpers';
+
+/**
+ * Design rules from DESIGN_SYSTEM.md sections 5 to 8, checked on the main Kid
+ * Mode screens. Runs on the phone and tablet projects. If a rule changes,
+ * update DESIGN_SYSTEM.md and this spec together.
+ */
+
+const MIN_TEXT_PX = 14;
+const MIN_TARGET_PX = 56;
+const MAX_PROSE_PX = 680;
+
+/** Parent-facing claims that never belong on a kid screen (section 1). */
+const PARENT_COPY =
+  /on this device|no ads|no accounts|no tracking|100% offline|nothing is saved|leaving clears it/i;
+
+/** Desktop words that make no sense on an Android touch screen (section 5). */
+const DESKTOP_WORDS = /\b(mouse|keyboard|click)\b/i;
+
+/** Every exit control a full-screen view could show (section 7). */
+const EXIT_SELECTOR = [
+  '[data-overlay-close]',
+  '[data-reader-back]',
+  '[data-days-old-back]',
+  '[data-days-old-close]',
+].join(', ');
+
+/** Button labels that also act as an exit, read from en.json. */
+function exitLabels(): string[] {
+  const labels = new Set<string>();
+  const walk = (node: unknown, key = '') => {
+    if (typeof node === 'string') {
+      if (/^(close|readerClose)$/.test(key)) labels.add(node.trim());
+    } else if (node && typeof node === 'object') {
+      for (const [k, v] of Object.entries(node)) walk(v, k);
+    }
+  };
+  walk(copy);
+  return [...labels];
+}
+
+type Scan = {
+  smallText: string[];
+  smallTargets: string[];
+  exits: string[];
+  text: string;
+};
+
+/**
+ * Looks at every visible element inside `rootSelector` (scrolled or not), and
+ * skips anything under an inert background.
+ */
+async function scan(page: Page, rootSelector: string): Promise<Scan> {
+  return page.evaluate(
+    ({ rootSelector, exitSelector, labels, minText, minTarget }) => {
+      const root = document.querySelector(rootSelector);
+      if (!root) throw new Error(`No element for ${rootSelector}`);
+      const shown = (el: Element) => {
+        if (el.closest('[inert], [aria-hidden="true"]')) return false;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 2 || r.height <= 2) return false;
+        // Skip links and similar helpers parked off the page until focused.
+        if (r.bottom + scrollY <= 0 || r.right + scrollX <= 0) return false;
+        return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      };
+      const label = (el: Element) =>
+        (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+
+      const smallText = new Set<string>();
+      for (const el of root.querySelectorAll('*')) {
+        const ownText = [...el.childNodes].some(
+          (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+        );
+        if (!ownText || !shown(el)) continue;
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        if (size < minText) smallText.add(`${size}px "${label(el)}"`);
+      }
+
+      const smallTargets = new Set<string>();
+      const controls = root.querySelectorAll(
+        'button, a[href], [role="button"], [role="tab"], select, input:not([type="radio"]):not([type="checkbox"])',
+      );
+      for (const el of controls) {
+        if (!shown(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < minTarget || r.height < minTarget) {
+          smallTargets.add(`${Math.round(r.width)}x${Math.round(r.height)} "${label(el)}"`);
+        }
+      }
+
+      const exits = [...root.querySelectorAll('button, a[href]')]
+        .filter(shown)
+        .filter((el) => el.matches(exitSelector) || labels.includes((el.textContent || '').trim()))
+        .map(label);
+
+      return {
+        smallText: [...smallText],
+        smallTargets: [...smallTargets],
+        exits,
+        text: (root as HTMLElement).innerText,
+      };
+    },
+    {
+      rootSelector,
+      exitSelector: EXIT_SELECTOR,
+      labels: exitLabels(),
+      minText: MIN_TEXT_PX,
+      minTarget: MIN_TARGET_PX,
+    },
+  );
+}
+
+function expectCleanScreen(result: Scan) {
+  expect.soft(result.smallText, `Kid text under ${MIN_TEXT_PX}px`).toEqual([]);
+  expect.soft(result.smallTargets, `Kid controls under ${MIN_TARGET_PX}px`).toEqual([]);
+  expect.soft(result.text, 'Em dash in Kid Mode').not.toContain('—');
+  expect.soft(result.text, 'Parent copy in Kid Mode').not.toMatch(PARENT_COPY);
+  expect.soft(result.text, 'Desktop words in Kid Mode').not.toMatch(DESKTOP_WORDS);
+}
+
+test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('Explore shelf and empty search follow the rules', async ({ page }) => {
+    expectCleanScreen(await scan(page, '.app-shell'));
+
+    await page.getByRole('searchbox').fill('xyzzy');
+    await expect(page.locator('[data-shelf-empty]')).toBeVisible();
+    expectCleanScreen(await scan(page, '.app-shell'));
+  });
+
+  test('story reader follows the rules, with one exit and a short line length', async ({
+    page,
+  }) => {
+    await page.locator('[data-article-open]').first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    // Answer one quiz question so the feedback and Next button are checked too.
+    const choice = dialog.locator('[data-quiz-choice]').first();
+    if (await choice.count()) {
+      await choice.scrollIntoViewIfNeeded();
+      await choice.click();
+    }
+
+    const result = await scan(page, '[role="dialog"]');
+    expectCleanScreen(result);
+    expect.soft(result.exits, 'Exactly one exit in the reader').toHaveLength(1);
+
+    for (const selector of ['[data-reader-text]', '[data-reader-facts]', '[data-reader-glossary]']) {
+      const box = dialog.locator(selector).first();
+      if (!(await box.count())) continue;
+      const width = await box.evaluate((el) => el.getBoundingClientRect().width);
+      expect.soft(width, `${selector} line length`).toBeLessThanOrEqual(MAX_PROSE_PX);
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Days Old activity follows the rules with one exit', async ({ page }) => {
+    await page.locator('[data-days-old-open]').click();
+    await expect(page.locator('[data-days-old]')).toBeVisible();
+
+    const result = await scan(page, '[role="dialog"]');
+    expectCleanScreen(result);
+    expect.soft(result.exits, 'Exactly one exit in Days Old').toHaveLength(1);
+
+    await page.goBack();
+    await expect(page.locator('[data-days-old]')).toBeHidden();
+  });
+
+  test('Field Notebook follows the rules', async ({ page }) => {
+    await page.locator('[data-tab="notebook"]').first().click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    expectCleanScreen(await scan(page, '.app-shell'));
+  });
+});
