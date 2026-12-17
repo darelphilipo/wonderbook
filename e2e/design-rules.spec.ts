@@ -194,4 +194,84 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
     expectCleanScreen(await scan(page, '.app-shell'));
   });
+
+  test('Explore, reader, Days Old, My Trophies and Notebook clear the gesture bar', async ({
+    page,
+  }) => {
+    const SAFE_TOP = 32;
+    const SAFE_BOTTOM = 48;
+    const limit =
+      (await page.evaluate(() => window.innerHeight)) - SAFE_BOTTOM;
+
+    // Pretend Android 16 edge-to-edge draws a status bar and a 48px gesture bar.
+    await page.addStyleTag({
+      content: `:root {
+        --safe-area-inset-top: ${SAFE_TOP}px;
+        --safe-area-inset-bottom: ${SAFE_BOTTOM}px;
+      }`,
+    });
+
+    const lowestAtEnd = (rootSelector: string) =>
+      page.evaluate((selector) => {
+        const root = document.querySelector<HTMLElement>(selector);
+        if (!root) return Number.NaN;
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        for (
+          let node = root as HTMLElement | null;
+          node;
+          node = node.parentElement
+        ) {
+          node.scrollTop = node.scrollHeight;
+        }
+        let lowest = Number.NEGATIVE_INFINITY;
+        for (const el of root.querySelectorAll('*')) {
+          const box = el.getBoundingClientRect();
+          if (box.width < 2 || box.height < 2) continue;
+          if (
+            el.checkVisibility &&
+            !el.checkVisibility({
+              opacityProperty: false,
+              visibilityProperty: true,
+            })
+          ) {
+            continue;
+          }
+          lowest = Math.max(lowest, box.bottom);
+        }
+        return lowest;
+      }, rootSelector);
+
+    // Explore: the last row of story cards stays above the gesture bar.
+    expect(await lowestAtEnd('.content')).toBeLessThan(limit);
+
+    // Reader: scroll the full-page story to the end.
+    await page.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    expect(await lowestAtEnd('[role="dialog"] .modal__body')).toBeLessThan(
+      limit,
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Days Old full-screen activity.
+    await page.locator('[data-days-old-open]').click();
+    await expect(page.locator('[data-days-old]')).toBeVisible();
+    expect(await lowestAtEnd('[data-days-old]')).toBeLessThan(limit);
+    await page.goBack();
+    await expect(page.locator('[data-days-old]')).toBeHidden();
+
+    // My Trophies full-screen page.
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
+    expect(await lowestAtEnd('[data-trophies-panel]')).toBeLessThan(limit);
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+
+    // Field Notebook tab inside the shell.
+    await page.locator('[data-tab="notebook"]').first().click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    expect(await lowestAtEnd('.content')).toBeLessThan(limit);
+  });
 });

@@ -183,7 +183,7 @@
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 18px 16px 20px;
+  padding: 18px 16px calc(24px + var(--wb-safe-bottom));
 }
 
 .panel {
@@ -894,7 +894,7 @@
     width: 100%;
     max-width: 1320px;
     margin: 0 auto;
-    padding: 30px 36px 48px;
+    padding: 30px 36px calc(24px + var(--wb-safe-bottom));
   }
 
   .panel {
