@@ -1,0 +1,311 @@
+import { expect, test } from '@playwright/test';
+import { STARTER_ARTICLES } from '../src/content/explore';
+import {
+  BADGES_KEY,
+  BADGE_RULES,
+  calculateProgress,
+  evaluateBadges,
+  nextBadge,
+  type ProgressReport,
+  type ProgressSnapshot,
+} from '../src/content/progress';
+import { copy, seedKidMode } from './helpers';
+
+const EMPTY: ProgressSnapshot = {
+  readIds: [],
+  starIds: [],
+  factCards: 0,
+  drawings: 0,
+  readingDays: [],
+};
+
+const animals = STARTER_ARTICLES.filter(
+  (article) => article.category === 'animals',
+);
+const space = STARTER_ARTICLES.filter(
+  (article) => article.category === 'space',
+);
+
+const seededPages = [
+  {
+    id: 'page-progress-1',
+    createdAt: 1_700_000_000_000,
+    paper: '#fffdf7',
+    thumbnail: '',
+    strokes: [
+      {
+        color: '#2b2118',
+        width: 11,
+        erase: false,
+        points: [
+          { x: 0.2, y: 0.2 },
+          { x: 0.6, y: 0.5 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'page-progress-2',
+    createdAt: 1_700_000_100_000,
+    paper: '#fffdf7',
+    thumbnail: '',
+    strokes: [
+      {
+        color: '#2b2118',
+        width: 11,
+        erase: false,
+        points: [{ x: 0.3, y: 0.3 }],
+      },
+    ],
+  },
+];
+
+test.describe('WonderBook progress model', () => {
+  test('counts stories per shelf, stars, cards, drawings and days', () => {
+    const readIds = [
+      animals[0].id,
+      animals[1].id,
+      space[0].id,
+      'story-from-a-pack-not-loaded',
+      animals[0].id,
+    ];
+    const stats = calculateProgress({
+      readIds,
+      starIds: ['blue-whale', 'moon', 'moon', ''],
+      factCards: 2,
+      drawings: 3,
+      readingDays: ['2026-12-15', '2026-12-16', '2026-12-16', ''],
+    });
+
+    expect(stats.stories.total).toBe(3);
+    expect(stats.stories.byShelf.animals).toBe(2);
+    expect(stats.stories.byShelf.space).toBe(1);
+    expect(stats.stories.byShelf.history).toBe(0);
+    expect(stats.stories.shelfTotals.animals).toBe(animals.length);
+    expect(stats.quizStars).toBe(2);
+    expect(stats.factCards).toBe(2);
+    expect(stats.drawings).toBe(3);
+    expect(stats.daysExplored).toBe(2);
+  });
+
+  test('next badge gives a short kid line and skips empty shelves', () => {
+    const first = nextBadge(evaluateBadges(calculateProgress(EMPTY)));
+    expect(first?.id).toBe('first-story');
+    expect(first?.message).toBe('1 more story to go');
+
+    // Two Animals stories, one star, one card, one drawing and three days
+    // leave the 5-story badge as the nearest next step.
+    const near = calculateProgress({
+      readIds: [animals[0].id, animals[1].id],
+      starIds: ['blue-whale'],
+      factCards: 1,
+      drawings: 1,
+      readingDays: ['2026-12-15', '2026-12-16', '2026-12-17'],
+    });
+    const next = nextBadge(evaluateBadges(near));
+    expect(next?.id).toBe('stories-5');
+    expect(next?.message).toBe('3 more stories to go');
+
+    const dino = evaluateBadges(near).find(
+      (badge) => badge.id === 'dinosaurs-expert',
+    );
+    expect(dino?.goal).toBe(0);
+    expect(dino?.earned).toBe(false);
+    expect(next?.id).not.toBe('dinosaurs-expert');
+
+    const allDone = nextBadge(
+      evaluateBadges(
+        calculateProgress(EMPTY),
+        Object.fromEntries(BADGE_RULES.map((rule) => [rule.id, '2026-01-02'])),
+      ),
+    );
+    expect(allDone).toBeNull();
+  });
+
+  test('saved badge dates keep a badge earned even when content changes', () => {
+    const badges = evaluateBadges(calculateProgress(EMPTY), {
+      'stories-50': '2026-01-02',
+    });
+    const saved = badges.find((badge) => badge.id === 'stories-50');
+    expect(saved?.earned).toBe(true);
+    expect(saved?.earnedDate).toBe('2026-01-02');
+    expect(saved?.remaining).toBe(0);
+
+    const next = nextBadge(badges);
+    expect(next?.id).not.toBe('stories-50');
+    expect(badges.some((badge) => badge.earned)).toBe(true);
+  });
+
+  test('loads seeded local records and saves badge dates on phone and tablet', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const readIds = [
+      animals[0].id,
+      animals[1].id,
+      animals[2].id,
+      space[0].id,
+      space[1].id,
+    ];
+    const stars = ['blue-whale', 'moon'];
+    const cards = [
+      {
+        id: 'card-progress-1',
+        title: 'Blue Whale',
+        speed: 3,
+        size: 5,
+        habitat: 'Ocean',
+        funFact: 'Its heart is as big as a small car.',
+        createdAt: 1_700_000_000_000,
+      },
+      {
+        id: 'card-progress-2',
+        title: 'Moon',
+        speed: 4,
+        size: 5,
+        habitat: 'Space',
+        funFact: 'It has no light of its own.',
+        createdAt: 1_700_000_100_000,
+      },
+    ];
+    const profiles = {
+      default: {
+        '2026-12-14': 60,
+        '2026-12-15': 120,
+        '2026-12-16': 300,
+        '2026-12-17': 0,
+      },
+    };
+
+    await page.evaluate(
+      (seed) => {
+        localStorage.removeItem('wonderbook.badges.v1');
+        localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(seed.readIds),
+        );
+        localStorage.setItem(
+          'wonderbook.stars.v1',
+          JSON.stringify({ version: 1, stars: seed.stars }),
+        );
+        localStorage.setItem(
+          'wonderbook.cards.v1',
+          JSON.stringify({ version: 1, cards: seed.cards }),
+        );
+        localStorage.setItem(
+          'wonderbook.readinglog.v1',
+          JSON.stringify({ version: 1, profiles: seed.profiles }),
+        );
+      },
+      { readIds, stars, cards, profiles },
+    );
+
+    await page.evaluate(async (pages) => {
+      await new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('wonderbook-notebook', 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains('pages')) {
+            const store = db.createObjectStore('pages', { keyPath: 'id' });
+            store.createIndex('createdAt', 'createdAt');
+          }
+        };
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('pages', 'readwrite');
+          for (const page of pages) tx.objectStore('pages').put(page);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        };
+      });
+    }, seededPages);
+
+    const modulePath = '/src/content/progress.ts';
+    const report = (await page.evaluate(
+      async ({ path, nowIso }) => {
+        const mod = (await import(/* @vite-ignore */ path)) as {
+          loadProgress: (now: Date) => Promise<unknown>;
+        };
+        return mod.loadProgress(new Date(nowIso));
+      },
+      { path: modulePath, nowIso: '2026-12-17T12:00:00' },
+    )) as ProgressReport;
+
+    expect(report.stats.stories.total).toBe(readIds.length);
+    expect(report.stats.stories.byShelf.animals).toBe(3);
+    expect(report.stats.stories.byShelf.space).toBe(2);
+    expect(report.stats.quizStars).toBe(stars.length);
+    expect(report.stats.factCards).toBe(cards.length);
+    expect(report.stats.drawings).toBe(seededPages.length);
+    expect(report.stats.daysExplored).toBe(3);
+
+    const earnedIds = report.badges
+      .filter((badge) => badge.earned)
+      .map((badge) => badge.id);
+    expect(earnedIds).toEqual(
+      expect.arrayContaining([
+        'first-story',
+        'stories-5',
+        'first-star',
+        'first-drawing',
+        'first-card',
+        'days-3',
+      ]),
+    );
+    expect(report.newlyEarned).toEqual(
+      expect.arrayContaining(['first-story', 'stories-5']),
+    );
+    expect(report.nextBadge?.message).toContain('to go');
+
+    const stored = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }, BADGES_KEY);
+    expect(stored?.version).toBe(1);
+    expect(stored?.earned?.['first-story']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(stored?.earned?.['stories-5']).toBe(
+      report.badges.find((badge) => badge.id === 'stories-5')?.earnedDate,
+    );
+
+    // Clearing the source records never takes an earned badge away.
+    await page.evaluate(() => {
+      localStorage.removeItem('wonderbook.read.v1');
+      localStorage.removeItem('wonderbook.stars.v1');
+      localStorage.removeItem('wonderbook.cards.v1');
+    });
+    const again = (await page.evaluate(
+      async ({ path, nowIso }) => {
+        const mod = (await import(/* @vite-ignore */ path)) as {
+          loadProgress: (now: Date) => Promise<unknown>;
+        };
+        return mod.loadProgress(new Date(nowIso));
+      },
+      { path: modulePath, nowIso: '2026-12-18T12:00:00' },
+    )) as ProgressReport;
+
+    expect(again.stats.stories.total).toBe(0);
+    expect(again.stats.quizStars).toBe(0);
+    for (const id of earnedIds) {
+      expect(
+        again.badges.find((badge) => badge.id === id)?.earned,
+        `${id} stays earned`,
+      ).toBe(true);
+    }
+  });
+
+  test('badge copy is short, simple and free of em dashes', () => {
+    for (const rule of BADGE_RULES) {
+      const badge = copy.progress.badges[rule.id];
+      expect(badge.title.length).toBeGreaterThan(0);
+      expect(badge.hint.length).toBeGreaterThan(0);
+      expect(badge.title).not.toContain('—');
+      expect(badge.hint).not.toContain('—');
+      expect(badge.title.length).toBeLessThanOrEqual(20);
+      expect(badge.hint.length).toBeLessThanOrEqual(32);
+    }
+    expect(copy.progress.moreToGo).not.toContain('—');
+  });
+});

@@ -1,0 +1,404 @@
+/**
+ * Local progress model and badges (T-PROG1).
+ *
+ * Everything here reads the kid's existing on-device records: opened stories,
+ * Quick Quiz stars, Fact Cards, Field Notebook drawings and the Daily Reading
+ * Log. No network, no accounts, no new tracking. Earned badge dates live under
+ * `wonderbook.badges.v1`, so T4 can migrate this key into SQLite later without
+ * ever taking a badge away when content changes.
+ */
+
+import { format, copy } from '../i18n';
+import { loadNotebookCards } from '../storage/cards';
+import {
+  loadNotebookPages,
+  type SavedNotebookPage,
+} from '../storage/notebookPages';
+import { loadReadingLog, localDateKey } from '../storage/readingLog';
+import {
+  EXPLORE_CATEGORIES,
+  STARTER_ARTICLES,
+  loadReadIds,
+  loadStarIds,
+} from './explore';
+
+/** Shelves that can earn an Expert badge, including the coming Dinosaurs shelf. */
+export const PROGRESS_SHELVES = [
+  'animals',
+  'space',
+  'history',
+  'dinosaurs',
+] as const;
+
+export type ProgressShelf = (typeof PROGRESS_SHELVES)[number];
+
+/** Versioned key so T4 migrates badge dates instead of resetting them. */
+export const BADGES_KEY = 'wonderbook.badges.v1';
+
+/** One local progress record used to calculate counts and badges. */
+export type ProgressSnapshot = {
+  /** Story ids opened from `wonderbook.read.v1`. */
+  readIds: string[];
+  /** Quiz star story ids from `wonderbook.stars.v1`. */
+  starIds: string[];
+  /** Saved Fact Cards from `wonderbook.cards.v1`. */
+  factCards: number;
+  /** Saved drawing pages from the Field Notebook IndexedDB store. */
+  drawings: number;
+  /** Local calendar days with reading time, from `wonderbook.readinglog.v1`. */
+  readingDays: string[];
+};
+
+export type ShelfCounts = Record<ProgressShelf, number>;
+
+export type ProgressStats = {
+  stories: {
+    total: number;
+    byShelf: ShelfCounts;
+    shelfTotals: ShelfCounts;
+  };
+  quizStars: number;
+  factCards: number;
+  drawings: number;
+  daysExplored: number;
+};
+
+export type BadgeMetric = 'stories' | 'stars' | 'cards' | 'drawings' | 'days' | 'shelf';
+
+type BadgeRule = {
+  id: BadgeId;
+  metric: BadgeMetric;
+  /** Goal for every metric except a shelf Expert badge. */
+  goal?: number;
+  /** Shelf used by an Expert badge; its goal is the shelf story total. */
+  shelf?: ProgressShelf;
+};
+
+export const BADGE_IDS = [
+  'first-story',
+  'stories-5',
+  'stories-10',
+  'stories-25',
+  'stories-50',
+  'animals-expert',
+  'space-expert',
+  'history-expert',
+  'dinosaurs-expert',
+  'first-star',
+  'stars-10',
+  'first-drawing',
+  'first-card',
+  'days-3',
+  'days-7',
+  'days-14',
+] as const;
+
+export type BadgeId = (typeof BADGE_IDS)[number];
+
+/** About 15 calm milestones, ordered from first steps to long adventures. */
+export const BADGE_RULES: readonly BadgeRule[] = [
+  { id: 'first-story', metric: 'stories', goal: 1 },
+  { id: 'stories-5', metric: 'stories', goal: 5 },
+  { id: 'stories-10', metric: 'stories', goal: 10 },
+  { id: 'stories-25', metric: 'stories', goal: 25 },
+  { id: 'stories-50', metric: 'stories', goal: 50 },
+  { id: 'animals-expert', metric: 'shelf', shelf: 'animals' },
+  { id: 'space-expert', metric: 'shelf', shelf: 'space' },
+  { id: 'history-expert', metric: 'shelf', shelf: 'history' },
+  { id: 'dinosaurs-expert', metric: 'shelf', shelf: 'dinosaurs' },
+  { id: 'first-star', metric: 'stars', goal: 1 },
+  { id: 'stars-10', metric: 'stars', goal: 10 },
+  { id: 'first-drawing', metric: 'drawings', goal: 1 },
+  { id: 'first-card', metric: 'cards', goal: 1 },
+  { id: 'days-3', metric: 'days', goal: 3 },
+  { id: 'days-7', metric: 'days', goal: 7 },
+  { id: 'days-14', metric: 'days', goal: 14 },
+];
+
+export type BadgeStatus = {
+  id: BadgeId;
+  title: string;
+  hint: string;
+  current: number;
+  goal: number;
+  remaining: number;
+  earned: boolean;
+  /** Local `YYYY-MM-DD` the badge was first earned, or null. */
+  earnedDate: string | null;
+};
+
+export type NextBadge = BadgeStatus & { message: string };
+
+export type ProgressReport = {
+  stats: ProgressStats;
+  badges: BadgeStatus[];
+  newlyEarned: BadgeId[];
+  nextBadge: NextBadge | null;
+};
+
+type BadgeStore = {
+  version: 1;
+  earned: Record<string, string>;
+};
+
+function emptyShelfCounts(): ShelfCounts {
+  return { animals: 0, space: 0, history: 0, dinosaurs: 0 };
+}
+
+function cleanCount(value: number): number {
+  return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+}
+
+function cleanIds(ids: unknown[]): string[] {
+  const seen = new Set<string>();
+  return ids.filter((id): id is string => {
+    if (typeof id !== 'string' || !id.trim() || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+/** Count every shelf total from the bundled stories, so an Expert badge is fair. */
+function shelfTotals(): ShelfCounts {
+  const totals = emptyShelfCounts();
+  for (const article of STARTER_ARTICLES) {
+    totals[article.category] += 1;
+  }
+  return totals;
+}
+
+/** Pure calculation from a snapshot, so tests and T-PROG2 can reuse it. */
+export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
+  const articleIds = new Set(STARTER_ARTICLES.map((article) => article.id));
+  const read = new Set(
+    cleanIds(snapshot.readIds).filter((id) => articleIds.has(id)),
+  );
+  const byShelf = emptyShelfCounts();
+
+  for (const article of STARTER_ARTICLES) {
+    if (read.has(article.id)) byShelf[article.category] += 1;
+  }
+
+  return {
+    stories: {
+      total: read.size,
+      byShelf,
+      shelfTotals: shelfTotals(),
+    },
+    quizStars: cleanIds(snapshot.starIds).length,
+    factCards: cleanCount(snapshot.factCards),
+    drawings: cleanCount(snapshot.drawings),
+    daysExplored: cleanIds(snapshot.readingDays).length,
+  };
+}
+
+function badgeNumbers(rule: BadgeRule, stats: ProgressStats): {
+  current: number;
+  goal: number;
+} {
+  if (rule.metric === 'shelf' && rule.shelf) {
+    return {
+      current: stats.stories.byShelf[rule.shelf],
+      goal: stats.stories.shelfTotals[rule.shelf],
+    };
+  }
+
+  const goal = cleanCount(rule.goal ?? 0);
+  switch (rule.metric) {
+    case 'stories':
+      return { current: stats.stories.total, goal };
+    case 'stars':
+      return { current: stats.quizStars, goal };
+    case 'cards':
+      return { current: stats.factCards, goal };
+    case 'drawings':
+      return { current: stats.drawings, goal };
+    case 'days':
+      return { current: stats.daysExplored, goal };
+    default:
+      return { current: 0, goal };
+  }
+}
+
+/**
+ * Evaluate every badge against the counts. A date saved in the badge store
+ * keeps a badge earned forever, even if a pack changes or a story is removed.
+ */
+export function evaluateBadges(
+  stats: ProgressStats,
+  earnedDates: Record<string, string> = {},
+): BadgeStatus[] {
+  return BADGE_RULES.map((rule) => {
+    const { current, goal } = badgeNumbers(rule, stats);
+    const savedDate = earnedDates[rule.id] ?? null;
+    const earned =
+      Boolean(savedDate) || (goal > 0 && current >= goal);
+    const badgeCopy = copy.progress.badges[rule.id];
+
+    return {
+      id: rule.id,
+      title: badgeCopy.title,
+      hint: badgeCopy.hint,
+      current,
+      goal,
+      remaining: earned ? 0 : Math.max(0, goal - current),
+      earned,
+      earnedDate: savedDate,
+    };
+  });
+}
+
+/**
+ * The nearest badge still to earn, with a short kid line such as
+ * `3 more stories to go`. Empty shelves are skipped so a future pack never
+ * shows a badge the kid cannot reach yet.
+ */
+export function nextBadge(badges: BadgeStatus[]): NextBadge | null {
+  const candidates = badges
+    .filter((badge) => !badge.earned && badge.goal > 0)
+    .sort((a, b) => {
+      if (a.remaining !== b.remaining) return a.remaining - b.remaining;
+      return BADGE_IDS.indexOf(a.id) - BADGE_IDS.indexOf(b.id);
+    });
+  const badge = candidates[0];
+  if (!badge) return null;
+
+  const badgeCopy = copy.progress.badges[badge.id];
+  const unit =
+    badge.remaining === 1 ? badgeCopy.unitOne : badgeCopy.unitMany;
+  return {
+    ...badge,
+    message: format(copy.progress.moreToGo, {
+      count: badge.remaining,
+      unit,
+    }),
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function cleanDate(value: unknown): string {
+  return typeof value === 'string' ? value.trim().slice(0, 20) : '';
+}
+
+/**
+ * Read saved badge dates. Unknown badge ids are kept untouched so a future
+ * pack can add badges without this version wiping them on save.
+ */
+export function loadBadgeDates(): Record<string, string> {
+  try {
+    const raw = window.localStorage.getItem(BADGES_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    const earned = isRecord(parsed) && isRecord(parsed.earned)
+      ? parsed.earned
+      : isRecord(parsed)
+        ? parsed
+        : {};
+    const clean: Record<string, string> = {};
+    for (const [id, date] of Object.entries(earned)) {
+      const badgeId = id.trim().slice(0, 60);
+      const dateKey = cleanDate(date);
+      if (badgeId && dateKey) clean[badgeId] = dateKey;
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+export function saveBadgeDates(earned: Record<string, string>): boolean {
+  const clean: Record<string, string> = {};
+  for (const [id, date] of Object.entries(earned)) {
+    const badgeId = id.trim().slice(0, 60);
+    const dateKey = cleanDate(date);
+    if (badgeId && dateKey) clean[badgeId] = dateKey;
+  }
+  const store: BadgeStore = { version: 1, earned: clean };
+  try {
+    window.localStorage.setItem(BADGES_KEY, JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Save today's local date for every badge newly reached, never removing one. */
+export function syncEarnedBadges(
+  stats: ProgressStats,
+  now: Date = new Date(),
+): ProgressReport {
+  const earned = { ...loadBadgeDates() };
+  const today = localDateKey(now);
+  const newlyEarned: BadgeId[] = [];
+
+  for (const rule of BADGE_RULES) {
+    if (earned[rule.id]) continue;
+    const { current, goal } = badgeNumbers(rule, stats);
+    if (goal > 0 && current >= goal) {
+      earned[rule.id] = today;
+      newlyEarned.push(rule.id);
+    }
+  }
+
+  if (newlyEarned.length > 0) saveBadgeDates(earned);
+
+  const badges = evaluateBadges(stats, earned);
+  return {
+    stats,
+    badges,
+    newlyEarned,
+    nextBadge: nextBadge(badges),
+  };
+}
+
+/** Every distinct local day with reading time, across all local profiles. */
+export function readingDaysFromLog(
+  profiles: Record<string, Record<string, number>>,
+): string[] {
+  const days = new Set<string>();
+  for (const profile of Object.values(profiles)) {
+    if (!isRecord(profile)) continue;
+    for (const [dateKey, seconds] of Object.entries(profile)) {
+      if (
+        typeof seconds === 'number' &&
+        Number.isFinite(seconds) &&
+        seconds > 0 &&
+        dateKey.trim()
+      ) {
+        days.add(dateKey);
+      }
+    }
+  }
+  return [...days];
+}
+
+/** Gather the kid's local records into one snapshot for the progress model. */
+export async function loadProgressSnapshot(): Promise<ProgressSnapshot> {
+  const pages: SavedNotebookPage[] = (await loadNotebookPages()).pages;
+  return {
+    readIds: loadReadIds(),
+    starIds: loadStarIds(),
+    factCards: loadNotebookCards().length,
+    drawings: pages.length,
+    readingDays: readingDaysFromLog(loadReadingLog().profiles),
+  };
+}
+
+/**
+ * Load, calculate and save any newly earned badges in one call. T-PROG2 uses
+ * this to show My Trophies; the pure helpers above stay easy to test.
+ */
+export async function loadProgress(
+  now: Date = new Date(),
+): Promise<ProgressReport> {
+  return syncEarnedBadges(calculateProgress(await loadProgressSnapshot()), now);
+}
+
+/** Shelves that ship today; used by future UI to avoid an empty shelf badge. */
+export const ACTIVE_PROGRESS_SHELVES: readonly ProgressShelf[] =
+  PROGRESS_SHELVES.filter((shelf) =>
+    (EXPLORE_CATEGORIES as readonly string[]).includes(shelf),
+  );
