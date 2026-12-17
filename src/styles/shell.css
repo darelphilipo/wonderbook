@@ -217,8 +217,9 @@
 
 /* ---------- Discovery-of-the-Day hero ---------- */
 
-/* Phone keeps Today's Discovery to one slim horizontal banner so the first
-   row of story cards shows above the fold. Tablet restores the roomy card. */
+/* Phone keeps Today's Discovery slim; mid widths use a horizontal strip so
+   the first row of story cards shows above the fold. Tablet restores the
+   roomy card. */
 .hero-card {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
@@ -298,6 +299,60 @@
 .hero-card__cta svg {
   width: 18px;
   height: 18px;
+}
+
+/* T-POLISH4a: narrow phones stack the Discovery card so the eyebrow, title
+   and hook never slide under the Read story button. The tagline is hidden so
+   it never truncates beside the 56px top-bar actions. */
+@media (max-width: 599px) {
+  .hero-card {
+    grid-template-areas:
+      'photo eyebrow'
+      'photo title'
+      'photo hook'
+      'cta cta';
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: start;
+    gap: 2px 12px;
+    padding: 10px 12px;
+  }
+
+  .hero-card__photo {
+    grid-area: photo;
+    width: 80px;
+    max-width: 80px;
+  }
+
+  /* Let the text and full-width button lay out on the card grid itself. */
+  .hero-card__body {
+    display: contents;
+  }
+
+  .hero-card__eyebrow {
+    grid-area: eyebrow;
+    white-space: normal;
+  }
+
+  .hero-card__title {
+    grid-area: title;
+    margin-top: 0;
+  }
+
+  .hero-card__hook {
+    grid-area: hook;
+    margin-top: 0;
+  }
+
+  .hero-card__cta {
+    grid-area: cta;
+    justify-content: center;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .wordmark__tagline {
+    display: none;
+  }
 }
 
 /* ---------- Panel copy & jewel chips ---------- */

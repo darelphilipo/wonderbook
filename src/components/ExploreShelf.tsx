@@ -282,7 +282,9 @@ export function ExploreShelf({
             focusable="false"
           />
           <span>{copy.explore.favorites}</span>
-          <span className="shelf__fav-count">{favorites.length}</span>
+          {favorites.length > 0 && (
+            <span className="shelf__fav-count">{favorites.length}</span>
+          )}
         </button>
 
         <button

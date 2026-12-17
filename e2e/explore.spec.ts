@@ -159,13 +159,17 @@ test.describe('WonderBook explore feature', () => {
     expect(titleBox).not.toBeNull();
     expect(ctaBox).not.toBeNull();
 
-    // The banner stays a horizontal strip with a 56px Read story target.
-    expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
+    // The banner stays a card with a 56px Read story target.
     expect(ctaBox!.height).toBeGreaterThanOrEqual(56);
 
     if (testInfo.project.name === 'phone') {
-      expect(heroBox!.height).toBeLessThanOrEqual(110);
-      expect(photoBox!.width).toBeLessThanOrEqual(72);
+      // T-POLISH4a: phones stack text above a full-width button beside the 80px photo.
+      expect(photoBox!.width).toBeLessThanOrEqual(84);
+      expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
+      expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
+      expect(ctaBox!.width).toBeGreaterThanOrEqual(heroBox!.width - 50);
+      expect(heroBox!.height).toBeLessThanOrEqual(220);
+      await expect(page.locator('.wordmark__tagline')).toBeHidden();
 
       // The first story card peeks above the bottom bar on a 390x844 phone.
       const navBox = await page.locator('.tabbar').boundingBox();
@@ -181,6 +185,82 @@ test.describe('WonderBook explore feature', () => {
       // Tablet keeps the roomy Discovery card with its large framed photo.
       expect(heroBox!.height).toBeGreaterThanOrEqual(200);
       expect(photoBox!.width).toBeGreaterThanOrEqual(150);
+      expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
+      expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
+      await expect(page.locator('.wordmark__tagline')).toBeVisible();
+    }
+  });
+
+  test('Discovery text never overlaps the Read story button on small phones', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    const discovery = todaysDiscovery();
+
+    for (const viewport of [
+      { width: 360, height: 740 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+      const hero = page.locator('[data-discovery-hero]');
+      await expect(hero).toBeVisible();
+
+      const box = async (selector: string) => {
+        const value = await hero.locator(selector).boundingBox();
+        expect(value, selector).not.toBeNull();
+        return value!;
+      };
+      const card = (await hero.boundingBox())!;
+      const photo = (await hero
+        .getByRole('img', { name: discovery.photoAlt })
+        .boundingBox())!;
+      const eyebrow = await box('.hero-card__eyebrow');
+      const title = await box('.hero-card__title');
+      const hook = await box('.hero-card__hook');
+      const cta = (await hero
+        .getByRole('button', { name: copy.discovery.cta })
+        .boundingBox())!;
+
+      // Eyebrow, title and hook all finish above the button at both widths.
+      for (const textBox of [eyebrow, title, hook]) {
+        expect(textBox.y + textBox.height).toBeLessThanOrEqual(cta.y + 0.5);
+        expect(textBox.x).toBeGreaterThanOrEqual(card.x);
+        expect(textBox.x + textBox.width).toBeLessThanOrEqual(
+          card.x + card.width + 0.5,
+        );
+      }
+      expect(title.y).toBeGreaterThanOrEqual(eyebrow.y + eyebrow.height - 0.5);
+      expect(hook.y).toBeGreaterThanOrEqual(title.y + title.height - 0.5);
+      expect(photo.x + photo.width).toBeLessThanOrEqual(eyebrow.x + 0.5);
+      expect(photo.y + photo.height).toBeLessThanOrEqual(cta.y + 0.5);
+
+      // Photo is 80px and Read story spans the full inner card width.
+      expect(photo.width).toBeGreaterThanOrEqual(79);
+      expect(photo.width).toBeLessThanOrEqual(81);
+      const inset = await hero.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          left: parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth),
+          right:
+            parseFloat(style.paddingRight) + parseFloat(style.borderRightWidth),
+        };
+      });
+      expect(cta.x).toBeLessThanOrEqual(card.x + inset.left + 1);
+      expect(cta.x + cta.width).toBeGreaterThanOrEqual(
+        card.x + card.width - inset.right - 1,
+      );
+      expect(cta.height).toBeGreaterThanOrEqual(56);
+
+      // No sideways overflow and no truncated tagline on narrow phones.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+      await expect(page.locator('.wordmark__tagline')).toBeHidden();
+
+      // An empty favorites count stays hidden until a story is hearted.
+      await expect(page.locator('.shelf__fav-count')).toHaveCount(0);
     }
   });
 
@@ -2101,11 +2181,7 @@ test.describe('WonderBook explore feature', () => {
 
     // Read-only pills on cards, subject tiles and the favorites filter are
     // flat tinted labels: no hard bottom lip, gloss dot or shadow.
-    for (const selector of [
-      '.shelf-card__badge',
-      '.shelf-cat__count',
-      '.shelf__fav-count',
-    ]) {
+    for (const selector of ['.shelf-card__badge', '.shelf-cat__count']) {
       const pill = await shelf
         .locator(selector)
         .first()
