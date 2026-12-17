@@ -39,3 +39,4 @@
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
 - **Progress & Trophies:** 16 badges; star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; Rex card.
+- **Source Cache (T14a-1):** scripts/fetch-starter-sources.mjs caches batched Wikipedia texts, lead images + licenses in .content-cache/; offline rerun.
