@@ -17,7 +17,7 @@
 - **Lighthouse Gate:** `npm run audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*`; `.content` and full-screen `.modal__body` pad by safe-bottom; type `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`); `.reader` `--reader-scale`; tablet full-width topbar; calm brass toggle; gold CTA; 56px search clear; hover only on fine pointers, touch keeps `:active`.
+- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*`; `.content` and full-screen `.modal__body` pad by safe-bottom; type `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`); `.reader` `--reader-scale`; tablet full-width topbar; slim 64px topbar (`--topbar-height`, 44px medallion, one-line name, no tagline, 56px controls); calm brass toggle; gold CTA; 56px search clear; hover only on fine pointers, touch keeps `:active`.
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
@@ -34,8 +34,8 @@
 - **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px, facts, `Aa`); Discovery refreshes daily; word-start search; heart favorites; 56px Surprise Me; Days Old card; shelf tiles show `2 of 6` reads; 640px column; `photoFocus`, one Rex.
 - **Quick Quiz (T6a/T-MASCOT1c):** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Field Notebook (T9c-2):** autosave, 60 IndexedDB pages, Fact Cards optional drawing pageId, My entries picture or medallion, Keep drawing, two-tap delete.
-- **Parents' Corner (`ParentsGate.tsx`, `ParentSetup.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, 7-day Reading Log, Screen-Time Timer (Off/15/30/45m), Back-aware Privacy Policy/Attribution and two-step Reset (`wonderbook.*` + IndexedDB pages).
-- **Reading Log & Timer (T11b/T-FIX10):** `useReadingTime` counts story-open seconds and shows Back-aware `TimeUp` after limit + 60s grace; extra time unlocks instantly; a future `dateKey` resets to today instead of locking the kid out.
+- **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
+- **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
-- **Days Old (T17):** `DaysOld.tsx` + `content/daysOld.ts`: local calendar math, 56px steppers, birthday fact, no saving, Back-aware.
+- **Days Old (T17):** `DaysOld.tsx` + `content/daysOld.ts`: local calendar math, 56px steppers, birthday fact, Back-aware, no saving.
 - **Progress & Trophies (T-PROG1/2/3a/c/T-FIX11):** `progress.ts` 16 badges (`wonderbook.badges.v1`); gold star opens `MyTrophies.tsx`; `BadgeCelebration.tsx` shows one non-blocking Rex card with praise per badge.

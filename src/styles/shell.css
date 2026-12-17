@@ -22,10 +22,11 @@
 }
 
 .app-shell {
+  --topbar-height: calc(64px + var(--wb-safe-top));
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  /* 71px slim bar + 24px breathing room; safe-area padding is extra. */
+  /* 64px slim header + 71px bottom bar + breathing room; safe-area is extra. */
   padding-bottom: calc(95px + var(--wb-safe-bottom));
 }
 
@@ -39,10 +40,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: calc(8px + var(--wb-safe-top))
-    calc(16px + var(--wb-safe-right)) 8px
+  height: var(--topbar-height);
+  /* 64px total: 56px controls + 6px vertical padding + 2px brass rule. */
+  padding: calc(3px + var(--wb-safe-top))
+    calc(16px + var(--wb-safe-right)) 3px
     calc(16px + var(--wb-safe-left));
-  border-bottom: 3px solid var(--accent-brass);
+  border-bottom: 2px solid var(--accent-brass);
   background: linear-gradient(180deg, var(--bg-header-raised), var(--bg-header));
   box-shadow: 0 6px 18px rgba(31, 26, 23, 0.26);
   color: var(--ink-on-header);
@@ -54,9 +57,13 @@
   gap: 12px;
   min-width: 0;
 }
-.wordmark__mark svg {
-  width: 30px;
-  height: 30px;
+.wordmark__mark {
+  width: 44px;
+  height: 44px;
+}
+.topbar .wordmark__mark svg {
+  width: 24px;
+  height: 24px;
 }
 
 .wordmark__text {
@@ -66,17 +73,12 @@
 }
 
 .wordmark__name {
+  overflow: hidden;
   color: var(--ink-on-header);
   font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.01em;
-}
-
-.wordmark__tagline {
-  overflow: hidden;
-  color: var(--ink-on-header-soft);
-  font-size: var(--text-sm);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -308,8 +310,7 @@
 }
 
 /* T-POLISH4a: narrow phones stack the Discovery card so the eyebrow, title
-   and hook never slide under the Read story button. The tagline is hidden so
-   it never truncates beside the 56px top-bar actions. */
+   and hook never slide under the Read story button. */
 @media (max-width: 599px) {
   .hero-card {
     grid-template-areas:
@@ -354,10 +355,6 @@
     justify-content: center;
     width: 100%;
     margin-top: 6px;
-  }
-
-  .wordmark__tagline {
-    display: none;
   }
 }
 
@@ -867,7 +864,6 @@
 
 @media (min-width: 900px) {
   .app-shell {
-    --topbar-height: calc(83px + var(--wb-safe-top));
     display: grid;
     grid-template-columns: 148px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -878,14 +874,8 @@
   .topbar {
     grid-column: 1 / -1;
     grid-row: 1;
-    height: var(--topbar-height);
-    padding: calc(12px + var(--wb-safe-top))
-      calc(32px + var(--wb-safe-right)) 12px
-      calc(32px + var(--wb-safe-left));
-  }
-
-  .wordmark__tagline {
-    font-size: var(--text-sm);
+    padding-right: calc(32px + var(--wb-safe-right));
+    padding-left: calc(32px + var(--wb-safe-left));
   }
 
   .content {

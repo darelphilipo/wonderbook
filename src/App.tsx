@@ -354,7 +354,6 @@ export default function App() {
           </span>
           <span className="wordmark__text">
             <span className="wordmark__name">{copy.app.name}</span>
-            <span className="wordmark__tagline">{copy.app.tagline}</span>
           </span>
         </div>
 

@@ -2427,8 +2427,8 @@
 }
 
 /* Three 56px header targets share one row on narrow phones, so the header
-   tightens its gaps and drops the wordmark medallion to keep the app name
-   and the gold star count on screen with zero sideways scroll. */
+   tightens its gaps while keeping the 44px brand medallion and the app name
+   on screen with zero sideways scroll. */
 @media (max-width: 599px) {
   .topbar {
     gap: 6px;
@@ -2438,10 +2438,6 @@
 
   .wordmark {
     gap: 8px;
-  }
-
-  .wordmark__mark {
-    display: none;
   }
 
   .wordmark__name {

@@ -1,7 +1,6 @@
 {
   "app": {
     "name": "WonderBook",
-    "tagline": "A guide for curious kids",
     "skipToContent": "Skip to the main part",
     "backHint": "Press Back again to leave",
     "closeOverlay": "Close"

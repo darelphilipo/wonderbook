@@ -170,7 +170,10 @@ test.describe('WonderBook explore feature', () => {
       expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
       expect(ctaBox!.width).toBeGreaterThanOrEqual(heroBox!.width - 50);
       expect(heroBox!.height).toBeLessThanOrEqual(220);
-      await expect(page.locator('.wordmark__tagline')).toBeHidden();
+      // T-POLISH5: slim header, one-line app name and no tagline on phones.
+      const bar = await page.locator('.topbar').boundingBox();
+      expect(bar!.height).toBeLessThanOrEqual(64);
+      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
 
       // The first story card peeks above the bottom bar on a 390x844 phone.
       const navBox = await page.locator('.tabbar').boundingBox();
@@ -188,7 +191,10 @@ test.describe('WonderBook explore feature', () => {
       expect(photoBox!.width).toBeGreaterThanOrEqual(150);
       expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
       expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
-      await expect(page.locator('.wordmark__tagline')).toBeVisible();
+      // T-POLISH5: the same slim 64px header on tablets, tagline removed.
+      const bar = await page.locator('.topbar').boundingBox();
+      expect(bar!.height).toBeLessThanOrEqual(64);
+      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
     }
   });
 
@@ -258,7 +264,6 @@ test.describe('WonderBook explore feature', () => {
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
       expect(overflow).toBeLessThanOrEqual(1);
-      await expect(page.locator('.wordmark__tagline')).toBeHidden();
 
       // An empty favorites count stays hidden until a story is hearted.
       await expect(page.locator('.shelf__fav-count')).toHaveCount(0);
@@ -1844,9 +1849,8 @@ test.describe('WonderBook explore feature', () => {
       expect(scale, selector).toContain(size);
     };
 
-    // Header tagline, Today's Discovery eyebrow and category labels/counts.
+    // Today's Discovery eyebrow and category labels/counts.
     for (const selector of [
-      '.wordmark__tagline',
       '.hero-card__eyebrow',
       '.hero-card__hook',
       '.shelf-cat__label',

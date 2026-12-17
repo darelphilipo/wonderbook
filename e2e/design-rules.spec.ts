@@ -127,6 +127,51 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
+  test('header is a slim 64px bar with a 44px medallion and 56px controls', async ({
+    page,
+  }) => {
+    const topbar = page.locator('.topbar');
+    const bar = (await topbar.boundingBox())!;
+    expect(bar.height).toBeLessThanOrEqual(64);
+
+    const padding = await topbar.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    });
+    expect(padding).toBeLessThanOrEqual(6);
+
+    const varHeight = await page.evaluate(() =>
+      getComputedStyle(document.querySelector('.app-shell')!)
+        .getPropertyValue('--topbar-height')
+        .trim(),
+    );
+    expect(varHeight).toContain('64px');
+
+    // 44px brand medallion and a single-line app name, no tagline anywhere.
+    const mark = (await topbar.locator('.wordmark__mark').boundingBox())!;
+    expect(Math.round(mark.width)).toBe(44);
+    expect(Math.round(mark.height)).toBe(44);
+    const name = topbar.locator('.wordmark__name');
+    await expect(name).toHaveText(copy.app.name);
+    const nameBox = (await name.boundingBox())!;
+    expect(nameBox.height).toBeLessThanOrEqual(28);
+    expect(await page.locator('.wordmark__tagline').count()).toBe(0);
+    expect(await page.getByText('A guide for curious kids').count()).toBe(0);
+
+    // Star, sound and lock stay 56px controls on one row.
+    const controls = [
+      page.locator('[data-trophies-trigger]'),
+      page.locator('[data-sound-toggle]'),
+      page.getByRole('button', { name: copy.parents.open }),
+    ];
+    for (const control of controls) {
+      const box = (await control.boundingBox())!;
+      expect(Math.round(box.width)).toBe(56);
+      expect(Math.round(box.height)).toBe(56);
+      expect(Math.abs(box.y - bar.y - (bar.height - 56) / 2)).toBeLessThanOrEqual(8);
+    }
+  });
+
   test('Explore shelf and empty search follow the rules', async ({ page }) => {
     expectCleanScreen(await scan(page, '.app-shell'));
 
