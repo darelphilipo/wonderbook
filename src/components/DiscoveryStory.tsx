@@ -24,7 +24,7 @@ export function DiscoveryStory({
 
   return (
     <Modal
-      variant="fullscreen"
+      variant="page"
       labelledBy="discovery-story-title"
       onClose={onClose}
       barClassName="reader__bar"

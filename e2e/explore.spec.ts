@@ -1655,13 +1655,34 @@ test.describe('WonderBook explore feature', () => {
 
     await trigger.click();
     await expect(story).toBeVisible();
-    await expect(story).toHaveAttribute('data-modal-variant', 'fullscreen');
+    await expect(story).toHaveAttribute('data-modal-variant', 'page');
+    const discoveryOverlay = await story.evaluate((panel) => {
+      const style = getComputedStyle(panel.parentElement!);
+      return {
+        background: style.backgroundColor,
+        backdropFilter: style.backdropFilter,
+      };
+    });
+    expect(discoveryOverlay.background).toBe('rgba(0, 0, 0, 0)');
+    expect(discoveryOverlay.backdropFilter).toBe('none');
+    const storyBox = await story.boundingBox();
+    const discoveryTopbar = (await page.locator('.topbar').boundingBox())!;
+    expect(storyBox).not.toBeNull();
+    expect(storyBox!.y).toBeGreaterThanOrEqual(
+      discoveryTopbar.y + discoveryTopbar.height - 1,
+    );
+    expect(storyBox!.y + storyBox!.height).toBeGreaterThanOrEqual(
+      page.viewportSize()!.height - 1,
+    );
     if (testInfo.project.name === 'phone') {
-      const storyBox = await story.boundingBox();
-      expect(storyBox).not.toBeNull();
       expect(storyBox!.x).toBeLessThanOrEqual(1);
       expect(storyBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
-      expect(storyBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
+    } else {
+      const discoveryRail = (await page.locator('.tabbar').boundingBox())!;
+      expect(storyBox!.x).toBeGreaterThanOrEqual(
+        discoveryRail.x + discoveryRail.width - 1,
+      );
+      expect(storyBox!.width).toBeGreaterThanOrEqual(TABLET.width - 148 - 1);
     }
 
     await expect(story.locator('[data-overlay-close]')).toHaveCount(0);
@@ -1686,19 +1707,15 @@ test.describe('WonderBook explore feature', () => {
     await expect(heading).toBeVisible();
     await expect(trigger).toBeFocused();
 
-    // Tapping the dimmed backdrop closes the dialog without leaving the app.
-    // A full-screen phone story fills the screen, so only tablets show a gutter.
+    // T-READER1b: the discovery page has no dimmed backdrop, so a corner tap
+    // stays on the page and Android/browser Back closes it in one step.
     await trigger.click();
     await expect(story).toBeVisible();
-    if (testInfo.project.name === 'tablet') {
-      await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
-      await expect(story).toBeHidden();
-      await expect(heading).toBeVisible();
-    } else {
-      await story.locator('[data-discovery-back]').click();
-      await expect(story).toBeHidden();
-      await expect(heading).toBeVisible();
-    }
+    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await expect(story).toBeVisible();
+    await page.goBack();
+    await expect(story).toBeHidden();
+    await expect(heading).toBeVisible();
 
     // The Explore reader carries the same single Back exit, and the pinned top
     // bar keeps its place while a long story scrolls in the body wrapper.

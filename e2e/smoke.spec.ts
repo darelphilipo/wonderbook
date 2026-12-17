@@ -161,6 +161,16 @@ test.describe('WonderBook app shell', () => {
 
     await trigger.click();
     await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
+    const discoveryBackdrop = await dialog.evaluate((panel) => {
+      const style = getComputedStyle(panel.parentElement!);
+      return {
+        background: style.backgroundColor,
+        backdropFilter: style.backdropFilter,
+      };
+    });
+    expect(discoveryBackdrop.background).toBe('rgba(0, 0, 0, 0)');
+    expect(discoveryBackdrop.backdropFilter).toBe('none');
     await expect(dialog.getByText(todaysDiscovery().facts[0])).toBeVisible();
 
     await page.goBack();
