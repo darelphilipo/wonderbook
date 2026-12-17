@@ -24,11 +24,12 @@ import { MyEntries } from './MyEntries';
 /** Local page key. T4 will move this into SQLite without wiping saved art. */
 const NOTEBOOK_KEY = 'wonderbook.notebook.v1';
 
-/** Older lines fall off past this so one saved page stays small and fast. */
-const MAX_STROKES = 240;
-
 /** Wait until the finger lifts and pauses before writing the page. */
 const SAVE_DELAY_MS = 350;
+
+/** Saved points are rounded and tiny moves dropped so pages stay small. */
+const POINT_DECIMALS = 4;
+const MIN_POINT_DISTANCE = 0.002;
 
 /** The light gray pencil for a first sketch before final lines. */
 const SKETCH_INK = '#a99f91';
@@ -142,7 +143,7 @@ function readPage(): Page {
       ? (parsed!.paper as string)
       : blank.paper;
     const strokes = Array.isArray(parsed?.strokes)
-      ? parsed!.strokes.filter(isStroke).slice(-MAX_STROKES)
+      ? parsed!.strokes.filter(isStroke)
       : [];
     return { paper, strokes };
   } catch {
@@ -150,13 +151,54 @@ function readPage(): Page {
   }
 }
 
-/** Returns false when the WebView blocks storage, so the page can say so. */
-function writePage(page: Page): boolean {
+function roundPoint(value: number): number {
+  const factor = 10 ** POINT_DECIMALS;
+  return Math.round(value * factor) / factor;
+}
+
+/** Round saved points and drop near-duplicate ones without capping strokes. */
+function compactPage(page: Page): Page {
+  return {
+    paper: page.paper,
+    strokes: page.strokes.map((stroke) => {
+      const points: Point[] = [];
+      for (const point of stroke.points) {
+        const rounded = { x: roundPoint(point.x), y: roundPoint(point.y) };
+        const last = points[points.length - 1];
+        if (
+          last &&
+          Math.hypot(rounded.x - last.x, rounded.y - last.y) <
+            MIN_POINT_DISTANCE
+        ) {
+          continue;
+        }
+        points.push(rounded);
+      }
+      return { ...stroke, points };
+    }),
+  };
+}
+
+type WriteResult = 'ok' | 'full' | 'unavailable';
+
+function isQuotaError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const candidate = error as { name?: string; code?: number };
+  return (
+    candidate.name === 'QuotaExceededError' ||
+    candidate.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+    candidate.code === 22 ||
+    candidate.code === 1014
+  );
+}
+
+/** Only a full storage quota should show the save-failed message. */
+function writePage(page: Page): WriteResult {
   try {
-    window.localStorage.setItem(NOTEBOOK_KEY, JSON.stringify(page));
-    return true;
-  } catch {
-    return false;
+    window.localStorage.setItem(NOTEBOOK_KEY, JSON.stringify(compactPage(page)));
+    return 'ok';
+  } catch (error) {
+    return isQuotaError(error) ? 'full' : 'unavailable';
   }
 }
 
@@ -376,6 +418,10 @@ export function FieldNotebook() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const draftRef = useRef<Stroke | null>(null);
   const firstSaveRef = useRef(true);
+  const pageRef = useRef(page);
+  pageRef.current = page;
+  const pendingSaveRef = useRef(false);
+  const saveTimerRef = useRef<number | null>(null);
 
   const closeNewCard = useCallback(() => setNewCardOpen(false), []);
   const closeCard = useCallback(() => {
@@ -384,18 +430,56 @@ export function FieldNotebook() {
   }, []);
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
 
+  const flushPendingSave = useCallback((updateState: boolean) => {
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+    if (!pendingSaveRef.current) return;
+    pendingSaveRef.current = false;
+    const result = writePage(pageRef.current);
+    if (updateState) {
+      setSaveState(result === 'full' ? 'error' : 'saved');
+    }
+  }, []);
+
   // Autosave after each stroke or paper change, debounced.
   useEffect(() => {
     if (firstSaveRef.current) {
       firstSaveRef.current = false;
       return;
     }
+    pendingSaveRef.current = true;
     setSaveState('saving');
-    const timer = window.setTimeout(() => {
-      setSaveState(writePage(page) ? 'saved' : 'error');
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+    }
+    saveTimerRef.current = window.setTimeout(() => {
+      saveTimerRef.current = null;
+      pendingSaveRef.current = false;
+      const result = writePage(page);
+      setSaveState(result === 'full' ? 'error' : 'saved');
     }, SAVE_DELAY_MS);
-    return () => window.clearTimeout(timer);
   }, [page]);
+
+  // Never lose a stroke drawn just before switching tabs or hiding the app.
+  useEffect(() => {
+    const handlePageHide = () => flushPendingSave(true);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') flushPendingSave(true);
+    };
+    window.addEventListener('pagehide', handlePageHide);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.removeEventListener('pagehide', handlePageHide);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+      flushPendingSave(false);
+    };
+  }, [flushPendingSave]);
 
   // Track the CSS box so the bitmap stays sharp on every screen size.
   useEffect(() => {
@@ -490,7 +574,7 @@ export function FieldNotebook() {
       };
       setPage((prev) => ({
         ...prev,
-        strokes: [...prev.strokes, fillStroke].slice(-MAX_STROKES),
+        strokes: [...prev.strokes, fillStroke],
       }));
       return;
     }
@@ -564,7 +648,7 @@ export function FieldNotebook() {
     }
     setPage((prev) => ({
       ...prev,
-      strokes: [...prev.strokes, draft].slice(-MAX_STROKES),
+      strokes: [...prev.strokes, draft],
     }));
   };
 

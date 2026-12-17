@@ -165,6 +165,84 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect.poll(() => strokePixel(page)).not.toEqual([255, 253, 247, 255]);
   });
 
+  test('a just-drawn stroke survives switching tabs at once', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+
+    await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+
+    // Leave the notebook before the 350ms autosave debounce can fire.
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.explore.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveCount(0);
+
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored?.strokes).toHaveLength(1);
+
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+  });
+
+  test('keeps all 260 strokes without dropping the first', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+
+    await drawStroke(page);
+    await page.evaluate((count) => {
+      const canvas = document.querySelector(
+        '[data-notebook-canvas]',
+      ) as HTMLCanvasElement | null;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      for (let index = 0; index < count; index += 1) {
+        const x = rect.left + rect.width * (0.1 + (index % 8) * 0.09);
+        const y = rect.top + rect.height * (0.1 + (Math.floor(index / 8) % 8) * 0.09);
+        const init = {
+          bubbles: true,
+          clientX: x,
+          clientY: y,
+          pointerId: 1,
+          pointerType: 'mouse',
+          button: 0,
+        };
+        canvas.dispatchEvent(new PointerEvent('pointerdown', init));
+        canvas.dispatchEvent(new PointerEvent('pointerup', init));
+      }
+    }, 259);
+
+    await expect(board).toHaveAttribute('data-notebook-strokes', '260');
+    await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
+      'data-notebook-status',
+      'saved',
+    );
+
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored.strokes).toHaveLength(260);
+    expect(stored.strokes[0].points.length).toBeGreaterThan(1);
+
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '260');
+  });
+
   test('asks before a new card and Back keeps the drawing', async ({
     page,
   }) => {
