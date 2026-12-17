@@ -96,3 +96,12 @@
 
 ## 9. Automated Design Checks
 - `e2e/design-rules.spec.ts` checks sections 5 to 8 on the main Kid Mode screens for both viewports: no kid text under 14px, no kid control under 56px, one exit per full-screen view, story text no wider than 680px, no em dashes, no parent copy. Keep it passing; if a rule must change, change this document and the spec together.
+
+## 10. Progress & Encouragement Rules
+- **Praise the Effort, Be Specific:** Say what the kid did (`You read 10 stories!`, `You finished the Space shelf!`), never empty praise like `Genius!` or praise for being smart.
+- **Progress Only Goes Up:** Stars, badges, stories read and days explored never go down. No streaks that break, no lost progress for wrong answers, no penalties for missed days.
+- **Always Show the Next Step:** Every not-yet badge shows a small, reachable goal (`3 more stories to go`). Never show padlocks, prices or buy prompts on badges.
+- **No Pressure:** No countdowns, no daily goals that can be failed, no comparing with other kids or siblings, no leaderboards.
+- **Reminders Live Inside the App:** Encouragement appears when the kid opens the app or finishes something. No push notifications, no messages outside the app.
+- **Celebrate Once, Then Get Out of the Way:** A badge celebration plays once, closes with one tap and never blocks reading. One Rex per celebration (section 7).
+- **Respect the Grown-Up's Limits:** Rewards never encourage going past the Screen-Time Timer. The Time's Up card shows today's wins, not a reason to keep going.
