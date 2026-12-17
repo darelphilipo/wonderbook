@@ -93,6 +93,7 @@
     "clearSearch": "Clear search",
     "categoriesLabel": "Pick a subject",
     "allSubjects": "All",
+    "shelfReadProgress": "{current} of {total}",
     "favorites": "My favorites",
     "surpriseMe": "Surprise Me",
     "tryThis": "Try this",

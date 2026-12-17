@@ -1887,7 +1887,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(days).toBeHidden();
   });
 
-  test('subject chips keep quiet edges with tight count badges', async ({
+  test('subject chips keep quiet edges with read progress pills', async ({
     page,
   }) => {
     await page.goto('/');
@@ -1902,10 +1902,12 @@ test.describe('WonderBook explore feature', () => {
         const style = getComputedStyle(node);
         const badge = node.querySelector('.shelf-cat__count')!;
         const label = node.querySelector('.shelf-cat__label')!;
+        const mark = node.querySelector('.shelf-cat__mark')!;
         const badgeStyle = getComputedStyle(badge);
         const chip = node.getBoundingClientRect();
         const badgeBox = badge.getBoundingClientRect();
         const labelBox = label.getBoundingClientRect();
+        const markBox = mark.getBoundingClientRect();
         return {
           borderWidth: style.borderTopWidth,
           borderColor: style.borderTopColor,
@@ -1914,12 +1916,14 @@ test.describe('WonderBook explore feature', () => {
           badgePadding: parseFloat(badgeStyle.paddingRight),
           badgeHeight: badgeBox.height,
           badgeWidth: badgeBox.width,
-          // The badge hugs the label and stays inside the tile.
-          gapFromLabel: badgeBox.left - labelBox.right,
-          rightInset: chip.right - badgeBox.right,
-          centerOffset: Math.abs(
-            badgeBox.top + badgeBox.height / 2 - (chip.top + chip.height / 2),
-          ),
+          badgeWhiteSpace: badgeStyle.whiteSpace,
+          // Progress stacks under the label, left aligned beside the medallion.
+          gapFromLabel: badgeBox.top - labelBox.bottom,
+          leftAlign: Math.abs(badgeBox.left - labelBox.left),
+          insideChip:
+            badgeBox.left >= chip.left - 0.5 &&
+            badgeBox.right <= chip.right + 0.5,
+          clearOfMark: badgeBox.left >= markBox.right - 1,
         };
       });
 
@@ -1933,17 +1937,28 @@ test.describe('WonderBook explore feature', () => {
     expect(active.borderWidth).toBe('2px');
     expect(active.borderColor).not.toBe(quiet.borderColor);
 
+    // Fresh local data shows zero reads on every shelf, with the real totals.
+    expect(active.badgeText).toBe(`0 of ${STARTER_ARTICLES.length}`);
+    expect(quiet.badgeText).toBe(
+      `0 of ${
+        STARTER_ARTICLES.filter((article) => article.category === 'space')
+          .length
+      }`,
+    );
+
     for (const chip of [active, quiet]) {
-      // Count badges stay readable (14px floor), centered and next to label.
-      expect(Number(chip.badgeText)).toBeGreaterThan(0);
+      // Progress pills stay readable (14px floor), one line, under the label.
+      expect(chip.badgeText).toMatch(/^\d+ of \d+$/);
       expect(chip.badgeFontSize).toBeGreaterThanOrEqual(14);
-      expect(chip.badgePadding).toBeLessThanOrEqual(6.5);
+      expect(chip.badgeWhiteSpace).toBe('nowrap');
+      expect(chip.badgePadding).toBeLessThanOrEqual(7.5);
       expect(chip.badgeHeight).toBeLessThanOrEqual(26);
-      expect(chip.badgeWidth).toBeLessThanOrEqual(40);
+      expect(chip.badgeWidth).toBeLessThanOrEqual(80);
       expect(chip.gapFromLabel).toBeGreaterThanOrEqual(-1);
-      expect(chip.gapFromLabel).toBeLessThanOrEqual(12);
-      expect(chip.rightInset).toBeGreaterThanOrEqual(4);
-      expect(chip.centerOffset).toBeLessThanOrEqual(2.5);
+      expect(chip.gapFromLabel).toBeLessThanOrEqual(4);
+      expect(chip.leftAlign).toBeLessThanOrEqual(1);
+      expect(chip.insideChip).toBe(true);
+      expect(chip.clearOfMark).toBe(true);
     }
 
     // Picking another subject moves the raised edge to that tile.

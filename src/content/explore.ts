@@ -1054,6 +1054,21 @@ export function countByCategory(category: ExploreCategory): number {
     .length;
 }
 
+/**
+ * How many stories on one shelf the kid has already opened, read from
+ * `wonderbook.read.v1`. The Explore shelf shows this as `2 of 6` so a kid can
+ * see progress without opening My Trophies. Unknown ids are ignored.
+ */
+export function countReadByCategory(
+  readIds: string[],
+  category: ExploreCategory,
+): number {
+  const read = new Set(readIds);
+  return STARTER_ARTICLES.filter(
+    (article) => article.category === category && read.has(article.id),
+  ).length;
+}
+
 /** How many "Keep exploring" next-read cards the reader shows. */
 export const READER_RELATED_COUNT = 2;
 

@@ -30,6 +30,7 @@ import {
   articlePhotoAlt,
   articlePhotoSrc,
   countByCategory,
+  countReadByCategory,
   earnStar,
   filterArticles,
   hasEarnedStar,
@@ -231,8 +232,17 @@ export function ExploreShelf({
           <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
             <SquaresFour weight="duotone" focusable="false" />
           </span>
-          <span className="shelf-cat__label">{copy.explore.allSubjects}</span>
-          <span className="shelf-cat__count">{STARTER_ARTICLES.length}</span>
+          <span className="shelf-cat__body">
+            <span className="shelf-cat__label">
+              {copy.explore.allSubjects}
+            </span>
+            <span className="shelf-cat__count" data-shelf-read-progress="all">
+              {format(copy.explore.shelfReadProgress, {
+                current: readIds.length,
+                total: STARTER_ARTICLES.length,
+              })}
+            </span>
+          </span>
         </button>
 
         {EXPLORE_CATEGORIES.map((id) => {
@@ -255,10 +265,20 @@ export function ExploreShelf({
               <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
                 <Icon weight="duotone" focusable="false" />
               </span>
-              <span className="shelf-cat__label">
-                {copy.explore.categories[id]}
+              <span className="shelf-cat__body">
+                <span className="shelf-cat__label">
+                  {copy.explore.categories[id]}
+                </span>
+                <span
+                  className="shelf-cat__count"
+                  data-shelf-read-progress={id}
+                >
+                  {format(copy.explore.shelfReadProgress, {
+                    current: countReadByCategory(readIds, id),
+                    total: countByCategory(id),
+                  })}
+                </span>
               </span>
-              <span className="shelf-cat__count">{countByCategory(id)}</span>
             </button>
           );
         })}

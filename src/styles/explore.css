@@ -159,9 +159,19 @@
   height: 20px;
 }
 
-.shelf-cat__label {
+/* Label + read progress stack beside the medallion, so `2 of 6` never
+   squeezes the shelf name on a 390px phone. */
+.shelf-cat__body {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.shelf-cat__label {
+  max-width: 100%;
   overflow: hidden;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -171,20 +181,18 @@
 }
 
 .shelf-cat__count {
-  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 22px;
-  margin-left: 2px;
-  padding: 1px 6px;
+  padding: 0 7px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .shelf-cat[data-active='true'] {

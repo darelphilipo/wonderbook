@@ -365,6 +365,77 @@ test.describe('WonderBook progress model', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('Explore shelf buttons show read progress on phone and tablet', async ({
+    page,
+  }) => {
+    const space = STARTER_ARTICLES.filter(
+      (article) => article.category === 'space',
+    );
+    const history = STARTER_ARTICLES.filter(
+      (article) => article.category === 'history',
+    );
+    const seeded = [animals[0].id, animals[1].id, space[0].id];
+
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(ids),
+      );
+    }, seeded);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const progress = (category: string) =>
+      shelf.locator(`[data-shelf-read-progress="${category}"]`);
+
+    await expect(progress('all')).toHaveText(
+      `3 of ${STARTER_ARTICLES.length}`,
+    );
+    await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
+    await expect(progress('space')).toHaveText(`1 of ${space.length}`);
+    await expect(progress('history')).toHaveText(`0 of ${history.length}`);
+
+    // The stacked label and `2 of 6` pill fit inside every tile on a 390px
+    // phone and a 1024px tablet, and the tile stays a compact 56px target.
+    for (const category of ['all', 'animals', 'space', 'history']) {
+      const tile = shelf.locator(`.shelf-cat[data-category="${category}"]`);
+      const fit = await tile.evaluate((node) => {
+        const label = node.querySelector('.shelf-cat__label') as HTMLElement;
+        const pill = node.querySelector('.shelf-cat__count') as HTMLElement;
+        const tileBox = node.getBoundingClientRect();
+        const pillBox = pill.getBoundingClientRect();
+        return {
+          labelClipped: label.scrollWidth > label.clientWidth + 1,
+          pillInside:
+            pillBox.left >= tileBox.left - 0.5 &&
+            pillBox.right <= tileBox.right + 0.5,
+          tileHeight: tileBox.height,
+        };
+      });
+      expect(fit.labelClipped, `${category} label fits`).toBe(false);
+      expect(fit.pillInside, `${category} progress fits`).toBe(true);
+      expect(fit.tileHeight, `${category} tile height`).toBeLessThanOrEqual(60);
+    }
+
+    // Opening a new Animals story raises its shelf count right away, and
+    // Android Back returns to Explore one level at a time.
+    const fresh = animals[2];
+    await page.locator(`[data-article-open="${fresh.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: fresh.title });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(progress('animals')).toHaveText(`3 of ${animals.length}`);
+    await expect(progress('all')).toHaveText(
+      `4 of ${STARTER_ARTICLES.length}`,
+    );
+
+    expect(copy.explore.shelfReadProgress).toBe('{current} of {total}');
+    expect(copy.explore.shelfReadProgress).not.toContain('—');
+  });
+
   test('badge copy is short, simple and free of em dashes', () => {
     for (const rule of BADGE_RULES) {
       const badge = copy.progress.badges[rule.id];
