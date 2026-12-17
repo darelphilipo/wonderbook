@@ -297,7 +297,7 @@ test.describe('WonderBook progress model', () => {
     }
   });
 
-  test('every story ends with a Story read stamp on phone and tablet', async ({
+  test('every story ends with an I read it! button on phone and tablet', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -308,71 +308,104 @@ test.describe('WonderBook progress model', () => {
     const dialog = page.getByRole('dialog', { name: article.title });
     await expect(dialog).toBeVisible();
 
-    const stamp = dialog.locator('[data-story-read-stamp]');
-    await stamp.scrollIntoViewIfNeeded();
-    await expect(stamp).toBeVisible();
-    await expect(stamp.locator('.reader__stamp-text')).toHaveText(
-      copy.explore.storyReadStamp,
-    );
-    expect(copy.explore.storyReadStamp).not.toContain('—');
+    // T-FIX13: no mid-story stamp and no automatic read mark.
+    await expect(dialog.locator('[data-story-read-stamp]')).toHaveCount(0);
+    const readIt = dialog.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await expect(readIt).toBeVisible();
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
 
-    // T-FIX11: the stamp starts as a quiet outline with no check mark.
-    await expect(stamp).toHaveAttribute('data-story-read', 'false');
-    await expect(stamp.locator('.reader__stamp-mark svg')).toHaveCount(0);
+    const button = readIt.locator('[data-read-it]');
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText(copy.explore.readItButton);
+    expect(copy.explore.readItButton).not.toContain('—');
+    expect(copy.explore.readItDone).not.toContain('—');
 
-    // The stamp closes the story text: under the word to know card and above
-    // the Quick Quiz, so a kid meets it when the reading is done.
-    const glossary = dialog.locator('[data-reader-glossary]');
-    const quiz = dialog.locator('[data-reader-quiz]');
-    const stampBox = await stamp.boundingBox();
-    const glossaryBox = await glossary.boundingBox();
-    expect(stampBox).not.toBeNull();
-    expect(glossaryBox).not.toBeNull();
-    expect(stampBox!.y).toBeGreaterThanOrEqual(
-      glossaryBox!.y + glossaryBox!.height - 1,
-    );
-    if ((await quiz.count()) > 0) {
-      const quizBox = await quiz.boundingBox();
-      expect(quizBox).not.toBeNull();
-      expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(quizBox!.y + 1);
-    }
-
-    // Answering the first quiz question earns the check mark right away.
-    await dialog.locator('[data-quiz-choice]').first().click();
-    await expect(stamp).toHaveAttribute('data-story-read', 'true');
-    await expect(stamp.locator('.reader__stamp-mark svg')).toHaveCount(1);
-
-    // The mark is a round 40px forest badge with a bold cream check.
-    const mark = await stamp.locator('.reader__stamp-mark').evaluate((node) => {
-      const style = getComputedStyle(node);
+    // The button is a full-width 56px gold primary control with a green check.
+    const buttonBox = await button.boundingBox();
+    const columnBox = await dialog.locator('.story-column').boundingBox();
+    expect(buttonBox).not.toBeNull();
+    expect(columnBox).not.toBeNull();
+    expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
+    expect(buttonBox!.width).toBeGreaterThanOrEqual(columnBox!.width - 2);
+    const buttonStyle = await button.evaluate((node) => {
       const icon = node.querySelector('svg') as SVGElement;
       return {
-        width: style.width,
-        height: style.height,
-        radius: parseFloat(style.borderTopLeftRadius),
+        background: getComputedStyle(node).backgroundImage,
+        iconColor: getComputedStyle(icon).color,
         iconWidth: icon.getBoundingClientRect().width,
       };
     });
-    expect(mark.width).toBe('40px');
-    expect(mark.height).toBe('40px');
-    expect(mark.radius).toBeGreaterThanOrEqual(20);
-    expect(mark.iconWidth).toBeGreaterThanOrEqual(20);
+    expect(buttonStyle.background).toContain('linear-gradient');
+    expect(buttonStyle.iconWidth).toBeGreaterThanOrEqual(20);
 
-    // Stamp text passes WCAG AA contrast on its parchment tint.
-    const colors = await stamp.evaluate((node) => {
-      const text = node.querySelector('.reader__stamp-text') as HTMLElement;
-      return {
-        color: getComputedStyle(text).color,
-        background: getComputedStyle(node).backgroundColor,
-      };
-    });
+    // The button sits after the Quick Quiz and just above Keep exploring.
+    const quiz = dialog.locator('[data-reader-quiz]');
+    const next = dialog.locator('[data-reader-next]');
+    const readItBox = await readIt.boundingBox();
+    expect(readItBox).not.toBeNull();
+    if ((await quiz.count()) > 0) {
+      const quizBox = await quiz.boundingBox();
+      expect(quizBox).not.toBeNull();
+      expect(readItBox!.y).toBeGreaterThanOrEqual(
+        quizBox!.y + quizBox!.height - 1,
+      );
+    }
+    if ((await next.count()) > 0) {
+      const nextBox = await next.boundingBox();
+      expect(nextBox).not.toBeNull();
+      expect(readItBox!.y + readItBox!.height).toBeLessThanOrEqual(
+        nextBox!.y + 1,
+      );
+    }
+
+    // Opening a story does not count: the read list stays empty until tapped.
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+      ),
+    ).toEqual([]);
+
+    // Tapping the button marks the story read and swaps in the calm badge.
+    await button.click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(readIt.locator('[data-read-it]')).toHaveCount(0);
+    const done = readIt.locator('[data-read-it-done]');
+    await expect(done).toBeVisible();
+    await expect(done).toHaveText(copy.explore.readItDone);
+    await expect.poll(() =>
+      page.evaluate(() =>
+        JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+      ),
+    ).toEqual([article.id]);
+
+    // The badge text passes WCAG AA contrast on its parchment card.
+    const colors = await done.evaluate((node) => ({
+      color: getComputedStyle(node).color,
+      background: getComputedStyle(node).backgroundColor,
+    }));
     expect(
       contrastRatio(colors.color, colors.background),
     ).toBeGreaterThanOrEqual(4.5);
 
-    // Android Back still closes the story after scrolling to the stamp.
+    // Android Back still closes the story after scrolling to the button.
     await page.goBack();
     await expect(dialog).toBeHidden();
+
+    // The badge stays done after a reload and there is no button to undo it.
+    await page.reload();
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const again = page.getByRole('dialog', { name: article.title });
+    await expect(again).toBeVisible();
+    const againReadIt = again.locator('[data-reader-read-it]');
+    await againReadIt.scrollIntoViewIfNeeded();
+    await expect(againReadIt).toHaveAttribute('data-story-read', 'true');
+    await expect(againReadIt.locator('[data-read-it]')).toHaveCount(0);
+    await expect(againReadIt.locator('[data-read-it-done]')).toHaveText(
+      copy.explore.readItDone,
+    );
+    await page.goBack();
+    await expect(again).toBeHidden();
   });
 
   test('Explore shelf buttons show read progress on phone and tablet', async ({
@@ -436,7 +469,7 @@ test.describe('WonderBook progress model', () => {
     const dialog = page.getByRole('dialog', { name: fresh.title });
     await expect(dialog).toBeVisible();
     await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
-    await dialog.locator('[data-quiz-choice]').first().click();
+    await dialog.locator('[data-read-it]').click();
     await expect
       .poll(() =>
         page.evaluate(
@@ -458,7 +491,7 @@ test.describe('WonderBook progress model', () => {
     expect(copy.explore.shelfReadProgress).not.toContain('—');
   });
 
-  test('open and close at once is not read, while 20s at the stamp is', async ({
+  test('open, close or wait 20s is not read, while tapping I read it! is', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -481,26 +514,45 @@ test.describe('WonderBook progress model', () => {
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: article.title });
     await expect(dialog).toBeVisible();
-    const stamp = dialog.locator('[data-story-read-stamp]');
-    await expect(stamp).toHaveAttribute('data-story-read', 'false');
+    const readIt = dialog.locator('[data-reader-read-it]');
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(progress('animals')).toHaveText(`0 of ${animals.length}`);
     expect(await storedRead()).toEqual([]);
 
-    // Open again, wait 20 seconds, then reach the stamp: now it is read.
+    // Open again, wait 20 seconds and scroll to the button: still not read
+    // until the kid taps it.
     await page.locator(`[data-article-open="${article.id}"]`).click();
     await expect(dialog).toBeVisible();
-    await expect(stamp).toHaveAttribute('data-story-read', 'false');
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
     await page.clock.fastForward(20_000);
-    await stamp.scrollIntoViewIfNeeded();
-    await expect(stamp).toHaveAttribute('data-story-read', 'true');
-    await expect(stamp.locator('.reader__stamp-mark svg')).toHaveCount(1);
+    await readIt.scrollIntoViewIfNeeded();
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
+    await expect(dialog.locator('[data-read-it]')).toBeVisible();
+    expect(await storedRead()).toEqual([]);
+
+    // One tap on I read it! marks the story read and shows the calm badge.
+    await dialog.locator('[data-read-it]').click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(readIt.locator('[data-read-it-done]')).toBeVisible();
     await expect.poll(storedRead).toEqual([article.id]);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(progress('animals')).toHaveText(`1 of ${animals.length}`);
+
+    // The badge stays done for that story after a reload.
+    await page.reload();
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const again = page.getByRole('dialog', { name: article.title });
+    await expect(again).toBeVisible();
+    await expect(again.locator('[data-reader-read-it]')).toHaveAttribute(
+      'data-story-read',
+      'true',
+    );
+    await expect(again.locator('[data-read-it]')).toHaveCount(0);
+    await expect(again.locator('[data-read-it-done]')).toBeVisible();
   });
 
   test('the read list only grows when every story is finished', async ({
@@ -531,11 +583,12 @@ test.describe('WonderBook progress model', () => {
     await page.locator(`[data-article-open="${last.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: last.title });
     await expect(dialog).toBeVisible();
-    await dialog.locator('[data-quiz-choice]').first().click();
-    await expect(dialog.locator('[data-story-read-stamp]')).toHaveAttribute(
+    await dialog.locator('[data-read-it]').click();
+    await expect(dialog.locator('[data-reader-read-it]')).toHaveAttribute(
       'data-story-read',
       'true',
     );
+    await expect(dialog.locator('[data-read-it-done]')).toBeVisible();
     await expect
       .poll(() =>
         page.evaluate(
@@ -554,12 +607,13 @@ test.describe('WonderBook progress model', () => {
       `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
     );
 
-    // Finishing an already-read story again keeps the count at the total.
+    // Reopening an already-read story shows the calm badge with no way back.
     const again = STARTER_ARTICLES[0];
     await page.locator(`[data-article-open="${again.id}"]`).click();
     const againDialog = page.getByRole('dialog', { name: again.title });
     await expect(againDialog).toBeVisible();
-    await againDialog.locator('[data-quiz-choice]').first().click();
+    await expect(againDialog.locator('[data-read-it]')).toHaveCount(0);
+    await expect(againDialog.locator('[data-read-it-done]')).toBeVisible();
     await page.goBack();
     await expect(againDialog).toBeHidden();
     await expect(

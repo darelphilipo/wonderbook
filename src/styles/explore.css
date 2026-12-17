@@ -922,53 +922,50 @@
 /* A calm stamp at the end of the story text, so reaching the last fact earns
    a small moment. Text stays ink-primary on the parchment tint (well past
    4.5:1) and the forest mark carries the celebration color. */
-.reader__stamp {
+/* ---------- Reader: I read it! button (T-FIX13) ---------- */
+
+.reader__read-it {
+  max-width: 640px;
+  margin: 20px auto 0;
+}
+
+.reader__read-it-btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: var(--text-md);
+}
+
+.reader__read-it-btn svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.reader__read-it-check {
+  color: var(--brand-lip);
+}
+
+.reader__read-it-done {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  max-width: 640px;
-  margin: 20px auto 0;
+  min-height: 56px;
+  margin: 0;
   padding: 10px 16px;
-  border: 2px dashed var(--accent-brass-deep);
+  border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
-  background: var(--surface-sunk);
-}
-
-.reader__stamp-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: var(--brand);
-  color: var(--ink-on-header);
-}
-
-/* T-FIX11: before the story is really finished the stamp is a quiet outline
-   with no check, so opening and closing a story never earns it. */
-.reader__stamp[data-story-read='false'] {
-  border-color: var(--border-card);
-}
-
-.reader__stamp[data-story-read='false'] .reader__stamp-mark {
-  border: 2px dashed var(--accent-brass-deep);
   background: var(--surface-card);
-}
-
-.reader__stamp-mark svg {
-  width: 24px;
-  height: 24px;
-}
-
-.reader__stamp-text {
   color: var(--ink-primary);
   font-size: var(--text-md);
   font-weight: 700;
-  letter-spacing: 0.01em;
   line-height: 1.3;
+}
+
+.reader__read-it-done svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
 }
 
 /* ---------- Reader: Quick Quiz (T6a) ---------- */

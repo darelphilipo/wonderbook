@@ -27,7 +27,6 @@ import {
   EXPLORE_CATEGORIES,
   READER_FONT_SCALES,
   STARTER_ARTICLES,
-  STORY_READ_DWELL_MS,
   articlePhotoAlt,
   articlePhotoSrc,
   countByCategory,
@@ -516,59 +515,26 @@ function ArticleReader({
   const [storyRead, setStoryRead] = useState(isRead);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
-  const stampRef = useRef<HTMLParagraphElement>(null);
   const readRef = useRef(isRead);
-  const dwellDoneRef = useRef(false);
-  const stampVisibleRef = useRef(false);
 
+  // T-FIX13: the kid's own tap on "I read it!" marks the story read. The list
+  // only grows, so a finished story never goes back to unread.
   const markReadNow = useCallback(() => {
     if (readRef.current) return;
     readRef.current = true;
-    dwellDoneRef.current = true;
     setStoryRead(true);
-    // T-FIX11: the soft stamp chime plays only at the moment it is earned.
-    playSound('discovery-twinkle');
+    playSound('celebration');
     onMarkRead(article.id);
   }, [article.id, onMarkRead]);
 
   // A story swap should not leave the text-size popover or a photo lightbox
-  // open over the new one, and each story counts fresh read time.
+  // open over the new one.
   useEffect(() => {
     readRef.current = isRead;
     setStoryRead(isRead);
-    dwellDoneRef.current = false;
-    stampVisibleRef.current = false;
     setSizeOpen(false);
     setPhotoOpen(false);
   }, [article.id]);
-
-  // A story counts as read only after it has stayed open for 20 seconds.
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      dwellDoneRef.current = true;
-      if (stampVisibleRef.current) markReadNow();
-    }, STORY_READ_DWELL_MS);
-    return () => window.clearTimeout(timer);
-  }, [article.id, markReadNow]);
-
-  // Reaching the Story read stamp (at least half visible) completes the read.
-  useEffect(() => {
-    if (storyRead) return;
-    const stamp = stampRef.current;
-    if (!stamp || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (!entry) return;
-        stampVisibleRef.current =
-          entry.isIntersecting && entry.intersectionRatio >= 0.5;
-        if (stampVisibleRef.current && dwellDoneRef.current) markReadNow();
-      },
-      { threshold: [0, 0.5, 1] },
-    );
-    observer.observe(stamp);
-    return () => observer.disconnect();
-  }, [article.id, markReadNow, storyRead]);
 
   useEffect(() => {
     if (!sizeOpen) return;
@@ -803,31 +769,53 @@ function ArticleReader({
           </section>
         )}
 
-        <p
-          ref={stampRef}
-          className="reader__stamp"
-          data-story-read-stamp
-          data-story-read={storyRead ? 'true' : 'false'}
-          aria-live="polite"
-        >
-          <span className="reader__stamp-mark" aria-hidden="true">
-            {storyRead && (
-              <CheckCircle weight="fill" focusable="false" />
-            )}
-          </span>
-          <span className="reader__stamp-text">
-            {copy.explore.storyReadStamp}
-          </span>
-        </p>
-
         {article.quiz && article.quiz.length > 0 && (
           <QuickQuiz
             key={article.id}
             articleId={article.id}
             questions={article.quiz}
-            onAnswerFirst={markReadNow}
           />
         )}
+
+        {/* T-FIX13: a kid's own tap finishes the story, right above the next reads. */}
+        <section
+          className="reader__read-it"
+          data-reader-read-it
+          data-story-read={storyRead ? 'true' : 'false'}
+          aria-label={copy.explore.readItButton}
+        >
+          {storyRead ? (
+            <p
+              className="reader__read-it-done"
+              data-read-it-done
+              role="status"
+              aria-live="polite"
+            >
+              <CheckCircle
+                className="reader__read-it-check"
+                weight="fill"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.explore.readItDone}</span>
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="wb-btn wb-btn--gold reader__read-it-btn"
+              data-read-it
+              onClick={markReadNow}
+            >
+              <CheckCircle
+                className="reader__read-it-check"
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.explore.readItButton}</span>
+            </button>
+          )}
+        </section>
 
         {nextStories.length > 0 && (
           <section
@@ -911,11 +899,9 @@ function shuffleChoices(previous: number[]): number[] {
 function QuickQuiz({
   articleId,
   questions,
-  onAnswerFirst,
 }: {
   articleId: string;
   questions: QuizQuestion[];
-  onAnswerFirst?: () => void;
 }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -937,8 +923,6 @@ function QuickQuiz({
 
   const choose = (originalIndex: number) => {
     if (answered) return;
-    // T-FIX11: answering the first quiz question counts the story as read.
-    if (questionIndex === 0) onAnswerFirst?.();
     // Save on the third pick before any state change or animation can freeze.
     if (isLast) {
       earnStar(articleId);

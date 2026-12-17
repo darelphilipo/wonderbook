@@ -887,9 +887,6 @@ export function saveFavorites(ids: string[]): void {
 
 const READ_KEY = 'wonderbook.read.v1';
 
-/** A story is read after 20 seconds open and reaching the Story read stamp. */
-export const STORY_READ_DWELL_MS = 20_000;
-
 /** Reads finished story ids, dropping anything the current pack no longer ships. */
 export function loadReadIds(): string[] {
   try {
