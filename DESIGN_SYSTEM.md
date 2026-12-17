@@ -1,11 +1,11 @@
-# WonderBook — Visual Design System (Encyclopedia 2000 × NatGeo Kids)
+# WonderBook: Visual Design System (Encyclopedia 2000 × NatGeo Kids)
 
 > **Goal:** Feel like a treasured, richly illustrated museum encyclopedia (classic Encarta / DK Eyewitness / NatGeo Kids), **never** a flat AI-generated SaaS template or a toddler cartoon app.
 
 ## 1. Core Visual Grammar
-- **Zero Parent Marketing Copy in Kid Mode:** Never display "100% offline", "No ads, no accounts", "Offline Field Guide", or "Shelf being stocked" on kid-facing screens. Those claims belong strictly in T3 Parent Setup and Play Store listings.
-- **Discovery-of-the-Day Hero (Top of Explore):** Lead with a framed circular real photograph (gilded/brass double border + soft drop shadow) paired with a short *"Today's Discovery"* curiosity hook and a tactile *"Read Story →"* CTA.
-- **Jewel-Toned Glossy Medallions:** Primary category cards and navigation icons sit inside circular medallions with a radial top-left gloss highlight, crisp ring border, and grounded shadow—not thin monochrome wireframes.
+- **Zero Parent Copy in Kid Mode:** Never display parent-facing claims on kid screens: marketing ("100% offline", "No ads, no accounts", "Offline Field Guide", "Shelf being stocked") and privacy or storage reassurance ("Saved on this device", "Your page stays on this device", "Nothing is saved"). Those belong in Parent Setup, Parents' Corner and the Play Store listing only.
+- **Discovery-of-the-Day Hero (Top of Explore):** Lead with a framed circular real photograph (gilded/brass double border + soft drop shadow) paired with a short *"Today's Discovery"* curiosity hook and a tactile *"Read story"* primary button (the one primary button on that card, see section 7).
+- **Jewel-Toned Glossy Medallions:** Primary category cards and navigation icons sit inside circular medallions with a radial top-left gloss highlight, crisp ring border, and grounded shadow, never thin monochrome wireframes.
 - **Tactile 3D Press States (.wb-btn):** Primary kid buttons and cards use `border: 2px solid`, a thick bottom lip (`box-shadow: 0 4px 0 <shade>`), `>= 56x56 px` touch targets, and depress (`translateY(3px)`, `box-shadow: 0 1px 0`) on `:active`.
 
 ## 2. Color Tokens (src/styles/tokens.css)
@@ -17,7 +17,7 @@
 - `--ink-primary`: `#1F1A17` | `--ink-secondary`: `#5A4E42`
 - `--accent-gold`: `#D99B26` (section eyebrows, quick-fact labels, gilded photo frame ring)
 
-### Deep Space Theme (Encarta Cosmic Navy — unlocked in T10)
+### Deep Space Theme (Encarta Cosmic Navy, unlocked in T10)
 - `--bg-canvas`: `radial-gradient(circle at 25% 15%, #1E3A6E 0%, #0D1B38 60%, #081124 100%)`
 - `--surface-card`: `rgba(19, 36, 72, 0.88)` with `1.5px solid rgba(147, 197, 253, 0.28)`
 - `--ink-primary`: `#F8FAFC` | `--accent-gold`: `#FBBF24`
@@ -54,14 +54,45 @@
     }
 
 ## 4. Commercial-Safe Open-Source Asset Rules (Strict License Allowlist)
-- **UI & Medallion Icons (T2b):** Bundle `@phosphor-icons/react` (`weight="duotone"`) and/or Microsoft Fluent Emoji Color/3D (MIT) local SVG/PNG assets—never thin monochrome wireframes or raw Unicode emojis in UI chrome.
+- **UI & Medallion Icons (T2b):** Bundle `@phosphor-icons/react` (`weight="duotone"`) and/or Microsoft Fluent Emoji Color/3D (MIT) local SVG/PNG assets, never thin monochrome wireframes or raw Unicode emojis in UI chrome.
 - **Photography & Hero Plates (T14a, T14b):** Real Wikimedia Commons (`CC0` / `PD` / `CC BY` / `CC BY-SA`), Smithsonian Open Access (`CC0`), and NASA Public Domain imagery (`.webp`, `max 800px`, EXIF stripped, zero `NC`/`ND`, zero AI art).
+- **Mascot & Brand Art (Rex, app icon):** Every mascot or brand image needs a recorded source and license in an `attribution.json` next to it, exactly like article photos. Zero AI-generated art, same as photos. Rex stays a calm field-guide companion, not a toddler cartoon.
+- **Photo Focus Point:** Any photo shown in a crop (cards, reader banner, discovery frame) sets a focus point (`photoFocus` / `object-position`) so the subject stays in view at every aspect ratio.
 - **Badges, Gear & Stamps (T6, T9):** PhyloPic (`CC0`), Arcadia Organism Library (`CC0`), Kenney UI Pack (`CC0`), and Game-icons.net (`CC BY 3.0`, credited in Parents' Corner Attribution).
 - **Offline World Map (Post-Beta):** Natural Earth / `world-atlas` (`ISC` / Public Domain).
 - **License Rule:** Never copy source code from GPL v3 projects (e.g., `encyclopedia-2000`); match only the visual grammar using clean original code + CC0/MIT/CC BY assets.
 
 ## 5. Kid UI Copy & Dialog Rules
 - **Simplest School-Kid English:** Keep all Kid Mode UI copy short, plain, and direct (e.g., "All" instead of "Everything", "Pick a topic" instead of poetic taglines). Parents' Corner may use normal adult English.
+- **Kid Words for Kid Devices:** Write for a touch screen ("tap", "draw with your finger"). Never mention a mouse, keyboard or "click".
 - **Zero Em Dashes:** Never use `—` anywhere in UI copy.
-- **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount—never `.focus()` a bottom button.
+- **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount; never `.focus()` a bottom button.
 - **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
+
+## 6. Type Scale & Reading Comfort
+- **Five Type Tokens Only:** Kid Mode text uses only the type scale tokens in `src/styles/tokens.css` (`14, 16, 19, 24, 32px`). No one-off `font-size` values in components or feature CSS.
+- **14px Floor:** Nothing a kid reads is smaller than `14px`: eyebrows, badges, counts, labels, hints and captions included.
+- **Story Text Size:** Story body text is at least `16px` (`18px` at the Explorer level, ages 6 to 8), and the reader text-size setting only ever makes it larger.
+- **Line Length:** Story prose, Quick Facts and Word to Know never run wider than about 65 characters (`max-width: 640px`) on any viewport, tablet included.
+- **The Story Is the Star:** Body text is the easiest thing to read on the page. Side boxes (Quick Facts, hints) are never bolder or larger than the body. Learning content (Word to Know definitions, quiz "Why" lines) is never smaller than the body.
+
+## 7. Buttons, Exits & Grouping
+- **Three Button Roles, One Look Each:**
+  - *Primary:* gold `.wb-btn--gold`, 3D lip. At most one per card or screen area, for the main next step.
+  - *Secondary:* cream `.wb-btn`, 3D lip, for everything else a kid taps.
+  - *Text link:* only inside cards, for "Read story" style links.
+  The same action always uses the same role and wording everywhere (for example "Read story" is a text link on every card and the primary button only on the Today's Discovery hero).
+- **One Way Out:** Full-screen views (reader, activities, Parents' Corner) show exactly one exit: `<- Back` on the left. Compact pop-ups (the locked parent gate, confirm dialogs) show exactly one exit: the 56px X. Never two visible controls that do the same thing. Android Back always closes one level (`useOverlayHistory`).
+- **Every Kid Control Is 56px:** Secondary and tiny-looking controls too (search clear, close, swatches, steppers). Visually smaller icons sit inside a 56px hit area.
+- **Group by Purpose:** Filters sit with filters (categories, favorites). Shortcuts and activities (Surprise Me, Days Old, future mini-activities) sit in their own row or card, never mixed into the filter row.
+- **Chrome Is Quieter Than Content:** The header, rail, sound and lock buttons never use the brightest color on the screen. Bright gold is reserved for the primary button.
+- **One Rex Per Screen:** At most one mascot per screen, only at moments that matter (empty states, celebrations, one teaching moment per story).
+
+## 8. Tablet Layout Rules (1024x768 and Wider)
+- **Use the Width on Purpose:** Every tablet layout either splits into panes (Explore list + story, notebook tools + canvas) or caps its content width. Never just stretch the phone layout.
+- **No Orphans or Holes:** Grids never leave an empty cell or a single wrapped item (for example 3 quiz answers go in 1 column or 3 across, never a 2x2 with a hole; swatch rows divide evenly).
+- **Header Spans the Top:** The walnut header runs the full width, above the left navigation rail.
+- **Check Both Viewports:** Every UI change is looked at on phone (390x844) and tablet (1024x768) before it ships.
+
+## 9. Automated Design Checks
+- `e2e/design-rules.spec.ts` checks sections 5 to 8 on the main Kid Mode screens for both viewports: no kid text under 14px, no kid control under 56px, one exit per full-screen view, story text no wider than 680px, no em dashes, no parent copy. Keep it passing; if a rule must change, change this document and the spec together.
