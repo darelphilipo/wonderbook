@@ -748,19 +748,21 @@
   outline-offset: 3px;
 }
 
-.story__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  /* Keep the title clear of the shared top-right X button. */
-  padding-right: 48px;
-  margin-bottom: 8px;
+/* One left edge for every story block: category, title, hooks, prose, facts,
+   quiz and next reads all sit in a centered 640px reading column. Only the
+   hero photo may stretch wider than the text. */
+.story-column {
+  width: 100%;
+  max-width: 640px;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .story__photo {
-  flex: none;
+  display: block;
   width: 96px;
   height: 96px;
+  margin-bottom: 12px;
 }
 
 .story__facts-label {

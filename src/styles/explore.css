@@ -877,6 +877,38 @@
   line-height: 1.45;
 }
 
+/* Phone: Rex peeks on his own row so definitions get the full card width
+   below him instead of squeezing into a narrow strip beside him. */
+@media (max-width: 899px) {
+  .reader__glossary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label rex'
+      'list list';
+    align-items: start;
+    column-gap: 10px;
+  }
+
+  .reader__glossary-body {
+    display: contents;
+  }
+
+  .reader__glossary-label {
+    grid-area: label;
+  }
+
+  .reader__glossary .rex--glossary {
+    grid-area: rex;
+    justify-self: end;
+    margin: -18px -4px 0 0;
+  }
+
+  .reader__glossary-list {
+    grid-area: list;
+  }
+}
+
 /* ---------- Reader: Quick Quiz (T6a) ---------- */
 
 .reader__quiz {

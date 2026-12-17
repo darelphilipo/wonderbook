@@ -656,22 +656,23 @@ function ArticleReader({
             <MagnifyingGlassPlus weight="bold" focusable="false" />
           </span>
         </button>
-        <p
-          className="overlay__eyebrow reader__eyebrow"
-          data-reader-eyebrow
-          data-category={article.category}
-        >
-          {copy.explore.categories[article.category]}
-        </p>
-        <h2
-          className="overlay__title reader__title"
-          id="article-reader-title"
-        >
-          {article.title}
-        </h2>
-        <p className="reader__hook">{article.hook}</p>
+        <div className="story-column">
+          <p
+            className="overlay__eyebrow reader__eyebrow"
+            data-reader-eyebrow
+            data-category={article.category}
+          >
+            {copy.explore.categories[article.category]}
+          </p>
+          <h2
+            className="overlay__title reader__title"
+            id="article-reader-title"
+          >
+            {article.title}
+          </h2>
+          <p className="reader__hook">{article.hook}</p>
 
-        <div className="reader__text" data-reader-text data-reader-tier={readingLevel}>
+          <div className="reader__text" data-reader-text data-reader-tier={readingLevel}>
           <p className="overlay__body reader__body" data-reader-body>
             {readerBody(article, readingLevel)}
           </p>
@@ -767,7 +768,7 @@ function ArticleReader({
             </ul>
           </section>
         )}
-
+        </div>
       </div>
       </Modal>
 

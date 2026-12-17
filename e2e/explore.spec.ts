@@ -1313,6 +1313,76 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('tablet story blocks share one centered 640px left edge', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
+    await page.goto('/');
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const blocks = await reader.evaluate((node) => {
+      const selectors = {
+        eyebrow: '[data-reader-eyebrow]',
+        title: '#article-reader-title',
+        hook: '.reader__hook',
+        prose: '[data-reader-body]',
+        facts: '[data-reader-facts]',
+        quiz: '[data-reader-quiz]',
+        next: '[data-reader-next]',
+      };
+      return Object.fromEntries(
+        Object.entries(selectors).map(([name, selector]) => {
+          const box = node.querySelector(selector)!.getBoundingClientRect();
+          return [name, { x: box.x, width: box.width }];
+        }),
+      ) as Record<string, { x: number; width: number }>;
+    });
+    for (const [name, box] of Object.entries(blocks)) {
+      expect(Math.abs(box.x - blocks.title.x), name).toBeLessThanOrEqual(2);
+      expect(box.width, name).toBeLessThanOrEqual(640.5);
+    }
+    expect(Math.abs(blocks.prose.width - 640)).toBeLessThanOrEqual(2);
+    expect(Math.abs(blocks.quiz.width - 640)).toBeLessThanOrEqual(2);
+    expect(Math.abs(blocks.next.width - 640)).toBeLessThanOrEqual(2);
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Today's Discovery story shares the same single left edge too.
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const discovery = page.getByRole('dialog');
+    await expect(discovery).toBeVisible();
+    const discoveryBlocks = await discovery.evaluate((node) => {
+      const selectors = {
+        eyebrow: '.overlay__eyebrow',
+        title: '#discovery-story-title',
+        prose: '.overlay__body',
+        facts: '.story__facts-block',
+      };
+      return Object.fromEntries(
+        Object.entries(selectors).map(([name, selector]) => {
+          const box = node.querySelector(selector)!.getBoundingClientRect();
+          return [name, { x: box.x, width: box.width }];
+        }),
+      ) as Record<string, { x: number; width: number }>;
+    });
+    for (const [name, box] of Object.entries(discoveryBlocks)) {
+      expect(
+        Math.abs(box.x - discoveryBlocks.title.x),
+        name,
+      ).toBeLessThanOrEqual(2);
+    }
+    expect(Math.abs(discoveryBlocks.prose.width - 640)).toBeLessThanOrEqual(2);
+    await page.goBack();
+    await expect(discovery).toBeHidden();
+  });
+
   test('empty search offers tappable story ideas that show real stories', async ({
     page,
   }, testInfo) => {
@@ -2263,7 +2333,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('reader shows a Word to know glossary that search can reach', async ({
     page,
-  }) => {
+  }, testInfo) => {
     // Every Starter story ships at least one word, so no reader ends empty.
     for (const article of STARTER_ARTICLES) {
       expect(article.glossary?.length, article.id).toBeGreaterThan(0);
@@ -2393,6 +2463,19 @@ test.describe('WonderBook explore feature', () => {
         peekBox!.y < itemBox!.y + itemBox!.height &&
         itemBox!.y < peekBox!.y + peekBox!.height;
       expect(overlaps).toBe(false);
+    }
+
+    // On a phone, Rex peeks above the list so definitions get the full width.
+    if (testInfo.project.name === 'phone') {
+      const listBox = await card.locator('.reader__glossary-list').boundingBox();
+      const meaningBox = await card
+        .locator('.reader__glossary-meaning')
+        .first()
+        .boundingBox();
+      expect(listBox).not.toBeNull();
+      expect(meaningBox).not.toBeNull();
+      expect(listBox!.y).toBeGreaterThanOrEqual(peekBox!.y + peekBox!.height - 1);
+      expect(meaningBox!.width).toBeGreaterThan(cardBox!.width - 50);
     }
 
     // Back steps out of the story instead of leaving the app.

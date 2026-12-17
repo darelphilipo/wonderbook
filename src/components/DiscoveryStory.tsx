@@ -42,7 +42,7 @@ export function DiscoveryStory({
         </div>
       }
     >
-      <div className="story__head" data-discovery-story={story.id}>
+      <div className="story-column" data-discovery-story={story.id}>
         <img
           className="story__photo wb-hero-frame"
           src={story.photoSrc}
@@ -50,24 +50,23 @@ export function DiscoveryStory({
           width="120"
           height="120"
         />
-        <div>
-          <p className="overlay__eyebrow">{copy.discovery.eyebrow}</p>
-          <h2 className="overlay__title" id="discovery-story-title">
-            {story.title}
-          </h2>
+        <p className="overlay__eyebrow">{copy.discovery.eyebrow}</p>
+        <h2 className="overlay__title" id="discovery-story-title">
+          {story.title}
+        </h2>
+
+        <p className="overlay__body">{body}</p>
+        <div className="story__facts-block">
+          <p className="story__facts-label">{copy.discovery.factsLabel}</p>
+          <ul className="story__facts">
+            {story.facts.map((fact) => (
+              <li key={fact} className="story__fact">
+                {fact}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      <p className="overlay__body">{body}</p>
-
-      <p className="story__facts-label">{copy.discovery.factsLabel}</p>
-      <ul className="story__facts">
-        {story.facts.map((fact) => (
-          <li key={fact} className="story__fact">
-            {fact}
-          </li>
-        ))}
-      </ul>
     </Modal>
   );
 }
