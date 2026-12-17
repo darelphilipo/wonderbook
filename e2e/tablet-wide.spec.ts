@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
@@ -141,5 +142,28 @@ test.describe('WonderBook wide tablet layout', () => {
     await page.goBack();
     await expect(dialog).toHaveCount(0);
     await expect(shelf).toBeVisible();
+  });
+
+  test('passes WCAG 2.x AA checks at 1280x800', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    const { violations } = await new AxeBuilder({ page })
+      .withTags([
+        'wcag2a',
+        'wcag2aa',
+        'wcag21a',
+        'wcag21aa',
+        'wcag22a',
+        'wcag22aa',
+        'best-practice',
+      ])
+      .analyze();
+    expect(
+      violations,
+      violations
+        .map((violation) => `${violation.id} x${violation.nodes.length}`)
+        .join(', '),
+    ).toEqual([]);
   });
 });

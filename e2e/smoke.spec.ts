@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { TAB_IDS, VISIBLE_TAB_IDS, isTabReady } from '../src/tabs';
@@ -371,6 +372,66 @@ test.describe('WonderBook app shell', () => {
       'data-exit-requested',
       'true',
     );
+  });
+
+  test('passes WCAG 2.x AA accessibility checks', async ({ page }) => {
+    const wcagTags = [
+      'wcag2a',
+      'wcag2aa',
+      'wcag21a',
+      'wcag21aa',
+      'wcag22a',
+      'wcag22aa',
+      'best-practice',
+    ];
+    const expectNoViolations = async (label: string) => {
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(wcagTags)
+        .analyze();
+      const summary = violations
+        .map((violation) => `${violation.id} x${violation.nodes.length}`)
+        .join(', ');
+      expect(violations, `${label}: ${summary}`).toEqual([]);
+    };
+
+    // First-launch grown-up setup uses its own screen with no Kid Mode chrome.
+    await page.goto('/?setup=1');
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await expectNoViolations('first-launch setup');
+
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expectNoViolations('explore shelf');
+
+    const discovery = todaysDiscovery();
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const story = page.getByRole('dialog', { name: discovery.title });
+    await expect(story).toBeVisible();
+    await expectNoViolations('discovery story');
+    await page.goBack();
+    await expect(story).toBeHidden();
+
+    const article = STARTER_ARTICLES[0];
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expect(reader).toBeVisible();
+    await expectNoViolations('story reader');
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+    await expectNoViolations('parents gate');
+
+    const input = gate.getByRole('textbox');
+    const question = await gate.locator('label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+    await gate.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expectNoViolations('parents corner');
   });
 
   test('loads with zero third-party network requests', async ({ page }) => {

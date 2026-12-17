@@ -142,7 +142,7 @@
   padding: 2px 9px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--level-light) 16%, var(--surface-card));
-  color: var(--level-dark);
+  color: var(--level-lip);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;

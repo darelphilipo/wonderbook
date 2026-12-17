@@ -510,7 +510,7 @@
 }
 
 .tabbar__button.is-active .tabbar__label {
-  color: var(--medallion-dark);
+  color: var(--medallion-lip);
 }
 
 .tabbar__label {
