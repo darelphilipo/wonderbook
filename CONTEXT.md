@@ -21,20 +21,21 @@
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
-  - `wonderbook.read.v1` (`src/content/explore.ts`): opened story IDs for Surprise Me, reset after all 12 are read.
+  - `wonderbook.read.v1` (`src/content/explore.ts`): finished story IDs, only grows (20s at stamp or first quiz answer).
+  - `wonderbook.surprise.v1` (`src/content/explore.ts`): Surprise Me cycle IDs (shared with T-RECO1).
   - `wonderbook.stars.v1` (`src/content/explore.ts`): saved Quick Quiz story star IDs.
   - `wonderbook.reader.v1`: `{ scaleIndex }` (`0.9 / 1 / 1.15 / 1.3 rem`).
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: current page; `wonderbook.notebook.migrated.v1`: migration flag; saved drawings in IndexedDB `wonderbook-notebook` (`pages`, 600px thumbs, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
   - `wonderbook.readinglog.v1` (local-day seconds/profile, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; newer day resets, stored future day falls back to a fresh today).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back. `useBackExitGuard()` hints on 1st root Back, exits via `App.exitApp()`/`data-exit-requested` on 2nd in 2s. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only. Full-screen exits use left `<- Back`; dialogs a 56px X.
+- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back. `useBackExitGuard()` hints on 1st root Back, exits via `App.exitApp()`/`data-exit-requested` on 2nd in 2s. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only. Full-screen uses left `<- Back`; dialogs a 56px X.
 - **Photo Lightbox (`PhotoLightbox.tsx`, T5b-2):** Hero tap opens a dark Back-aware zoom plate (double-tap 2.5x, pinch 4x, clamped pan) with caption + credit.
-- **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px, facts, `Aa`); Discovery refreshes past midnight; word-start search; heart favorites; 56px Surprise Me; gold primary + cream ghost; Days Old card; shelf tiles show `2 of 6` reads; 640px column; `photoFocus`, one Rex, no privacy copy.
+- **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px, facts, `Aa`); Discovery refreshes daily; word-start search; heart favorites; 56px Surprise Me; Days Old card; shelf tiles show `2 of 6` reads; 640px column; `photoFocus`, one Rex.
 - **Quick Quiz (T6a/T-MASCOT1c):** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Field Notebook (T9c-2):** autosave, 60 IndexedDB pages, Fact Cards optional drawing pageId, My entries picture or medallion, Keep drawing, two-tap delete.
-- **Parents' Corner (`ParentsGate.tsx`, `ParentSetup.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest, `wonderbook.gate.v1`) opens reading level, text size, 7-day Reading Log, Screen-Time Timer (Off/15/30/45m), Back-aware Privacy Policy/Attribution and two-step Reset (`wonderbook.*` + IndexedDB pages).
+- **Parents' Corner (`ParentsGate.tsx`, `ParentSetup.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, 7-day Reading Log, Screen-Time Timer (Off/15/30/45m), Back-aware Privacy Policy/Attribution and two-step Reset (`wonderbook.*` + IndexedDB pages).
 - **Reading Log & Timer (T11b/T-FIX10):** `useReadingTime` counts story-open seconds and shows Back-aware `TimeUp` after limit + 60s grace; extra time unlocks instantly; a future `dateKey` resets to today instead of locking the kid out.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (T17):** `DaysOld.tsx` + `content/daysOld.ts`: local calendar math, 56px steppers, birthday fact, no saving, Back-aware.
-- **Progress & Trophies (T-PROG1/2/3a):** `progress.ts` 16 badges (`wonderbook.badges.v1`); gold header star opens Back-aware `MyTrophies.tsx` (stats, shelves, badges); each story ends with a `Story read!` stamp.
+- **Progress & Trophies (T-PROG1/2/3a/T-FIX11):** `progress.ts` 16 badges (`wonderbook.badges.v1`); gold header star opens `MyTrophies.tsx` (stats, shelves, badges); `Story read!` stamp shows its check + soft chime only when earned.

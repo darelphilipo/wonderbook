@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX11 (Read Means Read):** Two bugs in `src/content/explore.ts` and `ExploreShelf.tsx`: (1) `showArticle` marks a story read the moment it opens, so tapping in and straight back counts toward stories read, badges and shelf progress. Count a story as read only when the kid reaches the `Story read!` stamp (IntersectionObserver, at least 50% visible) after the story has been open at least 20 seconds, or answers its first quiz question; show the stamp's check and play the soft sound only at that moment. (2) `markStoryRead` resets `wonderbook.read.v1` to one id once every story is read, so My Trophies counts drop (for example 12 to 1), breaking DESIGN_SYSTEM.md section 10. Keep `read.v1` as a permanent list that only grows, and move the Surprise Me cycle to its own list (`wonderbook.surprise.v1`, shared with T-RECO1). Playwright tests: open and close at once (not read); scroll to the stamp after 20s (read); read all stories (count stays at the total). Phone + tablet.
 - [ ] **T-CLEANUP:** Consolidate overlapping Playwright specs (currently 11 files, 25s) into domain files (smoke, explore, sounds, top10, notebook, parents) and prune redundant tests without losing coverage.
 - [ ] **T9c-4 (Explorer Stamps):** Each story a kid finishes unlocks a round photo stamp of its topic (cut from the story photo, no new assets). In the Field Notebook, a `Stamps` button opens the kid's stamps; tapping one places it on the page, where it can be dragged and sized with two fingers, and it is saved with the page strokes. Unearned stamps show as soft outlines with `Read the story to get this stamp`, never padlocks. Dual-viewport tests.
 - [ ] **T6b:** Build the **4-Constellation Star Chart** (Animals/Space/History/Dinosaurs constellations that light up star-by-star, shown inside My Trophies (T-PROG2), from `wonderbook.stars.v1` as Quick Quizzes are completed, unlocking the central Wonder Star); T6a Quick Quiz + local stars are live.
@@ -35,6 +34,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-FIX11:** Stories count as read only after 20s at the visible stamp or a first quiz answer; `read.v1` only grows and Surprise Me uses `wonderbook.surprise.v1`; progress spec 18 pass.
 - [x] **T-PROG3b:** Explore shelf tiles now show `2 of 6` read progress under each subject label from `wonderbook.read.v1`; progress spec 14 pass on phone + tablet.
 - [x] **T-PROG3a:** Every story ends with a calm `Story read!` stamp (40px forest check mark, ink text on a dashed parchment tag) above the quiz; progress spec 12 pass on phone + tablet, smoke AA 24 pass.
 - [x] **T-PROG2:** Added a 56px gold header star count that opens a Back-aware `MyTrophies.tsx` with stats, shelf progress bars and a 16-badge shelf; trophies spec 6 pass.

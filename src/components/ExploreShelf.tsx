@@ -27,6 +27,7 @@ import {
   EXPLORE_CATEGORIES,
   READER_FONT_SCALES,
   STARTER_ARTICLES,
+  STORY_READ_DWELL_MS,
   articlePhotoAlt,
   articlePhotoSrc,
   countByCategory,
@@ -37,13 +38,15 @@ import {
   loadFavorites,
   loadReadIds,
   loadReaderSettings,
+  loadSurpriseIds,
   markStoryRead,
-  pickUnreadArticle,
+  pickSurpriseStory,
   readerBody,
   relatedStories,
   saveFavorites,
   saveReadIds,
   saveReaderSettings,
+  saveSurpriseIds,
   type ExploreArticle,
   type ExploreCategory,
   type QuizQuestion,
@@ -93,6 +96,8 @@ export function ExploreShelf({
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
+  const [surpriseIds, setSurpriseIds] =
+    useState<string[]>(loadSurpriseIds);
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
   const [daysOldOpen, setDaysOldOpen] = useState(false);
 
@@ -134,16 +139,25 @@ export function ExploreShelf({
     }
     playSound('story-open');
     void hapticTap();
-    const nextRead = markStoryRead(readIds, id);
-    if (nextRead !== readIds) {
-      saveReadIds(nextRead);
-      setReadIds(nextRead);
-    }
     setOpenArticleId(id);
   };
 
+  const markRead = useCallback((id: string) => {
+    setReadIds((current) => {
+      const next = markStoryRead(current, id);
+      if (next === current) return current;
+      saveReadIds(next);
+      return next;
+    });
+  }, []);
+
   const surpriseMe = () => {
-    const article = pickUnreadArticle(readIds);
+    const { article, nextSurpriseIds } = pickSurpriseStory(
+      readIds,
+      surpriseIds,
+    );
+    saveSurpriseIds(nextSurpriseIds);
+    setSurpriseIds(nextSurpriseIds);
     showArticle(article.id);
   };
 
@@ -454,7 +468,9 @@ export function ExploreShelf({
           article={activeArticle}
           readingLevel={readingLevel}
           isFavorite={favorites.includes(activeArticle.id)}
+          isRead={readIds.includes(activeArticle.id)}
           onToggleFavorite={() => toggleFavorite(activeArticle.id)}
+          onMarkRead={markRead}
           onOpenArticle={showArticle}
           onClose={closeArticle}
         />
@@ -475,7 +491,9 @@ type ArticleReaderProps = {
   article: ExploreArticle;
   readingLevel: ReadingLevel;
   isFavorite: boolean;
+  isRead: boolean;
   onToggleFavorite: () => void;
+  onMarkRead: (id: string) => void;
   onOpenArticle: (id: string) => void;
   onClose: () => void;
 };
@@ -484,7 +502,9 @@ function ArticleReader({
   article,
   readingLevel,
   isFavorite,
+  isRead,
   onToggleFavorite,
+  onMarkRead,
   onOpenArticle,
   onClose,
 }: ArticleReaderProps) {
@@ -493,15 +513,62 @@ function ArticleReader({
   );
   const [sizeOpen, setSizeOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [storyRead, setStoryRead] = useState(isRead);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
+  const stampRef = useRef<HTMLParagraphElement>(null);
+  const readRef = useRef(isRead);
+  const dwellDoneRef = useRef(false);
+  const stampVisibleRef = useRef(false);
+
+  const markReadNow = useCallback(() => {
+    if (readRef.current) return;
+    readRef.current = true;
+    dwellDoneRef.current = true;
+    setStoryRead(true);
+    // T-FIX11: the soft stamp chime plays only at the moment it is earned.
+    playSound('discovery-twinkle');
+    onMarkRead(article.id);
+  }, [article.id, onMarkRead]);
 
   // A story swap should not leave the text-size popover or a photo lightbox
-  // open over the new one.
+  // open over the new one, and each story counts fresh read time.
   useEffect(() => {
+    readRef.current = isRead;
+    setStoryRead(isRead);
+    dwellDoneRef.current = false;
+    stampVisibleRef.current = false;
     setSizeOpen(false);
     setPhotoOpen(false);
   }, [article.id]);
+
+  // A story counts as read only after it has stayed open for 20 seconds.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      dwellDoneRef.current = true;
+      if (stampVisibleRef.current) markReadNow();
+    }, STORY_READ_DWELL_MS);
+    return () => window.clearTimeout(timer);
+  }, [article.id, markReadNow]);
+
+  // Reaching the Story read stamp (at least half visible) completes the read.
+  useEffect(() => {
+    if (storyRead) return;
+    const stamp = stampRef.current;
+    if (!stamp || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        stampVisibleRef.current =
+          entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        if (stampVisibleRef.current && dwellDoneRef.current) markReadNow();
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+    observer.observe(stamp);
+    return () => observer.disconnect();
+  }, [article.id, markReadNow, storyRead]);
 
   useEffect(() => {
     if (!sizeOpen) return;
@@ -736,9 +803,17 @@ function ArticleReader({
           </section>
         )}
 
-        <p className="reader__stamp" data-story-read-stamp>
+        <p
+          ref={stampRef}
+          className="reader__stamp"
+          data-story-read-stamp
+          data-story-read={storyRead ? 'true' : 'false'}
+          aria-live="polite"
+        >
           <span className="reader__stamp-mark" aria-hidden="true">
-            <CheckCircle weight="fill" focusable="false" />
+            {storyRead && (
+              <CheckCircle weight="fill" focusable="false" />
+            )}
           </span>
           <span className="reader__stamp-text">
             {copy.explore.storyReadStamp}
@@ -750,6 +825,7 @@ function ArticleReader({
             key={article.id}
             articleId={article.id}
             questions={article.quiz}
+            onAnswerFirst={markReadNow}
           />
         )}
 
@@ -835,9 +911,11 @@ function shuffleChoices(previous: number[]): number[] {
 function QuickQuiz({
   articleId,
   questions,
+  onAnswerFirst,
 }: {
   articleId: string;
   questions: QuizQuestion[];
+  onAnswerFirst?: () => void;
 }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -859,6 +937,8 @@ function QuickQuiz({
 
   const choose = (originalIndex: number) => {
     if (answered) return;
+    // T-FIX11: answering the first quiz question counts the story as read.
+    if (questionIndex === 0) onAnswerFirst?.();
     // Save on the third pick before any state change or animation can freeze.
     if (isLast) {
       earnStar(articleId);

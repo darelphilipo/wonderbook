@@ -947,6 +947,17 @@
   color: var(--ink-on-header);
 }
 
+/* T-FIX11: before the story is really finished the stamp is a quiet outline
+   with no check, so opening and closing a story never earns it. */
+.reader__stamp[data-story-read='false'] {
+  border-color: var(--border-card);
+}
+
+.reader__stamp[data-story-read='false'] .reader__stamp-mark {
+  border: 2px dashed var(--accent-brass-deep);
+  background: var(--surface-card);
+}
+
 .reader__stamp-mark svg {
   width: 24px;
   height: 24px;

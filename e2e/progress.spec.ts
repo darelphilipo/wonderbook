@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { STARTER_ARTICLES } from '../src/content/explore';
+import { STARTER_ARTICLES, markStoryRead } from '../src/content/explore';
 import {
   BADGES_KEY,
   BADGE_RULES,
@@ -315,6 +315,10 @@ test.describe('WonderBook progress model', () => {
     );
     expect(copy.explore.storyReadStamp).not.toContain('—');
 
+    // T-FIX11: the stamp starts as a quiet outline with no check mark.
+    await expect(stamp).toHaveAttribute('data-story-read', 'false');
+    await expect(stamp.locator('.reader__stamp-mark svg')).toHaveCount(0);
+
     // The stamp closes the story text: under the word to know card and above
     // the Quick Quiz, so a kid meets it when the reading is done.
     const glossary = dialog.locator('[data-reader-glossary]');
@@ -331,6 +335,11 @@ test.describe('WonderBook progress model', () => {
       expect(quizBox).not.toBeNull();
       expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(quizBox!.y + 1);
     }
+
+    // Answering the first quiz question earns the check mark right away.
+    await dialog.locator('[data-quiz-choice]').first().click();
+    await expect(stamp).toHaveAttribute('data-story-read', 'true');
+    await expect(stamp.locator('.reader__stamp-mark svg')).toHaveCount(1);
 
     // The mark is a round 40px forest badge with a bold cream check.
     const mark = await stamp.locator('.reader__stamp-mark').evaluate((node) => {
@@ -419,12 +428,24 @@ test.describe('WonderBook progress model', () => {
       expect(fit.tileHeight, `${category} tile height`).toBeLessThanOrEqual(60);
     }
 
-    // Opening a new Animals story raises its shelf count right away, and
-    // Android Back returns to Explore one level at a time.
+    // Finishing a new Animals story raises its shelf count, and Android Back
+    // returns to Explore one level at a time.
     const fresh = animals[2];
     await page.locator(`[data-article-open="${fresh.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: fresh.title });
     await expect(dialog).toBeVisible();
+    await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
+    await dialog.locator('[data-quiz-choice]').first().click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            JSON.parse(
+              localStorage.getItem('wonderbook.read.v1') ?? '[]',
+            ) as string[],
+        ),
+      )
+      .toContain(fresh.id);
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(progress('animals')).toHaveText(`3 of ${animals.length}`);
@@ -434,6 +455,125 @@ test.describe('WonderBook progress model', () => {
 
     expect(copy.explore.shelfReadProgress).toBe('{current} of {total}');
     expect(copy.explore.shelfReadProgress).not.toContain('—');
+  });
+
+  test('open and close at once is not read, while 20s at the stamp is', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.clock.install();
+    await page.goto('/');
+
+    const article = animals[0];
+    const shelf = page.locator('[data-explore-shelf]');
+    const progress = (category: string) =>
+      shelf.locator(`[data-shelf-read-progress="${category}"]`);
+    const storedRead = () =>
+      page.evaluate(
+        () =>
+          JSON.parse(
+            localStorage.getItem('wonderbook.read.v1') ?? '[]',
+          ) as string[],
+      );
+
+    // Open and close at once: the story is not counted as read.
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+    const stamp = dialog.locator('[data-story-read-stamp]');
+    await expect(stamp).toHaveAttribute('data-story-read', 'false');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(progress('animals')).toHaveText(`0 of ${animals.length}`);
+    expect(await storedRead()).toEqual([]);
+
+    // Open again, wait 20 seconds, then reach the stamp: now it is read.
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    await expect(dialog).toBeVisible();
+    await expect(stamp).toHaveAttribute('data-story-read', 'false');
+    await page.clock.fastForward(20_000);
+    await stamp.scrollIntoViewIfNeeded();
+    await expect(stamp).toHaveAttribute('data-story-read', 'true');
+    await expect(stamp.locator('.reader__stamp-mark svg')).toHaveCount(1);
+    await expect.poll(storedRead).toEqual([article.id]);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(progress('animals')).toHaveText(`1 of ${animals.length}`);
+  });
+
+  test('the read list only grows when every story is finished', async ({
+    page,
+  }) => {
+    // Pure check: finishing all stories keeps every id and never resets.
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    let running: string[] = [];
+    for (const id of allIds) running = markStoryRead(running, id);
+    expect(running).toEqual(allIds);
+    expect(markStoryRead(running, allIds[0])).toEqual(allIds);
+
+    // UI check: finish the last unread story with a quiz answer.
+    const last = STARTER_ARTICLES[STARTER_ARTICLES.length - 1];
+    const seeded = allIds.filter((id) => id !== last.id);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seeded);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(`11 of ${STARTER_ARTICLES.length}`);
+
+    await page.locator(`[data-article-open="${last.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: last.title });
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-quiz-choice]').first().click();
+    await expect(dialog.locator('[data-story-read-stamp]')).toHaveAttribute(
+      'data-story-read',
+      'true',
+    );
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (JSON.parse(
+              localStorage.getItem('wonderbook.read.v1') ?? '[]',
+            ) as string[]).length,
+        ),
+      )
+      .toBe(STARTER_ARTICLES.length);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(
+      `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
+    );
+
+    // Finishing an already-read story again keeps the count at the total.
+    const again = STARTER_ARTICLES[0];
+    await page.locator(`[data-article-open="${again.id}"]`).click();
+    const againDialog = page.getByRole('dialog', { name: again.title });
+    await expect(againDialog).toBeVisible();
+    await againDialog.locator('[data-quiz-choice]').first().click();
+    await page.goBack();
+    await expect(againDialog).toBeHidden();
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(
+      `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
+    );
+    const stored = await page.evaluate(
+      () =>
+        JSON.parse(
+          localStorage.getItem('wonderbook.read.v1') ?? '[]',
+        ) as string[],
+    );
+    expect(new Set(stored)).toEqual(new Set(allIds));
+    expect(stored).toHaveLength(allIds.length);
   });
 
   test('badge copy is short, simple and free of em dashes', () => {

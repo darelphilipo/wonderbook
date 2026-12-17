@@ -887,7 +887,10 @@ export function saveFavorites(ids: string[]): void {
 
 const READ_KEY = 'wonderbook.read.v1';
 
-/** Reads opened story ids, dropping anything the current pack no longer ships. */
+/** A story is read after 20 seconds open and reaching the Story read stamp. */
+export const STORY_READ_DWELL_MS = 20_000;
+
+/** Reads finished story ids, dropping anything the current pack no longer ships. */
 export function loadReadIds(): string[] {
   try {
     const raw = window.localStorage.getItem(READ_KEY);
@@ -918,16 +921,44 @@ export function saveReadIds(ids: string[]): void {
 }
 
 /**
- * Adds a story to the read list. When that finishes the whole shelf, the list
- * starts a fresh cycle with this story, so Surprise Me keeps finding new reads.
+ * Adds a finished story to the permanent read list. The list only grows, so
+ * My Trophies and shelf progress never drop back to 1 after the last story.
  */
 export function markStoryRead(readIds: string[], id: string): string[] {
   if (!ARTICLE_IDS.has(id) || readIds.includes(id)) return readIds;
-  const next = [...readIds, id];
-  if (STARTER_ARTICLES.every((article) => next.includes(article.id))) {
-    return [id];
+  return [...readIds, id];
+}
+
+const SURPRISE_KEY = 'wonderbook.surprise.v1';
+
+/** Reads the Surprise Me cycle ids, dropping unknown or duplicate entries. */
+export function loadSurpriseIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(SURPRISE_KEY);
+    if (!raw) return [];
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    const seen = new Set<string>();
+    return parsed.filter((id): id is string => {
+      if (typeof id !== 'string' || !ARTICLE_IDS.has(id) || seen.has(id)) {
+        return false;
+      }
+      seen.add(id);
+      return true;
+    });
+  } catch {
+    return [];
   }
-  return next;
+}
+
+export function saveSurpriseIds(ids: string[]): void {
+  try {
+    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify(ids));
+  } catch {
+    // Storage unavailable: keep this session usable, just don't persist.
+  }
 }
 
 const STARS_KEY = 'wonderbook.stars.v1';
@@ -993,14 +1024,39 @@ export function pickUnreadArticle(
   readIds: string[],
   random: () => number = Math.random,
 ): ExploreArticle {
+  return pickSurpriseStory(readIds, [], random).article;
+}
+
+/**
+ * Picks a Surprise Me story and updates its own cycle list (kept in
+ * `wonderbook.surprise.v1` so the permanent read list never resets). Unread
+ * stories outside the cycle come first, then any story outside the cycle, and
+ * a finished cycle starts fresh.
+ */
+export function pickSurpriseStory(
+  readIds: string[],
+  surpriseIds: string[],
+  random: () => number = Math.random,
+): { article: ExploreArticle; nextSurpriseIds: string[] } {
   const read = new Set(readIds);
-  const unread = STARTER_ARTICLES.filter((article) => !read.has(article.id));
-  const pool = unread.length > 0 ? unread : STARTER_ARTICLES;
+  const cycle = new Set(surpriseIds);
+  let pool = STARTER_ARTICLES.filter(
+    (article) => !read.has(article.id) && !cycle.has(article.id),
+  );
+  let base = surpriseIds;
+  if (pool.length === 0) {
+    pool = STARTER_ARTICLES.filter((article) => !cycle.has(article.id));
+  }
+  if (pool.length === 0) {
+    pool = STARTER_ARTICLES;
+    base = [];
+  }
   const raw = random();
   const safe = Number.isFinite(raw)
     ? Math.min(Math.max(raw, 0), 0.999999)
     : 0;
-  return pool[Math.floor(safe * pool.length)];
+  const article = pool[Math.floor(safe * pool.length)];
+  return { article, nextSurpriseIds: [...base, article.id] };
 }
 
 export type ShelfFilter = {

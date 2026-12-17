@@ -6,6 +6,7 @@ import {
   STARTER_ARTICLES,
   filterArticles,
   markStoryRead,
+  pickSurpriseStory,
   pickUnreadArticle,
   relatedStories,
   todaysDiscovery,
@@ -647,8 +648,8 @@ test.describe('WonderBook explore feature', () => {
   test('Surprise Me opens a random unread story and stays Back-aware', async ({
     page,
   }) => {
-    // Pure helpers: only unread stories are picked, an all-read shelf still
-    // falls back to a story, and finishing the shelf starts a fresh cycle.
+    // Pure helpers: only unread stories are picked, the read list only grows,
+    // and Surprise Me keeps its own cycle list separate from read.v1.
     const onlyUnread = STARTER_ARTICLES[3];
     const allButOne = STARTER_ARTICLES.filter(
       (article) => article.id !== onlyUnread.id,
@@ -656,11 +657,24 @@ test.describe('WonderBook explore feature', () => {
     expect(pickUnreadArticle(allButOne, () => 0.5).id).toBe(onlyUnread.id);
     const allIds = STARTER_ARTICLES.map((article) => article.id);
     expect(allIds).toContain(pickUnreadArticle(allIds, () => 0.99).id);
-    expect(markStoryRead(allButOne, onlyUnread.id)).toEqual([onlyUnread.id]);
+    expect(markStoryRead(allButOne, onlyUnread.id)).toEqual([
+      ...allButOne,
+      onlyUnread.id,
+    ]);
     expect(markStoryRead([], onlyUnread.id)).toEqual([onlyUnread.id]);
     expect(markStoryRead([onlyUnread.id], onlyUnread.id)).toEqual([
       onlyUnread.id,
     ]);
+    const firstPick = pickSurpriseStory([], [], () => 0);
+    expect(firstPick.nextSurpriseIds).toEqual([firstPick.article.id]);
+    const secondPick = pickSurpriseStory(
+      [],
+      firstPick.nextSurpriseIds,
+      () => 0,
+    );
+    expect(secondPick.article.id).not.toBe(firstPick.article.id);
+    const fullCycle = pickSurpriseStory(allIds, allIds, () => 0);
+    expect(fullCycle.nextSurpriseIds).toEqual([fullCycle.article.id]);
 
     // Seed 11 read stories so the only unread one is guaranteed to open.
     const target = STARTER_ARTICLES[5];
@@ -704,7 +718,17 @@ test.describe('WonderBook explore feature', () => {
       dialog.locator(`[data-reader-photo="${target.id}"]`),
     ).toBeVisible();
 
-    // Opening the last unread story resets the local read list to a new cycle.
+    // Opening a story keeps read.v1 at its full list, and the Surprise Me
+    // cycle is saved separately in surprise.v1.
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            window.localStorage.getItem('wonderbook.surprise.v1') ?? '[]',
+          ),
+        ),
+      )
+      .toEqual([target.id]);
     await expect
       .poll(() =>
         page.evaluate(() =>
@@ -713,14 +737,14 @@ test.describe('WonderBook explore feature', () => {
           ),
         ),
       )
-      .toEqual([target.id]);
+      .toEqual(seededRead);
 
     // Android / browser Back closes the surprise story one level.
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(shelf).toBeVisible();
 
-    // The next Surprise Me pick skips the story that was just read.
+    // The next Surprise Me pick skips the story from the current cycle.
     await surprise.click();
     const nextDialog = page.getByRole('dialog');
     await expect(nextDialog).toBeVisible();
