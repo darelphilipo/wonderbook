@@ -228,7 +228,7 @@ export function Modal({
           <>
             <div className={barClass} data-modal-bar>
               {topBar}
-              <OverlayCloseButton onClose={onClose} />
+              {topBar ? null : <OverlayCloseButton onClose={onClose} />}
             </div>
             <div className="modal__body" data-modal-body ref={bodyRef}>
               {children}

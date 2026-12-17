@@ -136,7 +136,11 @@ test.describe('WonderBook app shell', () => {
 
     await trigger.click();
     await expect(dialog).toBeVisible();
-    await dialog.getByRole('button', { name: copy.discovery.close }).click();
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      dialog.getByRole('button', { name: copy.discovery.close }),
+    ).toHaveCount(0);
+    await dialog.locator('[data-discovery-back]').click();
     await expect(dialog).toBeHidden();
   });
 
@@ -169,7 +173,8 @@ test.describe('WonderBook app shell', () => {
     await storyTrigger.click();
     const story = page.getByRole('dialog', { name: todaysDiscovery().title });
     await expectOpensAtTop(story);
-    await story.getByRole('button', { name: copy.discovery.close }).click();
+    await expect(story.locator('[data-overlay-close]')).toHaveCount(0);
+    await story.locator('[data-discovery-back]').click();
     await expect(story).toBeHidden();
 
     // Explore story reader.
@@ -184,7 +189,10 @@ test.describe('WonderBook app shell', () => {
     await page.getByRole('button', { name: copy.parents.open }).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expectOpensAtTop(gate);
-    await gate.getByRole('button', { name: copy.parents.close }).click();
+    await expect(
+      gate.getByRole('button', { name: copy.parents.close }),
+    ).toHaveCount(0);
+    await gate.locator('[data-overlay-close]').click();
     await expect(gate).toBeHidden();
   });
 
@@ -248,10 +256,12 @@ test.describe('WonderBook app shell', () => {
       .click();
 
     await expect(dialog.getByText(copy.parents.welcomeTitle)).toBeVisible();
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      dialog.getByRole('button', { name: copy.parents.close }),
+    ).toHaveCount(0);
 
-    await dialog
-      .getByRole('button', { name: copy.parents.close })
-      .click();
+    await dialog.locator('[data-parents-back]').click();
     await expect(dialog).toBeHidden();
   });
 
@@ -307,7 +317,11 @@ test.describe('WonderBook app shell', () => {
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
-    await reader.getByRole('button', { name: copy.explore.readerClose }).click();
+    await expect(reader.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      reader.getByRole('button', { name: copy.explore.readerClose }),
+    ).toHaveCount(0);
+    await reader.locator('[data-reader-back]').click();
     await expect(reader).toBeHidden();
     await expect(hint).toHaveCount(0);
 
@@ -343,7 +357,7 @@ test.describe('WonderBook app shell', () => {
     // programmatic Back finishes, to exercise rapid open/close history repair.
     await page.evaluate((nextId) => {
       (
-        document.querySelector('[data-overlay-close]') as HTMLElement | null
+        document.querySelector('[data-reader-back]') as HTMLElement | null
       )?.click();
       (
         document.querySelector(

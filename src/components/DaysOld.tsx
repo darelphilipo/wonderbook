@@ -256,15 +256,6 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
         )}
 
         <p className="days-old__note">{copy.daysOld.privacyNote}</p>
-
-        <button
-          type="button"
-          className="btn-primary wb-btn wb-btn--gold days-old__close"
-          data-days-old-close
-          onClick={close}
-        >
-          {copy.daysOld.close}
-        </button>
       </div>
     </Modal>
   );

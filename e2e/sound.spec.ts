@@ -148,7 +148,7 @@ test.describe('WonderBook bundled earcons', () => {
     await gate.getByRole('button', { name: copy.parents.submit }).click();
     await expect(gate.getByText(copy.parents.welcomeTitle)).toBeVisible();
     await hasPlayed('/media/sfx/gate-unlock.mp3');
-    await gate.getByRole('button', { name: copy.parents.close }).click();
+    await gate.locator('[data-parents-back]').click();
     await expect(gate).toBeHidden();
 
     // Muting flips the clear header state and silences every earcon.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { ArrowLeft } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -329,6 +330,22 @@ export function ParentsGate({
       describedBy="parents-subtitle"
       onClose={onClose}
       resetKey={unlocked}
+      barClassName={unlocked ? 'reader__bar' : undefined}
+      topBar={
+        unlocked ? (
+          <div className="reader__nav">
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost reader__back"
+              data-parents-back
+              onClick={onClose}
+            >
+              <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+              <span>{copy.explore.readerBack}</span>
+            </button>
+          </div>
+        ) : undefined
+      }
     >
         <p className="overlay__eyebrow">{copy.parents.eyebrow}</p>
         <h2 className="overlay__title" id="parents-title">
@@ -764,14 +781,6 @@ export function ParentsGate({
                 </button>
               )}
             </section>
-
-            <button
-              type="button"
-              className="wb-btn wb-btn--gold overlay__dismiss"
-              onClick={onClose}
-            >
-              {copy.parents.close}
-            </button>
           </>
         ) : (
           <>
@@ -832,16 +841,6 @@ export function ParentsGate({
               </button>
             </form>
           </>
-        )}
-
-        {!unlocked && (
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost overlay__dismiss"
-            onClick={onClose}
-          >
-            {copy.parents.close}
-          </button>
         )}
     </Modal>
   );

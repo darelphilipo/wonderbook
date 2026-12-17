@@ -183,7 +183,7 @@ test.describe('WonderBook Days Old activity', () => {
     );
     await expect(reopened.locator('[data-days-value="day"]')).toHaveText('1');
     await expect(reopened.locator('[data-days-value="year"]')).toHaveText('2018');
-    await reopened.locator('[data-days-old-close]').click();
+    await reopened.locator('[data-days-old-back]').click();
     await expect(reopened).toBeHidden();
 
     const keysAfter = await page.evaluate(() =>

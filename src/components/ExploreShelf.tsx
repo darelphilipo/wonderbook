@@ -757,16 +757,6 @@ function ArticleReader({
           </section>
         )}
 
-        <button
-          type="button"
-          className="wb-btn wb-btn--gold reader__close"
-          onClick={() => {
-            playSound('tap');
-            onClose();
-          }}
-        >
-          {copy.explore.readerClose}
-        </button>
       </div>
       </Modal>
 

@@ -1,3 +1,4 @@
+import { ArrowLeft } from '@phosphor-icons/react';
 import type { DiscoveryPick } from '../content/explore';
 import { copy } from '../i18n';
 import type { ReadingLevel } from '../storage/preferences';
@@ -26,6 +27,20 @@ export function DiscoveryStory({
       variant="fullscreen"
       labelledBy="discovery-story-title"
       onClose={onClose}
+      barClassName="reader__bar"
+      topBar={
+        <div className="reader__nav">
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost reader__back"
+            data-discovery-back
+            onClick={onClose}
+          >
+            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+            <span>{copy.explore.readerBack}</span>
+          </button>
+        </div>
+      }
     >
       <div className="story__head" data-discovery-story={story.id}>
         <img
@@ -53,14 +68,6 @@ export function DiscoveryStory({
           </li>
         ))}
       </ul>
-
-      <button
-        type="button"
-        className="wb-btn wb-btn--gold overlay__dismiss"
-        onClick={onClose}
-      >
-        {copy.discovery.close}
-      </button>
     </Modal>
   );
 }

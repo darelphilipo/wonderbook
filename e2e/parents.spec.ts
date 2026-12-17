@@ -374,8 +374,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(secondBox).not.toBeNull();
     expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
 
-    // Scrolling the credits body keeps the pinned top bar and its close button
-    // clear of the credit list, even at the very bottom of the long list.
+    // Scrolling the credits body keeps the pinned top bar and its single Back
+    // exit clear of the credit list, even at the very bottom of the long list.
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
     const dialogBody = dialog.locator('[data-modal-body]');
     const dialogBar = dialog.locator('[data-modal-bar]');
     await dialogBody.evaluate((body) => {
@@ -386,22 +387,22 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     const barBox = await dialogBar.boundingBox();
     const bodyBox = await dialogBody.boundingBox();
-    const closeBox = await dialog.locator('[data-overlay-close]').boundingBox();
+    const backBox = await dialog.locator('[data-parents-back]').boundingBox();
     const lastCreditBox = await items.last().boundingBox();
     expect(barBox).not.toBeNull();
     expect(bodyBox).not.toBeNull();
-    expect(closeBox).not.toBeNull();
+    expect(backBox).not.toBeNull();
     expect(lastCreditBox).not.toBeNull();
     expect(barBox!.y + barBox!.height).toBeLessThanOrEqual(bodyBox!.y + 1);
-    expect(closeBox!.y + closeBox!.height).toBeLessThanOrEqual(bodyBox!.y + 1);
-    const overlaps = (a: NonNullable<typeof closeBox>, b: NonNullable<typeof closeBox>) =>
+    expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(bodyBox!.y + 1);
+    const overlaps = (a: NonNullable<typeof backBox>, b: NonNullable<typeof backBox>) =>
       !(
         a.x + a.width <= b.x ||
         b.x + b.width <= a.x ||
         a.y + a.height <= b.y ||
         b.y + b.height <= a.y
       );
-    expect(overlaps(closeBox!, lastCreditBox!)).toBe(false);
+    expect(overlaps(backBox!, lastCreditBox!)).toBe(false);
     await expect(
       credits.locator('[data-photo-credit="blue-marble"]'),
     ).toBeVisible();
@@ -461,13 +462,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await trigger.click();
     await expect(dialog).toBeVisible();
 
-    // Parents' Corner buttons share the tactile .wb-btn styling.
+    // The compact locked gate has one exit only: the X, never a bottom button.
     await expect(
       dialog.getByRole('button', { name: copy.parents.submit }),
     ).toHaveClass(/wb-btn/);
     await expect(
       dialog.getByRole('button', { name: copy.parents.close }),
-    ).toHaveClass(/wb-btn/);
+    ).toHaveCount(0);
 
     // The X is the same 56px kid target the story dialogs use.
     const close = dialog.locator('[data-overlay-close]');

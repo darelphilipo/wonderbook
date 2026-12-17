@@ -442,9 +442,11 @@ test.describe('WonderBook explore feature', () => {
       });
     expect(factStyle.shadow).toBe('none');
     expect(parseFloat(factStyle.borderLeft)).toBeGreaterThanOrEqual(2);
+    await expect(dialog.locator('[data-reader-back]')).toBeVisible();
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
     await expect(
       dialog.getByRole('button', { name: copy.explore.readerClose }),
-    ).toBeVisible();
+    ).toHaveCount(0);
 
     // Android / browser Back closes the story instead of leaving the app.
     await page.goBack();
@@ -786,19 +788,17 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog.locator('[data-reader-size-pop]')).toHaveCount(0);
     await expect(dialog.locator('[data-reader-font]')).toHaveCount(0);
 
-    const barBox = await bar.boundingBox();
-    const closeBox = await dialog.locator('[data-overlay-close]').boundingBox();
-    expect(barBox).not.toBeNull();
-    expect(closeBox).not.toBeNull();
-    expect(barBox!.y).toBeLessThan(heroBox!.y);
-    // The X shares the row with the bar controls instead of floating on its own.
-    expect(closeBox!.y + closeBox!.height / 2).toBeGreaterThan(barBox!.y);
-    expect(closeBox!.y + closeBox!.height / 2).toBeLessThan(
-      barBox!.y + barBox!.height,
-    );
+    // One way out: Back on the left; the top-right X and bottom close are gone.
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      dialog.getByRole('button', { name: copy.explore.readerClose }),
+    ).toHaveCount(0);
 
-    // Back on the left, then heart and Aa, then the X: all 56px kid targets
-    // that sit on one row without overlapping.
+    const barBox = await bar.boundingBox();
+    expect(barBox).not.toBeNull();
+    expect(barBox!.y).toBeLessThan(heroBox!.y);
+
+    // Back on the left, then heart and Aa: all 56px kid targets on one row.
     const backBox = await back.boundingBox();
     const heartBox = await heart.boundingBox();
     const sizeToggleBox = await sizeToggle.boundingBox();
@@ -807,7 +807,6 @@ test.describe('WonderBook explore feature', () => {
     expect(sizeToggleBox).not.toBeNull();
     expect(backBox!.x).toBeLessThan(heartBox!.x);
     expect(heartBox!.x).toBeLessThan(sizeToggleBox!.x);
-    expect(sizeToggleBox!.x).toBeLessThan(closeBox!.x);
     for (const box of [backBox!, heartBox!, sizeToggleBox!]) {
       expect(box.width).toBeGreaterThanOrEqual(56);
       expect(box.height).toBeGreaterThanOrEqual(56);
@@ -997,28 +996,29 @@ test.describe('WonderBook explore feature', () => {
         .evaluate((node) => getComputedStyle(node).color),
     ).toBe(inkPrimary);
 
-    // At Extra large text the shared 56px X stays aligned in the top bar.
-    const close = dialog.locator('[data-overlay-close]');
-    const closeBox = await close.boundingBox();
+    // At Extra large text the single 56px Back button stays aligned in the top bar.
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+    const back = dialog.locator('[data-reader-back]');
+    const backBox = await back.boundingBox();
     const barBox = await dialog.locator('[data-modal-bar]').boundingBox();
     const panelBox = await dialog.boundingBox();
-    expect(closeBox).not.toBeNull();
+    expect(backBox).not.toBeNull();
     expect(barBox).not.toBeNull();
     expect(panelBox).not.toBeNull();
-    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
-    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
-    expect(closeBox!.x).toBeGreaterThanOrEqual(panelBox!.x - 1);
-    expect(closeBox!.x + closeBox!.width).toBeLessThanOrEqual(
+    expect(backBox!.width).toBeGreaterThanOrEqual(56);
+    expect(backBox!.height).toBeGreaterThanOrEqual(56);
+    expect(backBox!.x).toBeGreaterThanOrEqual(panelBox!.x - 1);
+    expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(
       panelBox!.x + panelBox!.width + 1,
     );
-    expect(closeBox!.y).toBeGreaterThanOrEqual(barBox!.y - 1);
-    expect(closeBox!.y + closeBox!.height).toBeLessThanOrEqual(
+    expect(backBox!.y).toBeGreaterThanOrEqual(barBox!.y - 1);
+    expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(
       barBox!.y + barBox!.height + 1,
     );
     expect(
       Math.abs(
-        closeBox!.y +
-          closeBox!.height / 2 -
+        backBox!.y +
+          backBox!.height / 2 -
           (barBox!.y + barBox!.height / 2),
       ),
     ).toBeLessThanOrEqual(2);
@@ -1388,7 +1388,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
   });
 
-  test('every dialog closes from a 56px X or a backdrop tap', async ({
+  test('full-screen views close from one Back exit and compact dialogs from a 56px X', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -1398,7 +1398,7 @@ test.describe('WonderBook explore feature', () => {
       name: copy.tabs.explore.title,
     });
 
-    // Today's Discovery: one tap on the X leaves the story.
+    // Today's Discovery: one tap on Back leaves the story; no X or bottom close.
     const discovery = todaysDiscovery();
     const trigger = page.getByRole('button', { name: copy.discovery.cta });
     const story = page.getByRole('dialog', {
@@ -1416,23 +1416,24 @@ test.describe('WonderBook explore feature', () => {
       expect(storyBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
     }
 
-    const close = story.locator('[data-overlay-close]');
-    await expect(close).toHaveAttribute('aria-label', copy.app.closeOverlay);
+    await expect(story.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      story.getByRole('button', { name: copy.discovery.close }),
+    ).toHaveCount(0);
+    const back = story.locator('[data-discovery-back]');
+    await expect(back).toHaveText(copy.explore.readerBack);
 
-    const closeBox = await close.boundingBox();
+    const backBox = await back.boundingBox();
     const panelBox = await story.boundingBox();
-    expect(closeBox).not.toBeNull();
+    expect(backBox).not.toBeNull();
     expect(panelBox).not.toBeNull();
-    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
-    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
-    // Pinned inside the panel's top-right corner on phone and tablet alike.
-    expect(closeBox!.x).toBeGreaterThan(panelBox!.x + panelBox!.width / 2);
-    expect(closeBox!.x + closeBox!.width).toBeGreaterThan(
-      panelBox!.x + panelBox!.width - 30,
-    );
-    expect(closeBox!.y).toBeLessThan(panelBox!.y + 64);
+    expect(backBox!.width).toBeGreaterThanOrEqual(56);
+    expect(backBox!.height).toBeGreaterThanOrEqual(56);
+    // The one exit sits on the left side of the pinned top bar.
+    expect(backBox!.x).toBeLessThan(panelBox!.x + panelBox!.width / 2);
+    expect(backBox!.y).toBeLessThan(panelBox!.y + 64);
 
-    await close.click();
+    await back.click();
     await expect(story).toBeHidden();
     await expect(heading).toBeVisible();
     await expect(trigger).toBeFocused();
@@ -1446,13 +1447,13 @@ test.describe('WonderBook explore feature', () => {
       await expect(story).toBeHidden();
       await expect(heading).toBeVisible();
     } else {
-      await story.locator('[data-overlay-close]').click();
+      await story.locator('[data-discovery-back]').click();
       await expect(story).toBeHidden();
       await expect(heading).toBeVisible();
     }
 
-    // The Explore reader carries the same X, and the pinned top bar keeps its
-    // place while a long story scrolls underneath in the dedicated body wrapper.
+    // The Explore reader carries the same single Back exit, and the pinned top
+    // bar keeps its place while a long story scrolls in the body wrapper.
     // A short story fits a phone screen, so cap the body to force scrolling.
     const whale = STARTER_ARTICLES.find(
       (article) => article.id === 'blue-whale',
@@ -1460,6 +1461,7 @@ test.describe('WonderBook explore feature', () => {
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-overlay-close]')).toHaveCount(0);
 
     const readerBody = reader.locator('[data-modal-body]');
     const scrolled = await readerBody.evaluate((body) => {
@@ -1472,24 +1474,24 @@ test.describe('WonderBook explore feature', () => {
     const readerPanel = await reader.boundingBox();
     const readerBar = await reader.locator('[data-modal-bar]').boundingBox();
     const readerBodyBox = await readerBody.boundingBox();
-    const readerClose = await reader
-      .locator('[data-overlay-close]')
+    const readerBack = await reader
+      .locator('[data-reader-back]')
       .boundingBox();
     expect(readerPanel).not.toBeNull();
     expect(readerBar).not.toBeNull();
     expect(readerBodyBox).not.toBeNull();
-    expect(readerClose).not.toBeNull();
-    expect(readerClose!.y).toBeLessThan(readerPanel!.y + 64);
+    expect(readerBack).not.toBeNull();
+    expect(readerBack!.y).toBeLessThan(readerPanel!.y + 64);
     // The pinned bar ends before the scrollable body begins, so scrolled body
     // text can never slide under the top controls.
     expect(readerBar!.y + readerBar!.height).toBeLessThanOrEqual(
       readerBodyBox!.y + 1,
     );
-    expect(readerClose!.y + readerClose!.height).toBeLessThanOrEqual(
+    expect(readerBack!.y + readerBack!.height).toBeLessThanOrEqual(
       readerBodyBox!.y + 1,
     );
 
-    await reader.locator('[data-overlay-close]').click();
+    await reader.locator('[data-reader-back]').click();
     await expect(reader).toBeHidden();
     await expect(heading).toBeVisible();
   });
@@ -1721,7 +1723,11 @@ test.describe('WonderBook explore feature', () => {
       .first()
       .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
     expect(unitLabel).toBeGreaterThanOrEqual(14);
-    await days.locator('[data-days-old-close]').click();
+    await expect(days.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      days.getByRole('button', { name: copy.daysOld.close }),
+    ).toHaveCount(0);
+    await days.locator('[data-days-old-back]').click();
     await expect(days).toBeHidden();
   });
 

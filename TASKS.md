@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH2c (One Exit Rule):** Full-screen views (ArticleReader, Days Old, DiscoveryStory, unlocked Parents Corner) keep only the `<- Back` button on the left; remove their top-right X and bottom `Back to stories`. Compact pop-ups (locked ParentsGate) keep only the X. Android Back must still close one level. Update the `data-overlay-close` assertions in explore, parents and smoke specs on both viewports.
 - [ ] **T-POLISH2d (Shell Polish):** Span the walnut `.topbar` full width above the tablet left rail (`grid-column: 1 / -1`); soften `.sound-toggle` to a calmer brass so it no longer outshines Today's Discovery; brighten `.wb-btn--gold` for stronger dark-ink contrast; make the search clear button `56px`. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH2e (Explore Controls):** Use one primary and one secondary button style across Explore; pin the card `READ STORY ->` link with `margin-top: auto`; move `Days Old` out of the filter row into its own compact `Try this` card; left-align `My favorites` + `Surprise Me` with `gap: 10px`. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH3a (Kid Copy Cleanup):** Remove every parent privacy line from Kid Mode (any `on this device` text, incl. `notebook.blurb`, `saved`, `cardSaved`, `entriesIntro`, `quizEarnedNote`, plus `Nothing is saved. Leaving clears it.`) and keep them only in Parent Setup and Parents Corner; change the notebook hint to `Draw with your finger`. Edit `src/i18n/en.json` and update dual-viewport Playwright tests.
@@ -32,6 +31,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-POLISH2c:** Full-screen views now show only a left `<- Back` exit (X and bottom close removed); locked gate keeps only the 56px X; explore, parents, smoke, sound and days-old specs 115 pass on phone + tablet.
 - [x] **T-SOUND1b:** `RexMascot` now plays the bundled `rex-pop` earcon on pop-in (silent under reduced motion); dual-viewport sound spec 4 pass.
 - [x] **T-POLISH2b:** Capped reader prose/facts/glossary at 640px centered, matched facts weight to body, one Rex per story, added `photoFocus` for Blue Whale, thin modal scrollbar, 3-across quiz on tablet; explore + quiz specs pass on phone + tablet.
 - [x] **T-POLISH2a:** Added 5-step Kid Mode type tokens (`14/16/19/24/32px`, 14px floor), switched shell/explore/theme CSS to them, Explorer reader body 19px; explore + parents dual-viewport specs pass.
