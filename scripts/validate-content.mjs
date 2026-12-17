@@ -1,0 +1,790 @@
+#!/usr/bin/env node
+/**
+ * WonderBook content QA gate (T14a-3).
+ *
+ * Enforces CONTENT_RULES.md at build time:
+ *   1. Manifest structure: unique slugs, valid categories, 2-3 tags from the
+ *      shared tag list (each tag used by at least 3 articles), valid
+ *      `related_ids`, and existing plates + attribution for the 12 Starter
+ *      photos that ship today.
+ *   2. Attribution allowlist: only Public Domain, CC0, CC BY and CC BY-SA,
+ *      never NC / ND / fair use / GFDL / copyrighted / AI-generated media.
+ *      Every bundled photo needs author, license, source and a real file.
+ *   3. Pack articles (`public/packs/<pack>/articles.json`, when present):
+ *      required Kid Mode fields, zero em dashes, no links or raw HTML,
+ *      section 2 readability bounds (word counts + Flesch-Kincaid grade),
+ *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids` and
+ *      `tags`, and a kid-safety word scan across every kid text field.
+ *   4. `src/i18n/en.json`: zero em dashes in Kid Mode UI copy.
+ *
+ * Usage: node scripts/validate-content.mjs [--root <dir>]
+ * Wired into `npm run build` as a hard gate (exit code 1 on any failure).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+function parseRoot() {
+  const index = process.argv.indexOf('--root');
+  if (index >= 0 && process.argv[index + 1]) {
+    return path.resolve(process.argv[index + 1]);
+  }
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+}
+
+const ROOT = parseRoot();
+const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
+const ARTICLES_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'articles');
+const ATTRIBUTION_PATH = path.join(ARTICLES_MEDIA_DIR, 'attribution.json');
+const PACKS_DIR = path.join(ROOT, 'public', 'packs');
+const I18N_PATH = path.join(ROOT, 'src', 'i18n', 'en.json');
+
+const errors = [];
+const stats = {
+  manifestEntries: 0,
+  attributionEntries: 0,
+  packArticles: 0,
+  packsFound: 0,
+};
+
+function error(scope, message) {
+  errors.push(`[${scope}] ${message}`);
+}
+
+function readJson(filePath, scope) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (err) {
+    error(scope, `could not parse ${path.relative(ROOT, filePath)}: ${err.message}`);
+    return null;
+  }
+}
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+// --------------------------------------------------------------- License gate
+const LICENSE_REJECT_WORDS = /^(nc|nd)$/;
+const LICENSE_REJECT_PHRASES = [
+  'n c',
+  'noncommercial',
+  'non commercial',
+  'noderivs',
+  'no derivatives',
+  'fair use',
+  'gfdl',
+  'copyrighted',
+  'all rights reserved',
+  'ai generated',
+  'aigenerated',
+  'midjourney',
+  'dall e',
+  'dalle',
+  'stable diffusion',
+  'synthetic',
+];
+
+function isRejectedLicense(canonical) {
+  if (LICENSE_REJECT_PHRASES.some((phrase) => canonical.includes(phrase))) {
+    return true;
+  }
+  return canonical.split(' ').some((word) => LICENSE_REJECT_WORDS.test(word));
+}
+
+const AI_MEDIA_TERMS = /(ai[- ]?generated|midjourney|dall[- ]?e|stable diffusion|synthetic)/i;
+
+/**
+ * Accept only Public Domain (incl. PD-USGov-*), CC0, CC BY and CC BY-SA
+ * (including ported versions such as `CC BY-SA 3.0 de`). Everything else fails.
+ */
+export function isAllowedLicense(license) {
+  if (!isNonEmptyString(license)) return false;
+  const canonical = license
+    .toLowerCase()
+    .replace(/[-_/()]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!canonical) return false;
+
+  if (isRejectedLicense(canonical)) return false;
+
+  if (/^(public domain|pd)(\s|$)/.test(canonical)) return true;
+  if (/^cc0(\s|$)/.test(canonical)) return true;
+  // `CC BY`, `CC BY 4.0`, `CC BY-SA 4.0`, `CC BY-SA 3.0 de`, `CC BY 2.0 fr`.
+  if (/^cc by( sa)?(\s\d+(\.\d+)?)?(\s[a-z]{2}(\s[a-z]{2})?)?$/.test(canonical)) {
+    return true;
+  }
+  return false;
+}
+
+function checkAttributionEntry(entry, index, knownArticleIds, usedPhotos) {
+  const scope = `attribution[${index}]`;
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+    error(scope, 'entry must be an object');
+    return;
+  }
+  if (!isNonEmptyString(entry.file)) error(scope, 'missing file path');
+  if (!isNonEmptyString(entry.article)) error(scope, 'missing article id');
+  if (!isNonEmptyString(entry.title)) error(scope, 'missing original title');
+  if (!isNonEmptyString(entry.author)) error(scope, 'missing author');
+  if (!isNonEmptyString(entry.license)) error(scope, 'missing license');
+  if (!isNonEmptyString(entry.source)) error(scope, 'missing source');
+
+  if (isNonEmptyString(entry.article) && !knownArticleIds.has(entry.article)) {
+    error(scope, `unknown article id "${entry.article}"`);
+  }
+  if (isNonEmptyString(entry.license) && !isAllowedLicense(entry.license)) {
+    error(scope, `license "${entry.license}" is not allowlisted (CC0 / PD / CC BY / CC BY-SA only)`);
+  }
+
+  const textForAi = [entry.title, entry.author, entry.source, entry.notes]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  if (AI_MEDIA_TERMS.test(textForAi)) {
+    error(scope, 'AI-generated or synthetic media is not allowed');
+  }
+
+  if (isNonEmptyString(entry.file)) {
+    const abs = path.join(ROOT, entry.file);
+    if (!abs.startsWith(ARTICLES_MEDIA_DIR + path.sep)) {
+      error(scope, `file "${entry.file}" must live in public/media/articles/`);
+    } else if (!fs.existsSync(abs)) {
+      error(scope, `missing photo file "${entry.file}"`);
+    }
+    if (!/\.webp$/i.test(entry.file)) {
+      error(scope, `photo "${entry.file}" must be a .webp plate`);
+    }
+    if (isNonEmptyString(entry.article)) {
+      const key = `${entry.article}::${path.basename(entry.file)}`;
+      usedPhotos.add(key);
+    }
+  }
+}
+
+// ------------------------------------------------------------- Text scan helpers
+const KID_SAFETY_WORDS = [
+  'death',
+  'deaths',
+  'dead',
+  'died',
+  'dies',
+  'die',
+  'dying',
+  'deadly',
+  'corpse',
+  'corpses',
+  'blood',
+  'bloody',
+  'bleed',
+  'bleeds',
+  'bleeding',
+  'kill',
+  'kills',
+  'killed',
+  'killing',
+  'murder',
+  'murdered',
+  'massacre',
+  'genocide',
+  'slaughter',
+  'war',
+  'wars',
+  'warfare',
+  'battle',
+  'battles',
+  'violence',
+  'violent',
+  'torture',
+  'tortured',
+  'wound',
+  'wounds',
+  'wounded',
+  'victim',
+  'victims',
+  'casualty',
+  'casualties',
+  'suicide',
+  'gore',
+  'gory',
+  'cancer',
+  'drug',
+  'drugs',
+  'alcohol',
+  'drunk',
+  'smoking',
+  'cigarette',
+  'rape',
+  'abuse',
+  'abused',
+];
+
+const KID_SAFETY_RE = new RegExp(`\\b(${KID_SAFETY_WORDS.join('|')})\\b`, 'i');
+const EM_DASH_RE = /\u2014/;
+const LINK_PATTERNS = [
+  { re: /https?:\/\//i, label: 'URL' },
+  { re: /\bwww\./i, label: 'URL' },
+  { re: /\[[^\]]+\]\([^)]+\)/, label: 'Markdown link' },
+  { re: /<[a-z!/][^>]*>/i, label: 'raw HTML' },
+];
+
+function scanKidText(scope, field, value) {
+  if (typeof value !== 'string') return;
+  if (EM_DASH_RE.test(value)) {
+    error(scope, `${field} contains an em dash (U+2014)`);
+  }
+  for (const { re, label } of LINK_PATTERNS) {
+    if (re.test(value)) {
+      error(scope, `${field} contains a ${label}; Kid Mode text must have no links`);
+    }
+  }
+  const safety = value.match(KID_SAFETY_RE);
+  if (safety) {
+    error(scope, `${field} contains kid-safety flagged word "${safety[1]}"`);
+  }
+}
+
+// --------------------------------------------------------- Readability helpers
+function countWords(text) {
+  return (text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) ?? []).length;
+}
+
+function countSentences(text) {
+  const parts = text
+    .split(/[.!?]+(?=\s|$)/)
+    .map((part) => part.trim())
+    .filter((part) => /[A-Za-z0-9]/.test(part));
+  return Math.max(1, parts.length);
+}
+
+function countSyllables(word) {
+  const clean = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (!clean) return 1;
+  if (clean.length <= 3) return 1;
+  let groups = clean
+    .replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '')
+    .replace(/^y/, '')
+    .match(/[aeiouy]{1,2}/g);
+  const count = groups ? groups.length : 1;
+  return Math.max(1, count);
+}
+
+/** Flesch-Kincaid Grade Level. */
+export function fleschKincaidGrade(text) {
+  const words = countWords(text);
+  if (words === 0) return 0;
+  const sentences = countSentences(text);
+  const syllables = (text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? []).reduce(
+    (sum, word) => sum + countSyllables(word),
+    0,
+  );
+  return 0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59;
+}
+
+function checkWordRange(scope, field, text, min, max) {
+  const words = countWords(text);
+  if (words < min || words > max) {
+    error(scope, `${field} has ${words} words (expected ${min}-${max})`);
+  }
+}
+
+function checkGradeRange(scope, field, text, min, max) {
+  const grade = fleschKincaidGrade(text);
+  if (grade < min || grade > max) {
+    error(
+      scope,
+      `${field} readability is grade ${grade.toFixed(2)} (expected ${min.toFixed(1)}-${max.toFixed(1)})`,
+    );
+  }
+}
+
+// ------------------------------------------------------------ Article checking
+function addText(entries, field, value) {
+  if (typeof value === 'string') {
+    entries.push([field, value]);
+  } else if (Array.isArray(value)) {
+    value.forEach((item, index) => addText(entries, `${field}[${index}]`, item));
+  } else if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      addText(entries, `${field}.${key}`, item);
+    }
+  }
+}
+
+function normalizeAtAGlance(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (raw && typeof raw === 'object') {
+    return Object.entries(raw).map(([label, value]) => ({ label, value }));
+  }
+  return null;
+}
+
+function validateQuiz(scope, quiz) {
+  const questions = Array.isArray(quiz)
+    ? quiz
+    : quiz && typeof quiz === 'object' && Array.isArray(quiz.questions)
+      ? quiz.questions
+      : null;
+  if (!questions) {
+    error(scope, 'quiz must be an array of questions (or { questions: [...] })');
+    return;
+  }
+  if (questions.length < 1 || questions.length > 3) {
+    error(scope, `quiz has ${questions.length} questions (expected 1-3)`);
+  }
+  questions.forEach((question, index) => {
+    const qScope = `${scope} quiz[${index}]`;
+    if (!question || typeof question !== 'object') {
+      error(qScope, 'question must be an object');
+      return;
+    }
+    if (!isNonEmptyString(question.prompt)) error(qScope, 'missing prompt');
+    if (!Array.isArray(question.choices) || question.choices.length !== 3) {
+      error(qScope, 'needs exactly 3 choices');
+    } else {
+      const choices = question.choices.map((choice) =>
+        typeof choice === 'string' ? choice.trim() : '',
+      );
+      if (choices.some((choice) => !choice)) error(qScope, 'choices must be non-empty strings');
+      if (new Set(choices).size !== choices.length) error(qScope, 'choices must be unique');
+      if (
+        !Number.isInteger(question.answer) ||
+        question.answer < 0 ||
+        question.answer >= question.choices.length
+      ) {
+        error(qScope, 'answer must be a valid choice index (0-2)');
+      }
+    }
+    const why = question.because ?? question.explanation;
+    if (!isNonEmptyString(why)) error(qScope, 'missing because/explanation sentence');
+  });
+}
+
+function validateArticle(article, index, context) {
+  const baseScope = `pack:${context.pack}`;
+  if (!article || typeof article !== 'object' || Array.isArray(article)) {
+    error(baseScope, `article[${index}] must be an object`);
+    return;
+  }
+  const id = isNonEmptyString(article.id) ? article.id : `article[${index}]`;
+  const scope = `${baseScope}:${id}`;
+
+  if (!isNonEmptyString(article.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.id)) {
+    error(scope, 'id must be a lowercase slug');
+  }
+  const manifestEntry = context.manifestById.get(article.id);
+  if (!manifestEntry) {
+    error(scope, 'article id is not listed in content/manifest.json');
+  }
+
+  if (!isNonEmptyString(article.title)) error(scope, 'missing title');
+  if (!isNonEmptyString(article.hook)) error(scope, 'missing hook');
+
+  const body =
+    typeof article.body === 'string'
+      ? article.body
+      : typeof article.explorerBody === 'string'
+        ? article.explorerBody
+        : null;
+  if (!isNonEmptyString(body)) {
+    error(scope, 'missing Explorer body (`body` or `explorerBody`)');
+  }
+  if (!isNonEmptyString(article.scholarBody)) {
+    error(scope, 'missing scholarBody');
+  }
+
+  if (!isNonEmptyString(article.category)) {
+    error(scope, 'missing category');
+  } else {
+    if (!context.categories.has(article.category)) {
+      error(scope, `category "${article.category}" is not in manifest categories`);
+    }
+    if (manifestEntry && manifestEntry.category !== article.category) {
+      error(scope, `category "${article.category}" does not match manifest "${manifestEntry.category}"`);
+    }
+  }
+
+  // Facts: exactly 3 kid-simple facts.
+  if (!Array.isArray(article.facts) || article.facts.length !== 3) {
+    error(scope, 'facts must be an array of 3 facts');
+  } else {
+    article.facts.forEach((fact, i) => {
+      if (!isNonEmptyString(fact)) error(scope, `facts[${i}] must be a non-empty string`);
+    });
+  }
+
+  // at_a_glance: 3-4 key/value pairs.
+  const glance = normalizeAtAGlance(article.at_a_glance);
+  if (!glance) {
+    error(scope, 'missing at_a_glance (3-4 key/value pairs)');
+  } else {
+    if (glance.length < 3 || glance.length > 4) {
+      error(scope, `at_a_glance has ${glance.length} pairs (expected 3-4)`);
+    }
+    glance.forEach((pair, i) => {
+      if (!pair || typeof pair !== 'object') {
+        error(scope, `at_a_glance[${i}] must be { label, value }`);
+        return;
+      }
+      if (!isNonEmptyString(pair.label)) error(scope, `at_a_glance[${i}] missing label`);
+      if (!isNonEmptyString(pair.value)) error(scope, `at_a_glance[${i}] missing value`);
+    });
+  }
+
+  // word_to_know: one term + one-sentence definition (also accepts glossary).
+  const glossaryRaw = article.word_to_know ?? article.glossary;
+  const glossary = Array.isArray(glossaryRaw)
+    ? glossaryRaw
+    : glossaryRaw && typeof glossaryRaw === 'object'
+      ? [glossaryRaw]
+      : null;
+  if (!glossary || glossary.length !== 1) {
+    error(scope, 'word_to_know must define exactly 1 term');
+  } else {
+    const item = glossary[0];
+    const term = item && (item.word ?? item.term);
+    const meaning = item && (item.meaning ?? item.definition);
+    if (!isNonEmptyString(term)) error(scope, 'word_to_know missing word/term');
+    if (!isNonEmptyString(meaning)) error(scope, 'word_to_know missing meaning/definition');
+  }
+
+  if (!isNonEmptyString(article.mystery)) {
+    error(scope, 'missing mystery');
+  }
+
+  validateQuiz(scope, article.quiz);
+
+  // related_ids: every id exists in the manifest or loaded packs, never self.
+  const related = article.related_ids ?? article.related;
+  if (!Array.isArray(related) || related.length === 0) {
+    error(scope, 'related_ids must be a non-empty array');
+  } else {
+    const seen = new Set();
+    related.forEach((relatedId) => {
+      if (!isNonEmptyString(relatedId)) {
+        error(scope, 'related_ids must contain non-empty strings');
+        return;
+      }
+      if (seen.has(relatedId)) error(scope, `related_ids has duplicate "${relatedId}"`);
+      seen.add(relatedId);
+      if (relatedId === article.id) error(scope, 'related_ids must not point to itself');
+      if (!context.knownIds.has(relatedId)) {
+        error(scope, `related_ids references unknown id "${relatedId}"`);
+      }
+    });
+  }
+
+  // tags: 2-3 unique tags from the shared manifest tag list.
+  if (!Array.isArray(article.tags) || article.tags.length < 2 || article.tags.length > 3) {
+    error(scope, 'tags must contain 2-3 tags');
+  } else if (new Set(article.tags).size !== article.tags.length) {
+    error(scope, 'tags must be unique');
+  } else {
+    article.tags.forEach((tag) => {
+      if (!isNonEmptyString(tag)) {
+        error(scope, 'tags must be non-empty strings');
+      } else if (!context.manifestTags.has(tag)) {
+        error(scope, `tag "${tag}" is not in the manifest shared tag list`);
+      }
+    });
+  }
+
+  // Section 2 word-count and readability bounds.
+  if (isNonEmptyString(article.hook)) {
+    checkWordRange(scope, 'hook', article.hook, 6, 14);
+  }
+  if (isNonEmptyString(body)) {
+    checkWordRange(scope, 'body', body, 110, 160);
+    checkGradeRange(scope, 'body', body, 2.0, 4.5);
+  }
+  if (isNonEmptyString(article.scholarBody)) {
+    checkWordRange(scope, 'scholarBody', article.scholarBody, 200, 320);
+    checkGradeRange(scope, 'scholarBody', article.scholarBody, 5.0, 7.5);
+  }
+  if (isNonEmptyString(article.mystery)) {
+    checkWordRange(scope, 'mystery', article.mystery, 20, 40);
+  }
+
+  // Zero em dashes, no links, kid-safety scan on every kid text field.
+  const kidText = [];
+  addText(kidText, 'title', article.title);
+  addText(kidText, 'hook', article.hook);
+  addText(kidText, 'body', body ?? '');
+  addText(kidText, 'scholarBody', article.scholarBody ?? '');
+  addText(kidText, 'facts', article.facts ?? []);
+  addText(
+    kidText,
+    'at_a_glance',
+    (glance ?? []).map((pair) => pair && typeof pair === 'object'
+      ? [pair.label, pair.value]
+      : pair),
+  );
+  addText(kidText, 'word_to_know', glossary ?? []);
+  addText(kidText, 'mystery', article.mystery ?? '');
+  addText(kidText, 'quiz', article.quiz ?? []);
+  addText(kidText, 'photoAlt', article.photoAlt ?? '');
+  for (const [field, value] of kidText) {
+    scanKidText(scope, field, value);
+  }
+
+  // Every pack article needs a real bundled plate + attribution record.
+  const photoFile = isNonEmptyString(article.photo)
+    ? article.photo
+    : `${article.id}.webp`;
+  const photoAbs = path.join(ARTICLES_MEDIA_DIR, photoFile);
+  if (!fs.existsSync(photoAbs)) {
+    error(scope, `missing bundled photo "public/media/articles/${photoFile}"`);
+  }
+  if (!context.attributionByArticle.has(article.id)) {
+    error(scope, 'missing attribution record in public/media/articles/attribution.json');
+  }
+}
+
+// ------------------------------------------------------------------- Main
+function main() {
+  // 1. Manifest
+  const manifest = readJson(MANIFEST_PATH, 'manifest');
+  const manifestById = new Map();
+  const manifestTags = new Set();
+  const manifestTagCounts = new Map();
+  const knownIds = new Set();
+  const categories = new Set();
+
+  if (!manifest || typeof manifest !== 'object') {
+    error('manifest', 'content/manifest.json is missing or invalid');
+  } else {
+    if (!Array.isArray(manifest.categories) || manifest.categories.length === 0) {
+      error('manifest', 'missing categories array');
+    } else {
+      manifest.categories.forEach((category) => categories.add(category));
+    }
+    if (!Array.isArray(manifest.starter_articles) || manifest.starter_articles.length === 0) {
+      error('manifest', 'missing starter_articles array');
+    } else {
+      stats.manifestEntries = manifest.starter_articles.length;
+      for (const entry of manifest.starter_articles) {
+        if (!entry || typeof entry !== 'object') {
+          error('manifest', 'starter_articles contains a non-object entry');
+          continue;
+        }
+        const scope = `manifest:${entry.id ?? '?'}`;
+        if (!isNonEmptyString(entry.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id)) {
+          error(scope, 'id must be a lowercase slug');
+        } else if (manifestById.has(entry.id)) {
+          error(scope, `duplicate id "${entry.id}"`);
+        } else {
+          manifestById.set(entry.id, entry);
+          knownIds.add(entry.id);
+        }
+        if (!isNonEmptyString(entry.title)) {
+          error(scope, 'missing title');
+        } else if (EM_DASH_RE.test(entry.title)) {
+          error(scope, 'title contains an em dash (U+2014)');
+        }
+        if (!categories.has(entry.category)) {
+          error(scope, `category "${entry.category}" is not in manifest categories`);
+        }
+        if (!Array.isArray(entry.tags) || entry.tags.length < 2 || entry.tags.length > 3) {
+          error(scope, 'tags must contain 2-3 tags');
+        } else {
+          for (const tag of entry.tags) {
+            if (!isNonEmptyString(tag)) {
+              error(scope, 'tag must be a non-empty string');
+              continue;
+            }
+            manifestTags.add(tag);
+            manifestTagCounts.set(tag, (manifestTagCounts.get(tag) ?? 0) + 1);
+          }
+          if (new Set(entry.tags).size !== entry.tags.length) {
+            error(scope, 'tags must be unique');
+          }
+        }
+      }
+
+      // related_ids after all manifest ids are known.
+      for (const entry of manifest.starter_articles) {
+        if (!entry || !isNonEmptyString(entry.id)) continue;
+        const scope = `manifest:${entry.id}`;
+        if (!Array.isArray(entry.related_ids) || entry.related_ids.length === 0) {
+          error(scope, 'related_ids must be a non-empty array');
+          continue;
+        }
+        const seen = new Set();
+        for (const relatedId of entry.related_ids) {
+          if (!isNonEmptyString(relatedId)) {
+            error(scope, 'related_ids must contain non-empty strings');
+            continue;
+          }
+          if (seen.has(relatedId)) error(scope, `related_ids has duplicate "${relatedId}"`);
+          seen.add(relatedId);
+          if (relatedId === entry.id) error(scope, 'related_ids must not point to itself');
+          if (!knownIds.has(relatedId)) {
+            error(scope, `related_ids references unknown id "${relatedId}"`);
+          }
+        }
+      }
+
+      // tag_rule: every shared tag appears on at least 3 articles.
+      for (const [tag, count] of manifestTagCounts) {
+        if (count < 3) {
+          error('manifest', `tag "${tag}" is used by ${count} articles (minimum 3)`);
+        }
+      }
+    }
+
+    if (manifest.planned_expansion_packs !== undefined) {
+      if (!Array.isArray(manifest.planned_expansion_packs)) {
+        error('manifest', 'planned_expansion_packs must be an array');
+      } else {
+        const packIds = new Set();
+        for (const pack of manifest.planned_expansion_packs) {
+          const scope = `manifest:pack:${pack?.pack_id ?? '?'}`;
+          if (!pack || typeof pack !== 'object') {
+            error('manifest', 'planned_expansion_packs contains a non-object entry');
+            continue;
+          }
+          if (!isNonEmptyString(pack.pack_id) || packIds.has(pack.pack_id)) {
+            error(scope, 'pack_id must be a unique non-empty string');
+          } else {
+            packIds.add(pack.pack_id);
+          }
+          if (!isNonEmptyString(pack.title)) error(scope, 'missing title');
+          if (!Number.isInteger(pack.target_count) || pack.target_count <= 0) {
+            error(scope, 'target_count must be a positive integer');
+          }
+          if (!Array.isArray(pack.sample_topics) || pack.sample_topics.length === 0) {
+            error(scope, 'sample_topics must be a non-empty array');
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Read any pack article files first so their ids count as known for
+  // attribution records; their full field checks run after attribution loads.
+  const packFiles = [];
+  if (fs.existsSync(PACKS_DIR)) {
+    for (const name of fs.readdirSync(PACKS_DIR).sort()) {
+      const dir = path.join(PACKS_DIR, name);
+      if (!fs.statSync(dir).isDirectory()) continue;
+      const file = path.join(dir, 'articles.json');
+      if (fs.existsSync(file)) packFiles.push({ pack: name, file });
+    }
+  } else {
+    console.log('validate-content: no public/packs/ yet, skipping pack article checks (T14a-4).');
+  }
+
+  const loadedPacks = [];
+  for (const { pack, file } of packFiles) {
+    const data = readJson(file, `pack:${pack}`);
+    if (!data) continue;
+    const articles = Array.isArray(data)
+      ? data
+      : Array.isArray(data.articles)
+        ? data.articles
+        : null;
+    if (!articles) {
+      error(`pack:${pack}`, 'articles.json must be an array or { articles: [...] }');
+      continue;
+    }
+    loadedPacks.push({ pack, articles });
+    for (const article of articles) {
+      if (article && isNonEmptyString(article.id)) knownIds.add(article.id);
+    }
+  }
+
+  // 3. Attribution + existing photo plates
+  const attribution = readJson(ATTRIBUTION_PATH, 'attribution');
+  const attributionByArticle = new Map();
+  const usedPhotos = new Set();
+  if (!Array.isArray(attribution)) {
+    error('attribution', 'public/media/articles/attribution.json must be an array');
+  } else {
+    stats.attributionEntries = attribution.length;
+    attribution.forEach((entry, index) => {
+      checkAttributionEntry(entry, index, knownIds, usedPhotos);
+      if (entry && isNonEmptyString(entry.article)) {
+        attributionByArticle.set(entry.article, entry);
+      }
+    });
+    if (fs.existsSync(ARTICLES_MEDIA_DIR)) {
+      for (const file of fs.readdirSync(ARTICLES_MEDIA_DIR)) {
+        if (!/\.webp$/i.test(file)) continue;
+        const articleId = file.replace(/\.webp$/i, '');
+        const hasRecord =
+          usedPhotos.has(`${articleId}::${file}`) ||
+          [...usedPhotos].some((key) => key.endsWith(`::${file}`));
+        if (!hasRecord) {
+          error('attribution', `photo "${file}" has no attribution record`);
+        }
+      }
+    }
+  }
+
+  if (manifest && Array.isArray(manifest.starter_articles)) {
+    for (const entry of manifest.starter_articles) {
+      if (!entry || !isNonEmptyString(entry.id)) continue;
+      if (!entry.has_existing_photo) continue;
+      const scope = `manifest:${entry.id}`;
+      const photoFile = `${entry.id}.webp`;
+      if (!fs.existsSync(path.join(ARTICLES_MEDIA_DIR, photoFile))) {
+        error(scope, `manifest marks has_existing_photo but public/media/articles/${photoFile} is missing`);
+      }
+      if (!attributionByArticle.has(entry.id)) {
+        error(scope, 'manifest marks has_existing_photo but no attribution record exists');
+      }
+    }
+  }
+
+  // 4. Pack article field checks (public/packs/<pack>/articles.json)
+  stats.packsFound = loadedPacks.length;
+  for (const { pack, articles } of loadedPacks) {
+    for (let index = 0; index < articles.length; index += 1) {
+      stats.packArticles += 1;
+      validateArticle(articles[index], index, {
+        pack,
+        manifestById,
+        categories,
+        knownIds,
+        manifestTags,
+        attributionByArticle,
+      });
+    }
+  }
+
+  // 5. Kid Mode UI copy: zero em dashes anywhere in en.json
+  const i18n = readJson(I18N_PATH, 'i18n');
+  if (i18n && typeof i18n === 'object') {
+    const walk = (value, keyPath) => {
+      if (typeof value === 'string') {
+        if (EM_DASH_RE.test(value)) {
+          error('i18n', `${keyPath} contains an em dash (U+2014)`);
+        }
+      } else if (Array.isArray(value)) {
+        value.forEach((item, index) => walk(item, `${keyPath}[${index}]`));
+      } else if (value && typeof value === 'object') {
+        for (const [key, item] of Object.entries(value)) {
+          walk(item, keyPath ? `${keyPath}.${key}` : key);
+        }
+      }
+    };
+    walk(i18n, '');
+  } else if (!i18n) {
+    error('i18n', 'src/i18n/en.json is missing or invalid');
+  }
+
+  if (errors.length > 0) {
+    console.error(`validate-content: ${errors.length} problem(s) found:`);
+    for (const message of errors) console.error(`  - ${message}`);
+    process.exit(1);
+  }
+
+  console.log(
+    `validate-content: OK (${stats.manifestEntries} manifest entries, ` +
+      `${stats.attributionEntries} attribution records, ` +
+      `${stats.packArticles} pack articles across ${stats.packsFound} pack(s))`,
+  );
+}
+
+main();

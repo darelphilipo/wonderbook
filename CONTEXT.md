@@ -1,7 +1,7 @@
 # WonderBook — Architecture & Context (< 80 lines, < 6 KB)
 
 ## Product Lock
-- **Target:** Ages 6–12 (Google Play Families Policy). Museum / NatGeo Kids Field Guide aesthetic (`#FFFDF7` parchment default).
+- **Target:** Ages 6–12 (Google Play Families Policy). Museum / NatGeo Kids aesthetic (`#FFFDF7` parchment default).
 - **Store Claim:** `Ad-Free Offline Kids Encyclopedia`
 - **4 Tabs (gated in `src/tabs.ts`):** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + low-contrast `Parents' Corner` lock. Only shipped tabs render in Kid Mode: Explore + Field Notebook.
 - **Monetization:** Free Starter + bundled one-time Offline Expansion Packs + Lifetime Pass, unlocked locally via Play Billing `>= 8.0` (zero CDN); buys, restores and reviews stay behind the Parent Gate.
@@ -12,7 +12,7 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy `src/storage/sqliteBridge.ts`; `jniLibs.useLegacyPackaging = false`, 16 KB alignment), `@capacitor/haptics@8.0.2`, `@capacitor/app@8.1.2`.
 - **Audio & Mascot:** `src/platform/sound.ts` preloads 9 local MP3 earcons (60ms throttle, mute guard); header `.sound-toggle` is 56px calm brass. `RexMascot.tsx` plays `rex-pop` on pop-in.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, sets `allowBackup="false"`; checked by `npm run verify:android`.
-- **Testing & CI:** Playwright `phone` (`390x844`), `tablet` (`1024x768`), `tablet-wide` (`1280x800`). Smoke every push; full regression + APK + Test Lab crawl every 5th push/native change. `@axe-core/playwright` WCAG AA + heading/alt gates in smoke/tablet-wide.
+- **Testing & CI:** Playwright `phone` (`390x844`), `tablet` (`1024x768`), `tablet-wide` (`1280x800`); smoke every push, full regression + APK + Test Lab every 5th; `@axe-core/playwright` WCAG AA + heading/alt gates.
 - **Artifact Gate:** `npm run verify:artifacts` checks `.so` 16 KB ZIP/ELF alignment and APK/AAB budgets (<30 MB / <180 MB).
 - **Lighthouse Gate:** `npm run audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 
@@ -39,4 +39,4 @@
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
 - **Progress & Trophies:** 16 badges; star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; one-a-day Welcome Back card on Explore.
-- **Source Cache (T14a-1):** scripts/fetch-starter-sources.mjs caches batched Wikipedia texts, lead images + licenses in .content-cache/; offline rerun.
+- **Content (T14a-1/3):** scripts/fetch-starter-sources.mjs caches wiki texts/media (.content-cache/, offline); scripts/validate-content.mjs in build gates licenses, attribution, em dashes, links, readability, related/tags, kid-safety.
