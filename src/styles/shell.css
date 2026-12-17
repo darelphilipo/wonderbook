@@ -89,8 +89,8 @@
   gap: 8px;
 }
 
-/* Sound on: solid brass fill carries a dark speaker icon so the state reads
-   at roughly 9.8:1 instead of light brass on gold (around 3.8:1). */
+/* Sound on: a softened brass fill carries a dark speaker icon so the switch
+   reads clearly without outshining Today's Discovery (calm chrome). */
 .sound-toggle {
   width: var(--tap);
   height: var(--tap);
@@ -99,15 +99,19 @@
   padding: 0;
   border: 2px solid var(--jewel-brass-lip);
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, #f7c85c, var(--jewel-brass-light));
+  background: linear-gradient(
+    180deg,
+    var(--sound-brass-light),
+    var(--sound-brass-dark)
+  );
   color: var(--ink-on-gold);
   box-shadow:
-    0 4px 0 var(--accent-brass-deep),
-    0 6px 12px rgba(120, 53, 15, 0.25);
+    0 4px 0 #7a5a22,
+    0 6px 12px rgba(120, 53, 15, 0.2);
 }
 
 .sound-toggle:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.04);
 }
 
 .sound-toggle:active {
@@ -800,15 +804,18 @@
 
 @media (min-width: 900px) {
   .app-shell {
+    --topbar-height: calc(83px + var(--wb-safe-top));
     display: grid;
     grid-template-columns: 148px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     padding-bottom: 0;
   }
 
+  /* The walnut header runs the full width above the left rail. */
   .topbar {
-    grid-column: 2;
+    grid-column: 1 / -1;
     grid-row: 1;
+    height: var(--topbar-height);
     padding: calc(12px + var(--wb-safe-top))
       calc(32px + var(--wb-safe-right)) 12px
       calc(32px + var(--wb-safe-left));
@@ -881,14 +888,14 @@
   .tabbar {
     position: sticky;
     inset: auto;
-    top: 0;
+    top: var(--topbar-height);
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 2;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     gap: 10px;
-    height: 100dvh;
+    height: calc(100dvh - var(--topbar-height));
     padding: calc(18px + var(--wb-safe-top)) 10px
       calc(18px + var(--wb-safe-bottom))
       calc(10px + var(--wb-safe-left));

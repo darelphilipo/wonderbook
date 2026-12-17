@@ -10,14 +10,14 @@
 ## Tech Stack & 2026 Android Baseline
 - **Web:** Vite 7 + React 19 + TypeScript (`base: './'`, StrictMode off so `useOverlayHistory` never double-pushes). Local `@fontsource` Atkinson Hyperlegible + `@phosphor-icons/react` duotone icons.
 - **Native:** Capacitor `8.4.0` (Node 22 CI; `compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy import in `src/storage/sqliteBridge.ts`; `jniLibs.useLegacyPackaging = false`, 16 KB alignment), `@capacitor/haptics@8.0.2`, `@capacitor/app@8.1.2`.
-- **Audio & Mascot:** `src/platform/sound.ts` preloads 9 local MP3 earcons (60ms throttle, mute guard); header `.sound-toggle` is 56px brass. `RexMascot.tsx` plays `rex-pop` on pop-in unless reduced motion.
+- **Audio & Mascot:** `src/platform/sound.ts` preloads 9 local MP3 earcons (60ms throttle, mute guard); header `.sound-toggle` is 56px calm brass. `RexMascot.tsx` plays `rex-pop` on pop-in unless reduced motion.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, sets `allowBackup="false"`. Verified by `npm run verify:android` and `build-aab.yml`.
 - **Testing & CI:** Playwright `phone` (`390x844`), `tablet` (`1024x768`), `tablet-wide` (`1280x800`). `e2e/smoke.spec.ts` runs every push; full regression + APK + Test Lab crawl every 5th push or native change. `@axe-core/playwright` WCAG AA + heading/alt gates run in smoke and tablet-wide.
 - **Artifact Gate (`scripts/check-android-artifacts.mjs`):** `npm run verify:artifacts` checks `.so` STORED 16 KB ZIP/ELF alignment and budgets (<30 MB APK, <180 MB AAB).
 - **Lighthouse Gate (`scripts/audit-lighthouse.mjs`):** `npm run audit:lighthouse` serves `dist/` and gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1 (Playwright Chromium or `CHROME_PATH`).
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`. Safe areas use `--wb-safe-*` over Capacitor 8 `--safe-area-inset-*`. Kid Mode type uses only `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`, 14px floor); `.reader` scales them with `--reader-scale`.
+- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; safe areas `--wb-safe-*`; type `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`); `.reader` `--reader-scale`; tablet full-width topbar; calm brass toggle; bright gold CTA; 56px search clear.
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.

@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH2d (Shell Polish):** Span the walnut `.topbar` full width above the tablet left rail (`grid-column: 1 / -1`); soften `.sound-toggle` to a calmer brass so it no longer outshines Today's Discovery; brighten `.wb-btn--gold` for stronger dark-ink contrast; make the search clear button `56px`. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH2e (Explore Controls):** Use one primary and one secondary button style across Explore; pin the card `READ STORY ->` link with `margin-top: auto`; move `Days Old` out of the filter row into its own compact `Try this` card; left-align `My favorites` + `Surprise Me` with `gap: 10px`. Update dual-viewport Playwright tests.
 - [ ] **T-POLISH3a (Kid Copy Cleanup):** Remove every parent privacy line from Kid Mode (any `on this device` text, incl. `notebook.blurb`, `saved`, `cardSaved`, `entriesIntro`, `quizEarnedNote`, plus `Nothing is saved. Leaving clears it.`) and keep them only in Parent Setup and Parents Corner; change the notebook hint to `Draw with your finger`. Edit `src/i18n/en.json` and update dual-viewport Playwright tests.
 - [ ] **T-POLISH3b (Field Notebook Phone Canvas):** Compact the Field Notebook tools on phone so the canvas gets more than 55% of the viewport height; add `aria-label` names to the paper color swatches; fix the lone wrapped swatch on tablet. Update dual-viewport Playwright tests.
@@ -31,6 +30,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-POLISH2d:** Tablet walnut header now spans full width above the left rail, sound toggle uses calm brass, gold buttons brighten for dark-ink contrast, search clear is 56px; explore, smoke and tablet-wide specs pass on phone + tablet (also refreshed a stale Blue Whale focus assertion).
 - [x] **T-POLISH2c:** Full-screen views now show only a left `<- Back` exit (X and bottom close removed); locked gate keeps only the 56px X; explore, parents, smoke, sound and days-old specs 115 pass on phone + tablet.
 - [x] **T-SOUND1b:** `RexMascot` now plays the bundled `rex-pop` earcon on pop-in (silent under reduced motion); dual-viewport sound spec 4 pass.
 - [x] **T-POLISH2b:** Capped reader prose/facts/glossary at 640px centered, matched facts weight to body, one Rex per story, added `photoFocus` for Blue Whale, thin modal scrollbar, 3-across quiz on tablet; explore + quiz specs pass on phone + tablet.

@@ -6,6 +6,7 @@ import {
   computedToken,
   contrastRatio,
   copy,
+  relativeLuminance,
   seedKidMode,
 } from './helpers';
 
@@ -85,7 +86,9 @@ test.describe('WonderBook app shell', () => {
     await expect(page.locator('[data-back-hint]')).toBeVisible();
   });
 
-  test('sound-on button uses a dark speaker icon on brass', async ({ page }) => {
+  test('sound-on button uses a dark speaker icon on calmer brass', async ({
+    page,
+  }) => {
     await page.goto('/');
 
     const mute = page.locator('[data-sound-toggle]');
@@ -94,16 +97,22 @@ test.describe('WonderBook app shell', () => {
     const fill = await mute.evaluate(
       (button) => getComputedStyle(button).backgroundImage,
     );
-    // Solid brass fill, not the old 28%-alpha gold wash.
-    expect(fill).toContain('rgb(247, 200, 92)');
+    // Softened brass fill, not the old bright yellow-gold wash.
+    const softBrass = await computedToken(page, '--sound-brass-light');
+    const softBrassDeep = await computedToken(page, '--sound-brass-dark');
+    expect(fill).toContain('rgb(217, 180, 106)');
+    expect(fill).toContain('rgb(184, 138, 62)');
+    expect(fill).not.toContain('rgb(247, 200, 92)');
 
     const iconColor = await mute.evaluate(
       (button) => getComputedStyle(button).color,
     );
     // Dark ink instead of light brass on gold.
     expect(iconColor).toBe('rgb(31, 25, 18)');
-    const brass = await computedToken(page, '--jewel-brass-light');
-    expect(contrastRatio(iconColor, brass)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(iconColor, softBrass)).toBeGreaterThanOrEqual(7);
+    expect(
+      contrastRatio(iconColor, softBrassDeep),
+    ).toBeGreaterThanOrEqual(4.5);
 
     // Muting keeps a light icon so the off state still reads on the header.
     await mute.click();
@@ -112,6 +121,32 @@ test.describe('WonderBook app shell', () => {
       (button) => getComputedStyle(button).color,
     );
     expect(mutedColor).toContain('255, 253, 247');
+  });
+
+  test('primary gold button stays brighter than the calm header sound switch', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const cta = page.getByRole('button', { name: copy.discovery.cta });
+    const ctaStyle = await cta.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { color: style.color, background: style.backgroundImage };
+    });
+    // Dark ink on bright gold stops clears 7:1 across the whole fill.
+    expect(ctaStyle.color).toBe('rgb(31, 25, 18)');
+    const stops = ctaStyle.background.match(/rgb\([^)]+\)/g) ?? [];
+    expect(stops).toHaveLength(2);
+    for (const stop of stops) {
+      expect(contrastRatio(ctaStyle.color, stop)).toBeGreaterThanOrEqual(7);
+    }
+
+    // Header brass stays calmer than the primary gold button's lightest stop.
+    const soundBrass = await computedToken(page, '--sound-brass-light');
+    const goldLight = await computedToken(page, '--gold-btn-light');
+    expect(relativeLuminance(soundBrass)).toBeLessThan(
+      relativeLuminance(goldLight),
+    );
   });
 
   test('reads the discovery story and closes it with Android Back', async ({

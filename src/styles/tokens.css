@@ -70,6 +70,12 @@
   --jewel-brass-light: #f4b942;
   --jewel-brass-dark: #b45309;
   --jewel-brass-lip: #78350f;
+  /* Bright gold fill for primary buttons so dark ink clears 7:1 contrast. */
+  --gold-btn-light: #ffdc7a;
+  --gold-btn-dark: #f3bc42;
+  /* Calmer brass for the header sound switch so it never outshines content. */
+  --sound-brass-light: #d9b46a;
+  --sound-brass-dark: #b88a3e;
 
   /* Shape, touch & type */
   --radius-sm: 12px;

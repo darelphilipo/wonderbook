@@ -400,7 +400,14 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
     await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
 
-    await shelf.getByRole('button', { name: copy.explore.clearSearch }).click();
+    // The clear search control stays a chunky 56px target on both viewports.
+    const clear = shelf.getByRole('button', { name: copy.explore.clearSearch });
+    const clearBox = await clear.boundingBox();
+    expect(clearBox).not.toBeNull();
+    expect(clearBox!.width).toBeGreaterThanOrEqual(56);
+    expect(clearBox!.height).toBeGreaterThanOrEqual(56);
+
+    await clear.click();
     await expect(cards).toHaveCount(STARTER_ARTICLES.length);
     await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
 
@@ -1953,6 +1960,7 @@ test.describe('WonderBook explore feature', () => {
     test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
     await page.goto('/');
 
+    const topbarBox = await page.locator('.topbar').boundingBox();
     const navBox = await page
       .getByRole('navigation', { name: copy.tabs.label })
       .boundingBox();
@@ -1960,11 +1968,22 @@ test.describe('WonderBook explore feature', () => {
       .locator('[data-discovery-hero]')
       .boundingBox();
 
+    expect(topbarBox).not.toBeNull();
     expect(navBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
+
+    // The walnut header spans the full tablet width above the left rail.
+    expect(topbarBox!.x).toBeLessThanOrEqual(1);
+    expect(topbarBox!.width).toBeGreaterThanOrEqual(TABLET.width - 1);
+    expect(navBox!.y).toBeGreaterThanOrEqual(
+      topbarBox!.y + topbarBox!.height - 1,
+    );
+
     expect(navBox!.x).toBeLessThan(8);
     expect(navBox!.width).toBeLessThan(200);
-    expect(navBox!.height).toBeGreaterThanOrEqual(TABLET.height - 20);
+    expect(navBox!.height).toBeGreaterThanOrEqual(
+      TABLET.height - topbarBox!.height - 20,
+    );
     expect(titleBox!.x).toBeGreaterThan(navBox!.x + navBox!.width);
   });
 

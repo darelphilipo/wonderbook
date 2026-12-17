@@ -128,8 +128,8 @@ button {
 
 .wb-btn--gold {
   border-color: var(--jewel-brass-lip);
-  background: linear-gradient(180deg, var(--jewel-brass-light), var(--jewel-brass-dark));
-  color: #2c1a05;
+  background: linear-gradient(180deg, var(--gold-btn-light), var(--gold-btn-dark));
+  color: var(--ink-on-gold);
   box-shadow:
     0 4px 0 var(--jewel-brass-lip),
     0 6px 12px rgba(120, 53, 15, 0.25);

@@ -50,6 +50,11 @@ test.describe('WonderBook wide tablet layout', () => {
     const navBox = (await nav.boundingBox())!;
     const contentBox = (await content.boundingBox())!;
 
+    // Header spans the full tablet width and sits above the left rail.
+    expect(barBox.x).toBeLessThanOrEqual(1);
+    expect(barBox.width).toBeGreaterThanOrEqual(WIDE.width - 1);
+    expect(navBox.y).toBeGreaterThanOrEqual(barBox.y + barBox.height - 1);
+
     // Status bar: the header pads its own height and its wordmark sits below it.
     const barPadding = await topbar.evaluate((node) => {
       const style = getComputedStyle(node);
@@ -137,7 +142,7 @@ test.describe('WonderBook wide tablet layout', () => {
     const position = await page
       .locator('[data-reader-photo="blue-whale"]')
       .evaluate((node) => getComputedStyle(node).objectPosition);
-    expect(position.startsWith('50% 25%')).toBe(true);
+    expect(position.startsWith('65% 60%')).toBe(true);
 
     await page.goBack();
     await expect(dialog).toHaveCount(0);
