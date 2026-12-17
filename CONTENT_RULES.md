@@ -53,13 +53,13 @@ Hard-reject or strip any source section containing:
 
 ### Commercial License Allowlist (Hard Gate)
 - **ACCEPT:** `Public Domain` (`PD-USGov-NASA`, `PD-USGov-NOAA`, `PD-old`, `PD-self`), `CC0`, `CC BY` (2.0 / 3.0 / 4.0), `CC BY-SA` (2.0 / 3.0 / 4.0).
-- **HARD-REJECT:** Any `NC` (NonCommercial), `ND` (NoDerivs), `Fair Use`, `GFDL-only`, `Copyrighted`, or files missing **both** `author` and `license` metadata.
+- **HARD-REJECT:** Any `NC` (NonCommercial), `ND` (NoDerivs), `Fair Use`, `GFDL-only`, `Copyrighted` (except `Copyrighted free use` after a manual check, see section 8), or files missing `author` or `license` metadata.
 - **No AI Media:** Reject any Wikimedia file tagged `AI-generated`, `Midjourney`, `DALL-E`, `Stable Diffusion`, or `Synthetic`.
 
 ### Image Technical Bar
-- **Orientation & Resolution:** Landscape (`width > height`, aspect ratio between `1.25:1` and `1.85:1`), source width `>= 800px`.
-- **Output Format:** Resize/crop to `800×533` `.webp`, strip all EXIF/GPS metadata, target `< 120 KB` per plate.
-- **Visual Rejects:** Reject SVG maps/flags, text-heavy diagrams, collages, watermarked stock photos, dark/blurry night shots, and black-and-white scans (unless historically iconic like Wright Flyer / Apollo).
+- **Orientation & Resolution:** Landscape photos are preferred. Portrait and square photos are allowed when section 8 cropping or padding keeps the subject whole. Hero source width `>= 800px` preferred, `>= 640px` minimum; gallery photos `>= 640px`.
+- **Output Format:** Resize/crop to `800×533` `.webp`, strip all EXIF/GPS metadata, target `< 120 KB` per plate (up to `150 KB` for detailed photos).
+- **Visual Rejects:** Reject SVG maps/flags, text-heavy diagrams, collages, watermarked stock photos, and dark or blurry shots (space photos excepted). Clear black-and-white photos are fine, especially for history.
 - **Existing Starter Plates:** Preserve the 12 existing `.webp` plates in `public/media/articles/` (`has_existing_photo: true` in `manifest.json`) unless manually replaced.
 
 ### Audio Technical Bar (`Wild Sound Lab`)
@@ -69,6 +69,8 @@ Hard-reject or strip any source section containing:
 ---
 
 ## 5. Attribution & QA Gate Checklist
+
+Story text rewritten from Wikipedia is an adaptation under CC BY-SA 4.0: list the source article titles and the license in Parents' Corner credits.
 
 Every accepted photo and audio clip must append an entry to `public/media/articles/attribution.json` (or `public/media/sounds/attribution.json`) with:
 - `id` (article or sound slug)
@@ -98,18 +100,31 @@ The build fails if:
 - The hook's main claim (for example `diamond rain` on Neptune) must appear in the cached source text. If it does not, rewrite the hook or flag the topic.
 - Follow each manifest `safe_angle` note. It overrides anything the source text leads with.
 
-## 8. Photo Picker (Kids Love Big, Clear Photos)
-Try candidates in this order and take the first one that passes every gate in section 4:
+## 8. Photo Picker (Relaxed Quality, Strict Rights)
+Try candidates in this order and take the first one that passes every rights and safety gate (sections 4 and 9):
 1. The existing plate in `public/media/articles/` (`has_existing_photo: true`).
 2. The Simple Wikipedia lead image, then the English Wikipedia lead image.
-3. Wikimedia Commons search with `media_query`, ranked Featured pictures, then Quality images, then Valued images, then everything else by resolution.
+3. Wikimedia Commons search with `media_query`. Prefer Featured, Quality or Valued images, but any clear, well-lit photo that passes the gates is fine.
 4. NASA Image Library for space topics (Public Domain).
-- **Ported licenses are fine:** `CC BY-SA 3.0 de`, `CC BY 2.0 fr` and other ported versions count as CC BY or CC BY-SA.
-- **Reject:** GFDL-only, `Copyrighted free use` and any license not in the section 4 allowlist, SVG files, maps, diagrams, scale charts, portraits of people when the topic is not the person, and museum labels or text-heavy shots.
-- **Round space objects:** a square photo of a planet, moon or star may be center-padded onto black to `800x533`. Never stretch or crop off part of the planet.
-- **Portrait photos:** crop to `800x533` only if the subject stays whole; otherwise try the next candidate.
-- Save the top 3 candidates and why each passed or failed in `.content-cache/photos/<id>.json`, so every choice can be checked.
+
+**Quality rules (relaxed, use judgment):**
+- **Any shape:** landscape is best. A portrait or square photo may be cropped to `800x533` when the whole subject stays in frame, or center-padded onto a soft background (black for space, parchment otherwise). Never stretch a photo or cut off part of the subject.
+- **Round space objects:** planets, moons and stars are center-padded onto black, never cropped.
+- **Size:** hero source `>= 800px` wide preferred, `>= 640px` allowed; gallery photos `>= 640px`. Never upscale more than 1.25x.
+- **Black and white:** fine when the photo is clear (history photos, early flight, Apollo).
 - **Gallery:** each article may add up to 2 extra photos (`gallery`, `< 90 KB` each) that show something the hero photo does not (size, habitat, a close detail).
+
+**Rights rules (never relaxed):**
+- **Accept only** Public Domain, CC0, CC BY and CC BY-SA, including ported versions such as `CC BY-SA 3.0 de` or `CC BY 2.0 fr`.
+- **Always reject** NC, ND, fair use, GFDL-only, `Copyrighted`, files without both an author and a license, and AI-generated or AI-edited images.
+- **`Copyrighted free use`:** allowed only after the build marks it `needs_review` and the owner confirms on the Commons file page that any use, including commercial, is allowed. Until then, use the next candidate.
+- **Credit every photo** in `attribution.json` (author, license, source, file title).
+
+**Content rules (never relaxed):**
+- **No logos as the subject:** skip photos where a logo or brand (NASA insignia, company names, team badges) is the main thing in the frame. Small logos on a rocket or spacesuit are fine.
+- **No living people as the subject:** skip portraits and photos where a recognizable person is the focus, except astronauts and crews in NASA mission photos. Skip Commons files with a `Personality rights` warning.
+- **Reject:** SVG files, maps, diagrams, scale charts, collages, watermarks, museum labels and text-heavy shots.
+- Save the top 3 candidates and why each passed or failed in `.content-cache/photos/<id>.json`, so every choice can be checked.
 
 ## 9. Photo Safety for Ages 6 to 12
 - No human remains: no unwrapped mummies, bones of people, Pompeii body casts or graves.
