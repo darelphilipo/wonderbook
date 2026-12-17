@@ -29,7 +29,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 | `scholarBody` (`scholar`) | Ages 9–12 | 200–320 words | Flesch-Kincaid Grade 5.0–7.5 | Richer vocabulary, mechanisms ("how" and "why"), real measurements and dates. |
 | `at_a_glance` | Both | 3–4 key-value pairs | Scannable | Short labels (`Size`, `Speed`, `Habitat`, `Age`, `Distance`) + crisp values. |
 | `word_to_know` | Both | 1 term + 1-sentence definition | Grade 3–5 | Define one cool science/history word used in the story. |
-| `mystery` | Both | 1–2 sentences (20–40 words) | Grade 3–6 | *"Still a mystery!"* — one real question scientists or historians still haven't solved. |
+| `mystery` | Both | 1–2 sentences (20–40 words) | Grade 3–6 | *"Still a mystery!"*, one real question scientists or historians still haven't solved. |
 | `quiz` | Both | 1–2 multiple-choice questions | Grade 3–6 | 3 choices, 1 correct answer, plus a gentle 1-sentence explanation for wrong picks. |
 
 ---
@@ -37,7 +37,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 ## 3. Kid-Safety & Google Play Families Policy Filter
 
 Hard-reject or strip any source section containing:
-- Graphic violence, gore, human casualties, torture, or war atrocities (e.g., for Pompeii or Vikings, focus on daily life, ships, archaeology, and engineering—never graphic deaths).
+- Graphic violence, gore, human casualties, torture, or war atrocities (e.g., for Pompeii or Vikings, focus on daily life, ships, archaeology, and engineering, never graphic deaths).
 - Adult themes, dating/sexuality, alcohol/drugs, self-harm, or modern partisan politics.
 - Phobia-bait or nightmare imagery (e.g., spiders, deep-sea fish, or fossils must be well-lit field-guide photos, never extreme close-ups of fangs or decay).
 - External URLs, donation prompts, or clickable links inside Kid Mode text. All attribution lives strictly behind the Parent Gate in Parents' Corner.
@@ -82,3 +82,38 @@ The build fails if:
 - Any Kid Mode text field contains `—` (U+2014), raw HTML/Markdown links, or fails the readability bounds.
 - Any `related_ids` slug does not exist in `manifest.json`.
 - Any asset uses a non-allowlisted license.
+
+---
+
+## 6. Polite Fetching (Wikimedia Rate Limits)
+- Batch MediaWiki API calls: up to 50 titles per `action=query` request (`prop=extracts|pageimages|pageprops|info`), never one request per page.
+- Send a descriptive `User-Agent` with a contact address (Wikimedia policy), add `maxlag=5`, wait at least 1 second between requests, and back off (10s, 20s, 40s) on `429` or `maxlag` errors.
+- Cache every response in `.content-cache/` and never re-fetch a cached page in the same build. A second run must work fully offline from the cache.
+
+## 7. Source Text Rules
+- **Explorer body** is grounded in the Simple English Wikipedia page (`simple_wiki`) plus the English lead section.
+- **Scholar body, at_a_glance and mystery** are grounded in the English page (`en_wiki`): the lead plus sections about the topic's look, size, behavior, discovery or how it was built.
+- If `simple_wiki` is `null`, missing or under 300 words, use the English lead for Explorer too.
+- **Never use these sections:** See also, References, Notes, External links, In popular culture, Deaths, Casualties, Death toll, Victims, War, Battles, Controversy, Politics, Religion and mythology (unless the topic itself is a monument).
+- The hook's main claim (for example `diamond rain` on Neptune) must appear in the cached source text. If it does not, rewrite the hook or flag the topic.
+- Follow each manifest `safe_angle` note. It overrides anything the source text leads with.
+
+## 8. Photo Picker (Kids Love Big, Clear Photos)
+Try candidates in this order and take the first one that passes every gate in section 4:
+1. The existing plate in `public/media/articles/` (`has_existing_photo: true`).
+2. The Simple Wikipedia lead image, then the English Wikipedia lead image.
+3. Wikimedia Commons search with `media_query`, ranked Featured pictures, then Quality images, then Valued images, then everything else by resolution.
+4. NASA Image Library for space topics (Public Domain).
+- **Ported licenses are fine:** `CC BY-SA 3.0 de`, `CC BY 2.0 fr` and other ported versions count as CC BY or CC BY-SA.
+- **Reject:** GFDL-only, `Copyrighted free use` and any license not in the section 4 allowlist, SVG files, maps, diagrams, scale charts, portraits of people when the topic is not the person, and museum labels or text-heavy shots.
+- **Round space objects:** a square photo of a planet, moon or star may be center-padded onto black to `800x533`. Never stretch or crop off part of the planet.
+- **Portrait photos:** crop to `800x533` only if the subject stays whole; otherwise try the next candidate.
+- Save the top 3 candidates and why each passed or failed in `.content-cache/photos/<id>.json`, so every choice can be checked.
+- **Gallery:** each article may add up to 2 extra photos (`gallery`, `< 90 KB` each) that show something the hero photo does not (size, habitat, a close detail).
+
+## 9. Photo Safety for Ages 6 to 12
+- No human remains: no unwrapped mummies, bones of people, Pompeii body casts or graves.
+- Animals are shown alive and calm, or as museum skeletons and fossils. No prey, kills, blood, dead or rotting animals, and no extreme close-ups of fangs, stingers or eyes.
+- No photos of living people as the hero image, except astronauts and crews in NASA mission photos.
+- Bright, clear daylight shots over dark or blurry ones (space photos excepted).
+- **Owner check:** the build writes `content/review/starter-photos.html`, a contact sheet of every chosen photo with its title, license and safe_angle note. The owner looks it over before a release (see P-CONTENT in TASKS.md).

@@ -16,7 +16,8 @@
       "media_query": "Blue whale ocean surface",
       "has_existing_photo": true,
       "related_ids": ["giant-squid", "narwhal", "megalodon"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["ocean", "giants", "animal-talk"]
     },
     {
       "id": "emperor-penguin",
@@ -30,7 +31,8 @@
       "media_query": "Emperor penguin Antarctica ice",
       "has_existing_photo": true,
       "related_ids": ["blue-whale", "narwhal", "peregrine-falcon"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["ice-and-cold", "ocean", "survivors"]
     },
     {
       "id": "cheetah",
@@ -44,7 +46,8 @@
       "media_query": "Cheetah running savanna",
       "has_existing_photo": true,
       "related_ids": ["peregrine-falcon", "saber-toothed-cat", "tyrannosaurus-rex"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["speed", "hunters", "record-breakers"]
     },
     {
       "id": "honeybee-dance",
@@ -58,7 +61,8 @@
       "media_query": "Western honey bee flower macro",
       "has_existing_photo": true,
       "related_ids": ["firefly-glow", "jumping-spider", "amber-fossils"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["tiny-wonders", "animal-talk", "builders"]
     },
     {
       "id": "peregrine-falcon",
@@ -72,7 +76,8 @@
       "media_query": "Peregrine falcon flight",
       "has_existing_photo": false,
       "related_ids": ["cheetah", "quetzalcoatlus", "wright-flyer"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["speed", "flight", "hunters"]
     },
     {
       "id": "axolotl",
@@ -86,7 +91,8 @@
       "media_query": "Axolotl underwater gills",
       "has_existing_photo": true,
       "related_ids": ["tardigrade", "platypus", "mantis-shrimp"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["super-powers", "water-life"]
     },
     {
       "id": "tardigrade",
@@ -100,7 +106,8 @@
       "media_query": "Tardigrade microscope",
       "has_existing_photo": false,
       "related_ids": ["axolotl", "international-space-station", "europa-ocean"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["tiny-wonders", "super-powers", "survivors"]
     },
     {
       "id": "mantis-shrimp",
@@ -114,7 +121,8 @@
       "media_query": "Peacock mantis shrimp coral reef",
       "has_existing_photo": false,
       "related_ids": ["mimic-octopus", "giant-squid", "axolotl"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ocean", "super-powers", "colors"]
     },
     {
       "id": "platypus",
@@ -128,7 +136,8 @@
       "media_query": "Platypus swimming water",
       "has_existing_photo": false,
       "related_ids": ["pangolin", "axolotl", "narwhal"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["strange-bodies", "water-life"]
     },
     {
       "id": "pangolin",
@@ -142,7 +151,8 @@
       "media_query": "Pangolin scales wildlife",
       "has_existing_photo": false,
       "related_ids": ["ankylosaurus", "platypus", "honeybee-dance"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["armor", "strange-bodies"]
     },
     {
       "id": "giant-squid",
@@ -156,7 +166,9 @@
       "media_query": "Giant squid deep sea ocean",
       "has_existing_photo": false,
       "related_ids": ["blue-whale", "mimic-octopus", "megalodon"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ocean", "giants", "deep-mysteries"],
+      "safe_angle": "Use a museum or calm photo. No dead or rotting specimens."
     },
     {
       "id": "mimic-octopus",
@@ -170,7 +182,8 @@
       "media_query": "Mimic octopus underwater",
       "has_existing_photo": false,
       "related_ids": ["giant-squid", "mantis-shrimp", "firefly-glow"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ocean", "colors", "super-powers"]
     },
     {
       "id": "narwhal",
@@ -183,8 +196,9 @@
       "media_priority": ["wikimedia", "noaa"],
       "media_query": "Narwhal Arctic ocean tusk",
       "has_existing_photo": false,
-      "related_ids": ["blue-whale", "emperor-penguin", "woolly-mammoth"],
-      "sound_lab_candidate": true
+      "related_ids": ["blue-whale", "emperor-penguin", "woolly-mammoth", "viking-longships"],
+      "sound_lab_candidate": true,
+      "tags": ["ocean", "ice-and-cold", "animal-talk"]
     },
     {
       "id": "firefly-glow",
@@ -198,7 +212,8 @@
       "media_query": "Firefly bioluminescence glowing night",
       "has_existing_photo": false,
       "related_ids": ["honeybee-dance", "northern-lights", "mimic-octopus"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["glow-and-light", "animal-talk", "tiny-wonders"]
     },
     {
       "id": "jumping-spider",
@@ -212,7 +227,9 @@
       "media_query": "Peacock jumping spider colorful leaf",
       "has_existing_photo": false,
       "related_ids": ["mantis-shrimp", "honeybee-dance", "amber-fossils"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["tiny-wonders", "hunters", "colors"],
+      "safe_angle": "Use a bright, colorful, well-lit photo (peacock or regal jumping spider). No fang close-ups."
     },
     {
       "id": "saturn-rings",
@@ -226,7 +243,8 @@
       "media_query": "Saturn rings Cassini",
       "has_existing_photo": true,
       "related_ids": ["jupiter-red-spot", "neptune-diamond-rain", "voyager-1"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["planets", "ice-and-cold", "record-breakers"]
     },
     {
       "id": "moon-footprints",
@@ -240,7 +258,8 @@
       "media_query": "Apollo 11 footprint moon surface",
       "has_existing_photo": true,
       "related_ids": ["international-space-station", "mars-rovers", "wright-flyer"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["explorers", "moon"]
     },
     {
       "id": "olympus-mons",
@@ -254,7 +273,8 @@
       "media_query": "Olympus Mons Mars volcano",
       "has_existing_photo": true,
       "related_ids": ["mars-rovers", "pompeii", "jupiter-red-spot"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["volcanoes-and-mountains", "planets", "giants"]
     },
     {
       "id": "mars-rovers",
@@ -268,7 +288,8 @@
       "media_query": "Perseverance rover Mars selfie",
       "has_existing_photo": false,
       "related_ids": ["olympus-mons", "moon-footprints", "europa-ocean"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["robots", "explorers", "planets"]
     },
     {
       "id": "solar-eclipse",
@@ -282,7 +303,8 @@
       "media_query": "Total solar eclipse corona",
       "has_existing_photo": false,
       "related_ids": ["northern-lights", "moon-footprints", "stonehenge"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["moon", "glow-and-light"]
     },
     {
       "id": "jupiter-red-spot",
@@ -296,7 +318,8 @@
       "media_query": "Jupiter Great Red Spot Juno",
       "has_existing_photo": false,
       "related_ids": ["saturn-rings", "europa-ocean", "neptune-diamond-rain"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["planets", "storms", "giants"]
     },
     {
       "id": "neptune-diamond-rain",
@@ -310,7 +333,8 @@
       "media_query": "Neptune Voyager 2 blue planet",
       "has_existing_photo": false,
       "related_ids": ["saturn-rings", "voyager-1", "jupiter-red-spot"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["planets", "storms", "ice-and-cold"]
     },
     {
       "id": "neutron-stars",
@@ -324,7 +348,8 @@
       "media_query": "Crab Nebula pulsar Chandra Hubble",
       "has_existing_photo": false,
       "related_ids": ["black-holes", "james-webb-telescope", "halleys-comet"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["stars", "record-breakers", "deep-mysteries"]
     },
     {
       "id": "halleys-comet",
@@ -338,7 +363,8 @@
       "media_query": "Comet tail night sky space",
       "has_existing_photo": false,
       "related_ids": ["chicxulub-asteroid", "voyager-1", "solar-eclipse"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["stars", "ice-and-cold", "explorers"]
     },
     {
       "id": "northern-lights",
@@ -352,7 +378,8 @@
       "media_query": "Aurora borealis ISS space Earth",
       "has_existing_photo": false,
       "related_ids": ["solar-eclipse", "international-space-station", "firefly-glow"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["glow-and-light", "storms", "ice-and-cold"]
     },
     {
       "id": "black-holes",
@@ -366,7 +393,8 @@
       "media_query": "M87 black hole Event Horizon Telescope",
       "has_existing_photo": false,
       "related_ids": ["neutron-stars", "james-webb-telescope", "voyager-1"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["stars", "deep-mysteries", "giants"]
     },
     {
       "id": "voyager-1",
@@ -380,7 +408,8 @@
       "media_query": "Voyager Golden Record spacecraft",
       "has_existing_photo": false,
       "related_ids": ["saturn-rings", "neptune-diamond-rain", "james-webb-telescope"],
-      "sound_lab_candidate": true
+      "sound_lab_candidate": true,
+      "tags": ["robots", "explorers", "record-breakers"]
     },
     {
       "id": "international-space-station",
@@ -394,7 +423,8 @@
       "media_query": "International Space Station Earth orbit",
       "has_existing_photo": false,
       "related_ids": ["moon-footprints", "northern-lights", "tardigrade"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["explorers", "builders", "robots"]
     },
     {
       "id": "james-webb-telescope",
@@ -408,7 +438,8 @@
       "media_query": "James Webb Space Telescope Carina Nebula",
       "has_existing_photo": false,
       "related_ids": ["black-holes", "neutron-stars", "voyager-1"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["robots", "stars", "inventions"]
     },
     {
       "id": "europa-ocean",
@@ -422,7 +453,8 @@
       "media_query": "Europa moon icy surface Galileo Juno",
       "has_existing_photo": false,
       "related_ids": ["jupiter-red-spot", "tardigrade", "mars-rovers"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ocean", "ice-and-cold", "moon"]
     },
     {
       "id": "great-wall",
@@ -436,7 +468,9 @@
       "media_query": "Great Wall of China mountains",
       "has_existing_photo": true,
       "related_ids": ["terracotta-army", "silk-road", "roman-aqueducts"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["builders", "record-breakers", "ancient-wonders"],
+      "safe_angle": "Focus on building and length. Skip worker deaths."
     },
     {
       "id": "pyramids-of-giza",
@@ -450,7 +484,8 @@
       "media_query": "Pyramids of Giza Egypt desert",
       "has_existing_photo": true,
       "related_ids": ["ancient-egyptian-mummies", "petra", "stonehenge"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["builders", "ancient-wonders", "deep-mysteries"]
     },
     {
       "id": "petra",
@@ -464,7 +499,8 @@
       "media_query": "Petra Al-Khazneh Jordan sandstone",
       "has_existing_photo": true,
       "related_ids": ["pyramids-of-giza", "machu-picchu", "angkor-wat"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["builders", "ancient-wonders", "colors"]
     },
     {
       "id": "roman-aqueducts",
@@ -478,7 +514,8 @@
       "media_query": "Pont du Gard Roman aqueduct bridge",
       "has_existing_photo": true,
       "related_ids": ["pompeii", "great-wall", "machu-picchu"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["builders", "water-life", "ancient-wonders"]
     },
     {
       "id": "machu-picchu",
@@ -492,7 +529,8 @@
       "media_query": "Machu Picchu Andes mountains Peru",
       "has_existing_photo": false,
       "related_ids": ["petra", "angkor-wat", "roman-aqueducts"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["builders", "ancient-wonders", "volcanoes-and-mountains"]
     },
     {
       "id": "terracotta-army",
@@ -506,7 +544,9 @@
       "media_query": "Terracotta Army Xi'an clay warriors",
       "has_existing_photo": false,
       "related_ids": ["great-wall", "ancient-egyptian-mummies", "silk-road"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ancient-wonders", "builders"],
+      "safe_angle": "Focus on the statues, artists and the dig. No burials or forced labor details."
     },
     {
       "id": "pompeii",
@@ -520,7 +560,9 @@
       "media_query": "Pompeii ruins Mount Vesuvius Italy",
       "has_existing_photo": false,
       "related_ids": ["roman-aqueducts", "olympus-mons", "amber-fossils"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["volcanoes-and-mountains", "ancient-wonders", "deep-mysteries"],
+      "safe_angle": "Focus on the town, daily life, Vesuvius and how archaeologists dig. No body casts, no deaths in text or photos."
     },
     {
       "id": "viking-longships",
@@ -534,7 +576,9 @@
       "media_query": "Viking longship replica sailing",
       "has_existing_photo": false,
       "related_ids": ["silk-road", "wright-flyer", "narwhal"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["explorers", "ocean", "builders"],
+      "safe_angle": "Focus on ships, sailing, trade and navigation. No raids or battles."
     },
     {
       "id": "ancient-egyptian-mummies",
@@ -548,7 +592,9 @@
       "media_query": "Ancient Egyptian sarcophagus museum",
       "has_existing_photo": false,
       "related_ids": ["pyramids-of-giza", "terracotta-army", "amber-fossils"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ancient-wonders", "deep-mysteries"],
+      "safe_angle": "Focus on coffins, masks, tools and how scientists study mummies with scans. No unwrapped bodies or remains in photos."
     },
     {
       "id": "printing-press",
@@ -562,7 +608,8 @@
       "media_query": "Gutenberg printing press replica museum",
       "has_existing_photo": false,
       "related_ids": ["silk-road", "wright-flyer", "roman-aqueducts"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["inventions", "builders"]
     },
     {
       "id": "stonehenge",
@@ -576,7 +623,8 @@
       "media_query": "Stonehenge England stone circle sunrise",
       "has_existing_photo": false,
       "related_ids": ["easter-island-moai", "solar-eclipse", "pyramids-of-giza"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ancient-wonders", "deep-mysteries", "builders"]
     },
     {
       "id": "easter-island-moai",
@@ -590,7 +638,8 @@
       "media_query": "Moai statues Rapa Nui Easter Island",
       "has_existing_photo": false,
       "related_ids": ["stonehenge", "machu-picchu", "pyramids-of-giza"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ancient-wonders", "deep-mysteries", "ocean"]
     },
     {
       "id": "angkor-wat",
@@ -604,7 +653,8 @@
       "media_query": "Angkor Wat temple reflection Cambodia",
       "has_existing_photo": false,
       "related_ids": ["machu-picchu", "petra", "great-wall"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ancient-wonders", "builders", "record-breakers"]
     },
     {
       "id": "wright-flyer",
@@ -618,7 +668,9 @@
       "media_query": "Wright Flyer Kitty Hawk 1903",
       "has_existing_photo": false,
       "related_ids": ["moon-footprints", "peregrine-falcon", "quetzalcoatlus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["flight", "inventions", "explorers"],
+      "safe_angle": "Use the first-flight photo, not a portrait."
     },
     {
       "id": "silk-road",
@@ -632,7 +684,8 @@
       "media_query": "Silk Road camel caravan desert",
       "has_existing_photo": false,
       "related_ids": ["great-wall", "petra", "printing-press"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["explorers", "ancient-wonders"]
     },
     {
       "id": "tyrannosaurus-rex",
@@ -646,7 +699,9 @@
       "media_query": "Tyrannosaurus rex skeleton museum fossil",
       "has_existing_photo": false,
       "related_ids": ["spinosaurus", "triceratops", "chicxulub-asteroid"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["hunters", "giants", "fossils"],
+      "safe_angle": "Use a museum skeleton or calm reconstruction. No prey or blood."
     },
     {
       "id": "triceratops",
@@ -660,7 +715,8 @@
       "media_query": "Triceratops skeleton fossil museum",
       "has_existing_photo": false,
       "related_ids": ["tyrannosaurus-rex", "ankylosaurus", "stegosaurus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["armor", "fossils"]
     },
     {
       "id": "stegosaurus",
@@ -674,7 +730,8 @@
       "media_query": "Stegosaurus skeleton plates museum",
       "has_existing_photo": false,
       "related_ids": ["ankylosaurus", "triceratops", "brachiosaurus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["armor", "strange-bodies", "fossils"]
     },
     {
       "id": "brachiosaurus",
@@ -688,7 +745,8 @@
       "media_query": "Giraffatitan Brachiosaurus skeleton museum",
       "has_existing_photo": false,
       "related_ids": ["blue-whale", "stegosaurus", "woolly-mammoth"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["giants", "record-breakers", "fossils"]
     },
     {
       "id": "velociraptor",
@@ -702,7 +760,8 @@
       "media_query": "Velociraptor fossil skeleton feathered",
       "has_existing_photo": false,
       "related_ids": ["microraptor", "tyrannosaurus-rex", "peregrine-falcon"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["hunters", "speed", "fossils"]
     },
     {
       "id": "spinosaurus",
@@ -716,7 +775,8 @@
       "media_query": "Spinosaurus skeleton sail museum",
       "has_existing_photo": false,
       "related_ids": ["tyrannosaurus-rex", "megalodon", "therizinosaurus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["hunters", "water-life", "giants"]
     },
     {
       "id": "microraptor",
@@ -730,7 +790,8 @@
       "media_query": "Microraptor fossil feathers",
       "has_existing_photo": false,
       "related_ids": ["velociraptor", "quetzalcoatlus", "amber-fossils"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["flight", "tiny-wonders", "fossils"]
     },
     {
       "id": "ankylosaurus",
@@ -744,7 +805,8 @@
       "media_query": "Ankylosaurus armored dinosaur museum",
       "has_existing_photo": false,
       "related_ids": ["stegosaurus", "pangolin", "triceratops"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["armor", "fossils"]
     },
     {
       "id": "quetzalcoatlus",
@@ -758,7 +820,8 @@
       "media_query": "Quetzalcoatlus pterosaur museum",
       "has_existing_photo": false,
       "related_ids": ["peregrine-falcon", "wright-flyer", "microraptor"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["flight", "giants", "record-breakers"]
     },
     {
       "id": "therizinosaurus",
@@ -772,7 +835,8 @@
       "media_query": "Therizinosaurus claws skeleton museum",
       "has_existing_photo": false,
       "related_ids": ["spinosaurus", "velociraptor", "ankylosaurus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["strange-bodies", "fossils"]
     },
     {
       "id": "megalodon",
@@ -786,7 +850,9 @@
       "media_query": "Megalodon shark jaw fossil museum",
       "has_existing_photo": false,
       "related_ids": ["blue-whale", "giant-squid", "spinosaurus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ocean", "giants", "hunters"],
+      "safe_angle": "Focus on teeth, size and fossils. Use a tooth or jaw fossil photo, never an attack scene."
     },
     {
       "id": "woolly-mammoth",
@@ -800,7 +866,8 @@
       "media_query": "Woolly mammoth skeleton tusks museum",
       "has_existing_photo": false,
       "related_ids": ["saber-toothed-cat", "narwhal", "brachiosaurus"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["ice-and-cold", "giants", "fossils"]
     },
     {
       "id": "saber-toothed-cat",
@@ -814,7 +881,8 @@
       "media_query": "Smilodon saber-toothed cat skull museum",
       "has_existing_photo": false,
       "related_ids": ["woolly-mammoth", "cheetah", "tyrannosaurus-rex"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["hunters", "ice-and-cold", "fossils"]
     },
     {
       "id": "chicxulub-asteroid",
@@ -828,7 +896,9 @@
       "media_query": "Meteor crater asteroid impact Earth",
       "has_existing_photo": false,
       "related_ids": ["tyrannosaurus-rex", "halleys-comet", "amber-fossils"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["deep-mysteries", "stars", "survivors"],
+      "safe_angle": "Focus on the crater, rocks and how scientists found it. Say dinosaurs died out calmly, no destruction scenes."
     },
     {
       "id": "amber-fossils",
@@ -842,7 +912,8 @@
       "media_query": "Insect trapped in amber fossil macro",
       "has_existing_photo": false,
       "related_ids": ["microraptor", "honeybee-dance", "pompeii"],
-      "sound_lab_candidate": false
+      "sound_lab_candidate": false,
+      "tags": ["fossils", "tiny-wonders", "deep-mysteries"]
     }
   ],
   "planned_expansion_packs": [
@@ -870,5 +941,6 @@
       "target_count": 40,
       "sample_topics": ["Japan", "Brazil", "Egypt", "India", "Iceland", "Australia", "Peru", "Kenya", "Antarctica", "Galapagos Islands"]
     }
-  ]
+  ],
+  "tag_rule": "Every article has 2-3 tags from a shared list. Tags link topics across categories for the Wonder Trail recommender. A tag must be used by at least 3 articles."
 }
