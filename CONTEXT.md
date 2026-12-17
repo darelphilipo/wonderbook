@@ -17,7 +17,7 @@
 - **Lighthouse Gate:** `npm run audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; safe areas `--wb-safe-*`; type `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`); `.reader` `--reader-scale`; tablet full-width topbar; calm brass toggle; bright gold CTA; 56px search clear.
+- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; safe areas `--wb-safe-*`; type `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`); `.reader` `--reader-scale`; tablet full-width topbar; calm brass toggle; bright gold CTA; 56px search clear; `:hover` only under `@media (hover: hover) and (pointer: fine)`, touch keeps `:active`.
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.

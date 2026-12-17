@@ -113,9 +113,11 @@ button {
     filter 160ms ease;
 }
 
-.wb-btn:hover,
-.button-primary:hover {
-  filter: brightness(1.07);
+@media (hover: hover) and (pointer: fine) {
+  .wb-btn:hover,
+  .button-primary:hover {
+    filter: brightness(1.07);
+  }
 }
 
 .wb-btn:active,
@@ -162,9 +164,11 @@ button {
     background-color 160ms ease;
 }
 
-.wb-btn--ghost:hover,
-.button-ghost:hover {
-  background: var(--surface-sunk);
+@media (hover: hover) and (pointer: fine) {
+  .wb-btn--ghost:hover,
+  .button-ghost:hover {
+    background: var(--surface-sunk);
+  }
 }
 
 .wb-btn--ghost:active,

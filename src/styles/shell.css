@@ -110,8 +110,10 @@
     0 6px 12px rgba(120, 53, 15, 0.2);
 }
 
-.sound-toggle:hover {
-  filter: brightness(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .sound-toggle:hover {
+    filter: brightness(1.04);
+  }
 }
 
 .sound-toggle:active {
@@ -129,9 +131,11 @@
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
 }
 
-.sound-toggle[data-sound-state='muted']:hover {
-  background: rgba(255, 253, 247, 0.12);
-  color: rgba(255, 253, 247, 0.8);
+@media (hover: hover) and (pointer: fine) {
+  .sound-toggle[data-sound-state='muted']:hover {
+    background: rgba(255, 253, 247, 0.12);
+    color: rgba(255, 253, 247, 0.8);
+  }
 }
 
 .sound-toggle svg {
@@ -154,10 +158,12 @@
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
 }
 
-.parents-trigger:hover {
-  background: rgba(255, 253, 247, 0.12);
-  color: rgba(255, 253, 247, 0.8);
-  filter: none;
+@media (hover: hover) and (pointer: fine) {
+  .parents-trigger:hover {
+    background: rgba(255, 253, 247, 0.12);
+    color: rgba(255, 253, 247, 0.8);
+    filter: none;
+  }
 }
 
 .parents-trigger:active {
