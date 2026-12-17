@@ -35,6 +35,54 @@ export type ProgressShelf = (typeof PROGRESS_SHELVES)[number];
 /** Versioned key so T4 migrates badge dates instead of resetting them. */
 export const BADGES_KEY = 'wonderbook.badges.v1';
 
+/** Local day the kid last opened Explore, so the Welcome Back card shows once a day. */
+export const WELCOME_KEY = 'wonderbook.welcome.v1';
+
+type WelcomeStore = {
+  version: 1;
+  seenDay: string;
+};
+
+/** Read the local `YYYY-MM-DD` day the Welcome Back card was last offered. */
+export function loadWelcomeSeenDay(): string {
+  try {
+    const raw = window.localStorage.getItem(WELCOME_KEY);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw) as Partial<WelcomeStore> | null;
+    if (!parsed || typeof parsed !== 'object') return '';
+    return cleanDate(parsed.seenDay);
+  } catch {
+    return '';
+  }
+}
+
+/** Remember today locally so the card never repeats on the same day. */
+export function saveWelcomeSeenDay(dateKey: string): boolean {
+  const seenDay = cleanDate(dateKey);
+  if (!seenDay) return false;
+  try {
+    const store: WelcomeStore = { version: 1, seenDay };
+    window.localStorage.setItem(WELCOME_KEY, JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * What today's first Explore open should do:
+ * `first` marks a brand-new device without a card, `show` offers the card once
+ * for a returning kid, and `seen` does nothing more today.
+ */
+export function welcomeForDay(
+  seenDay: string,
+  today: string,
+): 'seen' | 'first' | 'show' {
+  if (cleanDate(seenDay) === cleanDate(today)) return 'seen';
+  if (!cleanDate(seenDay)) return 'first';
+  return 'show';
+}
+
 /** One local progress record used to calculate counts and badges. */
 export type ProgressSnapshot = {
   /** Story ids opened from `wonderbook.read.v1`. */

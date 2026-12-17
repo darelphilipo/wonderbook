@@ -18,6 +18,7 @@ import {
   PawPrint,
   Planet,
   Shuffle,
+  Sparkle,
   SquaresFour,
   Star,
   X,
@@ -52,6 +53,13 @@ import {
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import {
+  loadProgress,
+  loadWelcomeSeenDay,
+  saveWelcomeSeenDay,
+  welcomeForDay,
+} from '../content/progress';
+import { localDateKey } from '../storage/readingLog';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { RexMascot } from './RexMascot';
@@ -96,8 +104,36 @@ export function ExploreShelf({
   const [surpriseIds, setSurpriseIds] =
     useState<string[]>(loadSurpriseIds);
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
+  // T-PROG4a: once-a-day welcome note, dismissed with one tap, never a nag.
+  const [welcome, setWelcome] = useState<{
+    stories: number;
+    nextMessage: string | null;
+  } | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const today = localDateKey();
+    const decision = welcomeForDay(loadWelcomeSeenDay(), today);
+    if (decision === 'seen') return;
+    saveWelcomeSeenDay(today);
+    if (decision !== 'show') return;
+    let cancelled = false;
+    void loadProgress()
+      .then((report) => {
+        if (cancelled || report.stats.stories.total <= 0) return;
+        setWelcome({
+          stories: report.stats.stories.total,
+          nextMessage: report.nextBadge?.message ?? null,
+        });
+      })
+      .catch(() => {
+        // A calm extra; a storage hiccup never interrupts Explore.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const results = useMemo(
     () =>
@@ -188,6 +224,53 @@ export function ExploreShelf({
 
   return (
     <div className="shelf" data-explore-shelf>
+      {welcome && (
+        <aside
+          className="shelf-welcome"
+          data-shelf-welcome
+          aria-labelledby="shelf-welcome-title"
+        >
+          <span
+            className="shelf-welcome__mark wb-medallion wb-medallion--brass"
+            aria-hidden="true"
+          >
+            <Sparkle weight="duotone" focusable="false" />
+          </span>
+          <div className="shelf-welcome__body">
+            <p className="shelf-welcome__title" id="shelf-welcome-title">
+              {copy.explore.welcome.title}
+            </p>
+            <p className="shelf-welcome__line" data-welcome-stories>
+              {format(copy.explore.welcome.storiesRead, {
+                count: welcome.stories,
+                unit:
+                  welcome.stories === 1
+                    ? copy.explore.welcome.storyOne
+                    : copy.explore.welcome.storyMany,
+              })}
+            </p>
+            {welcome.nextMessage && (
+              <p className="shelf-welcome__next" data-welcome-next>
+                {welcome.nextMessage}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost shelf-welcome__dismiss"
+            data-welcome-dismiss
+            aria-label={copy.app.closeOverlay}
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              setWelcome(null);
+            }}
+          >
+            <X weight="bold" aria-hidden="true" focusable="false" />
+          </button>
+        </aside>
+      )}
+
       <form
         className="shelf__search"
         role="search"

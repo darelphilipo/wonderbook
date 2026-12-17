@@ -105,6 +105,12 @@
   "tryWords": ["Whale", "Moon", "Bees", "Volcano"],
     "results": "Showing {count} stories",
     "resultOne": "Showing 1 story",
+    "welcome": {
+      "title": "Welcome back!",
+      "storiesRead": "You have read {count} {unit}.",
+      "storyOne": "story",
+      "storyMany": "stories"
+    },
     "openStory": "Read story",
     "saveFavorite": "Save {title} to favorites",
     "removeFavorite": "Remove {title} from favorites",

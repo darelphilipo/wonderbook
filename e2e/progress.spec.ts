@@ -3,11 +3,13 @@ import { STARTER_ARTICLES, markStoryRead } from '../src/content/explore';
 import {
   BADGES_KEY,
   BADGE_RULES,
+  WELCOME_KEY,
   buildStarChart,
   calculateProgress,
   evaluateBadges,
   nextBadge,
   uncelebratedBadges,
+  welcomeForDay,
   type ProgressReport,
   type ProgressSnapshot,
 } from '../src/content/progress';
@@ -828,5 +830,136 @@ test.describe('WonderBook progress model', () => {
     expect(copy.progress.moreToGo).not.toContain('—');
     expect(copy.progress.celebration.eyebrow).not.toContain('—');
     expect(copy.progress.celebration.dismiss).not.toContain('—');
+  });
+
+  test('welcome day helper marks first open, returning day and seen today', () => {
+    expect(welcomeForDay('', '2026-12-17')).toBe('first');
+    expect(welcomeForDay('2026-12-16', '2026-12-17')).toBe('show');
+    expect(welcomeForDay('2026-12-17', '2026-12-17')).toBe('seen');
+    expect(copy.explore.welcome.title).not.toContain('—');
+    expect(copy.explore.welcome.storiesRead).not.toContain('—');
+    expect(copy.explore.welcome.title.length).toBeLessThanOrEqual(20);
+  });
+
+  test('Welcome Back card shows once a day, dismisses and stays gone on phone and tablet', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const dates = await page.evaluate(() => {
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const key = (date: Date) =>
+        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+          date.getDate(),
+        )}`;
+      const now = new Date();
+      const yesterday = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - 1,
+      );
+      return { today: key(now), yesterday: key(yesterday) };
+    });
+
+    const readIds = [animals[0].id, animals[1].id];
+    await page.evaluate(
+      (seed) => {
+        localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(seed.readIds),
+        );
+        localStorage.removeItem('wonderbook.stars.v1');
+        localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: { 'first-story': '2026-01-01' },
+            celebrated: ['first-story'],
+          }),
+        );
+        localStorage.setItem(
+          seed.welcomeKey,
+          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
+        );
+      },
+      { readIds, yesterday: dates.yesterday, welcomeKey: WELCOME_KEY },
+    );
+    await page.reload();
+
+    const card = page.locator('[data-shelf-welcome]');
+    await expect(card).toBeVisible();
+    await expect(card.getByText(copy.explore.welcome.title)).toBeVisible();
+    await expect(card.locator('[data-welcome-stories]')).toHaveText(
+      'You have read 2 stories.',
+    );
+
+    const expectedNext = nextBadge(
+      evaluateBadges(
+        calculateProgress({
+          readIds,
+          starIds: [],
+          factCards: 0,
+          drawings: 0,
+          readingDays: [],
+        }),
+      ),
+    );
+    await expect(card.locator('[data-welcome-next]')).toHaveText(
+      expectedNext!.message,
+    );
+
+    // The card sits at the top, inside the viewport, above the search bar.
+    const cardBox = await card.boundingBox();
+    const searchBox = await page.locator('.shelf__search').boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(searchBox).not.toBeNull();
+    expect(cardBox!.y).toBeLessThan(searchBox!.y);
+    expect(cardBox!.x).toBeGreaterThanOrEqual(0);
+    expect(cardBox!.x + cardBox!.width).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+
+    const dismiss = card.locator('[data-welcome-dismiss]');
+    const dismissBox = await dismiss.boundingBox();
+    expect(dismissBox!.width).toBeGreaterThanOrEqual(56);
+    expect(dismissBox!.height).toBeGreaterThanOrEqual(56);
+
+    await dismiss.click();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Same local day: no card again after a reload.
+    await page.reload();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+  });
+
+  test('Welcome Back card stays hidden on a first ever open or with no stories', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    // Brand-new device: the first open saves today without showing a card.
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+    const firstSeen = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as { seenDay?: string }).seenDay : '';
+    }, WELCOME_KEY);
+    expect(firstSeen).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+    // Returning kid with zero stories read sees no welcome card either.
+    await page.evaluate((key) => {
+      localStorage.setItem(
+        key,
+        JSON.stringify({ version: 1, seenDay: '2020-01-01' }),
+      );
+      localStorage.removeItem('wonderbook.read.v1');
+    }, WELCOME_KEY);
+    await page.reload();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
   });
 });
