@@ -51,6 +51,25 @@ export type ProgressSnapshot = {
 
 export type ShelfCounts = Record<ProgressShelf, number>;
 
+export type StarChartStar = {
+  storyId: string;
+  lit: boolean;
+};
+
+export type StarChartConstellation = {
+  shelf: ProgressShelf;
+  stars: StarChartStar[];
+  lit: number;
+  total: number;
+};
+
+export type StarChart = {
+  constellations: StarChartConstellation[];
+  litStars: number;
+  totalStars: number;
+  wonderStarUnlocked: boolean;
+};
+
 export type ProgressStats = {
   stories: {
     total: number;
@@ -58,6 +77,7 @@ export type ProgressStats = {
     shelfTotals: ShelfCounts;
   };
   quizStars: number;
+  starChart: StarChart;
   factCards: number;
   drawings: number;
   daysExplored: number;
@@ -174,12 +194,46 @@ function shelfTotals(): ShelfCounts {
   return totals;
 }
 
+/**
+ * Build the four-constellation star chart (T6b) from the local quiz star ids.
+ * Each bundled story is one star on its shelf's constellation, so a star
+ * lights as soon as that story's Quick Quiz is finished. Dinosaurs stays a
+ * soft preview until its stories ship, and the central Wonder Star unlocks
+ * only when every available star is lit.
+ */
+export function buildStarChart(starIds: string[]): StarChart {
+  const lit = new Set(cleanIds(starIds));
+  const constellations = PROGRESS_SHELVES.map((shelf) => {
+    const stars = STARTER_ARTICLES.filter(
+      (article) => article.category === shelf,
+    ).map((article) => ({
+      storyId: article.id,
+      lit: lit.has(article.id),
+    }));
+    return {
+      shelf,
+      stars,
+      lit: stars.filter((star) => star.lit).length,
+      total: stars.length,
+    };
+  });
+  const litStars = constellations.reduce((sum, item) => sum + item.lit, 0);
+  const totalStars = constellations.reduce((sum, item) => sum + item.total, 0);
+  return {
+    constellations,
+    litStars,
+    totalStars,
+    wonderStarUnlocked: totalStars > 0 && litStars === totalStars,
+  };
+}
+
 /** Pure calculation from a snapshot, so tests and T-PROG2 can reuse it. */
 export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
   const articleIds = new Set(STARTER_ARTICLES.map((article) => article.id));
   const read = new Set(
     cleanIds(snapshot.readIds).filter((id) => articleIds.has(id)),
   );
+  const starIds = cleanIds(snapshot.starIds);
   const byShelf = emptyShelfCounts();
 
   for (const article of STARTER_ARTICLES) {
@@ -192,7 +246,8 @@ export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
       byShelf,
       shelfTotals: shelfTotals(),
     },
-    quizStars: cleanIds(snapshot.starIds).length,
+    quizStars: starIds.length,
+    starChart: buildStarChart(starIds),
     factCards: cleanCount(snapshot.factCards),
     drawings: cleanCount(snapshot.drawings),
     daysExplored: cleanIds(snapshot.readingDays).length,

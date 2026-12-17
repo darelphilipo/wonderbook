@@ -38,4 +38,4 @@
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
-- **Progress & Trophies (`progress.ts`):** 16 badges (`wonderbook.badges.v1`); gold star opens `MyTrophies.tsx` with top `All about me` card; `BadgeCelebration.tsx` one calm Rex card; story ends with 56px gold `I read it!` -> `You read this story!` badge.
+- **Progress & Trophies:** 16 badges; star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; Rex card.

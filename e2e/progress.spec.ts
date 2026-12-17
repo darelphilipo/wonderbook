@@ -3,6 +3,7 @@ import { STARTER_ARTICLES, markStoryRead } from '../src/content/explore';
 import {
   BADGES_KEY,
   BADGE_RULES,
+  buildStarChart,
   calculateProgress,
   evaluateBadges,
   nextBadge,
@@ -87,6 +88,35 @@ test.describe('WonderBook progress model', () => {
     expect(stats.factCards).toBe(2);
     expect(stats.drawings).toBe(3);
     expect(stats.daysExplored).toBe(2);
+  });
+
+  test('builds the star chart from quiz stars and unlocks the Wonder Star', () => {
+    const partial = buildStarChart(['blue-whale', 'moon', 'blue-whale', '']);
+    expect(partial.constellations).toHaveLength(4);
+    const animalsChart = partial.constellations.find(
+      (constellation) => constellation.shelf === 'animals',
+    );
+    expect(animalsChart?.lit).toBe(1);
+    expect(animalsChart?.total).toBe(animals.length);
+    // Unknown story ids stay out of the chart, so `moon` lights nothing.
+    expect(
+      partial.constellations.find(
+        (constellation) => constellation.shelf === 'space',
+      )?.lit,
+    ).toBe(0);
+    expect(
+      partial.constellations.find(
+        (constellation) => constellation.shelf === 'dinosaurs',
+      )?.total,
+    ).toBe(0);
+    expect(partial.totalStars).toBe(STARTER_ARTICLES.length);
+    expect(partial.litStars).toBe(1);
+    expect(partial.wonderStarUnlocked).toBe(false);
+
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const complete = buildStarChart(allIds);
+    expect(complete.litStars).toBe(STARTER_ARTICLES.length);
+    expect(complete.wonderStarUnlocked).toBe(true);
   });
 
   test('next badge gives a short kid line and skips empty shelves', () => {

@@ -286,7 +286,18 @@
     "badgesTitle": "Badge shelf",
     "earnedCount": "{earned} of {total} badges earned",
     "earnedOn": "Earned {date}",
-    "earned": "Earned"
+    "earned": "Earned",
+    "starChart": {
+      "title": "Star Chart",
+      "intro": "Finish a story quiz to light its star. {lit} of {total} stars are lit.",
+      "skyLabel": "{shelf} constellation, {lit} of {total} stars lit",
+      "skySoonLabel": "{shelf} constellation, more stories soon",
+      "count": "{lit} of {total} stars",
+      "soon": "More stories soon.",
+      "wonderStar": "Wonder Star",
+      "wonderLocked": "Light all {total} stars to unlock the Wonder Star.",
+      "wonderUnlocked": "You lit all {total} stars! The Wonder Star is unlocked."
+    }
   },
   "daysOld": {
     "open": "Days Old",
