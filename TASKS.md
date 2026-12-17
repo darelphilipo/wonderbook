@@ -6,7 +6,7 @@
 *(none)*
 
 ## Queue
-- [ ] **T-PROG2 (My Trophies Page):** Add a gold star badge button to the header (`56px`, shows the kid's total stars) that opens a full-screen **My Trophies** view through `useOverlayHistory` with one `<- Back` exit. Show a big stats row (stories read, quiz stars, days explored), a badge shelf (earned badges as glossy `.wb-medallion`s with the earned date; not-yet badges as soft outlines with a hint like `Read 3 more stories`, never padlocks), and a progress bar per shelf (`7 of 15 Animals stories`). Phone: one column. Tablet: stats and shelves left, badge grid right. Add a `page.goBack()` assertion and dual-viewport tests.
+- [ ] **T-CLEANUP:** Consolidate overlapping Playwright specs (currently 11 files, 25s) into domain files (smoke, explore, sounds, top10, notebook, parents) and prune redundant tests without losing coverage.
 - [ ] **T9c-4 (Explorer Stamps):** Each story a kid finishes unlocks a round photo stamp of its topic (cut from the story photo, no new assets). In the Field Notebook, a `Stamps` button opens the kid's stamps; tapping one places it on the page, where it can be dragged and sized with two fingers, and it is saved with the page strokes. Unearned stamps show as soft outlines with `Read the story to get this stamp`, never padlocks. Dual-viewport tests.
 - [ ] **T6b:** Build the **4-Constellation Star Chart** (Animals/Space/History/Dinosaurs constellations that light up star-by-star, shown inside My Trophies (T-PROG2), from `wonderbook.stars.v1` as Quick Quizzes are completed, unlocking the central Wonder Star); T6a Quick Quiz + local stars are live.
 - [ ] **T-PROG3 (Moment Rewards):** Reward effort right when it happens: a `Story read!` stamp when a kid reaches the end of a story; `7 of 15` progress on each Explore shelf button; and when a new badge is earned, a celebration card (celebrating Rex, the existing `celebration` earcon, specific praise like `You read 10 stories!`) shown once per badge, using `wonderbook.badges.v1`. The card closes with one tap and never blocks reading. Dual-viewport tests.
@@ -34,6 +34,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-PROG2:** Added a 56px gold header star count that opens a Back-aware `MyTrophies.tsx` with stats, shelf progress bars and a 16-badge shelf; trophies spec 6 pass.
 - [x] **T-PROG1:** Added `src/content/progress.ts` counts + 16 `en.json` badges, `nextBadge()` hints and saved dates in `wonderbook.badges.v1`; dual-viewport progress spec 10 pass.
 - [x] **T9c-2:** Fact Card form previews the current drawing with a default-on `Use my drawing` switch, saves optional `pageId`, and My entries shows the picture above stats or a soft medallion; notebook spec 32 pass.
 - [x] **T9c-1:** `New page` saves drawings (600px WebP/JPEG thumbs) to IndexedDB max 60 and migrates the old page; My entries mixes drawings + cards with a Back-aware viewer, Keep drawing and two-tap delete; notebook spec 30 pass.

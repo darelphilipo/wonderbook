@@ -6,18 +6,20 @@ import {
   Sparkle,
   SpeakerHigh,
   SpeakerSlash,
+  Star,
 } from '@phosphor-icons/react';
 import { DiscoveryStory } from './components/DiscoveryStory';
-import { todaysDiscovery } from './content/explore';
+import { loadStarIds, todaysDiscovery } from './content/explore';
 import { ExploreShelf } from './components/ExploreShelf';
 import { FieldNotebook } from './components/FieldNotebook';
+import { MyTrophies } from './components/MyTrophies';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { TimeUp } from './components/TimeUp';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { useReadingTime } from './hooks/useReadingTime';
-import { copy } from './i18n';
+import { copy, format } from './i18n';
 import { requestAppExit } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
 import { playSound, preloadSounds } from './platform/sound';
@@ -48,16 +50,23 @@ export default function App() {
   const [parentsOpen, setParentsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [shelfReading, setShelfReading] = useState(false);
+  const [trophiesOpen, setTrophiesOpen] = useState(false);
+  const [starCount, setStarCount] = useState(() => loadStarIds().length);
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
   const [discovery, setDiscovery] = useState(() => todaysDiscovery());
   const [backHint, setBackHint] = useState(false);
   const backHintTimer = useRef<number | null>(null);
   const closeParents = useCallback(() => setParentsOpen(false), []);
-  const closeStory = useCallback(() => setStoryOpen(false), []);
-  const handleShelfReading = useCallback(
-    (open: boolean) => setShelfReading(open),
-    [],
-  );
+  const closeStory = useCallback(() => {
+    setStoryOpen(false);
+    // A quiz star may have been earned inside the story, so refresh the header.
+    setStarCount(loadStarIds().length);
+  }, []);
+  const closeTrophies = useCallback(() => setTrophiesOpen(false), []);
+  const handleShelfReading = useCallback((open: boolean) => {
+    setShelfReading(open);
+    if (!open) setStarCount(loadStarIds().length);
+  }, []);
   const readingTime = useReadingTime(storyOpen || shelfReading);
   const {
     overLimit: readingOverLimit,
@@ -89,6 +98,7 @@ export default function App() {
     playSound('tap');
     void hapticTap();
     setActiveTab(next);
+    setStarCount(loadStarIds().length);
   }, []);
 
   const openStory = useCallback(() => {
@@ -105,6 +115,13 @@ export default function App() {
     playSound('tap');
     void hapticTap();
     setParentsOpen(true);
+  }, []);
+
+  const openTrophies = useCallback(() => {
+    playSound('tap');
+    void hapticTap();
+    setStarCount(loadStarIds().length);
+    setTrophiesOpen(true);
   }, []);
 
   const hideBackHint = useCallback(() => {
@@ -207,6 +224,8 @@ export default function App() {
   const resetLocalData = useCallback(() => {
     setStoryOpen(false);
     setShelfReading(false);
+    setTrophiesOpen(false);
+    setStarCount(0);
     setActiveTab('explore');
     setSoundMuted(false);
     setPreferences({ ...DEFAULT_PREFERENCES });
@@ -259,6 +278,21 @@ export default function App() {
         </div>
 
         <div className="topbar__actions">
+          <button
+            type="button"
+            className="trophies-trigger wb-btn"
+            data-trophies-trigger
+            data-star-count={starCount}
+            aria-haspopup="dialog"
+            aria-label={format(copy.trophies.open, { count: starCount })}
+            onClick={openTrophies}
+          >
+            <Star weight="fill" aria-hidden="true" focusable="false" />
+            <span className="trophies-trigger__count" aria-hidden="true">
+              {starCount}
+            </span>
+          </button>
+
           <button
             type="button"
             className="sound-toggle wb-btn wb-btn--ghost"
@@ -394,6 +428,7 @@ export default function App() {
           onClose={closeStory}
         />
       )}
+      {trophiesOpen && <MyTrophies onClose={closeTrophies} />}
       {parentsOpen && (
         <ParentsGate
           onClose={closeParents}

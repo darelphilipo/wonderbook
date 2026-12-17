@@ -37,4 +37,4 @@
 - **Reading Log & Timer (T11b/T-FIX10):** `useReadingTime` counts story-open seconds and shows Back-aware `TimeUp` after limit + 60s grace; extra time unlocks instantly; a future `dateKey` resets to today instead of locking the kid out.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (T17):** `DaysOld.tsx` + `content/daysOld.ts`: local calendar math, 56px steppers, birthday fact, no saving, Back-aware.
-- **Progress & Badges (T-PROG1):** `content/progress.ts` counts read/stars/cards/drawings/days, 16 badges, `nextBadge()`, dates in `wonderbook.badges.v1`.
+- **Progress & Trophies (T-PROG1/2):** `progress.ts` 16 badges (`wonderbook.badges.v1`); gold header star opens Back-aware `MyTrophies.tsx` (stats, shelves, badges).

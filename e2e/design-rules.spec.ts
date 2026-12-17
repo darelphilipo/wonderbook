@@ -24,6 +24,7 @@ const EXIT_SELECTOR = [
   '[data-reader-back]',
   '[data-days-old-back]',
   '[data-days-old-close]',
+  '[data-trophies-back]',
 ].join(', ');
 
 /** Button labels that also act as an exit, read from en.json. */
@@ -173,6 +174,19 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     await page.goBack();
     await expect(page.locator('[data-days-old]')).toBeHidden();
+  });
+
+  test('My Trophies follows the rules with one exit', async ({ page }) => {
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
+
+    const result = await scan(page, '[role="dialog"]');
+    expectCleanScreen(result);
+    expect.soft(result.exits, 'Exactly one exit in My Trophies').toHaveLength(1);
+
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
   });
 
   test('Field Notebook follows the rules', async ({ page }) => {

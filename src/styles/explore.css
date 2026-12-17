@@ -2310,3 +2310,296 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- My Trophies header trigger + page (T-PROG2) ---------- */
+
+/* Gold star count in the header: 56px target showing the kid's quiz stars. */
+.trophies-trigger {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border-color: var(--jewel-brass-lip);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    var(--gold-btn-light),
+    var(--gold-btn-dark)
+  );
+  color: var(--ink-on-gold);
+  box-shadow:
+    0 4px 0 var(--jewel-brass-lip),
+    0 6px 12px rgba(120, 53, 15, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophies-trigger:hover {
+    filter: brightness(1.07);
+  }
+}
+
+.trophies-trigger:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--jewel-brass-lip),
+    0 2px 4px rgba(120, 53, 15, 0.2);
+}
+
+.trophies-trigger svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.trophies-trigger__count {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* Three 56px header targets share one row on narrow phones, so the header
+   tightens its gaps and drops the wordmark medallion to keep the app name
+   and the gold star count on screen with zero sideways scroll. */
+@media (max-width: 599px) {
+  .topbar {
+    gap: 6px;
+    padding-right: calc(10px + var(--wb-safe-right));
+    padding-left: calc(10px + var(--wb-safe-left));
+  }
+
+  .wordmark {
+    gap: 8px;
+  }
+
+  .wordmark__mark {
+    display: none;
+  }
+
+  .wordmark__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .topbar__actions {
+    gap: 6px;
+  }
+}
+
+/* My Trophies full-screen page: stats + shelf bars, then the badge shelf. */
+.trophies {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trophies .overlay__body {
+  margin-top: 0;
+}
+
+.trophies__layout {
+  display: grid;
+  gap: 16px;
+}
+
+.trophies__side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.trophies__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trophies__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 4px 0 var(--lip-card);
+  text-align: center;
+}
+
+.trophies__stat-value {
+  color: var(--ink-primary);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.trophies__stat-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.trophies__section-title {
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  line-height: 1.2;
+}
+
+.trophies__shelves,
+.trophies__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.trophies__shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trophies__shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.trophies__shelf-line {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.trophies__bar {
+  height: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: 999px;
+  background: var(--surface-sunk);
+}
+
+.trophies__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--jewel-brass-light),
+    var(--jewel-brass-dark)
+  );
+}
+
+.trophies__badges-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.trophies__count {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.trophies__next {
+  padding: 10px 14px;
+  border: 0;
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.trophies__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.trophies__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  text-align: center;
+}
+
+.trophies__badge[data-earned='true'] {
+  background: var(--surface-card);
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.trophies__medallion {
+  width: 56px;
+  height: 56px;
+}
+
+/* Earned badges are glossy brass medallions; not-yet badges are soft,
+   dashed outlines with a plain hint line and never a padlock. */
+.trophies__badge[data-earned='true'] .trophies__medallion {
+  --medallion-light: var(--jewel-brass-light);
+  --medallion-dark: var(--jewel-brass-dark);
+  --medallion-lip: var(--jewel-brass-lip);
+}
+
+.trophies__badge[data-earned='false'] .trophies__medallion {
+  border: 2px dashed var(--border-card);
+  background: var(--surface-sunk);
+  box-shadow: none;
+  color: var(--ink-faint);
+}
+
+.trophies__badge[data-earned='false'] .trophies__medallion svg {
+  filter: none;
+}
+
+.trophies__badge-title {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.trophies__badge-note,
+.trophies__badge-left {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.trophies__badge-left {
+  font-weight: 700;
+}
+
+/* Tablet: stats and shelf bars on the left, badge grid on the right. */
+@media (min-width: 900px) {
+  .trophies__layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 20px;
+  }
+}

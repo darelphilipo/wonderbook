@@ -235,6 +235,33 @@
       }
     }
   },
+  "trophies": {
+    "open": "My Trophies, {count} quiz stars",
+    "eyebrow": "My Trophies",
+    "title": "My Trophies",
+    "intro": "Look at what you have found so far.",
+    "back": "Back",
+    "loading": "Loading your trophies...",
+    "loadFailed": "Could not load your trophies. Try again.",
+    "statsLabel": "Your numbers",
+    "stats": {
+      "stories": "Stories read",
+      "stars": "Quiz stars",
+      "days": "Days explored"
+    },
+    "shelvesTitle": "Shelf progress",
+    "shelfProgress": "{current} of {total} {shelf} stories",
+    "shelves": {
+      "animals": "Animals",
+      "space": "Space",
+      "history": "History",
+      "dinosaurs": "Dinosaurs"
+    },
+    "badgesTitle": "Badge shelf",
+    "earnedCount": "{earned} of {total} badges earned",
+    "earnedOn": "Earned {date}",
+    "earned": "Earned"
+  },
   "daysOld": {
     "open": "Days Old",
     "eyebrow": "Quick activity",
