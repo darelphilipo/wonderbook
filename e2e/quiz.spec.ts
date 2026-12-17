@@ -130,6 +130,12 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
     ).toBeNull();
 
+    // No celebrating Rex before the third answer unlocks the star.
+    await expect(quiz.locator('[data-quiz-celebrate]')).toHaveCount(0);
+    await expect(
+      quiz.locator('[data-rex-pose="celebrating"]'),
+    ).toHaveCount(0);
+
     // Question 3: the star is saved on the third pick and shown as earned.
     await quiz.locator('[data-quiz-next]').click();
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
@@ -149,6 +155,23 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       copy.explore.quizEarned,
     );
     await expect(done).toContainText(copy.explore.quizEarnedNote);
+
+    // T-MASCOT1c: celebrating Rex pops in beside the earned star, decorative
+    // only, and fits inside the quiz card on both viewports.
+    const celebrateRex = done.locator('[data-rex-pose="celebrating"]');
+    await expect(celebrateRex).toHaveCount(1);
+    await expect(celebrateRex).toBeVisible();
+    await expect(celebrateRex).toHaveAttribute('alt', '');
+    await expect(celebrateRex).toHaveAttribute('aria-hidden', 'true');
+    const celebrateBox = await celebrateRex.boundingBox();
+    const quizFrame = await quiz.boundingBox();
+    expect(celebrateBox).not.toBeNull();
+    expect(quizFrame).not.toBeNull();
+    expect(celebrateBox!.width).toBeGreaterThanOrEqual(60);
+    expect(celebrateBox!.x).toBeGreaterThanOrEqual(quizFrame!.x);
+    expect(celebrateBox!.x + celebrateBox!.width).toBeLessThanOrEqual(
+      quizFrame!.x + quizFrame!.width + 1,
+    );
     const retry = quiz.locator('[data-quiz-retry]');
     const retryBox = await retry.boundingBox();
     expect(retryBox).not.toBeNull();
@@ -203,12 +226,18 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       }
     }
     await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
+    await expect(
+      quiz.locator('[data-quiz-done] [data-rex-pose="celebrating"]'),
+    ).toHaveCount(1);
 
     await quiz.locator('[data-quiz-retry]').click();
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(1),
     );
     await expect(quiz.locator('[data-quiz-done]')).toHaveCount(0);
+    await expect(
+      quiz.locator('[data-rex-pose="celebrating"]'),
+    ).toHaveCount(0);
     await expect(quiz.locator('[data-quiz-saved]')).toContainText(
       copy.explore.quizSaved,
     );

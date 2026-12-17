@@ -1043,6 +1043,23 @@
   margin-top: 12px;
 }
 
+/* Celebrating Rex sits beside the earned-star lines in his own column. */
+.reader__quiz-celebrate {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.reader__quiz-celebrate-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reader__quiz-celebrate .rex--quiz {
+  width: 68px;
+  margin: -12px -2px 0 0;
+}
+
 .reader__quiz-earned {
   display: flex;
   align-items: center;
@@ -1222,6 +1239,11 @@
   .reader__glossary .rex--glossary {
     width: 68px;
     margin-top: -22px;
+  }
+
+  .reader__quiz-celebrate .rex--quiz {
+    width: 84px;
+    margin-top: -16px;
   }
 
   .reader__next-list {

@@ -824,10 +824,14 @@ function QuickQuiz({
   const choose = (originalIndex: number) => {
     if (answered) return;
     // Save on the third pick before any state change or animation can freeze.
-    if (isLast) earnStar(articleId);
-    playSound(
-      originalIndex === correctOriginal ? 'tap' : 'gentle-try-again',
-    );
+    if (isLast) {
+      earnStar(articleId);
+      // T-SOUND1b: the star unlock is the one big win in a story, so play
+      // the celebration earcon instead of a plain tap.
+      playSound('celebration');
+    } else {
+      playSound(originalIndex === correctOriginal ? 'tap' : 'gentle-try-again');
+    }
     void hapticTap();
     setPicked(originalIndex);
     if (isLast) {
@@ -959,13 +963,21 @@ function QuickQuiz({
 
       {answered && isLast && (
         <div className="reader__quiz-done" data-quiz-done>
-          <p className="reader__quiz-earned" data-quiz-earned>
-            <Star weight="fill" aria-hidden="true" focusable="false" />
-            <span>{copy.explore.quizEarned}</span>
-          </p>
-          <p className="reader__quiz-note">
-            {copy.explore.quizEarnedNote}
-          </p>
+          <div className="reader__quiz-celebrate" data-quiz-celebrate>
+            <div className="reader__quiz-celebrate-body">
+              <p className="reader__quiz-earned" data-quiz-earned>
+                <Star weight="fill" aria-hidden="true" focusable="false" />
+                <span>{copy.explore.quizEarned}</span>
+              </p>
+              <p className="reader__quiz-note">
+                {copy.explore.quizEarnedNote}
+              </p>
+            </div>
+            {/* T-MASCOT1c: Rex celebrates only when the star just unlocked. */}
+            {earnedNow && (
+              <RexMascot pose="celebrating" className="rex--quiz" />
+            )}
+          </div>
           <button
             type="button"
             className="wb-btn wb-btn--ghost reader__quiz-retry"
