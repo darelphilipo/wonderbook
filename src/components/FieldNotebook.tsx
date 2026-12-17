@@ -18,6 +18,15 @@ import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { addNotebookCard, CARD_STAT_MAX, CARD_STAT_MIN } from '../storage/cards';
+import {
+  hasMigratedCurrentPage,
+  markCurrentPageMigrated,
+  saveNotebookPage,
+  type NotebookPageData,
+  type NotebookPoint,
+  type NotebookStroke,
+  type SavedNotebookPage,
+} from '../storage/notebookPages';
 import { Modal } from './Modal';
 import { MyEntries } from './MyEntries';
 
@@ -36,21 +45,11 @@ const SKETCH_INK = '#a99f91';
 
 const ERASER_WIDTH = 26;
 
-type Point = { x: number; y: number };
+type Point = NotebookPoint;
 
-type Stroke = {
-  color: string;
-  width: number;
-  erase: boolean;
-  /** A fill-bucket click stores one normalized point and floods at repaint. */
-  fill?: boolean;
-  points: Point[];
-};
+type Stroke = NotebookStroke;
 
-type Page = {
-  paper: string;
-  strokes: Stroke[];
-};
+type Page = NotebookPageData;
 
 type Tool = 'sketch' | 'thin' | 'medium' | 'thick' | 'eraser' | 'fill';
 
@@ -390,19 +389,39 @@ function pixelRatio(): number {
   return Math.min(window.devicePixelRatio || 1, 2.5);
 }
 
+/** Render a 600px-wide WebP (JPEG fallback) preview of a saved page. */
+function makeThumbnail(page: Page, width: number, height: number): string {
+  try {
+    const thumbWidth = 600;
+    const ratio = width > 0 ? height / width : 0.75;
+    const thumbHeight = Math.max(1, Math.round(thumbWidth * ratio));
+    const canvas = document.createElement('canvas');
+    canvas.width = thumbWidth;
+    canvas.height = thumbHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    paintPage(ctx, thumbWidth, thumbHeight, page);
+    const webp = canvas.toDataURL('image/webp', 0.82);
+    if (webp.startsWith('data:image/webp')) return webp;
+    return canvas.toDataURL('image/jpeg', 0.85);
+  } catch {
+    return '';
+  }
+}
+
 type Size = { width: number; height: number };
 
 /**
- * T9a: The Field Notebook drawing page. One autosaved page with six colors,
- * a light sketch pencil, three brush sizes, an eraser and four paper tones.
- * Everything stays on device under `wonderbook.notebook.v1`. "New card" asks
- * first through a Back-aware dialog so a kid never loses a drawing by accident.
+ * T9c-1: The Field Notebook drawing page. One autosaved current page with six
+ * colors, a light sketch pencil, three brush sizes, an eraser and four paper
+ * tones. "New page" saves the drawing to the local IndexedDB page list and
+ * hands over a blank page, so nothing is ever erased by accident.
  */
 export function FieldNotebook() {
   const [page, setPage] = useState<Page>(readPage);
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
-  const [newCardOpen, setNewCardOpen] = useState(false);
+  const [pagesMigrated, setPagesMigrated] = useState(hasMigratedCurrentPage);
   const [cardOpen, setCardOpen] = useState(false);
   const [entriesOpen, setEntriesOpen] = useState(false);
   const [cardSaved, setCardSaved] = useState(false);
@@ -422,8 +441,9 @@ export function FieldNotebook() {
   pageRef.current = page;
   const pendingSaveRef = useRef(false);
   const saveTimerRef = useRef<number | null>(null);
+  const migratingRef = useRef(false);
+  const savingPageRef = useRef(false);
 
-  const closeNewCard = useCallback(() => setNewCardOpen(false), []);
   const closeCard = useCallback(() => {
     setCardError(false);
     setCardOpen(false);
@@ -519,6 +539,33 @@ export function FieldNotebook() {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     paintPage(ctx, size.width, size.height, page);
   }, [page, size]);
+
+  // First run copies the old autosaved page into the saved pages list once.
+  useEffect(() => {
+    if (pagesMigrated || migratingRef.current) return;
+    if (size.width <= 0 || size.height <= 0) return;
+    migratingRef.current = true;
+    const current = pageRef.current;
+    if (current.strokes.length === 0) {
+      markCurrentPageMigrated();
+      setPagesMigrated(true);
+      return;
+    }
+    const thumbnail = makeThumbnail(current, size.width, size.height);
+    const snapshot = compactPage(current);
+    void saveNotebookPage({
+      paper: snapshot.paper,
+      strokes: snapshot.strokes,
+      thumbnail,
+    }).then((saved) => {
+      if (saved) {
+        markCurrentPageMigrated();
+        setPagesMigrated(true);
+      } else {
+        migratingRef.current = false;
+      }
+    });
+  }, [pagesMigrated, size.height, size.width]);
 
   const drawLive = useCallback((draw: (ctx: CanvasRenderingContext2D) => void) => {
     const canvas = canvasRef.current;
@@ -679,18 +726,47 @@ export function FieldNotebook() {
     setPage((prev) => ({ ...prev, strokes: prev.strokes.slice(0, -1) }));
   };
 
-  const startNewCard = () => {
+  const startNewPage = () => {
+    if (savingPageRef.current) return;
     playSound('tap');
     void hapticTap();
-    setPage((prev) => ({ ...prev, strokes: [] }));
-    setNewCardOpen(false);
+    const current = pageRef.current;
+    if (current.strokes.length === 0) return;
+    if (size.width <= 0 || size.height <= 0) return;
+    savingPageRef.current = true;
+    setSaveState('saving');
+    const thumbnail = makeThumbnail(current, size.width, size.height);
+    const snapshot = compactPage(current);
+    void saveNotebookPage({
+      paper: snapshot.paper,
+      strokes: snapshot.strokes,
+      thumbnail,
+    }).then((saved) => {
+      savingPageRef.current = false;
+      if (!saved) {
+        setSaveState('error');
+        return;
+      }
+      pendingSaveRef.current = false;
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+      setPage((prev) => ({ paper: prev.paper, strokes: [] }));
+      setSaveState('saved');
+    });
   };
 
-  const openNewCard = () => {
-    playSound('tap');
-    void hapticTap();
-    setNewCardOpen(true);
-  };
+  const keepDrawing = useCallback((saved: SavedNotebookPage) => {
+    pendingSaveRef.current = false;
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+    setEntriesOpen(false);
+    setSaveState('saving');
+    setPage({ paper: saved.paper, strokes: saved.strokes });
+  }, []);
 
   const openCard = () => {
     playSound('tap');
@@ -743,7 +819,11 @@ export function FieldNotebook() {
     PAPERS.find((entry) => entry.value === page.paper)?.id ?? 'cream';
 
   return (
-    <div className="notebook" data-notebook>
+    <div
+      className="notebook"
+      data-notebook
+      data-notebook-migrated={pagesMigrated ? 'true' : 'false'}
+    >
       <div
         className="notebook__board"
         data-notebook-board
@@ -880,11 +960,10 @@ export function FieldNotebook() {
               type="button"
               className="wb-btn wb-btn--ghost notebook__action"
               data-notebook-new
-              aria-haspopup="dialog"
-              onClick={openNewCard}
+              onClick={startNewPage}
             >
               <Plus weight="bold" aria-hidden="true" focusable="false" />
-              <span>{copy.notebook.newCard}</span>
+              <span>{copy.notebook.newPage}</span>
             </button>
             <button
               type="button"
@@ -1125,40 +1204,8 @@ export function FieldNotebook() {
         </Modal>
       )}
 
-      {entriesOpen && <MyEntries onClose={closeEntries} />}
-
-      {newCardOpen && (
-        <Modal
-          variant="dialog"
-          labelledBy="notebook-new-title"
-          describedBy="notebook-new-body"
-          onClose={closeNewCard}
-        >
-          <h2 className="overlay__title" id="notebook-new-title">
-            {copy.notebook.confirmTitle}
-          </h2>
-          <p className="overlay__body" id="notebook-new-body">
-            {copy.notebook.confirmBody}
-          </p>
-          <div className="notebook__confirm">
-            <button
-              type="button"
-              className="wb-btn wb-btn--gold notebook__confirm-btn"
-              data-notebook-confirm-keep
-              onClick={closeNewCard}
-            >
-              {copy.notebook.confirmKeep}
-            </button>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost notebook__confirm-btn"
-              data-notebook-confirm-start
-              onClick={startNewCard}
-            >
-              {copy.notebook.confirmStart}
-            </button>
-          </div>
-        </Modal>
+      {entriesOpen && (
+        <MyEntries onClose={closeEntries} onKeepDrawing={keepDrawing} />
       )}
     </div>
   );

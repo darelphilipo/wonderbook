@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, Trash } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
@@ -9,28 +9,78 @@ import {
   removeNotebookCard,
   type NotebookCard,
 } from '../storage/cards';
+import {
+  loadNotebookPages,
+  removeNotebookPage,
+  type SavedNotebookPage,
+} from '../storage/notebookPages';
 import { Modal } from './Modal';
 
-function newestFirst(cards: NotebookCard[]): NotebookCard[] {
-  // Sort by the saved timestamp so a reordered or migrated store still lists
-  // the newest card first. Equal timestamps fall back to stored order, where
-  // the later entry is the newer one.
-  return cards
-    .map((card, index) => ({ card, index }))
-    .sort((a, b) => b.card.createdAt - a.card.createdAt || b.index - a.index)
-    .map(({ card }) => card);
+type Entry =
+  | { kind: 'card'; id: string; createdAt: number; card: NotebookCard }
+  | { kind: 'drawing'; id: string; createdAt: number; page: SavedNotebookPage };
+
+function sortEntries(entries: Entry[]): Entry[] {
+  // Newest first across both drawings and Fact Cards. Equal timestamps keep
+  // stored order, where the later entry is the newer one.
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort(
+      (a, b) =>
+        b.entry.createdAt - a.entry.createdAt || b.index - a.index,
+    )
+    .map(({ entry }) => entry);
+}
+
+function drawingDate(createdAt: number): string {
+  try {
+    const date = new Date(createdAt);
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+    });
+  } catch {
+    return '';
+  }
 }
 
 /**
- * T9b-2: My Entries lists the Fact Cards saved on this device. Back-aware,
- * newest first, and every card needs two taps before it is removed.
+ * T9b-2 / T9c-1: My Entries shows saved drawings and Fact Cards together,
+ * newest first. Drawings open big with Keep drawing and a two-tap delete.
+ * Every panel is Back-aware through Modal and useOverlayHistory.
  */
-export function MyEntries({ onClose }: { onClose: () => void }) {
+export function MyEntries({
+  onClose,
+  onKeepDrawing,
+}: {
+  onClose: () => void;
+  onKeepDrawing: (page: SavedNotebookPage) => void;
+}) {
   const [cards, setCards] = useState<NotebookCard[]>(() =>
-    newestFirst(loadNotebookCards()),
+    loadNotebookCards(),
+  );
+  const [pages, setPages] = useState<SavedNotebookPage[]>([]);
+  const [pagesStatus, setPagesStatus] = useState<'loading' | 'ready' | 'error'>(
+    'loading',
   );
   const [armedId, setArmedId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState(false);
+  const [viewerPage, setViewerPage] = useState<SavedNotebookPage | null>(null);
+  const [viewerArmed, setViewerArmed] = useState(false);
+  const [viewerError, setViewerError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void loadNotebookPages().then((result) => {
+      if (!active) return;
+      setPages(result.pages);
+      setPagesStatus(result.ok ? 'ready' : 'error');
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const close = () => {
     playSound('tap');
@@ -50,172 +100,390 @@ export function MyEntries({ onClose }: { onClose: () => void }) {
       setDeleteError(true);
       return;
     }
-    setCards(newestFirst(result.cards));
+    setCards(result.cards);
     setArmedId(null);
   };
 
+  const openDrawing = (page: SavedNotebookPage) => {
+    playSound('tap');
+    void hapticTap();
+    setViewerArmed(false);
+    setViewerError(false);
+    setViewerPage(page);
+  };
+
+  const closeViewer = () => {
+    setViewerPage(null);
+    setViewerArmed(false);
+    setViewerError(false);
+  };
+
+  const deleteDrawing = async () => {
+    const page = viewerPage;
+    if (!page) return;
+    playSound('tap');
+    void hapticTap();
+    setViewerError(false);
+    if (!viewerArmed) {
+      setViewerArmed(true);
+      return;
+    }
+    const removed = await removeNotebookPage(page.id);
+    if (!removed) {
+      setViewerError(true);
+      return;
+    }
+    setPages((prev) => prev.filter((item) => item.id !== page.id));
+    setViewerPage(null);
+    setViewerArmed(false);
+  };
+
+  const keepDrawing = async () => {
+    const page = viewerPage;
+    if (!page) return;
+    playSound('tap');
+    void hapticTap();
+    await removeNotebookPage(page.id);
+    setViewerArmed(false);
+    setViewerPage(null);
+    onKeepDrawing(page);
+  };
+
+  const entries = sortEntries([
+    ...cards.map((card) => ({
+      kind: 'card' as const,
+      id: card.id,
+      createdAt: card.createdAt,
+      card,
+    })),
+    ...pages.map((page) => ({
+      kind: 'drawing' as const,
+      id: page.id,
+      createdAt: page.createdAt,
+      page,
+    })),
+  ]);
+
+  const viewerDate = viewerPage ? drawingDate(viewerPage.createdAt) : '';
+
   return (
-    <Modal
-      variant="fullscreen"
-      labelledBy="notebook-entries-title"
-      describedBy="notebook-entries-intro"
-      onClose={close}
-      barClassName="reader__bar"
-      panelClassName="overlay__panel--reader"
-      topBar={
-        <div className="reader__nav">
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost reader__back"
-            data-notebook-entries-back
-            onClick={close}
-          >
-            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.notebook.entriesBack}</span>
-          </button>
-        </div>
-      }
-    >
-      <div className="entries" data-notebook-entries-panel>
-        <p className="overlay__eyebrow">{copy.tabs.notebook.label}</p>
-        <h2 className="overlay__title" id="notebook-entries-title">
-          {copy.notebook.entriesTitle}
-        </h2>
-        <p className="overlay__body" id="notebook-entries-intro">
-          {copy.notebook.entriesIntro}
-        </p>
-
-        {deleteError && (
-          <p
-            className="notebook__card-error"
-            role="alert"
-            data-notebook-entries-error
-          >
-            {copy.notebook.cardDeleteFailed}
+    <>
+      <Modal
+        variant="fullscreen"
+        labelledBy="notebook-entries-title"
+        describedBy="notebook-entries-intro"
+        onClose={close}
+        barClassName="reader__bar"
+        panelClassName="overlay__panel--reader"
+        topBar={
+          <div className="reader__nav">
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost reader__back"
+              data-notebook-entries-back
+              onClick={close}
+            >
+              <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+              <span>{copy.notebook.entriesBack}</span>
+            </button>
+          </div>
+        }
+      >
+        <div className="entries" data-notebook-entries-panel>
+          <p className="overlay__eyebrow">{copy.tabs.notebook.label}</p>
+          <h2 className="overlay__title" id="notebook-entries-title">
+            {copy.notebook.entriesTitle}
+          </h2>
+          <p className="overlay__body" id="notebook-entries-intro">
+            {copy.notebook.entriesIntro}
           </p>
-        )}
 
-        {cards.length === 0 ? (
-          // `entriesEmpty` names the "Fact card" button in plain words; if that
-          // button label in `copy.notebook.factCard` ever changes, update both.
-          <p className="entries__empty" data-notebook-entries-empty>
-            {copy.notebook.entriesEmpty}
-          </p>
-        ) : (
-          <ul className="entries__list">
-            {cards.map((card) => {
-              const armed = armedId === card.id;
-              return (
-                <li
-                  key={card.id}
-                  className="entries__card"
-                  data-entry-card={card.id}
-                >
-                  <h3 className="entries__card-title">{card.title}</h3>
+          {deleteError && (
+            <p
+              className="notebook__card-error"
+              role="alert"
+              data-notebook-entries-error
+            >
+              {copy.notebook.cardDeleteFailed}
+            </p>
+          )}
 
-                  <div className="entries__stats">
-                    <div className="entries__stat">
-                      <span className="entries__stat-label">
-                        {copy.notebook.cardSpeed}
-                      </span>
-                      <span
-                        className="entries__pips"
-                        role="img"
-                        aria-label={format(copy.notebook.cardStatValue, {
-                          stat: copy.notebook.cardSpeed,
-                          value: card.speed,
+          {pagesStatus === 'error' && (
+            <p
+              className="notebook__card-error"
+              role="alert"
+              data-notebook-pages-error
+            >
+              {copy.notebook.entriesLoadFailed}
+            </p>
+          )}
+
+          {pagesStatus === 'loading' ? (
+            <p className="entries__empty" data-notebook-entries-loading>
+              {copy.notebook.entriesLoading}
+            </p>
+          ) : entries.length === 0 ? (
+            <p className="entries__empty" data-notebook-entries-empty>
+              {copy.notebook.entriesEmpty}
+            </p>
+          ) : (
+            <ul className="entries__list">
+              {entries.map((entry) => {
+                if (entry.kind === 'drawing') {
+                  const { page } = entry;
+                  const date = drawingDate(page.createdAt);
+                  return (
+                    <li
+                      key={entry.id}
+                      className="entries__card"
+                      data-entry-drawing={page.id}
+                    >
+                      <button
+                        type="button"
+                        className="entries__drawing-open"
+                        data-entry-drawing-open={page.id}
+                        aria-label={format(copy.notebook.drawingOpen, {
+                          date,
                         })}
+                        onClick={() => openDrawing(page)}
                       >
-                        {Array.from({ length: CARD_STAT_MAX }, (_, i) => i + 1).map(
-                          (level) => (
+                        {page.thumbnail ? (
+                          <img
+                            className="entries__thumb"
+                            data-entry-drawing-thumb={page.id}
+                            src={page.thumbnail}
+                            alt={copy.notebook.drawingAlt}
+                          />
+                        ) : (
+                          <span
+                            className="entries__thumb entries__thumb--blank"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="entries__drawing-meta">
+                          <span className="entries__card-title">
+                            {copy.notebook.drawingTitle}
+                          </span>
+                          <span className="entries__drawing-date">
+                            {date}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                }
+
+                const { card } = entry;
+                const armed = armedId === card.id;
+                return (
+                  <li
+                    key={card.id}
+                    className="entries__card"
+                    data-entry-card={card.id}
+                  >
+                    <h3 className="entries__card-title">{card.title}</h3>
+
+                    <div className="entries__stats">
+                      <div className="entries__stat">
+                        <span className="entries__stat-label">
+                          {copy.notebook.cardSpeed}
+                        </span>
+                        <span
+                          className="entries__pips"
+                          role="img"
+                          aria-label={format(copy.notebook.cardStatValue, {
+                            stat: copy.notebook.cardSpeed,
+                            value: card.speed,
+                          })}
+                        >
+                          {Array.from(
+                            { length: CARD_STAT_MAX },
+                            (_, i) => i + 1,
+                          ).map((level) => (
                             <span
                               key={level}
                               className="entries__pip"
                               data-filled={level <= card.speed}
                               aria-hidden="true"
                             />
-                          ),
-                        )}
-                      </span>
-                    </div>
+                          ))}
+                        </span>
+                      </div>
 
-                    <div className="entries__stat">
-                      <span className="entries__stat-label">
-                        {copy.notebook.cardSize}
-                      </span>
-                      <span
-                        className="entries__pips"
-                        role="img"
-                        aria-label={format(copy.notebook.cardStatValue, {
-                          stat: copy.notebook.cardSize,
-                          value: card.size,
-                        })}
-                      >
-                        {Array.from({ length: CARD_STAT_MAX }, (_, i) => i + 1).map(
-                          (level) => (
+                      <div className="entries__stat">
+                        <span className="entries__stat-label">
+                          {copy.notebook.cardSize}
+                        </span>
+                        <span
+                          className="entries__pips"
+                          role="img"
+                          aria-label={format(copy.notebook.cardStatValue, {
+                            stat: copy.notebook.cardSize,
+                            value: card.size,
+                          })}
+                        >
+                          {Array.from(
+                            { length: CARD_STAT_MAX },
+                            (_, i) => i + 1,
+                          ).map((level) => (
                             <span
                               key={level}
                               className="entries__pip"
                               data-filled={level <= card.size}
                               aria-hidden="true"
                             />
-                          ),
-                        )}
-                      </span>
+                          ))}
+                        </span>
+                      </div>
                     </div>
-                  </div>
 
-                  {card.habitat && (
-                    <p className="entries__line">
-                      <span className="entries__line-label">
-                        {copy.notebook.cardHabitatLabel}
-                      </span>{' '}
-                      <span className="entries__line-text">{card.habitat}</span>
-                    </p>
-                  )}
+                    {card.habitat && (
+                      <p className="entries__line">
+                        <span className="entries__line-label">
+                          {copy.notebook.cardHabitatLabel}
+                        </span>{' '}
+                        <span className="entries__line-text">
+                          {card.habitat}
+                        </span>
+                      </p>
+                    )}
 
-                  {card.funFact && (
-                    <p className="entries__line">
-                      <span className="entries__line-label">
-                        {copy.notebook.cardFactLabel}
-                      </span>{' '}
-                      <span className="entries__line-text">{card.funFact}</span>
-                    </p>
-                  )}
+                    {card.funFact && (
+                      <p className="entries__line">
+                        <span className="entries__line-label">
+                          {copy.notebook.cardFactLabel}
+                        </span>{' '}
+                        <span className="entries__line-text">
+                          {card.funFact}
+                        </span>
+                      </p>
+                    )}
 
-                  <button
-                    type="button"
-                    className="wb-btn wb-btn--ghost entries__delete"
-                    data-entry-delete={card.id}
-                    data-armed={armed}
-                    aria-label={
-                      armed
-                        ? format(copy.notebook.deleteCardConfirmLabel, {
-                            title: card.title,
-                          })
-                        : format(copy.notebook.deleteCardLabel, {
-                            title: card.title,
-                          })
-                    }
-                    onClick={() => deleteCard(card)}
-                  >
-                    <Trash
-                      weight="duotone"
-                      aria-hidden="true"
-                      focusable="false"
-                    />
-                    <span>
-                      {armed
-                        ? copy.notebook.deleteCardConfirm
-                        : copy.notebook.deleteCard}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-    </Modal>
+                    <button
+                      type="button"
+                      className="wb-btn wb-btn--ghost entries__delete"
+                      data-entry-delete={card.id}
+                      data-armed={armed}
+                      aria-label={
+                        armed
+                          ? format(copy.notebook.deleteCardConfirmLabel, {
+                              title: card.title,
+                            })
+                          : format(copy.notebook.deleteCardLabel, {
+                              title: card.title,
+                            })
+                      }
+                      onClick={() => deleteCard(card)}
+                    >
+                      <Trash
+                        weight="duotone"
+                        aria-hidden="true"
+                        focusable="false"
+                      />
+                      <span>
+                        {armed
+                          ? copy.notebook.deleteCardConfirm
+                          : copy.notebook.deleteCard}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </Modal>
+
+      {viewerPage && (
+        <Modal
+          variant="fullscreen"
+          labelledBy="notebook-drawing-title"
+          describedBy="notebook-drawing-date"
+          onClose={closeViewer}
+          barClassName="reader__bar"
+          panelClassName="overlay__panel--reader"
+          topBar={
+            <div className="reader__nav">
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost reader__back"
+                data-notebook-drawing-back
+                onClick={closeViewer}
+              >
+                <ArrowLeft
+                  weight="bold"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{copy.notebook.entriesBack}</span>
+              </button>
+            </div>
+          }
+        >
+          <div className="drawing-viewer" data-notebook-drawing-viewer>
+            <p className="overlay__eyebrow">{copy.tabs.notebook.label}</p>
+            <h2 className="overlay__title" id="notebook-drawing-title">
+              {copy.notebook.drawingViewerTitle}
+            </h2>
+            <p className="overlay__body" id="notebook-drawing-date">
+              {format(copy.notebook.drawingViewerDate, { date: viewerDate })}
+            </p>
+
+            {viewerPage.thumbnail ? (
+              <img
+                className="drawing-viewer__image"
+                data-notebook-drawing-image
+                src={viewerPage.thumbnail}
+                alt={copy.notebook.drawingAlt}
+              />
+            ) : (
+              <div
+                className="drawing-viewer__image drawing-viewer__image--blank"
+                aria-hidden="true"
+              />
+            )}
+
+            {viewerError && (
+              <p
+                className="notebook__card-error"
+                role="alert"
+                data-notebook-drawing-error
+              >
+                {copy.notebook.drawingDeleteFailed}
+              </p>
+            )}
+
+            <div className="drawing-viewer__actions">
+              <button
+                type="button"
+                className="wb-btn wb-btn--gold drawing-viewer__btn"
+                data-notebook-keep-drawing
+                onClick={() => void keepDrawing()}
+              >
+                {copy.notebook.keepDrawing}
+              </button>
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost drawing-viewer__btn drawing-viewer__delete"
+                data-notebook-drawing-delete
+                data-armed={viewerArmed}
+                onClick={() => void deleteDrawing()}
+              >
+                <Trash
+                  weight="duotone"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>
+                  {viewerArmed
+                    ? copy.notebook.deleteDrawingConfirm
+                    : copy.notebook.deleteDrawing}
+                </span>
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+    </>
   );
 }

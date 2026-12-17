@@ -18,6 +18,7 @@ import {
   saveGateState,
 } from '../storage/gate';
 import { readingLogLastDays } from '../storage/readingLog';
+import { clearNotebookPages } from '../storage/notebookPages';
 import {
   SCREEN_TIME_LIMITS,
   type ScreenTimeLimit,
@@ -288,6 +289,8 @@ export function ParentsGate({
       setResetArmed(false);
       return;
     }
+    // Saved Field Notebook drawings live in IndexedDB, outside localStorage.
+    void clearNotebookPages();
     setResetArmed(false);
     onLocalReset();
   };

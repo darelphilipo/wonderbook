@@ -2038,6 +2038,114 @@
   background: color-mix(in srgb, var(--danger-ink, #b42318) 12%, var(--surface-raised));
 }
 
+.entries__drawing-open {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.entries__drawing-open:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.entries__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.entries__thumb--blank {
+  background: var(--surface-raised);
+  border-style: dashed;
+}
+
+.entries__drawing-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.entries__drawing-date {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.drawing-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.drawing-viewer .overlay__body {
+  margin-top: 0;
+}
+
+.drawing-viewer__image {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 520px);
+  object-fit: contain;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.drawing-viewer__image--blank {
+  height: 240px;
+  border-style: dashed;
+}
+
+.drawing-viewer__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.drawing-viewer__btn {
+  width: 100%;
+  min-height: var(--tap);
+  gap: 8px;
+}
+
+.drawing-viewer__btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.drawing-viewer__delete {
+  color: var(--danger-ink, #b42318);
+}
+
+.drawing-viewer__delete[data-armed='true'] {
+  border-color: var(--danger-ink, #b42318);
+  background: color-mix(in srgb, var(--danger-ink, #b42318) 12%, var(--surface-raised));
+}
+
 @media (max-width: 899px) {
   /* Phone: keep the title only so the drawing page owns the screen. */
   .panel[data-tab='notebook'] {
@@ -2093,5 +2201,9 @@
 
   .notebook__canvas {
     height: clamp(420px, 58vh, 620px);
+  }
+
+  .drawing-viewer__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

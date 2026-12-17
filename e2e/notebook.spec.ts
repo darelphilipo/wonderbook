@@ -243,47 +243,345 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(board).toHaveAttribute('data-notebook-strokes', '260');
   });
 
-  test('asks before a new card and Back keeps the drawing', async ({
+  test('New page saves the drawing, opens a blank page and survives reload', async ({
     page,
   }) => {
     await openNotebook(page);
     const board = page.locator('[data-notebook-board]');
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
 
     await drawStroke(page);
     await waitForSaved(page);
-
-    const dialog = page.getByRole('dialog', {
-      name: copy.notebook.confirmTitle,
-    });
-
-    await page.locator('[data-notebook-new]').click();
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByText(copy.notebook.confirmBody)).toBeVisible();
-
-    // Android / browser Back closes the question and keeps the art.
-    await page.goBack();
-    await expect(dialog).toBeHidden();
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
 
-    // "Keep drawing" also leaves the page untouched.
+    // No confirm dialog: New page saves the drawing and hands over a fresh page.
+    await expect(page.locator('[data-notebook-new]')).toContainText(
+      copy.notebook.newPage,
+    );
     await page.locator('[data-notebook-new]').click();
-    await expect(dialog).toBeVisible();
-    await page.locator('[data-notebook-confirm-keep]').click();
-    await expect(dialog).toBeHidden();
-    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
-
-    await page.locator('[data-notebook-new]').click();
-    await page.locator('[data-notebook-confirm-start]').click();
-    await expect(dialog).toBeHidden();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
-    await waitForSaved(page);
+    await expect(page.locator('[data-notebook-hint]')).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
 
+    // The blank fresh page survives reload.
     await page.reload();
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
       .click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    // The saved drawing is in My entries with a 600px thumbnail.
+    await page.locator('[data-notebook-entries]').click();
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    const drawing = page.locator('[data-entry-drawing]');
+    await expect(drawing).toHaveCount(1);
+    const thumb = drawing.locator('[data-entry-drawing-thumb]');
+    await expect(thumb).toBeVisible();
+    const thumbSrc = (await thumb.getAttribute('src')) ?? '';
+    expect(thumbSrc.startsWith('data:image/webp') || thumbSrc.startsWith('data:image/jpeg')).toBe(true);
+    await expect
+      .poll(() => thumb.evaluate((node) => (node as HTMLImageElement).naturalWidth))
+      .toBe(600);
+
+    const openButton = drawing.locator('[data-entry-drawing-open]');
+    const openBox = await openButton.boundingBox();
+    expect(openBox).not.toBeNull();
+    expect(openBox!.height).toBeGreaterThanOrEqual(56);
+    expect(openBox!.width).toBeGreaterThanOrEqual(56);
+    await expect(entriesDialog).not.toContainText('on this device');
+
+    // The saved drawing stays saved after another reload.
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+  });
+
+  test('a saved drawing opens big, Back steps one level and Keep drawing loads it back', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    await page.locator('[data-notebook-entries]').click();
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    const openDrawing = page.locator('[data-entry-drawing-open]');
+    await expect(openDrawing).toHaveCount(1);
+    await openDrawing.click();
+
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    const image = viewer.locator('[data-notebook-drawing-image]');
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute('alt', copy.notebook.drawingAlt);
+    await expect(viewer).not.toContainText('on this device');
+
+    for (const selector of [
+      '[data-notebook-drawing-back]',
+      '[data-notebook-keep-drawing]',
+      '[data-notebook-drawing-delete]',
+    ]) {
+      const box = await viewer.locator(selector).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // Back closes only the big drawing viewer.
+    await page.goBack();
+    await expect(viewer).toHaveCount(0);
+    await expect(entriesDialog).toBeVisible();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+
+    // Reopen and Keep drawing loads it back onto the canvas.
+    await openDrawing.click();
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+    await expect(viewer).toHaveCount(0);
+    await expect(entriesDialog).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
+      'data-notebook-status',
+      'saved',
+    );
+    await expect.poll(() => strokePixel(page)).not.toEqual([255, 253, 247, 255]);
+
+    // The loaded drawing is now the current page and survives reload.
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored.strokes).toHaveLength(1);
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(0);
+  });
+
+  test('two-tap delete removes a drawing and Back never deletes', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '0',
+    );
+
+    await page.locator('[data-notebook-entries]').click();
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    const openDrawing = page.locator('[data-entry-drawing-open]');
+    await expect(openDrawing).toHaveCount(1);
+    await openDrawing.click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+
+    const remove = viewer.locator('[data-notebook-drawing-delete]');
+    await remove.click();
+    await expect(remove).toHaveAttribute('data-armed', 'true');
+    await expect(remove).toContainText(copy.notebook.deleteDrawingConfirm);
+
+    // Back closes the viewer and never deletes the drawing.
+    await page.goBack();
+    await expect(viewer).toHaveCount(0);
+    await expect(entriesDialog).toBeVisible();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+
+    // Reopen: the delete is not armed, then two taps delete it.
+    await openDrawing.click();
+    await expect(viewer).toBeVisible();
+    await expect(remove).toHaveAttribute('data-armed', 'false');
+    await remove.click();
+    await expect(remove).toHaveAttribute('data-armed', 'true');
+    await remove.click();
+    await expect(viewer).toHaveCount(0);
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(0);
+    await expect(
+      page.locator('[data-notebook-entries-empty]'),
+    ).toHaveText(copy.notebook.entriesEmpty);
+
+    // Deletion persists across reload.
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(0);
+  });
+
+  test('My entries lists drawings and fact cards together, newest first', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((cards) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards }),
+      );
+    }, savedEntries);
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+
+    // Seed one saved drawing between card-1 (1000) and card-2 (2000).
+    await page.evaluate(async () => {
+      await new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('wonderbook-notebook', 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains('pages')) {
+            const store = db.createObjectStore('pages', { keyPath: 'id' });
+            store.createIndex('createdAt', 'createdAt');
+          }
+        };
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('pages', 'readwrite');
+          tx.objectStore('pages').put({
+            id: 'page-1',
+            createdAt: 3000,
+            paper: '#fffdf7',
+            thumbnail: '',
+            strokes: [
+              {
+                color: '#2b2118',
+                width: 11,
+                erase: false,
+                points: [
+                  { x: 0.2, y: 0.2 },
+                  { x: 0.6, y: 0.5 },
+                ],
+              },
+            ],
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        };
+      });
+    });
+
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing="page-1"]')).toBeVisible();
+    const order = await page
+      .locator('[data-entry-card], [data-entry-drawing]')
+      .evaluateAll((nodes) =>
+        nodes.map(
+          (node) =>
+            node.getAttribute('data-entry-card') ??
+            node.getAttribute('data-entry-drawing'),
+        ),
+      );
+    expect(order).toEqual(['page-1', 'card-2', 'card-1']);
+  });
+
+  test('first run migrates the current page into saved drawings once', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.notebook.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.notebook.v1',
+        JSON.stringify({
+          paper: '#fffdf7',
+          strokes: [
+            {
+              color: '#2b2118',
+              width: 11,
+              erase: false,
+              points: [
+                { x: 0.3, y: 0.3 },
+                { x: 0.6, y: 0.55 },
+              ],
+            },
+          ],
+        }),
+      );
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '1',
+    );
+
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+    await expect(
+      page.locator('[data-entry-drawing-thumb]'),
+    ).toBeVisible();
+
+    // The old current-page key is never deleted.
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored.strokes).toHaveLength(1);
+
+    // Migration runs once, so another reload never duplicates the drawing.
+    await page.reload();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
   });
 
   test('tool, color and paper controls are 56px and remember the paper', async ({
