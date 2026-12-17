@@ -25,6 +25,7 @@
 npm install
 npm run dev                              # warm parchment shell (only rooms with real content show)
 npm run typecheck && npm run build
+npm run audit:lighthouse                 # headless Lighthouse on dist/: phone + tablet, Perf >=90, A11y >=95, CLS <0.1
 npx playwright test e2e/smoke.spec.ts    # dual-viewport 390x844 phone + 1024x768 tablet, plus e2e/tablet-wide.spec.ts at 1280x800
 npm run android:sync                     # build web bundle + sync Capacitor android/ project
 ```

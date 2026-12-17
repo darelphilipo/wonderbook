@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-QA1c:** Add a lightweight `npm run audit:lighthouse` script that runs headless Lighthouse against `dist/` checking Performance >=90, Accessibility >=95, and CLS <0.1.
 - [ ] **T-MASCOT1c:** Wire the `celebrating` Rex pose when a Quick Quiz star unlocks once `T6` ships; `T-MASCOT1a`/`T-MASCOT1b` already ship the component, pop-in, `teaching`, `magnifying` and `peeking`.
 - [ ] **T-SOUND1b:** Wire the remaining `rex-pop` and `celebration` earcons to the `RexMascot` pop-in (T-MASCOT1a) and Quick Quiz star unlock (T6) once those surfaces ship; the preloaded player, mute state and other 7 sounds are already live from T-SOUND1a.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
@@ -24,6 +23,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-QA1c:** Added `npm run audit:lighthouse` (`scripts/audit-lighthouse.mjs`) serving `dist/` and auditing phone + tablet for Performance >=90, A11y >=95, CLS <0.1; both pass 100/100/0.003.
 - [x] **T-QA1a:** Added `@axe-core/playwright` WCAG 2.x AA gates (contrast, headings, alt) to smoke on phone/tablet and tablet-wide 1280px; fixed 3 badge contrast tokens; 25 pass.
 - [x] **T-QA1b:** Added `scripts/check-android-artifacts.mjs` (`npm run verify:artifacts`) to check `.so` STORED 16 KB zip/ELF alignment and `<30 MB` APK / `<180 MB` AAB budgets.
 - [x] **T13a:** Parents' Corner now has a Back-aware *Attribution & Licenses* dialog covering Wikipedia CC BY-SA 4.0 text, photo licenses, font and icons; parents dual-viewport 30 pass.
