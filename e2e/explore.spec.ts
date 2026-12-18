@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import {
   DISCOVERY_ROTATION,
   EXPLORE_CATEGORIES,
@@ -10,7 +10,34 @@ import {
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
-import { recommendStories } from '../src/content/recommend';
+import {
+  SURPRISE_HISTORY_LIMIT,
+  leastExploredCategory,
+  pickSurpriseRecommendation,
+  recommendStories,
+  scoreCandidates,
+  trailReasonText,
+} from '../src/content/recommend';
+import {
+  BADGES_KEY,
+  BADGE_RULES,
+  WELCOME_KEY,
+  buildStarChart,
+  calculateProgress,
+  evaluateBadges,
+  nextBadge,
+  uncelebratedBadges,
+  welcomeForDay,
+  type ProgressReport,
+  type ProgressSnapshot,
+} from '../src/content/progress';
+import {
+  birthdayInfo,
+  daysBetween,
+  daysInMonth,
+  factForDate,
+} from '../src/content/daysOld';
+import { format } from '../src/i18n';
 import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
   PHONE,
@@ -21,6 +48,8 @@ import {
   seedKidMode,
 } from './helpers';
 
+// ---- Explore, reader and overlays (merged from e2e/explore.spec.ts) ----
+{
 /** Escapes visible copy so it can be matched inside an accessible-name RegExp. */
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -3551,3 +3580,2810 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
   });
 });
+}
+
+// ---- Progress, stars and badges (merged from e2e/progress.spec.ts) ----
+{
+const EMPTY: ProgressSnapshot = {
+  readIds: [],
+  starIds: [],
+  factCards: 0,
+  drawings: 0,
+  readingDays: [],
+};
+
+const animals = STARTER_ARTICLES.filter(
+  (article) => article.category === 'animals',
+);
+const space = STARTER_ARTICLES.filter(
+  (article) => article.category === 'space',
+);
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const seededPages = [
+  {
+    id: 'page-progress-1',
+    createdAt: 1_700_000_000_000,
+    paper: '#fffdf7',
+    thumbnail: '',
+    strokes: [
+      {
+        color: '#2b2118',
+        width: 11,
+        erase: false,
+        points: [
+          { x: 0.2, y: 0.2 },
+          { x: 0.6, y: 0.5 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'page-progress-2',
+    createdAt: 1_700_000_100_000,
+    paper: '#fffdf7',
+    thumbnail: '',
+    strokes: [
+      {
+        color: '#2b2118',
+        width: 11,
+        erase: false,
+        points: [{ x: 0.3, y: 0.3 }],
+      },
+    ],
+  },
+];
+
+test.describe('WonderBook progress model', () => {
+  test('counts stories per shelf, stars, cards, drawings and days', () => {
+    const readIds = [
+      animals[0].id,
+      animals[1].id,
+      space[0].id,
+      'story-from-a-pack-not-loaded',
+      animals[0].id,
+    ];
+    const stats = calculateProgress({
+      readIds,
+      starIds: ['blue-whale', 'moon', 'moon', ''],
+      factCards: 2,
+      drawings: 3,
+      readingDays: ['2026-12-15', '2026-12-16', '2026-12-16', ''],
+    });
+
+    expect(stats.stories.total).toBe(3);
+    expect(stats.stories.byShelf.animals).toBe(2);
+    expect(stats.stories.byShelf.space).toBe(1);
+    expect(stats.stories.byShelf.history).toBe(0);
+    expect(stats.stories.shelfTotals.animals).toBe(animals.length);
+    expect(stats.quizStars).toBe(2);
+    expect(stats.factCards).toBe(2);
+    expect(stats.drawings).toBe(3);
+    expect(stats.daysExplored).toBe(2);
+  });
+
+  test('builds the star chart from quiz stars and unlocks the Wonder Star', () => {
+    const partial = buildStarChart(['blue-whale', 'moon', 'blue-whale', '']);
+    expect(partial.constellations).toHaveLength(4);
+    const animalsChart = partial.constellations.find(
+      (constellation) => constellation.shelf === 'animals',
+    );
+    expect(animalsChart?.lit).toBe(1);
+    expect(animalsChart?.total).toBe(animals.length);
+    // Unknown story ids stay out of the chart, so `moon` lights nothing.
+    expect(
+      partial.constellations.find(
+        (constellation) => constellation.shelf === 'space',
+      )?.lit,
+    ).toBe(0);
+    expect(
+      partial.constellations.find(
+        (constellation) => constellation.shelf === 'dinosaurs',
+      )?.total,
+    ).toBe(0);
+    expect(partial.totalStars).toBe(STARTER_ARTICLES.length);
+    expect(partial.litStars).toBe(1);
+    expect(partial.wonderStarUnlocked).toBe(false);
+
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const complete = buildStarChart(allIds);
+    expect(complete.litStars).toBe(STARTER_ARTICLES.length);
+    expect(complete.wonderStarUnlocked).toBe(true);
+  });
+
+  test('next badge gives a short kid line and skips empty shelves', () => {
+    const first = nextBadge(evaluateBadges(calculateProgress(EMPTY)));
+    expect(first?.id).toBe('first-story');
+    expect(first?.message).toBe('1 more story to go');
+
+    // Two Animals stories, one star, one card, one drawing and three days
+    // leave the 5-story badge as the nearest next step.
+    const near = calculateProgress({
+      readIds: [animals[0].id, animals[1].id],
+      starIds: ['blue-whale'],
+      factCards: 1,
+      drawings: 1,
+      readingDays: ['2026-12-15', '2026-12-16', '2026-12-17'],
+    });
+    const next = nextBadge(evaluateBadges(near));
+    expect(next?.id).toBe('stories-5');
+    expect(next?.message).toBe('3 more stories to go');
+
+    const dino = evaluateBadges(near).find(
+      (badge) => badge.id === 'dinosaurs-expert',
+    );
+    expect(dino?.goal).toBe(0);
+    expect(dino?.earned).toBe(false);
+    expect(next?.id).not.toBe('dinosaurs-expert');
+
+    const allDone = nextBadge(
+      evaluateBadges(
+        calculateProgress(EMPTY),
+        Object.fromEntries(BADGE_RULES.map((rule) => [rule.id, '2026-01-02'])),
+      ),
+    );
+    expect(allDone).toBeNull();
+  });
+
+  test('saved badge dates keep a badge earned even when content changes', () => {
+    const badges = evaluateBadges(calculateProgress(EMPTY), {
+      'stories-50': '2026-01-02',
+    });
+    const saved = badges.find((badge) => badge.id === 'stories-50');
+    expect(saved?.earned).toBe(true);
+    expect(saved?.earnedDate).toBe('2026-01-02');
+    expect(saved?.remaining).toBe(0);
+
+    const next = nextBadge(badges);
+    expect(next?.id).not.toBe('stories-50');
+    expect(badges.some((badge) => badge.earned)).toBe(true);
+  });
+
+  test('loads seeded local records and saves badge dates on phone and tablet', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const readIds = [
+      animals[0].id,
+      animals[1].id,
+      animals[2].id,
+      space[0].id,
+      space[1].id,
+    ];
+    const stars = ['blue-whale', 'moon'];
+    const cards = [
+      {
+        id: 'card-progress-1',
+        title: 'Blue Whale',
+        speed: 3,
+        size: 5,
+        habitat: 'Ocean',
+        funFact: 'Its heart is as big as a small car.',
+        createdAt: 1_700_000_000_000,
+      },
+      {
+        id: 'card-progress-2',
+        title: 'Moon',
+        speed: 4,
+        size: 5,
+        habitat: 'Space',
+        funFact: 'It has no light of its own.',
+        createdAt: 1_700_000_100_000,
+      },
+    ];
+    const profiles = {
+      default: {
+        '2026-12-14': 60,
+        '2026-12-15': 120,
+        '2026-12-16': 300,
+        '2026-12-17': 0,
+      },
+    };
+
+    await page.evaluate(
+      (seed) => {
+        localStorage.removeItem('wonderbook.badges.v1');
+        localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(seed.readIds),
+        );
+        localStorage.setItem(
+          'wonderbook.stars.v1',
+          JSON.stringify({ version: 1, stars: seed.stars }),
+        );
+        localStorage.setItem(
+          'wonderbook.cards.v1',
+          JSON.stringify({ version: 1, cards: seed.cards }),
+        );
+        localStorage.setItem(
+          'wonderbook.readinglog.v1',
+          JSON.stringify({ version: 1, profiles: seed.profiles }),
+        );
+      },
+      { readIds, stars, cards, profiles },
+    );
+
+    await page.evaluate(async (pages) => {
+      await new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('wonderbook-notebook', 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains('pages')) {
+            const store = db.createObjectStore('pages', { keyPath: 'id' });
+            store.createIndex('createdAt', 'createdAt');
+          }
+        };
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('pages', 'readwrite');
+          for (const page of pages) tx.objectStore('pages').put(page);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        };
+      });
+    }, seededPages);
+
+    const modulePath = '/src/content/progress.ts';
+    const report = (await page.evaluate(
+      async ({ path, nowIso }) => {
+        const mod = (await import(/* @vite-ignore */ path)) as {
+          loadProgress: (now: Date) => Promise<unknown>;
+        };
+        return mod.loadProgress(new Date(nowIso));
+      },
+      { path: modulePath, nowIso: '2026-12-17T12:00:00' },
+    )) as ProgressReport;
+
+    expect(report.stats.stories.total).toBe(readIds.length);
+    expect(report.stats.stories.byShelf.animals).toBe(3);
+    expect(report.stats.stories.byShelf.space).toBe(2);
+    expect(report.stats.quizStars).toBe(stars.length);
+    expect(report.stats.factCards).toBe(cards.length);
+    expect(report.stats.drawings).toBe(seededPages.length);
+    expect(report.stats.daysExplored).toBe(3);
+
+    const earnedIds = report.badges
+      .filter((badge) => badge.earned)
+      .map((badge) => badge.id);
+    expect(earnedIds).toEqual(
+      expect.arrayContaining([
+        'first-story',
+        'stories-5',
+        'first-star',
+        'first-drawing',
+        'first-card',
+        'days-3',
+      ]),
+    );
+    expect(report.newlyEarned).toEqual(
+      expect.arrayContaining(['first-story', 'stories-5']),
+    );
+    expect(report.nextBadge?.message).toContain('to go');
+
+    const stored = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }, BADGES_KEY);
+    expect(stored?.version).toBe(1);
+    expect(stored?.earned?.['first-story']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(stored?.earned?.['stories-5']).toBe(
+      report.badges.find((badge) => badge.id === 'stories-5')?.earnedDate,
+    );
+
+    // Clearing the source records never takes an earned badge away.
+    await page.evaluate(() => {
+      localStorage.removeItem('wonderbook.read.v1');
+      localStorage.removeItem('wonderbook.stars.v1');
+      localStorage.removeItem('wonderbook.cards.v1');
+    });
+    const again = (await page.evaluate(
+      async ({ path, nowIso }) => {
+        const mod = (await import(/* @vite-ignore */ path)) as {
+          loadProgress: (now: Date) => Promise<unknown>;
+        };
+        return mod.loadProgress(new Date(nowIso));
+      },
+      { path: modulePath, nowIso: '2026-12-18T12:00:00' },
+    )) as ProgressReport;
+
+    expect(again.stats.stories.total).toBe(0);
+    expect(again.stats.quizStars).toBe(0);
+    for (const id of earnedIds) {
+      expect(
+        again.badges.find((badge) => badge.id === id)?.earned,
+        `${id} stays earned`,
+      ).toBe(true);
+    }
+  });
+
+  test('every story ends with an I read it! button on phone and tablet', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const article = animals[0];
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+
+    // T-FIX13: no mid-story stamp and no automatic read mark.
+    await expect(dialog.locator('[data-story-read-stamp]')).toHaveCount(0);
+    const readIt = dialog.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await expect(readIt).toBeVisible();
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
+
+    const button = readIt.locator('[data-read-it]');
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText(copy.explore.readItButton);
+    expect(copy.explore.readItButton).not.toContain('—');
+    expect(copy.explore.readItDone).not.toContain('—');
+
+    // The button is a full-width 56px gold primary control with a green check.
+    const buttonBox = await button.boundingBox();
+    const columnBox = await dialog.locator('.story-column').boundingBox();
+    expect(buttonBox).not.toBeNull();
+    expect(columnBox).not.toBeNull();
+    expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
+    expect(buttonBox!.width).toBeGreaterThanOrEqual(columnBox!.width - 2);
+    const buttonStyle = await button.evaluate((node) => {
+      const icon = node.querySelector('svg') as SVGElement;
+      return {
+        background: getComputedStyle(node).backgroundImage,
+        iconColor: getComputedStyle(icon).color,
+        iconWidth: icon.getBoundingClientRect().width,
+      };
+    });
+    expect(buttonStyle.background).toContain('linear-gradient');
+    expect(buttonStyle.iconWidth).toBeGreaterThanOrEqual(20);
+
+    // The button sits after the Quick Quiz and just above Keep exploring.
+    const quiz = dialog.locator('[data-reader-quiz]');
+    const next = dialog.locator('[data-reader-next]');
+    const readItBox = await readIt.boundingBox();
+    expect(readItBox).not.toBeNull();
+    if ((await quiz.count()) > 0) {
+      const quizBox = await quiz.boundingBox();
+      expect(quizBox).not.toBeNull();
+      expect(readItBox!.y).toBeGreaterThanOrEqual(
+        quizBox!.y + quizBox!.height - 1,
+      );
+    }
+    if ((await next.count()) > 0) {
+      const nextBox = await next.boundingBox();
+      expect(nextBox).not.toBeNull();
+      expect(readItBox!.y + readItBox!.height).toBeLessThanOrEqual(
+        nextBox!.y + 1,
+      );
+    }
+
+    // Opening a story does not count: the read list stays empty until tapped.
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+      ),
+    ).toEqual([]);
+
+    // Tapping the button marks the story read and swaps in the calm badge.
+    await button.click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(readIt.locator('[data-read-it]')).toHaveCount(0);
+    const done = readIt.locator('[data-read-it-done]');
+    await expect(done).toBeVisible();
+    await expect(done).toHaveText(copy.explore.readItDone);
+    await expect.poll(() =>
+      page.evaluate(() =>
+        JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+      ),
+    ).toEqual([article.id]);
+
+    // The badge text passes WCAG AA contrast on its parchment card.
+    const colors = await done.evaluate((node) => ({
+      color: getComputedStyle(node).color,
+      background: getComputedStyle(node).backgroundColor,
+    }));
+    expect(
+      contrastRatio(colors.color, colors.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    // Android Back still closes the story after scrolling to the button.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // The badge stays done after a reload and there is no button to undo it.
+    await page.reload();
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const again = page.getByRole('dialog', { name: article.title });
+    await expect(again).toBeVisible();
+    const againReadIt = again.locator('[data-reader-read-it]');
+    await againReadIt.scrollIntoViewIfNeeded();
+    await expect(againReadIt).toHaveAttribute('data-story-read', 'true');
+    await expect(againReadIt.locator('[data-read-it]')).toHaveCount(0);
+    await expect(againReadIt.locator('[data-read-it-done]')).toHaveText(
+      copy.explore.readItDone,
+    );
+    await page.goBack();
+    await expect(again).toBeHidden();
+  });
+
+  test('Explore shelf buttons show read progress on phone and tablet', async ({
+    page,
+  }) => {
+    const space = STARTER_ARTICLES.filter(
+      (article) => article.category === 'space',
+    );
+    const history = STARTER_ARTICLES.filter(
+      (article) => article.category === 'history',
+    );
+    const seeded = [animals[0].id, animals[1].id, space[0].id];
+
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(ids),
+      );
+    }, seeded);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const progress = (category: string) =>
+      shelf.locator(`[data-shelf-read-progress="${category}"]`);
+
+    await expect(progress('all')).toHaveText(
+      `3 of ${STARTER_ARTICLES.length}`,
+    );
+    await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
+    await expect(progress('space')).toHaveText(`1 of ${space.length}`);
+    await expect(progress('history')).toHaveText(`${history.length} stories`);
+
+    // The stacked label and `2 of 6` pill fit inside every tile on a 390px
+    // phone and a 1024px tablet, and the tile stays a compact 56px target.
+    for (const category of ['all', 'animals', 'space', 'history']) {
+      const tile = shelf.locator(`.shelf-cat[data-category="${category}"]`);
+      const fit = await tile.evaluate((node) => {
+        const label = node.querySelector('.shelf-cat__label') as HTMLElement;
+        const pill = node.querySelector('.shelf-cat__count') as HTMLElement;
+        const tileBox = node.getBoundingClientRect();
+        const pillBox = pill.getBoundingClientRect();
+        return {
+          labelClipped: label.scrollWidth > label.clientWidth + 1,
+          pillInside:
+            pillBox.left >= tileBox.left - 0.5 &&
+            pillBox.right <= tileBox.right + 0.5,
+          tileHeight: tileBox.height,
+        };
+      });
+      expect(fit.labelClipped, `${category} label fits`).toBe(false);
+      expect(fit.pillInside, `${category} progress fits`).toBe(true);
+      expect(fit.tileHeight, `${category} tile height`).toBeLessThanOrEqual(60);
+    }
+
+    // Finishing a new Animals story raises its shelf count, and Android Back
+    // returns to Explore one level at a time.
+    const fresh = animals[2];
+    await page.locator(`[data-article-open="${fresh.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: fresh.title });
+    await expect(dialog).toBeVisible();
+    await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
+    await dialog.locator('[data-read-it]').click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            JSON.parse(
+              localStorage.getItem('wonderbook.read.v1') ?? '[]',
+            ) as string[],
+        ),
+      )
+      .toContain(fresh.id);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(progress('animals')).toHaveText(`3 of ${animals.length}`);
+    await expect(progress('all')).toHaveText(
+      `4 of ${STARTER_ARTICLES.length}`,
+    );
+
+    expect(copy.explore.shelfReadProgress).toBe('{current} of {total}');
+    expect(copy.explore.shelfReadProgress).not.toContain('—');
+  });
+
+  test('open, close or wait 20s is not read, while tapping I read it! is', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.clock.install();
+    await page.goto('/');
+
+    const article = animals[0];
+    const shelf = page.locator('[data-explore-shelf]');
+    const progress = (category: string) =>
+      shelf.locator(`[data-shelf-read-progress="${category}"]`);
+    const storedRead = () =>
+      page.evaluate(
+        () =>
+          JSON.parse(
+            localStorage.getItem('wonderbook.read.v1') ?? '[]',
+          ) as string[],
+      );
+
+    // Open and close at once: the story is not counted as read.
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+    const readIt = dialog.locator('[data-reader-read-it]');
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(progress('animals')).toHaveText(`${animals.length} stories`);
+    expect(await storedRead()).toEqual([]);
+
+    // Open again, wait 20 seconds and scroll to the button: still not read
+    // until the kid taps it.
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    await expect(dialog).toBeVisible();
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
+    await page.clock.fastForward(20_000);
+    await readIt.scrollIntoViewIfNeeded();
+    await expect(readIt).toHaveAttribute('data-story-read', 'false');
+    await expect(dialog.locator('[data-read-it]')).toBeVisible();
+    expect(await storedRead()).toEqual([]);
+
+    // One tap on I read it! marks the story read and shows the calm badge.
+    await dialog.locator('[data-read-it]').click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(readIt.locator('[data-read-it-done]')).toBeVisible();
+    await expect.poll(storedRead).toEqual([article.id]);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(progress('animals')).toHaveText(`1 of ${animals.length}`);
+
+    // The badge stays done for that story after a reload.
+    await page.reload();
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const again = page.getByRole('dialog', { name: article.title });
+    await expect(again).toBeVisible();
+    await expect(again.locator('[data-reader-read-it]')).toHaveAttribute(
+      'data-story-read',
+      'true',
+    );
+    await expect(again.locator('[data-read-it]')).toHaveCount(0);
+    await expect(again.locator('[data-read-it-done]')).toBeVisible();
+  });
+
+  test('the read list only grows when every story is finished', async ({
+    page,
+  }) => {
+    // Pure check: finishing all stories keeps every id and never resets.
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    let running: string[] = [];
+    for (const id of allIds) running = markStoryRead(running, id);
+    expect(running).toEqual(allIds);
+    expect(markStoryRead(running, allIds[0])).toEqual(allIds);
+
+    // UI check: finish the last unread story with a quiz answer.
+    const last = STARTER_ARTICLES[STARTER_ARTICLES.length - 1];
+    const seeded = allIds.filter((id) => id !== last.id);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seeded);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(`11 of ${STARTER_ARTICLES.length}`);
+
+    await page.locator(`[data-article-open="${last.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: last.title });
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-read-it]').click();
+    await expect(dialog.locator('[data-reader-read-it]')).toHaveAttribute(
+      'data-story-read',
+      'true',
+    );
+    await expect(dialog.locator('[data-read-it-done]')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (JSON.parse(
+              localStorage.getItem('wonderbook.read.v1') ?? '[]',
+            ) as string[]).length,
+        ),
+      )
+      .toBe(STARTER_ARTICLES.length);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(
+      `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
+    );
+
+    // Reopening an already-read story shows the calm badge with no way back.
+    const again = STARTER_ARTICLES[0];
+    await page.locator(`[data-article-open="${again.id}"]`).click();
+    const againDialog = page.getByRole('dialog', { name: again.title });
+    await expect(againDialog).toBeVisible();
+    await expect(againDialog.locator('[data-read-it]')).toHaveCount(0);
+    await expect(againDialog.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(againDialog).toBeHidden();
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(
+      `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
+    );
+    const stored = await page.evaluate(
+      () =>
+        JSON.parse(
+          localStorage.getItem('wonderbook.read.v1') ?? '[]',
+        ) as string[],
+    );
+    expect(new Set(stored)).toEqual(new Set(allIds));
+    expect(stored).toHaveLength(allIds.length);
+  });
+
+  test('a new badge shows one celebration card with praise and celebrating Rex', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as { __badgePlays: string[] };
+      probe.__badgePlays = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__badgePlays.push(this.src);
+        return originalPlay.call(this);
+      };
+    });
+    const seededRead = [
+      animals[0].id,
+      animals[1].id,
+      animals[2].id,
+      space[0].id,
+      space[1].id,
+    ];
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seededRead);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const first = page.locator('[data-badge-celebration="first-story"]');
+    await expect(first).toBeVisible();
+    await expect(first.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['first-story'].praise,
+    );
+    await expect(
+      first.getByRole('heading', { level: 2, name: copy.progress.badges['first-story'].title }),
+    ).toBeVisible();
+    const rex = first.locator('[data-rex-pose="celebrating"]');
+    await expect(rex).toBeVisible();
+    await expect(rex).toHaveAttribute('alt', '');
+    await expect(rex).toHaveAttribute('aria-hidden', 'true');
+
+    // It is a calm non-blocking card, never a modal dialog, with a 56px
+    // one-tap button and no em dash.
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const dismiss = first.locator('[data-badge-dismiss]');
+    expect((await dismiss.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    expect(await first.innerText()).not.toContain('—');
+
+    const celebrationPlays = () =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as { __badgePlays: string[] }
+          ).__badgePlays.filter((src) => src.includes('/media/sfx/celebration.mp3'))
+            .length,
+      );
+    await expect.poll(celebrationPlays).toBeGreaterThanOrEqual(1);
+
+    // The badge is recorded as celebrated, and one tap shows the next queued
+    // badge with its own praise line and earcon.
+    await expect
+      .poll(() =>
+        page.evaluate((key) => {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw).celebrated : null;
+        }, BADGES_KEY),
+      )
+      .toContain('first-story');
+    await dismiss.click();
+    await expect(first).toHaveCount(0);
+    const second = page.locator('[data-badge-celebration="stories-5"]');
+    await expect(second).toBeVisible();
+    await expect(second.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['stories-5'].praise,
+    );
+    await expect.poll(celebrationPlays).toBeGreaterThanOrEqual(2);
+
+    await second.locator('[data-badge-dismiss]').click();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    // Each badge stays celebrated after a cold reload, and earned dates remain.
+    await page.reload();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    const stored = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }, BADGES_KEY);
+    expect(stored?.version).toBe(1);
+    expect(stored?.celebrated).toEqual(
+      expect.arrayContaining(['first-story', 'stories-5']),
+    );
+    expect(stored?.earned?.['first-story']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  test('Back closes the badge card one level and it never blocks a story', async ({
+    page,
+  }) => {
+    const seededRead = [animals[0].id];
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seededRead);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+    // Wait for the card's history entry to be in place before pressing Back.
+    await expect
+      .poll(() =>
+        page.evaluate((key) => {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw).celebrated : null;
+        }, BADGES_KEY),
+      )
+      .toContain('first-story');
+
+    // A story still opens above the non-blocking card, and Back closes only
+    // the story first.
+    const fresh = animals[1];
+    await page.locator(`[data-article-open="${fresh.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: fresh.title });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(card).toBeVisible();
+
+    // Back dismisses the card and keeps the kid on Explore with no exit request.
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('only uncelebrated earned badges wait for a card', () => {
+    const report = evaluateBadges(
+      calculateProgress({
+        ...EMPTY,
+        readIds: [animals[0].id],
+        starIds: ['blue-whale'],
+      }),
+    );
+    const pending = uncelebratedBadges(report, ['first-story']);
+    expect(pending.map((badge) => badge.id)).toEqual(['first-star']);
+    expect(uncelebratedBadges(report, ['first-story', 'first-star'])).toEqual(
+      [],
+    );
+  });
+
+  test('Scholar-version reads count toward the Deep Diver badge', () => {
+    const ids = [animals[0].id, animals[1].id, animals[2].id];
+    const three = calculateProgress({ ...EMPTY, scholarReadIds: ids });
+    expect(three.scholarStories).toBe(3);
+    const earned = evaluateBadges(three).find(
+      (badge) => badge.id === 'deep-diver',
+    );
+    expect(earned?.goal).toBe(3);
+    expect(earned?.earned).toBe(true);
+    expect(earned?.remaining).toBe(0);
+
+    const two = calculateProgress({
+      ...EMPTY,
+      readIds: [ids[0], ids[1]],
+      scholarReadIds: ids.slice(0, 2),
+    });
+    const notYet = evaluateBadges(two).find(
+      (badge) => badge.id === 'deep-diver',
+    );
+    expect(notYet?.earned).toBe(false);
+    expect(notYet?.remaining).toBe(1);
+
+    // Unknown story ids never count toward the badge.
+    const ghost = calculateProgress({
+      ...EMPTY,
+      scholarReadIds: ['not-a-story', '', ids[0]],
+    });
+    expect(ghost.scholarStories).toBe(1);
+  });
+
+  test('badge copy is short, simple and free of em dashes', () => {
+    for (const rule of BADGE_RULES) {
+      const badge = copy.progress.badges[rule.id];
+      expect(badge.title.length).toBeGreaterThan(0);
+      expect(badge.hint.length).toBeGreaterThan(0);
+      expect(badge.praise.length).toBeGreaterThan(0);
+      expect(badge.title).not.toContain('—');
+      expect(badge.hint).not.toContain('—');
+      expect(badge.praise).not.toContain('—');
+      expect(badge.title.length).toBeLessThanOrEqual(20);
+      expect(badge.hint.length).toBeLessThanOrEqual(32);
+      expect(badge.praise.length).toBeLessThanOrEqual(40);
+    }
+    expect(copy.progress.moreToGo).not.toContain('—');
+    expect(copy.progress.celebration.eyebrow).not.toContain('—');
+    expect(copy.progress.celebration.dismiss).not.toContain('—');
+  });
+
+  test('welcome day helper marks first open, returning day and seen today', () => {
+    expect(welcomeForDay('', '2026-12-17')).toBe('first');
+    expect(welcomeForDay('2026-12-16', '2026-12-17')).toBe('show');
+    expect(welcomeForDay('2026-12-17', '2026-12-17')).toBe('seen');
+    expect(copy.explore.welcome.title).not.toContain('—');
+    expect(copy.explore.welcome.storiesRead).not.toContain('—');
+    expect(copy.explore.welcome.title.length).toBeLessThanOrEqual(20);
+  });
+
+  test('Welcome Back card shows once a day, dismisses and stays gone on phone and tablet', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const dates = await page.evaluate(() => {
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const key = (date: Date) =>
+        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+          date.getDate(),
+        )}`;
+      const now = new Date();
+      const yesterday = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - 1,
+      );
+      return { today: key(now), yesterday: key(yesterday) };
+    });
+
+    const readIds = [animals[0].id, animals[1].id];
+    await page.evaluate(
+      (seed) => {
+        localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(seed.readIds),
+        );
+        localStorage.removeItem('wonderbook.stars.v1');
+        localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: { 'first-story': '2026-01-01' },
+            celebrated: ['first-story'],
+          }),
+        );
+        localStorage.setItem(
+          seed.welcomeKey,
+          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
+        );
+      },
+      { readIds, yesterday: dates.yesterday, welcomeKey: WELCOME_KEY },
+    );
+    await page.reload();
+
+    const card = page.locator('[data-shelf-welcome]');
+    await expect(card).toBeVisible();
+    await expect(card.getByText(copy.explore.welcome.title)).toBeVisible();
+    await expect(card.locator('[data-welcome-stories]')).toHaveText(
+      '2 stories read.',
+    );
+
+    const expectedNext = nextBadge(
+      evaluateBadges(
+        calculateProgress({
+          readIds,
+          starIds: [],
+          factCards: 0,
+          drawings: 0,
+          readingDays: [],
+        }),
+      ),
+    );
+    await expect(card.locator('[data-welcome-next]')).toHaveText(
+      expectedNext!.message,
+    );
+
+    // The card sits at the top, inside the viewport, above the search bar.
+    const cardBox = await card.boundingBox();
+    const searchBox = await page.locator('.shelf__search').boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(searchBox).not.toBeNull();
+    expect(cardBox!.y).toBeLessThan(searchBox!.y);
+    expect(cardBox!.x).toBeGreaterThanOrEqual(0);
+    expect(cardBox!.x + cardBox!.width).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+
+    const dismiss = card.locator('[data-welcome-dismiss]');
+    const dismissBox = await dismiss.boundingBox();
+    expect(dismissBox!.width).toBeGreaterThanOrEqual(56);
+    expect(dismissBox!.height).toBeGreaterThanOrEqual(56);
+
+    await dismiss.click();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Same local day: no card again after a reload.
+    await page.reload();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+  });
+
+  test('Welcome Back card stays hidden on a first ever open or with no stories', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    // Brand-new device: the first open saves today without showing a card.
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+    const firstSeen = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as { seenDay?: string }).seenDay : '';
+    }, WELCOME_KEY);
+    expect(firstSeen).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+    // Returning kid with zero stories read sees no welcome card either.
+    await page.evaluate((key) => {
+      localStorage.setItem(
+        key,
+        JSON.stringify({ version: 1, seenDay: '2020-01-01' }),
+      );
+      localStorage.removeItem('wonderbook.read.v1');
+    }, WELCOME_KEY);
+    await page.reload();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+  });
+
+  test('read stories keep full colour and show a Read stamp on every card', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const article = animals[0];
+    const shelf = page.locator('[data-explore-shelf]');
+    const card = shelf.locator(`[data-article-card="${article.id}"]`);
+    const openButton = card.locator(`[data-article-open="${article.id}"]`);
+    await expect(shelf.locator('[data-read-stamp]')).toHaveCount(0);
+
+    // The kid taps I read it! in the story reader, then comes back.
+    await openButton.click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-read-it]').click();
+    await expect(dialog.locator('[data-reader-read-it]')).toHaveAttribute(
+      'data-story-read',
+      'true',
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    const stamp = card.locator(`[data-read-stamp="${article.id}"]`);
+    await expect(stamp).toBeVisible();
+    await expect(stamp).toHaveText(copy.explore.readStamp);
+    expect(copy.explore.readStamp).toBe('Read');
+    await expect(stamp).toHaveCSS('font-size', '14px');
+
+    // Green stamp with AA contrast for its light text.
+    const stampStyles = await stamp.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { color: style.color, background: style.backgroundColor };
+    });
+    expect(
+      contrastRatio(stampStyles.color, stampStyles.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    // Stamp sits on the bottom-left of the photo; the heart stays top-right.
+    const stampBox = await stamp.boundingBox();
+    const photo = card.locator(`[data-article-photo="${article.id}"]`);
+    const photoBox = await photo.boundingBox();
+    const heartBox = await card
+      .locator(`[data-favorite-toggle="${article.id}"]`)
+      .boundingBox();
+    expect(stampBox).not.toBeNull();
+    expect(photoBox).not.toBeNull();
+    expect(heartBox).not.toBeNull();
+    expect(stampBox!.x).toBeGreaterThanOrEqual(photoBox!.x);
+    expect(stampBox!.x + stampBox!.width / 2).toBeLessThan(
+      photoBox!.x + photoBox!.width / 2,
+    );
+    expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(
+      photoBox!.y + photoBox!.height + 1,
+    );
+    expect(heartBox!.y + heartBox!.height / 2).toBeLessThan(stampBox!.y);
+
+    // Full colour: no grey filter, fade or reorder.
+    await expect(photo).toHaveCSS('opacity', '1');
+    await expect(photo).toHaveCSS('filter', 'none');
+    await expect(card).toHaveCSS('opacity', '1');
+    await expect(card).toHaveCSS('filter', 'none');
+
+    // Visible text stays in the button name; screen readers hear ", read".
+    expect(await openButton.getAttribute('aria-label')).toBeNull();
+    await expect(openButton).toHaveAccessibleName(
+      new RegExp(
+        `${escapeRegExp(article.title)}.*${escapeRegExp(
+          article.hook,
+        )}\\s*,\\s*read$`,
+      ),
+    );
+
+    // Search results keep the same stamp on the read story.
+    await shelf.getByRole('searchbox').fill(article.title);
+    await expect(card).toBeVisible();
+    await expect(
+      card.locator(`[data-read-stamp="${article.id}"]`),
+    ).toBeVisible();
+  });
+
+  test('Picked for you cards show the Read stamp and keep their reason', async ({
+    page,
+  }) => {
+    // A kid who has finished every story still gets picks, all stamped.
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const celebrated = BADGE_RULES.map((rule) => rule.id);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, allIds);
+    await page.addInitScript(
+      ({ key, badgeIds }) => {
+        if (window.localStorage.getItem(key)) return;
+        window.localStorage.setItem(
+          key,
+          JSON.stringify({ earned: {}, celebrated: badgeIds }),
+        );
+      },
+      { key: BADGES_KEY, badgeIds: celebrated },
+    );
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const picks = shelf.locator('[data-trail-card]');
+    await expect(picks).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      const pick = picks.nth(index);
+      const id = await pick.getAttribute('data-trail-card');
+      expect(id).not.toBeNull();
+      const stamp = pick.locator(`[data-read-stamp="${id}"]`);
+      await expect(stamp).toBeVisible();
+      await expect(stamp).toHaveText(copy.explore.readStamp);
+
+      const button = pick.locator('[data-trail-open]');
+      expect(await button.getAttribute('aria-label')).toBeNull();
+      const reason = (
+        await pick.locator('[data-trail-reason]').innerText()
+      ).trim();
+      expect(reason.length).toBeGreaterThan(0);
+      await expect(button).toHaveAccessibleName(
+        new RegExp(`${escapeRegExp(reason)}\\s*,\\s*read$`),
+      );
+
+      // Full colour photo and text, never greyed out.
+      const photo = pick.locator(`[data-trail-photo="${id}"]`);
+      await expect(photo).toHaveCSS('opacity', '1');
+      await expect(photo).toHaveCSS('filter', 'none');
+      await expect(pick).toHaveCSS('opacity', '1');
+      await expect(pick).toHaveCSS('filter', 'none');
+    }
+  });
+});
+}
+
+// ---- Quick Quiz (merged from e2e/quiz.spec.ts) ----
+{
+const STARS_KEY = 'wonderbook.stars.v1';
+
+function quizProgress(current: number): string {
+  return copy.explore.quizProgress
+    .replace('{current}', String(current))
+    .replace('{total}', '3');
+}
+
+test.describe('WonderBook Quick Quiz (T6a)', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('every Starter story ships three grounded kid-safe quiz questions', () => {
+    const checkQuestions = (
+      articleId: string,
+      storyText: string,
+      questions: { prompt: string; choices: string[]; answer: number; because: string }[],
+      label: string,
+    ) => {
+      expect(questions, `${articleId} ${label}`).toHaveLength(3);
+      for (const question of questions) {
+        expect(question.prompt.trim(), articleId).not.toBe('');
+        expect(question.choices, articleId).toHaveLength(3);
+        expect(new Set(question.choices).size, question.prompt).toBe(3);
+        expect(question.answer, question.prompt).toBeGreaterThanOrEqual(0);
+        expect(question.answer, question.prompt).toBeLessThan(3);
+        expect(question.because.trim(), question.prompt).not.toBe('');
+        // The why line is an exact sentence from the story or its quick facts.
+        expect(storyText, question.prompt).toContain(question.because);
+        for (const text of [
+          question.prompt,
+          ...question.choices,
+          question.because,
+        ]) {
+          expect(text, articleId).not.toContain('—');
+          expect(text.trim(), articleId).not.toBe('');
+        }
+      }
+    };
+
+    for (const article of STARTER_ARTICLES) {
+      const quiz = article.quiz ?? [];
+      const storyText = [
+        article.body,
+        article.scholarBody,
+        ...article.facts,
+      ].join(' ');
+      checkQuestions(article.id, storyText, quiz, 'explorer');
+
+      // T-SCHOLAR1b: Scholar quiz swaps exactly one recall question for a
+      // harder why or how question, and keeps the other two intact.
+      const scholarQuiz = article.scholarQuiz ?? [];
+      checkQuestions(article.id, storyText, scholarQuiz, 'scholar');
+      const changed = scholarQuiz.filter(
+        (question, index) =>
+          JSON.stringify(question) !== JSON.stringify(quiz[index]),
+      );
+      expect(changed, article.id).toHaveLength(1);
+      expect(changed[0].prompt, article.id).toMatch(/^(Why|How)\b/);
+    }
+  });
+
+  test('teaches a wrong pick, saves the star on the third pick, and Back still closes the reader', async ({
+    page,
+  }) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const quizData = whale.quiz!;
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const quiz = reader.locator('[data-reader-quiz]');
+    await expect(quiz).toBeVisible();
+    await expect(quiz.locator('#reader-quiz-title')).toHaveText(
+      copy.explore.quizTitle,
+    );
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(1),
+    );
+    expect(await quiz.innerText()).not.toContain('—');
+
+    // Every choice is a 56px target inside the quiz card.
+    const choices = quiz.locator('[data-quiz-choice]');
+    await expect(choices).toHaveCount(3);
+    const quizBox = await quiz.boundingBox();
+    expect(quizBox).not.toBeNull();
+    for (const choice of await choices.all()) {
+      const box = await choice.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.x).toBeGreaterThanOrEqual(quizBox!.x - 1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        quizBox!.x + quizBox!.width + 1,
+      );
+    }
+
+    const choose = (text: string) =>
+      quiz.getByRole('button', { name: text, exact: true });
+
+    // Question 1: a wrong pick shows the right answer and the story sentence.
+    const first = quizData[0];
+    const wrongChoice = first.choices[(first.answer + 1) % 3];
+    const correctText = first.choices[first.answer];
+    await choose(wrongChoice).click();
+    const feedback = quiz.locator('[data-quiz-feedback]');
+    await expect(feedback).toBeVisible();
+    await expect(quiz.locator('[data-quiz-result]')).toHaveText(
+      copy.explore.quizWrong.replace('{answer}', correctText),
+    );
+    await expect(feedback).toContainText(first.because);
+    await expect(choose(wrongChoice)).toHaveAttribute(
+      'data-choice-state',
+      'wrong',
+    );
+    await expect(choose(correctText)).toHaveAttribute(
+      'data-choice-state',
+      'correct',
+    );
+    for (const button of await choices.all()) {
+      await expect(button).toBeDisabled();
+    }
+    expect(
+      await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
+    ).toBeNull();
+
+    // Question 2: a right pick gives calm praise.
+    await quiz.locator('[data-quiz-next]').click();
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(2),
+    );
+    const second = quizData[1];
+    await choose(second.choices[second.answer]).click();
+    await expect(quiz.locator('[data-quiz-feedback]')).toContainText(
+      copy.explore.quizCorrect,
+    );
+    await expect(quiz.locator('[data-quiz-feedback]')).toContainText(
+      second.because,
+    );
+    expect(
+      await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
+    ).toBeNull();
+
+    // No celebrating Rex before the third answer unlocks the star.
+    await expect(quiz.locator('[data-quiz-celebrate]')).toHaveCount(0);
+    await expect(
+      quiz.locator('[data-rex-pose="celebrating"]'),
+    ).toHaveCount(0);
+
+    // Question 3: the star is saved on the third pick and shown as earned.
+    await quiz.locator('[data-quiz-next]').click();
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(3),
+    );
+    const third = quizData[2];
+    await choose(third.choices[third.answer]).click();
+    const stored = await page.evaluate(
+      (key) => localStorage.getItem(key),
+      STARS_KEY,
+    );
+    expect(stored).not.toBeNull();
+    expect(JSON.parse(stored!)).toEqual({ version: 1, stars: ['blue-whale'] });
+    const done = quiz.locator('[data-quiz-done]');
+    await expect(done).toBeVisible();
+    await expect(done.locator('[data-quiz-earned]')).toHaveText(
+      copy.explore.quizEarned,
+    );
+    await expect(done).not.toContainText('on this device');
+
+    // T-MASCOT1c: celebrating Rex pops in beside the earned star, decorative
+    // only, and fits inside the quiz card on both viewports.
+    const celebrateRex = done.locator('[data-rex-pose="celebrating"]');
+    await expect(celebrateRex).toHaveCount(1);
+    await expect(celebrateRex).toBeVisible();
+    await expect(celebrateRex).toHaveAttribute('alt', '');
+    await expect(celebrateRex).toHaveAttribute('aria-hidden', 'true');
+    // Let the one-shot pop-in settle before measuring the mascot box.
+    await celebrateRex.evaluate(async (node) => {
+      await Promise.all(
+        node.getAnimations().map((animation) =>
+          animation.finished.catch(() => undefined),
+        ),
+      );
+    });
+    const celebrateBox = await celebrateRex.boundingBox();
+    const quizFrame = await quiz.boundingBox();
+    expect(celebrateBox).not.toBeNull();
+    expect(quizFrame).not.toBeNull();
+    expect(celebrateBox!.width).toBeGreaterThanOrEqual(60);
+    expect(celebrateBox!.x).toBeGreaterThanOrEqual(quizFrame!.x);
+    expect(celebrateBox!.x + celebrateBox!.width).toBeLessThanOrEqual(
+      quizFrame!.x + quizFrame!.width + 1,
+    );
+    const retry = quiz.locator('[data-quiz-retry]');
+    const retryBox = await retry.boundingBox();
+    expect(retryBox).not.toBeNull();
+    expect(retryBox!.height).toBeGreaterThanOrEqual(56);
+
+    // One Back closes the reader instead of leaving the app.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Reopening the story remembers the saved star on the quiz header.
+    await page.locator('[data-article-open="blue-whale"]').click();
+    await expect(reader).toBeVisible();
+    await expect(quiz.locator('[data-quiz-saved]')).toContainText(
+      copy.explore.quizSaved,
+    );
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(1),
+    );
+  });
+
+  test('Scholar kids and Try-the-Scholar get the harder why question and Deep Diver reads are saved', async ({
+    page,
+  }) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const cheetah = STARTER_ARTICLES.find(
+      (article) => article.id === 'cheetah',
+    )!;
+    const scholarKey = 'wonderbook.scholar.v1';
+    const storedScholar = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '[]'),
+        scholarKey,
+      );
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const quiz = reader.locator('[data-reader-quiz]');
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      whale.quiz![0].prompt,
+    );
+
+    // Explorer kids finish the story then try the Scholar version.
+    await reader.locator('[data-read-it]').click();
+    await reader.locator('[data-try-scholar]').click();
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      whale.scholarQuiz![0].prompt,
+    );
+    await expect.poll(storedScholar).toEqual(['blue-whale']);
+
+    // One Back closes the reader instead of leaving the app.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Scholar-level kids open straight into the Scholar quiz, and finishing a
+    // story in Scholar mode records another Deep Diver read.
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await page.reload();
+    await page.locator('[data-article-open="cheetah"]').click();
+    const scholarReader = page.getByRole('dialog', { name: cheetah.title });
+    const scholarQuiz = scholarReader.locator('[data-reader-quiz]');
+    await expect(scholarQuiz.locator('[data-quiz-question]')).toHaveText(
+      cheetah.scholarQuiz![0].prompt,
+    );
+    await scholarReader.locator('[data-read-it]').click();
+    await expect.poll(storedScholar).toEqual(['blue-whale', 'cheetah']);
+    await page.goBack();
+    await expect(scholarReader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('Try again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
+    page,
+  }, testInfo) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const quizData = whale.quiz!;
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const quiz = reader.locator('[data-reader-quiz]');
+    await expect(quiz).toBeVisible();
+    const choose = (text: string) =>
+      quiz.getByRole('button', { name: text, exact: true });
+
+    // Remember question 1's answer order before finishing and retrying.
+    const readOrder = async () =>
+      (await quiz.locator('[data-quiz-choice]').allInnerTexts()).map((text) =>
+        text.trim(),
+      );
+    const before = await readOrder();
+    expect(new Set(before)).toEqual(new Set(quizData[0].choices));
+
+    // Finish the quiz correctly.
+    for (let index = 0; index < quizData.length; index += 1) {
+      const question = quizData[index];
+      await choose(question.choices[question.answer]).click();
+      if (index < quizData.length - 1) {
+        await quiz.locator('[data-quiz-next]').click();
+      }
+    }
+    await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
+    await expect(
+      quiz.locator('[data-quiz-done] [data-rex-pose="celebrating"]'),
+    ).toHaveCount(1);
+
+    await quiz.locator('[data-quiz-retry]').click();
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(1),
+    );
+    await expect(quiz.locator('[data-quiz-done]')).toHaveCount(0);
+    await expect(
+      quiz.locator('[data-rex-pose="celebrating"]'),
+    ).toHaveCount(0);
+    await expect(quiz.locator('[data-quiz-saved]')).toContainText(
+      copy.explore.quizSaved,
+    );
+    const after = await readOrder();
+    expect(after).not.toEqual(before);
+    expect(new Set(after)).toEqual(new Set(before));
+    expect(
+      await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
+    ).not.toBeNull();
+
+    // Choice layout: single full-width column on phone, 3 across on tablet.
+    const buttons = quiz.locator('[data-quiz-choice]');
+    await expect(buttons).toHaveCount(3);
+    const boxes = await Promise.all(
+      (await buttons.all()).map((button) => button.boundingBox()),
+    );
+    for (const box of boxes) {
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    const container = await quiz
+      .locator('.reader__quiz-choices')
+      .boundingBox();
+    expect(container).not.toBeNull();
+    if (testInfo.project.name === 'phone') {
+      for (const box of boxes) {
+        expect(box!.width).toBeGreaterThanOrEqual(container!.width - 2);
+      }
+      expect(boxes[1]!.y).toBeGreaterThanOrEqual(
+        boxes[0]!.y + boxes[0]!.height - 1,
+      );
+    } else {
+      for (const box of boxes) {
+        expect(Math.abs(box!.y - boxes[0]!.y)).toBeLessThan(2);
+      }
+      expect(boxes[1]!.x).toBeGreaterThanOrEqual(
+        boxes[0]!.x + boxes[0]!.width - 1,
+      );
+      expect(boxes[2]!.x).toBeGreaterThanOrEqual(
+        boxes[1]!.x + boxes[1]!.width - 1,
+      );
+    }
+    const overflow = await quiz.evaluate(
+      (node) => node.scrollWidth - node.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    expect(await quiz.innerText()).not.toContain('—');
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+});
+}
+
+// ---- Wonder Trail recommendations (merged from e2e/recommend.spec.ts) ----
+{
+test.describe('Wonder Trail recommendation engine', () => {
+  test('scores related stories, shared tags and shelf streaks', () => {
+    // Manifest tags and tiers ride along on the bundled stories.
+    const whale = STARTER_ARTICLES.find((item) => item.id === 'blue-whale')!;
+    expect(whale.tier).toBe('iconic');
+    expect(whale.tags).toContain('ocean');
+
+    // A hearted story links related ideas (+3) and shared tags (+1.5 each).
+    const picks = scoreCandidates({
+      readIds: [],
+      favoriteIds: ['blue-whale'],
+      starIds: [],
+    });
+    const emperor = picks.find((pick) => pick.article.id === 'emperor-penguin')!;
+    expect(emperor.score).toBeCloseTo(3 + 1.5 + 0.5, 5);
+    expect(emperor.reason).toEqual({ kind: 'liked', title: 'Blue Whale' });
+    expect(trailReasonText(emperor.reason)).toBe(
+      format(copy.explore.trail.reasons.liked, { title: 'Blue Whale' }),
+    );
+
+    const honeybee = picks.find((pick) => pick.article.id === 'honeybee-dance')!;
+    expect(honeybee.score).toBeCloseTo(1.5 + 0.5, 5);
+    expect(honeybee.reason).toEqual({ kind: 'likeStory', title: 'Blue Whale' });
+
+    // Quiz stars count as liked stories too.
+    const starred = scoreCandidates({
+      readIds: [],
+      favoriteIds: [],
+      starIds: ['saturn-rings'],
+    });
+    const olympus = starred.find((pick) => pick.article.id === 'olympus-mons')!;
+    expect(olympus.score).toBeCloseTo(1.5, 5);
+    expect(olympus.reason).toEqual({
+      kind: 'likeStory',
+      title: 'Saturn’s Rings',
+    });
+
+    // Recently read links (+3), shared read tags (+0.5 each) and a same-shelf
+    // streak (-1) all apply to unread stories only.
+    const streak = scoreCandidates({
+      readIds: ['great-wall', 'pyramids-of-giza', 'petra'],
+      favoriteIds: [],
+      starIds: [],
+    });
+    expect(streak.some((pick) => pick.article.id === 'great-wall')).toBe(false);
+    const roman = streak.find((pick) => pick.article.id === 'roman-aqueducts')!;
+    expect(roman.score).toBeCloseTo(3 + 1 - 1, 5);
+    expect(roman.reason).toEqual({
+      kind: 'read',
+      title: 'The Great Wall of China',
+    });
+    expect(trailReasonText(roman.reason)).toBe(
+      format(copy.explore.trail.reasons.read, {
+        title: 'The Great Wall of China',
+      }),
+    );
+  });
+
+  test('cold start shows iconic stories from every shelf', () => {
+    const picks = recommendStories({
+      readIds: [],
+      favoriteIds: [],
+      starIds: [],
+    });
+    expect(picks).toHaveLength(3);
+    expect(picks.map((pick) => pick.article.category)).toEqual([
+      'animals',
+      'space',
+      'history',
+    ]);
+    for (const pick of picks) {
+      expect(pick.article.tier).toBe('iconic');
+      expect(pick.reason).toEqual({
+        kind: 'newShelf',
+        category: pick.article.category,
+      });
+      const text = trailReasonText(pick.reason);
+      expect(text).toBe(
+        format(copy.explore.trail.reasons.moreShelf, {
+          shelf: copy.explore.categories[pick.article.category].toLowerCase(),
+        }),
+      );
+      expect(text).toMatch(/^More (animals|space|history)$/);
+      expect(text).not.toContain('—');
+    }
+  });
+
+  test('every fourth Surprise Me pick comes from the least-explored shelf', () => {
+    // Animals and History are explored; Space has zero reads.
+    const signals = {
+      readIds: [
+        'blue-whale',
+        'emperor-penguin',
+        'cheetah',
+        'great-wall',
+        'pyramids-of-giza',
+        'petra',
+      ],
+      favoriteIds: [],
+      starIds: [],
+    };
+    expect(leastExploredCategory(signals)).toBe('space');
+
+    const fourth = pickSurpriseRecommendation(signals, [], 4, () => 0);
+    expect(fourth.pick.article.category).toBe('space');
+    expect(fourth.pick.reason).toEqual({ kind: 'newShelf', category: 'space' });
+    expect(trailReasonText(fourth.pick.reason)).toBe('More space');
+    expect(fourth.nextSurpriseIds).toEqual([fourth.pick.article.id]);
+
+    // A non-fourth pick is free to come from any shelf and skips history.
+    const next = pickSurpriseRecommendation(
+      signals,
+      fourth.nextSurpriseIds,
+      5,
+      () => 0,
+    );
+    expect(next.pick.article.id).not.toBe(fourth.pick.article.id);
+    expect(next.nextSurpriseIds).toHaveLength(2);
+  });
+
+  test('seeded local records drive picks and reason lines', async ({ page }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['great-wall', 'pyramids-of-giza', 'petra']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['cheetah'] }),
+      );
+    });
+    await page.goto('/');
+
+    const picks: Array<{ id: string; score: number; reasonText: string }> =
+      await page.evaluate(async (modulePath) => {
+        const mod = await import(modulePath);
+        return mod.recommendFromStorage(3).map((pick: {
+          article: { id: string };
+          reason: unknown;
+          score: number;
+        }) => ({
+          id: pick.article.id,
+          score: pick.score,
+          reasonText: mod.trailReasonText(pick.reason),
+        }));
+      }, '/src/content/recommend.ts');
+
+    expect(picks).toHaveLength(3);
+    expect(picks.map((pick) => pick.id)).toEqual([
+      'emperor-penguin',
+      'roman-aqueducts',
+      'honeybee-dance',
+    ]);
+    expect(picks[0].reasonText).toBe('Because you liked Blue Whale');
+    for (const pick of picks) {
+      expect(pick.reasonText.length).toBeGreaterThan(0);
+      expect(pick.reasonText).not.toContain('—');
+    }
+  });
+
+  test('remembers the last 5 Surprise Me picks from storage', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.surprise.v1',
+        JSON.stringify([
+          'blue-whale',
+          'emperor-penguin',
+          'cheetah',
+          'honeybee-dance',
+          'axolotl',
+          'saturn-rings',
+        ]),
+      );
+    });
+    await page.goto('/');
+
+    const result = await page.evaluate(async (modulePath) => {
+      const mod = await import(modulePath);
+      const loaded = mod.loadRecentSurpriseIds();
+      const picked = mod.pickSurpriseFromStorage(1, () => 0);
+      return {
+        limit: mod.SURPRISE_HISTORY_LIMIT,
+        loaded,
+        saved: mod.loadRecentSurpriseIds(),
+        pickedId: picked.pick.article.id,
+        pickedReason: mod.trailReasonText(picked.pick.reason),
+      };
+    }, '/src/content/recommend.ts');
+
+    const seeded = [
+      'emperor-penguin',
+      'cheetah',
+      'honeybee-dance',
+      'axolotl',
+      'saturn-rings',
+    ];
+    expect(result.limit).toBe(SURPRISE_HISTORY_LIMIT);
+    expect(result.loaded).toEqual(seeded);
+    expect(result.saved).toHaveLength(SURPRISE_HISTORY_LIMIT);
+    expect(result.saved).toEqual([
+      'cheetah',
+      'honeybee-dance',
+      'axolotl',
+      'saturn-rings',
+      result.pickedId,
+    ]);
+    expect(seeded).not.toContain(result.pickedId);
+    expect(result.pickedReason).not.toContain('—');
+  });
+
+  test('cold start picks come from storage when nothing is saved', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const picks: Array<{ id: string; category: string; reasonText: string }> =
+      await page.evaluate(async (modulePath) => {
+        const mod = await import(modulePath);
+        return mod.recommendFromStorage(3).map((pick: {
+          article: { id: string; category: string };
+          reason: unknown;
+        }) => ({
+          id: pick.article.id,
+          category: pick.article.category,
+          reasonText: mod.trailReasonText(pick.reason),
+        }));
+      }, '/src/content/recommend.ts');
+
+    expect(picks).toEqual([
+      {
+        id: 'blue-whale',
+        category: 'animals',
+        reasonText: 'More animals',
+      },
+      {
+        id: 'saturn-rings',
+        category: 'space',
+        reasonText: 'More space',
+      },
+      {
+        id: 'great-wall',
+        category: 'history',
+        reasonText: 'More history',
+      },
+    ]);
+  });
+});
+
+test.describe('Wonder Trail in the app', () => {
+  test('Picked for you shows three reason cards and Back closes a picked story', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    await expect(trail.locator('.shelf-trail__label')).toHaveText(
+      copy.explore.pickedForYou,
+    );
+    expect(copy.explore.pickedForYou).not.toContain('—');
+
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+    // A seeded heart steers the first pick and its reason line from en.json.
+    const firstCard = cards.nth(0);
+    await expect(firstCard).toHaveAttribute(
+      'data-trail-card',
+      'emperor-penguin',
+    );
+    await expect(firstCard.locator('[data-trail-reason]')).toHaveText(
+      format(copy.explore.trail.reasons.liked, { title: 'Blue Whale' }),
+    );
+
+    for (const card of await cards.all()) {
+      const reason = await card.locator('[data-trail-reason]').innerText();
+      expect(reason.length).toBeGreaterThan(0);
+      expect(reason).not.toContain('—');
+      const box = await card.locator('[data-trail-open]').boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+    }
+
+    // Hearts stay the only like button on the Picked for you row.
+    const favorites = trail.locator('[data-trail-favorite]');
+    await expect(favorites).toHaveCount(3);
+    for (const button of await favorites.all()) {
+      await expect(button).toHaveAttribute('aria-pressed', /^(true|false)$/);
+      expect(await button.getAttribute('aria-label')).toContain('favorites');
+    }
+    await expect(trail.locator('button[aria-pressed]')).toHaveCount(3);
+    await expect(
+      trail.locator('button[aria-pressed]:not([data-trail-favorite])'),
+    ).toHaveCount(0);
+
+    // Phone scrolls horizontally; tablet fits all 3 picks in one row.
+    const list = trail.locator('.shelf-trail__list');
+    const boxes = await Promise.all(
+      (await cards.all()).map((card) => card.boundingBox()),
+    );
+    for (const box of boxes) expect(box).not.toBeNull();
+    expect(Math.abs(boxes[1]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
+    expect(Math.abs(boxes[2]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
+    expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
+    expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x);
+    const metrics = await list.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+        overflowX: style.overflowX,
+      };
+    });
+    if (testInfo.project.name === 'phone') {
+      expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
+      expect(['auto', 'scroll']).toContain(metrics.overflowX);
+    } else {
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1);
+      expect(metrics.overflowX).toBe('visible');
+    }
+
+    // The heart on a picked card saves to the same local favorites list.
+    const heart = trail.locator('[data-trail-favorite="emperor-penguin"]');
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            window.localStorage.getItem('wonderbook.favorites.v1') ?? '[]',
+          ),
+        ),
+      )
+      .toContain('emperor-penguin');
+
+    // Opening a picked story shows its reason and Back returns to Explore.
+    const picked = trail.locator('[data-trail-card]').first();
+    const pickedTitle = (
+      await picked.locator('.shelf-trail-card__title').innerText()
+    ).trim();
+    const pickedReason = (
+      await picked.locator('[data-trail-reason]').innerText()
+    ).trim();
+    await picked.locator('[data-trail-open]').click();
+    const dialog = page.getByRole('dialog', { name: pickedTitle });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#article-reader-title')).toHaveText(
+      pickedTitle,
+    );
+    await expect(dialog.locator('[data-reader-reason]')).toHaveText(
+      pickedReason,
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+    await expect(trail).toBeVisible();
+  });
+
+  test('hearting a Picked card keeps the same three cards so it can be undone', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+
+    const trail = page.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const cardIds = () =>
+      trail
+        .locator('[data-trail-card]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-trail-card')),
+        );
+    const before = await cardIds();
+    expect(before).toHaveLength(3);
+
+    // T-FIX19: a heart tapped by mistake must not swap the row, so the kid can
+    // tap the same heart again to undo it.
+    const first = before[0]!;
+    const heart = trail.locator(`[data-trail-favorite="${first}"]`);
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    expect(await cardIds()).toEqual(before);
+    await expect(trail).toBeVisible();
+
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    expect(await cardIds()).toEqual(before);
+    const saved = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.favorites.v1') ?? '[]'),
+    );
+    expect(saved).not.toContain(first);
+
+    // Opening and closing a picked story keeps the same row too.
+    await trail.locator('[data-trail-open]').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    expect(await cardIds()).toEqual(before);
+
+    // Coming back from a finished story works out fresh picks, so the story
+    // the kid just read leaves the row.
+    await trail.locator('[data-trail-open]').first().click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    const after = await cardIds();
+    expect(after).toHaveLength(3);
+    expect(after).not.toContain(first);
+  });
+
+  test('phone Picked cards show full titles and short plain reasons', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['cheetah']),
+      );
+    });
+    await page.goto('/');
+
+    const trail = page.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+
+    for (const size of [
+      { width: 360, height: 740 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(size);
+      for (const card of await cards.all()) {
+        const title = card.locator('.shelf-trail-card__title');
+        const metrics = await title.evaluate((node) => ({
+          scrollWidth: node.scrollWidth,
+          clientWidth: node.clientWidth,
+        }));
+        expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth);
+        const reason = card.locator('[data-trail-reason]');
+        await expect(reason).toBeVisible();
+        const text = (await reason.innerText()).trim();
+        expect(text.length).toBeGreaterThan(0);
+        expect(text).not.toContain('—');
+      }
+    }
+
+    // Shelf reasons stay short and read More + lower-case shelf name.
+    const reasons = await cards
+      .locator('[data-trail-reason]')
+      .allInnerTexts();
+    expect(reasons.map((text) => text.trim())).toContain('More animals');
+
+    // Reasons are plain 14px text, not a pill.
+    const reasonStyle = await cards
+      .first()
+      .locator('[data-trail-reason]')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          fontSize: style.fontSize,
+          borderTopWidth: style.borderTopWidth,
+          borderRadius: style.borderRadius,
+          backgroundColor: style.backgroundColor,
+        };
+      });
+    expect(reasonStyle.fontSize).toBe('14px');
+    expect(reasonStyle.borderTopWidth).toBe('0px');
+    expect(reasonStyle.borderRadius).toBe('0px');
+    expect(reasonStyle.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  test('Surprise Me and Keep exploring show engine reason lines with Back', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    // A story opened from the grid has no trail note, while both Keep
+    // exploring cards show a short reason from the engine.
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-reason]')).toHaveCount(0);
+    const nextCards = reader.locator('[data-reader-next-story]');
+    await expect(nextCards).toHaveCount(2);
+    for (const card of await nextCards.all()) {
+      const reason = card.locator('[data-reader-next-reason]');
+      await expect(reason).toBeVisible();
+      const text = (await reason.innerText()).trim();
+      expect(text.length).toBeGreaterThan(0);
+      expect(text).not.toContain('—');
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Surprise Me comes from the Wonder Trail engine and shows its pick reason.
+    await shelf.locator('[data-surprise-me]').click();
+    const surprise = page.getByRole('dialog');
+    await expect(surprise).toBeVisible();
+    const reason = surprise.locator('[data-reader-reason]');
+    await expect(reason).toBeVisible();
+    const text = (await reason.innerText()).trim();
+    expect(text.length).toBeGreaterThan(0);
+    expect(text).not.toContain('—');
+    const saved = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.surprise.v1') ?? '[]'),
+    );
+    expect(saved).toHaveLength(1);
+    await page.goBack();
+    await expect(surprise).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+});
+}
+
+// ---- My Trophies and Star Chart (merged from e2e/trophies.spec.ts) ----
+{
+const animals = STARTER_ARTICLES.filter(
+  (article) => article.category === 'animals',
+);
+const space = STARTER_ARTICLES.filter(
+  (article) => article.category === 'space',
+);
+const history = STARTER_ARTICLES.filter(
+  (article) => article.category === 'history',
+);
+
+const seededRead = [
+  animals[0].id,
+  animals[1].id,
+  animals[2].id,
+  space[0].id,
+  space[1].id,
+];
+const seededStars = ['blue-whale', 'moon'];
+
+async function seedTrophies(page: Page, stars: string[] = seededStars) {
+  await page.addInitScript(
+    (seed) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(seed.readIds),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: seed.stars }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.readinglog.v1',
+        JSON.stringify({ version: 1, profiles: seed.profiles }),
+      );
+    },
+    {
+      readIds: seededRead,
+      stars,
+      profiles: {
+        default: {
+          '2026-12-14': 60,
+          '2026-12-15': 120,
+          '2026-12-16': 300,
+        },
+      },
+    },
+  );
+}
+
+test.describe('My Trophies (T-PROG2)', () => {
+  test('header star button opens My Trophies with stats, shelves and badges', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.goto('/');
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toBeVisible();
+    await expect(trigger).toHaveAttribute('data-star-count', '2');
+    await expect(trigger).toHaveAttribute(
+      'aria-label',
+      copy.trophies.open.replace('{count}', '2'),
+    );
+
+    // The gold star button is a chunky 56px target beside sound and lock.
+    const triggerBox = (await trigger.boundingBox())!;
+    expect(triggerBox.width).toBeGreaterThanOrEqual(56);
+    expect(triggerBox.height).toBeGreaterThanOrEqual(56);
+    const lockBox = (await page.locator('[data-parents-trigger]').boundingBox())!;
+    expect(Math.abs(lockBox.y - triggerBox.y)).toBeLessThan(4);
+    expect(triggerBox.x + triggerBox.width).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-trophy-stat="stories"]')).toContainText(
+      '5',
+    );
+    await expect(dialog.locator('[data-trophy-stat="stars"]')).toContainText(
+      '2',
+    );
+    await expect(dialog.locator('[data-trophy-stat="days"]')).toContainText(
+      '3',
+    );
+
+    // Shelf progress bars show the shelf name beside `3 of 5`.
+    const animalShelf = dialog.locator('[data-trophy-shelf="animals"]');
+    await expect(animalShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.animals,
+    );
+    await expect(animalShelf.locator('.trophies__shelf-count')).toHaveText(
+      `3 of ${animals.length}`,
+    );
+    const animalBar = animalShelf.getByRole('progressbar');
+    await expect(animalBar).toHaveAttribute('aria-valuenow', '3');
+    await expect(animalBar).toHaveAttribute(
+      'aria-valuemax',
+      String(animals.length),
+    );
+    const spaceShelf = dialog.locator('[data-trophy-shelf="space"]');
+    await expect(spaceShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.space,
+    );
+    await expect(spaceShelf.locator('.trophies__shelf-count')).toHaveText(
+      `2 of ${space.length}`,
+    );
+
+    // Earned badges are glossy medallions with a date; not-yet badges are
+    // soft outlines with a short hint and never a padlock.
+    const earned = dialog.locator(
+      '[data-trophy-badge="first-story"][data-earned="true"]',
+    );
+    await expect(earned).toBeVisible();
+    await expect(earned).toContainText('Earned');
+    const notYet = dialog.locator(
+      '[data-trophy-badge="stories-50"][data-earned="false"]',
+    );
+    await expect(notYet).toBeVisible();
+    await expect(notYet.locator('[data-trophy-left="stories-50"]')).toHaveText(
+      '45 more stories to go',
+    );
+    await expect(dialog).not.toContainText('Lock');
+    await expect(dialog).not.toContainText('—');
+    await expect(dialog.locator('[data-trophy-earned-count]')).toHaveText(
+      /^\d+ of \d+$/,
+    );
+
+    // Phone stacks the shelves above the badge grid; tablet puts the badge
+    // grid to the right of the stats and shelf bars.
+    const statsBox = (await dialog.locator('.trophies__stats').boundingBox())!;
+    const gridBox = (await dialog.locator('.trophies__grid').boundingBox())!;
+    if (testInfo.project.name === 'phone') {
+      expect(gridBox.y).toBeGreaterThanOrEqual(statsBox.y + statsBox.height - 1);
+    } else {
+      expect(gridBox.x).toBeGreaterThanOrEqual(statsBox.x + statsBox.width - 1);
+    }
+
+    // Opening saves earned badge dates locally, never removing any.
+    const stored = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }, BADGES_KEY);
+    expect(stored?.earned?.['first-story']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(stored?.earned?.['stories-5']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+    // Android/Browser Back closes one level instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeVisible();
+
+    // The left Back button is the one full-screen exit.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    const back = dialog.locator('[data-trophies-back]');
+    const backBox = (await back.boundingBox())!;
+    expect(backBox.height).toBeGreaterThanOrEqual(56);
+    await back.click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('All about me card opens Days Old and Back returns to My Trophies', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    // All about me card sits at the top with a 56px Days Old button.
+    const card = dialog.locator('[data-trophies-about]');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText(copy.trophies.allAboutMe);
+    const stats = dialog.locator('.trophies__stats');
+    const cardBox = (await card.boundingBox())!;
+    const statsBox = (await stats.boundingBox())!;
+    expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(statsBox.y + 1);
+    const daysButton = card.locator('[data-days-old-open]');
+    await expect(daysButton).toHaveText(copy.daysOld.open);
+    const daysBox = (await daysButton.boundingBox())!;
+    expect(daysBox.height).toBeGreaterThanOrEqual(56);
+
+    await daysButton.click();
+    const days = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(days).toBeVisible();
+
+    // One Back closes Days Old only and leaves My Trophies open.
+    await page.goBack();
+    await expect(days).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await expect(card).toBeVisible();
+
+    // The in-view Back button also closes Days Old back to the trophies.
+    await daysButton.click();
+    await expect(days).toBeVisible();
+    await days.locator('[data-days-old-back]').click();
+    await expect(days).toBeHidden();
+    await expect(dialog).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('header star count refreshes when a new quiz star is saved', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.goto('/');
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-star-count', '2');
+
+    await page.evaluate(() => {
+      localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale', 'moon', 'bees'] }),
+      );
+    });
+
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-trophy-stat="stars"]')).toContainText(
+      '3',
+    );
+    await expect(trigger).toHaveAttribute('data-star-count', '3');
+    await expect(trigger).toHaveAttribute(
+      'aria-label',
+      copy.trophies.open.replace('{count}', '3'),
+    );
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toHaveAttribute('data-star-count', '3');
+  });
+
+  test('a brand new explorer sees zero stats and soft badge outlines', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-star-count', '0');
+    await trigger.click();
+
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-trophy-stat="stories"]')).toContainText(
+      '0',
+    );
+    await expect(dialog.locator('[data-trophy-stat="stars"]')).toContainText(
+      '0',
+    );
+    await expect(dialog.locator('[data-trophy-stat="days"]')).toContainText(
+      '0',
+    );
+    await expect(
+      dialog.locator('[data-trophy-badge][data-earned="true"]'),
+    ).toHaveCount(0);
+    await expect(
+      dialog.locator('[data-trophy-left="first-story"]'),
+    ).toHaveText('1 more story to go');
+    const animalShelf = dialog.locator('[data-trophy-shelf="animals"]');
+    await expect(animalShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.animals,
+    );
+    await expect(animalShelf.locator('.trophies__shelf-count')).toHaveText(
+      `0 of ${animals.length}`,
+    );
+    // No Dinosaur badge until that shelf ships.
+    await expect(
+      dialog.locator('[data-trophy-badge="dinosaurs-expert"]'),
+    ).toHaveCount(0);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('short trophy copy fits at 360x740 without cut off words', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    const panel = dialog.locator('[data-trophies-panel]');
+    await expect(panel.locator('.overlay__eyebrow')).toHaveCount(0);
+    await expect(panel.locator('h2')).toHaveText(copy.trophies.title);
+    await expect(
+      panel.getByRole('heading', { name: copy.trophies.shelvesTitle }),
+    ).toBeVisible();
+    await expect(
+      panel.getByRole('heading', { name: copy.trophies.badgesTitle }),
+    ).toBeVisible();
+    await expect(panel.locator('.trophies__shelf-count').first()).toHaveText(
+      /^\d+ of \d+$/,
+    );
+    await expect(panel.locator('[data-trophy-earned-count]')).toHaveText(
+      /^\d+ of \d+$/,
+    );
+    await expect(panel.locator('[data-star-chart-intro]')).toHaveText(
+      copy.trophies.starChart.intro,
+    );
+    await expect(panel.locator('[data-wonder-star-note]')).toHaveText(
+      copy.trophies.starChart.wonderLocked.replace(
+        '{total}',
+        String(STARTER_ARTICLES.length),
+      ),
+    );
+
+    const cutOff = await panel.evaluate((root) => {
+      const viewport = window.innerWidth;
+      const bad: string[] = [];
+      for (const el of root.querySelectorAll(
+        '.trophies__shelf-line, .trophies__shelf-count, .trophies__section-title, .trophies__count, .trophies__chart-intro, .trophies__badge-title, .trophies__badge-left, .star-chart__wonder-note',
+      )) {
+        const box = el.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) continue;
+        if (
+          box.left < -1 ||
+          box.right > viewport + 1 ||
+          el.scrollWidth > el.clientWidth + 1
+        ) {
+          bad.push(`${el.className}: ${(el.textContent ?? '').trim()}`);
+        }
+      }
+      return bad;
+    });
+    expect(cutOff).toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Star Chart lights story stars and unlocks the Wonder Star', async ({
+    page,
+  }, testInfo) => {
+    const fill = (
+      template: string,
+      values: Record<string, string | number>,
+    ) =>
+      Object.entries(values).reduce(
+        (text, [key, value]) => text.replace(`{${key}}`, String(value)),
+        template,
+      );
+
+    await seedKidMode(page);
+    await seedTrophies(page, [animals[0].id, space[0].id, history[0].id]);
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    const chart = dialog.locator('[data-star-chart]');
+    await expect(chart).toBeVisible();
+    await expect(chart.locator('[data-constellation]')).toHaveCount(4);
+
+    // One story star lights per finished Quick Quiz on its own shelf.
+    const animalConstellation = chart.locator(
+      '[data-constellation="animals"]',
+    );
+    await expect(animalConstellation).toHaveAttribute('data-lit-count', '1');
+    await expect(animalConstellation).toHaveAttribute(
+      'data-star-total',
+      String(animals.length),
+    );
+    await expect(
+      chart.locator('[data-constellation-count="animals"]'),
+    ).toHaveText(
+      fill(copy.trophies.starChart.count, {
+        lit: 1,
+        total: animals.length,
+      }),
+    );
+    await expect(
+      chart.locator('[data-star-story="blue-whale"]'),
+    ).toHaveAttribute('data-lit', 'true');
+    await expect(
+      chart.locator(`[data-star-story="${animals[1].id}"]`),
+    ).toHaveAttribute('data-lit', 'false');
+    await expect(chart.locator('[data-star-story="saturn-rings"]')).toHaveAttribute(
+      'data-lit',
+      'true',
+    );
+    await expect(
+      chart.locator('[data-constellation="history"]'),
+    ).toHaveAttribute('data-lit-count', '1');
+
+    // Dinosaurs is a soft preview with no padlocks and no story stars yet.
+    const dinosaurs = chart.locator('[data-constellation="dinosaurs"]');
+    await expect(dinosaurs).toHaveAttribute('data-star-total', '0');
+    await expect(
+      dinosaurs.locator('[data-constellation-count="dinosaurs"]'),
+    ).toHaveText(copy.trophies.starChart.soon);
+    await expect(dinosaurs.locator('[data-star-story]')).toHaveCount(0);
+    await expect(
+      dinosaurs.locator('.star-chart__star[data-lit="placeholder"]'),
+    ).toHaveCount(3);
+
+    await expect(chart.locator('[data-star-chart-intro]')).toHaveText(
+      copy.trophies.starChart.intro,
+    );
+    const wonder = chart.locator('[data-wonder-star]');
+    await expect(wonder).toHaveAttribute('data-unlocked', 'false');
+    await expect(wonder.locator('[data-wonder-star-note]')).toHaveText(
+      fill(copy.trophies.starChart.wonderLocked, {
+        total: STARTER_ARTICLES.length,
+      }),
+    );
+    await expect(chart).not.toContainText('—');
+
+    // The Wonder Star sits in the center between the four constellations.
+    const box = async (selector: string) =>
+      (await chart.locator(selector).boundingBox())!;
+    const animalBox = await box('[data-constellation="animals"]');
+    const spaceBox = await box('[data-constellation="space"]');
+    const historyBox = await box('[data-constellation="history"]');
+    const dinoBox = await box('[data-constellation="dinosaurs"]');
+    const wonderBox = await box('[data-wonder-star]');
+    expect(animalBox.x).toBeLessThan(spaceBox.x);
+    expect(historyBox.x).toBeLessThan(dinoBox.x);
+    if (testInfo.project.name === 'phone') {
+      expect(wonderBox.y).toBeGreaterThanOrEqual(
+        Math.max(
+          animalBox.y + animalBox.height,
+          spaceBox.y + spaceBox.height,
+        ) - 1,
+      );
+      expect(historyBox.y).toBeGreaterThanOrEqual(
+        wonderBox.y + wonderBox.height - 1,
+      );
+    } else {
+      expect(wonderBox.x).toBeGreaterThanOrEqual(
+        animalBox.x + animalBox.width - 1,
+      );
+      expect(spaceBox.x).toBeGreaterThanOrEqual(
+        wonderBox.x + wonderBox.width - 1,
+      );
+      expect(historyBox.y).toBeGreaterThanOrEqual(
+        animalBox.y + animalBox.height - 1,
+      );
+      expect(dinoBox.y).toBeGreaterThanOrEqual(
+        spaceBox.y + spaceBox.height - 1,
+      );
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // Finishing every story quiz lights all stars and unlocks the Wonder Star.
+    await page.evaluate((ids) => {
+      localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ids }),
+      );
+    }, STARTER_ARTICLES.map((article) => article.id));
+
+    await page.locator('[data-trophies-trigger]').click();
+    const reopened = page.getByRole('dialog', { name: copy.trophies.title });
+    const fullChart = reopened.locator('[data-star-chart]');
+    await expect(fullChart).toBeVisible();
+    await expect(
+      fullChart.locator('[data-star-story][data-lit="true"]'),
+    ).toHaveCount(STARTER_ARTICLES.length);
+    await expect(fullChart.locator('[data-wonder-star]')).toHaveAttribute(
+      'data-unlocked',
+      'true',
+    );
+    await expect(
+      fullChart.locator('[data-wonder-star-note]'),
+    ).toHaveText(
+      fill(copy.trophies.starChart.wonderUnlocked, {
+        total: STARTER_ARTICLES.length,
+      }),
+    );
+
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+  });
+});
+}
+
+// ---- Days Old activity (merged from e2e/days-old.spec.ts) ----
+{
+test.describe('WonderBook Days Old activity', () => {
+  test('counts local calendar days without DST or leap-year drift', () => {
+    // Spring forward and fall back days still count as one calendar day each.
+    expect(
+      daysBetween({ year: 2026, month: 3, day: 7 }, { year: 2026, month: 3, day: 9 }),
+    ).toBe(2);
+    expect(
+      daysBetween({ year: 2026, month: 10, day: 31 }, { year: 2026, month: 11, day: 2 }),
+    ).toBe(2);
+
+    // Leap day 2024 to leap day 2028 is four years with one leap day inside.
+    expect(
+      daysBetween({ year: 2024, month: 2, day: 28 }, { year: 2024, month: 3, day: 1 }),
+    ).toBe(2);
+    expect(
+      daysBetween({ year: 2024, month: 2, day: 29 }, { year: 2028, month: 2, day: 29 }),
+    ).toBe(1461);
+  });
+
+  test('handles Feb 29 birthdays, born today, future days and every date fact', () => {
+    const leapBirth = { year: 2016, month: 2, day: 29 };
+    const feb28 = birthdayInfo(leapBirth, new Date(2027, 1, 28, 12));
+    expect(feb28.status).toBe('ok');
+    if (feb28.status === 'ok') {
+      expect(feb28.isBirthdayToday).toBe(false);
+      expect(feb28.nextBirthdayIn).toBe(1);
+    }
+
+    const mar1 = birthdayInfo(leapBirth, new Date(2027, 2, 1, 12));
+    expect(mar1.status).toBe('ok');
+    if (mar1.status === 'ok') expect(mar1.isBirthdayToday).toBe(true);
+
+    const leapDay = birthdayInfo(leapBirth, new Date(2028, 1, 29, 12));
+    expect(leapDay.status).toBe('ok');
+    if (leapDay.status === 'ok') {
+      expect(leapDay.isBirthdayToday).toBe(true);
+      expect(leapDay.daysOld).toBe(
+        daysBetween(leapBirth, { year: 2028, month: 2, day: 29 }),
+      );
+    }
+
+    const bornToday = birthdayInfo(
+      { year: 2026, month: 12, day: 16 },
+      new Date(2026, 11, 16, 12),
+    );
+    expect(bornToday.status).toBe('ok');
+    if (bornToday.status === 'ok') {
+      expect(bornToday.daysOld).toBe(0);
+      expect(bornToday.isBirthdayToday).toBe(true);
+      expect(bornToday.nextBirthdayIn).toBe(365);
+    }
+
+    expect(
+      birthdayInfo(
+        { year: 2026, month: 12, day: 17 },
+        new Date(2026, 11, 16, 12),
+      ).status,
+    ).toBe('future');
+
+    for (let month = 1; month <= 12; month += 1) {
+      for (let day = 1; day <= daysInMonth(2024, month); day += 1) {
+        const fact = factForDate(month, day);
+        expect(fact.length).toBeGreaterThan(10);
+        expect(fact).not.toContain('—');
+      }
+    }
+    expect(factForDate(1, 1)).not.toBe(factForDate(1, 2));
+  });
+
+  test('short Days Old copy fits at 360x740 without sideways scroll', async ({
+    page,
+  }) => {
+    const fixedToday = new Date(2026, 11, 16, 12, 0, 0);
+    await seedKidMode(page);
+    await page.clock.setFixedTime(fixedToday);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+
+    expect(copy.daysOld.subtitle).toBe('Pick your birthday.');
+    expect(copy.daysOld.future).toBe('That day has not come yet.');
+    expect(copy.daysOld.close).toBe('Back');
+
+    await page.locator('[data-trophies-trigger]').click();
+    await page.locator('[data-days-old-open]').click();
+    const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(dialog).toBeVisible();
+
+    await expect(dialog.locator('.days-old__eyebrow')).toHaveCount(0);
+    await expect(dialog.locator('.days-old__subtitle')).toHaveText(
+      copy.daysOld.subtitle,
+    );
+    await expect(dialog.locator('[data-days-old-result-line]')).toHaveText(
+      /^You are .+ days old!$/,
+    );
+
+    const cutOff = await dialog.evaluate((root) => {
+      const viewport = window.innerWidth;
+      const bad: string[] = [];
+      for (const el of root.querySelectorAll(
+        '.days-old__title, .days-old__subtitle, .days-old__days, .days-old__next, .days-old__fact-label, .days-old__fact-text, .days-old__unit-label, .days-old__value',
+      )) {
+        const box = el.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) continue;
+        if (
+          box.left < -1 ||
+          box.right > viewport + 1 ||
+          el.scrollWidth > el.clientWidth + 1
+        ) {
+          bad.push(`${el.className}: ${(el.textContent ?? '').trim()}`);
+        }
+      }
+      return bad;
+    });
+    expect(cutOff).toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    await dialog.locator('[data-days-old-back]').click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('phone and tablet activity steps dates, resets on leave and closes with Back', async ({
+    page,
+  }) => {
+    const fixedToday = new Date(2026, 11, 16, 12, 0, 0);
+    const defaultBirth = { year: 2018, month: 1, day: 1 };
+    const expectedDefault = birthdayInfo(defaultBirth, fixedToday);
+    expect(expectedDefault.status).toBe('ok');
+
+    await seedKidMode(page);
+    await page.clock.setFixedTime(fixedToday);
+    await page.goto('/');
+
+    const keysBefore = await page.evaluate(() =>
+      Object.keys(localStorage).sort(),
+    );
+
+    // Days Old now opens from the All about me card in My Trophies.
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    const opener = trophies.locator('[data-days-old-open]');
+    await expect(opener).toBeVisible();
+    const openerBox = await opener.boundingBox();
+    expect(openerBox).not.toBeNull();
+    expect(openerBox!.height).toBeGreaterThanOrEqual(56);
+
+    await opener.click();
+
+    const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(dialog).toBeVisible();
+    expect(await dialog.innerText()).not.toContain('—');
+    await expect(dialog).not.toContainText('Nothing is saved');
+    await expect(dialog).not.toContainText('on this device');
+    await expect(dialog.locator('.days-old__note')).toHaveCount(0);
+
+    // Default birthday starts at Jan 1 eight years back.
+    await expect(dialog.locator('[data-days-value="month"]')).toHaveText(
+      copy.daysOld.months[0],
+    );
+    await expect(dialog.locator('[data-days-value="day"]')).toHaveText('1');
+    await expect(dialog.locator('[data-days-value="year"]')).toHaveText('2018');
+
+    const resultLine = dialog.locator('[data-days-old-result-line]');
+    const expectedDays =
+      expectedDefault.status === 'ok' ? expectedDefault.daysOld : 0;
+    await expect(resultLine).toHaveAttribute(
+      'data-days-old-count',
+      String(expectedDays),
+    );
+    await expect(resultLine).toHaveText(
+      copy.daysOld.result.replace(
+        '{days}',
+        expectedDays.toLocaleString('en-US'),
+      ),
+    );
+    await expect(dialog).toContainText(copy.daysOld.subtitle);
+    await expect(dialog.locator('[data-days-old-next]')).toHaveText(
+      copy.daysOld.nextBirthday.replace(
+        '{days}',
+        String(
+          expectedDefault.status === 'ok'
+            ? expectedDefault.nextBirthdayIn
+            : 0,
+        ),
+      ),
+    );
+    await expect(dialog.locator('[data-days-old-fact-text]')).toHaveText(
+      factForDate(1, 1),
+    );
+
+    // All six steppers are 56px touch targets; day 1 cannot go lower.
+    const steps = dialog.locator('[data-days-step]');
+    await expect(steps).toHaveCount(6);
+    for (let i = 0; i < 6; i += 1) {
+      const box = await steps.nth(i).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    await expect(dialog.locator('[data-days-step="day-before"]')).toBeDisabled();
+
+    // Day stepper changes the count immediately with no save.
+    await dialog.locator('[data-days-step="day-after"]').click();
+    await expect(dialog.locator('[data-days-value="day"]')).toHaveText('2');
+    const afterDay = birthdayInfo({ ...defaultBirth, day: 2 }, fixedToday);
+    await expect(resultLine).toHaveAttribute(
+      'data-days-old-count',
+      String(afterDay.status === 'ok' ? afterDay.daysOld : 0),
+    );
+
+    // Month and year steppers keep working after the first change.
+    await dialog.locator('[data-days-step="month-after"]').click();
+    await expect(dialog.locator('[data-days-value="month"]')).toHaveText(
+      copy.daysOld.months[1],
+    );
+    await dialog.locator('[data-days-step="year-before"]').click();
+    await expect(dialog.locator('[data-days-value="year"]')).toHaveText('2017');
+    const afterYear = birthdayInfo(
+      { year: 2017, month: 2, day: 2 },
+      fixedToday,
+    );
+    await expect(resultLine).toHaveAttribute(
+      'data-days-old-count',
+      String(afterYear.status === 'ok' ? afterYear.daysOld : 0),
+    );
+
+    // Android / browser Back closes one level and leaves My Trophies open.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(trophies).toBeVisible();
+
+    // Nothing is saved: reopening starts fresh and storage keys are unchanged.
+    await opener.click();
+    const reopened = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(reopened).toBeVisible();
+    await expect(reopened.locator('[data-days-value="month"]')).toHaveText(
+      copy.daysOld.months[0],
+    );
+    await expect(reopened.locator('[data-days-value="day"]')).toHaveText('1');
+    await expect(reopened.locator('[data-days-value="year"]')).toHaveText('2018');
+    await reopened.locator('[data-days-old-back]').click();
+    await expect(reopened).toBeHidden();
+    await expect(trophies).toBeVisible();
+
+    const keysAfter = await page.evaluate(() =>
+      Object.keys(localStorage).sort(),
+    );
+    expect(keysAfter).toEqual(keysBefore);
+  });
+});
+}
