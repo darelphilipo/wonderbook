@@ -1945,10 +1945,6 @@
   margin: 0 auto;
 }
 
-.days-old__eyebrow {
-  margin: 0;
-}
-
 .days-old__title {
   margin: 0;
 }
@@ -2041,34 +2037,13 @@
   text-align: center;
 }
 
-.days-old__result-label {
-  color: var(--ink-secondary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .days-old__days {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 6px;
-}
-
-.days-old__count {
   color: var(--brand-deep);
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  line-height: 1.05;
-}
-
-.days-old__days-unit {
-  color: var(--ink-primary);
-  font-size: var(--text-md);
-  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .days-old__next {
@@ -2132,7 +2107,7 @@
     font-size: var(--text-md);
   }
 
-  .days-old__count {
+  .days-old__days {
     font-size: var(--text-xl);
   }
 }
@@ -3130,9 +3105,19 @@
 }
 
 .trophies__shelf-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
   color: var(--ink-primary);
   font-size: var(--text-sm);
   font-weight: 700;
+}
+
+.trophies__shelf-count {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .trophies__bar {

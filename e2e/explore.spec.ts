@@ -2407,7 +2407,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(days).toBeVisible();
     for (const selector of [
       '.days-old__unit-label',
-      '.days-old__result-label',
+      '.days-old__days',
       '.days-old__fact-text',
     ]) {
       await expectScaleSize(selector);
@@ -2418,9 +2418,10 @@ test.describe('WonderBook explore feature', () => {
       .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
     expect(unitLabel).toBeGreaterThanOrEqual(14);
     await expect(days.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(days.locator('.days-old__close')).toHaveCount(0);
     await expect(
       days.getByRole('button', { name: copy.daysOld.close }),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
     await days.locator('[data-days-old-back]').click();
     await expect(days).toBeHidden();
     await expect(trophies).toBeVisible();

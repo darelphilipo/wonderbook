@@ -244,7 +244,6 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
     <Modal
       variant="fullscreen"
       labelledBy="trophies-title"
-      describedBy="trophies-intro"
       onClose={close}
       barClassName="reader__bar"
       panelClassName="overlay__panel--reader"
@@ -263,13 +262,9 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="trophies" data-trophies-panel>
-        <p className="overlay__eyebrow">{copy.trophies.eyebrow}</p>
         <h2 className="overlay__title" id="trophies-title">
           {copy.trophies.title}
         </h2>
-        <p className="overlay__body" id="trophies-intro">
-          {copy.trophies.intro}
-        </p>
 
         <section
           className="trophies__about"
@@ -322,10 +317,7 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                   {copy.trophies.starChart.title}
                 </h3>
                 <p className="trophies__chart-intro" data-star-chart-intro>
-                  {format(copy.trophies.starChart.intro, {
-                    lit: report.stats.starChart.litStars,
-                    total: report.stats.starChart.totalStars,
-                  })}
+                  {copy.trophies.starChart.intro}
                 </p>
               </div>
               <div className="star-chart__grid">
@@ -435,10 +427,10 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                         total > 0
                           ? Math.min(100, Math.round((current / total) * 100))
                           : 0;
+                      const shelfName = copy.trophies.shelves[shelf];
                       const line = format(copy.trophies.shelfProgress, {
                         current,
                         total,
-                        shelf: copy.trophies.shelves[shelf],
                       });
                       return (
                         <li
@@ -446,11 +438,18 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                           className="trophies__shelf"
                           data-trophy-shelf={shelf}
                         >
-                          <p className="trophies__shelf-line">{line}</p>
+                          <p className="trophies__shelf-line">
+                            <span className="trophies__shelf-name">
+                              {shelfName}
+                            </span>
+                            <span className="trophies__shelf-count">
+                              {line}
+                            </span>
+                          </p>
                           <div
                             className="trophies__bar"
                             role="progressbar"
-                            aria-label={line}
+                            aria-label={`${shelfName} ${line}`}
                             aria-valuemin={0}
                             aria-valuemax={total}
                             aria-valuenow={current}

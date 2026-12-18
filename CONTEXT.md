@@ -39,6 +39,6 @@
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, two-step Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware next-read cards swap the story at top.
-- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
-- **Progress & Trophies:** 17 badges (incl. Deep Diver); star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); one-a-day Welcome Back card.
+- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
+- **Progress & Trophies:** 17 badges (incl. Deep Diver); short kid copy; star opens `MyTrophies.tsx` (`All about me`, Shelves, 4-sky star chart + Wonder Star); one-a-day Welcome Back card.
 - **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, attribution, em dashes, links, readability, tags, kid-safety; plates keep heads and tops in frame.

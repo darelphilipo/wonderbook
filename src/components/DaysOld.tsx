@@ -92,15 +92,12 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             onClick={close}
           >
             <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.explore.readerBack}</span>
+            <span>{copy.daysOld.close}</span>
           </button>
         </div>
       }
     >
       <div className="days-old" data-days-old>
-        <p className="overlay__eyebrow days-old__eyebrow">
-          {copy.daysOld.eyebrow}
-        </p>
         <h2 className="overlay__title days-old__title" id="days-old-title">
           {copy.daysOld.title}
         </h2>
@@ -218,21 +215,16 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               data-days-old-result
               aria-live="polite"
             >
-              <p className="days-old__result-label">
-                {copy.daysOld.resultLabel}
-              </p>
-              <p className="days-old__days">
-                <span
-                  className="days-old__count"
-                  data-days-old-count={info.daysOld}
-                >
-                  {info.daysOld.toLocaleString('en-US')}
-                </span>
-                <span className="days-old__days-unit">
-                  {info.daysOld === 1
-                    ? copy.daysOld.daysUnitOne
-                    : copy.daysOld.daysUnit}
-                </span>
+              <p
+                className="days-old__days"
+                data-days-old-result-line
+                data-days-old-count={info.daysOld}
+              >
+                {info.daysOld === 1
+                  ? copy.daysOld.resultOne
+                  : format(copy.daysOld.result, {
+                      days: info.daysOld.toLocaleString('en-US'),
+                    })}
               </p>
               <p
                 className="days-old__next"

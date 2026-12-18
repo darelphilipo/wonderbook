@@ -208,29 +208,29 @@
       },
       "animals-expert": {
         "title": "Animal Expert",
-        "hint": "Read every Animals story",
-        "praise": "You read every Animals story!",
+        "hint": "Read every animal story",
+        "praise": "You read every animal story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "space-expert": {
         "title": "Space Expert",
-        "hint": "Read every Space story",
-        "praise": "You read every Space story!",
+        "hint": "Read every space story",
+        "praise": "You read every space story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "history-expert": {
         "title": "History Expert",
-        "hint": "Read every History story",
-        "praise": "You read every History story!",
+        "hint": "Read every history story",
+        "praise": "You read every history story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "dinosaurs-expert": {
         "title": "Dinosaur Expert",
-        "hint": "Read every Dinosaurs story",
-        "praise": "You read every Dinosaurs story!",
+        "hint": "Read every dinosaur story",
+        "praise": "You read every dinosaur story!",
         "unitOne": "story",
         "unitMany": "stories"
       },
@@ -250,10 +250,10 @@
       },
       "deep-diver": {
         "title": "Deep Diver",
-        "hint": "Read 3 stories in Scholar mode",
+        "hint": "Read 3 longer stories",
         "praise": "You read 3 stories in Scholar mode!",
-        "unitOne": "scholar story",
-        "unitMany": "scholar stories"
+        "unitOne": "longer story",
+        "unitMany": "longer stories"
       },
       "first-drawing": {
         "title": "First Drawing",
@@ -271,22 +271,22 @@
       },
       "days-3": {
         "title": "Three Days",
-        "hint": "Explore on 3 days",
-        "praise": "You explored on 3 days!",
+        "hint": "Visit on 3 different days",
+        "praise": "You visited on 3 different days!",
         "unitOne": "day",
         "unitMany": "days"
       },
       "days-7": {
         "title": "Seven Days",
-        "hint": "Explore on 7 days",
-        "praise": "You explored on 7 days!",
+        "hint": "Visit on 7 different days",
+        "praise": "You visited on 7 different days!",
         "unitOne": "day",
         "unitMany": "days"
       },
       "days-14": {
         "title": "Two Weeks",
-        "hint": "Explore on 14 days",
-        "praise": "You explored on 14 days!",
+        "hint": "Visit on 14 different days",
+        "praise": "You visited on 14 different days!",
         "unitOne": "day",
         "unitMany": "days"
       }
@@ -295,9 +295,7 @@
   "trophies": {
     "open": "My Trophies, {count} quiz stars",
     "openEmpty": "My Trophies, no quiz stars yet",
-    "eyebrow": "My Trophies",
     "title": "My Trophies",
-    "intro": "Look at what you have found so far.",
     "allAboutMe": "All about me",
     "back": "Back",
     "loading": "Loading your trophies...",
@@ -308,35 +306,36 @@
       "stars": "Quiz stars",
       "days": "Days explored"
     },
-    "shelvesTitle": "Shelf progress",
-    "shelfProgress": "{current} of {total} {shelf} stories",
+    "shelvesTitle": "Shelves",
+    "shelfProgress": "{current} of {total}",
     "shelves": {
       "animals": "Animals",
       "space": "Space",
       "history": "History",
       "dinosaurs": "Dinosaurs"
     },
-    "badgesTitle": "Badge shelf",
-    "earnedCount": "{earned} of {total} badges earned",
+    "badgesTitle": "Badges",
+    "earnedCount": "{earned} of {total}",
     "earnedOn": "Earned {date}",
     "earned": "Earned",
     "starChart": {
-      "title": "Star Chart",
-      "intro": "Finish a story quiz to light its star. {lit} of {total} stars are lit.",
+      "title": "Star chart",
+      "intro": "Finish a quiz to light a star.",
       "skyLabel": "{shelf} constellation, {lit} of {total} stars lit",
       "skySoonLabel": "{shelf} constellation, more stories soon",
       "count": "{lit} of {total} stars",
       "soon": "More stories soon.",
       "wonderStar": "Wonder Star",
-      "wonderLocked": "Light all {total} stars to unlock the Wonder Star.",
-      "wonderUnlocked": "You lit all {total} stars! The Wonder Star is unlocked."
+      "wonderLocked": "Light all {total} stars to get the Wonder Star.",
+      "wonderUnlocked": "You lit all {total} stars! You got the Wonder Star!"
     }
   },
   "daysOld": {
     "open": "Days Old",
-    "eyebrow": "Quick activity",
     "title": "How Many Days Old Am I?",
-    "subtitle": "Pick your birthday. Then see how many days you have been on Earth.",
+    "subtitle": "Pick your birthday.",
+    "result": "You are {days} days old!",
+    "resultOne": "You are 1 day old!",
     "pickerLabel": "Pick your birthday",
     "month": "Month",
     "day": "Day",
@@ -361,15 +360,12 @@
       "November",
       "December"
     ],
-    "resultLabel": "You have been on Earth for",
-    "daysUnit": "days",
-    "daysUnitOne": "day",
     "nextBirthday": "Next birthday in {days} days",
     "nextBirthdayOne": "Next birthday in 1 day",
     "birthdayToday": "Happy birthday today!",
-    "future": "That day is not here yet. Pick an earlier day.",
+    "future": "That day has not come yet.",
     "factLabel": "Fact for your birthday",
-    "close": "Back to stories"
+    "close": "Back"
   },
   "notebook": {
     "canvasLabel": "Drawing page",
@@ -450,7 +446,7 @@
   "timeUp": {
     "eyebrow": "Reading time",
     "title": "Great reading today!",
-    "body": "You read for {minutes} minutes today. Come back tomorrow for more stories.",
+    "body": "You read for {minutes} minutes. See you tomorrow!",
     "winsBothOne": "Today you read 1 story and earned 1 star.",
     "winsBothManyStars": "Today you read 1 story and earned {stars} stars.",
     "winsBothManyStories": "Today you read {stories} stories and earned 1 star.",

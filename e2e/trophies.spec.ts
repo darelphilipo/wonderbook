@@ -92,10 +92,13 @@ test.describe('My Trophies (T-PROG2)', () => {
       '3',
     );
 
-    // Shelf progress bars read like `3 of 5 Animals stories`.
+    // Shelf progress bars show the shelf name beside `3 of 5`.
     const animalShelf = dialog.locator('[data-trophy-shelf="animals"]');
-    await expect(animalShelf).toContainText(
-      `3 of ${animals.length} Animals stories`,
+    await expect(animalShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.animals,
+    );
+    await expect(animalShelf.locator('.trophies__shelf-count')).toHaveText(
+      `3 of ${animals.length}`,
     );
     const animalBar = animalShelf.getByRole('progressbar');
     await expect(animalBar).toHaveAttribute('aria-valuenow', '3');
@@ -104,8 +107,11 @@ test.describe('My Trophies (T-PROG2)', () => {
       String(animals.length),
     );
     const spaceShelf = dialog.locator('[data-trophy-shelf="space"]');
-    await expect(spaceShelf).toContainText(
-      `2 of ${space.length} Space stories`,
+    await expect(spaceShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.space,
+    );
+    await expect(spaceShelf.locator('.trophies__shelf-count')).toHaveText(
+      `2 of ${space.length}`,
     );
 
     // Earned badges are glossy medallions with a date; not-yet badges are
@@ -124,8 +130,8 @@ test.describe('My Trophies (T-PROG2)', () => {
     );
     await expect(dialog).not.toContainText('Lock');
     await expect(dialog).not.toContainText('—');
-    await expect(dialog.locator('[data-trophy-earned-count]')).toContainText(
-      'badges earned',
+    await expect(dialog.locator('[data-trophy-earned-count]')).toHaveText(
+      /^\d+ of \d+$/,
     );
 
     // Phone stacks the shelves above the badge grid; tablet puts the badge
@@ -266,13 +272,82 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(
       dialog.locator('[data-trophy-left="first-story"]'),
     ).toHaveText('1 more story to go');
-    await expect(dialog.locator('[data-trophy-shelf="animals"]')).toContainText(
-      `0 of ${animals.length} Animals stories`,
+    const animalShelf = dialog.locator('[data-trophy-shelf="animals"]');
+    await expect(animalShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.animals,
+    );
+    await expect(animalShelf.locator('.trophies__shelf-count')).toHaveText(
+      `0 of ${animals.length}`,
     );
     // No Dinosaur badge until that shelf ships.
     await expect(
       dialog.locator('[data-trophy-badge="dinosaurs-expert"]'),
     ).toHaveCount(0);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('short trophy copy fits at 360x740 without cut off words', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    const panel = dialog.locator('[data-trophies-panel]');
+    await expect(panel.locator('.overlay__eyebrow')).toHaveCount(0);
+    await expect(panel.locator('h2')).toHaveText(copy.trophies.title);
+    await expect(
+      panel.getByRole('heading', { name: copy.trophies.shelvesTitle }),
+    ).toBeVisible();
+    await expect(
+      panel.getByRole('heading', { name: copy.trophies.badgesTitle }),
+    ).toBeVisible();
+    await expect(panel.locator('.trophies__shelf-count').first()).toHaveText(
+      /^\d+ of \d+$/,
+    );
+    await expect(panel.locator('[data-trophy-earned-count]')).toHaveText(
+      /^\d+ of \d+$/,
+    );
+    await expect(panel.locator('[data-star-chart-intro]')).toHaveText(
+      copy.trophies.starChart.intro,
+    );
+    await expect(panel.locator('[data-wonder-star-note]')).toHaveText(
+      copy.trophies.starChart.wonderLocked.replace(
+        '{total}',
+        String(STARTER_ARTICLES.length),
+      ),
+    );
+
+    const cutOff = await panel.evaluate((root) => {
+      const viewport = window.innerWidth;
+      const bad: string[] = [];
+      for (const el of root.querySelectorAll(
+        '.trophies__shelf-line, .trophies__shelf-count, .trophies__section-title, .trophies__count, .trophies__chart-intro, .trophies__badge-title, .trophies__badge-left, .star-chart__wonder-note',
+      )) {
+        const box = el.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) continue;
+        if (
+          box.left < -1 ||
+          box.right > viewport + 1 ||
+          el.scrollWidth > el.clientWidth + 1
+        ) {
+          bad.push(`${el.className}: ${(el.textContent ?? '').trim()}`);
+        }
+      }
+      return bad;
+    });
+    expect(cutOff).toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -343,10 +418,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     ).toHaveCount(3);
 
     await expect(chart.locator('[data-star-chart-intro]')).toHaveText(
-      fill(copy.trophies.starChart.intro, {
-        lit: 3,
-        total: STARTER_ARTICLES.length,
-      }),
+      copy.trophies.starChart.intro,
     );
     const wonder = chart.locator('[data-wonder-star]');
     await expect(wonder).toHaveAttribute('data-unlocked', 'false');

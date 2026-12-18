@@ -76,6 +76,60 @@ test.describe('WonderBook Days Old activity', () => {
     expect(factForDate(1, 1)).not.toBe(factForDate(1, 2));
   });
 
+  test('short Days Old copy fits at 360x740 without sideways scroll', async ({
+    page,
+  }) => {
+    const fixedToday = new Date(2026, 11, 16, 12, 0, 0);
+    await seedKidMode(page);
+    await page.clock.setFixedTime(fixedToday);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+
+    expect(copy.daysOld.subtitle).toBe('Pick your birthday.');
+    expect(copy.daysOld.future).toBe('That day has not come yet.');
+    expect(copy.daysOld.close).toBe('Back');
+
+    await page.locator('[data-trophies-trigger]').click();
+    await page.locator('[data-days-old-open]').click();
+    const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(dialog).toBeVisible();
+
+    await expect(dialog.locator('.days-old__eyebrow')).toHaveCount(0);
+    await expect(dialog.locator('.days-old__subtitle')).toHaveText(
+      copy.daysOld.subtitle,
+    );
+    await expect(dialog.locator('[data-days-old-result-line]')).toHaveText(
+      /^You are .+ days old!$/,
+    );
+
+    const cutOff = await dialog.evaluate((root) => {
+      const viewport = window.innerWidth;
+      const bad: string[] = [];
+      for (const el of root.querySelectorAll(
+        '.days-old__title, .days-old__subtitle, .days-old__days, .days-old__next, .days-old__fact-label, .days-old__fact-text, .days-old__unit-label, .days-old__value',
+      )) {
+        const box = el.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) continue;
+        if (
+          box.left < -1 ||
+          box.right > viewport + 1 ||
+          el.scrollWidth > el.clientWidth + 1
+        ) {
+          bad.push(`${el.className}: ${(el.textContent ?? '').trim()}`);
+        }
+      }
+      return bad;
+    });
+    expect(cutOff).toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    await dialog.locator('[data-days-old-back]').click();
+    await expect(dialog).toBeHidden();
+  });
+
   test('phone and tablet activity steps dates, resets on leave and closes with Back', async ({
     page,
   }) => {
@@ -118,14 +172,20 @@ test.describe('WonderBook Days Old activity', () => {
     await expect(dialog.locator('[data-days-value="day"]')).toHaveText('1');
     await expect(dialog.locator('[data-days-value="year"]')).toHaveText('2018');
 
-    const count = dialog.locator('[data-days-old-count]');
+    const resultLine = dialog.locator('[data-days-old-result-line]');
     const expectedDays =
       expectedDefault.status === 'ok' ? expectedDefault.daysOld : 0;
-    await expect(count).toHaveAttribute(
+    await expect(resultLine).toHaveAttribute(
       'data-days-old-count',
       String(expectedDays),
     );
-    await expect(count).toHaveText(expectedDays.toLocaleString('en-US'));
+    await expect(resultLine).toHaveText(
+      copy.daysOld.result.replace(
+        '{days}',
+        expectedDays.toLocaleString('en-US'),
+      ),
+    );
+    await expect(dialog).toContainText(copy.daysOld.subtitle);
     await expect(dialog.locator('[data-days-old-next]')).toHaveText(
       copy.daysOld.nextBirthday.replace(
         '{days}',
@@ -155,7 +215,7 @@ test.describe('WonderBook Days Old activity', () => {
     await dialog.locator('[data-days-step="day-after"]').click();
     await expect(dialog.locator('[data-days-value="day"]')).toHaveText('2');
     const afterDay = birthdayInfo({ ...defaultBirth, day: 2 }, fixedToday);
-    await expect(count).toHaveAttribute(
+    await expect(resultLine).toHaveAttribute(
       'data-days-old-count',
       String(afterDay.status === 'ok' ? afterDay.daysOld : 0),
     );
@@ -171,7 +231,7 @@ test.describe('WonderBook Days Old activity', () => {
       { year: 2017, month: 2, day: 2 },
       fixedToday,
     );
-    await expect(count).toHaveAttribute(
+    await expect(resultLine).toHaveAttribute(
       'data-days-old-count',
       String(afterYear.status === 'ok' ? afterYear.daysOld : 0),
     );
