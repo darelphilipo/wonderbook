@@ -65,6 +65,10 @@
 ## 5. Kid UI Copy & Dialog Rules
 - **Simplest School-Kid English:** Keep all Kid Mode UI copy short, plain, and direct (e.g., "All" instead of "Everything", "Pick a topic" instead of poetic taglines). Parents' Corner may use normal adult English.
 - **Kid Words for Kid Devices:** Write for a touch screen ("tap", "draw with your finger"). Never mention a mouse, keyboard or "click".
+- **Say It Once:** No eyebrow or intro that repeats the title, and no count shown twice on one screen. If the screen already shows it, cut the words.
+- **Kid Words, Not Grown-Up Words:** `home` not `habitat`, `longer story` not `Scholar`, `My saves` not `entries`, `get` not `unlock` (no lock words in Kid Mode). If a 6-year-old would ask what a word means, swap it.
+- **One Case Style:** Names of places and features are Title Case (`Today's Discovery`, `My Trophies`, `Field Notebook`). Buttons, labels and headings are sentence case (`Surprise me`, `Quick quiz`, `My favorites`).
+- **Back Says Back:** A button that leaves a screen says `Back`, not `Back to stories` or `Back to Explore`, so it is never wrong when a screen opens from a new place.
 - **Zero Em Dashes:** Never use `—` anywhere in UI copy.
 - **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount; never `.focus()` a bottom button.
 - **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
