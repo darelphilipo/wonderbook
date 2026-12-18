@@ -33,7 +33,7 @@
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader:** 12 stories; shelf chips snap (press only) + scroll sideways; Discovery/search/hearts/Surprise Me/`I read it!`/`photoFocus`; one Rex.
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search has 3 picks + Surprise Me.
-- **Wonder Trail (`recommend.ts`):** scoring (reads/hearts/stars); Picked waits for first read/heart, skips Discovery, real reasons; tablet grid 3 across.
+- **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps full titles, plain 14px reasons (`More animals`); tablet 3 across.
 - **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label; autosave, 60 pages, Fact Cards. Story-end `StoryFactCard.tsx` prefills title, `habitat`, first fact + 3 chips, saves to `wonderbook.cards.v1`.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, two-step Reset.

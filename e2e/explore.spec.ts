@@ -368,7 +368,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(cards).toHaveCount(3);
 
     // Today's Discovery never repeats in Picked for you, and every card has a
-    // real reason (never the Something new from filler or fresh line).
+    // real reason (never a cold-start shelf filler).
     await expect(
       trail.locator(`[data-trail-card="${discovery.id}"]`),
     ).toHaveCount(0);
@@ -382,7 +382,6 @@ test.describe('WonderBook explore feature', () => {
       ).trim();
       expect(reason.length).toBeGreaterThan(0);
       expect(reason).not.toContain('Something new');
-      expect(reason).not.toBe(copy.explore.trail.reasons.fresh);
       expect(reason).not.toContain('—');
     }
 

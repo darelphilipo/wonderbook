@@ -89,10 +89,11 @@ test.describe('Wonder Trail recommendation engine', () => {
       });
       const text = trailReasonText(pick.reason);
       expect(text).toBe(
-        format(copy.explore.trail.reasons.newShelf, {
-          shelf: copy.explore.categories[pick.article.category],
+        format(copy.explore.trail.reasons.moreShelf, {
+          shelf: copy.explore.categories[pick.article.category].toLowerCase(),
         }),
       );
+      expect(text).toMatch(/^More (animals|space|history)$/);
       expect(text).not.toContain('—');
     }
   });
@@ -116,7 +117,7 @@ test.describe('Wonder Trail recommendation engine', () => {
     const fourth = pickSurpriseRecommendation(signals, [], 4, () => 0);
     expect(fourth.pick.article.category).toBe('space');
     expect(fourth.pick.reason).toEqual({ kind: 'newShelf', category: 'space' });
-    expect(trailReasonText(fourth.pick.reason)).toBe('Something new from Space');
+    expect(trailReasonText(fourth.pick.reason)).toBe('More space');
     expect(fourth.nextSurpriseIds).toEqual([fourth.pick.article.id]);
 
     // A non-fourth pick is free to come from any shelf and skips history.
@@ -251,17 +252,17 @@ test.describe('Wonder Trail recommendation engine', () => {
       {
         id: 'blue-whale',
         category: 'animals',
-        reasonText: 'Something new from Animals',
+        reasonText: 'More animals',
       },
       {
         id: 'saturn-rings',
         category: 'space',
-        reasonText: 'Something new from Space',
+        reasonText: 'More space',
       },
       {
         id: 'great-wall',
         category: 'history',
-        reasonText: 'Something new from History',
+        reasonText: 'More history',
       },
     ]);
   });
@@ -384,6 +385,69 @@ test.describe('Wonder Trail in the app', () => {
     await expect(dialog).toBeHidden();
     await expect(shelf).toBeVisible();
     await expect(trail).toBeVisible();
+  });
+
+  test('phone Picked cards show full titles and short plain reasons', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['cheetah']),
+      );
+    });
+    await page.goto('/');
+
+    const trail = page.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+
+    for (const size of [
+      { width: 360, height: 740 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(size);
+      for (const card of await cards.all()) {
+        const title = card.locator('.shelf-trail-card__title');
+        const metrics = await title.evaluate((node) => ({
+          scrollWidth: node.scrollWidth,
+          clientWidth: node.clientWidth,
+        }));
+        expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth);
+        const reason = card.locator('[data-trail-reason]');
+        await expect(reason).toBeVisible();
+        const text = (await reason.innerText()).trim();
+        expect(text.length).toBeGreaterThan(0);
+        expect(text).not.toContain('—');
+      }
+    }
+
+    // Shelf reasons stay short and read More + lower-case shelf name.
+    const reasons = await cards
+      .locator('[data-trail-reason]')
+      .allInnerTexts();
+    expect(reasons.map((text) => text.trim())).toContain('More animals');
+
+    // Reasons are plain 14px text, not a pill.
+    const reasonStyle = await cards
+      .first()
+      .locator('[data-trail-reason]')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          fontSize: style.fontSize,
+          borderTopWidth: style.borderTopWidth,
+          borderRadius: style.borderRadius,
+          backgroundColor: style.backgroundColor,
+        };
+      });
+    expect(reasonStyle.fontSize).toBe('14px');
+    expect(reasonStyle.borderTopWidth).toBe('0px');
+    expect(reasonStyle.borderRadius).toBe('0px');
+    expect(reasonStyle.backgroundColor).toBe('rgba(0, 0, 0, 0)');
   });
 
   test('Surprise Me and Keep exploring show engine reason lines with Back', async ({

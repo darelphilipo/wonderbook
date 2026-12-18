@@ -39,8 +39,7 @@ export type TrailReason =
   | { kind: 'read'; title: string }
   | { kind: 'likeStory'; title: string }
   | { kind: 'moreShelf'; category: ExploreCategory }
-  | { kind: 'newShelf'; category: ExploreCategory }
-  | { kind: 'fresh' };
+  | { kind: 'newShelf'; category: ExploreCategory };
 
 export type TrailPick = {
   article: ExploreArticle;
@@ -252,10 +251,8 @@ function scoreArticle(
     sharedReadTags.length > 0
   ) {
     reason = { kind: 'moreShelf', category: article.category };
-  } else if (article.category === context.leastExplored) {
-    reason = { kind: 'newShelf', category: article.category };
   } else {
-    reason = { kind: 'fresh' };
+    reason = { kind: 'newShelf', category: article.category };
   }
 
   return { article, reason, score };
@@ -314,7 +311,7 @@ export type ExplorePicksOptions = {
  * Explore's Picked for you row (T-POLISH8b). Hidden for a new kid until they
  * have read or hearted a story, never repeats an excluded story such as
  * Today's Discovery, and every card carries a reason from the kid's own trail
- * (never the `Something new from {shelf}` cold-start filler). If fewer than
+ * (never the cold-start filler). If fewer than
  * `limit` cards have a specific link, the rest still use the kid's liked or
  * read story as their reason so the row never falls back to filler.
  */
@@ -332,9 +329,7 @@ export function explorePicks({
   const ranked = scoreCandidates(signals).filter(
     (pick) => !excluded.has(pick.article.id),
   );
-  const grounded = ranked.filter(
-    (pick) => pick.reason.kind !== 'newShelf' && pick.reason.kind !== 'fresh',
-  );
+  const grounded = ranked.filter((pick) => pick.reason.kind !== 'newShelf');
   if (grounded.length >= limit) return grounded.slice(0, limit);
 
   const groundedIds = new Set(grounded.map((pick) => pick.article.id));
@@ -515,14 +510,9 @@ export function trailReasonText(reason: TrailReason): string {
         title: reason.title,
       });
     case 'moreShelf':
-      return format(copy.explore.trail.reasons.moreShelf, {
-        shelf: copy.explore.categories[reason.category],
-      });
     case 'newShelf':
-      return format(copy.explore.trail.reasons.newShelf, {
-        shelf: copy.explore.categories[reason.category],
+      return format(copy.explore.trail.reasons.moreShelf, {
+        shelf: copy.explore.categories[reason.category].toLowerCase(),
       });
-    case 'fresh':
-      return copy.explore.trail.reasons.fresh;
   }
 }
