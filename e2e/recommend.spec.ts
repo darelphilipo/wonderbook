@@ -387,6 +387,68 @@ test.describe('Wonder Trail in the app', () => {
     await expect(trail).toBeVisible();
   });
 
+  test('hearting a Picked card keeps the same three cards so it can be undone', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+
+    const trail = page.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const cardIds = () =>
+      trail
+        .locator('[data-trail-card]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-trail-card')),
+        );
+    const before = await cardIds();
+    expect(before).toHaveLength(3);
+
+    // T-FIX19: a heart tapped by mistake must not swap the row, so the kid can
+    // tap the same heart again to undo it.
+    const first = before[0]!;
+    const heart = trail.locator(`[data-trail-favorite="${first}"]`);
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    expect(await cardIds()).toEqual(before);
+    await expect(trail).toBeVisible();
+
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    expect(await cardIds()).toEqual(before);
+    const saved = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.favorites.v1') ?? '[]'),
+    );
+    expect(saved).not.toContain(first);
+
+    // Opening and closing a picked story keeps the same row too.
+    await trail.locator('[data-trail-open]').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    expect(await cardIds()).toEqual(before);
+
+    // Coming back from a finished story works out fresh picks, so the story
+    // the kid just read leaves the row.
+    await trail.locator('[data-trail-open]').first().click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    const after = await cardIds();
+    expect(after).toHaveLength(3);
+    expect(after).not.toContain(first);
+  });
+
   test('phone Picked cards show full titles and short plain reasons', async ({
     page,
   }, testInfo) => {

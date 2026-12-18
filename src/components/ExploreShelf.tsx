@@ -61,6 +61,7 @@ import {
   pickSurpriseFromStorage,
   recommendStories,
   trailReasonText,
+  type TrailPick,
 } from '../content/recommend';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
@@ -184,15 +185,31 @@ export function ExploreShelf({
     () => ({ readIds, favoriteIds: favorites, starIds: loadStarIds() }),
     [readIds, favorites, openArticleId],
   );
-  const pickedForYou = useMemo(
-    () =>
-      explorePicks({
-        signals: trailSignals,
-        excludeIds: [discoveryId],
-        limit: TRAIL_PICK_LIMIT,
-      }),
-    [trailSignals, discoveryId],
-  );
+  // T-FIX19: the row keeps its three stories while the kid stays on Explore,
+  // so a heart tapped by mistake can be tapped again to undo it. New picks are
+  // worked out only when Explore opens again (fresh mount), a shelf, search or
+  // favorites filter changes, or the kid comes back from a story.
+  const [pickRound, setPickRound] = useState(0);
+  const pickCacheRef = useRef<{ key: string; picks: TrailPick[] } | null>(null);
+  const pickedForYou = useMemo(() => {
+    const key = `${pickRound}:${discoveryId}`;
+    const cached = pickCacheRef.current;
+    if (cached && cached.key === key) return cached.picks;
+    const picks = explorePicks({
+      signals: trailSignals,
+      excludeIds: [discoveryId],
+      limit: TRAIL_PICK_LIMIT,
+    });
+    // A new kid has no picks yet, so never freeze an empty row.
+    if (picks.length === 0) return picks;
+    pickCacheRef.current = { key, picks };
+    return picks;
+  }, [pickRound, discoveryId, trailSignals]);
+
+  const nextPickRound = useCallback(() => {
+    setPickRound((round) => round + 1);
+  }, []);
+
   // Empty search suggestions stay available to a new kid too (T-FIX17).
   const tryPicks = useMemo(
     () => recommendStories(trailSignals, TRAIL_PICK_LIMIT),
@@ -216,8 +233,11 @@ export function ExploreShelf({
   }, [openArticleId, onReadingChange]);
 
   useEffect(() => {
-    if (readingBlocked) setOpenArticleId(null);
-  }, [readingBlocked]);
+    if (readingBlocked) {
+      setOpenArticleId(null);
+      nextPickRound();
+    }
+  }, [readingBlocked, nextPickRound]);
 
   const showArticle = useCallback(
     (id: string, reasonText?: string, silent = false) => {
@@ -268,7 +288,11 @@ export function ExploreShelf({
     showArticle(pick.article.id, trailReasonText(pick.reason));
   };
 
-  const closeArticle = useCallback(() => setOpenArticleId(null), []);
+  const closeArticle = useCallback(() => {
+    setOpenArticleId(null);
+    // T-FIX19: fresh picks once the kid is back on Explore.
+    nextPickRound();
+  }, [nextPickRound]);
 
   const toggleFavorite = (id: string) => {
     const wasSaved = favorites.includes(id);
@@ -284,6 +308,7 @@ export function ExploreShelf({
   const clearSearch = () => {
     playSound('tap');
     setQuery('');
+    nextPickRound();
     searchRef.current?.focus();
   };
 
@@ -359,7 +384,10 @@ export function ExploreShelf({
           enterKeyHint="search"
           placeholder={copy.explore.searchPlaceholder}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            nextPickRound();
+          }}
         />
         {query && (
           <button
@@ -384,6 +412,7 @@ export function ExploreShelf({
             playSound('tap');
             void hapticTap();
             setCategory('all');
+            nextPickRound();
           }}
         >
           <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
@@ -414,6 +443,7 @@ export function ExploreShelf({
                 playSound('tap');
                 void hapticTap();
                 setCategory(id);
+                nextPickRound();
               }}
             >
               <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
@@ -448,6 +478,7 @@ export function ExploreShelf({
             playSound('tap');
             void hapticTap();
             setFavoritesOnly((current) => !current);
+            nextPickRound();
           }}
         >
           <Heart
