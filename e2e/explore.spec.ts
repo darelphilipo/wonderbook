@@ -3030,4 +3030,92 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
     await expect(shelf).toBeVisible();
   });
+
+  test('a story makes a fact card filled in from the story and stays Back-aware', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const story = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+
+    // T9c-3a: the end of every story offers a 56px Make a fact card button.
+    const makeCard = reader.locator('[data-make-fact-card]');
+    await expect(makeCard).toBeVisible();
+    await expect(makeCard).toContainText(copy.explore.factCardButton);
+    const makeCardBox = await makeCard.boundingBox();
+    expect(makeCardBox!.height).toBeGreaterThanOrEqual(56);
+
+    // The card form opens over the story, filled in from the story.
+    await makeCard.click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+    await expect(
+      cardDialog.locator('[data-story-fact-card-name]'),
+    ).toHaveValue(story.title);
+    await expect(
+      cardDialog.locator('[data-story-fact-card-habitat]'),
+    ).toHaveValue(story.habitat!);
+
+    // The first story fact is ready, and tapping another swaps it in.
+    const choices = cardDialog.locator('[data-story-fact-choice]');
+    await expect(choices).toHaveCount(story.facts.length);
+    await expect(choices.first()).toHaveAttribute('aria-pressed', 'true');
+    await choices.nth(1).click();
+    await expect(choices.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(choices.first()).toHaveAttribute('aria-pressed', 'false');
+    await expect(
+      cardDialog.locator('[data-story-fact-card-fact]'),
+    ).toHaveValue(story.facts[1]);
+
+    // Speed and Size reuse the notebook's 56px bars.
+    const speed = cardDialog.locator('[data-story-fact-card-speed="2"]');
+    await speed.click();
+    await expect(speed).toHaveAttribute('aria-pressed', 'true');
+    const size = cardDialog.locator('[data-story-fact-card-size="4"]');
+    await size.click();
+    await expect(size).toHaveAttribute('aria-pressed', 'true');
+
+    await cardDialog.locator('[data-story-fact-card-save]').click();
+    await expect(cardDialog).toBeHidden();
+    await expect(reader).toBeVisible();
+    const savedStatus = reader.locator('[data-story-fact-card-saved]');
+    await expect(savedStatus).toBeVisible();
+    await expect(savedStatus).toHaveText(copy.explore.factCardSaved);
+
+    // The card lands in the same local store the Field Notebook reads.
+    const cards = await page.evaluate(() => {
+      const raw = window.localStorage.getItem('wonderbook.cards.v1');
+      return raw ? JSON.parse(raw).cards : [];
+    });
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toMatchObject({
+      title: story.title,
+      habitat: story.habitat,
+      speed: 2,
+      size: 4,
+      funFact: story.facts[1],
+    });
+
+    // Back closes the card one level and returns to the story.
+    await makeCard.click();
+    await expect(cardDialog).toBeVisible();
+    await page.goBack();
+    await expect(cardDialog).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // A second Back leaves the story for the shelf.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
 });

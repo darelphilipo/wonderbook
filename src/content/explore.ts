@@ -48,6 +48,12 @@ export type ExploreArticle = {
   category: ExploreCategory;
   title: string;
   hook: string;
+  /**
+   * Kid-simple home for the story's subject (`at_a_glance` habitat in the
+   * content manifest). T9c-3 prefills the Field Notebook fact card with it;
+   * packs that omit it still work and the kid just types the habitat.
+   */
+  habitat?: string;
   /** Explorer (6–8) text: short sentences, one idea at a time. */
   body: string;
   /** Scholar (9–12) text: longer sentences and richer vocabulary. */
@@ -128,6 +134,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'animals',
     title: 'Blue Whale',
     hook: 'The biggest animal that has ever lived.',
+    habitat: 'Open ocean',
     photoAlt:
       'A blue whale swimming near the ocean surface',
     photoFocus: '65% 60%',
@@ -157,6 +164,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'animals',
     title: 'Emperor Penguin',
     hook: 'A dad keeps the egg warm on his feet.',
+    habitat: 'Antarctic ice',
     photoAlt:
       'Two adult emperor penguins and a fluffy gray chick standing on snow',
     body: 'In the coldest Antarctic winter, father penguins balance a single egg on their feet under a warm fold of skin. They stand like that for about two months without eating.',
@@ -185,6 +193,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'animals',
     title: 'Axolotl',
     hook: 'A salamander that grows back its legs.',
+    habitat: 'Mexican canals',
     photoAlt:
       'A pale pink axolotl resting with feathery gills on its head',
     body: 'Axolotls live in the canals of one lake in Mexico. If one loses a leg, or even part of its heart, it slowly grows a new one.',
@@ -213,6 +222,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'animals',
     title: 'Cheetah',
     hook: 'The fastest runner on land.',
+    habitat: 'African grasslands',
     photoAlt:
       'A cheetah standing in dry grass with dark spots and tear lines',
     body: 'A cheetah can go from standing still to highway speed in about three seconds. It can only hold that pace for a short sprint.',
@@ -240,6 +250,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'space',
     title: 'Saturn’s Rings',
     hook: 'A planet wearing a hat of ice.',
+    habitat: 'Space around Saturn',
     photoAlt:
       'Saturn seen from space with thin bright rings around the planet',
     body: 'Saturn’s rings are made of countless pieces of ice and rock. Some are as small as grains of sand, and others are as big as a house.',
@@ -268,6 +279,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'space',
     title: 'Footprints on the Moon',
     hook: 'Prints that stay for millions of years.',
+    habitat: 'The Moon',
     photoAlt:
       'A boot print left by an Apollo 11 astronaut in gray Moon dust',
     body: 'The Moon has no wind and almost no air, so nothing blows footprints away. Marks left by Apollo astronauts may last for millions of years.',
@@ -296,6 +308,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'space',
     title: 'The Tallest Volcano',
     hook: 'A mountain so wide you cannot see its edge.',
+    habitat: 'Mars',
     photoAlt:
       'Olympus Mons, a huge flat volcano on Mars seen from space',
     body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometers above the land around it. That is nearly three times the height of Mount Everest.',
@@ -324,6 +337,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'animals',
     title: 'The Honeybee Dance',
     hook: 'Bees give directions by dancing.',
+    habitat: 'Bee hives and gardens',
     photoAlt:
       'A honeybee resting on a yellow flower',
     body: 'A honeybee that finds flowers flies home and dances in a figure of eight. The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
@@ -352,6 +366,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'history',
     title: 'The Great Wall of China',
     hook: 'Walls longer than a trip around the Earth.',
+    habitat: 'Hills of northern China',
     photoAlt:
       'The Great Wall of China winding over green mountain ridges',
     body: 'The Great Wall is not one wall but many, built over more than 2,000 years. Together the walls stretch more than 20,000 kilometers.',
@@ -380,6 +395,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'history',
     title: 'The Pyramids of Giza',
     hook: 'Stone buildings older than any other wonder.',
+    habitat: 'Egyptian desert',
     photoAlt:
       'The Great Pyramid of Giza rising above the desert sand',
     body: 'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks. For almost 4,000 years it was the tallest building in the world.',
@@ -407,6 +423,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'history',
     title: 'The Rose-Red City',
     hook: 'A city carved into pink cliffs.',
+    habitat: 'Desert cliffs of Jordan',
     photoAlt:
       'The carved pink rock front of the Treasury building in Petra',
     body: 'In Jordan, the city of Petra was cut straight into sandstone cliffs by the Nabataean people. Traders once carried spices and incense through its narrow entrance.',
@@ -435,6 +452,7 @@ const STARTER_ARTICLES_BASE: ExploreArticle[] = [
     category: 'history',
     title: 'Roman Water Bridges',
     hook: 'Water that ran downhill for a hundred kilometers.',
+    habitat: 'Roman cities and farms',
     photoAlt:
       'The Pont du Gard, a tall Roman aqueduct with rows of stone arches',
     body: 'Roman engineers carried water into cities through stone channels called aqueducts. The water flowed the whole way downhill, so the channel needed only a very gentle slope.',

@@ -15,6 +15,7 @@ import {
   Heart,
   MagnifyingGlass,
   MagnifyingGlassPlus,
+  NotePencil,
   PawPrint,
   Planet,
   Shuffle,
@@ -73,6 +74,7 @@ import { localDateKey } from '../storage/readingLog';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { RexMascot } from './RexMascot';
+import { StoryFactCard } from './StoryFactCard';
 import type { ReadingLevel } from '../storage/preferences';
 
 const CATEGORY_ICONS = {
@@ -705,6 +707,8 @@ function ArticleReader({
   const [photoOpen, setPhotoOpen] = useState(false);
   const [storyRead, setStoryRead] = useState(isRead);
   const [scholarPreview, setScholarPreview] = useState(false);
+  const [factCardOpen, setFactCardOpen] = useState(false);
+  const [factCardSaved, setFactCardSaved] = useState(false);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
   const readRef = useRef(isRead);
@@ -733,6 +737,8 @@ function ArticleReader({
     setSizeOpen(false);
     setPhotoOpen(false);
     setScholarPreview(false);
+    setFactCardOpen(false);
+    setFactCardSaved(false);
   }, [article.id]);
 
   useEffect(() => {
@@ -1041,6 +1047,38 @@ function ArticleReader({
           )}
         </section>
 
+        {/* T9c-3a: the story hands a ready-made card to the Field Notebook. */}
+        <section className="reader__fact-card" data-reader-fact-card>
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost reader__fact-card-btn"
+            data-make-fact-card
+            aria-haspopup="dialog"
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              setFactCardOpen(true);
+            }}
+          >
+            <NotePencil weight="bold" aria-hidden="true" focusable="false" />
+            <span>{copy.explore.factCardButton}</span>
+          </button>
+          {factCardSaved && (
+            <p
+              className="reader__fact-card-saved"
+              role="status"
+              data-story-fact-card-saved
+            >
+              <CheckCircle
+                weight="fill"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.explore.factCardSaved}</span>
+            </p>
+          )}
+        </section>
+
         {showScholarOffer && (
           <section className="reader__scholar" data-reader-scholar-offer>
             <button
@@ -1107,6 +1145,14 @@ function ArticleReader({
         </div>
       </div>
       </Modal>
+
+      {factCardOpen && (
+        <StoryFactCard
+          article={article}
+          onClose={() => setFactCardOpen(false)}
+          onSaved={() => setFactCardSaved(true)}
+        />
+      )}
 
       {photoOpen && (
         <PhotoLightbox
