@@ -31,7 +31,7 @@
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop tap, inert top-only, left `<- Back`, 56px X; `page` below header/beside rail keeps topbar/tabs live (only `main.content` inert, no `aria-modal`), tab taps close it via history.
 - **Photo Lightbox:** Hero tap opens a dark Back-aware zoom plate + credit.
-- **Explore & Reader:** 12 stories; shelf chips snap (press only); search/hearts/`Surprise me`/`I read it!`/`photoFocus`; whole 3:2 hero ≤45vh centered; one Rex.
+- **Explore & Reader:** 12 stories; shelf chips snap; search/hearts/`Surprise me`/`I read it!`/`photoFocus`; 3:2 hero ≤45vh; one Rex; `Aa` panel Back-aware (focus back to `Aa`).
 - **Read Stamp (T-POLISH11):** Read cards stay full colour with a green `Read` check on photo; sr-only `, read` (no aria-label).
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until reopen/filter/story return; tablet 3 across.

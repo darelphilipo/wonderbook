@@ -1480,6 +1480,79 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
   });
 
+  test('Back closes only the text size panel and closing it by tap leaves no extra history step (T-FIX25)', async ({
+    page,
+  }) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const openStory = async () => {
+      await shelf
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+      const dialog = page.getByRole('dialog', { name: whale.title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    // Back closes only the panel, the story stays open and focus returns to Aa.
+    let dialog = await openStory();
+    let sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    let pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await page.goBack();
+    await expect(pop).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(sizeToggle).toBeFocused();
+
+    // A second Back closes the story and lands back on Explore.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Closing the panel by tapping Aa trims its history step.
+    dialog = await openStory();
+    sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await sizeToggle.click();
+    await expect(pop).toHaveCount(0);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Tapping outside the panel also leaves no extra history step behind.
+    dialog = await openStory();
+    sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await dialog.locator('[data-reader-favorite]').click();
+    await expect(pop).toHaveCount(0);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Escape closes the panel the same way, with one Back still closing the story.
+    dialog = await openStory();
+    sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await sizeToggle.focus();
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
   test('Explorer kids can try the Scholar version after finishing a story without changing their level', async ({
     page,
   }) => {

@@ -64,6 +64,7 @@ import {
   type TrailPick,
 } from '../content/recommend';
 import { copy, format } from '../i18n';
+import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import {
@@ -877,6 +878,15 @@ function ArticleReader({
     setFactCardOpen(false);
     setFactCardSaved(false);
   }, [article.id]);
+
+  // T-FIX25: Back closes only the text-size panel and returns focus to Aa.
+  // Tapping Aa, tapping outside or Escape sets `sizeOpen` false through the
+  // same entry, so the hook trims its history step instead of stacking one.
+  const closeSizeFromBack = useCallback(() => {
+    setSizeOpen(false);
+    window.requestAnimationFrame(() => sizeToggleRef.current?.focus());
+  }, []);
+  useOverlayHistory(sizeOpen, closeSizeFromBack);
 
   useEffect(() => {
     if (!sizeOpen) return;
