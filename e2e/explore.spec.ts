@@ -4,13 +4,13 @@ import {
   EXPLORE_CATEGORIES,
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
-  filterArticles,
   markStoryRead,
   pickSurpriseStory,
   pickUnreadArticle,
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
+import { recommendStories } from '../src/content/recommend';
 import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
   PHONE,
@@ -641,7 +641,7 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
 
     // A Scholar-tier-only word stays out of an Explorer shelf.
-    await search.fill('honeybees');
+    await search.fill('darkness');
     await expect(cards).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
 
@@ -657,11 +657,64 @@ test.describe('WonderBook explore feature', () => {
       );
     });
     await page.reload();
-    await shelf.getByRole('searchbox').fill('honeybees');
+    await shelf.getByRole('searchbox').fill('darkness');
     await expect(
       shelf.locator('[data-article-card="honeybee-dance"]'),
     ).toBeVisible();
     await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
+  });
+
+  test('search forgives one-letter typos and shows whole shelves by name', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const cards = shelf.locator('[data-article-card]');
+
+    await search.fill('wale');
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
+
+    await search.fill('pengin');
+    await expect(
+      shelf.locator('[data-article-card="emperor-penguin"]'),
+    ).toBeVisible();
+    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
+
+    const spaceTotal = STARTER_ARTICLES.filter(
+      (article) => article.category === 'space',
+    ).length;
+    await search.fill('space');
+    await expect(cards).toHaveCount(spaceTotal);
+    await expect(
+      shelf.locator('[data-article-card][data-category="space"]'),
+    ).toHaveCount(spaceTotal);
+
+    const animalTotal = STARTER_ARTICLES.filter(
+      (article) => article.category === 'animals',
+    ).length;
+    for (const word of ['animal', 'animals']) {
+      await search.fill(word);
+      await expect(cards).toHaveCount(animalTotal);
+    }
+
+    const historyTotal = STARTER_ARTICLES.filter(
+      (article) => article.category === 'history',
+    ).length;
+    await search.fill('history');
+    await expect(cards).toHaveCount(historyTotal);
+
+    // A word with no story falls into the non-dead-end suggestions.
+    await search.fill('dinosaur');
+    await expect(cards).toHaveCount(0);
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
+    await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
   });
 
   test('favorites use the same heart on cards, filter and reader', async ({
@@ -1636,30 +1689,39 @@ test.describe('WonderBook explore feature', () => {
     await expect(discovery).toBeHidden();
   });
 
-  test('empty search offers tappable story ideas that show real stories', async ({
+  test('empty search offers three story picks and Surprise Me, all Back-aware', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
     const search = shelf.getByRole('searchbox');
-    const cards = shelf.locator('[data-article-card]');
 
-    await search.fill('zzzz');
+    await search.fill('dinosaur');
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
     await expect(empty.getByText(copy.explore.tryThese)).toBeVisible();
+    expect(copy.explore.tryThese).toBe('Try one of these');
 
-    const chips = empty.locator('[data-shelf-try] button');
-    await expect(chips).toHaveCount(copy.explore.tryWords.length);
-    expect(copy.explore.tryWords.length).toBeGreaterThanOrEqual(3);
+    const expected = recommendStories(
+      { readIds: [], favoriteIds: [], starIds: [] },
+      3,
+    ).map((pick) => pick.article.id);
+    expect(expected).toHaveLength(3);
+    const picks = empty.locator('[data-shelf-try-card]');
+    await expect(picks).toHaveCount(3);
+    expect(
+      await picks.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-shelf-try-card')),
+      ),
+    ).toEqual(expected);
 
     const emptyBox = await empty.boundingBox();
     expect(emptyBox).not.toBeNull();
-    const chipBoxes: { x: number; y: number; width: number; height: number }[] =
+    const pickBoxes: { x: number; y: number; width: number; height: number }[] =
       [];
-    for (let i = 0; i < copy.explore.tryWords.length; i++) {
-      const box = await chips.nth(i).boundingBox();
+    for (let i = 0; i < 3; i++) {
+      const box = await picks.nth(i).boundingBox();
       expect(box).not.toBeNull();
       // 56px kid-sized targets that stay inside the empty card.
       expect(box!.height).toBeGreaterThanOrEqual(56);
@@ -1667,55 +1729,47 @@ test.describe('WonderBook explore feature', () => {
       expect(box!.x + box!.width).toBeLessThanOrEqual(
         emptyBox!.x + emptyBox!.width + 1,
       );
-      chipBoxes.push(box!);
+      pickBoxes.push(box!);
     }
 
     if (testInfo.project.name === 'tablet') {
-      // Roomy tablet card keeps the ideas on one tidy row.
-      expect(Math.abs(chipBoxes[0].y - chipBoxes[1].y)).toBeLessThan(4);
+      // Roomy tablet card keeps the three picks on one tidy row.
+      expect(Math.abs(pickBoxes[0].y - pickBoxes[1].y)).toBeLessThan(4);
+      expect(Math.abs(pickBoxes[1].y - pickBoxes[2].y)).toBeLessThan(4);
     } else {
-      // Phone wraps the ideas instead of spilling off the screen.
-      expect(
-        Math.max(...chipBoxes.map((box) => box.x + box.width)),
-      ).toBeLessThanOrEqual(emptyBox!.x + emptyBox!.width + 1);
+      // Phone stacks the picks instead of spilling off the screen.
+      expect(pickBoxes[1].y).toBeGreaterThanOrEqual(
+        pickBoxes[0].y + pickBoxes[0].height - 1,
+      );
     }
 
-    // Tapping a chip fills the search box and shows matching stories.
-    const firstWord = copy.explore.tryWords[0];
-    await empty.locator(`[data-shelf-try="${firstWord}"]`).click();
-    await expect(search).toHaveValue(firstWord);
-    await expect(search).toBeFocused();
-    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
-    const expected = filterArticles({
-      query: firstWord,
-      category: 'all',
-      favoritesOnly: false,
-      favorites: [],
-      readingLevel: 'explorer',
-    });
-    expect(expected.length).toBeGreaterThan(0);
-    await expect(cards).toHaveCount(expected.length);
-    await expect(cards.first()).toBeVisible();
+    const surprise = empty.locator('[data-shelf-empty-surprise]');
+    await expect(surprise).toBeVisible();
+    await expect(surprise).toContainText(copy.explore.surpriseMe);
+    const surpriseBox = await surprise.boundingBox();
+    expect(surpriseBox).not.toBeNull();
+    expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
 
-    // The favorites-empty state also offers ideas that escape to real stories.
-    await search.fill('');
-    await shelf.locator('.shelf__fav-filter').click();
-    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
-    const lastWord = copy.explore.tryWords[copy.explore.tryWords.length - 1];
-    await shelf.locator(`[data-shelf-try="${lastWord}"]`).click();
-    await expect(search).toHaveValue(lastWord);
-    await expect(shelf.locator('.shelf__fav-filter')).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
-    expect(await cards.count()).toBeGreaterThan(0);
-
-    // A suggested story still opens and Android / browser Back closes it.
-    await cards.first().locator('[data-article-open]').click();
+    // A suggested story opens and Android / browser Back closes it.
+    await picks.first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await expect(empty).toBeVisible();
+
+    // Surprise Me from the empty state also opens a story and steps back.
+    await surprise.click();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // The favorites-empty state also offers picks and Surprise Me.
+    await search.fill('');
+    await shelf.locator('.shelf__fav-filter').click();
+    await expect(empty).toBeVisible();
+    await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
+    await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
   });
 
   test('Rex pops in once on Word to know and guide an empty search', async ({
@@ -2577,23 +2631,22 @@ test.describe('WonderBook explore feature', () => {
       expect(shadow, selector).toMatch(/0px [234]px 0px/);
     }
 
-    // Empty-search story chips are 56px tappable buttons with a real bevel.
+    // Empty-search story picks are 56px tappable buttons with a real bevel.
     await shelf.getByRole('searchbox').fill('zzzz');
-    const tryChip = shelf.locator('button[data-shelf-try]').first();
-    await expect(tryChip).toBeVisible();
-    const tryChipStyle = await tryChip.evaluate((node) => {
+    const tryCard = shelf.locator('[data-shelf-try-card]').first();
+    await expect(tryCard).toBeVisible();
+    const tryCardStyle = await tryCard.evaluate((node) => {
       const box = node.getBoundingClientRect();
       return {
         shadow: getComputedStyle(node).boxShadow,
         height: box.height,
       };
     });
-    expect(tryChipStyle.shadow).toMatch(/0px [234]px 0px/);
-    expect(tryChipStyle.height).toBeGreaterThanOrEqual(56);
+    expect(tryCardStyle.shadow).toMatch(/0px [234]px 0px/);
+    expect(tryCardStyle.height).toBeGreaterThanOrEqual(56);
 
     // A suggested story still opens and Android / browser Back closes it.
-    await tryChip.click();
-    await shelf.locator('[data-article-open]').first().click();
+    await tryCard.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await page.goBack();

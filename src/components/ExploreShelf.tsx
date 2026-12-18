@@ -268,16 +268,6 @@ export function ExploreShelf({
     searchRef.current?.focus();
   };
 
-  const tryWord = (word: string) => {
-    playSound('tap');
-    void hapticTap();
-    // A chip always lands on real stories, even from the favorites shelf.
-    setFavoritesOnly(false);
-    setCategory('all');
-    setQuery(word);
-    searchRef.current?.focus();
-  };
-
   return (
     <div className="shelf" data-explore-shelf>
       {welcome && (
@@ -575,23 +565,53 @@ export function ExploreShelf({
               ? copy.explore.favoritesEmpty
               : copy.explore.noResults}
           </p>
-          <div className="shelf__try" data-shelf-try>
-            <p className="shelf__try-label">{copy.explore.tryThese}</p>
-            <ul className="shelf__try-list">
-              {copy.explore.tryWords.map((word) => (
-                <li key={word}>
-                  <button
-                    type="button"
-                    className="wb-btn wb-btn--ghost shelf__try-chip"
-                    data-shelf-try={word}
-                    onClick={() => tryWord(word)}
-                  >
-                    {word}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {pickedForYou.length > 0 && (
+            <div className="shelf__try" data-shelf-try>
+              <p className="shelf__try-label">{copy.explore.tryThese}</p>
+              <ul className="shelf__try-list">
+                {pickedForYou.map(({ article }) => (
+                  <li key={article.id}>
+                    <button
+                      type="button"
+                      className="wb-btn wb-btn--ghost shelf__try-card"
+                      data-shelf-try-card={article.id}
+                      aria-haspopup="dialog"
+                      onClick={() => showArticle(article.id)}
+                    >
+                      <span className="shelf__try-media" aria-hidden="true">
+                        <img
+                          src={articlePhotoSrc(article)}
+                          alt=""
+                          width="800"
+                          height="533"
+                          loading="lazy"
+                          decoding="async"
+                          style={photoFocusStyle(article)}
+                        />
+                      </span>
+                      <span className="shelf__try-body">
+                        <span className="shelf__try-badge">
+                          {copy.explore.categories[article.category]}
+                        </span>
+                        <span className="shelf__try-title">
+                          {article.title}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost shelf__empty-surprise"
+            data-shelf-empty-surprise
+            onClick={surpriseMe}
+          >
+            <Shuffle weight="duotone" aria-hidden="true" focusable="false" />
+            <span>{copy.explore.surpriseMe}</span>
+          </button>
         </div>
       ) : (
         <ul className="shelf__grid">

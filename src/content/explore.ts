@@ -1412,11 +1412,58 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Shelf names a kid may type when they want every story on that shelf. */
+const SHELF_ALIASES: Record<string, ExploreCategory> = {
+  animal: 'animals',
+  animals: 'animals',
+  space: 'space',
+  history: 'history',
+};
+
+/** Split a title or tag into simple lowercase words for gentle typo matching. */
+function storySearchWords(article: ExploreArticle): string[] {
+  return [article.title, ...(article.tags ?? [])]
+    .flatMap((value) => value.toLowerCase().split(/[^a-z0-9]+/))
+    .filter((word) => word.length >= 4);
+}
+
+/** True when two words are at most one letter apart (wrong, missing or extra). */
+function withinOneEdit(left: string, right: string): boolean {
+  if (Math.abs(left.length - right.length) > 1) return false;
+  let leftIndex = 0;
+  let rightIndex = 0;
+  let edits = 0;
+
+  while (leftIndex < left.length && rightIndex < right.length) {
+    if (left[leftIndex] === right[rightIndex]) {
+      leftIndex += 1;
+      rightIndex += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (left.length > right.length) {
+      leftIndex += 1;
+    } else if (right.length > left.length) {
+      rightIndex += 1;
+    } else {
+      leftIndex += 1;
+      rightIndex += 1;
+    }
+  }
+
+  if (leftIndex < left.length || rightIndex < right.length) edits += 1;
+  return edits <= 1;
+}
+
 /**
  * Case-insensitive search that only matches the start of a word, so a short
  * query like `ant` never lands on `elephants` in the middle of a word. It reads
  * the story text for the grown-up's reading level plus the shared title, hook,
- * quick facts and glossary, so the shelf matches what the kid can see.
+ * quick facts, tags and glossary, so the shelf matches what the kid can see.
+ * Typed shelf names (for example `space` or `animals`) show the whole shelf,
+ * and words of four or more letters also forgive one letter of fuzziness in a
+ * story title or tag, so `wale` finds Blue Whale and `pengin` finds Penguin.
  */
 export function filterArticles({
   query,
@@ -1426,22 +1473,40 @@ export function filterArticles({
   readingLevel,
 }: ShelfFilter): ExploreArticle[] {
   const needle = query.trim().toLowerCase();
-  const wordStart = needle
-    ? new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(needle)}`, 'i')
-    : null;
+  if (!needle) {
+    return STARTER_ARTICLES.filter((article) => {
+      if (category !== 'all' && article.category !== category) return false;
+      if (favoritesOnly && !favorites.includes(article.id)) return false;
+      return true;
+    });
+  }
+
+  const shelfAlias = SHELF_ALIASES[needle];
+  const wordStart = new RegExp(
+    `(?:^|[^a-z0-9])${escapeRegExp(needle)}`,
+    'i',
+  );
+  const allowFuzzy = needle.length >= 4;
 
   return STARTER_ARTICLES.filter((article) => {
     if (category !== 'all' && article.category !== category) return false;
     if (favoritesOnly && !favorites.includes(article.id)) return false;
-    if (!wordStart) return true;
+    if (shelfAlias) return article.category === shelfAlias;
 
-    return [
+    const fields = [
       article.title,
       article.hook,
       readerBody(article, readingLevel),
       ...article.facts,
+      ...(article.tags ?? []),
       ...(article.glossary ?? []).flatMap((entry) => [entry.word, entry.meaning]),
-    ].some((field) => wordStart.test(field));
+    ];
+    if (fields.some((field) => wordStart.test(field))) return true;
+    if (!allowFuzzy) return false;
+
+    return storySearchWords(article).some((word) =>
+      withinOneEdit(needle, word),
+    );
   });
 }
 

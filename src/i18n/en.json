@@ -112,8 +112,7 @@
     },
     "favoritesEmpty": "Tap the heart on a story to keep it here.",
     "noResults": "No stories found. Try another word.",
-  "tryThese": "Try these stories",
-  "tryWords": ["Whale", "Moon", "Bees", "Volcano"],
+    "tryThese": "Try one of these",
     "results": "Showing {count} stories",
     "resultOne": "Showing 1 story",
     "welcome": {
