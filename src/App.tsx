@@ -56,6 +56,7 @@ export default function App() {
   const [parentsOpen, setParentsOpen] = useState(false);
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
+  const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
   const [starCount, setStarCount] = useState(() => loadStarIds().length);
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
@@ -141,6 +142,9 @@ export default function App() {
     if (!isTabReady(next)) return;
     playSound('tap');
     void hapticTap();
+    // A tab tap closes an open story through the overlay history first, so a
+    // hidden story never reopens on Back (T-FIX20).
+    setStoryCloseRequest((request) => request + 1);
     setActiveTab(next);
     setStarCount(loadStarIds().length);
     refreshBadges();
@@ -489,6 +493,7 @@ export default function App() {
               requestedArticleId={discoveryRequest}
               onRequestHandled={clearDiscoveryRequest}
               discoveryId={discovery.id}
+              storyCloseRequest={storyCloseRequest}
             />
           ) : tabId === 'notebook' ? (
             <FieldNotebook />

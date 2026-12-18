@@ -29,7 +29,7 @@
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: current page; migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop tap, inert top-only, left `<- Back`, 56px X; `page` no backdrop, below header/beside rail.
+- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop tap, inert top-only, left `<- Back`, 56px X; `page` below header/beside rail keeps topbar/tabs live (only `main.content` inert, no `aria-modal`), tab taps close it via history.
 - **Photo Lightbox:** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader:** 12 stories; shelf chips snap (press only) + scroll sideways; Discovery/search/hearts/`Surprise me`/short kid copy/`I read it!`/`photoFocus`; one Rex.
 - **Read Stamp (T-POLISH11):** Read cards stay full colour with a green `Read` check on photo; sr-only `, read` (no aria-label).

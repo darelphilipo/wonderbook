@@ -34,6 +34,7 @@ const FOCUSABLE_SELECTOR = [
 
 type OpenModal = {
   id: symbol;
+  isPage: boolean;
   overlay: HTMLElement;
   panel: HTMLElement;
 };
@@ -44,18 +45,35 @@ let previousBodyOverflow = '';
 /** Open modals oldest-to-newest so stacked overlays react one level at a time. */
 let openModalStack: OpenModal[] = [];
 
-function setAppShellInert(inert: boolean): void {
+/**
+ * Dimmed dialogs and full-screen sheets block the whole app shell as before.
+ * A full-page story only makes the page content inert so the header controls
+ * and the tab bar or rail stay live while the story is open (T-FIX20).
+ */
+function syncAppShellInert(): void {
   const shell = document.querySelector<HTMLElement>('.app-shell');
   if (!shell) return;
-  if (inert) shell.setAttribute('inert', '');
-  else shell.removeAttribute('inert');
+  const content = shell.querySelector<HTMLElement>('main.content');
+  const hasBlocking = openModalStack.some((modal) => !modal.isPage);
+  const hasPage = openModalStack.some((modal) => modal.isPage);
+
+  if (hasBlocking) {
+    shell.setAttribute('inert', '');
+    content?.removeAttribute('inert');
+    return;
+  }
+  shell.removeAttribute('inert');
+  if (!content) return;
+  if (hasPage) content.setAttribute('inert', '');
+  else content.removeAttribute('inert');
 }
 
 /**
  * Only the topmost dialog may announce itself as modal. Covered panels are
  * hidden from the accessibility tree and made inert so TalkBack cannot land on
  * controls the kid cannot see or tap. Closing the top dialog restores the one
- * below before focus is handed back to it.
+ * below before focus is handed back to it. A full-page story leaves the live
+ * shell around it, so it never announces `aria-modal`.
  */
 function syncModalAccessibility(): void {
   const topId = openModalStack[openModalStack.length - 1]?.id;
@@ -63,7 +81,8 @@ function syncModalAccessibility(): void {
     if (modal.id === topId) {
       modal.overlay.removeAttribute('inert');
       modal.overlay.removeAttribute('aria-hidden');
-      modal.panel.setAttribute('aria-modal', 'true');
+      if (modal.isPage) modal.panel.removeAttribute('aria-modal');
+      else modal.panel.setAttribute('aria-modal', 'true');
     } else {
       modal.overlay.setAttribute('inert', '');
       modal.overlay.setAttribute('aria-hidden', 'true');
@@ -116,13 +135,16 @@ export function Modal({
     if (panel) panel.scrollTop = 0;
 
     const modalId = modalIdRef.current as symbol;
-    if (panel && overlay) openModalStack.push({ id: modalId, overlay, panel });
+    const isPage = variant === 'page';
+    if (panel && overlay) {
+      openModalStack.push({ id: modalId, isPage, overlay, panel });
+    }
     openModalCount += 1;
     if (openModalCount === 1) {
       previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      setAppShellInert(true);
     }
+    syncAppShellInert();
     syncModalAccessibility();
     if (panel) panel.focus({ preventScroll: true });
 
@@ -137,6 +159,8 @@ export function Modal({
       }
       if (!isTopModal) return;
       if (event.key !== 'Tab' || !panel) return;
+      // A story page keeps the header and tabs live, so Tab may reach them.
+      if (openModalStack[openModalStack.length - 1]?.isPage) return;
 
       const focusable = Array.from(
         panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
@@ -169,10 +193,10 @@ export function Modal({
         (modal) => modal.id !== modalIdRef.current,
       );
       openModalCount = Math.max(0, openModalCount - 1);
+      syncAppShellInert();
       syncModalAccessibility();
       if (openModalCount === 0) {
         document.body.style.overflow = previousBodyOverflow;
-        setAppShellInert(false);
         const opener = openerRef.current;
         if (opener?.isConnected) opener.focus();
       } else {
@@ -226,7 +250,7 @@ export function Modal({
         className={panelClass}
         data-modal-variant={variant}
         role="dialog"
-        aria-modal="true"
+        aria-modal={isPage ? undefined : 'true'}
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
       >

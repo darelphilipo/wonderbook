@@ -1017,9 +1017,11 @@
 /* A story reads like a real page instead of a dimmed pop-up: it sits below
    the slim header on phones and beside the 148px rail under the header on
    tablets, with no backdrop and no sheet rounding. The overlay still portals
-   to body so the app shell stays inert until Back closes the page. */
+   to body while only the page content is inert, so the header controls and
+   the tab bar or rail stay live and sit above the story page (T-FIX20). */
 .overlay.overlay--page {
   inset: calc(64px + var(--wb-safe-top)) 0 0 0;
+  z-index: 25;
   display: block;
   padding: 0;
   background: none;
@@ -1042,6 +1044,14 @@
   min-height: 72px;
   padding: 8px calc(14px + var(--wb-safe-right)) 8px
     calc(14px + var(--wb-safe-left));
+}
+
+/* On phones the live bottom tab bar sits over the story page, so the last
+   row of story content still scrolls clear above it (T-FIX20). */
+@media (max-width: 899px) {
+  .overlay--page .modal__body {
+    padding-bottom: calc(88px + var(--wb-safe-bottom));
+  }
 }
 
 @media (min-width: 900px) {

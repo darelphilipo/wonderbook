@@ -115,6 +115,8 @@ type ExploreShelfProps = {
   requestedArticleId: string | null;
   onRequestHandled: () => void;
   discoveryId: string;
+  /** Bumped when the kid taps a tab while a story is open (T-FIX20). */
+  storyCloseRequest?: number;
 };
 
 export function ExploreShelf({
@@ -125,6 +127,7 @@ export function ExploreShelf({
   requestedArticleId,
   onRequestHandled,
   discoveryId,
+  storyCloseRequest = 0,
 }: ExploreShelfProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -293,6 +296,17 @@ export function ExploreShelf({
     // T-FIX19: fresh picks once the kid is back on Explore.
     nextPickRound();
   }, [nextPickRound]);
+
+  // T-FIX20: a new tab tap closes the open story through the overlay history
+  // so the hidden story never reopens on Back. Only a fresh request acts, so
+  // opening a story after a tab switch is never closed again.
+  const handledCloseRequestRef = useRef(storyCloseRequest);
+  useEffect(() => {
+    if (storyCloseRequest === handledCloseRequestRef.current) return;
+    handledCloseRequestRef.current = storyCloseRequest;
+    if (openArticleId === null) return;
+    closeArticle();
+  }, [storyCloseRequest, openArticleId, closeArticle]);
 
   const toggleFavorite = (id: string) => {
     const wasSaved = favorites.includes(id);

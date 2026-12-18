@@ -1576,6 +1576,92 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('story page keeps the header controls and tabs live while Back returns to the story', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    // T-FIX20: only the page content is inert, so the shell controls stay
+    // live and the page panel never announces aria-modal.
+    await expect(reader).not.toHaveAttribute('aria-modal');
+    expect(
+      await page
+        .locator('main.content')
+        .evaluate((node) => node.hasAttribute('inert')),
+    ).toBe(true);
+    expect(
+      await page
+        .locator('.app-shell')
+        .evaluate((node) => node.hasAttribute('inert')),
+    ).toBe(false);
+
+    // Sound toggles on a story page and the story stays open.
+    const sound = page.locator('[data-sound-toggle]');
+    const soundBefore = await sound.getAttribute('data-sound-state');
+    await sound.click();
+    await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
+    await expect(reader).toBeVisible();
+
+    // The star opens My Trophies on top of the story; Back returns to it.
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // The lock opens the parent gate on top; Back returns to the story.
+    await page.locator('[data-parents-trigger]').click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // Tapping Notebook closes the story page through the overlay history and
+    // shows the notebook, so Back never reopens the hidden story.
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => window.history.state?.wonderbookOverlay ?? null),
+      )
+      .toBeNull();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    // Tapping the active Explore tab closes an open story too.
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelf).toBeVisible();
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reopened = page.getByRole('dialog', { name: whale.title });
+    await expect(reopened).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(reopened).toBeHidden();
+    await expect(shelf).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => window.history.state?.wonderbookOverlay ?? null),
+      )
+      .toBeNull();
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
   test('modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text', async ({
     page,
   }) => {
@@ -1605,18 +1691,23 @@ test.describe('WonderBook explore feature', () => {
     const dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
 
-    // The portal sits outside the shell, so marking the shell inert never
-    // locks out the open dialog while background controls stay unreachable.
+    // T-FIX20: the portal sits outside the shell, so a page story keeps the
+    // header and tabs live while only the page content is made inert.
     const placement = await dialog.evaluate((panel) => ({
       insideShell: panel.closest('.app-shell') !== null,
       portalParentIsBody: panel.parentElement?.parentElement === document.body,
       shellInert:
         document.querySelector('.app-shell')?.hasAttribute('inert') ?? false,
+      contentInert:
+        document
+          .querySelector('main.content')
+          ?.hasAttribute('inert') ?? false,
       dialogInert: panel.closest('[inert]') !== null,
     }));
     expect(placement.insideShell).toBe(false);
     expect(placement.portalParentIsBody).toBe(true);
-    expect(placement.shellInert).toBe(true);
+    expect(placement.shellInert).toBe(false);
+    expect(placement.contentInert).toBe(true);
     expect(placement.dialogInert).toBe(false);
 
     // Story text reads in primary ink instead of faded secondary ink.
@@ -1669,6 +1760,11 @@ test.describe('WonderBook explore feature', () => {
       await page
         .locator('.app-shell')
         .evaluate((shell) => shell.hasAttribute('inert')),
+    ).toBe(false);
+    expect(
+      await page
+        .locator('main.content')
+        .evaluate((content) => content.hasAttribute('inert')),
     ).toBe(false);
 
     // Android/browser Back still closes the portal and restores focus.
@@ -3419,12 +3515,13 @@ test.describe('WonderBook explore feature', () => {
     await expect(lightbox).toBeHidden();
     await expect(reader).toBeVisible();
     await expect(page.getByRole('dialog')).toHaveCount(1);
-    // The reader is exposed as a modal again once the lightbox is gone.
+    // The reader page is interactive again once the lightbox is gone, and as
+    // a page overlay it never announces aria-modal (T-FIX20).
     await expect(page.locator('.overlay').first()).not.toHaveAttribute(
       'aria-hidden',
     );
     await expect(page.locator('.overlay').first()).not.toHaveAttribute('inert');
-    await expect(reader).toHaveAttribute('aria-modal', 'true');
+    await expect(reader).not.toHaveAttribute('aria-modal');
     // Focus lands back on the reader panel underneath the closed lightbox.
     await expect(reader).toBeFocused();
 
