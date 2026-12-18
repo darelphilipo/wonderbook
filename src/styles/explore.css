@@ -463,6 +463,88 @@
   height: 16px;
 }
 
+/* T-FIX14: phones keep each pick about 100px tall, as a photo thumb beside the
+   title and reason, so the first story card still peeks above the tab bar. */
+@media (max-width: 599px) {
+  .shelf-trail {
+    gap: 6px;
+  }
+
+  .shelf-trail__list {
+    gap: 10px;
+    padding-bottom: 3px;
+  }
+
+  .shelf-trail-card {
+    flex: 0 0 min(300px, 78vw);
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .shelf-trail-card__open {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    gap: 4px 10px;
+    min-width: 0;
+    padding: 8px;
+  }
+
+  .shelf-trail-card__media {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 64px;
+    border-radius: calc(var(--radius-md) - 2px);
+  }
+
+  .shelf-trail-card__photo {
+    width: 64px;
+    height: 64px;
+    aspect-ratio: auto;
+  }
+
+  .shelf-trail-card__badge,
+  .shelf-trail-card__more {
+    display: none;
+  }
+
+  .shelf-trail-card__title {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--text-base);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .shelf-trail-card__reason {
+    display: -webkit-box;
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    padding: 3px 8px;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* The heart sits in the row instead of on top of the title. */
+  .shelf-trail-card .shelf-card__fav {
+    position: static;
+    flex: none;
+    align-self: center;
+    margin-right: 8px;
+    box-shadow: 0 3px 0 var(--lip-card);
+  }
+}
+
 .shelf__results {
   margin: -4px 0 0;
   color: var(--ink-secondary);

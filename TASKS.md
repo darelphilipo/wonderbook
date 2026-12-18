@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX14 (Phone Fold Regression):** `e2e/explore.spec.ts` "discovery banner stays compact so stories show above the fold" fails on phone since the 360px `Picked for you` row landed: make the phone Trail cards compact (about 100px tall, keeping 3 sideways cards, reason lines and a 56px open target) so the first story card peeks 56px above the tab bar on `390x844`; re-run explore + recommend specs.
 - [ ] **T-CLEANUP:** Consolidate overlapping Playwright specs (currently 11 files, 25s) into domain files (smoke, explore, sounds, top10, notebook, parents) and prune redundant tests without losing coverage.
 - [ ] **T9c-4 (Explorer Stamps):** Each story a kid finishes unlocks a round photo stamp of its topic (cut from the story photo, no new assets). In the Field Notebook, a `Stamps` button opens the kid's stamps; tapping one places it on the page, where it can be dragged and sized with two fingers, and it is saved with the page strokes. Unearned stamps show as soft outlines with `Read the story to get this stamp`, never padlocks. Dual-viewport tests.
 - [ ] **T14a-2 (Photo Picker & Contact Sheet):** Add `scripts/pick-starter-photos.mjs` that applies `CONTENT_RULES.md` sections 4, 8 and 9 to the cached candidates, keeps the 12 existing plates, writes `800x533` WebP plates (`< 120 KB`, EXIF stripped) and `attribution.json` entries, saves candidate notes to `.content-cache/photos/`, and writes `content/review/starter-photos.html`. Expect about 25 of 60 topics to need a Commons search because their lead image is portrait, square, a diagram or GFDL-only.
@@ -27,6 +26,7 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+- [x] **T-FIX14:** Phone Trail cards are now 86px photo-thumb rows with inline hearts; the first story card peeks 70px above the tab bar on 390x844; explore + recommend specs 77 pass.
 - [x] **T9c-3a:** Every story ends with a 56px `Make a fact card` button opening a Back-aware dialog prefilled with title, habitat and first fact plus 3 fact chips, Speed/Size bars and local card save; explore spec passes phone + tablet.
 - [x] **T-RECO2:** Explore adds a 3-card `Picked for you` row (phone scroll, tablet row); Surprise Me and Keep exploring show Trail reason lines; recommend 16 pass.
 - [x] **T-RECO1:** Added src/content/recommend.ts local scoring, iconic cold start, 4th-pick least-explored shelf, 5-pick history and reason copy; recommend 12 pass.

@@ -32,7 +32,7 @@
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints on first root Back, exits on quick second. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back`, 56px X; `page` has no backdrop, sits below header/beside rail.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader (`ExploreShelf.tsx`, `content/explore.ts`):** 12 Starter stories (each with kid-simple `habitat`); daily Discovery `page` Modal; search; favorites; Surprise Me; reader; `I read it!` -> `Try the Scholar version`; `photoFocus`, one Rex.
-- **Wonder Trail (`content/recommend.ts`):** scoring (reads/hearts/stars), iconic cold start, least-explored 4th surprise, last-5 history; `Picked for you` row + reasons.
+- **Wonder Trail (`content/recommend.ts`):** scoring (reads/hearts/stars), iconic cold start, least-explored 4th surprise, last-5 history; `Picked for you` row (phone: 86px thumb cards) + reasons.
 - **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label; autosave, 60 pages, Fact Cards. Story-end `Make a fact card` (`StoryFactCard.tsx`) prefills title, `habitat`, first fact + 3 fact chips, saves to `wonderbook.cards.v1`.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, two-step Reset.
