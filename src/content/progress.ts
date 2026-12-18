@@ -377,6 +377,27 @@ export function evaluateBadges(
   });
 }
 
+export type VisibleBadges = {
+  badges: BadgeStatus[];
+  earned: number;
+  total: number;
+};
+
+/**
+ * Shared badge list and count for My Trophies and Parents' Corner (T-FIX23),
+ * so both screens always show the same `X of Y`. Empty shelves (a future pack)
+ * keep their badge hidden until they ship, while any badge already earned
+ * stays on the shelf forever.
+ */
+export function visibleBadges(badges: BadgeStatus[]): VisibleBadges {
+  const visible = badges.filter((badge) => badge.goal > 0 || badge.earned);
+  return {
+    badges: visible,
+    earned: visible.filter((badge) => badge.earned).length,
+    total: visible.length,
+  };
+}
+
 /**
  * The nearest badge still to earn, with a short kid line such as
  * `3 more stories to go`. Empty shelves are skipped so a future pack never

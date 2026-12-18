@@ -22,6 +22,7 @@ import {
 import {
   ACTIVE_PROGRESS_SHELVES,
   loadProgress,
+  visibleBadges,
   type BadgeId,
   type ProgressReport,
   type StarChartConstellation,
@@ -227,12 +228,10 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
 
   const closeDaysOld = useCallback(() => setDaysOldOpen(false), []);
 
-  // Empty shelves (a future pack) keep their badge hidden until they ship,
-  // while any badge already earned stays on the shelf forever.
-  const badges = report
-    ? report.badges.filter((badge) => badge.goal > 0 || badge.earned)
-    : [];
-  const earnedCount = badges.filter((badge) => badge.earned).length;
+  // One shared helper keeps My Trophies and Parents' Corner in step (T-FIX23).
+  const visible = visibleBadges(report ? report.badges : []);
+  const badges = visible.badges;
+  const earnedCount = visible.earned;
   const shelves = report
     ? ACTIVE_PROGRESS_SHELVES.filter(
         (shelf) => report.stats.stories.shelfTotals[shelf] > 0,

@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
-import { BADGE_RULES } from '../src/content/progress';
+import {
+  BADGE_RULES,
+  calculateProgress,
+  evaluateBadges,
+  visibleBadges,
+} from '../src/content/progress';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
@@ -891,12 +896,27 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const summary = page.locator('[data-parents-summary]');
     await expect(summary).toBeVisible();
     await expect(summary).toContainText(copy.parents.summaryTitle);
+    // T-FIX23: the count uses the same visible badge list as My Trophies,
+    // so the empty Dinosaurs badge stays hidden here too.
+    const expectedBadges = visibleBadges(
+      evaluateBadges(
+        calculateProgress({
+          readIds: ['blue-whale', 'emperor-penguin'],
+          starIds: ['blue-whale'],
+          factCards: 0,
+          drawings: 0,
+          readingDays: [],
+        }),
+      ),
+    );
+    expect(expectedBadges.earned).toBe(2);
+    expect(expectedBadges.total).toBeLessThan(BADGE_RULES.length);
     await expect(
       summary.locator('[data-parents-summary-badges]'),
     ).toHaveText(
       copy.parents.summaryBadges
-        .replace('{earned}', '2')
-        .replace('{total}', String(BADGE_RULES.length)),
+        .replace('{earned}', String(expectedBadges.earned))
+        .replace('{total}', String(expectedBadges.total)),
     );
 
     const expected: Record<string, [string, string]> = {
@@ -937,6 +957,56 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }));
     expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
     await expect(summary).not.toContainText('—');
+
+    await page.goBack();
+    await expect(
+      page.getByRole('dialog', { name: copy.parents.title }),
+    ).toBeHidden();
+  });
+
+  test('My Trophies and Parents Corner show the same badge count', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-17' },
+          celebrated: ['first-story'],
+        }),
+      );
+    });
+    await page.goto('/');
+
+    // Earned badge on the kid's My Trophies screen.
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    const trophyCount = trophies.locator('[data-trophy-earned-count]');
+    await expect(trophyCount).toHaveText(/^\d+ of \d+$/);
+    const trophyText = (await trophyCount.innerText()).trim();
+    const [earnedText, totalText] = trophyText.split(' of ');
+    expect(earnedText).toBe('1');
+    expect(Number(totalText)).toBeLessThan(BADGE_RULES.length);
+
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+
+    // Grown-ups see the same `X of Y` for the same visible badge list.
+    await unlockParents(page);
+    await expect(
+      page.locator('[data-parents-summary-badges]'),
+    ).toHaveText(
+      copy.parents.summaryBadges
+        .replace('{earned}', earnedText)
+        .replace('{total}', totalText),
+    );
 
     await page.goBack();
     await expect(

@@ -10,6 +10,7 @@ import {
   evaluateBadges,
   loadBadgeDates,
   loadProgressSnapshot,
+  visibleBadges,
 } from '../content/progress';
 import {
   READING_LEVELS,
@@ -208,11 +209,13 @@ export function ParentsGate({
     let cancelled = false;
     const loadSummary = async () => {
       const stats = calculateProgress(await loadProgressSnapshot());
-      const badges = evaluateBadges(stats, loadBadgeDates());
+      const visible = visibleBadges(
+        evaluateBadges(stats, loadBadgeDates()),
+      );
       if (cancelled) return;
       setSummary({
-        badgesEarned: badges.filter((badge) => badge.earned).length,
-        badgeTotal: badges.length,
+        badgesEarned: visible.earned,
+        badgeTotal: visible.total,
         stories: stats.stories.total,
         stars: stats.quizStars,
         cards: stats.factCards,
