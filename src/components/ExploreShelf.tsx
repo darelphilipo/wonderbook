@@ -424,6 +424,8 @@ export function ExploreShelf({
             playSound('tap');
             void hapticTap();
             setCategory('all');
+            // T-FIX21: a shelf and My favorites never hide each other's stories.
+            setFavoritesOnly(false);
             nextPickRound();
           }}
         >
@@ -455,6 +457,9 @@ export function ExploreShelf({
                 playSound('tap');
                 void hapticTap();
                 setCategory(id);
+                // T-FIX21: picking a shelf shows every story on it, so My
+                // favorites turns off instead of stacking a second filter.
+                setFavoritesOnly(false);
                 nextPickRound();
               }}
             >
@@ -489,7 +494,10 @@ export function ExploreShelf({
           onClick={() => {
             playSound('tap');
             void hapticTap();
+            // T-FIX21: My favorites shows every saved story, so the shelf goes
+            // back to All. Turning a shelf on later turns favorites off.
             setFavoritesOnly((current) => !current);
+            setCategory('all');
             nextPickRound();
           }}
         >

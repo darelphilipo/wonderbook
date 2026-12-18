@@ -2113,6 +2113,48 @@ test.describe('WonderBook explore feature', () => {
     await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
   });
 
+  test('My favorites shows every saved story, whatever shelf was picked', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const favorites = shelf.locator('.shelf__fav-filter');
+    const allChip = shelf.locator('.shelf-cat[data-category="all"]');
+    const historyChip = shelf.locator('.shelf-cat[data-category="history"]');
+    const animalsChip = shelf.locator('.shelf-cat[data-category="animals"]');
+    const blueWhale = shelf.locator('[data-article-card="blue-whale"]');
+
+    // A kid hearts Blue Whale, then walks over to the History shelf.
+    await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
+    await expect(
+      shelf.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await historyChip.click();
+    await expect(historyChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(blueWhale).toHaveCount(0);
+
+    // T-FIX21: My favorites now shows every saved story, not an empty shelf.
+    await favorites.click();
+    await expect(favorites).toHaveAttribute('aria-pressed', 'true');
+    await expect(blueWhale).toBeVisible();
+    await expect(allChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(historyChip).toHaveAttribute('aria-pressed', 'false');
+    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-results]')).toHaveText(
+      copy.explore.resultOne,
+    );
+
+    // Turning a shelf back on turns My favorites off, so the shelf is full.
+    await animalsChip.click();
+    await expect(animalsChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(favorites).toHaveAttribute('aria-pressed', 'false');
+    await expect(blueWhale).toBeVisible();
+    await expect(
+      shelf.locator(`[data-article-card="${STARTER_ARTICLES[0].id}"]`),
+    ).toHaveCount(1);
+  });
+
   test('Rex pops in once on Word to know and guide an empty search', async ({
     page,
   }, testInfo) => {
