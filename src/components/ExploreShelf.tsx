@@ -37,14 +37,18 @@ import {
   loadFavorites,
   loadReadIds,
   loadReaderSettings,
+  loadScholarReadIds,
   loadSurpriseIds,
+  markScholarRead,
   markStoryRead,
   pickSurpriseStory,
+  quizForTier,
   readerBody,
   relatedStories,
   saveFavorites,
   saveReadIds,
   saveReaderSettings,
+  saveScholarReadIds,
   saveSurpriseIds,
   type ExploreArticle,
   type ExploreCategory,
@@ -181,6 +185,13 @@ export function ExploreShelf({
       saveReadIds(next);
       return next;
     });
+  }, []);
+
+  // T-SCHOLAR1b: remember Scholar-version reads for the Deep Diver badge.
+  const recordScholarRead = useCallback((id: string) => {
+    const current = loadScholarReadIds();
+    const next = markScholarRead(current, id);
+    if (next !== current) saveScholarReadIds(next);
   }, []);
 
   const surpriseMe = () => {
@@ -525,6 +536,7 @@ export function ExploreShelf({
           isRead={readIds.includes(activeArticle.id)}
           onToggleFavorite={() => toggleFavorite(activeArticle.id)}
           onMarkRead={markRead}
+          onMarkScholarRead={recordScholarRead}
           onOpenArticle={showArticle}
           onClose={closeArticle}
         />
@@ -546,6 +558,7 @@ type ArticleReaderProps = {
   isRead: boolean;
   onToggleFavorite: () => void;
   onMarkRead: (id: string) => void;
+  onMarkScholarRead: (id: string) => void;
   onOpenArticle: (id: string) => void;
   onClose: () => void;
 };
@@ -557,6 +570,7 @@ function ArticleReader({
   isRead,
   onToggleFavorite,
   onMarkRead,
+  onMarkScholarRead,
   onOpenArticle,
   onClose,
 }: ArticleReaderProps) {
@@ -571,6 +585,9 @@ function ArticleReader({
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
+  const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
+  const showScholarOffer =
+    readingLevel === 'explorer' && storyRead && !scholarPreview;
 
   // T-FIX13: the kid's own tap on "I read it!" marks the story read. The list
   // only grows, so a finished story never goes back to unread.
@@ -578,9 +595,11 @@ function ArticleReader({
     if (readRef.current) return;
     readRef.current = true;
     setStoryRead(true);
+    // T-SCHOLAR1b: a story finished in Scholar mode counts for Deep Diver.
+    if (readerTier === 'scholar') onMarkScholarRead(article.id);
     playSound('celebration');
     onMarkRead(article.id);
-  }, [article.id, onMarkRead]);
+  }, [article.id, onMarkRead, onMarkScholarRead, readerTier]);
 
   // A story swap should not leave the text-size popover or a photo lightbox
   // open over the new one.
@@ -614,9 +633,6 @@ function ArticleReader({
   const lastScale = READER_FONT_SCALES.length - 1;
   const clampedScale = Math.min(Math.max(scaleIndex, 0), lastScale);
   const scale = READER_FONT_SCALES[clampedScale];
-  const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
-  const showScholarOffer =
-    readingLevel === 'explorer' && storyRead && !scholarPreview;
 
   // T-SCHOLAR1a: let an Explorer kid peek at the richer version in the same
   // reader, then jump back to the top without changing the saved level.
@@ -624,6 +640,8 @@ function ArticleReader({
     playSound('tap');
     void hapticTap();
     const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
+    // T-SCHOLAR1b: trying the Scholar version counts as a Scholar read.
+    onMarkScholarRead(article.id);
     setScholarPreview(true);
     window.requestAnimationFrame(() => {
       body?.scrollTo({ top: 0 });
@@ -635,6 +653,7 @@ function ArticleReader({
     : format(copy.explore.saveFavorite, { title: article.title });
 
   const nextStories = relatedStories(article);
+  const quizQuestions = quizForTier(article, readerTier);
 
   return (
     <>
@@ -841,11 +860,11 @@ function ArticleReader({
           </section>
         )}
 
-        {article.quiz && article.quiz.length > 0 && (
+        {quizQuestions.length > 0 && (
           <QuickQuiz
-            key={article.id}
+            key={`${article.id}-${readerTier}`}
             articleId={article.id}
-            questions={article.quiz}
+            questions={quizQuestions}
           />
         )}
 

@@ -19,6 +19,7 @@ import {
   EXPLORE_CATEGORIES,
   STARTER_ARTICLES,
   loadReadIds,
+  loadScholarReadIds,
   loadStarIds,
 } from './explore';
 
@@ -89,6 +90,8 @@ export type ProgressSnapshot = {
   readIds: string[];
   /** Quiz star story ids from `wonderbook.stars.v1`. */
   starIds: string[];
+  /** Scholar-version reads from `wonderbook.scholar.v1` (T-SCHOLAR1b). */
+  scholarReadIds?: string[];
   /** Saved Fact Cards from `wonderbook.cards.v1`. */
   factCards: number;
   /** Saved drawing pages from the Field Notebook IndexedDB store. */
@@ -125,13 +128,21 @@ export type ProgressStats = {
     shelfTotals: ShelfCounts;
   };
   quizStars: number;
+  scholarStories: number;
   starChart: StarChart;
   factCards: number;
   drawings: number;
   daysExplored: number;
 };
 
-export type BadgeMetric = 'stories' | 'stars' | 'cards' | 'drawings' | 'days' | 'shelf';
+export type BadgeMetric =
+  | 'stories'
+  | 'stars'
+  | 'scholar'
+  | 'cards'
+  | 'drawings'
+  | 'days'
+  | 'shelf';
 
 type BadgeRule = {
   id: BadgeId;
@@ -154,6 +165,7 @@ export const BADGE_IDS = [
   'dinosaurs-expert',
   'first-star',
   'stars-10',
+  'deep-diver',
   'first-drawing',
   'first-card',
   'days-3',
@@ -176,6 +188,7 @@ export const BADGE_RULES: readonly BadgeRule[] = [
   { id: 'dinosaurs-expert', metric: 'shelf', shelf: 'dinosaurs' },
   { id: 'first-star', metric: 'stars', goal: 1 },
   { id: 'stars-10', metric: 'stars', goal: 10 },
+  { id: 'deep-diver', metric: 'scholar', goal: 3 },
   { id: 'first-drawing', metric: 'drawings', goal: 1 },
   { id: 'first-card', metric: 'cards', goal: 1 },
   { id: 'days-3', metric: 'days', goal: 3 },
@@ -282,6 +295,9 @@ export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
     cleanIds(snapshot.readIds).filter((id) => articleIds.has(id)),
   );
   const starIds = cleanIds(snapshot.starIds);
+  const scholar = new Set(
+    cleanIds(snapshot.scholarReadIds ?? []).filter((id) => articleIds.has(id)),
+  );
   const byShelf = emptyShelfCounts();
 
   for (const article of STARTER_ARTICLES) {
@@ -295,6 +311,7 @@ export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
       shelfTotals: shelfTotals(),
     },
     quizStars: starIds.length,
+    scholarStories: scholar.size,
     starChart: buildStarChart(starIds),
     factCards: cleanCount(snapshot.factCards),
     drawings: cleanCount(snapshot.drawings),
@@ -319,6 +336,8 @@ function badgeNumbers(rule: BadgeRule, stats: ProgressStats): {
       return { current: stats.stories.total, goal };
     case 'stars':
       return { current: stats.quizStars, goal };
+    case 'scholar':
+      return { current: stats.scholarStories, goal };
     case 'cards':
       return { current: stats.factCards, goal };
     case 'drawings':
@@ -581,6 +600,7 @@ export async function loadProgressSnapshot(): Promise<ProgressSnapshot> {
   return {
     readIds: loadReadIds(),
     starIds: loadStarIds(),
+    scholarReadIds: loadScholarReadIds(),
     factCards: loadNotebookCards().length,
     drawings: pages.length,
     readingDays: readingDaysFromLog(loadReadingLog().profiles),

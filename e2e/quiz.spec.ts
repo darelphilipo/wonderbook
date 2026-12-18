@@ -16,18 +16,16 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
   });
 
   test('every Starter story ships three grounded kid-safe quiz questions', () => {
-    for (const article of STARTER_ARTICLES) {
-      const quiz = article.quiz ?? [];
-      expect(quiz, article.id).toHaveLength(3);
-      const storyText = [
-        article.body,
-        article.scholarBody,
-        ...article.facts,
-      ].join(' ');
-
-      for (const question of quiz) {
-        expect(question.prompt.trim(), article.id).not.toBe('');
-        expect(question.choices, article.id).toHaveLength(3);
+    const checkQuestions = (
+      articleId: string,
+      storyText: string,
+      questions: { prompt: string; choices: string[]; answer: number; because: string }[],
+      label: string,
+    ) => {
+      expect(questions, `${articleId} ${label}`).toHaveLength(3);
+      for (const question of questions) {
+        expect(question.prompt.trim(), articleId).not.toBe('');
+        expect(question.choices, articleId).toHaveLength(3);
         expect(new Set(question.choices).size, question.prompt).toBe(3);
         expect(question.answer, question.prompt).toBeGreaterThanOrEqual(0);
         expect(question.answer, question.prompt).toBeLessThan(3);
@@ -39,10 +37,31 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
           ...question.choices,
           question.because,
         ]) {
-          expect(text, article.id).not.toContain('—');
-          expect(text.trim(), article.id).not.toBe('');
+          expect(text, articleId).not.toContain('—');
+          expect(text.trim(), articleId).not.toBe('');
         }
       }
+    };
+
+    for (const article of STARTER_ARTICLES) {
+      const quiz = article.quiz ?? [];
+      const storyText = [
+        article.body,
+        article.scholarBody,
+        ...article.facts,
+      ].join(' ');
+      checkQuestions(article.id, storyText, quiz, 'explorer');
+
+      // T-SCHOLAR1b: Scholar quiz swaps exactly one recall question for a
+      // harder why or how question, and keeps the other two intact.
+      const scholarQuiz = article.scholarQuiz ?? [];
+      checkQuestions(article.id, storyText, scholarQuiz, 'scholar');
+      const changed = scholarQuiz.filter(
+        (question, index) =>
+          JSON.stringify(question) !== JSON.stringify(quiz[index]),
+      );
+      expect(changed, article.id).toHaveLength(1);
+      expect(changed[0].prompt, article.id).toMatch(/^(Why|How)\b/);
     }
   });
 
@@ -199,6 +218,64 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(1),
     );
+  });
+
+  test('Scholar kids and Try-the-Scholar get the harder why question and Deep Diver reads are saved', async ({
+    page,
+  }) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const cheetah = STARTER_ARTICLES.find(
+      (article) => article.id === 'cheetah',
+    )!;
+    const scholarKey = 'wonderbook.scholar.v1';
+    const storedScholar = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '[]'),
+        scholarKey,
+      );
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const quiz = reader.locator('[data-reader-quiz]');
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      whale.quiz![0].prompt,
+    );
+
+    // Explorer kids finish the story then try the Scholar version.
+    await reader.locator('[data-read-it]').click();
+    await reader.locator('[data-try-scholar]').click();
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      whale.scholarQuiz![0].prompt,
+    );
+    await expect.poll(storedScholar).toEqual(['blue-whale']);
+
+    // One Back closes the reader instead of leaving the app.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Scholar-level kids open straight into the Scholar quiz, and finishing a
+    // story in Scholar mode records another Deep Diver read.
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await page.reload();
+    await page.locator('[data-article-open="cheetah"]').click();
+    const scholarReader = page.getByRole('dialog', { name: cheetah.title });
+    const scholarQuiz = scholarReader.locator('[data-reader-quiz]');
+    await expect(scholarQuiz.locator('[data-quiz-question]')).toHaveText(
+      cheetah.scholarQuiz![0].prompt,
+    );
+    await scholarReader.locator('[data-read-it]').click();
+    await expect.poll(storedScholar).toEqual(['blue-whale', 'cheetah']);
+    await page.goBack();
+    await expect(scholarReader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
   test('Try again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({

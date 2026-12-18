@@ -59,6 +59,12 @@ export type ExploreArticle = {
   /** Optional Quick Quiz shown at the end of the story (T6a). */
   quiz?: QuizQuestion[];
   /**
+   * Optional Scholar quiz (T-SCHOLAR1b): the same three questions with one
+   * harder why or how question swapped in place of a recall question.
+   * Falls back to `quiz` when a pack only ships one tier.
+   */
+  scholarQuiz?: QuizQuestion[];
+  /**
    * Optional file name inside `public/media/articles/`. Starter stories ship
    * `<id>.webp`, so a generated T14a/T14b pack can point at any bundled plate
    * without touching the shelf UI. Never a remote URL: Explore stays offline.
@@ -779,10 +785,212 @@ const STARTER_QUIZZES: Record<string, QuizQuestion[]> = {
   ],
 };
 
-/** Bundled Starter stories with their Quick Quiz attached. */
+/**
+ * One harder why or how question per Starter story (T-SCHOLAR1b). `index`
+ * points at the recall question it replaces in Scholar mode; the other two
+ * questions stay the same. Every `because` is still an exact sentence from
+ * the story text or quick facts.
+ */
+type ScholarQuizSwap = { index: number; question: QuizQuestion };
+
+const STARTER_SCHOLAR_SWAPS: Record<string, ScholarQuizSwap> = {
+  'blue-whale': {
+    index: 0,
+    question: {
+      prompt: 'How does a blue whale get food from the sea?',
+      choices: [
+        'It uses baleen plates to sieve krill',
+        'It chews fish with sharp teeth',
+        'It catches krill with its tail',
+      ],
+      answer: 0,
+      because:
+        'Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day.',
+    },
+  },
+  'emperor-penguin': {
+    index: 0,
+    question: {
+      prompt:
+        'Why do emperor penguins take turns standing on the outside edge?',
+      choices: [
+        'So every bird shares the coldest spot',
+        'So they can hide from seals',
+        'So chicks can learn to swim',
+      ],
+      answer: 0,
+      because:
+        'huddling in rotating groups so each bird takes a turn on the freezing outside edge.',
+    },
+  },
+  axolotl: {
+    index: 0,
+    question: {
+      prompt: 'Why do scientists study axolotls so closely?',
+      choices: [
+        'They can regrow limbs and heart muscle',
+        'They live in every ocean',
+        'They can fly between lakes',
+      ],
+      answer: 0,
+      because:
+        'Their ability to regrow limbs, spinal cord tissue and even heart muscle makes them a focus for medical research.',
+    },
+  },
+  cheetah: {
+    index: 0,
+    question: {
+      prompt: 'How does a cheetah steer while it sprints?',
+      choices: [
+        'Its long tail works like a steering wheel',
+        'Its spots keep it straight',
+        'Its claws grip the sand',
+      ],
+      answer: 0,
+      because: 'Its long tail works like a steering wheel.',
+    },
+  },
+  'saturn-rings': {
+    index: 0,
+    question: {
+      prompt: 'Why do Saturn’s rings stay in thin bands?',
+      choices: [
+        'Gravity shapes them as they orbit',
+        'Wind blows them flat',
+        'Ice melts and refreezes',
+      ],
+      answer: 0,
+      because:
+        'Saturn’s rings are made of billions of ice fragments, from dust grains to boulders the size of a bus, all orbiting in thin bands shaped by gravity.',
+    },
+  },
+  'moon-footprints': {
+    index: 1,
+    question: {
+      prompt: 'Why do boot prints on the Moon stay sharp for so long?',
+      choices: [
+        'The Moon has no wind or rain to smooth them',
+        'The dust freezes hard at night',
+        'Astronauts painted them again',
+      ],
+      answer: 0,
+      because:
+        'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface.',
+    },
+  },
+  'olympus-mons': {
+    index: 1,
+    question: {
+      prompt:
+        'Why is Olympus Mons so much bigger than volcanoes on Earth?',
+      choices: [
+        'Mars has no drifting plates, so lava piled up in one spot',
+        'Mars has stronger gravity',
+        'Mars has more rain',
+      ],
+      answer: 0,
+      because:
+        'Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years.',
+    },
+  },
+  'honeybee-dance': {
+    index: 0,
+    question: {
+      prompt: 'How does a honeybee show the way to flowers in the dark?',
+      choices: [
+        'It dances at an angle from vertical',
+        'It hums a loud song',
+        'It taps the hive wall',
+      ],
+      answer: 0,
+      because:
+        'The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are.',
+    },
+  },
+  'great-wall': {
+    index: 0,
+    question: {
+      prompt:
+        'How did soldiers pass warnings faster than a rider could travel?',
+      choices: [
+        'They used smoke by day and fire by night',
+        'They sent fast horses',
+        'They rang bells in every tower',
+      ],
+      answer: 0,
+      because:
+        'Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel.',
+    },
+  },
+  'pyramids-of-giza': {
+    index: 1,
+    question: {
+      prompt: 'How did builders make it easier to drag heavy stones?',
+      choices: [
+        'They dragged sledges along ramps and wet the sand',
+        'They rolled stones on round logs',
+        'They lifted stones with rope nets',
+      ],
+      answer: 0,
+      because:
+        'Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
+    },
+  },
+  petra: {
+    index: 0,
+    question: {
+      prompt: 'How did a desert city like Petra get water all year?',
+      choices: [
+        'Channels and cisterns caught flash floods',
+        'Deep wells were dug in the cliffs',
+        'Traders carried water in jars',
+      ],
+      answer: 0,
+      because:
+        'A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
+    },
+  },
+  'roman-aqueducts': {
+    index: 0,
+    question: {
+      prompt: 'Why could Roman aqueducts use such a gentle slope?',
+      choices: [
+        'Water flowed downhill on its own the whole way',
+        'Pumps pushed the water along',
+        'Workers carried water up the hills',
+      ],
+      answer: 0,
+      because:
+        'The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
+    },
+  },
+};
+
+/** Bundled Starter stories with their Explorer and Scholar Quick Quizzes. */
 export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
-  (article) => ({ ...article, quiz: STARTER_QUIZZES[article.id] }),
+  (article) => {
+    const quiz = STARTER_QUIZZES[article.id] ?? [];
+    const swap = STARTER_SCHOLAR_SWAPS[article.id];
+    const scholarQuiz = swap
+      ? quiz.map((question, index) =>
+          index === swap.index ? swap.question : question,
+        )
+      : quiz;
+    return { ...article, quiz, scholarQuiz };
+  },
 );
+
+/** Pick the Explorer or Scholar quiz for the reader's current tier. */
+export function quizForTier(
+  article: ExploreArticle,
+  tier: ReadingLevel,
+): QuizQuestion[] {
+  const base = article.quiz ?? [];
+  if (tier === 'scholar' && article.scholarQuiz?.length) {
+    return article.scholarQuiz;
+  }
+  return base;
+}
 
 /**
  * One bundled story in Today's Discovery rotation, with its own photo,
@@ -929,6 +1137,44 @@ export function saveReadIds(ids: string[]): void {
 export function markStoryRead(readIds: string[], id: string): string[] {
   if (!ARTICLE_IDS.has(id) || readIds.includes(id)) return readIds;
   return [...readIds, id];
+}
+
+const SCHOLAR_READ_KEY = 'wonderbook.scholar.v1';
+
+/** Story ids the kid read in Scholar mode, dropping unknown or duplicate ones. */
+export function loadScholarReadIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(SCHOLAR_READ_KEY);
+    if (!raw) return [];
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    const seen = new Set<string>();
+    return parsed.filter((id): id is string => {
+      if (typeof id !== 'string' || !ARTICLE_IDS.has(id) || seen.has(id)) {
+        return false;
+      }
+      seen.add(id);
+      return true;
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function saveScholarReadIds(ids: string[]): void {
+  try {
+    window.localStorage.setItem(SCHOLAR_READ_KEY, JSON.stringify(ids));
+  } catch {
+    // Storage unavailable: keep this session usable, just don't persist.
+  }
+}
+
+/** Adds a Scholar-version read to the list. Like `read.v1`, it only grows. */
+export function markScholarRead(ids: string[], id: string): string[] {
+  if (!ARTICLE_IDS.has(id) || ids.includes(id)) return ids;
+  return [...ids, id];
 }
 
 const SURPRISE_KEY = 'wonderbook.surprise.v1';

@@ -814,6 +814,36 @@ test.describe('WonderBook progress model', () => {
     );
   });
 
+  test('Scholar-version reads count toward the Deep Diver badge', () => {
+    const ids = [animals[0].id, animals[1].id, animals[2].id];
+    const three = calculateProgress({ ...EMPTY, scholarReadIds: ids });
+    expect(three.scholarStories).toBe(3);
+    const earned = evaluateBadges(three).find(
+      (badge) => badge.id === 'deep-diver',
+    );
+    expect(earned?.goal).toBe(3);
+    expect(earned?.earned).toBe(true);
+    expect(earned?.remaining).toBe(0);
+
+    const two = calculateProgress({
+      ...EMPTY,
+      readIds: [ids[0], ids[1]],
+      scholarReadIds: ids.slice(0, 2),
+    });
+    const notYet = evaluateBadges(two).find(
+      (badge) => badge.id === 'deep-diver',
+    );
+    expect(notYet?.earned).toBe(false);
+    expect(notYet?.remaining).toBe(1);
+
+    // Unknown story ids never count toward the badge.
+    const ghost = calculateProgress({
+      ...EMPTY,
+      scholarReadIds: ['not-a-story', '', ids[0]],
+    });
+    expect(ghost.scholarStories).toBe(1);
+  });
+
   test('badge copy is short, simple and free of em dashes', () => {
     for (const rule of BADGE_RULES) {
       const badge = copy.progress.badges[rule.id];

@@ -230,6 +230,13 @@
         "unitOne": "star",
         "unitMany": "stars"
       },
+      "deep-diver": {
+        "title": "Deep Diver",
+        "hint": "Read 3 stories in Scholar mode",
+        "praise": "You read 3 stories in Scholar mode!",
+        "unitOne": "scholar story",
+        "unitMany": "scholar stories"
+      },
       "first-drawing": {
         "title": "First Drawing",
         "hint": "Make your first drawing",

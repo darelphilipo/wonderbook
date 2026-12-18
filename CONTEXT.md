@@ -21,7 +21,7 @@
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
-  - `wonderbook.read.v1` (`src/content/explore.ts`): read story IDs from kid's `I read it!` tap, only grows.
+  - `wonderbook.read.v1` / `wonderbook.scholar.v1` (`src/content/explore.ts`): finished story IDs and Scholar-version reads, only grow.
   - `wonderbook.surprise.v1` (`src/content/explore.ts`): Surprise Me cycle IDs (shared with T-RECO1).
   - `wonderbook.stars.v1` (`src/content/explore.ts`): saved Quick Quiz story star IDs.
   - `wonderbook.reader.v1`: `{ scaleIndex }` (`0.9 / 1 / 1.15 / 1.3 rem`).
@@ -32,11 +32,11 @@
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints on first root Back, exits on quick second. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back`, 56px X; `page` has no backdrop, sits below header/beside rail.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader (`ExploreShelf.tsx`, `DiscoveryStory.tsx`, `content/explore.ts`):** 12 Starter stories; daily Discovery `page` Modal; word-search; favorites; Surprise Me; reader; `I read it!` unlocks `Try the Scholar version` (`scholarBody`, saved level stays); `photoFocus`, one Rex.
-- **Quick Quiz:** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
+- **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label (`Field Notebook` aria-label); autosave, 60 pages, Fact Cards.
 - **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log with read-only badges/stats summary, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars in simple words after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
-- **Progress & Trophies:** 16 badges; star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; one-a-day Welcome Back card on Explore.
+- **Progress & Trophies:** 17 badges (incl. Deep Diver from Scholar reads); star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; one-a-day Welcome Back card on Explore.
 - **Content (T14a-1/3):** scripts/fetch-starter-sources.mjs caches wiki texts/media (.content-cache/, offline); scripts/validate-content.mjs in build gates licenses, attribution, em dashes, links, readability, related/tags, kid-safety.

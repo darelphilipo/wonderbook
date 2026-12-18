@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  Anchor,
   ArrowLeft,
   BookOpen,
   Books,
@@ -44,6 +45,7 @@ const BADGE_ICONS = {
   'dinosaurs-expert': Footprints,
   'first-star': Star,
   'stars-10': Medal,
+  'deep-diver': Anchor,
   'first-drawing': PaintBrush,
   'first-card': NotePencil,
   'days-3': Sun,
