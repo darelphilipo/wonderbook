@@ -23,6 +23,8 @@ export type NotebookCard = {
   createdAt: number;
   /** T9c-2: optional saved drawing page id used as the card picture. */
   pageId?: string;
+  /** T9c-3b: optional bundled story photo file used as the card picture. */
+  photo?: string;
 };
 
 export type NotebookCardDraft = {
@@ -32,6 +34,7 @@ export type NotebookCardDraft = {
   habitat: string;
   funFact: string;
   pageId?: string;
+  photo?: string;
 };
 
 type CardStore = {
@@ -59,6 +62,14 @@ function cleanText(value: unknown, maxLength: number): string {
     : '';
 }
 
+/** Only a plain bundled photo file name is allowed, never a path or URL. */
+function cleanPhoto(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const file = value.trim();
+  if (file.length > 120) return '';
+  return /^[A-Za-z0-9_-]+\.(webp|jpg|jpeg|png)$/i.test(file) ? file : '';
+}
+
 function normalizeCard(value: unknown): NotebookCard | null {
   if (!isRecord(value)) return null;
   const id = cleanText(value.id, 80);
@@ -71,6 +82,7 @@ function normalizeCard(value: unknown): NotebookCard | null {
       ? value.createdAt
       : Date.now();
   const pageId = cleanText(value.pageId, 80);
+  const photo = cleanPhoto(value.photo);
   return {
     id,
     title,
@@ -80,6 +92,7 @@ function normalizeCard(value: unknown): NotebookCard | null {
     funFact: cleanText(value.funFact, 180),
     createdAt,
     ...(pageId ? { pageId } : {}),
+    ...(photo ? { photo } : {}),
   };
 }
 
@@ -125,6 +138,7 @@ export function createNotebookCard(draft: NotebookCardDraft): NotebookCard {
   const now = Date.now();
   cardSequence += 1;
   const pageId = cleanText(draft.pageId, 80);
+  const photo = cleanPhoto(draft.photo);
   return {
     id: `card-${now.toString(36)}-${cardSequence.toString(36)}`,
     title: cleanText(draft.title, 40),
@@ -134,6 +148,7 @@ export function createNotebookCard(draft: NotebookCardDraft): NotebookCard {
     funFact: cleanText(draft.funFact, 180),
     createdAt: now,
     ...(pageId ? { pageId } : {}),
+    ...(photo ? { photo } : {}),
   };
 }
 

@@ -107,9 +107,17 @@ export type ExploreArticle = {
  * `public/media/articles/attribution.json`.
  */
 export function articlePhotoSrc(article: ExploreArticle): string {
-  return `${assetBase()}media/articles/${
-    article.photo ?? `${article.id}.webp`
-  }`;
+  return storyPhotoSrc(articlePhotoFile(article));
+}
+
+/** Photo file name for a story, saved on a card so its photo can be shown. */
+export function articlePhotoFile(article: ExploreArticle): string {
+  return article.photo ?? `${article.id}.webp`;
+}
+
+/** Local photo path for a bundled story photo file name. */
+export function storyPhotoSrc(file: string): string {
+  return `${assetBase()}media/articles/${file}`;
 }
 
 /** Vite serves assets from a base URL; tests importing content run without it. */

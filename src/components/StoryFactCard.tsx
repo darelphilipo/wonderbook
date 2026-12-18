@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import type { ExploreArticle } from '../content/explore';
+import {
+  articlePhotoAlt,
+  articlePhotoFile,
+  articlePhotoSrc,
+  type ExploreArticle,
+} from '../content/explore';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -38,6 +43,7 @@ export function StoryFactCard({
   const [size, setSize] = useState(3);
   const [habitat, setHabitat] = useState(article.habitat ?? '');
   const [fact, setFact] = useState(article.facts[0] ?? '');
+  const [usePhoto, setUsePhoto] = useState(true);
   const [error, setError] = useState(false);
 
   const pickFact = (next: string) => {
@@ -54,6 +60,7 @@ export function StoryFactCard({
       size,
       habitat,
       funFact: fact,
+      photo: usePhoto ? articlePhotoFile(article) : undefined,
     });
     playSound(saved ? 'favorite-on' : 'tap');
     void hapticTap();
@@ -96,6 +103,36 @@ export function StoryFactCard({
             {copy.notebook.cardSaveFailed}
           </p>
         )}
+
+        <div className="notebook__card-picture story-card__photo">
+          <span className="notebook__field-label">
+            {copy.explore.factCardPhotoLabel}
+          </span>
+          <img
+            className="notebook__card-preview"
+            data-story-fact-card-preview
+            data-enabled={usePhoto}
+            src={articlePhotoSrc(article)}
+            alt={articlePhotoAlt(article)}
+          />
+          <button
+            type="button"
+            role="switch"
+            aria-checked={usePhoto}
+            className="notebook__switch"
+            data-story-fact-card-use-photo
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              setUsePhoto((value) => !value);
+            }}
+          >
+            <span className="notebook__switch-track" aria-hidden="true">
+              <span className="notebook__switch-thumb" />
+            </span>
+            <span>{copy.explore.factCardUsePhoto}</span>
+          </button>
+        </div>
 
         <label className="notebook__field">
           <span className="notebook__field-label">

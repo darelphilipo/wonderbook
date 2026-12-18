@@ -14,6 +14,7 @@ import {
   removeNotebookPage,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
+import { storyPhotoSrc } from '../content/explore';
 import { Modal } from './Modal';
 
 type Entry =
@@ -278,7 +279,10 @@ export function MyEntries({
                 const picturePage = card.pageId
                   ? pages.find((page) => page.id === card.pageId)
                   : undefined;
-                const picture = picturePage?.thumbnail ?? '';
+                const drawingPicture = picturePage?.thumbnail ?? '';
+                const storyPhoto = !drawingPicture ? (card.photo ?? '') : '';
+                const picture =
+                  drawingPicture || (storyPhoto ? storyPhotoSrc(storyPhoto) : '');
                 return (
                   <li
                     key={card.id}
@@ -291,8 +295,13 @@ export function MyEntries({
                       <img
                         className="entries__card-picture"
                         data-entry-card-picture={card.id}
+                        data-card-photo={storyPhoto ? 'true' : undefined}
                         src={picture}
-                        alt={copy.notebook.cardPictureAlt}
+                        alt={
+                          storyPhoto
+                            ? copy.notebook.cardStoryPhotoAlt
+                            : copy.notebook.cardPictureAlt
+                        }
                       />
                     ) : (
                       <span

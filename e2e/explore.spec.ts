@@ -3443,6 +3443,35 @@ test.describe('WonderBook explore feature', () => {
       name: copy.explore.factCardTitle,
     });
     await expect(cardDialog).toBeVisible();
+
+    // T9c-3b: the story photo is previewed with a 56px switch on by default.
+    const photoPreview = cardDialog.locator('[data-story-fact-card-preview]');
+    await expect(photoPreview).toBeVisible();
+    await expect(photoPreview).toHaveAttribute('data-enabled', 'true');
+    expect(await photoPreview.getAttribute('src')).toMatch(
+      /\/media\/articles\/blue-whale\.webp$/,
+    );
+    await expect(photoPreview).toHaveAttribute('alt', story.photoAlt!);
+    await expect
+      .poll(() =>
+        photoPreview.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    const photoToggle = cardDialog.locator('[data-story-fact-card-use-photo]');
+    await expect(photoToggle).toBeVisible();
+    await expect(photoToggle).toHaveAttribute('aria-checked', 'true');
+    await expect(photoToggle).toContainText(copy.explore.factCardUsePhoto);
+    const photoToggleBox = await photoToggle.boundingBox();
+    expect(photoToggleBox).not.toBeNull();
+    expect(photoToggleBox!.width).toBeGreaterThanOrEqual(56);
+    expect(photoToggleBox!.height).toBeGreaterThanOrEqual(56);
+    await photoToggle.click();
+    await expect(photoToggle).toHaveAttribute('aria-checked', 'false');
+    await expect(photoPreview).toHaveAttribute('data-enabled', 'false');
+    await photoToggle.click();
+    await expect(photoToggle).toHaveAttribute('aria-checked', 'true');
+    await expect(photoPreview).toHaveAttribute('data-enabled', 'true');
+
     await expect(
       cardDialog.locator('[data-story-fact-card-name]'),
     ).toHaveValue(story.title);
@@ -3488,6 +3517,7 @@ test.describe('WonderBook explore feature', () => {
       speed: 2,
       size: 4,
       funFact: story.facts[1],
+      photo: 'blue-whale.webp',
     });
 
     // Back closes the card one level and returns to the story.
@@ -3496,6 +3526,21 @@ test.describe('WonderBook explore feature', () => {
     await page.goBack();
     await expect(cardDialog).toBeHidden();
     await expect(reader).toBeVisible();
+
+    // Saving with the photo switch off stores no story photo.
+    await makeCard.click();
+    await expect(cardDialog).toBeVisible();
+    await expect(photoToggle).toHaveAttribute('aria-checked', 'true');
+    await photoToggle.click();
+    await expect(photoToggle).toHaveAttribute('aria-checked', 'false');
+    await cardDialog.locator('[data-story-fact-card-save]').click();
+    await expect(cardDialog).toBeHidden();
+    const cardsOff = await page.evaluate(() => {
+      const raw = window.localStorage.getItem('wonderbook.cards.v1');
+      return raw ? JSON.parse(raw).cards : [];
+    });
+    expect(cardsOff).toHaveLength(2);
+    expect(cardsOff[1].photo).toBeUndefined();
 
     // A second Back leaves the story for the shelf.
     await page.goBack();

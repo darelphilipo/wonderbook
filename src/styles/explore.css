@@ -2352,6 +2352,11 @@
   opacity: 0.5;
 }
 
+.story-card__photo .notebook__card-preview {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
 .notebook__switch {
   display: flex;
   align-items: center;
@@ -2565,6 +2570,10 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-sm);
   background: var(--surface-sunk);
+}
+
+.entries__card-picture[data-card-photo='true'] {
+  object-fit: cover;
 }
 
 .entries__card-medallion {

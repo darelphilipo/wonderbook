@@ -36,6 +36,7 @@ const savedEntries = [
     habitat: 'Open ocean',
     funFact: 'It is the biggest animal on Earth.',
     createdAt: 2000,
+    photo: 'blue-whale.webp',
   },
 ];
 
@@ -929,11 +930,41 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(whale).toContainText('Blue Whale');
     await expect(snow.locator('[data-filled="true"]')).toHaveCount(6);
 
-    // Older cards without a saved drawing show a soft medallion instead.
+    // Older cards without any picture show a soft medallion instead.
     await expect(
       snow.locator('[data-entry-card-medallion="card-1"]'),
     ).toBeVisible();
     await expect(snow.locator('[data-entry-card-picture]')).toHaveCount(0);
+
+    // T9c-3b: a card with a story photo shows it above the stats.
+    const whalePhoto = whale.locator('[data-entry-card-picture]');
+    await expect(whalePhoto).toBeVisible();
+    await expect(whalePhoto).toHaveAttribute('data-card-photo', 'true');
+    expect(await whalePhoto.getAttribute('src')).toMatch(
+      /\/media\/articles\/blue-whale\.webp$/,
+    );
+    await expect(whalePhoto).toHaveAttribute(
+      'alt',
+      copy.notebook.cardStoryPhotoAlt,
+    );
+    await expect(
+      whale.locator('[data-entry-card-medallion]'),
+    ).toHaveCount(0);
+    await expect
+      .poll(() =>
+        whalePhoto.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBe(800);
+    const whalePhotoAboveStats = await whale.evaluate((node) => {
+      const img = node.querySelector('[data-entry-card-picture]');
+      const stats = node.querySelector('.entries__stats');
+      if (!img || !stats) return false;
+      return (
+        img.getBoundingClientRect().bottom <=
+        stats.getBoundingClientRect().top + 1
+      );
+    });
+    expect(whalePhotoAboveStats).toBe(true);
 
     // card-2 is newer (createdAt 2000), so it must render above card-1 (1000).
     const listed = await page
