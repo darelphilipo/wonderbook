@@ -992,6 +992,19 @@
   flex: none;
 }
 
+/* ---------- Reader: Try the Scholar version (T-SCHOLAR1a) ---------- */
+
+.reader__scholar {
+  max-width: 640px;
+  margin: 12px auto 0;
+}
+
+.reader__scholar-btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: var(--text-md);
+}
+
 /* ---------- Reader: Quick Quiz (T6a) ---------- */
 
 .reader__quiz {

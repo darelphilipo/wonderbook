@@ -1116,6 +1116,126 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
   });
 
+  test('Explorer kids can try the Scholar version after finishing a story without changing their level', async ({
+    page,
+  }) => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const cheetah = STARTER_ARTICLES.find(
+      (article) => article.id === 'cheetah',
+    )!;
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const openStory = async (id: string, title: string) => {
+      await shelf
+        .locator(`[data-article-card="${id}"] [data-article-open]`)
+        .click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    let dialog = await openStory(whale.id, whale.title);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(whale.body);
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+
+    // Finishing the story reveals the Scholar offer under I read it!.
+    await dialog.locator('[data-read-it]').click();
+    const offer = dialog.locator('[data-try-scholar]');
+    await expect(offer).toBeVisible();
+    await expect(offer).toHaveText(copy.explore.tryScholar);
+    expect(copy.explore.tryScholar).not.toContain('—');
+
+    const readBox = await dialog
+      .locator('[data-reader-read-it]')
+      .boundingBox();
+    const offerBox = await offer.boundingBox();
+    const nextBox = await dialog.locator('[data-reader-next]').boundingBox();
+    expect(readBox).not.toBeNull();
+    expect(offerBox).not.toBeNull();
+    expect(nextBox).not.toBeNull();
+    expect(offerBox!.width).toBeGreaterThanOrEqual(56);
+    expect(offerBox!.height).toBeGreaterThanOrEqual(56);
+    expect(offerBox!.y).toBeGreaterThanOrEqual(
+      readBox!.y + readBox!.height - 1,
+    );
+    expect(nextBox!.y).toBeGreaterThanOrEqual(
+      offerBox!.y + offerBox!.height - 1,
+    );
+
+    // Tapping it swaps the same reader to Scholar text, jumps to the top and
+    // hides the offer, while the saved Explorer level stays untouched.
+    const bodyScroll = dialog.locator('[data-modal-body]');
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    expect(await bodyScroll.evaluate((node) => node.scrollTop)).toBeGreaterThan(
+      0,
+    );
+    await offer.click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(
+      whale.scholarBody,
+    );
+    await expect(dialog.locator('[data-reader-scholar]')).toHaveAttribute(
+      'data-reader-scholar',
+      'true',
+    );
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+
+    const saved = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.preferences.v1') ?? '{}',
+      ),
+    );
+    expect(saved.readingLevel).toBe('explorer');
+
+    // Back steps out one level; the next story still opens in Explorer text.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    dialog = await openStory(cheetah.id, cheetah.title);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(cheetah.body);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // Scholar-level kids follow the grown-up's level and get no extra button.
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await page.reload();
+    await expect(shelf).toBeVisible();
+    dialog = await openStory(whale.id, whale.title);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(dialog.locator('[data-reader-body]')).toHaveText(
+      whale.scholarBody,
+    );
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text', async ({
     page,
   }) => {

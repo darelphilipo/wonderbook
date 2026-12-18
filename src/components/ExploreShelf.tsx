@@ -566,9 +566,11 @@ function ArticleReader({
   const [sizeOpen, setSizeOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [storyRead, setStoryRead] = useState(isRead);
+  const [scholarPreview, setScholarPreview] = useState(false);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
   const readRef = useRef(isRead);
+  const readerRef = useRef<HTMLDivElement>(null);
 
   // T-FIX13: the kid's own tap on "I read it!" marks the story read. The list
   // only grows, so a finished story never goes back to unread.
@@ -587,6 +589,7 @@ function ArticleReader({
     setStoryRead(isRead);
     setSizeOpen(false);
     setPhotoOpen(false);
+    setScholarPreview(false);
   }, [article.id]);
 
   useEffect(() => {
@@ -611,6 +614,21 @@ function ArticleReader({
   const lastScale = READER_FONT_SCALES.length - 1;
   const clampedScale = Math.min(Math.max(scaleIndex, 0), lastScale);
   const scale = READER_FONT_SCALES[clampedScale];
+  const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
+  const showScholarOffer =
+    readingLevel === 'explorer' && storyRead && !scholarPreview;
+
+  // T-SCHOLAR1a: let an Explorer kid peek at the richer version in the same
+  // reader, then jump back to the top without changing the saved level.
+  const tryScholarVersion = () => {
+    playSound('tap');
+    void hapticTap();
+    const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
+    setScholarPreview(true);
+    window.requestAnimationFrame(() => {
+      body?.scrollTo({ top: 0 });
+    });
+  };
 
   const favoriteLabel = isFavorite
     ? format(copy.explore.removeFavorite, { title: article.title })
@@ -730,7 +748,9 @@ function ArticleReader({
       }
     >
       <div
+        ref={readerRef}
         className="reader"
+        data-reader-scholar={scholarPreview ? 'true' : 'false'}
         style={{ '--reader-scale': scale } as CSSProperties}
       >
         <button
@@ -777,9 +797,9 @@ function ArticleReader({
           </h2>
           <p className="reader__hook">{article.hook}</p>
 
-          <div className="reader__text" data-reader-text data-reader-tier={readingLevel}>
+          <div className="reader__text" data-reader-text data-reader-tier={readerTier}>
           <p className="overlay__body reader__body" data-reader-body>
-            {readerBody(article, readingLevel)}
+            {readerBody(article, readerTier)}
           </p>
 
           <div className="reader__facts" data-reader-facts>
@@ -868,6 +888,19 @@ function ArticleReader({
             </button>
           )}
         </section>
+
+        {showScholarOffer && (
+          <section className="reader__scholar" data-reader-scholar-offer>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost reader__scholar-btn"
+              data-try-scholar
+              onClick={tryScholarVersion}
+            >
+              <span>{copy.explore.tryScholar}</span>
+            </button>
+          </section>
+        )}
 
         {nextStories.length > 0 && (
           <section

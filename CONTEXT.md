@@ -17,7 +17,7 @@
 - **Lighthouse Gate:** `npm run audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*`; `.content` and full-screen `.modal__body` pad by safe-bottom; type `--text-sm/base/md/lg/xl` (`14/16/19/24/32px`); `.reader` `--reader-scale`; tablet full-width topbar; slim 64px topbar (`--topbar-height`, 44px medallion, one-line name, no tagline, 56px controls); calm brass toggle; gold CTA.
+- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*` pads `.content`/`.modal__body`; type `14/16/19/24/32px`; `.reader` `--reader-scale`; 64px topbar (44px medallion, 56px controls); brass toggle, gold CTA.
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
@@ -28,10 +28,10 @@
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: current page; `wonderbook.notebook.migrated.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (`pages`, 600px thumbs, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day seconds/profile, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; newer day resets, stored future day falls back to a fresh today); `wonderbook.welcome.v1` (last Explore day shown); `wonderbook.today.v1` (today's distinct stories/stars only, resets each local day, no streak).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints on 1st root Back, exits via `App.exitApp()` on 2nd in 2s. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back` on fullscreen/page, 56px X on dialogs. `page` variant sits below header / beside tablet rail, no backdrop.
+  - `wonderbook.readinglog.v1` (local-day seconds, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; future day resets); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's stories/stars, resets daily).
+- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints on first root Back, exits on quick second. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back`, 56px X; `page` has no backdrop, sits below header/beside rail.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
-- **Explore & Reader (`ExploreShelf.tsx`, `DiscoveryStory.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px); daily Discovery opens as a `page` Modal (120px framed photo, 640px column, no backdrop); word-search; favorites; Surprise Me; read pills; full-page reader; `photoFocus`, one Rex.
+- **Explore & Reader (`ExploreShelf.tsx`, `DiscoveryStory.tsx`, `content/explore.ts`):** 12 Starter stories; daily Discovery `page` Modal; word-search; favorites; Surprise Me; reader; `I read it!` unlocks `Try the Scholar version` (`scholarBody`, saved level stays); `photoFocus`, one Rex.
 - **Quick Quiz:** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label (`Field Notebook` aria-label); autosave, 60 pages, Fact Cards.
 - **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log with read-only badges/stats summary, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
