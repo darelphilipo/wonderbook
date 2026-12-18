@@ -470,7 +470,7 @@ test.describe('WonderBook progress model', () => {
     );
     await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
     await expect(progress('space')).toHaveText(`1 of ${space.length}`);
-    await expect(progress('history')).toHaveText(`0 of ${history.length}`);
+    await expect(progress('history')).toHaveText(`${history.length} stories`);
 
     // The stacked label and `2 of 6` pill fit inside every tile on a 390px
     // phone and a 1024px tablet, and the tile stays a compact 56px target.
@@ -550,7 +550,7 @@ test.describe('WonderBook progress model', () => {
     await expect(readIt).toHaveAttribute('data-story-read', 'false');
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await expect(progress('animals')).toHaveText(`0 of ${animals.length}`);
+    await expect(progress('animals')).toHaveText(`${animals.length} stories`);
     expect(await storedRead()).toEqual([]);
 
     // Open again, wait 20 seconds and scroll to the button: still not read

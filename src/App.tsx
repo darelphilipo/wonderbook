@@ -356,13 +356,19 @@ export default function App() {
             data-trophies-trigger
             data-star-count={starCount}
             aria-haspopup="dialog"
-            aria-label={format(copy.trophies.open, { count: starCount })}
+            aria-label={
+              starCount > 0
+                ? format(copy.trophies.open, { count: starCount })
+                : copy.trophies.openEmpty
+            }
             onClick={openTrophies}
           >
             <Star weight="fill" aria-hidden="true" focusable="false" />
-            <span className="trophies-trigger__count" aria-hidden="true">
-              {starCount}
-            </span>
+            {starCount > 0 && (
+              <span className="trophies-trigger__count" aria-hidden="true">
+                {starCount}
+              </span>
+            )}
           </button>
 
           <button

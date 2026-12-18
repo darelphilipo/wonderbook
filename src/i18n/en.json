@@ -97,6 +97,8 @@
     "categoriesLabel": "Pick a subject",
     "allSubjects": "All",
     "shelfReadProgress": "{current} of {total}",
+    "shelfStories": "{total} stories",
+    "shelfStory": "1 story",
     "favorites": "My favorites",
     "surpriseMe": "Surprise Me",
     "pickedForYou": "Picked for you",
@@ -294,6 +296,7 @@
   },
   "trophies": {
     "open": "My Trophies, {count} quiz stars",
+    "openEmpty": "My Trophies, no quiz stars yet",
     "eyebrow": "My Trophies",
     "title": "My Trophies",
     "intro": "Look at what you have found so far.",

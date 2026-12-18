@@ -142,10 +142,21 @@
   height: 22px;
 }
 
+/* T-POLISH8a: one sideways-scrolling row of 56px shelf chips on phones, so
+   stories start higher on the first screen. Tablets keep the 4-up grid. */
 .shelf__cats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  gap: 8px;
+  margin: 0 -2px;
+  padding: 0 2px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.shelf__cats::-webkit-scrollbar {
+  display: none;
 }
 
 .shelf-cat[data-category='all'],
@@ -190,10 +201,12 @@
 
 .shelf-cat {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 8px;
   min-height: var(--tap);
   padding: 8px 10px;
+  scroll-snap-align: start;
   /* Quiet 1.5px edge so only the chosen subject reads as the raised tile. */
   border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);
@@ -277,7 +290,7 @@
 
 .shelf__bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
@@ -287,9 +300,12 @@
    Bright gold stays only on Today's Discovery's primary Read story button. */
 .shelf__fav-filter,
 .shelf__surprise {
+  flex: 1 1 0;
+  justify-content: center;
   gap: 8px;
+  min-width: 0;
   min-height: var(--tap);
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: 999px;
   font-family: inherit;
   font-size: var(--text-sm);
@@ -1740,11 +1756,24 @@
   }
 
   .shelf__cats {
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
   }
 
   .shelf-cat {
+    min-width: 0;
     padding: 8px 12px;
+  }
+
+  .shelf__fav-filter,
+  .shelf__surprise {
+    flex: 0 0 auto;
+    padding: 0 12px;
   }
 
   .shelf__grid {
@@ -2888,6 +2917,14 @@
 
   .topbar__actions {
     gap: 6px;
+  }
+}
+
+/* T-POLISH8a: under 380px the app name would cut to WonderB..., so show
+   just the brass book medallion beside the three 56px header controls. */
+@media (max-width: 379px) {
+  .wordmark__text {
+    display: none;
   }
 }
 

@@ -270,6 +270,151 @@ test.describe('WonderBook explore feature', () => {
     }
   });
 
+  test('a new kid sees shelf sizes with no zeros and a star with no number', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+    await expect(
+      shelf.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(`${STARTER_ARTICLES.length} stories`);
+    for (const category of EXPLORE_CATEGORIES) {
+      const total = STARTER_ARTICLES.filter(
+        (article) => article.category === category,
+      ).length;
+      await expect(
+        shelf.locator(`[data-shelf-read-progress="${category}"]`),
+      ).toHaveText(`${total} stories`);
+    }
+    for (const count of await shelf.locator('.shelf-cat__count').allTextContents()) {
+      expect(count).not.toMatch(/^0\b/);
+      expect(count).not.toContain('0 of');
+    }
+
+    // The header star hides its number until the first quiz star is earned.
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-star-count', '0');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveCount(0);
+    await expect(trigger).toHaveAttribute('aria-label', copy.trophies.openEmpty);
+    await expect(trigger).toHaveAccessibleName(copy.trophies.openEmpty);
+
+    // At 390px and 1024px the WonderBook name stays beside the medallion;
+    // under 380px only the brass book medallion remains.
+    await expect(page.locator('.wordmark__name')).toBeVisible();
+    await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expect(page.locator('.wordmark__text')).toBeHidden();
+      await expect(page.locator('.wordmark__mark')).toBeVisible();
+      const mark = (await page.locator('.wordmark__mark').boundingBox())!;
+      expect(Math.round(mark.width)).toBe(44);
+      expect(Math.round(mark.height)).toBe(44);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+
+    // Once a quiz star is saved the number appears beside the star.
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.stars.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.reload();
+    await expect(trigger).toHaveAttribute('data-star-count', '1');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
+    await expect(trigger).toHaveAttribute(
+      'aria-label',
+      copy.trophies.open.replace('{count}', '1'),
+    );
+  });
+
+  test('phone keeps shelf chips and actions in single rows so stories show sooner', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    // A hearted story keeps Picked for you visible without a read badge pop-up.
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.favorites.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
+
+    const measureRow = async (width: number, height: number) => {
+      await page.setViewportSize({ width, height });
+
+      // Four 56px shelf chips share one sideways-scrolling row, All first.
+      const chips = shelf.locator('.shelf-cat');
+      await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length + 1);
+      await expect(chips.first()).toHaveAttribute('data-category', 'all');
+      const boxes = [];
+      for (const chip of await chips.all()) {
+        boxes.push((await chip.boundingBox())!);
+      }
+      for (const box of boxes) {
+        expect(box.height).toBeGreaterThanOrEqual(56);
+        expect(box.height).toBeLessThanOrEqual(60);
+        expect(Math.abs(box.y - boxes[0].y)).toBeLessThan(1);
+      }
+      for (let index = 1; index < boxes.length; index += 1) {
+        expect(boxes[index].x).toBeGreaterThan(boxes[index - 1].x);
+      }
+      const cats = await shelf.locator('.shelf__cats').evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(cats.scrollWidth).toBeGreaterThan(cats.clientWidth);
+
+      // My favorites and Surprise Me share one row with a 10px gap.
+      const fav = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
+      const surprise = (await shelf
+        .locator('[data-surprise-me]')
+        .boundingBox())!;
+      expect(Math.abs(surprise.y - fav.y)).toBeLessThan(1);
+      expect(surprise.x - (fav.x + fav.width)).toBeGreaterThanOrEqual(9);
+      expect(surprise.x - (fav.x + fav.width)).toBeLessThanOrEqual(11);
+      expect(fav.height).toBeGreaterThanOrEqual(56);
+      expect(surprise.height).toBeGreaterThanOrEqual(56);
+
+      const tabbar = (await page.locator('.tabbar').boundingBox())!;
+      const trail = (await shelf
+        .locator('[data-picked-for-you]')
+        .boundingBox())!;
+      const firstCard = (await shelf
+        .locator('[data-article-card]')
+        .first()
+        .boundingBox())!;
+      if (width === 360) {
+        // 360x740: the whole Picked for you row clears the bottom bar.
+        expect(trail.y + trail.height).toBeLessThanOrEqual(tabbar.y + 1);
+      } else {
+        // 390x844: the first story card peeks above the bottom bar.
+        expect(firstCard.y).toBeLessThan(tabbar.y);
+        expect(tabbar.y - firstCard.y).toBeGreaterThanOrEqual(56);
+      }
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    };
+
+    await measureRow(360, 740);
+    await measureRow(390, 844);
+  });
+
   test('rotates Today\'s Discovery by local date from bundled stories', async ({
     page,
   }) => {
@@ -349,10 +494,8 @@ test.describe('WonderBook explore feature', () => {
     const shelfTotal = STARTER_ARTICLES.filter(
       (item) => item.category === article.category,
     ).length;
-    await expect(allProgress).toHaveText(
-      `0 of ${STARTER_ARTICLES.length}`,
-    );
-    await expect(shelfProgress).toHaveText(`0 of ${shelfTotal}`);
+    await expect(allProgress).toHaveText(`${STARTER_ARTICLES.length} stories`);
+    await expect(shelfProgress).toHaveText(`${shelfTotal} stories`);
 
     const trigger = page.getByRole('button', { name: copy.discovery.cta });
     await trigger.click();
@@ -491,7 +634,8 @@ test.describe('WonderBook explore feature', () => {
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
 
-    // Tablet lays the subject tiles in one row; phone wraps them 2x2.
+    // T-POLISH8a: both layouts keep the 4 tiles in one row with All first;
+    // tablets fit them 4-up, phones scroll sideways.
     const firstTile = await shelf
       .locator('.shelf-cat[data-category="all"]')
       .boundingBox();
@@ -500,14 +644,20 @@ test.describe('WonderBook explore feature', () => {
       .boundingBox();
     expect(firstTile).not.toBeNull();
     expect(lastTile).not.toBeNull();
+    expect(Math.abs(lastTile!.y - firstTile!.y)).toBeLessThan(4);
+    expect(lastTile!.x).toBeGreaterThan(firstTile!.x);
+    const catsRow = await shelf.locator('.shelf__cats').evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
 
     if (testInfo.project.name === 'tablet') {
-      expect(Math.abs(lastTile!.y - firstTile!.y)).toBeLessThan(4);
-      expect(lastTile!.x).toBeGreaterThanOrEqual(
-        firstTile!.x + firstTile!.width,
+      expect(lastTile!.x + lastTile!.width).toBeLessThanOrEqual(
+        TABLET.width,
       );
+      expect(catsRow.scrollWidth).toBeLessThanOrEqual(catsRow.clientWidth + 1);
     } else {
-      expect(lastTile!.y).toBeGreaterThan(firstTile!.y + firstTile!.height);
+      expect(catsRow.scrollWidth).toBeGreaterThan(catsRow.clientWidth);
     }
 
     // Search narrows the shelf and can come up empty without breaking.
@@ -2262,18 +2412,18 @@ test.describe('WonderBook explore feature', () => {
     expect(active.borderWidth).toBe('2px');
     expect(active.borderColor).not.toBe(quiet.borderColor);
 
-    // Fresh local data shows zero reads on every shelf, with the real totals.
-    expect(active.badgeText).toBe(`0 of ${STARTER_ARTICLES.length}`);
+    // Fresh local data shows each shelf's size with no zeros.
+    expect(active.badgeText).toBe(`${STARTER_ARTICLES.length} stories`);
     expect(quiet.badgeText).toBe(
-      `0 of ${
+      `${
         STARTER_ARTICLES.filter((article) => article.category === 'space')
           .length
-      }`,
+      } stories`,
     );
 
     for (const chip of [active, quiet]) {
       // Progress pills stay readable (14px floor), one line, under the label.
-      expect(chip.badgeText).toMatch(/^\d+ of \d+$/);
+      expect(chip.badgeText).toMatch(/^\d+ stories$/);
       expect(chip.badgeFontSize).toBeGreaterThanOrEqual(14);
       expect(chip.badgeWhiteSpace).toBe('nowrap');
       expect(chip.badgePadding).toBeLessThanOrEqual(7.5);

@@ -85,6 +85,16 @@ const CATEGORY_ICONS = {
 
 type CategoryFilter = ExploreCategory | 'all';
 
+/** New kids see the shelf size (`5 stories`), never a zero count. */
+function shelfProgressLabel(current: number, total: number): string {
+  if (current > 0) {
+    return format(copy.explore.shelfReadProgress, { current, total });
+  }
+  return total === 1
+    ? copy.explore.shelfStory
+    : format(copy.explore.shelfStories, { total });
+}
+
 /**
  * Explore shelf: search, jewel category grid, story cards and a local Favorites
  * shelf. Nothing is fetched at runtime: stories ship in the bundle, so this
@@ -375,10 +385,7 @@ export function ExploreShelf({
               {copy.explore.allSubjects}
             </span>
             <span className="shelf-cat__count" data-shelf-read-progress="all">
-              {format(copy.explore.shelfReadProgress, {
-                current: readIds.length,
-                total: STARTER_ARTICLES.length,
-              })}
+              {shelfProgressLabel(readIds.length, STARTER_ARTICLES.length)}
             </span>
           </span>
         </button>
@@ -411,10 +418,10 @@ export function ExploreShelf({
                   className="shelf-cat__count"
                   data-shelf-read-progress={id}
                 >
-                  {format(copy.explore.shelfReadProgress, {
-                    current: countReadByCategory(readIds, id),
-                    total: countByCategory(id),
-                  })}
+                  {shelfProgressLabel(
+                    countReadByCategory(readIds, id),
+                    countByCategory(id),
+                  )}
                 </span>
               </span>
             </button>
