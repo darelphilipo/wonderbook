@@ -30,7 +30,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 | `at_a_glance` | Both | 3–4 key-value pairs | Scannable | Short labels (`Size`, `Speed`, `Habitat`, `Age`, `Distance`) + crisp values. |
 | `word_to_know` | Both | 1 term + 1-sentence definition | Grade 3–5 | Define one cool science/history word used in the story. |
 | `mystery` | Both | 1–2 sentences (20–40 words) | Grade 3–6 | *"Still a mystery!"*, one real question scientists or historians still haven't solved. |
-| `quiz` | Both | 1–2 multiple-choice questions | Grade 3–6 | 3 choices, 1 correct answer, plus a gentle 1-sentence explanation for wrong picks. |
+| `quiz` | Both | 3 multiple-choice questions (2 only when the source is thin) | Grade 3–6 | 3 choices, 1 correct answer, plus a gentle 1-sentence explanation for wrong picks. |
 
 ---
 
