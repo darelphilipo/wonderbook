@@ -6,7 +6,7 @@
 *(none)*
 
 ## Queue
-- [ ] **T9c-4 (Explorer Stamps):** Each story a kid finishes unlocks a round photo stamp of its topic (cut from the story photo, no new assets). In the Field Notebook, a `Stamps` button opens the kid's stamps; tapping one places it on the page, where it can be dragged and sized with two fingers, and it is saved with the page strokes. Unearned stamps show as soft outlines with `Read the story to get this stamp`, never padlocks. Dual-viewport tests.
+- [ ] **T9c-4b (Place Explorer Stamps):** Tap a stamp in My stamps to place it on the Field Notebook page; keep it dragged and resized with two fingers, saved with the page strokes and loaded back with the drawing. Dual-viewport tests.
 - [ ] **T14a-2 (Photo Picker & Contact Sheet):** Add `scripts/pick-starter-photos.mjs` that applies `CONTENT_RULES.md` sections 4, 8 and 9 to the cached candidates, keeps the 12 existing plates, writes `800x533` WebP plates (`< 120 KB`, EXIF stripped) and `attribution.json` entries, saves candidate notes to `.content-cache/photos/`, and writes `content/review/starter-photos.html`. Expect about 25 of 60 topics to need a Commons search because their lead image is portrait, square, a diagram or GFDL-only.
 - [ ] **T14a-4 (Write Starter Stories, 5 per Run):** Each run writes the next 5 manifest articles (in manifest order) that are missing from `public/packs/starter/articles.json`, grounded only in `.content-cache/` text, with hook, explorer body, scholar body, 3 facts, at_a_glance, word_to_know, mystery, quiz, `related_ids`, `tags` and `safe_angle` applied. `npm run build` (with the validator) must pass. Keep this task in In Progress with a Handoff line until all 60 exist; then move it to Done.
 - [ ] **T14a-5 (Switch App to the Starter Pack):** Lazy-load `public/packs/starter/articles.json` in place of the 12 hard-coded stories in `src/content/explore.ts` (keep IDs, favorites and read history working), add the 4th `dinosaurs` shelf (teal medallion `#0F766E -> #14B8A6`) to `EXPLORE_CATEGORIES`, `ExploreShelf.tsx` and `en.json`, and show Wikipedia CC BY-SA 4.0 and photo credits in Parents' Corner. Dual-viewport tests.
@@ -24,6 +24,8 @@
 - [ ] **T16 [research]:** Build **World Explorer Map** (World Countries Pack centerpiece, 100% offline using ISC/Public Domain `world-atlas` TopoJSON): continent filter pills, tap-a-country highlight, flag + capital/language/population card, and a Random Country button (Phone + Tablet).
 
 ## Done
+
+- [x] **T9c-4a:** Notebook `Stamps` button opens Back-aware My stamps: 12 round story-photo stamps from read.v1, unearned dashed outlines with hint, never padlocks; notebook spec 40 pass phone + tablet.
 
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 - [x] **T-POLISH11:** Read cards keep full colour with a green `Read` stamp on photo bottom-left plus sr-only `, read`; progress, smoke and explore specs pass.

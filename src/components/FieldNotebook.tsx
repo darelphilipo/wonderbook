@@ -13,6 +13,7 @@ import {
   NotePencil,
   PaintBucket,
   Plus,
+  Stamp,
 } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
@@ -29,6 +30,7 @@ import {
 } from '../storage/notebookPages';
 import { Modal } from './Modal';
 import { MyEntries } from './MyEntries';
+import { NotebookStamps } from './NotebookStamps';
 
 /** Local page key. T4 will move this into SQLite without wiping saved art. */
 const NOTEBOOK_KEY = 'wonderbook.notebook.v1';
@@ -424,6 +426,7 @@ export function FieldNotebook() {
   const [pagesMigrated, setPagesMigrated] = useState(hasMigratedCurrentPage);
   const [cardOpen, setCardOpen] = useState(false);
   const [entriesOpen, setEntriesOpen] = useState(false);
+  const [stampsOpen, setStampsOpen] = useState(false);
   const [cardSaved, setCardSaved] = useState(false);
   const [cardError, setCardError] = useState(false);
   const [cardName, setCardName] = useState('');
@@ -452,6 +455,8 @@ export function FieldNotebook() {
     setCardOpen(false);
   }, []);
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
+
+  const closeStamps = useCallback(() => setStampsOpen(false), []);
 
   const flushPendingSave = useCallback((updateState: boolean) => {
     if (saveTimerRef.current !== null) {
@@ -793,6 +798,13 @@ export function FieldNotebook() {
     setEntriesOpen(true);
   };
 
+  const openStamps = () => {
+    playSound('tap');
+    void hapticTap();
+    setCardSaved(false);
+    setStampsOpen(true);
+  };
+
   const saveCard = async () => {
     if (!cardName.trim() || savingCardRef.current) return;
     savingCardRef.current = true;
@@ -1012,6 +1024,16 @@ export function FieldNotebook() {
                 focusable="false"
               />
               <span>{copy.notebook.factCard}</span>
+            </button>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost notebook__action"
+              data-notebook-stamps
+              aria-haspopup="dialog"
+              onClick={openStamps}
+            >
+              <Stamp weight="bold" aria-hidden="true" focusable="false" />
+              <span>{copy.notebook.stamps}</span>
             </button>
             <button
               type="button"
@@ -1269,6 +1291,8 @@ export function FieldNotebook() {
       {entriesOpen && (
         <MyEntries onClose={closeEntries} onKeepDrawing={keepDrawing} />
       )}
+
+      {stampsOpen && <NotebookStamps onClose={closeStamps} />}
     </div>
   );
 }

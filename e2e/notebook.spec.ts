@@ -702,13 +702,13 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       // The paper takes more than 55% of the screen, and the tools are compact.
       expect(c.height / v.height).toBeGreaterThan(0.55);
       expect(t.height).toBeLessThanOrEqual(260);
-      // The four actions sit on one slim row below the swatches.
+      // The five actions sit on one slim row below the swatches.
       const actionYs = await page
         .locator('.notebook__action')
         .evaluateAll((nodes) =>
           nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
         );
-      expect(actionYs).toHaveLength(4);
+      expect(actionYs).toHaveLength(5);
       expect(new Set(actionYs).size).toBe(1);
     } else {
       // Tablet: tools sit in a left rail, canvas fills the rest.
@@ -770,7 +770,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await notebookTab.click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     const icons = page.locator('.notebook__action svg');
-    await expect(icons).toHaveCount(4);
+    await expect(icons).toHaveCount(5);
     for (const icon of await icons.all()) {
       const box = await icon.boundingBox();
       expect(box).not.toBeNull();
@@ -1272,6 +1272,95 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       return panel.scrollWidth <= panel.clientWidth + 1;
     });
     expect(noSidewaysScroll).toBe(true);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Stamps button opens My stamps with round photo stamps and Back closes it', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'cheetah']),
+      );
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    const stampsButton = page.locator('[data-notebook-stamps]');
+    await expect(stampsButton).toHaveAttribute('aria-haspopup', 'dialog');
+    await stampsButton.click();
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-stamps-count]')).toHaveText(
+      '2 of 12 stamps',
+    );
+
+    // One stamp for every Starter story, newest read or not.
+    const items = dialog.locator('.stamps__item');
+    await expect(items).toHaveCount(12);
+    await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(2);
+    await expect(dialog.locator('[data-stamp-earned="false"]')).toHaveCount(10);
+
+    // Earned stamps show the round story photo, cut from the story plate.
+    const whale = dialog.locator('[data-stamp-id="blue-whale"]');
+    await expect(whale).toHaveAttribute('data-stamp-earned', 'true');
+    const photo = whale.locator('img');
+    await expect(photo).toHaveAttribute('src', /blue-whale\.webp$/);
+    await expect(whale.locator('.stamps__ring')).toHaveCSS(
+      'border-radius',
+      '50%',
+    );
+    // Unearned stamps stay a soft outline with the plain hint, never a lock.
+    const axolotl = dialog.locator('[data-stamp-id="axolotl"]');
+    await expect(axolotl).toHaveAttribute('data-stamp-earned', 'false');
+    await expect(axolotl.locator('img')).toHaveCount(0);
+    await expect(axolotl).toContainText(copy.notebook.stampsLocked);
+    await expect(dialog).toContainText(copy.notebook.stampsHint);
+
+    // Each viewport keeps a tidy multi-column grid with zero sideways scroll.
+    const columns = await dialog
+      .locator('.stamps__list')
+      .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    expect(columns).toBeGreaterThanOrEqual(
+      testInfo.project.name === 'phone' ? 3 : 4,
+    );
+    const noSidewaysScroll = await dialog.evaluate((node) => {
+      const panel = node.querySelector('.overlay__panel') ?? node;
+      return panel.scrollWidth <= panel.clientWidth + 1;
+    });
+    expect(noSidewaysScroll).toBe(true);
+
+    // Back steps out one level to the drawing page.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+  });
+
+  test('with no finished stories every stamp is a soft outline', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    await page.locator('[data-notebook-stamps]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-stamps-count]')).toHaveText(
+      '0 of 12 stamps',
+    );
+    await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(0);
+    await expect(dialog.locator('[data-stamp-earned="false"]')).toHaveCount(12);
+    await expect(dialog.locator('.stamps__item img')).toHaveCount(0);
+    await expect(dialog).toContainText(copy.notebook.stampsHint);
     await page.goBack();
     await expect(dialog).toBeHidden();
   });

@@ -2216,6 +2216,7 @@
 
 .notebook__group--actions {
   flex: 1 1 100%;
+  align-items: stretch;
   gap: 6px;
 }
 
@@ -2271,16 +2272,17 @@
   border-radius: 50%;
 }
 
-/* Phone keeps the four actions on one slim row with the icon over the word. */
+/* Phone keeps the five actions on one slim row with the icon over the word. */
 .notebook__action {
   flex: 1 1 0;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+  min-width: 0;
   min-height: var(--tap);
-  padding: 4px 2px;
+  padding: 3px 2px;
   font-size: var(--text-sm);
-  line-height: 1.15;
-  white-space: nowrap;
+  line-height: 1.1;
+  white-space: normal;
 }
 
 .notebook__action svg {
@@ -2783,6 +2785,108 @@
 .drawing-viewer__delete[data-armed='true'] {
   border-color: var(--danger-ink, #b42318);
   background: color-mix(in srgb, var(--danger-ink, #b42318) 12%, var(--surface-raised));
+}
+
+/* ---------- My Stamps collection (T9c-4a) ---------- */
+
+.stamps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.stamps__count {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.stamps__hint {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.stamps__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 12px 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stamps__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+.stamps__ring {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border: 3px solid var(--surface-card);
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  box-shadow:
+    0 0 0 2px var(--accent-gold),
+    0 4px 8px rgba(31, 26, 23, 0.18);
+}
+
+.stamps__item[data-stamp-earned='false'] .stamps__ring {
+  border: 2px dashed var(--border-card);
+  background: var(--surface-raised);
+  box-shadow: none;
+}
+
+.stamps__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stamps__outline {
+  width: 36px;
+  height: 36px;
+  color: var(--ink-faint);
+}
+
+.stamps__name {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.stamps__item[data-stamp-earned='false'] .stamps__name {
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 900px) {
+  .stamps__list {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 16px 12px;
+  }
+
+  .stamps__ring {
+    width: 96px;
+    height: 96px;
+  }
 }
 
 @media (max-width: 899px) {
