@@ -11,6 +11,7 @@
 
 import { copy } from '../i18n';
 import type { ReadingLevel } from '../storage/preferences';
+import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
 
 export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
 
@@ -911,7 +912,11 @@ export function loadReadIds(): string[] {
 
 export function saveReadIds(ids: string[]): void {
   try {
+    const before = new Set(loadReadIds());
     window.localStorage.setItem(READ_KEY, JSON.stringify(ids));
+    for (const id of ids) {
+      if (!before.has(id)) recordTodayStory(id);
+    }
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }
@@ -1006,6 +1011,7 @@ export function earnStar(id: string): string[] {
     try {
       const store: StarStore = { version: 1, stars: next };
       window.localStorage.setItem(STARS_KEY, JSON.stringify(store));
+      recordTodayStar(id);
     } catch {
       // Storage unavailable: keep this session usable, just don't persist.
     }

@@ -437,6 +437,14 @@
     "eyebrow": "Reading time",
     "title": "Great reading today!",
     "body": "You read for {minutes} minutes today. Come back tomorrow for more stories.",
+    "winsBothOne": "Today you read 1 story and earned 1 star.",
+    "winsBothManyStars": "Today you read 1 story and earned {stars} stars.",
+    "winsBothManyStories": "Today you read {stories} stories and earned 1 star.",
+    "winsBothMany": "Today you read {stories} stories and earned {stars} stars.",
+    "winsStoriesOne": "Today you read 1 story.",
+    "winsStoriesMany": "Today you read {stories} stories.",
+    "winsStarsOne": "Today you earned 1 star.",
+    "winsStarsMany": "Today you earned {stars} stars.",
     "close": "Back to Explore"
   },
   "parents": {
@@ -468,6 +476,13 @@
       "Sat"
     ],
     "readingLogBar": "{day}: {minutes} min",
+    "summaryTitle": "Badges and Stats",
+    "summaryBadges": "{earned} of {total} badges earned",
+    "statStories": "Stories read",
+    "statStars": "Quiz stars",
+    "statCards": "Fact cards",
+    "statDrawings": "Drawings",
+    "statDays": "Days read",
     "screenTimeTitle": "Screen-Time Timer",
     "screenTimeBody": "Pick a daily reading limit. Extra time you add here works right away.",
     "screenTimeOff": "Off",

@@ -6,6 +6,12 @@ import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
 import { STARTER_ARTICLES } from '../content/explore';
 import {
+  calculateProgress,
+  evaluateBadges,
+  loadBadgeDates,
+  loadProgressSnapshot,
+} from '../content/progress';
+import {
   READING_LEVELS,
   TEXT_SIZES,
   type ReadingLevel,
@@ -48,6 +54,16 @@ type PhotoCredit = {
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
   textSize?: TextSize;
+};
+
+type ParentsSummary = {
+  badgesEarned: number;
+  badgeTotal: number;
+  stories: number;
+  stars: number;
+  cards: number;
+  drawings: number;
+  days: number;
 };
 
 /** Wrong answers allowed before the gate rests, and how long it stays shut. */
@@ -171,6 +187,7 @@ export function ParentsGate({
   const [resetError, setResetError] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [attributionOpen, setAttributionOpen] = useState(false);
+  const [summary, setSummary] = useState<ParentsSummary | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const keepDataRef = useRef<HTMLButtonElement>(null);
 
@@ -181,6 +198,35 @@ export function ParentsGate({
     () => (unlocked ? readingLogLastDays(7) : []),
     [unlocked],
   );
+
+  // Badge and stats summary is read-only: no badge dates are saved here.
+  useEffect(() => {
+    if (!unlocked) {
+      setSummary(null);
+      return;
+    }
+    let cancelled = false;
+    const loadSummary = async () => {
+      const stats = calculateProgress(await loadProgressSnapshot());
+      const badges = evaluateBadges(stats, loadBadgeDates());
+      if (cancelled) return;
+      setSummary({
+        badgesEarned: badges.filter((badge) => badge.earned).length,
+        badgeTotal: badges.length,
+        stories: stats.stories.total,
+        stars: stats.quizStars,
+        cards: stats.factCards,
+        drawings: stats.drawings,
+        days: stats.daysExplored,
+      });
+    };
+    void loadSummary().catch(() => {
+      if (!cancelled) setSummary(null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [unlocked]);
   const logToday = logDays.length > 0 ? logDays[logDays.length - 1] : null;
   const logMaxMinutes = Math.max(1, ...logDays.map((day) => day.minutes));
   const remainingMinutes =
@@ -493,6 +539,50 @@ export function ParentsGate({
                   );
                 })}
               </ul>
+              {summary && (
+                <div className="parents-log__summary" data-parents-summary>
+                  <h4 className="parents-log__summary-title">
+                    {copy.parents.summaryTitle}
+                  </h4>
+                  <p
+                    className="parents-log__summary-badges"
+                    data-parents-summary-badges
+                  >
+                    {format(copy.parents.summaryBadges, {
+                      earned: summary.badgesEarned,
+                      total: summary.badgeTotal,
+                    })}
+                  </p>
+                  <dl className="parents-log__stats">
+                    {(
+                      [
+                        [
+                          'stories',
+                          copy.parents.statStories,
+                          summary.stories,
+                        ],
+                        ['stars', copy.parents.statStars, summary.stars],
+                        ['cards', copy.parents.statCards, summary.cards],
+                        [
+                          'drawings',
+                          copy.parents.statDrawings,
+                          summary.drawings,
+                        ],
+                        ['days', copy.parents.statDays, summary.days],
+                      ] as const
+                    ).map(([key, label, value]) => (
+                      <div
+                        className="parents-log__stat"
+                        key={key}
+                        data-parents-stat={key}
+                      >
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
             </section>
 
             <section

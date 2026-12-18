@@ -25,6 +25,22 @@ export type ReadingLogDay = {
   minutes: number;
 };
 
+/** Today's wins are kept only for the current local day, never as a streak. */
+export type TodayWins = {
+  day: string;
+  storyIds: string[];
+  starIds: string[];
+};
+
+const TODAY_KEY = 'wonderbook.today.v1';
+
+type TodayStore = {
+  version: 1;
+  day: string;
+  storyIds: string[];
+  starIds: string[];
+};
+
 function pad(value: number): string {
   return String(value).padStart(2, '0');
 }
@@ -103,6 +119,79 @@ export function addReadingSeconds(
   log.profiles[profileId] = days;
   saveReadingLog(log);
   return log;
+}
+
+function cleanWinIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  const clean: string[] = [];
+  for (const item of value) {
+    if (typeof item !== 'string') continue;
+    const id = item.trim().slice(0, 80);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    clean.push(id);
+  }
+  return clean;
+}
+
+function readTodayStore(now: Date): TodayWins {
+  const today = localDateKey(now);
+  const empty: TodayWins = { day: today, storyIds: [], starIds: [] };
+  try {
+    const raw = window.localStorage.getItem(TODAY_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw) as Partial<TodayStore> | null;
+    if (!parsed || typeof parsed !== 'object' || parsed.day !== today) {
+      return empty;
+    }
+    return {
+      day: today,
+      storyIds: cleanWinIds(parsed.storyIds),
+      starIds: cleanWinIds(parsed.starIds),
+    };
+  } catch {
+    return empty;
+  }
+}
+
+/**
+ * Today's distinct stories read and stars earned. A new local day starts at
+ * zero, while the permanent read and star records stay untouched.
+ */
+export function loadTodayWins(now: Date = new Date()): TodayWins {
+  return readTodayStore(now);
+}
+
+function recordTodayId(
+  field: 'storyIds' | 'starIds',
+  id: string,
+  now: Date,
+): void {
+  const cleanId = id.trim().slice(0, 80);
+  if (!cleanId) return;
+  const current = readTodayStore(now);
+  if (current[field].includes(cleanId)) return;
+  const next: TodayWins = {
+    ...current,
+    [field]: [...current[field], cleanId],
+  };
+  try {
+    const store: TodayStore = { version: 1, ...next };
+    window.localStorage.setItem(TODAY_KEY, JSON.stringify(store));
+  } catch {
+    // Storage unavailable: keep this session usable, just don't persist.
+  }
+}
+
+/** Remember that this story was finished today. */
+export function recordTodayStory(id: string, now: Date = new Date()): void {
+  recordTodayId('storyIds', id, now);
+}
+
+/** Remember that this story's quiz star was earned today. */
+export function recordTodayStar(id: string, now: Date = new Date()): void {
+  recordTodayId('starIds', id, now);
 }
 
 /** Last `count` local days ending today, oldest first for the 7-bar chart. */

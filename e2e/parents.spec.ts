@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
+import { BADGE_RULES } from '../src/content/progress';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
@@ -865,6 +866,211 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('daily reading log shows a badges and stats summary behind the gate', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'emperor-penguin']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale'] }),
+      );
+    });
+    await page.goto('/');
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    await expect(page.locator('[data-parents-summary]')).toHaveCount(0);
+    await unlockParents(page, { gateOpen: true });
+
+    const summary = page.locator('[data-parents-summary]');
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText(copy.parents.summaryTitle);
+    await expect(
+      summary.locator('[data-parents-summary-badges]'),
+    ).toHaveText(
+      copy.parents.summaryBadges
+        .replace('{earned}', '2')
+        .replace('{total}', String(BADGE_RULES.length)),
+    );
+
+    const expected: Record<string, [string, string]> = {
+      stories: [copy.parents.statStories, '2'],
+      stars: [copy.parents.statStars, '1'],
+      cards: [copy.parents.statCards, '0'],
+      drawings: [copy.parents.statDrawings, '0'],
+      days: [copy.parents.statDays, '0'],
+    };
+    for (const [key, [label, value]] of Object.entries(expected)) {
+      const stat = summary.locator(`[data-parents-stat="${key}"]`);
+      await expect(stat.locator('dt')).toHaveText(label);
+      await expect(stat.locator('dd')).toHaveText(value);
+    }
+
+    // Phone wraps stats into two columns; tablet keeps one calm row of five.
+    const stats = summary.locator('.parents-log__stat');
+    await expect(stats).toHaveCount(5);
+    const boxes = await stats.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x, y: rect.y };
+      }),
+    );
+    if (testInfo.project.name === 'phone') {
+      expect(Math.abs(boxes[1].y - boxes[0].y)).toBeLessThan(4);
+      expect(boxes[1].x).toBeGreaterThan(boxes[0].x + 10);
+      expect(boxes[2].y).toBeGreaterThan(boxes[0].y + 10);
+    } else {
+      for (let i = 1; i < boxes.length; i += 1) {
+        expect(Math.abs(boxes[i].y - boxes[0].y)).toBeLessThan(4);
+        expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x);
+      }
+    }
+    const fit = await summary.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+    await expect(summary).not.toContainText('—');
+
+    await page.goBack();
+    await expect(
+      page.getByRole('dialog', { name: copy.parents.title }),
+    ).toBeHidden();
+  });
+
+  test('Time Up card shows today stories and stars', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    // Quiet the two badge cards this first read would otherwise queue behind
+    // the Time's Up dialog, so Back can be checked on the dialog itself.
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.badges.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-16', 'first-star': '2026-12-16' },
+          celebrated: ['first-story', 'first-star'],
+        }),
+      );
+    });
+    await page.goto('/');
+
+    await unlockParents(page);
+    await page.locator('[data-parents-limit="15"]').click();
+    await page.goBack();
+    await expect(
+      page.getByRole('dialog', { name: copy.parents.title }),
+    ).toBeHidden();
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const quiz = reader.locator('[data-reader-quiz]');
+    for (let index = 0; index < whale.quiz!.length; index += 1) {
+      const question = whale.quiz![index];
+      await quiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      if (index < whale.quiz!.length - 1) {
+        await quiz.locator('[data-quiz-next]').click();
+      }
+    }
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await readIt.locator('[data-read-it]').click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(window.localStorage.getItem('wonderbook.today.v1') ?? 'null'),
+      ),
+    ).toEqual({
+      version: 1,
+      day: '2026-12-17',
+      storyIds: ['blue-whale'],
+      starIds: ['blue-whale'],
+    });
+
+    await page.clock.runFor(960_000);
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    await expect(timeUp).toBeVisible();
+    await expect(timeUp.locator('[data-time-up-wins]')).toHaveText(
+      copy.timeUp.winsBothOne,
+    );
+    await expect(timeUp).not.toContainText('—');
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+  });
+
+  test('Time Up wins use simple plural words and ignore a previous day', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-18T09:00:00') });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey: '2026-12-18',
+          usedSeconds: 16 * 60,
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.today.v1',
+        JSON.stringify({
+          version: 1,
+          day: '2026-12-18',
+          storyIds: ['blue-whale', 'emperor-penguin'],
+          starIds: ['blue-whale'],
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    await page.locator('[data-article-open="blue-whale"]').click();
+    await expect(timeUp).toBeVisible();
+    await expect(timeUp.locator('[data-time-up-wins]')).toHaveText(
+      copy.timeUp.winsBothManyStories.replace('{stories}', '2'),
+    );
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+
+    // Yesterday's wins never carry over as a streak.
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.today.v1',
+        JSON.stringify({
+          version: 1,
+          day: '2026-12-17',
+          storyIds: ['blue-whale', 'emperor-penguin'],
+          starIds: ['blue-whale'],
+        }),
+      );
+    });
+    await page.reload();
+    await page.locator('[data-article-open="blue-whale"]').click();
+    await expect(timeUp).toBeVisible();
+    await expect(timeUp.locator('[data-time-up-wins]')).toHaveCount(0);
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
   });
 
   test('screen-time timer pauses stories after the limit and extra time works right away', async ({

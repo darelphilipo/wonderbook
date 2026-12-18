@@ -28,14 +28,14 @@
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: current page; `wonderbook.notebook.migrated.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (`pages`, 600px thumbs, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day seconds/profile, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; newer day resets, stored future day falls back to a fresh today); `wonderbook.welcome.v1` (last Explore day shown).
+  - `wonderbook.readinglog.v1` (local-day seconds/profile, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; newer day resets, stored future day falls back to a fresh today); `wonderbook.welcome.v1` (last Explore day shown); `wonderbook.today.v1` (today's distinct stories/stars only, resets each local day, no streak).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints on 1st root Back, exits via `App.exitApp()` on 2nd in 2s. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back` on fullscreen/page, 56px X on dialogs. `page` variant sits below header / beside tablet rail, no backdrop.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader (`ExploreShelf.tsx`, `DiscoveryStory.tsx`, `content/explore.ts`):** 12 Starter stories (Explorer 19px/Scholar 16px); daily Discovery opens as a `page` Modal (120px framed photo, 640px column, no backdrop); word-search; favorites; Surprise Me; read pills; full-page reader; `photoFocus`, one Rex.
 - **Quick Quiz:** 3 questions per story, why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label (`Field Notebook` aria-label); autosave, 60 pages, Fact Cards.
-- **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
-- **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
+- **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log with read-only badges/stats summary, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
+- **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars in simple words after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
 - **Progress & Trophies:** 16 badges; star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; one-a-day Welcome Back card on Explore.
