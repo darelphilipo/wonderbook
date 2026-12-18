@@ -109,6 +109,7 @@ Try candidates in this order and take the first one that passes every rights and
 
 **Quality rules (relaxed, use judgment):**
 - **Any shape:** landscape is best. A portrait or square photo may be cropped to `800x533` when the whole subject stays in frame, or center-padded onto a soft background (black for space, parchment otherwise). Never stretch a photo or cut off part of the subject.
+- **Heads and Tops Stay In:** After cropping, an animal's head (and a person's face) and the top of a building or statue never touch or cross the photo edge. If a center crop cuts them, move the crop up; if that is not enough, pad the photo or pick another one. The contact sheet flags any plate that breaks this.
 - **Round space objects:** planets, moons and stars are center-padded onto black, never cropped.
 - **Size:** hero source `>= 800px` wide preferred, `>= 640px` allowed; gallery photos `>= 640px`. Never upscale more than 1.25x.
 - **Black and white:** fine when the photo is clear (history photos, early flight, Apollo).
