@@ -1217,29 +1217,46 @@ test.describe('WonderBook explore feature', () => {
       modalBodyBox!.y + 1,
     );
 
-    // The reader opens on the story's real photo, with the title below it.
+    // T-POLISH12: the reader opens on the story's whole photo in its own 3:2
+    // shape (no crop), capped at 45% of the screen height and centered.
     const hero = dialog.locator('[data-reader-photo="blue-whale"]');
     await expect(hero).toBeVisible();
     const heroInfo = await hero.evaluate((node) => {
       const img = node as HTMLImageElement;
       const box = img.getBoundingClientRect();
+      const frame = img.closest('.reader__hero')!.getBoundingClientRect();
       return {
         loaded: img.complete && img.naturalWidth > 0,
         src: img.currentSrc,
         width: box.width,
         height: box.height,
+        center: box.x + box.width / 2,
+        frameCenter: frame.x + frame.width / 2,
+        frameWidth: frame.width,
+        naturalRatio: img.naturalWidth / img.naturalHeight,
+        shownRatio: box.width / box.height,
         fitted: getComputedStyle(img).objectFit,
+        viewportHeight: window.innerHeight,
       };
     });
     expect(heroInfo.loaded).toBe(true);
     expect(heroInfo.src).toContain('media/articles/blue-whale.webp');
-    expect(heroInfo.fitted).toBe('cover');
+    expect(heroInfo.fitted).toBe('contain');
+    expect(
+      Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
+        heroInfo.naturalRatio,
+    ).toBeLessThanOrEqual(0.02);
+    expect(heroInfo.height).toBeLessThanOrEqual(
+      heroInfo.viewportHeight * 0.45 + 1,
+    );
     expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
-    expect(heroInfo.height).toBeLessThanOrEqual(220);
-    if (testInfo.project.name === 'tablet') {
-      // The hero photo stretches wider than the centered 640px text column.
-      expect(heroInfo.width).toBeGreaterThan(640);
-    }
+    expect(heroInfo.width).toBeLessThanOrEqual(
+      heroInfo.viewportHeight * 0.45 * 1.5 + 2,
+    );
+    expect(Math.abs(heroInfo.center - heroInfo.frameCenter)).toBeLessThanOrEqual(
+      1,
+    );
+    expect(heroInfo.frameWidth).toBeLessThanOrEqual(heroInfo.width + 4);
 
     // The reader hero describes what the photo shows for screen readers, and
     // every Starter story ships a real description instead of an empty alt.
@@ -1311,11 +1328,18 @@ test.describe('WonderBook explore feature', () => {
     expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
     expect(dialog.locator('.reader__tools')).toHaveCount(0);
 
-    // On a 390x844 phone the story body sits inside the first half of the page.
+    // On a 390x844 phone the whole 3:2 photo is taller than the old strip, so
+    // the story title stays in the first half and the body in the first
+    // two-thirds of the page.
     if (testInfo.project.name === 'phone') {
       const panelBox = await dialog.boundingBox();
       expect(panelBox).not.toBeNull();
-      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.5);
+      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.65);
+      const titleBox = await dialog
+        .locator('#article-reader-title')
+        .boundingBox();
+      expect(titleBox).not.toBeNull();
+      expect(titleBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.55);
     }
 
     // No per-story Explorer / Scholar row: the grown-up's level decides, so

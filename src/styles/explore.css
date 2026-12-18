@@ -846,10 +846,15 @@
    body all step together with A−/A+ via the type tokens scaled on .reader
    in tokens.css, so the page never looks mismatched. */
 
-/* Reader hero plate: the article opens on a real photo, then its title. */
+/* Reader hero plate: the article opens on a real photo, then its title.
+   T-POLISH12: the frame hugs a 3:2 shape and caps at 45% of the viewport
+   height (centered), so whole heads and building tops stay in frame. */
 .reader__hero {
   position: relative;
   display: block;
+  width: 100%;
+  max-width: calc(45vh * 1.5);
+  margin-inline: auto;
   overflow: hidden;
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
@@ -861,11 +866,10 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  max-height: 220px;
-  object-fit: cover;
-  /* Keep tall animal heads in frame instead of cropping at the eyes. A story
-     may override this inline with its own `photoFocus` (object-position). */
+  max-height: 45vh;
+  object-fit: contain;
+  /* Cards keep a focus point for crops; a story may set its own `photoFocus`
+     inline. The unframed hero never crops the plate, so it shows whole. */
   object-position: center 25%;
 }
 
@@ -904,14 +908,6 @@
 .reader__zoom-hint svg {
   width: 20px;
   height: 20px;
-}
-
-/* Phone: a calm photo banner instead of a tall plate, so the story text starts
-   right under the hook. Tablets keep the taller 16:9 plate. */
-@media (max-width: 899px) {
-  .reader__photo {
-    max-height: 140px;
-  }
 }
 
 /* Flat uppercase category eyebrow above the title. No pill, no bevel: it is a
@@ -2701,6 +2697,9 @@
   outline-offset: 3px;
 }
 
+/* T-POLISH12: saved drawing tiles keep the whole page (`contain`), and
+   MyEntries paints the letterbox with the page's own paper color through an
+   inline background, so there are no beige side bars. */
 .entries__thumb {
   display: block;
   width: 100%;

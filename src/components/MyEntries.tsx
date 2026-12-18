@@ -250,6 +250,7 @@ export function MyEntries({
                             data-entry-drawing-thumb={page.id}
                             src={page.thumbnail}
                             alt={copy.notebook.drawingAlt}
+                            style={{ background: page.paper }}
                           />
                         ) : (
                           <span

@@ -31,12 +31,12 @@
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop tap, inert top-only, left `<- Back`, 56px X; `page` below header/beside rail keeps topbar/tabs live (only `main.content` inert, no `aria-modal`), tab taps close it via history.
 - **Photo Lightbox:** Hero tap opens a dark Back-aware zoom plate + credit.
-- **Explore & Reader:** 12 stories; shelf chips snap (press only) + scroll sideways; favorites clears shelf; Discovery/search/hearts/`Surprise me`/short kid copy/`I read it!`/`photoFocus`; one Rex.
+- **Explore & Reader:** 12 stories; shelf chips snap (press only); search/hearts/`Surprise me`/`I read it!`/`photoFocus`; whole 3:2 hero ≤45vh centered; one Rex.
 - **Read Stamp (T-POLISH11):** Read cards stay full colour with a green `Read` check on photo; sr-only `, read` (no aria-label).
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until reopen/filter/story return; tablet 3 across.
 - **Quick Quiz:** 3 questions; Scholar swaps one for why/how (`scholarQuiz`); wrong-pick why line, free retry, star on pick 3 with `celebrating` Rex + earcon; header star count and singular label update at once.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard.tsx` optional story photo, My saves picture above stats. `NotebookStamps.tsx` = Back-aware My stamps: 12 round photo stamps from read.v1, unearned dashed outlines + hint.
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard.tsx` photo; My saves drawing tiles use page paper; `NotebookStamps.tsx` = Back-aware 12 round read story stamps, dashed unearned + hint.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware next-read cards swap the story at top.

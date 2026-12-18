@@ -294,6 +294,26 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect
       .poll(() => thumb.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBe(600);
+    // T-POLISH12: the whole drawing stays in its 4/3 tile and the letterbox
+    // sides match the drawing's own paper color instead of beige bars.
+    const thumbChrome = await thumb.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const stored = JSON.parse(
+        window.localStorage.getItem('wonderbook.notebook.v1') ?? '{}',
+      ) as { paper?: string };
+      const probe = document.createElement('span');
+      probe.style.backgroundColor = stored.paper || '#fffdf7';
+      document.body.appendChild(probe);
+      const paperColor = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return {
+        objectFit: style.objectFit,
+        background: style.backgroundColor,
+        paperColor,
+      };
+    });
+    expect(thumbChrome.objectFit).toBe('contain');
+    expect(thumbChrome.background).toBe(thumbChrome.paperColor);
 
     const openButton = drawing.locator('[data-entry-drawing-open]');
     const openBox = await openButton.boundingBox();
