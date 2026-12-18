@@ -1075,15 +1075,11 @@ export function FieldNotebook() {
         <Modal
           variant="dialog"
           labelledBy="notebook-card-title"
-          describedBy="notebook-card-intro"
           onClose={closeCard}
         >
           <h2 className="overlay__title" id="notebook-card-title">
             {copy.notebook.cardTitle}
           </h2>
-          <p className="overlay__body" id="notebook-card-intro">
-            {copy.notebook.cardIntro}
-          </p>
           <form
             className="notebook__card-form"
             data-notebook-card-form

@@ -172,7 +172,6 @@ export function MyEntries({
       <Modal
         variant="fullscreen"
         labelledBy="notebook-entries-title"
-        describedBy="notebook-entries-intro"
         onClose={close}
         barClassName="reader__bar"
         panelClassName="overlay__panel--reader"
@@ -195,9 +194,6 @@ export function MyEntries({
           <h2 className="overlay__title" id="notebook-entries-title">
             {copy.notebook.entriesTitle}
           </h2>
-          <p className="overlay__body" id="notebook-entries-intro">
-            {copy.notebook.entriesIntro}
-          </p>
 
           {deleteError && (
             <p

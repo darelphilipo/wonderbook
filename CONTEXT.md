@@ -35,7 +35,7 @@
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search has 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps full titles, plain 14px reasons (`More animals`), stays put on Explore until reopen/filter/story return (T-FIX19); tablet 3 across.
 - **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards. `StoryFactCard.tsx` adds optional story photo; My entries shows picture above stats.
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards. `StoryFactCard.tsx` adds optional story photo; My saves shows picture above stats.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, two-step Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware next-read cards swap the story at top.

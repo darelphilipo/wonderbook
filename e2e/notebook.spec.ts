@@ -279,7 +279,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
 
-    // The saved drawing is in My entries with a 600px thumbnail.
+    // The saved drawing is in My saves with a 600px thumbnail.
     await page.locator('[data-notebook-entries]').click();
     const entriesDialog = page.getByRole('dialog', {
       name: copy.notebook.entriesTitle,
@@ -452,7 +452,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(0);
   });
 
-  test('My entries lists drawings and fact cards together, newest first', async ({
+  test('My saves lists drawings and fact cards together, newest first', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -910,14 +910,13 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(afterReload.cards[0].title).toBe('Snow Leopard');
   });
 
-  test('my entries lists saved cards newest first', async ({ page }) => {
+  test('my saves lists saved cards newest first', async ({ page }) => {
     await openSavedEntries(page);
 
     const dialog = page.getByRole('dialog', {
       name: copy.notebook.entriesTitle,
     });
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText(copy.notebook.entriesIntro);
     await expect(dialog).not.toContainText('on this device');
 
     const snow = page.locator('[data-entry-card="card-1"]');
@@ -1078,7 +1077,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-notebook-entries-empty]')).toBeVisible();
   });
 
-  test('fact card uses the current drawing and My entries shows it above the stats', async ({
+  test('fact card uses the current drawing and My saves shows it above the stats', async ({
     page,
   }) => {
     await openNotebook(page);
@@ -1179,7 +1178,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(noPictureCard).toBeTruthy();
     expect(noPictureCard.pageId).toBeUndefined();
 
-    // My entries shows the picture above the stats and a medallion when off.
+    // My saves shows the picture above the stats and a medallion when off.
     await page.locator('[data-notebook-entries]').click();
     const entriesDialog = page.getByRole('dialog', {
       name: copy.notebook.entriesTitle,
@@ -1226,10 +1225,55 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     ).toBeVisible();
     await expect(noPicture.locator('[data-entry-card-picture]')).toHaveCount(0);
 
-    // Back closes My entries and returns to the notebook canvas.
+    // Back closes My saves and returns to the notebook canvas.
     await page.goBack();
     await expect(entriesDialog).toBeHidden();
     await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
+  test('short notebook copy fits at 360x740', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await openNotebook(page);
+
+    // My saves chip stays whole inside a narrow phone.
+    const entriesButton = page.locator('[data-notebook-entries]');
+    await expect(entriesButton).toContainText('My saves');
+    const chipBox = await entriesButton.boundingBox();
+    expect(chipBox).not.toBeNull();
+    expect(chipBox!.x).toBeGreaterThanOrEqual(0);
+    expect(chipBox!.x + chipBox!.width).toBeLessThanOrEqual(360);
+
+    // Sketch brush reads Pencil.
+    await expect(page.locator('[data-notebook-brush="sketch"]')).toHaveAttribute(
+      'aria-label',
+      'Pencil',
+    );
+
+    // Fact card form uses Name and Home with no sideways cut off.
+    await page.locator('[data-notebook-card-open]').click();
+    const dialog = page.getByRole('dialog', { name: copy.notebook.cardTitle });
+    await expect(dialog).toBeVisible();
+    const labels = await dialog
+      .locator('.notebook__field-label')
+      .allTextContents();
+    expect(labels).toContain('Name');
+    expect(labels).toContain('Home');
+    for (const field of [
+      page.locator('[data-notebook-card-name]'),
+      page.locator('[data-notebook-card-habitat]'),
+    ]) {
+      const box = await field.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+    }
+    const noSidewaysScroll = await dialog.evaluate((node) => {
+      const panel = node.querySelector('.overlay__panel') ?? node;
+      return panel.scrollWidth <= panel.clientWidth + 1;
+    });
+    expect(noSidewaysScroll).toBe(true);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 
   test('notebook copy stays kid-simple with zero em dashes', () => {
