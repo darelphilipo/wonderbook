@@ -488,6 +488,7 @@ export default function App() {
               onReadingBlocked={forceTimeUp}
               requestedArticleId={discoveryRequest}
               onRequestHandled={clearDiscoveryRequest}
+              discoveryId={discovery.id}
             />
           ) : tabId === 'notebook' ? (
             <FieldNotebook />

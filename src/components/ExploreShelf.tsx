@@ -56,6 +56,7 @@ import {
 import {
   TRAIL_PICK_LIMIT,
   explainStory,
+  explorePicks,
   loadTrailSignals,
   pickSurpriseFromStorage,
   recommendStories,
@@ -112,6 +113,7 @@ type ExploreShelfProps = {
   onReadingBlocked: () => void;
   requestedArticleId: string | null;
   onRequestHandled: () => void;
+  discoveryId: string;
 };
 
 export function ExploreShelf({
@@ -121,6 +123,7 @@ export function ExploreShelf({
   onReadingBlocked,
   requestedArticleId,
   onRequestHandled,
+  discoveryId,
 }: ExploreShelfProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -175,19 +178,25 @@ export function ExploreShelf({
     [query, category, favoritesOnly, favorites, readingLevel],
   );
 
-  // T-RECO2: three Wonder Trail picks from local reads, hearts and stars.
-  // Read or heart changes (and closing the reader after a quiz star) refresh them.
+  // T-POLISH8b: Picked for you waits for a first read or heart, skips Today's
+  // Discovery, and only shows cards with a real reason from the kid's trail.
+  const trailSignals = useMemo(
+    () => ({ readIds, favoriteIds: favorites, starIds: loadStarIds() }),
+    [readIds, favorites, openArticleId],
+  );
   const pickedForYou = useMemo(
     () =>
-      recommendStories(
-        {
-          readIds,
-          favoriteIds: favorites,
-          starIds: loadStarIds(),
-        },
-        TRAIL_PICK_LIMIT,
-      ),
-    [readIds, favorites, openArticleId],
+      explorePicks({
+        signals: trailSignals,
+        excludeIds: [discoveryId],
+        limit: TRAIL_PICK_LIMIT,
+      }),
+    [trailSignals, discoveryId],
+  );
+  // Empty search suggestions stay available to a new kid too (T-FIX17).
+  const tryPicks = useMemo(
+    () => recommendStories(trailSignals, TRAIL_PICK_LIMIT),
+    [trailSignals],
   );
 
   const hasFilter =
@@ -572,11 +581,11 @@ export function ExploreShelf({
               ? copy.explore.favoritesEmpty
               : copy.explore.noResults}
           </p>
-          {pickedForYou.length > 0 && (
+          {tryPicks.length > 0 && (
             <div className="shelf__try" data-shelf-try>
               <p className="shelf__try-label">{copy.explore.tryThese}</p>
               <ul className="shelf__try-list">
-                {pickedForYou.map(({ article }) => (
+                {tryPicks.map(({ article }) => (
                   <li key={article.id}>
                     <button
                       type="button"

@@ -334,6 +334,69 @@ test.describe('WonderBook explore feature', () => {
     );
   });
 
+  test('Picked for you waits for a first heart, skips Discovery, and tablet grid has three columns', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const discovery = todaysDiscovery();
+
+    // A new kid sees the plain story grid, with no Picked for you row yet.
+    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(
+      STARTER_ARTICLES.length,
+    );
+
+    // Heart one story from the same shelf as Today's Discovery.
+    const discoveryArticle = STARTER_ARTICLES.find(
+      (article) => article.id === discovery.id,
+    )!;
+    const heartStory = STARTER_ARTICLES.find(
+      (article) =>
+        article.category === discoveryArticle.category &&
+        article.id !== discovery.id,
+    )!;
+    expect(heartStory).toBeTruthy();
+    await shelf
+      .locator(`[data-favorite-toggle="${heartStory.id}"]`)
+      .click();
+
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+
+    // Today's Discovery never repeats in Picked for you, and every card has a
+    // real reason (never the Something new from filler or fresh line).
+    await expect(
+      trail.locator(`[data-trail-card="${discovery.id}"]`),
+    ).toHaveCount(0);
+    for (const card of await cards.all()) {
+      await expect(card).not.toHaveAttribute(
+        'data-trail-card',
+        discovery.id,
+      );
+      const reason = (
+        await card.locator('[data-trail-reason]').innerText()
+      ).trim();
+      expect(reason.length).toBeGreaterThan(0);
+      expect(reason).not.toContain('Something new');
+      expect(reason).not.toBe(copy.explore.trail.reasons.fresh);
+      expect(reason).not.toContain('—');
+    }
+
+    if (testInfo.project.name === 'tablet') {
+      const columnsOf = (selector: string) =>
+        shelf.locator(selector).evaluate((node) => {
+          const value = getComputedStyle(node).gridTemplateColumns;
+          return value.split(' ').filter(Boolean).length;
+        });
+      expect(await columnsOf('.shelf__grid')).toBe(3);
+      expect(await columnsOf('.shelf-trail__list')).toBe(3);
+    }
+  });
+
   test('phone keeps shelf chips and actions in single rows so stories show sooner', async ({
     page,
   }, testInfo) => {

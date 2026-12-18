@@ -58,6 +58,7 @@ type TrailContext = {
   likedIds: string[];
   recentReadIds: string[];
   favoriteShelves: Map<ExploreCategory, number>;
+  readShelves: Map<ExploreCategory, number>;
   sameShelfStreak: ExploreCategory | null;
   leastExplored: ExploreCategory;
 };
@@ -145,6 +146,7 @@ function buildContext(signals: TrailSignals): TrailContext {
     likedIds,
     recentReadIds,
     favoriteShelves,
+    readShelves,
     sameShelfStreak,
     leastExplored,
   };
@@ -227,6 +229,7 @@ function scoreArticle(
   score += TRAIL_WEIGHTS.sharedTagRead * sharedReadTags.length;
 
   const heartsOnShelf = context.favoriteShelves.get(article.category) ?? 0;
+  const readsOnShelf = context.readShelves.get(article.category) ?? 0;
   score += Math.min(
     heartsOnShelf * TRAIL_WEIGHTS.favoriteShelfPerHeart,
     TRAIL_WEIGHTS.favoriteShelfCap,
@@ -243,7 +246,11 @@ function scoreArticle(
     reason = { kind: 'read', title: readRelatedTitle };
   } else if (likedTagTitle) {
     reason = { kind: 'likeStory', title: likedTagTitle };
-  } else if (heartsOnShelf > 0 || sharedReadTags.length > 0) {
+  } else if (
+    heartsOnShelf > 0 ||
+    readsOnShelf > 0 ||
+    sharedReadTags.length > 0
+  ) {
     reason = { kind: 'moreShelf', category: article.category };
   } else if (article.category === context.leastExplored) {
     reason = { kind: 'newShelf', category: article.category };
@@ -295,6 +302,65 @@ export function recommendStories(
   if (limit <= 0) return [];
   if (isColdStart(signals)) return coldStartPicks().slice(0, limit);
   return scoreCandidates(signals).slice(0, limit);
+}
+
+export type ExplorePicksOptions = {
+  signals: TrailSignals;
+  excludeIds?: readonly string[];
+  limit?: number;
+};
+
+/**
+ * Explore's Picked for you row (T-POLISH8b). Hidden for a new kid until they
+ * have read or hearted a story, never repeats an excluded story such as
+ * Today's Discovery, and every card carries a reason from the kid's own trail
+ * (never the `Something new from {shelf}` cold-start filler). If fewer than
+ * `limit` cards have a specific link, the rest still use the kid's liked or
+ * read story as their reason so the row never falls back to filler.
+ */
+export function explorePicks({
+  signals,
+  excludeIds = [],
+  limit = TRAIL_PICK_LIMIT,
+}: ExplorePicksOptions): TrailPick[] {
+  if (limit <= 0) return [];
+  const readIds = uniqueKnown(signals.readIds);
+  const favoriteIds = uniqueKnown(signals.favoriteIds);
+  if (readIds.length === 0 && favoriteIds.length === 0) return [];
+
+  const excluded = new Set(excludeIds);
+  const ranked = scoreCandidates(signals).filter(
+    (pick) => !excluded.has(pick.article.id),
+  );
+  const grounded = ranked.filter(
+    (pick) => pick.reason.kind !== 'newShelf' && pick.reason.kind !== 'fresh',
+  );
+  if (grounded.length >= limit) return grounded.slice(0, limit);
+
+  const groundedIds = new Set(grounded.map((pick) => pick.article.id));
+  const lastTitle = (ids: string[]): string | null => {
+    for (let index = ids.length - 1; index >= 0; index -= 1) {
+      const article = BY_ID.get(ids[index]);
+      if (article) return article.title;
+    }
+    return null;
+  };
+  const likedTitle = lastTitle(favoriteIds);
+  const readTitle = lastTitle(readIds);
+  const fallbackReason: TrailReason | null = likedTitle
+    ? { kind: 'liked', title: likedTitle }
+    : readTitle
+      ? { kind: 'read', title: readTitle }
+      : null;
+  if (!fallbackReason) return grounded.slice(0, limit);
+
+  const result = [...grounded];
+  for (const pick of ranked) {
+    if (result.length >= limit) break;
+    if (groundedIds.has(pick.article.id)) continue;
+    result.push({ ...pick, reason: fallbackReason });
+  }
+  return result.slice(0, limit);
 }
 
 function safeRandomIndex(random: () => number, length: number): number {

@@ -1777,9 +1777,9 @@
   }
 
   .shelf__grid {
-    /* Fill the wider tablet column instead of leaving dead space on the right:
-       2 cards at 1024px, 3 at 1280px. */
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    /* T-POLISH8b: three story cards across on tablets, matching Picked for
+       you, so more stories fit on screen. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 

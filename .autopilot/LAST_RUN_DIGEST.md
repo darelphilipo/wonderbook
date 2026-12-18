@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #123
-- **Timestamp (UTC):** 2026-12-18T07:11:19.038Z
-- **Outcome:** `main` | **Duration:** 513s | **Exit:** 0
+# WonderBook Last Run Digest — Run #124
+- **Timestamp (UTC):** 2026-12-18T08:09:07.671Z
+- **Outcome:** `main` | **Duration:** 404s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 31 tokens
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -11,9 +11,8 @@ M .autopilot/state.json
  M README.md
  M TASKS.md
  M e2e/explore.spec.ts
- M e2e/progress.spec.ts
  M src/App.tsx
  M src/components/ExploreShelf.tsx
- M src/i18n/en.json
+ M src/content/recommend.ts
  M src/styles/explore.css
 ```
