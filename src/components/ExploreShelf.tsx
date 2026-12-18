@@ -331,13 +331,11 @@ export function ExploreShelf({
               {copy.explore.welcome.title}
             </p>
             <p className="shelf-welcome__line" data-welcome-stories>
-              {format(copy.explore.welcome.storiesRead, {
-                count: welcome.stories,
-                unit:
-                  welcome.stories === 1
-                    ? copy.explore.welcome.storyOne
-                    : copy.explore.welcome.storyMany,
-              })}
+              {welcome.stories === 1
+                ? copy.explore.welcome.storyRead
+                : format(copy.explore.welcome.storiesRead, {
+                    count: welcome.stories,
+                  })}
             </p>
             {welcome.nextMessage && (
               <p className="shelf-welcome__next" data-welcome-next>
@@ -614,7 +612,6 @@ export function ExploreShelf({
           </p>
           {tryPicks.length > 0 && (
             <div className="shelf__try" data-shelf-try>
-              <p className="shelf__try-label">{copy.explore.tryThese}</p>
               <ul className="shelf__try-list">
                 {tryPicks.map(({ article }) => (
                   <li key={article.id}>

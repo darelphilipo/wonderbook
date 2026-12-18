@@ -921,7 +921,7 @@ test.describe('WonderBook progress model', () => {
     await expect(card).toBeVisible();
     await expect(card.getByText(copy.explore.welcome.title)).toBeVisible();
     await expect(card.locator('[data-welcome-stories]')).toHaveText(
-      'You have read 2 stories.',
+      '2 stories read.',
     );
 
     const expectedNext = nextBadge(

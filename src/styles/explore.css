@@ -582,12 +582,6 @@
   margin-top: 10px;
 }
 
-.shelf__try-label {
-  font-size: var(--text-base);
-  font-weight: 700;
-  color: var(--ink-secondary);
-}
-
 .shelf__try-list {
   display: grid;
   grid-template-columns: 1fr;

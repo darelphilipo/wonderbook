@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #129
-- **Timestamp (UTC):** 2026-12-18T10:36:13.887Z
-- **Outcome:** `main` | **Duration:** 194s | **Exit:** 0
+# WonderBook Last Run Digest — Run #130
+- **Timestamp (UTC):** 2026-12-18T11:07:45.098Z
+- **Outcome:** `main` | **Duration:** 285s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 31 tokens
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,8 +8,11 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
+ M README.md
  M TASKS.md
- M public/media/articles/attribution.json
- M public/media/articles/emperor-penguin.webp
- M public/media/articles/petra.webp
+ M e2e/explore.spec.ts
+ M e2e/progress.spec.ts
+ M src/components/ExploreShelf.tsx
+ M src/i18n/en.json
+ M src/styles/explore.css
 ```

@@ -734,6 +734,10 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       shelf.locator('[data-article-card="blue-whale"]'),
     ).toBeVisible();
+    await expect(shelf.locator('[data-shelf-results]')).toHaveText(
+      copy.explore.resultOne,
+    );
+    expect(copy.explore.resultOne).toBe('1 story');
 
     await search.fill('zzzz');
     await expect(cards).toHaveCount(0);
@@ -1912,8 +1916,8 @@ test.describe('WonderBook explore feature', () => {
     await search.fill('dinosaur');
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
-    await expect(empty.getByText(copy.explore.tryThese)).toBeVisible();
-    expect(copy.explore.tryThese).toBe('Try one of these');
+    await expect(empty.getByText(copy.explore.noResults)).toBeVisible();
+    expect(copy.explore.noResults).toBe('Nothing found. Try one of these:');
 
     const expected = recommendStories(
       { readIds: [], favoriteIds: [], starIds: [] },
@@ -2624,9 +2628,7 @@ test.describe('WonderBook explore feature', () => {
 
     // Count label sits directly above the story grid, not beside favorites.
     const results = shelf.locator('[data-shelf-results]');
-    await expect(results).toHaveText(
-      `Showing ${STARTER_ARTICLES.length} stories`,
-    );
+    await expect(results).toHaveText(`${STARTER_ARTICLES.length} stories`);
     const readResults = () =>
       results.evaluate((node) => {
         const grid = node.parentElement!.querySelector('.shelf__grid')!;
@@ -2647,7 +2649,7 @@ test.describe('WonderBook explore feature', () => {
       (article) => article.category === 'space',
     ).length;
     await shelf.locator('.shelf-cat[data-category="space"]').click();
-    await expect(results).toHaveText(`Showing ${spaceCount} stories`);
+    await expect(results).toHaveText(`${spaceCount} stories`);
     expect(await readResults()).toMatchObject({ directlyBeforeGrid: true });
 
     // Favorite star is an opaque 56px bordered button with a clear edge.
