@@ -2524,6 +2524,87 @@ test.describe('WonderBook explore feature', () => {
     await expect(quietChip).toBeVisible();
   });
 
+  test('shelf chips snap between subjects so only one is tinted at the next frame', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const chips = shelf.locator('.shelf-cat');
+    await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length + 1);
+
+    type ChipStyle = {
+      category: string | null;
+      active: string | null;
+      background: string;
+      border: string;
+      transition: string;
+    };
+    const readChips = () =>
+      chips.evaluateAll((nodes): ChipStyle[] =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          return {
+            category: node.getAttribute('data-category'),
+            active: node.getAttribute('data-active'),
+            background: style.backgroundColor,
+            border: style.borderTopColor,
+            transition: style.transitionProperty,
+          };
+        }),
+      );
+
+    const before = await readChips();
+    const idle = before.find((chip) => chip.category === 'space')!;
+    for (const chip of before) {
+      // Only the press animates; selected tint and edge snap instantly.
+      expect(chip.transition).toBe('transform');
+    }
+    expect(before.filter((chip) => chip.active === 'true')).toHaveLength(1);
+    expect(before[0].category).toBe('all');
+    expect(before[0].background).not.toBe(idle.background);
+    expect(before[0].border).not.toBe(idle.border);
+
+    // Tap Space, then read computed styles on the very next animation frame.
+    const after = await page.evaluate((): Promise<ChipStyle[]> => {
+      const target = document.querySelector(
+        '.shelf-cat[data-category="space"]',
+      ) as HTMLElement | null;
+      if (!target) throw new Error('Space shelf chip missing');
+      target.click();
+      return new Promise((resolve) => {
+        requestAnimationFrame(() => {
+          resolve(
+            [...document.querySelectorAll('.shelf-cat')].map((node) => {
+              const style = getComputedStyle(node);
+              return {
+                category: node.getAttribute('data-category'),
+                active: node.getAttribute('data-active'),
+                background: style.backgroundColor,
+                border: style.borderTopColor,
+                transition: style.transitionProperty,
+              };
+            }),
+          );
+        });
+      });
+    });
+
+    const activeAfter = after.filter((chip) => chip.active === 'true');
+    expect(activeAfter).toHaveLength(1);
+    expect(activeAfter[0].category).toBe('space');
+    for (const chip of after) {
+      expect(chip.transition).toBe('transform');
+      if (chip.category === 'space') {
+        expect(chip.background).not.toBe(idle.background);
+        expect(chip.border).not.toBe(idle.border);
+      } else {
+        // The old active chip is fully idle already, with no lingering tint.
+        expect(chip.background).toBe(idle.background);
+        expect(chip.border).toBe(idle.border);
+      }
+    }
+  });
+
   test('category tiles stay compact, count sits above grid, favorites read as buttons', async ({
     page,
   }) => {

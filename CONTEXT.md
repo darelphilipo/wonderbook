@@ -31,7 +31,7 @@
   - `wonderbook.readinglog.v1` (local-day seconds, 30-day prune); `wonderbook.screentime.v1` (daily limit/used seconds); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's stories/stars).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back`, 56px X; `page` has no backdrop, below header/beside rail.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
-- **Explore & Reader:** 12 stories; phone shelf chips scroll sideways (`5 stories` until read, never `0 of`), star hides 0, name hides <380px; Discovery/search/hearts/Surprise Me/`I read it!`/`photoFocus`; one Rex.
+- **Explore & Reader:** 12 stories; shelf chips snap (press only) + scroll sideways; Discovery/search/hearts/Surprise Me/`I read it!`/`photoFocus`; one Rex.
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search has 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** scoring (reads/hearts/stars); Picked waits for first read/heart, skips Discovery, real reasons; tablet grid 3 across.
 - **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.

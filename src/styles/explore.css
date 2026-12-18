@@ -216,10 +216,7 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    transform 120ms ease;
+  transition: transform 120ms ease;
 }
 
 .shelf-cat:active {
