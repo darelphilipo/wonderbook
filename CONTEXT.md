@@ -27,18 +27,19 @@
   - `wonderbook.reader.v1`: `{ scaleIndex }` (`0.9 / 1 / 1.15 / 1.3 rem`).
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
-  - `wonderbook.notebook.v1`: current page; `wonderbook.notebook.migrated.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (`pages`, 600px thumbs, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day seconds, 30-day prune); `wonderbook.screentime.v1` (daily limit/used seconds); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's stories/stars).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back`, 56px X; `page` has no backdrop, below header/beside rail.
+  - `wonderbook.notebook.v1`: current page; migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
+  - `wonderbook.readinglog.v1` (local-day seconds, 30-day prune); `wonderbook.screentime.v1` (daily limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
+- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop tap, inert top-only, left `<- Back`, 56px X; `page` no backdrop, below header/beside rail.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader:** 12 stories; shelf chips snap (press only) + scroll sideways; Discovery/search/hearts/`Surprise me`/short kid copy/`I read it!`/`photoFocus`; one Rex.
-- **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search has 3 picks + Surprise Me.
-- **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps full titles, plain 14px reasons (`More animals`), stays put on Explore until reopen/filter/story return (T-FIX19); tablet 3 across.
+- **Read Stamp (T-POLISH11):** Read cards stay full colour with a green `Read` check on photo bottom-left; sr-only `, read` (no aria-label).
+- **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
+- **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays put until reopen/filter/story return (T-FIX19); tablet 3 across.
 - **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards. `StoryFactCard.tsx` adds optional story photo; My saves shows picture above stats.
-- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, two-step Reset.
+- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware next-read cards swap the story at top.
-- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
+- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
 - **Progress & Trophies:** 17 badges (incl. Deep Diver); short kid copy; star opens `MyTrophies.tsx` (`All about me`, Shelves, 4-sky star chart + Wonder Star); one-a-day Welcome Back card.
 - **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, attribution, em dashes, links, readability, tags, kid-safety; plates keep heads and tops in frame.

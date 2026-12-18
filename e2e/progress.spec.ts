@@ -30,6 +30,10 @@ const space = STARTER_ARTICLES.filter(
   (article) => article.category === 'space',
 );
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 const seededPages = [
   {
     id: 'page-progress-1',
@@ -991,5 +995,140 @@ test.describe('WonderBook progress model', () => {
     await page.reload();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+  });
+
+  test('read stories keep full colour and show a Read stamp on every card', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const article = animals[0];
+    const shelf = page.locator('[data-explore-shelf]');
+    const card = shelf.locator(`[data-article-card="${article.id}"]`);
+    const openButton = card.locator(`[data-article-open="${article.id}"]`);
+    await expect(shelf.locator('[data-read-stamp]')).toHaveCount(0);
+
+    // The kid taps I read it! in the story reader, then comes back.
+    await openButton.click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-read-it]').click();
+    await expect(dialog.locator('[data-reader-read-it]')).toHaveAttribute(
+      'data-story-read',
+      'true',
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    const stamp = card.locator(`[data-read-stamp="${article.id}"]`);
+    await expect(stamp).toBeVisible();
+    await expect(stamp).toHaveText(copy.explore.readStamp);
+    expect(copy.explore.readStamp).toBe('Read');
+    await expect(stamp).toHaveCSS('font-size', '14px');
+
+    // Green stamp with AA contrast for its light text.
+    const stampStyles = await stamp.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { color: style.color, background: style.backgroundColor };
+    });
+    expect(
+      contrastRatio(stampStyles.color, stampStyles.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    // Stamp sits on the bottom-left of the photo; the heart stays top-right.
+    const stampBox = await stamp.boundingBox();
+    const photo = card.locator(`[data-article-photo="${article.id}"]`);
+    const photoBox = await photo.boundingBox();
+    const heartBox = await card
+      .locator(`[data-favorite-toggle="${article.id}"]`)
+      .boundingBox();
+    expect(stampBox).not.toBeNull();
+    expect(photoBox).not.toBeNull();
+    expect(heartBox).not.toBeNull();
+    expect(stampBox!.x).toBeGreaterThanOrEqual(photoBox!.x);
+    expect(stampBox!.x + stampBox!.width / 2).toBeLessThan(
+      photoBox!.x + photoBox!.width / 2,
+    );
+    expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(
+      photoBox!.y + photoBox!.height + 1,
+    );
+    expect(heartBox!.y + heartBox!.height / 2).toBeLessThan(stampBox!.y);
+
+    // Full colour: no grey filter, fade or reorder.
+    await expect(photo).toHaveCSS('opacity', '1');
+    await expect(photo).toHaveCSS('filter', 'none');
+    await expect(card).toHaveCSS('opacity', '1');
+    await expect(card).toHaveCSS('filter', 'none');
+
+    // Visible text stays in the button name; screen readers hear ", read".
+    expect(await openButton.getAttribute('aria-label')).toBeNull();
+    await expect(openButton).toHaveAccessibleName(
+      new RegExp(
+        `${escapeRegExp(article.title)}.*${escapeRegExp(
+          article.hook,
+        )}\\s*,\\s*read$`,
+      ),
+    );
+
+    // Search results keep the same stamp on the read story.
+    await shelf.getByRole('searchbox').fill(article.title);
+    await expect(card).toBeVisible();
+    await expect(
+      card.locator(`[data-read-stamp="${article.id}"]`),
+    ).toBeVisible();
+  });
+
+  test('Picked for you cards show the Read stamp and keep their reason', async ({
+    page,
+  }) => {
+    // A kid who has finished every story still gets picks, all stamped.
+    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const celebrated = BADGE_RULES.map((rule) => rule.id);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, allIds);
+    await page.addInitScript(
+      ({ key, badgeIds }) => {
+        if (window.localStorage.getItem(key)) return;
+        window.localStorage.setItem(
+          key,
+          JSON.stringify({ earned: {}, celebrated: badgeIds }),
+        );
+      },
+      { key: BADGES_KEY, badgeIds: celebrated },
+    );
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const picks = shelf.locator('[data-trail-card]');
+    await expect(picks).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      const pick = picks.nth(index);
+      const id = await pick.getAttribute('data-trail-card');
+      expect(id).not.toBeNull();
+      const stamp = pick.locator(`[data-read-stamp="${id}"]`);
+      await expect(stamp).toBeVisible();
+      await expect(stamp).toHaveText(copy.explore.readStamp);
+
+      const button = pick.locator('[data-trail-open]');
+      expect(await button.getAttribute('aria-label')).toBeNull();
+      const reason = (
+        await pick.locator('[data-trail-reason]').innerText()
+      ).trim();
+      expect(reason.length).toBeGreaterThan(0);
+      await expect(button).toHaveAccessibleName(
+        new RegExp(`${escapeRegExp(reason)}\\s*,\\s*read$`),
+      );
+
+      // Full colour photo and text, never greyed out.
+      const photo = pick.locator(`[data-trail-photo="${id}"]`);
+      await expect(photo).toHaveCSS('opacity', '1');
+      await expect(photo).toHaveCSS('filter', 'none');
+      await expect(pick).toHaveCSS('opacity', '1');
+      await expect(pick).toHaveCSS('filter', 'none');
+    }
   });
 });

@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-POLISH11 (Read Stories Get a Stamp, Not Grey):** Story cards show no sign that a story was read. Add a small round green `Read` stamp with a check mark on the bottom-left corner of the card photo (the heart stays top-right) on every story card, `Picked for you` card and search result, once the kid taps `I read it!`. Keep the photo and text in full color: never grey out, fade or move a read story, because kids reread favorites and grey looks like it is switched off. Stamp text at least 14px with AA contrast. For screen readers, do NOT add an `aria-label` to the card buttons (run #133 did, which hid the visible `READ STORY` text from the name and failed the WCAG `label-content-name-mismatch` check on every card); instead put a visually hidden `<span className="sr-only">, read</span>` inside the button so the visible text stays in the name. Keep existing tests that tap Discovery's `Read story` button working (scope them to the Discovery card if a card name now matches too). Run `e2e/smoke.spec.ts` and `e2e/explore.spec.ts` before finishing. Playwright: after `I read it!` the card shows the stamp, has full opacity and no grayscale filter. Phone + tablet.
 - [ ] **T-CLEANUP:** Consolidate overlapping Playwright specs (currently 11 files, 25s) into domain files (smoke, explore, sounds, top10, notebook, parents) and prune redundant tests without losing coverage.
 - [ ] **T9c-4 (Explorer Stamps):** Each story a kid finishes unlocks a round photo stamp of its topic (cut from the story photo, no new assets). In the Field Notebook, a `Stamps` button opens the kid's stamps; tapping one places it on the page, where it can be dragged and sized with two fingers, and it is saved with the page strokes. Unearned stamps show as soft outlines with `Read the story to get this stamp`, never padlocks. Dual-viewport tests.
 - [ ] **T14a-2 (Photo Picker & Contact Sheet):** Add `scripts/pick-starter-photos.mjs` that applies `CONTENT_RULES.md` sections 4, 8 and 9 to the cached candidates, keeps the 12 existing plates, writes `800x533` WebP plates (`< 120 KB`, EXIF stripped) and `attribution.json` entries, saves candidate notes to `.content-cache/photos/`, and writes `content/review/starter-photos.html`. Expect about 25 of 60 topics to need a Commons search because their lead image is portrait, square, a diagram or GFDL-only.
@@ -27,6 +26,7 @@
 
 ## Done
 
+- [x] **T-POLISH11:** Read cards keep full colour with a green `Read` stamp on photo bottom-left plus sr-only `, read`; progress, smoke and explore specs pass.
 - [x] **T-COPY1b-b:** Shortened kid copy in My Trophies, badges, Days Old and Time up, removed unused keys, updated specs, and added 360x740 fit checks.
 - [x] **T-COPY1b-a:** Notebook copy: My saves list/chip/status, Name/Home card fields, Pencil brush, two intro lines removed, 360x740 fit test; notebook spec 36 pass.
 - [x] **T-COPY1a:** Shortened Explore + Story kid copy (`{count} stories` / `1 story`, merged empty-search line, `Find a story`, shorter quiz/reader/fact-card/`Surprise me` labels) and updated explore/progress specs.

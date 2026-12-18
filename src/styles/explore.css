@@ -409,6 +409,7 @@
 }
 
 .shelf-trail-card__media {
+  position: relative;
   display: block;
   width: 100%;
   overflow: hidden;
@@ -513,6 +514,19 @@
     width: 64px;
     height: 64px;
     aspect-ratio: auto;
+  }
+
+  /* Fit the Read stamp inside the 64px phone thumb; text stays 14px. */
+  .shelf-trail-card__media .shelf-read-stamp {
+    bottom: 4px;
+    left: 4px;
+    gap: 2px;
+    padding: 2px 5px;
+  }
+
+  .shelf-trail-card__media .shelf-read-stamp svg {
+    width: 12px;
+    height: 12px;
   }
 
   .shelf-trail-card__badge,
@@ -688,11 +702,37 @@
 
 /* Real field-guide plate at the top of every card; bundled, never fetched. */
 .shelf-card__media {
+  position: relative;
   display: block;
   width: 100%;
   overflow: hidden;
   border-radius: calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0 0;
   background: var(--surface-sunk);
+}
+
+/* T-POLISH11: a small green Read stamp on the photo corner; the card and its
+   photo stay in full colour so a favourite story never looks switched off. */
+.shelf-read-stamp {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fffdf7;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 var(--brand-lip);
+}
+
+.shelf-read-stamp svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .shelf-card__photo {

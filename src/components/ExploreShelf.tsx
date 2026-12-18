@@ -546,6 +546,16 @@ export function ExploreShelf({
                         style={photoFocusStyle(article)}
                         data-trail-photo={article.id}
                       />
+                      {readIds.includes(article.id) && (
+                        <span
+                          className="shelf-read-stamp"
+                          data-read-stamp={article.id}
+                          aria-hidden="true"
+                        >
+                          <CheckCircle weight="fill" focusable="false" />
+                          <span>{copy.explore.readStamp}</span>
+                        </span>
+                      )}
                     </span>
                     <span className="shelf-trail-card__badge">
                       {copy.explore.categories[article.category]}
@@ -563,6 +573,11 @@ export function ExploreShelf({
                       {copy.explore.openStory}
                       <ArrowRight weight="bold" focusable="false" />
                     </span>
+                    {readIds.includes(article.id) && (
+                      <span className="sr-only">
+                        {copy.explore.readStampSpoken}
+                      </span>
+                    )}
                   </button>
 
                   <button
@@ -685,6 +700,16 @@ export function ExploreShelf({
                     style={photoFocusStyle(article)}
                     data-article-photo={article.id}
                   />
+                  {readIds.includes(article.id) && (
+                    <span
+                      className="shelf-read-stamp"
+                      data-read-stamp={article.id}
+                      aria-hidden="true"
+                    >
+                      <CheckCircle weight="fill" focusable="false" />
+                      <span>{copy.explore.readStamp}</span>
+                    </span>
+                  )}
                 </span>
                 <span className="shelf-card__badge">
                   {copy.explore.categories[article.category]}
@@ -695,6 +720,11 @@ export function ExploreShelf({
                   {copy.explore.openStory}
                   <ArrowRight weight="bold" focusable="false" />
                 </span>
+                {readIds.includes(article.id) && (
+                  <span className="sr-only">
+                    {copy.explore.readStampSpoken}
+                  </span>
+                )}
               </button>
 
               <button
