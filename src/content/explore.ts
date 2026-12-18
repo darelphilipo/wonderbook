@@ -1015,12 +1015,12 @@ const STARTER_META: Record<
   'emperor-penguin': {
     tier: 'iconic',
     tags: ['ice-and-cold', 'ocean', 'survivors'],
-    related: ['blue-whale', 'narwhal', 'peregrine-falcon'],
+    related: ['blue-whale', 'narwhal', 'great-white-shark'],
   },
   cheetah: {
     tier: 'iconic',
     tags: ['speed', 'hunters', 'record-breakers'],
-    related: ['peregrine-falcon', 'saber-toothed-cat', 'tyrannosaurus-rex'],
+    related: ['great-white-shark', 'saber-toothed-cat', 'tyrannosaurus-rex'],
   },
   'honeybee-dance': {
     tier: 'iconic',
@@ -1050,7 +1050,7 @@ const STARTER_META: Record<
   'great-wall': {
     tier: 'iconic',
     tags: ['builders', 'record-breakers', 'ancient-wonders'],
-    related: ['terracotta-army', 'silk-road', 'roman-aqueducts'],
+    related: ['terracotta-army', 'knights-and-castles', 'roman-aqueducts'],
   },
   'pyramids-of-giza': {
     tier: 'iconic',
@@ -1060,7 +1060,7 @@ const STARTER_META: Record<
   petra: {
     tier: 'iconic',
     tags: ['builders', 'ancient-wonders', 'colors'],
-    related: ['pyramids-of-giza', 'machu-picchu', 'angkor-wat'],
+    related: ['pyramids-of-giza', 'machu-picchu', 'ancient-olympics'],
   },
   'roman-aqueducts': {
     tier: 'iconic',
