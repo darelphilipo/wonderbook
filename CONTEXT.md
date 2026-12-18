@@ -23,7 +23,7 @@
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
   - `wonderbook.read.v1` / `wonderbook.scholar.v1` (`src/content/explore.ts`): finished story IDs and Scholar-version reads, only grow.
   - `wonderbook.surprise.v1` (`src/content/explore.ts`): Surprise Me cycle IDs (shared with T-RECO1).
-  - `wonderbook.stars.v1` (`src/content/explore.ts`): saved Quick Quiz story star IDs.
+  - `wonderbook.stars.v1` (`src/content/explore.ts`): saved quiz star IDs.
   - `wonderbook.reader.v1`: `{ scaleIndex }` (`0.9 / 1 / 1.15 / 1.3 rem`).
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
@@ -35,7 +35,7 @@
 - **Read Stamp (T-POLISH11):** Read cards stay full colour with a green `Read` check on photo; sr-only `, read` (no aria-label).
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until reopen/filter/story return; tablet 3 across.
-- **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
+- **Quick Quiz:** 3 questions; Scholar swaps one for why/how (`scholarQuiz`); wrong-pick why line, free retry, star on pick 3 with `celebrating` Rex + earcon; header star count and singular label update at once.
 - **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard.tsx` optional story photo, My saves picture above stats. `NotebookStamps.tsx` = Back-aware My stamps: 12 round photo stamps from read.v1, unearned dashed outlines + hint.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.

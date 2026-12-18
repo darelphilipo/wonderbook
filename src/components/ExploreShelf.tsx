@@ -112,6 +112,8 @@ type ExploreShelfProps = {
   readingBlocked: boolean;
   onReadingChange: (open: boolean) => void;
   onReadingBlocked: () => void;
+  /** T-FIX22: lets the header star update while a story stays open. */
+  onStarEarned?: () => void;
   requestedArticleId: string | null;
   onRequestHandled: () => void;
   discoveryId: string;
@@ -124,6 +126,7 @@ export function ExploreShelf({
   readingBlocked,
   onReadingChange,
   onReadingBlocked,
+  onStarEarned,
   requestedArticleId,
   onRequestHandled,
   discoveryId,
@@ -793,6 +796,7 @@ export function ExploreShelf({
           onMarkRead={markRead}
           onMarkScholarRead={recordScholarRead}
           onOpenArticle={showArticle}
+          onStarEarned={onStarEarned}
           onClose={closeArticle}
         />
       )}
@@ -816,6 +820,7 @@ type ArticleReaderProps = {
   onMarkRead: (id: string) => void;
   onMarkScholarRead: (id: string) => void;
   onOpenArticle: (id: string) => void;
+  onStarEarned?: () => void;
   onClose: () => void;
 };
 
@@ -829,6 +834,7 @@ function ArticleReader({
   onMarkRead,
   onMarkScholarRead,
   onOpenArticle,
+  onStarEarned,
   onClose,
 }: ArticleReaderProps) {
   const [scaleIndex, setScaleIndex] = useState<number>(
@@ -1135,6 +1141,7 @@ function ArticleReader({
             key={`${article.id}-${readerTier}`}
             articleId={article.id}
             questions={quizQuestions}
+            onStarEarned={onStarEarned}
           />
         )}
 
@@ -1319,9 +1326,11 @@ function shuffleChoices(previous: number[]): number[] {
 function QuickQuiz({
   articleId,
   questions,
+  onStarEarned,
 }: {
   articleId: string;
   questions: QuizQuestion[];
+  onStarEarned?: () => void;
 }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -1346,6 +1355,8 @@ function QuickQuiz({
     // Save on the third pick before any state change or animation can freeze.
     if (isLast) {
       earnStar(articleId);
+      // T-FIX22: refresh the header star right away, while the story is open.
+      onStarEarned?.();
       // T-SOUND1b: the star unlock is the one big win in a story, so play
       // the celebration earcon instead of a plain tap.
       playSound('celebration');

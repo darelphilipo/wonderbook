@@ -359,7 +359,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
     await expect(trigger).toHaveAttribute(
       'aria-label',
-      copy.trophies.open.replace('{count}', '1'),
+      copy.trophies.openOne,
     );
   });
 
@@ -5060,6 +5060,60 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(1),
     );
+  });
+
+  test('header star updates while the story is open and uses one and many labels', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-star-count', '0');
+
+    const finishQuiz = async (articleId: string) => {
+      const article = STARTER_ARTICLES.find(
+        (item) => item.id === articleId,
+      )!;
+      await page.locator(`[data-article-open="${articleId}"]`).click();
+      const reader = page.getByRole('dialog', { name: article.title });
+      await expect(reader).toBeVisible();
+      const quiz = reader.locator('[data-reader-quiz]');
+      await expect(quiz).toBeVisible();
+      const questions = article.quiz!;
+      for (let index = 0; index < questions.length; index += 1) {
+        const question = questions[index];
+        await quiz
+          .getByRole('button', {
+            name: question.choices[question.answer],
+            exact: true,
+          })
+          .click();
+        if (index < questions.length - 1) {
+          await quiz.locator('[data-quiz-next]').click();
+        }
+      }
+      await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
+      return reader;
+    };
+
+    // First star: the header updates before the story is closed.
+    const firstReader = await finishQuiz('blue-whale');
+    await expect(firstReader).toBeVisible();
+    await expect(trigger).toHaveAttribute('data-star-count', '1');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
+    await expect(trigger).toHaveAttribute('aria-label', copy.trophies.openOne);
+    await expect(trigger).toHaveAccessibleName(copy.trophies.openOne);
+
+    await page.goBack();
+    await expect(firstReader).toBeHidden();
+
+    // Second star: the label switches to the plural copy.
+    const secondReader = await finishQuiz('emperor-penguin');
+    await expect(secondReader).toBeVisible();
+    await expect(trigger).toHaveAttribute('data-star-count', '2');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('2');
+    const twoLabel = format(copy.trophies.open, { count: 2 });
+    await expect(trigger).toHaveAttribute('aria-label', twoLabel);
+    await expect(trigger).toHaveAccessibleName(twoLabel);
   });
 
   test('Scholar kids and Try-the-Scholar get the harder why question and Deep Diver reads are saved', async ({

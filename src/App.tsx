@@ -49,6 +49,13 @@ import { isTabReady, type TabId } from './tabs';
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
 
+/** Kid-friendly label for the header star, with a singular word for one. */
+function trophiesLabel(count: number): string {
+  if (count <= 0) return copy.trophies.openEmpty;
+  if (count === 1) return copy.trophies.openOne;
+  return format(copy.trophies.open, { count });
+}
+
 export default function App() {
   const [preferences, setPreferences] =
     useState<Preferences>(loadPreferences);
@@ -103,6 +110,9 @@ export default function App() {
   }, []);
 
   const closeParents = useCallback(() => setParentsOpen(false), []);
+  const syncStarCount = useCallback(() => {
+    setStarCount(loadStarIds().length);
+  }, []);
   const closeTrophies = useCallback(() => {
     setTrophiesOpen(false);
     refreshBadges();
@@ -360,11 +370,7 @@ export default function App() {
             data-trophies-trigger
             data-star-count={starCount}
             aria-haspopup="dialog"
-            aria-label={
-              starCount > 0
-                ? format(copy.trophies.open, { count: starCount })
-                : copy.trophies.openEmpty
-            }
+            aria-label={trophiesLabel(starCount)}
             onClick={openTrophies}
           >
             <Star weight="fill" aria-hidden="true" focusable="false" />
@@ -490,6 +496,7 @@ export default function App() {
               readingBlocked={readingOverLimit}
               onReadingChange={handleShelfReading}
               onReadingBlocked={forceTimeUp}
+              onStarEarned={syncStarCount}
               requestedArticleId={discoveryRequest}
               onRequestHandled={clearDiscoveryRequest}
               discoveryId={discovery.id}

@@ -6,7 +6,6 @@
 *(none)*
 
 ## Queue
-- [ ] **T-FIX22 (Header Star Updates Right Away):** After the quiz shows `You earned a star!`, the header star stays at 0 until the story is closed, because `App.tsx` only re-reads `loadStarIds()` when the reader opens or closes. Refresh `starCount` the moment a star is saved (a callback from the quiz up to `App`, or a small `wonderbook:stars-changed` event). Also fix the header label plural: `My Trophies, 1 quiz stars` must read `My Trophies, 1 quiz star` (add a singular key in `src/i18n/en.json`). Playwright: earn a star, the header shows 1 while the story is still open; check the label at 1 and 2. Phone + tablet.
 - [ ] **T-FIX23 (One Badge Count Everywhere):** My Trophies says `2 of 16` badges but Parents' Corner says `2 of 17`, because `MyTrophies.tsx` hides badges for empty shelves (the Dinosaurs badge until T14a-5) and `ParentsGate.tsx` counts all of them. Add one shared helper in `src/content/progress.ts` that returns the visible badges and the earned count, and use it in both screens. Playwright: earn a badge, both screens show the same `X of Y`. Phone + tablet.
 - [ ] **T-POLISH12 (Whole Photo at the Top of a Story):** The story's top photo is a wide strip (about 808x220 on tablet, 350x140 on phone) cut from a 3:2 photo, so the Emperor Penguin heads and the base of the Pyramids are cut off. Show the top photo in its own 3:2 shape with no crop, capped so it is at most about 45% of the screen height (centered, rounded frame), on phone and tablet. Keep `photoFocus` for cards. Also in `My saves`, drawing thumbnails show beige bars at the sides (`.entries__thumb` uses `object-fit: contain` in a box with a different shape): make the tile match the drawing's shape, or use `cover` with the paper color behind it. Playwright: the top photo's shown ratio is within 2% of the image's natural ratio. Phone + tablet.
 - [ ] **T-POLISH13 (New Page Says Where Your Drawing Went):** `New page` already saves the drawing to My saves before clearing, but the only feedback is `Saved`, so a kid thinks the drawing is gone. After a new page starts, show `Saved to My saves` for about 4 seconds near the canvas, with a 56px `Open` button that opens My saves. No confirm step. Playwright: draw, tap New page, see the message, tap Open, the drawing is in My saves. Phone + tablet.
@@ -40,6 +39,8 @@
 - [ ] **T-READER4 (Guess First, After Launch):** Pick this only after T14a-5 and T11 are Done. Before the story text, show a `Guess first!` card with `guess.question` and 3 choice buttons (56px). Picking one only marks it: no right or wrong, no stars, no score. When the kid taps `I read it` (or reaches the end of the story), show `You guessed X. The answer is Y!` with a happy note either way. A `Just read` button hides the card. Save the pick per story locally so a reopened story does not ask again. Hide the card when a story has no `guess`. Copy in `src/i18n/en.json`. Playwright on phone and tablet, including Back closing the story as before.
 
 ## Done
+
+- [x] **T-FIX22:** Header star updates the moment a quiz star is saved (while the story stays open) and uses `1 quiz star` singular copy; explore spec 163 pass phone + tablet.
 
 - [x] **T-FIX21:** Turning on My favorites resets the shelf to All and picking a shelf turns favorites off, so every saved story shows; explore spec 161 pass phone + tablet.
 

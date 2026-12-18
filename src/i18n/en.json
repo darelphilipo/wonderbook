@@ -296,6 +296,7 @@
   },
   "trophies": {
     "open": "My Trophies, {count} quiz stars",
+    "openOne": "My Trophies, 1 quiz star",
     "openEmpty": "My Trophies, no quiz stars yet",
     "title": "My Trophies",
     "allAboutMe": "All about me",
