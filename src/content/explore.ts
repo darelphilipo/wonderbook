@@ -17,6 +17,9 @@ export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
 
 export type ExploreCategory = (typeof EXPLORE_CATEGORIES)[number];
 
+/** Content tier from `content/manifest.json` (cold-start picks use `iconic`). */
+export type ExploreTier = 'iconic' | 'weird' | 'mystery';
+
 /**
  * One "Word to know" entry: a science or history word used in the story plus a
  * kid-simple meaning (CONTENT_RULES.md `word_to_know`, Grade 3 to 5).
@@ -87,6 +90,10 @@ export type ExploreArticle = {
    * so a story always offers two real next reads.
    */
   related?: string[];
+  /** Content tier from the manifest; cold-start Trail picks show `iconic`. */
+  tier?: ExploreTier;
+  /** Short topic tags shared with the manifest for the Wonder Trail engine. */
+  tags?: string[];
 };
 
 /**
@@ -966,6 +973,77 @@ const STARTER_SCHOLAR_SWAPS: Record<string, ScholarQuizSwap> = {
   },
 };
 
+/**
+ * Manifest tier and topic tags for the bundled 12 Starter stories, copied
+ * from `content/manifest.json` (T-RECO1). Kept beside the story seed so the
+ * Wonder Trail engine can score local reads and hearts without network calls.
+ */
+const STARTER_META: Record<
+  string,
+  { tier: ExploreTier; tags: string[]; related: string[] }
+> = {
+  'blue-whale': {
+    tier: 'iconic',
+    tags: ['ocean', 'giants', 'animal-talk'],
+    related: ['giant-squid', 'narwhal', 'megalodon'],
+  },
+  'emperor-penguin': {
+    tier: 'iconic',
+    tags: ['ice-and-cold', 'ocean', 'survivors'],
+    related: ['blue-whale', 'narwhal', 'peregrine-falcon'],
+  },
+  cheetah: {
+    tier: 'iconic',
+    tags: ['speed', 'hunters', 'record-breakers'],
+    related: ['peregrine-falcon', 'saber-toothed-cat', 'tyrannosaurus-rex'],
+  },
+  'honeybee-dance': {
+    tier: 'iconic',
+    tags: ['tiny-wonders', 'animal-talk', 'builders'],
+    related: ['firefly-glow', 'jumping-spider', 'amber-fossils'],
+  },
+  'saturn-rings': {
+    tier: 'iconic',
+    tags: ['planets', 'ice-and-cold', 'record-breakers'],
+    related: ['jupiter-red-spot', 'neptune-diamond-rain', 'voyager-1'],
+  },
+  'moon-footprints': {
+    tier: 'iconic',
+    tags: ['explorers', 'moon'],
+    related: ['international-space-station', 'mars-rovers', 'wright-flyer'],
+  },
+  'olympus-mons': {
+    tier: 'iconic',
+    tags: ['volcanoes-and-mountains', 'planets', 'giants'],
+    related: ['mars-rovers', 'pompeii', 'jupiter-red-spot'],
+  },
+  axolotl: {
+    tier: 'weird',
+    tags: ['super-powers', 'water-life'],
+    related: ['tardigrade', 'platypus', 'mantis-shrimp'],
+  },
+  'great-wall': {
+    tier: 'iconic',
+    tags: ['builders', 'record-breakers', 'ancient-wonders'],
+    related: ['terracotta-army', 'silk-road', 'roman-aqueducts'],
+  },
+  'pyramids-of-giza': {
+    tier: 'iconic',
+    tags: ['builders', 'ancient-wonders', 'deep-mysteries'],
+    related: ['ancient-egyptian-mummies', 'petra', 'stonehenge'],
+  },
+  petra: {
+    tier: 'iconic',
+    tags: ['builders', 'ancient-wonders', 'colors'],
+    related: ['pyramids-of-giza', 'machu-picchu', 'angkor-wat'],
+  },
+  'roman-aqueducts': {
+    tier: 'iconic',
+    tags: ['builders', 'water-life', 'ancient-wonders'],
+    related: ['pompeii', 'great-wall', 'machu-picchu'],
+  },
+};
+
 /** Bundled Starter stories with their Explorer and Scholar Quick Quizzes. */
 export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
   (article) => {
@@ -976,7 +1054,15 @@ export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
           index === swap.index ? swap.question : question,
         )
       : quiz;
-    return { ...article, quiz, scholarQuiz };
+    const meta = STARTER_META[article.id];
+    return {
+      ...article,
+      ...(meta
+        ? { tier: meta.tier, tags: meta.tags, related: meta.related }
+        : {}),
+      quiz,
+      scholarQuiz,
+    };
   },
 );
 

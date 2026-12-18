@@ -1,0 +1,454 @@
+/**
+ * Wonder Trail engine (T-RECO1).
+ *
+ * Pure local scoring for unread stories from the kid's own on-device records:
+ * finished reads (`wonderbook.read.v1`), hearts (`wonderbook.favorites.v1`)
+ * and quiz stars (`wonderbook.stars.v1`). No network, no accounts and no new
+ * tracking. T-RECO2 wires these picks and reasons into Explore and the reader.
+ */
+
+import { copy, format } from '../i18n';
+import {
+  EXPLORE_CATEGORIES,
+  STARTER_ARTICLES,
+  loadFavorites,
+  loadReadIds,
+  loadStarIds,
+  type ExploreArticle,
+  type ExploreCategory,
+} from './explore';
+
+export const SURPRISE_KEY = 'wonderbook.surprise.v1';
+export const SURPRISE_HISTORY_LIMIT = 5;
+export const TRAIL_RECENT_READ_LIMIT = 5;
+export const TRAIL_PICK_LIMIT = 3;
+
+/** Score weights from the T-RECO1 spec, kept in one place for tests. */
+export const TRAIL_WEIGHTS = {
+  relatedLiked: 3,
+  relatedRead: 3,
+  sharedTagLiked: 1.5,
+  sharedTagRead: 0.5,
+  favoriteShelfPerHeart: 0.5,
+  favoriteShelfCap: 2,
+  sameShelfPenalty: 1,
+} as const;
+
+export type TrailReason =
+  | { kind: 'liked'; title: string }
+  | { kind: 'read'; title: string }
+  | { kind: 'likeStory'; title: string }
+  | { kind: 'moreShelf'; category: ExploreCategory }
+  | { kind: 'newShelf'; category: ExploreCategory }
+  | { kind: 'fresh' };
+
+export type TrailPick = {
+  article: ExploreArticle;
+  reason: TrailReason;
+  score: number;
+};
+
+export type TrailSignals = {
+  readIds: string[];
+  favoriteIds: string[];
+  starIds: string[];
+};
+
+type TrailContext = {
+  likedIds: string[];
+  recentReadIds: string[];
+  favoriteShelves: Map<ExploreCategory, number>;
+  sameShelfStreak: ExploreCategory | null;
+  leastExplored: ExploreCategory;
+};
+
+const BY_ID = new Map(
+  STARTER_ARTICLES.map((article) => [article.id, article]),
+);
+
+const ORDER = new Map(
+  STARTER_ARTICLES.map((article, index) => [article.id, index]),
+);
+
+function uniqueKnown(ids: string[]): string[] {
+  const seen = new Set<string>();
+  return ids.filter((id) => {
+    if (typeof id !== 'string' || !BY_ID.has(id) || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+/** Empty records on a fresh device: show iconic stories from every shelf. */
+export function isColdStart(signals: TrailSignals): boolean {
+  return (
+    uniqueKnown(signals.readIds).length === 0 &&
+    uniqueKnown(signals.favoriteIds).length === 0 &&
+    uniqueKnown(signals.starIds).length === 0
+  );
+}
+
+function buildContext(signals: TrailSignals): TrailContext {
+  const readIds = uniqueKnown(signals.readIds);
+  const recentReadIds = readIds.slice(-TRAIL_RECENT_READ_LIMIT);
+  const likedIds = uniqueKnown([...signals.favoriteIds, ...signals.starIds]);
+
+  const favoriteShelves = new Map<ExploreCategory, number>(
+    EXPLORE_CATEGORIES.map((category) => [category, 0]),
+  );
+  for (const id of uniqueKnown(signals.favoriteIds)) {
+    const article = BY_ID.get(id);
+    if (!article) continue;
+    favoriteShelves.set(
+      article.category,
+      (favoriteShelves.get(article.category) ?? 0) + 1,
+    );
+  }
+
+  const readShelves = new Map<ExploreCategory, number>(
+    EXPLORE_CATEGORIES.map((category) => [category, 0]),
+  );
+  for (const id of readIds) {
+    const article = BY_ID.get(id);
+    if (!article) continue;
+    readShelves.set(
+      article.category,
+      (readShelves.get(article.category) ?? 0) + 1,
+    );
+  }
+
+  const lastThree = readIds
+    .slice(-3)
+    .map((id) => BY_ID.get(id)?.category)
+    .filter((category): category is ExploreCategory => category !== undefined);
+  const sameShelfStreak =
+    lastThree.length === 3 && lastThree.every((c) => c === lastThree[0])
+      ? lastThree[0]
+      : null;
+
+  let leastExplored: ExploreCategory = EXPLORE_CATEGORIES[0];
+  for (const category of EXPLORE_CATEGORIES) {
+    const reads = readShelves.get(category) ?? 0;
+    const leastReads = readShelves.get(leastExplored) ?? 0;
+    if (reads < leastReads) {
+      leastExplored = category;
+      continue;
+    }
+    if (reads === leastReads) {
+      const hearts = favoriteShelves.get(category) ?? 0;
+      const leastHearts = favoriteShelves.get(leastExplored) ?? 0;
+      if (hearts < leastHearts) leastExplored = category;
+    }
+  }
+
+  return {
+    likedIds,
+    recentReadIds,
+    favoriteShelves,
+    sameShelfStreak,
+    leastExplored,
+  };
+}
+
+/** Tags from other sources (never the candidate itself) for fair scoring. */
+function sourceTags(
+  sourceIds: string[],
+  candidateId: string,
+): Set<string> {
+  const tags = new Set<string>();
+  for (const id of sourceIds) {
+    if (id === candidateId) continue;
+    for (const tag of BY_ID.get(id)?.tags ?? []) tags.add(tag);
+  }
+  return tags;
+}
+
+/** The shelf with the fewest finished stories (ties: fewer hearts, shelf order). */
+export function leastExploredCategory(
+  signals: TrailSignals,
+): ExploreCategory {
+  return buildContext(signals).leastExplored;
+}
+
+function linked(source: ExploreArticle, candidate: ExploreArticle): boolean {
+  return (
+    Boolean(source.related?.includes(candidate.id)) ||
+    Boolean(candidate.related?.includes(source.id))
+  );
+}
+
+function scoreArticle(
+  article: ExploreArticle,
+  context: TrailContext,
+): TrailPick {
+  const articleTags = new Set(article.tags ?? []);
+  let score = 0;
+
+  let likedRelatedTitle: string | null = null;
+  for (const id of context.likedIds) {
+    const source = BY_ID.get(id);
+    if (!source || source.id === article.id) continue;
+    if (!linked(source, article)) continue;
+    score += TRAIL_WEIGHTS.relatedLiked;
+    if (!likedRelatedTitle) likedRelatedTitle = source.title;
+  }
+
+  let readRelatedTitle: string | null = null;
+  for (const id of context.recentReadIds) {
+    const source = BY_ID.get(id);
+    if (!source || source.id === article.id) continue;
+    if (!linked(source, article)) continue;
+    score += TRAIL_WEIGHTS.relatedRead;
+    if (!readRelatedTitle) readRelatedTitle = source.title;
+  }
+
+  const likedTags = sourceTags(context.likedIds, article.id);
+  const sharedLikedTags = [...articleTags].filter((tag) =>
+    likedTags.has(tag),
+  );
+  score += TRAIL_WEIGHTS.sharedTagLiked * sharedLikedTags.length;
+
+  let likedTagTitle: string | null = null;
+  if (sharedLikedTags.length > 0) {
+    for (const id of context.likedIds) {
+      const source = BY_ID.get(id);
+      if (!source || source.id === article.id) continue;
+      if ((source.tags ?? []).some((tag) => articleTags.has(tag))) {
+        likedTagTitle = source.title;
+        break;
+      }
+    }
+  }
+
+  const readTags = sourceTags(context.recentReadIds, article.id);
+  const sharedReadTags = [...articleTags].filter((tag) =>
+    readTags.has(tag),
+  );
+  score += TRAIL_WEIGHTS.sharedTagRead * sharedReadTags.length;
+
+  const heartsOnShelf = context.favoriteShelves.get(article.category) ?? 0;
+  score += Math.min(
+    heartsOnShelf * TRAIL_WEIGHTS.favoriteShelfPerHeart,
+    TRAIL_WEIGHTS.favoriteShelfCap,
+  );
+
+  if (context.sameShelfStreak === article.category) {
+    score -= TRAIL_WEIGHTS.sameShelfPenalty;
+  }
+
+  let reason: TrailReason;
+  if (likedRelatedTitle) {
+    reason = { kind: 'liked', title: likedRelatedTitle };
+  } else if (readRelatedTitle) {
+    reason = { kind: 'read', title: readRelatedTitle };
+  } else if (likedTagTitle) {
+    reason = { kind: 'likeStory', title: likedTagTitle };
+  } else if (heartsOnShelf > 0 || sharedReadTags.length > 0) {
+    reason = { kind: 'moreShelf', category: article.category };
+  } else if (article.category === context.leastExplored) {
+    reason = { kind: 'newShelf', category: article.category };
+  } else {
+    reason = { kind: 'fresh' };
+  }
+
+  return { article, reason, score };
+}
+
+/** Rank every unread story (all stories when everything is read). */
+export function scoreCandidates(signals: TrailSignals): TrailPick[] {
+  const read = new Set(uniqueKnown(signals.readIds));
+  const unread = STARTER_ARTICLES.filter((article) => !read.has(article.id));
+  const pool = unread.length > 0 ? unread : STARTER_ARTICLES;
+  const context = buildContext(signals);
+  return pool
+    .map((article) => scoreArticle(article, context))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (ORDER.get(a.article.id) ?? 0) - (ORDER.get(b.article.id) ?? 0),
+    );
+}
+
+/** One iconic story from every shelf a fresh kid can see. */
+export function coldStartPicks(): TrailPick[] {
+  const picks: TrailPick[] = [];
+  for (const category of EXPLORE_CATEGORIES) {
+    const shelf = STARTER_ARTICLES.filter(
+      (article) => article.category === category,
+    );
+    const article = shelf.find((item) => item.tier === 'iconic') ?? shelf[0];
+    if (!article) continue;
+    picks.push({
+      article,
+      reason: { kind: 'newShelf', category },
+      score: 0,
+    });
+  }
+  return picks;
+}
+
+/** Top Trail picks for a kid, or iconic shelf starters on a cold start. */
+export function recommendStories(
+  signals: TrailSignals,
+  limit: number = TRAIL_PICK_LIMIT,
+): TrailPick[] {
+  if (limit <= 0) return [];
+  if (isColdStart(signals)) return coldStartPicks().slice(0, limit);
+  return scoreCandidates(signals).slice(0, limit);
+}
+
+function safeRandomIndex(random: () => number, length: number): number {
+  const raw = random();
+  const safe = Number.isFinite(raw)
+    ? Math.min(Math.max(raw, 0), 0.999999)
+    : 0;
+  return Math.floor(safe * length);
+}
+
+/**
+ * Picks the next Surprise Me story. Every 4th pick (`pickIndex % 4 === 0`)
+ * comes from the least-explored shelf, and the last 5 picks never repeat.
+ */
+export function pickSurpriseRecommendation(
+  signals: TrailSignals,
+  recentIds: string[],
+  pickIndex: number = recentIds.length + 1,
+  random: () => number = Math.random,
+): { pick: TrailPick; nextSurpriseIds: string[] } {
+  const history = uniqueKnown(recentIds).slice(-SURPRISE_HISTORY_LIMIT);
+  const historySet = new Set(history);
+  const read = new Set(uniqueKnown(signals.readIds));
+
+  let pool = STARTER_ARTICLES.filter(
+    (article) => !read.has(article.id) && !historySet.has(article.id),
+  );
+  if (pool.length === 0) {
+    pool = STARTER_ARTICLES.filter((article) => !historySet.has(article.id));
+  }
+  if (pool.length === 0) pool = [...STARTER_ARTICLES];
+
+  const context = buildContext(signals);
+  const everyFourth = pickIndex > 0 && pickIndex % 4 === 0;
+  let forcedShelf: ExploreCategory | null = null;
+
+  if (everyFourth) {
+    const least = context.leastExplored;
+    const shelfPool = pool.filter((article) => article.category === least);
+    if (shelfPool.length > 0) {
+      pool = shelfPool;
+      forcedShelf = least;
+    }
+  }
+
+  if (isColdStart(signals)) {
+    const iconicPool = pool.filter((article) => article.tier === 'iconic');
+    if (iconicPool.length > 0) pool = iconicPool;
+  }
+
+  const ranked = pool
+    .map((article) => scoreArticle(article, context))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (ORDER.get(a.article.id) ?? 0) - (ORDER.get(b.article.id) ?? 0),
+    );
+
+  const window = ranked.slice(0, Math.min(TRAIL_PICK_LIMIT, ranked.length));
+  const chosen = window[safeRandomIndex(random, window.length)];
+  if (forcedShelf) {
+    chosen.reason = { kind: 'newShelf', category: forcedShelf };
+  } else if (isColdStart(signals)) {
+    chosen.reason = { kind: 'newShelf', category: chosen.article.category };
+  }
+
+  const nextSurpriseIds = [
+    ...history.filter((id) => id !== chosen.article.id),
+    chosen.article.id,
+  ].slice(-SURPRISE_HISTORY_LIMIT);
+
+  return { pick: chosen, nextSurpriseIds };
+}
+
+/** Reads the kid's local read, heart and star signals. */
+export function loadTrailSignals(): TrailSignals {
+  return {
+    readIds: loadReadIds(),
+    favoriteIds: loadFavorites(),
+    starIds: loadStarIds(),
+  };
+}
+
+/** Trail picks straight from the on-device records (T-RECO2 renders them). */
+export function recommendFromStorage(
+  limit: number = TRAIL_PICK_LIMIT,
+): TrailPick[] {
+  return recommendStories(loadTrailSignals(), limit);
+}
+
+/** Last 5 Surprise Me ids from `wonderbook.surprise.v1`, known stories only. */
+export function loadRecentSurpriseIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(SURPRISE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const ids = parsed.filter(
+      (id): id is string => typeof id === 'string' && BY_ID.has(id),
+    );
+    return uniqueKnown(ids).slice(-SURPRISE_HISTORY_LIMIT);
+  } catch {
+    return [];
+  }
+}
+
+/** Saves the last 5 Surprise Me ids, never repeating a recent pick. */
+export function saveRecentSurpriseIds(ids: string[]): string[] {
+  const clean = uniqueKnown(ids).slice(-SURPRISE_HISTORY_LIMIT);
+  try {
+    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify(clean));
+  } catch {
+    // Storage unavailable: keep this session usable, just do not persist.
+  }
+  return clean;
+}
+
+/** Picks a Surprise Me story from storage and remembers the last 5 picks. */
+export function pickSurpriseFromStorage(
+  pickIndex?: number,
+  random?: () => number,
+): { pick: TrailPick; nextSurpriseIds: string[] } {
+  const signals = loadTrailSignals();
+  const recent = loadRecentSurpriseIds();
+  const result = pickSurpriseRecommendation(
+    signals,
+    recent,
+    pickIndex,
+    random,
+  );
+  saveRecentSurpriseIds(result.nextSurpriseIds);
+  return result;
+}
+
+/** Kid-simple reason line from `en.json` for any Trail pick. */
+export function trailReasonText(reason: TrailReason): string {
+  switch (reason.kind) {
+    case 'liked':
+      return format(copy.explore.trail.reasons.liked, { title: reason.title });
+    case 'read':
+      return format(copy.explore.trail.reasons.read, { title: reason.title });
+    case 'likeStory':
+      return format(copy.explore.trail.reasons.likeStory, {
+        title: reason.title,
+      });
+    case 'moreShelf':
+      return format(copy.explore.trail.reasons.moreShelf, {
+        shelf: copy.explore.categories[reason.category],
+      });
+    case 'newShelf':
+      return format(copy.explore.trail.reasons.newShelf, {
+        shelf: copy.explore.categories[reason.category],
+      });
+    case 'fresh':
+      return copy.explore.trail.reasons.fresh;
+  }
+}

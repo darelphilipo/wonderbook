@@ -12,12 +12,12 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy `src/storage/sqliteBridge.ts`; `jniLibs.useLegacyPackaging = false`, 16 KB alignment), `@capacitor/haptics@8.0.2`, `@capacitor/app@8.1.2`.
 - **Audio & Mascot:** `src/platform/sound.ts` preloads 9 local MP3 earcons (60ms throttle, mute guard); header `.sound-toggle` is 56px calm brass. `RexMascot.tsx` plays `rex-pop` on pop-in.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, sets `allowBackup="false"`; checked by `npm run verify:android`.
-- **Testing & CI:** Playwright `phone` (`390x844`), `tablet` (`1024x768`), `tablet-wide` (`1280x800`); smoke every push, full regression + APK + Test Lab every 5th; `@axe-core/playwright` WCAG AA + heading/alt gates.
+- **Testing & CI:** Playwright `phone` (`390x844`), `tablet` (`1024x768`), `tablet-wide` (`1280x800`); smoke each push, full regression + APK + Test Lab every 5th; `@axe-core/playwright` WCAG AA + heading/alt gates.
 - **Artifact Gate:** `npm run verify:artifacts` checks `.so` 16 KB ZIP/ELF alignment and APK/AAB budgets (<30 MB / <180 MB).
 - **Lighthouse Gate:** `npm run audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*` pads `.content`/`.modal__body`; type `14/16/19/24/32px`; `.reader` `--reader-scale`; 64px topbar (44px medallion, 56px controls); brass toggle, gold CTA.
+- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*` pads `.content`/`.modal__body`; type `14/16/19/24/32px`; `.reader` `--reader-scale`; 64px topbar (44px medallion, 56px controls).
 - **Storage Keys (guarded `localStorage`, versioned for T4 SQLite):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel: 'explorer'|'scholar', textSize: 'regular'|'large'|'xlarge', setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1` (`src/content/explore.ts`): saved story IDs.
@@ -28,15 +28,16 @@
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: current page; `wonderbook.notebook.migrated.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (`pages`, 600px thumbs, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day seconds, 30-day prune); `wonderbook.screentime.v1` (`{ limitMinutes, dateKey, usedSeconds }`; future day resets); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's stories/stars, resets daily).
+  - `wonderbook.readinglog.v1` (local-day seconds, 30-day prune); `wonderbook.screentime.v1` (daily limit/used seconds); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's stories/stars).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints on first root Back, exits on quick second. `Modal`: focus trap, Escape, backdrop-only tap, inert top-only, left `<- Back`, 56px X; `page` has no backdrop, sits below header/beside rail.
 - **Photo Lightbox (`PhotoLightbox.tsx`):** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader (`ExploreShelf.tsx`, `DiscoveryStory.tsx`, `content/explore.ts`):** 12 Starter stories; daily Discovery `page` Modal; word-search; favorites; Surprise Me; reader; `I read it!` unlocks `Try the Scholar version` (`scholarBody`, saved level stays); `photoFocus`, one Rex.
+- **Wonder Trail (`content/recommend.ts`, T-RECO1):** local scoring (reads/hearts/stars), iconic cold start, 4th-pick least-explored shelf, last-5 surprise history, reason lines; UI in T-RECO2.
 - **Quick Quiz:** 3 questions per story; Scholar tier swaps one for a why/how question (`scholarQuiz`); why line on wrong pick, free shuffled retry, star on pick 3 with `celebrating` Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas fills screen, 22px bold icons, `Notebook` label (`Field Notebook` aria-label); autosave, 60 pages, Fact Cards.
-- **Parents' Corner (`ParentsGate.tsx`):** First-launch `ParentSetup` -> *Hand to Kid*. Math gate (30s rest) opens reading level, text size, Reading Log with read-only badges/stats summary, Screen-Time Timer, Back-aware Privacy Policy/Attribution and two-step Reset.
-- **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars in simple words after limit + 60s grace; extra time unlocks; future `dateKey` resets to today.
+- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log badges/stats, Screen-Time Timer, Back-aware Privacy/Attribution, two-step Reset.
+- **Reading Log & Timer:** `useReadingTime` counts story-open seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; extra time unlocks; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** Reader ends with 2 Back-aware next-read cards swapping story at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, birthday fact, Back-aware, no saving; opens from My Trophies `All about me` card.
 - **Progress & Trophies:** 17 badges (incl. Deep Diver from Scholar reads); star opens `MyTrophies.tsx` (`All about me`, 4-shelf star chart + Wonder Star); 56px `I read it!`; one-a-day Welcome Back card on Explore.
-- **Content (T14a-1/3):** scripts/fetch-starter-sources.mjs caches wiki texts/media (.content-cache/, offline); scripts/validate-content.mjs in build gates licenses, attribution, em dashes, links, readability, related/tags, kid-safety.
+- **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs in build gates licenses, attribution, em dashes, links, readability, tags, kid-safety.

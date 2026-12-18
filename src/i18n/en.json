@@ -99,6 +99,16 @@
     "shelfReadProgress": "{current} of {total}",
     "favorites": "My favorites",
     "surpriseMe": "Surprise Me",
+    "trail": {
+      "reasons": {
+        "liked": "Because you liked {title}",
+        "read": "Because you read {title}",
+        "likeStory": "More stories like {title}",
+        "moreShelf": "More stories from {shelf}",
+        "newShelf": "Something new from {shelf}",
+        "fresh": "A fresh story for you"
+      }
+    },
     "favoritesEmpty": "Tap the heart on a story to keep it here.",
     "noResults": "No stories found. Try another word.",
   "tryThese": "Try these stories",
