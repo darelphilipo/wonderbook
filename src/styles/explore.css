@@ -2196,6 +2196,47 @@
   pointer-events: none;
 }
 
+/* T-POLISH13: calm note over the fresh page telling kids where the drawing went. */
+.notebook__saved {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-card);
+  text-align: center;
+}
+
+.notebook__saved-text {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.notebook__saved-open {
+  min-width: 96px;
+  min-height: var(--tap);
+}
+
+@media (min-width: 900px) {
+  .notebook__saved {
+    right: auto;
+    left: 50%;
+    min-width: 380px;
+    translate: -50% 0;
+  }
+}
+
 .notebook__rail {
   display: flex;
   flex-wrap: wrap;

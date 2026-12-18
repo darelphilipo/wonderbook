@@ -332,6 +332,73 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
   });
 
+  test('New page says where the drawing went and Open shows My saves', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const notice = page.locator('[data-notebook-saved-notice]');
+    await expect(notice).toHaveCount(0);
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    // T-POLISH13: the fresh page says where the drawing went.
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText(copy.notebook.savedToSaves);
+
+    // It sits over the canvas and stays fully inside the screen.
+    const canvasBox = await page.locator('[data-notebook-canvas]').boundingBox();
+    const noticeBox = await notice.boundingBox();
+    expect(canvasBox).not.toBeNull();
+    expect(noticeBox).not.toBeNull();
+    expect(noticeBox!.y).toBeGreaterThanOrEqual(canvasBox!.y);
+    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
+      canvasBox!.y + canvasBox!.height,
+    );
+    expect(noticeBox!.x).toBeGreaterThanOrEqual(0);
+    const viewport = page.viewportSize();
+    expect(viewport).not.toBeNull();
+    expect(noticeBox!.x + noticeBox!.width).toBeLessThanOrEqual(
+      viewport!.width,
+    );
+
+    // The Open button is a real 56px kid target that lands in My saves.
+    const open = page.locator('[data-notebook-saved-open]');
+    await expect(open).toContainText(copy.notebook.savedOpen);
+    const openBox = await open.boundingBox();
+    expect(openBox).not.toBeNull();
+    expect(openBox!.height).toBeGreaterThanOrEqual(56);
+    expect(openBox!.width).toBeGreaterThanOrEqual(56);
+    await open.click();
+    await expect(notice).toHaveCount(0);
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+
+    // Back closes My saves and never brings the note back.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(notice).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    // With no new drawing there is nothing to announce.
+    await page.locator('[data-notebook-new]').click();
+    await expect(notice).toHaveCount(0);
+
+    // The note also goes away by itself after about 4 seconds.
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(notice).toBeVisible();
+    await expect(notice).toHaveCount(0, { timeout: 7000 });
+  });
+
   test('a saved drawing opens big, Back steps one level and Keep drawing loads it back', async ({
     page,
   }) => {

@@ -38,6 +38,9 @@ const NOTEBOOK_KEY = 'wonderbook.notebook.v1';
 /** Wait until the finger lifts and pauses before writing the page. */
 const SAVE_DELAY_MS = 350;
 
+/** T-POLISH13: how long the "Saved to My saves" note stays near the canvas. */
+const SAVED_NOTICE_MS = 4000;
+
 /** Saved points are rounded and tiny moves dropped so pages stay small. */
 const POINT_DECIMALS = 4;
 const MIN_POINT_DISTANCE = 0.002;
@@ -437,6 +440,7 @@ export function FieldNotebook() {
   const [cardPreview, setCardPreview] = useState('');
   const [useDrawing, setUseDrawing] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('saved');
+  const [savedNotice, setSavedNotice] = useState(false);
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -449,6 +453,38 @@ export function FieldNotebook() {
   const migratingRef = useRef(false);
   const savingPageRef = useRef(false);
   const savingCardRef = useRef(false);
+  const savedNoticeTimerRef = useRef<number | null>(null);
+
+  /** Hide the "Saved to My saves" note and drop its timer. */
+  const clearSavedNotice = useCallback(() => {
+    if (savedNoticeTimerRef.current !== null) {
+      window.clearTimeout(savedNoticeTimerRef.current);
+      savedNoticeTimerRef.current = null;
+    }
+    setSavedNotice(false);
+  }, []);
+
+  /** T-POLISH13: tell the kid where the drawing went, then let it fade away. */
+  const showSavedNotice = useCallback(() => {
+    if (savedNoticeTimerRef.current !== null) {
+      window.clearTimeout(savedNoticeTimerRef.current);
+    }
+    setSavedNotice(true);
+    savedNoticeTimerRef.current = window.setTimeout(() => {
+      savedNoticeTimerRef.current = null;
+      setSavedNotice(false);
+    }, SAVED_NOTICE_MS);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (savedNoticeTimerRef.current !== null) {
+        window.clearTimeout(savedNoticeTimerRef.current);
+        savedNoticeTimerRef.current = null;
+      }
+    },
+    [],
+  );
 
   const closeCard = useCallback(() => {
     setCardError(false);
@@ -762,6 +798,7 @@ export function FieldNotebook() {
       }
       setPage((prev) => ({ paper: prev.paper, strokes: [] }));
       setSaveState('saved');
+      showSavedNotice();
     });
   };
 
@@ -794,6 +831,7 @@ export function FieldNotebook() {
   const openEntries = () => {
     playSound('tap');
     void hapticTap();
+    clearSavedNotice();
     setCardSaved(false);
     setEntriesOpen(true);
   };
@@ -1071,6 +1109,25 @@ export function FieldNotebook() {
             <p className="notebook__hint" data-notebook-hint>
               {copy.notebook.emptyHint}
             </p>
+          )}
+          {savedNotice && (
+            <div
+              className="notebook__saved"
+              role="status"
+              data-notebook-saved-notice
+            >
+              <span className="notebook__saved-text">
+                {copy.notebook.savedToSaves}
+              </span>
+              <button
+                type="button"
+                className="wb-btn wb-btn--gold notebook__saved-open"
+                data-notebook-saved-open
+                onClick={openEntries}
+              >
+                {copy.notebook.savedOpen}
+              </button>
+            </div>
           )}
         </div>
       </div>
