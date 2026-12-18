@@ -17,7 +17,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Emperor_Penguin_Parents_and_Chick.jpg",
-    "notes": "Real photograph, centre-cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, top-anchored crop (adult heads stay fully in frame), 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/axolotl.webp",
@@ -102,12 +102,12 @@
   {
     "file": "public/media/articles/petra.webp",
     "article": "petra",
-    "title": "Al Khazneh Petra edit 2",
-    "author": "Graham Racher (derivative work by MrPanyGoff)",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Al_Khazneh_Petra_edit_2.jpg",
-    "notes": "Real photograph, centre-cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "Al-Khazneh (The Treasury) 2, Petra, Jordan",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+    "notes": "Real photograph, landscape source resized with the top of the facade fully in frame, 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/roman-aqueducts.webp",
