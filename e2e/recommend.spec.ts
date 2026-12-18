@@ -266,3 +266,169 @@ test.describe('Wonder Trail recommendation engine', () => {
     ]);
   });
 });
+
+test.describe('Wonder Trail in the app', () => {
+  test('Picked for you shows three reason cards and Back closes a picked story', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    await expect(trail.locator('.shelf-trail__label')).toHaveText(
+      copy.explore.pickedForYou,
+    );
+    expect(copy.explore.pickedForYou).not.toContain('—');
+
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+    // A seeded heart steers the first pick and its reason line from en.json.
+    const firstCard = cards.nth(0);
+    await expect(firstCard).toHaveAttribute(
+      'data-trail-card',
+      'emperor-penguin',
+    );
+    await expect(firstCard.locator('[data-trail-reason]')).toHaveText(
+      format(copy.explore.trail.reasons.liked, { title: 'Blue Whale' }),
+    );
+
+    for (const card of await cards.all()) {
+      const reason = await card.locator('[data-trail-reason]').innerText();
+      expect(reason.length).toBeGreaterThan(0);
+      expect(reason).not.toContain('—');
+      const box = await card.locator('[data-trail-open]').boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+    }
+
+    // Hearts stay the only like button on the Picked for you row.
+    const favorites = trail.locator('[data-trail-favorite]');
+    await expect(favorites).toHaveCount(3);
+    for (const button of await favorites.all()) {
+      await expect(button).toHaveAttribute('aria-pressed', /^(true|false)$/);
+      expect(await button.getAttribute('aria-label')).toContain('favorites');
+    }
+    await expect(trail.locator('button[aria-pressed]')).toHaveCount(3);
+    await expect(
+      trail.locator('button[aria-pressed]:not([data-trail-favorite])'),
+    ).toHaveCount(0);
+
+    // Phone scrolls horizontally; tablet fits all 3 picks in one row.
+    const list = trail.locator('.shelf-trail__list');
+    const boxes = await Promise.all(
+      (await cards.all()).map((card) => card.boundingBox()),
+    );
+    for (const box of boxes) expect(box).not.toBeNull();
+    expect(Math.abs(boxes[1]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
+    expect(Math.abs(boxes[2]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
+    expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
+    expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x);
+    const metrics = await list.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+        overflowX: style.overflowX,
+      };
+    });
+    if (testInfo.project.name === 'phone') {
+      expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
+      expect(['auto', 'scroll']).toContain(metrics.overflowX);
+    } else {
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1);
+      expect(metrics.overflowX).toBe('visible');
+    }
+
+    // The heart on a picked card saves to the same local favorites list.
+    const heart = trail.locator('[data-trail-favorite="emperor-penguin"]');
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            window.localStorage.getItem('wonderbook.favorites.v1') ?? '[]',
+          ),
+        ),
+      )
+      .toContain('emperor-penguin');
+
+    // Opening a picked story shows its reason and Back returns to Explore.
+    const picked = trail.locator('[data-trail-card]').first();
+    const pickedTitle = (
+      await picked.locator('.shelf-trail-card__title').innerText()
+    ).trim();
+    const pickedReason = (
+      await picked.locator('[data-trail-reason]').innerText()
+    ).trim();
+    await picked.locator('[data-trail-open]').click();
+    const dialog = page.getByRole('dialog', { name: pickedTitle });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#article-reader-title')).toHaveText(
+      pickedTitle,
+    );
+    await expect(dialog.locator('[data-reader-reason]')).toHaveText(
+      pickedReason,
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+    await expect(trail).toBeVisible();
+  });
+
+  test('Surprise Me and Keep exploring show engine reason lines with Back', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    // A story opened from the grid has no trail note, while both Keep
+    // exploring cards show a short reason from the engine.
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-reason]')).toHaveCount(0);
+    const nextCards = reader.locator('[data-reader-next-story]');
+    await expect(nextCards).toHaveCount(2);
+    for (const card of await nextCards.all()) {
+      const reason = card.locator('[data-reader-next-reason]');
+      await expect(reason).toBeVisible();
+      const text = (await reason.innerText()).trim();
+      expect(text.length).toBeGreaterThan(0);
+      expect(text).not.toContain('—');
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Surprise Me comes from the Wonder Trail engine and shows its pick reason.
+    await shelf.locator('[data-surprise-me]').click();
+    const surprise = page.getByRole('dialog');
+    await expect(surprise).toBeVisible();
+    const reason = surprise.locator('[data-reader-reason]');
+    await expect(reason).toBeVisible();
+    const text = (await reason.innerText()).trim();
+    expect(text.length).toBeGreaterThan(0);
+    expect(text).not.toContain('—');
+    const saved = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.surprise.v1') ?? '[]'),
+    );
+    expect(saved).toHaveLength(1);
+    await page.goBack();
+    await expect(surprise).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+});

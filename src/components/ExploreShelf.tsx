@@ -38,10 +38,9 @@ import {
   loadReadIds,
   loadReaderSettings,
   loadScholarReadIds,
-  loadSurpriseIds,
+  loadStarIds,
   markScholarRead,
   markStoryRead,
-  pickSurpriseStory,
   quizForTier,
   readerBody,
   relatedStories,
@@ -49,11 +48,18 @@ import {
   saveReadIds,
   saveReaderSettings,
   saveScholarReadIds,
-  saveSurpriseIds,
   type ExploreArticle,
   type ExploreCategory,
   type QuizQuestion,
 } from '../content/explore';
+import {
+  TRAIL_PICK_LIMIT,
+  explainStory,
+  loadTrailSignals,
+  pickSurpriseFromStorage,
+  recommendStories,
+  trailReasonText,
+} from '../content/recommend';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -105,9 +111,11 @@ export function ExploreShelf({
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
-  const [surpriseIds, setSurpriseIds] =
-    useState<string[]>(loadSurpriseIds);
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
+  const [trailReason, setTrailReason] = useState<{
+    articleId: string;
+    text: string;
+  } | null>(null);
   // T-PROG4a: once-a-day welcome note, dismissed with one tap, never a nag.
   const [welcome, setWelcome] = useState<{
     stories: number;
@@ -151,6 +159,24 @@ export function ExploreShelf({
     [query, category, favoritesOnly, favorites, readingLevel],
   );
 
+  // T-RECO2: three Wonder Trail picks from local reads, hearts and stars.
+  // Read or heart changes (and closing the reader after a quiz star) refresh them.
+  const pickedForYou = useMemo(
+    () =>
+      recommendStories(
+        {
+          readIds,
+          favoriteIds: favorites,
+          starIds: loadStarIds(),
+        },
+        TRAIL_PICK_LIMIT,
+      ),
+    [readIds, favorites, openArticleId],
+  );
+
+  const hasFilter =
+    query.trim().length > 0 || category !== 'all' || favoritesOnly;
+
   const activeArticle = STARTER_ARTICLES.find(
     (article) => article.id === openArticleId,
   );
@@ -168,13 +194,16 @@ export function ExploreShelf({
     if (readingBlocked) setOpenArticleId(null);
   }, [readingBlocked]);
 
-  const showArticle = (id: string) => {
+  const showArticle = (id: string, reasonText?: string) => {
     if (readingBlocked) {
       onReadingBlocked();
       return;
     }
     playSound('story-open');
     void hapticTap();
+    setTrailReason(
+      reasonText ? { articleId: id, text: reasonText } : null,
+    );
     setOpenArticleId(id);
   };
 
@@ -195,13 +224,12 @@ export function ExploreShelf({
   }, []);
 
   const surpriseMe = () => {
-    const { article, nextSurpriseIds } = pickSurpriseStory(
-      readIds,
-      surpriseIds,
-    );
-    saveSurpriseIds(nextSurpriseIds);
-    setSurpriseIds(nextSurpriseIds);
-    showArticle(article.id);
+    if (readingBlocked) {
+      onReadingBlocked();
+      return;
+    }
+    const { pick } = pickSurpriseFromStorage();
+    showArticle(pick.article.id, trailReasonText(pick.reason));
   };
 
   const closeArticle = useCallback(() => setOpenArticleId(null), []);
@@ -425,6 +453,95 @@ export function ExploreShelf({
         </button>
       </div>
 
+      {!hasFilter && pickedForYou.length > 0 && (
+        <section
+          className="shelf-trail"
+          data-picked-for-you
+          aria-labelledby="shelf-trail-label"
+        >
+          <p className="shelf-trail__label" id="shelf-trail-label">
+            {copy.explore.pickedForYou}
+          </p>
+          <ul className="shelf-trail__list">
+            {pickedForYou.map((pick) => {
+              const article = pick.article;
+              const reasonText = trailReasonText(pick.reason);
+              const saved = favorites.includes(article.id);
+
+              return (
+                <li
+                  key={article.id}
+                  className="shelf-trail-card"
+                  data-trail-card={article.id}
+                  data-category={article.category}
+                >
+                  <button
+                    type="button"
+                    className="shelf-trail-card__open"
+                    data-trail-open={article.id}
+                    aria-haspopup="dialog"
+                    onClick={() => showArticle(article.id, reasonText)}
+                  >
+                    <span className="shelf-trail-card__media">
+                      <img
+                        className="shelf-trail-card__photo"
+                        src={articlePhotoSrc(article)}
+                        alt=""
+                        width="800"
+                        height="533"
+                        loading="lazy"
+                        decoding="async"
+                        style={photoFocusStyle(article)}
+                        data-trail-photo={article.id}
+                      />
+                    </span>
+                    <span className="shelf-trail-card__badge">
+                      {copy.explore.categories[article.category]}
+                    </span>
+                    <span className="shelf-trail-card__title">
+                      {article.title}
+                    </span>
+                    <span
+                      className="shelf-trail-card__reason"
+                      data-trail-reason
+                    >
+                      {reasonText}
+                    </span>
+                    <span className="shelf-trail-card__more" aria-hidden="true">
+                      {copy.explore.openStory}
+                      <ArrowRight weight="bold" focusable="false" />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="wb-btn wb-btn--ghost shelf-card__fav"
+                    data-trail-favorite={article.id}
+                    aria-pressed={saved}
+                    aria-label={
+                      saved
+                        ? format(copy.explore.removeFavorite, {
+                            title: article.title,
+                          })
+                        : format(copy.explore.saveFavorite, {
+                            title: article.title,
+                          })
+                    }
+                    onClick={() => toggleFavorite(article.id)}
+                  >
+                    <Heart
+                      weight={saved ? 'fill' : 'duotone'}
+                      aria-hidden="true"
+                      focusable="false"
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
       {results.length > 0 && (
         <p className="shelf__results" data-shelf-results aria-live="polite">
           {results.length === 1
@@ -534,6 +651,11 @@ export function ExploreShelf({
           readingLevel={readingLevel}
           isFavorite={favorites.includes(activeArticle.id)}
           isRead={readIds.includes(activeArticle.id)}
+          trailReason={
+            trailReason?.articleId === activeArticle.id
+              ? trailReason.text
+              : null
+          }
           onToggleFavorite={() => toggleFavorite(activeArticle.id)}
           onMarkRead={markRead}
           onMarkScholarRead={recordScholarRead}
@@ -556,6 +678,7 @@ type ArticleReaderProps = {
   readingLevel: ReadingLevel;
   isFavorite: boolean;
   isRead: boolean;
+  trailReason: string | null;
   onToggleFavorite: () => void;
   onMarkRead: (id: string) => void;
   onMarkScholarRead: (id: string) => void;
@@ -568,6 +691,7 @@ function ArticleReader({
   readingLevel,
   isFavorite,
   isRead,
+  trailReason,
   onToggleFavorite,
   onMarkRead,
   onMarkScholarRead,
@@ -652,7 +776,11 @@ function ArticleReader({
     ? format(copy.explore.removeFavorite, { title: article.title })
     : format(copy.explore.saveFavorite, { title: article.title });
 
-  const nextStories = relatedStories(article);
+  const trailSignals = loadTrailSignals();
+  const nextPicks = relatedStories(article).map((next) => ({
+    article: next,
+    reasonText: trailReasonText(explainStory(next, trailSignals).reason),
+  }));
   const quizQuestions = quizForTier(article, readerTier);
 
   return (
@@ -815,6 +943,11 @@ function ArticleReader({
             {article.title}
           </h2>
           <p className="reader__hook">{article.hook}</p>
+          {trailReason && (
+            <p className="reader__reason" data-reader-reason>
+              {trailReason}
+            </p>
+          )}
 
           <div className="reader__text" data-reader-text data-reader-tier={readerTier}>
           <p className="overlay__body reader__body" data-reader-body>
@@ -921,7 +1054,7 @@ function ArticleReader({
           </section>
         )}
 
-        {nextStories.length > 0 && (
+        {nextPicks.length > 0 && (
           <section
             className="reader__next"
             data-reader-next
@@ -935,7 +1068,7 @@ function ArticleReader({
               {copy.explore.keepExploring}
             </p>
             <ul className="reader__next-list">
-              {nextStories.map((next) => (
+              {nextPicks.map(({ article: next, reasonText }) => (
                 <li key={next.id}>
                   <button
                     type="button"
@@ -951,6 +1084,12 @@ function ArticleReader({
                     </span>
                     <span className="reader__next-title">{next.title}</span>
                     <span className="reader__next-hook">{next.hook}</span>
+                    <span
+                      className="reader__next-reason"
+                      data-reader-next-reason
+                    >
+                      {reasonText}
+                    </span>
                     <span className="reader__next-more">
                       {copy.explore.openStory}
                       <ArrowRight

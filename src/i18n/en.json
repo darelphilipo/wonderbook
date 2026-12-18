@@ -99,6 +99,7 @@
     "shelfReadProgress": "{current} of {total}",
     "favorites": "My favorites",
     "surpriseMe": "Surprise Me",
+    "pickedForYou": "Picked for you",
     "trail": {
       "reasons": {
         "liked": "Because you liked {title}",

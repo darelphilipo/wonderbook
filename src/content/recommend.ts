@@ -429,6 +429,14 @@ export function pickSurpriseFromStorage(
   return result;
 }
 
+/** Explains why one story fits the kid's local trail, using the same scoring. */
+export function explainStory(
+  article: ExploreArticle,
+  signals: TrailSignals = loadTrailSignals(),
+): TrailPick {
+  return scoreArticle(article, buildContext(signals));
+}
+
 /** Kid-simple reason line from `en.json` for any Trail pick. */
 export function trailReasonText(reason: TrailReason): string {
   switch (reason.kind) {
