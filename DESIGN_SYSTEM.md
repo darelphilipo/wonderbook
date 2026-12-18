@@ -118,4 +118,7 @@
 - **One Home for Each Tool:** The Explore home holds only Discovery, search, shelves and stories. Small tools (like `Days Old`) live on their own page, never as a lone card on the home screen.
 - **Tools Get the Room:** On a drawing or tool page, the tool fills the space left on screen. No 3-line page heading above a canvas.
 - **Labels Fit on One Line:** Nav labels fit on one line in the 148px tablet rail and the phone bar. Use a short label (and keep the full name in `aria-label`). Icons in one row share the same weight and size.
+- **One Story Page:** Every way into a story (card, Today's Discovery, Picked for you, Surprise Me, search) opens the same story page with `I read it!`. Never a second, shorter reader.
+- **Stories on the First Screen:** On a phone, the first screen of Explore shows at least one full row of story cards above the bottom bar. Controls never push every story off the first screen.
+- **Show a Story Once:** The same story does not appear twice in the top part of a screen (for example Today's Discovery and Picked for you).
 - **No Empty Zeros:** Hide counters that are `0` (favorites, badges). A zero gives a kid nothing to do.
