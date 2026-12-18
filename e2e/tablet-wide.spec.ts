@@ -132,7 +132,7 @@ test.describe('WonderBook wide tablet layout', () => {
     await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
 
     // T-READER1a: the story fills the content area beside the rail below the
-    // header (no centered 920px sheet) and its hero photo stretches wide.
+    // header (no centered 920px sheet).
     const topbarBox = (await page.locator('.topbar').boundingBox())!;
     const railBox = (await page.locator('.tabbar').boundingBox())!;
     const sheet = (await dialog.boundingBox())!;
@@ -144,10 +144,39 @@ test.describe('WonderBook wide tablet layout', () => {
     );
     expect(sheet.y).toBeLessThanOrEqual(topbarBox.y + topbarBox.height + 1);
     expect(sheet.y + sheet.height).toBeGreaterThanOrEqual(WIDE.height - 1);
-    const heroWidth = await page
+    // T-POLISH12: the hero hugs a 3:2 shape capped at 45% of the screen
+    // height and shows the whole photo (no crop) instead of stretching wide.
+    const heroInfo = await page
       .locator('[data-reader-photo="blue-whale"]')
-      .evaluate((node) => node.getBoundingClientRect().width);
-    expect(heroWidth).toBeGreaterThan(640);
+      .evaluate((node) => {
+        const img = node as HTMLImageElement;
+        const box = img.getBoundingClientRect();
+        const frame = img.closest('.reader__hero')!.getBoundingClientRect();
+        return {
+          width: box.width,
+          height: box.height,
+          center: box.x + box.width / 2,
+          frameCenter: frame.x + frame.width / 2,
+          naturalRatio: img.naturalWidth / img.naturalHeight,
+          shownRatio: box.width / box.height,
+          fitted: getComputedStyle(img).objectFit,
+          viewportHeight: window.innerHeight,
+        };
+      });
+    expect(heroInfo.fitted).toBe('contain');
+    expect(
+      Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
+        heroInfo.naturalRatio,
+    ).toBeLessThanOrEqual(0.02);
+    expect(heroInfo.height).toBeLessThanOrEqual(
+      heroInfo.viewportHeight * 0.45 + 1,
+    );
+    expect(heroInfo.width).toBeLessThanOrEqual(
+      heroInfo.viewportHeight * 0.45 * 1.5 + 2,
+    );
+    expect(Math.abs(heroInfo.center - heroInfo.frameCenter)).toBeLessThanOrEqual(
+      1,
+    );
 
     // Hero photo keeps animal heads in frame instead of cropping at the eyes.
     const position = await page

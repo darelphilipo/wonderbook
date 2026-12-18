@@ -1,5 +1,0 @@
-# Regression Failures (Priority #0)
-
-- **explore.spec.ts :: reader title and hook step with the text size under a flat eyebrow** (phone): Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m([22m[2m)[22m failed  Locator:  getByRole('dialog', { name: 'Blue Whale' }) Expected: hidden Received: visible Timeout:  5000ms  Call log: [2m  - Expect "toBeHidden" getByRole('dialog', { nam
-- **explore.spec.ts :: reader title and hook step with the text size under a flat eyebrow** (tablet): Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m([22m[2m)[22m failed  Locator:  getByRole('dialog', { name: 'Blue Whale' }) Expected: hidden Received: visible Timeout:  5000ms  Call log: [2m  - Expect "toBeHidden" getByRole('dialog', { nam
-- **tablet-wide.spec.ts :: opens a wide full-page story with uncropped heads and Back closes it** (tablet-wide): Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m  Expected: > [32m640[39m Received:   [31m536[39m

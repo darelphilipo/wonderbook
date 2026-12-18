@@ -1965,6 +1965,12 @@ test.describe('WonderBook explore feature', () => {
     expect(bigger.title / bigger.body).toBeCloseTo(32 / 19, 2);
     expect(bigger.hook).toBeGreaterThan(base.hook);
 
+    // T-FIX25: the open Aa panel owns the first Back press, so it closes
+    // only the panel and the story stays open.
+    await page.goBack();
+    await expect(dialog.locator('[data-reader-size-pop]')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
     // Android / browser Back still closes the reader one level.
     await page.goBack();
     await expect(dialog).toBeHidden();
