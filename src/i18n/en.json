@@ -445,20 +445,8 @@
   },
   "discovery": {
     "eyebrow": "Today's Discovery",
-    "title": "Our Blue Marble",
-    "hook": "This is home. A bright blue world floating in space.",
     "cta": "Read story",
-    "photoAlt": "Planet Earth seen from space, showing blue oceans and white swirling clouds",
-    "storyTitle": "Our Blue Marble",
-    "factsLabel": "Quick facts",
-    "facts": [
-      "One spin takes 24 hours.",
-      "It takes 365 days to travel around the Sun.",
-      "About 71% of Earth is covered by water."
-    ],
-    "storyIntro": "From far away in space, Earth looks like a calm blue marble. That blue is mostly ocean water, wrapped in a thin blanket of air.",
-    "storyBody": "Swirling white clouds drift over the oceans and continents. Everything that lives on Earth shares this one bright world, so keeping it clean and green is a job for everyone, including curious explorers like you.",
-    "close": "Back to stories"
+    "storyTitle": "Our Blue Marble"
   },
   "timeUp": {
     "eyebrow": "Reading time",

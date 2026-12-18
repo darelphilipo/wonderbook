@@ -9,7 +9,6 @@
  * migrates them into SQLite without wiping a family's saved stories.
  */
 
-import { copy } from '../i18n';
 import type { ReadingLevel } from '../storage/preferences';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
 
@@ -1111,21 +1110,9 @@ export type DiscoveryPick = {
   facts: string[];
 };
 
-const EARTH_DISCOVERY: DiscoveryPick = {
-  id: 'blue-marble',
-  title: copy.discovery.storyTitle,
-  hook: copy.discovery.hook,
-  photoSrc: `${assetBase()}media/discovery/blue-marble.webp`,
-  photoAlt: copy.discovery.photoAlt,
-  explorerBody: `${copy.discovery.storyIntro} ${copy.discovery.storyBody}`,
-  scholarBody: `${copy.discovery.storyIntro} ${copy.discovery.storyBody}`,
-  facts: copy.discovery.facts,
-};
-
-/** Every bundled Discovery pick: Earth plus all Starter stories. */
-export const DISCOVERY_ROTATION: DiscoveryPick[] = [
-  EARTH_DISCOVERY,
-  ...STARTER_ARTICLES.map((article) => ({
+/** Every bundled Discovery pick: all Starter stories. */
+export const DISCOVERY_ROTATION: DiscoveryPick[] = STARTER_ARTICLES.map(
+  (article) => ({
     id: article.id,
     title: article.title,
     hook: article.hook,
@@ -1134,8 +1121,8 @@ export const DISCOVERY_ROTATION: DiscoveryPick[] = [
     explorerBody: article.body,
     scholarBody: article.scholarBody,
     facts: article.facts,
-  })),
-];
+  }),
+);
 
 /**
  * Local calendar day number so the pick flips at the kid's local midnight

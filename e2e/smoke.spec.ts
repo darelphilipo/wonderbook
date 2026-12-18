@@ -182,10 +182,7 @@ test.describe('WonderBook app shell', () => {
     await trigger.click();
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
-    await expect(
-      dialog.getByRole('button', { name: copy.discovery.close }),
-    ).toHaveCount(0);
-    await dialog.locator('[data-discovery-back]').click();
+    await dialog.locator('[data-reader-back]').click();
     await expect(dialog).toBeHidden();
   });
 
@@ -219,7 +216,7 @@ test.describe('WonderBook app shell', () => {
     const story = page.getByRole('dialog', { name: todaysDiscovery().title });
     await expectOpensAtTop(story);
     await expect(story.locator('[data-overlay-close]')).toHaveCount(0);
-    await story.locator('[data-discovery-back]').click();
+    await story.locator('[data-reader-back]').click();
     await expect(story).toBeHidden();
 
     // Explore story reader.

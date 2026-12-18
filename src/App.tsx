@@ -9,7 +9,6 @@ import {
   Star,
 } from '@phosphor-icons/react';
 import { BadgeCelebration } from './components/BadgeCelebration';
-import { DiscoveryStory } from './components/DiscoveryStory';
 import { loadStarIds, todaysDiscovery } from './content/explore';
 import {
   findUncelebratedBadges,
@@ -55,7 +54,7 @@ export default function App() {
     useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
   const [parentsOpen, setParentsOpen] = useState(false);
-  const [storyOpen, setStoryOpen] = useState(false);
+  const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
   const [starCount, setStarCount] = useState(() => loadStarIds().length);
@@ -103,12 +102,6 @@ export default function App() {
   }, []);
 
   const closeParents = useCallback(() => setParentsOpen(false), []);
-  const closeStory = useCallback(() => {
-    setStoryOpen(false);
-    // A quiz star or read story may have been earned inside, so refresh.
-    setStarCount(loadStarIds().length);
-    refreshBadges();
-  }, [refreshBadges]);
   const closeTrophies = useCallback(() => {
     setTrophiesOpen(false);
     refreshBadges();
@@ -123,18 +116,13 @@ export default function App() {
     },
     [refreshBadges],
   );
-  const readingTime = useReadingTime(storyOpen || shelfReading);
+  const readingTime = useReadingTime(shelfReading);
   const {
     overLimit: readingOverLimit,
     forceTimeUp,
     dismissTimeUp,
     resetReadingTime,
   } = readingTime;
-
-  // Reaching the daily limit closes the open story under the Time's Up card.
-  useEffect(() => {
-    if (readingTime.timeUp) setStoryOpen(false);
-  }, [readingTime.timeUp]);
 
   // One obvious sound switch for the whole app, remembered on device.
   const toggleSound = useCallback(() => {
@@ -158,15 +146,19 @@ export default function App() {
     refreshBadges();
   }, [refreshBadges]);
 
-  const openStory = useCallback(() => {
+  const openDiscovery = useCallback(() => {
     if (readingOverLimit) {
       forceTimeUp();
       return;
     }
     playSound('discovery-twinkle');
     void hapticTap();
-    setStoryOpen(true);
-  }, [readingOverLimit, forceTimeUp]);
+    setDiscoveryRequest(discovery.id);
+  }, [discovery.id, readingOverLimit, forceTimeUp]);
+
+  const clearDiscoveryRequest = useCallback(() => {
+    setDiscoveryRequest(null);
+  }, []);
 
   const openParents = useCallback(() => {
     playSound('tap');
@@ -300,7 +292,7 @@ export default function App() {
   // Local data reset clears storage in Parents' Corner; mirror that in memory
   // so the app returns to first-launch setup without keeping stale preferences.
   const resetLocalData = useCallback(() => {
-    setStoryOpen(false);
+    setDiscoveryRequest(null);
     setShelfReading(false);
     setTrophiesOpen(false);
     setStarCount(0);
@@ -451,7 +443,7 @@ export default function App() {
                   className="wb-btn wb-btn--gold hero-card__cta"
                   data-discovery-trigger
                   aria-haspopup="dialog"
-                  onClick={openStory}
+                  onClick={openDiscovery}
                 >
                   {copy.discovery.cta}
                   <ArrowRight weight="bold" aria-hidden="true" />
@@ -488,6 +480,8 @@ export default function App() {
               readingBlocked={readingOverLimit}
               onReadingChange={handleShelfReading}
               onReadingBlocked={forceTimeUp}
+              requestedArticleId={discoveryRequest}
+              onRequestHandled={clearDiscoveryRequest}
             />
           ) : tabId === 'notebook' ? (
             <FieldNotebook />
@@ -507,13 +501,6 @@ export default function App() {
 
       <TabBar activeTab={tabId} onChange={changeTab} />
 
-      {storyOpen && (
-        <DiscoveryStory
-          story={discovery}
-          readingLevel={preferences.readingLevel}
-          onClose={closeStory}
-        />
-      )}
       {trophiesOpen && <MyTrophies onClose={closeTrophies} />}
       {parentsOpen && (
         <ParentsGate

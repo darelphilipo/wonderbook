@@ -100,6 +100,8 @@ type ExploreShelfProps = {
   readingBlocked: boolean;
   onReadingChange: (open: boolean) => void;
   onReadingBlocked: () => void;
+  requestedArticleId: string | null;
+  onRequestHandled: () => void;
 };
 
 export function ExploreShelf({
@@ -107,6 +109,8 @@ export function ExploreShelf({
   readingBlocked,
   onReadingChange,
   onReadingBlocked,
+  requestedArticleId,
+  onRequestHandled,
 }: ExploreShelfProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -196,18 +200,29 @@ export function ExploreShelf({
     if (readingBlocked) setOpenArticleId(null);
   }, [readingBlocked]);
 
-  const showArticle = (id: string, reasonText?: string) => {
-    if (readingBlocked) {
-      onReadingBlocked();
-      return;
-    }
-    playSound('story-open');
-    void hapticTap();
-    setTrailReason(
-      reasonText ? { articleId: id, text: reasonText } : null,
-    );
-    setOpenArticleId(id);
-  };
+  const showArticle = useCallback(
+    (id: string, reasonText?: string, silent = false) => {
+      if (readingBlocked) {
+        onReadingBlocked();
+        return;
+      }
+      if (!silent) playSound('story-open');
+      void hapticTap();
+      setTrailReason(
+        reasonText ? { articleId: id, text: reasonText } : null,
+      );
+      setOpenArticleId(id);
+    },
+    [readingBlocked, onReadingBlocked],
+  );
+
+  // T-FIX16: Today's Discovery reuses this full story reader, so the kid's
+  // "I read it!" tap counts toward shelves, badges and My Trophies.
+  useEffect(() => {
+    if (!requestedArticleId) return;
+    showArticle(requestedArticleId, undefined, true);
+    onRequestHandled();
+  }, [requestedArticleId, onRequestHandled, showArticle]);
 
   const markRead = useCallback((id: string) => {
     setReadIds((current) => {

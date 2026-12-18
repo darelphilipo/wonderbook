@@ -288,10 +288,9 @@ test.describe('WonderBook explore feature', () => {
       (firstIndex + 1) % DISCOVERY_ROTATION.length,
     );
 
-    const bundledIds = new Set([
-      'blue-marble',
-      ...STARTER_ARTICLES.map((article) => article.id),
-    ]);
+    const bundledIds = new Set(
+      STARTER_ARTICLES.map((article) => article.id),
+    );
     expect(DISCOVERY_ROTATION).toHaveLength(bundledIds.size);
     const seen = new Set<string>();
     for (let day = 0; day < DISCOVERY_ROTATION.length; day++) {
@@ -321,19 +320,62 @@ test.describe('WonderBook explore feature', () => {
     const dialog = page.getByRole('dialog', { name: discovery.title });
     await expect(dialog).toBeVisible();
     await expect(
-      dialog.locator(`[data-discovery-story="${discovery.id}"]`),
+      dialog.locator(`[data-reader-photo="${discovery.id}"]`),
     ).toBeVisible();
     await expect(dialog).toContainText(discovery.explorerBody);
     await expect(dialog).toContainText(discovery.facts[0]);
-    const dialogPhoto = dialog.getByRole('img', { name: discovery.photoAlt });
-    await expect(dialogPhoto).toBeVisible();
-    expect(await dialogPhoto.getAttribute('src')).toContain(expectedPath);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(
       hero.getByRole('heading', { level: 2, name: discovery.title }),
     ).toBeVisible();
+  });
+
+  test('Today\'s Discovery opens the full reader and counts toward shelves', async ({
+    page,
+  }) => {
+    const discovery = todaysDiscovery();
+    const article = STARTER_ARTICLES.find(
+      (item) => item.id === discovery.id,
+    )!;
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const allProgress = shelf.locator('[data-shelf-read-progress="all"]');
+    const shelfProgress = shelf.locator(
+      `[data-shelf-read-progress="${article.category}"]`,
+    );
+    const shelfTotal = STARTER_ARTICLES.filter(
+      (item) => item.category === article.category,
+    ).length;
+    await expect(allProgress).toHaveText(
+      `0 of ${STARTER_ARTICLES.length}`,
+    );
+    await expect(shelfProgress).toHaveText(`0 of ${shelfTotal}`);
+
+    const trigger = page.getByRole('button', { name: copy.discovery.cta });
+    await trigger.click();
+    const reader = page.getByRole('dialog', { name: discovery.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-read-it]')).toBeVisible();
+
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+
+    await reader.locator('[data-reader-back]').click();
+    await expect(reader).toBeHidden();
+    await expect(allProgress).toHaveText(
+      `1 of ${STARTER_ARTICLES.length}`,
+    );
+    await expect(shelfProgress).toHaveText(`1 of ${shelfTotal}`);
+
+    // Reopen from Today's Discovery and close it with Android/browser Back.
+    await trigger.click();
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
   });
 
   test('refreshes Today\'s Discovery when returning after local midnight', async ({
@@ -380,7 +422,7 @@ test.describe('WonderBook explore feature', () => {
     await hero.getByRole('button', { name: copy.discovery.cta }).click();
     const dialog = page.getByRole('dialog', { name: second.title });
     await expect(
-      dialog.locator(`[data-discovery-story="${second.id}"]`),
+      dialog.locator(`[data-reader-photo="${second.id}"]`),
     ).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -1565,16 +1607,16 @@ test.describe('WonderBook explore feature', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    // Today's Discovery story shares the same single left edge too.
+    // Today's Discovery reuses the same reader and single left edge too.
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     const discovery = page.getByRole('dialog');
     await expect(discovery).toBeVisible();
     const discoveryBlocks = await discovery.evaluate((node) => {
       const selectors = {
-        eyebrow: '.overlay__eyebrow',
-        title: '#discovery-story-title',
-        prose: '.overlay__body',
-        facts: '.story__facts-block',
+        eyebrow: '[data-reader-eyebrow]',
+        title: '#article-reader-title',
+        prose: '[data-reader-body]',
+        facts: '[data-reader-facts]',
       };
       return Object.fromEntries(
         Object.entries(selectors).map(([name, selector]) => {
@@ -1806,10 +1848,8 @@ test.describe('WonderBook explore feature', () => {
     }
 
     await expect(story.locator('[data-overlay-close]')).toHaveCount(0);
-    await expect(
-      story.getByRole('button', { name: copy.discovery.close }),
-    ).toHaveCount(0);
-    const back = story.locator('[data-discovery-back]');
+    expect(copy.explore.readerBack).toBe('Back');
+    const back = story.locator('[data-reader-back]');
     await expect(back).toHaveText(copy.explore.readerBack);
 
     const backBox = await back.boundingBox();
@@ -1999,15 +2039,13 @@ test.describe('WonderBook explore feature', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    // Today's Discovery overlay shares the same dark gold eyebrow.
+    // Today's Discovery opens the same reader with a readable topic eyebrow.
     const discovery = todaysDiscovery();
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     const story = page.getByRole('dialog', { name: discovery.title });
     await expect(story).toBeVisible();
-    const overlayEyebrow = await story.locator('.overlay__eyebrow').evaluate(
-      (node) => getComputedStyle(node).color,
-    );
-    expect(overlayEyebrow).toBe(gold);
+    const discoveryEyebrow = await measure('[data-reader-eyebrow]');
+    expect(discoveryEyebrow.ratio).toBeGreaterThanOrEqual(4.5);
     await page.goBack();
     await expect(story).toBeHidden();
   });
