@@ -34,7 +34,7 @@
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
 - **Quick Quiz:** 3 questions; Scholar swaps one for why/how (`scholarQuiz`); wrong-pick why + `Your pick` tag; free retry; star on pick 3 with `celebrating` Rex + earcon; header star updates at once.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps.
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; specs dismiss fixed badge card first (T-FIX26).
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy/Attribution, Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.

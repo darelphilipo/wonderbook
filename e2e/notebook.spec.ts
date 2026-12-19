@@ -55,7 +55,34 @@ async function openSavedEntries(page: Page): Promise<void> {
     .getByRole('navigation', { name: copy.tabs.label })
     .getByRole('button', { name: copy.tabs.notebook.label })
     .click();
+  await dismissBadges(page);
   await page.locator('[data-notebook-entries]').click();
+}
+
+/**
+ * T-FIX26: saving a drawing or fact card, migrating a drawing, or opening the
+ * notebook with seeded progress can show the fixed one-time badge celebration
+ * card above the phone bottom bar. Dismiss every queued card so it never
+ * covers the next notebook control.
+ */
+async function dismissBadges(page: Page, required = true): Promise<void> {
+  const cards = page.locator('[data-badge-celebration]');
+  if (required) {
+    await expect(cards.first()).toBeVisible();
+  } else {
+    // Migration timing can resolve the badge check before or after the write.
+    await cards
+      .first()
+      .waitFor({ state: 'visible', timeout: 500 })
+      .catch(() => {});
+  }
+  while ((await cards.count()) > 0) {
+    const id = await cards.first().getAttribute('data-badge-celebration');
+    await cards.first().locator('[data-badge-dismiss]').click();
+    await expect(
+      page.locator(`[data-badge-celebration="${id}"]`),
+    ).toHaveCount(0);
+  }
 }
 
 async function drawStroke(page: Page): Promise<void> {
@@ -344,6 +371,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await waitForSaved(page);
     await page.locator('[data-notebook-new]').click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await dismissBadges(page);
 
     // T-POLISH13: the fresh page says where the drawing went.
     await expect(notice).toBeVisible();
@@ -413,6 +441,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await waitForSaved(page);
     await page.locator('[data-notebook-new]').click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await dismissBadges(page);
 
     await page.locator('[data-notebook-entries]').click();
     const entriesDialog = page.getByRole('dialog', {
@@ -491,6 +520,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'data-notebook-strokes',
       '0',
     );
+    await dismissBadges(page);
 
     await page.locator('[data-notebook-entries]').click();
     const entriesDialog = page.getByRole('dialog', {
@@ -559,6 +589,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'data-notebook-migrated',
       'true',
     );
+    await dismissBadges(page);
 
     // Seed one saved drawing between card-1 (1000) and card-2 (2000).
     await page.evaluate(async () => {
@@ -649,6 +680,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'data-notebook-strokes',
       '1',
     );
+    await dismissBadges(page, false);
 
     await page.locator('[data-notebook-entries]').click();
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
@@ -672,6 +704,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'data-notebook-migrated',
       'true',
     );
+    await dismissBadges(page, false);
     await page.locator('[data-notebook-entries]').click();
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
   });
@@ -1221,6 +1254,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await page.locator('[data-notebook-card-name]').fill('My Dino');
     await page.locator('[data-notebook-card-save]').click();
     await expect(dialog).toBeHidden();
+    await dismissBadges(page);
 
     const stored = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
@@ -1379,6 +1413,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
       .click();
+    await dismissBadges(page);
     const stampsButton = page.locator('[data-notebook-stamps]');
     await expect(stampsButton).toHaveAttribute('aria-haspopup', 'dialog');
     await stampsButton.click();
