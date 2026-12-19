@@ -1,0 +1,10 @@
+{
+  "description": "word_to_know term does not appear in body or scholarBody",
+  "expected_error": "Photosynthesis",
+  "overrides": {
+    "word_to_know": {
+      "word": "Photosynthesis",
+      "meaning": "How plants make food with sunlight."
+    }
+  }
+}

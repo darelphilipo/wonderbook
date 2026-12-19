@@ -1,0 +1,11 @@
+{
+  "description": "guess answer does not appear in body",
+  "expected_error": "Plankton",
+  "overrides": {
+    "guess": {
+      "question": "What do blue whales eat?",
+      "choices": ["Plankton", "Grass", "Rocks"],
+      "answer": "Plankton"
+    }
+  }
+}

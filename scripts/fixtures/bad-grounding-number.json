@@ -1,0 +1,7 @@
+{
+  "description": "size_it_up number is not in the cached source",
+  "expected_error": "size_it_up: number 9",
+  "overrides": {
+    "size_it_up": "A blue whale is longer than 9 school buses."
+  }
+}

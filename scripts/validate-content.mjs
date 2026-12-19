@@ -349,8 +349,8 @@ function validateQuiz(scope, quiz) {
     error(scope, 'quiz must be an array of questions (or { questions: [...] })');
     return;
   }
-  if (questions.length < 1 || questions.length > 3) {
-    error(scope, `quiz has ${questions.length} questions (expected 1-3)`);
+  if (questions.length < 2 || questions.length > 3) {
+    error(scope, `quiz has ${questions.length} questions (expected 2-3)`);
   }
   questions.forEach((question, index) => {
     const qScope = `${scope} quiz[${index}]`;

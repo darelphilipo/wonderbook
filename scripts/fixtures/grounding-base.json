@@ -1,0 +1,51 @@
+{
+  "description": "Grounded base story used by scripts/test-check-grounding.mjs; source text has 1,000/three word forms that the story writes as 1,000 and 3.",
+  "cacheText": "Blue whales are the largest animals on Earth. A blue whale can grow 30.5 metres long and weigh 1000 kilograms. It is longer than three school buses. It eats tiny shrimp called krill. Its heart is about the size of a small car. Blue whales make deep sounds that travel through the ocean.",
+  "article": {
+    "id": "blue-whale",
+    "title": "Blue Whale",
+    "category": "animals",
+    "hook": "Why is the blue whale so big?",
+    "chunk_headings": ["What is it?", "How does it eat?", "Wow, so big!"],
+    "body": "A blue whale is the largest animal in the ocean. It can grow 30.5 meters long and weigh 1,000 kilograms. It is longer than 3 school buses. It eats tiny shrimp called krill.\n\nIts heart is as big as a small car. Blue whales make deep sounds under the water. The sounds travel across the ocean.",
+    "scholarBody": "Blue whales are the largest animals on Earth. A blue whale can grow 30.5 meters long and weigh 1,000 kilograms. It eats tiny shrimp called krill.\n\nIt is longer than 3 school buses. Its heart is about the size of a small car. Blue whales make deep sounds that travel through the ocean.",
+    "facts": [
+      "Its heart is as big as a small car.",
+      "It eats tiny shrimp called krill.",
+      "It can grow 30.5 meters long."
+    ],
+    "at_a_glance": [
+      { "label": "Length", "value": "Up to 30.5 meters" },
+      { "label": "Weight", "value": "Up to 1 000 kilograms" },
+      { "label": "Food", "value": "Krill" }
+    ],
+    "word_to_know": {
+      "word": "Krill",
+      "meaning": "Tiny shrimp-like animals that live in the ocean."
+    },
+    "mystery": "Scientists still study why blue whales make deep songs across the ocean.",
+    "quiz": [
+      {
+        "prompt": "What do blue whales eat?",
+        "choices": ["Krill", "Grass", "Rocks"],
+        "answer": 0,
+        "because": "The story says blue whales eat krill."
+      },
+      {
+        "prompt": "How long can a blue whale grow?",
+        "choices": ["30.5 meters", "A small car", "A school bus"],
+        "answer": 0,
+        "because": "The story says it can grow 30.5 meters long."
+      }
+    ],
+    "size_it_up": "A blue whale is longer than 3 school buses.",
+    "weird_but_true": "Its heart is as big as a small car.",
+    "guess": {
+      "question": "What do blue whales eat?",
+      "choices": ["Krill", "Grass", "Rocks"],
+      "answer": "Krill"
+    },
+    "related_ids": ["giant-squid", "narwhal"],
+    "tags": ["ocean", "giants", "animal-talk"]
+  }
+}

@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "node scripts/validate-content.mjs && tsc --noEmit && vite build",
     "validate:content": "node scripts/validate-content.mjs",
+    "check:grounding": "node scripts/check-grounding.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "android:sync": "npm run build && npx cap sync android",

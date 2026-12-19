@@ -17,6 +17,7 @@ const BAD_FIXTURES = [
   'bad-size-it-up.json',
   'bad-weird-but-true.json',
   'bad-guess.json',
+  'bad-quiz-questions.json',
 ];
 
 const base = JSON.parse(fs.readFileSync(BASE_PATH, 'utf8'));

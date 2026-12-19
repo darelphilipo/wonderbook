@@ -1,0 +1,14 @@
+{
+  "description": "quiz has only 1 question (expected 2-3)",
+  "expected_error": "expected 2-3",
+  "overrides": {
+    "quiz": [
+      {
+        "prompt": "What do blue whales eat?",
+        "choices": ["Krill", "Grass", "Rocks"],
+        "answer": 0,
+        "because": "The story says blue whales eat krill."
+      }
+    ]
+  }
+}

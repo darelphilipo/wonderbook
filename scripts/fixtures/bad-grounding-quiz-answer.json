@@ -1,0 +1,20 @@
+{
+  "description": "quiz right answer main word is not in story text",
+  "expected_error": "Bananas",
+  "overrides": {
+    "quiz": [
+      {
+        "prompt": "What do blue whales eat?",
+        "choices": ["Bananas", "Grass", "Rocks"],
+        "answer": 0,
+        "because": "The story says blue whales eat krill."
+      },
+      {
+        "prompt": "How long can a blue whale grow?",
+        "choices": ["30.5 meters", "A small car", "A school bus"],
+        "answer": 0,
+        "because": "The story says it can grow 30.5 meters long."
+      }
+    ]
+  }
+}
