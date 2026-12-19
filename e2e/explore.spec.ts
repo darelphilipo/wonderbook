@@ -4292,6 +4292,145 @@ test.describe('WonderBook progress model', () => {
     }
   });
 
+  test('explored days never drop after the reading log trims (T-FIX27)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const result = await page.evaluate(
+      async ({ logPath, progressPath }) => {
+        const log = (await import(/* @vite-ignore */ logPath)) as {
+          localDateKey: (date?: Date) => string;
+          loadExploreDays: () => string[];
+          addReadingSeconds: (
+            seconds: number,
+            profileId?: string,
+            now?: Date,
+          ) => unknown;
+          loadReadingLog: () => {
+            profiles: Record<string, Record<string, number>>;
+          };
+        };
+        const progress = (await import(/* @vite-ignore */ progressPath)) as {
+          calculateProgress: (snapshot: {
+            readIds: string[];
+            starIds: string[];
+            factCards: number;
+            drawings: number;
+            readingDays: string[];
+          }) => { daysExplored: number };
+        };
+
+        const now = new Date('2026-12-19T12:00:00');
+        const profiles: Record<string, Record<string, number>> = {
+          default: {},
+        };
+        // 14 days from 25 to 38 days ago: all older than the 30 day log trim.
+        for (let offset = 25; offset <= 38; offset += 1) {
+          const day = new Date(now);
+          day.setDate(day.getDate() - offset);
+          profiles.default[log.localDateKey(day)] = 120;
+        }
+        localStorage.removeItem('wonderbook.days.v1');
+        localStorage.setItem(
+          'wonderbook.readinglog.v1',
+          JSON.stringify({ version: 1, profiles }),
+        );
+
+        // First load copies the days the old reading log still holds.
+        const seeded = log.loadExploreDays().length;
+        // A read today trims the log, but the permanent day list keeps all.
+        log.addReadingSeconds(60, undefined, now);
+        const days = log.loadExploreDays();
+        const logDays = Object.keys(
+          log.loadReadingLog().profiles.default ?? {},
+        ).length;
+
+        return {
+          seeded,
+          days: days.length,
+          logDays,
+          hasToday: days.includes(log.localDateKey(now)),
+          daysExplored: progress.calculateProgress({
+            readIds: [],
+            starIds: [],
+            factCards: 0,
+            drawings: 0,
+            readingDays: days,
+          }).daysExplored,
+        };
+      },
+      {
+        logPath: '/src/storage/readingLog.ts',
+        progressPath: '/src/content/progress.ts',
+      },
+    );
+
+    expect(result.seeded).toBe(14);
+    // The log drops the 8 days older than 30 days, the day list does not.
+    expect(result.logDays).toBe(7);
+    expect(result.hasToday).toBe(true);
+    expect(result.days).toBe(15);
+    expect(result.daysExplored).toBe(15);
+  });
+
+  test('My Trophies keeps the Days explored number after the log trims (T-FIX27)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    // 14 days from 25 to 38 days ago, so the 30 day log trim would hide them.
+    await page.evaluate((nowIso) => {
+      const now = new Date(nowIso);
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const key = (date: Date) =>
+        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+      const days: Record<string, number> = {};
+      for (let offset = 25; offset <= 38; offset += 1) {
+        const day = new Date(now);
+        day.setDate(day.getDate() - offset);
+        days[key(day)] = 120;
+      }
+      localStorage.removeItem('wonderbook.days.v1');
+      localStorage.setItem(
+        'wonderbook.readinglog.v1',
+        JSON.stringify({ version: 1, profiles: { default: days } }),
+      );
+    }, '2026-12-19T12:00:00');
+    await page.reload();
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    const daysStat = dialog.locator('[data-trophy-stat="days"]');
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(daysStat).toContainText('14');
+    // The 14 day badge counts from the same permanent list.
+    await expect(
+      dialog.locator('[data-trophy-badge="days-14"][data-earned="true"]'),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // A later read trims the 30 day log, yet the number goes up, not down.
+    await page.evaluate(async (nowIso) => {
+      const logPath = '/src/storage/readingLog.ts';
+      const log = (await import(/* @vite-ignore */ logPath)) as {
+        addReadingSeconds: (
+          seconds: number,
+          profileId?: string,
+          now?: Date,
+        ) => unknown;
+      };
+      log.addReadingSeconds(60, undefined, new Date(nowIso));
+    }, '2026-12-19T12:00:00');
+    await page.reload();
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(daysStat).toContainText('15');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('every story ends with an I read it! button on phone and tablet', async ({
     page,
   }) => {

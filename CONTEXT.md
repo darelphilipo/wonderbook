@@ -28,7 +28,7 @@
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: current page; migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
+  - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored-day list, never trimmed, seeds from the log on first load); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** Stack closes one level per Back; `useBackExitGuard()` hints then exits. `Modal`: focus trap, Escape, backdrop, inert top-only, `<- Back`, 56px X; `page` keeps topbar/tabs live (only `main.content` inert).
 - **Photo Lightbox:** Hero tap opens a dark Back-aware zoom plate + credit.
 - **Explore & Reader:** 12 stories; shelf chips snap; search/hearts/`Surprise me`/`I read it!`/`photoFocus`; 3:2 hero ≤45vh; one Rex; `Aa` panel Back-aware (focus back to `Aa`).
@@ -41,5 +41,5 @@
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
-- **Progress & Trophies:** 16 visible badges (Dinosaurs hidden) via `visibleBadges()`; star opens `MyTrophies.tsx`; badge card fixed (phone above bar, tablet center), checks after Notebook saves (T-FIX26).
+- **Progress & Trophies:** 16 visible badges (Dinosaurs hidden) via `visibleBadges()`; `Days explored` + 3/7/14 day badges count `wonderbook.days.v1` (never trimmed); star opens `MyTrophies.tsx`; badge card fixed (phone above bar, tablet center), checks after Notebook saves (T-FIX26).
 - **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, em dashes, links, readability, tags; plates keep heads in frame.

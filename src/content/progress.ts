@@ -14,7 +14,7 @@ import {
   loadNotebookPages,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
-import { loadReadingLog, localDateKey } from '../storage/readingLog';
+import { loadExploreDays, localDateKey } from '../storage/readingLog';
 import {
   EXPLORE_CATEGORIES,
   STARTER_ARTICLES,
@@ -96,7 +96,7 @@ export type ProgressSnapshot = {
   factCards: number;
   /** Saved drawing pages from the Field Notebook IndexedDB store. */
   drawings: number;
-  /** Local calendar days with reading time, from `wonderbook.readinglog.v1`. */
+  /** Local calendar days with reading time, from `wonderbook.days.v1` (never trimmed). */
   readingDays: string[];
 };
 
@@ -594,27 +594,6 @@ export function syncEarnedBadges(
   };
 }
 
-/** Every distinct local day with reading time, across all local profiles. */
-export function readingDaysFromLog(
-  profiles: Record<string, Record<string, number>>,
-): string[] {
-  const days = new Set<string>();
-  for (const profile of Object.values(profiles)) {
-    if (!isRecord(profile)) continue;
-    for (const [dateKey, seconds] of Object.entries(profile)) {
-      if (
-        typeof seconds === 'number' &&
-        Number.isFinite(seconds) &&
-        seconds > 0 &&
-        dateKey.trim()
-      ) {
-        days.add(dateKey);
-      }
-    }
-  }
-  return [...days];
-}
-
 /** Gather the kid's local records into one snapshot for the progress model. */
 export async function loadProgressSnapshot(): Promise<ProgressSnapshot> {
   const pages: SavedNotebookPage[] = (await loadNotebookPages()).pages;
@@ -624,7 +603,8 @@ export async function loadProgressSnapshot(): Promise<ProgressSnapshot> {
     scholarReadIds: loadScholarReadIds(),
     factCards: loadNotebookCards().length,
     drawings: pages.length,
-    readingDays: readingDaysFromLog(loadReadingLog().profiles),
+    // The permanent explored-day list (T-FIX27) so trims never lower the count.
+    readingDays: loadExploreDays(),
   };
 }
 
