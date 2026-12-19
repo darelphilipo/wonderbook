@@ -1545,14 +1545,16 @@ export const READER_RELATED_COUNT = 2;
  * Two calm next-read cards for the end of a story. A pack can name ids in
  * `related`; any gap fills from the same subject first, then the rest of the
  * shelf. The order is stable for a story, so reopening it never shuffles the
- * cards, and the current story is never suggested back.
+ * cards, and the current story is never suggested back. T-FIX24: optional
+ * `excludeIds` skips the story the kid just came from so hops never ping-pong.
  */
 export function relatedStories(
   article: ExploreArticle,
   count: number = READER_RELATED_COUNT,
+  excludeIds: readonly string[] = [],
 ): ExploreArticle[] {
   const picked: ExploreArticle[] = [];
-  const seen = new Set<string>([article.id]);
+  const seen = new Set<string>([article.id, ...excludeIds]);
 
   const add = (candidate: ExploreArticle | undefined) => {
     if (!candidate || picked.length >= count || seen.has(candidate.id)) return;

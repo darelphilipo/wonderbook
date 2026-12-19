@@ -27,6 +27,7 @@ import {
 import {
   EXPLORE_CATEGORIES,
   READER_FONT_SCALES,
+  READER_RELATED_COUNT,
   STARTER_ARTICLES,
   articlePhotoAlt,
   articlePhotoSrc,
@@ -138,7 +139,13 @@ export function ExploreShelf({
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
-  const [openArticleId, setOpenArticleId] = useState<string | null>(null);
+  // T-FIX24: opened story ids, oldest first. Every Keep exploring hop adds
+  // one history step so Back walks back through the kid's story trail.
+  const [storyPath, setStoryPath] = useState<string[]>([]);
+  const openArticleId =
+    storyPath.length > 0 ? storyPath[storyPath.length - 1] : null;
+  const previousArticleId =
+    storyPath.length > 1 ? storyPath[storyPath.length - 2] : null;
   const [trailReason, setTrailReason] = useState<{
     articleId: string;
     text: string;
@@ -241,13 +248,13 @@ export function ExploreShelf({
 
   useEffect(() => {
     if (readingBlocked) {
-      setOpenArticleId(null);
+      setStoryPath((current) => (current.length === 0 ? current : []));
       nextPickRound();
     }
   }, [readingBlocked, nextPickRound]);
 
   const showArticle = useCallback(
-    (id: string, reasonText?: string, silent = false) => {
+    (id: string, reasonText?: string, silent = false, asHop = false) => {
       if (readingBlocked) {
         onReadingBlocked();
         return;
@@ -257,9 +264,18 @@ export function ExploreShelf({
       setTrailReason(
         reasonText ? { articleId: id, text: reasonText } : null,
       );
-      setOpenArticleId(id);
+      setStoryPath((current) => {
+        if (!asHop || current.length === 0) return [id];
+        if (current[current.length - 1] === id) return current;
+        return [...current, id];
+      });
     },
     [readingBlocked, onReadingBlocked],
+  );
+
+  const openNextArticle = useCallback(
+    (id: string) => showArticle(id, undefined, false, true),
+    [showArticle],
   );
 
   // T-FIX16: Today's Discovery reuses this full story reader, so the kid's
@@ -295,8 +311,21 @@ export function ExploreShelf({
     showArticle(pick.article.id, trailReasonText(pick.reason));
   };
 
+  // T-FIX24: Back or the reader's left button steps back one story at a time;
+  // leaving the first story returns to Explore with fresh Trail picks.
+  const stepBackArticle = useCallback(() => {
+    if (storyPath.length <= 1) {
+      setStoryPath([]);
+      // T-FIX19: fresh picks once the kid is back on Explore.
+      nextPickRound();
+      return;
+    }
+    setStoryPath(storyPath.slice(0, -1));
+  }, [storyPath, nextPickRound]);
+
+  // Tab taps and the reading timer close the whole story trail at once.
   const closeArticle = useCallback(() => {
-    setOpenArticleId(null);
+    setStoryPath([]);
     // T-FIX19: fresh picks once the kid is back on Explore.
     nextPickRound();
   }, [nextPickRound]);
@@ -793,16 +822,31 @@ export function ExploreShelf({
               ? trailReason.text
               : null
           }
+          previousArticleId={previousArticleId}
           onToggleFavorite={() => toggleFavorite(activeArticle.id)}
           onMarkRead={markRead}
           onMarkScholarRead={recordScholarRead}
-          onOpenArticle={showArticle}
+          onOpenArticle={openNextArticle}
           onStarEarned={onStarEarned}
-          onClose={closeArticle}
+          onClose={stepBackArticle}
         />
       )}
+      {activeArticle &&
+        storyPath.slice(1).map((id, index) => (
+          <StoryHistoryStep key={`${index}-${id}`} onBack={stepBackArticle} />
+        ))}
     </div>
   );
+}
+
+/**
+ * T-FIX24: one Back step per Keep exploring hop. The reader Modal owns the
+ * entry for the first story; each hop mounts one invisible step so Back walks
+ * back through the story trail one story at a time.
+ */
+function StoryHistoryStep({ onBack }: { onBack: () => void }) {
+  useOverlayHistory(true, onBack);
+  return null;
 }
 
 function photoFocusStyle(article: ExploreArticle): CSSProperties | undefined {
@@ -817,6 +861,7 @@ type ArticleReaderProps = {
   isFavorite: boolean;
   isRead: boolean;
   trailReason: string | null;
+  previousArticleId: string | null;
   onToggleFavorite: () => void;
   onMarkRead: (id: string) => void;
   onMarkScholarRead: (id: string) => void;
@@ -831,6 +876,7 @@ function ArticleReader({
   isFavorite,
   isRead,
   trailReason,
+  previousArticleId,
   onToggleFavorite,
   onMarkRead,
   onMarkScholarRead,
@@ -930,7 +976,14 @@ function ArticleReader({
     : format(copy.explore.saveFavorite, { title: article.title });
 
   const trailSignals = loadTrailSignals();
-  const nextPicks = relatedStories(article).map((next) => ({
+  // T-FIX24: never offer a hop straight back to the story just left while
+  // other stories can fill the two next-read cards.
+  const avoidPrevious = previousArticleId ? [previousArticleId] : [];
+  let related = relatedStories(article, READER_RELATED_COUNT, avoidPrevious);
+  if (related.length === 0 && previousArticleId) {
+    related = relatedStories(article);
+  }
+  const nextPicks = related.map((next) => ({
     article: next,
     reasonText: trailReasonText(explainStory(next, trailSignals).reason),
   }));

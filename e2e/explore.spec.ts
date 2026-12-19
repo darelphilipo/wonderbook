@@ -3406,6 +3406,16 @@ test.describe('WonderBook explore feature', () => {
       custom[1].id,
     );
 
+    // T-FIX24: the story just left is skipped when other picks can fill both
+    // cards, so hops never ping-pong straight back.
+    const avoiding = relatedStories(
+      { ...whale, related: ['petra', 'giant-squid', 'narwhal'] },
+      READER_RELATED_COUNT,
+      ['petra'],
+    );
+    expect(avoiding).toHaveLength(READER_RELATED_COUNT);
+    expect(avoiding.map((pick) => pick.id)).not.toContain('petra');
+
     const next = relatedStories(whale);
 
     await page.goto('/');
@@ -3497,10 +3507,96 @@ test.describe('WonderBook explore feature', () => {
       .toBe(0);
     expect(await modalBody.innerText()).not.toContain('—');
 
-    // One Back closes the reader instead of stacking a history entry per swap.
+    // T-FIX24: each swap adds one history step, so Back returns to the story
+    // the kid came from, and one more Back closes the reader to Explore.
+    await page.goBack();
+    await expect(dialog.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(shelf).toBeVisible();
+  });
+
+  test('Back steps through 3 Keep exploring hops in order, then returns to Explore at the same scroll (T-FIX24)', async ({
+    page,
+  }) => {
+    const titleFor = (id: string) =>
+      STARTER_ARTICLES.find((article) => article.id === id)!.title;
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const reader = page.getByRole('dialog');
+
+    // Keep Explore scrolled down before opening Pyramids of Giza, the start of
+    // the known Pyramids to Petra ping-pong pair.
+    const scrolledTo = await page.evaluate(() => {
+      const card = document.querySelector<HTMLElement>(
+        '[data-article-open="pyramids-of-giza"]',
+      );
+      const cardTop = card
+        ? card.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, cardTop - 120));
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+
+    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('pyramids-of-giza'),
+    );
+    // Record the Explore scroll position once the story is open, then make sure
+    // the whole trail returns to exactly that spot.
+    const keptScroll = await page.evaluate(() => window.scrollY);
+    expect(keptScroll).toBeGreaterThan(0);
+
+    const visited = ['pyramids-of-giza'];
+    // Hop 1 lands on Petra, whose default related ids point back at Pyramids.
+    await reader.locator('[data-reader-next-story="petra"]').click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('petra'),
+    );
+    await expect(
+      reader.locator('[data-reader-next-story="pyramids-of-giza"]'),
+    ).toHaveCount(0);
+    visited.push('petra');
+
+    // Two more hops pick the first offered card each time.
+    for (let hop = 0; hop < 2; hop += 1) {
+      const previousId = visited[visited.length - 1];
+      const cards = reader.locator('[data-reader-next-story]');
+      await expect(cards).toHaveCount(READER_RELATED_COUNT);
+      const nextId = await cards.first().getAttribute('data-reader-next-story');
+      expect(nextId).not.toBeNull();
+      expect(nextId).not.toBe(previousId);
+      await cards.first().click();
+      await expect(reader.locator('#article-reader-title')).toHaveText(
+        titleFor(nextId!),
+      );
+      // The story just left is never offered back while other picks exist.
+      await expect(
+        reader.locator(`[data-reader-next-story="${previousId}"]`),
+      ).toHaveCount(0);
+      await expect(cards).toHaveCount(READER_RELATED_COUNT);
+      visited.push(nextId!);
+    }
+
+    // 3 hops: Back lands on each earlier story in order.
+    for (let step = visited.length - 2; step >= 0; step -= 1) {
+      await page.goBack();
+      await expect(reader).toBeVisible();
+      await expect(reader.locator('#article-reader-title')).toHaveText(
+        titleFor(visited[step]),
+      );
+    }
+
+    // The 4th Back returns to Explore with its scroll position kept.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(keptScroll);
   });
 
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
