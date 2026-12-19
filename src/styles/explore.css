@@ -3389,7 +3389,7 @@
 
 .trophies__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -3634,7 +3634,8 @@
   line-height: 1.3;
 }
 
-/* Tablet: stats and shelf bars on the left, badge grid on the right. */
+/* Tablet: the numbers and the shelf bars share one full-width row above the
+   badges, and badges sit 4 across, so no empty column is left beside them. */
 @media (min-width: 900px) {
   .star-chart__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3656,8 +3657,17 @@
   }
 
   .trophies__layout {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
+  }
+
+  .trophies__shelf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .trophies__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

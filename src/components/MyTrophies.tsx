@@ -5,6 +5,7 @@ import {
   BookOpen,
   Books,
   Cake,
+  CalendarCheck,
   CalendarDots,
   CastleTurret,
   Compass,
@@ -51,7 +52,7 @@ const BADGE_ICONS = {
   'first-card': NotePencil,
   'days-3': Sun,
   'days-7': CalendarDots,
-  'days-14': Medal,
+  'days-14': CalendarCheck,
 } as const satisfies Record<BadgeId, unknown>;
 
 /** Turn a stored `YYYY-MM-DD` badge date into a short kid-readable date. */

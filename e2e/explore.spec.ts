@@ -27,6 +27,7 @@ import {
   evaluateBadges,
   nextBadge,
   uncelebratedBadges,
+  visibleBadges,
   welcomeForDay,
   type ProgressReport,
   type ProgressSnapshot,
@@ -4087,7 +4088,7 @@ test.describe('WonderBook progress model', () => {
   test('next badge gives a short kid line and skips empty shelves', () => {
     const first = nextBadge(evaluateBadges(calculateProgress(EMPTY)));
     expect(first?.id).toBe('first-story');
-    expect(first?.message).toBe('1 more story to go');
+    expect(first?.message).toBe('Next: First Story. 1 more story to go.');
 
     // Two Animals stories, one star, one card, one drawing and three days
     // leave the 5-story badge as the nearest next step.
@@ -4100,7 +4101,7 @@ test.describe('WonderBook progress model', () => {
     });
     const next = nextBadge(evaluateBadges(near));
     expect(next?.id).toBe('stories-5');
-    expect(next?.message).toBe('3 more stories to go');
+    expect(next?.message).toBe('Next: Five Stories. 3 more stories to go.');
 
     const dino = evaluateBadges(near).find(
       (badge) => badge.id === 'dinosaurs-expert',
@@ -4130,6 +4131,42 @@ test.describe('WonderBook progress model', () => {
     const next = nextBadge(badges);
     expect(next?.id).not.toBe('stories-50');
     expect(badges.some((badge) => badge.earned)).toBe(true);
+  });
+
+  test('story-count badges wait until the app ships enough stories', () => {
+    const report = evaluateBadges(calculateProgress(EMPTY));
+
+    // With 12 bundled stories the 25 and 50 badges are out of reach, so they
+    // stay hidden and never tell a kid who read everything to find more.
+    const twelve = visibleBadges(report);
+    expect(twelve.badges.some((badge) => badge.id === 'stories-25')).toBe(
+      false,
+    );
+    expect(twelve.badges.some((badge) => badge.id === 'stories-50')).toBe(
+      false,
+    );
+    // The 5 and 10 story badges stay, since 12 stories can reach them.
+    expect(twelve.badges.some((badge) => badge.id === 'stories-10')).toBe(
+      true,
+    );
+    expect(nextBadge(report)?.id).not.toBe('stories-25');
+
+    // A bigger future pack shows them again with no code change.
+    const sixty = visibleBadges(report, 60);
+    expect(sixty.badges.some((badge) => badge.id === 'stories-25')).toBe(
+      true,
+    );
+    expect(sixty.badges.some((badge) => badge.id === 'stories-50')).toBe(
+      true,
+    );
+
+    // A badge already earned never hides, even if the app ships fewer stories.
+    const earned = evaluateBadges(calculateProgress(EMPTY), {
+      'stories-50': '2026-01-02',
+    });
+    expect(
+      visibleBadges(earned).badges.some((badge) => badge.id === 'stories-50'),
+    ).toBe(true);
   });
 
   test('loads seeded local records and saves badge dates on phone and tablet', async ({
@@ -6503,26 +6540,70 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(earned).toBeVisible();
     await expect(earned).toContainText('Earned');
     const notYet = dialog.locator(
-      '[data-trophy-badge="stories-50"][data-earned="false"]',
+      '[data-trophy-badge="first-drawing"][data-earned="false"]',
     );
     await expect(notYet).toBeVisible();
-    await expect(notYet.locator('[data-trophy-left="stories-50"]')).toHaveText(
-      '45 more stories to go',
-    );
+    await expect(
+      notYet.locator('[data-trophy-left="first-drawing"]'),
+    ).toHaveText('1 more drawing to go');
+
+    // T-POLISH15: the 25 and 50 story badges wait for a bigger pack, so a
+    // kid who read all 12 stories never sees `13 more stories to go`.
+    await expect(
+      dialog.locator('[data-trophy-badge="stories-25"]'),
+    ).toHaveCount(0);
+    await expect(
+      dialog.locator('[data-trophy-badge="stories-50"]'),
+    ).toHaveCount(0);
+
+    // The next badge line names the badge, not just the count.
+    const nextText = (
+      await dialog.locator('[data-trophy-next]').innerText()
+    ).trim();
+    expect(nextText).toMatch(/^Next: .+\. \d+ more .+ to go\.$/);
+    const nextTitle = nextText.replace(/^Next: /, '').split('. ')[0];
+    expect(
+      Object.values(copy.progress.badges).map((badge) => badge.title),
+    ).toContain(nextTitle);
+
+    // Every visible badge has its own icon, so Star Collector and Two Weeks
+    // no longer share one medal.
+    const icons = await dialog
+      .locator('[data-trophy-medallion]')
+      .evaluateAll((nodes) => nodes.map((node) => node.innerHTML));
+    expect(new Set(icons).size).toBe(icons.length);
+
     await expect(dialog).not.toContainText('Lock');
     await expect(dialog).not.toContainText('—');
     await expect(dialog.locator('[data-trophy-earned-count]')).toHaveText(
       /^\d+ of \d+$/,
     );
 
-    // Phone stacks the shelves above the badge grid; tablet puts the badge
-    // grid to the right of the stats and shelf bars.
+    // Phone stacks the numbers and shelves above a 2-across badge grid.
+    // Tablet puts the numbers and shelf bars in one full-width row above a
+    // 4-across badge grid, so no empty column sits beside the badges.
     const statsBox = (await dialog.locator('.trophies__stats').boundingBox())!;
     const gridBox = (await dialog.locator('.trophies__grid').boundingBox())!;
+    const gridColumns = await dialog
+      .locator('.trophies__grid')
+      .evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(' ').length,
+      );
+    expect(gridBox.y).toBeGreaterThanOrEqual(statsBox.y + statsBox.height - 1);
     if (testInfo.project.name === 'phone') {
-      expect(gridBox.y).toBeGreaterThanOrEqual(statsBox.y + statsBox.height - 1);
+      expect(gridColumns).toBe(2);
     } else {
-      expect(gridBox.x).toBeGreaterThanOrEqual(statsBox.x + statsBox.width - 1);
+      expect(gridColumns).toBe(4);
+      const shelfListBox = (await dialog
+        .locator('.trophies__shelf-list')
+        .boundingBox())!;
+      expect(Math.abs(statsBox.width - gridBox.width)).toBeLessThanOrEqual(2);
+      expect(
+        Math.abs(shelfListBox.width - gridBox.width),
+      ).toBeLessThanOrEqual(2);
+      expect(shelfListBox.y + shelfListBox.height).toBeLessThanOrEqual(
+        gridBox.y + 1,
+      );
     }
 
     // Opening saves earned badge dates locally, never removing any.

@@ -169,6 +169,7 @@
   },
   "progress": {
     "moreToGo": "{count} more {unit} to go",
+    "nextUp": "Next: {title}. {message}.",
     "allDone": "Every badge earned. Great exploring!",
     "celebration": {
       "eyebrow": "New badge",
@@ -255,7 +256,7 @@
       "deep-diver": {
         "title": "Deep Diver",
         "hint": "Read 3 longer stories",
-        "praise": "You read 3 stories in Scholar mode!",
+        "praise": "You read 3 longer stories!",
         "unitOne": "longer story",
         "unitMany": "longer stories"
       },

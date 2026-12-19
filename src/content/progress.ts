@@ -384,13 +384,31 @@ export type VisibleBadges = {
 };
 
 /**
- * Shared badge list and count for My Trophies and Parents' Corner (T-FIX23),
- * so both screens always show the same `X of Y`. Empty shelves (a future pack)
- * keep their badge hidden until they ship, while any badge already earned
- * stays on the shelf forever.
+ * A badge the kid can actually reach with the stories the app ships today.
+ * Empty shelves (a future pack) stay hidden, and a story-count badge above the
+ * bundled story total stays hidden too, so a kid who read everything never
+ * sees `13 more stories to go` (T-POLISH15). Earned badges always stay.
  */
-export function visibleBadges(badges: BadgeStatus[]): VisibleBadges {
-  const visible = badges.filter((badge) => badge.goal > 0 || badge.earned);
+function isBadgeReachable(badge: BadgeStatus, storyTotal: number): boolean {
+  if (badge.earned) return true;
+  if (badge.goal <= 0) return false;
+  const rule = BADGE_RULES.find((item) => item.id === badge.id);
+  if (rule?.metric === 'stories' && storyTotal < badge.goal) return false;
+  return true;
+}
+
+/**
+ * Shared badge list and count for My Trophies and Parents' Corner (T-FIX23),
+ * so both screens always show the same `X of Y`. Unreachable badges are
+ * hidden by the same rule in both places.
+ */
+export function visibleBadges(
+  badges: BadgeStatus[],
+  storyTotal: number = STARTER_ARTICLES.length,
+): VisibleBadges {
+  const visible = badges.filter((badge) =>
+    isBadgeReachable(badge, storyTotal),
+  );
   return {
     badges: visible,
     earned: visible.filter((badge) => badge.earned).length,
@@ -399,13 +417,16 @@ export function visibleBadges(badges: BadgeStatus[]): VisibleBadges {
 }
 
 /**
- * The nearest badge still to earn, with a short kid line such as
- * `3 more stories to go`. Empty shelves are skipped so a future pack never
- * shows a badge the kid cannot reach yet.
+ * The nearest badge still to earn, named in a short kid line such as
+ * `Next: First Star. 1 more star to go.` Unreachable badges are skipped so a
+ * future pack never shows a badge the kid cannot reach yet.
  */
-export function nextBadge(badges: BadgeStatus[]): NextBadge | null {
+export function nextBadge(
+  badges: BadgeStatus[],
+  storyTotal: number = STARTER_ARTICLES.length,
+): NextBadge | null {
   const candidates = badges
-    .filter((badge) => !badge.earned && badge.goal > 0)
+    .filter((badge) => !badge.earned && isBadgeReachable(badge, storyTotal))
     .sort((a, b) => {
       if (a.remaining !== b.remaining) return a.remaining - b.remaining;
       return BADGE_IDS.indexOf(a.id) - BADGE_IDS.indexOf(b.id);
@@ -418,9 +439,12 @@ export function nextBadge(badges: BadgeStatus[]): NextBadge | null {
     badge.remaining === 1 ? badgeCopy.unitOne : badgeCopy.unitMany;
   return {
     ...badge,
-    message: format(copy.progress.moreToGo, {
-      count: badge.remaining,
-      unit,
+    message: format(copy.progress.nextUp, {
+      title: badge.title,
+      message: format(copy.progress.moreToGo, {
+        count: badge.remaining,
+        unit,
+      }),
     }),
   };
 }
