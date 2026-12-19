@@ -287,6 +287,488 @@
       },
       "related_ids": ["megalodon", "blue-whale", "cheetah"],
       "tags": ["ocean", "hunters", "speed"]
+    },
+    {
+      "id": "axolotl",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Axolotl",
+      "hook": "Why does an axolotl keep its baby gills forever?",
+      "habitat": "Freshwater lakes in Mexico",
+      "photoAlt": "A green-brown axolotl with feathery gills resting on pale gravel underwater",
+      "chunk_headings": [
+        "A smiling swimmer",
+        "Gills for life",
+        "Amazing regrowth"
+      ],
+      "body": "The axolotl is a kind of salamander that lives in Mexico. It has a wide head, no eyelids, and a mouth that looks like a little smile. Adults stay in water all their lives. They keep their fluffy gills instead of moving onto land. Most other salamanders leave the water when they grow up.\n\nMost axolotls are about 23 cm long. They live in cool, fresh water. Wild axolotls are in danger. Mexico City has grown, and the water is dirty. Fish from other places also eat young axolotls. Today only about 50 to 1,000 wild adults may be left.\n\nAxolotls have a cool super power. If one loses a leg or part of its tail, it can grow it back. Scientists study them to learn how they do this. Their trick may one day help people heal from injuries.",
+      "scholarBody": "The axolotl is a freshwater salamander from Mexico. It lives in the lakes of the Valley of Mexico, especially Lake Xochimilco. Unlike most amphibians, it is neotenic. That means it can have young without going through metamorphosis. Adults stay fully aquatic and keep their external gills. They also have wide heads and no eyelids. Wild axolotls are usually brown or tan with gold spots. Lab animals are often pale pink. A typical adult is about 23 cm long. Anything longer than 30 cm is rare.\n\nAxolotls are carnivores that find food by smell. They snap at worms, insects, small fish and other salamanders. They suck prey into their mouths. They can also regenerate damaged limbs, tails and even parts of the heart, spinal cord and brain. A lost limb may regrow over weeks to months. Scientists think a special immune response helps cells rebuild tissue. The axolotl genome has 32 billion base pairs. Researchers study it for clues about healing that could help humans.\n\nIn the wild, axolotls are critically endangered. Lake Xochimilco has pollution and urban growth. Introduced fish such as tilapia and carp also live there. Surveys in 2008 found about 100 axolotls per square kilometer. A 2013 search found none for four months. Later, two were spotted. Scientists are working to protect the remaining habitat. They also study captive-bred animals for possible release.",
+      "facts": [
+        "An adult axolotl is usually about 23 cm long.",
+        "Axolotls keep their external gills when they grow up.",
+        "An axolotl can regrow a lost leg and parts of its heart."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "About 23 cm"
+        },
+        {
+          "label": "Home",
+          "value": "Mexican freshwater lakes"
+        },
+        {
+          "label": "Status",
+          "value": "Critically endangered"
+        },
+        {
+          "label": "Super power",
+          "value": "Regrow body parts"
+        }
+      ],
+      "word_to_know": {
+        "word": "Regenerate",
+        "meaning": "To regenerate means to grow a new body part after one is lost."
+      },
+      "mystery": "How does an axolotl regrow a lost limb without scars? Scientists are still studying its special cells and immune response to find out.",
+      "quiz": [
+        {
+          "prompt": "Where do wild axolotls still live?",
+          "choices": [
+            "Lake Michigan",
+            "The Amazon River",
+            "Lake Xochimilco"
+          ],
+          "answer": 2,
+          "because": "Wild axolotls live in Lake Xochimilco in Mexico."
+        },
+        {
+          "prompt": "What feathery body part helps an axolotl breathe?",
+          "choices": [
+            "External gills",
+            "A blowhole",
+            "A swim bladder"
+          ],
+          "answer": 0,
+          "because": "Axolotls keep their feathery external gills all their lives."
+        },
+        {
+          "prompt": "How long can it take a lost axolotl limb to regrow?",
+          "choices": [
+            "A few days",
+            "Weeks to months",
+            "Many years"
+          ],
+          "answer": 1,
+          "because": "A lost limb may regrow over weeks to months."
+        }
+      ],
+      "size_it_up": "An axolotl about 23 cm long is about one-fifth as tall as a 6 year old.",
+      "weird_but_true": "An axolotl can accept an eye or brain part transplanted from another axolotl.",
+      "guess": {
+        "question": "What kind of animal is an axolotl?",
+        "choices": [
+          "Frog",
+          "Fish",
+          "Salamander"
+        ],
+        "answer": "Salamander"
+      },
+      "related_ids": [
+        "tardigrade",
+        "platypus",
+        "mantis-shrimp"
+      ],
+      "tags": [
+        "super-powers",
+        "water-life"
+      ]
+    },
+    {
+      "id": "tardigrade",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Tardigrade (Water Bear)",
+      "hook": "What tiny animal can survive years without water?",
+      "habitat": "Moss, lichen and water",
+      "photoAlt": "A gray microscope image of a plump, eight-legged tardigrade with tiny claws",
+      "chunk_headings": [
+        "A tiny water bear",
+        "Tough in dry times",
+        "Space and beyond"
+      ],
+      "body": "A tardigrade is a tiny animal with eight legs. It is often called a water bear. It is so small that you need a microscope to see it well. Most are about 0.5 mm long. They live in moss, lichen, soil, and water all over the world. Each short leg ends in little claws.\n\nWhen their home dries up, tardigrades can curl into a tight ball. They pull in their legs and slow their body down. In this state they are called tuns. They can wait years for water to return. When rain comes, they open up and walk away as if nothing happened.\n\nTardigrades can handle many extreme places. Some live on high mountains and in deep seas. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.",
+      "scholarBody": "Tardigrades are microscopic, segmented animals that form the phylum Tardigrada. They are commonly called water bears or moss piglets. The names come from their plump bodies and slow, bear-like walk. Adults usually measure about 0.5 mm. The largest species can reach 1.3 mm. Four pairs of short legs end in claws or sticky pads. Their body has no lungs or gills. Gas exchange happens through the cuticle and fluid-filled body cavity.\n\nWhen water disappears, many tardigrades enter cryptobiosis. They pull their legs in and lose most of their water. This forms a shriveled tun with almost no metabolic activity. In that state they can go for years without food or water. They can resist temperatures from near absolute zero to above boiling point. They also survive high pressure, oxygen loss and radiation. Special proteins, including Dsup, appear to protect their DNA and cell membranes. These proteins help during extreme conditions.\n\nTardigrades live in moss, leaf litter, freshwater and the sea. In 2007, dehydrated samples spent 10 days in space on the FOTON-M3 mission. Back on Earth, some revived after rehydration. However, ultraviolet light harmed many of them. A 2019 lunar lander also carried tardigrades in a tun state. Fossils are rare. Amber from about 16 million years ago preserves an ancient genus.",
+      "facts": [
+        "An adult tardigrade is usually about 0.5 mm long.",
+        "Tardigrades can go for years without food or water.",
+        "Some tardigrades survived 10 days in outer space."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Size",
+          "value": "About 0.5 mm"
+        },
+        {
+          "label": "Legs",
+          "value": "Eight"
+        },
+        {
+          "label": "Home",
+          "value": "Moss and water"
+        },
+        {
+          "label": "Super power",
+          "value": "Surviving extreme conditions"
+        }
+      ],
+      "word_to_know": {
+        "word": "Cryptobiosis",
+        "meaning": "Cryptobiosis is a state where an animal slows its body down almost to a stop to survive hard conditions."
+      },
+      "mystery": "How do tardigrades protect their cells from extreme cold and drying out? Scientists are still learning how their special proteins keep delicate parts safe.",
+      "quiz": [
+        {
+          "prompt": "What is another common name for a tardigrade?",
+          "choices": [
+            "Water bear",
+            "Water flea",
+            "Dust mite"
+          ],
+          "answer": 0,
+          "because": "A tardigrade is often called a water bear."
+        },
+        {
+          "prompt": "What happens when a tardigrade dries out?",
+          "choices": [
+            "It digs a deep burrow",
+            "It curls into a tun",
+            "It hides under a leaf"
+          ],
+          "answer": 1,
+          "because": "When their home dries up, tardigrades curl into a tight ball and form a tun."
+        },
+        {
+          "prompt": "How long did tardigrades survive in outer space during a 2007 test?",
+          "choices": [
+            "10 minutes",
+            "10 hours",
+            "10 days"
+          ],
+          "answer": 2,
+          "because": "In 2007, some tardigrades survived 10 days in space."
+        }
+      ],
+      "size_it_up": "A water bear is about 0.5 mm long, about one two-thousandth as tall as a six year old.",
+      "weird_but_true": "Some tardigrades can survive being frozen for over 30 years.",
+      "guess": {
+        "question": "What is at the end of each tardigrade leg?",
+        "choices": [
+          "Little claws",
+          "Flat flippers",
+          "Tiny hooves"
+        ],
+        "answer": "Little claws"
+      },
+      "related_ids": [
+        "axolotl",
+        "international-space-station",
+        "europa-ocean"
+      ],
+      "tags": [
+        "tiny-wonders",
+        "super-powers",
+        "survivors"
+      ]
+    },
+    {
+      "id": "mantis-shrimp",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Mantis Shrimp",
+      "hook": "How can a tiny sea animal punch faster than a car?",
+      "habitat": "Warm shallow seas",
+      "photoAlt": "A bright red-orange mantis shrimp on pebbles against a dark background",
+      "chunk_headings": [
+        "An odd ocean hunter",
+        "A super fast punch",
+        "Amazing eyes"
+      ],
+      "body": "Mantis shrimp are colorful sea animals that live in warm, shallow water. They are not really shrimp. They hide in holes in coral or sand. They have strong front claws shaped in two ways. Some have sharp spears for catching soft prey. Others have heavy clubs for cracking shells.\n\nSome mantis shrimp can swing a claw faster than a car on a highway. The club can break open a crab or snail shell. It makes tiny bubbles in the water. The bubbles pop and give the prey a second hit right after the claw. This trick is called cavitation.\n\nMantis shrimp have some of the most amazing eyes in the world. Their eyes sit on stalks and can move on their own. They can see many colors, including colors people cannot see. They can also see light that is bent in a special way. This helps them spot food and danger in bright coral reefs.",
+      "scholarBody": "Mantis shrimp are marine crustaceans of the order Stomatopoda. They are not closely related to true shrimp. Most species live in shallow tropical and subtropical waters. There they shelter in burrows in sand or coral. Some are spearers and use spiny, barbed claws to seize soft prey. Others are smashers, using a heavy club-like appendage to crack the shells of crabs, snails and oysters. Their bodies can be brown or covered in vivid colors.\n\nThe smashing strike is one of the fastest movements known in nature. In the peacock mantis shrimp, the club accelerates at 10,400 g. It reaches 23 m/s from a standing start. Another species reaches 30.6 m/s, which is faster than a car on a highway. The strike creates cavitation bubbles in the water. When these bubbles collapse, they deliver a second shock wave. This wave can stun prey even if the claw misses. Because the movement is too fast for nerves to steer, the animal must plan the strike before it begins.\n\nMantis shrimp eyes are among the most complex in the animal kingdom. Each eye sits on a mobile stalk and can move independently of the other. Some species have 16 types of photoreceptor cells, compared with four in humans, which lets them detect ultraviolet light and polarized light. Their eyes may help them recognize transparent prey. They may also spot shimmering predators such as barracuda. Some species form pairs that share a burrow for up to 20 years.",
+      "facts": [
+        "A smasher mantis shrimp cracks shells with a heavy club.",
+        "Mantis shrimp can see ultraviolet light and polarized light.",
+        "Some mantis shrimp stay with the same partner for up to 20 years."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Home",
+          "value": "Warm shallow seas"
+        },
+        {
+          "label": "Size",
+          "value": "Often about 10 cm"
+        },
+        {
+          "label": "Strike",
+          "value": "Up to 30.6 m/s"
+        },
+        {
+          "label": "Eyes",
+          "value": "16 photoreceptor types"
+        }
+      ],
+      "word_to_know": {
+        "word": "Cavitation",
+        "meaning": "Cavitation is when tiny bubbles form in water and pop with a strong shock."
+      },
+      "mystery": "Scientists are not sure why mantis shrimp can see polarized light. It may help them hunt or signal each other, but the full reason is still unknown.",
+      "quiz": [
+        {
+          "prompt": "What do smasher mantis shrimp use to break shells?",
+          "choices": [
+            "A sharp spear",
+            "A heavy club",
+            "A pair of pincers"
+          ],
+          "answer": 1,
+          "because": "Smashers use a heavy club-like claw to crack shells."
+        },
+        {
+          "prompt": "How many types of photoreceptor cells can some mantis shrimp have?",
+          "choices": [
+            "4 types",
+            "8 types",
+            "16 types"
+          ],
+          "answer": 2,
+          "because": "Some species have 16 types of photoreceptor cells, compared with four in humans."
+        },
+        {
+          "prompt": "Where do most mantis shrimp make their homes?",
+          "choices": [
+            "In burrows",
+            "In deep ocean trenches",
+            "In freshwater lakes"
+          ],
+          "answer": 0,
+          "because": "Most species shelter in burrows in sand or coral."
+        }
+      ],
+      "size_it_up": "A mantis shrimp's club can swing at 30.6 m/s, faster than a car on a highway.",
+      "weird_but_true": "One kind of mantis shrimp can roll itself into a wheel and tumble along the sand.",
+      "guess": {
+        "question": "What happens when a mantis shrimp's club moves through water?",
+        "choices": [
+          "It makes a cloud of sand",
+          "It makes tiny bubbles",
+          "It makes a trail of ink"
+        ],
+        "answer": "It makes tiny bubbles"
+      },
+      "related_ids": [
+        "mimic-octopus",
+        "giant-squid",
+        "axolotl"
+      ],
+      "tags": [
+        "ocean",
+        "super-powers",
+        "colors"
+      ]
+    },
+    {
+      "id": "platypus",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Platypus",
+      "hook": "Which mammal lays eggs and swims with its eyes shut?",
+      "habitat": "Australian rivers",
+      "photoAlt": "A brown platypus swimming at the surface of a stream with its duck bill above the water",
+      "chunk_headings": [
+        "A mixed-up mammal",
+        "Hunting in dark water",
+        "Eggs and milk"
+      ],
+      "body": "The platypus is a small mammal from eastern Australia. It has brown fur, a flat tail, and a rubbery bill like a duck. It also has webbed feet for swimming. The platypus lays eggs instead of giving birth to live babies.\n\nPlatypuses live in rivers and streams. They sleep by day and hunt at night. When they swim, their eyes, ears, and nose close tight. They find food with their bill instead. The bill feels tiny electric signals made by animals in the water. This is called electroreception. It helps them catch worms, small shrimp, and water insects. The platypus steers with its tail and back feet.\n\nA mother platypus digs a long tunnel in the river bank. She builds a nest at the end and lays eggs there. When the babies hatch, they drink milk from their mother's skin. She has no nipples. After four months, the babies no longer need her milk.",
+      "scholarBody": "The platypus is a semiaquatic, egg-laying mammal found only in eastern Australia, including Tasmania. Together with four species of echidna, it is one of the five surviving monotremes. These are mammals that lay eggs rather than giving birth to live young. Adults have dense brown waterproof fur, a broad flat tail that stores fat, and a soft bill covered in skin. Males average about 50 cm in length and 1,700 g in weight. Females are smaller at about 43 cm and 900 g.\n\nWhen swimming, a platypus steers with its hind feet and tail while pushing forward with its front feet. Underwater its eyes, ears and nostrils close, so it relies on electrolocation instead. The skin of its bill holds about 40,000 electroreceptors. These detect tiny electric currents made by moving prey. This lets the animal find worms, insect larvae, shrimp and crayfish along muddy river bottoms, even in dark water. Platypuses also use their bill to dig prey from the bottom and store food in cheek pouches.\n\nFemales dig nesting burrows in river banks, sometimes up to 20 m long, and lay two small leathery eggs. After about ten days, the young hatch and feed on milk that comes from pores in the mother's skin, since platypuses have no nipples. The babies stay in the burrow for around four months. The species is classified as near threatened. Scientists warn that droughts, pollution and land clearing could make its situation worse.",
+      "facts": [
+        "A platypus is a mammal that lays eggs.",
+        "A male platypus is about 50 cm long.",
+        "A platypus can feel tiny electric signals with its bill."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "About 50 cm"
+        },
+        {
+          "label": "Home",
+          "value": "Eastern Australia"
+        },
+        {
+          "label": "Eggs",
+          "value": "Usually two"
+        },
+        {
+          "label": "Super sense",
+          "value": "Electric signals"
+        }
+      ],
+      "word_to_know": {
+        "word": "Electroreception",
+        "meaning": "Electroreception is the ability to sense tiny electric signals made by other animals."
+      },
+      "mystery": "Scientists still want to know exactly how a platypus tells where its prey is with its bill. It may compare tiny electric signals, but the full picture is not clear.",
+      "quiz": [
+        {
+          "prompt": "What does a platypus use to find food underwater?",
+          "choices": [
+            "Its eyes",
+            "Its ears",
+            "Electric signals"
+          ],
+          "answer": 2,
+          "because": "Its bill can feel tiny electric signals made by animals in the water."
+        },
+        {
+          "prompt": "How do platypus babies drink milk?",
+          "choices": [
+            "From nipples",
+            "Through skin pores",
+            "From a pouch"
+          ],
+          "answer": 1,
+          "because": "Milk comes from pores in the mother's skin."
+        },
+        {
+          "prompt": "What is one reason platypuses are in danger?",
+          "choices": [
+            "Droughts and pollution",
+            "Cold winters and snow",
+            "Too many beavers"
+          ],
+          "answer": 0,
+          "because": "Droughts, pollution and land clearing threaten their rivers."
+        }
+      ],
+      "size_it_up": "A male platypus about 50 cm long is a bit less than half as tall as a 6 year old.",
+      "weird_but_true": "Scientists once thought the first platypus was a fake sewn from other animals.",
+      "guess": {
+        "question": "What does a platypus use to steer while swimming?",
+        "choices": [
+          "Its front claws",
+          "Its ears",
+          "Its tail and back feet"
+        ],
+        "answer": "Its tail and back feet"
+      },
+      "related_ids": [
+        "pangolin",
+        "axolotl",
+        "narwhal"
+      ],
+      "tags": [
+        "strange-bodies",
+        "water-life"
+      ]
+    },
+    {
+      "id": "pangolin",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Pangolin",
+      "hook": "What animal wears a coat of sharp, overlapping scales?",
+      "habitat": "Forests of Africa and Asia",
+      "photoAlt": "A scaly brown pangolin walking through grass with a small baby clinging to its back",
+      "chunk_headings": [
+        "A walking pine cone",
+        "Hunting for insects",
+        "Curled up safe"
+      ],
+      "body": "A pangolin is a mammal covered in big, hard scales. The scales overlap like a pine cone. They are made of keratin, the same stuff as your fingernails. Pangolins live in Africa and Asia. When a pangolin is scared, it curls into a tight ball. Its sharp scales face out, and it tucks its face under its tail to stay safe.\n\nPangolins come out mostly at night to look for ants and termites. They have a very long, sticky tongue. A big pangolin can stick its tongue out as far as 40 cm. It uses strong front claws to tear open insect nests. Then it licks up the insects with its tongue. Pangolins have poor eyesight, but they can smell and hear very well.\n\nPangolins are in danger. People hunt them for meat and scales, and forests are cut down. All eight kinds are threatened, but people are working to protect them.",
+      "scholarBody": "Pangolins are mammals of the order Pholidota and are the only living mammals covered in scales. Eight species are recognized, living in Asia and sub-Saharan Africa. Their large, overlapping scales are made of keratin, the same material found in fingernails and claws. The scales are soft at birth. They harden within days. When threatened, a pangolin curls into a ball. It tucks its face beneath its tail and turns its sharp scales outward like armor.\n\nPangolins are mostly nocturnal and feed almost entirely on ants and termites. Their sense of smell is strong, but their eyesight is poor. They use powerful front claws to break into insect mounds. Their sticky tongue can stretch up to 40 cm to collect prey. Some tree-dwelling species have prehensile tails that help them climb. Pangolins walk slowly and sometimes stand on their hind legs. They balance with a heavy tail. They are also very good swimmers.\n\nAll eight pangolin species are threatened, and three are critically endangered. They are among the most trafficked wild mammals. People want their scales and meat. Their forest habitats are also being cut down for timber. Conservation groups work to stop illegal trade and protect pangolins in the wild.",
+      "facts": [
+        "A pangolin's scales are made of keratin.",
+        "A pangolin can stick out its tongue up to 40 cm.",
+        "Pangolins curl into a ball to stay safe."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Home",
+          "value": "Africa and Asia"
+        },
+        {
+          "label": "Armor",
+          "value": "Keratin scales"
+        },
+        {
+          "label": "Tongue",
+          "value": "Up to 40 cm"
+        },
+        {
+          "label": "Status",
+          "value": "Threatened"
+        }
+      ],
+      "word_to_know": {
+        "word": "Keratin",
+        "meaning": "Keratin is a tough material that makes fingernails, claws and pangolin scales."
+      },
+      "mystery": "Scientists still do not know how many pangolin species exist. A possible new species was reported in 2023 from scales alone, never seen in the wild.",
+      "quiz": [
+        {
+          "prompt": "What do pangolins eat most of the time?",
+          "choices": [
+            "Ants and termites",
+            "Fish and frogs",
+            "Leaves and grass"
+          ],
+          "answer": 0,
+          "because": "Pangolins feed almost entirely on ants and termites."
+        },
+        {
+          "prompt": "What do pangolins do when they feel scared?",
+          "choices": [
+            "They run away quickly",
+            "They freeze and stay still",
+            "They curl into a ball"
+          ],
+          "answer": 2,
+          "because": "A scared pangolin curls into a tight ball to stay safe."
+        },
+        {
+          "prompt": "What is a pangolin's long tongue used for?",
+          "choices": [
+            "Tasting the air",
+            "Licking up insects",
+            "Grooming its scales"
+          ],
+          "answer": 1,
+          "because": "It uses its sticky tongue to lick up ants and termites."
+        }
+      ],
+      "size_it_up": "A big pangolin's tongue can stretch 40 cm, about one-third as tall as a six year old.",
+      "weird_but_true": "A pangolin has no teeth and swallows tiny stones to help grind its food.",
+      "guess": {
+        "question": "What covers a pangolin's body?",
+        "choices": [
+          "Hard scales",
+          "Smooth skin",
+          "Soft feathers"
+        ],
+        "answer": "Hard scales"
+      },
+      "related_ids": [
+        "ankylosaurus",
+        "platypus",
+        "honeybee-dance"
+      ],
+      "tags": [
+        "armor",
+        "strange-bodies"
+      ]
     }
   ]
 }
