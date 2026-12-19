@@ -240,11 +240,13 @@ export default function App() {
     refreshBadges();
   }, [preferences.setupComplete, refreshBadges]);
 
-  // T-FIX26: the fixed card shows on Explore and the Field Notebook so a
-  // badge earned by saving a drawing or fact card shows right away.
-  const currentBadgeId = preferences.setupComplete
-    ? badgeQueue[0]
-    : undefined;
+  // T-FIX26b: saving in the Field Notebook still checks badges on the spot,
+  // but the fixed card waits until the kid leaves the Notebook tab so it never
+  // covers the drawing tools. Explore and My Trophies show it as before.
+  const currentBadgeId =
+    preferences.setupComplete && (activeTab !== 'notebook' || trophiesOpen)
+      ? badgeQueue[0]
+      : undefined;
 
   // Show each badge card once and play the milestone earcon on its first
   // appearance. Marking it in `wonderbook.badges.v1` prevents repeats.

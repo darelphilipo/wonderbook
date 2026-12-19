@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] **T-FIX26b:** Badge card is held while the Field Notebook is open and shows once on leaving (Explore/My Trophies unchanged); notebook + explore specs pass phone + tablet.
+
 - [x] **T-POLISH15:** Trophies tablet row + 4-across badges, CalendarCheck Two Weeks icon, 25/50 story badges hidden, named next badge, new Deep Diver praise; 219 pass.
 
 - [x] **T-FIX27:** `Days explored` and the 3/7/14 day badges now come from a permanent `wonderbook.days.v1` list that seeds from the reading log and never trims; explore spec passes phone + tablet.
