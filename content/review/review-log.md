@@ -14,3 +14,10 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-19 | mantis-shrimp | Switched speeds to km/h (110 km/h, no m/s); fixed polarized-light wording to source meaning; replaced ungrounded polarized mystery with photoreceptor processing question |
 | 2026-12-19 | platypus | Replaced one-half height comparison with ruler-and-pencil length check; other fields matched source |
 | 2026-12-19 | pangolin | Hook no longer gives away the guess; fixed prehensile-tail use and bipedal stance wording; made mystery a grounded ninth-species question; replaced banned one-third comparison with 2-pencil check |
+| 2026-12-19 | mimic-octopus | Replaced whale-sized quiz distractor with tuna; other fields matched source |
+| 2026-12-19 | narwhal | Changed scholar length line to adult males 3.5 m and swapped berries guess choice for kelp; other fields matched source |
+| 2026-12-19 | firefly-glow | Matched species count to 2,400 in body, softened the adult flash claim, fixed two quiz distractors and one guess choice |
+| 2026-12-19 | jumping-spider | Softened the no-web claim, replaced silly silk quiz choices with a jump-safety question, swapped the pond guess choice |
+| 2026-12-19 | saturn-rings | Reworded the thickness comparison to as thick as a school bus is long; other fields matched source |
+| 2026-12-19 | moon-footprints | Corrected the Columbia location to a Smithsonian museum and moved the guess answer off the first slot |
+| 2026-12-19 | olympus-mons | Matched scholar height to 27 km and three times Everest, fixed the may-still-be-active line and two silly summit quiz choices |

@@ -1,49 +1,14 @@
-# WonderBook Last Run Digest — Run #173
-- **Timestamp (UTC):** 2026-12-19T21:23:46.133Z
-- **Outcome:** `no-op` | **Duration:** 1320s | **Exit:** 137
-- **Timeout:** yes | **Rate Limited:** no | **Tokens:** n/a
-- **Review:** SKIP | **Build:** skip | **Smoke E2E:** skip
+# WonderBook Last Run Digest — Run #174
+- **Timestamp (UTC):** 2026-12-19T22:05:17.175Z
+- **Outcome:** `main` | **Duration:** 148s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** n/a
+- **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
 M .autopilot/state.json
-```
-
-## OpenCode Signal / Error Tail
-```
-146:Presidential speech writer William Safire had prepared an In Event of Moon Disaster announcement for Nixon to read in the event the Apollo 11 astronauts were stranded on the Moon. The remarks were in a memo from Safire to Nixon's White House Chief of Staff H. R. Haldeman, in which Safire suggested a protocol the administration might follow in reaction to such a disaster. According to the plan, Mission Control would "close down communications" with the LM, and a clergyman would "commend their souls to the deepest of the deep" in a public ritual likened to burial at sea. The last line of the prepared text contained an allusion to Rupert Brooke's World War I poem "The Soldier". The script for the speech does not make reference to Collins; as he remained onboard Columbia in orbit around the Moon, it was expected that he would be able to return the module to Earth in the event of a mission failure.
-161:Unconfirmed until 1980, the existence of the E ring was a subject of debate among astronomers at least as far back as 1908. In a narrative timeline of Saturn observations, Arthur Francis O'Donel Alexander attributes the first observation of what would come to be called the E Ring to Georges Fournier, who on 5 September 1907 at Mont Revard observed a "luminous zone" "surrounding the outer bright ring." The next year, on 7 October 1908, E. Schaer independently observed "a new dusky ring.surrounding the bright rings of Saturn" at the Geneva Observatory. Following up on Schaer's discovery, W. Boyer, T. Lewis, and Arthur Eddington found signs of a discontinuous ring matching Schaer's description, but described their observations as "uncertain." After Edward Barnard, using the what was at the time the world's best telescope, failed to find signs of a ring. E. M. Antoniadi argued for the ring's existence in a 1909 publication, recalling a observations by William Wray on 26 December 1861 of a "very faint light.so as to give the impression that it was the dusky ring," but after Barnard's negative result most astronomers became skeptical of the E Ring's existence.
-162:Unlike the A, B, and C rings, the E Ring's small optical depth and large vertical extent mean it is best viewed edge-on, which is only possible once every 14–15 years, so perhaps for this reason, it was not until the 1960s that the E Ring was again the subject of observations. Although some sources credit Walter Feibelman with the E Ring's discovery in 1966, his paper published the following year announcing the observations begins by acknowledging the existing controversy and the long record of observations both supporting and disputing the ring's existence, and carefully stresses his interpretation of the data as a new ring as "tentative only." A reanalysis of Feibelman's original observations, conducted in anticipation of the coming Saturn flyby by Pioneer 11, once again called the evidence for this outer ring "shaky." Even polarimetric observations by Pioneer 11 failed to conclusively identify E Ring during its 1979 flyby, though "its existence was inferred from [particle, radiation, and magnetic field measurements]." Only after a digital reanalysis of the 1966 observations as well as several independent observations using ground- and space-based telescopes existence was finally confirmed in a 1980 paper by Feibelman and Klinglesmith.
-Death by suffocation often occurs when narwhals fail to migrate before the Arctic freezes over in late autumn. This is known as "sea-ice entrapment". Narwhals drown if open water is no longer accessible and ice is too thick for them to break through. Breathing holes in ice may be up to 1450 m apart, which limits the use of foraging grounds. These holes must be at least 0.5 m wide to allow an adult whale to breathe. Narwhals also die of starvation from entrapment events.
-Reduction in sea ice has possibly led to an increased exposure to predation. In 2002, hunters in Siorapaluk experienced an increase in the number of caught narwhals, but this increase did not seem to be linked to enhanced endeavour, implying that climate change may be making the narwhal more vulnerable to hunting. Scientists recommend assessing population numbers, assigning sustainable quotas, and ensuring local acceptance of sustainable development. Seismic surveys associated with oil exploration disrupt the narwhal's normal migration patterns. These disturbed migrations may also be associated with increased sea ice entrapment.
-107:In July 2012, a crew from television networks NHK and Discovery Channel captured what was described as "the first-ever footage of a live giant squid in its natural habitat". The footage was revealed on a on 13 January 2013, and was shown on Discovery Channel's show Monster Squid: The Giant Is Real on 27 January 2013, and on Giant Squid: Filming the Impossible – Natural World Special on BBC Two. To capture the footage the team aboard OceanX's vessel MV Alucia traveled to the Ogasawara Islands, south of Tokyo and utilized the ship's crewed submersibles. The squid was about 3 m long and was missing its feeding tentacles, likely from a failed attack by a sperm whale. It was drawn into viewing range by both artificial bioluminescence created to mimic panicking Atolla jellyfish and by using a Thysanoteuthis rhombus (diamond squid) as bait. The giant squid was filmed feeding for about 23 minutes by Tsunemi Kubodera until it departed. The technique of using unobtrusive viewing and bioluminescence luring of the squid with quiet unobtrusive platforms was described by Edith Widder, a member of the expedition.
- * Exits 1 with one line per failure (story id, field, number or word).
-const errors = [];
-function error(scope, message) {
-  errors.push(`[${scope}] ${message}`);
-      walkStrings(`${fieldPath}.${key}`, item, output);
-    }
-  }
-}
-$ grep -n "1750\|1,750\|2250\|2,250\|213\|21\.287\| 21 \|27" content/sources/olympus-mons.txt | head -20
-4:Olympus Mons is 27 km high. This is three times taller than the highest mountain on Earth, Mount Everest.
-7:Olympus Mons (; ) is a large shield volcano on Mars. As measured by the Mars Orbiter Laser Altimeter (MOLA), it is 21.287 km high, about 2.5 times the elevation of Mount Everest above sea level. It is Mars's tallest volcano, its tallest planetary mountain, and is approximately tied with Rheasilvia on Vesta as the tallest mountain currently discovered in the Solar System. It is associated with the volcanic region of Tharsis Montes. It last erupted 25 million years ago.
-11:As a shield volcano, Olympus Mons resembles the shape of the large volcanoes making up the Hawaiian Islands. The edifice is about 600 km wide. Because the mountain is so large, with complex structure at its edges, allocating a height to it is difficult. Olympus Mons stands nearly 22 km above the Martian surface, growing to such heights primarily as a result of prolonged volcanic activity, weaker gravity, a lack of movement relative to the hotspot due to a lack of continental drift, and less intense weather systems that cause erosion. Its local relief, from the foot of the cliffs which form its northwest margin to its peak, is over 21 km (a little over twice the height of Mauna Kea as measured from its base on the ocean floor). The total elevation change from the plains of Amazonis Planitia, over 1000 km to the northwest, to the summit approaches 26 km. The summit of the mountain has six nested calderas (collapsed craters) forming an irregular depression 60 km × 80 km across and up to 3.2 km deep. The volcano's outer edge consists of an escarpment, or cliff, up to 8 km tall (although obscured by lava flows in places), a feature unique among the shield volcanoes of Mars, which may have been created by enormous flank landslides. Olympus Mons covers an area of about 300000 sqkm, which is approximately the size of Italy or the Philippines, and it is supported by a 70 km thick lithosphere. The extraordinary size of Olympus Mons is likely because Mars lacks mobile tectonic plates. Unlike on Earth, the crust of Mars remains fixed over a stationary hotspot, and a volcano can continue to discharge lava until it reaches an enormous height.
-$ grep -n -i "jet\|siphon\|propulsion" content/sources/giant-squid.txt | head
-30:Giant squid have small fins at the rear of their mantles used for locomotion. Like other cephalopods, they move through jet propulsion—by pulling water into the mantle cavity, and pushing it through the siphon, in gentle, rhythmic pulses. They can also move quickly by expanding the cavity to fill it with water, then contracting muscles to jet water through the siphon. Giant squid breathe using two large gills inside the mantle cavity. The circulatory system is closed, which is a distinct characteristic of cephalopods. Like other squid, they contain dark ink.
-$ node -e "
-const a=require('./public/packs/starter/articles.json');
-const s=a.articles.find(x=>x.id==='olympus-mons');
-const txt=JSON.stringify(s);
-console.log(txt.match(/[^.]*\b(school bus|pencil|paper clip|grain of (rice|sand)|six year old|classroom|car|giraffe|ruler|school month|Everest|Italy)\b[^.]*/gi));
-"
-[
-  ' That is about three times taller than Mount Everest, the highest mountain on Earth',
-  ' Its base covers about 300000 sq km, which is about the size of Italy',
-  '5 times the height of Mount Everest above sea level',
-  ' Its base is about 600 km wide and covers roughly 300000 sq km, an area about the size of Italy',
-  '","It is about three times taller than Mount Everest',
-  '"}],"size_it_up":"Olympus Mons is 27 km tall, about three times taller than Mount Everest'
-]
-> build · deepseek-v4.1-flash-free
+ M CONTEXT.md
+ M TASKS.md
+ M content/review/review-log.md
+ M public/packs/starter/articles.json
 ```
