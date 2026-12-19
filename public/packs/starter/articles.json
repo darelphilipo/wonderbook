@@ -1,0 +1,292 @@
+{
+  "pack": "starter",
+  "schema_version": 1,
+  "articles": [
+    {
+      "id": "blue-whale",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Blue Whale",
+      "hook": "The biggest animal that has ever lived on Earth.",
+      "habitat": "Open ocean",
+      "photoAlt": "A blue whale swimming near the ocean surface",
+      "photoFocus": "65% 60%",
+      "chunk_headings": ["A giant swimmer", "Tiny food", "Deep songs"],
+      "body": "The blue whale is the biggest animal that has ever lived on Earth. One blue whale was about 30 meters long. That is longer than three school buses in a row. Its huge body is long and slim, with a blue-grey back and a lighter belly.\n\nBlue whales eat mostly krill. Krill are tiny shrimp-like animals that swim in huge swarms. A blue whale takes in a mouthful of water and pushes it out through baleen. Baleen is a brushy filter in its mouth. The krill stay behind, and the whale swallows them.\n\nBlue whales also make low songs that travel far under the water. People hunted these whales for many years. In 1966, countries agreed to stop, and the whales slowly began to come back. Today blue whales are still endangered, so people watch over them.",
+      "scholarBody": "The blue whale is a baleen whale and the largest animal known to have existed. The biggest confirmed blue whales reach about 29.9 to 30.5 meters and can weigh as much as 190 to 200 tonnes. Its long, slender body is greyish-blue above and paler below, and it lives in every ocean. Blue whales are filter feeders. They swim with their mouths open, then push water out through baleen plates so that krill stay inside.\n\nKrill are inch-long, shrimp-like crustaceans that gather in huge swarms. In the Antarctic summer these swarms can be so thick that the water looks orange. A blue whale feeds mostly on krill and can eat several tons in a single day. It usually swims alone or in small groups, though mothers stay close to their calves.\n\nBlue whales make very low sounds, about 8 to 25 Hz. People can barely hear these calls, but they travel a long way through the ocean. Whalers hunted blue whales until the International Whaling Commission banned the practice in 1966. The species is still listed as endangered as of 2018, and ship strikes, pollution and ocean noise remain threats. Their numbers are still small compared with the past.",
+      "facts": [
+        "A blue whale can grow about 30 meters long.",
+        "Blue whales were protected from hunting in 1966.",
+        "A blue whale eats mostly tiny krill."
+      ],
+      "at_a_glance": [
+        { "label": "Length", "value": "Up to 30 meters" },
+        { "label": "Weight", "value": "Up to 190 tonnes" },
+        { "label": "Food", "value": "Krill" },
+        { "label": "Home", "value": "All oceans" }
+      ],
+      "word_to_know": {
+        "word": "Baleen",
+        "meaning": "Baleen is a brushy filter in a whale mouth that strains tiny food out of the water."
+      },
+      "mystery": "Scientists still do not know how blue whales find their way across the ocean. They may follow low songs that travel for many kilometers under the water.",
+      "quiz": [
+        {
+          "prompt": "What do blue whales eat?",
+          "choices": ["Krill", "Seaweed", "Fish"],
+          "answer": 0,
+          "because": "Blue whales eat mostly krill, which are tiny shrimp-like animals."
+        },
+        {
+          "prompt": "How long can a blue whale be?",
+          "choices": ["About 30 meters", "About 3 meters", "About 300 meters"],
+          "answer": 0,
+          "because": "One blue whale was about 30 meters long."
+        },
+        {
+          "prompt": "When did countries agree to stop hunting blue whales?",
+          "choices": ["1966", "Long ago", "Last week"],
+          "answer": 0,
+          "because": "In 1966, countries agreed to stop hunting blue whales."
+        }
+      ],
+      "size_it_up": "A blue whale is longer than three school buses parked in a row.",
+      "weird_but_true": "A blue whale can eat several tons of tiny krill in one day.",
+      "guess": {
+        "question": "How long is a blue whale?",
+        "choices": ["Three school buses", "One car", "One bike"],
+        "answer": "Three school buses"
+      },
+      "related_ids": ["giant-squid", "narwhal", "megalodon"],
+      "tags": ["ocean", "giants", "animal-talk"]
+    },
+    {
+      "id": "emperor-penguin",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Emperor Penguin",
+      "hook": "A dad keeps the egg warm on his feet.",
+      "habitat": "Antarctic ice",
+      "photoAlt": "Two adult emperor penguins and a fluffy gray chick standing on snow",
+      "chunk_headings": ["Coldest home", "Standing guard", "Life at sea"],
+      "body": "Emperor penguins live in Antarctica, the coldest place on Earth. They are the tallest and heaviest of all penguins. A big one is about 1.1 meters tall and can weigh up to 45 kg. They are black and white, with a soft yellow patch on each side of the neck.\n\nIn winter, the mother lays one egg on the ice. The father keeps it on his feet and covers it with a warm fold of skin. He stands like that for about 65 days and does not eat. Other fathers huddle together to share body heat and keep out the wind.\n\nEmperor penguins are amazing swimmers. They can dive deeper than any other bird and can reach 525 meters below the sea. They eat fish, krill and squid. When the chick hatches, the mother returns with food, and the parents take turns keeping the chick warm.",
+      "scholarBody": "Emperor penguins are the tallest and heaviest of all living penguins, and they live only in Antarctica. Adults reach about 1.1 meters in length and weigh from 22 to 45 kg. Dense feathers and a thick layer of blubber keep their bodies warm in extreme cold. Their black and white feathers stand out against the bright ice and dark sea.\n\nEmperor penguins breed during the Antarctic winter, when no other penguin breeds. Colonies can hold up to 20,000 birds, and the birds may walk or slide 50 to 120 km over the ice to reach them. The female lays a single egg and returns to the sea, while the male balances the egg on his feet beneath a brood pouch for 65 to 75 days. During this time he eats nothing and may lose half his weight.\n\nWhile hunting, an emperor penguin can stay under water for about 20 minutes and dive to 535 meters. Solid bones and a special way of using oxygen help it dive deep. Emperors can also swim at 15 km/h for a short time, which helps them escape leopard seals. They may live about 20 years in the wild, and some live much longer.",
+      "facts": [
+        "The deepest recorded emperor penguin dive is 525 meters.",
+        "A father can lose up to half his weight while he guards the egg.",
+        "Emperor penguins are about 1.1 meters tall."
+      ],
+      "at_a_glance": [
+        { "label": "Height", "value": "About 1.1 meters" },
+        { "label": "Weight", "value": "Up to 45 kg" },
+        { "label": "Home", "value": "Antarctica" },
+        { "label": "Dive", "value": "Up to 525 meters" }
+      ],
+      "word_to_know": {
+        "word": "Blubber",
+        "meaning": "Blubber is a thick layer of fat under the skin that keeps an animal warm."
+      },
+      "mystery": "Scientists still wonder how emperor penguins find the same colony each year. The birds cross miles of shifting ice with no landmarks to guide them.",
+      "quiz": [
+        {
+          "prompt": "How long does a father keep the egg on his feet?",
+          "choices": ["About 65 days", "About a week", "About a year"],
+          "answer": 0,
+          "because": "He stands like that for about 65 days and does not eat."
+        },
+        {
+          "prompt": "How deep can an emperor penguin dive?",
+          "choices": ["525 meters", "A few meters", "A few miles"],
+          "answer": 0,
+          "because": "Emperor penguins can reach 525 meters below the sea."
+        },
+        {
+          "prompt": "What do emperor penguins eat?",
+          "choices": ["Fish, krill and squid", "Leaves and grass", "Only ice"],
+          "answer": 0,
+          "because": "They eat fish, krill and squid."
+        }
+      ],
+      "size_it_up": "An emperor penguin is about as tall as a six year old kid.",
+      "weird_but_true": "Emperor penguins are the only birds that lay their eggs on bare ice.",
+      "guess": {
+        "question": "Where does a father penguin keep the egg?",
+        "choices": ["On his feet", "In a nest", "Under a rock"],
+        "answer": "On his feet"
+      },
+      "related_ids": ["blue-whale", "narwhal", "great-white-shark"],
+      "tags": ["ice-and-cold", "ocean", "survivors"]
+    },
+    {
+      "id": "cheetah",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Cheetah",
+      "hook": "Why does a cheetah need a long tail?",
+      "habitat": "African grasslands",
+      "photoAlt": "A cheetah standing in dry grass with dark spots and tear lines",
+      "chunk_headings": ["Built for speed", "A short chase", "Growing up"],
+      "body": "The cheetah is the fastest land animal. It can run up to 65 mph. It can go from 0 to 60 mph in less than 3 seconds, faster than most sports cars. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 to 5 cubs, and she teaches them to hunt for two years before they leave her.",
+      "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs are the only big cats with claws that cannot fully retract, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
+      "facts": [
+        "A cheetah can go from 0 to 60 mph in less than 3 seconds.",
+        "Cheetahs live in the savannas of Africa.",
+        "A cheetah has black tear lines on its face."
+      ],
+      "at_a_glance": [
+        { "label": "Speed", "value": "Up to 65 mph" },
+        { "label": "Home", "value": "African savannas" },
+        { "label": "Cubs", "value": "3 to 5" },
+        { "label": "Tail", "value": "Long and spotted" }
+      ],
+      "word_to_know": {
+        "word": "Sprint",
+        "meaning": "A sprint is a short, very fast run."
+      },
+      "mystery": "Scientists are not sure why cheetahs have so little genetic variety. Long ago their numbers fell very low, so all cheetahs today are close relatives.",
+      "quiz": [
+        {
+          "prompt": "How fast can a cheetah run?",
+          "choices": ["Up to 65 mph", "A slow walk", "A fast bike"],
+          "answer": 0,
+          "because": "A cheetah can run up to 65 mph."
+        },
+        {
+          "prompt": "What helps a cheetah steer when it runs?",
+          "choices": ["Its long tail", "Its ears", "Its whiskers"],
+          "answer": 0,
+          "because": "Its long tail works like a rudder."
+        },
+        {
+          "prompt": "How many cubs can a mother cheetah have?",
+          "choices": ["About 3 to 5", "About 30", "Only 1"],
+          "answer": 0,
+          "because": "A mother has about 3 to 5 cubs."
+        }
+      ],
+      "size_it_up": "A cheetah can run as fast as a car on a highway.",
+      "weird_but_true": "A cheetah can speed up faster than a sports racing car from a stop.",
+      "guess": {
+        "question": "What helps a cheetah turn while it runs?",
+        "choices": ["Its tail", "Its ears", "Its claws"],
+        "answer": "Its tail"
+      },
+      "related_ids": ["great-white-shark", "saber-toothed-cat", "tyrannosaurus-rex"],
+      "tags": ["speed", "hunters", "record-breakers"]
+    },
+    {
+      "id": "honeybee-dance",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "The Honeybee Dance",
+      "hook": "Why do bees dance in a figure eight?",
+      "habitat": "Beehives",
+      "photoAlt": "A honey bee covered in yellow pollen resting on a flower",
+      "chunk_headings": ["A dancing bee", "Telling the way", "Busy hive"],
+      "body": "Honey bees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance as well as watch it. Bees use this dance to share news of food with the whole hive.",
+      "scholarBody": "Honey bees live in large colonies with one queen and many female workers. A worker that finds nectar or pollen returns to the hive and performs a dance that shares the direction and distance of the food. This is called the waggle dance, and it often follows a figure-eight pattern.\n\nThe dance changes with distance. When food is about 10 meters away, a bee may do a round dance. At 20 to 30 meters, the dance becomes a mix of round and waggle moves. Beyond about 40 meters, the bee uses the full waggle dance, running in a straight line while shaking her body. The more excited the bee is, the faster she waggles, which helps her get attention from the other workers.\n\nThe angle of the waggle run shows the direction of the food compared with the sun. The length of the waggle tells other bees how far away it is. Karl von Frisch was one of the first scientists to decode this dance language, and his work helped people understand how insects share information. Bees can also use the dance to point to water or a new place to build a nest. The dance can change from day to day as the sun moves.",
+      "facts": [
+        "Honey bees share news of flowers by dancing.",
+        "The waggle dance looks a bit like a figure eight.",
+        "Karl von Frisch helped decode the bee dance."
+      ],
+      "at_a_glance": [
+        { "label": "Home", "value": "A hive" },
+        { "label": "Food", "value": "Nectar and pollen" },
+        { "label": "Dance", "value": "Figure eight" },
+        { "label": "Dancers", "value": "Worker bees" }
+      ],
+      "word_to_know": {
+        "word": "Waggle",
+        "meaning": "To waggle means to shake quickly from side to side."
+      },
+      "mystery": "Scientists still do not fully understand how bees choose which dancer to follow. Inside the dark hive, they may feel the dance as well as watch it.",
+      "quiz": [
+        {
+          "prompt": "How does a honey bee share news of flowers?",
+          "choices": ["By dancing", "By singing", "By humming"],
+          "answer": 0,
+          "because": "A worker tells the others by dancing."
+        },
+        {
+          "prompt": "What shape does the waggle dance make?",
+          "choices": ["A figure eight", "A circle", "A star"],
+          "answer": 0,
+          "because": "She runs in a small figure eight."
+        },
+        {
+          "prompt": "Who was one of the first scientists to decode the dance?",
+          "choices": ["Karl von Frisch", "Charles Darwin", "Isaac Newton"],
+          "answer": 0,
+          "because": "Karl von Frisch was one of the first scientists to work out what the dance means."
+        }
+      ],
+      "size_it_up": "A honey bee is tiny next to the flower it visits.",
+      "weird_but_true": "A honey bee can tell other bees which way to fly by waggling.",
+      "guess": {
+        "question": "How does a honey bee share news of flowers?",
+        "choices": ["By dancing", "By singing", "By clapping"],
+        "answer": "By dancing"
+      },
+      "related_ids": ["firefly-glow", "jumping-spider", "amber-fossils"],
+      "tags": ["tiny-wonders", "animal-talk", "builders"]
+    },
+    {
+      "id": "great-white-shark",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Great White Shark",
+      "hook": "A giant shark with hundreds of teeth.",
+      "habitat": "Oceans",
+      "photoAlt": "A great white shark swimming in clear blue water",
+      "chunk_headings": ["A big fish", "Rows of teeth", "Ocean senses"],
+      "body": "The great white shark is the largest hunting fish in the sea. A big one can grow up to 6.4 meters long. It has a grey back and a white belly, which helps it blend in with the water above and below.\n\nA great white shark has about 300 teeth in many rows. The front teeth grab food, and a new tooth moves forward when an old one falls out. It eats fish, seals, squid and other sharks.\n\nGreat white sharks can swim faster than 56 km/h for a short time. People are not their favorite food, and bites on people are very rare. These sharks are curious, so scientists study them from safe boats. They can sense tiny movements and even weak electric fields in the water.",
+      "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone, which makes it lighter and more flexible. A grey back and white belly help it hide against the dark water below and the bright surface above.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in tropical and temperate oceans around the world. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Pores on the snout detect weak electric fields, which helps the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more, though scientists still have much to learn about their lives. They are usually solitary. Their strong sense of smell also helps them find food.",
+      "facts": [
+        "A great white shark can grow up to 6.4 meters long.",
+        "It has about 300 teeth in many rows.",
+        "A great white shark can swim faster than 56 km/h."
+      ],
+      "at_a_glance": [
+        { "label": "Length", "value": "Up to 6.4 meters" },
+        { "label": "Weight", "value": "Up to 3,324 kg" },
+        { "label": "Teeth", "value": "About 300" },
+        { "label": "Speed", "value": "Over 56 km/h" }
+      ],
+      "word_to_know": {
+        "word": "Cartilage",
+        "meaning": "Cartilage is a strong, bendy material that makes up a shark skeleton instead of bone."
+      },
+      "mystery": "Scientists still do not know how long great white sharks can live. Some may swim for 70 years or more, but the oldest ones are hard to follow.",
+      "quiz": [
+        {
+          "prompt": "How many teeth does a great white shark have?",
+          "choices": ["About 300", "About 30", "About 3"],
+          "answer": 0,
+          "because": "A great white shark has about 300 teeth."
+        },
+        {
+          "prompt": "What is a great white shark skeleton made of?",
+          "choices": ["Cartilage", "Bone", "Wood"],
+          "answer": 0,
+          "because": "Its skeleton is made of cartilage instead of bone."
+        },
+        {
+          "prompt": "How fast can a great white shark swim?",
+          "choices": ["Over 56 km/h", "Slower than a swimmer", "Slower than a walk"],
+          "answer": 0,
+          "because": "Great white sharks can swim faster than 56 km/h."
+        }
+      ],
+      "size_it_up": "A great white shark can be longer than a small school bus.",
+      "weird_but_true": "A great white shark grows a new tooth when an old one falls out.",
+      "guess": {
+        "question": "What happens when a great white shark loses a tooth?",
+        "choices": ["A new tooth moves forward", "It grows no more teeth", "Its jaw stops working"],
+        "answer": "A new tooth moves forward"
+      },
+      "related_ids": ["megalodon", "blue-whale", "cheetah"],
+      "tags": ["ocean", "hunters", "speed"]
+    }
+  ]
+}
