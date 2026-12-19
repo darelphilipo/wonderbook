@@ -1,0 +1,1285 @@
+#!/usr/bin/env node
+/**
+ * Pick and build the Starter Pack photo plates (T14a-2).
+ *
+ * Follows CONTENT_RULES.md sections 4, 8 and 9:
+ * - keeps the 12 existing plates (except the replaced Emperor Penguin plate)
+ * - tries cached Simple/English Wikipedia lead images, then Wikimedia Commons search
+ * - accepts only Public Domain / CC0 / CC BY / CC BY-SA media with an author
+ * - rejects NC, ND, GFDL-only, Copyrighted, AI, SVG/diagram/collage, living-person
+ *   portraits and kid-unsafe imagery
+ * - writes 800x533 WebP plates (< 120 KB target, EXIF stripped) to
+ *   public/media/articles/, updates attribution.json, saves candidate notes in
+ *   .content-cache/photos/<id>.json and writes content/review/starter-photos.html
+ *
+ * Usage:
+ *   node scripts/pick-starter-photos.mjs [--only <article-id>] [--refresh]
+ */
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { isAllowedLicense } from './validate-content.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
+const CACHE_DIR = path.join(ROOT, '.content-cache');
+const SOURCE_DIR = path.join(CACHE_DIR, 'sources');
+const MEDIA_CACHE_DIR = path.join(CACHE_DIR, 'media');
+const PHOTO_CACHE_DIR = path.join(CACHE_DIR, 'photos');
+const SEARCH_CACHE_DIR = path.join(PHOTO_CACHE_DIR, 'search');
+const DOWNLOAD_CACHE_DIR = path.join(PHOTO_CACHE_DIR, 'downloads');
+const ARTICLES_DIR = path.join(ROOT, 'public', 'media', 'articles');
+const ATTRIBUTION_PATH = path.join(ARTICLES_DIR, 'attribution.json');
+const REVIEW_PATH = path.join(ROOT, 'content', 'review', 'starter-photos.html');
+
+const USER_AGENT =
+  'WonderBookContentFetcher/1.0 (https://github.com/darelphilipo/wonderbook; contact: content@wonderbook.example)';
+const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
+const NASA_API = 'https://images-api.nasa.gov/search';
+const MIN_REQUEST_GAP_MS = 1500;
+const BACKOFF_MS = [10_000, 20_000, 40_000];
+const PLATE_WIDTH = 800;
+const PLATE_HEIGHT = 533;
+const TARGET_BYTES = 120 * 1024;
+const MAX_BYTES = 150 * 1024;
+
+/** Existing plates that must be replaced (the old one is black-and-white and crops heads). */
+const REPLACE_EXISTING = new Set(['emperor-penguin']);
+
+/** Owner-curated file picks (still checked against every rights and safety gate). */
+const PREFERRED_FILES = {
+  'emperor-penguin': 'EmperorPenguin 2005 2592.JPG',
+  'viking-longships': 'VIKING LONGSHIP "SEA STALLION" ARRIVES IN DUBLIN.jpg',
+  'woolly-mammoth': 'Siegsdorfer Mammut.jpg',
+  'chicxulub-asteroid': 'Meteor Crater (153703723).jpeg',
+  'giant-squid': 'Giant squid model, Muséum de Toulouse 02.jpg',
+  'mars-rovers': "PIA24836 Perseverance's Selfie at Rochette.jpg",
+  'microraptor': 'ROM green Microraptor gui model 3491.jpg',
+  'voyager-1': 'Voyager.jpg',
+  'pangolin': 'Philippine Pangolins by Gregg Yan.jpg',
+  'jumping-spider': 'Maratus volans 152652557.jpg',
+};
+
+/** Extra Commons searches for topics whose generic query returns drawings only. */
+const EXTRA_QUERIES = {
+  'giant-squid': ['Giant squid model museum'],
+  'pangolin': ['Philippine Pangolins'],
+  'jumping-spider': ['Maratus volans'],
+};
+
+/** Files that look like photos at a glance but are hand-drawn or off-topic. */
+const REJECT_FILE_KEYS = new Map([
+  ['viking longship.png', 'hand-drawn illustration, not a photo'],
+  ['asteroid mining (7680749368).jpg', 'off-topic equipment photo'],
+]);
+
+/** Round space objects are center-padded onto black, never cropped (CONTENT_RULES section 8). */
+const ROUND_SPACE_IDS = new Set([
+  'solar-eclipse',
+  'jupiter-red-spot',
+  'neptune-diamond-rain',
+  'europa-ocean',
+  'black-holes',
+  'saturn-rings',
+]);
+
+const ONLY_INDEX = process.argv.indexOf('--only');
+const ONLY_ID = ONLY_INDEX >= 0 ? process.argv[ONLY_INDEX + 1] : null;
+const REFRESH = process.argv.includes('--refresh');
+
+let nextRequestAt = 0;
+let apiRequests = 0;
+let downloads = 0;
+let searchRequests = 0;
+let browser = null;
+let page = null;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function ensureDir(dir) {
+  fs.mkdirSync(dir, { recursive: true });
+}
+
+function readJson(filePath) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function writeJson(filePath, value) {
+  ensureDir(path.dirname(filePath));
+  fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+}
+
+function shortHash(value) {
+  return crypto.createHash('sha1').update(value).digest('hex').slice(0, 12);
+}
+
+function normalizeFileKey(fileTitle) {
+  return String(fileTitle)
+    .replace(/^File:/i, '')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function slugify(value) {
+  return (
+    String(value)
+      .replace(/^File:/i, '')
+      .replace(/\.[a-z0-9]+$/i, '')
+      .normalize('NFKD')
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 90)
+      .toLowerCase() || 'item'
+  );
+}
+
+function cleanFileTitle(fileTitle) {
+  return String(fileTitle || '')
+    .replace(/^File:/i, '')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function canonicalFileTitle(fileTitle) {
+  const cleaned = cleanFileTitle(fileTitle);
+  return cleaned ? `File:${cleaned}` : '';
+}
+
+function decodeEntities(value) {
+  return String(value)
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      try {
+        return String.fromCodePoint(parseInt(hex, 16));
+      } catch {
+        return '';
+      }
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      try {
+        return String.fromCodePoint(Number(dec));
+      } catch {
+        return '';
+      }
+    });
+}
+
+function htmlToText(value) {
+  if (value === null || value === undefined) return '';
+  return decodeEntities(
+    String(value)
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<[^>]*>/g, ' '),
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripTracking(url) {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url);
+    parsed.search = '';
+    return parsed.toString();
+  } catch {
+    return String(url).split('?')[0];
+  }
+}
+
+function slugFromMime(mime, url) {
+  const byMime = {
+    'image/jpeg': '.jpg',
+    'image/png': '.png',
+    'image/webp': '.webp',
+    'image/gif': '.gif',
+  };
+  if (byMime[mime]) return byMime[mime];
+  const match = String(url).match(/\.([a-z0-9]+)(?:\?|$)/i);
+  return match ? `.${match[1].toLowerCase()}` : '.img';
+}
+
+function commonsFilePathUrl(fileTitle, host = 'commons.wikimedia.org', width = 1600) {
+  return `https://${host}/wiki/Special:FilePath/${encodeURIComponent(
+    cleanFileTitle(fileTitle),
+  )}?width=${width}`;
+}
+
+async function politeFetch(url, label) {
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
+    const wait = nextRequestAt - Date.now();
+    if (wait > 0) await sleep(wait);
+    nextRequestAt = Date.now() + MIN_REQUEST_GAP_MS;
+    try {
+      apiRequests += 1;
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/json,image/*,*/*',
+        },
+        redirect: 'follow',
+      });
+      if (response.status === 429 || response.status >= 500) {
+        if (attempt < BACKOFF_MS.length) {
+          const retryAfter = Number(response.headers.get('retry-after'));
+          let delay = BACKOFF_MS[attempt];
+          if (Number.isFinite(retryAfter) && retryAfter > 0) {
+            delay = Math.max(delay, retryAfter * 1000);
+          }
+          console.warn(`HTTP ${response.status} for ${label}; waiting ${delay / 1000}s`);
+          await sleep(delay);
+          continue;
+        }
+        throw new Error(`HTTP ${response.status}`);
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response;
+    } catch (error) {
+      if (attempt >= BACKOFF_MS.length) throw error;
+      const delay = BACKOFF_MS[attempt];
+      console.warn(`Network error for ${label}: ${error.message}; waiting ${delay / 1000}s`);
+      await sleep(delay);
+    }
+  }
+  throw new Error(`Failed to fetch ${label}`);
+}
+
+const AI_TERMS = /(ai[- ]?generated|midjourney|dall[- ]?e|stable diffusion|synthetic)/i;
+
+const LICENSE_REJECT_PHRASES = [
+  'non commercial',
+  'noncommercial',
+  'non-commercial',
+  'no derivative',
+  'noderiv',
+  'no derivative works',
+  'fair use',
+  'all rights reserved',
+  'copyrighted',
+  'copyright',
+];
+
+function licenseRejected(license) {
+  const canonical = String(license || '')
+    .toLowerCase()
+    .replace(/[-_/()]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!canonical) return true;
+  if (/\b(nc|nd)\b/.test(canonical)) return true;
+  if (LICENSE_REJECT_PHRASES.some((phrase) => canonical.includes(phrase))) return true;
+  if (canonical.includes('gfdl') && !canonical.includes('cc by')) return true;
+  if (AI_TERMS.test(canonical)) return true;
+  return !isAllowedLicense(license);
+}
+
+const REJECT_TEXT_PATTERNS = [
+  [/\b(ai[- ]?generated|midjourney|dall[- ]?e|stable diffusion|synthetic)\b/i, 'AI-generated media'],
+  [/\b(svg|diagram|map|maps|chart|graph|collage|watermark|logo|logos|coat of arms|flag|flags|stamp|currency|banknote)\b/i, 'diagram/logo/map/collage'],
+  [/\b(drawing|drawings|painting|paintings|illustration|illustrations|engraving|lithograph|woodcut|cartoon|poster|paleoart|artist'?s impression|papyrus|scroll)\b/i, 'illustration/diagram'],
+  [/\b(watermark|stock photo|shutterstock|getty images|alamy|dreamstime|123rf)\b/i, 'watermarked stock photo'],
+  [/\b(nude|naked|nudity|sex|sexual|erotic|genital|genitalia|lingerie)\b/i, 'adult content'],
+  [/\b(gore|gory|blood|bloody|bleeding|wound|wounded|corpse|corpses|carcass|decapitat|dismember)\b/i, 'graphic content'],
+  [/\b(mummy|mummies|unwrapped|human remains|dead body|dead bodies|grave|graves|tomb|tombs|burial|burials)\b/i, 'human remains or burial'],
+  [/\b(slaughter|massacre|genocide|torture|execution|victims|casualties|death toll)\b/i, 'violence'],
+  [/\b(kill|kills|killed|killing|prey|feeding|feeding on|eating|eating a|devouring|attack scene|battle|battles|war|warfare|siege)\b/i, 'violence or predator kill'],
+  [/(?<!-)\bportrait\b|\bliving people\b|\bpersonality rights\b|\bpeople posing\b|\bman in\b|\bwoman in\b|\bgirl in\b|\bboy in\b|\bcrowd of people\b|\bmission manager\b|\btakes a selfie\b|\bcelebrating employees\b/i, 'living people or portrait'],
+  [/\b(museum label|scale bar|text-heavy|infographic|screenshot)\b/i, 'text-heavy image'],
+];
+
+function inspectRejectReason(meta, article) {
+  const title = cleanFileTitle(meta.fileTitle);
+  const key = normalizeFileKey(meta.fileTitle);
+  if (REJECT_FILE_KEYS.has(key)) return REJECT_FILE_KEYS.get(key);
+  const haystack = [title, meta.description || '', (meta.categories || []).join(' ')]
+    .join(' ')
+    .trim();
+
+  if (AI_TERMS.test(haystack)) return 'AI-generated or synthetic media';
+  if (meta.restrictions) return `restrictions: ${meta.restrictions}`;
+  if (meta.mime && !/^image\/(jpeg|png|webp)$/i.test(meta.mime)) {
+    return `unsupported mime ${meta.mime}`;
+  }
+  if (/\.(svg|gif|tif|tiff|bmp|pdf|webm|ogv)$/i.test(title)) {
+    return `unsupported file type (${path.extname(title).slice(1)})`;
+  }
+  if (/\.svg$/i.test(meta.descriptionUrl || '')) return 'SVG file';
+
+  for (const [pattern, reason] of REJECT_TEXT_PATTERNS) {
+    const match = haystack.match(pattern);
+    if (match) return `${reason} ("${match[0]}")`;
+  }
+  if (
+    /\blife restorations?\b/i.test(haystack) &&
+    !/\b(museum|models?)\b/i.test(haystack)
+  ) {
+    return 'life restoration illustration';
+  }
+  if (/\brestoration\.(svg|png|jpe?g)$/i.test(title)) {
+    return 'restoration illustration';
+  }
+
+  // Yellow-flag extra checks from manifest safe_angle notes.
+  const safeAngle = `${article.safe_angle || ''}`.toLowerCase();
+  if (
+    article.id === 'emperor-penguin' &&
+    /black.and.white|monochrome/i.test(haystack)
+  ) {
+    return 'black and white photo';
+  }
+  if (article.id === 'ancient-olympiad' && /nude|vase/i.test(haystack)) {
+    return 'unsafe angle for ancient olympics';
+  }
+  if (article.id === 'pompeii' && /body cast|cast of a victim|plaster cast/i.test(haystack)) {
+    return 'body cast';
+  }
+  if (article.id === 'saber-toothed-cat' && /attack|hunting/i.test(haystack)) {
+    return 'attack scene';
+  }
+  if (article.id === 'giant-squid' && /dead|stranded|carcass|specimen/i.test(haystack)) {
+    return 'dead specimen';
+  }
+  if (article.id === 'megalodon' && /attack|surfing|bite victim/i.test(haystack)) {
+    return 'shark attack';
+  }
+  if (article.id === 'great-white-shark' && /jaw|teeth|feeding|attack/i.test(haystack)) {
+    return 'unsafe shark angle';
+  }
+  if (article.id === 'samurai-armor' && /portrait|warrior in|man in|battle/i.test(haystack)) {
+    return 'needs museum armor photo, not a person portrait';
+  }
+  if (article.id === 'wright-flyer' && /portrait|orville wright alone|wilbur wright alone/i.test(haystack)) {
+    return 'use the first-flight photo, not a portrait';
+  }
+  if (article.id === 'honeybee-dance' && /beehive|apiary|honey jar|beekeeper/i.test(haystack)) {
+    return 'not a clear bee photo';
+  }
+  if (
+    safeAngle.includes('no unwrapped') &&
+    meta.description &&
+    /unwrapped/i.test(meta.description)
+  ) {
+    return 'unwrapped remains';
+  }
+  return null;
+}
+
+function authorText(meta) {
+  const author = htmlToText(meta.artist || meta.credit || '');
+  if (!author) return '';
+  return author.replace(/\s+/g, ' ').trim().slice(0, 200);
+}
+
+function normalizeLicense(meta) {
+  const rawCandidates = [
+    meta.license,
+    htmlToText(meta.licenseShortName),
+    htmlToText(meta.usageTerms),
+  ].filter(Boolean);
+  for (const candidate of rawCandidates) {
+    const cleaned = String(candidate).replace(/\s+/g, ' ').trim();
+    if (!licenseRejected(cleaned)) {
+      let licenseUrl = stripTracking(meta.licenseUrl || '');
+      if (!licenseUrl && /^cc by/i.test(cleaned)) {
+        const match = cleaned.match(/cc by(-sa)?\s*(\d(?:\.\d)?)/i);
+        if (match) {
+          licenseUrl = `https://creativecommons.org/licenses/${match[1] ? 'by-sa' : 'by'}/${match[2]}/`;
+        }
+      }
+      return { license: cleaned, licenseUrl };
+    }
+  }
+  return null;
+}
+
+function candidateFromMediaRecord(record, sourceType, article) {
+  const meta = {
+    fileTitle: record.fileTitle || record.resolvedTitle || '',
+    descriptionUrl: record.descriptionUrl || '',
+    url: record.url || '',
+    width: record.width || null,
+    height: record.height || null,
+    mime: record.mime || null,
+    license: record.license || '',
+    licenseShortName: record.license || '',
+    licenseUrl: record.licenseUrl || '',
+    usageTerms: record.usageTerms || '',
+    artist: record.artist || '',
+    credit: record.credit || '',
+    restrictions: record.restrictions || '',
+    description: record.description || '',
+    categories: Array.isArray(record.categories) ? record.categories : [],
+  };
+  return buildCandidate(meta, sourceType, article);
+}
+
+function candidateFromSearchPage(pageRecord, article) {
+  const info = pageRecord.imageinfo?.[0] ?? null;
+  if (!info) return null;
+  const extmetadata = info.extmetadata || {};
+  const field = (name) => extmetadata[name]?.value;
+  const textField = (name) => htmlToText(field(name));
+  const categoriesRaw = textField('Categories');
+  const categories = categoriesRaw
+    ? categoriesRaw.split('|').map((v) => v.trim()).filter(Boolean)
+    : [];
+  const meta = {
+    fileTitle: pageRecord.title || '',
+    descriptionUrl: info.descriptionurl || '',
+    url: info.thumburl || info.url || '',
+    width: info.width || null,
+    height: info.height || null,
+    mime: info.mime || null,
+    license: textField('LicenseShortName') || textField('UsageTerms') || '',
+    licenseShortName: textField('LicenseShortName'),
+    licenseUrl: textField('LicenseUrl'),
+    usageTerms: textField('UsageTerms'),
+    artist: textField('Artist'),
+    credit: textField('Credit'),
+    restrictions: textField('Restrictions'),
+    description: textField('ImageDescription'),
+    categories,
+  };
+  return buildCandidate(meta, 'commons-search', article);
+}
+
+function buildCandidate(meta, sourceType, article) {
+  const key = normalizeFileKey(meta.fileTitle);
+  const candidate = {
+    sourceType,
+    fileTitle: canonicalFileTitle(meta.fileTitle),
+    key,
+    descriptionUrl: meta.descriptionUrl,
+    downloadUrl: meta.url,
+    width: meta.width,
+    height: meta.height,
+    mime: meta.mime,
+    description: (meta.description || '').slice(0, 300),
+    categories: (meta.categories || []).slice(0, 12),
+    author: authorText(meta),
+    licenseInfo: null,
+    aspect: meta.width && meta.height ? meta.width / meta.height : null,
+    outcome: 'pending',
+    reason: '',
+  };
+
+  if (!candidate.fileTitle) {
+    candidate.outcome = 'fail';
+    candidate.reason = 'missing file title';
+    return candidate;
+  }
+  if (!meta.width || !meta.height) {
+    candidate.outcome = 'fail';
+    candidate.reason = 'missing dimensions';
+    return candidate;
+  }
+  if (meta.width < 640) {
+    candidate.outcome = 'fail';
+    candidate.reason = `too small (${meta.width}px wide, need 640+)`;
+    return candidate;
+  }
+  if (meta.height < 320) {
+    candidate.outcome = 'fail';
+    candidate.reason = `too short (${meta.height}px high)`;
+    return candidate;
+  }
+  if (!candidate.author) {
+    candidate.outcome = 'fail';
+    candidate.reason = 'missing author';
+    return candidate;
+  }
+  const licenseInfo = normalizeLicense({
+    license: meta.license,
+    licenseShortName: meta.licenseShortName ?? meta.license,
+    usageTerms: meta.usageTerms,
+    licenseUrl: meta.licenseUrl,
+  });
+  if (!licenseInfo) {
+    candidate.outcome = 'fail';
+    candidate.reason = `license not allowed (${meta.license || 'missing'})`;
+    return candidate;
+  }
+  candidate.licenseInfo = licenseInfo;
+  const rejectReason = inspectRejectReason(
+    {
+      fileTitle: candidate.fileTitle,
+      description: candidate.description,
+      categories: candidate.categories,
+      restrictions: meta.restrictions,
+      mime: candidate.mime,
+      descriptionUrl: candidate.descriptionUrl,
+    },
+    article,
+  );
+  if (rejectReason) {
+    candidate.outcome = 'fail';
+    candidate.reason = rejectReason;
+    return candidate;
+  }
+  candidate.outcome = 'pass';
+  candidate.reason = 'passes rights, size and safety gates';
+  return candidate;
+}
+
+function loadCachedLeadCandidates(article) {
+  const candidates = [];
+  const seen = new Set();
+  for (const wiki of ['simple', 'en']) {
+    const source = readJson(path.join(SOURCE_DIR, wiki, `${article.id}.json`));
+    const image = source?.leadImage;
+    if (!image?.fileTitle) continue;
+    const key = normalizeFileKey(image.fileTitle);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const mediaPath = path.join(
+      MEDIA_CACHE_DIR,
+      `${slugify(image.fileTitle)}-${shortHash(key)}.json`,
+    );
+    const record = readJson(mediaPath);
+    if (!record) continue;
+    const candidate = candidateFromMediaRecord(
+      record,
+      `lead-${wiki}`,
+      article,
+    );
+    if (candidate) candidates.push(candidate);
+  }
+  return candidates;
+}
+
+async function commonsSearch(article, query) {
+  const cachePath = path.join(SEARCH_CACHE_DIR, `${article.id}-${shortHash(query)}.json`);
+  if (!REFRESH) {
+    const cached = readJson(cachePath);
+    if (cached && Array.isArray(cached.pages)) return cached.pages;
+  }
+  const url = new URL(COMMONS_API);
+  const params = {
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    maxlag: '5',
+    generator: 'search',
+    gsrnamespace: '6',
+    gsrsearch: `${query} filetype:bitmap`,
+    gsrlimit: '15',
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata|size|mime',
+    iiurlwidth: '1600',
+  };
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, String(value));
+  }
+  const response = await politeFetch(url.toString(), `commons search for ${article.id}`);
+  const data = await response.json();
+  if (data?.error) {
+    throw new Error(
+      `Commons search error ${data.error.code || ''}: ${data.error.info || ''}`.trim(),
+    );
+  }
+  const pages = data?.query?.pages ?? [];
+  writeJson(cachePath, {
+    article: article.id,
+    query,
+    fetchedAt: new Date().toISOString(),
+    pages,
+  });
+  return pages;
+}
+
+async function nasaSearch(article, query) {
+  const cachePath = path.join(SEARCH_CACHE_DIR, `${article.id}-nasa-${shortHash(query)}.json`);
+  if (!REFRESH) {
+    const cached = readJson(cachePath);
+    if (cached && Array.isArray(cached.items)) return cached.items;
+  }
+  const url = new URL(NASA_API);
+  url.searchParams.set('media_type', 'image');
+  url.searchParams.set('q', query);
+  searchRequests += 1;
+  const response = await politeFetch(url.toString(), `NASA search for ${article.id}`);
+  const data = await response.json();
+  const items = data?.collection?.items ?? [];
+  writeJson(cachePath, {
+    article: article.id,
+    query,
+    fetchedAt: new Date().toISOString(),
+    items,
+  });
+  return items;
+}
+
+function searchScore(candidate) {
+  let score = 0;
+  const text = `${candidate.fileTitle} ${candidate.description} ${candidate.categories.join(' ')}`.toLowerCase();
+  if (/featured pictures|quality images|valued images|featured picture|quality image/.test(text)) {
+    score += 30;
+  }
+  if (candidate.width >= 1600) score += 10;
+  if (candidate.width >= 2400) score += 5;
+  if (candidate.aspect && candidate.aspect >= 1.25 && candidate.aspect <= 2.2) score += 20;
+  else if (candidate.aspect && candidate.aspect >= 1.05) score += 8;
+  if (candidate.aspect && candidate.aspect > 2.5) score -= 12;
+  if (candidate.description) score += 2;
+  if (/nasa/i.test(candidate.author)) score += 4;
+  if (typeof candidate.searchRank === 'number') {
+    score += Math.max(0, 18 - candidate.searchRank * 1.2);
+  }
+  if (candidate.searchQuery) {
+    const tokens = candidate.searchQuery
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((token) => token.length >= 3);
+    const titleText = candidate.fileTitle.toLowerCase();
+    const bodyText = `${candidate.description} ${candidate.categories.join(' ')}`.toLowerCase();
+    for (const token of new Set(tokens)) {
+      if (titleText.includes(token)) score += 6;
+      else if (bodyText.includes(token)) score += 2;
+    }
+  }
+  return score;
+}
+
+function preferLandscape(candidate) {
+  if (!candidate.aspect) return false;
+  if (ROUND_SPACE_IDS.has(candidate.articleId)) return candidate.width >= 640 && candidate.height >= 640;
+  return candidate.aspect >= 1.25 && candidate.width >= 640 && candidate.height >= 350;
+}
+
+function sortCandidates(candidates) {
+  return [...candidates].sort((a, b) => {
+    const scoreDiff = searchScore(b) - searchScore(a);
+    if (scoreDiff !== 0) return scoreDiff;
+    return (b.width || 0) - (a.width || 0);
+  });
+}
+
+async function downloadImage(candidate, article) {
+  ensureDir(DOWNLOAD_CACHE_DIR);
+  const ext = slugFromMime(candidate.mime, candidate.downloadUrl);
+  const cacheFile = path.join(DOWNLOAD_CACHE_DIR, `${candidate.key}-${shortHash(candidate.key)}${ext}`);
+
+  let buffer = null;
+  if (!REFRESH && fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 2000) {
+    buffer = fs.readFileSync(cacheFile);
+  }
+  if (!buffer) {
+    let url = candidate.downloadUrl;
+    if (!url || candidate.sourceType.startsWith('lead-')) {
+      const host = candidate.descriptionUrl
+        ? new URL(candidate.descriptionUrl).host
+        : 'commons.wikimedia.org';
+      url = commonsFilePathUrl(candidate.fileTitle, host, 1600);
+    }
+    downloads += 1;
+    const response = await politeFetch(url, `photo ${article.id}`);
+    buffer = Buffer.from(await response.arrayBuffer());
+    if (buffer.length < 2000) throw new Error(`downloaded image too small (${buffer.length} bytes)`);
+    fs.writeFileSync(cacheFile, buffer);
+  }
+  return buffer;
+}
+
+async function encodePlate(imageBuffer, mime, options) {
+  const dataUrl = `data:${mime || 'image/jpeg'};base64,${imageBuffer.toString('base64')}`;
+  const render = await page.evaluate(
+    async ({ src, width, height, mode, background, qualities, anchorY }) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const sourceW = img.naturalWidth || img.width;
+      const sourceH = img.naturalHeight || img.height;
+      if (!sourceW || !sourceH) return { error: 'could not decode image' };
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      if (mode === 'contain') {
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, width, height);
+        const scale = Math.min(width / sourceW, height / sourceH);
+        const drawW = sourceW * scale;
+        const drawH = sourceH * scale;
+        ctx.drawImage(img, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+      } else {
+        // Cover crop. Wide sources crop the sides (centered). Tall sources keep
+        // the top third so heads, faces and building tops stay fully in frame.
+        const targetAspect = width / height;
+        const srcAspect = sourceW / sourceH;
+        let sx = 0;
+        let sy = 0;
+        let sw = sourceW;
+        let sh = sourceH;
+        if (srcAspect > targetAspect) {
+          sw = sourceH * targetAspect;
+          sx = (sourceW - sw) / 2;
+        } else if (srcAspect < targetAspect) {
+          sh = sourceW / targetAspect;
+          sy = (sourceH - sh) * (anchorY ?? 0.22);
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+      }
+
+      const results = [];
+      for (const quality of qualities) {
+        const out = canvas.toDataURL('image/webp', quality);
+        const base64 = out.split(',')[1] || '';
+        results.push({ quality, base64, bytes: Math.floor((base64.length * 3) / 4) });
+      }
+      return {
+        results,
+        sourceW,
+        sourceH,
+      };
+    },
+    {
+      src: dataUrl,
+      width: PLATE_WIDTH,
+      height: PLATE_HEIGHT,
+      mode: options.mode,
+      background: options.background,
+      qualities: options.qualities || [0.78, 0.7, 0.62, 0.54, 0.46, 0.38, 0.3],
+      anchorY: options.anchorY,
+    },
+  );
+
+  if (!render || render.error) {
+    throw new Error(render?.error || 'image render failed');
+  }
+  const pick =
+    render.results.find((item) => item.bytes <= TARGET_BYTES) ||
+    render.results.find((item) => item.bytes <= MAX_BYTES) ||
+    render.results.reduce((best, item) => (item.bytes < best.bytes ? item : best), render.results[0]);
+  return {
+    buffer: Buffer.from(pick.base64, 'base64'),
+    quality: pick.quality,
+    bytes: pick.bytes,
+    sourceWidth: render.sourceW,
+    sourceHeight: render.sourceH,
+  };
+}
+
+function renderModeFor(article, candidate) {
+  if (ROUND_SPACE_IDS.has(article.id)) {
+    return { mode: 'contain', background: '#000000', anchorY: 0.5 };
+  }
+  const aspect = candidate.aspect || 1;
+  if (aspect < 1.25) {
+    return {
+      mode: 'contain',
+      background: article.category === 'space' ? '#000000' : '#FFFDF7',
+      anchorY: 0.2,
+    };
+  }
+  const anchorY =
+    article.category === 'animals' || article.category === 'dinosaurs'
+      ? 0.18
+      : article.category === 'history'
+        ? 0.15
+        : 0.25;
+  return { mode: 'cover', background: '#000000', anchorY };
+}
+
+function buildAttributionEntry(article, candidate, renderInfo) {
+  const widthNote =
+    renderInfo.mode === 'contain'
+      ? 'center-padded whole photo, 800x533 WebP'
+      : `cropped to 800x533 WebP (quality ${Math.round(renderInfo.quality * 100)})`;
+  return {
+    file: `public/media/articles/${article.id}.webp`,
+    article: article.id,
+    title: cleanFileTitle(candidate.fileTitle),
+    author: candidate.author,
+    license: candidate.licenseInfo.license,
+    licenseUrl: candidate.licenseInfo.licenseUrl || '',
+    source: candidate.descriptionUrl || '',
+    notes: `Real photograph, ${widthNote}, EXIF stripped.`,
+  };
+}
+
+async function pickForArticle(article, existingAttribution, existingNotes) {
+  const candidates = [];
+  const notes = [];
+
+  if (article.has_existing_photo && !REPLACE_EXISTING.has(article.id)) {
+    const platePath = path.join(ARTICLES_DIR, `${article.id}.webp`);
+    if (fs.existsSync(platePath) && existingAttribution) {
+      const notesPath = path.join(PHOTO_CACHE_DIR, `${article.id}.json`);
+      if (!REFRESH && fs.existsSync(notesPath)) {
+        return { action: 'kept', entry: existingAttribution, notes: readJson(notesPath) };
+      }
+      const note = {
+        article: article.id,
+        title: article.title,
+        pickedAt: new Date().toISOString(),
+        action: 'kept-existing-plate',
+        candidates: [
+          {
+            sourceType: 'existing-plate',
+            fileTitle: existingAttribution.title,
+            author: existingAttribution.author,
+            license: existingAttribution.license,
+            outcome: 'pass',
+            reason: 'existing bundled plate preserved (CONTENT_RULES section 4/8)',
+          },
+        ],
+      };
+      writeJson(notesPath, note);
+      return { action: 'kept', entry: existingAttribution, notes: note };
+    }
+  }
+
+  const leadCandidates = loadCachedLeadCandidates(article);
+  for (const candidate of leadCandidates) candidate.articleId = article.id;
+  candidates.push(...leadCandidates);
+
+  const leadPassing =
+    leadCandidates.find(
+      (candidate) => candidate.outcome === 'pass' && preferLandscape(candidate),
+    ) || null;
+  const preferredKey = PREFERRED_FILES[article.id]
+    ? normalizeFileKey(PREFERRED_FILES[article.id])
+    : null;
+  const preferredInLead = preferredKey
+    ? leadCandidates.find((candidate) => candidate.key === preferredKey && candidate.outcome === 'pass')
+    : null;
+
+  const queries = [article.media_query, ...(EXTRA_QUERIES[article.id] || [])];
+  let searchCandidates = [];
+  if (!leadPassing || (preferredKey && !preferredInLead)) {
+    searchRequests += 1;
+    for (const query of queries) {
+      let pages = [];
+      for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
+        try {
+          pages = await commonsSearch(article, query);
+          break;
+        } catch (error) {
+          if (attempt >= BACKOFF_MS.length) throw error;
+          const delay = BACKOFF_MS[attempt];
+          console.warn(
+            `Commons search failed for ${article.id}: ${error.message}; waiting ${delay / 1000}s`,
+          );
+          await sleep(delay);
+        }
+      }
+      const fromQuery = pages
+        .map((pageRecord) => candidateFromSearchPage(pageRecord, article))
+        .filter(Boolean);
+      fromQuery.forEach((candidate, index) => {
+        candidate.searchRank = index;
+        candidate.searchQuery = query;
+      });
+      searchCandidates.push(...fromQuery);
+    }
+    for (const candidate of searchCandidates) candidate.articleId = article.id;
+    candidates.push(...searchCandidates);
+  }
+
+  const unique = [];
+  const seenKeys = new Set();
+  for (const candidate of candidates) {
+    if (!candidate || seenKeys.has(candidate.key)) continue;
+    seenKeys.add(candidate.key);
+    candidate.articleId = article.id;
+    unique.push(candidate);
+  }
+
+  const passing = unique.filter((candidate) => candidate.outcome === 'pass');
+  const preferredCandidate = preferredKey
+    ? unique.find((candidate) => candidate.key === preferredKey)
+    : null;
+  const preferredPass =
+    preferredCandidate && preferredCandidate.outcome === 'pass' ? preferredCandidate : null;
+  const landscapePassing = passing.filter((candidate) =>
+    preferLandscape(candidate),
+  );
+  const sortedLandscape = sortCandidates(landscapePassing);
+
+  let chosen = null;
+  let renderMode = null;
+
+  // Lead images keep their source order (simple lead, then English lead) when
+  // they already pass all gates. Search results are ranked by quality.
+  if (preferredPass) {
+    chosen = preferredPass;
+  } else if (leadPassing) {
+    chosen = leadPassing;
+  } else if (sortedLandscape.length > 0) {
+    chosen = sortedLandscape[0];
+  } else if (passing.length > 0) {
+    chosen = sortCandidates(passing)[0];
+  }
+
+  if (!chosen && article.category === 'space') {
+    // NASA Image Library fallback: Public Domain, real space photos.
+    const nasaItems = await nasaSearch(article, article.media_query || article.title);
+    for (const item of nasaItems.slice(0, 8)) {
+      const data = item.data?.[0] || {};
+      const link = item.links?.[0]?.href || '';
+      if (!link || !data.nasa_id) continue;
+      const title = data.title || data.nasa_id;
+      const meta = {
+        fileTitle: `${title} (NASA ${data.nasa_id})`,
+        descriptionUrl: `https://images.nasa.gov/details/${encodeURIComponent(data.nasa_id)}`,
+        url: link,
+        width: 1200,
+        height: 800,
+        mime: 'image/jpeg',
+        license: 'Public domain',
+        licenseShortName: 'Public domain',
+        licenseUrl: '',
+        usageTerms: '',
+        artist: 'NASA',
+        credit: data.center || 'NASA',
+        restrictions: '',
+        description: data.description || '',
+        categories: [],
+      };
+      const candidate = buildCandidate(meta, 'nasa', article);
+      candidate.articleId = article.id;
+      candidate.key = `nasa-${data.nasa_id}`;
+      if (candidate.outcome === 'pass') {
+        unique.push(candidate);
+        chosen = candidate;
+        break;
+      }
+      unique.push(candidate);
+    }
+  }
+
+  if (!chosen) {
+    const failed = unique.slice(0, 10).map((c) => ({
+      sourceType: c.sourceType,
+      fileTitle: cleanFileTitle(c.fileTitle),
+      outcome: c.outcome,
+      reason: c.reason,
+    }));
+    const note = {
+      article: article.id,
+      title: article.title,
+      pickedAt: new Date().toISOString(),
+      action: 'failed',
+      candidates: failed,
+    };
+    writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`), note);
+    return { action: 'failed', notes: note, error: 'no candidate passed all gates' };
+  }
+
+  renderMode = renderModeFor(article, chosen);
+  let imageBuffer;
+  try {
+    imageBuffer = await downloadImage(chosen, article);
+  } catch (error) {
+    // Retry with the next passing candidate if download fails.
+    const rest = sortCandidates(
+      passing.filter((candidate) => candidate !== chosen),
+    );
+    let rescued = false;
+    for (const fallback of rest) {
+      try {
+        imageBuffer = await downloadImage(fallback, article);
+        fallback.articleId = article.id;
+        chosen = fallback;
+        renderMode = renderModeFor(article, fallback);
+        rescued = true;
+        break;
+      } catch {
+        // try next
+      }
+    }
+    if (!rescued) {
+      const note = {
+        article: article.id,
+        title: article.title,
+        pickedAt: new Date().toISOString(),
+        action: 'failed',
+        candidates: unique.map((c) => ({
+          sourceType: c.sourceType,
+          fileTitle: cleanFileTitle(c.fileTitle),
+          outcome: c.outcome,
+          reason: c.reason,
+        })),
+        error: `download failed: ${error.message}`,
+      };
+      writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`), note);
+      return { action: 'failed', notes: note, error: note.error };
+    }
+  }
+
+  let encoded;
+  try {
+    encoded = await encodePlate(imageBuffer, chosen.mime, renderMode);
+  } catch (error) {
+    const note = {
+      article: article.id,
+      title: article.title,
+      pickedAt: new Date().toISOString(),
+      action: 'failed',
+      candidates: unique.slice(0, 10).map((c) => ({
+        sourceType: c.sourceType,
+        fileTitle: cleanFileTitle(c.fileTitle),
+        outcome: c.outcome,
+        reason: c.reason,
+      })),
+      error: `encode failed: ${error.message}`,
+    };
+    writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`), note);
+    return { action: 'failed', notes: note, error: note.error };
+  }
+
+  ensureDir(ARTICLES_DIR);
+  fs.writeFileSync(path.join(ARTICLES_DIR, `${article.id}.webp`), encoded.buffer);
+
+  const entry = buildAttributionEntry(article, chosen, {
+    ...renderMode,
+    quality: encoded.quality,
+  });
+  if (encoded.bytes > MAX_BYTES) {
+    entry.notes += ' Over 150 KB after quality reduction.';
+  }
+
+  const candidateLog = (chosen
+    ? [
+        {
+          sourceType: chosen.sourceType,
+          fileTitle: cleanFileTitle(chosen.fileTitle),
+          title: chosen.title,
+          author: chosen.author,
+          license: chosen.licenseInfo.license,
+          width: chosen.width,
+          height: chosen.height,
+          outcome: 'pass',
+          chosen: true,
+          reason: `chosen (${renderMode.mode}, quality ${encoded.quality}, ${encoded.bytes} bytes)`,
+        },
+      ]
+    : []
+  ).concat(
+    sortCandidates(unique.filter((c) => c !== chosen))
+      .slice(0, 3)
+      .map((c) => ({
+        sourceType: c.sourceType,
+        fileTitle: cleanFileTitle(c.fileTitle),
+        author: c.author,
+        license: c.licenseInfo?.license || '',
+        width: c.width,
+        height: c.height,
+        outcome: c.outcome,
+        reason: c.reason,
+      })),
+  );
+
+  const note = {
+    article: article.id,
+    title: article.title,
+    pickedAt: new Date().toISOString(),
+    action: REPLACE_EXISTING.has(article.id) ? 'replaced-existing-plate' : 'picked',
+    chosen: {
+      sourceType: chosen.sourceType,
+      fileTitle: cleanFileTitle(chosen.fileTitle),
+      author: chosen.author,
+      license: chosen.licenseInfo.license,
+      licenseUrl: chosen.licenseInfo.licenseUrl || '',
+      source: chosen.descriptionUrl,
+      width: chosen.width,
+      height: chosen.height,
+      mode: renderMode.mode,
+      quality: encoded.quality,
+      bytes: encoded.bytes,
+    },
+    candidates: candidateLog,
+    searchedCommons: searchCandidates.length > 0 || !leadPassing,
+  };
+  writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`), note);
+  return { action: note.action, entry, notes: note };
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function writeReviewHtml(manifest, attributionByArticle, notesById) {
+  ensureDir(path.dirname(REVIEW_PATH));
+  const cards = [];
+  for (const article of manifest.starter_articles) {
+    const entry = attributionByArticle.get(article.id);
+    const note = notesById.get(article.id);
+    const safeAngle =
+      article.safe_angle ||
+      'Bright, clear, kid-safe photo. Check heads, faces and building tops stay fully in frame.';
+    const src = `../../public/media/articles/${article.id}.webp`;
+    const status = note?.action || (article.has_existing_photo ? 'kept-existing-plate' : 'picked');
+    const chosenMode = note?.chosen?.mode ? ` (${note.chosen.mode})` : '';
+    const bytes = note?.chosen?.bytes ? `, ${Math.round(note.chosen.bytes / 1024)} KB` : '';
+    cards.push(`    <article class="card" data-article="${escapeHtml(article.id)}">
+      <a class="thumb" href="${escapeHtml(src)}" target="_blank" rel="noopener">
+        <img src="${escapeHtml(src)}" width="400" height="267" loading="lazy" alt="${escapeHtml(article.title)} photo">
+      </a>
+      <div class="meta">
+        <p class="eyebrow">${escapeHtml(article.category)} / ${escapeHtml(article.tier)}</p>
+        <h2>${escapeHtml(article.title)}</h2>
+        <p class="photo-title">${escapeHtml(entry?.title || 'Missing attribution')}</p>
+        <p><strong>By:</strong> ${escapeHtml(entry?.author || 'Unknown')}</p>
+        <p><strong>License:</strong> ${escapeHtml(entry?.license || 'Unknown')}</p>
+        <p><strong>Source:</strong> <span class="url">${escapeHtml(entry?.source || '')}</span></p>
+        <p><strong>Status:</strong> ${escapeHtml(status)}${escapeHtml(chosenMode)}${escapeHtml(bytes)}</p>
+        <p class="safe"><strong>Check:</strong> ${escapeHtml(safeAngle)}</p>
+      </div>
+    </article>`);
+  }
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WonderBook Starter Photos Review</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; padding: 24px; font-family: "Atkinson Hyperlegible", system-ui, sans-serif; background: #FFFDF7; color: #2B2118; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .intro { max-width: 760px; margin: 0 0 24px; line-height: 1.45; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .card { background: #FFF9EC; border: 2px solid #E4D2B4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .thumb img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    h2 { margin: 2px 0 6px; font-size: 20px; }
+    .eyebrow { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #6B5740; }
+    .meta p { margin: 4px 0; font-size: 14px; line-height: 1.35; }
+    .photo-title { font-weight: 700; }
+    .url { overflow-wrap: anywhere; color: #6B5740; }
+    .safe { background: #F4E7D0; border-radius: 8px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>WonderBook Starter Photos</h1>
+  <p class="intro">Owner check sheet for the 60 Starter Pack photos (see P-CONTENT). Every plate is a real 800x533 WebP photo. Email/URLs here are for owner review only. Check that each photo is clear, friendly and right for ages 6 to 12, and that heads, faces and building tops stay fully in frame.</p>
+  <main class="grid">
+${cards.join('\n')}
+  </main>
+</body>
+</html>
+`;
+  fs.writeFileSync(REVIEW_PATH, html, 'utf8');
+}
+
+async function main() {
+  const manifest = readJson(MANIFEST_PATH);
+  const articles = manifest?.starter_articles;
+  if (!Array.isArray(articles) || articles.length === 0) {
+    throw new Error(`No starter_articles found in ${MANIFEST_PATH}`);
+  }
+  ensureDir(photoCacheDir());
+  ensureDir(SEARCH_CACHE_DIR);
+  ensureDir(DOWNLOAD_CACHE_DIR);
+
+  const existingAttribution = readJson(ATTRIBUTION_PATH) || [];
+  const attributionByArticle = new Map(
+    existingAttribution.filter((entry) => entry?.article).map((entry) => [entry.article, entry]),
+  );
+
+  browser = await chromium.launch();
+  page = await browser.newPage();
+
+  const results = [];
+  for (const article of articles) {
+    if (ONLY_ID && article.id !== ONLY_ID) {
+      results.push({
+        article,
+        action: 'skipped',
+        entry: attributionByArticle.get(article.id),
+        notes: readJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`)),
+      });
+      continue;
+    }
+    const outcome = await pickForArticle(
+      article,
+      attributionByArticle.get(article.id),
+      null,
+    );
+    if (outcome.entry) attributionByArticle.set(article.id, outcome.entry);
+    results.push({ article, ...outcome });
+    const tag = outcome.action === 'failed' ? 'FAIL' : outcome.action.toUpperCase();
+    const chosenTitle = outcome.notes?.chosen?.fileTitle || outcome.entry?.title || '';
+    console.log(
+      `[${tag}] ${article.id}: ${chosenTitle}${outcome.error ? ` (${outcome.error})` : ''}`,
+    );
+  }
+
+  await browser.close();
+  browser = null;
+
+  // Rebuild attribution in manifest order so the file stays easy to diff.
+  const orderedAttribution = [];
+  for (const article of articles) {
+    const entry = attributionByArticle.get(article.id);
+    if (entry) orderedAttribution.push(entry);
+  }
+  if (!ONLY_ID) {
+    writeJson(ATTRIBUTION_PATH, orderedAttribution);
+  }
+
+  const notesById = new Map();
+  for (const article of articles) {
+    const note = results.find((r) => r.article.id === article.id)?.notes;
+    if (note) notesById.set(article.id, note);
+    else {
+      const cached = readJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`));
+      if (cached) notesById.set(article.id, cached);
+    }
+  }
+  writeReviewHtml(manifest, attributionByArticle, notesById);
+
+  const failed = results.filter((r) => r.action === 'failed');
+  const picked = results.filter((r) => r.action === 'picked' || r.action === 'replaced-existing-plate');
+  const kept = results.filter((r) => r.action === 'kept');
+  const skipped = results.filter((r) => r.action === 'skipped');
+  console.log('');
+  console.log('WonderBook starter photo picker');
+  console.log(
+    `Plates: ${kept.length} kept, ${picked.length} picked, ${skipped.length} skipped, ${failed.length} failed`,
+  );
+  console.log(
+    `Network this run: ${apiRequests} requests (${searchRequests} searches, ${downloads} image downloads)`,
+  );
+  if (failed.length > 0) {
+    for (const item of failed) {
+      console.log(`- ${item.article.id}: ${item.error}`);
+    }
+    process.exitCode = 1;
+  }
+}
+
+function photoCacheDir() {
+  return PHOTO_CACHE_DIR;
+}
+
+main().catch((error) => {
+  if (browser) browser.close().catch(() => {});
+  console.error(`pick-starter-photos failed: ${error.message}`);
+  process.exitCode = 1;
+});

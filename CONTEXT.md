@@ -40,4 +40,4 @@
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
 - **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet stats+shelf row above 4-across badges.
-- **Content (T14a):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, no em dashes/links, readability, tags, story parts.
+- **Content (T14a):** fetch-starter-sources.mjs caches wiki text/media; pick-starter-photos.mjs writes 60 licensed 800x533 WebP plates, attribution.json, cache notes and content/review/starter-photos.html; validate-content.mjs gates licenses, credits, em dashes/links, readability, tags.
