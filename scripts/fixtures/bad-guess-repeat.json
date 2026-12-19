@@ -1,0 +1,11 @@
+{
+  "description": "guess question repeats a quiz question",
+  "expected_error": "guess question repeats",
+  "overrides": {
+    "guess": {
+      "question": "what do blue whales EAT",
+      "choices": ["Krill", "Seaweed", "Small fish"],
+      "answer": "Krill"
+    }
+  }
+}

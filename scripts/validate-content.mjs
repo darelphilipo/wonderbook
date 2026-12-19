@@ -18,6 +18,11 @@
  *      `size_it_up`, `weird_but_true`, `guess`) required for starter pack
  *      stories, and a kid-safety word scan across every kid text field.
  *   4. `src/i18n/en.json`: zero em dashes in Kid Mode UI copy.
+ *   5. Quiz answer spots (T-FIX29): one story never puts every right answer in
+ *      the same slot, a pack of 10+ stories never puts more than half of the
+ *      quiz or `guess` answers in one slot, a `guess` question never repeats a
+ *      quiz question, and a quiz answer with a number needs number choices.
+ *   6. Metric units only: no mph, miles, feet, foot, ft, pounds or lb.
  *
  * Usage: node scripts/validate-content.mjs [--root <dir>]
  * Wired into `npm run build` as a hard gate (exit code 1 on any failure).
@@ -427,6 +432,144 @@ function validateGuess(scope, guess, body) {
   }
 }
 
+// ------------------------------------- Answer spots & metric-only unit checks
+const IMPERIAL_UNIT_WORDS = 'mph|miles?|feet|foot|ft|pounds?|lbs?';
+const IMPERIAL_NUMBER_UNIT_RE = new RegExp(
+  `\\b\\d[\\d,.]*[\\s-]*(?:${IMPERIAL_UNIT_WORDS})\\b`,
+  'i',
+);
+const IMPERIAL_UNIT_ADJECTIVE_RE = new RegExp(
+  `\\b(?:${IMPERIAL_UNIT_WORDS})\\s+(?:tall|long|wide|deep|high|away|across|thick|heavy|per)\\b`,
+  'i',
+);
+const IMPERIAL_MPH_RE = /\bmph\b/i;
+const IMPERIAL_WORD_NUMBER_RE =
+  /\b(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|thousand)\s+(?:miles?|pounds?|lbs?)\b/i;
+
+/** Returns the imperial unit usage found in `text`, or null when it is clean. */
+export function findImperialUnit(text) {
+  if (typeof text !== 'string') return null;
+  for (const re of [
+    IMPERIAL_NUMBER_UNIT_RE,
+    IMPERIAL_UNIT_ADJECTIVE_RE,
+    IMPERIAL_WORD_NUMBER_RE,
+    IMPERIAL_MPH_RE,
+  ]) {
+    const match = text.match(re);
+    if (match) return match[0].trim();
+  }
+  return null;
+}
+
+function quizQuestionList(quiz) {
+  if (Array.isArray(quiz)) return quiz;
+  if (quiz && typeof quiz === 'object' && Array.isArray(quiz.questions)) return quiz.questions;
+  return [];
+}
+
+/** Slot of a right answer: an index, or the place of a string answer in choices. */
+function choiceIndex(choices, answer) {
+  if (!Array.isArray(choices)) return null;
+  if (Number.isInteger(answer) && answer >= 0 && answer < choices.length) return answer;
+  if (typeof answer === 'string') {
+    const wanted = answer.trim().toLowerCase();
+    const index = choices.findIndex(
+      (choice) => typeof choice === 'string' && choice.trim().toLowerCase() === wanted,
+    );
+    return index >= 0 ? index : null;
+  }
+  return null;
+}
+
+function normalizeQuestion(text) {
+  return typeof text === 'string'
+    ? text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim()
+    : '';
+}
+
+function validateAnswerSpots(scope, article) {
+  const questions = quizQuestionList(article.quiz);
+  const slots = questions
+    .map((question) => choiceIndex(question?.choices, question?.answer))
+    .filter((slot) => Number.isInteger(slot));
+  if (slots.length >= 2 && new Set(slots).size === 1) {
+    error(
+      scope,
+      `quiz answers all sit in slot ${slots[0]} (${slots.join(', ')}); spread them over 2 or more slots`,
+    );
+  }
+
+  questions.forEach((question, index) => {
+    const answerSlot = choiceIndex(question?.choices, question?.answer);
+    if (answerSlot === null) return;
+    const answer = question.choices[answerSlot];
+    const wrong = question.choices.filter((_, i) => i !== answerSlot);
+    if (
+      typeof answer === 'string' &&
+      /\d/.test(answer) &&
+      !wrong.some((choice) => /\d/.test(String(choice)))
+    ) {
+      error(
+        scope,
+        `quiz[${index}] answer "${answer}" has a number but none of the wrong choices do; make the wrong choices the same kind of thing`,
+      );
+    }
+  });
+
+  const guessQuestion = normalizeQuestion(article.guess?.question);
+  if (guessQuestion) {
+    questions.forEach((question, index) => {
+      if (normalizeQuestion(question?.prompt) === guessQuestion) {
+        error(scope, `guess question repeats quiz[${index}]; ask a different question`);
+      }
+    });
+  }
+}
+
+/**
+ * Pack-wide answer spread (T-FIX29): once a pack has 10 or more stories, more
+ * than half of the quiz or `guess` right answers may not share one slot.
+ */
+export function checkAnswerSpread(articles, scope = 'pack') {
+  const messages = [];
+  if (!Array.isArray(articles) || articles.length < 10) return messages;
+
+  const quizSlots = new Map();
+  const guessSlots = new Map();
+  let quizTotal = 0;
+  let guessTotal = 0;
+
+  for (const article of articles) {
+    for (const question of quizQuestionList(article?.quiz)) {
+      const slot = choiceIndex(question?.choices, question?.answer);
+      if (slot === null) continue;
+      quizTotal += 1;
+      quizSlots.set(slot, (quizSlots.get(slot) ?? 0) + 1);
+    }
+    const slot = choiceIndex(article?.guess?.choices, article?.guess?.answer);
+    if (slot !== null) {
+      guessTotal += 1;
+      guessSlots.set(slot, (guessSlots.get(slot) ?? 0) + 1);
+    }
+  }
+
+  const flag = (counts, total, label) => {
+    for (const [slot, count] of counts) {
+      if (count * 2 > total) {
+        messages.push(
+          `[${scope}] ${count} of ${total} ${label} answers sit in slot ${slot}; spread them over all 3 slots`,
+        );
+      }
+    }
+  };
+  flag(quizSlots, quizTotal, 'quiz');
+  flag(guessSlots, guessTotal, 'guess');
+  return messages;
+}
+
 function validateArticle(article, index, context) {
   const baseScope = `pack:${context.pack}`;
   if (!article || typeof article !== 'object' || Array.isArray(article)) {
@@ -521,6 +664,7 @@ function validateArticle(article, index, context) {
   }
 
   validateQuiz(scope, article.quiz);
+  if (isStarterPack) validateAnswerSpots(scope, article);
 
   // New Story parts (T14a-3c): required for public/packs/starter/articles.json.
   const hasChunkHeadings = article.chunk_headings !== undefined;
@@ -666,6 +810,13 @@ function validateArticle(article, index, context) {
   addText(kidText, 'photoAlt', article.photoAlt ?? '');
   for (const [field, value] of kidText) {
     scanKidText(scope, field, value);
+    const unit = findImperialUnit(value);
+    if (unit) {
+      error(
+        scope,
+        `${field} uses the imperial unit "${unit}"; use metric units only (meters, km/h, kg, degrees C)`,
+      );
+    }
   }
 
   // Every pack article needs a real bundled plate + attribution record.
@@ -891,6 +1042,7 @@ function main() {
         attributionByArticle,
       });
     }
+    errors.push(...checkAnswerSpread(articles, `pack:${pack}`));
   }
 
   // 5. Kid Mode UI copy: zero em dashes anywhere in en.json

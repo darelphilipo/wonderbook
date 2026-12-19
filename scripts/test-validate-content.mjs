@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateArticleForTest } from './validate-content.mjs';
+import { checkAnswerSpread, validateArticleForTest } from './validate-content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES_DIR = path.join(ROOT, 'scripts', 'fixtures');
@@ -18,6 +18,10 @@ const BAD_FIXTURES = [
   'bad-weird-but-true.json',
   'bad-guess.json',
   'bad-quiz-questions.json',
+  'bad-quiz-slots.json',
+  'bad-imperial-unit.json',
+  'bad-guess-repeat.json',
+  'bad-quiz-number.json',
 ];
 
 const base = JSON.parse(fs.readFileSync(BASE_PATH, 'utf8'));
@@ -52,6 +56,57 @@ for (const name of BAD_FIXTURES) {
     console.log(`${name}: OK (caught ${errors.length} error(s))`);
   }
 }
+
+// Pack-wide spread rule (T-FIX29): needs 10+ stories, no slot over half.
+function makePack(quizSlots, guessSlots) {
+  return quizSlots.map((slots, i) => ({
+    id: `story-${i}`,
+    quiz: slots.map((slot, q) => ({
+      prompt: `Question ${i}-${q}?`,
+      choices: ['A', 'B', 'C'],
+      answer: slot,
+    })),
+    guess: { question: `Guess ${i}?`, choices: ['A', 'B', 'C'], answer: guessSlots[i] },
+  }));
+}
+
+const spreadCases = [
+  {
+    name: 'pack spread: 16 of 30 quiz answers and 6 of 10 guess answers in slot 0',
+    quizSlots: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 1, 2], [2, 1, 2], [1, 1, 2], [1, 2, 2], [1, 2, 2]],
+    guessSlots: [0, 0, 0, 0, 0, 0, 1, 1, 2, 2],
+    expected: ['16 of 30 quiz answers sit in slot 0', '6 of 10 guess answers sit in slot 0'],
+  },
+  {
+    name: 'pack spread: 5 stories are skipped even when one slot is heavy',
+    quizSlots: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    guessSlots: [0, 0, 0, 0, 0],
+    expected: [],
+  },
+  {
+    name: 'pack spread: balanced pack of 10 stories passes',
+    quizSlots: [[0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2]],
+    guessSlots: [0, 1, 2, 0, 1, 2, 0, 1, 2, 0],
+    expected: [],
+  },
+];
+
+for (const testCase of spreadCases) {
+  const messages = checkAnswerSpread(makePack(testCase.quizSlots, testCase.guessSlots), 'pack:starter');
+  for (const needle of testCase.expected) {
+    if (!messages.some((message) => message.includes(needle))) {
+      console.error(`${testCase.name}: expected "${needle}", got:`);
+      for (const message of messages) console.error(`  - ${message}`);
+      failures += 1;
+    }
+  }
+  if (testCase.expected.length === 0 && messages.length > 0) {
+    console.error(`${testCase.name}: expected no errors, got:`);
+    for (const message of messages) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
+console.log(`answer spread checks: ${spreadCases.length} cases checked.`);
 
 if (failures > 0) {
   process.exit(1);

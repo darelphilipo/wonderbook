@@ -1,0 +1,20 @@
+{
+  "description": "quiz answer has a number while every wrong choice has none",
+  "expected_error": "has a number but none of the wrong choices do",
+  "overrides": {
+    "quiz": [
+      {
+        "prompt": "How long can a blue whale grow?",
+        "choices": ["30 meters", "A few meters", "One meter"],
+        "answer": 0,
+        "because": "The story says it can grow longer than 30 meters."
+      },
+      {
+        "prompt": "What do blue whales eat?",
+        "choices": ["Tiny krill", "Seaweed", "Small fish"],
+        "answer": 1,
+        "because": "The story says blue whales eat tiny animals called krill."
+      }
+    ]
+  }
+}

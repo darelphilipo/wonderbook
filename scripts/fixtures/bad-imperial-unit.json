@@ -1,0 +1,7 @@
+{
+  "description": "size_it_up uses feet instead of meters",
+  "expected_error": "imperial unit",
+  "overrides": {
+    "size_it_up": "A blue whale is longer than 30 feet from nose to tail."
+  }
+}

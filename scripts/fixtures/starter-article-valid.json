@@ -30,8 +30,8 @@
     },
     {
       "prompt": "How long is a blue whale?",
-      "choices": ["Longer than three school buses", "About as long as a car", "About as long as a bike"],
-      "answer": 0,
+      "choices": ["About as long as a car", "Longer than three school buses", "About as long as a bike"],
+      "answer": 1,
       "because": "The story says it is longer than three school buses in a row."
     }
   ],
@@ -40,8 +40,8 @@
   "size_it_up": "A blue whale is longer than three school buses parked in a row.",
   "weird_but_true": "A blue whale heart can be as big as a small car.",
   "guess": {
-    "question": "What do blue whales eat?",
-    "choices": ["Krill", "Seaweed", "Small fish"],
-    "answer": "Krill"
+    "question": "What size is a blue whale heart?",
+    "choices": ["A small car", "A school bus", "A bike"],
+    "answer": "A small car"
   }
 }
