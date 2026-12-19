@@ -1,0 +1,11 @@
+{
+  "description": "guess answer does not appear in the story body",
+  "expected_error": "guess answer",
+  "overrides": {
+    "guess": {
+      "question": "What is a blue whale?",
+      "choices": ["A fish", "A mammal", "A bird"],
+      "answer": "A mammal"
+    }
+  }
+}

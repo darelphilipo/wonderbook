@@ -31,6 +31,15 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 | `word_to_know` | Both | 1 term + 1-sentence definition | Grade 3–5 | Define one cool science/history word used in the story. |
 | `mystery` | Both | 1–2 sentences (20–40 words) | Grade 3–6 | *"Still a mystery!"*, one real question scientists or historians still haven't solved. |
 | `quiz` | Both | 3 multiple-choice questions (2 only when the source is thin) | Grade 3–6 | 3 choices, 1 correct answer, plus a gentle 1-sentence explanation for wrong picks. |
+| `chunk_headings` | Both | 3 headings, 2–4 words each | Grade 2–4 | Exactly 3 short headings (for example `What is it?`, `How does it work?`, `Wow!`); `body` and `scholarBody` each split into 3 paragraphs by a blank line, one per heading. |
+| `size_it_up` | Both | 1 sentence (8–20 words) | Grade 2–5 | Compare a size, speed, weight or age with something a kid knows (a school bus, a classroom, a car). |
+| `weird_but_true` | Both | 1 sentence (10–25 words) | Grade 3–6 | The most surprising true fact in the source. |
+| `guess` | Both | 1 question, 3 choices, 1 answer | Grade 3–6 | `{ question, choices: [3 strings], answer }`, asked before reading; the answer is in `body`. |
+
+**Story part notes:**
+- Write `hook` as a question when it fits (`Why does a shark never stop swimming?`).
+- Every number in `chunk_headings`, `size_it_up`, `weird_but_true` and `guess` must be in the cached source.
+- These 4 parts are required for stories in `public/packs/starter/articles.json`; the 12 bundled Starter stories may skip them.
 
 ---
 

@@ -1,0 +1,7 @@
+{
+  "description": "weird_but_true has only 7 words instead of 10 to 25",
+  "expected_error": "weird_but_true",
+  "overrides": {
+    "weird_but_true": "Blue whales are really big and loud."
+  }
+}

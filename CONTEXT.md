@@ -5,11 +5,11 @@
 - **Store Claim:** `Ad-Free Offline Kids Encyclopedia`
 - **4 Tabs (gated in `src/tabs.ts`):** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + `Parents' Corner` lock; Kid Mode shows shipped tabs (Explore + Field Notebook).
 - **Monetization:** Free Starter + bundled one-time Expansion Packs + Lifetime Pass via Play Billing `>= 8.0` (no CDN); buys/restores/reviews stay behind the Parent Gate.
-- **Copy & Media Rules:** US school-kid English, zero em dashes in Kid Mode (`en.json` + stories). Photos/audio only `CC0`/`PD`/`CC BY`/`CC BY-SA`; no `NC`/`ND`, no AI media.
+- **Copy & Media Rules:** US school-kid English, zero em dashes in Kid Mode. Photos/audio only `CC0`/`PD`/`CC BY`/`CC BY-SA`; no `NC`/`ND`, no AI media.
 
 ## Tech Stack & 2026 Android Baseline
 - **Web:** Vite 7 + React 19 + TS (`base: './'`, StrictMode off so overlays push history once). Local Atkinson Hyperlegible + `@phosphor-icons/react` duotone icons.
-- **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy `sqliteBridge.ts`; `jniLibs.useLegacyPackaging = false`, 16 KB alignment), haptics `8.0.2`, app `8.1.2`.
+- **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy `sqliteBridge.ts`; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 local MP3 earcons (60ms throttle, mute guard); 56px brass `.sound-toggle`; `RexMascot.tsx` plays `rex-pop` on pop-in.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
 - **Testing & CI:** Playwright `phone` 390x844, `tablet` 1024x768, `tablet-wide` 1280x800; 7 specs; smoke each push, full regression + APK every 5th; WCAG AA gates.
@@ -26,7 +26,7 @@
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }` so cold start cannot skip the 30s rest.
   - `wonderbook.notebook.v1`: page/migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored-day list, never trimmed, seeds from the log on first load); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
+  - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored-day list, never trimmed, seeds from log); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints then exits; `Modal`: focus trap, Escape, backdrop, inert top-only, `<- Back`, 56px X; `page` keeps topbar/tabs live.
 - **Photo Lightbox:** Hero tap opens dark Back-aware zoom + credit.
 - **Explore & Reader:** 12 stories; shelf chips snap; search/hearts/Surprise me/read-it/photoFocus; 3:2 hero ≤45vh; one Rex; `Aa` panel Back-aware; `mystery` shows 640px Still a mystery! card (glossary -> mystery -> quiz).
@@ -40,4 +40,4 @@
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
 - **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet stats+shelf row above 4-across badges.
-- **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, em dashes, links, readability, tags.
+- **Content (T14a):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, no em dashes/links, readability, tags, story parts.

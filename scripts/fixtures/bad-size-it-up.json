@@ -1,0 +1,7 @@
+{
+  "description": "size_it_up has two sentences instead of one",
+  "expected_error": "size_it_up",
+  "overrides": {
+    "size_it_up": "A blue whale is big. It is longer than a bus."
+  }
+}

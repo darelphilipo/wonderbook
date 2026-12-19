@@ -14,7 +14,9 @@
  *      required Kid Mode fields, zero em dashes, no links or raw HTML,
  *      section 2 readability bounds (word counts + Flesch-Kincaid grade),
  *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids` and
- *      `tags`, and a kid-safety word scan across every kid text field.
+ *      `tags`, the 4 story parts (`chunk_headings` + 3 paragraphs,
+ *      `size_it_up`, `weird_but_true`, `guess`) required for starter pack
+ *      stories, and a kid-safety word scan across every kid text field.
  *   4. `src/i18n/en.json`: zero em dashes in Kid Mode UI copy.
  *
  * Usage: node scripts/validate-content.mjs [--root <dir>]
@@ -299,6 +301,23 @@ function checkGradeRange(scope, field, text, min, max) {
   }
 }
 
+function splitParagraphs(text) {
+  return text
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function checkSingleSentence(scope, field, text) {
+  const sentences = text
+    .split(/[.!?]+(?=\s|$)/)
+    .map((part) => part.trim())
+    .filter((part) => /[A-Za-z0-9]/.test(part));
+  if (sentences.length !== 1) {
+    error(scope, `${field} must be 1 sentence (found ${sentences.length})`);
+  }
+}
+
 // ------------------------------------------------------------ Article checking
 function addText(entries, field, value) {
   if (typeof value === 'string') {
@@ -361,6 +380,53 @@ function validateQuiz(scope, quiz) {
   });
 }
 
+function validateGuess(scope, guess, body) {
+  if (!guess || typeof guess !== 'object' || Array.isArray(guess)) {
+    error(scope, 'guess must be an object { question, choices, answer }');
+    return;
+  }
+  if (!isNonEmptyString(guess.question)) {
+    error(scope, 'guess missing question');
+  }
+  let choices = null;
+  if (!Array.isArray(guess.choices) || guess.choices.length !== 3) {
+    error(scope, 'guess needs exactly 3 choices');
+  } else {
+    choices = guess.choices.map((choice) => (typeof choice === 'string' ? choice.trim() : ''));
+    if (choices.some((choice) => !choice)) {
+      error(scope, 'guess choices must be non-empty strings');
+    }
+    if (new Set(choices).size !== choices.length) {
+      error(scope, 'guess choices must be unique');
+    }
+  }
+
+  let answerText = null;
+  if (typeof guess.answer === 'string') {
+    answerText = guess.answer.trim();
+    if (!answerText) {
+      error(scope, 'guess missing answer');
+    } else if (choices && !choices.includes(answerText)) {
+      error(scope, 'guess answer must match one of the choices');
+    }
+  } else if (Number.isInteger(guess.answer)) {
+    if (!choices || guess.answer < 0 || guess.answer >= choices.length) {
+      error(scope, 'guess answer must be a valid choice index (0-2)');
+    } else {
+      answerText = choices[guess.answer];
+    }
+  } else {
+    error(scope, 'guess missing answer');
+  }
+
+  if (answerText && isNonEmptyString(body)) {
+    const needle = answerText.toLowerCase().replace(/[.!?]+$/g, '');
+    if (needle && !body.toLowerCase().includes(needle)) {
+      error(scope, `guess answer "${answerText}" does not appear in body`);
+    }
+  }
+}
+
 function validateArticle(article, index, context) {
   const baseScope = `pack:${context.pack}`;
   if (!article || typeof article !== 'object' || Array.isArray(article)) {
@@ -393,6 +459,7 @@ function validateArticle(article, index, context) {
   if (!isNonEmptyString(article.scholarBody)) {
     error(scope, 'missing scholarBody');
   }
+  const isStarterPack = context.pack === 'starter';
 
   if (!isNonEmptyString(article.category)) {
     error(scope, 'missing category');
@@ -454,6 +521,75 @@ function validateArticle(article, index, context) {
   }
 
   validateQuiz(scope, article.quiz);
+
+  // New Story parts (T14a-3c): required for public/packs/starter/articles.json.
+  const hasChunkHeadings = article.chunk_headings !== undefined;
+  if (isStarterPack && !hasChunkHeadings) {
+    error(scope, 'missing chunk_headings (starter stories need exactly 3 headings)');
+  }
+  if (hasChunkHeadings) {
+    const headings = article.chunk_headings;
+    if (!Array.isArray(headings) || headings.length !== 3) {
+      error(scope, 'chunk_headings must be an array of exactly 3 headings');
+    } else {
+      headings.forEach((heading, i) => {
+        if (!isNonEmptyString(heading)) {
+          error(scope, `chunk_headings[${i}] must be a non-empty string`);
+        } else {
+          const words = countWords(heading);
+          if (words < 2 || words > 4) {
+            error(scope, `chunk_headings[${i}] has ${words} words (expected 2-4)`);
+          }
+        }
+      });
+    }
+  }
+  const needsChunkParagraphs = isStarterPack || hasChunkHeadings;
+  if (needsChunkParagraphs) {
+    if (isNonEmptyString(body)) {
+      const paragraphs = splitParagraphs(body);
+      if (paragraphs.length !== 3) {
+        error(scope, `body must have 3 paragraphs separated by blank lines (found ${paragraphs.length})`);
+      }
+    }
+    if (isNonEmptyString(article.scholarBody)) {
+      const scholarParagraphs = splitParagraphs(article.scholarBody);
+      if (scholarParagraphs.length !== 3) {
+        error(
+          scope,
+          `scholarBody must have 3 paragraphs separated by blank lines (found ${scholarParagraphs.length})`,
+        );
+      }
+    }
+  }
+
+  if (article.size_it_up !== undefined) {
+    if (!isNonEmptyString(article.size_it_up)) {
+      error(scope, 'size_it_up must be a non-empty string');
+    } else {
+      checkSingleSentence(scope, 'size_it_up', article.size_it_up);
+      checkWordRange(scope, 'size_it_up', article.size_it_up, 8, 20);
+    }
+  } else if (isStarterPack) {
+    error(scope, 'missing size_it_up');
+  }
+
+  if (article.weird_but_true !== undefined) {
+    if (!isNonEmptyString(article.weird_but_true)) {
+      error(scope, 'weird_but_true must be a non-empty string');
+    } else {
+      checkSingleSentence(scope, 'weird_but_true', article.weird_but_true);
+      checkWordRange(scope, 'weird_but_true', article.weird_but_true, 10, 25);
+    }
+  } else if (isStarterPack) {
+    error(scope, 'missing weird_but_true');
+  }
+
+  if (article.guess !== undefined) {
+    validateGuess(scope, article.guess, body);
+  } else if (isStarterPack) {
+    error(scope, 'missing guess');
+  }
 
   // related_ids: every id exists in the manifest or loaded packs, never self.
   const related = article.related_ids ?? article.related;
@@ -523,6 +659,10 @@ function validateArticle(article, index, context) {
   addText(kidText, 'word_to_know', glossary ?? []);
   addText(kidText, 'mystery', article.mystery ?? '');
   addText(kidText, 'quiz', article.quiz ?? []);
+  addText(kidText, 'chunk_headings', article.chunk_headings ?? []);
+  addText(kidText, 'size_it_up', article.size_it_up ?? '');
+  addText(kidText, 'weird_but_true', article.weird_but_true ?? '');
+  addText(kidText, 'guess', article.guess ?? {});
   addText(kidText, 'photoAlt', article.photoAlt ?? '');
   for (const [field, value] of kidText) {
     scanKidText(scope, field, value);
@@ -787,4 +927,16 @@ function main() {
   );
 }
 
-main();
+/** Test hook: validates one article and returns only the errors it produced. */
+export function validateArticleForTest(article, context) {
+  const start = errors.length;
+  validateArticle(article, 0, context);
+  const added = errors.slice(start);
+  errors.length = start;
+  return added;
+}
+
+const isDirectRun =
+  typeof process.argv[1] === 'string' &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) main();
