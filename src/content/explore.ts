@@ -64,6 +64,13 @@ export type ExploreArticle = {
    * glossary card at all.
    */
   glossary?: GlossaryEntry[];
+  /**
+   * Optional 1 to 2 sentence open question scientists or historians still
+   * have not solved (`mystery` in CONTENT_RULES.md). The reader shows a
+   * `Still a mystery!` card after Word to know and before Quick quiz when a
+   * story ships it; bundled stories without one show no card.
+   */
+  mystery?: string;
   /** Optional Quick Quiz shown at the end of the story (T6a). */
   quiz?: QuizQuestion[];
   /**

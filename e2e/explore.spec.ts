@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   DISCOVERY_ROTATION,
   EXPLORE_CATEGORIES,
@@ -1672,6 +1672,179 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('Still a mystery! card shows between Word to know and Quick quiz only when a story has mystery', async ({
+    page,
+  }) => {
+    const mysteryText =
+      'Scientists still do not know why the test sky glows at night.';
+    const testStory = {
+      id: 'test-mystery',
+      category: 'space',
+      title: 'Test Mystery Story',
+      hook: 'Why does the test sky glow at night?',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night. Kids can read this short test story.',
+      scholarBody:
+        'The test sky glows at night, and scientists keep asking why. This is the longer test story for older readers.',
+      facts: ['The test sky glows at night.'],
+      glossary: [{ word: 'Glow', meaning: 'A soft light in the dark.' }],
+      mystery: mysteryText,
+    };
+    const testQuiz = [
+      {
+        prompt: 'What glows at night?',
+        choices: ['The test sky', 'The test rock', 'The test tree'],
+        answer: 0,
+        because: 'The test sky glows at night.',
+      },
+    ];
+
+    // Inject one story with mystery (plus its quiz) into the dev module only.
+    await page.route('**/src/content/explore.ts*', async (route) => {
+      const response = await route.fetch();
+      let body = await response.text();
+      body = body.replace(
+        'const STARTER_ARTICLES_BASE = [',
+        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(testStory)},`,
+      );
+      body = body.replace(
+        'const STARTER_QUIZZES = {',
+        `const STARTER_QUIZZES = {\n${JSON.stringify(testStory.id)}: ${JSON.stringify(testQuiz)},`,
+      );
+      await route.fulfill({ response, body });
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-article-card="test-mystery"]'),
+    ).toBeVisible();
+
+    // Bundled stories without mystery show no card at all.
+    await shelf
+      .locator('[data-article-card="emperor-penguin"] [data-article-open]')
+      .click();
+    let reader = page.getByRole('dialog', { name: 'Emperor Penguin' });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-mystery]')).toHaveCount(0);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    const openTestStory = async (): Promise<Locator> => {
+      await shelf
+        .locator('[data-article-card="test-mystery"] [data-article-open]')
+        .click();
+      const dialog = page.getByRole('dialog', { name: 'Test Mystery Story' });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+    const expectMysteryCard = async (dialog: Locator) => {
+      const card = dialog.locator('[data-reader-mystery]');
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toBeVisible();
+      await expect(card.locator('[data-reader-mystery-label]')).toHaveText(
+        copy.explore.mysteryLabel,
+      );
+      await expect(card.locator('[data-reader-mystery-text]')).toHaveText(
+        mysteryText,
+      );
+      expect(copy.explore.mysteryLabel).not.toContain('—');
+      expect(mysteryText).not.toContain('—');
+
+      // Jewel medallion with a question mark icon, then 16px or larger text.
+      const mark = card.locator('.wb-medallion');
+      await expect(mark).toBeVisible();
+      await expect(mark.locator('svg')).toBeVisible();
+      const textSize = await card
+        .locator('[data-reader-mystery-text]')
+        .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+      expect(textSize).toBeGreaterThanOrEqual(16);
+
+      // Reading order: Word to know, then Still a mystery!, then Quick quiz.
+      const order = await dialog.evaluate((node) => {
+        const glossary = node.querySelector('[data-reader-glossary]');
+        const mystery = node.querySelector('[data-reader-mystery]');
+        const quiz = node.querySelector('[data-reader-quiz]');
+        if (!glossary || !mystery || !quiz) return false;
+        const follows = (a: Element, b: Element) =>
+          Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return follows(glossary, mystery) && follows(mystery, quiz);
+      });
+      expect(order).toBe(true);
+
+      // Nothing runs past the viewport edge or the card box.
+      const fit = await card.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          left: box.left,
+          right: box.right,
+          width: box.width,
+          viewport: window.innerWidth,
+          contentOverflow: node.scrollWidth - node.clientWidth,
+          pageOverflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(fit.left).toBeGreaterThanOrEqual(0);
+      expect(fit.right).toBeLessThanOrEqual(fit.viewport + 1);
+      expect(fit.width).toBeLessThanOrEqual(640);
+      expect(fit.contentOverflow).toBeLessThanOrEqual(1);
+      expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+
+      // On tablet the card shares the centered 640px column with Word to know.
+      if ((page.viewportSize()?.width ?? 0) >= 900) {
+        const glossaryBox = await dialog
+          .locator('[data-reader-glossary]')
+          .boundingBox();
+        const cardBox = await card.boundingBox();
+        expect(glossaryBox).not.toBeNull();
+        expect(cardBox).not.toBeNull();
+        expect(Math.abs(cardBox!.x - glossaryBox!.x)).toBeLessThanOrEqual(1);
+        expect(cardBox!.width).toBeCloseTo(glossaryBox!.width, 0);
+      }
+    };
+
+    // Short Explorer story.
+    reader = await openTestStory();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectMysteryCard(reader);
+
+    // Small phone check: nothing cut off at 360x740.
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expectMysteryCard(reader);
+    }
+
+    // Back still closes the story.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Longer Scholar story keeps the same card.
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await page.reload();
+    await expect(shelf).toBeVisible();
+    reader = await openTestStory();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(reader.locator('[data-reader-body]')).toHaveText(
+      testStory.scholarBody,
+    );
+    await expectMysteryCard(reader);
+    await page.goBack();
+    await expect(reader).toBeHidden();
   });
 
   test('story page keeps the header controls and tabs live while Back returns to the story', async ({

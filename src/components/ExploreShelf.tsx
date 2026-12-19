@@ -19,6 +19,7 @@ import {
   NotePencil,
   PawPrint,
   Planet,
+  QuestionMark,
   Shuffle,
   Sparkle,
   SquaresFour,
@@ -1197,6 +1198,29 @@ function ArticleReader({
               </dl>
             </div>
             <RexMascot pose="peeking" className="rex--glossary" />
+          </section>
+        )}
+
+        {article.mystery?.trim() && (
+          <section
+            className="reader__mystery"
+            data-reader-mystery
+            aria-label={copy.explore.mysteryLabel}
+          >
+            <span
+              className="wb-medallion reader__mystery-mark"
+              aria-hidden="true"
+            >
+              <QuestionMark weight="duotone" focusable="false" />
+            </span>
+            <div className="reader__mystery-body">
+              <p className="reader__mystery-label" data-reader-mystery-label>
+                {copy.explore.mysteryLabel}
+              </p>
+              <p className="reader__mystery-text" data-reader-mystery-text>
+                {article.mystery.trim()}
+              </p>
+            </div>
           </section>
         )}
 

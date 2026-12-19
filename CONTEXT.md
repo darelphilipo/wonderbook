@@ -28,16 +28,16 @@
   - `wonderbook.notebook.v1`: page/migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored-day list, never trimmed, seeds from the log on first load); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints then exits; `Modal`: focus trap, Escape, backdrop, inert top-only, `<- Back`, 56px X; `page` keeps topbar/tabs live.
-- **Photo Lightbox:** Hero tap opens a dark Back-aware zoom plate + credit.
-- **Explore & Reader:** 12 stories; shelf chips snap; search/hearts/`Surprise me`/`I read it!`/`photoFocus`; 3:2 hero ≤45vh; one Rex; `Aa` panel Back-aware.
-- **Read Stamp (T-POLISH11):** Read cards stay full colour with a green `Read` check on photo; sr-only `, read` (no aria-label).
+- **Photo Lightbox:** Hero tap opens dark Back-aware zoom + credit.
+- **Explore & Reader:** 12 stories; shelf chips snap; search/hearts/Surprise me/read-it/photoFocus; 3:2 hero ≤45vh; one Rex; `Aa` panel Back-aware; `mystery` shows 640px Still a mystery! card (glossary -> mystery -> quiz).
+- **Read Stamp (T-POLISH11):** Read cards keep colour + green `Read` check; sr-only `, read`.
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
 - **Quick Quiz:** 3 questions; Scholar swaps one for why/how (`scholarQuiz`); wrong-pick why + `Your pick` tag; free retry; star on pick 3 with `celebrating` Rex + earcon; header star updates at once.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; fixed badge card is held while Notebook is open and shows once on leaving (T-FIX26b).
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; badge card is held while Notebook is open and shows once on leaving.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy/Attribution, Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers with `+` on top and `-` below, balanced title, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
-- **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays), 17 unique icons (`days-14` CalendarCheck); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet full-width stats+shelf row above 4-across badges; fixed card held on Notebook until tab change (T-FIX26b).
-- **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, em dashes, links, readability, tags; plates frame heads.
+- **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet stats+shelf row above 4-across badges.
+- **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, em dashes, links, readability, tags.
