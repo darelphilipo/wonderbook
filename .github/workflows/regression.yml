@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
@@ -81,8 +82,9 @@ jobs:
                   for(const spec of suite.specs||[]){
                     for(const t of spec.tests||[]){
                       if(t.status==='unexpected' || t.status==='flaky'){
+                        const tag = t.status==='flaky' ? ' [flaky: passed on retry, check only if it repeats]' : '';
                         const err=t.results?.[0]?.error?.message?.slice(0,260)||'failed';
-                        lines.push('- **' + spec.file + ' :: ' + spec.title + '** (' + (t.projectName||'default') + '): ' + err.replace(/\n/g,' '));
+                        lines.push('- **' + spec.file + ' :: ' + spec.title + '** (' + (t.projectName||'default') + ')' + tag + ': ' + err.replace(/\n/g,' '));
                       }
                     }
                   }
