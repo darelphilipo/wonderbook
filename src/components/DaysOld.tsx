@@ -113,11 +113,11 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="wb-btn wb-btn--ghost days-old__step"
-              data-days-step="month-before"
-              aria-label={copy.daysOld.monthBefore}
-              onClick={() => step('month', -1)}
+              data-days-step="month-after"
+              aria-label={copy.daysOld.monthAfter}
+              onClick={() => step('month', 1)}
             >
-              <Minus weight="bold" aria-hidden="true" focusable="false" />
+              <Plus weight="bold" aria-hidden="true" focusable="false" />
             </button>
             <p
               className="days-old__value days-old__value--month"
@@ -129,11 +129,11 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="wb-btn wb-btn--ghost days-old__step"
-              data-days-step="month-after"
-              aria-label={copy.daysOld.monthAfter}
-              onClick={() => step('month', 1)}
+              data-days-step="month-before"
+              aria-label={copy.daysOld.monthBefore}
+              onClick={() => step('month', -1)}
             >
-              <Plus weight="bold" aria-hidden="true" focusable="false" />
+              <Minus weight="bold" aria-hidden="true" focusable="false" />
             </button>
           </div>
 
@@ -142,12 +142,12 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="wb-btn wb-btn--ghost days-old__step"
-              data-days-step="day-before"
-              aria-label={copy.daysOld.dayBefore}
-              disabled={birth.day <= 1}
-              onClick={() => step('day', -1)}
+              data-days-step="day-after"
+              aria-label={copy.daysOld.dayAfter}
+              disabled={birth.day >= maxDay}
+              onClick={() => step('day', 1)}
             >
-              <Minus weight="bold" aria-hidden="true" focusable="false" />
+              <Plus weight="bold" aria-hidden="true" focusable="false" />
             </button>
             <p
               className="days-old__value"
@@ -159,12 +159,12 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="wb-btn wb-btn--ghost days-old__step"
-              data-days-step="day-after"
-              aria-label={copy.daysOld.dayAfter}
-              disabled={birth.day >= maxDay}
-              onClick={() => step('day', 1)}
+              data-days-step="day-before"
+              aria-label={copy.daysOld.dayBefore}
+              disabled={birth.day <= 1}
+              onClick={() => step('day', -1)}
             >
-              <Plus weight="bold" aria-hidden="true" focusable="false" />
+              <Minus weight="bold" aria-hidden="true" focusable="false" />
             </button>
           </div>
 
@@ -173,12 +173,12 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="wb-btn wb-btn--ghost days-old__step"
-              data-days-step="year-before"
-              aria-label={copy.daysOld.yearBefore}
-              disabled={birth.year <= minYear}
-              onClick={() => step('year', -1)}
+              data-days-step="year-after"
+              aria-label={copy.daysOld.yearAfter}
+              disabled={birth.year >= maxYear}
+              onClick={() => step('year', 1)}
             >
-              <Minus weight="bold" aria-hidden="true" focusable="false" />
+              <Plus weight="bold" aria-hidden="true" focusable="false" />
             </button>
             <p
               className="days-old__value"
@@ -190,12 +190,12 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="wb-btn wb-btn--ghost days-old__step"
-              data-days-step="year-after"
-              aria-label={copy.daysOld.yearAfter}
-              disabled={birth.year >= maxYear}
-              onClick={() => step('year', 1)}
+              data-days-step="year-before"
+              aria-label={copy.daysOld.yearBefore}
+              disabled={birth.year <= minYear}
+              onClick={() => step('year', -1)}
             >
-              <Plus weight="bold" aria-hidden="true" focusable="false" />
+              <Minus weight="bold" aria-hidden="true" focusable="false" />
             </button>
           </div>
         </div>

@@ -38,6 +38,6 @@
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Screen-Time Timer, Back-aware Privacy/Attribution, Reset.
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; future `dateKey` resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
-- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
+- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers with `+` on top and `-` below, balanced title, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
 - **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays), 17 unique icons (`days-14` CalendarCheck); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet full-width stats+shelf row above 4-across badges; fixed card held on Notebook until tab change (T-FIX26b).
 - **Content (T14a-1/3):** fetch-starter-sources.mjs caches wiki text/media; validate-content.mjs gates licenses, credits, em dashes, links, readability, tags; plates frame heads.

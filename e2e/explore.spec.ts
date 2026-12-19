@@ -7182,6 +7182,29 @@ test.describe('WonderBook Days Old activity', () => {
       expect(box!.width).toBeGreaterThanOrEqual(56);
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
+    // T-FIX28: in every column the plus button sits above the value and the
+    // minus button below it, so up means more.
+    for (const unit of ['month', 'day', 'year']) {
+      const column = dialog.locator(`[data-days-unit="${unit}"]`);
+      const plusBox = await column
+        .locator(`[data-days-step="${unit}-after"]`)
+        .boundingBox();
+      const valueBox = await column
+        .locator(`[data-days-value="${unit}"]`)
+        .boundingBox();
+      const minusBox = await column
+        .locator(`[data-days-step="${unit}-before"]`)
+        .boundingBox();
+      expect(plusBox).not.toBeNull();
+      expect(valueBox).not.toBeNull();
+      expect(minusBox).not.toBeNull();
+      expect(plusBox!.y + plusBox!.height).toBeLessThanOrEqual(valueBox!.y + 1);
+      expect(valueBox!.y + valueBox!.height).toBeLessThanOrEqual(minusBox!.y + 1);
+    }
+    const titleWrap = await dialog
+      .locator('.days-old__title')
+      .evaluate((el) => getComputedStyle(el).textWrap);
+    expect(titleWrap).toBe('balance');
     await expect(dialog.locator('[data-days-step="day-before"]')).toBeDisabled();
 
     // Day stepper changes the count immediately with no save.

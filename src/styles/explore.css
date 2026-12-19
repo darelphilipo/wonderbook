@@ -2003,6 +2003,7 @@
 
 .days-old__title {
   margin: 0;
+  text-wrap: balance;
 }
 
 .days-old__subtitle {
