@@ -87,7 +87,7 @@ const STORY_TITLES = new Map(
 
 function creditStoryTitle(credit: PhotoCredit): string {
   if (credit.article === 'blue-marble') return copy.discovery.storyTitle;
-  return STORY_TITLES.get(credit.article) ?? credit.title;
+  return STORY_TITLES.get(credit.article) ?? credit.article;
 }
 
 function toPhotoCredit(raw: unknown): PhotoCredit | null {
