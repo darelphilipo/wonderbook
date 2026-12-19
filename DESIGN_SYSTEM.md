@@ -88,6 +88,7 @@
   The same action always uses the same role and wording everywhere (for example "Read story" is a text link on every card and the primary button only on the Today's Discovery hero).
 - **One Way Out:** Full-screen views (reader, activities, Parents' Corner) show exactly one exit: `<- Back` on the left. Compact pop-ups (the locked parent gate, confirm dialogs) show exactly one exit: the 56px X. Never two visible controls that do the same thing. Android Back always closes one level (`useOverlayHistory`).
 - **Every Kid Control Is 56px:** Secondary and tiny-looking controls too (search clear, close, swatches, steppers). Visually smaller icons sit inside a 56px hit area.
+- **Plus Goes Up:** In an up-and-down stepper, `+` is on top and `-` is below the value. In a side-by-side stepper, `-` is on the left and `+` is on the right.
 - **Group by Purpose:** Filters sit with filters (categories, favorites). Shortcuts and activities (Surprise Me, Days Old, future mini-activities) sit in their own row or card, never mixed into the filter row.
 - **Chrome Is Quieter Than Content:** The header, rail, sound and lock buttons never use the brightest color on the screen. Bright gold is reserved for the primary button.
 - **One Rex Per Screen:** At most one mascot per screen, only at moments that matter (empty states, celebrations, one teaching moment per story).
