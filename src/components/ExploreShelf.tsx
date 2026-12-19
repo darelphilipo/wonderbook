@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Bank,
   CheckCircle,
+  CursorClick,
   Heart,
   MagnifyingGlass,
   MagnifyingGlassPlus,
@@ -1516,6 +1517,16 @@ function QuickQuiz({
               <span>{question.choices[originalIndex]}</span>
               {answered && isCorrect && (
                 <CheckCircle weight="fill" aria-hidden="true" focusable="false" />
+              )}
+              {state === 'wrong' && (
+                <span className="reader__quiz-pick" data-quiz-pick>
+                  <CursorClick
+                    weight="duotone"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                  <span>{copy.explore.quizYourPick}</span>
+                </span>
               )}
             </button>
           );

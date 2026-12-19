@@ -3861,6 +3861,10 @@ test.describe('WonderBook explore feature', () => {
     ).toHaveValue(story.facts[1]);
 
     // Speed and Size reuse the notebook's 56px bars.
+    // T-POLISH14: an Animals card keeps Speed and Size.
+    await expect(
+      cardDialog.locator('[data-story-fact-card-speed-field]'),
+    ).toBeVisible();
     const speed = cardDialog.locator('[data-story-fact-card-speed="2"]');
     await speed.click();
     await expect(speed).toHaveAttribute('aria-pressed', 'true');
@@ -3913,6 +3917,54 @@ test.describe('WonderBook explore feature', () => {
     expect(cardsOff[1].photo).toBeUndefined();
 
     // A second Back leaves the story for the shelf.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('a History fact card hides Speed and warns when the fact box is nearly full', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const story = STARTER_ARTICLES.find(
+      (article) => article.id === 'pyramids-of-giza',
+    )!;
+    await shelf.locator(`[data-article-open="${story.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+
+    await reader.locator('[data-make-fact-card]').click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+
+    // T-POLISH14: Speed is only for Animals and Dinosaurs; Size stays.
+    await expect(cardDialog).not.toContainText(copy.notebook.cardSpeed);
+    await expect(cardDialog.locator('[data-story-fact-card-speed]')).toHaveCount(0);
+    await expect(cardDialog.locator('[data-story-fact-card-size]')).toHaveCount(
+      5,
+    );
+    await expect(cardDialog).toContainText(copy.notebook.cardSize);
+
+    // T-POLISH14: `N left` appears only with 30 or fewer letters left.
+    const factBox = cardDialog.locator('[data-story-fact-card-fact]');
+    const left = cardDialog.locator('[data-story-fact-card-left]');
+    await expect(left).toHaveCount(0);
+    await factBox.fill('a'.repeat(149));
+    await expect(left).toHaveCount(0);
+    await factBox.fill('a'.repeat(150));
+    await expect(left).toHaveText('30 left');
+    await factBox.fill('a'.repeat(160));
+    await expect(left).toHaveText('20 left');
+    await factBox.fill('a'.repeat(145));
+    await expect(left).toHaveCount(0);
+
+    // Back closes only the card, then the story.
+    await page.goBack();
+    await expect(cardDialog).toBeHidden();
+    await expect(reader).toBeVisible();
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(shelf).toBeVisible();
@@ -5158,14 +5210,24 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       copy.explore.quizWrong.replace('{answer}', correctText),
     );
     await expect(feedback).toContainText(first.because);
-    await expect(choose(wrongChoice)).toHaveAttribute(
+    // T-POLISH14: a wrong pick carries a `Your pick` tag, never colour alone.
+    const wrongButton = quiz.locator('[data-choice-state="wrong"]');
+    await expect(wrongButton).toHaveAttribute(
       'data-choice-state',
       'wrong',
     );
+    const pickTag = wrongButton.locator('[data-quiz-pick]');
+    await expect(pickTag).toBeVisible();
+    await expect(pickTag).toHaveText(copy.explore.quizYourPick);
+    await expect(pickTag.locator('svg')).toHaveCount(1);
+    await expect(quiz.locator('[data-quiz-pick]')).toHaveCount(1);
     await expect(choose(correctText)).toHaveAttribute(
       'data-choice-state',
       'correct',
     );
+    await expect(
+      quiz.locator('[data-choice-state="correct"] [data-quiz-pick]'),
+    ).toHaveCount(0);
     for (const button of await choices.all()) {
       await expect(button).toBeDisabled();
     }

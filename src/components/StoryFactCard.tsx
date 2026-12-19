@@ -20,6 +20,16 @@ const STAT_LEVELS = Array.from(
   (_, index) => CARD_STAT_MIN + index,
 );
 
+/** T-POLISH14: a Speed bar only fits Animals and Dinosaurs cards. */
+const SPEED_CATEGORIES: ReadonlySet<string> = new Set([
+  'animals',
+  'dinosaurs',
+]);
+
+/** T-POLISH14: the fact box holds this many letters; warn near the end. */
+const FACT_MAX_LENGTH = 180;
+const FACT_LEFT_WARN_AT = 30;
+
 type StoryFactCardProps = {
   article: ExploreArticle;
   onClose: () => void;
@@ -45,6 +55,8 @@ export function StoryFactCard({
   const [fact, setFact] = useState(article.facts[0] ?? '');
   const [usePhoto, setUsePhoto] = useState(true);
   const [error, setError] = useState(false);
+  const showSpeed = SPEED_CATEGORIES.has(article.category);
+  const factLeft = FACT_MAX_LENGTH - fact.length;
 
   const pickFact = (next: string) => {
     playSound('tap');
@@ -151,38 +163,40 @@ export function StoryFactCard({
           />
         </label>
 
-        <fieldset className="notebook__stat">
-          <legend className="notebook__field-label">
-            {copy.notebook.cardSpeed}
-          </legend>
-          <div
-            className="notebook__stat-bar"
-            role="group"
-            aria-label={copy.notebook.cardSpeed}
-          >
-            {STAT_LEVELS.map((level) => (
-              <button
-                key={level}
-                type="button"
-                className="notebook__stat-pip"
-                data-story-fact-card-speed={level}
-                data-filled={level <= speed}
-                aria-pressed={speed === level}
-                aria-label={format(copy.notebook.cardStatLevel, {
-                  stat: copy.notebook.cardSpeed,
-                  level,
-                })}
-                onClick={() => {
-                  playSound('tap');
-                  void hapticTap();
-                  setSpeed(level);
-                }}
-              >
-                <span className="notebook__stat-mark" aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </fieldset>
+        {showSpeed && (
+          <fieldset className="notebook__stat" data-story-fact-card-speed-field>
+            <legend className="notebook__field-label">
+              {copy.notebook.cardSpeed}
+            </legend>
+            <div
+              className="notebook__stat-bar"
+              role="group"
+              aria-label={copy.notebook.cardSpeed}
+            >
+              {STAT_LEVELS.map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  className="notebook__stat-pip"
+                  data-story-fact-card-speed={level}
+                  data-filled={level <= speed}
+                  aria-pressed={speed === level}
+                  aria-label={format(copy.notebook.cardStatLevel, {
+                    stat: copy.notebook.cardSpeed,
+                    level,
+                  })}
+                  onClick={() => {
+                    playSound('tap');
+                    void hapticTap();
+                    setSpeed(level);
+                  }}
+                >
+                  <span className="notebook__stat-mark" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         <fieldset className="notebook__stat">
           <legend className="notebook__field-label">
@@ -261,11 +275,20 @@ export function StoryFactCard({
             className="notebook__input notebook__input--fact"
             data-story-fact-card-fact
             rows={2}
-            maxLength={180}
+            maxLength={FACT_MAX_LENGTH}
             placeholder={copy.notebook.cardFactPlaceholder}
             value={fact}
             onChange={(event) => setFact(event.target.value)}
           />
+          {factLeft <= FACT_LEFT_WARN_AT && (
+            <span
+              className="notebook__field-hint"
+              data-story-fact-card-left
+              aria-live="polite"
+            >
+              {format(copy.explore.factCardCharsLeft, { count: factLeft })}
+            </span>
+          )}
         </label>
 
         <div className="notebook__confirm">
