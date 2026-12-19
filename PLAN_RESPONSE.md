@@ -1,3 +1,0 @@
-# Human / Gemini Approved Plan (Issue #12)
-
-Regression fix plan. The failures in .autopilot/regression-failures.md came from the regression job testing the commit from before run #146 (the list still has the removed toBeGreaterThan(640) check). Run #146 already fixed them. 1) Run npx playwright test e2e/explore.spec.ts e2e/tablet-wide.spec.ts once. 2) If everything passes, delete .autopilot/regression-failures.md. If a listed test fails, fix that test or the code it covers. Never skip or delete a test. 3) Change no app features in this run, and delete PLAN_RESPONSE.md when done. 4) Then continue the queue from T-FIX24.
