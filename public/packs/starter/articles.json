@@ -1455,6 +1455,489 @@
         "hunters",
         "colors"
       ]
+    },
+    {
+      "id": "saturn-rings",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Saturn's Rings",
+      "hook": "Saturn wears a giant ring made of ice and dust.",
+      "habitat": "Around Saturn",
+      "photoAlt": "Saturn and its bright rings glowing against black space",
+      "chunk_headings": [
+        "A giant hat",
+        "Handles in the sky",
+        "Thin and fading"
+      ],
+      "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4800 km wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 m thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
+      "scholarBody": "Saturn has the most complex ring system of any planet in the Solar System. The rings circle the planet in its equatorial plane and are made almost entirely of water ice, with a small amount of rocky material. The ring particles range from specks of dust to chunks as large as a house. From Earth, the rings are not visible to the naked eye, but a telescope shows them easily.\n\nGalileo Galilei first saw the rings in 1610, though he could not tell what they were and called them handles. Christiaan Huygens described a thin, flat ring in 1655. In 1675, Giovanni Domenico Cassini found that the ring was made of many smaller rings with gaps between them. The largest gap, the Cassini Division, is 4800 km wide and separates the A Ring from the B Ring. James Clerk Maxwell showed in 1859 that the rings must be made of many small particles, each on its own orbit.\n\nThe rings lie between 6630 km and 120700 km above Saturn's equator, yet most are only about 10 m thick. Saturn's axial tilt is 26.7 degrees, so our view of the rings changes as the planet moves around the Sun. Data from the Cassini spacecraft suggest the rings formed within the last 100 million years. They are slowly losing material and may disappear in 300 million years.",
+      "facts": [
+        "The rings are made mostly of water ice.",
+        "The biggest gap in the rings is 4800 km wide.",
+        "Saturn has seven named rings."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Spread",
+          "value": "6630 km to 120700 km"
+        },
+        {
+          "label": "Thickness",
+          "value": "About 10 m"
+        },
+        {
+          "label": "Named rings",
+          "value": "Seven"
+        },
+        {
+          "label": "Made of",
+          "value": "Mostly water ice"
+        }
+      ],
+      "word_to_know": {
+        "word": "Cassini Division",
+        "meaning": "The Cassini Division is the biggest gap between Saturn's rings."
+      },
+      "mystery": "What causes the dark spokes in Saturn's rings? They fade at some times of year and return at others, and scientists still do not know what starts them.",
+      "quiz": [
+        {
+          "prompt": "What are Saturn's rings mostly made of?",
+          "choices": [
+            "Water ice",
+            "Red sand",
+            "Liquid rock"
+          ],
+          "answer": 0,
+          "because": "The rings are made almost entirely of water ice."
+        },
+        {
+          "prompt": "What did Galileo think the rings were?",
+          "choices": [
+            "Moons that orbit Saturn",
+            "Handles on the planet",
+            "A giant storm"
+          ],
+          "answer": 1,
+          "because": "Galileo called the rings handles because he could not tell what they were."
+        },
+        {
+          "prompt": "What may happen to the rings in the future?",
+          "choices": [
+            "They may turn into a moon",
+            "They may get much thicker",
+            "They may slowly disappear"
+          ],
+          "answer": 2,
+          "because": "The rings lose material and may be gone in 300 million years."
+        }
+      ],
+      "size_it_up": "The main rings are only about 10 m thick, about as long as a school bus.",
+      "weird_but_true": "If all the air around the rings were squashed onto them, it would be about one atom thick.",
+      "guess": {
+        "question": "How thick are most of Saturn's rings?",
+        "choices": [
+          "About 10 m thick",
+          "About 10 km thick",
+          "About 10 cm thick"
+        ],
+        "answer": "About 10 m thick"
+      },
+      "related_ids": [
+        "jupiter-red-spot",
+        "neptune-diamond-rain",
+        "voyager-1"
+      ],
+      "tags": [
+        "planets",
+        "ice-and-cold",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "moon-footprints",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Footprints on the Moon",
+      "hook": "People walked on the Moon and left bootprints in the dust.",
+      "habitat": "The Moon",
+      "photoAlt": "A deep bootprint in the soft gray dust of the Moon",
+      "chunk_headings": [
+        "Three day trip",
+        "First steps",
+        "Home again"
+      ],
+      "body": "Apollo 11 was the first space trip to land people on the Moon. NASA ran the mission. The rocket launched on July 16, 1969. Three astronauts rode on top: Neil Armstrong, Buzz Aldrin, and Michael Collins. The trip to the Moon took about three days.\n\nOn July 20, 1969, the Eagle lander touched down in a flat place called the Sea of Tranquility. Armstrong stepped out first. Aldrin came out 19 minutes later. They walked on the Moon for about two and a half hours. Their boots left deep marks in the soft dust.\n\nThe astronauts set up a flag and some experiments. They also picked up 21.5 kg of Moon rock and dust. About 600 million people watched on TV. Then the crew flew home. They stayed apart from other people for three weeks, just to be safe.",
+      "scholarBody": "Apollo 11 was the American spaceflight that first landed humans on the Moon. It launched on July 16, 1969, on a Saturn V rocket from Kennedy Space Center in Florida. The crew was Neil Armstrong, Michael Collins, and Buzz Aldrin. After a three-day trip, Armstrong and Aldrin flew down to the surface in the lunar module Eagle, while Collins stayed in orbit in the command module Columbia.\n\nThe Eagle landed in the Sea of Tranquility on July 20, 1969. Armstrong stepped onto the surface about six hours later and said, \"That's one small step for a man, one giant leap for mankind.\" Aldrin joined him 19 minutes later. They spent about two and a half hours outside. They planted a flag, set up science instruments, and collected 21.5 kg of rock and dust.\n\nThe moonwalk was shown live on TV to about 600 million people. The crew returned to Earth on July 24 and spent three weeks in quarantine, in case they had brought back germs from the Moon. The samples helped scientists identify three minerals that were new to science. The descent stage of Eagle is still on the Moon, and the command module Columbia is kept in a museum in Washington, D.C.",
+      "facts": [
+        "Apollo 11 landed on the Moon on July 20, 1969.",
+        "The astronauts brought back 21.5 kg of Moon rock and dust.",
+        "About 600 million people watched the moonwalk on TV."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Landed",
+          "value": "July 20, 1969"
+        },
+        {
+          "label": "Crew",
+          "value": "3 astronauts"
+        },
+        {
+          "label": "Moon rocks",
+          "value": "21.5 kg"
+        },
+        {
+          "label": "Watched on TV",
+          "value": "About 600 million"
+        }
+      ],
+      "word_to_know": {
+        "word": "Astronaut",
+        "meaning": "An astronaut is a person who travels into space."
+      },
+      "mystery": "Where is the Eagle's upper part now? After the crew left, it may have crashed on the Moon, or it may still be circling the Moon.",
+      "quiz": [
+        {
+          "prompt": "When did Apollo 11 land on the Moon?",
+          "choices": [
+            "July 16, 1969",
+            "July 20, 1969",
+            "July 24, 1969"
+          ],
+          "answer": 1,
+          "because": "The Eagle landed on July 20, 1969."
+        },
+        {
+          "prompt": "How long did the astronauts walk on the Moon?",
+          "choices": [
+            "About two and a half hours",
+            "About 2 minutes",
+            "About two days"
+          ],
+          "answer": 0,
+          "because": "They spent about two and a half hours walking on the surface."
+        },
+        {
+          "prompt": "How much Moon rock and dust did the crew bring home?",
+          "choices": [
+            "21.5 kg",
+            "25 kg",
+            "50 kg"
+          ],
+          "answer": 0,
+          "because": "They collected 21.5 kg of lunar material."
+        }
+      ],
+      "size_it_up": "The Eagle landed with only 25 seconds of fuel left, about the time to count to 25.",
+      "weird_but_true": "Armstrong used a pen to fix a broken switch so the crew could leave the Moon.",
+      "guess": {
+        "question": "Who stayed in orbit around the Moon?",
+        "choices": [
+          "Michael Collins",
+          "Neil Armstrong",
+          "Buzz Aldrin"
+        ],
+        "answer": "Michael Collins"
+      },
+      "related_ids": [
+        "international-space-station",
+        "mars-rovers",
+        "wright-flyer"
+      ],
+      "tags": [
+        "explorers",
+        "moon"
+      ]
+    },
+    {
+      "id": "olympus-mons",
+      "category": "space",
+      "tier": "iconic",
+      "title": "The Tallest Volcano",
+      "hook": "This Mars volcano is the tallest mountain in the Solar System.",
+      "habitat": "Mars",
+      "photoAlt": "The huge shield volcano Olympus Mons rising from the red plains of Mars",
+      "chunk_headings": [
+        "A giant mountain",
+        "Built by lava",
+        "A huge dip"
+      ],
+      "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 km high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 km wide. Its base covers about 300000 sq km, which is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 km by 80 km across. It is up to 3.2 km deep. The volcano last erupted 25 million years ago. It may be quiet now, but scientists still study it.",
+      "scholarBody": "Olympus Mons is a shield volcano on Mars and the tallest volcano on any planet we know. Measured by the Mars Orbiter Laser Altimeter, it stands 21.287 km high, about 2.5 times the height of Mount Everest above sea level. Its base is about 600 km wide and covers roughly 300000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
+      "facts": [
+        "Olympus Mons is 27 km high.",
+        "It is about three times taller than Mount Everest.",
+        "It is the tallest volcano in the Solar System."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Height",
+          "value": "27 km"
+        },
+        {
+          "label": "Width",
+          "value": "About 600 km"
+        },
+        {
+          "label": "Last erupted",
+          "value": "25 million years ago"
+        },
+        {
+          "label": "Home",
+          "value": "Mars"
+        }
+      ],
+      "word_to_know": {
+        "word": "Shield volcano",
+        "meaning": "A shield volcano is a wide volcano with gentle slopes."
+      },
+      "mystery": "Why is Olympus Mons lopsided? Its northwest side spreads farther out than its southeast side, and scientists still work out why.",
+      "quiz": [
+        {
+          "prompt": "Where is Olympus Mons?",
+          "choices": [
+            "On Mars",
+            "On the Moon",
+            "On Earth"
+          ],
+          "answer": 0,
+          "because": "Olympus Mons is a volcano on Mars."
+        },
+        {
+          "prompt": "How tall is Olympus Mons?",
+          "choices": [
+            "About 7 km",
+            "About 27 km",
+            "About 72 km"
+          ],
+          "answer": 1,
+          "because": "Olympus Mons is 27 km high."
+        },
+        {
+          "prompt": "What sits at the top of the volcano?",
+          "choices": [
+            "A deep blue lake",
+            "A thick forest",
+            "Six collapsed craters"
+          ],
+          "answer": 2,
+          "because": "Six nested calderas form a dip at the summit."
+        }
+      ],
+      "size_it_up": "Olympus Mons is 27 km tall, about three times taller than Mount Everest.",
+      "weird_but_true": "A person standing on Olympus Mons would not know they were on a huge mountain.",
+      "guess": {
+        "question": "How wide is Olympus Mons?",
+        "choices": [
+          "About 6 km wide",
+          "About 60 km wide",
+          "About 600 km wide"
+        ],
+        "answer": "About 600 km wide"
+      },
+      "related_ids": [
+        "mars-rovers",
+        "pompeii",
+        "jupiter-red-spot"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "planets",
+        "giants"
+      ]
+    },
+    {
+      "id": "mars-rovers",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Mars Rovers",
+      "hook": "A robot car drives on Mars and studies the rocks.",
+      "habitat": "Mars",
+      "photoAlt": "The Perseverance rover taking a selfie on the rocky surface of Mars",
+      "chunk_headings": [
+        "A robot car",
+        "Tools on board",
+        "Air to oxygen"
+      ],
+      "body": "Perseverance is a robot rover on Mars. It is about the size of a car. NASA sent it to look for signs of old life. It also studies the rocks, the air, and the weather. The rover landed on February 18, 2021, in a big hole called Jezero Crater.\n\nThe rover carries many tools. It has 19 cameras and two microphones. It can drill into rocks and save small samples. A tiny helicopter named Ingenuity flew with it. The helicopter made the first flight on another planet. It flew 72 times before it stopped working.\n\nThe rover also made oxygen from the air on Mars. Air there is mostly carbon dioxide. A tool on the rover turned some of it into oxygen. This could help people visit Mars one day. The rover keeps driving and sends pictures back to Earth.",
+      "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in one hour. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
+      "facts": [
+        "Perseverance landed on Mars on February 18, 2021.",
+        "The rover has 19 cameras.",
+        "A small helicopter named Ingenuity flew 72 times."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Landed",
+          "value": "February 18, 2021"
+        },
+        {
+          "label": "Home",
+          "value": "Jezero Crater, Mars"
+        },
+        {
+          "label": "Cameras",
+          "value": "19"
+        },
+        {
+          "label": "Weight",
+          "value": "1025 kg"
+        }
+      ],
+      "word_to_know": {
+        "word": "Rover",
+        "meaning": "A rover is a robot vehicle that drives around another world."
+      },
+      "mystery": "Did Mars ever have life? Perseverance found a rock with odd spots that may be signs of ancient microbes, but scientists cannot tell yet.",
+      "quiz": [
+        {
+          "prompt": "What is Perseverance?",
+          "choices": [
+            "A space station",
+            "A robot rover",
+            "A rocket"
+          ],
+          "answer": 1,
+          "because": "Perseverance is a rover that drives on Mars."
+        },
+        {
+          "prompt": "What did the little helicopter do?",
+          "choices": [
+            "It flew on Mars",
+            "It drove on Mars",
+            "It swam in a lake"
+          ],
+          "answer": 0,
+          "because": "Ingenuity made the first flight on another planet."
+        },
+        {
+          "prompt": "What did a tool on the rover make from the air?",
+          "choices": [
+            "Water",
+            "Sugar",
+            "Oxygen"
+          ],
+          "answer": 2,
+          "because": "MOXIE made oxygen from carbon dioxide in the Martian air."
+        }
+      ],
+      "size_it_up": "Perseverance is about the size of a car, and it weighs 1025 kg.",
+      "weird_but_true": "A small rock got stuck in one of the rover's wheels and rode along for hundreds of days.",
+      "guess": {
+        "question": "Where did Perseverance land?",
+        "choices": [
+          "Jezero Crater",
+          "Gale Crater",
+          "Olympus Mons"
+        ],
+        "answer": "Jezero Crater"
+      },
+      "related_ids": [
+        "olympus-mons",
+        "moon-footprints",
+        "europa-ocean"
+      ],
+      "tags": [
+        "robots",
+        "explorers",
+        "planets"
+      ]
+    },
+    {
+      "id": "solar-eclipse",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Total Solar Eclipse",
+      "hook": "The Moon slides in front of the Sun and the sky goes dark.",
+      "habitat": "The sky",
+      "photoAlt": "A total solar eclipse with the Sun's glowing corona around the dark Moon",
+      "chunk_headings": [
+        "A daytime dark",
+        "Why it fits",
+        "Look safely"
+      ],
+      "body": "A solar eclipse happens when the Moon moves between Earth and the Sun. The Moon blocks the Sun's light. The sky can turn dark in the middle of the day. This only happens when the Sun, the Moon, and Earth line up. Then the Moon's shadow falls on Earth.\n\nThe Sun is about 400 times wider than the Moon. It is also about 400 times farther away. That is why the Sun and the Moon look about the same size in our sky. When they line up just right, the Moon covers the whole Sun. This is called a total eclipse.\n\nA total eclipse does not last long. The sky goes dark for only a few minutes. Then the Sun comes back. You can see the Sun's glowing crown, called the corona. Never look at the Sun without special eclipse glasses. Your eyes can be hurt even when the Sun looks dim.",
+      "scholarBody": "A solar eclipse happens when the Moon passes between Earth and the Sun and hides the Sun from part of Earth. The Moon's orbit is tilted about 5 degrees to Earth's orbit, so its shadow usually misses our planet. Eclipses therefore happen only during eclipse seasons, about every six months. There are at least two and up to five solar eclipses each year, and no more than two of them can be total.\n\nThe Sun is about 400 times wider than the Moon and about 400 times farther away, so both look about the same size from Earth. When the Moon is near its closest point to Earth, it can cover the whole Sun. This makes a total eclipse, and the Sun's faint corona becomes visible. When the Moon is farther away, it looks smaller and leaves a bright ring of sunlight, called an annular eclipse.\n\nA total eclipse can last up to about 7 minutes at any one place, and the Moon's shadow races east at more than 1700 km/h. Total eclipses happen somewhere on Earth about every 18 months, but the same spot may wait 360 to 410 years for another one. Never look at the Sun without a proper solar filter. Eclipse glasses are safe, but sunglasses are not.",
+      "facts": [
+        "A solar eclipse happens when the Moon blocks the Sun.",
+        "The Sun is about 400 times wider than the Moon.",
+        "Never look at the Sun without eclipse glasses."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What",
+          "value": "The Moon hides the Sun"
+        },
+        {
+          "label": "How often",
+          "value": "2 to 5 times a year"
+        },
+        {
+          "label": "Longest",
+          "value": "About 7 minutes"
+        },
+        {
+          "label": "Safety",
+          "value": "Use eclipse glasses"
+        }
+      ],
+      "word_to_know": {
+        "word": "Corona",
+        "meaning": "The corona is the glowing crown of light around the Sun."
+      },
+      "mystery": "Why did a pendulum swing strangely during a solar eclipse? A scientist saw odd movements in 1954 and 1959, and no one can fully explain them yet.",
+      "quiz": [
+        {
+          "prompt": "What blocks the Sun during a solar eclipse?",
+          "choices": [
+            "The Moon",
+            "A big cloud",
+            "The Earth"
+          ],
+          "answer": 0,
+          "because": "The Moon moves between Earth and the Sun."
+        },
+        {
+          "prompt": "How long can the sky stay dark during a total eclipse?",
+          "choices": [
+            "A few minutes",
+            "A few hours",
+            "A few days"
+          ],
+          "answer": 0,
+          "because": "Totality lasts only a few minutes at any one place."
+        },
+        {
+          "prompt": "What should you use to look at the Sun?",
+          "choices": [
+            "Sun hats",
+            "Eclipse glasses",
+            "Sunglasses"
+          ],
+          "answer": 1,
+          "because": "Only proper eclipse glasses protect your eyes."
+        }
+      ],
+      "size_it_up": "The Sun is about 400 times wider than the Moon, but it sits much farther away.",
+      "weird_but_true": "The Moon drifts away from Earth a little each year, so one day there will be no total eclipses.",
+      "guess": {
+        "question": "What is the glowing crown around the Sun called?",
+        "choices": [
+          "The corona",
+          "The umbra",
+          "The photosphere"
+        ],
+        "answer": "The corona"
+      },
+      "related_ids": [
+        "northern-lights",
+        "moon-footprints",
+        "stonehenge"
+      ],
+      "tags": [
+        "moon",
+        "glow-and-light"
+      ]
     }
   ]
 }
