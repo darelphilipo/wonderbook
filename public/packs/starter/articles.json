@@ -12,7 +12,7 @@
       "photoAlt": "A blue whale swimming near the ocean surface",
       "photoFocus": "65% 60%",
       "chunk_headings": ["A giant swimmer", "Tiny food", "Deep songs"],
-      "body": "The blue whale is the biggest animal that has ever lived on Earth. One blue whale was about 30 meters long. That is about two and a half school buses in a row. Its huge body is long and slim, with a blue-grey back and a lighter belly.\n\nBlue whales eat mostly krill. Krill are tiny shrimp-like animals that swim in huge swarms. A blue whale takes in a mouthful of water and pushes it out through baleen. Baleen is a brushy filter in its mouth. The krill stay behind, and the whale swallows them.\n\nBlue whales also make low songs that travel far under the water. People hunted these whales for many years. In 1966, countries agreed to stop, and the whales slowly began to come back. Today blue whales are still endangered, so people watch over them.",
+      "body": "The blue whale is the biggest animal that has ever lived on Earth. One blue whale was about 30 meters long. That is about two and a half school buses in a row. Its huge body is long and slim, with a blue-grey back and a lighter belly.\n\nBlue whales eat mostly krill. Krill are tiny shrimp-like animals that swim in huge swarms. A blue whale takes in a mouthful of water and pushes it out through baleen. Baleen is a brushy filter in its mouth. The krill stay behind, and the whale swallows them.\n\nBlue whales also make low songs that travel far under the water. People hunted these whales for many years. In 1966, countries agreed to stop, and the whales slowly began to come back. Blue whales are still endangered, so people watch over them.",
       "scholarBody": "The blue whale is a baleen whale and the largest animal known to have existed. The biggest confirmed blue whales reach about 29.9 to 30.5 meters and can weigh as much as 190 to 200 tonnes. Its long, slender body is greyish-blue above and paler below, and it lives in every ocean. Blue whales are filter feeders. They swim with their mouths open, then push water out through baleen plates so that krill stay inside.\n\nKrill are inch-long, shrimp-like crustaceans that gather in huge swarms. In the Antarctic summer these swarms can be so thick that the water looks orange. A blue whale feeds mostly on krill and can eat several tons in a single day. It usually swims alone or in small groups, though mothers stay close to their calves.\n\nBlue whales make very low sounds, about 8 to 25 Hz. People can barely hear these calls, but they travel a long way through the ocean. Whalers hunted blue whales until the International Whaling Commission banned the practice in 1966. The species is still listed as endangered as of 2018, and ship strikes, pollution and ocean noise remain threats. Their numbers are still small compared with the past.",
       "facts": [
         "A blue whale can grow about 30 meters long.",
@@ -29,7 +29,7 @@
         "word": "Baleen",
         "meaning": "Baleen is a brushy filter in a whale mouth that strains tiny food out of the water."
       },
-      "mystery": "Scientists still do not know how blue whales find their way across the ocean. They may follow low songs that travel for many kilometers under the water.",
+      "mystery": "Scientists still do not know where blue whales have their calves. They know little about where the whales go to mate and give birth.",
       "quiz": [
         {
           "prompt": "What do blue whales eat?",
@@ -65,14 +65,14 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Emperor Penguin",
-      "hook": "A dad keeps the egg warm on his feet.",
+      "hook": "A dad stands still for two months to keep one egg warm.",
       "habitat": "Antarctic ice",
       "photoAlt": "Two adult emperor penguins and a fluffy gray chick standing on snow",
       "chunk_headings": ["Coldest home", "Standing guard", "Life at sea"],
-      "body": "Emperor penguins live in Antarctica, the coldest place on Earth. They are the tallest and heaviest of all penguins. A big one is about 1.1 meters tall and can weigh up to 45 kg. They are black and white, with a soft yellow patch on each side of the neck.\n\nIn winter, the mother lays one egg on the ice. The father keeps it on his feet and covers it with a warm fold of skin. He stands like that for about 65 days and does not eat. Other fathers huddle together to share body heat and keep out the wind.\n\nEmperor penguins are amazing swimmers. They can dive deeper than any other bird and can reach 525 meters below the sea. They eat fish, krill and squid. When the chick hatches, the mother returns with food, and the parents take turns keeping the chick warm.",
-      "scholarBody": "Emperor penguins are the tallest and heaviest of all living penguins, and they live only in Antarctica. Adults reach about 1.1 meters in length and weigh from 22 to 45 kg. Dense feathers and a thick layer of blubber keep their bodies warm in extreme cold. Their black and white feathers stand out against the bright ice and dark sea.\n\nEmperor penguins breed during the Antarctic winter, when no other penguin breeds. Colonies can hold up to 20,000 birds, and the birds may walk or slide 50 to 120 km over the ice to reach them. The female lays a single egg and returns to the sea, while the male balances the egg on his feet beneath a brood pouch for 65 to 75 days. During this time he eats nothing and may lose half his weight.\n\nWhile hunting, an emperor penguin can stay under water for about 20 minutes and dive to 535 meters. Solid bones and a special way of using oxygen help it dive deep. Emperors can also swim at 15 km/h for a short time, which helps them escape leopard seals. They may live about 20 years in the wild, and some live much longer.",
+      "body": "Emperor penguins live in Antarctica, a land of ice and snow. They are the largest penguins in the world. A big one is about 1.1 meters tall and can weigh up to 45 kg. They are black and white, with bright yellow patches near their ears.\n\nIn winter, the mother lays one egg on the ice. The father keeps it on his feet and covers it with a warm fold of skin. He stands like that for about two months and does not eat. Other fathers huddle together to share body heat and keep out the wind.\n\nEmperor penguins are amazing swimmers. They can dive deeper than any other bird and can reach 535 meters below the sea. They eat fish, krill and squid. When the chick hatches, the mother returns with food, and the parents take turns keeping the chick warm.",
+      "scholarBody": "Emperor penguins are the largest penguins in the world today, and they live only in Antarctica. Adults stand about 1.1 meters tall and weigh from 22 to 45 kg. Dense feathers and a thick layer of blubber keep their bodies warm in extreme cold. Their black and white feathers stand out against the bright ice and dark sea.\n\nEmperor penguins breed during the Antarctic winter, when no other penguin breeds. Colonies can hold up to 20,000 birds, and the birds may walk or slide 50 to 120 km over the ice to reach them. The female lays a single egg and returns to the sea, while the male balances the egg on his feet beneath a brood pouch for 65 to 75 days. During this time he eats nothing and may lose half his weight.\n\nWhile hunting, an emperor penguin can stay under water for about 20 minutes and dive to 535 meters. Solid bones and a special way of using oxygen help it dive deep. Emperors can also swim at 15 km/h for a short time, which helps them escape leopard seals. They may live about 20 years in the wild, and some live much longer.",
       "facts": [
-        "The deepest recorded emperor penguin dive is 525 meters.",
+        "The deepest recorded emperor penguin dive is 535 meters.",
         "A father can lose up to half his weight while he guards the egg.",
         "Emperor penguins are about 1.1 meters tall."
       ],
@@ -80,7 +80,7 @@
         { "label": "Height", "value": "About 1.1 meters" },
         { "label": "Weight", "value": "Up to 45 kg" },
         { "label": "Home", "value": "Antarctica" },
-        { "label": "Dive", "value": "Up to 525 meters" }
+        { "label": "Dive", "value": "Up to 535 meters" }
       ],
       "word_to_know": {
         "word": "Blubber",
@@ -90,15 +90,15 @@
       "quiz": [
         {
           "prompt": "How long does a father keep the egg on his feet?",
-          "choices": ["About 7 days", "About 30 days", "About 65 days"],
+          "choices": ["About 3 days", "About 30 days", "About two months"],
           "answer": 2,
-          "because": "He stands like that for about 65 days and does not eat."
+          "because": "He stands like that for about two months and does not eat."
         },
         {
           "prompt": "How deep can an emperor penguin dive?",
-          "choices": ["A few meters", "525 meters", "About 50 meters"],
+          "choices": ["A few meters", "535 meters", "About 50 meters"],
           "answer": 1,
-          "because": "Emperor penguins can reach 525 meters below the sea."
+          "because": "Emperor penguins can dive about 535 meters below the sea."
         },
         {
           "prompt": "What do emperor penguins eat?",
@@ -126,8 +126,8 @@
       "habitat": "African grasslands",
       "photoAlt": "A cheetah standing in dry grass with dark spots and tear lines",
       "chunk_headings": ["Built for speed", "A short chase", "Growing up"],
-      "body": "The cheetah is the fastest land animal. It can run up to 104 km/h. It can go from 0 to 100 km/h in about 3 seconds, faster than most sports cars. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 to 5 cubs, and she teaches them to hunt for two years before they leave her.",
-      "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs are the only big cats with claws that cannot fully retract, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
+      "body": "The cheetah is the fastest land animal. It can run up to 104 km/h. It can go from 0 to 100 km/h in about 3 seconds. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 or 4 cubs, and she teaches them to hunt for about 20 months before they leave her.",
+      "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs cannot pull their claws all the way back, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
       "facts": [
         "A cheetah can go from 0 to 100 km/h in about 3 seconds.",
         "Cheetahs live in the savannas of Africa.",
@@ -136,14 +136,14 @@
       "at_a_glance": [
         { "label": "Speed", "value": "Up to 104 km/h" },
         { "label": "Home", "value": "African savannas" },
-        { "label": "Cubs", "value": "3 to 5" },
+        { "label": "Cubs", "value": "3 or 4" },
         { "label": "Tail", "value": "Long and spotted" }
       ],
       "word_to_know": {
         "word": "Sprint",
         "meaning": "A sprint is a short, very fast run."
       },
-      "mystery": "Scientists are not sure why cheetahs have black tear lines on their faces. The lines may shield their eyes from the sun, but no one knows for sure.",
+      "mystery": "Why do cheetah cubs have a fluffy mane on their backs? One idea is that it helps hide them from danger, but scientists are still not sure.",
       "quiz": [
         {
           "prompt": "How fast can a cheetah run?",
@@ -159,9 +159,9 @@
         },
         {
           "prompt": "How many cubs can a mother cheetah have?",
-          "choices": ["About 30", "About 3 to 5", "Only 1"],
+          "choices": ["About 30", "About 3 or 4", "Only 1"],
           "answer": 1,
-          "because": "A mother has about 3 to 5 cubs."
+          "because": "A mother has about 3 or 4 cubs."
         }
       ],
       "size_it_up": "A cheetah can run as fast as a car on a highway.",
@@ -183,7 +183,7 @@
       "habitat": "Beehives",
       "photoAlt": "A honey bee covered in yellow pollen resting on a flower",
       "chunk_headings": ["A dancing bee", "Telling the way", "Busy hive"],
-      "body": "Honey bees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance as well as watch it. Bees use this dance to share news of food with the whole hive.",
+      "body": "Honey bees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance and hear it. Bees use this dance to share news of food with the whole hive.",
       "scholarBody": "Honey bees live in large colonies with one queen and many female workers. A worker that finds nectar or pollen returns to the hive and performs a dance that shares the direction and distance of the food. This is called the waggle dance, and it often follows a figure-eight pattern.\n\nThe dance changes with distance. When food is about 10 meters away, a bee may do a round dance. At 20 to 30 meters, the dance becomes a mix of round and waggle moves. Beyond about 40 meters, the bee uses the full waggle dance, running in a straight line while shaking her body. The more excited the bee is, the faster she waggles, which helps her get attention from the other workers.\n\nThe angle of the waggle run shows the direction of the food compared with the sun. The length of the waggle tells other bees how far away it is. Karl von Frisch was one of the first scientists to decode this dance language, and his work helped people understand how insects share information. Bees can also use the dance to point to water or a new place to build a nest. The dance can change from day to day as the sun moves.",
       "facts": [
         "Honey bees share news of flowers by dancing.",
@@ -200,7 +200,7 @@
         "word": "Waggle",
         "meaning": "To waggle means to shake quickly from side to side."
       },
-      "mystery": "Scientists still do not fully understand how bees choose which dancer to follow. Inside the dark hive, they may feel the dance as well as watch it.",
+      "mystery": "Why do many bees ignore the direction in a dance? In one experiment, most bees that watched a dance went back to feeding spots they already knew.",
       "quiz": [
         {
           "prompt": "How does a honey bee share news of flowers?",
@@ -221,7 +221,7 @@
           "because": "Karl von Frisch was one of the first scientists to work out what the dance means."
         }
       ],
-      "size_it_up": "A honey bee is about as long as your little fingernail.",
+      "size_it_up": "A honey bee is about as long as half a paper clip.",
       "weird_but_true": "Dancing bees make tiny electric fields that other bees can feel.",
       "guess": {
         "question": "What does the dance tell the other bees?",
@@ -240,8 +240,8 @@
       "habitat": "Oceans",
       "photoAlt": "A great white shark swimming in clear blue water",
       "chunk_headings": ["A big fish", "Rows of teeth", "Ocean senses"],
-      "body": "The great white shark is the largest hunting fish in the sea. A big one can grow up to 6.4 meters long. It has a grey back and a white belly, which helps it blend in with the water above and below.\n\nA great white shark has about 300 teeth in many rows. The front teeth grab food, and a new tooth moves forward when an old one falls out. It eats fish, seals, squid and other sharks.\n\nGreat white sharks can swim faster than 56 km/h for a short time. People are not their favorite food, and bites on people are very rare. These sharks are curious, so scientists study them from safe boats. They can sense tiny movements and even weak electric fields in the water.",
-      "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone, which makes it lighter and more flexible. A grey back and white belly help it hide against the dark water below and the bright surface above.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in tropical and temperate oceans around the world. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Pores on the snout detect weak electric fields, which helps the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more, though scientists still have much to learn about their lives. They are usually solitary. Their strong sense of smell also helps them find food.",
+      "body": "The great white shark is the largest hunting fish in the sea. A big one can grow up to 6.4 meters long. It has a grey back and a white belly.\n\nA great white shark has about 300 teeth in many rows. The front teeth grab food, and a new tooth moves forward when an old one falls out. It eats fish, seals, squid and other sharks.\n\nGreat white sharks can swim faster than 56 km/h for a short time. White sharks do not normally hunt people, and most bites happen by curiosity or mistake. Sharks learn about new things by bumping or biting them. People watch them safely from boats or cages. They can sense tiny movements and even weak electric fields in the water.",
+      "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone. Its dark grey back and white underside are called countershading. It can roll its eyes backward into its skull to protect them from damage when it bites.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in oceans around the world, mostly in warm waters near the coast. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Special pits called ampullae of Lorenzini detect weak electric fields and help the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more. They are usually solitary. Their strong sense of smell also helps them find food.",
       "facts": [
         "A great white shark can grow up to 6.4 meters long.",
         "It has about 300 teeth in many rows.",
@@ -257,7 +257,7 @@
         "word": "Cartilage",
         "meaning": "Cartilage is a strong, bendy material that makes up a shark skeleton instead of bone."
       },
-      "mystery": "Scientists still do not know how long great white sharks can live. Some may swim for 70 years or more, but the oldest ones are hard to follow.",
+      "mystery": "Scientists still do not know where great white sharks mate. Some think they meet near the shore, while others think they meet far out in the open ocean.",
       "quiz": [
         {
           "prompt": "How many teeth does a great white shark have?",
@@ -301,8 +301,8 @@
         "Gills for life",
         "Amazing regrowth"
       ],
-      "body": "The axolotl is a kind of salamander that lives in Mexico. It has a wide head, no eyelids, and a mouth that looks like a little smile. Adults stay in water all their lives. They keep their fluffy gills instead of moving onto land. Most other salamanders leave the water when they grow up.\n\nMost axolotls are about 23 cm long. They live in cool, fresh water. Wild axolotls are in danger. Mexico City has grown, and the water is dirty. Fish from other places also eat young axolotls. Today only about 50 to 1,000 wild adults may be left.\n\nAxolotls have a cool super power. If one loses a leg or part of its tail, it can grow it back. Scientists study them to learn how they do this. Their trick may one day help people heal from injuries.",
-      "scholarBody": "The axolotl is a freshwater salamander from Mexico. It lives in the lakes of the Valley of Mexico, especially Lake Xochimilco. Unlike most amphibians, it is neotenic. That means it can have young without going through metamorphosis. Adults stay fully aquatic and keep their external gills. They also have wide heads and no eyelids. Wild axolotls are usually brown or tan with gold spots. Lab animals are often pale pink. A typical adult is about 23 cm long. Anything longer than 30 cm is rare.\n\nAxolotls are carnivores that find food by smell. They snap at worms, insects, small fish and other salamanders. They suck prey into their mouths. They can also regenerate damaged limbs, tails and even parts of the heart, spinal cord and brain. A lost limb may regrow over weeks to months. Scientists think a special immune response helps cells rebuild tissue. The axolotl genome has 32 billion base pairs. Researchers study it for clues about healing that could help humans.\n\nIn the wild, axolotls are critically endangered. Lake Xochimilco has pollution and urban growth. Introduced fish such as tilapia and carp also live there. Surveys in 2008 found about 100 axolotls per square kilometer. A 2013 search found none for four months. Later, two were spotted. Scientists are working to protect the remaining habitat. They also study captive-bred animals for possible release.",
+      "body": "The axolotl is a kind of salamander that lives in Mexico. It has a wide head, no eyelids, and a mouth that looks like a little smile. Adults stay in water all their lives. They keep their fluffy gills instead of moving onto land. Most other salamanders leave the water when they grow up.\n\nMost axolotls are about 23 cm long. They live in fresh water. Wild axolotls are in danger. Mexico City has grown, and the water is dirty. Fish from other places also eat young axolotls. Today only about 50 to 1,000 wild adults may be left.\n\nAxolotls have a cool super power. If one loses a leg or part of its tail, it can grow it back. Scientists study them to learn how they do this. Their trick may one day help people heal from injuries.",
+      "scholarBody": "The axolotl is a freshwater salamander from Mexico. It lives in the lakes of the Valley of Mexico, especially Lake Xochimilco. Unlike most amphibians, it is neotenic. That means it can have young without going through metamorphosis. Adults stay fully aquatic and keep their external gills. They also have wide heads and no eyelids. Wild axolotls are usually brown or tan with gold spots. Some pet axolotls are white or pale pink. A typical adult is about 23 cm long. Anything longer than 30 cm is rare.\n\nAxolotls are carnivores. In the wild, they eat worms, insects, small fish and other salamanders. They suck prey into their mouths. They can also regenerate damaged limbs, tails and even parts of the heart, spinal cord and brain. A lost limb may regrow over weeks to months. Scientists think a special immune response helps cells rebuild tissue. The axolotl genome has 32 billion base pairs. Researchers study it for clues about healing that could help humans.\n\nIn the wild, axolotls are critically endangered. Lake Xochimilco has pollution and urban growth. Introduced fish such as tilapia and carp also live there. Surveys in 2008 found about 100 axolotls per square kilometer. A 2013 search found none for four months. Later, two were spotted. Scientists are working to protect the remaining habitat. They also study captive-bred animals for possible release.",
       "facts": [
         "An adult axolotl is usually about 23 cm long.",
         "Axolotls keep their external gills when they grow up.",
@@ -363,7 +363,7 @@
           "because": "A lost limb may regrow over weeks to months."
         }
       ],
-      "size_it_up": "An axolotl about 23 cm long is about one-fifth as tall as a 6 year old.",
+      "size_it_up": "An axolotl about 23 cm long is a little longer than a pencil.",
       "weird_but_true": "An axolotl can accept an eye or brain part transplanted from another axolotl.",
       "guess": {
         "question": "What kind of animal is an axolotl?",
@@ -397,7 +397,7 @@
         "Tough in dry times",
         "Space and beyond"
       ],
-      "body": "A tardigrade is a tiny animal with eight legs. It is often called a water bear. It is so small that you need a microscope to see it well. Most are about 0.5 mm long. They live in moss, lichen, soil, and water all over the world. Each short leg ends in little claws.\n\nWhen their home dries up, tardigrades can curl into a tight ball. They pull in their legs and slow their body down. In this state they are called tuns. They can wait years for water to return. When rain comes, they open up and walk away as if nothing happened.\n\nTardigrades can handle many extreme places. Some live on high mountains and in deep seas. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.",
+      "body": "A tardigrade is a tiny animal with eight legs. It is often called a water bear. It is so small that you need a microscope to see it well. Most are about 0.5 mm long. They live in moss, lichen, soil, and water all over the world. Each short leg ends in little claws.\n\nWhen their home dries up, tardigrades can curl into a tight ball. They pull in their legs and slow their body down. In this state they are called tuns. They can wait years for water to return. When rain comes, they open up and walk away as if nothing happened.\n\nTardigrades can handle many extreme places. Some live on high mountains and in the sea. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.",
       "scholarBody": "Tardigrades are microscopic, segmented animals that form the phylum Tardigrada. They are commonly called water bears or moss piglets. The names come from their plump bodies and slow, bear-like walk. Adults usually measure about 0.5 mm. The largest species can reach 1.3 mm. Four pairs of short legs end in claws or sticky pads. Their body has no lungs or gills. Gas exchange happens through the cuticle and fluid-filled body cavity.\n\nWhen water disappears, many tardigrades enter cryptobiosis. They pull their legs in and lose most of their water. This forms a shriveled tun with almost no metabolic activity. In that state they can go for years without food or water. They can resist temperatures from near absolute zero to above boiling point. They also survive high pressure, oxygen loss and radiation. Special proteins, including Dsup, appear to protect their DNA and cell membranes. These proteins help during extreme conditions.\n\nTardigrades live in moss, leaf litter, freshwater and the sea. In 2007, dehydrated samples spent 10 days in space on the FOTON-M3 mission. Back on Earth, some revived after rehydration. However, ultraviolet light harmed many of them. A 2019 lunar lander also carried tardigrades in a tun state. Fossils are rare. Amber from about 16 million years ago preserves an ancient genus.",
       "facts": [
         "An adult tardigrade is usually about 0.5 mm long.",
@@ -459,8 +459,8 @@
           "because": "In 2007, some tardigrades survived 10 days in space."
         }
       ],
-      "size_it_up": "A water bear is about 0.5 mm long, about one two-thousandth as tall as a six year old.",
-      "weird_but_true": "Some tardigrades can survive being frozen for over 30 years.",
+      "size_it_up": "A water bear is about 0.5 mm long, about as long as a grain of sand.",
+      "weird_but_true": "There can be as many as 300,000 tardigrades in one square meter of soil.",
       "guess": {
         "question": "What is at the end of each tardigrade leg?",
         "choices": [
@@ -494,8 +494,8 @@
         "A super fast punch",
         "Amazing eyes"
       ],
-      "body": "Mantis shrimp are colorful sea animals that live in warm, shallow water. They are not really shrimp. They hide in holes in coral or sand. They have strong front claws shaped in two ways. Some have sharp spears for catching soft prey. Others have heavy clubs for cracking shells.\n\nSome mantis shrimp can swing a claw faster than a car on a highway. The club can break open a crab or snail shell. It makes tiny bubbles in the water. The bubbles pop and give the prey a second hit right after the claw. This trick is called cavitation.\n\nMantis shrimp have some of the most amazing eyes in the world. Their eyes sit on stalks and can move on their own. They can see many colors, including colors people cannot see. They can also see light that is bent in a special way. This helps them spot food and danger in bright coral reefs.",
-      "scholarBody": "Mantis shrimp are marine crustaceans of the order Stomatopoda. They are not closely related to true shrimp. Most species live in shallow tropical and subtropical waters. There they shelter in burrows in sand or coral. Some are spearers and use spiny, barbed claws to seize soft prey. Others are smashers, using a heavy club-like appendage to crack the shells of crabs, snails and oysters. Their bodies can be brown or covered in vivid colors.\n\nThe smashing strike is one of the fastest movements known in nature. In the peacock mantis shrimp, the club accelerates at 10,400 g. It reaches 23 m/s from a standing start. Another species reaches 30.6 m/s, which is faster than a car on a highway. The strike creates cavitation bubbles in the water. When these bubbles collapse, they deliver a second shock wave. This wave can stun prey even if the claw misses. Because the movement is too fast for nerves to steer, the animal must plan the strike before it begins.\n\nMantis shrimp eyes are among the most complex in the animal kingdom. Each eye sits on a mobile stalk and can move independently of the other. Some species have 16 types of photoreceptor cells, compared with four in humans, which lets them detect ultraviolet light and polarized light. Their eyes may help them recognize transparent prey. They may also spot shimmering predators such as barracuda. Some species form pairs that share a burrow for up to 20 years.",
+      "body": "Mantis shrimp are colorful sea animals that live in warm, shallow water. They are not really shrimp. They hide in holes in coral or sand. They have strong front claws shaped in two ways. Some have sharp spears for catching soft prey. Others have heavy clubs for cracking shells.\n\nSome mantis shrimp can swing a claw faster than a car on a highway. The club can break open a crab or snail shell. It makes tiny bubbles in the water. The bubbles pop and give the prey a second hit right after the claw. This trick is called cavitation.\n\nMantis shrimp have some of the most amazing eyes in the world. Their eyes sit on stalks and can move on their own. They can see many colors, including colors people cannot see. They can also see light that travels in a special direction, called polarized light. This may help them find clear prey and spot shimmering hunters.",
+      "scholarBody": "Mantis shrimp are marine crustaceans of the order Stomatopoda. They are not closely related to true shrimp. Most species live in shallow tropical and subtropical waters. There they shelter in burrows in sand or coral. Some are spearers and use spiny, barbed claws to seize soft prey. Others are smashers, using a heavy club-like appendage to crack the shells of crabs, snails and oysters. Their bodies can be brown or covered in vivid colors.\n\nThe smashing strike is one of the fastest movements known in nature. A smashing club can accelerate at 10,400 g. The fastest strikes reach 110 km/h, which is faster than a car on a highway. The strike creates cavitation bubbles in the water. When these bubbles collapse, they deliver a second shock wave. This wave can stun prey even if the claw misses. Because the movement is too fast for nerves to steer, the animal must plan the strike before it begins.\n\nMantis shrimp eyes are among the most complex in the animal kingdom. Each eye sits on a mobile stalk and can move independently of the other. Some species have 16 types of photoreceptor cells, compared with four in humans, which lets them detect ultraviolet light and polarized light. Their eyes may help them recognize transparent prey. They may also spot shimmering predators such as barracuda. Some species form pairs that share a burrow for up to 20 years.",
       "facts": [
         "A smasher mantis shrimp cracks shells with a heavy club.",
         "Mantis shrimp can see ultraviolet light and polarized light.",
@@ -512,7 +512,7 @@
         },
         {
           "label": "Strike",
-          "value": "Up to 30.6 m/s"
+          "value": "Up to 110 km/h"
         },
         {
           "label": "Eyes",
@@ -523,7 +523,7 @@
         "word": "Cavitation",
         "meaning": "Cavitation is when tiny bubbles form in water and pop with a strong shock."
       },
-      "mystery": "Scientists are not sure why mantis shrimp can see polarized light. It may help them hunt or signal each other, but the full reason is still unknown.",
+      "mystery": "How do mantis shrimp see so many colors? Researchers suspect their eyes preprocess color signals before they reach the brain.",
       "quiz": [
         {
           "prompt": "What do smasher mantis shrimp use to break shells?",
@@ -556,7 +556,7 @@
           "because": "Most species shelter in burrows in sand or coral."
         }
       ],
-      "size_it_up": "A mantis shrimp's club can swing at 30.6 m/s, faster than a car on a highway.",
+      "size_it_up": "A mantis shrimp's club can swing at 110 km/h, faster than a car on a highway.",
       "weird_but_true": "One kind of mantis shrimp can roll itself into a wheel and tumble along the sand.",
       "guess": {
         "question": "What happens when a mantis shrimp's club moves through water?",
@@ -653,7 +653,7 @@
           "because": "Droughts, pollution and land clearing threaten their rivers."
         }
       ],
-      "size_it_up": "A male platypus about 50 cm long is a bit less than half as tall as a 6 year old.",
+      "size_it_up": "A male platypus about 50 cm long is about as long as a ruler and a pencil end to end.",
       "weird_but_true": "Scientists once thought the first platypus was a fake sewn from other animals.",
       "guess": {
         "question": "What does a platypus use to steer while swimming?",
@@ -679,7 +679,7 @@
       "category": "animals",
       "tier": "weird",
       "title": "Pangolin",
-      "hook": "What animal wears a coat of sharp, overlapping scales?",
+      "hook": "Which mammal curls up into a ball when it is scared?",
       "habitat": "Forests of Africa and Asia",
       "photoAlt": "A scaly brown pangolin walking through grass with a small baby clinging to its back",
       "chunk_headings": [
@@ -688,7 +688,7 @@
         "Curled up safe"
       ],
       "body": "A pangolin is a mammal covered in big, hard scales. The scales overlap like a pine cone. They are made of keratin, the same stuff as your fingernails. Pangolins live in Africa and Asia. When a pangolin is scared, it curls into a tight ball. Its sharp scales face out, and it tucks its face under its tail to stay safe.\n\nPangolins come out mostly at night to look for ants and termites. They have a very long, sticky tongue. A big pangolin can stick its tongue out as far as 40 cm. It uses strong front claws to tear open insect nests. Then it licks up the insects with its tongue. Pangolins have poor eyesight, but they can smell and hear very well.\n\nPangolins are in danger. People hunt them for meat and scales, and forests are cut down. All eight kinds are threatened, but people are working to protect them.",
-      "scholarBody": "Pangolins are mammals of the order Pholidota and are the only living mammals covered in scales. Eight species are recognized, living in Asia and sub-Saharan Africa. Their large, overlapping scales are made of keratin, the same material found in fingernails and claws. The scales are soft at birth. They harden within days. When threatened, a pangolin curls into a ball. It tucks its face beneath its tail and turns its sharp scales outward like armor.\n\nPangolins are mostly nocturnal and feed almost entirely on ants and termites. Their sense of smell is strong, but their eyesight is poor. They use powerful front claws to break into insect mounds. Their sticky tongue can stretch up to 40 cm to collect prey. Some tree-dwelling species have prehensile tails that help them climb. Pangolins walk slowly and sometimes stand on their hind legs. They balance with a heavy tail. They are also very good swimmers.\n\nAll eight pangolin species are threatened, and three are critically endangered. They are among the most trafficked wild mammals. People want their scales and meat. Their forest habitats are also being cut down for timber. Conservation groups work to stop illegal trade and protect pangolins in the wild.",
+      "scholarBody": "Pangolins are mammals of the order Pholidota and are the only living mammals covered in scales. Eight species are recognized, living in Asia and sub-Saharan Africa. Their large, overlapping scales are made of keratin, the same material found in fingernails and claws. The scales are soft at birth. They harden within days. When threatened, a pangolin curls into a ball. It tucks its face beneath its tail and turns its sharp scales outward like armor.\n\nPangolins are mostly nocturnal and feed almost entirely on ants and termites. Their sense of smell is strong, but their eyesight is poor. They use powerful front claws to break into insect mounds. Their sticky tongue can stretch up to 40 cm to collect prey. Some tree-dwelling species have prehensile tails that help them hang from branches. Pangolins sometimes stand and walk on their hind legs. Their heavy tail helps keep them balanced. They are also very good swimmers.\n\nAll eight pangolin species are threatened, and three are critically endangered. They are among the most trafficked wild mammals. People want their scales and meat. Their forest habitats are also being cut down for timber. Conservation groups work to stop illegal trade and protect pangolins in the wild.",
       "facts": [
         "A pangolin's scales are made of keratin.",
         "A pangolin can stick out its tongue up to 40 cm.",
@@ -716,7 +716,7 @@
         "word": "Keratin",
         "meaning": "Keratin is a tough material that makes fingernails, claws and pangolin scales."
       },
-      "mystery": "Scientists still do not know how many pangolin species exist. A possible new species was reported in 2023 from scales alone, never seen in the wild.",
+      "mystery": "Is there a ninth kind of pangolin? In 2023, scientists reported one from confiscated scales, but nobody has seen it in the wild.",
       "quiz": [
         {
           "prompt": "What do pangolins eat most of the time?",
@@ -749,7 +749,7 @@
           "because": "It uses its sticky tongue to lick up ants and termites."
         }
       ],
-      "size_it_up": "A big pangolin's tongue can stretch 40 cm, about one-third as tall as a six year old.",
+      "size_it_up": "A big pangolin's tongue can stretch 40 cm, about as long as 2 pencils laid end to end.",
       "weird_but_true": "A pangolin has no teeth and swallows tiny stones to help grind its food.",
       "guess": {
         "question": "What covers a pangolin's body?",
