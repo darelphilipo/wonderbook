@@ -57,6 +57,16 @@ export type ExploreArticle = {
   body: string;
   /** Scholar (9–12) text: longer sentences and richer vocabulary. */
   scholarBody: string;
+  /**
+   * Optional short section headings (`chunk_headings` in CONTENT_RULES.md).
+   * When present, each heading sits above its paragraph in the story text.
+   */
+  chunk_headings?: string[];
+  /**
+   * Optional one-sentence size comparison (`size_it_up` in CONTENT_RULES.md),
+   * shown as the first row of Quick facts.
+   */
+  size_it_up?: string;
   facts: string[];
   /**
    * Mini-glossary shown near the end of the reader. Starter stories ship one

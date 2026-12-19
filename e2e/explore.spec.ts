@@ -1847,6 +1847,207 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('story chunks show headings above paragraphs and size_it_up leads Quick facts only when present', async ({
+    page,
+  }) => {
+    const chunkStory = {
+      id: 'test-chunks',
+      category: 'space',
+      title: 'Test Chunk Story',
+      hook: 'What makes a test sky glow?',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night.\n\nTiny bits of ice bounce the light.\n\nThe glow can be seen from far away.',
+      scholarBody:
+        'The test sky glows at night because tiny ice crystals scatter moonlight.\n\nThe ice crystals bounce light in every direction like a mirror.\n\nScientists can see the glow from a small telescope.',
+      chunk_headings: ['What is it?', 'How does it work?', 'Wow!'],
+      size_it_up: 'It is about as wide as a school bus.',
+      facts: ['The test sky glows at night.'],
+      glossary: [{ word: 'Glow', meaning: 'A soft light in the dark.' }],
+    };
+    const plainStory = {
+      id: 'test-plain',
+      category: 'space',
+      title: 'Test Plain Story',
+      hook: 'A story with no extra parts.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The plain test story has one short paragraph.',
+      scholarBody: 'The plain test story has one longer Scholar paragraph.',
+      facts: ['A plain fact for the test.'],
+    };
+
+    // Inject one story with both parts and one with neither into the dev module.
+    await page.route('**/src/content/explore.ts*', async (route) => {
+      const response = await route.fetch();
+      let body = await response.text();
+      body = body.replace(
+        'const STARTER_ARTICLES_BASE = [',
+        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(chunkStory)},\n${JSON.stringify(plainStory)},`,
+      );
+      await route.fulfill({ response, body });
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-article-card="test-chunks"]'),
+    ).toBeVisible();
+
+    const openStory = async (id: string, title: string): Promise<Locator> => {
+      await shelf
+        .locator(`[data-article-card="${id}"] [data-article-open]`)
+        .click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    const expectChunks = async (dialog: Locator, paragraphs: string[]) => {
+      const headings = dialog.locator('[data-reader-chunk-heading]');
+      await expect(headings).toHaveCount(chunkStory.chunk_headings.length);
+      for (let i = 0; i < chunkStory.chunk_headings.length; i += 1) {
+        await expect(headings.nth(i)).toHaveText(chunkStory.chunk_headings[i]);
+      }
+
+      const chunks = await dialog.evaluate((node) =>
+        Array.from(node.querySelectorAll('[data-reader-chunk]')).map((chunk) => {
+          const heading = chunk.querySelector('[data-reader-chunk-heading]')!;
+          const text = chunk.querySelector('.reader__chunk-text')!;
+          const headingStyle = getComputedStyle(heading);
+          const headingBox = heading.getBoundingClientRect();
+          const textBox = text.getBoundingClientRect();
+          const bodyBox = node
+            .querySelector('[data-reader-body]')!
+            .getBoundingClientRect();
+          return {
+            heading: heading.textContent?.trim(),
+            text: text.textContent?.trim(),
+            headingFontSize: parseFloat(headingStyle.fontSize),
+            headingWeight: Number(headingStyle.fontWeight),
+            headingColor: headingStyle.color,
+            headingBelow: headingBox.bottom <= textBox.top + 1,
+            headingLeft: headingBox.left,
+            textLeft: textBox.left,
+            textWidth: textBox.width,
+            bodyLeft: bodyBox.left,
+            bodyWidth: bodyBox.width,
+            viewport: window.innerWidth,
+            pageOverflow:
+              document.documentElement.scrollWidth - window.innerWidth,
+          };
+        }),
+      );
+      expect(chunks).toHaveLength(paragraphs.length);
+      const ink = await dialog.evaluate((node) =>
+        getComputedStyle(node.querySelector('[data-reader-body]')!).color,
+      );
+      chunks.forEach((chunk, index) => {
+        expect(chunk.heading).toBe(chunkStory.chunk_headings[index]);
+        expect(chunk.text).toBe(paragraphs[index]);
+        // Heading sits right above its own paragraph, 19px bold ink.
+        expect(chunk.headingBelow).toBe(true);
+        expect(chunk.headingFontSize).toBeCloseTo(19, 0);
+        expect(chunk.headingWeight).toBeGreaterThanOrEqual(700);
+        expect(chunk.headingColor).toBe(ink);
+        // Same 640px reading column, nothing past the viewport edge.
+        expect(chunk.textWidth).toBeLessThanOrEqual(640.5);
+        expect(chunk.headingLeft).toBeCloseTo(chunk.textLeft, 0);
+        expect(chunk.headingLeft).toBeGreaterThanOrEqual(0);
+        expect(chunk.headingLeft + chunk.textWidth).toBeLessThanOrEqual(
+          chunk.viewport + 1,
+        );
+        expect(chunk.pageOverflow).toBeLessThanOrEqual(1);
+      });
+      if ((page.viewportSize()?.width ?? 0) >= 900) {
+        expect(chunks[0].bodyWidth).toBeGreaterThanOrEqual(639);
+        expect(chunks[0].bodyLeft).toBeCloseTo(chunks[0].textLeft, 0);
+      }
+    };
+
+    const expectSizeItUp = async (dialog: Locator) => {
+      const facts = dialog.locator('[data-reader-facts] .story__fact');
+      const first = facts.first();
+      await expect(first).toHaveAttribute('data-reader-size-it-up', 'true');
+      await expect(first).toContainText(chunkStory.size_it_up);
+      await expect(first.locator('svg')).toHaveCount(1);
+      const metrics = await first.evaluate((node) => {
+        const style = getComputedStyle(node);
+        const iconBox = node.querySelector('svg')!.getBoundingClientRect();
+        const box = node.getBoundingClientRect();
+        return {
+          fontSize: parseFloat(style.fontSize),
+          iconWidth: iconBox.width,
+          iconVisible: iconBox.width > 0 && iconBox.height > 0,
+          right: box.right,
+          viewport: window.innerWidth,
+          pageOverflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(metrics.fontSize).toBeGreaterThanOrEqual(16);
+      expect(metrics.iconVisible).toBe(true);
+      expect(metrics.iconWidth).toBeLessThanOrEqual(24);
+      expect(metrics.right).toBeLessThanOrEqual(metrics.viewport + 1);
+      expect(metrics.pageOverflow).toBeLessThanOrEqual(1);
+      await expect(facts).toHaveCount(1 + chunkStory.facts.length);
+    };
+
+    // Story with both parts, Explorer text.
+    let reader = await openStory('test-chunks', chunkStory.title);
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectChunks(
+      reader,
+      chunkStory.body.split('\n\n'),
+    );
+    await expectSizeItUp(reader);
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expectChunks(reader, chunkStory.body.split('\n\n'));
+      await expectSizeItUp(reader);
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Story with neither part keeps today's single paragraph and plain facts.
+    reader = await openStory('test-plain', plainStory.title);
+    await expect(reader.locator('[data-reader-chunk-heading]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-size-it-up]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-body]')).toHaveText(
+      plainStory.body,
+    );
+    await expect(
+      reader.locator('[data-reader-facts] .story__fact'),
+    ).toHaveText(plainStory.facts);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Back in phone/tablet size, Scholar text chunks with the same headings.
+    await page.setViewportSize(
+      (page.viewportSize()?.width ?? 0) < 900 ? { width: 390, height: 844 } : { width: 1024, height: 768 },
+    );
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await page.reload();
+    await expect(shelf).toBeVisible();
+    reader = await openStory('test-chunks', chunkStory.title);
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expectChunks(reader, chunkStory.scholarBody.split('\n\n'));
+    await expectSizeItUp(reader);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('story page keeps the header controls and tabs live while Back returns to the story', async ({
     page,
   }) => {

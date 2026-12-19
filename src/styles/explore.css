@@ -1128,6 +1128,45 @@
   font-weight: 400;
 }
 
+/* ---------- Reader: story chunks and Size it up (T-READER3a) ---------- */
+
+.reader__chunk + .reader__chunk {
+  margin-top: 18px;
+}
+
+.reader__chunk-heading {
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.reader__chunk-text {
+  margin: 0;
+}
+
+.reader__size-it-up {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.reader__size-it-up-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold-ink);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.reader__size-it-up-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* ---------- Rex the field-guide mascot (T-MASCOT1a) ---------- */
 
 /* One crisp pop-in, then Rex holds still: no looping while a kid reads. */

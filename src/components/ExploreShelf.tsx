@@ -20,6 +20,7 @@ import {
   PawPrint,
   Planet,
   QuestionMark,
+  Ruler,
   Shuffle,
   Sparkle,
   SquaresFour,
@@ -990,6 +991,22 @@ function ArticleReader({
     reasonText: trailReasonText(explainStory(next, trailSignals).reason),
   }));
   const quizQuestions = quizForTier(article, readerTier);
+  // T-READER3a: a story with chunk_headings shows each short heading right
+  // above its paragraph; a story without them keeps the single body paragraph.
+  const chunkHeadings = (article.chunk_headings ?? [])
+    .map((heading) => heading.trim())
+    .filter(Boolean);
+  const chunkParagraphs = readerBody(article, readerTier)
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  const chunkedBody =
+    chunkHeadings.length > 0 && chunkParagraphs.length > 0
+      ? chunkParagraphs.map((text, index) => ({
+          heading: chunkHeadings[index] ?? '',
+          text,
+        }))
+      : null;
 
   return (
     <>
@@ -1158,13 +1175,52 @@ function ArticleReader({
           )}
 
           <div className="reader__text" data-reader-text data-reader-tier={readerTier}>
-          <p className="overlay__body reader__body" data-reader-body>
-            {readerBody(article, readerTier)}
-          </p>
+            {chunkedBody ? (
+              <div
+                className="overlay__body reader__body reader__chunks"
+                data-reader-body
+              >
+                {chunkedBody.map((section, index) => (
+                  <div
+                    key={`${article.id}-chunk-${index}`}
+                    className="reader__chunk"
+                    data-reader-chunk
+                  >
+                    {section.heading && (
+                      <h3
+                        className="reader__chunk-heading"
+                        data-reader-chunk-heading
+                      >
+                        {section.heading}
+                      </h3>
+                    )}
+                    <p className="reader__chunk-text">{section.text}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="overlay__body reader__body" data-reader-body>
+                {readerBody(article, readerTier)}
+              </p>
+            )}
 
           <div className="reader__facts" data-reader-facts>
             <p className="story__facts-label">{copy.explore.factsLabel}</p>
             <ul className="story__facts">
+              {article.size_it_up?.trim() && (
+                <li
+                  className="story__fact reader__size-it-up"
+                  data-reader-size-it-up
+                >
+                  <span
+                    className="reader__size-it-up-icon"
+                    aria-hidden="true"
+                  >
+                    <Ruler weight="duotone" focusable="false" />
+                  </span>
+                  <span>{article.size_it_up.trim()}</span>
+                </li>
+              )}
               {article.facts.map((fact) => (
                 <li key={fact} className="story__fact">
                   {fact}
