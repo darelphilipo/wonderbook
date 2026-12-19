@@ -5,6 +5,7 @@ import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
 import { STARTER_ARTICLES } from '../content/explore';
+import { STORY_TEXT_CREDITS } from '../content/storyCredits';
 import {
   calculateProgress,
   evaluateBadges,
@@ -685,6 +686,41 @@ export function ParentsGate({
                       : copy.parents.creditsLoading}
                   </p>
                 )}
+
+                {/* Story text stays a plain credit list: no links, no buttons. */}
+                <section
+                  className="parents-credits__story"
+                  data-parents-story-credits
+                  aria-labelledby="parents-story-credits-heading"
+                >
+                  <h3
+                    className="parents-credits__story-title"
+                    id="parents-story-credits-heading"
+                  >
+                    {copy.parents.storyCreditsTitle}
+                  </h3>
+                  <p className="parents-credits__body">
+                    {copy.parents.storyCreditsBody}
+                  </p>
+                  <ul className="parents-credits__list">
+                    {STORY_TEXT_CREDITS.map((entry) => (
+                      <li
+                        key={entry.id}
+                        className="parents-credits__item"
+                        data-story-credit={entry.id}
+                      >
+                        <span className="parents-credits__photo">
+                          {entry.title}
+                        </span>
+                        <span className="parents-credits__meta">
+                          {format(copy.parents.storyCreditsMeta, {
+                            article: entry.source,
+                          })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               </div>
             </details>
 

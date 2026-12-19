@@ -9,6 +9,7 @@ import {
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
+import manifest from '../content/manifest.json' with { type: 'json' };
 import {
   PHONE,
   SETUP_KEY,
@@ -412,6 +413,70 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       credits.locator('[data-photo-credit="blue-marble"]'),
     ).toBeVisible();
+
+    // Android / browser Back still closes the unlocked Parents' Corner.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('credits list story text sources for every manifest story behind the gate', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    // Story text credits never leak into Kid Mode.
+    await expect(page.locator('[data-parents-story-credits]')).toHaveCount(0);
+
+    const dialog = await unlockParents(page);
+
+    const credits = dialog.locator('[data-parents-credits]');
+    await expect(credits).toBeVisible();
+    const storyGroup = credits.locator('[data-parents-story-credits]');
+    await expect(storyGroup).toHaveCount(1);
+
+    // The group sits inside the closed-by-default credits accordion.
+    const isOpen = () =>
+      credits.evaluate((node) => (node as HTMLDetailsElement).open);
+    expect(await isOpen()).toBe(false);
+    await expect(storyGroup).toBeHidden();
+
+    await credits.locator('[data-parents-credits-summary]').click();
+    expect(await isOpen()).toBe(true);
+    await expect(storyGroup).toBeVisible();
+    await expect(storyGroup).toContainText(copy.parents.storyCreditsTitle);
+    await expect(storyGroup).toContainText(copy.parents.storyCreditsBody);
+    expect(copy.parents.storyCreditsBody).toBe(
+      'Text adapted from Simple English Wikipedia articles by Wikipedia contributors, CC BY-SA 4.0. Shortened and rewritten for kids.',
+    );
+    await expect(storyGroup).toContainText('CC BY-SA 4.0');
+
+    // Every manifest story is listed with its story title and wiki article.
+    const rows = storyGroup.locator('[data-story-credit]');
+    await expect(rows).toHaveCount(manifest.starter_articles.length);
+    for (const article of manifest.starter_articles) {
+      const row = storyGroup.locator(`[data-story-credit="${article.id}"]`);
+      await expect(row).toContainText(article.title);
+      await expect(row).toContainText(
+        article.simple_wiki ?? article.en_wiki ?? article.title,
+      );
+    }
+
+    // Plain text only: no links, buttons or external URLs in the credit list.
+    await expect(
+      storyGroup.locator('a, button, [role="link"], [tabindex]'),
+    ).toHaveCount(0);
+    await expect(storyGroup).not.toContainText('—');
+    await expect(storyGroup).not.toContainText('http');
+
+    // The list stacks in one column and never scrolls sideways on either size.
+    expect(
+      await storyGroup.evaluate((node) => node.scrollWidth - node.clientWidth),
+    ).toBeLessThanOrEqual(1);
+    const firstBox = await rows.nth(0).boundingBox();
+    const secondBox = await rows.nth(1).boundingBox();
+    expect(firstBox).not.toBeNull();
+    expect(secondBox).not.toBeNull();
+    expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
 
     // Android / browser Back still closes the unlocked Parents' Corner.
     await page.goBack();
