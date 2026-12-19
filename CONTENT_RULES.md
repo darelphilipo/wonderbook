@@ -7,7 +7,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 ## 1. Pipeline Order (Curated First, Automated Second)
 
 1. **Manifest-Driven Only:** Never scrape random or trending Wikipedia pages. Only fetch topics explicitly listed in `content/manifest.json`.
-2. **Source Snapshot Cache:** Save raw Wikipedia extracts and media API responses in `.content-cache/` (gitignored, never shipped in the APK/AAB) so every fact and stat is auditable.
+2. **Source Snapshot Cache:** Save raw Wikipedia extracts and media API responses in `.content-cache/` (gitignored, never shipped in the APK/AAB) so every fact and stat is auditable. `content/sources/<id>.txt` holds plain-text extracts of the Simple English and English Wikipedia pages. That text is CC BY-SA 4.0 Wikipedia text kept for build-time checking only and is never shipped in the app.
 3. **Build-Time LLM Structuring Only:** Use an LLM only at build time to rewrite fetched Wikipedia text into the WonderBook schema below. Zero runtime AI, zero AI-generated or AI-edited images.
 4. **Automated QA Gate:** Run a build-time validator before writing `public/media/` or compiling SQLite. Any failing entry halts the build for that item until fixed.
 

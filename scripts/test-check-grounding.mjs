@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Small fixture test for T14a-3b scripts/check-grounding.mjs.
- * Builds a temporary workspace with a fake .content-cache source and
- * public/packs/starter/articles.json, then asserts:
- *  - the grounded base fixture passes,
+ * Builds temporary workspaces with plain content/sources/ or a fake
+ * .content-cache source and public/packs/starter/articles.json, then asserts:
+ *  - the grounded base fixture passes (cache and plain sources),
  *  - each bad fixture fails with its expected story/field/number-or-word,
  *  - a missing .content-cache/ prints the fetch command and exits 1.
  */
@@ -27,10 +27,19 @@ const BAD_FIXTURES = [
   'bad-grounding-quiz-count.json',
 ];
 
-function makeWorkspace({ withCache }) {
+function makeWorkspace({ withCache, withPlainSources = false }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wonderbook-grounding-'));
   const packDir = path.join(dir, 'public', 'packs', 'starter');
   fs.mkdirSync(packDir, { recursive: true });
+  if (withPlainSources) {
+    const plainDir = path.join(dir, 'content', 'sources');
+    fs.mkdirSync(plainDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(plainDir, `${BASE.article.id}.txt`),
+      `## Simple\n\n## English\n${BASE.cacheText}\n`,
+      'utf8',
+    );
+  }
   if (withCache) {
     const sourceDir = path.join(dir, '.content-cache', 'sources', 'en');
     fs.mkdirSync(sourceDir, { recursive: true });
@@ -71,6 +80,23 @@ let failures = 0;
       failures += 1;
     } else {
       console.log('grounding base fixture: OK');
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// 1b. Base fixture passes with plain content/sources/ only (no cache dir).
+{
+  const { dir, articlesPath } = makeWorkspace({ withCache: false, withPlainSources: true });
+  try {
+    fs.writeFileSync(articlesPath, JSON.stringify({ articles: [BASE.article] }, null, 2), 'utf8');
+    const { status, output } = runCheck(dir);
+    if (status !== 0) {
+      console.error(`grounding plain-sources fixture failed (exit ${status}):\n${output}`);
+      failures += 1;
+    } else {
+      console.log('grounding plain-sources fixture: OK');
     }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

@@ -9,6 +9,9 @@
  * - backs off 10s / 20s / 40s on 429 or maxlag errors
  * - caches every response and per-page snapshot in .content-cache/
  *   so a second run works offline without re-fetching cached pages
+ * - writes plain-text source snapshots to content/sources/<id>.txt
+ *   (Simple first, then English, under "## Simple" / "## English",
+ *   no wikitext or tables, under 80 KB) for offline fact checking
  *
  * Usage:
  *   node scripts/fetch-starter-sources.mjs [--offline]
@@ -23,6 +26,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
 const CACHE_DIR = path.join(ROOT, '.content-cache');
 const SOURCE_DIR = path.join(CACHE_DIR, 'sources');
+const PLAIN_SOURCE_DIR = path.join(ROOT, 'content', 'sources');
+const MAX_PLAIN_SOURCE_BYTES = 80 * 1024;
 const MEDIA_DIR = path.join(CACHE_DIR, 'media');
 const RAW_DIR = path.join(CACHE_DIR, 'raw');
 
@@ -47,6 +52,8 @@ const BANNED_SECTION_TITLES = new Set([
   'references',
   'notes',
   'external links',
+  'further reading',
+  'bibliography',
   'in popular culture',
   'deaths',
   'casualties',
@@ -625,6 +632,147 @@ async function fetchSourceWiki(wiki, articles, sourceStore) {
   }
 }
 
+const PLAIN_TEXT_EXCLUDED_SECTIONS = new Set([
+  'references',
+  'see also',
+  'external links',
+  'notes',
+  'further reading',
+  'bibliography',
+]);
+
+function stripWikitextResidue(input) {
+  let value = String(input ?? '');
+
+  value = value.replace(/<!--[\s\S]*?-->/g, '');
+  value = value.replace(/<ref\b[^>]*\/>/gi, '');
+  value = value.replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, '');
+  value = value.replace(/<references\b[^>]*\/>/gi, '');
+  value = value.replace(/<references\b[^>]*>[\s\S]*?<\/references>/gi, '');
+
+  // Drop leaked tables line by line (and table-only markup rows).
+  const keptLines = [];
+  let inTable = false;
+  for (const rawLine of value.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (line.startsWith('{|')) {
+      inTable = true;
+      continue;
+    }
+    if (inTable) {
+      if (line.startsWith('|}')) inTable = false;
+      continue;
+    }
+    if (line.startsWith('|}') || line.startsWith('|-')) continue;
+    keptLines.push(rawLine);
+  }
+  value = keptLines.join('\n');
+
+  // Remove nested templates and any leftover braces.
+  for (let pass = 0; pass < 25; pass += 1) {
+    const next = value.replace(/\{\{[^{}]*\}\}/g, '');
+    if (next === value) break;
+    value = next;
+  }
+  value = value.replace(/\{\{|\}\}/g, '');
+
+  // Unwrap wiki links; drop File/Image/Media/Category links.
+  for (let pass = 0; pass < 10; pass += 1) {
+    const next = value.replace(/\[\[([^[\]]*)\]\]/g, (_, inner) => {
+      const parts = String(inner).split('|');
+      const target = parts[0].trim();
+      if (/^(?:File|Image|Media|Category)\s*:/i.test(target)) return '';
+      const label = parts.length > 1 ? parts.slice(1).join('|') : target;
+      return label.trim();
+    });
+    if (next === value) break;
+    value = next;
+  }
+  value = value.replace(/\[\[|\]\]/g, '');
+
+  // Unwrap heading markers and remove leaked image-caption option tokens.
+  value = value.replace(/^\s*=+\s*(.*?)\s*=+\s*$/gm, '$1');
+  value = value.replace(
+    /^(?:(?:left|right|center|thumb|thumbnail|frameless|border|upright|[0-9]+px|alt=[^|\n]*)\|)+\s*/gm,
+    '',
+  );
+
+  // Remove HTML, external links and wiki quote markup.
+  value = value.replace(/<[^>]+>/g, ' ');
+  value = value.replace(/\[(?:https?:)?\/\/[^\s\]]+\s+([^\]]+)\]/gi, '$1');
+  value = value.replace(/\[(?:https?:)?\/\/[^\s\]]+\]/gi, '');
+  value = value.replace(/https?:\/\/\S+/gi, '');
+  value = value.replace(/'''|''/g, '');
+  value = decodeEntities(value);
+  value = value.replace(/[\u200B-\u200D\uFEFF]/g, '');
+  value = value.replace(/[ \t]+/g, ' ');
+  value = value.replace(/\n\s*\n\s*\n+/g, '\n\n');
+  return value.trim();
+}
+
+function plainTextFromRecord(record) {
+  if (!record || record.missing) return '';
+  const sections = Array.isArray(record.sections) ? record.sections : [];
+  if (sections.length > 0) {
+    const kept = sections
+      .filter((section) => {
+        if (section.banned) return false;
+        const title = String(section.title ?? '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+        return !PLAIN_TEXT_EXCLUDED_SECTIONS.has(title);
+      })
+      .map((section) => String(section.text ?? '').trim())
+      .filter(Boolean);
+    if (kept.length > 0) return stripWikitextResidue(kept.join('\n\n'));
+  }
+  return stripWikitextResidue(typeof record.text === 'string' ? record.text : '');
+}
+
+function truncateUtf8(text, maxBytes) {
+  if (maxBytes <= 0) return '';
+  const value = String(text ?? '');
+  if (Buffer.byteLength(value, 'utf8') <= maxBytes) return value;
+  let lo = 0;
+  let hi = value.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (Buffer.byteLength(value.slice(0, mid), 'utf8') <= maxBytes) lo = mid;
+    else hi = mid - 1;
+  }
+  let clipped = value.slice(0, lo);
+  const breakAt = Math.max(
+    clipped.lastIndexOf('\n\n'),
+    clipped.lastIndexOf('. '),
+  );
+  if (breakAt > clipped.length * 0.6) clipped = clipped.slice(0, breakAt + 1);
+  return clipped.trimEnd();
+}
+
+function writePlainSource(article, sourceStore) {
+  const simpleText = plainTextFromRecord(sourceStore.get(`simple:${article.id}`));
+  const englishText = plainTextFromRecord(sourceStore.get(`en:${article.id}`));
+  const simpleHeader = '## Simple\n';
+  const englishHeader = '\n\n## English\n';
+  const fixedBytes =
+    Buffer.byteLength(simpleHeader + englishHeader, 'utf8') + 1;
+  const budget = Math.max(0, MAX_PLAIN_SOURCE_BYTES - fixedBytes);
+  const simpleBytes = Buffer.byteLength(simpleText, 'utf8');
+  const simpleBudget = simpleText
+    ? Math.min(simpleBytes, Math.floor(budget / 2))
+    : 0;
+  const simpleOut = truncateUtf8(simpleText, simpleBudget);
+  const usedSimple = Buffer.byteLength(simpleOut, 'utf8');
+  const englishOut = truncateUtf8(englishText, budget - usedSimple);
+  const content = `${simpleHeader}${simpleOut}${englishHeader}${englishOut}\n`;
+  fs.writeFileSync(
+    path.join(PLAIN_SOURCE_DIR, `${article.id}.txt`),
+    content,
+    'utf8',
+  );
+}
+
 async function fetchMediaFromWiki(wikiKey, entries) {
   const query = {
     action: 'query',
@@ -745,6 +893,9 @@ async function main() {
   await fetchSourceWiki('en', articles, sourceStore);
   await fetchSourceWiki('simple', articles, sourceStore);
 
+  ensureDir(PLAIN_SOURCE_DIR);
+  for (const article of articles) writePlainSource(article, sourceStore);
+
   const wantedMedia = [];
   const wantedByKey = new Map();
   for (const article of articles) {
@@ -802,6 +953,9 @@ async function main() {
     `Sources: ${wikiCounts.en} English, ${wikiCounts.simple} Simple = ${
       wikiCounts.en + wikiCounts.simple
     } pages cached in .content-cache/sources/`,
+  );
+  console.log(
+    `Plain text sources: ${articles.length} files in content/sources/`,
   );
   console.log(
     `Lead images: ${foundMedia.length} with license metadata, ${missingMedia.length} missing (in .content-cache/media/)`,

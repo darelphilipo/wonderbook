@@ -2,8 +2,10 @@
 /**
  * WonderBook fact & word grounding gate (T14a-3b).
  *
- * Checks every story in public/packs/starter/articles.json against its cached
- * Wikipedia snapshot in .content-cache/ (CONTENT_RULES.md sections 2 and 7):
+ * Checks every story in public/packs/starter/articles.json against its plain
+ * Wikipedia snapshot in content/sources/<id>.txt (falling back to
+ * .content-cache/sources/ only when a plain file is missing), so it works
+ * with no network and in CI (CONTENT_RULES.md sections 2 and 7):
  *   1. Every number in hook, body, scholarBody, facts, at_a_glance, mystery,
  *      size_it_up, weird_but_true, guess and quiz must appear in the cached
  *      source text. Digits match 1,000 / 1000 / 1 000 and decimals, and number
@@ -17,7 +19,8 @@
  *   node scripts/check-grounding.mjs [--root <dir>]
  *
  * Exits 1 with one line per failure (story id, field, number or word).
- * If .content-cache/ is missing it prints the fetch command and exits 1.
+ * If content/sources/ and .content-cache/ are both missing it prints the
+ * fetch command and exits 1.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +38,7 @@ const ROOT = parseRoot();
 const STARTER_ARTICLES = path.join(ROOT, 'public', 'packs', 'starter', 'articles.json');
 const CACHE_DIR = path.join(ROOT, '.content-cache');
 const SOURCE_DIR = path.join(CACHE_DIR, 'sources');
+const PLAIN_SOURCE_DIR = path.join(ROOT, 'content', 'sources');
 
 const errors = [];
 
@@ -295,7 +299,20 @@ function quizQuestions(quiz) {
 }
 
 // ----------------------------------------------------------- Source cache
+function loadPlainSourceText(articleId) {
+  const file = path.join(PLAIN_SOURCE_DIR, `${articleId}.txt`);
+  if (!fs.existsSync(file)) return '';
+  try {
+    return fs.readFileSync(file, 'utf8').trim();
+  } catch (err) {
+    error(articleId, `could not read plain source: ${err.message}`);
+    return '';
+  }
+}
+
 function loadCachedText(articleId) {
+  const plainText = loadPlainSourceText(articleId);
+  if (plainText) return plainText;
   const parts = [];
   for (const wiki of ['en', 'simple']) {
     const file = path.join(SOURCE_DIR, wiki, `${articleId}.json`);
@@ -334,7 +351,10 @@ function checkArticle(article) {
 
   const cachedText = loadCachedText(id);
   if (!cachedText) {
-    error(id, 'cache: no cached source text found in .content-cache/sources/');
+    error(
+      id,
+      'source: no source text found in content/sources/ or .content-cache/sources/',
+    );
   }
   const cachedNumbers = new Set(
     collectNumbersInText(cachedText).map((item) => item.value),
@@ -478,9 +498,21 @@ function checkArticle(article) {
   });
 }
 
+function hasPlainSources() {
+  if (!fs.existsSync(PLAIN_SOURCE_DIR)) return false;
+  try {
+    return fs
+      .readdirSync(PLAIN_SOURCE_DIR)
+      .some((name) => name.endsWith('.txt'));
+  } catch {
+    return false;
+  }
+}
+
 function main() {
-  if (!fs.existsSync(CACHE_DIR) || !fs.existsSync(SOURCE_DIR)) {
-    console.error('check-grounding: .content-cache/ is missing.');
+  const hasCache = fs.existsSync(CACHE_DIR) && fs.existsSync(SOURCE_DIR);
+  if (!hasPlainSources() && !hasCache) {
+    console.error('check-grounding: content/sources/ and .content-cache/ are missing.');
     console.error('Run node scripts/fetch-starter-sources.mjs first');
     process.exit(1);
   }
@@ -516,7 +548,7 @@ function main() {
   }
 
   console.log(
-    `check-grounding: OK (${articles.length} starter story(ies) grounded in .content-cache/)`,
+    `check-grounding: OK (${articles.length} starter story(ies) grounded in content/sources/)`,
   );
 }
 
