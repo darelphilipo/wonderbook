@@ -983,12 +983,12 @@
         "How it hunts",
         "First photos"
       ],
-      "body": "The giant squid is a real animal that lives in the deep, cold ocean. It has a long body called a mantle, eight arms and two long tentacles. A giant squid can grow up to 13 meters long. That is longer than a school bus. Its arms are lined with suckers.\n\nThe giant squid catches food in the dark water. It uses its two long tentacles to grab deep-sea fish and other squid. Then it pulls the food to its strong beak. The squid uses a tongue with tiny teeth to cut its food into small pieces.\n\nFor a long time, no one had seen a live giant squid. People only found giant squid that had washed up on shore or been caught in fishing nets. Then, in 2004, a team from Japan took the first photos of a live giant squid. They used a camera on a long line.",
+      "body": "The giant squid is a real animal that lives in the deep, cold ocean. It has a long body called a mantle, eight arms and two long tentacles. A giant squid can grow up to 13 meters long. That is longer than a school bus. Its arms are lined with suckers.\n\nThe giant squid catches food in the dark water. It uses its two long tentacles to grab deep-sea fish and other squid. Then it pulls the food to its strong beak. The squid uses a tongue with tiny teeth to cut its food into small pieces.\n\nFor a long time, no one had seen a live giant squid. People only found giant squid that had washed up on shore or been caught in fishing nets. Then, in 2004, a team from Japan took the first photos of a live giant squid in its deep home. They used a camera on a long line.",
       "scholarBody": "The giant squid, Architeuthis dux, is a deep-ocean squid that can reach a remarkable size. Estimates put the maximum total length at about 13 meters for females and 10 meters for males, measured from the rear fins to the tips of the two long tentacles. Its mantle, the main part of its body, is about 2 meters long. Like other squid, it has eight arms and two feeding tentacles, plus a powerful beak shaped like a parrot's. Sharp rings of chitin line the suckers on its arms.\n\nThe giant squid lives in the deep ocean around the world, usually near continental and island slopes. Scientists have found its remains in the stomachs of sperm whales, which dive deep to hunt it. The squid catches deep-sea fish and other squid with its two long tentacles. It then draws the prey toward its beak and shreds it with a tongue covered in small, file-like teeth. Like many squid, it moves by jet propulsion: it pulls water into its mantle and pushes it out through a siphon.\n\nFor centuries, sailors told stories about giant squid, and the animals may have inspired the legend of the kraken. Until 2004, no one had officially seen a live giant squid. On 30 September 2004, Japanese researchers took the first images of a live giant squid in its natural habitat. They used a baited line and a camera at a depth of 900 meters. The squid grabbed the lure with a tentacle and stayed near it for hours. In 2013, scientists reported that DNA from giant squid around the world is so similar that there is probably only one species. Much about their reproduction is still a mystery.",
       "facts": [
         "A giant squid can grow up to 13 meters long.",
         "It has eight arms and two long tentacles.",
-        "Scientists took the first photos of a live giant squid in 2004."
+        "In 2004, scientists took the first photos of a live giant squid in the deep sea."
       ],
       "at_a_glance": [
         {
@@ -1037,7 +1037,7 @@
         {
           "prompt": "What did Japanese scientists do in 2004?",
           "choices": [
-            "They filmed a giant squid from a boat",
+            "They put a giant squid on show",
             "They caught a giant squid in a net",
             "They took the first photos of a live giant squid"
           ],
@@ -1760,7 +1760,7 @@
         "Air to oxygen"
       ],
       "body": "Perseverance is a robot rover on Mars. It is about the size of a car. NASA sent it to look for signs of old life. It also studies the rocks, the air, and the weather. The rover landed on February 18, 2021, in a big hole called Jezero Crater.\n\nThe rover carries many tools. It has 19 cameras and two microphones. It can drill into rocks and save small samples. A tiny helicopter named Ingenuity flew with it. The helicopter made the first flight on another planet. It flew 72 times before it stopped working.\n\nThe rover also made oxygen from the air on Mars. Air there is mostly carbon dioxide. A tool on the rover turned some of it into oxygen. This could help people visit Mars one day. The rover keeps driving and sends pictures back to Earth.",
-      "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in one hour. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
+      "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in total, and 5.37 grams in one hour at its best. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
       "facts": [
         "Perseverance landed on Mars on February 18, 2021.",
         "The rover has 19 cameras.",
@@ -1805,7 +1805,7 @@
           "choices": [
             "It flew on Mars",
             "It drove on Mars",
-            "It swam in a lake"
+            "It dug a deep hole"
           ],
           "answer": 0,
           "because": "Ingenuity made the first flight on another planet."
@@ -1814,7 +1814,7 @@
           "prompt": "What did a tool on the rover make from the air?",
           "choices": [
             "Water",
-            "Sugar",
+            "Rocket fuel",
             "Oxygen"
           ],
           "answer": 2,
@@ -1826,8 +1826,8 @@
       "guess": {
         "question": "Where did Perseverance land?",
         "choices": [
-          "Jezero Crater",
           "Gale Crater",
+          "Jezero Crater",
           "Olympus Mons"
         ],
         "answer": "Jezero Crater"
@@ -1910,7 +1910,7 @@
         {
           "prompt": "What should you use to look at the Sun?",
           "choices": [
-            "Sun hats",
+            "A window",
             "Eclipse glasses",
             "Sunglasses"
           ],
@@ -1923,9 +1923,9 @@
       "guess": {
         "question": "What is the glowing crown around the Sun called?",
         "choices": [
-          "The corona",
           "The umbra",
-          "The photosphere"
+          "The photosphere",
+          "The corona"
         ],
         "answer": "The corona"
       },

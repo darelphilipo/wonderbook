@@ -21,3 +21,6 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-19 | saturn-rings | Reworded the thickness comparison to as thick as a school bus is long; other fields matched source |
 | 2026-12-19 | moon-footprints | Corrected the Columbia location to a Smithsonian museum and moved the guess answer off the first slot |
 | 2026-12-19 | olympus-mons | Matched scholar height to 27 km and three times Everest, fixed the may-still-be-active line and two silly summit quiz choices |
+| 2026-12-19 | giant-squid | Matched the first-photo lines to the deep-sea habitat wording and replaced the filmed-from-a-boat quiz choice; other fields matched source |
+| 2026-12-19 | mars-rovers | Fixed MOXIE to 122 grams in total and 5.37 grams in one hour; swapped the silly helicopter and air-tool quiz choices; moved the guess answer off the first slot |
+| 2026-12-19 | solar-eclipse | Replaced the sun-hats quiz choice with a window and moved the guess answer to the last slot; other fields matched source |
