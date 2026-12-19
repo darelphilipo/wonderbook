@@ -12,7 +12,7 @@
       "photoAlt": "A blue whale swimming near the ocean surface",
       "photoFocus": "65% 60%",
       "chunk_headings": ["A giant swimmer", "Tiny food", "Deep songs"],
-      "body": "The blue whale is the biggest animal that has ever lived on Earth. One blue whale was about 30 meters long. That is longer than three school buses in a row. Its huge body is long and slim, with a blue-grey back and a lighter belly.\n\nBlue whales eat mostly krill. Krill are tiny shrimp-like animals that swim in huge swarms. A blue whale takes in a mouthful of water and pushes it out through baleen. Baleen is a brushy filter in its mouth. The krill stay behind, and the whale swallows them.\n\nBlue whales also make low songs that travel far under the water. People hunted these whales for many years. In 1966, countries agreed to stop, and the whales slowly began to come back. Today blue whales are still endangered, so people watch over them.",
+      "body": "The blue whale is the biggest animal that has ever lived on Earth. One blue whale was about 30 meters long. That is about two and a half school buses in a row. Its huge body is long and slim, with a blue-grey back and a lighter belly.\n\nBlue whales eat mostly krill. Krill are tiny shrimp-like animals that swim in huge swarms. A blue whale takes in a mouthful of water and pushes it out through baleen. Baleen is a brushy filter in its mouth. The krill stay behind, and the whale swallows them.\n\nBlue whales also make low songs that travel far under the water. People hunted these whales for many years. In 1966, countries agreed to stop, and the whales slowly began to come back. Today blue whales are still endangered, so people watch over them.",
       "scholarBody": "The blue whale is a baleen whale and the largest animal known to have existed. The biggest confirmed blue whales reach about 29.9 to 30.5 meters and can weigh as much as 190 to 200 tonnes. Its long, slender body is greyish-blue above and paler below, and it lives in every ocean. Blue whales are filter feeders. They swim with their mouths open, then push water out through baleen plates so that krill stay inside.\n\nKrill are inch-long, shrimp-like crustaceans that gather in huge swarms. In the Antarctic summer these swarms can be so thick that the water looks orange. A blue whale feeds mostly on krill and can eat several tons in a single day. It usually swims alone or in small groups, though mothers stay close to their calves.\n\nBlue whales make very low sounds, about 8 to 25 Hz. People can barely hear these calls, but they travel a long way through the ocean. Whalers hunted blue whales until the International Whaling Commission banned the practice in 1966. The species is still listed as endangered as of 2018, and ship strikes, pollution and ocean noise remain threats. Their numbers are still small compared with the past.",
       "facts": [
         "A blue whale can grow about 30 meters long.",
@@ -33,8 +33,8 @@
       "quiz": [
         {
           "prompt": "What do blue whales eat?",
-          "choices": ["Krill", "Seaweed", "Fish"],
-          "answer": 0,
+          "choices": ["Seaweed", "Krill", "Fish"],
+          "answer": 1,
           "because": "Blue whales eat mostly krill, which are tiny shrimp-like animals."
         },
         {
@@ -45,17 +45,17 @@
         },
         {
           "prompt": "When did countries agree to stop hunting blue whales?",
-          "choices": ["1966", "Long ago", "Last week"],
-          "answer": 0,
+          "choices": ["1931", "1955", "1966"],
+          "answer": 2,
           "because": "In 1966, countries agreed to stop hunting blue whales."
         }
       ],
-      "size_it_up": "A blue whale is longer than three school buses parked in a row.",
-      "weird_but_true": "A blue whale can eat several tons of tiny krill in one day.",
+      "size_it_up": "A blue whale is about as long as two and a half school buses parked in a row.",
+      "weird_but_true": "Blue whale songs are among the loudest sounds made by any animal.",
       "guess": {
-        "question": "How long is a blue whale?",
-        "choices": ["Three school buses", "One car", "One bike"],
-        "answer": "Three school buses"
+        "question": "What is the brushy filter in a blue whale mouth called?",
+        "choices": ["A comb", "Baleen", "A sponge"],
+        "answer": "Baleen"
       },
       "related_ids": ["giant-squid", "narwhal", "megalodon"],
       "tags": ["ocean", "giants", "animal-talk"]
@@ -86,32 +86,32 @@
         "word": "Blubber",
         "meaning": "Blubber is a thick layer of fat under the skin that keeps an animal warm."
       },
-      "mystery": "Scientists still wonder how emperor penguins find the same colony each year. The birds cross miles of shifting ice with no landmarks to guide them.",
+      "mystery": "Scientists still do not know how deep an emperor penguin can dive. The deepest divers may go further than our trackers can follow.",
       "quiz": [
         {
           "prompt": "How long does a father keep the egg on his feet?",
-          "choices": ["About 65 days", "About a week", "About a year"],
-          "answer": 0,
+          "choices": ["About 7 days", "About 30 days", "About 65 days"],
+          "answer": 2,
           "because": "He stands like that for about 65 days and does not eat."
         },
         {
           "prompt": "How deep can an emperor penguin dive?",
-          "choices": ["525 meters", "A few meters", "A few miles"],
-          "answer": 0,
+          "choices": ["A few meters", "525 meters", "About 50 meters"],
+          "answer": 1,
           "because": "Emperor penguins can reach 525 meters below the sea."
         },
         {
           "prompt": "What do emperor penguins eat?",
-          "choices": ["Fish, krill and squid", "Leaves and grass", "Only ice"],
+          "choices": ["Fish, krill and squid", "Seaweed and kelp", "Only small fish"],
           "answer": 0,
           "because": "They eat fish, krill and squid."
         }
       ],
       "size_it_up": "An emperor penguin is about as tall as a six year old kid.",
-      "weird_but_true": "Emperor penguins are the only birds that lay their eggs on bare ice.",
+      "weird_but_true": "A father emperor penguin makes a special milky food for his new chick.",
       "guess": {
         "question": "Where does a father penguin keep the egg?",
-        "choices": ["On his feet", "In a nest", "Under a rock"],
+        "choices": ["In a nest", "Under a rock", "On his feet"],
         "answer": "On his feet"
       },
       "related_ids": ["blue-whale", "narwhal", "great-white-shark"],
@@ -126,15 +126,15 @@
       "habitat": "African grasslands",
       "photoAlt": "A cheetah standing in dry grass with dark spots and tear lines",
       "chunk_headings": ["Built for speed", "A short chase", "Growing up"],
-      "body": "The cheetah is the fastest land animal. It can run up to 65 mph. It can go from 0 to 60 mph in less than 3 seconds, faster than most sports cars. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 to 5 cubs, and she teaches them to hunt for two years before they leave her.",
+      "body": "The cheetah is the fastest land animal. It can run up to 104 km/h. It can go from 0 to 100 km/h in about 3 seconds, faster than most sports cars. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 to 5 cubs, and she teaches them to hunt for two years before they leave her.",
       "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs are the only big cats with claws that cannot fully retract, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
       "facts": [
-        "A cheetah can go from 0 to 60 mph in less than 3 seconds.",
+        "A cheetah can go from 0 to 100 km/h in about 3 seconds.",
         "Cheetahs live in the savannas of Africa.",
         "A cheetah has black tear lines on its face."
       ],
       "at_a_glance": [
-        { "label": "Speed", "value": "Up to 65 mph" },
+        { "label": "Speed", "value": "Up to 104 km/h" },
         { "label": "Home", "value": "African savannas" },
         { "label": "Cubs", "value": "3 to 5" },
         { "label": "Tail", "value": "Long and spotted" }
@@ -143,33 +143,33 @@
         "word": "Sprint",
         "meaning": "A sprint is a short, very fast run."
       },
-      "mystery": "Scientists are not sure why cheetahs have so little genetic variety. Long ago their numbers fell very low, so all cheetahs today are close relatives.",
+      "mystery": "Scientists are not sure why cheetahs have black tear lines on their faces. The lines may shield their eyes from the sun, but no one knows for sure.",
       "quiz": [
         {
           "prompt": "How fast can a cheetah run?",
-          "choices": ["Up to 65 mph", "A slow walk", "A fast bike"],
+          "choices": ["Up to 104 km/h", "Up to 40 km/h", "Up to 20 km/h"],
           "answer": 0,
-          "because": "A cheetah can run up to 65 mph."
+          "because": "A cheetah can run up to 104 km/h."
         },
         {
           "prompt": "What helps a cheetah steer when it runs?",
-          "choices": ["Its long tail", "Its ears", "Its whiskers"],
-          "answer": 0,
+          "choices": ["Its ears", "Its whiskers", "Its long tail"],
+          "answer": 2,
           "because": "Its long tail works like a rudder."
         },
         {
           "prompt": "How many cubs can a mother cheetah have?",
-          "choices": ["About 3 to 5", "About 30", "Only 1"],
-          "answer": 0,
+          "choices": ["About 30", "About 3 to 5", "Only 1"],
+          "answer": 1,
           "because": "A mother has about 3 to 5 cubs."
         }
       ],
       "size_it_up": "A cheetah can run as fast as a car on a highway.",
-      "weird_but_true": "A cheetah can speed up faster than a sports racing car from a stop.",
+      "weird_but_true": "A cheetah has about 2,000 black spots, and no two cheetahs have the same pattern.",
       "guess": {
-        "question": "What helps a cheetah turn while it runs?",
-        "choices": ["Its tail", "Its ears", "Its claws"],
-        "answer": "Its tail"
+        "question": "Where do most cheetahs live?",
+        "choices": ["The savannas of Africa", "The rainforest", "The frozen Arctic"],
+        "answer": "The savannas of Africa"
       },
       "related_ids": ["great-white-shark", "saber-toothed-cat", "tyrannosaurus-rex"],
       "tags": ["speed", "hunters", "record-breakers"]
@@ -204,14 +204,14 @@
       "quiz": [
         {
           "prompt": "How does a honey bee share news of flowers?",
-          "choices": ["By dancing", "By singing", "By humming"],
-          "answer": 0,
+          "choices": ["By singing", "By dancing", "By humming"],
+          "answer": 1,
           "because": "A worker tells the others by dancing."
         },
         {
           "prompt": "What shape does the waggle dance make?",
-          "choices": ["A figure eight", "A circle", "A star"],
-          "answer": 0,
+          "choices": ["A circle", "A star", "A figure eight"],
+          "answer": 2,
           "because": "She runs in a small figure eight."
         },
         {
@@ -221,12 +221,12 @@
           "because": "Karl von Frisch was one of the first scientists to work out what the dance means."
         }
       ],
-      "size_it_up": "A honey bee is tiny next to the flower it visits.",
-      "weird_but_true": "A honey bee can tell other bees which way to fly by waggling.",
+      "size_it_up": "A honey bee is about as long as your little fingernail.",
+      "weird_but_true": "Dancing bees make tiny electric fields that other bees can feel.",
       "guess": {
-        "question": "How does a honey bee share news of flowers?",
-        "choices": ["By dancing", "By singing", "By clapping"],
-        "answer": "By dancing"
+        "question": "What does the dance tell the other bees?",
+        "choices": ["How to build a hive", "Where the queen hides", "Which way to fly"],
+        "answer": "Which way to fly"
       },
       "related_ids": ["firefly-glow", "jumping-spider", "amber-fossils"],
       "tags": ["tiny-wonders", "animal-talk", "builders"]
@@ -261,28 +261,28 @@
       "quiz": [
         {
           "prompt": "How many teeth does a great white shark have?",
-          "choices": ["About 300", "About 30", "About 3"],
-          "answer": 0,
+          "choices": ["About 30", "About 3", "About 300"],
+          "answer": 2,
           "because": "A great white shark has about 300 teeth."
         },
         {
           "prompt": "What is a great white shark skeleton made of?",
-          "choices": ["Cartilage", "Bone", "Wood"],
+          "choices": ["Cartilage", "Bone", "Shell"],
           "answer": 0,
           "because": "Its skeleton is made of cartilage instead of bone."
         },
         {
           "prompt": "How fast can a great white shark swim?",
-          "choices": ["Over 56 km/h", "Slower than a swimmer", "Slower than a walk"],
-          "answer": 0,
+          "choices": ["About 5 km/h", "Over 56 km/h", "About 20 km/h"],
+          "answer": 1,
           "because": "Great white sharks can swim faster than 56 km/h."
         }
       ],
-      "size_it_up": "A great white shark can be longer than a small school bus.",
-      "weird_but_true": "A great white shark grows a new tooth when an old one falls out.",
+      "size_it_up": "A great white shark is about as long as half a school bus.",
+      "weird_but_true": "A great white shark can leap right out of the water to catch a seal.",
       "guess": {
         "question": "What happens when a great white shark loses a tooth?",
-        "choices": ["A new tooth moves forward", "It grows no more teeth", "Its jaw stops working"],
+        "choices": ["Its jaw stops working", "A new tooth moves forward", "It grows no more teeth"],
         "answer": "A new tooth moves forward"
       },
       "related_ids": ["megalodon", "blue-whale", "cheetah"],
