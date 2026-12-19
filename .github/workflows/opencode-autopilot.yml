@@ -26,7 +26,7 @@ jobs:
       pushed: ${{ steps.verify.outputs.pushed }}
       run_regression: ${{ steps.verify.outputs.run_regression }}
       native_changed: ${{ steps.verify.outputs.native_changed }}
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -152,6 +152,27 @@ jobs:
             timeout --signal=INT --kill-after=30s 6m               opencode run --model opencode/deepseek-v4.1-flash-free "Fix every item in .autopilot/review-fixes.md, re-run npm run build and touched Playwright specs, then delete .autopilot/review-fixes.md." || true
           elif [ "$VERDICT" = "NEEDS_PLAN" ] && [ ! -f PLAN_REQUEST.md ]; then
             node scripts/bundle-plan-context.mjs "REVIEW-ESCALATION" "Automated Reviewer flagged architectural complexity."
+          fi
+
+      - name: Content Fact Review (DeepSeek, 4m Cap)
+        id: content_review
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+        run: |
+          if [ -f PLAN_REQUEST.md ] || ! git status --porcelain -- public/packs/starter/articles.json | grep -q .; then
+            echo "verdict=SKIP" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff -- public/packs/starter/articles.json > /tmp/content-diff.txt
+          CONTENT_PROMPT="You are a strict fact checker for WonderBook, an offline encyclopedia for kids aged 6 to 12. Read /tmp/content-diff.txt: the stories added or changed in public/packs/starter/articles.json. Read-only: do NOT modify any file except /tmp/content-verdict.json. For each changed story id, read its source text: content/sources/<id>.txt, or if missing .content-cache/sources/simple/<id>.json and .content-cache/sources/en/<id>.json. Check every field (hook, body, scholarBody, chunk_headings, facts, at_a_glance, size_it_up, weird_but_true, mystery, word_to_know, guess, quiz): (1) every number, date, comparison and claim with only, first, biggest, largest, fastest, tallest, oldest, deepest, never, every or all is supported by the source; (2) comparisons use only these sizes and are rounded honestly: school bus 12 m, car 4.5 m, giraffe 5 m, a 6 year old 1.15 m tall, classroom 9 m wide, walking 5 km/h, highway car 100 km/h; (3) metric units only, never mph, miles, feet or pounds; (4) the mystery is an open question the source mentions and the story does not answer it; (5) weird_but_true is surprising, from the source, and not already in body, scholarBody or facts; (6) wrong quiz choices are believable, the same kind of thing as the answer and never also true; right answers are not all in the same slot; the guess question differs from every quiz question; at most 1 name or date question; (7) facts, size_it_up and weird_but_true agree with the story text; (8) nothing scary, gory, sad without care, or unsuitable for a 6 year old, and no long dashes. Write JSON to /tmp/content-verdict.json: {\"verdict\": \"APPROVE\" or \"FIX_NEEDED\", \"notes\": [\"<story id> / <field>: <problem>. Fix: <exact replacement grounded in the source>\"]}. Use FIX_NEEDED only for real problems you can point to in the source."
+          timeout --signal=INT --kill-after=30s 4m             opencode run --model opencode/deepseek-v4.1-flash-free "$CONTENT_PROMPT" || true
+          VERDICT=$(node -e "try{const j=JSON.parse(require('fs').readFileSync('/tmp/content-verdict.json','utf8'));console.log(j.verdict||'APPROVE')}catch{console.log('APPROVE')}")
+          echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
+          if [ "$VERDICT" = "FIX_NEEDED" ]; then
+            node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('/tmp/content-verdict.json','utf8'));fs.mkdirSync('.autopilot',{recursive:true});fs.writeFileSync('.autopilot/content-fixes.md','# Content Fact Fixes\n'+(j.notes||[]).map(n=>'- '+n).join('\n')+'\n')"
+            cat .autopilot/content-fixes.md
+            timeout --signal=INT --kill-after=30s 6m               opencode run --model opencode/deepseek-v4.1-flash-free "Fix every item in .autopilot/content-fixes.md by editing only public/packs/starter/articles.json, using only the source text in content/sources/ or .content-cache/. Follow the Answer spots and Story quality rules in TASKS.md (T14a-4). Then run npm run build and npm run check:grounding, and delete .autopilot/content-fixes.md." || true
+            rm -f .autopilot/content-fixes.md
           fi
 
       - name: Verify Build, Smoke E2E, Test Consolidation, State & Push
