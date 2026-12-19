@@ -1,0 +1,39 @@
+name: OpenRouter Review Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "OpenRouter model id"
+        required: true
+        default: "z-ai/glm-latest:free"
+      stories:
+        description: "Story ids, comma separated, or all"
+        required: true
+        default: "blue-whale,tardigrade,pangolin"
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Review stories with OpenRouter (read only)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          STORIES: ${{ inputs.stories }}
+        run: |
+          node scripts/openrouter-review.mjs "$MODEL" "$STORIES"
+          cat review-output/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openrouter-review
+          path: review-output/
