@@ -3103,14 +3103,21 @@
   }
 }
 
-/* One-time badge celebration card (T-PROG3c): sits in the Explore column as a
-   non-blocking card, never a dialog, with celebrating Rex and one Got it tap. */
+/* One-time badge celebration card (T-PROG3c / T-FIX26): fixed above the bottom
+   bar on phones so scrolling never hides it, never a dialog, with celebrating
+   Rex and one Got it tap. */
 .badge-card {
+  position: fixed;
+  right: 12px;
+  bottom: calc(84px + var(--wb-safe-bottom));
+  left: 12px;
+  z-index: 40;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 8px 12px;
-  margin-bottom: 14px;
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
   padding: 10px 14px 14px;
   border: 2px solid var(--accent-brass);
   border-radius: var(--radius-lg);
@@ -3121,7 +3128,7 @@
   );
   box-shadow:
     0 4px 0 var(--lip-card),
-    var(--shadow-card);
+    var(--shadow-float);
 }
 
 .badge-card .sr-only {
@@ -3169,6 +3176,11 @@
 
 @media (min-width: 900px) {
   .badge-card {
+    right: auto;
+    bottom: 28px;
+    left: calc(50% + 74px);
+    width: min(640px, calc(100vw - 190px));
+    transform: translateX(-50%);
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 12px 16px;
     padding: 12px 18px;

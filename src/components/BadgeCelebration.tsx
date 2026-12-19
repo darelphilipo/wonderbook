@@ -12,9 +12,10 @@ type BadgeCelebrationProps = {
 /**
  * T-PROG3c: one calm celebration card for a newly earned badge.
  *
- * It sits in the Explore column instead of a dialog, so a kid can keep
- * tapping stories while it is up and reading is never blocked. The card closes
- * with one tap on `Got it` or Android/Browser Back through `useOverlayHistory`.
+ * It floats fixed above the bottom bar on phones and at bottom center on
+ * tablets instead of being a dialog, so it stays in view without blocking
+ * reading. The card closes with one tap on `Got it` or Android/Browser Back
+ * through `useOverlayHistory`.
  * The celebrating Rex pose renders directly (without the rex-pop earcon) so
  * only the milestone `celebration` earcon plays. `App` marks the badge shown in
  * `wonderbook.badges.v1` so each card appears at most once per badge.

@@ -422,7 +422,12 @@ type Size = { width: number; height: number };
  * tones. "New page" saves the drawing to the local IndexedDB page list and
  * hands over a blank page, so nothing is ever erased by accident.
  */
-export function FieldNotebook() {
+type FieldNotebookProps = {
+  /** T-FIX26: called right after a drawing or fact card is saved. */
+  onProgressChange?: () => void;
+};
+
+export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const [page, setPage] = useState<Page>(readPage);
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
@@ -799,6 +804,7 @@ export function FieldNotebook() {
       setPage((prev) => ({ paper: prev.paper, strokes: [] }));
       setSaveState('saved');
       showSavedNotice();
+      onProgressChange?.();
     });
   };
 
@@ -889,6 +895,7 @@ export function FieldNotebook() {
     setCardPreview('');
     setUseDrawing(false);
     setCardOpen(false);
+    onProgressChange?.();
   };
 
   const statusText =

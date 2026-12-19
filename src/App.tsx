@@ -240,10 +240,11 @@ export default function App() {
     refreshBadges();
   }, [preferences.setupComplete, refreshBadges]);
 
-  const currentBadgeId =
-    preferences.setupComplete && activeTab === 'explore'
-      ? badgeQueue[0]
-      : undefined;
+  // T-FIX26: the fixed card shows on Explore and the Field Notebook so a
+  // badge earned by saving a drawing or fact card shows right away.
+  const currentBadgeId = preferences.setupComplete
+    ? badgeQueue[0]
+    : undefined;
 
   // Show each badge card once and play the milestone earcon on its first
   // appearance. Marking it in `wonderbook.badges.v1` prevents repeats.
@@ -503,7 +504,7 @@ export default function App() {
               storyCloseRequest={storyCloseRequest}
             />
           ) : tabId === 'notebook' ? (
-            <FieldNotebook />
+            <FieldNotebook onProgressChange={refreshBadges} />
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">

@@ -4762,6 +4762,163 @@ test.describe('WonderBook progress model', () => {
     );
   });
 
+  test('badge card stays fixed in view and shows on Notebook after a save', async ({
+    page,
+  }, testInfo) => {
+    const seededRead = STARTER_ARTICLES.slice(0, 4).map(
+      (article) => article.id,
+    );
+    const fifth = STARTER_ARTICLES[4];
+    await page.addInitScript(
+      ({ ids, badgesKey }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+        if (!window.localStorage.getItem(badgesKey)) {
+          window.localStorage.setItem(
+            badgesKey,
+            JSON.stringify({
+              version: 1,
+              earned: {},
+              celebrated: ['first-story'],
+            }),
+          );
+        }
+      },
+      { ids: seededRead, badgesKey: BADGES_KEY },
+    );
+    await seedKidMode(page);
+    await page.goto('/');
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    // Scroll Explore down before reading the 5th story, so the old in-flow card
+    // would have been far above the screen when Back returns.
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(0);
+    const fifthCard = page.locator(`[data-article-card="${fifth.id}"]`);
+    await fifthCard.scrollIntoViewIfNeeded();
+    await fifthCard.locator('[data-article-open]').click();
+    const dialog = page.getByRole('dialog', { name: fifth.title });
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-read-it]').click();
+    await expect(dialog.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    const viewport = page.viewportSize()!;
+    const tabbar = page.getByRole('navigation', { name: copy.tabs.label });
+    const card = page.locator('[data-badge-celebration="stories-5"]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['stories-5'].praise,
+    );
+    const box = await card.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 0.5);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 0.5);
+
+    // Phone: clear of the bottom bar. Tablet: bottom center, clear of the rail.
+    const tabBox = await tabbar.boundingBox();
+    expect(tabBox).not.toBeNull();
+    if (testInfo.project.name === 'tablet') {
+      const center = box!.x + box!.width / 2;
+      expect(Math.abs(center - (viewport.width / 2 + 74))).toBeLessThanOrEqual(
+        2,
+      );
+      expect(box!.x).toBeGreaterThanOrEqual(tabBox!.x + tabBox!.width);
+    } else {
+      expect(box!.y + box!.height).toBeLessThanOrEqual(tabBox!.y);
+    }
+
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // A first drawing saved on the Notebook tab shows First Drawing right away.
+    await tabbar
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    const canvas = page.locator('[data-notebook-canvas]');
+    const canvasBox = await canvas.boundingBox();
+    expect(canvasBox).not.toBeNull();
+    await page.mouse.move(
+      canvasBox!.x + canvasBox!.width * 0.3,
+      canvasBox!.y + canvasBox!.height * 0.3,
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      canvasBox!.x + canvasBox!.width * 0.6,
+      canvasBox!.y + canvasBox!.height * 0.55,
+      { steps: 6 },
+    );
+    await page.mouse.up();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '1',
+    );
+    await page.locator('[data-notebook-new]').click();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '0',
+    );
+
+    const drawingCard = page.locator(
+      '[data-badge-celebration="first-drawing"]',
+    );
+    await expect(drawingCard).toBeVisible();
+    await expect(drawingCard.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['first-drawing'].praise,
+    );
+    const drawingBox = await drawingCard.boundingBox();
+    expect(drawingBox).not.toBeNull();
+    expect(drawingBox!.x).toBeGreaterThanOrEqual(0);
+    expect(drawingBox!.y).toBeGreaterThanOrEqual(0);
+    expect(drawingBox!.x + drawingBox!.width).toBeLessThanOrEqual(
+      viewport.width + 0.5,
+    );
+    expect(drawingBox!.y + drawingBox!.height).toBeLessThanOrEqual(
+      viewport.height + 0.5,
+    );
+
+    // Back closes only the card; Notebook stays open with no exit request.
+    await page.goBack();
+    await expect(drawingCard).toHaveCount(0);
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+
+    // Saving a first fact card also checks for new badges right away.
+    await page.locator('[data-notebook-card-open]').click();
+    const cardForm = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await expect(cardForm).toBeVisible();
+    await page.locator('[data-notebook-card-name]').fill('Snow Leopard');
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(cardForm).toBeHidden();
+    const factCardBadge = page.locator(
+      '[data-badge-celebration="first-card"]',
+    );
+    await expect(factCardBadge).toBeVisible();
+    await page.goBack();
+    await expect(factCardBadge).toHaveCount(0);
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
   test('only uncelebrated earned badges wait for a card', () => {
     const report = evaluateBadges(
       calculateProgress({
