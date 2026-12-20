@@ -67,6 +67,12 @@ export type ExploreArticle = {
    * shown as the first row of Quick facts.
    */
   size_it_up?: string;
+  /**
+   * Optional surprising true fact (`weird_but_true` in CONTENT_RULES.md).
+   * The reader shows it as a `Weird but true!` card right after Quick facts;
+   * stories without one show no card.
+   */
+  weird_but_true?: string;
   facts: string[];
   /**
    * Mini-glossary shown near the end of the reader. Starter stories ship one

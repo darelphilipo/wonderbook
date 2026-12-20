@@ -2048,6 +2048,224 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('Weird but true! card flips open and closed and Keep exploring shows question hooks', async ({
+    page,
+  }, testInfo) => {
+    const weirdFact =
+      'A test star hums a quiet song that radio dishes can hear.';
+    const questionHook =
+      'Why does the test sky glow and wrap around the whole test planet on a very dark night while tiny test stars hum a quiet song that never stops?';
+    const weirdStory = {
+      id: 'test-weird',
+      category: 'space',
+      title: 'Test Weird Story',
+      hook: 'A plain test hook with no question mark.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night. Kids can read this short test story.',
+      scholarBody:
+        'The test sky glows at night, and scientists keep asking why. This is the longer test story for older readers.',
+      facts: ['The test sky glows at night.'],
+      weird_but_true: weirdFact,
+      glossary: [{ word: 'Glow', meaning: 'A soft light in the dark.' }],
+    };
+    const questionStory = {
+      id: 'test-question',
+      category: 'space',
+      title: 'Test Question Story',
+      hook: questionHook,
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test question story has a plain short body.',
+      scholarBody: 'The test question story has a longer Scholar body.',
+      facts: ['A question test fact.'],
+    };
+    const hostStory = {
+      id: 'test-host',
+      category: 'space',
+      title: 'Test Host Story',
+      hook: 'A host story with no weird fact.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The host story points at its next reads.',
+      scholarBody: 'The host story points at its next reads for older readers.',
+      facts: ['A host test fact.'],
+      related: [questionStory.id, weirdStory.id],
+    };
+
+    // Inject stories into the dev module only.
+    await page.route('**/src/content/explore.ts*', async (route) => {
+      const response = await route.fetch();
+      let body = await response.text();
+      body = body.replace(
+        'const STARTER_ARTICLES_BASE = [',
+        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(weirdStory)},\n${JSON.stringify(questionStory)},\n${JSON.stringify(hostStory)},`,
+      );
+      await route.fulfill({ response, body });
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-article-card="test-weird"]'),
+    ).toBeVisible();
+
+    const openStory = async (id: string, title: string): Promise<Locator> => {
+      await shelf
+        .locator(`[data-article-card="${id}"] [data-article-open]`)
+        .click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    const expectWeirdCard = async (dialog: Locator, reduced: boolean) => {
+      const card = dialog.locator('[data-reader-weird]');
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toBeVisible();
+      const toggle = card.locator('[data-reader-weird-toggle]');
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(card.locator('[data-reader-weird-label]')).toHaveText(
+        copy.explore.weirdLabel,
+      );
+      expect(copy.explore.weirdLabel).not.toContain('—');
+      expect(weirdFact).not.toContain('—');
+      await expect(card.locator('[data-reader-weird-text]')).toHaveCount(0);
+
+      // Real 56px button target.
+      const box = await toggle.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+
+      // Sits after Quick facts and before Word to know.
+      const order = await dialog.evaluate((node) => {
+        const facts = node.querySelector('[data-reader-facts]');
+        const weird = node.querySelector('[data-reader-weird]');
+        const glossary = node.querySelector('[data-reader-glossary]');
+        if (!facts || !weird || !glossary) return false;
+        const follows = (a: Element, b: Element) =>
+          Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return follows(facts, weird) && follows(weird, glossary);
+      });
+      expect(order).toBe(true);
+
+      // First tap flips open and shows the fact; second tap flips it closed.
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      const fact = card.locator('[data-reader-weird-text]');
+      await expect(fact).toBeVisible();
+      await expect(fact).toHaveText(weirdFact);
+      const textSize = await fact.evaluate((node) =>
+        parseFloat(getComputedStyle(node).fontSize),
+      );
+      expect(textSize).toBeGreaterThanOrEqual(16);
+      const animationName = await fact.evaluate(
+        (node) => getComputedStyle(node).animationName,
+      );
+      if (reduced) {
+        expect(animationName).toBe('none');
+      } else {
+        expect(animationName).not.toBe('none');
+      }
+
+      const fit = await card.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          viewport: window.innerWidth,
+          contentOverflow: node.scrollWidth - node.clientWidth,
+          pageOverflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(fit.left).toBeGreaterThanOrEqual(0);
+      expect(fit.right).toBeLessThanOrEqual(fit.viewport + 1);
+      expect(fit.width).toBeLessThanOrEqual(640);
+      expect(fit.contentOverflow).toBeLessThanOrEqual(1);
+      expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(card.locator('[data-reader-weird-text]')).toHaveCount(0);
+    };
+
+    // Story with weird_but_true shows the card after Quick facts.
+    let reader = await openStory('test-weird', weirdStory.title);
+    await expectWeirdCard(reader, false);
+
+    // Reduced motion shows and hides the fact with no flip animation.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const reducedCard = reader.locator('[data-reader-weird]');
+    await expect(reducedCard.locator('[data-reader-weird-text]')).toHaveCount(
+      0,
+    );
+    await expectWeirdCard(reader, true);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+    // Small phone check: nothing cut off at 360x740.
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expectWeirdCard(reader, false);
+      await page.setViewportSize({ width: 390, height: 844 });
+    }
+
+    // Back still closes the story in one step.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // A story without weird_but_true shows no Weird card.
+    reader = await openStory('test-host', hostStory.title);
+    await expect(reader.locator('[data-reader-weird]')).toHaveCount(0);
+
+    // Keep exploring shows a question hook, capped at 2 lines, and hides a
+    // plain hook that is not a question.
+    const nextSection = reader.locator('[data-reader-next]');
+    const questionCard = nextSection.locator(
+      `[data-reader-next-story="${questionStory.id}"]`,
+    );
+    await expect(questionCard).toBeVisible();
+    const question = questionCard.locator('[data-reader-next-hook]');
+    await expect(question).toHaveText(questionHook);
+    const hookStyle = await question.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        lineClamp: style.webkitLineClamp,
+        overflow: style.overflow,
+        clientHeight: node.clientHeight,
+        scrollHeight: node.scrollHeight,
+        lineHeight: parseFloat(style.lineHeight),
+      };
+    });
+    expect(hookStyle.lineClamp).toBe('2');
+    expect(hookStyle.overflow).toBe('hidden');
+    expect(hookStyle.clientHeight).toBeLessThanOrEqual(
+      hookStyle.lineHeight * 2 + 2,
+    );
+    expect(hookStyle.scrollHeight).toBeGreaterThan(hookStyle.clientHeight);
+
+    const plainCard = nextSection.locator(
+      `[data-reader-next-story="${weirdStory.id}"]`,
+    );
+    await expect(plainCard).toBeVisible();
+    await expect(plainCard.locator('[data-reader-next-hook]')).toHaveCount(0);
+
+    const nextFit = await nextSection.evaluate((node) => ({
+      overflow: node.scrollWidth - node.clientWidth,
+      pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+    expect(nextFit.overflow).toBeLessThanOrEqual(1);
+    expect(nextFit.pageOverflow).toBeLessThanOrEqual(1);
+
+    // Back closes the host story too.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
   test('story page keeps the header controls and tabs live while Back returns to the story', async ({
     page,
   }) => {
@@ -3827,7 +4045,13 @@ test.describe('WonderBook explore feature', () => {
       );
       await expect(card).toContainText(badge);
       await expect(card).toContainText(pick.title);
-      await expect(card).toContainText(pick.hook);
+      if (pick.hook.trim().endsWith('?')) {
+        await expect(card.locator('[data-reader-next-hook]')).toHaveText(
+          pick.hook.trim(),
+        );
+      } else {
+        await expect(card.locator('[data-reader-next-hook]')).toHaveCount(0);
+      }
     }
 
     // Both cards are chunky 56px targets that fit the reading sheet.

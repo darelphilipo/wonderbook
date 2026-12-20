@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bank,
+  CaretDown,
   CheckCircle,
   CursorClick,
   Heart,
@@ -896,6 +897,7 @@ function ArticleReader({
   const [scholarPreview, setScholarPreview] = useState(false);
   const [factCardOpen, setFactCardOpen] = useState(false);
   const [factCardSaved, setFactCardSaved] = useState(false);
+  const [weirdOpen, setWeirdOpen] = useState(false);
   const sizeRef = useRef<HTMLDivElement>(null);
   const sizeToggleRef = useRef<HTMLButtonElement>(null);
   const readRef = useRef(isRead);
@@ -926,6 +928,7 @@ function ArticleReader({
     setScholarPreview(false);
     setFactCardOpen(false);
     setFactCardSaved(false);
+    setWeirdOpen(false);
   }, [article.id]);
 
   // T-FIX25: Back closes only the text-size panel and returns focus to Aa.
@@ -991,6 +994,7 @@ function ArticleReader({
     reasonText: trailReasonText(explainStory(next, trailSignals).reason),
   }));
   const quizQuestions = quizForTier(article, readerTier);
+  const weirdFact = article.weird_but_true?.trim();
   // T-READER3a: a story with chunk_headings shows each short heading right
   // above its paragraph; a story without them keeps the single body paragraph.
   const chunkHeadings = (article.chunk_headings ?? [])
@@ -1230,6 +1234,49 @@ function ArticleReader({
           </div>
         </div>
 
+        {weirdFact && (
+          <section className="reader__weird" data-reader-weird>
+            <button
+              type="button"
+              className="reader__weird-toggle"
+              data-reader-weird-toggle
+              aria-expanded={weirdOpen}
+              aria-controls="reader-weird-fact"
+              onClick={() => {
+                playSound('tap');
+                void hapticTap();
+                setWeirdOpen((open) => !open);
+              }}
+            >
+              <span
+                className="wb-medallion reader__weird-mark"
+                aria-hidden="true"
+              >
+                <Sparkle weight="duotone" focusable="false" />
+              </span>
+              <span className="reader__weird-label" data-reader-weird-label>
+                {copy.explore.weirdLabel}
+              </span>
+              <CaretDown
+                className="reader__weird-caret"
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+                data-reader-weird-caret
+              />
+            </button>
+            {weirdOpen && (
+              <p
+                className="reader__weird-text"
+                id="reader-weird-fact"
+                data-reader-weird-text
+              >
+                {weirdFact}
+              </p>
+            )}
+          </section>
+        )}
+
         {article.glossary && article.glossary.length > 0 && (
           <section
             className="reader__glossary"
@@ -1403,7 +1450,14 @@ function ArticleReader({
                       {copy.explore.categories[next.category]}
                     </span>
                     <span className="reader__next-title">{next.title}</span>
-                    <span className="reader__next-hook">{next.hook}</span>
+                    {next.hook.trim().endsWith('?') && (
+                      <span
+                        className="reader__next-hook"
+                        data-reader-next-hook
+                      >
+                        {next.hook.trim()}
+                      </span>
+                    )}
                     <span
                       className="reader__next-reason"
                       data-reader-next-reason

@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-READER3b (Weird but True Card and Question Links):** (1) Show `weird_but_true` as a `Weird but true!` card after Quick facts: a real `<button>` (56px tall, `aria-expanded`) that flips to show the fact and flips back on a second tap; with reduced motion it just shows and hides, no flip. (2) On `Keep exploring` cards, when the target story's `hook` ends with `?`, show that hook under its title (2 lines max, then `...`). Hide each part when the story does not have it. Copy in `src/i18n/en.json` (`explore.weirdLabel`). Playwright on phone and tablet: card opens and closes, reduced motion shows the fact with no animation, Keep exploring shows the question, nothing cut off at 360x740.
 - [ ] **T14a-5 (Switch App to the Starter Pack):** Lazy-load `public/packs/starter/articles.json` in place of the 12 hard-coded stories in `src/content/explore.ts` (keep IDs, favorites and read history working), add the 4th `dinosaurs` shelf (teal medallion `#0F766E -> #14B8A6`) to `EXPLORE_CATEGORIES`, `ExploreShelf.tsx` and `en.json`, and show Wikipedia CC BY-SA 4.0 and photo credits in Parents' Corner. Dual-viewport tests.
 - [ ] **T9c-4b (Place Explorer Stamps):** Tap a stamp in My stamps to place it on the Field Notebook page; keep it dragged and resized with two fingers, saved with the page strokes and loaded back with the drawing. Dual-viewport tests.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
@@ -26,6 +25,8 @@
 - [ ] **T-ENGAGE3b (Name Your Rex and Pick His Gear):** Do after T-ENGAGE3a. In My Trophies, the kid can rename Rex (letters and spaces only, 12 at most, default `Rex`, saved in `wonderbook.rex.v1`, one per profile once T10 is Done) and pick which earned gear he wears in a Back-aware sheet. Gear not earned yet shows a dashed outline with `Read 10 more stories`, never a padlock. Rex's name appears in My Trophies and in gear celebration lines. Copy in `src/i18n/en.json`. Playwright on phone and tablet, with a `page.goBack()` check.
 
 ## Done
+
+- [x] **T-READER3b:** Added the 56px `Weird but true!` tap card after Quick facts (reduced-motion safe) and 2-line question hooks on Keep exploring cards; explore spec 183 pass.
 
 - [x] **T14a-4:** Reviewed final 5 Starter stories (megalodon, woolly-mammoth, saber-toothed-cat, chicxulub-asteroid, amber-fossils); all 60 now reviewed, build and grounding checks pass.
 

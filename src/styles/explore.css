@@ -1439,6 +1439,109 @@
   font-size: var(--text-md);
 }
 
+/* ---------- Reader: Weird but true! card (T-READER3b) ---------- */
+
+/* Sits right after Quick facts in the same 640px column. The whole header is
+   a 56px button that flips the fact open and closed on tap. */
+.reader__weird {
+  max-width: 640px;
+  margin: 18px auto 0;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.reader__weird-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reader__weird-toggle:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: -3px;
+}
+
+.reader__weird-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  --medallion-light: var(--jewel-top10-light);
+  --medallion-dark: var(--jewel-top10-dark);
+  --medallion-lip: var(--jewel-top10-lip);
+}
+
+.reader__weird-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.reader__weird-label {
+  flex: 1;
+  min-width: 0;
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader__weird-caret {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--ink-secondary);
+  transition: transform 160ms ease;
+}
+
+.reader__weird-toggle[aria-expanded='true'] .reader__weird-caret {
+  transform: rotate(180deg);
+}
+
+.reader__weird-text {
+  margin: 0;
+  padding: 12px 14px 14px;
+  border-top: 2px solid var(--border-card);
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.45;
+  transform-origin: top center;
+  animation: reader-weird-flip 240ms ease-out both;
+}
+
+@keyframes reader-weird-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-70deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader__weird-caret {
+    transition: none;
+  }
+
+  .reader__weird-text {
+    animation: none;
+  }
+}
+
 /* ---------- Reader: Still a mystery! card (T-READER2) ---------- */
 
 /* Sits in the same 640px column as prose, Word to know and Quick quiz. */
@@ -1795,6 +1898,10 @@
 }
 
 .reader__next-hook {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: var(--ink-secondary);
   font-size: var(--text-base);
   line-height: 1.35;
