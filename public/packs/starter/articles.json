@@ -2921,7 +2921,7 @@
         "Built to protect",
         "Bricks and towers"
       ],
-      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, from 4000 km to 5500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
+      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, between 4000 and 5500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
       "scholarBody": "The Great Wall of China is not one single wall. It is a long series of fortifications built across the northern borders of ancient Chinese states and the later empire. The first walls date to the 7th century BC. In 221 BC, Qin Shi Huang united China and ordered new walls to connect the older defenses. Later dynasties, including the Han and Sui, repaired and extended the system. The best-known sections were built by the Ming dynasty, which ruled from 1368 to 1644.\n\nThe Ming walls stretched a long way across the north. A 2012 survey by China's National Cultural Heritage Administration measured the whole surviving system at 21196.18 km, with the Ming Great Wall alone at 8850 km. Builders tried to use local materials. In mountainous areas they used stone, while in flat plains they used rammed earth. During the Ming period, bricks became common because they were easier to shape and could carry more weight. Up to 25,000 watchtowers are thought to have been built along the wall. Between 1567 and 1570, about 1,200 watchtowers were added under general Qi Jiguang.\n\nWatchtowers were an important part of the defense system. Guards could watch the land and send signals from tower to tower using smoke or fire. The wall also helped control trade and travel along the Silk Road. In 2007, the Great Wall was named one of the New 7 Wonders of the World, and it is a UNESCO World Heritage Site. Today, parts of the wall are worn by weather and time. A 2012 report found that 22% of the Ming Great Wall, or 1961 km, had disappeared. Careful repair and protection now help keep the remaining sections safe.",
       "facts": [
         "The Great Wall is 21196.18 km long in total.",
@@ -3149,7 +3149,7 @@
         {
           "prompt": "What is Petra carved out of?",
           "choices": [
-            "Wood",
+            "Granite",
             "Mud brick",
             "Sandstone"
           ],
@@ -3161,7 +3161,7 @@
           "choices": [
             "The Nabataeans",
             "The Romans",
-            "The Vikings"
+            "The Egyptians"
           ],
           "answer": 0,
           "because": "Petra became the capital of the Nabataean Kingdom."
@@ -3212,7 +3212,7 @@
         "Bridges and arches",
         "Still standing"
       ],
-      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity, with no pumps to push it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It crosses 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired and kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
+      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity, with no pumps to push it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It stands 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired and kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
       "scholarBody": "Roman aqueducts were clever channels that brought fresh water from springs and lakes into cities and towns. Rome's first aqueduct, the Aqua Appia, was built in 312 BC. By the 3rd century AD, the city had eleven aqueducts. Their combined length is estimated at 780 to 800 km, and about 47 km of that ran above ground on stone supports.\n\nThe water moved by gravity alone, so builders had to keep a very gentle downward slope. Conduits were usually flat-bottomed channels about 0.7 m wide and 1.5 m high, buried 0.5 to 1 m below the ground. When a valley blocked the route, builders crossed it with arched bridges called arcades, or used pipes in an inverted siphon. The Pont du Gard in southern France spans the Gardon valley 48.8 m above the river. Its slope is only 34 cm per km, dropping 17 m along its 50 km length.\n\nRoman surveyors used tools such as the chorobates, groma, and dioptra to keep their lines level. In 97 AD, Frontinus served as Rome's water commissioner and wrote a detailed report on the system. Workers cleared debris and mineral buildup from inside the channels and guarded clear corridors around them. Some aqueducts stayed in service for centuries, and the Aqueduct of Segovia in Spain still stands today. In the eastern empire, the longest single conduit, over 240 km, was linked to the Valens Aqueduct of Constantinople.",
       "facts": [
         "Roman aqueducts moved water using gravity alone.",
@@ -3241,14 +3241,14 @@
         "word": "arcade",
         "meaning": "A bridge made of a row of arches that carries an aqueduct."
       },
-      "mystery": "How much water did Rome's aqueducts really carry? Modern estimates range from 520,000 to 1000000 cubic meters a day, and nobody agrees on the exact figure.",
+      "mystery": "How much water did Rome's aqueducts really carry? Modern estimates range from 520,000 to 1,000,000 cubic meters a day, and nobody agrees on the exact figure.",
       "quiz": [
         {
           "prompt": "What did Roman aqueducts use to move water?",
           "choices": [
             "Gravity",
             "Steam",
-            "Electric pumps"
+            "Hand pumps"
           ],
           "answer": 0,
           "because": "Water in Roman aqueducts flowed downhill by gravity alone."
@@ -3309,8 +3309,8 @@
         "Stone walls and terraces",
         "Lost and found"
       ],
-      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has over 150 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
-      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives about 2010 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
+      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
+      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
       "facts": [
         "Machu Picchu sits 2430 m above sea level.",
         "The Inca walls were built from stone without mortar.",
@@ -3327,7 +3327,7 @@
         },
         {
           "label": "Buildings",
-          "value": "More than 150"
+          "value": "About 200"
         },
         {
           "label": "Distance",
@@ -3353,7 +3353,7 @@
         {
           "prompt": "What are the main walls of Machu Picchu made of?",
           "choices": [
-            "Wood",
+            "Concrete",
             "Mud brick",
             "Stone"
           ],
@@ -3365,14 +3365,14 @@
           "choices": [
             "Growing corn",
             "Mining gold",
-            "Building ships"
+            "Making pottery"
           ],
           "answer": 0,
           "because": "The terraces were used for farming corn and potatoes."
         }
       ],
-      "size_it_up": "The 42.5 km Inca Trail takes about eight and a half hours at walking speed.",
-      "weird_but_true": "Most of the staircases at Machu Picchu were carved from a single slab of stone.",
+      "size_it_up": "Machu Picchu sits 2430 m above sea level, about as high as 200 school buses stacked up.",
+      "weird_but_true": "Machu Picchu sits 2430 m high, but it is more than 1000 m lower than the city of Cusco.",
       "guess": {
         "question": "How high is Machu Picchu above sea level?",
         "choices": [
@@ -3406,7 +3406,7 @@
         "Made in workshops",
         "The big dig"
       ],
-      "body": "The Terracotta Army is a group of clay soldiers in China. They stand in long rows near the city of Xi'an. Farmers found them in 1974 while digging a well. The statues are more than 2,000 years old. At least 6,000 more may still wait in the ground.\n\nEach soldier is carefully made of clay. Most are about 2 m tall. No two faces look the same. Artists made the heads, arms, and legs in parts. Then they put the parts together. They added small details to make each face special.\n\nWhen the statues were new, they were painted in bright colors. Today, much of the paint falls off in just four minutes after it meets the dry air. Each soldier once held a real weapon. Today, only some weapons are left. Visitors can see the army in a huge museum over the main pit.",
+      "body": "The Terracotta Army is a group of clay soldiers in China. They stand in long rows near the city of Xi'an. Farmers found them in 1974 while digging a well. The statues are more than 2,000 years old. At least 6,000 more may still wait in the ground.\n\nEach soldier is carefully made of clay. Most are between 1.75 and 2 m tall. No two faces look the same. Artists made the heads, arms, and legs in parts. Then they put the parts together. They added small details to make each face special.\n\nWhen the statues were new, they were painted in bright colors. Today, much of the paint falls off in just four minutes after it meets the dry air. Each soldier once held a real weapon. Today, only some weapons are left. Visitors can see the army in a huge museum over the main pit.",
       "scholarBody": "The Terracotta Army is a collection of life-sized clay statues near Xi'an in Shaanxi, China. They were made for Qin Shi Huang, the first emperor of China. The figures were placed in pits in a careful military formation. More than 8,000 soldiers, 130 chariots, and 520 horses are thought to wait in three main pits. Farmers discovered the site in March 1974 while digging a well about 1.5 km east of the tomb mound. Archaeologists have uncovered more than a thousand figures since then.\n\nEach figure is built from separate parts. Artisans shaped the heads, arms, legs, and torsos in workshops. Then they joined the pieces with clay. Scholars have identified at least ten base facial forms, and clay was added to give every soldier its own expression. The legs may have been made the same way as clay drainage pipes, which suggests an early assembly line. In those days, each workshop had to write its name on the items it made.\n\nThe statues were once painted in bright colors, including red, blue, green, purple, black, and pink. In Xi'an's dry air, the painted coating can curl in fifteen seconds and flake off in just four minutes after it leaves the ground. Many figures still carry traces of color. Over 40,000 bronze weapons have also been found, mostly arrowheads bundled in groups of 100. Scientists have studied the arrowheads to learn how the workshops organized their work. The site is now a UNESCO World Heritage Site and a museum with a roof over the largest pit.",
       "facts": [
         "Farmers found the Terracotta Army in 1974.",
@@ -3424,7 +3424,7 @@
         },
         {
           "label": "Height",
-          "value": "About 2 m"
+          "value": "1.75 to 2 m"
         },
         {
           "label": "Main pit length",
@@ -3448,34 +3448,34 @@
           "because": "Farmers found the clay soldiers while digging a well."
         },
         {
-          "prompt": "How tall is a typical terracotta soldier?",
+          "prompt": "About how tall is a terracotta soldier?",
           "choices": [
-            "2 m",
-            "3 m",
-            "4 m"
+            "About 2 m",
+            "About 3 m",
+            "About 4 m"
           ],
           "answer": 0,
           "because": "Most of the clay soldiers are about 2 m tall."
         },
         {
-          "prompt": "About how many face molds did artists use?",
+          "prompt": "About how many base face shapes have scholars found?",
           "choices": [
-            "2 molds",
-            "10 molds",
-            "40 molds"
+            "At least 4",
+            "At least 10",
+            "At least 40"
           ],
           "answer": 1,
           "because": "Scholars have identified at least ten base facial forms."
         }
       ],
-      "size_it_up": "Each clay soldier is about 2 m tall, taller than a 6 year old and shorter than a giraffe.",
-      "weird_but_true": "Sculptors signed their names in the figures' armpits, where most visitors never look.",
+      "size_it_up": "Each clay soldier is 1.75 to 2 m tall, shorter than a giraffe.",
+      "weird_but_true": "More than 700,000 workers were needed to build the emperor's underground city.",
       "guess": {
         "question": "How many more clay soldiers might still be in the ground?",
         "choices": [
           "At least 6,000",
-          "About 3,000",
-          "About 200"
+          "About 1,000",
+          "About 8,000"
         ],
         "answer": "At least 6,000"
       },

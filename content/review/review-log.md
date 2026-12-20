@@ -35,3 +35,10 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | james-webb-telescope | Fixed L2 orbit wording, mirror glass and 10 nm step wording, young-star and galaxy claims, grounded early-galaxy mystery, replaced distance quiz and guess distractors |
 | 2026-12-20 | europa-ocean | Fixed 100 km total-water-layer wording, surface crater and ocean-life claims, grounded mystery, improved quiz and guess choices and size_it_up |
 | 2026-12-20 | tardigrade | Brought back the frozen for over 30 years fact as weird but true (it is in the source); moved the 300,000 per square meter soil fact into facts in place of a line that repeated the story |
+| 2026-12-20 | great-wall | Fixed Ming wall length wording to between 4000 and 5500 km; all other fields matched the source |
+| 2026-12-20 | pyramids-of-giza | no changes |
+| 2026-12-20 | petra | Replaced silly quiz choices Wood with Granite and The Vikings with The Egyptians; all other fields matched the source |
+| 2026-12-20 | roman-aqueducts | Fixed Pont du Gard height wording, added commas to 1,000,000 and replaced Electric pumps choice with Hand pumps |
+| 2026-12-20 | machu-picchu | Corrected buildings to about 200 and rain to more than 1800 mm, grounded weird but true in higher Cusco, dropped walking speed on mountain trail, fixed quiz choices |
+| 2026-12-20 | terracotta-army | Corrected soldier height to 1.75 to 2 m, reworded face-shape quiz to match source, grounded weird but true in 700,000 workers, grounded guess choices |
+| 2026-12-20 | pompeii | no changes |
