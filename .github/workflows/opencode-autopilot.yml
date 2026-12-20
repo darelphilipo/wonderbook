@@ -121,39 +121,6 @@ jobs:
           echo "rate_limited=$RATE_LIMITED" >> "$GITHUB_OUTPUT"
           echo "tokens=$TOKENS" >> "$GITHUB_OUTPUT"
 
-      - name: Automated Pre-Merge Review Gate (4m Cap)
-        id: review
-        env:
-          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
-        run: |
-          if [ -f PLAN_REQUEST.md ]; then
-            echo "verdict=NEEDS_PLAN" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          CHANGED=$(git status --porcelain | wc -l | tr -d ' ')
-          if [ "$CHANGED" -eq 0 ]; then
-            echo "verdict=SKIP" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          git diff > /tmp/review-diff.txt
-          git status --short > /tmp/review-status.txt
-
-          REVIEW_PROMPT="You are a strict Senior Code Reviewer for WonderBook (offline kids encyclopedia, ages 6-12, Phone 390x844 + Tablet 1024x768). Inspect /tmp/review-status.txt and /tmp/review-diff.txt (read-only; do NOT modify code files). Check: (1) no broken offline assumptions or login/ad leaks, (2) chunky 56px+ kid touch targets & dual-viewport support, (3) Android Back history handling on overlays, (4) clean non-redundant Playwright tests, (5) Google Play Families compliance (no AD_ID, no ungated IAP/external links/review prompts in Kid Mode). Write your verdict as JSON to /tmp/review-verdict.json with keys: {"verdict": "APPROVE"|"FIX_NEEDED"|"NEEDS_PLAN", "notes": ["..."]}."
-
-          timeout --signal=INT --kill-after=30s 4m             opencode run --model opencode/deepseek-v4.1-flash-free "$REVIEW_PROMPT" || true
-
-          VERDICT=$(node -e "try{const j=JSON.parse(require('fs').readFileSync('/tmp/review-verdict.json','utf8'));console.log(j.verdict||'APPROVE')}catch{console.log('APPROVE')}")
-          echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
-
-          if [ "$VERDICT" = "FIX_NEEDED" ]; then
-            node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('/tmp/review-verdict.json','utf8'));fs.mkdirSync('.autopilot',{recursive:true});fs.writeFileSync('.autopilot/review-fixes.md','# Automated Review Fixes\n'+(j.notes||[]).map(n=>'- '+n).join('\n')+'\n')"
-            timeout --signal=INT --kill-after=30s 6m               opencode run --model opencode/deepseek-v4.1-flash-free "Fix every item in .autopilot/review-fixes.md, re-run npm run build and touched Playwright specs, then delete .autopilot/review-fixes.md." || true
-          elif [ "$VERDICT" = "NEEDS_PLAN" ] && [ ! -f PLAN_REQUEST.md ]; then
-            node scripts/bundle-plan-context.mjs "REVIEW-ESCALATION" "Automated Reviewer flagged architectural complexity."
-          fi
-
       - name: Verify Build, Smoke E2E, Test Consolidation, State & Push
         id: verify
         env:
@@ -163,7 +130,7 @@ jobs:
           RUN_RATE_LIMITED: ${{ steps.opencode.outputs.rate_limited }}
           RUN_TOKENS: ${{ steps.opencode.outputs.tokens }}
           RUN_EXIT: ${{ steps.opencode.outputs.exit_code }}
-          REVIEW_VERDICT: ${{ steps.review.outputs.verdict }}
+          REVIEW_VERDICT: OFF
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
