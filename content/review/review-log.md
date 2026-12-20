@@ -34,3 +34,4 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | international-space-station | Replaced ungrounded zero-gravity strength wording with source weak-legs claim, exact expedition year and Cupola facts; expanded scholar and rewritten mystery/quiz |
 | 2026-12-20 | james-webb-telescope | Fixed L2 orbit wording, mirror glass and 10 nm step wording, young-star and galaxy claims, grounded early-galaxy mystery, replaced distance quiz and guess distractors |
 | 2026-12-20 | europa-ocean | Fixed 100 km total-water-layer wording, surface crater and ocean-life claims, grounded mystery, improved quiz and guess choices and size_it_up |
+| 2026-12-20 | tardigrade | Brought back the frozen for over 30 years fact as weird but true (it is in the source); moved the 300,000 per square meter soil fact into facts in place of a line that repeated the story |
