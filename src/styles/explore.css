@@ -267,7 +267,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 7px;
+  /* 6px side padding keeps two-digit counts like `45 stories` compact inside
+     the tile while the webfont is still swapping in (T14a-5). */
+  padding: 0 6px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);

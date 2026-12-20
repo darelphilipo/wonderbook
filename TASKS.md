@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T14a-5 (Switch App to the Starter Stories):** In `src/content/explore.ts`, replace the 12 hard-coded stories in `STARTER_ARTICLES_BASE` with the stories in `public/packs/starter/articles.json`, imported at build time (`import starterPack from '../../public/packs/starter/articles.json'`; this already builds and type-checks). Do not lazy-load or fetch: `STARTER_ARTICLES` must stay a plain array so the 25 places that use it keep working unchanged. Write one small mapper from pack fields to `ExploreArticle`: `word_to_know` to `glossary`, `related_ids` to `related`, photo file `<id>.webp`, and add `weird_but_true`, `guess` and `at_a_glance` as optional fields; the pack has no `scholarQuiz`, so Scholar uses the same quiz. Leave the 15 `dinosaurs` stories out until T14a-5b, so this task shows 45 stories on the 3 existing shelves. Keep the 12 old ids (all are in the pack) so favorites, read history and stars keep working. Update e2e tests that look for old story text to use text from the pack; never skip or delete a test. Dual-viewport tests.
 - [ ] **T14a-5b (Dinosaurs Shelf):** Add `dinosaurs` to `EXPLORE_CATEGORIES` with a teal medallion (`#0F766E -> #14B8A6`), its shelf in `ExploreShelf.tsx` and labels in `en.json`, and include the 15 dinosaur stories from the pack. Dual-viewport tests that the shelf and a dinosaur story open on phone and tablet.
 - [ ] **T9c-4b (Place Explorer Stamps):** Tap a stamp in My stamps to place it on the Field Notebook page; keep it dragged and resized with two fingers, saved with the page strokes and loaded back with the drawing. Dual-viewport tests.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
@@ -26,6 +25,8 @@
 - [ ] **T-ENGAGE3b (Name Your Rex and Pick His Gear):** Do after T-ENGAGE3a. In My Trophies, the kid can rename Rex (letters and spaces only, 12 at most, default `Rex`, saved in `wonderbook.rex.v1`, one per profile once T10 is Done) and pick which earned gear he wears in a Back-aware sheet. Gear not earned yet shows a dashed outline with `Read 10 more stories`, never a padlock. Rex's name appears in My Trophies and in gear celebration lines. Copy in `src/i18n/en.json`. Playwright on phone and tablet, with a `page.goBack()` check.
 
 ## Done
+
+- [x] **T14a-5:** Explore reads 45 Starter stories from the bundled pack; shelf pill fits both fonts and closing a story never re-opens the Time's Up card.
 
 - [x] **T-READER3b:** Added the 56px `Weird but true!` tap card after Quick facts (reduced-motion safe) and 2-line question hooks on Keep exploring cards; explore spec 183 pass.
 

@@ -3379,7 +3379,8 @@ test.describe('WonderBook explore feature', () => {
       expect(chip.badgeWhiteSpace).toBe('nowrap');
       expect(chip.badgePadding).toBeLessThanOrEqual(7.5);
       expect(chip.badgeHeight).toBeLessThanOrEqual(26);
-      expect(chip.badgeWidth).toBeLessThanOrEqual(80);
+      // 90px leaves room for a wider fallback font before Atkinson swaps in.
+      expect(chip.badgeWidth).toBeLessThanOrEqual(90);
       expect(chip.gapFromLabel).toBeGreaterThanOrEqual(-1);
       expect(chip.gapFromLabel).toBeLessThanOrEqual(4);
       expect(chip.leftAlign).toBeLessThanOrEqual(1);

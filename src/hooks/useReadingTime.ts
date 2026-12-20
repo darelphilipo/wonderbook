@@ -50,7 +50,12 @@ export function useReadingTime(reading: boolean): ReadingTime {
   const limitRef = useRef(initial.limitMinutes);
   const lastTickRef = useRef<number | null>(null);
 
-  const flush = useCallback((now: number) => {
+  /**
+   * Saves the seconds read since the last tick. `showTimeUp` stays off for the
+   * bookkeeping flush taken as a story closes: that last step must never pop
+   * the Time's Up card back open right after the kid dismissed it.
+   */
+  const flush = useCallback((now: number, showTimeUp = true) => {
     if (lastTickRef.current === null) return;
     const elapsedMs = now - lastTickRef.current;
     lastTickRef.current = now;
@@ -64,7 +69,7 @@ export function useReadingTime(reading: boolean): ReadingTime {
     const next = recordScreenTime(seconds, limitRef.current, date);
     usedRef.current = next.usedSeconds;
     setUsedSeconds(next.usedSeconds);
-    if (overReadingLimit(next.usedSeconds, limitRef.current)) {
+    if (showTimeUp && overReadingLimit(next.usedSeconds, limitRef.current)) {
       setTimeUp(true);
     }
   }, []);
@@ -72,7 +77,7 @@ export function useReadingTime(reading: boolean): ReadingTime {
   useEffect(() => {
     if (!reading) {
       if (lastTickRef.current !== null) {
-        flush(Date.now());
+        flush(Date.now(), false);
         lastTickRef.current = null;
       }
       return;
@@ -124,7 +129,7 @@ export function useReadingTime(reading: boolean): ReadingTime {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', onPageHide);
       if (lastTickRef.current !== null) {
-        flush(Date.now());
+        flush(Date.now(), false);
         lastTickRef.current = null;
       }
     };
