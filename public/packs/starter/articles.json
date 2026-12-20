@@ -98,6 +98,14 @@
         "ocean",
         "giants",
         "animal-talk"
+      ],
+      "search_words": [
+        "whale",
+        "biggest animal",
+        "ocean",
+        "sea",
+        "mammal",
+        "song"
       ]
     },
     {
@@ -195,6 +203,14 @@
         "ice-and-cold",
         "ocean",
         "survivors"
+      ],
+      "search_words": [
+        "penguin",
+        "bird",
+        "antarctica",
+        "ice",
+        "snow",
+        "south pole"
       ],
       "photoFocus": "35% 25%"
     },
@@ -294,6 +310,13 @@
         "hunters",
         "record-breakers"
       ],
+      "search_words": [
+        "big cat",
+        "fastest",
+        "fast",
+        "running",
+        "africa"
+      ],
       "photoFocus": "65% 55%"
     },
     {
@@ -391,6 +414,15 @@
         "tiny-wonders",
         "animal-talk",
         "builders"
+      ],
+      "search_words": [
+        "bee",
+        "bees",
+        "honey",
+        "insect",
+        "bug",
+        "hive",
+        "flowers"
       ]
     },
     {
@@ -488,6 +520,14 @@
         "ocean",
         "hunters",
         "speed"
+      ],
+      "search_words": [
+        "shark",
+        "jaws",
+        "fish",
+        "ocean",
+        "sea",
+        "teeth"
       ]
     },
     {
@@ -584,6 +624,14 @@
       "tags": [
         "super-powers",
         "water-life"
+      ],
+      "search_words": [
+        "salamander",
+        "amphibian",
+        "mexico",
+        "regrow",
+        "lake",
+        "pet"
       ]
     },
     {
@@ -681,6 +729,14 @@
         "tiny-wonders",
         "super-powers",
         "survivors"
+      ],
+      "search_words": [
+        "water bear",
+        "moss piglet",
+        "tiny",
+        "microscope",
+        "toughest",
+        "space"
       ]
     },
     {
@@ -779,6 +835,14 @@
         "super-powers",
         "colors"
       ],
+      "search_words": [
+        "shrimp",
+        "punch",
+        "colors",
+        "eyes",
+        "ocean",
+        "reef"
+      ],
       "photoFocus": "25% 45%"
     },
     {
@@ -876,6 +940,14 @@
         "strange-bodies",
         "water-life"
       ],
+      "search_words": [
+        "duck bill",
+        "egg",
+        "mammal",
+        "australia",
+        "venom",
+        "river"
+      ],
       "photoFocus": "70% 65%"
     },
     {
@@ -972,6 +1044,15 @@
       "tags": [
         "armor",
         "strange-bodies"
+      ],
+      "search_words": [
+        "scales",
+        "armor",
+        "ants",
+        "anteater",
+        "ball",
+        "africa",
+        "asia"
       ]
     },
     {
@@ -1069,6 +1150,14 @@
         "ocean",
         "giants",
         "deep-mysteries"
+      ],
+      "search_words": [
+        "squid",
+        "kraken",
+        "sea monster",
+        "deep sea",
+        "tentacles",
+        "eyes"
       ]
     },
     {
@@ -1166,6 +1255,14 @@
         "ocean",
         "colors",
         "super-powers"
+      ],
+      "search_words": [
+        "octopus",
+        "disguise",
+        "copycat",
+        "camouflage",
+        "ocean",
+        "tentacles"
       ]
     },
     {
@@ -1264,6 +1361,14 @@
         "ocean",
         "ice-and-cold",
         "animal-talk"
+      ],
+      "search_words": [
+        "unicorn",
+        "tusk",
+        "whale",
+        "arctic",
+        "ice",
+        "horn"
       ]
     },
     {
@@ -1361,6 +1466,15 @@
         "glow-and-light",
         "animal-talk",
         "tiny-wonders"
+      ],
+      "search_words": [
+        "firefly",
+        "lightning bug",
+        "glow",
+        "light",
+        "beetle",
+        "bug",
+        "insect"
       ]
     },
     {
@@ -1458,6 +1572,14 @@
         "tiny-wonders",
         "hunters",
         "colors"
+      ],
+      "search_words": [
+        "spider",
+        "jump",
+        "bug",
+        "eyes",
+        "tiny",
+        "hunter"
       ]
     },
     {
@@ -1555,6 +1677,13 @@
         "planets",
         "ice-and-cold",
         "record-breakers"
+      ],
+      "search_words": [
+        "saturn",
+        "rings",
+        "planet",
+        "ice",
+        "solar system"
       ]
     },
     {
@@ -1651,6 +1780,14 @@
       "tags": [
         "explorers",
         "moon"
+      ],
+      "search_words": [
+        "moon",
+        "astronaut",
+        "apollo",
+        "moon landing",
+        "armstrong",
+        "footprint"
       ],
       "photoFocus": "60% 65%"
     },
@@ -1749,6 +1886,13 @@
         "volcanoes-and-mountains",
         "planets",
         "giants"
+      ],
+      "search_words": [
+        "volcano",
+        "mars",
+        "mountain",
+        "tallest",
+        "red planet"
       ]
     },
     {
@@ -1847,6 +1991,14 @@
         "explorers",
         "planets"
       ],
+      "search_words": [
+        "mars",
+        "rover",
+        "robot",
+        "red planet",
+        "curiosity",
+        "perseverance"
+      ],
       "photoFocus": "70% 60%"
     },
     {
@@ -1943,6 +2095,13 @@
       "tags": [
         "moon",
         "glow-and-light"
+      ],
+      "search_words": [
+        "eclipse",
+        "sun",
+        "moon",
+        "shadow",
+        "dark sky"
       ]
     },
     {
@@ -2040,6 +2199,13 @@
         "planets",
         "storms",
         "giants"
+      ],
+      "search_words": [
+        "jupiter",
+        "red spot",
+        "storm",
+        "biggest planet",
+        "planet"
       ]
     },
     {
@@ -2137,6 +2303,14 @@
         "planets",
         "storms",
         "ice-and-cold"
+      ],
+      "search_words": [
+        "neptune",
+        "diamonds",
+        "rain",
+        "planet",
+        "ice giant",
+        "blue planet"
       ]
     },
     {
@@ -2233,6 +2407,14 @@
       "tags": [
         "explorers",
         "inventions"
+      ],
+      "search_words": [
+        "astronaut",
+        "space suit",
+        "rocket",
+        "floating",
+        "space food",
+        "gravity"
       ],
       "photoFocus": "70% 50%"
     },
@@ -2332,6 +2514,14 @@
         "ice-and-cold",
         "explorers"
       ],
+      "search_words": [
+        "comet",
+        "halley",
+        "tail",
+        "shooting star",
+        "ice",
+        "space"
+      ],
       "photoFocus": "35% 45%"
     },
     {
@@ -2430,6 +2620,14 @@
         "storms",
         "ice-and-cold"
       ],
+      "search_words": [
+        "aurora",
+        "lights",
+        "sky",
+        "colors",
+        "arctic",
+        "sun storm"
+      ],
       "photoFocus": "50% 35%"
     },
     {
@@ -2527,6 +2725,14 @@
         "stars",
         "deep-mysteries",
         "giants"
+      ],
+      "search_words": [
+        "black hole",
+        "gravity",
+        "star",
+        "light",
+        "galaxy",
+        "space"
       ]
     },
     {
@@ -2624,6 +2830,14 @@
         "robots",
         "explorers",
         "record-breakers"
+      ],
+      "search_words": [
+        "voyager",
+        "probe",
+        "spacecraft",
+        "golden record",
+        "farthest",
+        "robot"
       ]
     },
     {
@@ -2721,6 +2935,14 @@
         "explorers",
         "builders",
         "robots"
+      ],
+      "search_words": [
+        "space station",
+        "iss",
+        "astronaut",
+        "orbit",
+        "floating",
+        "lab"
       ]
     },
     {
@@ -2818,6 +3040,14 @@
         "robots",
         "stars",
         "inventions"
+      ],
+      "search_words": [
+        "telescope",
+        "webb",
+        "jwst",
+        "stars",
+        "galaxy",
+        "mirror"
       ]
     },
     {
@@ -2915,6 +3145,14 @@
         "ocean",
         "ice-and-cold",
         "moon"
+      ],
+      "search_words": [
+        "europa",
+        "jupiter",
+        "moon",
+        "ocean",
+        "ice",
+        "alien life"
       ]
     },
     {
@@ -3013,6 +3251,14 @@
         "record-breakers",
         "ancient-wonders"
       ],
+      "search_words": [
+        "wall",
+        "china",
+        "chinese",
+        "longest",
+        "wall of china",
+        "guards"
+      ],
       "photoFocus": "65% 50%"
     },
     {
@@ -3110,6 +3356,14 @@
         "builders",
         "ancient-wonders",
         "deep-mysteries"
+      ],
+      "search_words": [
+        "pyramid",
+        "egypt",
+        "pharaoh",
+        "sphinx",
+        "tomb",
+        "desert"
       ]
     },
     {
@@ -3207,6 +3461,14 @@
         "builders",
         "ancient-wonders",
         "colors"
+      ],
+      "search_words": [
+        "petra",
+        "jordan",
+        "rock city",
+        "desert",
+        "carved",
+        "treasury"
       ]
     },
     {
@@ -3304,6 +3566,14 @@
         "builders",
         "water-life",
         "ancient-wonders"
+      ],
+      "search_words": [
+        "aqueduct",
+        "rome",
+        "romans",
+        "bridge",
+        "water",
+        "arches"
       ]
     },
     {
@@ -3401,6 +3671,14 @@
         "builders",
         "ancient-wonders",
         "volcanoes-and-mountains"
+      ],
+      "search_words": [
+        "inca",
+        "peru",
+        "mountain",
+        "lost city",
+        "andes",
+        "ruins"
       ]
     },
     {
@@ -3497,6 +3775,14 @@
       "tags": [
         "ancient-wonders",
         "builders"
+      ],
+      "search_words": [
+        "soldiers",
+        "statues",
+        "china",
+        "emperor",
+        "warriors",
+        "clay"
       ]
     },
     {
@@ -3594,6 +3880,15 @@
         "volcanoes-and-mountains",
         "ancient-wonders",
         "deep-mysteries"
+      ],
+      "search_words": [
+        "volcano",
+        "vesuvius",
+        "ash",
+        "rome",
+        "romans",
+        "eruption",
+        "lost city"
       ]
     },
     {
@@ -3692,6 +3987,14 @@
         "ocean",
         "builders"
       ],
+      "search_words": [
+        "vikings",
+        "viking",
+        "ship",
+        "boat",
+        "sailing",
+        "norse"
+      ],
       "photoFocus": "40% 50%"
     },
     {
@@ -3788,6 +4091,14 @@
       "tags": [
         "ancient-wonders",
         "deep-mysteries"
+      ],
+      "search_words": [
+        "mummy",
+        "egypt",
+        "pharaoh",
+        "tomb",
+        "wrapped",
+        "pyramid"
       ]
     },
     {
@@ -3884,6 +4195,14 @@
       "tags": [
         "armor",
         "colors"
+      ],
+      "search_words": [
+        "samurai",
+        "japan",
+        "warrior",
+        "helmet",
+        "sword",
+        "armor"
       ]
     },
     {
@@ -3981,6 +4300,14 @@
         "ancient-wonders",
         "deep-mysteries",
         "builders"
+      ],
+      "search_words": [
+        "stones",
+        "stone circle",
+        "england",
+        "britain",
+        "mystery",
+        "sun"
       ]
     },
     {
@@ -4078,6 +4405,14 @@
         "ancient-wonders",
         "deep-mysteries",
         "ocean"
+      ],
+      "search_words": [
+        "moai",
+        "statues",
+        "heads",
+        "rapa nui",
+        "island",
+        "stone heads"
       ]
     },
     {
@@ -4175,6 +4510,14 @@
         "ancient-wonders",
         "speed",
         "record-breakers"
+      ],
+      "search_words": [
+        "olympics",
+        "greece",
+        "greek",
+        "sports",
+        "race",
+        "games"
       ]
     },
     {
@@ -4273,6 +4616,14 @@
         "inventions",
         "explorers"
       ],
+      "search_words": [
+        "airplane",
+        "plane",
+        "wright brothers",
+        "flying",
+        "flight",
+        "first flight"
+      ],
       "photoFocus": "45% 40%"
     },
     {
@@ -4369,6 +4720,14 @@
       "tags": [
         "builders",
         "armor"
+      ],
+      "search_words": [
+        "knight",
+        "castle",
+        "armor",
+        "sword",
+        "middle ages",
+        "horse"
       ]
     },
     {
@@ -4459,6 +4818,14 @@
         "hunters",
         "giants",
         "fossils"
+      ],
+      "search_words": [
+        "t rex",
+        "trex",
+        "dino",
+        "dinosaur",
+        "king",
+        "meat eater"
       ],
       "hook": "What was it like to chomp right through bone?",
       "body": "Tyrannosaurus rex was a huge meat-eating dinosaur. It lived about 66 million years ago. Its name means king tyrant lizard. It walked on two strong legs and had a long, heavy tail. Its arms were short, with two clawed fingers. It was about 12 meters long and stood about 4 meters tall.\n\nT. rex had a big skull and very strong jaws. Its bite was twice as strong as a hippo bite. Its teeth were thick and curved. The biggest tooth found was about 30 centimeters long. With this bite, it could break the bones of smaller dinosaurs.\n\nScientists have found more than 30 T. rex skeletons. Their fossil bones are kept in museums. One of the best skeletons is named Sue. Sue was found in 1990. Another one, named Scotty, may be the biggest. T. rex lived in western North America. It vanished at the end of the age of dinosaurs.",
@@ -4555,6 +4922,14 @@
       "tags": [
         "armor",
         "fossils"
+      ],
+      "search_words": [
+        "three horns",
+        "horns",
+        "dino",
+        "dinosaur",
+        "frill",
+        "plant eater"
       ],
       "hook": "Which dinosaur had a giant bony shield on its head?",
       "body": "Triceratops was a big plant-eating dinosaur. Its name means three horned face. It had one small horn on its nose and two long horns above its eyes. It also had a huge bony frill behind its head. Triceratops was about 9 meters long and 3 meters tall. It weighed about 12 tonnes.\n\nTriceratops had a strong beak. Its jaws held rows of teeth packed close together. It used them to grind tough plants. Its frill was solid bone, with no holes like other horned dinosaurs had. The frill may have helped it show off or stay cool.\n\nTriceratops lived in North America near the end of the age of dinosaurs. Scientists have found many of its fossils. In one place, they found 47 skulls in just ten years. One skull was 2.5 meters long. That is almost a third of the whole animal. Triceratops was one of the last dinosaurs before the big extinction.",
@@ -4653,6 +5028,14 @@
         "strange-bodies",
         "fossils"
       ],
+      "search_words": [
+        "plates",
+        "spikes",
+        "tail",
+        "dino",
+        "dinosaur",
+        "plant eater"
+      ],
       "hook": "Why did Stegosaurus have two rows of plates on its back?",
       "body": "Stegosaurus was a plant-eating dinosaur with a strange back. It had two rows of big, kite-shaped plates. The plates stood up along its spine. It also had long spikes on its tail. Stegosaurus was about 7 to 9 meters long. It weighed up to about 6.9 tonnes.\n\nStegosaurus had a small head and a beak, but no front teeth. Its back legs were longer than its front legs. So its head stayed close to the ground, and it ate low plants. Its brain was small. People once said it was the size of a walnut, but it was really bigger than that.\n\nStegosaurus lived about 155 to 145 million years ago in western North America. Scientists have found more than 80 skeletons. The bones show that the plates stood on edge, not flat like roof tiles. Its name means roofed lizard, because people first thought the plates lay flat. It is one of the most easily recognized dinosaurs.",
       "scholarBody": "Stegosaurus was a large, four-legged plant eater from the Late Jurassic, approximately 155 to 145 million years ago. Its fossils come from the western United States and Portugal. Most adults measured approximately 7 to 9 meters in length and weighed up to about 6.9 tonnes. Its most famous features are the double row of upright, kite-shaped plates along its back and the long spikes near the end of its tail.\n\nThe plates were not attached to the skeleton. They grew from the skin. Scientists have found between 17 and 22 plates on one animal. Stegosaurus had a small head, a beak, and no front teeth. Its back legs were longer than its front legs, so it fed on low bushes and shrubs. Its brain was small compared with its body, but the old story that it was the size of a walnut is not true.\n\nScientists have argued about what the plates were for. Most now think they were mainly for display, and perhaps also helped the animal control its heat. The tail spikes were probably used for defense. Stegosaurus was named in 1877 by Othniel Charles Marsh. More than 80 individual animals have been found. The name Stegosaurus means roofed lizard, because Marsh first thought the plates lay flat like roof tiles.",
@@ -4748,6 +5131,14 @@
         "giants",
         "record-breakers",
         "fossils"
+      ],
+      "search_words": [
+        "long neck",
+        "dino",
+        "dinosaur",
+        "tallest",
+        "plant eater",
+        "giant"
       ],
       "hook": "How high could Brachiosaurus reach when it stretched up its neck?",
       "body": "Brachiosaurus was a huge plant eater. Its name means arm lizard. Its front legs were longer than its back legs. Most other dinosaurs had longer back legs. Brachiosaurus was about 25 meters long. It could reach 16 meters high.\n\nIts long neck let it reach leaves high in the trees. It ate tall plants like conifers and cycads. Its teeth were peg-shaped and good for stripping leaves. Brachiosaurus was a sauropod. Sauropods are dinosaurs with long necks and long tails.\n\nBrachiosaurus lived in the Upper Jurassic period. Its fossils have been found in North America and Asia. It walked on four thick legs. Its huge size helped keep it safe. A Brachiosaurus skeleton in Berlin is the tallest complete dinosaur skeleton.",
@@ -4846,6 +5237,14 @@
         "speed",
         "fossils"
       ],
+      "search_words": [
+        "raptor",
+        "dino",
+        "dinosaur",
+        "feathers",
+        "claw",
+        "fast"
+      ],
       "hook": "Could a small dinosaur really have feathers?",
       "body": "Velociraptor was a small, fast dinosaur with feathers. It was about 1.5 to 2 meters long. It stood about 0.5 meters tall at its hip. It had a long tail and a narrow head. Its body was light and built for quick moves.\n\nVelociraptor had a curved claw on each foot. The big claw was about 6.5 centimeters long. It also had smaller claws on its hands. Its body was warm blooded, and its skin was covered in feathers. Even so, it could not fly.\n\nVelociraptor lived about 75 to 71 million years ago in Asia. Scientists first found its fossils in the Gobi Desert in 1922. One famous fossil shows a Velociraptor and a Protoceratops together. Velociraptor was a meat eater.",
       "scholarBody": "Velociraptor was a small, lightly built meat-eating dinosaur from the Late Cretaceous, about 75 to 71 million years ago. It was a dromaeosaur, a group of dinosaurs known for a large curved claw on each foot. Adults were about 1.5 to 2 meters long and stood about 0.5 meters tall at the hip. Fossils have been found in Mongolia and northern China.\n\nThe sickle-shaped claw on each foot was about 6.5 centimeters long. Velociraptor also had smaller claws on its hands. Its bones were light, and its body was warm blooded. Scientists found quill knobs on the forearm of a Velociraptor from Mongolia. These bumps show where feathers were anchored, so Velociraptor was covered in feathers. It could not fly.\n\nThe first Velociraptor fossils were found in the Gobi Desert of Mongolia in 1922. In 1971, a famous fossil was found with a Velociraptor and a Protoceratops together. Several species are known, including V. mongoliensis from Mongolia and V. osmolskae from China. The area where they lived was dry, with sand dunes and occasional streams. Velociraptor probably used its feathers for display or for covering its nest. Its light body and long legs suggest it could move quickly.",
@@ -4941,6 +5340,14 @@
         "hunters",
         "water-life",
         "giants"
+      ],
+      "search_words": [
+        "sail",
+        "swimming",
+        "dino",
+        "dinosaur",
+        "fish eater",
+        "river"
       ],
       "hook": "Could a giant hunter bigger than T. rex have fished in rivers?",
       "body": "Spinosaurus was a giant dinosaur that lived in North Africa about 100 to 94 million years ago. It was one of the longest meat eaters that ever walked on land. Scientists think it grew up to 14 meters long and weighed about 7.4 metric tons. It had a long, narrow head like a crocodile.\n\nA tall sail stood on Spinosaurus’s back. The sail was about two meters high. Scientists have made a few guesses about why it was there. Some think it helped Spinosaurus look big or show off. Others think it helped keep its body cool. The idea that it trapped warmth is not likely.\n\nSpinosaurus lived near rivers and muddy flats. Its nostrils sat on top of its head, so it could dip its snout in water. It ate fish and may have grabbed them like a giant heron. Its first bones were found in Egypt in 1912. Ernst Stromer described them in 1915.",
@@ -5038,6 +5445,14 @@
         "tiny-wonders",
         "fossils"
       ],
+      "search_words": [
+        "four wings",
+        "feathers",
+        "dino",
+        "dinosaur",
+        "flying",
+        "bird"
+      ],
       "hook": "What surprising meals did a tiny dinosaur eat?",
       "body": "Microraptor was one of the smallest dinosaurs that ever lived. It lived in China about 125 million years ago. Its body was only about 77 centimeters long, and its wings opened about 88 centimeters across. It could climb and glide.\n\nMicroraptor had four wings. Long flight feathers grew on its arms and legs, so it looked like it had two pairs of wings. It also had a fan of feathers on the end of its tail. The tail fan helped it stay steady in the air. Most scientists think it could glide from tree to tree. Some think it could even flap its wings for short bursts of flight.\n\nMicroraptor ate small animals. Fossils show it swallowed a bird, a fish, and a small mammal. It probably caught them in trees and near water. Over 300 specimens have been found. In 2012, scientists looked at a fossil and found that Microraptor was probably shiny black.",
       "scholarBody": "Microraptor was a small, four-winged dinosaur from the Early Cretaceous of Liaoning, China. Its fossils come from the Jiufotang Formation and date to about 125 to 120 million years ago. Scientists have named three species, though many researchers now think they all belong to one species, Microraptor zhaoianus. Adults were only 42 to 83 centimeters long. That makes it one of the smallest known dinosaurs that was not a bird. One well-known specimen is about 77 centimeters long, with a wingspan of about 88 centimeters.\n\nUnlike most dinosaurs, Microraptor had long flight feathers on both its arms and its legs. Scientist Xu Xing called it a four-winged dinosaur in 2003. The feathers formed separate surfaces that could catch air. One study tested a biplane model, where the front and back wings sat at different levels. In that model, Microraptor leaped from a perch, swooped down in a deep curve, and lifted again to land on another tree. Later computer models suggested that it could also flap its wings for powered flight. Some scientists argue its shoulder joints would not allow a full wing stroke, so the question is still open.\n\nMicroraptor was a hunter that ate many kinds of food. One fossil held the bones of a small bird, and another held fish scales. A third specimen kept a small mammal inside its body. These finds show that Microraptor ate many kinds of prey, including fish, mammals, lizards, and birds. In 2012, researchers studied fossil pigment cells and found that Microraptor had glossy black feathers that shimmered in the light. In 2010, reports noted more than 300 undescribed specimens in museum collections. Its feathers may have been used for display or for gliding.",
@@ -5133,6 +5548,14 @@
       "tags": [
         "armor",
         "fossils"
+      ],
+      "search_words": [
+        "club tail",
+        "armor",
+        "tank",
+        "dino",
+        "dinosaur",
+        "spikes"
       ],
       "hook": "How did a slow dinosaur stay safe from hungry meat eaters?",
       "body": "Ankylosaurus was a dinosaur covered in armor. It lived about 70 to 66 million years ago in North America. It was about 8 meters long and about 1.4 meters tall at the hips. It walked on four legs and ate plants, probably ferns and low bushes.\n\nIts back and sides were covered in thick plates of bone. These plates are called osteoderms. A hard layer of keratin sat on top of them. The plates came in many shapes, from flat slabs to small round knobs. Ankylosaurus also had a bony club at the end of its tail. The club was heavy bone. It could swing the club to scare or hurt a predator.\n\nScientists have never found a complete Ankylosaurus skeleton. The first fossils were found in Montana in 1906. Barnum Brown named the dinosaur in 1908. Its name means fused lizard. Many of its bones were fused together, which made them strong. It lived alongside Tyrannosaurus and Triceratops.",
@@ -5230,6 +5653,14 @@
         "giants",
         "record-breakers"
       ],
+      "search_words": [
+        "pterosaur",
+        "pterodactyl",
+        "flying reptile",
+        "wings",
+        "biggest flyer",
+        "flying"
+      ],
       "hook": "Could the biggest animal that ever flew really get off the ground?",
       "body": "Quetzalcoatlus was a giant pterosaur, not a dinosaur. It lived about 68 to 66 million years ago in North America. When it stood on the ground, it was as tall as a giraffe. Its wings opened very wide, maybe 10 to 12 meters across. Yet its body was light.\n\nA college student named Douglas Lawson found the first fossil in 1971. He was in Big Bend National Park in Texas. He saw a hollow bone sticking out of a rock. It looked like a bird bone, so he dug with his teacher. They found many arm and wing bones. The rest of the animal has never been found.\n\nQuetzalcoatlus had a long neck and a long beak with no teeth. Its food is still a puzzle. Some scientists think it skimmed fish from the water. Others think it walked on land and grabbed small animals. Its flying is also debated. Most scientists now think it could fly.",
       "scholarBody": "Quetzalcoatlus was a giant azhdarchid pterosaur from the Late Cretaceous of North America. It lived during the Maastrichtian age, about 68 to 66 million years ago, and its fossils come from the Javelina Formation in Big Bend National Park, Texas. It is often called the largest flying animal ever discovered. Estimates of its wingspan have changed over the years, and recent work suggests a span of about 10 to 12 meters. When it stood on the ground, it was about as tall as a giraffe.\n\nThe first fossils were found in 1971 by Douglas Lawson, a graduate student at the University of Texas. He spotted a hollow bone sticking out of a rock in Big Bend National Park. Its hollow structure suggested that it belonged to a flying reptile. Lawson named the genus in 1975. The name Quetzalcoatlus comes from Quetzalcoatl, the Aztec feathered serpent god, and the species name honors aircraft designer Jack Northrop. In 2021, scientists named a second species, Quetzalcoatlus lawsoni.\n\nScientists have debated what Quetzalcoatlus ate. One early idea was that it skimmed fish from the water like some modern birds. Later research suggested that its beak was not built for skimming. Instead, it may have hunted small prey on the ground, much like a stork. Its long neck and beak would have helped it grab animals from above. A smaller species, Q. lawsoni, may have lived near lakes and eaten small water animals. Its flight is also debated, though most researchers think such a large pterosaur could still fly.",
@@ -5324,6 +5755,14 @@
       "tags": [
         "strange-bodies",
         "fossils"
+      ],
+      "search_words": [
+        "claws",
+        "long claws",
+        "dino",
+        "dinosaur",
+        "plant eater",
+        "feathers"
       ],
       "hook": "Why did a plant-eating dinosaur have giant scythe-like claws?",
       "body": "Therizinosaurus was a huge dinosaur from Asia. It lived at the very end of the time of the dinosaurs. It could grow up to 9 meters long and 4 meters tall. It had three huge claws on each hand. Each claw was about 90 centimeters long. That is longer than a ruler!\n\nTherizinosaurus had a long neck and a wide belly. It walked on two legs. Its arms were strong and its hands looked like scythes. Most scientists think it ate plants. It used its long neck to reach leaves high in trees. Its claws may have pulled branches closer to its mouth.\n\nThe first Therizinosaurus bones were found in 1948 in the Gobi Desert. They were named in 1954 by Evgeny Maleev. At first, no one knew what kind of animal it was. Maleev thought the bones came from a giant turtle-like reptile. Later finds showed it was a theropod dinosaur.",
@@ -5421,6 +5860,14 @@
         "giants",
         "hunters"
       ],
+      "search_words": [
+        "shark",
+        "giant shark",
+        "teeth",
+        "ocean",
+        "prehistoric",
+        "fossil"
+      ],
       "hook": "How big was the biggest shark that ever swam?",
       "body": "Long ago, a giant shark called Megalodon swam in the oceans. Its name means big tooth. It lived about 23 to 3.6 million years ago. Scientists think it was one of the largest sharks ever. It may have grown about 20 meters long. Scientists once thought it was a huge great white shark.\n\nMegalodon had very big teeth. Some teeth were over 18 centimeters long. They were thick and strong. They helped the shark grab prey and break bone. Megalodon likely hunted whales, seals and sea turtles. Its young lived in warm coastal water and ate fish and small whales.\n\nFor a long time, people found Megalodon teeth but did not know what they were. In 1667, a scientist named Nicolaus Steno showed that the teeth came from a giant shark. Today, scientists study Megalodon teeth to learn more about this huge hunter.",
       "scholarBody": "Otodus megalodon was a giant mackerel shark that lived about 23 to 3.6 million years ago, from the Early Miocene to the Early Pliocene. Its name means big tooth. Scientists once thought it was a close relative of the great white shark, but today it is grouped with the extinct family Otodontidae. Its fossil record is patchy, mostly teeth and vertebrae, so its exact body shape and maximum length remain uncertain. Some estimates put it near 20 meters long, while others suggest around 14 meters.\n\nMegalodon had thick, strong teeth that were among the largest ever found, some over 18 centimeters long. Their shape worked for grabbing prey and breaking bone, and its large jaws may have exerted a powerful bite. It probably hunted large sea animals such as whales, seals and sea turtles. Young sharks lived in warm coastal waters and fed on fish and small whales. It also shared the seas with whale-eating whales such as Livyatan.\n\nOcean cooling and falling sea levels during the start of the ice ages may have reduced its food and nursery areas. Megalodon went extinct around 3.6 million years ago. People have collected its fossil teeth since ancient times. In 1667, the scientist Nicolaus Steno argued that they came from giant sharks, helping early fossil science grow.",
@@ -5516,6 +5963,14 @@
         "ice-and-cold",
         "giants",
         "fossils"
+      ],
+      "search_words": [
+        "mammoth",
+        "elephant",
+        "ice age",
+        "tusks",
+        "fur",
+        "prehistoric"
       ],
       "hook": "What kind of giant elephant lived in the ice ages?",
       "body": "Long ago, woolly mammoths walked across the cold north. They lived during the ice ages. They were large elephants with long, curved tusks. Woolly mammoths are now extinct. Their closest living relatives are Asian elephants.\n\nWoolly mammoths had thick fur to keep warm. They had long outer hair and a short, woolly undercoat. Their ears were small and their tails were short. Male mammoths were about 2.67 to 3.49 meters tall at the shoulder. They weighed about 3.9 to 8.2 metric tons. A newborn calf weighed about 90 kilograms.\n\nWoolly mammoths ate grasses and other plants. They used their tusks and trunks to find food. People lived alongside them and hunted them for food. The last mammoths lived on a small island in the Arctic. They were gone about 4,000 years ago.",
@@ -5614,6 +6069,14 @@
         "ice-and-cold",
         "fossils"
       ],
+      "search_words": [
+        "sabertooth",
+        "saber tooth",
+        "tiger",
+        "big cat",
+        "ice age",
+        "fangs"
+      ],
       "hook": "What cat had giant teeth like blades?",
       "body": "Smilodon is the famous saber-toothed cat. It was not closely related to modern tigers. It lived in the Americas during the ice age. It had very long, blade-like upper teeth. Its longest teeth could reach about 28 centimeters long.\n\nSmilodon was about the size of a lion, but it was stronger and heavier. Its front legs were very strong and its tail was short. Its mouth could open very wide. It was an ambush hunter, so it probably hid in bushes and jumped out at prey. Its strong arms held prey still before it used its teeth.\n\nSmilodon hunted big plant eaters like bison and camels. Many Smilodon bones come from the La Brea Tar Pits in Los Angeles. Sticky tar trapped animals there long ago. Those bones help scientists learn how Smilodon lived. Smilodon is now extinct.",
       "scholarBody": "Smilodon was a genus of extinct saber-toothed cat that lived in the Americas from about 2.5 million to 8,200 years ago. Three species are recognized today: S. gracilis, S. fatalis and S. populator. Although it is often called the saber-toothed tiger, it was not closely related to modern tigers or other living cats. It belonged to the extinct subfamily Machairodontinae, which split from the ancestors of living cats about 20 million years ago.\n\nSmilodon was more heavily built than any modern cat, with strong forelimbs and a short tail. Its upper canine teeth were exceptionally long, reaching about 28 centimeters in the largest species, S. populator. The teeth were slender and fragile, so scientists think Smilodon held its prey still with its forelegs and then used its teeth for a precise bite. The teeth of S. fatalis reached full size in 18 months, growing about 7 millimeters each month. It was likely an ambush hunter that lived in forests and bushes, and it probably could not run very fast.\n\nIn North America it hunted large plant eaters such as bison and camels. Hundreds of Smilodon fossils have come from the La Brea Tar Pits in Los Angeles, forming the largest collection of its kind. Scientists still debate whether Smilodon lived alone or in groups. It went extinct as part of the end-Pleistocene extinction event, and its reliance on large animals may have been one cause.",
@@ -5711,6 +6174,14 @@
         "stars",
         "survivors"
       ],
+      "search_words": [
+        "asteroid",
+        "meteor",
+        "extinction",
+        "crater",
+        "dino",
+        "dinosaurs"
+      ],
       "hook": "How did scientists find a giant crater nobody could see?",
       "body": "A huge crater hides under the Yucatán Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide, and it is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth, but it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
       "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
@@ -5806,6 +6277,14 @@
         "fossils",
         "tiny-wonders",
         "deep-mysteries"
+      ],
+      "search_words": [
+        "amber",
+        "fossil",
+        "insect",
+        "bug",
+        "trapped",
+        "tree sap"
       ],
       "hook": "How did a tiny bug end up inside a stone?",
       "body": "Amber is old tree resin that has hardened over time. Resin is sticky stuff that comes out of some trees. It is not tree sap or gum. Most amber is 30 to 90 million years old. The oldest amber is about 345 million years old. It was found in the United States.\n\nLong ago, a tiny bug might land in sticky resin. More resin fell on top of it. Over millions of years, the resin hardened into amber. Amber can hold insects, spiders and even small frogs. Often only an empty hollow is left. Amber keeps small parts of ancient life that would otherwise be lost.\n\nAmber can hold a small static electric charge. The word electricity is linked to amber. People have used amber for jewelry for a very long time. Most of the world's amber comes from the Baltic Sea area. People still find new pieces of amber today.",
