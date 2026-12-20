@@ -42,3 +42,6 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | machu-picchu | Corrected buildings to about 200 and rain to more than 1800 mm, grounded weird but true in higher Cusco, dropped walking speed on mountain trail, fixed quiz choices |
 | 2026-12-20 | terracotta-army | Corrected soldier height to 1.75 to 2 m, reworded face-shape quiz to match source, grounded weird but true in 700,000 workers, grounded guess choices |
 | 2026-12-20 | pompeii | no changes |
+| 2026-12-20 | viking-longships | Unified Gokstad length to about 23 m, removed ungrounded 7:1 ratio, grounded Atlantic replica wording, and tied the longship mystery to the source |
+| 2026-12-20 | ancient-egyptian-mummies | Grounded coffin, X-ray science, wrapping and shabti wording; rewrote mystery around the source's Predynastic no-writing question |
+| 2026-12-20 | samurai-armor | Removed ungrounded museum line and fixed lifetimes comparison, grounded armor ranks, tea meetings and women's defense, fixed bushido and quiz choices |
