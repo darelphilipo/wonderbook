@@ -51,6 +51,21 @@ export function useReadingTime(reading: boolean): ReadingTime {
   const lastTickRef = useRef<number | null>(null);
 
   /**
+   * T-FIX40: re-read the saved total so a new local day starts at zero even
+   * when the app stayed open all night (common on Android tablets). Without
+   * this, yesterday's seconds kept the kid locked out the next morning.
+   */
+  const syncUsed = useCallback(() => {
+    const stored = loadScreenTime();
+    usedRef.current = stored.usedSeconds;
+    setUsedSeconds(stored.usedSeconds);
+    if (!overReadingLimit(stored.usedSeconds, limitRef.current)) {
+      setTimeUp(false);
+    }
+    return stored;
+  }, []);
+
+  /**
    * Saves the seconds read since the last tick. `showTimeUp` stays off for the
    * bookkeeping flush taken as a story closes: that last step must never pop
    * the Time's Up card back open right after the kid dismissed it.
@@ -83,6 +98,8 @@ export function useReadingTime(reading: boolean): ReadingTime {
       return;
     }
 
+    // A story can start on a brand new day, so read the saved total first.
+    syncUsed();
     if (overReadingLimit(usedRef.current, limitRef.current)) {
       setTimeUp(true);
       return;
@@ -110,13 +127,14 @@ export function useReadingTime(reading: boolean): ReadingTime {
         // time never counts as reading minutes.
         lastTickRef.current = null;
         stopTimer();
-      } else if (
-        lastTickRef.current === null &&
-        !overReadingLimit(usedRef.current, limitRef.current)
-      ) {
-        // Re-anchor on return without adding the hidden gap.
-        lastTickRef.current = Date.now();
-        startTimer();
+      } else if (lastTickRef.current === null) {
+        // Re-anchor on return without adding the hidden gap, and pick up a
+        // fresh day's saved total first (T-FIX40).
+        syncUsed();
+        if (!overReadingLimit(usedRef.current, limitRef.current)) {
+          lastTickRef.current = Date.now();
+          startTimer();
+        }
       }
     };
     const onPageHide = () => flush(Date.now());
@@ -133,7 +151,24 @@ export function useReadingTime(reading: boolean): ReadingTime {
         lastTickRef.current = null;
       }
     };
-  }, [reading, flush]);
+  }, [reading, flush, syncUsed]);
+
+  // T-FIX40: with no story open there is no reading timer listening, so an app
+  // left open past midnight (or resumed the next morning) also re-reads the
+  // saved day here. An active reading timer keeps its own live count.
+  useEffect(() => {
+    const syncOnReturn = () => {
+      if (document.visibilityState === 'hidden') return;
+      if (lastTickRef.current !== null) return;
+      syncUsed();
+    };
+    document.addEventListener('visibilitychange', syncOnReturn);
+    window.addEventListener('focus', syncOnReturn);
+    return () => {
+      document.removeEventListener('visibilitychange', syncOnReturn);
+      window.removeEventListener('focus', syncOnReturn);
+    };
+  }, [syncUsed]);
 
   const setLimitMinutes = useCallback((nextLimit: ScreenTimeLimit) => {
     saveScreenTimeLimit(nextLimit);
@@ -144,10 +179,12 @@ export function useReadingTime(reading: boolean): ReadingTime {
   }, []);
 
   const forceTimeUp = useCallback(() => {
+    // Re-read first: on a new day the kid is allowed to read again.
+    syncUsed();
     if (overReadingLimit(usedRef.current, limitRef.current)) {
       setTimeUp(true);
     }
-  }, []);
+  }, [syncUsed]);
 
   const dismissTimeUp = useCallback(() => setTimeUp(false), []);
 

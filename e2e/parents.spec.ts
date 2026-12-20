@@ -1398,6 +1398,62 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('a screen-time limit used up yesterday does not block reading today', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey: '2026-12-17',
+          usedSeconds: 16 * 60,
+        }),
+      );
+      // Quiet the badge cards this read would otherwise queue.
+      if (window.localStorage.getItem('wonderbook.badges.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-16', 'first-star': '2026-12-16' },
+          celebrated: ['first-story', 'first-star'],
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    const openWhale = () =>
+      page
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+
+    // On the same day the used-up limit still pauses reading.
+    await openWhale();
+    await expect(timeUp).toBeVisible();
+    await expect(reader).toBeHidden();
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+
+    // A tablet left open all night comes back on a brand new day. No restart
+    // is needed: the app re-reads the saved day and the kid can read again.
+    await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await openWhale();
+    await expect(reader).toBeVisible();
+    await expect(timeUp).toBeHidden();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('full attribution modal explains CC BY-SA text and media licenses behind the gate', async ({
     page,
   }, testInfo) => {
@@ -1745,5 +1801,89 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       freshPage.getByRole('heading', { level: 1, name: copy.setup.title }),
     ).toBeVisible();
     await freshPage.close();
+  });
+
+  test('local data reset waits for saved drawings before it finishes', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    // Save one Notebook drawing, which earns First Drawing.
+    const tabbar = page.getByRole('navigation', { name: copy.tabs.label });
+    await tabbar
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    const notebook = page.locator('[data-notebook]');
+    await expect(notebook).toBeVisible();
+    await expect(notebook).toHaveAttribute('data-notebook-migrated', 'true');
+    const canvas = page.locator('[data-notebook-canvas]');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = (await canvas.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.55, {
+      steps: 6,
+    });
+    await page.mouse.up();
+    const status = page.locator('[data-notebook-status]');
+    await expect(status).toHaveAttribute('data-notebook-status', 'saving');
+    await expect(status).toHaveAttribute('data-notebook-status', 'saved');
+    await page.locator('[data-notebook-new]').click();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '0',
+    );
+
+    const savedPageCount = () =>
+      page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            const request = indexedDB.open('wonderbook-notebook');
+            request.onerror = () => resolve(-1);
+            request.onsuccess = () => {
+              const db = request.result;
+              if (!db.objectStoreNames.contains('pages')) {
+                db.close();
+                resolve(0);
+                return;
+              }
+              const countRequest = db
+                .transaction('pages', 'readonly')
+                .objectStore('pages')
+                .count();
+              countRequest.onsuccess = () => {
+                resolve(countRequest.result);
+                db.close();
+              };
+              countRequest.onerror = () => {
+                resolve(-1);
+                db.close();
+              };
+            };
+          }),
+      );
+    await expect.poll(savedPageCount).toBe(1);
+
+    // Reset from Parents' Corner: the saved drawing is gone before the app
+    // returns to setup, so First Drawing can never be re-awarded from it.
+    await unlockParents(page);
+    await page.locator('[data-parents-reset-button]').click();
+    await page.locator('[data-parents-reset-confirm-button]').click();
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await expect.poll(savedPageCount).toBe(0);
+    expect(
+      await page.evaluate(() =>
+        localStorage.getItem('wonderbook.badges.v1'),
+      ),
+    ).toBeNull();
+
+    // Hand back to the kid: no First Drawing card from the old drawing.
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await reloadSettled(page);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(
+      page.locator('[data-badge-celebration="first-drawing"]'),
+    ).toHaveCount(0);
   });
 });

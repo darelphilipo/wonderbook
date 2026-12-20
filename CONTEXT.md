@@ -36,9 +36,9 @@
 - **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; badge card is held while Notebook is open and shows once on leaving; tool groups carry 14px Color/Size/Tools/Paper labels.
 - **Fill & Redraw (T-FIX39/42):** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load; canvas `paints`/`fills` data counts.
-- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; X inset 16px; credits accordion lists `Story text` (60 titles + wiki, CC BY-SA 4.0).
-- **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens it; future date key resets today.
+- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset (awaits drawing clear); X inset 16px; credits accordion lists `Story text` (60 titles + wiki, CC BY-SA 4.0).
+- **Reading Log & Timer:** `useReadingTime` re-reads saved day at reading start, visible/focus and in `forceTimeUp` (T-FIX40); Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens it; future date key resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
-- **Progress & Trophies:** `visibleBadges()` 17 at 60; Next line; `days.v1`; 2/4-across; badge portals body z40 (over stories); stars use bundled ids only.
+- **Progress & Trophies:** `visibleBadges()` 17 at 60; Next line; `days.v1`; 2/4-across; badge portals body z40 (over stories); card marked seen in `dismissBadge` (T-FIX40), so unclosed ones return; stars use bundled ids only.
 - **Content:** 60 CC BY-SA texts; starter: all 60 written and reviewed; build runs validate-content + check-grounding.

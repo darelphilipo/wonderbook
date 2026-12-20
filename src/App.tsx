@@ -104,6 +104,9 @@ export default function App() {
   }, [preferences.setupComplete]);
 
   const dismissBadge = useCallback((id: BadgeId) => {
+    // T-FIX40: a card counts as seen only when the kid closes it, so a card
+    // hidden by a pop-up or lost to an app restart comes back next time.
+    markBadgesCelebrated([id]);
     recordBadgeEarnedDates([id]);
     const removeDismissed = (pendingIds: BadgeId[]) => {
       setBadgeQueue((current) => {
@@ -263,13 +266,13 @@ export default function App() {
       ? badgeQueue[0]
       : undefined;
 
-  // Show each badge card once and play the milestone earcon on its first
-  // appearance. Marking it in `wonderbook.badges.v1` prevents repeats.
+  // Play the milestone earcon once per badge card. The card is only marked as
+  // seen in `dismissBadge` (T-FIX40), so a card the kid never got to close
+  // comes back on the next launch.
   useEffect(() => {
     if (!currentBadgeId) return;
     if (announcedBadgesRef.current.has(currentBadgeId)) return;
     announcedBadgesRef.current.add(currentBadgeId);
-    markBadgesCelebrated([currentBadgeId]);
     playSound('celebration', { force: true });
   }, [currentBadgeId]);
 

@@ -5699,8 +5699,19 @@ test.describe('WonderBook progress model', () => {
       );
     await expect.poll(celebrationPlays).toBeGreaterThanOrEqual(1);
 
-    // The badge is recorded as celebrated, and one tap shows the next queued
-    // badge with its own praise line and earcon.
+    // T-FIX40: the card is not marked as seen just by appearing, so a restart
+    // or a covering pop-up brings it back. One tap closes it, records it as
+    // celebrated and shows the next queued badge with its own praise line.
+    await expect
+      .poll(() =>
+        page.evaluate((key) => {
+          const raw = localStorage.getItem(key);
+          return raw ? (JSON.parse(raw).celebrated ?? []) : [];
+        }, BADGES_KEY),
+      )
+      .not.toContain('first-story');
+    await dismiss.click();
+    await expect(first).toHaveCount(0);
     await expect
       .poll(() =>
         page.evaluate((key) => {
@@ -5709,8 +5720,6 @@ test.describe('WonderBook progress model', () => {
         }, BADGES_KEY),
       )
       .toContain('first-story');
-    await dismiss.click();
-    await expect(first).toHaveCount(0);
     const second = page.locator('[data-badge-celebration="stories-5"]');
     await expect(second).toBeVisible();
     await expect(second.locator('[data-badge-praise]')).toHaveText(
@@ -5752,12 +5761,12 @@ test.describe('WonderBook progress model', () => {
     // Wait for the card's history entry to be in place before pressing Back.
     await expect
       .poll(() =>
-        page.evaluate((key) => {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw).celebrated : null;
-        }, BADGES_KEY),
+        page.evaluate(() => {
+          const state = window.history.state as Record<string, unknown> | null;
+          return Boolean(state && typeof state.wonderbookOverlay === 'string');
+        }),
       )
-      .toContain('first-story');
+      .toBe(true);
 
     // A story still opens above the non-blocking card, and Back closes only
     // the story first.
@@ -5777,6 +5786,37 @@ test.describe('WonderBook progress model', () => {
       'data-exit-requested',
       'true',
     );
+  });
+
+  test('a badge card the kid never closed comes back after a restart', async ({
+    page,
+  }) => {
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [animals[0].id]);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+
+    // T-FIX40: closing the app without tapping Got it does not use the card up.
+    await reloadSettled(page);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(card).toBeVisible();
+    const stored = await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }, BADGES_KEY);
+    expect(stored?.celebrated ?? []).not.toContain('first-story');
+
+    // Once the kid closes it, the card stays gone on the next cold start.
+    await card.locator('[data-badge-dismiss]').click();
+    await expect(card).toHaveCount(0);
+    await reloadSettled(page);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(card).toHaveCount(0);
   });
 
   test('badge card over a story is tappable, queues the next badge and keeps Back for the story', async ({
@@ -7481,7 +7521,7 @@ const seededRead = [
   space[0].id,
   space[1].id,
 ];
-const seededStars = ['blue-whale', 'moon'];
+const seededStars = ['blue-whale', 'moon-footprints'];
 
 async function seedTrophies(page: Page, stars: string[] = seededStars) {
   await page.addInitScript(
@@ -7728,7 +7768,10 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.evaluate(() => {
       localStorage.setItem(
         'wonderbook.stars.v1',
-        JSON.stringify({ version: 1, stars: ['blue-whale', 'moon', 'bees'] }),
+        JSON.stringify({
+          version: 1,
+          stars: ['blue-whale', 'moon-footprints', 'honeybee-dance'],
+        }),
       );
     });
 

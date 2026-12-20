@@ -333,16 +333,21 @@ export function ParentsGate({
     setAttributionOpen(false);
   };
 
-  const confirmReset = () => {
+  const confirmReset = async () => {
     if (!clearLocalData()) {
       setResetError(true);
       setResetArmed(false);
       return;
     }
-    // Saved Field Notebook drawings live in IndexedDB, outside localStorage.
-    void clearNotebookPages();
     setResetArmed(false);
-    onLocalReset();
+    // Saved Field Notebook drawings live in IndexedDB, outside localStorage.
+    // Wait for them to go before the app resets, so a leftover page can never
+    // re-award First Drawing right after the reset (T-FIX40).
+    try {
+      await clearNotebookPages();
+    } finally {
+      onLocalReset();
+    }
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
