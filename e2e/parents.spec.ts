@@ -823,9 +823,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'data-reader-tier',
       'scholar',
     );
-    await expect(reader.locator('[data-reader-body]')).toHaveText(
-      whale.scholarBody,
-    );
+    const scholarParagraphs = whale.scholarBody
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean);
+    await expect(
+      reader.locator('[data-reader-body] .reader__chunk-text'),
+    ).toHaveText(scholarParagraphs);
     await expect(reader.locator('[data-reader-level]')).toHaveCount(0);
     await page.goBack();
     await expect(reader).toBeHidden();

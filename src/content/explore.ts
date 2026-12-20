@@ -11,6 +11,7 @@
 
 import type { ReadingLevel } from '../storage/preferences';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
+import starterPack from '../../public/packs/starter/articles.json' with { type: 'json' };
 
 export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
 
@@ -40,6 +41,19 @@ export type QuizQuestion = {
   answer: number;
   /** Kid-simple "why" sentence quoted from the story. */
   because: string;
+};
+
+/** One `at_a_glance` row from a bundled story pack. */
+export type AtAGlanceEntry = {
+  label: string;
+  value: string;
+};
+
+/** One "Guess first!" question from a bundled story pack (T-READER4). */
+export type StoryGuess = {
+  question: string;
+  choices: string[];
+  answer: string;
 };
 
 export type ExploreArticle = {
@@ -73,6 +87,10 @@ export type ExploreArticle = {
    * stories without one show no card.
    */
   weird_but_true?: string;
+  /** Optional "Guess first!" card data (T-READER4). */
+  guess?: StoryGuess;
+  /** Optional structured quick facts from a story pack. */
+  at_a_glance?: AtAGlanceEntry[];
   facts: string[];
   /**
    * Mini-glossary shown near the end of the reader. Starter stories ship one
@@ -158,960 +176,83 @@ export function articlePhotoAlt(article: ExploreArticle): string {
   return alt ? alt : `${article.title} photo`;
 }
 
+type StarterPackArticle = {
+  id: string;
+  category: ExploreCategory | 'dinosaurs';
+  tier?: ExploreTier;
+  title: string;
+  hook: string;
+  habitat?: string;
+  photoAlt?: string;
+  photoFocus?: string;
+  chunk_headings?: string[];
+  body: string;
+  scholarBody: string;
+  facts: string[];
+  at_a_glance?: AtAGlanceEntry[];
+  word_to_know?: GlossaryEntry | GlossaryEntry[];
+  mystery?: string;
+  quiz?: QuizQuestion[];
+  size_it_up?: string;
+  weird_but_true?: string;
+  guess?: StoryGuess;
+  related_ids?: string[];
+  tags?: string[];
+};
+
+const STARTER_PACK_ARTICLES = starterPack.articles as StarterPackArticle[];
+
+/**
+ * Maps one story from `public/packs/starter/articles.json` to the app's
+ * synchronous `ExploreArticle` shape. T14a-5 keeps the 12 old ids and adds
+ * the rest of the Animals, Space and History shelves (45 stories); the 15
+ * Dinosaurs stories wait for T14a-5b.
+ */
+function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
+  const word = article.word_to_know;
+  const glossary = Array.isArray(word) ? word : word ? [word] : undefined;
+  return {
+    id: article.id,
+    category: article.category as ExploreCategory,
+    title: article.title,
+    hook: article.hook,
+    ...(article.habitat ? { habitat: article.habitat } : {}),
+    body: article.body,
+    scholarBody: article.scholarBody,
+    ...(article.chunk_headings?.length
+      ? { chunk_headings: article.chunk_headings }
+      : {}),
+    ...(article.size_it_up ? { size_it_up: article.size_it_up } : {}),
+    ...(article.weird_but_true
+      ? { weird_but_true: article.weird_but_true }
+      : {}),
+    ...(article.guess ? { guess: article.guess } : {}),
+    ...(article.at_a_glance ? { at_a_glance: article.at_a_glance } : {}),
+    facts: article.facts,
+    ...(glossary?.length ? { glossary } : {}),
+    ...(article.mystery ? { mystery: article.mystery } : {}),
+    ...(article.quiz ? { quiz: article.quiz } : {}),
+    photo: `${article.id}.webp`,
+    ...(article.photoAlt ? { photoAlt: article.photoAlt } : {}),
+    ...(article.photoFocus ? { photoFocus: article.photoFocus } : {}),
+    ...(article.related_ids?.length ? { related: article.related_ids } : {}),
+    ...(article.tier ? { tier: article.tier } : {}),
+    ...(article.tags?.length ? { tags: article.tags } : {}),
+  };
+}
+
 const STARTER_ARTICLES_BASE: ExploreArticle[] = [
-  {
-    id: 'blue-whale',
-    category: 'animals',
-    title: 'Blue Whale',
-    hook: 'The biggest animal that has ever lived.',
-    habitat: 'Open ocean',
-    photoAlt:
-      'A blue whale swimming near the ocean surface',
-    photoFocus: '65% 60%',
-    body: 'A blue whale is longer than three school buses parked end to end. It eats tiny shrimp-like animals called krill. It can eat thousands of them every day.',
-    scholarBody:
-      'The blue whale is the largest animal known to have existed, stretching beyond 30 meters and weighing as much as twenty elephants. Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day. Its low, rumbling song can travel across entire oceans, farther than the call of any other animal.',
-    facts: [
-      'Its heart is about the size of a small car.',
-      'Its deep call can travel for hundreds of kilometers underwater.',
-      'A newborn calf gains about 90 kg every day on its mother’s milk.',
-    ],
-    glossary: [
-      {
-        word: 'Krill',
-        meaning:
-          'Krill are tiny shrimp-like animals that swim in huge groups in the ocean.',
-      },
-      {
-        word: 'Baleen',
-        meaning:
-          'Baleen are brushy plates in a whale mouth that strain food out of the water.',
-      },
-    ],
-  },
-  {
-    id: 'emperor-penguin',
-    category: 'animals',
-    title: 'Emperor Penguin',
-    hook: 'A dad keeps the egg warm on his feet.',
-    habitat: 'Antarctic ice',
-    photoAlt:
-      'Two adult emperor penguins and a fluffy gray chick standing on snow',
-    body: 'In the coldest Antarctic winter, father penguins balance a single egg on their feet under a warm fold of skin. They stand like that for about two months without eating.',
-    scholarBody:
-      'Emperor penguins breed during the Antarctic winter, when temperatures plunge below −50 °C and blizzards scour the ice. Males balance the egg on their feet beneath a brood pouch for roughly 65 days, huddling in rotating groups so each bird takes a turn on the freezing outside edge. Both parents feed the chick until it grows a waterproof coat and can hunt for itself.',
-    facts: [
-      'They can dive deeper than 500 meters.',
-      'Mothers cross far across the ice to bring back food.',
-      'Penguin huddles take turns standing on the windy side.',
-    ],
-    glossary: [
-      {
-        word: 'Brood pouch',
-        meaning:
-          'A brood pouch is a warm fold of skin on a penguin belly where an egg rests.',
-      },
-      {
-        word: 'Huddle',
-        meaning:
-          'A huddle is a tight group that shares body heat in cold wind.',
-      },
-    ],
-  },
-  {
-    id: 'axolotl',
-    category: 'animals',
-    title: 'Axolotl',
-    hook: 'A salamander that grows back its legs.',
-    habitat: 'Mexican canals',
-    photoAlt:
-      'A pale pink axolotl resting with feathery gills on its head',
-    body: 'Axolotls live in the canals of one lake in Mexico. If one loses a leg, or even part of its heart, it slowly grows a new one.',
-    scholarBody:
-      'Axolotls never fully metamorphose, so adults keep feathery external gills and a finned tail for their whole lives. Their ability to regrow limbs, spinal cord tissue and even heart muscle makes them a focus for medical research. Wild populations survive in only a few remaining canals near Mexico City, where habitat loss and introduced fish are serious threats.',
-    facts: [
-      'Feathery gills stay outside its body for life.',
-      'Its name comes from an Aztec word for “water monster”.',
-      'Wild axolotls are endangered, but many live in aquariums.',
-    ],
-    glossary: [
-      {
-        word: 'Gills',
-        meaning:
-          'Gills are soft, feathery parts that help an animal take in air from the water.',
-      },
-      {
-        word: 'Metamorphose',
-        meaning:
-          'To metamorphose means to change body shape as an animal grows up.',
-      },
-    ],
-  },
-  {
-    id: 'cheetah',
-    category: 'animals',
-    title: 'Cheetah',
-    hook: 'The fastest runner on land.',
-    habitat: 'African grasslands',
-    photoAlt:
-      'A cheetah standing in dry grass with dark spots and tear lines',
-    body: 'A cheetah can go from standing still to highway speed in about three seconds. It can only hold that pace for a short sprint.',
-    scholarBody:
-      'Cheetahs accelerate to roughly 100 km/h in about three seconds, using a flexible spine and a long tail like a rudder to steer while sprinting. Unlike other big cats they cannot roar; they purr and chirp instead. Their spotted coats break up their outline in tall grass, and dark tear marks under each eye cut the sun’s glare so prey stands out from far away.',
-    facts: [
-      'Its top speed is around 100 km/h.',
-      'Black “tear lines” help cut the glare of the sun.',
-      'Its long tail works like a steering wheel.',
-    ],
-    glossary: [
-      {
-        word: 'Sprint',
-        meaning: 'A sprint is a short, very fast run.',
-      },
-      {
-        word: 'Rudder',
-        meaning:
-          'A rudder is a part that steers, like a cheetah tail while it runs.',
-      },
-    ],
-  },
-  {
-    id: 'saturn-rings',
-    category: 'space',
-    title: 'Saturn’s Rings',
-    hook: 'A planet wearing a hat of ice.',
-    habitat: 'Space around Saturn',
-    photoAlt:
-      'Saturn seen from space with thin bright rings around the planet',
-    body: 'Saturn’s rings are made of countless pieces of ice and rock. Some are as small as grains of sand, and others are as big as a house.',
-    scholarBody:
-      'Saturn’s rings are made of billions of ice fragments, from dust grains to boulders the size of a bus, all orbiting in thin bands shaped by gravity. The Cassini spacecraft found that the planet’s north pole hosts a six-sided jet stream wider than Earth. Ring particles may be the remains of shattered moons, endlessly colliding and clustering again.',
-    facts: [
-      'The rings stretch about 280,000 km wide.',
-      'They are often only about 10 meters thick.',
-      'Saturn is so light that it would float in water.',
-    ],
-    glossary: [
-      {
-        word: 'Orbit',
-        meaning:
-          'To orbit means to travel in a circle around something, like a moon around a planet.',
-      },
-      {
-        word: 'Gravity',
-        meaning:
-          'Gravity is a force that pulls things toward each other.',
-      },
-    ],
-  },
-  {
-    id: 'moon-footprints',
-    category: 'space',
-    title: 'Footprints on the Moon',
-    hook: 'Prints that stay for millions of years.',
-    habitat: 'The Moon',
-    photoAlt:
-      'A boot print left by an Apollo 11 astronaut in gray Moon dust',
-    body: 'The Moon has no wind and almost no air, so nothing blows footprints away. Marks left by Apollo astronauts may last for millions of years.',
-    scholarBody:
-      'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface. That is why boot prints from the Apollo missions of 1969–1972 still look sharp, and they may survive for millions of years before micrometeorites slowly wear them away. Lunar dust is sharp and clingy, which made it a nuisance for astronauts inside their spacecraft.',
-    facts: [
-      'Twelve people have walked on the Moon.',
-      'The Moon is about 384,000 km from Earth.',
-      'Astronauts said Moon dust smells like spent fireworks.',
-    ],
-    glossary: [
-      {
-        word: 'Atmosphere',
-        meaning:
-          'An atmosphere is the blanket of air around a planet or moon.',
-      },
-      {
-        word: 'Micrometeorite',
-        meaning:
-          'A micrometeorite is a tiny speck of space rock that hits a surface very fast.',
-      },
-    ],
-  },
-  {
-    id: 'olympus-mons',
-    category: 'space',
-    title: 'The Tallest Volcano',
-    hook: 'A mountain so wide you cannot see its edge.',
-    habitat: 'Mars',
-    photoAlt:
-      'Olympus Mons, a huge flat volcano on Mars seen from space',
-    body: 'Mars is home to Olympus Mons, the tallest volcano we know of. It rises about 22 kilometers above the land around it. That is nearly three times the height of Mount Everest.',
-    scholarBody:
-      'Olympus Mons rises about 22 kilometers above the surrounding plains and spreads roughly 600 kilometers across, making it the largest volcano in the Solar System. Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years. A vast cliff rings its base, and its summit caldera holds several overlapping craters.',
-    facts: [
-      'It is about as wide as the country of Italy.',
-      'Its slopes are so gentle you could walk up them.',
-      'Mars has no drifting plates, so lava kept piling up.',
-    ],
-    glossary: [
-      {
-        word: 'Caldera',
-        meaning:
-          'A caldera is a large bowl-shaped pit at the top of a volcano.',
-      },
-      {
-        word: 'Tectonic plates',
-        meaning:
-          'Tectonic plates are huge moving slabs of rock that make up a planet outer shell.',
-      },
-    ],
-  },
-  {
-    id: 'honeybee-dance',
-    category: 'animals',
-    title: 'The Honeybee Dance',
-    hook: 'Bees give directions by dancing.',
-    habitat: 'Bee hives and gardens',
-    photoAlt:
-      'A honeybee resting on a yellow flower',
-    body: 'A honeybee that finds flowers flies home and dances in a figure of eight. The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
-    scholarBody:
-      'Honeybees share directions through a “waggle dance” performed in total darkness on the comb. The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are. Studies have shown that bees can learn to recognize human faces and even count small numbers of landmarks.',
-    facts: [
-      'The dance happens in the dark inside the hive.',
-      'Bees can recognize human faces.',
-      'One bee visits about 100 flowers on a single trip.',
-    ],
-    glossary: [
-      {
-        word: 'Waggle dance',
-        meaning:
-          'A waggle dance is a figure of eight bee dance that shows the way to flowers.',
-      },
-      {
-        word: 'Comb',
-        meaning:
-          'A comb is the grid of wax cells inside a hive where bees store honey.',
-      },
-    ],
-  },
-  {
-    id: 'great-wall',
-    category: 'history',
-    title: 'The Great Wall of China',
-    hook: 'Walls longer than a trip around the Earth.',
-    habitat: 'Hills of northern China',
-    photoAlt:
-      'The Great Wall of China winding over green mountain ridges',
-    body: 'The Great Wall is not one wall but many, built over more than 2,000 years. Together the walls stretch more than 20,000 kilometers.',
-    scholarBody:
-      'The Great Wall is a network of walls, trenches and watchtowers built by many dynasties across more than 2,000 years. Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel. Sticky rice was mixed into some Ming-era mortar, helping those walls survive centuries of wind and rain.',
-    facts: [
-      'Watchtowers sent smoke signals to each other.',
-      'Sticky rice was mixed into some of the mortar.',
-      'Some walls are now repaired; others are crumbling away.',
-    ],
-    glossary: [
-      {
-        word: 'Dynasties',
-        meaning:
-          'Dynasties are families that ruled China one after another over many years.',
-      },
-      {
-        word: 'Mortar',
-        meaning:
-          'Mortar is a paste that holds bricks or stones together as it dries.',
-      },
-    ],
-  },
-  {
-    id: 'pyramids-of-giza',
-    category: 'history',
-    title: 'The Pyramids of Giza',
-    hook: 'Stone buildings older than any other wonder.',
-    habitat: 'Egyptian desert',
-    photoAlt:
-      'The Great Pyramid of Giza rising above the desert sand',
-    body: 'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks. For almost 4,000 years it was the tallest building in the world.',
-    scholarBody:
-      'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks. Its sides line up almost perfectly with the compass points, and its immense weight rests on a carefully leveled base. Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
-    facts: [
-      'It was built as a tomb for a king named Khufu.',
-      'Its sides line up almost perfectly with north.',
-      'Builders used ramps, sledges and river boats.',
-    ],
-    glossary: [
-      {
-        word: 'Pharaoh',
-        meaning: 'A pharaoh was the king of ancient Egypt.',
-      },
-      {
-        word: 'Limestone',
-        meaning:
-          'Limestone is a pale rock that builders cut into large blocks.',
-      },
-    ],
-  },
-  {
-    id: 'petra',
-    category: 'history',
-    title: 'The Rose-Red City',
-    hook: 'A city carved into pink cliffs.',
-    habitat: 'Desert cliffs of Jordan',
-    photoAlt:
-      'The carved pink rock front of the Treasury building in Petra',
-    body: 'In Jordan, the city of Petra was cut straight into sandstone cliffs by the Nabataean people. Traders once carried spices and incense through its narrow entrance.',
-    scholarBody:
-      'Petra was the capital of the Nabataean kingdom, a trading power that grew wealthy from spices, incense and frankincense. Its builders carved monuments directly into the sandstone cliffs, creating tall facades that look like buildings but are solid rock behind. A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
-    facts: [
-      'The entrance is a gorge only a few meters wide.',
-      'Its buildings have stood for more than 2,000 years.',
-      'Water channels kept the desert city supplied.',
-    ],
-    glossary: [
-      {
-        word: 'Sandstone',
-        meaning:
-          'Sandstone is a rock made of packed sand that people can carve into cliffs.',
-      },
-      {
-        word: 'Cistern',
-        meaning:
-          'A cistern is a tank or pool built to hold rainwater.',
-      },
-    ],
-  },
-  {
-    id: 'roman-aqueducts',
-    category: 'history',
-    title: 'Roman Water Bridges',
-    hook: 'Water that ran downhill for a hundred kilometers.',
-    habitat: 'Roman cities and farms',
-    photoAlt:
-      'The Pont du Gard, a tall Roman aqueduct with rows of stone arches',
-    body: 'Roman engineers carried water into cities through stone channels called aqueducts. The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
-    scholarBody:
-      'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a meter every kilometer. Engineers checked the gradient with a leveling tool called a chorobates, and covered stretches ran underground to keep water cool and clean. Some aqueducts still feed fountains in modern cities such as Rome and Segovia.',
-    facts: [
-      'Some aqueducts ran more than 100 km.',
-      'Arches let them cross valleys without thick walls.',
-      'A few still carry water today.',
-    ],
-    glossary: [
-      {
-        word: 'Aqueduct',
-        meaning:
-          'An aqueduct is a stone channel or bridge that carries water to a city.',
-      },
-      {
-        word: 'Gradient',
-        meaning:
-          'A gradient is the amount a surface slopes or drops over a distance.',
-      },
-    ],
-  },
+  ...STARTER_PACK_ARTICLES.filter(
+    (article) => article.category !== 'dinosaurs',
+  ).map(mapStarterPackArticle),
 ];
 
-/**
- * Three Quick Quiz questions for every Starter story (T6a). Each answer comes
- * from the story the kid just read, and `because` is an exact sentence from
- * the story text or quick facts. Answers use the child-friendly 3-choice form;
- * the reader shuffles them on Try again so retries stay fresh.
- */
-const STARTER_QUIZZES: Record<string, QuizQuestion[]> = {
-  'blue-whale': [
-    {
-      prompt: 'What does a blue whale eat?',
-      choices: ['Krill', 'Seaweed', 'Small fish'],
-      answer: 0,
-      because: 'It eats tiny shrimp-like animals called krill.',
-    },
-    {
-      prompt: 'What does a blue whale use instead of teeth?',
-      choices: ['Long tusks', 'Plates of baleen', 'A sticky tongue'],
-      answer: 1,
-      because:
-        'Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day.',
-    },
-    {
-      prompt: 'How big is a blue whale\'s heart?',
-      choices: [
-        'About the size of a marble',
-        'About the size of a house',
-        'About the size of a small car',
-      ],
-      answer: 2,
-      because: 'Its heart is about the size of a small car.',
-    },
-  ],
-  'emperor-penguin': [
-    {
-      prompt: 'Which penguin keeps the egg warm on its feet?',
-      choices: ['Mother penguins', 'Father penguins', 'The chick'],
-      answer: 1,
-      because:
-        'In the coldest Antarctic winter, father penguins balance a single egg on their feet under a warm fold of skin.',
-    },
-    {
-      prompt:
-        'For about how long does a father penguin hold the egg without eating?',
-      choices: ['About two days', 'About two months', 'About two years'],
-      answer: 1,
-      because: 'They stand like that for about two months without eating.',
-    },
-    {
-      prompt: 'How deep can emperor penguins dive?',
-      choices: [
-        'Deeper than 500 meters',
-        'Deeper than 50 meters',
-        'Deeper than 5 meters',
-      ],
-      answer: 0,
-      because: 'They can dive deeper than 500 meters.',
-    },
-  ],
-  axolotl: [
-    {
-      prompt: 'What can an axolotl grow back?',
-      choices: [
-        'Only its tail',
-        'Nothing at all',
-        'A lost leg or part of its heart',
-      ],
-      answer: 2,
-      because:
-        'If one loses a leg, or even part of its heart, it slowly grows a new one.',
-    },
-    {
-      prompt: 'Where do wild axolotls live?',
-      choices: [
-        'In canals of one lake in Mexico',
-        'In rivers in Canada',
-        'In deserts of Africa',
-      ],
-      answer: 0,
-      because: 'Axolotls live in the canals of one lake in Mexico.',
-    },
-    {
-      prompt: 'What stays outside an axolotl\'s body for life?',
-      choices: ['Hard scales', 'Feathery gills', 'Long whiskers'],
-      answer: 1,
-      because:
-        'Axolotls never fully metamorphose, so adults keep feathery external gills and a finned tail for their whole lives.',
-    },
-  ],
-  cheetah: [
-    {
-      prompt: 'How fast can a cheetah run?',
-      choices: ['Around 20 km/h', 'Around 100 km/h', 'Around 300 km/h'],
-      answer: 1,
-      because: 'Its top speed is around 100 km/h.',
-    },
-    {
-      prompt: 'What sound does a cheetah make instead of roaring?',
-      choices: [
-        'It purrs and chirps',
-        'It barks like a dog',
-        'It howls at the moon',
-      ],
-      answer: 0,
-      because:
-        'Unlike other big cats they cannot roar; they purr and chirp instead.',
-    },
-    {
-      prompt: 'What are the black lines under a cheetah\'s eyes for?',
-      choices: [
-        'They help it smell',
-        'They keep it cool',
-        'They cut the glare of the sun',
-      ],
-      answer: 2,
-      because: 'Black “tear lines” help cut the glare of the sun.',
-    },
-  ],
-  'saturn-rings': [
-    {
-      prompt: 'What are Saturn\'s rings made of?',
-      choices: ['Clouds and gas', 'Ice and rock', 'Dry sand only'],
-      answer: 1,
-      because: 'Saturn’s rings are made of countless pieces of ice and rock.',
-    },
-    {
-      prompt: 'What shape is the jet stream at Saturn\'s north pole?',
-      choices: ['Six-sided', 'Triangle', 'Perfect circle'],
-      answer: 0,
-      because:
-        'The Cassini spacecraft found that the planet’s north pole hosts a six-sided jet stream wider than Earth.',
-    },
-    {
-      prompt: 'What would Saturn do if you put it in water?',
-      choices: ['Float', 'Sink fast', 'Melt'],
-      answer: 0,
-      because: 'Saturn is so light that it would float in water.',
-    },
-  ],
-  'moon-footprints': [
-    {
-      prompt: 'Why do footprints stay on the Moon?',
-      choices: [
-        'There is always rain',
-        'There is no wind or rain',
-        'The dust is frozen solid',
-      ],
-      answer: 1,
-      because:
-        'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface.',
-    },
-    {
-      prompt: 'How many people have walked on the Moon?',
-      choices: ['Twelve', 'Two', 'One hundred'],
-      answer: 0,
-      because: 'Twelve people have walked on the Moon.',
-    },
-    {
-      prompt: 'What did astronauts say Moon dust smells like?',
-      choices: ['Fresh bread', 'Garden flowers', 'Spent fireworks'],
-      answer: 2,
-      because: 'Astronauts said Moon dust smells like spent fireworks.',
-    },
-  ],
-  'olympus-mons': [
-    {
-      prompt: 'On which planet is Olympus Mons?',
-      choices: ['Mars', 'Earth', 'Venus'],
-      answer: 0,
-      because: 'Mars is home to Olympus Mons, the tallest volcano we know of.',
-    },
-    {
-      prompt: 'How tall is Olympus Mons?',
-      choices: [
-        'About 2 kilometers',
-        'About 22 kilometers',
-        'About 220 kilometers',
-      ],
-      answer: 1,
-      because: 'It rises about 22 kilometers above the land around it.',
-    },
-    {
-      prompt: 'Why did lava keep piling up in one spot on Mars?',
-      choices: [
-        'Mars has no drifting plates',
-        'Mars has no gravity',
-        'Mars is always cold',
-      ],
-      answer: 0,
-      because: 'Mars has no drifting plates, so lava kept piling up.',
-    },
-  ],
-  'honeybee-dance': [
-    {
-      prompt: 'What shape does a honeybee dance?',
-      choices: ['A straight line', 'A big circle', 'A figure of eight'],
-      answer: 2,
-      because:
-        'A honeybee that finds flowers flies home and dances in a figure of eight.',
-    },
-    {
-      prompt: 'What does the wiggling in the dance show?',
-      choices: [
-        'How far away the flowers are',
-        'What color the flowers are',
-        'How many bees can come',
-      ],
-      answer: 0,
-      because:
-        'The angle of the dance points toward the flowers, and the wiggling shows how far away they are.',
-    },
-    {
-      prompt: 'Where does the waggle dance happen?',
-      choices: [
-        'In bright sunlight outside',
-        'In the dark on the comb',
-        'On top of a flower',
-      ],
-      answer: 1,
-      because:
-        'Honeybees share directions through a “waggle dance” performed in total darkness on the comb.',
-    },
-  ],
-  'great-wall': [
-    {
-      prompt: 'How long did it take to build the Great Wall?',
-      choices: ['More than 2,000 years', 'About 20 years', 'About 200 days'],
-      answer: 0,
-      because:
-        'The Great Wall is not one wall but many, built over more than 2,000 years.',
-    },
-    {
-      prompt: 'What did soldiers send from watchtowers?',
-      choices: [
-        'Bells and horns',
-        'Painted signs',
-        'Smoke by day and fire by night',
-      ],
-      answer: 2,
-      because:
-        'Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel.',
-    },
-    {
-      prompt: 'What unusual thing was mixed into some mortar?',
-      choices: ['Sticky rice', 'Honey', 'Sea salt'],
-      answer: 0,
-      because:
-        'Sticky rice was mixed into some Ming-era mortar, helping those walls survive centuries of wind and rain.',
-    },
-  ],
-  'pyramids-of-giza': [
-    {
-      prompt: 'Who was the Great Pyramid built for?',
-      choices: ['Queen Cleopatra', 'Pharaoh Khufu', 'A Roman emperor'],
-      answer: 1,
-      because:
-        'The Great Pyramid of Giza was built around 4,500 years ago as a tomb for the pharaoh Khufu, using more than two million limestone blocks.',
-    },
-    {
-      prompt: 'About how many stone blocks hold up the Great Pyramid?',
-      choices: [
-        'More than two million',
-        'About two hundred',
-        'About five thousand',
-      ],
-      answer: 0,
-      because:
-        'The Great Pyramid was built about 4,500 years ago from more than two million stone blocks.',
-    },
-    {
-      prompt: 'What did builders use to drag the heavy stones?',
-      choices: ['Carts with wheels', 'Boats with sails', 'Sledges along ramps'],
-      answer: 2,
-      because:
-        'Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
-    },
-  ],
-  petra: [
-    {
-      prompt: 'Where is Petra?',
-      choices: ['Jordan', 'Egypt', 'Greece'],
-      answer: 0,
-      because:
-        'In Jordan, the city of Petra was cut straight into sandstone cliffs by the Nabataean people.',
-    },
-    {
-      prompt: 'What was Petra carved into?',
-      choices: ['A snowy mountain', 'Sandstone cliffs', 'A thick forest'],
-      answer: 1,
-      because:
-        'Its builders carved monuments directly into the sandstone cliffs, creating tall facades that look like buildings but are solid rock behind.',
-    },
-    {
-      prompt: 'What did the water channels and cisterns do for Petra?',
-      choices: [
-        'Made the buildings taller',
-        'Carried spices to the sea',
-        'Kept a desert city supplied with water',
-      ],
-      answer: 2,
-      because:
-        'A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
-    },
-  ],
-  'roman-aqueducts': [
-    {
-      prompt: 'How did water move through a Roman aqueduct?',
-      choices: [
-        'It was pumped uphill',
-        'It flowed downhill',
-        'It was carried in buckets',
-      ],
-      answer: 1,
-      because:
-        'The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
-    },
-    {
-      prompt: 'What tool did engineers use to check the slope?',
-      choices: ['A chorobates', 'A compass', 'A sundial'],
-      answer: 0,
-      because:
-        'Engineers checked the gradient with a leveling tool called a chorobates, and covered stretches ran underground to keep water cool and clean.',
-    },
-    {
-      prompt: 'About how much did the channel drop every kilometer?',
-      choices: ['About 100 meters', 'Not at all', 'About a meter'],
-      answer: 2,
-      because:
-        'Roman aqueducts carried water across valleys on arches, following a slope so gentle that the channel dropped only about a meter every kilometer.',
-    },
-  ],
-};
-
-/**
- * One harder why or how question per Starter story (T-SCHOLAR1b). `index`
- * points at the recall question it replaces in Scholar mode; the other two
- * questions stay the same. Every `because` is still an exact sentence from
- * the story text or quick facts.
- */
-type ScholarQuizSwap = { index: number; question: QuizQuestion };
-
-const STARTER_SCHOLAR_SWAPS: Record<string, ScholarQuizSwap> = {
-  'blue-whale': {
-    index: 0,
-    question: {
-      prompt: 'How does a blue whale get food from the sea?',
-      choices: [
-        'It uses baleen plates to sieve krill',
-        'It chews fish with sharp teeth',
-        'It catches krill with its tail',
-      ],
-      answer: 0,
-      because:
-        'Instead of teeth it uses plates of baleen to sieve krill from seawater, swallowing several tons in a single summer day.',
-    },
-  },
-  'emperor-penguin': {
-    index: 0,
-    question: {
-      prompt:
-        'Why do emperor penguins take turns standing on the outside edge?',
-      choices: [
-        'So every bird shares the coldest spot',
-        'So they can hide from seals',
-        'So chicks can learn to swim',
-      ],
-      answer: 0,
-      because:
-        'huddling in rotating groups so each bird takes a turn on the freezing outside edge.',
-    },
-  },
-  axolotl: {
-    index: 0,
-    question: {
-      prompt: 'Why do scientists study axolotls so closely?',
-      choices: [
-        'They can regrow limbs and heart muscle',
-        'They live in every ocean',
-        'They can fly between lakes',
-      ],
-      answer: 0,
-      because:
-        'Their ability to regrow limbs, spinal cord tissue and even heart muscle makes them a focus for medical research.',
-    },
-  },
-  cheetah: {
-    index: 0,
-    question: {
-      prompt: 'How does a cheetah steer while it sprints?',
-      choices: [
-        'Its long tail works like a steering wheel',
-        'Its spots keep it straight',
-        'Its claws grip the sand',
-      ],
-      answer: 0,
-      because: 'Its long tail works like a steering wheel.',
-    },
-  },
-  'saturn-rings': {
-    index: 0,
-    question: {
-      prompt: 'Why do Saturn’s rings stay in thin bands?',
-      choices: [
-        'Gravity shapes them as they orbit',
-        'Wind blows them flat',
-        'Ice melts and refreezes',
-      ],
-      answer: 0,
-      because:
-        'Saturn’s rings are made of billions of ice fragments, from dust grains to boulders the size of a bus, all orbiting in thin bands shaped by gravity.',
-    },
-  },
-  'moon-footprints': {
-    index: 1,
-    question: {
-      prompt: 'Why do boot prints on the Moon stay sharp for so long?',
-      choices: [
-        'The Moon has no wind or rain to smooth them',
-        'The dust freezes hard at night',
-        'Astronauts painted them again',
-      ],
-      answer: 0,
-      because:
-        'The Moon has almost no atmosphere, so there is no wind or rain to smooth its dusty surface.',
-    },
-  },
-  'olympus-mons': {
-    index: 1,
-    question: {
-      prompt:
-        'Why is Olympus Mons so much bigger than volcanoes on Earth?',
-      choices: [
-        'Mars has no drifting plates, so lava piled up in one spot',
-        'Mars has stronger gravity',
-        'Mars has more rain',
-      ],
-      answer: 0,
-      because:
-        'Mars lacks the drifting tectonic plates that constantly rebuild Earth’s volcanoes, so lava kept piling up in the same spot for billions of years.',
-    },
-  },
-  'honeybee-dance': {
-    index: 0,
-    question: {
-      prompt: 'How does a honeybee show the way to flowers in the dark?',
-      choices: [
-        'It dances at an angle from vertical',
-        'It hums a loud song',
-        'It taps the hive wall',
-      ],
-      answer: 0,
-      because:
-        'The angle of the dance measured from vertical reveals the direction of flowers compared with the Sun, while the length of the waggling shows how far away they are.',
-    },
-  },
-  'great-wall': {
-    index: 0,
-    question: {
-      prompt:
-        'How did soldiers pass warnings faster than a rider could travel?',
-      choices: [
-        'They used smoke by day and fire by night',
-        'They sent fast horses',
-        'They rang bells in every tower',
-      ],
-      answer: 0,
-      because:
-        'Soldiers signalled danger with smoke by day and fire by night, passing warnings faster than any rider could travel.',
-    },
-  },
-  'pyramids-of-giza': {
-    index: 1,
-    question: {
-      prompt: 'How did builders make it easier to drag heavy stones?',
-      choices: [
-        'They dragged sledges along ramps and wet the sand',
-        'They rolled stones on round logs',
-        'They lifted stones with rope nets',
-      ],
-      answer: 0,
-      because:
-        'Builders dragged stone on sledges along ramps, sometimes wetting the sand ahead to reduce friction.',
-    },
-  },
-  petra: {
-    index: 0,
-    question: {
-      prompt: 'How did a desert city like Petra get water all year?',
-      choices: [
-        'Channels and cisterns caught flash floods',
-        'Deep wells were dug in the cliffs',
-        'Traders carried water in jars',
-      ],
-      answer: 0,
-      because:
-        'A network of channels and cisterns captured sudden flash floods, keeping a desert city supplied with water all year round.',
-    },
-  },
-  'roman-aqueducts': {
-    index: 0,
-    question: {
-      prompt: 'Why could Roman aqueducts use such a gentle slope?',
-      choices: [
-        'Water flowed downhill on its own the whole way',
-        'Pumps pushed the water along',
-        'Workers carried water up the hills',
-      ],
-      answer: 0,
-      because:
-        'The water flowed the whole way downhill, so the channel needed only a very gentle slope.',
-    },
-  },
-};
-
-/**
- * Manifest tier and topic tags for the bundled 12 Starter stories, copied
- * from `content/manifest.json` (T-RECO1). Kept beside the story seed so the
- * Wonder Trail engine can score local reads and hearts without network calls.
- */
-const STARTER_META: Record<
-  string,
-  { tier: ExploreTier; tags: string[]; related: string[] }
-> = {
-  'blue-whale': {
-    tier: 'iconic',
-    tags: ['ocean', 'giants', 'animal-talk'],
-    related: ['giant-squid', 'narwhal', 'megalodon'],
-  },
-  'emperor-penguin': {
-    tier: 'iconic',
-    tags: ['ice-and-cold', 'ocean', 'survivors'],
-    related: ['blue-whale', 'narwhal', 'great-white-shark'],
-  },
-  cheetah: {
-    tier: 'iconic',
-    tags: ['speed', 'hunters', 'record-breakers'],
-    related: ['great-white-shark', 'saber-toothed-cat', 'tyrannosaurus-rex'],
-  },
-  'honeybee-dance': {
-    tier: 'iconic',
-    tags: ['tiny-wonders', 'animal-talk', 'builders'],
-    related: ['firefly-glow', 'jumping-spider', 'amber-fossils'],
-  },
-  'saturn-rings': {
-    tier: 'iconic',
-    tags: ['planets', 'ice-and-cold', 'record-breakers'],
-    related: ['jupiter-red-spot', 'neptune-diamond-rain', 'voyager-1'],
-  },
-  'moon-footprints': {
-    tier: 'iconic',
-    tags: ['explorers', 'moon'],
-    related: ['international-space-station', 'mars-rovers', 'wright-flyer'],
-  },
-  'olympus-mons': {
-    tier: 'iconic',
-    tags: ['volcanoes-and-mountains', 'planets', 'giants'],
-    related: ['mars-rovers', 'pompeii', 'jupiter-red-spot'],
-  },
-  axolotl: {
-    tier: 'weird',
-    tags: ['super-powers', 'water-life'],
-    related: ['tardigrade', 'platypus', 'mantis-shrimp'],
-  },
-  'great-wall': {
-    tier: 'iconic',
-    tags: ['builders', 'record-breakers', 'ancient-wonders'],
-    related: ['terracotta-army', 'knights-and-castles', 'roman-aqueducts'],
-  },
-  'pyramids-of-giza': {
-    tier: 'iconic',
-    tags: ['builders', 'ancient-wonders', 'deep-mysteries'],
-    related: ['ancient-egyptian-mummies', 'petra', 'stonehenge'],
-  },
-  petra: {
-    tier: 'iconic',
-    tags: ['builders', 'ancient-wonders', 'colors'],
-    related: ['pyramids-of-giza', 'machu-picchu', 'ancient-olympics'],
-  },
-  'roman-aqueducts': {
-    tier: 'iconic',
-    tags: ['builders', 'water-life', 'ancient-wonders'],
-    related: ['pompeii', 'great-wall', 'machu-picchu'],
-  },
-};
-
-/** Bundled Starter stories with their Explorer and Scholar Quick Quizzes. */
+/** Bundled Starter stories. Scholar uses the same quiz when no swap exists. */
 export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
-  (article) => {
-    const quiz = STARTER_QUIZZES[article.id] ?? [];
-    const swap = STARTER_SCHOLAR_SWAPS[article.id];
-    const scholarQuiz = swap
-      ? quiz.map((question, index) =>
-          index === swap.index ? swap.question : question,
-        )
-      : quiz;
-    const meta = STARTER_META[article.id];
-    return {
-      ...article,
-      ...(meta
-        ? { tier: meta.tier, tags: meta.tags, related: meta.related }
-        : {}),
-      quiz,
-      scholarQuiz,
-    };
-  },
+  (article) => ({
+    ...article,
+    quiz: article.quiz ?? [],
+  }),
 );
 
 /** Pick the Explorer or Scholar quiz for the reader's current tier. */

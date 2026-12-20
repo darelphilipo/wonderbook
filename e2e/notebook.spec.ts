@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { STARTER_ARTICLES } from '../src/content/explore';
 import { copy, seedKidMode } from './helpers';
 
 async function openNotebook(page: Page): Promise<void> {
@@ -1432,14 +1433,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     });
     await expect(dialog).toBeVisible();
     await expect(page.locator('[data-notebook-stamps-count]')).toHaveText(
-      '2 of 12 stamps',
+      `2 of ${STARTER_ARTICLES.length} stamps`,
     );
 
     // One stamp for every Starter story, newest read or not.
     const items = dialog.locator('.stamps__item');
-    await expect(items).toHaveCount(12);
+    await expect(items).toHaveCount(STARTER_ARTICLES.length);
     await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(2);
-    await expect(dialog.locator('[data-stamp-earned="false"]')).toHaveCount(10);
+    await expect(
+      dialog.locator('[data-stamp-earned="false"]'),
+    ).toHaveCount(STARTER_ARTICLES.length - 2);
 
     // Earned stamps show the round story photo, cut from the story plate.
     const whale = dialog.locator('[data-stamp-id="blue-whale"]');
@@ -1486,10 +1489,12 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     });
     await expect(dialog).toBeVisible();
     await expect(page.locator('[data-notebook-stamps-count]')).toHaveText(
-      '0 of 12 stamps',
+      `0 of ${STARTER_ARTICLES.length} stamps`,
     );
     await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(0);
-    await expect(dialog.locator('[data-stamp-earned="false"]')).toHaveCount(12);
+    await expect(
+      dialog.locator('[data-stamp-earned="false"]'),
+    ).toHaveCount(STARTER_ARTICLES.length);
     await expect(dialog.locator('.stamps__item img')).toHaveCount(0);
     await expect(dialog).toContainText(copy.notebook.stampsHint);
     await page.goBack();
