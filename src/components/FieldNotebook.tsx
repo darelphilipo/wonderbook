@@ -244,11 +244,13 @@ function drawStroke(
   height: number,
   stroke: Stroke,
   paper: string,
+  onFill?: () => void,
 ): void {
   const { points } = stroke;
   if (points.length === 0) return;
 
   if (stroke.fill) {
+    onFill?.();
     floodFill(ctx, points[0], stroke.color);
     return;
   }
@@ -282,12 +284,13 @@ function paintPage(
   width: number,
   height: number,
   page: Page,
+  onFill?: () => void,
 ): void {
   ctx.save();
   ctx.fillStyle = page.paper;
   ctx.fillRect(0, 0, width, height);
   for (const stroke of page.strokes) {
-    drawStroke(ctx, width, height, stroke, page.paper);
+    drawStroke(ctx, width, height, stroke, page.paper, onFill);
   }
   ctx.restore();
 }
@@ -361,6 +364,17 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const savingPageRef = useRef(false);
   const savingCardRef = useRef(false);
   const savedNoticeTimerRef = useRef<number | null>(null);
+  /** T-FIX42: what the canvas shows now, so one added stroke draws on top. */
+  const paintedRef = useRef<{
+    width: number;
+    height: number;
+    pixelWidth: number;
+    pixelHeight: number;
+    paper: string;
+    strokes: Stroke[];
+  } | null>(null);
+  const fullPaintCountRef = useRef(0);
+  const fillRunCountRef = useRef(0);
 
   /** Hide the "Saved to My saves" note and drop its timer. */
   const clearSavedNotice = useCallback(() => {
@@ -474,7 +488,9 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Repaint the whole page whenever the strokes, paper or canvas size change.
+  // Repaint the whole page when the paper or canvas size changes, Undo or a
+  // saved page loads; when one stroke was added at the end, draw just that
+  // stroke on top so earlier fills do not run again (T-FIX42).
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || size.width === 0 || size.height === 0) return;
@@ -482,13 +498,54 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     const ratio = pixelRatio();
     const pixelWidth = Math.round(size.width * ratio);
     const pixelHeight = Math.round(size.height * ratio);
+    const resized = canvas.width !== pixelWidth || canvas.height !== pixelHeight;
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    paintPage(ctx, size.width, size.height, page);
+
+    const previous = paintedRef.current;
+    const onlyAddedOne =
+      !resized &&
+      previous !== null &&
+      previous.width === size.width &&
+      previous.height === size.height &&
+      previous.pixelWidth === pixelWidth &&
+      previous.pixelHeight === pixelHeight &&
+      previous.paper === page.paper &&
+      page.strokes.length === previous.strokes.length + 1 &&
+      previous.strokes.every((stroke, index) => page.strokes[index] === stroke);
+
+    const countFill = () => {
+      fillRunCountRef.current += 1;
+    };
+
+    if (onlyAddedOne) {
+      drawStroke(
+        ctx,
+        size.width,
+        size.height,
+        page.strokes[page.strokes.length - 1],
+        page.paper,
+        countFill,
+      );
+    } else {
+      fullPaintCountRef.current += 1;
+      paintPage(ctx, size.width, size.height, page, countFill);
+    }
+
+    paintedRef.current = {
+      width: size.width,
+      height: size.height,
+      pixelWidth,
+      pixelHeight,
+      paper: page.paper,
+      strokes: page.strokes,
+    };
+    canvas.dataset.notebookPaints = String(fullPaintCountRef.current);
+    canvas.dataset.notebookFills = String(fillRunCountRef.current);
   }, [page, size]);
 
   // First run copies the old autosaved page into the saved pages list once.

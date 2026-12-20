@@ -1176,6 +1176,135 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .toBe(true);
   });
 
+  test('drawing after four fills draws only the new line (T-FIX42)', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+
+    const canvas = page.locator('[data-notebook-canvas]');
+    const board = page.locator('[data-notebook-board]');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
+
+    // Four whole-page fills: each one is a new stroke, so each draws on top.
+    const fillColors = ['red', 'blue', 'green', 'orange'];
+    await page.locator('[data-notebook-fill]').click();
+    for (let index = 0; index < fillColors.length; index += 1) {
+      await page.locator(`[data-notebook-color="${fillColors[index]}"]`).click();
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      expect(box).not.toBeNull();
+      await page.mouse.click(
+        box!.x + box!.width * (0.25 + index * 0.15),
+        box!.y + box!.height * 0.5,
+      );
+      await expect(board).toHaveAttribute(
+        'data-notebook-strokes',
+        String(index + 1),
+      );
+    }
+    await expect(canvas).toHaveAttribute('data-notebook-fills', '4');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.8, 0.2)))
+      .toBe(true);
+
+    // A new line on top of the fills must not repaint the page or rerun fills.
+    await page.locator('[data-notebook-brush="thick"]').click();
+    await page.locator('[data-notebook-color="charcoal"]').click();
+    await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '5');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
+    await expect(canvas).toHaveAttribute('data-notebook-fills', '4');
+    await expect
+      .poll(async () => isCharcoalInk(await strokePixel(page)))
+      .toBe(true);
+
+    // Undo still replays the page and removes only the last stroke.
+    await page.locator('[data-notebook-undo]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '4');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '2');
+    await expect(canvas).toHaveAttribute('data-notebook-fills', '8');
+    await expect
+      .poll(async () => isOrangeInk(await strokePixel(page)))
+      .toBe(true);
+  });
+
+  test('a resize repaints the same filled picture (T-FIX42)', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+
+    const canvas = page.locator('[data-notebook-canvas]');
+    const board = page.locator('[data-notebook-board]');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    const b = box!;
+    const at = (nx: number, ny: number) => ({
+      x: b.x + b.width * nx,
+      y: b.y + b.height * ny,
+    });
+
+    // Draw a closed rectangle, then fill inside it with orange.
+    const corners = [
+      at(0.3, 0.3),
+      at(0.7, 0.3),
+      at(0.7, 0.7),
+      at(0.3, 0.7),
+      at(0.3, 0.3),
+    ];
+    await page.mouse.move(corners[0].x, corners[0].y);
+    await page.mouse.down();
+    for (const corner of corners.slice(1)) {
+      await page.mouse.move(corner.x, corner.y, { steps: 8 });
+    }
+    await page.mouse.up();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+
+    await page.locator('[data-notebook-fill]').click();
+    await page.locator('[data-notebook-color="orange"]').click();
+    await canvas.scrollIntoViewIfNeeded();
+    const fillBox = await canvas.boundingBox();
+    expect(fillBox).not.toBeNull();
+    await page.mouse.click(
+      fillBox!.x + fillBox!.width * 0.5,
+      fillBox!.y + fillBox!.height * 0.5,
+    );
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
+    await expect(canvas).toHaveAttribute('data-notebook-fills', '1');
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCreamPaper(await pixelAt(page, 0.1, 0.1)))
+      .toBe(true);
+
+    // Resizing the window replays every stroke and keeps the same picture.
+    const viewport = page.viewportSize();
+    expect(viewport).not.toBeNull();
+    await page.setViewportSize({
+      width: viewport!.width - 24,
+      height: viewport!.height - 32,
+    });
+    await expect
+      .poll(async () => canvas.getAttribute('data-notebook-paints'))
+      .not.toBe('1');
+    await expect
+      .poll(async () => Number(await canvas.getAttribute('data-notebook-fills')))
+      .toBeGreaterThanOrEqual(2);
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCreamPaper(await pixelAt(page, 0.1, 0.1)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCharcoalInk(await pixelAt(page, 0.3, 0.5)))
+      .toBe(true);
+  });
+
   test('fact card closes on Back and saves safely on device', async ({
     page,
   }) => {
