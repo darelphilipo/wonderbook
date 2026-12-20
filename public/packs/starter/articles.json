@@ -3874,6 +3874,490 @@
         "armor",
         "colors"
       ]
+    },
+    {
+      "id": "stonehenge",
+      "category": "history",
+      "tier": "mystery",
+      "title": "Stonehenge",
+      "hook": "Who built this ring of giant stones, and why?",
+      "habitat": "Wiltshire, England",
+      "photoAlt": "A ring of tall standing stones on green grass under a bright sky",
+      "chunk_headings": [
+        "A ring of stones",
+        "Moving the stones",
+        "A giant calendar"
+      ],
+      "body": "Stonehenge is a circle of huge stones in England. People built it a very long time ago. Work started around 3100 BC. It took many hundreds of years to finish. Some of the stones still stand today.\n\nThe biggest stones came from about 40 km away. Workers dragged them on logs and stood them up. The small blue stones came from Wales, about 260 km away. That is a very long trip with no trucks. Each big stone is about 4.1 m tall and weighs about 25 tons.\n\nThe stones line up with the sunrise on the longest day of the year. Some people think the circle was a giant calendar. Others think it was a healing place. No one wrote down the reason. Today, Stonehenge is a protected place that people visit from all over the world.",
+      "scholarBody": "Stonehenge is a prehistoric monument on Salisbury Plain in Wiltshire, England, about 13 km north of Salisbury. It was built in several stages, beginning around 3100 BC and continuing until about 1550 BC. The first stage was a circular bank and ditch with a ring of 56 pits, called the Aubrey Holes. The famous circle of large sarsen stones was put up much later, between 2600 BC and 2400 BC.\n\nThe huge sarsen stones came from the Marlborough Downs, about 40 km north of the site. Builders shaped each block and cut mortise and tenon joints so the lintels would sit on top like woodwork. The uprights form a circle about 30 m across, and each one is roughly 4.1 m high and 25 tons. The smaller bluestones came from the Preseli Hills in Wales, about 260 km away. Scientists found an old stone quarry there, which supports the idea that people moved the stones themselves rather than ice.\n\nThe whole monument is aligned with the sunrise on the summer solstice and the sunset on the winter solstice. That has led many people to think it worked as a calendar, or as a place to mark the turning points of the year. Others suggest it was a burial ground or a place of healing. Stonehenge became a protected monument in 1882 and joined the UNESCO World Heritage list in 1986.",
+      "facts": [
+        "Work on Stonehenge started around 3100 BC.",
+        "The big stones weigh about 25 tons each.",
+        "The stones line up with the sunrise on the longest day."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Started",
+          "value": "About 3100 BC"
+        },
+        {
+          "label": "Biggest stones",
+          "value": "About 25 tons"
+        },
+        {
+          "label": "Circle width",
+          "value": "About 30 m"
+        },
+        {
+          "label": "Stone trip",
+          "value": "About 260 km"
+        }
+      ],
+      "word_to_know": {
+        "word": "sarsen",
+        "meaning": "A very hard sandstone block used to build Stonehenge."
+      },
+      "mystery": "No one knows who built Stonehenge or why. Was it a calendar, a healing place, or a special spot for the people buried nearby?",
+      "quiz": [
+        {
+          "prompt": "Which stones came from far away in Wales?",
+          "choices": [
+            "The big sarsen stones",
+            "The small blue stones",
+            "The flat lintel stones"
+          ],
+          "answer": 1,
+          "because": "The small bluestones came from the Preseli Hills in Wales, about 260 km away."
+        },
+        {
+          "prompt": "What happens on the longest day of the year?",
+          "choices": [
+            "The stones line up with the sunrise",
+            "The stones glow in the dark",
+            "The stones sink into the ground"
+          ],
+          "answer": 0,
+          "because": "The stones line up with the sunrise on the longest day of the year."
+        },
+        {
+          "prompt": "About how much does each big stone weigh?",
+          "choices": [
+            "About 5 tons",
+            "About 25 tons",
+            "About 100 tons"
+          ],
+          "answer": 1,
+          "because": "Each upright sarsen stone weighs about 25 tons."
+        }
+      ],
+      "size_it_up": "The stone circle is about 30 m wide, as wide as about three classrooms in a row.",
+      "weird_but_true": "When people strike some of the small blue stones, they ring out with a loud clanging sound.",
+      "guess": {
+        "question": "About how far did the small blue stones travel?",
+        "choices": [
+          "60 km",
+          "260 km",
+          "600 km"
+        ],
+        "answer": "260 km"
+      },
+      "related_ids": [
+        "easter-island-moai",
+        "solar-eclipse",
+        "pyramids-of-giza"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "deep-mysteries",
+        "builders"
+      ]
+    },
+    {
+      "id": "easter-island-moai",
+      "category": "history",
+      "tier": "mystery",
+      "title": "Easter Island's Giant Statues",
+      "hook": "How did people move giant stone statues with no wheels?",
+      "habitat": "Easter Island, Pacific Ocean",
+      "photoAlt": "A row of giant stone statues standing on stone platforms facing inland",
+      "chunk_headings": [
+        "Stone faces",
+        "Carving and moving",
+        "What we still ask"
+      ],
+      "body": "Easter Island is a small island in the Pacific Ocean. Long ago, people there carved huge stone statues called moai. Most are 2.5 to 10 meters tall. Each one is a face with a big nose and a strong chin. Some had a red stone topknot on top.\n\nThe statues were cut from soft rock in a quarry. Workers used stone tools. Then they moved the statues many kilometers to the coast. No one is sure how. They may have used wooden sleds, rollers, or ropes to rock each statue along.\n\nThere are about 1,000 statues on the island. Nearly 400 more are still in the quarry, half finished. The statues face inland, toward the villages. People think they honored ancestors and watched over the island.",
+      "scholarBody": "Moai are huge stone figures carved by the Rapa Nui people on Easter Island, which they call Rapa Nui. Most were made between 1250 and 1500. Nearly half still sit at Rano Raraku, the main quarry, while hundreds were moved to stone platforms called ahu around the coast.\n\nCarvers cut the figures from volcanic tuff, a rock made of hardened ash. They outlined a body in the cliff, then chipped away the rock until only the statue was left. The heads are very large compared with the bodies, about three-eighths of the whole statue. After carving, the surface was rubbed smooth with pumice. The statues also have long ears, heavy brows and arms carved along their bodies. Some statues wore a red stone topknot called a pukao.\n\nMoving the statues is the part that puzzles people most. The tallest one ever put up, called Paro, was almost 10 m high and weighed 82 tonnes. One unfinished statue would have been about 21 m tall. Studies of the quarry suggest that people worked in teams with ropes and wooden frames. When Europeans first visited the island in 1722, the statues were still standing. By the late 19th century, all of them had fallen down.",
+      "facts": [
+        "Most moai are between 2.5 and 10 meters tall.",
+        "Nearly 400 statues are still in the quarry, not finished.",
+        "The statues face inland, toward the villages."
+      ],
+      "at_a_glance": [
+        {
+          "label": "How tall",
+          "value": "2.5 to 10 m"
+        },
+        {
+          "label": "Statues made",
+          "value": "About 1,000"
+        },
+        {
+          "label": "Tallest put up",
+          "value": "Almost 10 m"
+        },
+        {
+          "label": "Island",
+          "value": "Easter Island"
+        }
+      ],
+      "word_to_know": {
+        "word": "moai",
+        "meaning": "A giant stone statue carved on Easter Island."
+      },
+      "mystery": "How were the statues moved? People have tried wooden sleds, rollers and ropes, but nobody knows for sure which way the Rapa Nui used.",
+      "quiz": [
+        {
+          "prompt": "What are the giant statues on Easter Island called?",
+          "choices": [
+            "Moai",
+            "Totems",
+            "Pyramids"
+          ],
+          "answer": 0,
+          "because": "The statues are called moai."
+        },
+        {
+          "prompt": "What rock were most of the statues carved from?",
+          "choices": [
+            "Granite",
+            "Volcanic tuff",
+            "Marble"
+          ],
+          "answer": 1,
+          "because": "Carvers cut the figures from volcanic tuff, a rock made of hardened ash."
+        },
+        {
+          "prompt": "What did some statues wear on their heads?",
+          "choices": [
+            "A red stone topknot",
+            "A wooden hat",
+            "A crown of shells"
+          ],
+          "answer": 0,
+          "because": "Some statues wore a red stone topknot called a pukao."
+        }
+      ],
+      "size_it_up": "The tallest statue is almost 10 m tall, about twice as tall as a giraffe.",
+      "weird_but_true": "The statues' empty eye sockets once held white coral eyes, and scientists only worked that out in 1979.",
+      "guess": {
+        "question": "What do the statues face?",
+        "choices": [
+          "The villages",
+          "The open sea",
+          "The quarry"
+        ],
+        "answer": "The villages"
+      },
+      "related_ids": [
+        "stonehenge",
+        "machu-picchu",
+        "pyramids-of-giza"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "deep-mysteries",
+        "ocean"
+      ]
+    },
+    {
+      "id": "ancient-olympics",
+      "category": "history",
+      "tier": "mystery",
+      "title": "The First Olympic Games",
+      "hook": "What prize did the first Olympic winners take home?",
+      "habitat": "Olympia, Greece",
+      "photoAlt": "Old stone ruins and columns at the training courtyard in Olympia",
+      "chunk_headings": [
+        "The first games",
+        "Races and prizes",
+        "The games end"
+      ],
+      "body": "The first Olympic Games began in 776 BC in Greece. They were held in a place called Olympia. The games honored Zeus, the king of the Greek gods. People came from many cities all over Greece to watch and to race.\n\nAt first, there was only one race. Runners sprinted about 190 m down a track. Later, the games added wrestling, boxing, chariot races, and throwing events. Winners got a wreath of olive leaves. There were no gold medals.\n\nThe games came every four years for hundreds of years. Then they stopped. Many people think the last games were in 393 AD. The modern Olympic Games started again in 1896 in Athens.",
+      "scholarBody": "The ancient Olympic Games were athletic contests held at Olympia in Greece. They began in 776 BC and took place every four years. The four-year gap was called an Olympiad, and Greek historians used it to count years. Athletes came from city-states all over the Greek world, and the games were held in honor of Zeus. The games were always held at Olympia, not moved from city to city like the modern Olympics.\n\nAt first the only event was the stadion, a sprint of about 190 m. Over time the program grew to include wrestling, boxing, chariot racing, the long jump, the javelin and the discus. For many years only freeborn Greek men could take part. Winners received an olive wreath, palm branches and wool ribbons. The statue of Zeus at Olympia was so famous that it was counted as one of the Seven Wonders of the Ancient World.\n\nThe games continued even after Greece came under Roman rule. Their last recorded celebration was in 393 AD, when the emperor Theodosius I ruled. Some historians think the games went on a little longer, because archaeologists have found signs of activity after that date. The site was later buried by landslides. The modern games began in 1896 in Athens.",
+      "facts": [
+        "The first games were held in 776 BC.",
+        "Winners got a wreath of olive leaves.",
+        "The modern games began in 1896 in Athens."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First games",
+          "value": "776 BC"
+        },
+        {
+          "label": "Held every",
+          "value": "Four years"
+        },
+        {
+          "label": "First race",
+          "value": "About 190 m"
+        },
+        {
+          "label": "Modern games",
+          "value": "1896"
+        }
+      ],
+      "word_to_know": {
+        "word": "Olympiad",
+        "meaning": "The four years between one Olympic Games and the next."
+      },
+      "mystery": "When did the ancient games really end? Many say 393 AD, but diggers have found signs that athletes kept competing at Olympia after that.",
+      "quiz": [
+        {
+          "prompt": "Where were the ancient Olympic Games held?",
+          "choices": [
+            "Sparta",
+            "Athens",
+            "Olympia"
+          ],
+          "answer": 2,
+          "because": "The games were always held at Olympia in Greece."
+        },
+        {
+          "prompt": "What did winners get at the ancient games?",
+          "choices": [
+            "A gold medal",
+            "A wreath of olive leaves",
+            "A silver cup"
+          ],
+          "answer": 1,
+          "because": "Winners received a wreath of olive leaves."
+        },
+        {
+          "prompt": "How often were the games held?",
+          "choices": [
+            "Every year",
+            "Every ten years",
+            "Every four years"
+          ],
+          "answer": 2,
+          "because": "The games took place every four years."
+        }
+      ],
+      "size_it_up": "The first race was about 190 m long, about as long as 21 classrooms side by side.",
+      "weird_but_true": "One rich man brought seven chariots to a single race and took first and second place.",
+      "guess": {
+        "question": "In which year did the first Olympic Games begin?",
+        "choices": [
+          "393 BC",
+          "1896 BC",
+          "776 BC"
+        ],
+        "answer": "776 BC"
+      },
+      "related_ids": [
+        "roman-aqueducts",
+        "petra",
+        "cheetah"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "speed",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "wright-flyer",
+      "category": "history",
+      "tier": "mystery",
+      "title": "The First Airplane Flight",
+      "hook": "Who flew the first airplane, and how far did it go?",
+      "habitat": "Kitty Hawk, North Carolina",
+      "photoAlt": "A small wooden airplane flying low above the sand",
+      "chunk_headings": [
+        "Bikes to wings",
+        "The first flight",
+        "After the flight"
+      ],
+      "body": "Two brothers named Orville and Wilbur Wright built the first airplane that flew with a motor. They lived in Ohio. Before planes, they built and fixed bicycles. They watched birds and read books about flight.\n\nOn December 17, 1903, their plane took off in North Carolina. Orville flew first. The flight lasted 12 seconds. The plane went about 3 m above the sand. They flew four times that day. The last flight lasted 59 seconds.\n\nThe brothers had made a light motor and two propellers. They also found a way to steer the plane by twisting its wings. After 1903, they kept making better planes. Their first plane is now in a museum in Washington, D.C.",
+      "scholarBody": "The Wright Flyer made the first controlled, powered flight of a heavier-than-air machine. Orville and Wilbur Wright built it in Dayton, Ohio, and tested it near Kitty Hawk, North Carolina. Before that, they spent years flying gliders and testing wing shapes in a wind tunnel they built themselves. From 1900 to 1902 they tested gliders on the sandy dunes near Kitty Hawk.\n\nThe plane was a biplane with two wings, a front elevator and a rear rudder. A 12 horsepower motor turned two propellers through a chain drive, much like a bicycle. The pilot lay flat on the lower wing and steered with a hip cradle that twisted the wings. The brothers launched the plane from a wooden rail. Their steering system, called wing warping, led other builders to invent ailerons.\n\nOn December 17, 1903, they made four flights. The first lasted 12 seconds and the last lasted 59 seconds. The plane flew about 3 m above the ground and never turned. After the final landing, a gust of wind flipped it over and damaged it. The Flyer never flew again, and today it hangs in the National Air and Space Museum. In 1908 the brothers showed their plane in France, and people finally believed them.",
+      "facts": [
+        "The first powered flight was on December 17, 1903.",
+        "The first flight lasted 12 seconds.",
+        "The Wright brothers built bicycles before airplanes."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First flight",
+          "value": "December 17, 1903"
+        },
+        {
+          "label": "First flight time",
+          "value": "12 seconds"
+        },
+        {
+          "label": "Longest flight",
+          "value": "59 seconds"
+        },
+        {
+          "label": "Motor",
+          "value": "12 horsepower"
+        }
+      ],
+      "word_to_know": {
+        "word": "propeller",
+        "meaning": "A spinning blade that pushes a plane through the air."
+      },
+      "mystery": "Who was really first? The Wright brothers flew in 1903, but other inventors were testing wings at the same time, and one famous museum refused for years to call the Flyer the first airplane.",
+      "quiz": [
+        {
+          "prompt": "Where did the Wright brothers test their plane?",
+          "choices": [
+            "Ohio",
+            "North Carolina",
+            "France"
+          ],
+          "answer": 1,
+          "because": "They tested the Flyer near Kitty Hawk, North Carolina."
+        },
+        {
+          "prompt": "How long did the first flight last?",
+          "choices": [
+            "12 seconds",
+            "2 minutes",
+            "59 seconds"
+          ],
+          "answer": 0,
+          "because": "The first flight lasted 12 seconds."
+        },
+        {
+          "prompt": "What did the brothers build before airplanes?",
+          "choices": [
+            "Cars",
+            "Boats",
+            "Bicycles"
+          ],
+          "answer": 2,
+          "because": "They built and fixed bicycles before they built planes."
+        }
+      ],
+      "size_it_up": "The first flight lasted 12 seconds, about the time it takes to count to 12.",
+      "weird_but_true": "The brothers tossed a coin to decide who would fly first, and Wilbur won.",
+      "guess": {
+        "question": "How many times did the brothers fly on December 17, 1903?",
+        "choices": [
+          "Two times",
+          "Four times",
+          "Ten times"
+        ],
+        "answer": "Four times"
+      },
+      "related_ids": [
+        "moon-footprints",
+        "microraptor",
+        "quetzalcoatlus"
+      ],
+      "tags": [
+        "flight",
+        "inventions",
+        "explorers"
+      ]
+    },
+    {
+      "id": "knights-and-castles",
+      "category": "history",
+      "tier": "mystery",
+      "title": "Knights and Castles",
+      "hook": "Why did castles have such thick, tall walls?",
+      "habitat": "Europe and the Middle East",
+      "photoAlt": "A stone castle standing on a rocky hill under a cloudy sky",
+      "chunk_headings": [
+        "Homes and forts",
+        "How they were built",
+        "Life inside"
+      ],
+      "body": "A castle was a strong home for a king or a lord. It was also a fort. Castles were first built in the 9th century. Builders made them from wood at first, then from stone. Stone walls could last for hundreds of years.\n\nWorkers cut big blocks of stone and lifted them into place. Walls were thick and very tall. Some castles had a moat, a wide ditch of water around them. A gatehouse guarded the only way in. Builders put on crenellations, the tooth-shaped tops of walls.\n\nInside, a castle was busy. People cooked, fetched water, and lit fires. The great hall was the main room for eating and talking. The lord's family lived there with servants and guards. Today, most castles are ruins, and many are museums you can visit.",
+      "scholarBody": "Castles were medieval buildings that worked as both homes and forts. They were built in Europe and the Middle East from the 9th century to the 16th century, and similar buildings appeared in Japan. A castle showed how powerful its owner was, and its thick walls could keep out attackers.\n\nEarly castles were often made of wood on a raised mound. Later builders used stone, which cost more but lasted longer. Workers shaped blocks by hand and lifted them with ropes, pulleys and wooden cranes. Many castles stood beside rivers or on the edge of towns, where they could control roads and trade. A curtain wall ran around the outside, and a gatehouse protected the entrance.\n\nLife inside followed a daily routine. Servants fetched water, cooked meals, cleaned the stables and lit fires. The great hall was the main living and dining room, while the solar was a smaller private room upstairs. Walls were hung with colorful tapestries to keep out drafts. Fireplaces kept rooms warm, and windows had wooden shutters against the cold. Most castles today are ruins, but some are still used by governments, and many are museums. France has about 45,000 castles, while England has about 2,700.",
+      "facts": [
+        "Castles were first built in the 9th century.",
+        "Builders used wood first and stone later.",
+        "France has about 45,000 castles."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First built",
+          "value": "9th century"
+        },
+        {
+          "label": "Last built",
+          "value": "16th century"
+        },
+        {
+          "label": "Castles in France",
+          "value": "About 45,000"
+        },
+        {
+          "label": "Castles in England",
+          "value": "About 2,700"
+        }
+      ],
+      "word_to_know": {
+        "word": "moat",
+        "meaning": "A wide ditch, often full of water, around a castle."
+      },
+      "mystery": "How many castles were ever built? Nobody knows for sure, because many have crumbled away and old records are lost, so historians keep finding more.",
+      "quiz": [
+        {
+          "prompt": "What was a castle's main job?",
+          "choices": [
+            "A shop for traders",
+            "A home and a fort",
+            "A school for children"
+          ],
+          "answer": 1,
+          "because": "A castle was a strong home for a lord and also a fort."
+        },
+        {
+          "prompt": "What is a wide water ditch around a castle called?",
+          "choices": [
+            "A moat",
+            "A well",
+            "A mill"
+          ],
+          "answer": 0,
+          "because": "Some castles had a moat, a wide ditch of water around them."
+        },
+        {
+          "prompt": "What were the strong castle walls made of?",
+          "choices": [
+            "Clay",
+            "Brick",
+            "Stone"
+          ],
+          "answer": 2,
+          "because": "Later builders used stone, which cost more but lasted longer."
+        }
+      ],
+      "size_it_up": "A typical castle wall could be 12 m tall, about as tall as a school bus is long.",
+      "weird_but_true": "One castle moat was so shallow that an army could drain it, so it was mostly there to look grand.",
+      "guess": {
+        "question": "What shape are the tops of many castle walls?",
+        "choices": [
+          "Round",
+          "Tooth-shaped",
+          "Flat"
+        ],
+        "answer": "Tooth-shaped"
+      },
+      "related_ids": [
+        "samurai-armor",
+        "great-wall",
+        "viking-longships"
+      ],
+      "tags": [
+        "builders",
+        "armor"
+      ]
     }
   ]
 }
