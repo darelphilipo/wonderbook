@@ -105,10 +105,23 @@ export default function App() {
 
   const dismissBadge = useCallback((id: BadgeId) => {
     recordBadgeEarnedDates([id]);
-    setBadgeQueue((current) => {
-      if (current[0] !== id) return current.filter((item) => item !== id);
-      return current.slice(1);
-    });
+    const removeDismissed = (pendingIds: BadgeId[]) => {
+      setBadgeQueue((current) => {
+        const next = current.filter((item) => item !== id);
+        const have = new Set(next);
+        for (const badgeId of pendingIds) {
+          if (badgeId === id || have.has(badgeId)) continue;
+          have.add(badgeId);
+          next.push(badgeId);
+        }
+        return next;
+      });
+    };
+    // T-FIX35: check for the next earned badge before removing the last one
+    // so the card can swap in place without adding a Back step over a story.
+    void findUncelebratedBadges()
+      .then((pending) => removeDismissed(pending.map((badge) => badge.id)))
+      .catch(() => removeDismissed([]));
   }, []);
 
   const closeParents = useCallback(() => setParentsOpen(false), []);
@@ -418,7 +431,6 @@ export default function App() {
       <main id="main" className="content" tabIndex={-1}>
         {currentBadgeId && (
           <BadgeCelebration
-            key={currentBadgeId}
             badgeId={currentBadgeId}
             onDismiss={() => dismissBadge(currentBadgeId)}
           />

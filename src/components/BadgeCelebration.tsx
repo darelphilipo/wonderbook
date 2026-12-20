@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { BadgeId } from '../content/progress';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy } from '../i18n';
@@ -25,6 +27,7 @@ export function BadgeCelebration({
   onDismiss,
 }: BadgeCelebrationProps) {
   const badge = copy.progress.badges[badgeId];
+  const cardRef = useRef<HTMLElement>(null);
 
   const close = () => {
     playSound('tap');
@@ -34,8 +37,23 @@ export function BadgeCelebration({
 
   useOverlayHistory(true, close);
 
-  return (
+  // T-FIX35: the card lives in body, not inert `main`, so Got it works over a
+  // story page. Real dialogs still cover it, so hide it from assistive tech
+  // while one is open.
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    const blocked = Boolean(
+      document.querySelector('.overlay:not(.overlay--page)'),
+    );
+    card.toggleAttribute('inert', blocked);
+    if (blocked) card.setAttribute('aria-hidden', 'true');
+    else card.removeAttribute('aria-hidden');
+  }, [badgeId]);
+
+  return createPortal(
     <aside
+      ref={cardRef}
       className="badge-card"
       aria-labelledby="badge-celebration-title"
       data-badge-celebration={badgeId}
@@ -73,6 +91,7 @@ export function BadgeCelebration({
       >
         {copy.progress.celebration.dismiss}
       </button>
-    </aside>
+    </aside>,
+    document.body,
   );
 }

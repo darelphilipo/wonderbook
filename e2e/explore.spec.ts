@@ -5742,6 +5742,93 @@ test.describe('WonderBook progress model', () => {
     );
   });
 
+  test('badge card over a story is tappable, queues the next badge and keeps Back for the story', async ({
+    page,
+  }) => {
+    const seededRead = STARTER_ARTICLES.slice(0, 4).map(
+      (article) => article.id,
+    );
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, seededRead);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+    // First Story waits to be celebrated from the 4 stories already read.
+    const first = page.locator('[data-badge-celebration="first-story"]');
+    await expect(first).toBeVisible();
+
+    const fifth = STARTER_ARTICLES[4];
+    await page.locator(`[data-article-open="${fifth.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: fifth.title });
+    await expect(dialog).toBeVisible();
+
+    // T-FIX35: the card is portaled outside inert main, so its Got it button
+    // is the top element and the story page does not block the tap.
+    await expect(first).toBeVisible();
+    const topLayer = await first
+      .locator('[data-badge-dismiss]')
+      .evaluate((button) => {
+        const card = document.querySelector('.badge-card');
+        const rect = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+        );
+        return {
+          inCard: Boolean(
+            card && hit && (hit === button || card.contains(hit)),
+          ),
+          inert: card?.hasAttribute('inert') ?? true,
+          insideMain: card?.closest('main') !== null,
+        };
+      });
+    expect(topLayer).toEqual({
+      inCard: true,
+      inert: false,
+      insideMain: false,
+    });
+
+    await dialog.locator('[data-read-it]').click();
+    await expect(dialog.locator('[data-read-it-done]')).toBeVisible();
+    await expect(first).toBeVisible();
+
+    // Scroll so the Keep exploring cards sit under the floating Got it button.
+    await dialog.locator('[data-modal-body]').evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+
+    await first.locator('[data-badge-dismiss]').click();
+    // Got it dismisses the badge card only: the same story stays open.
+    await expect(first).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await expect(
+      page.getByRole('dialog', { name: fifth.title }),
+    ).toBeVisible();
+
+    // Five Stories was earned by tapping I read it, so it shows right away.
+    const next = page.locator('[data-badge-celebration="stories-5"]');
+    await expect(next).toBeVisible();
+    await expect(next.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['stories-5'].praise,
+    );
+    await expect(dialog).toBeVisible();
+
+    // The card stays below the story's history step, so Back still closes
+    // the story first and the next badge waits calmly on Explore.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(next).toBeVisible();
+    await expect(shelf).toBeVisible();
+
+    await next.locator('[data-badge-dismiss]').click();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+  });
+
   test('badge card stays fixed in view and waits until the kid leaves the Notebook', async ({
     page,
   }, testInfo) => {
@@ -5832,6 +5919,7 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
 
     const canvas = page.locator('[data-notebook-canvas]');
+    await canvas.scrollIntoViewIfNeeded();
     const canvasBox = await canvas.boundingBox();
     expect(canvasBox).not.toBeNull();
     await page.mouse.move(
