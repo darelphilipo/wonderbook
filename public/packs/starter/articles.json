@@ -2422,6 +2422,491 @@
         "storms",
         "ice-and-cold"
       ]
+    },
+    {
+      "id": "black-holes",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Black Holes",
+      "hook": "Some space objects pull so hard that even light cannot get out.",
+      "habitat": "Centers of galaxies",
+      "photoAlt": "The first image of a black hole, a dark center ringed by orange light",
+      "chunk_headings": [
+        "A greedy space object",
+        "How they form",
+        "Seeing the unseen"
+      ],
+      "body": "A black hole is a place in space where gravity pulls very hard. It pulls so hard that nothing can get out, not even light. That is why it looks black. The edge of a black hole is called the event horizon. Once something crosses it, it cannot come back out.\n\nBlack holes form when very big stars run out of fuel and fall in on themselves. The star squeezes into a tiny space. Small black holes are very heavy, and some are millions of times heavier than our Sun. These huge ones sit at the middle of many galaxies, including our own.\n\nWe cannot see a black hole, but we can see what happens near it. Gas and dust spin around it in a hot, bright disk, like water going down a drain. In 2019, people showed the first picture of a black hole, in a galaxy called Messier 87. Scientists still have big questions about them.",
+      "scholarBody": "A black hole is a place in space where gravity is so strong that nothing can escape, not even light. Its outer edge is called the event horizon. Anything that crosses the event horizon cannot come back. Albert Einstein's general theory of relativity explains how mass bends space and time. It predicts that a very compact mass will form a black hole. Because no light can leave the event horizon, telescopes see only a dark shadow ringed by glowing gas.\n\nMost black holes form when a very massive star runs out of fuel and falls in on itself. A star must be at least three times as massive as the Sun to leave a black hole behind. Supermassive black holes are millions or billions of times heavier than the Sun. Almost every large galaxy has one at its center. Matter that falls toward a black hole forms a spinning accretion disk. Friction heats the disk until it glows. The brightest ones are called quasars.\n\nBlack holes are invisible, so astronomers look for their effects. They watch stars swinging around an unseen partner. They also see gas glowing in X-rays. In 2019, the Event Horizon Telescope released the first direct image of a black hole, in the galaxy Messier 87. The team linked radio telescopes around the world so they worked like one telescope the size of Earth. Near a black hole, time itself slows down. This effect is called gravitational time dilation. Stephen Hawking also showed that black holes slowly leak a tiny amount of energy, called Hawking radiation.",
+      "facts": [
+        "A black hole pulls so hard that even light cannot get away.",
+        "The edge of a black hole is called the event horizon.",
+        "The first picture of a black hole was shared in 2019."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What",
+          "value": "A place with huge gravity"
+        },
+        {
+          "label": "Edge",
+          "value": "The event horizon"
+        },
+        {
+          "label": "First photo",
+          "value": "2019"
+        },
+        {
+          "label": "Where",
+          "value": "Centers of many galaxies"
+        }
+      ],
+      "word_to_know": {
+        "word": "Event horizon",
+        "meaning": "The edge of a black hole, where nothing can turn back."
+      },
+      "mystery": "What happens to everything that falls into a black hole? Scientists can see the outside, but nothing can come back to tell us what is inside.",
+      "quiz": [
+        {
+          "prompt": "What is the edge of a black hole called?",
+          "choices": [
+            "The event horizon",
+            "The bright ring",
+            "The dark star"
+          ],
+          "answer": 0,
+          "because": "The outer edge of a black hole is called the event horizon."
+        },
+        {
+          "prompt": "What do gas and dust make near a black hole?",
+          "choices": [
+            "A cold dark cloud",
+            "A hot bright disk",
+            "A brand new moon"
+          ],
+          "answer": 1,
+          "because": "Gas and dust spin around a black hole in a hot, bright disk."
+        },
+        {
+          "prompt": "How heavy can a supermassive black hole be?",
+          "choices": [
+            "About the same as the Sun",
+            "Half as heavy as Earth",
+            "Millions of times heavier than the Sun"
+          ],
+          "answer": 2,
+          "because": "Supermassive black holes are millions of times heavier than our Sun."
+        }
+      ],
+      "size_it_up": "Some black holes are millions of times heavier than our Sun, and a few are billions.",
+      "weird_but_true": "Around a spinning black hole, space itself whirls around faster than the speed of light.",
+      "guess": {
+        "question": "Which galaxy had the first black hole picture?",
+        "choices": [
+          "Messier 87",
+          "The Milky Way",
+          "Andromeda"
+        ],
+        "answer": "Messier 87"
+      },
+      "related_ids": [
+        "halleys-comet",
+        "james-webb-telescope",
+        "voyager-1"
+      ],
+      "tags": [
+        "stars",
+        "deep-mysteries",
+        "giants"
+      ]
+    },
+    {
+      "id": "voyager-1",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Voyager 1 in Deep Space",
+      "hook": "This little spacecraft is the farthest thing people have ever made.",
+      "habitat": "Interstellar space",
+      "photoAlt": "A Voyager spacecraft with a big dish antenna and long booms in space",
+      "chunk_headings": [
+        "Far from home",
+        "A grand tour",
+        "A golden hello"
+      ],
+      "body": "Voyager 1 is a space probe. People launched it in 1977 to look at the planets far from the Sun. It is still flying today. It is now the farthest thing that people have ever made. It is more than 24 billion km away from us.\n\nOn its way out, Voyager 1 flew past Jupiter and Saturn. It sent back the first close-up photos of their moons. Then it kept going. In 2012, it crossed into interstellar space. That is the space between the stars. No other spacecraft had done that before.\n\nVoyager 1 carries a gold record. The record holds pictures, music and greetings in 55 languages. It is a message for anyone out there who might find it. Its power is running low, but it still sends data home. Scientists hope to hear from it until about 2036.",
+      "scholarBody": "Voyager 1 is a robot space probe that NASA launched on September 5, 1977. Its twin, Voyager 2, left two weeks earlier. But Voyager 1 took a shorter path and reached the outer planets first. The probe flew past Jupiter in 1979 and Saturn in 1980. It sent back the first close-up images of their moons. It travels at about 17 kilometers per second. That is roughly 523 million kilometers each year.\n\nIn August 2012, Voyager 1 crossed the heliopause. This is the boundary where the Sun's wind meets interstellar space. It became the first spacecraft to leave the Sun's bubble of influence. The probe is now more than 24 billion kilometers from Earth. Its radio signals take many hours to reach us. Its power comes from three radioisotope thermoelectric generators. They turn heat from plutonium into electricity. That power drops a little every year.\n\nVoyager 1 carries a gold-plated record made by a team that included Carl Sagan. The record holds photos of Earth, scientific information, music and greetings in 55 languages. It is meant for anyone far away who might find it. Engineers expect the probe to keep sending data until about 2036. After that it will coast on through the galaxy. It will go silent, but it will still be the farthest human-made object.",
+      "facts": [
+        "Voyager 1 is the farthest human-made object from Earth.",
+        "It flew past Jupiter and Saturn and sent back close-up photos.",
+        "It carries a gold record with pictures and sounds from Earth."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Launched",
+          "value": "1977"
+        },
+        {
+          "label": "Farthest",
+          "value": "More than 24 billion km away"
+        },
+        {
+          "label": "Left the Sun's bubble",
+          "value": "2012"
+        },
+        {
+          "label": "Power",
+          "value": "Until about 2036"
+        }
+      ],
+      "word_to_know": {
+        "word": "Space probe",
+        "meaning": "A robot spacecraft that flies out to explore space."
+      },
+      "mystery": "Will anyone ever find Voyager 1 and its gold record? The probe will keep drifting through the galaxy for a very long time.",
+      "quiz": [
+        {
+          "prompt": "What did Voyager 1 fly past on its way out?",
+          "choices": [
+            "Jupiter and Saturn",
+            "Mars and Venus",
+            "Earth and the Moon"
+          ],
+          "answer": 0,
+          "because": "On its way out, Voyager 1 flew past Jupiter and Saturn."
+        },
+        {
+          "prompt": "What is on Voyager 1's gold record?",
+          "choices": [
+            "A tiny computer",
+            "A map of the stars",
+            "Pictures and greetings from Earth"
+          ],
+          "answer": 2,
+          "because": "The record holds pictures, music and greetings in 55 languages."
+        },
+        {
+          "prompt": "When did Voyager 1 cross into interstellar space?",
+          "choices": [
+            "In 1977",
+            "In 2012",
+            "In 2036"
+          ],
+          "answer": 1,
+          "because": "In 2012, it crossed into interstellar space."
+        }
+      ],
+      "size_it_up": "Voyager 1 is more than 24 billion km away, farther than any other thing people made.",
+      "weird_but_true": "Engineers wrapped some of Voyager 1's cables in kitchen foil to protect them from radiation.",
+      "guess": {
+        "question": "What do we call the space between the stars?",
+        "choices": [
+          "Outer air",
+          "Interstellar space",
+          "The star road"
+        ],
+        "answer": "Interstellar space"
+      },
+      "related_ids": [
+        "saturn-rings",
+        "neptune-diamond-rain",
+        "james-webb-telescope"
+      ],
+      "tags": [
+        "robots",
+        "explorers",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "international-space-station",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Living on the Space Station",
+      "hook": "Six people can live and work in this big home in the sky.",
+      "habitat": "Low Earth orbit",
+      "photoAlt": "The International Space Station orbiting above Earth",
+      "chunk_headings": [
+        "A home in orbit",
+        "A day in space",
+        "Built by many"
+      ],
+      "body": "The International Space Station is a big home in space. It flies about 400 km above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their muscles and bones stay strong.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. From there, Earth looks like a blue ball below them.",
+      "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because muscles and bones weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide, which gives the best view of Earth and of spacewalks outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. By 2021, 298 people from 26 countries had visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
+      "facts": [
+        "The station flies about 400 km above Earth.",
+        "People have lived on the station without a break since 2000.",
+        "The Cupola has seven windows for looking at Earth."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Height",
+          "value": "About 400 km up"
+        },
+        {
+          "label": "Trip around Earth",
+          "value": "About 90 minutes"
+        },
+        {
+          "label": "First crew",
+          "value": "2000"
+        },
+        {
+          "label": "Countries",
+          "value": "26"
+        }
+      ],
+      "word_to_know": {
+        "word": "Orbit",
+        "meaning": "The path one object takes as it goes around another."
+      },
+      "mystery": "How long can people live in space before their bodies suffer? Scientists keep studying bones, muscles and eyes to find out.",
+      "quiz": [
+        {
+          "prompt": "How long does one trip around Earth take?",
+          "choices": [
+            "About 90 seconds",
+            "About 9 hours",
+            "About 90 minutes"
+          ],
+          "answer": 2,
+          "because": "The station goes around Earth in about 90 minutes."
+        },
+        {
+          "prompt": "What do astronauts use to stay strong in space?",
+          "choices": [
+            "Exercise every day",
+            "Long naps",
+            "Warm coats"
+          ],
+          "answer": 0,
+          "because": "They must exercise every day so their muscles and bones stay strong."
+        },
+        {
+          "prompt": "How high does the station fly?",
+          "choices": [
+            "About 90 km up",
+            "About 400 km up",
+            "About 500 km up"
+          ],
+          "answer": 1,
+          "because": "It flies about 400 km above Earth."
+        }
+      ],
+      "size_it_up": "The station flies about 400 km up, high above the clouds and the air we breathe.",
+      "weird_but_true": "Astronauts cannot put food on a plate, so they squeeze their meals out of pouches.",
+      "guess": {
+        "question": "What is the big window on the station called?",
+        "choices": [
+          "The Dome",
+          "The Lookout",
+          "The Cupola"
+        ],
+        "answer": "The Cupola"
+      },
+      "related_ids": [
+        "moon-footprints",
+        "northern-lights",
+        "tardigrade"
+      ],
+      "tags": [
+        "explorers",
+        "builders",
+        "robots"
+      ]
+    },
+    {
+      "id": "james-webb-telescope",
+      "category": "space",
+      "tier": "mystery",
+      "title": "James Webb Space Telescope",
+      "hook": "This giant space camera looks back to the first stars.",
+      "habitat": "Space, far beyond the Moon",
+      "photoAlt": "The James Webb Space Telescope with its gold mirror and silver sunshield",
+      "chunk_headings": [
+        "A big gold eye",
+        "Far from Earth",
+        "Old light"
+      ],
+      "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold pieces, and the pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 km from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed baby stars and faraway galaxies. Some of that light left its stars billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
+      "scholarBody": "The James Webb Space Telescope is the largest telescope in space. Its primary mirror is 6.5 meters across, which gives it about six times the collecting area of the Hubble Space Telescope. The mirror is built from 18 hexagonal pieces of gold-coated beryllium that folded up for launch and then opened in space. Gold reflects infrared light very well, and a thin layer of glass protects the gold.\n\nWebb does not orbit Earth. It circles the Sun and Earth L2 point about 1,500,000 km away, roughly four times farther than the Moon. A five-layer sunshield the size of a tennis court keeps the telescope cold and blocks heat from the Sun, Earth and Moon. Webb sees infrared light, which is why it can look through dust clouds and detect objects up to 100 times fainter than Hubble can.\n\nThe telescope launched on December 25, 2021, on an Ariane 5 rocket, and its first image was released on July 11, 2022. Astronomers use it to study the first stars and galaxies, the birth of new stars, and the air around planets that circle other stars. Its mirror segments can be moved with an accuracy of 10 nanometers, so the huge eye can focus sharply on very faint, very distant light.",
+      "facts": [
+        "Webb has a gold mirror made of 18 pieces.",
+        "It sits about 1,500,000 km from Earth.",
+        "Its first pictures came back in 2022."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Mirror",
+          "value": "6.5 meters wide"
+        },
+        {
+          "label": "Distance",
+          "value": "1,500,000 km from Earth"
+        },
+        {
+          "label": "Launched",
+          "value": "2021"
+        },
+        {
+          "label": "First pictures",
+          "value": "2022"
+        }
+      ],
+      "word_to_know": {
+        "word": "Infrared",
+        "meaning": "A kind of light that carries heat and that our eyes cannot see."
+      },
+      "mystery": "What did the very first stars look like? Webb can see their faint light, but astronomers still do not know how they formed.",
+      "quiz": [
+        {
+          "prompt": "Why is Webb's mirror covered in gold?",
+          "choices": [
+            "It looks bright",
+            "It reflects infrared light",
+            "It keeps the mirror warm"
+          ],
+          "answer": 1,
+          "because": "Gold reflects infrared light very well."
+        },
+        {
+          "prompt": "How many pieces make up Webb's mirror?",
+          "choices": [
+            "8 pieces",
+            "48 pieces",
+            "18 pieces"
+          ],
+          "answer": 2,
+          "because": "The huge mirror is made of 18 gold pieces."
+        },
+        {
+          "prompt": "Which kind of light does Webb see best?",
+          "choices": [
+            "Infrared light",
+            "Green light",
+            "Radio waves"
+          ],
+          "answer": 0,
+          "because": "Webb looks at infrared light, which is like heat."
+        }
+      ],
+      "size_it_up": "Webb's sunshield is about as big as a tennis court, and it keeps the telescope cold.",
+      "weird_but_true": "Webb's sunshield blocks so much heat that its protection is like lotion with SPF 1,000,000.",
+      "guess": {
+        "question": "What keeps Webb cold and dark?",
+        "choices": [
+          "A big sunshield",
+          "A deep cave",
+          "A cold fan"
+        ],
+        "answer": "A big sunshield"
+      },
+      "related_ids": [
+        "black-holes",
+        "astronaut-life",
+        "voyager-1"
+      ],
+      "tags": [
+        "robots",
+        "stars",
+        "inventions"
+      ]
+    },
+    {
+      "id": "europa-ocean",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Europa's Hidden Ocean",
+      "hook": "Under the ice of this moon, there may be a deep sea.",
+      "habitat": "Around Jupiter",
+      "photoAlt": "The cracked icy surface of Europa, a moon of Jupiter",
+      "chunk_headings": [
+        "A moon of Jupiter",
+        "Water under ice",
+        "Looking for life"
+      ],
+      "body": "Europa is a moon that goes around Jupiter. It is about 3000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big holes.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The ocean may be about 100 km deep.\n\nWhere there is water, there might be life. NASA sent a spacecraft called Europa Clipper to find out. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
+      "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Sea salt seems to stain some of the cracks, which suggests that ocean water reaches the surface. The Hubble Space Telescope has also seen signs of water vapor plumes above the south pole.\n\nEuropa was found by Simon Marius and Galileo Galilei, who both saw it around 1610. It is named after a princess in Greek myths. Because water is one of the things life needs, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
+      "facts": [
+        "Europa is a moon that goes around Jupiter.",
+        "Scientists think a salty ocean is hidden under its ice.",
+        "A spacecraft called Europa Clipper will arrive in 2030."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Width",
+          "value": "About 3000 km"
+        },
+        {
+          "label": "Where",
+          "value": "Around Jupiter"
+        },
+        {
+          "label": "Surface",
+          "value": "Ice with long cracks"
+        },
+        {
+          "label": "Ocean",
+          "value": "About 100 km deep"
+        }
+      ],
+      "word_to_know": {
+        "word": "Ice shell",
+        "meaning": "The frozen crust on top of a moon's hidden ocean."
+      },
+      "mystery": "Could there be living things in Europa's dark ocean? Nobody can see through the ice yet, so the answer is still unknown.",
+      "quiz": [
+        {
+          "prompt": "What is under Europa's icy surface?",
+          "choices": [
+            "A salty ocean",
+            "A desert of sand",
+            "A layer of gas"
+          ],
+          "answer": 0,
+          "because": "Scientists think there is a deep ocean of salty water under the ice."
+        },
+        {
+          "prompt": "Which planet pulls on Europa and makes heat?",
+          "choices": [
+            "The Sun",
+            "Jupiter",
+            "Earth"
+          ],
+          "answer": 1,
+          "because": "Jupiter pulls on Europa and squeezes it, which makes heat."
+        },
+        {
+          "prompt": "When will Europa Clipper arrive?",
+          "choices": [
+            "In 1609",
+            "In 2024",
+            "In 2030"
+          ],
+          "answer": 2,
+          "because": "The spacecraft will arrive at Europa in 2030."
+        }
+      ],
+      "size_it_up": "Europa's ocean may be about 100 km deep, all of it hidden under ice.",
+      "weird_but_true": "Tall water plumes may burst from Europa's south pole, shooting 200 km into space.",
+      "guess": {
+        "question": "How many times will Europa Clipper fly past the moon?",
+        "choices": [
+          "4 times",
+          "14 times",
+          "49 times"
+        ],
+        "answer": "49 times"
+      },
+      "related_ids": [
+        "jupiter-red-spot",
+        "tardigrade",
+        "mars-rovers"
+      ],
+      "tags": [
+        "ocean",
+        "ice-and-cold",
+        "moon"
+      ]
     }
   ]
 }
