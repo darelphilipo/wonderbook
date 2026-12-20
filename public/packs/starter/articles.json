@@ -3392,6 +3392,488 @@
         "ancient-wonders",
         "volcanoes-and-mountains"
       ]
+    },
+    {
+      "id": "terracotta-army",
+      "category": "history",
+      "tier": "weird",
+      "title": "The Terracotta Army",
+      "hook": "Who built an army of clay soldiers 2,000 years ago?",
+      "habitat": "Xi'an, China",
+      "photoAlt": "Rows of clay soldiers standing inside the Terracotta Army pit",
+      "chunk_headings": [
+        "Clay soldiers",
+        "Made in workshops",
+        "The big dig"
+      ],
+      "body": "The Terracotta Army is a group of clay soldiers in China. They stand in long rows near the city of Xi'an. Farmers found them in 1974 while digging a well. The statues are more than 2,000 years old. At least 6,000 more may still wait in the ground.\n\nEach soldier is carefully made of clay. Most are about 2 m tall. No two faces look the same. Artists made the heads, arms, and legs in parts. Then they put the parts together. They added small details to make each face special.\n\nWhen the statues were new, they were painted in bright colors. Today, much of the paint falls off in just four minutes after it meets the dry air. Each soldier once held a real weapon. Today, only some weapons are left. Visitors can see the army in a huge museum over the main pit.",
+      "scholarBody": "The Terracotta Army is a collection of life-sized clay statues near Xi'an in Shaanxi, China. They were made for Qin Shi Huang, the first emperor of China. The figures were placed in pits in a careful military formation. More than 8,000 soldiers, 130 chariots, and 520 horses are thought to wait in three main pits. Farmers discovered the site in March 1974 while digging a well about 1.5 km east of the tomb mound. Archaeologists have uncovered more than a thousand figures since then.\n\nEach figure is built from separate parts. Artisans shaped the heads, arms, legs, and torsos in workshops. Then they joined the pieces with clay. Scholars have identified at least ten base facial forms, and clay was added to give every soldier its own expression. The legs may have been made the same way as clay drainage pipes, which suggests an early assembly line. In those days, each workshop had to write its name on the items it made.\n\nThe statues were once painted in bright colors, including red, blue, green, purple, black, and pink. In Xi'an's dry air, the painted coating can curl in fifteen seconds and flake off in just four minutes after it leaves the ground. Many figures still carry traces of color. Over 40,000 bronze weapons have also been found, mostly arrowheads bundled in groups of 100. Scientists have studied the arrowheads to learn how the workshops organized their work. The site is now a UNESCO World Heritage Site and a museum with a roof over the largest pit.",
+      "facts": [
+        "Farmers found the Terracotta Army in 1974.",
+        "No two clay soldiers have the exact same face.",
+        "The statues were once painted in bright colors."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Found",
+          "value": "1974"
+        },
+        {
+          "label": "Soldiers in pits",
+          "value": "More than 8,000"
+        },
+        {
+          "label": "Height",
+          "value": "About 2 m"
+        },
+        {
+          "label": "Main pit length",
+          "value": "230 m"
+        }
+      ],
+      "word_to_know": {
+        "word": "terracotta",
+        "meaning": "Baked clay used to make statues and pottery."
+      },
+      "mystery": "The emperor's tomb has never been opened. Why does it stay closed? Scientists worry that air could damage the treasures inside, but they still do not know what lies within.",
+      "quiz": [
+        {
+          "prompt": "What did farmers find in 1974?",
+          "choices": [
+            "Bronze coins",
+            "Stone walls",
+            "Clay soldiers"
+          ],
+          "answer": 2,
+          "because": "Farmers found the clay soldiers while digging a well."
+        },
+        {
+          "prompt": "How tall is a typical terracotta soldier?",
+          "choices": [
+            "2 m",
+            "3 m",
+            "4 m"
+          ],
+          "answer": 0,
+          "because": "Most of the clay soldiers are about 2 m tall."
+        },
+        {
+          "prompt": "About how many face molds did artists use?",
+          "choices": [
+            "2 molds",
+            "10 molds",
+            "40 molds"
+          ],
+          "answer": 1,
+          "because": "Scholars have identified at least ten base facial forms."
+        }
+      ],
+      "size_it_up": "Each clay soldier is about 2 m tall, taller than a 6 year old and shorter than a giraffe.",
+      "weird_but_true": "Sculptors signed their names in the figures' armpits, where most visitors never look.",
+      "guess": {
+        "question": "How many more clay soldiers might still be in the ground?",
+        "choices": [
+          "At least 6,000",
+          "About 3,000",
+          "About 200"
+        ],
+        "answer": "At least 6,000"
+      },
+      "related_ids": [
+        "great-wall",
+        "ancient-egyptian-mummies",
+        "samurai-armor"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "builders"
+      ]
+    },
+    {
+      "id": "pompeii",
+      "category": "history",
+      "tier": "weird",
+      "title": "The Buried City of Pompeii",
+      "hook": "What did a volcano hide for almost 2,000 years?",
+      "habitat": "Near Naples, Italy",
+      "photoAlt": "Ancient stone streets and walls in Pompeii with Mount Vesuvius behind",
+      "chunk_headings": [
+        "A busy town",
+        "The volcano erupts",
+        "Digging it up"
+      ],
+      "body": "Pompeii was a busy Roman town in Italy. It sat near Mount Vesuvius, a big volcano. About 11,000 people lived there. The town had shops, baths, bakeries, and a large amphitheater. Many Romans came to rest in holiday homes by the sea.\n\nIn 79 AD, Mount Vesuvius erupted. Hot ash and rock fell from the sky for two days. The ash covered the whole town in a thick blanket. Most people had time to leave before the worst part came. The city stayed hidden under the ash for centuries.\n\nLong after, farmers and builders found bits of old walls. In 1748, a team began digging at the site. They uncovered streets, houses, and colorful paintings. Today, Pompeii is a protected place where visitors can walk through an old Roman town. Scientists still study the site to learn how people lived long ago.",
+      "scholarBody": "Pompeii was an ancient Roman city near Naples in southern Italy. It sat on a lava plateau about 40 m above sea level, roughly 8 km from Mount Vesuvius. The town grew wealthy from farming and trade. Its good soil produced wine and olive oil, and goods moved by sea and along nearby roads. At the time of the eruption, about 11,000 people lived within its walls. The town had a forum, public baths, bakeries, theaters, and an amphitheater built in 70 BC.\n\nIn 79 AD, Mount Vesuvius erupted and covered the city in volcanic ash and pumice. The eruption lasted two days. The first phase sent pumice rain for about 18 hours, which gave most people time to escape. Later, fast clouds of hot ash swept down the mountain and covered the town under layers of debris. The ash sealed the streets and buildings so well that many rooms, tools, and paintings were preserved for centuries. A severe earthquake in 62 had already damaged parts of Pompeii, and some buildings were still being repaired.\n\nThe city was rediscovered in the late 16th century, but major excavations did not begin until the mid-18th century. In 1748, a Spanish military engineer named Roque Joaquin de Alcubierre began digging at the site. In 1863, Giuseppe Fiorelli took charge and divided the city into nine areas and blocks. Archaeologists have found graffiti scratched on walls, bakery ovens, and nearly 100 snack bars called thermopolia. A discovery in 2020 showed one shop still held pots with traces of meals. Today, about two-thirds of the city has been excavated, and UNESCO protects it as a World Heritage Site.",
+      "facts": [
+        "Mount Vesuvius erupted in 79 AD.",
+        "The first ash rain lasted about 18 hours.",
+        "Pompeii had nearly 100 snack bars called thermopolia."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Eruption",
+          "value": "79 AD"
+        },
+        {
+          "label": "Distance from Vesuvius",
+          "value": "About 8 km away"
+        },
+        {
+          "label": "Town size",
+          "value": "About 11,000 people"
+        },
+        {
+          "label": "Protection",
+          "value": "UNESCO World Heritage Site"
+        }
+      ],
+      "word_to_know": {
+        "word": "archaeologist",
+        "meaning": "A scientist who digs up and studies old objects and buildings."
+      },
+      "mystery": "When exactly did Mount Vesuvius erupt? People long thought it happened in August, but a charcoal writing found in 2018 points to October. Scientists still debate the exact day.",
+      "quiz": [
+        {
+          "prompt": "Which town was covered by the ash of Mount Vesuvius?",
+          "choices": [
+            "Rome",
+            "Pompeii",
+            "Athens"
+          ],
+          "answer": 1,
+          "because": "Mount Vesuvius erupted in 79 AD and covered the town of Pompeii."
+        },
+        {
+          "prompt": "About how many people lived in Pompeii when the volcano erupted?",
+          "choices": [
+            "11,000",
+            "10,000",
+            "20,000"
+          ],
+          "answer": 0,
+          "because": "About 11,000 people lived within the walls of Pompeii."
+        },
+        {
+          "prompt": "What is a thermopolium?",
+          "choices": [
+            "A public bath",
+            "A town gate",
+            "A snack bar"
+          ],
+          "answer": 2,
+          "because": "Thermopolia were snack bars that served hot food and drinks."
+        }
+      ],
+      "size_it_up": "Pompeii sits about 40 m above sea level, about as tall as three school buses stacked.",
+      "weird_but_true": "A fresco in Pompeii shows a dog on a leash, perhaps reminding shop customers to leash their pets.",
+      "guess": {
+        "question": "What did Mount Vesuvius cover the town with?",
+        "choices": [
+          "Sand and salt",
+          "Snow and ice",
+          "Hot ash and rock"
+        ],
+        "answer": "Hot ash and rock"
+      },
+      "related_ids": [
+        "roman-aqueducts",
+        "olympus-mons",
+        "amber-fossils"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "ancient-wonders",
+        "deep-mysteries"
+      ]
+    },
+    {
+      "id": "viking-longships",
+      "category": "history",
+      "tier": "weird",
+      "title": "Viking Longships",
+      "hook": "How could a Viking ship sail on the ocean and a river?",
+      "habitat": "Scandinavia and the North Sea",
+      "photoAlt": "A wooden Viking longship with a striped sail on the water",
+      "chunk_headings": [
+        "Light and fast",
+        "Built of wood",
+        "Sailing across oceans"
+      ],
+      "body": "Viking longships were long, narrow boats made of wood. They were light and fast. Vikings could row them with oars or let the wind push them with a big cloth sail. They could sail on the open ocean and move up shallow rivers. This helped people travel, trade, and explore.\n\nBuilders made the hull from overlapping wooden planks. They fastened the planks with strong iron nails. The ship had a tall mast and a square wool sail. A long wooden rudder at the side helped the crew steer. The front and back often carried carved decorations, such as a dragon head.\n\nThe Gokstad ship is a famous example found in Norway. It is about 23 m long and could carry 32 people at the oars. In 1893, a copy of the Gokstad ship sailed across the Atlantic Ocean. The crew said these strong ships could handle big waves. In Denmark, archaeologists found Roskilde 6, the longest longship at 36 m.",
+      "scholarBody": "Longships were light, fast wooden vessels built by the Norse people during the Viking Age. Their hulls were constructed with the clinker method, in which overlapping planks are fastened with iron rivets. Because the ships were long and narrow, with a length to width ratio often around 7:1, they could cut through waves and travel quickly under oars or sail. Their shallow hulls also allowed them to enter shallow rivers and land directly on beaches.\n\nShipbuilders split oak and pine logs into thin planks using axes and adzes. They shaped curved ribs from timber that had grown in the right bend, then lashed the ribs to the planks. The mast could be removed whenever a crew needed to row. A square sail woven from wool cloth caught the wind, while steering relied on a long rudder mounted on the starboard side, the right side of the ship. The Gokstad ship, excavated in Norway in 1880, measures nearly 24 m long and has 16 rowing positions.\n\nLongships supported trade, exploration, and the transport of settlers across the sea. Cargo ships called knarrs carried fewer oars and depended mainly on wind power. In 1893, a crew of 11 sailors sailed a replica of the Gokstad ship, named Viking, from Norway across the Atlantic Ocean to New York. The crew reported speeds greater than 10 knots during storms and heavy seas. In Roskilde, Denmark, archaeologists discovered the remains of Roskilde 6. At 36 m long, it is the longest Viking ship ever discovered.",
+      "facts": [
+        "Longships could sail on the ocean and row up shallow rivers.",
+        "The Gokstad ship is nearly 24 m long.",
+        "A copy of the Gokstad ship crossed the Atlantic in 1893."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Gokstad ship length",
+          "value": "Nearly 24 m"
+        },
+        {
+          "label": "Oarsmen on Gokstad",
+          "value": "32"
+        },
+        {
+          "label": "Longest ship found",
+          "value": "36 m"
+        },
+        {
+          "label": "Atlantic crossing",
+          "value": "1893"
+        }
+      ],
+      "word_to_know": {
+        "word": "mast",
+        "meaning": "A tall pole on a ship that holds up the sail."
+      },
+      "mystery": "What makes a ship a longship? Some historians say the word simply describes any long Scandinavian ship, while others use it for special types with many rowing benches.",
+      "quiz": [
+        {
+          "prompt": "What material was used to make the planks of a longship?",
+          "choices": [
+            "Stone",
+            "Wood",
+            "Clay"
+          ],
+          "answer": 1,
+          "because": "Viking longships were made of wood, with overlapping planks."
+        },
+        {
+          "prompt": "What does a long wooden rudder help a ship do?",
+          "choices": [
+            "Steer",
+            "Float",
+            "Carry cargo"
+          ],
+          "answer": 0,
+          "because": "A long rudder mounted on the side helped the crew steer the ship."
+        },
+        {
+          "prompt": "How long is the Gokstad ship?",
+          "choices": [
+            "10 m",
+            "40 m",
+            "23 m"
+          ],
+          "answer": 2,
+          "because": "The Gokstad ship is about 23 m long."
+        }
+      ],
+      "size_it_up": "The Gokstad ship is about 23 m long, about as long as two school buses end to end.",
+      "weird_but_true": "A big wool sail could need 100 km of strong yarn spun and woven into cloth.",
+      "guess": {
+        "question": "How long was Roskilde 6, the longest Viking ship ever found?",
+        "choices": [
+          "23 m",
+          "12 m",
+          "36 m"
+        ],
+        "answer": "36 m"
+      },
+      "related_ids": [
+        "knights-and-castles",
+        "wright-flyer",
+        "narwhal"
+      ],
+      "tags": [
+        "explorers",
+        "ocean",
+        "builders"
+      ]
+    },
+    {
+      "id": "ancient-egyptian-mummies",
+      "category": "history",
+      "tier": "weird",
+      "title": "Ancient Egyptian Mummies",
+      "hook": "Why did ancient Egyptians wrap a body in so much linen?",
+      "habitat": "Ancient Egypt",
+      "photoAlt": "A painted ancient Egyptian coffin and mask in a museum",
+      "chunk_headings": [
+        "Making a mummy",
+        "Coffins and masks",
+        "Reading with scans"
+      ],
+      "body": "Ancient Egyptians made mummies to keep a person for the next life. They believed the next life was a long journey. First, they dried the body with a natural salt called natron. Then they wrapped it in many layers of soft linen cloth. The whole process took about 70 days.\n\nPeople who could pay had their mummies placed in special coffins. The coffins were painted with bright colors and faces. Some had a mask over the head. Families also put food, jewelry, and games in the tomb. They even mummified pets like cats and dogs. Over one million animal mummies have been found in Egypt.\n\nToday, scientists study mummies without opening their wrappings. They use X-rays and other scans to see inside. These tools help experts learn about a person's age, health, and daily life. A mummy can show what someone ate and how they worked. Each scan adds a new clue to the story of ancient Egypt.",
+      "scholarBody": "Ancient Egyptians preserved bodies as mummies for thousands of years. They believed a person needed a preserved body for the next life. So they developed a careful process called mummification. The work took about 70 days. Workers dried the body using natron, a natural salt. Then they wrapped it in strips of linen and often placed amulets between the layers. Priests said spells and burned incense during the wrapping.\n\nAfter drying, the body was wrapped in linen bandages. Depending on how rich the family was, the mummy could have a painted funeral mask and a decorated coffin. At the end of the Old Kingdom, mummy masks made from cartonnage appeared. Cartonnage is linen soaked in plaster, shaped, and painted. Coffins were often decorated with spells. Later coffins had painted eyes so the person could look out. A large stone box called a sarcophagus sometimes held the coffin inside.\n\nToday, scientists can study mummies without opening the wrappings. X-rays let them see inside a mummy. Chemical tests can also check tiny samples. In 2019, archaeologists found a 26th Dynasty embalming workshop at Saqqara. Clay beakers and bowls still carried notes such as 'to put on the head' and names of substances. A 2022 paper said some embalming materials came from trade outside Egypt. These finds help researchers learn about ancient Egyptian chemistry and beliefs.",
+      "facts": [
+        "Making a mummy took about 70 days.",
+        "Ancient Egyptians mummified cats, dogs, and birds.",
+        "In 2019, archaeologists found an embalming workshop at Saqqara."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Time to mummify",
+          "value": "About 70 days"
+        },
+        {
+          "label": "Animal mummies found",
+          "value": "Over one million"
+        },
+        {
+          "label": "Coffins",
+          "value": "Wood or stone"
+        },
+        {
+          "label": "Workshop found",
+          "value": "2019 at Saqqara"
+        }
+      ],
+      "word_to_know": {
+        "word": "cartonnage",
+        "meaning": "A light material made by soaking linen in plaster and painting it."
+      },
+      "mystery": "What was inside the oldest mummies? Early Egyptians wrapped bodies in linen by 3600 BCE, but little writing survives from that time, so scientists still wonder what rituals they used.",
+      "quiz": [
+        {
+          "prompt": "What natural salt did Egyptians use to dry a body?",
+          "choices": [
+            "Sugar",
+            "Natron",
+            "Sand"
+          ],
+          "answer": 1,
+          "because": "Embalmers dried the body using natron, a natural salt."
+        },
+        {
+          "prompt": "Why did ancient Egyptians make mummies?",
+          "choices": [
+            "To keep a body for the next life",
+            "To decorate a museum",
+            "To build a pyramid"
+          ],
+          "answer": 0,
+          "because": "They believed a person needed a preserved body for the next life."
+        },
+        {
+          "prompt": "What tool lets scientists see inside a mummy without opening it?",
+          "choices": [
+            "A telescope",
+            "A magnet",
+            "An X-ray"
+          ],
+          "answer": 2,
+          "because": "X-rays let scientists look at a mummy without opening the wrappings."
+        }
+      ],
+      "size_it_up": "The mummification process took about 70 days, about as long as one school term plus a little more.",
+      "weird_but_true": "Some tombs held more than four hundred clay shabti figures made to work for the person in the next life.",
+      "guess": {
+        "question": "About how many days did it take to make a mummy?",
+        "choices": [
+          "40 days",
+          "70 days",
+          "30 days"
+        ],
+        "answer": "70 days"
+      },
+      "related_ids": [
+        "pyramids-of-giza",
+        "terracotta-army",
+        "amber-fossils"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "deep-mysteries"
+      ]
+    },
+    {
+      "id": "samurai-armor",
+      "category": "history",
+      "tier": "weird",
+      "title": "Samurai Armor",
+      "hook": "Why did samurai wear a helmet and face armor?",
+      "habitat": "Japan",
+      "photoAlt": "A full suit of samurai armor with a helmet on display in a museum",
+      "chunk_headings": [
+        "Armor and helmets",
+        "Training and learning",
+        "A peaceful era"
+      ],
+      "body": "Samurai were fighters in old Japan. They started training as children. They learned to shoot a bow and ride a horse. They also learned to read and write. Samurai followed a code called bushido. It taught loyalty, respect, and self-control.\n\nTheir armor was made for different jobs. Rich samurai on horses wore heavy armor. Poor samurai on foot wore light armor. Over time, builders made armor stronger and easier to make. They used fewer parts. Some suits had bold, strange shapes. Senior samurai added a helmet and face armor.\n\nJapan was at peace for about 250 years in the Edo period. Most samurai moved to castle towns. Many became teachers, officials, or artists. They read books, wrote poems, and held tea ceremonies. In 1868, the samurai class ended. Today, old armor is shown in museums.",
+      "scholarBody": "Samurai were members of the warrior class in old Japan. They came from warrior families and trained from a young age. They learned archery, riding, and sword skills. They also studied writing, literature, and Chinese ideas. In 1192, the shogun created a group of warrior vassals called gokenin. The Kamakura shogunate ruled from 1185 to 1333. During this time, mounted warriors held land and served their lords. Over the years, the role of samurai changed with the government and society.\n\nArmor changed with the needs of each period. In the Heian period, high-ranking samurai on horseback wore heavy, expensive o-yoroi. Lower-ranking samurai on foot wore the lighter do-maru. Later, senior samurai added a helmet, face armor, and gauntlets. In the late Sengoku period, a new armor style used fewer parts and lasted longer. Some suits had strange, bold designs.\n\nDuring the Tokugawa era, which began in 1603, Japan enjoyed a long period of peace. Most samurai moved to castle towns. They became officials, teachers, or artists. Some worked as police or managers. Many studied literature, writing, and Chinese ideas. Tea ceremonies helped samurai and lords meet and share news. Samurai women ran the household and could defend it with a polearm called a naginata. In 1868, the samurai class ended after the Meiji Restoration.",
+      "facts": [
+        "Samurai trained from a young age in archery and horsemanship.",
+        "Heavy armor called o-yoroi was worn by high-ranking mounted samurai.",
+        "Japan became peaceful for about 250 years in the Edo period."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Time of peace",
+          "value": "About 250 years"
+        },
+        {
+          "label": "Edo period",
+          "value": "1603 to 1867"
+        },
+        {
+          "label": "Armor styles",
+          "value": "O-yoroi and do-maru"
+        },
+        {
+          "label": "Class ended",
+          "value": "1868"
+        }
+      ],
+      "word_to_know": {
+        "word": "bushido",
+        "meaning": "The samurai code of loyalty, respect, and self-control."
+      },
+      "mystery": "When did the Sengoku period really end? Historians have about nine different ideas for the end date, ranging from 1568 to 1638.",
+      "quiz": [
+        {
+          "prompt": "What did samurai wear for extra protection on their heads?",
+          "choices": [
+            "A helmet",
+            "A cloth cap",
+            "A straw hat"
+          ],
+          "answer": 0,
+          "because": "Senior samurai added a helmet and face armor."
+        },
+        {
+          "prompt": "What was the samurai code of behavior called?",
+          "choices": [
+            "Noh",
+            "Bushido",
+            "Kendo"
+          ],
+          "answer": 1,
+          "because": "Samurai followed a strict code called bushido."
+        },
+        {
+          "prompt": "What did many samurai become during the peaceful Edo period?",
+          "choices": [
+            "Miners and builders",
+            "Sailors and cooks",
+            "Teachers and artists"
+          ],
+          "answer": 2,
+          "because": "In peacetime, many samurai became teachers, officials, or artists."
+        }
+      ],
+      "size_it_up": "The peaceful Edo period lasted 250 years, about two and a half lifetimes of a 100 year old.",
+      "weird_but_true": "Some samurai kept private libraries, and one library held 20,000 volumes.",
+      "guess": {
+        "question": "How long did the peaceful Edo period last?",
+        "choices": [
+          "About 100 years",
+          "About 250 years",
+          "About 600 years"
+        ],
+        "answer": "About 250 years"
+      },
+      "related_ids": [
+        "knights-and-castles",
+        "terracotta-army",
+        "pangolin"
+      ],
+      "tags": [
+        "armor",
+        "colors"
+      ]
     }
   ]
 }
