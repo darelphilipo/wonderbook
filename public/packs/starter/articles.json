@@ -4358,6 +4358,485 @@
         "builders",
         "armor"
       ]
+    },
+    {
+      "id": "tyrannosaurus-rex",
+      "title": "Tyrannosaurus Rex",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A Tyrannosaurus rex skeleton standing in a museum hall",
+      "chunk_headings": [
+        "A giant hunter",
+        "Teeth and bite",
+        "Famous fossils"
+      ],
+      "facts": [
+        "Tyrannosaurus rex was about 12 meters long.",
+        "Its bite was twice as strong as a hippo bite.",
+        "Sue is one of the best T. rex skeletons."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "Up to 12 meters"
+        },
+        {
+          "label": "Height",
+          "value": "About 4 meters"
+        },
+        {
+          "label": "Weight",
+          "value": "About 8.8 tonnes"
+        },
+        {
+          "label": "Home",
+          "value": "Western North America"
+        }
+      ],
+      "word_to_know": {
+        "word": "Fossil",
+        "meaning": "A fossil is a bone or other trace of an animal that lived long ago."
+      },
+      "quiz": [
+        {
+          "prompt": "What does the name Tyrannosaurus rex mean?",
+          "choices": [
+            "King tyrant lizard",
+            "Three horned face",
+            "Arm lizard"
+          ],
+          "answer": 0,
+          "because": "Tyrannosaurus rex means king tyrant lizard."
+        },
+        {
+          "prompt": "About how long was the biggest T. rex tooth?",
+          "choices": [
+            "About 10 centimeters",
+            "About 30 centimeters",
+            "About 20 centimeters"
+          ],
+          "answer": 1,
+          "because": "The biggest tooth found was about 30 centimeters long."
+        },
+        {
+          "prompt": "Where did T. rex live?",
+          "choices": [
+            "South America",
+            "Western North America",
+            "Australia"
+          ],
+          "answer": 1,
+          "because": "T. rex lived in western North America."
+        }
+      ],
+      "guess": {
+        "question": "How many fingers did each T. rex arm have?",
+        "choices": [
+          "One",
+          "Two",
+          "Three"
+        ],
+        "answer": "Two"
+      },
+      "related_ids": [
+        "spinosaurus",
+        "triceratops",
+        "chicxulub-asteroid"
+      ],
+      "tags": [
+        "hunters",
+        "giants",
+        "fossils"
+      ],
+      "hook": "What was it like to have teeth as long as bananas?",
+      "body": "Tyrannosaurus rex was a huge meat-eating dinosaur. It lived about 66 million years ago. Its name means king tyrant lizard. It walked on two strong legs and had a long, heavy tail. Its arms were short, with two clawed fingers. It was about 12 meters long and stood about 4 meters tall.\n\nT. rex had a big skull and very strong jaws. Its bite was twice as strong as a hippo bite. Its teeth were thick and curved. The biggest tooth found was about 30 centimeters long. With this bite, it could break the bones of smaller dinosaurs.\n\nScientists have found more than 30 T. rex skeletons. Their fossil bones are kept in museums. One of the best skeletons is named Sue. Sue was found in 1990. Another one, named Scotty, may be the biggest. T. rex lived in western North America. It vanished at the end of the age of dinosaurs.",
+      "scholarBody": "Tyrannosaurus rex was a large theropod dinosaur that lived in western North America about 68 to 66 million years ago, on an island continent called Laramidia. Paleontologists estimate that adults reached approximately 12 meters in length, stood roughly 4 meters tall at the head, and weighed approximately 8.8 tonnes. It walked on two powerful hind legs and balanced its huge head with a long, heavy tail. Its arms were short but strong, and each hand had two clawed fingers.\n\nThe skull of T. rex was massive, with a narrow snout and eyes that faced forward. Its jaws held thick, curved teeth, and the largest tooth found was about 30 centimeters long. Its bite was twice as strong as a hippo bite, three times as strong as a crocodile bite, and four times as strong as a lion bite. With this bite, it could break the bones of smaller dinosaurs. Scientists have argued about whether T. rex was a hunter, a scavenger, or both. The debate has lasted for many years.\n\nMore than 30 T. rex skeletons have been found. The most complete, named Sue, was discovered in 1990 and is about 12 meters long. Another skeleton, named Scotty, may be the largest known. T. rex vanished in the Cretaceous extinction, which wiped out half of all species on Earth. Its fossil bones are among the most famous in the world, and its skeletons draw crowds to museums.",
+      "mystery": "Was Tyrannosaurus rex a hunter or a scavenger? Scientists still argue about this, and both ideas have some support from its bones.",
+      "size_it_up": "Tyrannosaurus rex was about 12 meters long, about as long as a school bus.",
+      "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb."
+    },
+    {
+      "id": "triceratops",
+      "title": "Triceratops",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A Triceratops skeleton with its three horns and big frill",
+      "chunk_headings": [
+        "Three horns",
+        "Beak and teeth",
+        "Last dinosaurs"
+      ],
+      "facts": [
+        "Triceratops means three horned face.",
+        "It was about 9 meters long.",
+        "One Triceratops skull was 2.5 meters long."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "Up to 9 meters"
+        },
+        {
+          "label": "Height",
+          "value": "About 3 meters"
+        },
+        {
+          "label": "Weight",
+          "value": "About 12 tonnes"
+        },
+        {
+          "label": "Home",
+          "value": "North America"
+        }
+      ],
+      "word_to_know": {
+        "word": "Frill",
+        "meaning": "A frill is the big bony shield behind a Triceratops head."
+      },
+      "quiz": [
+        {
+          "prompt": "What did Triceratops eat?",
+          "choices": [
+            "Meat",
+            "Plants",
+            "Fish"
+          ],
+          "answer": 1,
+          "because": "Triceratops was a big plant-eating dinosaur."
+        },
+        {
+          "prompt": "What is the bony shield behind its head called?",
+          "choices": [
+            "A frill",
+            "A sail",
+            "A shell"
+          ],
+          "answer": 0,
+          "because": "It had a huge bony frill behind its head."
+        },
+        {
+          "prompt": "How long was the largest Triceratops skull?",
+          "choices": [
+            "About 1 meter",
+            "About 2.5 meters",
+            "About 5 meters"
+          ],
+          "answer": 1,
+          "because": "One skull was 2.5 meters long."
+        }
+      ],
+      "guess": {
+        "question": "How many horns grew above the eyes of a Triceratops?",
+        "choices": [
+          "One",
+          "Two",
+          "Three"
+        ],
+        "answer": "Two"
+      },
+      "related_ids": [
+        "tyrannosaurus-rex",
+        "ankylosaurus",
+        "stegosaurus"
+      ],
+      "tags": [
+        "armor",
+        "fossils"
+      ],
+      "hook": "Which dinosaur had a giant bony shield on its head?",
+      "body": "Triceratops was a big plant-eating dinosaur. Its name means three horned face. It had one small horn on its nose and two long horns above its eyes. It also had a huge bony frill behind its head. Triceratops was about 9 meters long and 3 meters tall. It weighed about 12 tonnes.\n\nTriceratops had a strong beak. Its jaws held rows of teeth packed close together. It used them to grind tough plants. Its frill was solid bone, with no holes like other horned dinosaurs had. The frill may have helped it show off or stay cool.\n\nTriceratops lived in North America near the end of the age of dinosaurs. Scientists have found many of its fossils. In one place, they found 47 skulls in just ten years. One skull was 2.5 meters long. That is almost a third of the whole animal. Triceratops was one of the last dinosaurs before the big extinction.",
+      "scholarBody": "Triceratops was a large plant-eating ceratopsid dinosaur from the late Cretaceous of North America. Adults grew up to about 9 meters long and 3 meters tall, and they probably weighed around 12 tonnes. Its name means three horned face. It had a single short horn on its snout and a pair of horns about 1 meter long above its eyes, plus a large bony frill behind its head.\n\nThe skull of Triceratops was among the largest of any land animal. The largest known skull is estimated at 2.5 meters long, almost a third of the length of the whole animal. Its jaws were tipped with a deep, narrow beak, and its teeth were packed into groups called batteries. Each side of each jaw had 36 to 40 tooth columns, giving a total of 432 to 800 teeth. New teeth grew in as old ones wore down, so Triceratops could grind large amounts of tough plants.\n\nMost scientists think the frill and horns were mainly for display, though they may also have helped the animal stay cool. Fossils show healed tooth marks from Tyrannosaurus on some horns and frills, which means some Triceratops survived bites. The genus was named in 1889. Triceratops fossils are very common in the Hell Creek Formation, where 47 complete or partial skulls were found between 2000 and 2010. It was one of the last dinosaurs before the extinction.",
+      "mystery": "Why did Triceratops have such a big frill? It may have been for show, or for keeping cool, but scientists still do not agree.",
+      "size_it_up": "Triceratops was about 9 meters long, about as long as two cars.",
+      "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous."
+    },
+    {
+      "id": "stegosaurus",
+      "title": "Stegosaurus",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A Stegosaurus skeleton with plates along its back",
+      "chunk_headings": [
+        "Plates and spikes",
+        "A small head",
+        "Old bones"
+      ],
+      "facts": [
+        "Stegosaurus had two rows of plates on its back.",
+        "Its tail had long spikes.",
+        "Colorado made Stegosaurus its state fossil."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "7 to 9 meters"
+        },
+        {
+          "label": "Weight",
+          "value": "Up to 5,000 kilograms"
+        },
+        {
+          "label": "Lived",
+          "value": "155 to 145 million years ago"
+        },
+        {
+          "label": "Home",
+          "value": "Western North America"
+        }
+      ],
+      "word_to_know": {
+        "word": "Plate",
+        "meaning": "A plate is one of the big bony shapes that stood on a Stegosaurus back."
+      },
+      "quiz": [
+        {
+          "prompt": "What did Stegosaurus eat?",
+          "choices": [
+            "Plants",
+            "Meat",
+            "Insects"
+          ],
+          "answer": 0,
+          "because": "Stegosaurus was a plant-eating dinosaur."
+        },
+        {
+          "prompt": "What was on the end of its tail?",
+          "choices": [
+            "A club",
+            "Feathers",
+            "Long spikes"
+          ],
+          "answer": 2,
+          "because": "It also had long spikes on its tail."
+        },
+        {
+          "prompt": "Which place made Stegosaurus its state fossil?",
+          "choices": [
+            "Texas",
+            "Colorado",
+            "Florida"
+          ],
+          "answer": 1,
+          "because": "Colorado made Stegosaurus its state fossil."
+        }
+      ],
+      "guess": {
+        "question": "What shape were the plates on Stegosaurus?",
+        "choices": [
+          "Round",
+          "Kite-shaped",
+          "Square"
+        ],
+        "answer": "Kite-shaped"
+      },
+      "related_ids": [
+        "ankylosaurus",
+        "triceratops",
+        "brachiosaurus"
+      ],
+      "tags": [
+        "armor",
+        "strange-bodies",
+        "fossils"
+      ],
+      "hook": "Why did Stegosaurus have two rows of plates on its back?",
+      "body": "Stegosaurus was a plant-eating dinosaur with a strange back. It had two rows of big, kite-shaped plates. The plates stood up along its spine. It also had long spikes on its tail. Stegosaurus was about 7 to 9 meters long. It weighed up to 5,000 kilograms.\n\nStegosaurus had a small head and a beak, but no front teeth. Its back legs were longer than its front legs. So its head stayed close to the ground, and it ate low plants. Its brain was small. People once said it was the size of a walnut, but it was really bigger than that.\n\nStegosaurus lived about 155 to 145 million years ago in western North America. Scientists have found more than 30 skeletons. The bones show that the plates stood on edge, not flat like roof tiles. Colorado made Stegosaurus its state fossil. Today it is one of the most easily recognized dinosaurs.",
+      "scholarBody": "Stegosaurus was a large, four-legged plant eater from the Late Jurassic, approximately 155 to 145 million years ago. Its fossils come from the western United States and Portugal. Most adults measured approximately 7 to 9 meters in length and weighed up to 5,000 kilograms. Its most famous features are the double row of upright, kite-shaped plates along its back and the long spikes near the end of its tail.\n\nThe plates were not attached to the skeleton. They grew from the skin and were covered in a hard sheath. Scientists have found between 17 and 22 plates on one animal. The largest plates sat over the hips and could be over 60 centimeters wide and 100 centimeters tall. Stegosaurus had a small head, a beak, and no front teeth. Its back legs were longer than its front legs, so it fed on low bushes and shrubs. Its brain was small compared with its body, but the old story that it was the size of a walnut is not true.\n\nScientists have argued about what the plates were for. Most now think they were mainly for display, and perhaps also helped the animal control its heat. The tail spikes were probably used for defense. Stegosaurus was named in 1877 by Othniel Charles Marsh. More than 80 individual animals have been found. Colorado made Stegosaurus its state fossil in 1982.",
+      "mystery": "What were the plates on Stegosaurus for? They may have helped it show off or stay cool, but no one knows for sure.",
+      "size_it_up": "A Stegosaurus was about 9 meters long, about as long as two cars.",
+      "weird_but_true": "Stegosaurus had a bundle of nerves near its tail that was bigger than its brain."
+    },
+    {
+      "id": "brachiosaurus",
+      "title": "Brachiosaurus",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A tall Brachiosaurus skeleton reaching up in a museum",
+      "chunk_headings": [
+        "Long front legs",
+        "Reaching high",
+        "Tall skeleton"
+      ],
+      "facts": [
+        "Brachiosaurus means arm lizard.",
+        "It was about 25 meters long.",
+        "Its front legs were longer than its back legs."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "About 25 meters"
+        },
+        {
+          "label": "Height",
+          "value": "Up to 16 meters"
+        },
+        {
+          "label": "Lived",
+          "value": "Upper Jurassic"
+        },
+        {
+          "label": "Home",
+          "value": "North America and Asia"
+        }
+      ],
+      "word_to_know": {
+        "word": "Sauropod",
+        "meaning": "A sauropod is a big dinosaur with a long neck, a long tail and four thick legs."
+      },
+      "quiz": [
+        {
+          "prompt": "What did Brachiosaurus eat?",
+          "choices": [
+            "Plants",
+            "Fish",
+            "Meat"
+          ],
+          "answer": 0,
+          "because": "Brachiosaurus was a huge plant eater."
+        },
+        {
+          "prompt": "What does the name Brachiosaurus mean?",
+          "choices": [
+            "Roof lizard",
+            "Arm lizard",
+            "Tyrant lizard"
+          ],
+          "answer": 1,
+          "because": "Its name means arm lizard."
+        },
+        {
+          "prompt": "About how long was Brachiosaurus?",
+          "choices": [
+            "About 13 meters",
+            "About 25 meters",
+            "About 18 meters"
+          ],
+          "answer": 1,
+          "because": "Brachiosaurus was about 25 meters long."
+        }
+      ],
+      "guess": {
+        "question": "Which pair of legs was longer on Brachiosaurus?",
+        "choices": [
+          "Back legs",
+          "Front legs",
+          "They were the same"
+        ],
+        "answer": "Front legs"
+      },
+      "related_ids": [
+        "blue-whale",
+        "stegosaurus",
+        "woolly-mammoth"
+      ],
+      "tags": [
+        "giants",
+        "record-breakers",
+        "fossils"
+      ],
+      "hook": "Which dinosaur could peek over the top of a tall building?",
+      "body": "Brachiosaurus was a huge plant eater. Its name means arm lizard. Its front legs were longer than its back legs. Most other dinosaurs had longer back legs. Brachiosaurus was about 25 meters long. It could reach 16 meters high.\n\nIts long neck let it reach leaves high in the trees. It ate tall plants like conifers and cycads. Its teeth were peg-shaped and good for stripping leaves. Brachiosaurus was a sauropod. Sauropods are dinosaurs with long necks and long tails.\n\nBrachiosaurus lived in the Upper Jurassic period. Its fossils have been found in North America and Asia. It walked on four thick legs. Its huge size helped keep it safe. A Brachiosaurus skeleton in Berlin is the tallest complete dinosaur skeleton.",
+      "scholarBody": "Brachiosaurus was a sauropod dinosaur from the Late Jurassic of North America, about 155.6 to 145.5 million years ago. It was first described in 1903 from fossils found in western Colorado. Its name means arm lizard, because its front legs were longer than its back legs. That gave it a sloping back and a steeply held neck. Estimates put it at about 25 meters long and 13 to 18 meters tall.\n\nIts long neck allowed it to browse leaves that most other plant eaters could not reach. Fossil evidence suggests it fed mainly on conifers, cycads, and other tall plants. Its peg-like teeth were built for stripping leaves rather than chewing. Brachiosaurus was a high browser, and its head may have been more than 9 meters above the ground. It walked on four column-like legs and had a long, muscular tail.\n\nScientists still debate how Brachiosaurus held its neck. Some think it stood almost upright, like a giraffe, while others think it was held more horizontally. A skeleton in the Humboldt Museum in Berlin is the tallest and largest complete sauropod skeleton. Brachiosaurus had large air sacs in its neck and body, which made its bones lighter. It lived alongside other giant dinosaurs and likely moved in loose herds.",
+      "mystery": "How did Brachiosaurus hold its long neck? Scientists have argued about whether it reached high into the trees or stayed low.",
+      "size_it_up": "Brachiosaurus could reach 16 meters high, about as tall as three giraffes.",
+      "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms."
+    },
+    {
+      "id": "velociraptor",
+      "title": "Velociraptor",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A small Velociraptor skeleton with a long tail",
+      "chunk_headings": [
+        "Feathered runner",
+        "Claws and hands",
+        "Desert fossils"
+      ],
+      "facts": [
+        "Velociraptor was about 2 meters long.",
+        "It had feathers.",
+        "Its fossils were first found in 1922."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "About 2 meters"
+        },
+        {
+          "label": "Height",
+          "value": "About 0.62 meters"
+        },
+        {
+          "label": "Lived",
+          "value": "75 to 71 million years ago"
+        },
+        {
+          "label": "Home",
+          "value": "Asia"
+        }
+      ],
+      "word_to_know": {
+        "word": "Sickle",
+        "meaning": "A sickle is a curved blade, and a sickle claw is curved like one."
+      },
+      "quiz": [
+        {
+          "prompt": "What covered the body of Velociraptor?",
+          "choices": [
+            "Scales only",
+            "Feathers",
+            "Thick fur"
+          ],
+          "answer": 1,
+          "because": "Velociraptor was a small, fast dinosaur with feathers."
+        },
+        {
+          "prompt": "Where were the first Velociraptor fossils found?",
+          "choices": [
+            "The Gobi Desert",
+            "The Sahara Desert",
+            "Antarctica"
+          ],
+          "answer": 0,
+          "because": "Scientists first found its fossils in the Gobi Desert in 1922."
+        },
+        {
+          "prompt": "Could Velociraptor fly?",
+          "choices": [
+            "Yes, it was a strong flyer",
+            "Yes, but only short flights",
+            "No, it could not fly"
+          ],
+          "answer": 2,
+          "because": "Even so, it could not fly."
+        }
+      ],
+      "guess": {
+        "question": "How long was the big claw on a Velociraptor?",
+        "choices": [
+          "About 2 centimeters",
+          "About 6.5 centimeters",
+          "About 15 centimeters"
+        ],
+        "answer": "About 6.5 centimeters"
+      },
+      "related_ids": [
+        "microraptor",
+        "tyrannosaurus-rex",
+        "cheetah"
+      ],
+      "tags": [
+        "hunters",
+        "speed",
+        "fossils"
+      ],
+      "hook": "Could a small dinosaur really have feathers?",
+      "body": "Velociraptor was a small, fast dinosaur with feathers. It was about 2 meters long. It stood about 0.62 meters tall at its hip. It had a long tail and a narrow head. Its body was light and built for quick moves.\n\nVelociraptor had a curved claw on each foot. The big claw was about 6.5 centimeters long. It also had smaller claws on its hands. Its body was warm blooded, and its skin was covered in feathers. Even so, it could not fly.\n\nVelociraptor lived about 75 to 71 million years ago in Asia. Scientists first found its fossils in the Gobi Desert in 1922. One famous fossil shows a Velociraptor and a Protoceratops together. Velociraptor was a meat eater.",
+      "scholarBody": "Velociraptor was a small, lightly built meat-eating dinosaur from the Late Cretaceous, about 75 to 71 million years ago. It was a dromaeosaur, a group of dinosaurs known for a large curved claw on each foot. Adults were about 2 meters long and stood about 0.62 meters tall at the hip. Fossils have been found in Mongolia and northern China.\n\nThe sickle-shaped claw on each foot was about 6.5 centimeters long. Velociraptor also had smaller claws on its hands. Its bones were light, and its body was warm blooded. In 2007, scientists found quill knobs on the forearm of a Velociraptor from Mongolia. These bumps show where feathers were anchored, so Velociraptor was covered in feathers. It could not fly.\n\nThe first Velociraptor fossils were found in the Gobi Desert of Mongolia in 1922. In 1971, a famous fossil was found with a Velociraptor and a Protoceratops together. Two species are known, V. mongoliensis from Mongolia and V. osmolskae from Inner Mongolia. The area where they lived was dry, with sand dunes and occasional streams. Velociraptor probably used its feathers for display or for covering its nest. Its light body and long legs suggest it could move quickly.",
+      "mystery": "Why did Velociraptor have feathers if it could not fly? Scientists think feathers may have kept it warm or helped it show off.",
+      "size_it_up": "Velociraptor was about 2 meters long, about half as long as a car.",
+      "weird_but_true": "Velociraptor had a light skull with its brain tucked away at the back."
     }
   ]
 }
