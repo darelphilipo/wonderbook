@@ -17,7 +17,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 3. **2026 Android & Capacitor Baseline:**
    - Pin `compileSdkVersion = 36`, `targetSdkVersion = 36` (Android 16), AGP `>= 8.5.1`, NDK `>= r28`.
    - Pin `@capacitor-community/sqlite >= 7.0.1` (`sqlcipher-android >= 4.6.1`) for mandatory 16 KB ELF page alignment on 64-bit devices.
-   - Wrap initial SQLite FTS5 seeding in a single bulk transaction (or pre-built `.db`) so cold start never freezes low-end phones.
+   - Wrap any first-launch SQLite copy or seeding in a single bulk transaction so cold start never freezes low-end phones.
 4. **Dual-Viewport First (Phone Portrait + Tablet Landscape):**
    - Every UI feature must work cleanly on **Android Phone (`390x844` portrait)** (chunky bottom nav bar, single-column stack) and **Android Tablet (`1024x768` landscape)** (left navigation rail, split-pane Explore, horizontal Top-10 carousel, side-by-side Field Notebook).
    - Minimum touch target size: **56x56 dp** (56px) for primary kid controls.
