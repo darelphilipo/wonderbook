@@ -49,3 +49,8 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | samurai-armor | Changed size it up to 25 times as long as a 10 year old has been alive (time sizes rule); mystery left for the next review run |
 | 2026-12-20 | firefly-glow | Changed size it up from a school month to almost a whole month (time sizes rule) |
 | 2026-12-20 | viking-longships | Replaced the what-makes-a-longship mystery with the source's open sunstone question |
+| 2026-12-20 | stonehenge | Reworded log rolling as theory, simplified sarsen meaning, replaced silly quiz choices with believable sunrise, sunset and moonrise options |
+| 2026-12-20 | easter-island-moai | Fixed statue head wording, grounded transport wording and experiments, corrected size it up to tallest put up, replaced pyramid quiz choice |
+| 2026-12-20 | ancient-olympics | Added palm branches and wool ribbons prize, replaced date mystery with the source's open question about girls watching, completed seven-chariot fact |
+| 2026-12-20 | wright-flyer | Grounded straight flights and museum display wording, replaced museum-first mystery with powered glider debate, fixed size it up to 3 school buses |
+| 2026-12-20 | knights-and-castles | Grounded builders, cranes, castle places and rooms, rewrote mystery as unknown total built, fixed quiz choices, moved guess answer to last slot |
