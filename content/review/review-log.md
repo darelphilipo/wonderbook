@@ -64,3 +64,8 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | ankylosaurus | Fixed height to about 1.4 meters at the hips, replaced eye-plate fact with sideways nostrils, removed breathe from nose mystery |
 | 2026-12-20 | quetzalcoatlus | no changes |
 | 2026-12-20 | therizinosaurus | no changes |
+| 2026-12-20 | megalodon | Grounded young diet to warm coastal water and fish and small whales, changed thousands of years to since ancient times, reworded mystery spine bones |
+| 2026-12-20 | woolly-mammoth | Replaced quiz choices with believable living animals and plant foods, made size it up a possible male height |
+| 2026-12-20 | saber-toothed-cat | Fixed average length label, grounded slender fragile teeth without bite-through-bone conflict, replaced quiz choices with believable cat features and dig sites |
+| 2026-12-20 | chicxulub-asteroid | Grounded drill-sample and 33-institution wording, rewrote mystery as open asteroid-or-volcano question, simplified body to grade 4.46 |
+| 2026-12-20 | amber-fossils | Grounded empty-hollow and resin formation wording, replaced ungrounded Amber Room panels with beautiful amber objects, fixed body static-charge line and quiz choices |

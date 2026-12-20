@@ -5406,9 +5406,9 @@
         "hunters"
       ],
       "hook": "How big was the biggest shark that ever swam?",
-      "body": "Long ago, a giant shark called Megalodon swam in the oceans. Its name means big tooth. It lived about 23 to 3.6 million years ago. Scientists think it was one of the largest sharks ever. It may have grown about 20 meters long. Scientists once thought it was a huge great white shark.\n\nMegalodon had very big teeth. Some teeth were over 18 centimeters long. They were thick and strong. They helped the shark grab prey and break bone. Megalodon likely hunted whales, seals and sea turtles. Its young lived in warm, shallow water and ate fish.\n\nFor a long time, people found Megalodon teeth but did not know what they were. In 1667, a scientist named Nicolaus Steno showed that the teeth came from a giant shark. Today, scientists study Megalodon teeth to learn more about this huge hunter.",
-      "scholarBody": "Otodus megalodon was a giant mackerel shark that lived about 23 to 3.6 million years ago, from the Early Miocene to the Early Pliocene. Its name means big tooth. Scientists once thought it was a close relative of the great white shark, but today it is grouped with the extinct family Otodontidae. Its fossil record is patchy, mostly teeth and vertebrae, so its exact body shape and maximum length remain uncertain. Some estimates put it near 20 meters long, while others suggest around 14 meters.\n\nMegalodon had thick, strong teeth that were among the largest ever found, some over 18 centimeters long. Their shape worked for grabbing prey and breaking bone, and its large jaws may have exerted a powerful bite. It probably hunted large sea animals such as whales, seals and sea turtles. Young sharks lived in warm coastal waters and fed on fish and small whales. It also shared the seas with whale-eating whales such as Livyatan.\n\nOcean cooling and falling sea levels during the start of the ice ages may have reduced its food and nursery areas. Megalodon went extinct around 3.6 million years ago. People have collected its fossil teeth for thousands of years. In 1667, the scientist Nicolaus Steno argued that they came from giant sharks, helping early fossil science grow.",
-      "mystery": "How did Megalodon really look? Scientists have only its teeth and a few backbone bones, so they still argue about its shape and its biggest size.",
+      "body": "Long ago, a giant shark called Megalodon swam in the oceans. Its name means big tooth. It lived about 23 to 3.6 million years ago. Scientists think it was one of the largest sharks ever. It may have grown about 20 meters long. Scientists once thought it was a huge great white shark.\n\nMegalodon had very big teeth. Some teeth were over 18 centimeters long. They were thick and strong. They helped the shark grab prey and break bone. Megalodon likely hunted whales, seals and sea turtles. Its young lived in warm coastal water and ate fish and small whales.\n\nFor a long time, people found Megalodon teeth but did not know what they were. In 1667, a scientist named Nicolaus Steno showed that the teeth came from a giant shark. Today, scientists study Megalodon teeth to learn more about this huge hunter.",
+      "scholarBody": "Otodus megalodon was a giant mackerel shark that lived about 23 to 3.6 million years ago, from the Early Miocene to the Early Pliocene. Its name means big tooth. Scientists once thought it was a close relative of the great white shark, but today it is grouped with the extinct family Otodontidae. Its fossil record is patchy, mostly teeth and vertebrae, so its exact body shape and maximum length remain uncertain. Some estimates put it near 20 meters long, while others suggest around 14 meters.\n\nMegalodon had thick, strong teeth that were among the largest ever found, some over 18 centimeters long. Their shape worked for grabbing prey and breaking bone, and its large jaws may have exerted a powerful bite. It probably hunted large sea animals such as whales, seals and sea turtles. Young sharks lived in warm coastal waters and fed on fish and small whales. It also shared the seas with whale-eating whales such as Livyatan.\n\nOcean cooling and falling sea levels during the start of the ice ages may have reduced its food and nursery areas. Megalodon went extinct around 3.6 million years ago. People have collected its fossil teeth since ancient times. In 1667, the scientist Nicolaus Steno argued that they came from giant sharks, helping early fossil science grow.",
+      "mystery": "How did Megalodon really look? Scientists have found only its teeth and a few spine bones, so they still argue about its shape and its biggest size.",
       "size_it_up": "Megalodon could grow about 20 meters long, about as long as four and a half cars.",
       "weird_but_true": "Long ago, some people thought Megalodon teeth were giant tongues that fell from the sky."
     },
@@ -5466,7 +5466,7 @@
           "choices": [
             "Asian elephant",
             "African elephant",
-            "Woolly rhinoceros"
+            "Manatee"
           ],
           "answer": 0,
           "because": "DNA studies show that Asian elephants are their closest living relatives."
@@ -5474,9 +5474,9 @@
         {
           "prompt": "What did woolly mammoths mostly eat?",
           "choices": [
-            "Meat",
+            "Fish and insects",
             "Grasses and plants",
-            "Fish"
+            "Fruit and nuts"
           ],
           "answer": 1,
           "because": "Their teeth were built for grinding grasses and other plants."
@@ -5505,7 +5505,7 @@
       "body": "Long ago, woolly mammoths walked across the cold north. They lived during the ice ages. They were large elephants with long, curved tusks. Woolly mammoths are now extinct. Their closest living relatives are Asian elephants.\n\nWoolly mammoths had thick fur to keep warm. They had long outer hair and a short, woolly undercoat. Their ears were small and their tails were short. Male mammoths were about 2.67 to 3.49 meters tall at the shoulder. They weighed about 3.9 to 8.2 metric tons. A newborn calf weighed about 90 kilograms.\n\nWoolly mammoths ate grasses and other plants. They used their tusks and trunks to find food. People lived alongside them and hunted them for food. The last mammoths lived on a small island in the Arctic. They were gone about 4,000 years ago.",
       "scholarBody": "The woolly mammoth, Mammuthus primigenius, was an extinct species of mammoth that lived from the Middle Pleistocene until the Holocene. It began to separate from the steppe mammoth about 800,000 years ago in Siberia. Its closest living relative is the Asian elephant. Frozen carcasses, bones, teeth and cave paintings have made it one of the best-studied prehistoric animals.\n\nMales reached shoulder heights between 2.67 and 3.49 meters and weighed between 3.9 and 8.2 metric tons. Females were smaller, at 2.3 to 2.6 meters and 2.8 to 4 metric tons. A newborn calf weighed about 90 kilograms. Its thick coat had long guard hairs and a shorter undercoat, and its small ears and short tail helped it keep warm. It had long, curved tusks and four molars that were replaced six times in its life. Its diet was mainly grasses and other plants, and it could probably live to about 60 years.\n\nWoolly mammoths shared their world with early humans, who hunted them and used their bones and tusks for tools, art and shelters. Their range shrank near the end of the last ice age. Isolated groups survived on St. Paul Island until 5,600 years ago and on Wrangel Island until 4,000 years ago. Scientists still debate whether hunting or climate change was the main cause of their extinction. In 1796, Georges Cuvier identified the mammoth as an extinct elephant species.",
       "mystery": "What made the woolly mammoths disappear? Scientists still argue about whether hunting or climate change was the main cause of their extinction.",
-      "size_it_up": "Male woolly mammoths stood about 3.49 meters tall, about as tall as three 6 year olds.",
+      "size_it_up": "A male woolly mammoth could stand about 3.49 meters tall, about as tall as three 6 year olds.",
       "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow."
     },
     {
@@ -5527,7 +5527,7 @@
       "at_a_glance": [
         {
           "label": "Length",
-          "value": "Up to about 2.1 meters"
+          "value": "About 2.1 meters"
         },
         {
           "label": "Height",
@@ -5552,7 +5552,7 @@
           "choices": [
             "Short fangs",
             "Long saber teeth",
-            "Big horns"
+            "Long claws"
           ],
           "answer": 1,
           "because": "Smilodon is famous for its very long upper canine teeth."
@@ -5561,7 +5561,7 @@
           "prompt": "Where did scientists find the largest collection of Smilodon fossils?",
           "choices": [
             "Gobi Desert",
-            "North Pole",
+            "Amazon Rainforest",
             "La Brea Tar Pits"
           ],
           "answer": 2,
@@ -5599,7 +5599,7 @@
       ],
       "hook": "What cat had giant teeth like blades?",
       "body": "Smilodon is the famous saber-toothed cat. It was not closely related to modern tigers. It lived in the Americas during the ice age. It had very long, blade-like upper teeth. Its longest teeth could reach about 28 centimeters long.\n\nSmilodon was about the size of a lion, but it was stronger and heavier. Its front legs were very strong and its tail was short. Its mouth could open very wide. It was an ambush hunter, so it probably hid in bushes and jumped out at prey. Its strong arms held prey still before it used its teeth.\n\nSmilodon hunted big plant eaters like bison and camels. Many Smilodon bones come from the La Brea Tar Pits in Los Angeles. Sticky tar trapped animals there long ago. Those bones help scientists learn how Smilodon lived. Smilodon is now extinct.",
-      "scholarBody": "Smilodon was a genus of extinct saber-toothed cat that lived in the Americas from about 2.5 million to 8,200 years ago. Three species are recognized today: S. gracilis, S. fatalis and S. populator. Although it is often called the saber-toothed tiger, it was not closely related to modern tigers or other living cats. It belonged to the extinct subfamily Machairodontinae, which split from the ancestors of living cats about 20 million years ago.\n\nSmilodon was more heavily built than any modern cat, with strong forelimbs and a short tail. Its upper canine teeth were exceptionally long, reaching about 28 centimeters in the largest species, S. populator. The teeth were slender and could not bite through bone; instead, scientists think Smilodon held its prey still with its forelegs and then used its teeth for a precise bite. The teeth of S. fatalis reached full size in 18 months, growing about 7 millimeters each month. It was likely an ambush hunter that lived in forests and bushes, and it probably could not run very fast.\n\nIn North America it hunted large plant eaters such as bison and camels. Hundreds of Smilodon fossils have come from the La Brea Tar Pits in Los Angeles, forming the largest collection of its kind. Scientists still debate whether Smilodon lived alone or in groups. It went extinct as part of the end-Pleistocene extinction event, and its reliance on large animals may have been one cause.",
+      "scholarBody": "Smilodon was a genus of extinct saber-toothed cat that lived in the Americas from about 2.5 million to 8,200 years ago. Three species are recognized today: S. gracilis, S. fatalis and S. populator. Although it is often called the saber-toothed tiger, it was not closely related to modern tigers or other living cats. It belonged to the extinct subfamily Machairodontinae, which split from the ancestors of living cats about 20 million years ago.\n\nSmilodon was more heavily built than any modern cat, with strong forelimbs and a short tail. Its upper canine teeth were exceptionally long, reaching about 28 centimeters in the largest species, S. populator. The teeth were slender and fragile, so scientists think Smilodon held its prey still with its forelegs and then used its teeth for a precise bite. The teeth of S. fatalis reached full size in 18 months, growing about 7 millimeters each month. It was likely an ambush hunter that lived in forests and bushes, and it probably could not run very fast.\n\nIn North America it hunted large plant eaters such as bison and camels. Hundreds of Smilodon fossils have come from the La Brea Tar Pits in Los Angeles, forming the largest collection of its kind. Scientists still debate whether Smilodon lived alone or in groups. It went extinct as part of the end-Pleistocene extinction event, and its reliance on large animals may have been one cause.",
       "mystery": "Did Smilodon live alone or in family groups? Scientists still debate whether this big cat was solitary or social, and the bones found so far support both ideas.",
       "size_it_up": "Smilodon populator was about 2.1 meters long, about as long as 7 rulers.",
       "weird_but_true": "Smilodon could open its mouth almost 120 degrees, while a modern lion opens about 65 degrees."
@@ -5694,9 +5694,9 @@
         "survivors"
       ],
       "hook": "How did scientists find a giant crater nobody could see?",
-      "body": "A huge crater hides under the Yucatán Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide, and it is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth, but it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring shape in their data. Later, drill samples showed shocked quartz, which forms when a space rock hits Earth. Today, scientists are still learning from the buried crater.",
-      "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples proved the impact. In 2010, 41 experts from 33 groups looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
-      "mystery": "Did the asteroid act alone? Most scientists say the Chicxulub impact caused the extinction, but a few still point to huge volcanic eruptions in India.",
+      "body": "A huge crater hides under the Yucatán Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide, and it is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth, but it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
+      "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
+      "mystery": "Did one asteroid end the dinosaurs, or did volcanoes help? Most scientists blame Chicxulub, but a few still point to huge eruptions in India.",
       "size_it_up": "The asteroid was about 10 kilometers wide, about a two-hour walk at walking speed.",
       "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo."
     },
@@ -5750,14 +5750,14 @@
           "because": "Amber is fossil tree resin, not sap or gum."
         },
         {
-          "prompt": "Which tiny animals have been found trapped in amber?",
+          "prompt": "What is often left behind after a small animal is trapped in amber?",
           "choices": [
-            "Whales and dolphins",
-            "Insects and spiders",
-            "Lions and bears"
+            "An empty hollow",
+            "A tiny bone",
+            "A drop of water"
           ],
-          "answer": 1,
-          "because": "Sticky resin trapped small animals like insects, spiders and even frogs."
+          "answer": 0,
+          "because": "Often only an empty hollow is left behind."
         },
         {
           "prompt": "What is the oldest amber in the world about?",
@@ -5790,8 +5790,8 @@
         "deep-mysteries"
       ],
       "hook": "How did a tiny bug end up inside a stone?",
-      "body": "Amber is old tree resin that has hardened over time. Resin is sticky stuff that comes out of some trees. It is not tree sap or gum. Most amber is 30 to 90 million years old. The oldest amber is about 345 million years old. It was found in the United States.\n\nLong ago, a tiny bug might land in sticky resin. More resin fell on top of it. Over millions of years, the resin hardened into amber. Amber can hold insects, spiders and even small frogs. Sometimes only a small shape is left. Many tiny animals in amber look almost the same as they did long ago.\n\nAmber can make a tiny spark of static electricity when you rub it. The word electricity is linked to amber. People have used amber for jewelry for a very long time. Most of the world's amber comes from the Baltic Sea area. People still find new pieces of amber today.",
-      "scholarBody": "Amber is fossilized tree resin. It forms from the sticky liquid that comes out of certain trees. Most amber in the world is 30 to 90 million years old. The oldest known amber is about 345 million years old. It comes from Northumberland in the United States. To turn into amber, resin must fight off decay. Most tree resin is broken down by weather, bacteria and fungi. The pieces that survive harden over millions of years into a shiny material. People use it to make jewelry.\n\nResin can trap small living things while it is still soft. Insects, spiders, frogs and other small animals have been found inside amber. Often only an empty hollow is left behind. Baltic amber from around the Baltic Sea formed in the late Eocene and early Oligocene. About 90% of the world's extractable amber comes from the Kaliningrad region. Its source trees were conifers in the family Sciadopityaceae. Their only living relative is the Japanese umbrella pine. Dominican amber is often clear and holds many fossil inclusions. These pieces have helped scientists rebuild an ancient tropical forest.\n\nPeople have valued amber as a gemstone since ancient times. Amber can hold a static electric charge. That is why its ancient Greek name elektron gave us the word electricity. The Amber Room in the Catherine Palace near Saint Petersburg was decorated with amber panels. Amber is found on every continent except the polar regions. People still collect it today.",
+      "body": "Amber is old tree resin that has hardened over time. Resin is sticky stuff that comes out of some trees. It is not tree sap or gum. Most amber is 30 to 90 million years old. The oldest amber is about 345 million years old. It was found in the United States.\n\nLong ago, a tiny bug might land in sticky resin. More resin fell on top of it. Over millions of years, the resin hardened into amber. Amber can hold insects, spiders and even small frogs. Often only an empty hollow is left. Amber keeps small parts of ancient life that would otherwise be lost.\n\nAmber can hold a small static electric charge. The word electricity is linked to amber. People have used amber for jewelry for a very long time. Most of the world's amber comes from the Baltic Sea area. People still find new pieces of amber today.",
+      "scholarBody": "Amber is fossilized tree resin. It forms from the sticky liquid that comes out of certain trees. Most amber in the world is 30 to 90 million years old. The oldest known amber is about 345 million years old. It comes from Northumberland in the United States. To turn into amber, resin must fight off decay. Most tree resin is broken down by weather, bacteria and fungi. The pieces that survive are changed by heat and pressure into amber. People use it to make jewelry.\n\nResin can trap small living things while it is still soft. Insects, spiders, frogs and other small animals have been found inside amber. Often only an empty hollow is left behind. Baltic amber from around the Baltic Sea formed in the late Eocene and early Oligocene. About 90% of the world's extractable amber comes from the Kaliningrad region. Its source trees were conifers in the family Sciadopityaceae. Their only living relative is the Japanese umbrella pine. Dominican amber is often clear and holds many fossil inclusions. These pieces have helped scientists rebuild an ancient tropical forest.\n\nPeople have valued amber as a gemstone since ancient times. Amber can hold a static electric charge. That is why its ancient Greek name elektron gave us the word electricity. People have made beautiful objects from amber, like the Amber Room in the Catherine Palace near Saint Petersburg. Amber is found on every continent except the polar regions. People still collect it today.",
       "mystery": "Which trees made all the amber in the tropics? Scientists think an extinct tree called Hymenaea protera made Dominican amber, but they are not sure about every piece.",
       "size_it_up": "The oldest amber found so far is about 345 million years old.",
       "weird_but_true": "Long ago, the Norse people called amber the tears of Freya."
