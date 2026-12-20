@@ -199,6 +199,16 @@
   --cat-lip: var(--jewel-wonders-lip);
 }
 
+.shelf-cat[data-category='dinosaurs'],
+.shelf-card[data-category='dinosaurs'],
+.shelf-trail-card[data-category='dinosaurs'],
+.reader__eyebrow[data-category='dinosaurs'],
+.reader__next-badge[data-category='dinosaurs'] {
+  --cat-light: var(--jewel-dino-light);
+  --cat-dark: var(--jewel-dino-dark);
+  --cat-lip: var(--jewel-dino-lip);
+}
+
 .shelf-cat {
   display: flex;
   flex: 0 0 auto;
@@ -267,7 +277,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 6px side padding keeps two-digit counts like `45 stories` compact inside
+  /* 6px side padding keeps two-digit counts like `60 stories` compact inside
      the tile while the webfont is still swapping in (T14a-5). */
   padding: 0 6px;
   border-radius: 999px;
@@ -1985,14 +1995,14 @@
 /* ---------- Tablet: Explore shelf grid ---------- */
 
 @media (min-width: 900px) {
-  /* Explore shelf: four category tiles in one row, two story cards per row. */
+  /* Explore shelf: five category tiles in one row, two story cards per row. */
   .shelf {
     gap: 16px;
   }
 
   .shelf__cats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 10px;
     margin: 0;
     padding: 0;

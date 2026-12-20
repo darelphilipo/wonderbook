@@ -46,7 +46,7 @@
       "shortLabel": "Explore",
       "title": "Explore",
       "kicker": "Field Guide",
-      "blurb": "Pick a shelf. Read real stories about animals, space and history.",
+      "blurb": "Pick a shelf. Read real stories about animals, space, history and dinosaurs.",
       "chips": ["Search every story", "Save favorites", "Quick facts"],
       "card": {
         "badge": "Fresh stories on the way",
@@ -166,7 +166,8 @@
     "categories": {
       "animals": "Animals",
       "space": "Space",
-      "history": "History"
+      "history": "History",
+      "dinosaurs": "Dinosaurs"
     }
   },
   "progress": {

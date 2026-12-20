@@ -13,7 +13,12 @@ import type { ReadingLevel } from '../storage/preferences';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
 import starterPack from '../../public/packs/starter/articles.json' with { type: 'json' };
 
-export const EXPLORE_CATEGORIES = ['animals', 'space', 'history'] as const;
+export const EXPLORE_CATEGORIES = [
+  'animals',
+  'space',
+  'history',
+  'dinosaurs',
+] as const;
 
 export type ExploreCategory = (typeof EXPLORE_CATEGORIES)[number];
 
@@ -178,7 +183,7 @@ export function articlePhotoAlt(article: ExploreArticle): string {
 
 type StarterPackArticle = {
   id: string;
-  category: ExploreCategory | 'dinosaurs';
+  category: ExploreCategory;
   tier?: ExploreTier;
   title: string;
   hook: string;
@@ -204,9 +209,8 @@ const STARTER_PACK_ARTICLES = starterPack.articles as StarterPackArticle[];
 
 /**
  * Maps one story from `public/packs/starter/articles.json` to the app's
- * synchronous `ExploreArticle` shape. T14a-5 keeps the 12 old ids and adds
- * the rest of the Animals, Space and History shelves (45 stories); the 15
- * Dinosaurs stories wait for T14a-5b.
+ * synchronous `ExploreArticle` shape. All 60 Starter stories ship across the
+ * Animals, Space, History and Dinosaurs shelves (15 each).
  */
 function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
   const word = article.word_to_know;
@@ -241,10 +245,8 @@ function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
   };
 }
 
-const STARTER_ARTICLES_BASE: ExploreArticle[] = [
-  ...STARTER_PACK_ARTICLES.filter(
-    (article) => article.category !== 'dinosaurs',
-  ).map(mapStarterPackArticle),
+const STARTER_ARTICLES_BASE = [
+  ...STARTER_PACK_ARTICLES.map(mapStarterPackArticle),
 ];
 
 /** Bundled Starter stories. Scholar uses the same quiz when no swap exists. */
@@ -590,6 +592,8 @@ const SHELF_ALIASES: Record<string, ExploreCategory> = {
   animals: 'animals',
   space: 'space',
   history: 'history',
+  dinosaur: 'dinosaurs',
+  dinosaurs: 'dinosaurs',
 };
 
 /** Split a title or tag into simple lowercase words for gentle typo matching. */

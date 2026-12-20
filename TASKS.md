@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T14a-5b (Dinosaurs Shelf):** Add `dinosaurs` to `EXPLORE_CATEGORIES` with a teal medallion (`#0F766E -> #14B8A6`), its shelf in `ExploreShelf.tsx` and labels in `en.json`, and include the 15 dinosaur stories from the pack. Dual-viewport tests that the shelf and a dinosaur story open on phone and tablet.
 - [ ] **T9c-4b (Place Explorer Stamps):** Tap a stamp in My stamps to place it on the Field Notebook page; keep it dragged and resized with two fingers, saved with the page strokes and loaded back with the drawing. Dual-viewport tests.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
 - [ ] **T5b-3 [research]:** Add opt-in Android TTS Read Aloud (`0.85x / 1.0x`) via a Capacitor speech plugin with graceful fallback when offline voice data is unavailable — **Complexity Gate:** native plugin install needs `bundle-plan-context.mjs`. **Section play buttons:** keep the one Read Aloud button in the reader bar (reads the whole story), and when a story has `chunk_headings` (from T14a-3c) also put a 56px play button beside each section heading that reads only that section, so a 6 year old can listen in short parts. Only one thing plays at a time: starting a section stops anything already playing, and the same button pauses it. The section being read gets a soft highlight. Stories without `chunk_headings` show only the bar button. Copy in `src/i18n/en.json`. Playwright on phone and tablet: each section button reads its own section, Back or closing the story stops the voice.
@@ -25,6 +24,8 @@
 - [ ] **T-ENGAGE3b (Name Your Rex and Pick His Gear):** Do after T-ENGAGE3a. In My Trophies, the kid can rename Rex (letters and spaces only, 12 at most, default `Rex`, saved in `wonderbook.rex.v1`, one per profile once T10 is Done) and pick which earned gear he wears in a Back-aware sheet. Gear not earned yet shows a dashed outline with `Read 10 more stories`, never a padlock. Rex's name appears in My Trophies and in gear celebration lines. Copy in `src/i18n/en.json`. Playwright on phone and tablet, with a `page.goBack()` check.
 
 ## Done
+
+- [x] **T14a-5b:** Added the teal Dinosaurs shelf with its 15 stories; all 60 stories now drive badges and the full Star Chart.
 
 - [x] **T14a-5:** Explore reads 45 Starter stories from the bundled pack; shelf pill fits both fonts and closing a story never re-opens the Time's Up card.
 

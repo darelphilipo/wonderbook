@@ -14,6 +14,7 @@ import {
   CaretDown,
   CheckCircle,
   CursorClick,
+  Footprints,
   Heart,
   MagnifyingGlass,
   MagnifyingGlassPlus,
@@ -89,6 +90,7 @@ const CATEGORY_ICONS = {
   animals: PawPrint,
   space: Planet,
   history: Bank,
+  dinosaurs: Footprints,
 } as const;
 
 type CategoryFilter = ExploreCategory | 'all';

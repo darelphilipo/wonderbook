@@ -966,7 +966,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(summary).toBeVisible();
     await expect(summary).toContainText(copy.parents.summaryTitle);
     // T-FIX23: the count uses the same visible badge list as My Trophies,
-    // so the empty Dinosaurs badge stays hidden here too.
+    // including the Dinosaurs shelf and 50 story badge once they ship.
     const expectedBadges = visibleBadges(
       evaluateBadges(
         calculateProgress({
@@ -979,7 +979,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       ),
     );
     expect(expectedBadges.earned).toBe(2);
-    expect(expectedBadges.total).toBeLessThan(BADGE_RULES.length);
+    expect(expectedBadges.total).toBe(BADGE_RULES.length);
     await expect(
       summary.locator('[data-parents-summary-badges]'),
     ).toHaveText(
@@ -1062,7 +1062,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const trophyText = (await trophyCount.innerText()).trim();
     const [earnedText, totalText] = trophyText.split(' of ');
     expect(earnedText).toBe('1');
-    expect(Number(totalText)).toBeLessThan(BADGE_RULES.length);
+    expect(Number(totalText)).toBe(BADGE_RULES.length);
 
     await page.goBack();
     await expect(trophies).toBeHidden();

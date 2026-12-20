@@ -111,7 +111,7 @@ test.describe('WonderBook wide tablet layout', () => {
     expect(columns).toBeGreaterThanOrEqual(3);
 
     // Subject tiles stay on one row so the first story card rides high.
-    await expect(page.locator('.shelf-cat')).toHaveCount(4);
+    await expect(page.locator('.shelf-cat')).toHaveCount(5);
   });
 
   test('opens a wide full-page story with uncropped heads and Back closes it', async ({

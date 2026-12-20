@@ -29,7 +29,8 @@
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored days, seeds from log); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints then exits; `Modal`: focus trap, Escape, backdrop, inert top-only, `<- Back`, 56px X; `page` keeps topbar/tabs live.
 - **Photo Lightbox:** Hero tap opens dark Back-aware zoom + credit.
-- **Explore & Reader:** 45 Starter stories on 3 shelves (15 dinosaurs held for T14a-5b); chips snap; search/hearts/Surprise me/read-it/photoFocus; 3:2 hero ≤45vh; one Rex; `Aa` Back-aware; 640px `mystery` card; `chunk_headings` above paragraphs + ruler `size_it_up` first in facts when present; 56px `weird_but_true` flip card after facts; Keep exploring `?` hooks clamp to 2 lines.
+- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap; search/hearts/Surprise me; Aa Back-aware; 640px reader.
+- **Reader extras:** 3:2 hero ≤45vh; chunk headings + size_it_up; 56px weird_but_true flip card; Keep exploring ? hooks 2 lines; one Rex.
 - **Read Stamp (T-POLISH11):** Read cards keep colour + green `Read` check; sr-only `, read`.
 - **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
@@ -39,5 +40,5 @@
 - **Reading Log & Timer:** `useReadingTime` counts story seconds; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens it; future date key resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
-- **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet stats+shelf row above 4-across badges.
+- **Progress & Trophies:** `visibleBadges()` shows 17 at 60 stories; Next line; `wonderbook.days.v1` days; phone 2-across, tablet 4-across.
 - **Content:** 60 CC BY-SA texts; starter: all 60 written and reviewed; build runs validate-content + check-grounding.

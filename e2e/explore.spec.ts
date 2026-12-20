@@ -382,6 +382,63 @@ test.describe('WonderBook explore feature', () => {
     );
   });
 
+  test('Dinosaurs shelf opens its 15 stories and a dinosaur story on phone and tablet', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const dinoChip = shelf.locator('.shelf-cat[data-category="dinosaurs"]');
+    await expect(dinoChip).toBeVisible();
+    await expect(
+      dinoChip.locator('.shelf-cat__label'),
+    ).toHaveText(copy.explore.categories.dinosaurs);
+    await expect(dinoChip.locator('.shelf-cat__count')).toHaveText(
+      '15 stories',
+    );
+
+    await dinoChip.click();
+    await expect(dinoChip).toHaveAttribute('aria-pressed', 'true');
+    const dinoCards = shelf.locator(
+      '[data-article-card][data-category="dinosaurs"]',
+    );
+    await expect(dinoCards).toHaveCount(15);
+    await expect(
+      shelf.locator('[data-article-card="tyrannosaurus-rex"]'),
+    ).toBeVisible();
+
+    const rex = STARTER_ARTICLES.find(
+      (article) => article.id === 'tyrannosaurus-rex',
+    )!;
+    await shelf
+      .locator('[data-article-card="tyrannosaurus-rex"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog', { name: rex.title });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.locator('[data-reader-photo="tyrannosaurus-rex"]'),
+    ).toBeVisible();
+    await expect(dialog.locator('[data-reader-eyebrow]')).toHaveText(
+      copy.explore.categories.dinosaurs,
+    );
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(dinoChip).toBeVisible();
+
+    // Search knows the shelf name too, so typing `dinosaur` shows the shelf.
+    const search = shelf.getByRole('searchbox');
+    await shelf.locator('.shelf-cat[data-category="all"]').click();
+    await search.fill('dinosaur');
+    await expect(shelf.locator('[data-shelf-results]')).toHaveText(
+      '15 stories',
+    );
+    await expect(
+      shelf.locator('[data-article-card][data-category="dinosaurs"]'),
+    ).toHaveCount(15);
+    await search.fill('');
+  });
+
   test('Picked for you waits for a first heart, skips Discovery, and tablet grid has three columns', async ({
     page,
   }, testInfo) => {
@@ -744,13 +801,13 @@ test.describe('WonderBook explore feature', () => {
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
 
-    // T-POLISH8a: both layouts keep the 4 tiles in one row with All first;
-    // tablets fit them 4-up, phones scroll sideways.
+    // T-POLISH8a: both layouts keep the tiles in one row with All first;
+    // tablets fit them all, phones scroll sideways.
     const firstTile = await shelf
       .locator('.shelf-cat[data-category="all"]')
       .boundingBox();
     const lastTile = await shelf
-      .locator('.shelf-cat[data-category="history"]')
+      .locator('.shelf-cat[data-category="dinosaurs"]')
       .boundingBox();
     expect(firstTile).not.toBeNull();
     expect(lastTile).not.toBeNull();
@@ -899,10 +956,10 @@ test.describe('WonderBook explore feature', () => {
       shelf.locator('[data-article-card="blue-whale"]'),
     ).toHaveCount(0);
 
-    // Whole words still find their story.
+    // Whole words still find their story. Megalodon's story mentions whales.
     await search.fill('whale');
-    await expect(cards).toHaveCount(2);
-    for (const id of ['blue-whale', 'narwhal']) {
+    await expect(cards).toHaveCount(3);
+    for (const id of ['blue-whale', 'narwhal', 'megalodon']) {
       await expect(
         shelf.locator(`[data-article-card="${id}"]`),
       ).toBeVisible();
@@ -977,7 +1034,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(cards).toHaveCount(historyTotal);
 
     // A word with no story falls into the non-dead-end suggestions.
-    await search.fill('dinosaur');
+    await search.fill('xylophone');
     await expect(cards).toHaveCount(0);
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
@@ -2754,7 +2811,7 @@ test.describe('WonderBook explore feature', () => {
     const shelf = page.locator('[data-explore-shelf]');
     const search = shelf.getByRole('searchbox');
 
-    await search.fill('dinosaur');
+    await search.fill('xylophone');
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
     await expect(empty.getByText(copy.explore.noResults)).toBeVisible();
@@ -4609,6 +4666,9 @@ const animals = STARTER_ARTICLES.filter(
 const space = STARTER_ARTICLES.filter(
   (article) => article.category === 'space',
 );
+const dinosaurArticles = STARTER_ARTICLES.filter(
+  (article) => article.category === 'dinosaurs',
+);
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -4694,7 +4754,7 @@ test.describe('WonderBook progress model', () => {
       partial.constellations.find(
         (constellation) => constellation.shelf === 'dinosaurs',
       )?.total,
-    ).toBe(0);
+    ).toBe(dinosaurArticles.length);
     expect(partial.totalStars).toBe(STARTER_ARTICLES.length);
     expect(partial.litStars).toBe(1);
     expect(partial.wonderStarUnlocked).toBe(false);
@@ -4726,7 +4786,7 @@ test.describe('WonderBook progress model', () => {
     const dino = evaluateBadges(near).find(
       (badge) => badge.id === 'dinosaurs-expert',
     );
-    expect(dino?.goal).toBe(0);
+    expect(dino?.goal).toBe(dinosaurArticles.length);
     expect(dino?.earned).toBe(false);
     expect(next?.id).not.toBe('dinosaurs-expert');
 
@@ -4756,22 +4816,29 @@ test.describe('WonderBook progress model', () => {
   test('story-count badges wait until the app ships enough stories', () => {
     const report = evaluateBadges(calculateProgress(EMPTY));
 
-    // With 45 bundled stories the 25 badge is reachable, while the 50 badge
-    // stays hidden and never tells a kid who read everything to find more.
+    // With 60 bundled stories the 25 and 50 story badges are both reachable.
     const bundled = visibleBadges(report);
     expect(bundled.badges.some((badge) => badge.id === 'stories-25')).toBe(
       true,
     );
     expect(bundled.badges.some((badge) => badge.id === 'stories-50')).toBe(
-      false,
+      true,
     );
-    // The 5 and 10 story badges stay too, since 45 stories can reach them.
     expect(bundled.badges.some((badge) => badge.id === 'stories-10')).toBe(
       true,
     );
     expect(nextBadge(report)?.id).not.toBe('stories-50');
 
-    // A smaller pack hides both story-count badges with no code change.
+    // A 45-story pack hides only the 50 story badge, with no code change.
+    const fortyFive = visibleBadges(report, 45);
+    expect(fortyFive.badges.some((badge) => badge.id === 'stories-25')).toBe(
+      true,
+    );
+    expect(fortyFive.badges.some((badge) => badge.id === 'stories-50')).toBe(
+      false,
+    );
+
+    // A smaller 20-story pack hides both story-count badges.
     const twenty = visibleBadges(report, 20);
     expect(twenty.badges.some((badge) => badge.id === 'stories-25')).toBe(
       false,
@@ -4781,11 +4848,11 @@ test.describe('WonderBook progress model', () => {
     );
 
     // A bigger future pack shows them again with no code change.
-    const sixty = visibleBadges(report, 60);
-    expect(sixty.badges.some((badge) => badge.id === 'stories-25')).toBe(
+    const hundred = visibleBadges(report, 100);
+    expect(hundred.badges.some((badge) => badge.id === 'stories-25')).toBe(
       true,
     );
-    expect(sixty.badges.some((badge) => badge.id === 'stories-50')).toBe(
+    expect(hundred.badges.some((badge) => badge.id === 'stories-50')).toBe(
       true,
     );
 
@@ -5217,6 +5284,9 @@ test.describe('WonderBook progress model', () => {
     const history = STARTER_ARTICLES.filter(
       (article) => article.category === 'history',
     );
+    const dinosaurs = STARTER_ARTICLES.filter(
+      (article) => article.category === 'dinosaurs',
+    );
     const seeded = [animals[0].id, animals[1].id, space[0].id];
 
     await page.addInitScript((ids) => {
@@ -5239,10 +5309,19 @@ test.describe('WonderBook progress model', () => {
     await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
     await expect(progress('space')).toHaveText(`1 of ${space.length}`);
     await expect(progress('history')).toHaveText(`${history.length} stories`);
+    await expect(progress('dinosaurs')).toHaveText(
+      `${dinosaurs.length} stories`,
+    );
 
     // The stacked label and `2 of 6` pill fit inside every tile on a 390px
     // phone and a 1024px tablet, and the tile stays a compact 56px target.
-    for (const category of ['all', 'animals', 'space', 'history']) {
+    for (const category of [
+      'all',
+      'animals',
+      'space',
+      'history',
+      'dinosaurs',
+    ]) {
       const tile = shelf.locator(`.shelf-cat[data-category="${category}"]`);
       const fit = await tile.evaluate((node) => {
         const label = node.querySelector('.shelf-cat__label') as HTMLElement;
@@ -6578,7 +6657,7 @@ test.describe('Wonder Trail recommendation engine', () => {
           shelf: copy.explore.categories[pick.article.category].toLowerCase(),
         }),
       );
-      expect(text).toMatch(/^More (animals|space|history)$/);
+      expect(text).toMatch(/^More (animals|space|history|dinosaurs)$/);
       expect(text).not.toContain('—');
     }
   });
@@ -6652,7 +6731,7 @@ test.describe('Wonder Trail recommendation engine', () => {
     expect(picks.map((pick) => pick.id)).toEqual([
       'great-white-shark',
       'ancient-olympics',
-      'giant-squid',
+      'megalodon',
     ]);
     expect(picks[0].reasonText).toBe('Because you liked Blue Whale');
     for (const pick of picks) {
@@ -6972,11 +7051,13 @@ test.describe('Wonder Trail in the app', () => {
       }
     }
 
-    // Shelf reasons stay short and read More + lower-case shelf name.
+    // The Cheetah read reason stays short and uses the shared copy.
     const reasons = await cards
       .locator('[data-trail-reason]')
       .allInnerTexts();
-    expect(reasons.map((text) => text.trim())).toContain('More animals');
+    expect(reasons.map((text) => text.trim())).toContain(
+      format(copy.explore.trail.reasons.read, { title: 'Cheetah' }),
+    );
 
     // Reasons are plain 14px text, not a pill.
     const reasonStyle = await cards
@@ -7055,6 +7136,9 @@ const space = STARTER_ARTICLES.filter(
 );
 const history = STARTER_ARTICLES.filter(
   (article) => article.category === 'history',
+);
+const dinosaurArticles = STARTER_ARTICLES.filter(
+  (article) => article.category === 'dinosaurs',
 );
 
 const seededRead = [
@@ -7173,14 +7257,13 @@ test.describe('My Trophies (T-PROG2)', () => {
       notYet.locator('[data-trophy-left="first-drawing"]'),
     ).toHaveText('1 more drawing to go');
 
-    // T-POLISH15: the 25 story badge is reachable with 45 stories, while the
-    // 50 story badge waits for a bigger pack so no kid sees a stale goal.
+    // T-POLISH15: both big story badges are reachable with 60 stories.
     await expect(
       dialog.locator('[data-trophy-badge="stories-25"]'),
     ).toHaveCount(1);
     await expect(
       dialog.locator('[data-trophy-badge="stories-50"]'),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
 
     // The next badge line names the badge, not just the count.
     const nextText = (
@@ -7367,10 +7450,19 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(animalShelf.locator('.trophies__shelf-count')).toHaveText(
       `0 of ${animals.length}`,
     );
-    // No Dinosaur badge until that shelf ships.
+    const dinoShelf = dialog.locator('[data-trophy-shelf="dinosaurs"]');
+    await expect(dinoShelf.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.dinosaurs,
+    );
+    await expect(dinoShelf.locator('.trophies__shelf-count')).toHaveText(
+      `0 of ${dinosaurArticles.length}`,
+    );
     await expect(
       dialog.locator('[data-trophy-badge="dinosaurs-expert"]'),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
+    await expect(
+      dialog.locator('[data-trophy-left="dinosaurs-expert"]'),
+    ).toHaveText(`${dinosaurArticles.length} more stories to go`);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -7494,16 +7586,26 @@ test.describe('My Trophies (T-PROG2)', () => {
       chart.locator('[data-constellation="history"]'),
     ).toHaveAttribute('data-lit-count', '1');
 
-    // Dinosaurs is a soft preview with no padlocks and no story stars yet.
+    // Dinosaurs now ships 15 story stars, all unlit until a quiz is done.
     const dinosaurs = chart.locator('[data-constellation="dinosaurs"]');
-    await expect(dinosaurs).toHaveAttribute('data-star-total', '0');
+    await expect(dinosaurs).toHaveAttribute(
+      'data-star-total',
+      String(dinosaurArticles.length),
+    );
     await expect(
       dinosaurs.locator('[data-constellation-count="dinosaurs"]'),
-    ).toHaveText(copy.trophies.starChart.soon);
-    await expect(dinosaurs.locator('[data-star-story]')).toHaveCount(0);
+    ).toHaveText(
+      fill(copy.trophies.starChart.count, {
+        lit: 0,
+        total: dinosaurArticles.length,
+      }),
+    );
+    await expect(dinosaurs.locator('[data-star-story]')).toHaveCount(
+      dinosaurArticles.length,
+    );
     await expect(
       dinosaurs.locator('.star-chart__star[data-lit="placeholder"]'),
-    ).toHaveCount(3);
+    ).toHaveCount(0);
 
     await expect(chart.locator('[data-star-chart-intro]')).toHaveText(
       copy.trophies.starChart.intro,
