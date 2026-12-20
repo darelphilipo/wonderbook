@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-POLISH16a (Story Page Polish):** In the story page (`ExploreShelf.tsx` `ArticleReader`, `explore.css`): (1) Keep exploring cards side by side on tablet stretch to the same height, with `Read story` pinned to the bottom of each card, even when only one card shows a hook. (2) In Quick facts, skip any fact that repeats a number already shown in the `size_it_up` row, so the ruler row and the bullets never say the same thing twice (33 of 60 stories do today). (3) After a quiz answer, the options not picked fade a little (lighter border and text) while staying readable (text contrast at least 4.5:1); the picked option keeps its full look. Dual-viewport tests for all 3.
 - [ ] **T-POLISH16b (Home, Gate and Notebook Polish):** (1) While the search box has text, hide Today's Discovery and the Welcome back banner so results start right under the search box; they come back when the search is cleared. (2) Subject chips all use one format: `N stories` until the kid has read any story, then `N of M read` on every chip, including ones at 0. (3) Inset the Parents' Gate close button so it sits fully inside the panel with even spacing from the top and right edges. (4) Field Notebook: add short 14px labels above each tool group (`Color`, `Size`, `Tools`, `Paper`) from `en.json`. Dual-viewport tests for all 4.
 - [ ] **T-FIX31 (Number Commas Check):** In `scripts/validate-content.mjs`, fail any pack text with a number of 5 or more digits without commas, and any 4 digit number right before a unit (`km`, `m`, `mm`, `kg`, `g`, `sq`), for example `4800 km` must be `4,800 km`. Years (like 1969 or 2061) stay as they are. `check-grounding.mjs` already accepts commas. Add a case to `scripts/test-check-grounding.mjs` or the validator test if one exists. All 60 stories already pass this rule.
 - [ ] **T9c-4b (Place Explorer Stamps):** Tap a stamp in My stamps to place it on the Field Notebook page; keep it dragged and resized with two fingers, saved with the page strokes and loaded back with the drawing. Dual-viewport tests.
@@ -29,6 +28,7 @@
 
 ## Done
 
+- [x] **T-POLISH16a:** Reader cards share tablet height with Read story pinned, Quick facts drops repeated sizes, unpicked quiz picks fade at 4.5:1; explore spec passes.
 - [x] **T14a-5b:** Added the teal Dinosaurs shelf with its 15 stories; all 60 stories now drive badges and the full Star Chart.
 
 - [x] **T14a-5:** Explore reads 45 Starter stories from the bundled pack; shelf pill fits both fonts and closing a story never re-opens the Time's Up card.

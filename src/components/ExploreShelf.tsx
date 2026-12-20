@@ -861,6 +861,40 @@ function photoFocusStyle(article: ExploreArticle): CSSProperties | undefined {
     : undefined;
 }
 
+/** Digit numbers in plain text, commas ignored, so `2,430` matches `2430`. */
+function numberTokens(text: string): Set<string> {
+  const tokens = new Set<string>();
+  for (const match of text.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+    tokens.add(Number(match[0].replace(/,/g, '')).toString());
+  }
+  return tokens;
+}
+
+function normalizedWords(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/**
+ * T-POLISH16a: Quick facts skips any bullet that repeats a number already
+ * shown in the size_it_up ruler row, or repeats the whole ruler sentence,
+ * so neither block says the same thing twice.
+ */
+function factsWithoutSizeRepeats(article: ExploreArticle): string[] {
+  const sizeText = article.size_it_up ?? '';
+  const sizeNumbers = numberTokens(sizeText);
+  const sizePhrase = normalizedWords(sizeText);
+  if (!sizePhrase) return article.facts;
+  const kept = article.facts.filter((fact) => {
+    const factPhrase = normalizedWords(fact);
+    if (factPhrase && sizePhrase.includes(factPhrase)) return false;
+    for (const number of numberTokens(fact)) {
+      if (sizeNumbers.has(number)) return false;
+    }
+    return true;
+  });
+  return kept.length > 0 ? kept : article.facts;
+}
+
 type ArticleReaderProps = {
   article: ExploreArticle;
   readingLevel: ReadingLevel;
@@ -997,6 +1031,7 @@ function ArticleReader({
   }));
   const quizQuestions = quizForTier(article, readerTier);
   const weirdFact = article.weird_but_true?.trim();
+  const quickFacts = factsWithoutSizeRepeats(article);
   // T-READER3a: a story with chunk_headings shows each short heading right
   // above its paragraph; a story without them keeps the single body paragraph.
   const chunkHeadings = (article.chunk_headings ?? [])
@@ -1227,7 +1262,7 @@ function ArticleReader({
                   <span>{article.size_it_up.trim()}</span>
                 </li>
               )}
-              {article.facts.map((fact) => (
+              {quickFacts.map((fact) => (
                 <li key={fact} className="story__fact">
                   {fact}
                 </li>
@@ -1466,7 +1501,10 @@ function ArticleReader({
                     >
                       {reasonText}
                     </span>
-                    <span className="reader__next-more">
+                    <span
+                      className="reader__next-more"
+                      data-reader-next-more
+                    >
                       {copy.explore.openStory}
                       <ArrowRight
                         weight="bold"
@@ -1640,6 +1678,7 @@ function QuickQuiz({
               : originalIndex === picked
                 ? 'wrong'
                 : 'idle';
+          const faded = answered && !isCorrect && originalIndex !== picked;
           return (
             <button
               key={question.choices[originalIndex]}
@@ -1647,6 +1686,7 @@ function QuickQuiz({
               className="reader__quiz-choice"
               data-quiz-choice
               data-choice-state={state}
+              data-choice-faded={faded ? 'true' : undefined}
               disabled={answered}
               onClick={() => choose(originalIndex)}
             >

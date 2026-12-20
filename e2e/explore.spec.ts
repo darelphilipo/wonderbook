@@ -2125,6 +2125,62 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('Quick facts skips bullets that repeat a size_it_up number', async ({
+    page,
+  }) => {
+    const dedupeStory = {
+      id: 'test-fact-dedupe',
+      category: 'space',
+      title: 'Test Fact Dedupe Story',
+      hook: 'A test story for quick facts.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test story checks which facts show.',
+      scholarBody: 'The test story checks which facts show for older readers.',
+      size_it_up:
+        'The test tower is about 2,430 m tall, about as tall as two school buses.',
+      facts: [
+        'The test tower is 2430 m high.',
+        'About as tall as two school buses.',
+        'No two test towers look the same.',
+        'Builders used 250,000 stones.',
+        'It took 9 years to build.',
+      ],
+    };
+
+    await page.route('**/src/content/explore.ts*', async (route) => {
+      const response = await route.fetch();
+      let body = await response.text();
+      body = body.replace(
+        'const STARTER_ARTICLES_BASE = [',
+        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(dedupeStory)},`,
+      );
+      await route.fulfill({ response, body });
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="test-fact-dedupe"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: dedupeStory.title });
+    await expect(reader).toBeVisible();
+
+    // T-POLISH16a: the ruler row keeps its numbers, and only bullets with a
+    // new number or meaning survive (commas compare as the same value).
+    const facts = reader.locator('[data-reader-facts] .story__fact');
+    await expect(facts).toHaveCount(4);
+    await expect(facts.nth(0)).toHaveAttribute('data-reader-size-it-up', 'true');
+    await expect(facts.nth(0)).toContainText(dedupeStory.size_it_up);
+    await expect(facts.nth(1)).toHaveText('No two test towers look the same.');
+    await expect(facts.nth(2)).toHaveText('Builders used 250,000 stones.');
+    await expect(facts.nth(3)).toHaveText('It took 9 years to build.');
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
   test('Weird but true! card flips open and closed and Keep exploring shows question hooks', async ({
     page,
   }, testInfo) => {
@@ -2329,6 +2385,44 @@ test.describe('WonderBook explore feature', () => {
     );
     await expect(plainCard).toBeVisible();
     await expect(plainCard.locator('[data-reader-next-hook]')).toHaveCount(0);
+
+    // T-POLISH16a: `Read story` pins to the bottom of each card, and the two
+    // tablet cards stretch to the same height even with one question hook.
+    const questionMore = questionCard.locator('[data-reader-next-more]');
+    const plainMore = plainCard.locator('[data-reader-next-more]');
+    await expect(questionMore).toHaveText(copy.explore.openStory);
+    await expect(plainMore).toHaveText(copy.explore.openStory);
+    const questionBox = await questionCard.boundingBox();
+    const plainBox = await plainCard.boundingBox();
+    const questionMoreBox = await questionMore.boundingBox();
+    const plainMoreBox = await plainMore.boundingBox();
+    expect(questionBox).not.toBeNull();
+    expect(plainBox).not.toBeNull();
+    expect(questionMoreBox).not.toBeNull();
+    expect(plainMoreBox).not.toBeNull();
+    for (const [cardBox, moreBox] of [
+      [questionBox!, questionMoreBox!],
+      [plainBox!, plainMoreBox!],
+    ]) {
+      const gapAtBottom = cardBox.y + cardBox.height - (moreBox.y + moreBox.height);
+      expect(gapAtBottom).toBeGreaterThanOrEqual(8);
+      expect(gapAtBottom).toBeLessThanOrEqual(22);
+    }
+    if (testInfo.project.name === 'phone') {
+      expect(plainBox!.y).toBeGreaterThanOrEqual(
+        questionBox!.y + questionBox!.height - 1,
+      );
+    } else {
+      expect(Math.abs(questionBox!.height - plainBox!.height)).toBeLessThanOrEqual(
+        2,
+      );
+      expect(
+        Math.abs(questionMoreBox!.y - plainMoreBox!.y),
+      ).toBeLessThanOrEqual(2);
+      expect(plainBox!.x).toBeGreaterThanOrEqual(
+        questionBox!.x + questionBox!.width - 1,
+      );
+    }
 
     const nextFit = await nextSection.evaluate((node) => ({
       overflow: node.scrollWidth - node.clientWidth,
@@ -6266,6 +6360,40 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(
       quiz.locator('[data-choice-state="correct"] [data-quiz-pick]'),
     ).toHaveCount(0);
+    // T-POLISH16a: the untouched option fades a little but stays 4.5:1,
+    // while the picked wrong option and the right answer stay full.
+    const untouchedIndex = [0, 1, 2].find(
+      (index) => index !== first.answer && first.choices[index] !== wrongChoice,
+    )!;
+    const untouched = choose(first.choices[untouchedIndex]);
+    const fadedStyle = await untouched.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        color: style.color,
+        borderColor: style.borderTopColor,
+        background: style.backgroundColor,
+      };
+    });
+    expect(
+      await untouched.getAttribute('data-choice-faded'),
+    ).toBe('true');
+    expect(fadedStyle.color).not.toBe(
+      await computedToken(page, '--ink-primary'),
+    );
+    expect(fadedStyle.borderColor).not.toBe(
+      await computedToken(page, '--border-card'),
+    );
+    expect(
+      contrastRatio(fadedStyle.color, fadedStyle.background),
+    ).toBeGreaterThanOrEqual(4.5);
+    await expect(wrongButton).not.toHaveAttribute('data-choice-faded', 'true');
+    await expect(choose(correctText)).not.toHaveAttribute(
+      'data-choice-faded',
+      'true',
+    );
+    expect(
+      await wrongButton.evaluate((node) => getComputedStyle(node).color),
+    ).toBe(await computedToken(page, '--jewel-wonders-lip'));
     for (const button of await choices.all()) {
       await expect(button).toBeDisabled();
     }
@@ -6286,6 +6414,11 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(quiz.locator('[data-quiz-feedback]')).toContainText(
       second.because,
     );
+    // T-POLISH16a: the picked right choice stays full; the other two fade.
+    await expect(
+      choose(second.choices[second.answer]),
+    ).not.toHaveAttribute('data-choice-faded', 'true');
+    await expect(quiz.locator('[data-choice-faded="true"]')).toHaveCount(2);
     expect(
       await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
     ).toBeNull();
