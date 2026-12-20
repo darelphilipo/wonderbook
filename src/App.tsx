@@ -63,6 +63,8 @@ export default function App() {
   const [parentsOpen, setParentsOpen] = useState(false);
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
+  // T-POLISH16b: Today's Discovery hides while the kid types a search.
+  const [exploreSearching, setExploreSearching] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
   const [starCount, setStarCount] = useState(() => loadStarIds().length);
@@ -434,7 +436,7 @@ export default function App() {
             </h1>
           )}
 
-          {tabId === 'explore' && (
+          {tabId === 'explore' && !exploreSearching && (
             <section
               className="hero-card"
               data-discovery-hero
@@ -504,6 +506,7 @@ export default function App() {
               onRequestHandled={clearDiscoveryRequest}
               discoveryId={discovery.id}
               storyCloseRequest={storyCloseRequest}
+              onSearchActiveChange={setExploreSearching}
             />
           ) : tabId === 'notebook' ? (
             <FieldNotebook onProgressChange={refreshBadges} />

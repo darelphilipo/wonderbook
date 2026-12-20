@@ -29,10 +29,10 @@
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored days, seeds from log); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints then exits; `Modal`: focus trap, Escape, backdrop, inert top-only, `<- Back`, 56px X; `page` keeps topbar/tabs live.
 - **Photo Lightbox:** Hero tap opens dark Back-aware zoom + credit.
-- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap; search/hearts/Surprise me; Aa Back-aware; 640px reader.
+- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap and show `N of M` on every chip once any story is read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeated fact numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp (T-POLISH11):** Read cards keep colour + green `Read` check; sr-only `, read`.
-- **Search (T-FIX17):** Shelf names show every story; 4+ letter typos match titles/tags; empty search shows 3 picks + Surprise Me.
+- **Search (T-FIX17/T-POLISH16b):** Shelf names + 1-letter typos match; typing hides Discovery + Welcome back; empty shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
 - **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
 - **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; badge card is held while Notebook is open and shows once on leaving.

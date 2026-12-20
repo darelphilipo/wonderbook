@@ -5402,9 +5402,11 @@ test.describe('WonderBook progress model', () => {
     );
     await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
     await expect(progress('space')).toHaveText(`1 of ${space.length}`);
-    await expect(progress('history')).toHaveText(`${history.length} stories`);
+    // T-POLISH16b: once anything is read, every chip uses the same read
+    // count, so empty shelves show `0 of 15` instead of a shelf size.
+    await expect(progress('history')).toHaveText(`0 of ${history.length}`);
     await expect(progress('dinosaurs')).toHaveText(
-      `${dinosaurs.length} stories`,
+      `0 of ${dinosaurs.length}`,
     );
 
     // The stacked label and `2 of 6` pill fit inside every tile on a 390px
@@ -6077,6 +6079,79 @@ test.describe('WonderBook progress model', () => {
     await page.reload();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+  });
+
+  test('typing a search tucks Today\'s Discovery and Welcome back away, then brings them back', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const dates = await page.evaluate(() => {
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const key = (date: Date) =>
+        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+          date.getDate(),
+        )}`;
+      const now = new Date();
+      const yesterday = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - 1,
+      );
+      return { yesterday: key(yesterday) };
+    });
+
+    // A returning kid with one read story sees both the hero and the card.
+    await page.evaluate(
+      (seed) => {
+        localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify([seed.readId]),
+        );
+        localStorage.setItem(
+          seed.welcomeKey,
+          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
+        );
+      },
+      {
+        readId: animals[0].id,
+        yesterday: dates.yesterday,
+        welcomeKey: WELCOME_KEY,
+      },
+    );
+    await page.reload();
+
+    const hero = page.locator('[data-discovery-hero]');
+    const welcome = page.locator('[data-shelf-welcome]');
+    const shelf = page.locator('[data-explore-shelf]');
+    const searchBox = shelf.locator('.shelf__search');
+    await expect(hero).toBeVisible();
+    await expect(welcome).toBeVisible();
+
+    const heroBox = await hero.boundingBox();
+    const beforeSearch = await searchBox.boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(beforeSearch).not.toBeNull();
+
+    // Typing hides both, so results start right under the search box.
+    await shelf.getByRole('searchbox').fill('whale');
+    await expect(hero).toHaveCount(0);
+    await expect(welcome).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
+    const afterSearch = await searchBox.boundingBox();
+    expect(afterSearch).not.toBeNull();
+    expect(beforeSearch!.y - afterSearch!.y).toBeGreaterThan(
+      heroBox!.height - 1,
+    );
+
+    // Clearing the search brings Today's Discovery and the card right back.
+    await shelf
+      .getByRole('button', { name: copy.explore.clearSearch })
+      .click();
+    await expect(hero).toBeVisible();
+    await expect(welcome).toBeVisible();
+    await expect(shelf.getByRole('searchbox')).toHaveValue('');
   });
 
   test('Welcome Back card stays hidden on a first ever open or with no stories', async ({

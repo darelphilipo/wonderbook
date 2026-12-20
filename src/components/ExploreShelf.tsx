@@ -96,8 +96,17 @@ const CATEGORY_ICONS = {
 type CategoryFilter = ExploreCategory | 'all';
 
 /** New kids see the shelf size (`5 stories`), never a zero count. */
-function shelfProgressLabel(current: number, total: number): string {
-  if (current > 0) {
+/**
+ * T-POLISH16b: every chip uses one format. Until the kid reads a story the
+ * chips show shelf sizes (`15 stories`); after that every chip, empty ones too,
+ * shows the same `2 of 15` read count so no chip looks unfinished.
+ */
+function shelfProgressLabel(
+  current: number,
+  total: number,
+  anyRead: boolean,
+): string {
+  if (anyRead) {
     return format(copy.explore.shelfReadProgress, { current, total });
   }
   return total === 1
@@ -127,6 +136,11 @@ type ExploreShelfProps = {
   discoveryId: string;
   /** Bumped when the kid taps a tab while a story is open (T-FIX20). */
   storyCloseRequest?: number;
+  /**
+   * T-POLISH16b: tells App to tuck Today's Discovery away while the kid is
+   * typing in search, so results start right under the search box.
+   */
+  onSearchActiveChange?: (active: boolean) => void;
 };
 
 export function ExploreShelf({
@@ -139,6 +153,7 @@ export function ExploreShelf({
   onRequestHandled,
   discoveryId,
   storyCloseRequest = 0,
+  onSearchActiveChange,
 }: ExploreShelfProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -238,6 +253,22 @@ export function ExploreShelf({
 
   const hasFilter =
     query.trim().length > 0 || category !== 'all' || favoritesOnly;
+
+  // T-POLISH16b: while the search box has text, Today's Discovery and the
+  // Welcome Back card step aside so results start right under the search box.
+  const searching = query.trim().length > 0;
+  const anyRead = readIds.length > 0;
+
+  useEffect(() => {
+    onSearchActiveChange?.(searching);
+  }, [searching, onSearchActiveChange]);
+
+  useEffect(
+    () => () => {
+      onSearchActiveChange?.(false);
+    },
+    [onSearchActiveChange],
+  );
 
   const activeArticle = STARTER_ARTICLES.find(
     (article) => article.id === openArticleId,
@@ -367,7 +398,7 @@ export function ExploreShelf({
 
   return (
     <div className="shelf" data-explore-shelf>
-      {welcome && (
+      {welcome && !searching && (
         <aside
           className="shelf-welcome"
           data-shelf-welcome
@@ -476,7 +507,11 @@ export function ExploreShelf({
               {copy.explore.allSubjects}
             </span>
             <span className="shelf-cat__count" data-shelf-read-progress="all">
-              {shelfProgressLabel(readIds.length, STARTER_ARTICLES.length)}
+              {shelfProgressLabel(
+                readIds.length,
+                STARTER_ARTICLES.length,
+                anyRead,
+              )}
             </span>
           </span>
         </button>
@@ -516,6 +551,7 @@ export function ExploreShelf({
                   {shelfProgressLabel(
                     countReadByCategory(readIds, id),
                     countByCategory(id),
+                    anyRead,
                   )}
                 </span>
               </span>

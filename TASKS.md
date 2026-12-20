@@ -5,7 +5,7 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-POLISH16b (Home, Gate and Notebook Polish):** (1) While the search box has text, hide Today's Discovery and the Welcome back banner so results start right under the search box; they come back when the search is cleared. (2) Subject chips all use one format: `N stories` until the kid has read any story, then `N of M read` on every chip, including ones at 0. (3) Inset the Parents' Gate close button so it sits fully inside the panel with even spacing from the top and right edges. (4) Field Notebook: add short 14px labels above each tool group (`Color`, `Size`, `Tools`, `Paper`) from `en.json`. Dual-viewport tests for all 4.
+- [ ] **T-POLISH16b-b (Gate and Notebook Polish):** (1) Inset the Parents' Gate close button so it sits fully inside the panel with even spacing from the top and right edges. (2) Field Notebook: add short 14px labels above each tool group (`Color`, `Size`, `Tools`, `Paper`) from `en.json`. Dual-viewport tests for both.
 - [ ] **T-FIX31 (Number Commas Check):** In `scripts/validate-content.mjs`, fail any pack text with a number of 5 or more digits without commas, and any 4 digit number right before a unit (`km`, `m`, `mm`, `kg`, `g`, `sq`), for example `4800 km` must be `4,800 km`. Years (like 1969 or 2061) stay as they are. `check-grounding.mjs` already accepts commas. Add a case to `scripts/test-check-grounding.mjs` or the validator test if one exists. All 60 stories already pass this rule.
 - [ ] **T9c-4b (Place Explorer Stamps):** Tap a stamp in My stamps to place it on the Field Notebook page; keep it dragged and resized with two fingers, saved with the page strokes and loaded back with the drawing. Dual-viewport tests.
 - [ ] **T4:** Build offline local storage layer (`@capacitor-community/sqlite` with IndexedDB fallback on web) supporting FTS5 article search, single bulk-transaction seeding (preventing cold-start ANRs on low-end phones), schema-safe migrations (never wiping stars/drawings), Starter seed data (25+ rich sample articles across Animals, Science & Space, World History), and local profile/stars tables.
@@ -28,6 +28,7 @@
 
 ## Done
 
+- [x] **T-POLISH16b-a:** Typing a search hides Today's Discovery + Welcome back until cleared; every subject chip shows the same `N of M` read count once anything is read; explore spec 189 pass.
 - [x] **T-POLISH16a:** Reader cards share tablet height with Read story pinned, Quick facts drops repeated sizes, unpicked quiz picks fade at 4.5:1; explore spec passes.
 - [x] **T14a-5b:** Added the teal Dinosaurs shelf with its 15 stories; all 60 stories now drive badges and the full Star Chart.
 
