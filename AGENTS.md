@@ -72,8 +72,10 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Cached or frozen UI (picks, reasons, counts) refreshes when the data behind it changes. Test it: change the data, then look.
    - Fix every copy of a bug: before closing a fix, search `src/` for the same pattern (for example both fact card forms) and fix them all in the same run.
    - Every button state is visible: disabled looks faded and flat and says what is missing, selected looks selected. A kid never taps a button that silently does nothing.
-   - Never silently reset a kid's choice: switching tools, tabs or filters keeps the last brush, size, shelf or setting they picked.
+   - Never silently reset a kid's choice or place: switching tools, tabs or filters, or coming back from a story, keeps the last brush, size, shelf, setting and scroll position.
    - Cards in a grid keep their own height (`align-items: start`), previews keep their shape with no empty bars, small galleries load images eagerly, and a message shown after an action is scrolled into view.
+   - Every new pop-up, sheet or full-screen view joins the checks: add it to the screen list in `e2e/design-rules.spec.ts` in the same run, so one exit (DESIGN_SYSTEM One Way Out), sizes and overlap are checked on it.
+   - Back tests cover stacks, not just one level: for anything that opens on top of something else, test 3 levels deep and with a NEW BADGE card waiting, and check each Back closes only the top layer.
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
