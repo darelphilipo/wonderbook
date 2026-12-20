@@ -1,0 +1,3 @@
+# Human / Gemini Approved Plan (Issue #13)
+
+Do T14a-5 exactly as it is now written in TASKS.md (it was split into T14a-5 and T14a-5b). Import public/packs/starter/articles.json at build time with one small mapper in src/content/explore.ts, so STARTER_ARTICLES stays a plain synchronous array and the files that use it need no changes. Do not lazy-load or fetch. Leave the 15 dinosaurs stories out until T14a-5b. This keeps the data model the same, so it is not a Complexity Gate case: do not write PLAN_REQUEST.md again for T14a-5 or T14a-5b. Updating e2e tests that check old story text is allowed; never skip or delete a test. If it does not fit in one run, keep T14a-5 In Progress with a Handoff. Delete PLAN_RESPONSE.md when T14a-5 is Done.
