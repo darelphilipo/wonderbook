@@ -74,7 +74,7 @@
 - **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
 
 ## 6. Type Scale & Reading Comfort
-- **Five Type Tokens Only:** Kid Mode text uses only the type scale tokens in `src/styles/tokens.css` (`14, 16, 19, 24, 32px`). No one-off `font-size` values in components or feature CSS.
+- **Five Type Tokens Only:** All app text, Parents' Corner and setup included, uses only the type scale tokens in `src/styles/tokens.css` (`14, 16, 19, 24, 32px`). No one-off `font-size` values in components or feature CSS.
 - **14px Floor:** Nothing a kid reads is smaller than `14px`: eyebrows, badges, counts, labels, hints and captions included.
 - **Story Text Size:** Story body text is at least `16px` (`18px` at the Explorer level, ages 6 to 8), and the reader text-size setting only ever makes it larger.
 - **Line Length:** Story prose, Quick Facts and Word to Know never run wider than about 65 characters (`max-width: 640px`) on any viewport, tablet included.
@@ -86,6 +86,7 @@
   - *Secondary:* cream `.wb-btn`, 3D lip, for everything else a kid taps.
   - *Text link:* only inside cards, for "Read story" style links.
   The same action always uses the same role and wording everywhere (for example "Read story" is a text link on every card and the primary button only on the Today's Discovery hero).
+- **Same Job, Same Look:** A control that does the same job (heart, Back, close X, header button, story button, section label) has the same icon size, shape, text size and casing on every screen and both viewports. Reuse the existing class for that job instead of copying and tweaking it. Icon sizes use `--icon-sm`, `--icon-md` or `--icon-lg`, corners use `--radius-*`, `50%` or `999px`, and colors come from `src/styles/tokens.css` (drawing paint colors are the only exception).
 - **One Way Out:** Full-screen views (reader, activities, Parents' Corner) show exactly one exit: `<- Back` on the left. Compact pop-ups (the locked parent gate, confirm dialogs) show exactly one exit: the 56px X. Never two visible controls that do the same thing. Android Back always closes one level (`useOverlayHistory`).
 - **Every Kid Control Is 56px:** Secondary and tiny-looking controls too (search clear, close, swatches, steppers). Visually smaller icons sit inside a 56px hit area.
 - **Plus Goes Up:** In an up-and-down stepper, `+` is on top and `-` is below the value. In a side-by-side stepper, `-` is on the left and `+` is on the right.
@@ -102,6 +103,7 @@
 
 ## 9. Automated Design Checks
 - `e2e/design-rules.spec.ts` checks sections 5 to 8 on the main Kid Mode screens for both viewports: no kid text under 14px, no kid control under 56px, one exit per full-screen view, story text no wider than 680px, no em dashes, no parent copy. Keep it passing; if a rule must change, change this document and the spec together.
+- `scripts/check-css-tokens.mjs` runs in `npm run build` and fails on a raw `font-size`, hex color or px corner radius in `src/styles/` outside `tokens.css`. A value that truly has no token keeps a `/* token-ok: reason */` comment on the same line.
 
 ## 10. Progress & Encouragement Rules
 - **Praise the Effort, Be Specific:** Say what the kid did (`You read 10 stories!`, `You finished the Space shelf!`), never empty praise like `Genius!` or praise for being smart.

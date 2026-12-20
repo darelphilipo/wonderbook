@@ -67,6 +67,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Floating things (badge cards, toasts, timers) render in a portal outside `main`, because `main` goes inert under a story. Test tapping them with a story open, using a real `click()`.
    - Every new pop-up, sheet or full-screen view joins the screen list in `e2e/design-rules.spec.ts` in the same run (one exit, sizes, overlap). Back tests for anything stacked go 3 levels deep with a NEW BADGE card waiting, and each Back closes only the top layer.
    - Forms: a field the kid cannot see is never saved or shown later, Save stays off until every needed field has text after trimming, and example copy (placeholders, hints, sample names) fits every shelf or comes per shelf.
+   - Same job, same look: a heart, Back, close X or story button reuses the existing class and tokens (DESIGN_SYSTEM Same Job, Same Look), never a copied style with new sizes. Check it on both viewports.
    - Every button state is visible: disabled looks faded and flat and says what is missing, selected looks selected. A kid never taps a button that silently does nothing.
    - Never silently reset a kid's choice or place: switching tools, tabs or filters, or coming back from a story, keeps the last brush, size, shelf, setting and scroll position.
    - Layout: cards in a grid keep their own height (`align-items: start`), previews keep their shape with no empty bars, small galleries load images eagerly, and a message shown after an action is scrolled into view.
