@@ -1938,6 +1938,490 @@
         "moon",
         "glow-and-light"
       ]
+    },
+    {
+      "id": "jupiter-red-spot",
+      "category": "space",
+      "tier": "weird",
+      "title": "Jupiter's Giant Storm",
+      "hook": "A giant storm on Jupiter has been spinning for hundreds of years.",
+      "habitat": "Jupiter",
+      "photoAlt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
+      "chunk_headings": [
+        "A giant storm",
+        "Fast winds",
+        "Getting smaller"
+      ],
+      "body": "Jupiter is the biggest planet in our Solar System. In its clouds there is a giant storm called the Great Red Spot. The storm is red and orange, and two or three Earths could fit inside it.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first wrote about the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
+      "scholarBody": "The Great Red Spot is a vast storm in Jupiter's atmosphere and the largest storm in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins anticlockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around them. The red colour may come from a sunburn effect, where sunlight changes chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the width of Earth, and by 2040 it may become round. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
+      "facts": [
+        "The Great Red Spot is a giant storm on Jupiter.",
+        "Its winds blow at up to 496 km/h.",
+        "Two or three Earths could fit inside it."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "On Jupiter"
+        },
+        {
+          "label": "Winds",
+          "value": "Up to 496 km/h"
+        },
+        {
+          "label": "Size",
+          "value": "Wider than Earth"
+        },
+        {
+          "label": "Age",
+          "value": "At least 340 years"
+        }
+      ],
+      "word_to_know": {
+        "word": "Telescope",
+        "meaning": "A telescope is a tool that makes faraway things look bigger."
+      },
+      "mystery": "Why is the Great Red Spot red? Its colour comes from clouds high in the storm, but scientists still do not know exactly what makes them red.",
+      "quiz": [
+        {
+          "prompt": "Which planet has the Great Red Spot?",
+          "choices": [
+            "Mars",
+            "Jupiter",
+            "Neptune"
+          ],
+          "answer": 1,
+          "because": "The Great Red Spot is a storm on Jupiter."
+        },
+        {
+          "prompt": "How fast can the winds in the Great Red Spot blow?",
+          "choices": [
+            "Up to 22 km/h",
+            "Up to 340 km/h",
+            "Up to 496 km/h"
+          ],
+          "answer": 2,
+          "because": "Its winds reach up to 496 km/h."
+        },
+        {
+          "prompt": "What is happening to the Great Red Spot?",
+          "choices": [
+            "It is getting smaller",
+            "It is getting bigger",
+            "It has gone away"
+          ],
+          "answer": 0,
+          "because": "Scientists have seen the storm shrink over many years."
+        }
+      ],
+      "size_it_up": "The Great Red Spot is wider than Earth, and two or three Earths could fit inside it.",
+      "weird_but_true": "A smaller storm on Jupiter turned red too, so people call it the Little Red Spot.",
+      "guess": {
+        "question": "What colour is the Great Red Spot?",
+        "choices": [
+          "Blue",
+          "Red",
+          "Green"
+        ],
+        "answer": "Red"
+      },
+      "related_ids": [
+        "saturn-rings",
+        "europa-ocean",
+        "neptune-diamond-rain"
+      ],
+      "tags": [
+        "planets",
+        "storms",
+        "giants"
+      ]
+    },
+    {
+      "id": "neptune-diamond-rain",
+      "category": "space",
+      "tier": "weird",
+      "title": "Diamond Rain on Neptune",
+      "hook": "Deep inside Neptune, tiny diamonds may fall like hailstones.",
+      "habitat": "Neptune",
+      "photoAlt": "The blue planet Neptune photographed by Voyager 2",
+      "chunk_headings": [
+        "A far blue planet",
+        "Diamonds inside",
+        "One visitor"
+      ],
+      "body": "Neptune is the farthest planet from the Sun. It is a big blue world made of gas and ice. The planet is very cold on the outside. It is the fourth largest planet, and it has many moons. Neptune is 17 times heavier than Earth, and its winds are the fastest of any planet.\n\nDeep inside Neptune it is very hot and squashed. Scientists think methane there breaks up into tiny diamonds. The diamonds fall down like hailstones. This is called diamond rain.\n\nNo one has seen this rain yet. Scientists work it out from what they know about the planet. Only one spacecraft has visited Neptune. It was Voyager 2, and it flew past in 1989.",
+      "scholarBody": "Neptune is the eighth and farthest planet from the Sun, and the fourth largest. It is an ice giant about 17 times heavier than Earth. Its blue colour comes from a little methane in its atmosphere. Winds at the cloud tops reach up to 2,100 km/h, the fastest measured on any planet. Neptune takes 164 years to travel once around the Sun, at an average distance of about 4.5 billion km.\n\nAt a depth of about 7,000 km the pressure and heat may be great enough to break methane apart into diamond crystals. These would fall like hailstones toward the centre. Scientists think the same diamond rain may fall on Jupiter, Saturn and Uranus. Experiments with high pressure hint that the top of Neptune's mantle could be an ocean of liquid carbon with solid diamonds floating in it.\n\nNeptune was the first planet found by mathematics. In 1846 astronomers used the odd orbit of Uranus to work out where an unseen planet must be, and it was found that same year. Voyager 2 flew past on 25 August 1989 and is still the only spacecraft to visit. Neptune's surface is about -201 degrees C, making it the coldest planet. Its largest moon, Triton, orbits the other way and is the coldest object measured so far, at -235 degrees C.",
+      "facts": [
+        "Neptune is the farthest planet from the Sun.",
+        "Scientists think diamonds rain deep inside Neptune.",
+        "Voyager 2 is the only spacecraft to visit Neptune."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Farthest planet"
+        },
+        {
+          "label": "Winds",
+          "value": "Up to 2,100 km/h"
+        },
+        {
+          "label": "Diamonds",
+          "value": "7,000 km down"
+        },
+        {
+          "label": "Visitor",
+          "value": "Voyager 2 in 1989"
+        }
+      ],
+      "word_to_know": {
+        "word": "Methane",
+        "meaning": "Methane is a gas that can make a planet look blue."
+      },
+      "mystery": "Why is Neptune so windy? It is far from the Sun, yet its winds are the fastest of any planet. Scientists are still not sure where all that energy comes from.",
+      "quiz": [
+        {
+          "prompt": "Which planet may have diamond rain inside it?",
+          "choices": [
+            "Jupiter",
+            "Mars",
+            "Neptune"
+          ],
+          "answer": 2,
+          "because": "Scientists think methane deep inside Neptune may turn into diamonds."
+        },
+        {
+          "prompt": "Which spacecraft visited Neptune?",
+          "choices": [
+            "Voyager 2",
+            "Voyager 1",
+            "Apollo 11"
+          ],
+          "answer": 0,
+          "because": "Voyager 2 flew past Neptune in 1989."
+        },
+        {
+          "prompt": "What makes Neptune look blue?",
+          "choices": [
+            "Its rocks",
+            "Methane gas",
+            "Its rings"
+          ],
+          "answer": 1,
+          "because": "A little methane in the air gives Neptune its blue colour."
+        }
+      ],
+      "size_it_up": "Neptune is about 17 times heavier than Earth, and its winds are the fastest of any planet.",
+      "weird_but_true": "Neptune has five rings around it, but they are very hard to see from Earth.",
+      "guess": {
+        "question": "How many times heavier than Earth is Neptune?",
+        "choices": [
+          "7 times",
+          "17 times",
+          "70 times"
+        ],
+        "answer": "17 times"
+      },
+      "related_ids": [
+        "saturn-rings",
+        "voyager-1",
+        "jupiter-red-spot"
+      ],
+      "tags": [
+        "planets",
+        "storms",
+        "ice-and-cold"
+      ]
+    },
+    {
+      "id": "astronaut-life",
+      "category": "space",
+      "tier": "weird",
+      "title": "Life as an Astronaut",
+      "hook": "Astronauts eat, sleep and exercise while they float in space.",
+      "habitat": "Space",
+      "photoAlt": "An astronaut getting a spacesuit ready inside a space station airlock",
+      "chunk_headings": [
+        "Training first",
+        "Food and sleep",
+        "Move every day"
+      ],
+      "body": "Astronauts are people who travel into space. They train for about 20 months before they fly. They learn how to live and work together in a small space. In space they float, because gravity pulls them only a little.\n\nEveryday jobs take care. Food comes in small packs, about 830 g for each meal. Water is limited, so astronauts use only a little. Some of them find it hard to sleep up there.\n\nAstronauts must be healthy and calm. They exercise every day. Space travel can make bones and muscles weak, so moving keeps them strong. They also do science and take spacewalks outside their station. The station is a big lab that circles Earth.",
+      "scholarBody": "Astronauts are trained by space agencies to fly in spacecraft. Space agencies pick people from many countries and many kinds of jobs. NASA astronauts go through about 20 months of training, which includes practice in a huge water tank and flights in fast jet aircraft. Training can also include short rides in an aircraft that gives a few seconds of weightlessness. They must learn how their spacecraft works and how the space station is laid out.\n\nLife on the International Space Station is planned in detail. Each astronaut needs about 830 g of food per meal, including the packaging. Water is carefully limited, so the crew uses as little as they can. Astronauts must exercise every day to slow the loss of bone and muscle that comes with weightlessness.\n\nAs of 2026, 781 people have flown in space, and more than 290 have visited the space station. Alexei Leonov made the first spacewalk in 1965. Oleg Kononenko has spent more than 1,100 days in space, the longest total. Peggy Whitson holds the record for a woman, at 695 days. Crews also practise together on the ground for many months before a flight. The youngest person to reach space was 18 years and 11 months old.",
+      "facts": [
+        "Astronauts train for about 20 months before they fly.",
+        "Food comes in small packs in space.",
+        "Astronauts must exercise to keep their bones strong."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Who",
+          "value": "People who fly in space"
+        },
+        {
+          "label": "Training",
+          "value": "About 20 months"
+        },
+        {
+          "label": "Food",
+          "value": "About 830 g a meal"
+        },
+        {
+          "label": "Exercise",
+          "value": "Every day"
+        }
+      ],
+      "word_to_know": {
+        "word": "Gravity",
+        "meaning": "Gravity is the pull that holds things down on Earth."
+      },
+      "mystery": "Why is it hard to sleep in space? Astronauts often report sleep problems, and scientists are still working out all the reasons why.",
+      "quiz": [
+        {
+          "prompt": "How long do NASA astronauts train before they fly?",
+          "choices": [
+            "About 20 months",
+            "About 2 months",
+            "About 20 days"
+          ],
+          "answer": 0,
+          "because": "NASA training lasts about 20 months."
+        },
+        {
+          "prompt": "Why must astronauts exercise in space?",
+          "choices": [
+            "To win races",
+            "To keep bones and muscles strong",
+            "To stay warm"
+          ],
+          "answer": 1,
+          "because": "Space travel can make bones and muscles weak."
+        },
+        {
+          "prompt": "Who made the first spacewalk?",
+          "choices": [
+            "Neil Armstrong",
+            "Yuri Gagarin",
+            "Alexei Leonov"
+          ],
+          "answer": 2,
+          "because": "Alexei Leonov went outside his spacecraft in 1965."
+        }
+      ],
+      "size_it_up": "Each astronaut needs about 830 g of food for every meal, even in space.",
+      "weird_but_true": "Space travellers have spent more than 41,790 days in space altogether, counting every person.",
+      "guess": {
+        "question": "What do astronauts need to do every day in space?",
+        "choices": [
+          "Sleep all day",
+          "Watch TV",
+          "Exercise"
+        ],
+        "answer": "Exercise"
+      },
+      "related_ids": [
+        "international-space-station",
+        "moon-footprints",
+        "james-webb-telescope"
+      ],
+      "tags": [
+        "explorers",
+        "inventions"
+      ]
+    },
+    {
+      "id": "halleys-comet",
+      "category": "space",
+      "tier": "weird",
+      "title": "Halley's Comet",
+      "hook": "Halley's Comet visits Earth's sky about every 75 years.",
+      "habitat": "The sky",
+      "photoAlt": "Halley's Comet glowing in the dark sky, photographed in 1986",
+      "chunk_headings": [
+        "A ball of ice",
+        "A bright tail",
+        "A visitor returns"
+      ],
+      "body": "Halley's Comet is a huge ball of ice and dust. The ice is frozen water, and the dust is like fine sand. It travels around the Sun on a long path. Every 75 or 76 years it comes near Earth, and you can see it without a telescope.\n\nNear the Sun the ice turns into gas. Gas and dust puff out and make a glowing cloud. They also make a long tail that points away from the Sun. The tail can stretch very far across the sky.\n\nPeople have watched this comet for more than 2,000 years. Edmond Halley worked out that it keeps coming back. It last visited in 1986, and it will return in 2061.",
+      "scholarBody": "Halley's Comet is the only short-period comet that people can see with the naked eye, returning every 74 to 79 years. Its nucleus is a lump of ice and dust only about 15 km long, 8 km wide and 8 km thick. Astronomers call such a body a dirty snowball, because it is mostly ice mixed with dark dust.\n\nAs the comet nears the Sun, its ices turn straight into gas. This makes a coma, a cloud of gas and dust that can reach 230,000 km from the nucleus, and a tail that may stretch more than 100 million km. The Giotto spacecraft flew past in March 1986 and sent back the first close pictures of a comet nucleus. The two Vega spacecraft also flew past that month, coming within about 8,890 km and 8,030 km of the nucleus.\n\nRecords of the comet go back to at least 240 BC. Edmond Halley studied old reports in 1705 and predicted that the comet would return in 1758. It was seen again on 25 December 1758. The comet's orbit is long and narrow, so it spends most of its time far from the Sun. The next visit is expected on 28 July 2061, when it should be easier to see than in 1986.",
+      "facts": [
+        "Halley's Comet comes back about every 75 years.",
+        "Its nucleus is only about 15 km long.",
+        "It will return in 2061."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What",
+          "value": "A comet of ice and dust"
+        },
+        {
+          "label": "Returns",
+          "value": "Every 75 or 76 years"
+        },
+        {
+          "label": "Next visit",
+          "value": "2061"
+        },
+        {
+          "label": "Nucleus",
+          "value": "About 15 km long"
+        }
+      ],
+      "word_to_know": {
+        "word": "Comet",
+        "meaning": "A comet is a ball of ice and dust that travels around the Sun."
+      },
+      "mystery": "Where did Earth's water come from? Some scientists thought comets like Halley brought it, but later measurements showed Halley's water is not quite like ours.",
+      "quiz": [
+        {
+          "prompt": "What is Halley's Comet made of?",
+          "choices": [
+            "Rock and metal",
+            "Ice and dust",
+            "Gas only"
+          ],
+          "answer": 1,
+          "because": "Halley's Comet is a ball of ice and dust."
+        },
+        {
+          "prompt": "When will Halley's Comet come back?",
+          "choices": [
+            "2061",
+            "1986",
+            "1758"
+          ],
+          "answer": 0,
+          "because": "The next visit is expected in 2061."
+        },
+        {
+          "prompt": "Who worked out that the comet keeps returning?",
+          "choices": [
+            "Isaac Newton",
+            "Galileo Galilei",
+            "Edmond Halley"
+          ],
+          "answer": 2,
+          "because": "Edmond Halley studied old reports and predicted its return."
+        }
+      ],
+      "size_it_up": "Halley's nucleus is only about 15 km long, yet its tail can stretch 100 million km.",
+      "weird_but_true": "Halley's Comet is as dark as coal and reflects only 4% of the sunlight that hits it.",
+      "guess": {
+        "question": "What does the comet's ice turn into near the Sun?",
+        "choices": [
+          "Gas",
+          "Rock",
+          "Water"
+        ],
+        "answer": "Gas"
+      },
+      "related_ids": [
+        "chicxulub-asteroid",
+        "voyager-1",
+        "solar-eclipse"
+      ],
+      "tags": [
+        "stars",
+        "ice-and-cold",
+        "explorers"
+      ]
+    },
+    {
+      "id": "northern-lights",
+      "category": "space",
+      "tier": "weird",
+      "title": "The Northern Lights",
+      "hook": "Bright green curtains of light dance across the night sky.",
+      "habitat": "The night sky",
+      "photoAlt": "Green northern lights rippling over a snowy air base in Alaska",
+      "chunk_headings": [
+        "Lights up high",
+        "Sun bits hit air",
+        "Colours and glow"
+      ],
+      "body": "The northern lights are bright curtains of light in the night sky. They shine green, red and purple. People see them near the top of the world, in lands like Norway, Canada and Iceland. Near the South Pole they are called the southern lights.\n\nThe Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.\n\nGreen is the most common colour. Red glow shows higher up. The lights are about 100 km above the ground. You need a dark, clear night to see them well.",
+      "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions and then give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide centred on 67 degrees north and south. Green light at 557.7 nanometres is the most common colour and comes from oxygen at lower altitudes. Red light at 630 nanometres appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high, and almost none appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle, and the best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A forecast can give about 30 to 90 minutes of warning before the lights grow bright. In 2016 citizen scientists named a strange ribbon of light STEVE, which turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
+      "facts": [
+        "The northern lights are made when particles from the Sun hit our air.",
+        "Green is the most common colour of aurora.",
+        "Most auroras glow about 100 km above the ground."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Near the poles"
+        },
+        {
+          "label": "Colours",
+          "value": "Green, red and purple"
+        },
+        {
+          "label": "Height",
+          "value": "About 100 km up"
+        },
+        {
+          "label": "Best time",
+          "value": "Dark, clear nights"
+        }
+      ],
+      "word_to_know": {
+        "word": "Aurora",
+        "meaning": "An aurora is a glow of light in the sky near the poles."
+      },
+      "mystery": "Can the northern lights make a sound? Some people hear a crackle on cold nights, but the light is far up in the sky, so scientists still ask where the noise comes from.",
+      "quiz": [
+        {
+          "prompt": "What makes the air glow in an aurora?",
+          "choices": [
+            "The Moon",
+            "City lights",
+            "Particles from the Sun"
+          ],
+          "answer": 2,
+          "because": "Charged particles from the Sun hit the air and make it glow."
+        },
+        {
+          "prompt": "Which colour is most common in the northern lights?",
+          "choices": [
+            "Red",
+            "Green",
+            "Blue"
+          ],
+          "answer": 1,
+          "because": "Green is the most common colour."
+        },
+        {
+          "prompt": "Where do most auroras glow?",
+          "choices": [
+            "About 100 km up",
+            "About 70 km up",
+            "About 150 km up"
+          ],
+          "answer": 0,
+          "because": "Most auroras glow around 100 km above the ground."
+        }
+      ],
+      "size_it_up": "Most auroras glow about 100 km above the ground, near the edge of space.",
+      "weird_but_true": "The southern lights are almost the same as the northern lights, and they change at the same time.",
+      "guess": {
+        "question": "What are the lights near the South Pole called?",
+        "choices": [
+          "The southern lights",
+          "The southern stars",
+          "The polar rain"
+        ],
+        "answer": "The southern lights"
+      },
+      "related_ids": [
+        "solar-eclipse",
+        "international-space-station",
+        "firefly-glow"
+      ],
+      "tags": [
+        "glow-and-light",
+        "storms",
+        "ice-and-cold"
+      ]
     }
   ]
 }
