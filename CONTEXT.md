@@ -40,4 +40,4 @@
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds one Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
 - **Progress & Trophies:** `visibleBadges()` shows 14 badges at 12 stories (Dinosaurs + 25/50 hidden, earned stays); next line `Next: {title}. {message}.`; `Days explored` counts `wonderbook.days.v1`; `MyTrophies.tsx`: phone 2-across, tablet stats+shelf row above 4-across badges.
-- **Content:** 60 CC BY-SA texts in `content/sources/`; starter: 30 of 60 written, all 30 reviewed (`content/review/review-log.md`); next: write remaining 30; build runs validate-content + check-grounding.
+- **Content:** 60 CC BY-SA texts; starter: 35 of 60 written (30 reviewed, 5 unreviewed); next: write; build runs validate-content + check-grounding.

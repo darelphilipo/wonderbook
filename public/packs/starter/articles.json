@@ -2907,6 +2907,491 @@
         "ice-and-cold",
         "moon"
       ]
+    },
+    {
+      "id": "great-wall",
+      "category": "history",
+      "tier": "iconic",
+      "title": "The Great Wall of China",
+      "hook": "How long is the Great Wall of China?",
+      "habitat": "Northern China",
+      "photoAlt": "The Great Wall of China winding over steep green mountains",
+      "chunk_headings": [
+        "A giant wall",
+        "Built to protect",
+        "Bricks and towers"
+      ],
+      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, from 4000 km to 5500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
+      "scholarBody": "The Great Wall of China is not one single wall. It is a long series of fortifications built across the northern borders of ancient Chinese states and the later empire. The first walls date to the 7th century BC. In 221 BC, Qin Shi Huang united China and ordered new walls to connect the older defenses. Later dynasties, including the Han and Sui, repaired and extended the system. The best-known sections were built by the Ming dynasty, which ruled from 1368 to 1644.\n\nThe Ming walls stretched a long way across the north. A 2012 survey by China's National Cultural Heritage Administration measured the whole surviving system at 21196.18 km, with the Ming Great Wall alone at 8850 km. Builders tried to use local materials. In mountainous areas they used stone, while in flat plains they used rammed earth. During the Ming period, bricks became common because they were easier to shape and could carry more weight. Up to 25,000 watchtowers are thought to have been built along the wall. Between 1567 and 1570, about 1,200 watchtowers were added under general Qi Jiguang.\n\nWatchtowers were an important part of the defense system. Guards could watch the land and send signals from tower to tower using smoke or fire. The wall also helped control trade and travel along the Silk Road. In 2007, the Great Wall was named one of the New 7 Wonders of the World, and it is a UNESCO World Heritage Site. Today, parts of the wall are worn by weather and time. A 2012 report found that 22% of the Ming Great Wall, or 1961 km, had disappeared. Careful repair and protection now help keep the remaining sections safe.",
+      "facts": [
+        "The Great Wall is 21196.18 km long in total.",
+        "Ming builders used bricks, stone, dirt, and mortar.",
+        "Up to 25,000 watchtowers were built along the wall."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Length",
+          "value": "21196.18 km"
+        },
+        {
+          "label": "Built",
+          "value": "7th century BC to 17th century AD"
+        },
+        {
+          "label": "Ming walls",
+          "value": "4000 to 5500 km"
+        },
+        {
+          "label": "Height",
+          "value": "7 to 8 m"
+        }
+      ],
+      "word_to_know": {
+        "word": "fortification",
+        "meaning": "A strong wall or tower built to protect a place."
+      },
+      "mystery": "What should count as part of the Great Wall? Historians have not agreed on a single definition, so the full course of the wall is hard to describe.",
+      "quiz": [
+        {
+          "prompt": "How long is the whole surviving Great Wall?",
+          "choices": [
+            "21196.18 km",
+            "8850 km",
+            "4000 km"
+          ],
+          "answer": 0,
+          "because": "China measured the whole surviving wall system at 21196.18 km."
+        },
+        {
+          "prompt": "Which dynasty built the best-known parts of the wall?",
+          "choices": [
+            "Qin",
+            "Ming",
+            "Han"
+          ],
+          "answer": 1,
+          "because": "The Ming dynasty, from 1368 to 1644, built the best-known sections."
+        },
+        {
+          "prompt": "What did Ming builders use to hold bricks together?",
+          "choices": [
+            "Mud only",
+            "Wooden pegs",
+            "Mortar"
+          ],
+          "answer": 2,
+          "because": "Builders used mortar along with bricks, stone, and dirt."
+        }
+      ],
+      "size_it_up": "The Ming wall is 7 to 8 m tall, about one and a half giraffes tall.",
+      "weird_but_true": "Sticky rice soup mixed with lime was used as mortar to hold many Great Wall bricks together.",
+      "guess": {
+        "question": "About how tall were the best-known Ming walls?",
+        "choices": [
+          "5 to 6 m",
+          "7 to 8 m",
+          "20 to 30 m"
+        ],
+        "answer": "7 to 8 m"
+      },
+      "related_ids": [
+        "terracotta-army",
+        "knights-and-castles",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "builders",
+        "record-breakers",
+        "ancient-wonders"
+      ]
+    },
+    {
+      "id": "pyramids-of-giza",
+      "category": "history",
+      "tier": "iconic",
+      "title": "The Pyramids of Giza",
+      "hook": "How big is the oldest wonder of the ancient world?",
+      "habitat": "Giza, Egypt",
+      "photoAlt": "The Great Pyramid of Giza rising from the desert",
+      "chunk_headings": [
+        "A giant tomb",
+        "Inside the pyramid",
+        "Still a wonder"
+      ],
+      "body": "The Great Pyramid of Giza is a huge stone building in Egypt. It stands 18.4 km from Cairo. When it was built, it was 146.5 m tall. Today it is about 138.8 m tall. It is the oldest of the Seven Wonders of the Ancient World.\n\nEgyptians built the pyramid for Pharaoh Khufu, a king who lived long ago. Workers cut over 2,300,000 blocks of stone. Some blocks came by boat on the Nile River. At first, the outside was a smooth white surface. Most of that stone is gone now.\n\nInside, there are three known chambers. The lowest room was cut into the rock and never finished. Higher up are the Queen's Chamber and the King's Chamber. Only one granite sarcophagus still sits in the King's Chamber. The Great Pyramid is one of the most famous places in the world.",
+      "scholarBody": "The Great Pyramid of Giza is the largest of Egypt's pyramids and the most famous part of the Giza pyramid complex. It was built as the tomb of Pharaoh Khufu during the Fourth Dynasty. Radiocarbon dating and historical records suggest it is about 4,600 years old. It was built between 2700 and 2500 BC. Some historians think Khufu's vizier Hemiunu was the architect.\n\nThe pyramid was built from an estimated 2.3 million blocks of limestone and granite, weighing about 6 million tonnes in total. Most of the limestone came from the Giza Plateau. White limestone for the outer casing was brought by boat on the Nile from Tura, while granite blocks from Aswan, some weighing up to 80 tonnes, were used in the King's Chamber. Each side of the base measures about 230.3 m. Inside are three known chambers: an unfinished room cut into bedrock, the Queen's Chamber, and the King's Chamber. The King's Chamber still holds a granite sarcophagus.\n\nThe pyramid was originally 146.5 m tall. Over time, most of its smooth white casing was removed, leaving the core structure at 138.8 m today. It is part of the UNESCO World Heritage Site called Memphis and its Necropolis. Scientists still study how the enormous blocks were moved and placed. In 2017, the ScanPyramids project used muon radiography to find a large hidden cavity above the Grand Gallery. Its purpose remains unknown.",
+      "facts": [
+        "The Great Pyramid is the oldest of the Seven Wonders of the Ancient World.",
+        "It is about 4,600 years old and stands 18.4 km from Cairo.",
+        "There are three known chambers inside the pyramid."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Height today",
+          "value": "138.8 m"
+        },
+        {
+          "label": "Height at first",
+          "value": "146.5 m"
+        },
+        {
+          "label": "Base side",
+          "value": "230.3 m"
+        },
+        {
+          "label": "Distance from Cairo",
+          "value": "18.4 km"
+        }
+      ],
+      "word_to_know": {
+        "word": "pharaoh",
+        "meaning": "A king of ancient Egypt."
+      },
+      "mystery": "What is the big hidden space above the Grand Gallery? In 2017, scientists found a cavity at least 30 m long, but nobody knows why it is there.",
+      "quiz": [
+        {
+          "prompt": "Who was the Great Pyramid built for?",
+          "choices": [
+            "King Tut",
+            "Pharaoh Khufu",
+            "Julius Caesar"
+          ],
+          "answer": 1,
+          "because": "The pyramid served as the tomb of Pharaoh Khufu."
+        },
+        {
+          "prompt": "How many known chambers are inside the Great Pyramid?",
+          "choices": [
+            "One chamber",
+            "Two chambers",
+            "Three chambers"
+          ],
+          "answer": 2,
+          "because": "There are three known chambers inside the Great Pyramid."
+        },
+        {
+          "prompt": "What still sits inside the King's Chamber today?",
+          "choices": [
+            "A granite sarcophagus",
+            "A golden statue",
+            "A wooden boat"
+          ],
+          "answer": 0,
+          "because": "The King's Chamber still holds a granite sarcophagus."
+        }
+      ],
+      "size_it_up": "The Great Pyramid was 146.5 m tall, about as tall as twelve school buses stacked up.",
+      "weird_but_true": "The Great Pyramid stayed the tallest building in the world for more than 3,700 years.",
+      "guess": {
+        "question": "How tall was the Great Pyramid when it was new?",
+        "choices": [
+          "80 m",
+          "230.3 m",
+          "146.5 m"
+        ],
+        "answer": "146.5 m"
+      },
+      "related_ids": [
+        "ancient-egyptian-mummies",
+        "petra",
+        "stonehenge"
+      ],
+      "tags": [
+        "builders",
+        "ancient-wonders",
+        "deep-mysteries"
+      ]
+    },
+    {
+      "id": "petra",
+      "category": "history",
+      "tier": "iconic",
+      "title": "The Rose-Red City",
+      "hook": "How did people build a city in the desert?",
+      "habitat": "Southern Jordan",
+      "photoAlt": "The rock-cut Treasury building in Petra glowing pink and red",
+      "chunk_headings": [
+        "A city of rock",
+        "Carved in pink",
+        "Lost and found"
+      ],
+      "body": "Petra is an ancient city in southern Jordan. The Nabataeans, a group of desert traders, made it their capital long ago. They carved houses, temples, and tombs out of rock. The stone is pink and red, so people call Petra the Rose City.\n\nThe most famous building is the Treasury. It is 24 m wide and 37 m tall. It sits at the end of the Siq, a narrow path between high rock walls. Carvers made it right into the sandstone cliff. Many visitors walk through the Siq to see it today.\n\nThe Nabataeans built channels and cisterns to save rainwater in the dry desert. In 106 AD, the Romans took control of Petra. Later, in 363, an earthquake broke many buildings. The city was mostly empty for hundreds of years. A Swiss traveler named Johann Ludwig Burckhardt found it again in 1812.",
+      "scholarBody": "Petra is an ancient city and archaeological site in southern Jordan. People lived in the area as early as 7000 BC, and the Nabataeans settled there in the 4th century BC. The city later became the capital of the Nabataean Kingdom in the second century BC. It grew rich by controlling trade routes that carried spices and other goods through the desert.\n\nPetra grew in the 1st century AD. Its population reached about 20,000 people. Its most famous building, Al-Khazneh or the Treasury, may have been the tomb of King Aretas IV. The Nabataeans were skilled water engineers. They built dams, cisterns, and channels. These controlled flash floods and stored water for dry seasons. This clever system let the city survive in the desert.\n\nIn 106 AD, Petra was absorbed into the Roman Empire. Sea trade routes grew, and the city became less important. An earthquake in 363 destroyed many buildings and damaged the water system. Christian churches were built later. By the early Islamic era, the city was mostly abandoned. In 1812, the Swiss traveler Johann Ludwig Burckhardt brought news of the ruins to the wider world. Petra became a UNESCO World Heritage Site in 1985 and was named one of the New 7 Wonders of the World in 2007.",
+      "facts": [
+        "Petra is called the Rose City because of its pink sandstone.",
+        "The Treasury is 24 m wide and 37 m tall.",
+        "Petra became a UNESCO World Heritage Site in 1985."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Southern Jordan"
+        },
+        {
+          "label": "Rock color",
+          "value": "Pink and red sandstone"
+        },
+        {
+          "label": "Treasury size",
+          "value": "24 m wide and 37 m tall"
+        },
+        {
+          "label": "UNESCO year",
+          "value": "1985"
+        }
+      ],
+      "word_to_know": {
+        "word": "sandstone",
+        "meaning": "A soft rock made of grains of sand pressed together."
+      },
+      "mystery": "What was the huge platform discovered near Petra in 2016 used for? It faces away from the city, and researchers still cannot explain its purpose.",
+      "quiz": [
+        {
+          "prompt": "What is Petra carved out of?",
+          "choices": [
+            "Wood",
+            "Mud brick",
+            "Sandstone"
+          ],
+          "answer": 2,
+          "because": "The city is carved into pink and red sandstone rock."
+        },
+        {
+          "prompt": "Which people made Petra their capital?",
+          "choices": [
+            "The Nabataeans",
+            "The Romans",
+            "The Vikings"
+          ],
+          "answer": 0,
+          "because": "Petra became the capital of the Nabataean Kingdom."
+        },
+        {
+          "prompt": "What happened to many buildings in Petra in 363?",
+          "choices": [
+            "They were moved to a museum",
+            "An earthquake destroyed them",
+            "A flood washed them away"
+          ],
+          "answer": 1,
+          "because": "An earthquake in 363 destroyed many buildings in Petra."
+        }
+      ],
+      "size_it_up": "The Treasury is 24 m wide, about as wide as two school buses end to end.",
+      "weird_but_true": "Petra's largest monument is the Monastery, carved into rock and standing 45 m tall and 50 m wide.",
+      "guess": {
+        "question": "How wide is the Treasury?",
+        "choices": [
+          "24 m wide",
+          "45 m wide",
+          "37 m wide"
+        ],
+        "answer": "24 m wide"
+      },
+      "related_ids": [
+        "pyramids-of-giza",
+        "machu-picchu",
+        "ancient-olympics"
+      ],
+      "tags": [
+        "builders",
+        "ancient-wonders",
+        "colors"
+      ]
+    },
+    {
+      "id": "roman-aqueducts",
+      "category": "history",
+      "tier": "iconic",
+      "title": "Roman Water Bridges",
+      "hook": "How did Romans move water across a valley?",
+      "habitat": "Roman Empire",
+      "photoAlt": "The Pont du Gard, a tall Roman aqueduct bridge with arches",
+      "chunk_headings": [
+        "Water for cities",
+        "Bridges and arches",
+        "Still standing"
+      ],
+      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity, with no pumps to push it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It crosses 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired and kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
+      "scholarBody": "Roman aqueducts were clever channels that brought fresh water from springs and lakes into cities and towns. Rome's first aqueduct, the Aqua Appia, was built in 312 BC. By the 3rd century AD, the city had eleven aqueducts. Their combined length is estimated at 780 to 800 km, and about 47 km of that ran above ground on stone supports.\n\nThe water moved by gravity alone, so builders had to keep a very gentle downward slope. Conduits were usually flat-bottomed channels about 0.7 m wide and 1.5 m high, buried 0.5 to 1 m below the ground. When a valley blocked the route, builders crossed it with arched bridges called arcades, or used pipes in an inverted siphon. The Pont du Gard in southern France spans the Gardon valley 48.8 m above the river. Its slope is only 34 cm per km, dropping 17 m along its 50 km length.\n\nRoman surveyors used tools such as the chorobates, groma, and dioptra to keep their lines level. In 97 AD, Frontinus served as Rome's water commissioner and wrote a detailed report on the system. Workers cleared debris and mineral buildup from inside the channels and guarded clear corridors around them. Some aqueducts stayed in service for centuries, and the Aqueduct of Segovia in Spain still stands today. In the eastern empire, the longest single conduit, over 240 km, was linked to the Valens Aqueduct of Constantinople.",
+      "facts": [
+        "Roman aqueducts moved water using gravity alone.",
+        "Rome's first aqueduct was built in 312 BC.",
+        "The Pont du Gard crosses 48.8 m above the river."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First aqueduct",
+          "value": "312 BC"
+        },
+        {
+          "label": "By 3rd century AD",
+          "value": "Eleven aqueducts"
+        },
+        {
+          "label": "Combined length",
+          "value": "780 to 800 km"
+        },
+        {
+          "label": "Pont du Gard height",
+          "value": "48.8 m"
+        }
+      ],
+      "word_to_know": {
+        "word": "arcade",
+        "meaning": "A bridge made of a row of arches that carries an aqueduct."
+      },
+      "mystery": "How much water did Rome's aqueducts really carry? Modern estimates range from 520,000 to 1000000 cubic meters a day, and nobody agrees on the exact figure.",
+      "quiz": [
+        {
+          "prompt": "What did Roman aqueducts use to move water?",
+          "choices": [
+            "Gravity",
+            "Steam",
+            "Electric pumps"
+          ],
+          "answer": 0,
+          "because": "Water in Roman aqueducts flowed downhill by gravity alone."
+        },
+        {
+          "prompt": "What was a Roman aqueduct built to carry?",
+          "choices": [
+            "Stones",
+            "Water",
+            "Food"
+          ],
+          "answer": 1,
+          "because": "Aqueducts carried fresh water from outside sources into cities."
+        },
+        {
+          "prompt": "What tool did Roman engineers use to check level ground?",
+          "choices": [
+            "A compass",
+            "A telescope",
+            "A chorobates"
+          ],
+          "answer": 2,
+          "because": "The chorobates was a wooden frame with a water level for checking slopes."
+        }
+      ],
+      "size_it_up": "The Pont du Gard is 48.8 m above the river, about as tall as four school buses stacked.",
+      "weird_but_true": "Roman rules banned new buildings and trees along aqueduct channels to protect the water.",
+      "guess": {
+        "question": "How high does the Pont du Gard cross above the river?",
+        "choices": [
+          "17 m",
+          "48.8 m",
+          "240 m"
+        ],
+        "answer": "48.8 m"
+      },
+      "related_ids": [
+        "pompeii",
+        "great-wall",
+        "machu-picchu"
+      ],
+      "tags": [
+        "builders",
+        "water-life",
+        "ancient-wonders"
+      ]
+    },
+    {
+      "id": "machu-picchu",
+      "category": "history",
+      "tier": "iconic",
+      "title": "Machu Picchu",
+      "hook": "Why did the Incas build a city high in the clouds?",
+      "habitat": "Andes Mountains, Peru",
+      "photoAlt": "Stone ruins of Machu Picchu on a green mountain ridge",
+      "chunk_headings": [
+        "City in the clouds",
+        "Stone walls and terraces",
+        "Lost and found"
+      ],
+      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has over 150 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
+      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives about 2010 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
+      "facts": [
+        "Machu Picchu sits 2430 m above sea level.",
+        "The Inca walls were built from stone without mortar.",
+        "Hiram Bingham brought the ruins to world attention in 1911."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Height",
+          "value": "2430 m above sea level"
+        },
+        {
+          "label": "Built",
+          "value": "Around 1450"
+        },
+        {
+          "label": "Buildings",
+          "value": "More than 150"
+        },
+        {
+          "label": "Distance",
+          "value": "80 km from Cusco"
+        }
+      ],
+      "word_to_know": {
+        "word": "terrace",
+        "meaning": "A flat step cut into a hillside so crops can grow there."
+      },
+      "mystery": "Why did the Incas leave Machu Picchu? The city was abandoned around the time the Spanish arrived, but nobody knows for sure what made the people go.",
+      "quiz": [
+        {
+          "prompt": "Who brought Machu Picchu to world attention?",
+          "choices": [
+            "Agustín Lizárraga",
+            "Hiram Bingham",
+            "Pachacuti"
+          ],
+          "answer": 1,
+          "because": "Hiram Bingham brought the site to international attention in 1911."
+        },
+        {
+          "prompt": "What are the main walls of Machu Picchu made of?",
+          "choices": [
+            "Wood",
+            "Mud brick",
+            "Stone"
+          ],
+          "answer": 2,
+          "because": "Inca builders created finely fitted walls from local stone."
+        },
+        {
+          "prompt": "What did the Incas use the hillside terraces for?",
+          "choices": [
+            "Growing corn",
+            "Mining gold",
+            "Building ships"
+          ],
+          "answer": 0,
+          "because": "The terraces were used for farming corn and potatoes."
+        }
+      ],
+      "size_it_up": "The 42.5 km Inca Trail takes about eight and a half hours at walking speed.",
+      "weird_but_true": "Most of the staircases at Machu Picchu were carved from a single slab of stone.",
+      "guess": {
+        "question": "How high is Machu Picchu above sea level?",
+        "choices": [
+          "1420 m",
+          "1800 m",
+          "2430 m"
+        ],
+        "answer": "2430 m"
+      },
+      "related_ids": [
+        "petra",
+        "easter-island-moai",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "builders",
+        "ancient-wonders",
+        "volcanoes-and-mountains"
+      ]
     }
   ]
 }
