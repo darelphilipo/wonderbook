@@ -70,6 +70,10 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Example copy (placeholders, hints, sample names) fits every shelf, or comes per shelf.
    - Anything random gets a test over many picks with a seeded random (no early repeats, every shelf reached), not only `() => 0`.
    - Cached or frozen UI (picks, reasons, counts) refreshes when the data behind it changes. Test it: change the data, then look.
+   - Fix every copy of a bug: before closing a fix, search `src/` for the same pattern (for example both fact card forms) and fix them all in the same run.
+   - Every button state is visible: disabled looks faded and flat and says what is missing, selected looks selected. A kid never taps a button that silently does nothing.
+   - Never silently reset a kid's choice: switching tools, tabs or filters keeps the last brush, size, shelf or setting they picked.
+   - Cards in a grid keep their own height (`align-items: start`), previews keep their shape with no empty bars, small galleries load images eagerly, and a message shown after an action is scrolled into view.
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
