@@ -549,6 +549,21 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(box!.width).toBeGreaterThanOrEqual(56);
     expect(box!.height).toBeGreaterThanOrEqual(56);
 
+    // The X sits fully inside the gate panel with an even top and right gap.
+    const gateBox = await dialog.boundingBox();
+    expect(gateBox).not.toBeNull();
+    const topGap = box!.y - gateBox!.y;
+    const rightGap = gateBox!.x + gateBox!.width - (box!.x + box!.width);
+    expect(topGap).toBeGreaterThanOrEqual(12);
+    expect(rightGap).toBeGreaterThanOrEqual(12);
+    expect(Math.abs(topGap - rightGap)).toBeLessThanOrEqual(1);
+    expect(box!.x).toBeGreaterThanOrEqual(gateBox!.x);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(gateBox!.x + gateBox!.width);
+    expect(box!.y).toBeGreaterThanOrEqual(gateBox!.y);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(
+      gateBox!.y + gateBox!.height,
+    );
+
     await close.click();
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();

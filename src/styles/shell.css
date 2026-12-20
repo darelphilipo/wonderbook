@@ -752,6 +752,13 @@
   outline-offset: 3px;
 }
 
+/* The compact parent gate keeps its X fully inside the parchment panel with
+   the same 16px gap from the top and right edges on phone and tablet. */
+.overlay__panel--gate > .overlay__close {
+  top: -8px;
+  margin: -8px -8px -48px auto;
+}
+
 /* One left edge for every story block: category, title, hooks, prose, facts,
    quiz and next reads all sit in a centered 640px reading column. Only the
    hero photo may stretch wider than the text. */

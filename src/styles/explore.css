@@ -2490,6 +2490,20 @@
   min-width: 0;
 }
 
+.notebook__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.notebook__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-secondary);
+}
+
 .notebook__group {
   display: flex;
   flex-wrap: wrap;

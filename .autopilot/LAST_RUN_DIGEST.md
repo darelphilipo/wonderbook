@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #199
-- **Timestamp (UTC):** 2026-12-20T15:39:14.707Z
-- **Outcome:** `main` | **Duration:** 388s | **Exit:** 0
+# WonderBook Last Run Digest — Run #200
+- **Timestamp (UTC):** 2026-12-20T16:17:53.089Z
+- **Outcome:** `main` | **Duration:** 922s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** n/a
 - **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,9 +8,12 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
- M e2e/explore.spec.ts
- M src/App.tsx
- M src/components/ExploreShelf.tsx
+ M e2e/notebook.spec.ts
+ M e2e/parents.spec.ts
+ M src/components/FieldNotebook.tsx
+ M src/components/ParentsGate.tsx
+ M src/i18n/en.json
+ M src/styles/explore.css
+ M src/styles/shell.css
 ```

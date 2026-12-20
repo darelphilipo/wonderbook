@@ -61,6 +61,8 @@ async function openSavedEntries(page: Page): Promise<void> {
 
 async function drawStroke(page: Page): Promise<void> {
   const canvas = page.locator('[data-notebook-canvas]');
+  // The phone page scrolls to reach the tools; bring the paper back first.
+  await canvas.scrollIntoViewIfNeeded();
   const box = await canvas.boundingBox();
   expect(box).not.toBeNull();
   const b = box!;
@@ -810,6 +812,59 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(sky).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('tool groups show short 14px labels above their buttons', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+
+    const groups = [
+      { label: copy.notebook.groupColor, target: '[data-notebook-colors]' },
+      { label: copy.notebook.groupSize, target: '[data-notebook-brushes]' },
+      {
+        label: copy.notebook.groupTools,
+        target: '[data-notebook-tool-group]',
+      },
+      { label: copy.notebook.groupPaper, target: '[data-notebook-papers]' },
+    ];
+    const labels = page
+      .locator('[data-notebook-tools]')
+      .locator('.notebook__label');
+    await expect(labels).toHaveCount(groups.length);
+
+    const labelYs: number[] = [];
+    for (const [index, group] of groups.entries()) {
+      const label = labels.nth(index);
+      await expect(label).toHaveText(group.label);
+      const fontSize = await label.evaluate(
+        (node) => getComputedStyle(node).fontSize,
+      );
+      expect(fontSize).toBe('14px');
+
+      const labelBox = await label.boundingBox();
+      const groupBox = await page.locator(group.target).boundingBox();
+      const firstButton = await page
+        .locator(`${group.target} button`)
+        .first()
+        .boundingBox();
+      expect(labelBox).not.toBeNull();
+      expect(groupBox).not.toBeNull();
+      expect(firstButton).not.toBeNull();
+      // The label sits right above its own buttons, flush with their left edge.
+      expect(labelBox!.y + labelBox!.height).toBeLessThanOrEqual(
+        firstButton!.y,
+      );
+      expect(Math.abs(labelBox!.x - groupBox!.x)).toBeLessThanOrEqual(1);
+      labelYs.push(labelBox!.y);
+    }
+
+    // Labels read Color, Size, Tools, Paper from top to bottom.
+    expect(labelYs).toEqual([...labelYs].sort((a, b) => a - b));
+    if (testInfo.project.name === 'phone') {
+      // Size and Tools share one row on phone to keep the rail compact.
+      expect(labelYs[2]).toBe(labelYs[1]);
+    }
+  });
+
   test('phone stacks tools under the canvas and tablet keeps the rail on the left', async ({
     page,
   }, testInfo) => {
@@ -831,9 +886,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(c.width).toBeGreaterThanOrEqual(340);
       expect(c.height).toBeGreaterThanOrEqual(240);
       expect(t.y).toBeGreaterThanOrEqual(c.y + c.height);
-      // The paper takes more than 55% of the screen, and the tools are compact.
+      // The paper takes more than 55% of the screen, and the tools stay compact.
       expect(c.height / v.height).toBeGreaterThan(0.55);
-      expect(t.height).toBeLessThanOrEqual(260);
+      expect(t.height).toBeLessThanOrEqual(320);
       // The five actions sit on one slim row below the swatches.
       const actionYs = await page
         .locator('.notebook__action')

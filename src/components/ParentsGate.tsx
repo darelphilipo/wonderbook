@@ -383,6 +383,7 @@ export function ParentsGate({
       describedBy="parents-subtitle"
       onClose={onClose}
       resetKey={unlocked}
+      panelClassName={unlocked ? undefined : 'overlay__panel--gate'}
       barClassName={unlocked ? 'reader__bar' : undefined}
       topBar={
         unlocked ? (

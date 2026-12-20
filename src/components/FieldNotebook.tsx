@@ -927,109 +927,129 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
           aria-label={copy.notebook.toolsLabel}
           data-notebook-tools
         >
-          <div
-            className="notebook__group"
-            role="group"
-            aria-label={copy.notebook.colorsLabel}
-            data-notebook-colors
-          >
-            {COLORS.map((entry) => {
-              const isActive =
-                tool !== 'eraser' &&
-                tool !== 'sketch' &&
-                color === entry.value;
-              return (
+          <div className="notebook__field">
+            <span className="notebook__label">{copy.notebook.groupColor}</span>
+            <div
+              className="notebook__group"
+              role="group"
+              aria-label={copy.notebook.colorsLabel}
+              data-notebook-colors
+            >
+              {COLORS.map((entry) => {
+                const isActive =
+                  tool !== 'eraser' &&
+                  tool !== 'sketch' &&
+                  color === entry.value;
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    className="notebook__swatch wb-btn wb-btn--ghost"
+                    style={{ '--swatch': entry.value } as CSSProperties}
+                    data-notebook-color={entry.id}
+                    aria-pressed={isActive}
+                    aria-label={copy.notebook.colors[entry.id as ColorId]}
+                    onClick={() => pickColor(entry.value)}
+                  >
+                    <span className="notebook__swatch-dot" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="notebook__field">
+            <span className="notebook__label">{copy.notebook.groupSize}</span>
+            <div
+              className="notebook__group"
+              role="group"
+              aria-label={copy.notebook.brushesLabel}
+              data-notebook-brushes
+            >
+              {BRUSHES.map((entry) => (
                 <button
                   key={entry.id}
                   type="button"
-                  className="notebook__swatch wb-btn wb-btn--ghost"
+                  className="notebook__tool wb-btn wb-btn--ghost"
+                  data-notebook-brush={entry.id}
+                  aria-pressed={tool === entry.id}
+                  aria-label={entry.label}
+                  onClick={() => pickTool(entry.id)}
+                >
+                  <span
+                    className="notebook__brush-dot"
+                    style={{
+                      width: Math.max(4, Math.min(22, entry.width)),
+                      height: Math.max(4, Math.min(22, entry.width)),
+                      background:
+                        entry.id === 'sketch' ? SKETCH_INK : color,
+                    }}
+                    aria-hidden="true"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="notebook__field">
+            <span className="notebook__label">{copy.notebook.groupTools}</span>
+            <div
+              className="notebook__group"
+              role="group"
+              aria-label={copy.notebook.groupTools}
+              data-notebook-tool-group
+            >
+              <button
+                type="button"
+                className="notebook__tool wb-btn wb-btn--ghost"
+                data-notebook-brush="eraser"
+                aria-pressed={tool === 'eraser'}
+                aria-label={copy.notebook.eraser}
+                onClick={() => pickTool('eraser')}
+              >
+                <Eraser weight="duotone" aria-hidden="true" focusable="false" />
+              </button>
+              <button
+                type="button"
+                className="notebook__tool wb-btn wb-btn--ghost"
+                data-notebook-brush="fill"
+                data-notebook-fill
+                aria-pressed={tool === 'fill'}
+                aria-label={copy.notebook.fillBucket}
+                onClick={() => pickTool('fill')}
+              >
+                <PaintBucket
+                  weight="duotone"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              </button>
+            </div>
+          </div>
+
+          <div className="notebook__field">
+            <span className="notebook__label">{copy.notebook.groupPaper}</span>
+            <div
+              className="notebook__group"
+              role="group"
+              aria-label={copy.notebook.paperLabel}
+              data-notebook-papers
+            >
+              {PAPERS.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className="notebook__swatch notebook__swatch--paper wb-btn wb-btn--ghost"
                   style={{ '--swatch': entry.value } as CSSProperties}
-                  data-notebook-color={entry.id}
-                  aria-pressed={isActive}
-                  aria-label={copy.notebook.colors[entry.id as ColorId]}
-                  onClick={() => pickColor(entry.value)}
+                  data-notebook-paper-swatch={entry.id}
+                  aria-pressed={page.paper === entry.value}
+                  aria-label={PAPER_LABELS[entry.id]}
+                  onClick={() => pickPaper(entry.value)}
                 >
                   <span className="notebook__swatch-dot" aria-hidden="true" />
                 </button>
-              );
-            })}
-          </div>
-
-          <div
-            className="notebook__group"
-            role="group"
-            aria-label={copy.notebook.brushesLabel}
-            data-notebook-brushes
-          >
-            {BRUSHES.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                className="notebook__tool wb-btn wb-btn--ghost"
-                data-notebook-brush={entry.id}
-                aria-pressed={tool === entry.id}
-                aria-label={entry.label}
-                onClick={() => pickTool(entry.id)}
-              >
-                <span
-                  className="notebook__brush-dot"
-                  style={{
-                    width: Math.max(4, Math.min(22, entry.width)),
-                    height: Math.max(4, Math.min(22, entry.width)),
-                    background:
-                      entry.id === 'sketch' ? SKETCH_INK : color,
-                  }}
-                  aria-hidden="true"
-                />
-              </button>
-            ))}
-            <button
-              type="button"
-              className="notebook__tool wb-btn wb-btn--ghost"
-              data-notebook-brush="eraser"
-              aria-pressed={tool === 'eraser'}
-              aria-label={copy.notebook.eraser}
-              onClick={() => pickTool('eraser')}
-            >
-              <Eraser weight="duotone" aria-hidden="true" focusable="false" />
-            </button>
-            <button
-              type="button"
-              className="notebook__tool wb-btn wb-btn--ghost"
-              data-notebook-brush="fill"
-              data-notebook-fill
-              aria-pressed={tool === 'fill'}
-              aria-label={copy.notebook.fillBucket}
-              onClick={() => pickTool('fill')}
-            >
-              <PaintBucket
-                weight="duotone"
-                aria-hidden="true"
-                focusable="false"
-              />
-            </button>
-          </div>
-
-          <div
-            className="notebook__group"
-            role="group"
-            aria-label={copy.notebook.paperLabel}
-            data-notebook-papers
-          >
-            {PAPERS.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                className="notebook__swatch notebook__swatch--paper wb-btn wb-btn--ghost"
-                style={{ '--swatch': entry.value } as CSSProperties}
-                data-notebook-paper-swatch={entry.id}
-                aria-pressed={page.paper === entry.value}
-                aria-label={PAPER_LABELS[entry.id]}
-                onClick={() => pickPaper(entry.value)}
-              >
-                <span className="notebook__swatch-dot" aria-hidden="true" />
-              </button>
-            ))}
+              ))}
+            </div>
           </div>
 
           <div className="notebook__group notebook__group--actions">
