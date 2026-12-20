@@ -63,6 +63,13 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 2. Add or update Playwright E2E tests in `e2e/` covering **both** `phone` (`390x844`) and `tablet` (`1024x768`) viewports.
 3. Keep `e2e/smoke.spec.ts` fast (< 45s) and avoid duplicating assertions across multiple spec files.
 4. Follow `DESIGN_SYSTEM.md` sections 6 to 8 (type scale, one exit, button roles, tablet layout) for every UI change, and keep `e2e/design-rules.spec.ts` passing on both viewports.
+5. **Bug patterns we have hit (never repeat them):**
+   - Floating things (badge cards, toasts, timers) render in a portal outside `main`, because `main` goes inert under a story. Test tapping them with a story open, using a real `click()`.
+   - A field the kid cannot see is never saved and never shown later (no hidden default values).
+   - A Save button stays off until every field the item needs has text after trimming.
+   - Example copy (placeholders, hints, sample names) fits every shelf, or comes per shelf.
+   - Anything random gets a test over many picks with a seeded random (no early repeats, every shelf reached), not only `() => 0`.
+   - Cached or frozen UI (picks, reasons, counts) refreshes when the data behind it changes. Test it: change the data, then look.
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
