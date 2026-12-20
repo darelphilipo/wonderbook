@@ -28,6 +28,7 @@ import {
   type NotebookStroke,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
+import { fillRegion } from './floodFill';
 import { Modal } from './Modal';
 import { MyEntries } from './MyEntries';
 import { NotebookStamps } from './NotebookStamps';
@@ -210,22 +211,10 @@ function toPixels(point: Point, width: number, height: number) {
   return { x: point.x * width, y: point.y * height };
 }
 
-/** Parse a `#rrggbb` color into RGB channels for the bucket flood fill. */
-function hexToRgb(value: string): [number, number, number] | null {
-  const match = /^#([\da-f]{6})$/i.exec(value.trim());
-  if (!match) return null;
-  const hex = match[1];
-  return [
-    parseInt(hex.slice(0, 2), 16),
-    parseInt(hex.slice(2, 4), 16),
-    parseInt(hex.slice(4, 6), 16),
-  ];
-}
-
 /**
  * Flood the connected paper region under a normalized point with one color.
  * Runs on the bitmap pixels directly so it works at any device pixel ratio;
- * a typed-array queue keeps memory low on older tablets.
+ * the T-FIX39 core keeps the walk bounded with a visited list.
  */
 function floodFill(
   ctx: CanvasRenderingContext2D,
@@ -234,17 +223,6 @@ function floodFill(
 ): void {
   const { width, height } = ctx.canvas;
   if (width === 0 || height === 0) return;
-  const rgb = hexToRgb(fillColor);
-  if (!rgb) return;
-  const [fillR, fillG, fillB] = rgb;
-  const x = Math.min(
-    width - 1,
-    Math.max(0, Math.round(point.x * (width - 1))),
-  );
-  const y = Math.min(
-    height - 1,
-    Math.max(0, Math.round(point.y * (height - 1))),
-  );
 
   let image: ImageData;
   try {
@@ -252,88 +230,12 @@ function floodFill(
   } catch {
     return;
   }
-  const data = image.data;
-  const startOffset = (y * width + x) * 4;
-  const targetR = data[startOffset];
-  const targetG = data[startOffset + 1];
-  const targetB = data[startOffset + 2];
-  const targetA = data[startOffset + 3];
-  if (
-    Math.abs(targetR - fillR) <= 3 &&
-    Math.abs(targetG - fillG) <= 3 &&
-    Math.abs(targetB - fillB) <= 3 &&
-    targetA === 255
-  ) {
-    return;
-  }
-
-  // A small tolerance catches soft antialias edges without crossing a line.
-  const tolerance = 32;
-  const matches = (offset: number): boolean =>
-    Math.abs(data[offset] - targetR) <= tolerance &&
-    Math.abs(data[offset + 1] - targetG) <= tolerance &&
-    Math.abs(data[offset + 2] - targetB) <= tolerance &&
-    Math.abs(data[offset + 3] - targetA) <= tolerance;
-
-  const paint = (offset: number) => {
-    data[offset] = fillR;
-    data[offset + 1] = fillG;
-    data[offset + 2] = fillB;
-    data[offset + 3] = 255;
-  };
-
-  const queue = new Int32Array(width * height);
-  let head = 0;
-  let tail = 0;
-  paint(startOffset);
-  queue[tail] = y * width + x;
-  tail += 1;
-
-  while (head < tail) {
-    const index = queue[head];
-    head += 1;
-    const px = index % width;
-    const py = (index - px) / width;
-
-    if (px > 0) {
-      const neighbor = index - 1;
-      const offset = neighbor * 4;
-      if (matches(offset)) {
-        paint(offset);
-        queue[tail] = neighbor;
-        tail += 1;
-      }
-    }
-    if (px < width - 1) {
-      const neighbor = index + 1;
-      const offset = neighbor * 4;
-      if (matches(offset)) {
-        paint(offset);
-        queue[tail] = neighbor;
-        tail += 1;
-      }
-    }
-    if (py > 0) {
-      const neighbor = index - width;
-      const offset = neighbor * 4;
-      if (matches(offset)) {
-        paint(offset);
-        queue[tail] = neighbor;
-        tail += 1;
-      }
-    }
-    if (py < height - 1) {
-      const neighbor = index + width;
-      const offset = neighbor * 4;
-      if (matches(offset)) {
-        paint(offset);
-        queue[tail] = neighbor;
-        tail += 1;
-      }
-    }
-  }
-
-  ctx.putImageData(image, 0, 0);
+  const filled = fillRegion(
+    image,
+    { x: point.x * (width - 1), y: point.y * (height - 1) },
+    fillColor,
+  );
+  if (filled > 0) ctx.putImageData(image, 0, 0);
 }
 
 function drawStroke(

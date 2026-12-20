@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
+import { fillRegion, type FillImage } from '../src/components/floodFill';
 import { copy, seedKidMode } from './helpers';
 
 async function openNotebook(page: Page): Promise<void> {
@@ -120,6 +121,120 @@ function isRedInk(pixel: number[]): boolean {
     Math.abs(pixel[2] - 58) <= 6
   );
 }
+
+function isOrangeInk(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 217) <= 6 &&
+    Math.abs(pixel[1] - 83) <= 6 &&
+    Math.abs(pixel[2] - 30) <= 6
+  );
+}
+
+function isCharcoalInk(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    pixel[0] <= 80 &&
+    pixel[1] <= 70 &&
+    pixel[2] <= 60
+  );
+}
+
+function isCreamPaper(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 255) <= 6 &&
+    Math.abs(pixel[1] - 253) <= 6 &&
+    Math.abs(pixel[2] - 247) <= 6
+  );
+}
+
+function makeFillImage(
+  width: number,
+  height: number,
+  rgb: readonly [number, number, number],
+): FillImage {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let i = 0; i < width * height; i += 1) {
+    data[i * 4] = rgb[0];
+    data[i * 4 + 1] = rgb[1];
+    data[i * 4 + 2] = rgb[2];
+    data[i * 4 + 3] = 255;
+  }
+  return { data, width, height };
+}
+
+function fillPixel(image: FillImage, x: number, y: number): number[] {
+  const offset = (y * image.width + x) * 4;
+  return Array.from(image.data.slice(offset, offset + 4));
+}
+
+test.describe('Field Notebook fill bucket core (T-FIX39)', () => {
+  test.beforeEach(() => {
+    test.skip(test.info().project.name !== 'phone', 'core test runs once');
+  });
+
+  test('a close fill color fills a 900x1200 area completely and fast', () => {
+    const width = 900;
+    const height = 1200;
+    const image = makeFillImage(width, height, [235, 233, 227]);
+    const start = performance.now();
+    const filled = fillRegion(
+      image,
+      { x: width / 2, y: height / 2 },
+      '#fffdf7',
+    );
+    const elapsed = performance.now() - start;
+
+    expect(filled).toBe(width * height);
+    expect(elapsed).toBeLessThan(300);
+    for (const [x, y] of [
+      [0, 0],
+      [width - 1, 0],
+      [0, height - 1],
+      [width - 1, height - 1],
+      [width / 2, height / 2],
+    ]) {
+      expect(fillPixel(image, x, y)).toEqual([255, 253, 247, 255]);
+    }
+  });
+
+  test('a far fill color fills 100% of the paper', () => {
+    const width = 200;
+    const height = 150;
+    const image = makeFillImage(width, height, [255, 255, 255]);
+    const filled = fillRegion(image, { x: 10, y: 10 }, '#c81d3a');
+
+    expect(filled).toBe(width * height);
+    expect(fillPixel(image, 0, 0)).toEqual([200, 29, 58, 255]);
+    expect(fillPixel(image, width - 1, height - 1)).toEqual([200, 29, 58, 255]);
+  });
+
+  test('a fill stops at a drawn line', () => {
+    const width = 200;
+    const height = 200;
+    const image = makeFillImage(width, height, [255, 255, 255]);
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 100; x < 104; x += 1) {
+        const offset = (y * width + x) * 4;
+        image.data[offset] = 30;
+        image.data[offset + 1] = 30;
+        image.data[offset + 2] = 30;
+      }
+    }
+    const filled = fillRegion(image, { x: 20, y: 20 }, '#1d4ed8');
+
+    expect(filled).toBe(100 * height);
+    expect(fillPixel(image, 50, 50)).toEqual([29, 78, 216, 255]);
+    expect(fillPixel(image, 101, 50)).toEqual([30, 30, 30, 255]);
+    expect(fillPixel(image, 150, 50)).toEqual([255, 255, 255, 255]);
+  });
+
+  test('tapping an area already in the fill color does nothing', () => {
+    const image = makeFillImage(50, 50, [255, 253, 247]);
+    expect(fillRegion(image, { x: 25, y: 25 }, '#fffdf7')).toBe(0);
+  });
+});
 
 test.describe('WonderBook Field Notebook drawing page', () => {
   test('draws ink, undoes it and restores the page after reload', async ({
@@ -1003,6 +1118,61 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
     await expect
       .poll(async () => isRedInk(await pixelAt(page, 0.8, 0.2)))
+      .toBe(true);
+  });
+
+  test('fill bucket fills inside a drawn shape and stops at the line', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+
+    const canvas = page.locator('[data-notebook-canvas]');
+    const board = page.locator('[data-notebook-board]');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    const b = box!;
+    const at = (nx: number, ny: number) => ({
+      x: b.x + b.width * nx,
+      y: b.y + b.height * ny,
+    });
+
+    // Draw one closed rectangle with the default medium brush.
+    const corners = [
+      at(0.3, 0.3),
+      at(0.7, 0.3),
+      at(0.7, 0.7),
+      at(0.3, 0.7),
+      at(0.3, 0.3),
+    ];
+    await page.mouse.move(corners[0].x, corners[0].y);
+    await page.mouse.down();
+    for (const corner of corners.slice(1)) {
+      await page.mouse.move(corner.x, corner.y, { steps: 8 });
+    }
+    await page.mouse.up();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+
+    // Fill inside the closed shape with orange and check it stops at the line.
+    await page.locator('[data-notebook-fill]').click();
+    await page.locator('[data-notebook-color="orange"]').click();
+    await canvas.scrollIntoViewIfNeeded();
+    const fillBox = await canvas.boundingBox();
+    expect(fillBox).not.toBeNull();
+    await page.mouse.click(
+      fillBox!.x + fillBox!.width * 0.5,
+      fillBox!.y + fillBox!.height * 0.5,
+    );
+
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCreamPaper(await pixelAt(page, 0.1, 0.1)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCharcoalInk(await pixelAt(page, 0.3, 0.5)))
       .toBe(true);
   });
 
