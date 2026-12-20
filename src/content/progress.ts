@@ -294,7 +294,9 @@ export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
   const read = new Set(
     cleanIds(snapshot.readIds).filter((id) => articleIds.has(id)),
   );
-  const starIds = cleanIds(snapshot.starIds);
+  const starIds = cleanIds(snapshot.starIds).filter((id) =>
+    articleIds.has(id),
+  );
   const scholar = new Set(
     cleanIds(snapshot.scholarReadIds ?? []).filter((id) => articleIds.has(id)),
   );

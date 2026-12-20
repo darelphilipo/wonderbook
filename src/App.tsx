@@ -9,7 +9,7 @@ import {
   Star,
 } from '@phosphor-icons/react';
 import { BadgeCelebration } from './components/BadgeCelebration';
-import { loadStarIds, todaysDiscovery } from './content/explore';
+import { loadKnownStarIds, todaysDiscovery } from './content/explore';
 import {
   findUncelebratedBadges,
   markBadgesCelebrated,
@@ -67,7 +67,7 @@ export default function App() {
   const [exploreSearching, setExploreSearching] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
-  const [starCount, setStarCount] = useState(() => loadStarIds().length);
+  const [starCount, setStarCount] = useState(() => loadKnownStarIds().length);
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
   const [discovery, setDiscovery] = useState(() => todaysDiscovery());
   const [backHint, setBackHint] = useState(false);
@@ -126,7 +126,7 @@ export default function App() {
 
   const closeParents = useCallback(() => setParentsOpen(false), []);
   const syncStarCount = useCallback(() => {
-    setStarCount(loadStarIds().length);
+    setStarCount(loadKnownStarIds().length);
   }, []);
   const closeTrophies = useCallback(() => {
     setTrophiesOpen(false);
@@ -136,7 +136,7 @@ export default function App() {
     (open: boolean) => {
       setShelfReading(open);
       if (!open) {
-        setStarCount(loadStarIds().length);
+        setStarCount(loadKnownStarIds().length);
         refreshBadges();
       }
     },
@@ -171,7 +171,7 @@ export default function App() {
     // hidden story never reopens on Back (T-FIX20).
     setStoryCloseRequest((request) => request + 1);
     setActiveTab(next);
-    setStarCount(loadStarIds().length);
+    setStarCount(loadKnownStarIds().length);
     refreshBadges();
   }, [refreshBadges]);
 
@@ -198,7 +198,7 @@ export default function App() {
   const openTrophies = useCallback(() => {
     playSound('tap');
     void hapticTap();
-    setStarCount(loadStarIds().length);
+    setStarCount(loadKnownStarIds().length);
     setTrophiesOpen(true);
   }, []);
 

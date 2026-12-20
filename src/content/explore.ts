@@ -507,6 +507,11 @@ export function loadStarIds(): string[] {
   }
 }
 
+/** Saved quiz star ids that match a story bundled on this device. */
+export function loadKnownStarIds(): string[] {
+  return loadStarIds().filter((id) => ARTICLE_IDS.has(id));
+}
+
 export function hasEarnedStar(id: string): boolean {
   return loadStarIds().includes(id);
 }

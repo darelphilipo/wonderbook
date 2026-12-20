@@ -381,6 +381,19 @@ test.describe('WonderBook explore feature', () => {
       'aria-label',
       copy.trophies.openOne,
     );
+
+    // A saved star for a story not on the device does not count (T-FIX41a).
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({
+          version: 1,
+          stars: ['story-from-a-pack-not-loaded'],
+        }),
+      );
+    });
+    await reloadSettled(page);
+    await expect(trigger).toHaveAttribute('data-star-count', '0');
   });
 
   test('Dinosaurs shelf opens its 15 stories and a dinosaur story on phone and tablet', async ({
@@ -4814,7 +4827,13 @@ test.describe('WonderBook progress model', () => {
     ];
     const stats = calculateProgress({
       readIds,
-      starIds: ['blue-whale', 'moon', 'moon', ''],
+      starIds: [
+        'blue-whale',
+        'moon-footprints',
+        'moon-footprints',
+        '',
+        'story-from-a-pack-not-loaded',
+      ],
       factCards: 2,
       drawings: 3,
       readingDays: ['2026-12-15', '2026-12-16', '2026-12-16', ''],
@@ -4829,6 +4848,22 @@ test.describe('WonderBook progress model', () => {
     expect(stats.factCards).toBe(2);
     expect(stats.drawings).toBe(3);
     expect(stats.daysExplored).toBe(2);
+  });
+
+  test('a saved star for an unknown story id does not count (T-FIX41a)', () => {
+    const stats = calculateProgress({
+      ...EMPTY,
+      starIds: ['story-from-a-pack-not-loaded', 'blue-whale'],
+    });
+    expect(stats.quizStars).toBe(1);
+    expect(stats.starChart.litStars).toBe(1);
+
+    const unknownOnly = calculateProgress({
+      ...EMPTY,
+      starIds: ['story-from-a-pack-not-loaded'],
+    });
+    expect(unknownOnly.quizStars).toBe(0);
+    expect(unknownOnly.starChart.litStars).toBe(0);
   });
 
   test('builds the star chart from quiz stars and unlocks the Wonder Star', () => {
@@ -4973,7 +5008,8 @@ test.describe('WonderBook progress model', () => {
       space[0].id,
       space[1].id,
     ];
-    const stars = ['blue-whale', 'moon'];
+    const stars = ['blue-whale', 'moon-footprints'];
+    const unknownStar = 'story-from-a-pack-not-loaded';
     const cards = [
       {
         id: 'card-progress-1',
@@ -5012,7 +5048,7 @@ test.describe('WonderBook progress model', () => {
         );
         localStorage.setItem(
           'wonderbook.stars.v1',
-          JSON.stringify({ version: 1, stars: seed.stars }),
+          JSON.stringify({ version: 1, stars: [...seed.stars, seed.unknownStar] }),
         );
         localStorage.setItem(
           'wonderbook.cards.v1',
@@ -5023,7 +5059,7 @@ test.describe('WonderBook progress model', () => {
           JSON.stringify({ version: 1, profiles: seed.profiles }),
         );
       },
-      { readIds, stars, cards, profiles },
+      { readIds, stars, unknownStar, cards, profiles },
     );
 
     await page.evaluate(async (pages) => {
