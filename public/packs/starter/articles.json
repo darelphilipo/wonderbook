@@ -4378,7 +4378,7 @@
       "at_a_glance": [
         {
           "label": "Length",
-          "value": "Up to 12 meters"
+          "value": "About 12 meters"
         },
         {
           "label": "Height",
@@ -4448,10 +4448,10 @@
         "giants",
         "fossils"
       ],
-      "hook": "What was it like to have teeth as long as bananas?",
+      "hook": "What was it like to chomp right through bone?",
       "body": "Tyrannosaurus rex was a huge meat-eating dinosaur. It lived about 66 million years ago. Its name means king tyrant lizard. It walked on two strong legs and had a long, heavy tail. Its arms were short, with two clawed fingers. It was about 12 meters long and stood about 4 meters tall.\n\nT. rex had a big skull and very strong jaws. Its bite was twice as strong as a hippo bite. Its teeth were thick and curved. The biggest tooth found was about 30 centimeters long. With this bite, it could break the bones of smaller dinosaurs.\n\nScientists have found more than 30 T. rex skeletons. Their fossil bones are kept in museums. One of the best skeletons is named Sue. Sue was found in 1990. Another one, named Scotty, may be the biggest. T. rex lived in western North America. It vanished at the end of the age of dinosaurs.",
-      "scholarBody": "Tyrannosaurus rex was a large theropod dinosaur that lived in western North America about 68 to 66 million years ago, on an island continent called Laramidia. Paleontologists estimate that adults reached approximately 12 meters in length, stood roughly 4 meters tall at the head, and weighed approximately 8.8 tonnes. It walked on two powerful hind legs and balanced its huge head with a long, heavy tail. Its arms were short but strong, and each hand had two clawed fingers.\n\nThe skull of T. rex was massive, with a narrow snout and eyes that faced forward. Its jaws held thick, curved teeth, and the largest tooth found was about 30 centimeters long. Its bite was twice as strong as a hippo bite, three times as strong as a crocodile bite, and four times as strong as a lion bite. With this bite, it could break the bones of smaller dinosaurs. Scientists have argued about whether T. rex was a hunter, a scavenger, or both. The debate has lasted for many years.\n\nMore than 30 T. rex skeletons have been found. The most complete, named Sue, was discovered in 1990 and is about 12 meters long. Another skeleton, named Scotty, may be the largest known. T. rex vanished in the Cretaceous extinction, which wiped out half of all species on Earth. Its fossil bones are among the most famous in the world, and its skeletons draw crowds to museums.",
-      "mystery": "Was Tyrannosaurus rex a hunter or a scavenger? Scientists still argue about this, and both ideas have some support from its bones.",
+      "scholarBody": "Tyrannosaurus rex was a large theropod dinosaur that lived in western North America about 68 to 66 million years ago, on an island continent called Laramidia. Paleontologists estimate that adults reached approximately 12 meters in length, stood roughly 4 meters tall at the head, and weighed approximately 8.8 tonnes. It walked on two powerful hind legs and balanced its huge head with a long, heavy tail. Its arms were short but strong, and each hand had two clawed fingers.\n\nThe skull of T. rex was massive, with a narrow snout and eyes that faced forward. Its jaws held thick, curved teeth, and the largest tooth found was about 30 centimeters long. Its bite was twice as strong as a hippo bite, three times as strong as a crocodile bite, and four times as strong as a lion bite. With this bite, it could break the bones of smaller dinosaurs. Most paleontologists now think T. rex was a hunter that also ate meat it found along the way.\n\nMore than 30 T. rex skeletons have been found. The most complete, named Sue, was discovered in 1990 and is about 12 meters long. Another skeleton, named Scotty, may be the largest known. T. rex vanished in the Cretaceous extinction, which wiped out half of all species on Earth. Its fossil bones are among the most famous in the world, and its skeletons draw crowds to museums.",
+      "mystery": "How did Tyrannosaurus rex use its tiny arms? Scientists have clever ideas, but they still do not agree on what those short arms were really for.",
       "size_it_up": "Tyrannosaurus rex was about 12 meters long, about as long as a school bus.",
       "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb."
     },
@@ -4564,7 +4564,7 @@
       "facts": [
         "Stegosaurus had two rows of plates on its back.",
         "Its tail had long spikes.",
-        "Colorado made Stegosaurus its state fossil."
+        "Its name means roofed lizard."
       ],
       "at_a_glance": [
         {
@@ -4573,7 +4573,7 @@
         },
         {
           "label": "Weight",
-          "value": "Up to 5,000 kilograms"
+          "value": "Up to about 6.9 tonnes"
         },
         {
           "label": "Lived",
@@ -4610,22 +4610,22 @@
           "because": "It also had long spikes on its tail."
         },
         {
-          "prompt": "Which place made Stegosaurus its state fossil?",
+          "prompt": "What did people once say its brain was the size of?",
           "choices": [
-            "Texas",
-            "Colorado",
-            "Florida"
+            "A walnut",
+            "A lemon",
+            "A pea"
           ],
-          "answer": 1,
-          "because": "Colorado made Stegosaurus its state fossil."
+          "answer": 0,
+          "because": "People once said its brain was the size of a walnut."
         }
       ],
       "guess": {
         "question": "What shape were the plates on Stegosaurus?",
         "choices": [
           "Round",
-          "Kite-shaped",
-          "Square"
+          "Square",
+          "Kite-shaped"
         ],
         "answer": "Kite-shaped"
       },
@@ -4640,8 +4640,8 @@
         "fossils"
       ],
       "hook": "Why did Stegosaurus have two rows of plates on its back?",
-      "body": "Stegosaurus was a plant-eating dinosaur with a strange back. It had two rows of big, kite-shaped plates. The plates stood up along its spine. It also had long spikes on its tail. Stegosaurus was about 7 to 9 meters long. It weighed up to 5,000 kilograms.\n\nStegosaurus had a small head and a beak, but no front teeth. Its back legs were longer than its front legs. So its head stayed close to the ground, and it ate low plants. Its brain was small. People once said it was the size of a walnut, but it was really bigger than that.\n\nStegosaurus lived about 155 to 145 million years ago in western North America. Scientists have found more than 30 skeletons. The bones show that the plates stood on edge, not flat like roof tiles. Colorado made Stegosaurus its state fossil. Today it is one of the most easily recognized dinosaurs.",
-      "scholarBody": "Stegosaurus was a large, four-legged plant eater from the Late Jurassic, approximately 155 to 145 million years ago. Its fossils come from the western United States and Portugal. Most adults measured approximately 7 to 9 meters in length and weighed up to 5,000 kilograms. Its most famous features are the double row of upright, kite-shaped plates along its back and the long spikes near the end of its tail.\n\nThe plates were not attached to the skeleton. They grew from the skin and were covered in a hard sheath. Scientists have found between 17 and 22 plates on one animal. The largest plates sat over the hips and could be over 60 centimeters wide and 100 centimeters tall. Stegosaurus had a small head, a beak, and no front teeth. Its back legs were longer than its front legs, so it fed on low bushes and shrubs. Its brain was small compared with its body, but the old story that it was the size of a walnut is not true.\n\nScientists have argued about what the plates were for. Most now think they were mainly for display, and perhaps also helped the animal control its heat. The tail spikes were probably used for defense. Stegosaurus was named in 1877 by Othniel Charles Marsh. More than 80 individual animals have been found. Colorado made Stegosaurus its state fossil in 1982.",
+      "body": "Stegosaurus was a plant-eating dinosaur with a strange back. It had two rows of big, kite-shaped plates. The plates stood up along its spine. It also had long spikes on its tail. Stegosaurus was about 7 to 9 meters long. It weighed up to about 6.9 tonnes.\n\nStegosaurus had a small head and a beak, but no front teeth. Its back legs were longer than its front legs. So its head stayed close to the ground, and it ate low plants. Its brain was small. People once said it was the size of a walnut, but it was really bigger than that.\n\nStegosaurus lived about 155 to 145 million years ago in western North America. Scientists have found more than 80 skeletons. The bones show that the plates stood on edge, not flat like roof tiles. Its name means roofed lizard, because people first thought the plates lay flat. It is one of the most easily recognized dinosaurs.",
+      "scholarBody": "Stegosaurus was a large, four-legged plant eater from the Late Jurassic, approximately 155 to 145 million years ago. Its fossils come from the western United States and Portugal. Most adults measured approximately 7 to 9 meters in length and weighed up to about 6.9 tonnes. Its most famous features are the double row of upright, kite-shaped plates along its back and the long spikes near the end of its tail.\n\nThe plates were not attached to the skeleton. They grew from the skin. Scientists have found between 17 and 22 plates on one animal. Stegosaurus had a small head, a beak, and no front teeth. Its back legs were longer than its front legs, so it fed on low bushes and shrubs. Its brain was small compared with its body, but the old story that it was the size of a walnut is not true.\n\nScientists have argued about what the plates were for. Most now think they were mainly for display, and perhaps also helped the animal control its heat. The tail spikes were probably used for defense. Stegosaurus was named in 1877 by Othniel Charles Marsh. More than 80 individual animals have been found. The name Stegosaurus means roofed lizard, because Marsh first thought the plates lay flat like roof tiles.",
       "mystery": "What were the plates on Stegosaurus for? They may have helped it show off or stay cool, but no one knows for sure.",
       "size_it_up": "A Stegosaurus was about 9 meters long, about as long as two cars.",
       "weird_but_true": "Stegosaurus had a bundle of nerves near its tail that was bigger than its brain."
@@ -4719,8 +4719,8 @@
       "guess": {
         "question": "Which pair of legs was longer on Brachiosaurus?",
         "choices": [
-          "Back legs",
           "Front legs",
+          "Back legs",
           "They were the same"
         ],
         "answer": "Front legs"
@@ -4735,10 +4735,10 @@
         "record-breakers",
         "fossils"
       ],
-      "hook": "Which dinosaur could peek over the top of a tall building?",
+      "hook": "How high could Brachiosaurus reach when it stretched up its neck?",
       "body": "Brachiosaurus was a huge plant eater. Its name means arm lizard. Its front legs were longer than its back legs. Most other dinosaurs had longer back legs. Brachiosaurus was about 25 meters long. It could reach 16 meters high.\n\nIts long neck let it reach leaves high in the trees. It ate tall plants like conifers and cycads. Its teeth were peg-shaped and good for stripping leaves. Brachiosaurus was a sauropod. Sauropods are dinosaurs with long necks and long tails.\n\nBrachiosaurus lived in the Upper Jurassic period. Its fossils have been found in North America and Asia. It walked on four thick legs. Its huge size helped keep it safe. A Brachiosaurus skeleton in Berlin is the tallest complete dinosaur skeleton.",
       "scholarBody": "Brachiosaurus was a sauropod dinosaur from the Late Jurassic of North America, about 155.6 to 145.5 million years ago. It was first described in 1903 from fossils found in western Colorado. Its name means arm lizard, because its front legs were longer than its back legs. That gave it a sloping back and a steeply held neck. Estimates put it at about 25 meters long and 13 to 18 meters tall.\n\nIts long neck allowed it to browse leaves that most other plant eaters could not reach. Fossil evidence suggests it fed mainly on conifers, cycads, and other tall plants. Its peg-like teeth were built for stripping leaves rather than chewing. Brachiosaurus was a high browser, and its head may have been more than 9 meters above the ground. It walked on four column-like legs and had a long, muscular tail.\n\nScientists still debate how Brachiosaurus held its neck. Some think it stood almost upright, like a giraffe, while others think it was held more horizontally. A skeleton in the Humboldt Museum in Berlin is the tallest and largest complete sauropod skeleton. Brachiosaurus had large air sacs in its neck and body, which made its bones lighter. It lived alongside other giant dinosaurs and likely moved in loose herds.",
-      "mystery": "How did Brachiosaurus hold its long neck? Scientists have argued about whether it reached high into the trees or stayed low.",
+      "mystery": "How did Brachiosaurus hold its long neck? Scientists still argue about whether it stood up tall or reached out more flat.",
       "size_it_up": "Brachiosaurus could reach 16 meters high, about as tall as three giraffes.",
       "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms."
     },
@@ -4754,18 +4754,18 @@
         "Desert fossils"
       ],
       "facts": [
-        "Velociraptor was about 2 meters long.",
+        "Velociraptor was about 1.5 to 2 meters long.",
         "It had feathers.",
         "Its fossils were first found in 1922."
       ],
       "at_a_glance": [
         {
           "label": "Length",
-          "value": "About 2 meters"
+          "value": "1.5 to 2 meters"
         },
         {
           "label": "Height",
-          "value": "About 0.62 meters"
+          "value": "About 0.5 meters"
         },
         {
           "label": "Lived",
@@ -4832,11 +4832,11 @@
         "fossils"
       ],
       "hook": "Could a small dinosaur really have feathers?",
-      "body": "Velociraptor was a small, fast dinosaur with feathers. It was about 2 meters long. It stood about 0.62 meters tall at its hip. It had a long tail and a narrow head. Its body was light and built for quick moves.\n\nVelociraptor had a curved claw on each foot. The big claw was about 6.5 centimeters long. It also had smaller claws on its hands. Its body was warm blooded, and its skin was covered in feathers. Even so, it could not fly.\n\nVelociraptor lived about 75 to 71 million years ago in Asia. Scientists first found its fossils in the Gobi Desert in 1922. One famous fossil shows a Velociraptor and a Protoceratops together. Velociraptor was a meat eater.",
-      "scholarBody": "Velociraptor was a small, lightly built meat-eating dinosaur from the Late Cretaceous, about 75 to 71 million years ago. It was a dromaeosaur, a group of dinosaurs known for a large curved claw on each foot. Adults were about 2 meters long and stood about 0.62 meters tall at the hip. Fossils have been found in Mongolia and northern China.\n\nThe sickle-shaped claw on each foot was about 6.5 centimeters long. Velociraptor also had smaller claws on its hands. Its bones were light, and its body was warm blooded. In 2007, scientists found quill knobs on the forearm of a Velociraptor from Mongolia. These bumps show where feathers were anchored, so Velociraptor was covered in feathers. It could not fly.\n\nThe first Velociraptor fossils were found in the Gobi Desert of Mongolia in 1922. In 1971, a famous fossil was found with a Velociraptor and a Protoceratops together. Two species are known, V. mongoliensis from Mongolia and V. osmolskae from Inner Mongolia. The area where they lived was dry, with sand dunes and occasional streams. Velociraptor probably used its feathers for display or for covering its nest. Its light body and long legs suggest it could move quickly.",
-      "mystery": "Why did Velociraptor have feathers if it could not fly? Scientists think feathers may have kept it warm or helped it show off.",
+      "body": "Velociraptor was a small, fast dinosaur with feathers. It was about 1.5 to 2 meters long. It stood about 0.5 meters tall at its hip. It had a long tail and a narrow head. Its body was light and built for quick moves.\n\nVelociraptor had a curved claw on each foot. The big claw was about 6.5 centimeters long. It also had smaller claws on its hands. Its body was warm blooded, and its skin was covered in feathers. Even so, it could not fly.\n\nVelociraptor lived about 75 to 71 million years ago in Asia. Scientists first found its fossils in the Gobi Desert in 1922. One famous fossil shows a Velociraptor and a Protoceratops together. Velociraptor was a meat eater.",
+      "scholarBody": "Velociraptor was a small, lightly built meat-eating dinosaur from the Late Cretaceous, about 75 to 71 million years ago. It was a dromaeosaur, a group of dinosaurs known for a large curved claw on each foot. Adults were about 1.5 to 2 meters long and stood about 0.5 meters tall at the hip. Fossils have been found in Mongolia and northern China.\n\nThe sickle-shaped claw on each foot was about 6.5 centimeters long. Velociraptor also had smaller claws on its hands. Its bones were light, and its body was warm blooded. Scientists found quill knobs on the forearm of a Velociraptor from Mongolia. These bumps show where feathers were anchored, so Velociraptor was covered in feathers. It could not fly.\n\nThe first Velociraptor fossils were found in the Gobi Desert of Mongolia in 1922. In 1971, a famous fossil was found with a Velociraptor and a Protoceratops together. Several species are known, including V. mongoliensis from Mongolia and V. osmolskae from China. The area where they lived was dry, with sand dunes and occasional streams. Velociraptor probably used its feathers for display or for covering its nest. Its light body and long legs suggest it could move quickly.",
+      "mystery": "Why did Velociraptor have feathers if it could not fly? Scientists think they may have been for show or for covering its nest.",
       "size_it_up": "Velociraptor was about 2 meters long, about half as long as a car.",
-      "weird_but_true": "Velociraptor had a light skull with its brain tucked away at the back."
+      "weird_but_true": "In real life, Velociraptor was about the size of a turkey."
     },
     {
       "id": "spinosaurus",
@@ -4932,7 +4932,7 @@
       "scholarBody": "Spinosaurus was a huge, water-loving dinosaur that lived in North Africa during the Late Cretaceous, about 100 to 94 million years ago. Its fossils come from the Bahariya Formation in Egypt and the Kem Kem beds in Morocco. A 2022 study said Spinosaurus could reach 14 meters in length and 7.4 metric tons in body mass. Its skull was long, low, and narrow like a modern crocodile’s, with straight cone-shaped teeth that had few serrations.\n\nThe most striking part of Spinosaurus was its sail. The sail was made of very long neural spines that grew up from its back bones. These spines were at least 1.65 meters long, and skin probably linked them. Scientists have offered several ideas for the sail, such as display to attract mates or scare rivals. Another idea is that it helped control body heat, but many researchers now think display is more likely. Some scientists even compare the sail to the fins of sailfish.\n\nFossil evidence suggests that Spinosaurus spent much of its time in water and ate both fish and land animals. Its leg bones had a high bone density, which may have helped it float in water. Its short hind limbs and long tail have caused a lively debate about how it moved. The first well-known fossils were found in Egypt in 1912 by collector Richard Markgraf. Scientist Ernst Stromer described the genus in 1915. The original bones were kept in Munich and were destroyed in a bombing raid in 1944.",
       "mystery": "How well could Spinosaurus swim? Its bones show that it spent time in water, but scientists still argue about how much time it really lived in rivers.",
       "size_it_up": "Spinosaurus was about 14 meters long, a little longer than a school bus.",
-      "weird_but_true": "Two teeth found in 1898 were first thought to come from a fish, not Spinosaurus."
+      "weird_but_true": "Two fossil teeth were once thought to come from a fish called Saurocephalus."
     },
     {
       "id": "microraptor",
@@ -5008,8 +5008,8 @@
         "question": "Where did Microraptor’s long flight feathers grow?",
         "choices": [
           "Only on its tail",
-          "On its arms and legs",
-          "Only on its head"
+          "Only on its head",
+          "On its arms and legs"
         ],
         "answer": "On its arms and legs"
       },
@@ -5023,7 +5023,7 @@
         "tiny-wonders",
         "fossils"
       ],
-      "hook": "Could a tiny dinosaur really have four wings?",
+      "hook": "What surprising meals did a tiny dinosaur eat?",
       "body": "Microraptor was one of the smallest dinosaurs that ever lived. It lived in China about 125 million years ago. Its body was only about 77 centimeters long, and its wings opened about 88 centimeters across. It could climb and glide.\n\nMicroraptor had four wings. Long flight feathers grew on its arms and legs, so it looked like it had two pairs of wings. It also had a fan of feathers on the end of its tail. The tail fan helped it stay steady in the air. Most scientists think it could glide from tree to tree. Some think it could even flap its wings for short bursts of flight.\n\nMicroraptor ate small animals. Fossils show it swallowed a bird, a fish, and a small mammal. It probably caught them in trees and near water. Over 300 specimens have been found. In 2012, scientists looked at a fossil and found that Microraptor was probably shiny black.",
       "scholarBody": "Microraptor was a small, four-winged dinosaur from the Early Cretaceous of Liaoning, China. Its fossils come from the Jiufotang Formation and date to about 125 to 120 million years ago. Scientists have named three species, though many researchers now think they all belong to one species, Microraptor zhaoianus. Adults were only 42 to 83 centimeters long. That makes it one of the smallest known dinosaurs that was not a bird. One well-known specimen is about 77 centimeters long, with a wingspan of about 88 centimeters.\n\nUnlike most dinosaurs, Microraptor had long flight feathers on both its arms and its legs. Scientist Xu Xing called it a four-winged dinosaur in 2003. The feathers formed separate surfaces that could catch air. One study tested a biplane model, where the front and back wings sat at different levels. In that model, Microraptor leaped from a perch, swooped down in a deep curve, and lifted again to land on another tree. Later computer models suggested that it could also flap its wings for powered flight. Some scientists argue its shoulder joints would not allow a full wing stroke, so the question is still open.\n\nMicroraptor was a hunter that ate many kinds of food. One fossil held the bones of a small bird, and another held fish scales. A third specimen kept a small mammal inside its body. These finds show that Microraptor ate many kinds of prey, including fish, mammals, lizards, and birds. In 2012, researchers studied fossil pigment cells and found that Microraptor had glossy black feathers that shimmered in the light. In 2010, reports noted more than 300 undescribed specimens in museum collections. Its feathers may have been used for display or for gliding.",
       "mystery": "Could Microraptor really fly? Its four feathered wings give it lift, but scientists still debate whether it could flap them and stay in the air.",
@@ -5053,7 +5053,7 @@
         },
         {
           "label": "Height",
-          "value": "About 2 meters"
+          "value": "About 1.4 meters at the hips"
         },
         {
           "label": "Lived",
@@ -5119,11 +5119,11 @@
         "fossils"
       ],
       "hook": "How did a slow dinosaur stay safe from hungry meat eaters?",
-      "body": "Ankylosaurus was a big dinosaur covered in bony armor. It lived about 70 to 66 million years ago in North America. It was about 8 meters long and 2 meters tall. It walked on four legs and ate plants, probably ferns and low bushes.\n\nIts back and sides were covered in thick plates of bone. These plates are called osteoderms. A hard layer of keratin sat on top of them. The plates came in many shapes, from wide flat slabs to small round knobs. Ankylosaurus also had a bony club at the end of its tail. The club was heavy bone. It could swing the club to scare or hurt a predator.\n\nScientists have never found a complete Ankylosaurus skeleton. The first fossils were found in Montana in 1906. Barnum Brown named the dinosaur in 1908. Its name means fused lizard. Many of its bones were fused together, which made them strong. It lived alongside Tyrannosaurus and Triceratops.",
+      "body": "Ankylosaurus was a dinosaur covered in armor. It lived about 70 to 66 million years ago in North America. It was about 8 meters long and about 1.4 meters tall at the hips. It walked on four legs and ate plants, probably ferns and low bushes.\n\nIts back and sides were covered in thick plates of bone. These plates are called osteoderms. A hard layer of keratin sat on top of them. The plates came in many shapes, from flat slabs to small round knobs. Ankylosaurus also had a bony club at the end of its tail. The club was heavy bone. It could swing the club to scare or hurt a predator.\n\nScientists have never found a complete Ankylosaurus skeleton. The first fossils were found in Montana in 1906. Barnum Brown named the dinosaur in 1908. Its name means fused lizard. Many of its bones were fused together, which made them strong. It lived alongside Tyrannosaurus and Triceratops.",
       "scholarBody": "Ankylosaurus was an armored dinosaur from the very end of the Cretaceous Period, about 70 to 66 million years ago. Its fossils have been found in western North America in rock formations such as Hell Creek and the Scollard Formation. Barnum Brown named the genus in 1908, and it contains one species, Ankylosaurus magniventris. A 2017 study said it could grow up to 8 meters long. Other estimates based on the largest known skull suggest that some animals may have been even bigger.\n\nThe body of Ankylosaurus was broad and low, with fused bones that made its skeleton strong. Its skull had two horns pointing backward from the back and two horns pointing down below them. Unlike other ankylosaurs, its nostrils faced sideways. Armor covered its body in bony plates called osteoderms, which were embedded in the skin and topped with keratin. Some plates were flat and wide, and others were small knobs. A massive club sat at the end of its tail, made of bone fused together. In 1910, Brown found the only known Ankylosaurus tail club in Alberta.\n\nAnkylosaurus was a plant eater. Its wide mouth and small leaf-shaped teeth were suited for browsing on low plants such as ferns and cycads. It was a slow walker, though it could move quickly when it needed to. Scientists think the tail club was used for defense against predators like Tyrannosaurus, or in fights with other Ankylosaurus. It was probably rare in its home, and a complete skeleton has never been found. Fossils show that it lived alongside Tyrannosaurus, Triceratops, and Edmontosaurus.",
-      "mystery": "Why did Ankylosaurus have big empty spaces in its nose? Scientists think they may have helped it breathe, stay cool, or make sounds, but nobody knows for sure.",
+      "mystery": "Why did Ankylosaurus have big empty spaces in its nose? Scientists think they may have helped it stay cool or make sounds, but nobody knows for sure.",
       "size_it_up": "Ankylosaurus was about 8 meters long, shorter than a school bus.",
-      "weird_but_true": "Ankylosaurus even had small bony plates over its eyes for protection."
+      "weird_but_true": "Unlike other ankylosaurs, its nostrils faced sideways instead of forward."
     },
     {
       "id": "quetzalcoatlus",

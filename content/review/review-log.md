@@ -54,3 +54,13 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | ancient-olympics | Added palm branches and wool ribbons prize, replaced date mystery with the source's open question about girls watching, completed seven-chariot fact |
 | 2026-12-20 | wright-flyer | Grounded straight flights and museum display wording, replaced museum-first mystery with powered glider debate, fixed size it up to 3 school buses |
 | 2026-12-20 | knights-and-castles | Grounded builders, cranes, castle places and rooms, rewrote mystery as unknown total built, fixed quiz choices, moved guess answer to last slot |
+| 2026-12-20 | tyrannosaurus-rex | Replaced banana-length hook, length to about 12 meters, and hunter/scavenger and arm mysteries with source-backed open questions, grounded scholar dates and predator diet |
+| 2026-12-20 | triceratops | no changes |
+| 2026-12-20 | stegosaurus | Replaced unsourced state fossil lines with roofed lizard name and walnut brain quiz, fixed weight to about 6.9 tonnes and skeletons to 80, removed plate-size and sheath details |
+| 2026-12-20 | brachiosaurus | Reworded hook to the 16 meter reach and mystery to the neck posture debate, moved guess answer to first slot |
+| 2026-12-20 | velociraptor | Fixed length to 1.5 to 2 meters, hip height to about 0.5 meters, species count, feather nest purpose, removed 2007 date, replaced brain fact with turkey size fact |
+| 2026-12-20 | spinosaurus | Reworded weird but true to the fish Saurocephalus teeth, rest grounded |
+| 2026-12-20 | microraptor | Moved guess answer to last slot and rewrote hook so it does not hint the guess |
+| 2026-12-20 | ankylosaurus | Fixed height to about 1.4 meters at the hips, replaced eye-plate fact with sideways nostrils, removed breathe from nose mystery |
+| 2026-12-20 | quetzalcoatlus | no changes |
+| 2026-12-20 | therizinosaurus | no changes |
