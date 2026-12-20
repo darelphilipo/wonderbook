@@ -1952,8 +1952,8 @@
         "Fast winds",
         "Getting smaller"
       ],
-      "body": "Jupiter is the biggest planet in our Solar System. In its clouds there is a giant storm called the Great Red Spot. The storm is red and orange, and two or three Earths could fit inside it.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first wrote about the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
-      "scholarBody": "The Great Red Spot is a vast storm in Jupiter's atmosphere and the largest storm in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins anticlockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around them. The red colour may come from a sunburn effect, where sunlight changes chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the width of Earth, and by 2040 it may become round. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
+      "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and two or three Earths could fit inside it.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
+      "scholarBody": "The Great Red Spot is a giant high-pressure storm in Jupiter's atmosphere and the largest of its kind in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins counterclockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around it. The red color may come from a sunburn effect, where sunlight hits chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the diameter of Earth, and scientists expect it to become round by 2040. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
       "facts": [
         "The Great Red Spot is a giant storm on Jupiter.",
         "Its winds blow at up to 496 km/h.",
@@ -1981,7 +1981,7 @@
         "word": "Telescope",
         "meaning": "A telescope is a tool that makes faraway things look bigger."
       },
-      "mystery": "Why is the Great Red Spot red? Its colour comes from clouds high in the storm, but scientists still do not know exactly what makes them red.",
+      "mystery": "Why is the Great Red Spot red? Scientists have ideas about sunlight and chemicals high in the clouds, but nobody knows for sure.",
       "quiz": [
         {
           "prompt": "Which planet has the Great Red Spot?",
@@ -2017,7 +2017,7 @@
       "size_it_up": "The Great Red Spot is wider than Earth, and two or three Earths could fit inside it.",
       "weird_but_true": "A smaller storm on Jupiter turned red too, so people call it the Little Red Spot.",
       "guess": {
-        "question": "What colour is the Great Red Spot?",
+        "question": "What color is the Great Red Spot?",
         "choices": [
           "Blue",
           "Red",
@@ -2050,7 +2050,7 @@
         "One visitor"
       ],
       "body": "Neptune is the farthest planet from the Sun. It is a big blue world made of gas and ice. The planet is very cold on the outside. It is the fourth largest planet, and it has many moons. Neptune is 17 times heavier than Earth, and its winds are the fastest of any planet.\n\nDeep inside Neptune it is very hot and squashed. Scientists think methane there breaks up into tiny diamonds. The diamonds fall down like hailstones. This is called diamond rain.\n\nNo one has seen this rain yet. Scientists work it out from what they know about the planet. Only one spacecraft has visited Neptune. It was Voyager 2, and it flew past in 1989.",
-      "scholarBody": "Neptune is the eighth and farthest planet from the Sun, and the fourth largest. It is an ice giant about 17 times heavier than Earth. Its blue colour comes from a little methane in its atmosphere. Winds at the cloud tops reach up to 2,100 km/h, the fastest measured on any planet. Neptune takes 164 years to travel once around the Sun, at an average distance of about 4.5 billion km.\n\nAt a depth of about 7,000 km the pressure and heat may be great enough to break methane apart into diamond crystals. These would fall like hailstones toward the centre. Scientists think the same diamond rain may fall on Jupiter, Saturn and Uranus. Experiments with high pressure hint that the top of Neptune's mantle could be an ocean of liquid carbon with solid diamonds floating in it.\n\nNeptune was the first planet found by mathematics. In 1846 astronomers used the odd orbit of Uranus to work out where an unseen planet must be, and it was found that same year. Voyager 2 flew past on 25 August 1989 and is still the only spacecraft to visit. Neptune's surface is about -201 degrees C, making it the coldest planet. Its largest moon, Triton, orbits the other way and is the coldest object measured so far, at -235 degrees C.",
+      "scholarBody": "Neptune is the eighth and farthest planet from the Sun, and the fourth largest. It is an ice giant about 17 times the mass of Earth. Its blue color comes from a little methane in its atmosphere. Winds on Neptune reach up to 2,100 km/h, the fastest measured on any planet. Neptune takes 164 years to travel once around the Sun, at an average distance of about 4.5 billion km.\n\nAt a depth of about 7,000 km the pressure and heat may be great enough to break methane apart into diamond crystals. These would fall like hailstones toward the center. Scientists think the same diamond rain may fall on Jupiter, Saturn and Uranus. Experiments with high pressure hint that the top of Neptune's mantle could be an ocean of liquid carbon with solid diamonds floating in it.\n\nNeptune was the first planet found by mathematics. In 1846 astronomers used the odd orbit of Uranus to work out where an unseen planet must be, and it was found that same year. Voyager 2 flew past on 25 August 1989 and is still the only spacecraft to visit. Neptune's surface is about -201 degrees C, making it the coldest planet. Its largest moon, Triton, orbits the other way and is the coldest object measured so far, at -235 degrees C.",
       "facts": [
         "Neptune is the farthest planet from the Sun.",
         "Scientists think diamonds rain deep inside Neptune.",
@@ -2083,7 +2083,7 @@
         {
           "prompt": "Which planet may have diamond rain inside it?",
           "choices": [
-            "Jupiter",
+            "Venus",
             "Mars",
             "Neptune"
           ],
@@ -2103,12 +2103,12 @@
         {
           "prompt": "What makes Neptune look blue?",
           "choices": [
-            "Its rocks",
+            "Red dust",
             "Methane gas",
-            "Its rings"
+            "Water vapor"
           ],
           "answer": 1,
-          "because": "A little methane in the air gives Neptune its blue colour."
+          "because": "A little methane in the air gives Neptune its blue color."
         }
       ],
       "size_it_up": "Neptune is about 17 times heavier than Earth, and its winds are the fastest of any planet.",
@@ -2138,20 +2138,20 @@
       "category": "space",
       "tier": "weird",
       "title": "Life as an Astronaut",
-      "hook": "Astronauts eat, sleep and exercise while they float in space.",
+      "hook": "Astronauts train, eat, sleep and work far above Earth.",
       "habitat": "Space",
       "photoAlt": "An astronaut getting a spacesuit ready inside a space station airlock",
       "chunk_headings": [
         "Training first",
         "Food and sleep",
-        "Move every day"
+        "Health and work"
       ],
-      "body": "Astronauts are people who travel into space. They train for about 20 months before they fly. They learn how to live and work together in a small space. In space they float, because gravity pulls them only a little.\n\nEveryday jobs take care. Food comes in small packs, about 830 g for each meal. Water is limited, so astronauts use only a little. Some of them find it hard to sleep up there.\n\nAstronauts must be healthy and calm. They exercise every day. Space travel can make bones and muscles weak, so moving keeps them strong. They also do science and take spacewalks outside their station. The station is a big lab that circles Earth.",
-      "scholarBody": "Astronauts are trained by space agencies to fly in spacecraft. Space agencies pick people from many countries and many kinds of jobs. NASA astronauts go through about 20 months of training, which includes practice in a huge water tank and flights in fast jet aircraft. Training can also include short rides in an aircraft that gives a few seconds of weightlessness. They must learn how their spacecraft works and how the space station is laid out.\n\nLife on the International Space Station is planned in detail. Each astronaut needs about 830 g of food per meal, including the packaging. Water is carefully limited, so the crew uses as little as they can. Astronauts must exercise every day to slow the loss of bone and muscle that comes with weightlessness.\n\nAs of 2026, 781 people have flown in space, and more than 290 have visited the space station. Alexei Leonov made the first spacewalk in 1965. Oleg Kononenko has spent more than 1,100 days in space, the longest total. Peggy Whitson holds the record for a woman, at 695 days. Crews also practise together on the ground for many months before a flight. The youngest person to reach space was 18 years and 11 months old.",
+      "body": "Astronauts are people who travel into space. NASA astronauts train for about 20 months before they fly. They learn how to live and work together in a small space. In space they float, because gravity pulls them only a little.\n\nFood comes in small packs, about 830 g for each meal. Water is limited, so astronauts use only a little. Some of them find it hard to sleep up there.\n\nAstronauts must stay healthy in space. Space travel can make bones and muscles weak. They also do science and take spacewalks outside their station. Alexei Leonov made the first spacewalk in 1965. The station is a big home where people stay and work for a long time.",
+      "scholarBody": "Astronauts are trained by space agencies to fly in spacecraft. Space agencies select candidates from many different countries and a wide variety of professional jobs. NASA astronauts go through about 20 months of training, which includes practice in a huge water tank and flights in fast jet aircraft. Training may also include brief periods of weightlessness during special flights in an aircraft. They must learn how their spacecraft works and how the space station is laid out.\n\nFood and water are planned in detail on the space station. Each astronaut needs about 830 g of food per meal, including the packaging. Water is carefully limited, so the crew uses only a small amount each day. Being in space can also cause sleep problems and make bones and muscles weak.\n\nMedical teams watch the health of astronauts closely during every mission. As of 2026, 781 people have flown in space, and more than 290 have visited the space station. Alexei Leonov made the first spacewalk in 1965. Oleg Kononenko has spent more than 1,100 days in space, the longest total. Peggy Whitson holds the record for a woman, at 695 days. The youngest person to reach space was 18 years and 11 months old. Long trips in space can also cause eye problems, and doctors continue to study these health risks.",
       "facts": [
-        "Astronauts train for about 20 months before they fly.",
-        "Food comes in small packs in space.",
-        "Astronauts must exercise to keep their bones strong."
+        "NASA astronauts train for about 20 months before they fly.",
+        "An astronaut needs about 830 g of food for each meal.",
+        "Space travel can make bones and muscles weak."
       ],
       "at_a_glance": [
         {
@@ -2167,15 +2167,15 @@
           "value": "About 830 g a meal"
         },
         {
-          "label": "Exercise",
-          "value": "Every day"
+          "label": "Health",
+          "value": "Bones and muscles weaken"
         }
       ],
       "word_to_know": {
         "word": "Gravity",
         "meaning": "Gravity is the pull that holds things down on Earth."
       },
-      "mystery": "Why is it hard to sleep in space? Astronauts often report sleep problems, and scientists are still working out all the reasons why.",
+      "mystery": "How does living in space change the brain? Scientists found some changes in astronauts, but they still know little about what long trips do to the brain.",
       "quiz": [
         {
           "prompt": "How long do NASA astronauts train before they fly?",
@@ -2188,11 +2188,11 @@
           "because": "NASA training lasts about 20 months."
         },
         {
-          "prompt": "Why must astronauts exercise in space?",
+          "prompt": "What can happen to bones and muscles in space?",
           "choices": [
-            "To win races",
-            "To keep bones and muscles strong",
-            "To stay warm"
+            "They can get stronger",
+            "They can get weak",
+            "They stay the same"
           ],
           "answer": 1,
           "because": "Space travel can make bones and muscles weak."
@@ -2208,16 +2208,16 @@
           "because": "Alexei Leonov went outside his spacecraft in 1965."
         }
       ],
-      "size_it_up": "Each astronaut needs about 830 g of food for every meal, even in space.",
-      "weird_but_true": "Space travellers have spent more than 41,790 days in space altogether, counting every person.",
+      "size_it_up": "Each astronaut needs about 830 g of food for each meal in space.",
+      "weird_but_true": "Space travelers have spent more than 41,790 days in space altogether, counting every person.",
       "guess": {
-        "question": "What do astronauts need to do every day in space?",
+        "question": "About how much food does an astronaut need for one meal?",
         "choices": [
-          "Sleep all day",
-          "Watch TV",
-          "Exercise"
+          "About 120 g",
+          "About 1,100 g",
+          "About 830 g"
         ],
-        "answer": "Exercise"
+        "answer": "About 830 g"
       },
       "related_ids": [
         "international-space-station",
@@ -2242,8 +2242,8 @@
         "A bright tail",
         "A visitor returns"
       ],
-      "body": "Halley's Comet is a huge ball of ice and dust. The ice is frozen water, and the dust is like fine sand. It travels around the Sun on a long path. Every 75 or 76 years it comes near Earth, and you can see it without a telescope.\n\nNear the Sun the ice turns into gas. Gas and dust puff out and make a glowing cloud. They also make a long tail that points away from the Sun. The tail can stretch very far across the sky.\n\nPeople have watched this comet for more than 2,000 years. Edmond Halley worked out that it keeps coming back. It last visited in 1986, and it will return in 2061.",
-      "scholarBody": "Halley's Comet is the only short-period comet that people can see with the naked eye, returning every 74 to 79 years. Its nucleus is a lump of ice and dust only about 15 km long, 8 km wide and 8 km thick. Astronomers call such a body a dirty snowball, because it is mostly ice mixed with dark dust.\n\nAs the comet nears the Sun, its ices turn straight into gas. This makes a coma, a cloud of gas and dust that can reach 230,000 km from the nucleus, and a tail that may stretch more than 100 million km. The Giotto spacecraft flew past in March 1986 and sent back the first close pictures of a comet nucleus. The two Vega spacecraft also flew past that month, coming within about 8,890 km and 8,030 km of the nucleus.\n\nRecords of the comet go back to at least 240 BC. Edmond Halley studied old reports in 1705 and predicted that the comet would return in 1758. It was seen again on 25 December 1758. The comet's orbit is long and narrow, so it spends most of its time far from the Sun. The next visit is expected on 28 July 2061, when it should be easier to see than in 1986.",
+      "body": "Halley's Comet is a huge ball of ice and dust. The ice is frozen water, and the dust is tiny grains. It travels around the Sun on a long path. Every 75 or 76 years it comes near Earth, and you can see it without a telescope.\n\nNear the Sun the ice turns into gas. Gas and dust puff out and make a glowing cloud. They also make a long tail that points away from the Sun. The tail can stretch very far across the sky.\n\nPeople have watched this comet for more than 2,000 years. Edmond Halley worked out that it keeps coming back. It last visited in 1986, and it will return in 2061.",
+      "scholarBody": "Halley's Comet is the only known short-period comet that is consistently visible to the naked eye from Earth, returning every 74 to 79 years. Its nucleus is a lump of ice and dust only about 15 km long, 8 km wide and perhaps 8 km thick. Astronomers call such a body a dirty snowball, because it is a mix of ice and dark dust.\n\nAs the comet nears the Sun, its ices turn straight into gas. This makes a coma, a cloud of gas and dust that can reach 230,000 km from the nucleus, and a tail that may stretch more than 100 million km. The Giotto spacecraft flew past in March 1986 and gave the first detailed look at a comet nucleus. The two Vega spacecraft also flew past that month, coming within about 8,890 km and 8,030 km of the nucleus.\n\nRecords of the comet go back to at least 240 BC. Edmond Halley studied old reports in 1705 and predicted that the comet would return in 1758. It was seen again on 25 December 1758. The comet's orbit is long and narrow, with its farthest point about as far out as Pluto. The next visit is expected on 28 July 2061, when it should be easier to see than in 1986.",
       "facts": [
         "Halley's Comet comes back about every 75 years.",
         "Its nucleus is only about 15 km long.",
@@ -2271,7 +2271,7 @@
         "word": "Comet",
         "meaning": "A comet is a ball of ice and dust that travels around the Sun."
       },
-      "mystery": "Where did Earth's water come from? Some scientists thought comets like Halley brought it, but later measurements showed Halley's water is not quite like ours.",
+      "mystery": "Where did Earth's water come from? Some scientists thought comets like Halley brought it, but later measurements showed Halley's water is very different from ours.",
       "quiz": [
         {
           "prompt": "What is Halley's Comet made of?",
@@ -2311,7 +2311,7 @@
         "choices": [
           "Gas",
           "Rock",
-          "Water"
+          "Metal"
         ],
         "answer": "Gas"
       },
@@ -2339,11 +2339,11 @@
         "Sun bits hit air",
         "Colours and glow"
       ],
-      "body": "The northern lights are bright curtains of light in the night sky. They shine green, red and purple. People see them near the top of the world, in lands like Norway, Canada and Iceland. Near the South Pole they are called the southern lights.\n\nThe Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.\n\nGreen is the most common colour. Red glow shows higher up. The lights are about 100 km above the ground. You need a dark, clear night to see them well.",
-      "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions and then give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide centred on 67 degrees north and south. Green light at 557.7 nanometres is the most common colour and comes from oxygen at lower altitudes. Red light at 630 nanometres appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high, and almost none appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle, and the best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A forecast can give about 30 to 90 minutes of warning before the lights grow bright. In 2016 citizen scientists named a strange ribbon of light STEVE, which turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
+      "body": "The northern lights are bright curtains of light in the night sky. They shine green, red and purple. People see them near the top of the world, in lands like Canada, Iceland and Alaska. Near the South Pole they are called the southern lights.\n\nThe Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.\n\nGreen is the most common color. Red glow shows higher up. The lights are about 100 km above the ground. You need a dark night to see them well.",
+      "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions and then give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide centered on 67 degrees north and south. Green light at 557.7 nanometers is the most common color and comes from oxygen at lower altitudes. Red light at 630 nanometers appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high, and none appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle, and the best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A space weather forecast can give about 30 to 90 minutes of warning about the aurora. In 2016 citizen scientists named a strange ribbon of light STEVE, which turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
       "facts": [
         "The northern lights are made when particles from the Sun hit our air.",
-        "Green is the most common colour of aurora.",
+        "Green is the most common color of aurora.",
         "Most auroras glow about 100 km above the ground."
       ],
       "at_a_glance": [
@@ -2352,7 +2352,7 @@
           "value": "Near the poles"
         },
         {
-          "label": "Colours",
+          "label": "Colors",
           "value": "Green, red and purple"
         },
         {
@@ -2361,14 +2361,14 @@
         },
         {
           "label": "Best time",
-          "value": "Dark, clear nights"
+          "value": "Dark nights"
         }
       ],
       "word_to_know": {
         "word": "Aurora",
         "meaning": "An aurora is a glow of light in the sky near the poles."
       },
-      "mystery": "Can the northern lights make a sound? Some people hear a crackle on cold nights, but the light is far up in the sky, so scientists still ask where the noise comes from.",
+      "mystery": "Why do the northern lights show up more often around spring and autumn? Big geomagnetic storms seem to come more at those times, but scientists do not fully understand why.",
       "quiz": [
         {
           "prompt": "What makes the air glow in an aurora?",
@@ -2381,14 +2381,14 @@
           "because": "Charged particles from the Sun hit the air and make it glow."
         },
         {
-          "prompt": "Which colour is most common in the northern lights?",
+          "prompt": "Which color is most common in the northern lights?",
           "choices": [
             "Red",
             "Green",
             "Blue"
           ],
           "answer": 1,
-          "because": "Green is the most common colour."
+          "because": "Green is the most common color."
         },
         {
           "prompt": "Where do most auroras glow?",
@@ -2436,8 +2436,8 @@
         "How they form",
         "Seeing the unseen"
       ],
-      "body": "A black hole is a place in space where gravity pulls very hard. It pulls so hard that nothing can get out, not even light. That is why it looks black. The edge of a black hole is called the event horizon. Once something crosses it, it cannot come back out.\n\nBlack holes form when very big stars run out of fuel and fall in on themselves. The star squeezes into a tiny space. Small black holes are very heavy, and some are millions of times heavier than our Sun. These huge ones sit at the middle of many galaxies, including our own.\n\nWe cannot see a black hole, but we can see what happens near it. Gas and dust spin around it in a hot, bright disk, like water going down a drain. In 2019, people showed the first picture of a black hole, in a galaxy called Messier 87. Scientists still have big questions about them.",
-      "scholarBody": "A black hole is a place in space where gravity is so strong that nothing can escape, not even light. Its outer edge is called the event horizon. Anything that crosses the event horizon cannot come back. Albert Einstein's general theory of relativity explains how mass bends space and time. It predicts that a very compact mass will form a black hole. Because no light can leave the event horizon, telescopes see only a dark shadow ringed by glowing gas.\n\nMost black holes form when a very massive star runs out of fuel and falls in on itself. A star must be at least three times as massive as the Sun to leave a black hole behind. Supermassive black holes are millions or billions of times heavier than the Sun. Almost every large galaxy has one at its center. Matter that falls toward a black hole forms a spinning accretion disk. Friction heats the disk until it glows. The brightest ones are called quasars.\n\nBlack holes are invisible, so astronomers look for their effects. They watch stars swinging around an unseen partner. They also see gas glowing in X-rays. In 2019, the Event Horizon Telescope released the first direct image of a black hole, in the galaxy Messier 87. The team linked radio telescopes around the world so they worked like one telescope the size of Earth. Near a black hole, time itself slows down. This effect is called gravitational time dilation. Stephen Hawking also showed that black holes slowly leak a tiny amount of energy, called Hawking radiation.",
+      "body": "A black hole is a place in space where gravity pulls very hard. It pulls so hard that nothing can get out, not even light. That is why it looks black. The edge of a black hole is called the event horizon. Once something crosses it, it cannot come back out.\n\nBlack holes form when very big stars run out of fuel and fall in on themselves. The star squeezes into a tiny space. Black holes can be very heavy. Some are millions of times heavier than our Sun, and these huge ones sit at the middle of many galaxies, including our own.\n\nWe cannot see a black hole, but we can see what happens near it. Gas and dust spin around it in a hot, bright disk, like water going down a drain. In 2019, people showed the first picture of a black hole, in a galaxy called Messier 87. Scientists still have big questions about them.",
+      "scholarBody": "A black hole is a place in space where gravity is so strong that nothing can escape, not even light. Its outer edge is called the event horizon. Anything that crosses the event horizon cannot come back. Albert Einstein's general theory of relativity explains how mass bends space and time. It predicts that a very compact mass will form a black hole. Because no light can leave the event horizon, telescopes see only a dark shadow ringed by glowing gas.\n\nMost black holes form when a very massive star runs out of fuel and falls in on itself. A star must be at least three times as massive as the Sun to leave a black hole behind. Supermassive black holes are millions or billions of times heavier than the Sun. Almost every large galaxy has one at its center. Matter that falls toward a black hole forms a spinning accretion disk. Friction heats the disk until it glows. Sometimes this glow is a quasar, one of the brightest objects in the universe.\n\nBlack holes are invisible, so astronomers look for their effects. They watch stars swinging around an unseen partner. They also see gas glowing in X-rays. In 2019, the Event Horizon Telescope released the first direct image of a black hole, in the galaxy Messier 87. The team linked radio telescopes around the world so they worked like one telescope the size of Earth. Near a black hole, time itself slows down. This effect is called gravitational time dilation. Stephen Hawking also showed that black holes slowly leak a tiny amount of energy, called Hawking radiation.",
       "facts": [
         "A black hole pulls so hard that even light cannot get away.",
         "The edge of a black hole is called the event horizon.",
@@ -2482,7 +2482,7 @@
           "choices": [
             "A cold dark cloud",
             "A hot bright disk",
-            "A brand new moon"
+            "A thin cold ring"
           ],
           "answer": 1,
           "because": "Gas and dust spin around a black hole in a hot, bright disk."
@@ -2491,7 +2491,7 @@
           "prompt": "How heavy can a supermassive black hole be?",
           "choices": [
             "About the same as the Sun",
-            "Half as heavy as Earth",
+            "A few times heavier than the Sun",
             "Millions of times heavier than the Sun"
           ],
           "answer": 2,
@@ -2533,8 +2533,8 @@
         "A grand tour",
         "A golden hello"
       ],
-      "body": "Voyager 1 is a space probe. People launched it in 1977 to look at the planets far from the Sun. It is still flying today. It is now the farthest thing that people have ever made. It is more than 24 billion km away from us.\n\nOn its way out, Voyager 1 flew past Jupiter and Saturn. It sent back the first close-up photos of their moons. Then it kept going. In 2012, it crossed into interstellar space. That is the space between the stars. No other spacecraft had done that before.\n\nVoyager 1 carries a gold record. The record holds pictures, music and greetings in 55 languages. It is a message for anyone out there who might find it. Its power is running low, but it still sends data home. Scientists hope to hear from it until about 2036.",
-      "scholarBody": "Voyager 1 is a robot space probe that NASA launched on September 5, 1977. Its twin, Voyager 2, left two weeks earlier. But Voyager 1 took a shorter path and reached the outer planets first. The probe flew past Jupiter in 1979 and Saturn in 1980. It sent back the first close-up images of their moons. It travels at about 17 kilometers per second. That is roughly 523 million kilometers each year.\n\nIn August 2012, Voyager 1 crossed the heliopause. This is the boundary where the Sun's wind meets interstellar space. It became the first spacecraft to leave the Sun's bubble of influence. The probe is now more than 24 billion kilometers from Earth. Its radio signals take many hours to reach us. Its power comes from three radioisotope thermoelectric generators. They turn heat from plutonium into electricity. That power drops a little every year.\n\nVoyager 1 carries a gold-plated record made by a team that included Carl Sagan. The record holds photos of Earth, scientific information, music and greetings in 55 languages. It is meant for anyone far away who might find it. Engineers expect the probe to keep sending data until about 2036. After that it will coast on through the galaxy. It will go silent, but it will still be the farthest human-made object.",
+      "body": "Voyager 1 is a space probe. People launched it in 1977 to look at the planets far from the Sun. It is still flying today. It is now the farthest thing that people have ever made. It is more than 24 billion km away from us.\n\nOn its way out, Voyager 1 flew past Jupiter and Saturn. It sent back the first close-up photos of their moons. Then it kept going. In 2012, it crossed into interstellar space. That is the space between the stars. No other spacecraft had done that before.\n\nVoyager 1 carries a gold record. The record holds pictures, music and greetings in 55 languages. It is a message for anyone out there who might find it. Its power is running low, but it still sends data home. Engineers hope it can send some data until 2036.",
+      "scholarBody": "Voyager 1 is a robot space probe that NASA launched on September 5, 1977. Its twin, Voyager 2, left two weeks earlier. But Voyager 1 took a shorter path and reached the outer planets first. The probe flew past Jupiter in 1979 and Saturn in 1980. It sent back the first close-up images of their moons. It travels at about 17 kilometers per second. That is roughly 523 million kilometers each year.\n\nIn August 2012, Voyager 1 crossed the heliopause. This is the boundary where the Sun's wind meets interstellar space. It became the first spacecraft to leave the Sun's bubble of influence. The probe is now more than 24 billion kilometers from Earth. Its radio signals take about 24 hours to reach us. Its power comes from three radioisotope thermoelectric generators. They turn heat from plutonium into electricity, and that power drops a little every year.\n\nVoyager 1 carries a gold-plated record made by a team that included Carl Sagan. The record holds photos of Earth, scientific information, music and greetings in 55 languages. It is meant for anyone far away who might find it. Engineers hope its power will last long enough to send some engineering data until 2036. After that it will coast on through the galaxy. It will go silent, but it will still be the farthest human-made object.",
       "facts": [
         "Voyager 1 is the farthest human-made object from Earth.",
         "It flew past Jupiter and Saturn and sent back close-up photos.",
@@ -2577,8 +2577,8 @@
         {
           "prompt": "What is on Voyager 1's gold record?",
           "choices": [
-            "A tiny computer",
-            "A map of the stars",
+            "A single photo of Saturn",
+            "A list of numbers only",
             "Pictures and greetings from Earth"
           ],
           "answer": 2,
@@ -2600,9 +2600,9 @@
       "guess": {
         "question": "What do we call the space between the stars?",
         "choices": [
-          "Outer air",
+          "The Sun's bubble",
           "Interstellar space",
-          "The star road"
+          "The outer air"
         ],
         "answer": "Interstellar space"
       },
@@ -2630,8 +2630,8 @@
         "A day in space",
         "Built by many"
       ],
-      "body": "The International Space Station is a big home in space. It flies about 400 km above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their muscles and bones stay strong.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. From there, Earth looks like a blue ball below them.",
-      "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because muscles and bones weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide, which gives the best view of Earth and of spacewalks outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. By 2021, 298 people from 26 countries had visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
+      "body": "The International Space Station is a big home in space. It flies about 400 km above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their legs do not get weak.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. Crews use it to watch spacewalks and robots outside.",
+      "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because their legs and muscles weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide. Astronauts use it to watch spacewalks and robotic arms outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. In total, 298 people from 26 countries have visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
       "facts": [
         "The station flies about 400 km above Earth.",
         "People have lived on the station without a break since 2000.",
@@ -2659,7 +2659,7 @@
         "word": "Orbit",
         "meaning": "The path one object takes as it goes around another."
       },
-      "mystery": "How long can people live in space before their bodies suffer? Scientists keep studying bones, muscles and eyes to find out.",
+      "mystery": "What will happen to the space station after 2030? NASA plans to bring it down safely, but some people want to park it in a higher orbit instead.",
       "quiz": [
         {
           "prompt": "How long does one trip around Earth take?",
@@ -2672,14 +2672,14 @@
           "because": "The station goes around Earth in about 90 minutes."
         },
         {
-          "prompt": "What do astronauts use to stay strong in space?",
+          "prompt": "What must astronauts do every day to stay healthy in space?",
           "choices": [
             "Exercise every day",
-            "Long naps",
-            "Warm coats"
+            "Take long naps",
+            "Wear warm coats"
           ],
           "answer": 0,
-          "because": "They must exercise every day so their muscles and bones stay strong."
+          "because": "Astronauts must exercise hard every day to stay healthy."
         },
         {
           "prompt": "How high does the station fly?",
@@ -2693,7 +2693,7 @@
         }
       ],
       "size_it_up": "The station flies about 400 km up, high above the clouds and the air we breathe.",
-      "weird_but_true": "Astronauts cannot put food on a plate, so they squeeze their meals out of pouches.",
+      "weird_but_true": "Astronauts cannot put food on a plate, so they eat their meals out of pouches.",
       "guess": {
         "question": "What is the big window on the station called?",
         "choices": [
@@ -2727,10 +2727,10 @@
         "Far from Earth",
         "Old light"
       ],
-      "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold pieces, and the pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 km from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed baby stars and faraway galaxies. Some of that light left its stars billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
-      "scholarBody": "The James Webb Space Telescope is the largest telescope in space. Its primary mirror is 6.5 meters across, which gives it about six times the collecting area of the Hubble Space Telescope. The mirror is built from 18 hexagonal pieces of gold-coated beryllium that folded up for launch and then opened in space. Gold reflects infrared light very well, and a thin layer of glass protects the gold.\n\nWebb does not orbit Earth. It circles the Sun and Earth L2 point about 1,500,000 km away, roughly four times farther than the Moon. A five-layer sunshield the size of a tennis court keeps the telescope cold and blocks heat from the Sun, Earth and Moon. Webb sees infrared light, which is why it can look through dust clouds and detect objects up to 100 times fainter than Hubble can.\n\nThe telescope launched on December 25, 2021, on an Ariane 5 rocket, and its first image was released on July 11, 2022. Astronomers use it to study the first stars and galaxies, the birth of new stars, and the air around planets that circle other stars. Its mirror segments can be moved with an accuracy of 10 nanometers, so the huge eye can focus sharply on very faint, very distant light.",
+      "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold-coated pieces, and the pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 km from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed young stars and faraway galaxies. Some of that light left those galaxies billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
+      "scholarBody": "The James Webb Space Telescope is the largest telescope in space. Its primary mirror is 6.5 meters across, which gives it about six times the collecting area of the Hubble Space Telescope. The mirror is built from 18 hexagonal pieces of gold-coated beryllium that folded up for launch and then opened in space. Gold reflects infrared light very well, and a thin layer of glass protects the gold.\n\nWebb does not orbit Earth. It follows Earth around the Sun near a point called L2, about 1,500,000 km away, roughly four times farther than the Moon. A five-layer sunshield the size of a tennis court keeps the telescope cold and blocks heat from the Sun, Earth and Moon. Webb sees infrared light, which is why it can look through dust clouds and detect objects up to 100 times fainter than Hubble can.\n\nThe telescope launched on December 25, 2021, on an Ariane 5 rocket, and its first image was released on July 11, 2022. Astronomers use it to study the first stars and galaxies, the birth of new stars, and the air around planets that circle other stars. Its mirror segments can be moved in steps of 10 nanometers, so the huge eye can focus sharply on very faint, very distant light.",
       "facts": [
-        "Webb has a gold mirror made of 18 pieces.",
+        "Webb has a gold-coated mirror made of 18 pieces.",
         "It sits about 1,500,000 km from Earth.",
         "Its first pictures came back in 2022."
       ],
@@ -2754,9 +2754,9 @@
       ],
       "word_to_know": {
         "word": "Infrared",
-        "meaning": "A kind of light that carries heat and that our eyes cannot see."
+        "meaning": "A kind of light our eyes cannot see that can make things feel warm."
       },
-      "mystery": "What did the very first stars look like? Webb can see their faint light, but astronomers still do not know how they formed.",
+      "mystery": "Why were some early galaxies so huge? Webb found galaxies far bigger than scientists expected so soon after the Big Bang, and nobody yet knows for sure how they formed.",
       "quiz": [
         {
           "prompt": "Why is Webb's mirror covered in gold?",
@@ -2776,17 +2776,17 @@
             "18 pieces"
           ],
           "answer": 2,
-          "because": "The huge mirror is made of 18 gold pieces."
+          "because": "The huge mirror is made of 18 pieces."
         },
         {
-          "prompt": "Which kind of light does Webb see best?",
+          "prompt": "How far is Webb from Earth?",
           "choices": [
-            "Infrared light",
-            "Green light",
-            "Radio waves"
+            "About 1,500,000 km",
+            "About 400,000 km",
+            "About 550 km"
           ],
           "answer": 0,
-          "because": "Webb looks at infrared light, which is like heat."
+          "because": "Webb sits about 1,500,000 km from Earth."
         }
       ],
       "size_it_up": "Webb's sunshield is about as big as a tennis court, and it keeps the telescope cold.",
@@ -2795,8 +2795,8 @@
         "question": "What keeps Webb cold and dark?",
         "choices": [
           "A big sunshield",
-          "A deep cave",
-          "A cold fan"
+          "A thick blanket",
+          "A giant ice cube"
         ],
         "answer": "A big sunshield"
       },
@@ -2824,8 +2824,8 @@
         "Water under ice",
         "Looking for life"
       ],
-      "body": "Europa is a moon that goes around Jupiter. It is about 3000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big holes.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The ocean may be about 100 km deep.\n\nWhere there is water, there might be life. NASA sent a spacecraft called Europa Clipper to find out. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
-      "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Sea salt seems to stain some of the cracks, which suggests that ocean water reaches the surface. The Hubble Space Telescope has also seen signs of water vapor plumes above the south pole.\n\nEuropa was found by Simon Marius and Galileo Galilei, who both saw it around 1610. It is named after a princess in Greek myths. Because water is one of the things life needs, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
+      "body": "Europa is a moon that goes around Jupiter. It is about 3000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 km thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
+      "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Reddish streaks along some cracks may be salts left when water from below reached the surface. The Hubble Space Telescope has also seen signs of water vapor plumes near the south pole.\n\nEuropa was discovered by Simon Marius and Galileo Galilei in 1609 and 1610. It is named after a princess in Greek myths. Because its hidden ocean may be able to support life, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
       "facts": [
         "Europa is a moon that goes around Jupiter.",
         "Scientists think a salty ocean is hidden under its ice.",
@@ -2845,21 +2845,21 @@
           "value": "Ice with long cracks"
         },
         {
-          "label": "Ocean",
-          "value": "About 100 km deep"
+          "label": "Water layer",
+          "value": "About 100 km thick"
         }
       ],
       "word_to_know": {
         "word": "Ice shell",
         "meaning": "The frozen crust on top of a moon's hidden ocean."
       },
-      "mystery": "Could there be living things in Europa's dark ocean? Nobody can see through the ice yet, so the answer is still unknown.",
+      "mystery": "Could living things hide in Europa's ocean? The ocean lies under a thick shell of ice, and scientists do not know yet whether anything lives there.",
       "quiz": [
         {
           "prompt": "What is under Europa's icy surface?",
           "choices": [
             "A salty ocean",
-            "A desert of sand",
+            "A pool of lava",
             "A layer of gas"
           ],
           "answer": 0,
@@ -2868,7 +2868,7 @@
         {
           "prompt": "Which planet pulls on Europa and makes heat?",
           "choices": [
-            "The Sun",
+            "Saturn",
             "Jupiter",
             "Earth"
           ],
@@ -2878,7 +2878,7 @@
         {
           "prompt": "When will Europa Clipper arrive?",
           "choices": [
-            "In 1609",
+            "In 2022",
             "In 2024",
             "In 2030"
           ],
@@ -2886,10 +2886,10 @@
           "because": "The spacecraft will arrive at Europa in 2030."
         }
       ],
-      "size_it_up": "Europa's ocean may be about 100 km deep, all of it hidden under ice.",
+      "size_it_up": "Europa's layer of water may be about 100 km thick, with a frozen crust above a salty ocean.",
       "weird_but_true": "Tall water plumes may burst from Europa's south pole, shooting 200 km into space.",
       "guess": {
-        "question": "How many times will Europa Clipper fly past the moon?",
+        "question": "How many times will the spacecraft fly past Europa?",
         "choices": [
           "4 times",
           "14 times",

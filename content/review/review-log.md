@@ -24,3 +24,13 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-19 | giant-squid | Matched the first-photo lines to the deep-sea habitat wording and replaced the filmed-from-a-boat quiz choice; other fields matched source |
 | 2026-12-19 | mars-rovers | Fixed MOXIE to 122 grams in total and 5.37 grams in one hour; swapped the silly helicopter and air-tool quiz choices; moved the guess answer off the first slot |
 | 2026-12-19 | solar-eclipse | Replaced the sun-hats quiz choice with a window and moved the guess answer to the last slot; other fields matched source |
+| 2026-12-20 | jupiter-red-spot | Removed ungrounded biggest-planet claim and first-written wording; switched to US spelling and counterclockwise; fixed mystery wording |
+| 2026-12-20 | neptune-diamond-rain | Fixed cloud-top wind claim, mass wording and US color spelling (colour to color, centre to center); removed also-true Jupiter quiz choice and made blue-color quiz choices materials |
+| 2026-12-20 | astronaut-life | Rewrote hook away from guess answer; removed ungrounded daily exercise and calm claims; grounded quiz, facts, mystery and guess in source health/food facts |
+| 2026-12-20 | halleys-comet | Fixed only-comet and dirty-snowball wording, removed ungrounded sand and orbital-time lines, corrected Giotto first claim, US spelling and guess distractor |
+| 2026-12-20 | northern-lights | Fixed US spelling throughout, exact visible lands, removed ungrounded clear-night claim, replaced answered sound mystery with source equinox question |
+| 2026-12-20 | black-holes | Fixed small-vs-supermassive wording, quasar wording, and silly quiz distractors; grounded remaining fields |
+| 2026-12-20 | voyager-1 | Softened 2036 data claim, made signal delay 24 hours, fixed quiz and guess distractors; verified gold record and speed facts |
+| 2026-12-20 | international-space-station | Replaced ungrounded zero-gravity strength wording with source weak-legs claim, exact expedition year and Cupola facts; expanded scholar and rewritten mystery/quiz |
+| 2026-12-20 | james-webb-telescope | Fixed L2 orbit wording, mirror glass and 10 nm step wording, young-star and galaxy claims, grounded early-galaxy mystery, replaced distance quiz and guess distractors |
+| 2026-12-20 | europa-ocean | Fixed 100 km total-water-layer wording, surface crater and ocean-life claims, grounded mystery, improved quiz and guess choices and size_it_up |
