@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
 import { fillRegion, type FillImage } from '../src/components/floodFill';
-import { copy, seedKidMode } from './helpers';
+import { copy, reloadSettled, seedKidMode } from './helpers';
 
 async function openNotebook(page: Page): Promise<void> {
   await seedKidMode(page);
@@ -267,7 +267,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await waitForSaved(page);
 
     // Undoing survives a cold start, so the page clears for real.
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -279,7 +279,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(board).toHaveAttribute('data-notebook-strokes', '2');
     await waitForSaved(page);
 
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -309,7 +309,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     );
     expect(stored?.strokes).toHaveLength(1);
 
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -358,7 +358,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(stored.strokes).toHaveLength(260);
     expect(stored.strokes[0].points.length).toBeGreaterThan(1);
 
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -390,7 +390,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
 
     // The blank fresh page survives reload.
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -441,7 +441,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(entriesDialog).not.toContainText('on this device');
 
     // The saved drawing stays saved after another reload.
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -628,7 +628,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
     );
     expect(stored.strokes).toHaveLength(1);
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -692,7 +692,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     ).toHaveText(copy.notebook.entriesEmpty);
 
     // Deletion persists across reload.
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -825,7 +825,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(stored.strokes).toHaveLength(1);
 
     // Migration runs once, so another reload never duplicates the drawing.
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -918,7 +918,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(board).toHaveAttribute('data-notebook-paper', 'sky');
     await waitForSaved(page);
 
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -1110,7 +1110,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .toBe(true);
     await waitForSaved(page);
 
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
@@ -1388,7 +1388,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(typeof stored.cards[0].id).toBe('string');
 
     // Saved cards stay intact across a cold start.
-    await page.reload();
+    await reloadSettled(page);
     const afterReload = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
     );
@@ -1554,7 +1554,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await page.locator('[data-notebook-entries-back]').click();
     await expect(dialog).toBeHidden();
 
-    await page.reload();
+    await reloadSettled(page);
     await page
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })

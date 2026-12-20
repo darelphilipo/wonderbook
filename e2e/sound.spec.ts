@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { SOUND_IDS } from '../src/platform/sound';
-import { copy, seedKidMode } from './helpers';
+import { copy, reloadSettled, seedKidMode } from './helpers';
 
 type SoundProbe = {
   __soundPlays: string[];
@@ -170,7 +170,7 @@ test.describe('WonderBook bundled earcons', () => {
     expect((await getProbe()).plays.length).toBe(playsWhileMuted);
 
     // Mute survives a cold reload, still playing nothing.
-    await page.reload();
+    await reloadSettled(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
     await expect(mute).toHaveAttribute('aria-pressed', 'false');
     await expect(mute).toHaveAttribute('aria-label', copy.sound.label);

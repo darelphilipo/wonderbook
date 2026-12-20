@@ -12,7 +12,7 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy `sqliteBridge.ts`; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 local MP3 earcons (60ms throttle, mute guard); 56px brass `.sound-toggle`; `RexMascot.tsx` plays `rex-pop` on pop-in.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
-- **Testing:** Playwright `phone` 390x844, `tablet` 1024x768, `tablet-wide` 1280x800; 7 specs; smoke each push, full + APK every 5th; WCAG AA.
+- **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; 7 specs; `reloadSettled` waits history; CI 4 workers; smoke each push, full + APK every 5th; WCAG AA.
 - **Gates:** `verify:artifacts` checks `.so` 16 KB alignment + APK/AAB size; `audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 
 ## Active Architecture & State Keys

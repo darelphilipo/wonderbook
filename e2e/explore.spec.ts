@@ -46,6 +46,7 @@ import {
   computedToken,
   contrastRatio,
   copy,
+  reloadSettled,
   seedKidMode,
 } from './helpers';
 
@@ -373,7 +374,7 @@ test.describe('WonderBook explore feature', () => {
         JSON.stringify(['blue-whale']),
       );
     });
-    await page.reload();
+    await reloadSettled(page);
     await expect(trigger).toHaveAttribute('data-star-count', '1');
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
     await expect(trigger).toHaveAttribute(
@@ -916,7 +917,7 @@ test.describe('WonderBook explore feature', () => {
     await saturnFav.click();
     await expect(saturnFav).toHaveAttribute('aria-pressed', 'true');
 
-    await page.reload();
+    await reloadSettled(page);
     const reloadedShelf = page.locator('[data-explore-shelf]');
     await expect(reloadedShelf.locator('.shelf__fav-count')).toHaveText('1');
     await expect(
@@ -981,7 +982,7 @@ test.describe('WonderBook explore feature', () => {
         }),
       );
     });
-    await page.reload();
+    await reloadSettled(page);
     await shelf.getByRole('searchbox').fill('performs');
     await expect(
       shelf.locator('[data-article-card="honeybee-dance"]'),
@@ -1204,7 +1205,7 @@ test.describe('WonderBook explore feature', () => {
     expect(stored).toEqual(['pack-only-story', 'blue-whale']);
 
     // After a cold start the shown favorites still skip the unknown story.
-    await page.reload();
+    await reloadSettled(page);
     await expect(
       shelf.locator('[data-favorite-toggle="blue-whale"]'),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -1736,7 +1737,7 @@ test.describe('WonderBook explore feature', () => {
         JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
       ),
     );
-    await page.reload();
+    await reloadSettled(page);
     await expect(shelf).toBeVisible();
     dialog = await openStory(whale.id, whale.title);
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
@@ -1909,7 +1910,7 @@ test.describe('WonderBook explore feature', () => {
         JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
       ),
     );
-    await page.reload();
+    await reloadSettled(page);
     await expect(shelf).toBeVisible();
     reader = await openTestStory();
     await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
@@ -2112,7 +2113,7 @@ test.describe('WonderBook explore feature', () => {
         JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
       ),
     );
-    await page.reload();
+    await reloadSettled(page);
     await expect(shelf).toBeVisible();
     reader = await openStory('test-chunks', chunkStory.title);
     await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
@@ -5223,7 +5224,7 @@ test.describe('WonderBook progress model', () => {
         JSON.stringify({ version: 1, profiles: { default: days } }),
       );
     }, '2026-12-19T12:00:00');
-    await page.reload();
+    await reloadSettled(page);
 
     const trigger = page.locator('[data-trophies-trigger]');
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
@@ -5250,7 +5251,7 @@ test.describe('WonderBook progress model', () => {
       };
       log.addReadingSeconds(60, undefined, new Date(nowIso));
     }, '2026-12-19T12:00:00');
-    await page.reload();
+    await reloadSettled(page);
     await trigger.click();
     await expect(dialog).toBeVisible();
     await expect(daysStat).toContainText('15');
@@ -5354,7 +5355,7 @@ test.describe('WonderBook progress model', () => {
     await expect(dialog).toBeHidden();
 
     // The badge stays done after a reload and there is no button to undo it.
-    await page.reload();
+    await reloadSettled(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
     await expect(again).toBeVisible();
@@ -5518,7 +5519,7 @@ test.describe('WonderBook progress model', () => {
     await expect(progress('animals')).toHaveText(`1 of ${animals.length}`);
 
     // The badge stays done for that story after a reload.
-    await page.reload();
+    await reloadSettled(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
     await expect(again).toBeVisible();
@@ -5685,7 +5686,7 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
 
     // Each badge stays celebrated after a cold reload, and earned dates remain.
-    await page.reload();
+    await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
     const stored = await page.evaluate((key) => {
@@ -6119,7 +6120,7 @@ test.describe('WonderBook progress model', () => {
       },
       { readIds, yesterday: dates.yesterday, welcomeKey: WELCOME_KEY },
     );
-    await page.reload();
+    await reloadSettled(page);
 
     const card = page.locator('[data-shelf-welcome]');
     await expect(card).toBeVisible();
@@ -6164,7 +6165,7 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
     // Same local day: no card again after a reload.
-    await page.reload();
+    await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
   });
@@ -6208,7 +6209,7 @@ test.describe('WonderBook progress model', () => {
         welcomeKey: WELCOME_KEY,
       },
     );
-    await page.reload();
+    await reloadSettled(page);
 
     const hero = page.locator('[data-discovery-hero]');
     const welcome = page.locator('[data-shelf-welcome]');
@@ -6265,7 +6266,7 @@ test.describe('WonderBook progress model', () => {
       );
       localStorage.removeItem('wonderbook.read.v1');
     }, WELCOME_KEY);
-    await page.reload();
+    await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
   });
@@ -6755,7 +6756,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
         JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
       ),
     );
-    await page.reload();
+    await reloadSettled(page);
     await page.locator('[data-article-open="cheetah"]').click();
     const scholarReader = page.getByRole('dialog', { name: cheetah.title });
     const scholarQuiz = scholarReader.locator('[data-reader-quiz]');

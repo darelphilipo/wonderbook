@@ -15,6 +15,7 @@ import {
   SETUP_KEY,
   TABLET,
   copy,
+  reloadSettled,
   seedKidMode,
   unlockParents,
 } from './helpers';
@@ -82,7 +83,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(setup).toHaveCount(0);
 
     // The grown-up's choice is remembered for the next cold start.
-    await page.reload();
+    await reloadSettled(page);
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -161,7 +162,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(bodyFontSize).toBeGreaterThanOrEqual(20);
 
     // The choice survives a cold start.
-    await page.reload();
+    await reloadSettled(page);
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
       'xlarge',
@@ -228,7 +229,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBe('off');
 
     // The choice survives a cold start.
-    await page.reload();
+    await reloadSettled(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
@@ -685,7 +686,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(input).toBeDisabled();
 
     // A full cold start cannot skip the rest either.
-    await page.reload();
+    await reloadSettled(page);
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -860,7 +861,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
 
     // The edits survive a cold start and the panel reopens on the new values.
-    await page.reload();
+    await reloadSettled(page);
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
       'xlarge',
@@ -1219,7 +1220,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         }),
       );
     });
-    await page.reload();
+    await reloadSettled(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     await expect(timeUp).toBeVisible();
     await expect(timeUp.locator('[data-time-up-wins]')).toHaveCount(0);
@@ -1285,7 +1286,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(timeUp).toBeHidden();
 
     // A cold start cannot reset the daily limit.
-    await page.reload();
+    await reloadSettled(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -1354,7 +1355,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // The next real day is also a clean start, so no lockout piles up.
     await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
-    await page.reload();
+    await reloadSettled(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();

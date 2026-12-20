@@ -56,6 +56,29 @@ export function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+/**
+ * Reload once any overlay history trim has settled. Closing an overlay calls
+ * history.back(); reloading while that traversal is still in flight can abort
+ * or time out. Wait until history.state reads the same on two polls in a row.
+ */
+export async function reloadSettled(page: Page): Promise<void> {
+  let lastState: string | undefined;
+  await expect
+    .poll(
+      async () => {
+        const state = await page.evaluate(() =>
+          JSON.stringify(window.history.state ?? null),
+        );
+        const stable = state === lastState;
+        lastState = state;
+        return stable;
+      },
+      { intervals: [75, 75, 150, 250, 500] },
+    )
+    .toBe(true);
+  await page.reload();
+}
+
 export async function seedKidMode(page: Page): Promise<void> {
   await page.addInitScript((key) => {
     if (window.location.search.includes('setup=1')) return;
