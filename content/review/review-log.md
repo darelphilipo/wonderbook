@@ -45,3 +45,7 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | viking-longships | Unified Gokstad length to about 23 m, removed ungrounded 7:1 ratio, grounded Atlantic replica wording, and tied the longship mystery to the source |
 | 2026-12-20 | ancient-egyptian-mummies | Grounded coffin, X-ray science, wrapping and shabti wording; rewrote mystery around the source's Predynastic no-writing question |
 | 2026-12-20 | samurai-armor | Removed ungrounded museum line and fixed lifetimes comparison, grounded armor ranks, tea meetings and women's defense, fixed bushido and quiz choices |
+| 2026-12-20 | ancient-egyptian-mummies | Changed size it up from a school term to 10 weeks (time sizes rule) |
+| 2026-12-20 | samurai-armor | Changed size it up to 25 times as long as a 10 year old has been alive (time sizes rule); mystery left for the next review run |
+| 2026-12-20 | firefly-glow | Changed size it up from a school month to almost a whole month (time sizes rule) |
+| 2026-12-20 | viking-longships | Replaced the what-makes-a-longship mystery with the source's open sunstone question |
