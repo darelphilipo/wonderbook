@@ -65,10 +65,10 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 4. Follow `DESIGN_SYSTEM.md` sections 6 to 8 (type scale, one exit, button roles, tablet layout) for every UI change, and keep `e2e/design-rules.spec.ts` passing on both viewports.
 5. **Bug patterns we have hit (never repeat them):**
    - Floating things (badge cards, toasts, timers) render in a portal outside `main`, because `main` goes inert under a story. Test tapping them with a story open, using a real `click()`.
-   - A field the kid cannot see is never saved and never shown later (no hidden default values).
+   - A field the kid cannot see is never saved and never shown later (no hidden default values), and loading saved data keeps a missing value missing instead of filling in a made-up one.
    - A Save button stays off until every field the item needs has text after trimming.
    - Example copy (placeholders, hints, sample names) fits every shelf, or comes per shelf.
-   - Anything random gets a test over many picks with a seeded random (no early repeats, every shelf reached), not only `() => 0`.
+   - Anything random gets a test over many picks with a seeded random (no early repeats, every shelf reached), not only `() => 0`, and with more picks than any history cap, since a counter taken from a capped list stops moving.
    - Cached or frozen UI (picks, reasons, counts) refreshes when the data behind it changes. Test it: change the data, then look.
    - Fix every copy of a bug: before closing a fix, search `src/` for the same pattern (for example both fact card forms) and fix them all in the same run.
    - Every button state is visible: disabled looks faded and flat and says what is missing, selected looks selected. A kid never taps a button that silently does nothing.
@@ -80,6 +80,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Anything tied to today (screen time, Today's Discovery, Days Old, the reading log) re-reads the date and saved data when the app comes back to the screen or an action starts, never only on mount. Test across midnight with `page.clock`.
    - When code right after a storage write or delete reads that data (a reset, a reload, a badge check), `await` the write first. `void` is only for extras like sounds and haptics.
    - Record seen or done when the kid acts (taps Got it, finishes a story), not when something appears on screen.
+   - Saved things that point at other things stay correct: counts use only ids of stories that still exist, and deleting or trimming an item (a drawing, a page) first checks what uses it, with a warning or a kept copy.
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
