@@ -1,14 +1,16 @@
-# WonderBook Last Run Digest — Run #204
-- **Timestamp (UTC):** 2026-12-20T19:38:21.097Z
-- **Outcome:** `main` | **Duration:** 339s | **Exit:** 0
-- **Timeout:** no | **Rate Limited:** no | **Tokens:** 3, tokens
-- **Review:** APPROVE | **Build:** pass | **Smoke E2E:** pass
+# WonderBook Last Run Digest — Run #205
+- **Timestamp (UTC):** 2026-12-20T20:02:07.585Z
+- **Outcome:** `no-op` | **Duration:** 2s | **Exit:** 1
+- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
+- **Review:** SKIP | **Build:** skip | **Smoke E2E:** skip
 
 ## Changed Files
 ```
 M .autopilot/state.json
- M CONTEXT.md
- M TASKS.md
- M e2e/notebook.spec.ts
- M src/components/FieldNotebook.tsx
+```
+
+## OpenCode Signal / Error Tail
+```
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+> build · deepseek-v4.1-flash-free
 ```
