@@ -70,3 +70,26 @@ Each review run appends one line per story reviewed against its source.
 | 2026-12-20 | chicxulub-asteroid | Grounded drill-sample and 33-institution wording, rewrote mystery as open asteroid-or-volcano question, simplified body to grade 4.46 |
 | 2026-12-20 | amber-fossils | Grounded empty-hollow and resin formation wording, replaced ungrounded Amber Room panels with beautiful amber objects, fixed body static-charge line and quiz choices |
 | 2026-12-20 | pompeii | Replaced the exact-date mystery with the source's open question about the parts still buried (mystery rule) |
+| 2026-12-20 | emperor-penguin | Polish pass: photo focus |
+| 2026-12-20 | mantis-shrimp | Polish pass: photo focus |
+| 2026-12-20 | cheetah | Polish pass: photo focus |
+| 2026-12-20 | platypus | Polish pass: photo focus |
+| 2026-12-20 | astronaut-life | Polish pass: photo focus |
+| 2026-12-20 | mars-rovers | Polish pass: photo focus, commas |
+| 2026-12-20 | halleys-comet | Polish pass: photo focus |
+| 2026-12-20 | northern-lights | Polish pass: photo focus |
+| 2026-12-20 | viking-longships | Polish pass: photo focus |
+| 2026-12-20 | wright-flyer | Polish pass: photo focus |
+| 2026-12-20 | brachiosaurus | Polish pass: photo focus |
+| 2026-12-20 | microraptor | Polish pass: photo focus |
+| 2026-12-20 | woolly-mammoth | Polish pass: photo focus |
+| 2026-12-20 | saber-toothed-cat | Polish pass: photo focus |
+| 2026-12-20 | tyrannosaurus-rex | Polish pass: photo focus |
+| 2026-12-20 | triceratops | Polish pass: photo focus |
+| 2026-12-20 | great-wall | Polish pass: photo focus, commas |
+| 2026-12-20 | moon-footprints | Polish pass: photo focus |
+| 2026-12-20 | saturn-rings | Polish pass: commas |
+| 2026-12-20 | olympus-mons | Polish pass: commas, grammar |
+| 2026-12-20 | solar-eclipse | Polish pass: commas |
+| 2026-12-20 | europa-ocean | Polish pass: commas |
+| 2026-12-20 | machu-picchu | Polish pass: commas |

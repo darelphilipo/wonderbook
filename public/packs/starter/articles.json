@@ -195,7 +195,8 @@
         "ice-and-cold",
         "ocean",
         "survivors"
-      ]
+      ],
+      "photoFocus": "35% 25%"
     },
     {
       "id": "cheetah",
@@ -292,7 +293,8 @@
         "speed",
         "hunters",
         "record-breakers"
-      ]
+      ],
+      "photoFocus": "65% 55%"
     },
     {
       "id": "honeybee-dance",
@@ -776,7 +778,8 @@
         "ocean",
         "super-powers",
         "colors"
-      ]
+      ],
+      "photoFocus": "25% 45%"
     },
     {
       "id": "platypus",
@@ -872,7 +875,8 @@
       "tags": [
         "strange-bodies",
         "water-life"
-      ]
+      ],
+      "photoFocus": "70% 65%"
     },
     {
       "id": "pangolin",
@@ -1469,17 +1473,17 @@
         "Handles in the sky",
         "Thin and fading"
       ],
-      "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4800 km wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 m thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
-      "scholarBody": "Saturn has the most complex ring system of any planet in the Solar System. The rings circle the planet in its equatorial plane and are made almost entirely of water ice, with a small amount of rocky material. The ring particles range from specks of dust to chunks as large as a house. From Earth, the rings are not visible to the naked eye, but a telescope shows them easily.\n\nGalileo Galilei first saw the rings in 1610, though he could not tell what they were and called them handles. Christiaan Huygens described a thin, flat ring in 1655. In 1675, Giovanni Domenico Cassini found that the ring was made of many smaller rings with gaps between them. The largest gap, the Cassini Division, is 4800 km wide and separates the A Ring from the B Ring. James Clerk Maxwell showed in 1859 that the rings must be made of many small particles, each on its own orbit.\n\nThe rings lie between 6630 km and 120700 km above Saturn's equator, yet most are only about 10 m thick. Saturn's axial tilt is 26.7 degrees, so our view of the rings changes as the planet moves around the Sun. Data from the Cassini spacecraft suggest the rings formed within the last 100 million years. They are slowly losing material and may disappear in 300 million years.",
+      "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4,800 km wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 m thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
+      "scholarBody": "Saturn has the most complex ring system of any planet in the Solar System. The rings circle the planet in its equatorial plane and are made almost entirely of water ice, with a small amount of rocky material. The ring particles range from specks of dust to chunks as large as a house. From Earth, the rings are not visible to the naked eye, but a telescope shows them easily.\n\nGalileo Galilei first saw the rings in 1610, though he could not tell what they were and called them handles. Christiaan Huygens described a thin, flat ring in 1655. In 1675, Giovanni Domenico Cassini found that the ring was made of many smaller rings with gaps between them. The largest gap, the Cassini Division, is 4,800 km wide and separates the A Ring from the B Ring. James Clerk Maxwell showed in 1859 that the rings must be made of many small particles, each on its own orbit.\n\nThe rings lie between 6,630 km and 120,700 km above Saturn's equator, yet most are only about 10 m thick. Saturn's axial tilt is 26.7 degrees, so our view of the rings changes as the planet moves around the Sun. Data from the Cassini spacecraft suggest the rings formed within the last 100 million years. They are slowly losing material and may disappear in 300 million years.",
       "facts": [
         "The rings are made mostly of water ice.",
-        "The biggest gap in the rings is 4800 km wide.",
+        "The biggest gap in the rings is 4,800 km wide.",
         "Saturn has seven named rings."
       ],
       "at_a_glance": [
         {
           "label": "Spread",
-          "value": "6630 km to 120700 km"
+          "value": "6,630 km to 120,700 km"
         },
         {
           "label": "Thickness",
@@ -1647,7 +1651,8 @@
       "tags": [
         "explorers",
         "moon"
-      ]
+      ],
+      "photoFocus": "60% 65%"
     },
     {
       "id": "olympus-mons",
@@ -1662,8 +1667,8 @@
         "Built by lava",
         "A huge dip"
       ],
-      "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 km high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 km wide. Its base covers about 300000 sq km, which is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 km by 80 km across. It is up to 3.2 km deep. The volcano last erupted 25 million years ago. It may still be active, so scientists keep watching it.",
-      "scholarBody": "Olympus Mons is a shield volcano on Mars and the tallest volcano on any planet we know. By the usual measure it stands about 27 km high, roughly three times the height of Mount Everest, though the exact number depends on where scientists start measuring. Its base is about 600 km wide and covers roughly 300000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
+      "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 km high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 km wide. Its base covers about 300,000 sq km, which is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 km by 80 km across. It is up to 3.2 km deep. The volcano last erupted 25 million years ago. It may still be active, so scientists keep watching it.",
+      "scholarBody": "Olympus Mons is a shield volcano on Mars and the tallest volcano on any planet we know. By the usual measure it stands about 27 km high, roughly three times the height of Mount Everest, though the exact number depends on where scientists start measuring. Its base is about 600 km wide and covers roughly 300,000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
       "facts": [
         "Olympus Mons is 27 km high.",
         "It is about three times taller than Mount Everest.",
@@ -1691,7 +1696,7 @@
         "word": "Shield volcano",
         "meaning": "A shield volcano is a wide volcano with gentle slopes."
       },
-      "mystery": "Why is Olympus Mons lopsided? Its northwest side spreads farther out than its southeast side, and scientists still work out why.",
+      "mystery": "Why is Olympus Mons lopsided? Its northwest side spreads farther out than its southeast side, and scientists are still working out why.",
       "quiz": [
         {
           "prompt": "Where is Olympus Mons?",
@@ -1760,7 +1765,7 @@
         "Air to oxygen"
       ],
       "body": "Perseverance is a robot rover on Mars. It is about the size of a car. NASA sent it to look for signs of old life. It also studies the rocks, the air, and the weather. The rover landed on February 18, 2021, in a big hole called Jezero Crater.\n\nThe rover carries many tools. It has 19 cameras and two microphones. It can drill into rocks and save small samples. A tiny helicopter named Ingenuity flew with it. The helicopter made the first flight on another planet. It flew 72 times before it stopped working.\n\nThe rover also made oxygen from the air on Mars. Air there is mostly carbon dioxide. A tool on the rover turned some of it into oxygen. This could help people visit Mars one day. The rover keeps driving and sends pictures back to Earth.",
-      "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in total, and 5.37 grams in one hour at its best. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
+      "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1,025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in total, and 5.37 grams in one hour at its best. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
       "facts": [
         "Perseverance landed on Mars on February 18, 2021.",
         "The rover has 19 cameras.",
@@ -1781,7 +1786,7 @@
         },
         {
           "label": "Weight",
-          "value": "1025 kg"
+          "value": "1,025 kg"
         }
       ],
       "word_to_know": {
@@ -1821,7 +1826,7 @@
           "because": "MOXIE made oxygen from carbon dioxide in the Martian air."
         }
       ],
-      "size_it_up": "Perseverance is about the size of a car, and it weighs 1025 kg.",
+      "size_it_up": "Perseverance is about the size of a car, and it weighs 1,025 kg.",
       "weird_but_true": "A small rock got stuck in one of the rover's wheels and rode along for hundreds of days.",
       "guess": {
         "question": "Where did Perseverance land?",
@@ -1841,7 +1846,8 @@
         "robots",
         "explorers",
         "planets"
-      ]
+      ],
+      "photoFocus": "70% 60%"
     },
     {
       "id": "solar-eclipse",
@@ -1857,7 +1863,7 @@
         "Look safely"
       ],
       "body": "A solar eclipse happens when the Moon moves between Earth and the Sun. The Moon blocks the Sun's light. The sky can turn dark in the middle of the day. This only happens when the Sun, the Moon, and Earth line up. Then the Moon's shadow falls on Earth.\n\nThe Sun is about 400 times wider than the Moon. It is also about 400 times farther away. That is why the Sun and the Moon look about the same size in our sky. When they line up just right, the Moon covers the whole Sun. This is called a total eclipse.\n\nA total eclipse does not last long. The sky goes dark for only a few minutes. Then the Sun comes back. You can see the Sun's glowing crown, called the corona. Never look at the Sun without special eclipse glasses. Your eyes can be hurt even when the Sun looks dim.",
-      "scholarBody": "A solar eclipse happens when the Moon passes between Earth and the Sun and hides the Sun from part of Earth. The Moon's orbit is tilted about 5 degrees to Earth's orbit, so its shadow usually misses our planet. Eclipses therefore happen only during eclipse seasons, about every six months. There are at least two and up to five solar eclipses each year, and no more than two of them can be total.\n\nThe Sun is about 400 times wider than the Moon and about 400 times farther away, so both look about the same size from Earth. When the Moon is near its closest point to Earth, it can cover the whole Sun. This makes a total eclipse, and the Sun's faint corona becomes visible. When the Moon is farther away, it looks smaller and leaves a bright ring of sunlight, called an annular eclipse.\n\nA total eclipse can last up to about 7 minutes at any one place, and the Moon's shadow races east at more than 1700 km/h. Total eclipses happen somewhere on Earth about every 18 months, but the same spot may wait 360 to 410 years for another one. Never look at the Sun without a proper solar filter. Eclipse glasses are safe, but sunglasses are not.",
+      "scholarBody": "A solar eclipse happens when the Moon passes between Earth and the Sun and hides the Sun from part of Earth. The Moon's orbit is tilted about 5 degrees to Earth's orbit, so its shadow usually misses our planet. Eclipses therefore happen only during eclipse seasons, about every six months. There are at least two and up to five solar eclipses each year, and no more than two of them can be total.\n\nThe Sun is about 400 times wider than the Moon and about 400 times farther away, so both look about the same size from Earth. When the Moon is near its closest point to Earth, it can cover the whole Sun. This makes a total eclipse, and the Sun's faint corona becomes visible. When the Moon is farther away, it looks smaller and leaves a bright ring of sunlight, called an annular eclipse.\n\nA total eclipse can last up to about 7 minutes at any one place, and the Moon's shadow races east at more than 1,700 km/h. Total eclipses happen somewhere on Earth about every 18 months, but the same spot may wait 360 to 410 years for another one. Never look at the Sun without a proper solar filter. Eclipse glasses are safe, but sunglasses are not.",
       "facts": [
         "A solar eclipse happens when the Moon blocks the Sun.",
         "The Sun is about 400 times wider than the Moon.",
@@ -2227,7 +2233,8 @@
       "tags": [
         "explorers",
         "inventions"
-      ]
+      ],
+      "photoFocus": "70% 50%"
     },
     {
       "id": "halleys-comet",
@@ -2324,7 +2331,8 @@
         "stars",
         "ice-and-cold",
         "explorers"
-      ]
+      ],
+      "photoFocus": "35% 45%"
     },
     {
       "id": "northern-lights",
@@ -2421,7 +2429,8 @@
         "glow-and-light",
         "storms",
         "ice-and-cold"
-      ]
+      ],
+      "photoFocus": "50% 35%"
     },
     {
       "id": "black-holes",
@@ -2824,7 +2833,7 @@
         "Water under ice",
         "Looking for life"
       ],
-      "body": "Europa is a moon that goes around Jupiter. It is about 3000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 km thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
+      "body": "Europa is a moon that goes around Jupiter. It is about 3,000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 km thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
       "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Reddish streaks along some cracks may be salts left when water from below reached the surface. The Hubble Space Telescope has also seen signs of water vapor plumes near the south pole.\n\nEuropa was discovered by Simon Marius and Galileo Galilei in 1609 and 1610. It is named after a princess in Greek myths. Because its hidden ocean may be able to support life, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
       "facts": [
         "Europa is a moon that goes around Jupiter.",
@@ -2834,7 +2843,7 @@
       "at_a_glance": [
         {
           "label": "Width",
-          "value": "About 3000 km"
+          "value": "About 3,000 km"
         },
         {
           "label": "Where",
@@ -2921,17 +2930,17 @@
         "Built to protect",
         "Bricks and towers"
       ],
-      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, between 4000 and 5500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
-      "scholarBody": "The Great Wall of China is not one single wall. It is a long series of fortifications built across the northern borders of ancient Chinese states and the later empire. The first walls date to the 7th century BC. In 221 BC, Qin Shi Huang united China and ordered new walls to connect the older defenses. Later dynasties, including the Han and Sui, repaired and extended the system. The best-known sections were built by the Ming dynasty, which ruled from 1368 to 1644.\n\nThe Ming walls stretched a long way across the north. A 2012 survey by China's National Cultural Heritage Administration measured the whole surviving system at 21196.18 km, with the Ming Great Wall alone at 8850 km. Builders tried to use local materials. In mountainous areas they used stone, while in flat plains they used rammed earth. During the Ming period, bricks became common because they were easier to shape and could carry more weight. Up to 25,000 watchtowers are thought to have been built along the wall. Between 1567 and 1570, about 1,200 watchtowers were added under general Qi Jiguang.\n\nWatchtowers were an important part of the defense system. Guards could watch the land and send signals from tower to tower using smoke or fire. The wall also helped control trade and travel along the Silk Road. In 2007, the Great Wall was named one of the New 7 Wonders of the World, and it is a UNESCO World Heritage Site. Today, parts of the wall are worn by weather and time. A 2012 report found that 22% of the Ming Great Wall, or 1961 km, had disappeared. Careful repair and protection now help keep the remaining sections safe.",
+      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21,196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, between 4000 and 5,500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
+      "scholarBody": "The Great Wall of China is not one single wall. It is a long series of fortifications built across the northern borders of ancient Chinese states and the later empire. The first walls date to the 7th century BC. In 221 BC, Qin Shi Huang united China and ordered new walls to connect the older defenses. Later dynasties, including the Han and Sui, repaired and extended the system. The best-known sections were built by the Ming dynasty, which ruled from 1368 to 1644.\n\nThe Ming walls stretched a long way across the north. A 2012 survey by China's National Cultural Heritage Administration measured the whole surviving system at 21,196.18 km, with the Ming Great Wall alone at 8,850 km. Builders tried to use local materials. In mountainous areas they used stone, while in flat plains they used rammed earth. During the Ming period, bricks became common because they were easier to shape and could carry more weight. Up to 25,000 watchtowers are thought to have been built along the wall. Between 1567 and 1570, about 1,200 watchtowers were added under general Qi Jiguang.\n\nWatchtowers were an important part of the defense system. Guards could watch the land and send signals from tower to tower using smoke or fire. The wall also helped control trade and travel along the Silk Road. In 2007, the Great Wall was named one of the New 7 Wonders of the World, and it is a UNESCO World Heritage Site. Today, parts of the wall are worn by weather and time. A 2012 report found that 22% of the Ming Great Wall, or 1,961 km, had disappeared. Careful repair and protection now help keep the remaining sections safe.",
       "facts": [
-        "The Great Wall is 21196.18 km long in total.",
+        "The Great Wall is 21,196.18 km long in total.",
         "Ming builders used bricks, stone, dirt, and mortar.",
         "Up to 25,000 watchtowers were built along the wall."
       ],
       "at_a_glance": [
         {
           "label": "Length",
-          "value": "21196.18 km"
+          "value": "21,196.18 km"
         },
         {
           "label": "Built",
@@ -2939,7 +2948,7 @@
         },
         {
           "label": "Ming walls",
-          "value": "4000 to 5500 km"
+          "value": "4000 to 5,500 km"
         },
         {
           "label": "Height",
@@ -2955,12 +2964,12 @@
         {
           "prompt": "How long is the whole surviving Great Wall?",
           "choices": [
-            "21196.18 km",
-            "8850 km",
-            "4000 km"
+            "21,196.18 km",
+            "8,850 km",
+            "4,000 km"
           ],
           "answer": 0,
-          "because": "China measured the whole surviving wall system at 21196.18 km."
+          "because": "China measured the whole surviving wall system at 21,196.18 km."
         },
         {
           "prompt": "Which dynasty built the best-known parts of the wall?",
@@ -3003,7 +3012,8 @@
         "builders",
         "record-breakers",
         "ancient-wonders"
-      ]
+      ],
+      "photoFocus": "65% 50%"
     },
     {
       "id": "pyramids-of-giza",
@@ -3309,17 +3319,17 @@
         "Stone walls and terraces",
         "Lost and found"
       ],
-      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
-      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
+      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
+      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
       "facts": [
-        "Machu Picchu sits 2430 m above sea level.",
+        "Machu Picchu sits 2,430 m above sea level.",
         "The Inca walls were built from stone without mortar.",
         "Hiram Bingham brought the ruins to world attention in 1911."
       ],
       "at_a_glance": [
         {
           "label": "Height",
-          "value": "2430 m above sea level"
+          "value": "2,430 m above sea level"
         },
         {
           "label": "Built",
@@ -3371,16 +3381,16 @@
           "because": "The terraces were used for farming corn and potatoes."
         }
       ],
-      "size_it_up": "Machu Picchu sits 2430 m above sea level, about as high as 200 school buses stacked up.",
-      "weird_but_true": "Machu Picchu sits 2430 m high, but it is more than 1000 m lower than the city of Cusco.",
+      "size_it_up": "Machu Picchu sits 2,430 m above sea level, about as high as 200 school buses stacked up.",
+      "weird_but_true": "Machu Picchu sits 2,430 m high, but it is more than 1,000 m lower than the city of Cusco.",
       "guess": {
         "question": "How high is Machu Picchu above sea level?",
         "choices": [
-          "1420 m",
-          "1800 m",
-          "2430 m"
+          "1,420 m",
+          "1,800 m",
+          "2,430 m"
         ],
-        "answer": "2430 m"
+        "answer": "2,430 m"
       },
       "related_ids": [
         "petra",
@@ -3681,7 +3691,8 @@
         "explorers",
         "ocean",
         "builders"
-      ]
+      ],
+      "photoFocus": "40% 50%"
     },
     {
       "id": "ancient-egyptian-mummies",
@@ -4261,7 +4272,8 @@
         "flight",
         "inventions",
         "explorers"
-      ]
+      ],
+      "photoFocus": "45% 40%"
     },
     {
       "id": "knights-and-castles",
@@ -4453,7 +4465,8 @@
       "scholarBody": "Tyrannosaurus rex was a large theropod dinosaur that lived in western North America about 68 to 66 million years ago, on an island continent called Laramidia. Paleontologists estimate that adults reached approximately 12 meters in length, stood roughly 4 meters tall at the head, and weighed approximately 8.8 tonnes. It walked on two powerful hind legs and balanced its huge head with a long, heavy tail. Its arms were short but strong, and each hand had two clawed fingers.\n\nThe skull of T. rex was massive, with a narrow snout and eyes that faced forward. Its jaws held thick, curved teeth, and the largest tooth found was about 30 centimeters long. Its bite was twice as strong as a hippo bite, three times as strong as a crocodile bite, and four times as strong as a lion bite. With this bite, it could break the bones of smaller dinosaurs. Most paleontologists now think T. rex was a hunter that also ate meat it found along the way.\n\nMore than 30 T. rex skeletons have been found. The most complete, named Sue, was discovered in 1990 and is about 12 meters long. Another skeleton, named Scotty, may be the largest known. T. rex vanished in the Cretaceous extinction, which wiped out half of all species on Earth. Its fossil bones are among the most famous in the world, and its skeletons draw crowds to museums.",
       "mystery": "How did Tyrannosaurus rex use its tiny arms? Scientists have clever ideas, but they still do not agree on what those short arms were really for.",
       "size_it_up": "Tyrannosaurus rex was about 12 meters long, about as long as a school bus.",
-      "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb."
+      "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb.",
+      "photoFocus": "30% 40%"
     },
     {
       "id": "triceratops",
@@ -4548,7 +4561,8 @@
       "scholarBody": "Triceratops was a large plant-eating ceratopsid dinosaur from the late Cretaceous of North America. Adults grew up to about 9 meters long and 3 meters tall, and they probably weighed around 12 tonnes. Its name means three horned face. It had a single short horn on its snout and a pair of horns about 1 meter long above its eyes, plus a large bony frill behind its head.\n\nThe skull of Triceratops was among the largest of any land animal. The largest known skull is estimated at 2.5 meters long, almost a third of the length of the whole animal. Its jaws were tipped with a deep, narrow beak, and its teeth were packed into groups called batteries. Each side of each jaw had 36 to 40 tooth columns, giving a total of 432 to 800 teeth. New teeth grew in as old ones wore down, so Triceratops could grind large amounts of tough plants.\n\nMost scientists think the frill and horns were mainly for display, though they may also have helped the animal stay cool. Fossils show healed tooth marks from Tyrannosaurus on some horns and frills, which means some Triceratops survived bites. The genus was named in 1889. Triceratops fossils are very common in the Hell Creek Formation, where 47 complete or partial skulls were found between 2000 and 2010. It was one of the last dinosaurs before the extinction.",
       "mystery": "Why did Triceratops have such a big frill? It may have been for show, or for keeping cool, but scientists still do not agree.",
       "size_it_up": "Triceratops was about 9 meters long, about as long as two cars.",
-      "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous."
+      "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous.",
+      "photoFocus": "70% 45%"
     },
     {
       "id": "stegosaurus",
@@ -4740,7 +4754,8 @@
       "scholarBody": "Brachiosaurus was a sauropod dinosaur from the Late Jurassic of North America, about 155.6 to 145.5 million years ago. It was first described in 1903 from fossils found in western Colorado. Its name means arm lizard, because its front legs were longer than its back legs. That gave it a sloping back and a steeply held neck. Estimates put it at about 25 meters long and 13 to 18 meters tall.\n\nIts long neck allowed it to browse leaves that most other plant eaters could not reach. Fossil evidence suggests it fed mainly on conifers, cycads, and other tall plants. Its peg-like teeth were built for stripping leaves rather than chewing. Brachiosaurus was a high browser, and its head may have been more than 9 meters above the ground. It walked on four column-like legs and had a long, muscular tail.\n\nScientists still debate how Brachiosaurus held its neck. Some think it stood almost upright, like a giraffe, while others think it was held more horizontally. A skeleton in the Humboldt Museum in Berlin is the tallest and largest complete sauropod skeleton. Brachiosaurus had large air sacs in its neck and body, which made its bones lighter. It lived alongside other giant dinosaurs and likely moved in loose herds.",
       "mystery": "How did Brachiosaurus hold its long neck? Scientists still argue about whether it stood up tall or reached out more flat.",
       "size_it_up": "Brachiosaurus could reach 16 meters high, about as tall as three giraffes.",
-      "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms."
+      "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms.",
+      "photoFocus": "55% 30%"
     },
     {
       "id": "velociraptor",
@@ -5028,7 +5043,8 @@
       "scholarBody": "Microraptor was a small, four-winged dinosaur from the Early Cretaceous of Liaoning, China. Its fossils come from the Jiufotang Formation and date to about 125 to 120 million years ago. Scientists have named three species, though many researchers now think they all belong to one species, Microraptor zhaoianus. Adults were only 42 to 83 centimeters long. That makes it one of the smallest known dinosaurs that was not a bird. One well-known specimen is about 77 centimeters long, with a wingspan of about 88 centimeters.\n\nUnlike most dinosaurs, Microraptor had long flight feathers on both its arms and its legs. Scientist Xu Xing called it a four-winged dinosaur in 2003. The feathers formed separate surfaces that could catch air. One study tested a biplane model, where the front and back wings sat at different levels. In that model, Microraptor leaped from a perch, swooped down in a deep curve, and lifted again to land on another tree. Later computer models suggested that it could also flap its wings for powered flight. Some scientists argue its shoulder joints would not allow a full wing stroke, so the question is still open.\n\nMicroraptor was a hunter that ate many kinds of food. One fossil held the bones of a small bird, and another held fish scales. A third specimen kept a small mammal inside its body. These finds show that Microraptor ate many kinds of prey, including fish, mammals, lizards, and birds. In 2012, researchers studied fossil pigment cells and found that Microraptor had glossy black feathers that shimmered in the light. In 2010, reports noted more than 300 undescribed specimens in museum collections. Its feathers may have been used for display or for gliding.",
       "mystery": "Could Microraptor really fly? Its four feathered wings give it lift, but scientists still debate whether it could flap them and stay in the air.",
       "size_it_up": "Microraptor was about 77 centimeters long, about as long as 4 pencils.",
-      "weird_but_true": "One Microraptor fossil was put together from several different animals to make a fake."
+      "weird_but_true": "One Microraptor fossil was put together from several different animals to make a fake.",
+      "photoFocus": "35% 40%"
     },
     {
       "id": "ankylosaurus",
@@ -5506,7 +5522,8 @@
       "scholarBody": "The woolly mammoth, Mammuthus primigenius, was an extinct species of mammoth that lived from the Middle Pleistocene until the Holocene. It began to separate from the steppe mammoth about 800,000 years ago in Siberia. Its closest living relative is the Asian elephant. Frozen carcasses, bones, teeth and cave paintings have made it one of the best-studied prehistoric animals.\n\nMales reached shoulder heights between 2.67 and 3.49 meters and weighed between 3.9 and 8.2 metric tons. Females were smaller, at 2.3 to 2.6 meters and 2.8 to 4 metric tons. A newborn calf weighed about 90 kilograms. Its thick coat had long guard hairs and a shorter undercoat, and its small ears and short tail helped it keep warm. It had long, curved tusks and four molars that were replaced six times in its life. Its diet was mainly grasses and other plants, and it could probably live to about 60 years.\n\nWoolly mammoths shared their world with early humans, who hunted them and used their bones and tusks for tools, art and shelters. Their range shrank near the end of the last ice age. Isolated groups survived on St. Paul Island until 5,600 years ago and on Wrangel Island until 4,000 years ago. Scientists still debate whether hunting or climate change was the main cause of their extinction. In 1796, Georges Cuvier identified the mammoth as an extinct elephant species.",
       "mystery": "What made the woolly mammoths disappear? Scientists still argue about whether hunting or climate change was the main cause of their extinction.",
       "size_it_up": "A male woolly mammoth could stand about 3.49 meters tall, about as tall as three 6 year olds.",
-      "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow."
+      "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow.",
+      "photoFocus": "35% 45%"
     },
     {
       "id": "saber-toothed-cat",
@@ -5602,7 +5619,8 @@
       "scholarBody": "Smilodon was a genus of extinct saber-toothed cat that lived in the Americas from about 2.5 million to 8,200 years ago. Three species are recognized today: S. gracilis, S. fatalis and S. populator. Although it is often called the saber-toothed tiger, it was not closely related to modern tigers or other living cats. It belonged to the extinct subfamily Machairodontinae, which split from the ancestors of living cats about 20 million years ago.\n\nSmilodon was more heavily built than any modern cat, with strong forelimbs and a short tail. Its upper canine teeth were exceptionally long, reaching about 28 centimeters in the largest species, S. populator. The teeth were slender and fragile, so scientists think Smilodon held its prey still with its forelegs and then used its teeth for a precise bite. The teeth of S. fatalis reached full size in 18 months, growing about 7 millimeters each month. It was likely an ambush hunter that lived in forests and bushes, and it probably could not run very fast.\n\nIn North America it hunted large plant eaters such as bison and camels. Hundreds of Smilodon fossils have come from the La Brea Tar Pits in Los Angeles, forming the largest collection of its kind. Scientists still debate whether Smilodon lived alone or in groups. It went extinct as part of the end-Pleistocene extinction event, and its reliance on large animals may have been one cause.",
       "mystery": "Did Smilodon live alone or in family groups? Scientists still debate whether this big cat was solitary or social, and the bones found so far support both ideas.",
       "size_it_up": "Smilodon populator was about 2.1 meters long, about as long as 7 rulers.",
-      "weird_but_true": "Smilodon could open its mouth almost 120 degrees, while a modern lion opens about 65 degrees."
+      "weird_but_true": "Smilodon could open its mouth almost 120 degrees, while a modern lion opens about 65 degrees.",
+      "photoFocus": "30% 50%"
     },
     {
       "id": "chicxulub-asteroid",
