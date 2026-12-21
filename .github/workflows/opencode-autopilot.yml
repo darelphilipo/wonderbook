@@ -79,11 +79,37 @@ jobs:
             timeout --signal=INT --kill-after=30s 3m               opencode run --model opencode/deepseek-v4.1-flash-free "$DISTILL_PROMPT" || true
           fi
 
+      - name: Resume Last Checkpoint (Once, Only If Build & Smoke Passed)
+        id: resume
+        run: |
+          NOTE=""
+          LAST=$(node -e "const s=require('./.autopilot/state.json');console.log((s.last_outcome||'')+' '+(s.consecutive_failures||0))")
+          RUN_NO=$(git log -1 --format=%s --grep='chore(telemetry): log checkpoint run #' | grep -o '#[0-9]*' || true)
+          if [ "$LAST" = "checkpoint 1" ] && [ -n "$RUN_NO" ] && git fetch -q origin wip/opencode-checkpoint 2>/dev/null; then
+            SUBJECT=$(git log -1 --format=%s FETCH_HEAD)
+            if echo "$SUBJECT" | grep -q "checkpoint ${RUN_NO} (build=pass, e2e=pass)"; then
+              git diff --binary FETCH_HEAD~1 FETCH_HEAD -- . ':!RUN_LOG.md' ':!.autopilot/state.json' ':!.autopilot/LAST_RUN_DIGEST.md' ':!.github/workflows' > /tmp/checkpoint.patch
+              if [ -s /tmp/checkpoint.patch ] && git apply --check /tmp/checkpoint.patch && git apply /tmp/checkpoint.patch; then
+                [ -f package-lock.json ] && npm ci --no-audit --no-fund > /dev/null 2>&1 || true
+                echo "Resumed checkpoint from run ${RUN_NO}:"; git status --short
+                NOTE="RESUME FIRST: run ${RUN_NO} timed out after build and smoke passed, and its unfinished work is already in your working tree (see git status and git diff). Do NOT start over or pick a new task. Check what that task still needs, finish it, run npm run build, npm run typecheck and only the touched spec(s), then update TASKS.md and CONTEXT.md as usual."
+              else
+                echo "Checkpoint from run ${RUN_NO} no longer applies cleanly; starting fresh."
+              fi
+            fi
+          fi
+          {
+            echo "note<<RESUME_EOF"
+            echo "$NOTE"
+            echo "RESUME_EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Run OpenCode Autonomous Chunk (Soft-Capped at 22m)
         id: opencode
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           TASK_HINT: ${{ github.event.inputs.task_hint }}
+          RESUME_NOTE: ${{ steps.resume.outputs.note }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -91,6 +117,7 @@ jobs:
           START_EPOCH=$(date +%s)
 
           PROMPT="Follow AGENTS.md strictly. Step 0: Check .autopilot/regression-failures.md (Priority #0), .autopilot/review-fixes.md, PLAN_RESPONSE.md, CONTEXT.md, TASKS.md, and git log -n 5. Step 1: Resume In Progress or pick ONE small completable chunk (hint: '${TASK_HINT}'). Apply .autopilot/research/<id>.md if present. Respect the Complexity Gate: if schema/native-plugin/multi-file/2x-failure, run scripts/bundle-plan-context.mjs to create PLAN_REQUEST.md and stop. Step 2: Implement cleanly for BOTH Android Phone (390x844) and Tablet (1024x768) with useOverlayHistory Back support and dual-viewport Playwright tests. Step 3: Run npm run build, npm run typecheck, and ONLY your touched Playwright spec(s). Step 4-6: Update CONTEXT.md (<=3 bullets), README.md if user-facing, and TASKS.md. Never run git commit/push."
+          if [ -n "$RESUME_NOTE" ]; then PROMPT="$RESUME_NOTE $PROMPT"; fi
 
           set +e
           timeout --signal=INT --kill-after=60s 22m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT"             2>&1 | tee /tmp/opencode-run.log
