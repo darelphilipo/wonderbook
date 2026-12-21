@@ -81,6 +81,69 @@ async function waitForSaved(page: Page): Promise<void> {
   await expect(status).toHaveAttribute('data-notebook-status', 'saved');
 }
 
+/** Tiny valid PNG data URL used as a saved drawing thumbnail in seed data. */
+const PINNED_THUMB =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+type SeededPage = {
+  id: string;
+  createdAt: number;
+  thumbnail: string;
+};
+
+/** Seed saved drawing pages directly in IndexedDB before opening My saves. */
+async function seedSavedPages(
+  page: Page,
+  rows: SeededPage[],
+): Promise<void> {
+  await page.evaluate(async (pages) => {
+    await new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open('wonderbook-notebook', 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains('pages')) {
+          const store = db.createObjectStore('pages', { keyPath: 'id' });
+          store.createIndex('createdAt', 'createdAt');
+        }
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction('pages', 'readwrite');
+        const store = tx.objectStore('pages');
+        for (const row of pages) {
+          store.put({ ...row, paper: '#fffdf7', strokes: [] });
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  }, rows);
+}
+
+async function readSavedPageIds(page: Page): Promise<string[]> {
+  return page.evaluate(
+    () =>
+      new Promise<string[]>((resolve, reject) => {
+        const request = indexedDB.open('wonderbook-notebook', 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('pages', 'readonly');
+          const all = tx.objectStore('pages').getAll();
+          all.onsuccess = () =>
+            resolve(
+              (all.result ?? []).map(
+                (row: { id?: unknown }) =>
+                  typeof row.id === 'string' ? row.id : '',
+              ),
+            );
+          all.onerror = () => reject(all.error);
+        };
+      }),
+  );
+}
+
 /** Sample the canvas pixel under the middle of the test stroke. */
 async function strokePixel(page: Page): Promise<number[]> {
   return page.locator('[data-notebook-canvas]').evaluate((node) => {
@@ -1757,6 +1820,165 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await page.goBack();
     await expect(entriesDialog).toBeHidden();
     await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
+  test('saving page 61 keeps the picture of a card made from a drawing', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((card) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards: [card] }),
+      );
+    }, {
+      id: 'card-pinned',
+      title: 'Pinned Dino',
+      speed: 3,
+      size: 4,
+      habitat: 'Valley',
+      funFact: 'It has a long tail.',
+      createdAt: 5000,
+      pageId: 'page-00-old',
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+
+    // Seed the cap of 60 pages; the oldest one is the card's picture.
+    await seedSavedPages(
+      page,
+      Array.from({ length: 60 }, (_, index) => ({
+        id: `page-${String(index).padStart(2, '0')}-old`,
+        createdAt: 1000 + index * 1000,
+        thumbnail: index === 0 ? PINNED_THUMB : '',
+      })),
+    );
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect
+      .poll(async () => {
+        const ids = await readSavedPageIds(page);
+        return {
+          count: ids.length,
+          pinned: ids.includes('page-00-old'),
+          oldestUnpinnedGone: !ids.includes('page-01-old'),
+        };
+      })
+      .toEqual({ count: 60, pinned: true, oldestUnpinnedGone: true });
+
+    const storedCards = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.cards.v1') ?? 'null',
+      ),
+    );
+    expect(storedCards.cards[0].pageId).toBe('page-00-old');
+
+    // The card still shows its drawing picture in My saves.
+    await page.locator('[data-notebook-entries]').click();
+    const cardEntry = page.locator('[data-entry-card="card-pinned"]');
+    await expect(cardEntry).toBeVisible();
+    const picture = cardEntry.locator('[data-entry-card-picture]');
+    await expect(picture).toHaveAttribute('src', PINNED_THUMB);
+    await expect(cardEntry.locator('[data-entry-card-medallion]')).toHaveCount(
+      0,
+    );
+  });
+
+  test('deleting a drawing a card uses warns first and leaves the card plain', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((card) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards: [card] }),
+      );
+    }, {
+      id: 'card-linked',
+      title: 'Linked Dino',
+      speed: 3,
+      size: 4,
+      habitat: 'Valley',
+      funFact: 'It has a long tail.',
+      createdAt: 5000,
+      pageId: 'page-shared',
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await seedSavedPages(page, [
+      {
+        id: 'page-shared',
+        createdAt: 9000,
+        thumbnail: PINNED_THUMB,
+      },
+    ]);
+
+    await page.locator('[data-notebook-entries]').click();
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    await page.locator('[data-entry-drawing-open="page-shared"]').click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    const deleteBtn = viewer.locator('[data-notebook-drawing-delete]');
+
+    // First tap asks again and says the card picture goes too.
+    await deleteBtn.click();
+    const warning = page.locator('[data-notebook-drawing-linked-warning]');
+    await expect(warning).toBeVisible();
+    await expect(warning).toContainText(copy.notebook.deleteDrawingUsed);
+    await expect(deleteBtn).toContainText(copy.notebook.deleteDrawingUsedConfirm);
+    expect(await readSavedPageIds(page)).toContain('page-shared');
+    const storedBefore = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.cards.v1') ?? 'null',
+      ),
+    );
+    expect(storedBefore.cards[0].pageId).toBe('page-shared');
+
+    // Second tap removes the drawing and the card shows its plain look.
+    await deleteBtn.click();
+    await expect(viewer).toHaveCount(0);
+    await expect(page.locator('[data-entry-drawing="page-shared"]')).toHaveCount(
+      0,
+    );
+    await expect
+      .poll(async () => (await readSavedPageIds(page)).includes('page-shared'))
+      .toBe(false);
+    const cardEntry = page.locator('[data-entry-card="card-linked"]');
+    await expect(cardEntry.locator('[data-entry-card-picture]')).toHaveCount(0);
+    await expect(cardEntry.locator('[data-entry-card-medallion]')).toBeVisible();
+    const storedAfter = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.cards.v1') ?? 'null',
+      ),
+    );
+    expect(storedAfter.cards[0].pageId).toBeUndefined();
+
+    // Back closes My saves.
+    await page.goBack();
+    await expect(entriesDialog).toBeHidden();
   });
 
   test('short notebook copy fits at 360x740', async ({ page }) => {

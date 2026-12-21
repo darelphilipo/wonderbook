@@ -5,6 +5,7 @@ import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import {
   CARD_STAT_MAX,
+  clearCardPageLink,
   loadNotebookCards,
   removeNotebookCard,
   type NotebookCard,
@@ -151,6 +152,8 @@ export function MyEntries({
       setViewerError(true);
       return;
     }
+    // T-FIX41b: cards that used this drawing lose their link and plain look.
+    setCards(clearCardPageLink(page.id).cards);
     setPages((prev) => prev.filter((item) => item.id !== page.id));
     setViewerPage(null);
     setViewerArmed(false);
@@ -183,6 +186,9 @@ export function MyEntries({
   ]);
 
   const viewerDate = viewerPage ? drawingDate(viewerPage.createdAt) : '';
+  const viewerLinked = viewerPage
+    ? cards.some((card) => card.pageId === viewerPage.id)
+    : false;
 
   return (
     <>
@@ -503,6 +509,16 @@ export function MyEntries({
               </p>
             )}
 
+            {viewerLinked && viewerArmed && (
+              <p
+                className="notebook__card-error"
+                role="status"
+                data-notebook-drawing-linked-warning
+              >
+                {copy.notebook.deleteDrawingUsed}
+              </p>
+            )}
+
             <div className="drawing-viewer__actions">
               <button
                 type="button"
@@ -526,7 +542,9 @@ export function MyEntries({
                 />
                 <span>
                   {viewerArmed
-                    ? copy.notebook.deleteDrawingConfirm
+                    ? viewerLinked
+                      ? copy.notebook.deleteDrawingUsedConfirm
+                      : copy.notebook.deleteDrawingConfirm
                     : copy.notebook.deleteDrawing}
                 </span>
               </button>

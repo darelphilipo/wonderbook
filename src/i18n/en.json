@@ -465,6 +465,8 @@
     "keepDrawing": "Keep drawing",
     "deleteDrawing": "Delete",
     "deleteDrawingConfirm": "Tap again to delete",
+    "deleteDrawingUsed": "A card uses this picture. It will lose its picture.",
+    "deleteDrawingUsedConfirm": "Tap again to delete it",
     "drawingDeleteFailed": "Could not delete this drawing. Try again.",
     "cardStatValue": "{stat}: {value} out of 5",
     "deleteCard": "Delete",

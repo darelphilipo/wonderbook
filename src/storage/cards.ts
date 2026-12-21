@@ -185,3 +185,24 @@ export function removeNotebookCard(id: string): {
   }
   return { cards: next, saved: saveNotebookCards(next) };
 }
+
+/**
+ * T-FIX41b: a drawing was deleted by the kid, so cards that used it lose their
+ * page link and show their plain look instead of pointing at a missing page.
+ */
+export function clearCardPageLink(pageId: string): {
+  cards: NotebookCard[];
+  saved: boolean;
+} {
+  const existing = loadNotebookCards();
+  let changed = false;
+  const next = existing.map((card) => {
+    if (card.pageId !== pageId) return card;
+    changed = true;
+    const copy = { ...card };
+    delete copy.pageId;
+    return copy;
+  });
+  if (!changed) return { cards: existing, saved: true };
+  return { cards: next, saved: saveNotebookCards(next) };
+}

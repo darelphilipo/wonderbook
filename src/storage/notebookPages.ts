@@ -7,6 +7,8 @@
  * notebook, and older data in `wonderbook.notebook.v1` is migrated in (never
  * deleted) on first open.
  */
+import { loadNotebookCards } from './cards';
+
 export type NotebookPoint = { x: number; y: number };
 
 export type NotebookStroke = {
@@ -200,7 +202,15 @@ export async function saveNotebookPage(input: {
           .map(normalizePage)
           .filter((page): page is SavedNotebookPage => page !== null);
         if (valid.length > MAX_NOTEBOOK_PAGES) {
+          // T-FIX41b: keep any page a Fact Card points to, so a card made from
+          // a drawing never loses its picture when older pages are trimmed.
+          const pinnedIds = new Set(
+            loadNotebookCards()
+              .map((card) => card.pageId)
+              .filter((id): id is string => Boolean(id)),
+          );
           const oldPages = valid
+            .filter((page) => !pinnedIds.has(page.id))
             .sort(
               (a, b) =>
                 a.createdAt - b.createdAt || a.id.localeCompare(b.id),
