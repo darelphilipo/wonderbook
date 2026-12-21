@@ -15,10 +15,9 @@ import {
   Plus,
   Stamp,
 } from '@phosphor-icons/react';
-import { copy, format } from '../i18n';
+import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
-import { addNotebookCard, CARD_STAT_MAX, CARD_STAT_MIN } from '../storage/cards';
 import {
   hasMigratedCurrentPage,
   markCurrentPageMigrated,
@@ -35,8 +34,8 @@ import {
   writePage,
   type PaperId,
 } from '../storage/notebookDraft';
+import { FactCardForm } from './FactCardForm';
 import { fillRegion } from './floodFill';
-import { Modal } from './Modal';
 import { MyEntries } from './MyEntries';
 import { NotebookStamps } from './NotebookStamps';
 
@@ -58,12 +57,6 @@ type Stroke = NotebookStroke;
 type Page = NotebookPageData;
 
 type Tool = 'sketch' | 'thin' | 'medium' | 'thick' | 'eraser' | 'fill';
-
-/** One tap on a stat bar picks 1 to 5. */
-const STAT_LEVELS = Array.from(
-  { length: CARD_STAT_MAX - CARD_STAT_MIN + 1 },
-  (_unused, index) => CARD_STAT_MIN + index,
-);
 
 type SaveState = 'saved' | 'saving' | 'error';
 
@@ -230,20 +223,12 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const [entriesOpen, setEntriesOpen] = useState(false);
   const [stampsOpen, setStampsOpen] = useState(false);
   const [cardSaved, setCardSaved] = useState(false);
-  const [cardError, setCardError] = useState(false);
-  const [cardName, setCardName] = useState('');
-  const [cardSpeed, setCardSpeed] = useState(3);
-  const [cardSize, setCardSize] = useState(3);
-  const [cardHabitat, setCardHabitat] = useState('');
-  const [cardFact, setCardFact] = useState('');
   const [cardPreview, setCardPreview] = useState('');
-  const [useDrawing, setUseDrawing] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [savedNotice, setSavedNotice] = useState(false);
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const cardSavedRef = useRef<HTMLParagraphElement | null>(null);
   const lastBrushRef = useRef<'thin' | 'medium' | 'thick'>('medium');
   const draftRef = useRef<Stroke | null>(null);
   const firstSaveRef = useRef(true);
@@ -253,7 +238,6 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const saveTimerRef = useRef<number | null>(null);
   const migratingRef = useRef(false);
   const savingPageRef = useRef(false);
-  const savingCardRef = useRef(false);
   const savedNoticeTimerRef = useRef<number | null>(null);
   /** T-FIX42: what the canvas shows now, so one added stroke draws on top. */
   const paintedRef = useRef<{
@@ -298,20 +282,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     [],
   );
 
-  /** T-FIX37a: bring the "Card saved." line into view after the form closes. */
-  useEffect(() => {
-    if (!cardSaved) return;
-    // Wait one frame so the closed dialog has handed scrolling back to the page.
-    const frame = window.requestAnimationFrame(() => {
-      cardSavedRef.current?.scrollIntoView({ block: 'center', inline: 'nearest' });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [cardSaved]);
-
-  const closeCard = useCallback(() => {
-    setCardError(false);
-    setCardOpen(false);
-  }, []);
+  const closeCard = useCallback(() => setCardOpen(false), []);
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
 
   const closeStamps = useCallback(() => setStampsOpen(false), []);
@@ -692,8 +663,6 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
         ? makeThumbnail(current, size.width, size.height)
         : '';
     setCardPreview(preview);
-    setUseDrawing(preview !== '');
-    setCardError(false);
     setCardSaved(false);
     setCardOpen(true);
   };
@@ -713,52 +682,29 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     setStampsOpen(true);
   };
 
-  const saveCard = async () => {
-    if (!cardName.trim() || !cardFact.trim() || savingCardRef.current) return;
-    savingCardRef.current = true;
-    setCardError(false);
+  /** T9c-2: save the drawing as a notebook page for the card's picture. */
+  const saveCardDrawing = async (): Promise<string | undefined> => {
     const current = pageRef.current;
-    let pageId: string | undefined;
     if (
-      useDrawing &&
-      cardPreview &&
-      current.strokes.length > 0 &&
-      size.width > 0 &&
-      size.height > 0
+      !cardPreview ||
+      current.strokes.length === 0 ||
+      size.width <= 0 ||
+      size.height <= 0
     ) {
-      const snapshot = compactPage(current);
-      const savedPage = await saveNotebookPage({
-        paper: snapshot.paper,
-        strokes: snapshot.strokes,
-        thumbnail: cardPreview,
-      });
-      if (savedPage) pageId = savedPage.id;
+      return undefined;
     }
-    const { saved } = addNotebookCard({
-      title: cardName,
-      speed: cardSpeed,
-      size: cardSize,
-      habitat: cardHabitat,
-      funFact: cardFact,
-      pageId,
+    const snapshot = compactPage(current);
+    const savedPage = await saveNotebookPage({
+      paper: snapshot.paper,
+      strokes: snapshot.strokes,
+      thumbnail: cardPreview,
     });
-    savingCardRef.current = false;
-    playSound(saved ? 'favorite-on' : 'tap');
-    void hapticTap();
-    if (!saved) {
-      setCardError(true);
-      return;
-    }
-    setCardError(false);
+    return savedPage?.id;
+  };
+
+  const handleCardSaved = () => {
     setCardSaved(true);
-    setCardName('');
-    setCardSpeed(3);
-    setCardSize(3);
-    setCardHabitat('');
-    setCardFact('');
     setCardPreview('');
-    setUseDrawing(false);
-    setCardOpen(false);
     onProgressChange?.();
   };
 
@@ -772,14 +718,6 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const strokeCount = page.strokes.length;
   const currentPaperId =
     PAPERS.find((entry) => entry.value === page.paper)?.id ?? 'cream';
-  const canSaveCard = Boolean(cardName.trim() && cardFact.trim());
-  const cardSaveHint = canSaveCard
-    ? ''
-    : !cardName.trim() && !cardFact.trim()
-      ? copy.notebook.cardMissingBoth
-      : !cardName.trim()
-        ? copy.notebook.cardMissingName
-        : copy.notebook.cardMissingFact;
 
   return (
     <div
@@ -1039,215 +977,19 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
         {statusText}
       </p>
 
-      {cardSaved && (
-        <p
-          ref={cardSavedRef}
-          className="notebook__card-saved"
-          role="status"
-          data-notebook-card-status="saved"
-        >
-          {copy.notebook.cardSaved}
-        </p>
-      )}
-
-      {cardOpen && (
-        <Modal
-          variant="dialog"
-          panelClassName="overlay__panel--sheet"
-          labelledBy="notebook-card-title"
-          onClose={closeCard}
-        >
-          <div className="overlay__sheet-body" data-notebook-card-body>
-          <h2 className="overlay__title" id="notebook-card-title">
-            {copy.notebook.cardTitle}
-          </h2>
-          <form
-            className="notebook__card-form"
-            data-notebook-card-form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void saveCard();
-            }}
-          >
-            {cardError && (
-              <p
-                className="notebook__card-error"
-                role="alert"
-                data-notebook-card-error
-              >
-                {copy.notebook.cardSaveFailed}
-              </p>
-            )}
-
-            {cardPreview && strokeCount > 0 && (
-              <div className="notebook__card-picture" data-notebook-card-picture>
-                <span className="notebook__field-label">
-                  {copy.notebook.cardPictureLabel}
-                </span>
-                <img
-                  className="notebook__card-preview"
-                  data-notebook-card-preview
-                  data-enabled={useDrawing}
-                  src={cardPreview}
-                  alt={copy.notebook.cardPictureAlt}
-                />
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={useDrawing}
-                  className="notebook__switch"
-                  data-notebook-card-use-drawing
-                  onClick={() => {
-                    playSound('tap');
-                    void hapticTap();
-                    setUseDrawing((value) => !value);
-                  }}
-                >
-                  <span className="notebook__switch-track" aria-hidden="true">
-                    <span className="notebook__switch-thumb" />
-                  </span>
-                  <span>{copy.notebook.cardUseDrawing}</span>
-                </button>
-              </div>
-            )}
-
-            <label className="notebook__field">
-              <span className="notebook__field-label">
-                {copy.notebook.cardNameLabel}
-              </span>
-              <input
-                className="notebook__input"
-                data-notebook-card-name
-                type="text"
-                autoComplete="off"
-                maxLength={40}
-                placeholder={copy.notebook.cardNamePlaceholder}
-                value={cardName}
-                onChange={(event) => setCardName(event.target.value)}
-                required
-              />
-            </label>
-
-            <fieldset className="notebook__stat">
-              <legend className="notebook__field-label">
-                {copy.notebook.cardSpeed}
-              </legend>
-              <div
-                className="notebook__stat-bar"
-                role="group"
-                aria-label={copy.notebook.cardSpeed}
-              >
-                {STAT_LEVELS.map((level) => (
-                  <button
-                    key={level}
-                    type="button"
-                    className="notebook__stat-pip"
-                    data-notebook-speed={level}
-                    data-filled={level <= cardSpeed}
-                    aria-pressed={cardSpeed === level}
-                    aria-label={format(copy.notebook.cardStatLevel, {
-                      stat: copy.notebook.cardSpeed,
-                      level,
-                    })}
-                    onClick={() => {
-                      playSound('tap');
-                      void hapticTap();
-                      setCardSpeed(level);
-                    }}
-                  >
-                    <span className="notebook__stat-mark" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="notebook__stat">
-              <legend className="notebook__field-label">
-                {copy.notebook.cardSize}
-              </legend>
-              <div
-                className="notebook__stat-bar"
-                role="group"
-                aria-label={copy.notebook.cardSize}
-              >
-                {STAT_LEVELS.map((level) => (
-                  <button
-                    key={level}
-                    type="button"
-                    className="notebook__stat-pip"
-                    data-notebook-size={level}
-                    data-filled={level <= cardSize}
-                    aria-pressed={cardSize === level}
-                    aria-label={format(copy.notebook.cardStatLevel, {
-                      stat: copy.notebook.cardSize,
-                      level,
-                    })}
-                    onClick={() => {
-                      playSound('tap');
-                      void hapticTap();
-                      setCardSize(level);
-                    }}
-                  >
-                    <span className="notebook__stat-mark" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <label className="notebook__field">
-              <span className="notebook__field-label">
-                {copy.notebook.cardHabitatLabel}
-              </span>
-              <input
-                className="notebook__input"
-                data-notebook-card-habitat
-                type="text"
-                autoComplete="off"
-                maxLength={60}
-                placeholder={copy.notebook.cardHabitatPlaceholder}
-                value={cardHabitat}
-                onChange={(event) => setCardHabitat(event.target.value)}
-              />
-            </label>
-
-            <label className="notebook__field">
-              <span className="notebook__field-label">
-                {copy.notebook.cardFactLabel}
-              </span>
-              <textarea
-                className="notebook__input notebook__input--fact"
-                data-notebook-card-fact
-                rows={2}
-                maxLength={180}
-                placeholder={copy.notebook.cardFactPlaceholder}
-                value={cardFact}
-                onChange={(event) => setCardFact(event.target.value)}
-              />
-            </label>
-
-            <div className="notebook__confirm">
-              <button
-                type="submit"
-                className="wb-btn wb-btn--gold notebook__confirm-btn"
-                data-notebook-card-save
-                disabled={!canSaveCard}
-              >
-                {copy.notebook.cardSave}
-              </button>
-              {!canSaveCard && (
-                <p
-                  className="notebook__field-hint"
-                  data-notebook-card-hint
-                  aria-live="polite"
-                >
-                  {cardSaveHint}
-                </p>
-              )}
-            </div>
-          </form>
-          </div>
-        </Modal>
-      )}
+      <FactCardForm
+        variant="notebook"
+        open={cardOpen}
+        photo={
+          cardPreview && strokeCount > 0
+            ? { src: cardPreview, alt: copy.notebook.cardPictureAlt }
+            : undefined
+        }
+        saveDrawing={saveCardDrawing}
+        saved={cardSaved}
+        onClose={closeCard}
+        onSaved={handleCardSaved}
+      />
 
       {entriesOpen && (
         <MyEntries onClose={closeEntries} onKeepDrawing={keepDrawing} />

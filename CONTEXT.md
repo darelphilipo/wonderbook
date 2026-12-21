@@ -33,18 +33,18 @@
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer; `appExit` `backButton` steps history or hints/exits; Modal trap/Escape/backdrop/inert; `page` keeps shell live; badges wait.
 - **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (Back-aware).
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
-- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); chips snap, show `N of M` once read; search/hearts/Surprise me; Aa Back-aware; 640px reader; cards glide only on My favorites un-heart + My saves delete (reduce-aware).
+- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); chips snap; search/hearts/Surprise me; Aa Back-aware; 640px reader; cards glide only on un-heart + delete (reduce-aware).
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep color + green `Read` check; sr-only `, read`.
 - **Search:** MiniSearch per level (`storySearch.ts`); boosts 3/2/1.5/1; starts 3+, 1-typo 4+; shelf starts (`dino`/`dinos`) show whole shelf first; shelf/favorites filters; search hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
 - **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
-- **Notebook:** canvas, autosave, 60 pages, Fact Cards; Speed Animals/Dinosaurs; flat disabled buttons; page paper; `New page` note + `Open`; sheets pin X.
-- **My saves & Stamps:** Card dates, top-aligned grid, eager stamps, paper viewer.
-- **Page pin:** Card-linked pages survive the 60-page trim; deleting a linked drawing warns and clears its card.
-- **Fill & Redraw:** `fillRegion` marks visited pixels; one stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.
-- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; credits story photos + `Story text`; `--danger-ink`.
+- **Notebook:** canvas, autosave, 60 pages, Fact Cards via `FactCardForm.tsx`; Speed Animals/Dinosaurs; page paper; `New page` + `Open`; sheets pin X.
+- **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
+- **Page pin:** Card-linked pages survive the 60-page trim; deleting a linked drawing warns + clears its card.
+- **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
+- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; story + text credits; `--danger-ink`.
 - **Reading Log & Timer:** `useReadingTime` re-reads day on start/focus, `forceTimeUp`; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; close flush never reopens.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last story).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; from `All about me`.
