@@ -3,6 +3,7 @@ import {
   articlePhotoAlt,
   articlePhotoFile,
   articlePhotoSrc,
+  categoryHasSpeed,
   type ExploreArticle,
 } from '../content/explore';
 import { copy, format } from '../i18n';
@@ -19,12 +20,6 @@ const STAT_LEVELS = Array.from(
   { length: CARD_STAT_MAX - CARD_STAT_MIN + 1 },
   (_, index) => CARD_STAT_MIN + index,
 );
-
-/** T-POLISH14: a Speed bar only fits Animals and Dinosaurs cards. */
-const SPEED_CATEGORIES: ReadonlySet<string> = new Set([
-  'animals',
-  'dinosaurs',
-]);
 
 /** T-POLISH14: the fact box holds this many letters; warn near the end. */
 const FACT_MAX_LENGTH = 180;
@@ -55,8 +50,10 @@ export function StoryFactCard({
   const [fact, setFact] = useState(article.facts[0] ?? '');
   const [usePhoto, setUsePhoto] = useState(true);
   const [error, setError] = useState(false);
-  const showSpeed = SPEED_CATEGORIES.has(article.category);
+  const showSpeed = categoryHasSpeed(article.category);
+  const placeholders = copy.explore.factCardPlaceholders[article.category];
   const factLeft = FACT_MAX_LENGTH - fact.length;
+  const canSave = Boolean(name.trim() && fact.trim());
 
   const pickFact = (next: string) => {
     playSound('tap');
@@ -65,10 +62,10 @@ export function StoryFactCard({
   };
 
   const save = () => {
-    if (!name.trim()) return;
+    if (!name.trim() || !fact.trim()) return;
     const { saved } = addNotebookCard({
       title: name,
-      speed,
+      ...(showSpeed ? { speed } : {}),
       size,
       habitat,
       funFact: fact,
@@ -156,7 +153,7 @@ export function StoryFactCard({
             type="text"
             autoComplete="off"
             maxLength={40}
-            placeholder={copy.notebook.cardNamePlaceholder}
+            placeholder={placeholders.name}
             value={name}
             onChange={(event) => setName(event.target.value)}
             required
@@ -241,7 +238,7 @@ export function StoryFactCard({
             type="text"
             autoComplete="off"
             maxLength={60}
-            placeholder={copy.notebook.cardHabitatPlaceholder}
+            placeholder={placeholders.habitat}
             value={habitat}
             onChange={(event) => setHabitat(event.target.value)}
           />
@@ -276,7 +273,7 @@ export function StoryFactCard({
             data-story-fact-card-fact
             rows={2}
             maxLength={FACT_MAX_LENGTH}
-            placeholder={copy.notebook.cardFactPlaceholder}
+            placeholder={placeholders.fact}
             value={fact}
             onChange={(event) => setFact(event.target.value)}
           />
@@ -296,7 +293,7 @@ export function StoryFactCard({
             type="submit"
             className="wb-btn wb-btn--gold notebook__confirm-btn"
             data-story-fact-card-save
-            disabled={!name.trim()}
+            disabled={!canSave}
           >
             {copy.explore.factCardSave}
           </button>

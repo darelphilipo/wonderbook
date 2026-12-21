@@ -257,6 +257,27 @@ export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
   }),
 );
 
+/** T-POLISH14 / T-FIX36: only Animals and Dinosaurs cards carry a Speed bar. */
+const SPEED_CATEGORIES: ReadonlySet<ExploreCategory> = new Set([
+  'animals',
+  'dinosaurs',
+]);
+
+/** True when a story shelf's fact cards should show the Speed picker. */
+export function categoryHasSpeed(category: ExploreCategory): boolean {
+  return SPEED_CATEGORIES.has(category);
+}
+
+/** Shelf of the bundled story a saved card photo came from, if any. */
+export function storyCategoryForPhoto(
+  file: string,
+): ExploreCategory | undefined {
+  const match = STARTER_ARTICLES.find(
+    (article) => articlePhotoFile(article) === file,
+  );
+  return match?.category;
+}
+
 /** Pick the Explorer or Scholar quiz for the reader's current tier. */
 export function quizForTier(
   article: ExploreArticle,

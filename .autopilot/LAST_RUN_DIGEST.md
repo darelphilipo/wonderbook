@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #212
-- **Timestamp (UTC):** 2026-12-21T01:34:05.784Z
-- **Outcome:** `main` | **Duration:** 114s | **Exit:** 0
+# WonderBook Last Run Digest — Run #213
+- **Timestamp (UTC):** 2026-12-21T02:06:21.543Z
+- **Outcome:** `main` | **Duration:** 247s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** n/a
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -9,7 +9,10 @@
 M .autopilot/state.json
  M CONTEXT.md
  M TASKS.md
- M package-lock.json
- M package.json
-?? .size-limit.json
+ M e2e/explore.spec.ts
+ M src/components/MyEntries.tsx
+ M src/components/StoryFactCard.tsx
+ M src/content/explore.ts
+ M src/i18n/en.json
+ M src/storage/cards.ts
 ```

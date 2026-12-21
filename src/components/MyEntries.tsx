@@ -14,8 +14,25 @@ import {
   removeNotebookPage,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
-import { storyPhotoSrc } from '../content/explore';
+import {
+  categoryHasSpeed,
+  storyCategoryForPhoto,
+  storyPhotoSrc,
+} from '../content/explore';
 import { Modal } from './Modal';
+
+/**
+ * T-FIX36: Speed shows only for cards that actually saved a speed and, for
+ * cards made before the speed fix, only when their story photo is an Animals
+ * or Dinosaurs photo (Space and History cards never had a Speed picker).
+ */
+function cardSpeedValue(card: NotebookCard): number | undefined {
+  if (card.speed == null) return undefined;
+  if (!card.photo) return card.speed;
+  const category = storyCategoryForPhoto(card.photo);
+  if (!category) return card.speed;
+  return categoryHasSpeed(category) ? card.speed : undefined;
+}
 
 type Entry =
   | { kind: 'card'; id: string; createdAt: number; card: NotebookCard }
@@ -273,6 +290,7 @@ export function MyEntries({
 
                 const { card } = entry;
                 const armed = armedId === card.id;
+                const cardSpeed = cardSpeedValue(card);
                 const picturePage = card.pageId
                   ? pages.find((page) => page.id === card.pageId)
                   : undefined;
@@ -311,31 +329,36 @@ export function MyEntries({
                     )}
 
                     <div className="entries__stats">
-                      <div className="entries__stat">
-                        <span className="entries__stat-label">
-                          {copy.notebook.cardSpeed}
-                        </span>
-                        <span
-                          className="entries__pips"
-                          role="img"
-                          aria-label={format(copy.notebook.cardStatValue, {
-                            stat: copy.notebook.cardSpeed,
-                            value: card.speed,
-                          })}
+                      {cardSpeed != null && (
+                        <div
+                          className="entries__stat"
+                          data-entry-card-speed={card.id}
                         >
-                          {Array.from(
-                            { length: CARD_STAT_MAX },
-                            (_, i) => i + 1,
-                          ).map((level) => (
-                            <span
-                              key={level}
-                              className="entries__pip"
-                              data-filled={level <= card.speed}
-                              aria-hidden="true"
-                            />
-                          ))}
-                        </span>
-                      </div>
+                          <span className="entries__stat-label">
+                            {copy.notebook.cardSpeed}
+                          </span>
+                          <span
+                            className="entries__pips"
+                            role="img"
+                            aria-label={format(copy.notebook.cardStatValue, {
+                              stat: copy.notebook.cardSpeed,
+                              value: cardSpeed,
+                            })}
+                          >
+                            {Array.from(
+                              { length: CARD_STAT_MAX },
+                              (_, i) => i + 1,
+                            ).map((level) => (
+                              <span
+                                key={level}
+                                className="entries__pip"
+                                data-filled={level <= cardSpeed}
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </span>
+                        </div>
+                      )}
 
                       <div className="entries__stat">
                         <span className="entries__stat-label">

@@ -141,6 +141,28 @@
     "factCardSave": "Save card",
     "factCardCancel": "Back",
     "factCardSaved": "Card saved. Find it in My saves.",
+    "factCardPlaceholders": {
+      "animals": {
+        "name": "Snow leopard",
+        "habitat": "High mountains",
+        "fact": "It can leap far across the rocks."
+      },
+      "space": {
+        "name": "Halley's Comet",
+        "habitat": "Far out in space",
+        "fact": "Its tail points away from the Sun."
+      },
+      "history": {
+        "name": "The Great Pyramid",
+        "habitat": "Egypt",
+        "fact": "It was built from millions of stone blocks."
+      },
+      "dinosaurs": {
+        "name": "Stegosaurus",
+        "habitat": "Old forests",
+        "fact": "It had big bony plates on its back."
+      }
+    },
     "tryScholar": "Read the longer story",
     "keepExploring": "Keep exploring",
     "readerClose": "Back to stories",

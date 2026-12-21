@@ -4755,6 +4755,121 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
     await expect(shelf).toBeVisible();
   });
+
+  test('a Space fact card uses Space placeholders and never saves Speed', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const story = STARTER_ARTICLES.find(
+      (article) => article.id === 'saturn-rings',
+    )!;
+    const hints = copy.explore.factCardPlaceholders.space;
+    await shelf.locator(`[data-article-open="${story.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+
+    await reader.locator('[data-make-fact-card]').click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+
+    // T-FIX36: a Space card has no Speed picker and Space placeholder hints.
+    await expect(
+      cardDialog.locator('[data-story-fact-card-speed-field]'),
+    ).toHaveCount(0);
+    const nameInput = cardDialog.locator('[data-story-fact-card-name]');
+    const habitatInput = cardDialog.locator('[data-story-fact-card-habitat]');
+    const factBox = cardDialog.locator('[data-story-fact-card-fact]');
+    await expect(nameInput).toHaveAttribute('placeholder', hints.name);
+    await expect(habitatInput).toHaveAttribute('placeholder', hints.habitat);
+    await expect(factBox).toHaveAttribute('placeholder', hints.fact);
+
+    // Save stays off until the name and the fun fact both have text.
+    const save = cardDialog.locator('[data-story-fact-card-save]');
+    await expect(save).toBeEnabled();
+    await factBox.fill('   ');
+    await expect(save).toBeDisabled();
+    await factBox.fill('');
+    await expect(save).toBeDisabled();
+    await factBox.fill(story.facts[0]);
+    await expect(save).toBeEnabled();
+    await nameInput.fill('   ');
+    await expect(save).toBeDisabled();
+    await nameInput.fill(story.title);
+    await expect(save).toBeEnabled();
+
+    // Back closes only the card sheet and returns to the story.
+    await page.goBack();
+    await expect(cardDialog).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // Saving stores the card with no made-up speed value.
+    await reader.locator('[data-make-fact-card]').click();
+    await expect(cardDialog).toBeVisible();
+    await cardDialog.locator('[data-story-fact-card-save]').click();
+    await expect(cardDialog).toBeHidden();
+    const cards = await page.evaluate(() => {
+      const raw = window.localStorage.getItem('wonderbook.cards.v1');
+      return raw ? JSON.parse(raw).cards : [];
+    });
+    expect(cards).toHaveLength(1);
+    expect(cards[0].speed).toBeUndefined();
+    expect(cards[0].photo).toBe('saturn-rings.webp');
+
+    const openNotebookSaves = async () => {
+      await page
+        .getByRole('navigation', { name: copy.tabs.label })
+        .getByRole('button', { name: copy.tabs.notebook.label })
+        .click();
+      await page.locator('[data-notebook-entries]').click();
+      await expect(
+        page.locator('[data-notebook-entries-panel]'),
+      ).toBeVisible();
+    };
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await openNotebookSaves();
+    const savedCard = page
+      .locator('[data-entry-card]')
+      .filter({ hasText: story.title });
+    await expect(savedCard).toBeVisible();
+    await expect(savedCard.locator('.entries__stat')).toHaveCount(1);
+    await expect(savedCard).not.toContainText(copy.notebook.cardSpeed);
+    await expect(savedCard).toContainText(copy.notebook.cardSize);
+
+    // T-FIX36: an old Space card saved with speed 3 also hides Speed.
+    await page.evaluate(() => {
+      const key = 'wonderbook.cards.v1';
+      const raw = window.localStorage.getItem(key);
+      const store = raw ? JSON.parse(raw) : { version: 1, cards: [] };
+      store.cards.push({
+        id: 'card-legacy-space',
+        title: 'Old Saturn card',
+        speed: 3,
+        size: 2,
+        habitat: 'Far out in space',
+        funFact: 'Its rings are made of ice.',
+        createdAt: Date.now() + 1,
+        photo: 'saturn-rings.webp',
+      });
+      window.localStorage.setItem(key, JSON.stringify(store));
+    });
+    await reloadSettled(page);
+    await openNotebookSaves();
+    const reloadedCard = page
+      .locator('[data-entry-card]')
+      .filter({ hasText: story.title });
+    const legacyCard = page.locator('[data-entry-card="card-legacy-space"]');
+    await expect(reloadedCard).toBeVisible();
+    await expect(legacyCard).toBeVisible();
+    await expect(reloadedCard.locator('.entries__stat')).toHaveCount(1);
+    await expect(reloadedCard).not.toContainText(copy.notebook.cardSpeed);
+    await expect(legacyCard.locator('.entries__stat')).toHaveCount(1);
+    await expect(legacyCard).not.toContainText(copy.notebook.cardSpeed);
+  });
 });
 }
 

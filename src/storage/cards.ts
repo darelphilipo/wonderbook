@@ -16,7 +16,8 @@ export const CARD_STAT_MAX = 5;
 export type NotebookCard = {
   id: string;
   title: string;
-  speed: number;
+  /** T-FIX36: missing for cards from shelves with no Speed picker. */
+  speed?: number;
   size: number;
   habitat: string;
   funFact: string;
@@ -29,7 +30,7 @@ export type NotebookCard = {
 
 export type NotebookCardDraft = {
   title: string;
-  speed: number;
+  speed?: number;
   size: number;
   habitat: string;
   funFact: string;
@@ -54,6 +55,12 @@ function clampStat(value: unknown): number {
     CARD_STAT_MAX,
     Math.max(CARD_STAT_MIN, Math.round(value)),
   );
+}
+
+/** T-FIX36: keep a missing speed missing instead of making up a 3. */
+function optionalSpeed(value: unknown): number | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined;
+  return clampStat(value);
 }
 
 function cleanText(value: unknown, maxLength: number): string {
@@ -83,10 +90,11 @@ function normalizeCard(value: unknown): NotebookCard | null {
       : Date.now();
   const pageId = cleanText(value.pageId, 80);
   const photo = cleanPhoto(value.photo);
+  const speed = optionalSpeed(value.speed);
   return {
     id,
     title,
-    speed: clampStat(value.speed),
+    ...(speed !== undefined ? { speed } : {}),
     size: clampStat(value.size),
     habitat: cleanText(value.habitat, 60),
     funFact: cleanText(value.funFact, 180),
@@ -139,10 +147,11 @@ export function createNotebookCard(draft: NotebookCardDraft): NotebookCard {
   cardSequence += 1;
   const pageId = cleanText(draft.pageId, 80);
   const photo = cleanPhoto(draft.photo);
+  const speed = optionalSpeed(draft.speed);
   return {
     id: `card-${now.toString(36)}-${cardSequence.toString(36)}`,
     title: cleanText(draft.title, 40),
-    speed: clampStat(draft.speed),
+    ...(speed !== undefined ? { speed } : {}),
     size: clampStat(draft.size),
     habitat: cleanText(draft.habitat, 60),
     funFact: cleanText(draft.funFact, 180),
