@@ -28,7 +28,7 @@
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest survives cold start.
   - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
   - `wonderbook.readinglog.v1` (local-day, 30-day prune); `wonderbook.days.v1` (explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (reads).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one Back per layer; `useBackExitGuard()` hints/exits; Modal trap/Escape/backdrop/inert; `page` keeps shell live; badges wait.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer; Android native `backButton` listener steps WebView history or runs the double-press hint/exit; `useBackExitGuard()` hints/exits; Modal trap/Escape/backdrop/inert; `page` keeps shell live; badges wait.
 - **Error screens (T-SAFE1):** `ErrorBoundary` wraps `App` (Rex card, reload to Explore) and reader (Back-aware message); console-only log.
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
 - **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap, show `N of M` once read; search/hearts/Surprise me; Aa Back-aware; 640px reader.

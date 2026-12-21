@@ -41,7 +41,10 @@ import { TimeUp } from './components/TimeUp';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { useReadingTime } from './hooks/useReadingTime';
 import { copy, format } from './i18n';
-import { requestAppExit } from './platform/appExit';
+import {
+  installNativeBackButton,
+  requestAppExit,
+} from './platform/appExit';
 import { hapticTap } from './platform/haptics';
 import { playSound, preloadSounds } from './platform/sound';
 import {
@@ -257,6 +260,17 @@ export default function App() {
     onFirstBack: showBackHint,
     onExit: exitApp,
   });
+
+  // T-FIX43: Android hardware Back also goes through one native listener, so
+  // even a trimmed history at the first entry can never close the app while
+  // an overlay is open.
+  useEffect(() => {
+    if (!preferences.setupComplete) return;
+    return installNativeBackButton({
+      onFirstBack: showBackHint,
+      onExit: exitApp,
+    });
+  }, [preferences.setupComplete, showBackHint, exitApp]);
 
   useEffect(
     () => () => {

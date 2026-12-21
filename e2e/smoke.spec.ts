@@ -430,6 +430,66 @@ test.describe('WonderBook app shell', () => {
     );
   });
 
+  test('native Back handler steps history or guards app exit', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const calls = await page.evaluate(async (modulePath) => {
+      const mod = await import(modulePath);
+      const events: string[] = [];
+      let now = 10_000;
+      const handle = mod.createNativeBackHandler(
+        {
+          onFirstBack: () => events.push('hint'),
+          onExit: () => events.push('exit'),
+        },
+        {
+          now: () => now,
+          historyBack: () => events.push('history-back'),
+        },
+      );
+      handle({ canGoBack: true });
+      now = 20_000;
+      handle({ canGoBack: false });
+      now = 21_000;
+      handle({ canGoBack: false });
+      now = 30_000;
+      handle({ canGoBack: false });
+      return events;
+    }, '/src/platform/appExit.ts');
+
+    expect(calls).toEqual(['history-back', 'hint', 'exit', 'hint']);
+  });
+
+  test('web build registers no native Back listener', async ({ page }) => {
+    const nativePluginRequests: string[] = [];
+    page.on('request', (request) => {
+      if (/capacitor[_-]?app/i.test(request.url())) {
+        nativePluginRequests.push(request.url());
+      }
+    });
+    await page.goto('/');
+    const result = await page.evaluate(async (modulePath) => {
+      const mod = await import(modulePath);
+      let first = 0;
+      let exit = 0;
+      const cleanup = mod.installNativeBackButton({
+        onFirstBack: () => {
+          first += 1;
+        },
+        onExit: () => {
+          exit += 1;
+        },
+      });
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      cleanup();
+      return { cleanupType: typeof cleanup, first, exit };
+    }, '/src/platform/appExit.ts');
+
+    expect(result).toEqual({ cleanupType: 'function', first: 0, exit: 0 });
+    expect(nativePluginRequests).toEqual([]);
+  });
+
   test('passes WCAG 2.x AA accessibility checks', async ({ page }) => {
     const wcagTags = [
       'wcag2a',

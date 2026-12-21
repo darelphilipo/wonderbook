@@ -39,3 +39,91 @@ export async function requestAppExit(): Promise<void> {
     // Exiting is optional; never surface an error to a kid.
   }
 }
+
+/** Same 2 second double-press window as the root WebView Back guard. */
+const NATIVE_BACK_HINT_MS = 2000;
+
+export type NativeBackHandlers = {
+  onFirstBack: () => void;
+  onExit: () => void;
+};
+
+export type NativeBackEvent = {
+  canGoBack: boolean;
+};
+
+/**
+ * Turns one Android hardware Back event into either a WebView history step or
+ * the root double-press hint/exit pair. Exported so tests never need a phone.
+ */
+export function createNativeBackHandler(
+  handlers: NativeBackHandlers,
+  options: {
+    now?: () => number;
+    historyBack?: () => void;
+  } = {},
+): (event: NativeBackEvent) => void {
+  const now = options.now ?? Date.now;
+  const historyBack = options.historyBack ?? (() => window.history.back());
+  let lastBackAt = 0;
+
+  return ({ canGoBack }) => {
+    if (canGoBack) {
+      historyBack();
+      return;
+    }
+
+    const at = now();
+    const isSecondTap = at - lastBackAt <= NATIVE_BACK_HINT_MS;
+    lastBackAt = isSecondTap ? 0 : at;
+
+    if (isSecondTap) handlers.onExit();
+    else handlers.onFirstBack();
+  };
+}
+
+let activeNativeBackCleanup: (() => void) | null = null;
+
+/**
+ * Registers exactly one native `backButton` listener after the native check
+ * passes (the plugin stays dynamically imported, never on the web shell).
+ * Returns a cleanup function that removes the listener.
+ */
+export function installNativeBackButton(
+  handlers: NativeBackHandlers,
+): () => void {
+  if (!Capacitor.isNativePlatform()) return () => {};
+  if (activeNativeBackCleanup) return activeNativeBackCleanup;
+
+  const onBack = createNativeBackHandler(handlers);
+  let cancelled = false;
+  let removeListener: (() => void) | null = null;
+
+  const cleanup = () => {
+    cancelled = true;
+    removeListener?.();
+    removeListener = null;
+    if (activeNativeBackCleanup === cleanup) {
+      activeNativeBackCleanup = null;
+    }
+  };
+  activeNativeBackCleanup = cleanup;
+
+  void loadApp().then(async (module) => {
+    if (!module || cancelled) return;
+    try {
+      const handle = await module.App.addListener('backButton', onBack);
+      if (cancelled) {
+        void handle.remove();
+        return;
+      }
+      removeListener = () => {
+        void handle.remove();
+      };
+    } catch {
+      // Back handling is a safety net; a missing bridge must never break the app.
+    }
+  });
+
+  return cleanup;
+}
