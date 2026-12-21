@@ -12,12 +12,12 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy bridge; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle, mute); 56px brass `.sound-toggle`; `RexMascot.tsx` plays `rex-pop` on pop-in.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
-- **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; smoke each push; full+APK 5th; WCAG AA; `design-rules` guards taps, close-X, disabled look, one exit.
+- **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; smoke each push; full+APK 5th; WCAG AA; `design-rules` guards taps, close-X, disabled, one exit.
 - **Gates:** `verify:artifacts` checks `.so` 16 KB alignment + APK/AAB size; `audit:lighthouse` Perf >=90, A11y >=95, CLS <0.1.
 - **Size Budget (T-PERF1):** `size-limit` in build: JS gzip <= 250 KB, CSS <= 21 KB.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/parents; `--text-*` 14-32px; 56px controls, hearts, pill Back; `check-css-tokens` checks tokens.
+- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/parents; `--text-*` 14-32px; 56px controls, hearts, pill Back; reduced-motion transitions 0s; `check-css-tokens` checks tokens.
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
@@ -30,9 +30,9 @@
   - `wonderbook.readinglog.v1` (local-day, 30-day prune); `wonderbook.days.v1` (explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (reads).
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** shared `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome and badges.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts` draft I/O; `reset.ts` clears keys + awaits drawings; smoke guards storage APIs.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer; `appExit` `backButton` steps history or hints/exits; Modal trap/Escape/backdrop/inert; `page` keeps shell live; badges wait.
-- **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (Back-aware).
-- **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer (layout-effect push); `appExit` `backButton` steps history or hints/exits; Modal trap/Escape/backdrop/inert + `preventScroll` focus; `page` keeps shell live; badges wait.
+- **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (`resetKey` resets error, Back-aware).
+- **Photo Lightbox:** Hero tap opens Back-aware zoom + credit; one pointer path for double-tap/click.
 - **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); chips snap; search/hearts/Surprise me; Aa Back-aware; 640px reader; cards glide only on un-heart + delete (reduce-aware).
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep color + green `Read` check; sr-only `, read`.

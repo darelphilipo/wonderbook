@@ -3,7 +3,6 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import {
@@ -315,7 +314,6 @@ export function PhotoLightbox({
       cancelled ||
       wasMultiTouch ||
       event.type !== 'pointerup' ||
-      event.pointerType === 'mouse' ||
       !point ||
       !drag ||
       drag.id !== event.pointerId ||
@@ -324,8 +322,9 @@ export function PhotoLightbox({
       return;
     }
 
-    // Touch double-tap: 6-year-olds often cannot pinch yet, so two quick taps
-    // on the photo toggle the same 2.5x zoom as a double-click.
+    // Double-tap (touch) and double-click (mouse) both go through pointerup so
+    // one gesture can never toggle twice. Two quick taps on the photo toggle
+    // the same 2.5x zoom for 6-year-olds who cannot pinch yet.
     const now = Date.now();
     const last = lastTapRef.current;
     if (
@@ -339,12 +338,6 @@ export function PhotoLightbox({
       return;
     }
     lastTapRef.current = { time: now, x: event.clientX, y: event.clientY };
-  };
-
-  const handleDoubleClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    toggleZoom(event.clientX, event.clientY);
-    playSound('tap');
   };
 
   return (
@@ -370,7 +363,6 @@ export function PhotoLightbox({
             toggleZoom();
             playSound('tap');
           }}
-          onDoubleClick={handleDoubleClick}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={(event) => handlePointerEnd(event, false)}

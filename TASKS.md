@@ -63,6 +63,8 @@
 
 ## Done
 
+- [x] **T-FIX44:** Fixed regressions: 0s reduced-motion transitions, preventScroll focus, single lightbox double-tap, layout-effect history, story error resetKey; build + touched specs pass.
+
 - [x] **T-ARCH2:** Added shared `FactCardForm.tsx` for story and notebook fact card sheets (`variant` keeps all `data-*` hooks); notebook, fact card and design-rules specs pass.
 
 - [x] **T-ARCH1b:** Moved notebook draft I/O to `src/storage/notebookDraft.ts`, Local Data Reset to `src/storage/reset.ts` (awaits drawings); smoke guards storage APIs.

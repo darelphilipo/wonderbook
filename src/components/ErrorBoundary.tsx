@@ -83,6 +83,8 @@ function StoryErrorScreen({ onBack }: { onBack: () => void }) {
 type ErrorBoundaryProps = {
   variant: 'app' | 'story';
   onBack?: () => void;
+  /** Changing this clears a caught story error without remounting children. */
+  resetKey?: string;
   children: ReactNode;
 };
 
@@ -111,6 +113,15 @@ export class ErrorBoundary extends Component<
       error,
       info.componentStack,
     );
+  }
+
+  componentDidUpdate(prevProps: ErrorBoundaryProps): void {
+    if (
+      this.state.hasError &&
+      prevProps.resetKey !== this.props.resetKey
+    ) {
+      this.setState({ hasError: false });
+    }
   }
 
   render(): ReactNode {

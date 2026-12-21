@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 const OVERLAY_KEY = 'wonderbookOverlay';
 const EXIT_GUARD_KEY = 'wonderbookExitGuard';
@@ -114,7 +114,9 @@ export function useOverlayHistory(isOpen: boolean, onClose: () => void): void {
   onCloseRef.current = onClose;
   const entryIdRef = useRef('');
 
-  useEffect(() => {
+  // Layout effects push and trim before paint, so a quick Back press right
+  // after opening (or hopping between stories) sees the history entry.
+  useLayoutEffect(() => {
     if (!isOpen) return;
 
     const entryId = makeEntryId(OVERLAY_KEY);

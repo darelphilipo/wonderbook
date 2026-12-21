@@ -1012,7 +1012,7 @@ export function ExploreShelf({
 
       {activeArticle && (
         <ErrorBoundary
-          key={activeArticle.id}
+          resetKey={activeArticle.id}
           variant="story"
           onBack={stepBackArticle}
         >

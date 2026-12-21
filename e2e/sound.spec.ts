@@ -15,6 +15,9 @@ type ReadProbe = {
 const article = STARTER_ARTICLES[0];
 
 test.describe('WonderBook bundled earcons', () => {
+  // Rex only plays its rex-pop earcon when motion is allowed.
+  test.use({ reducedMotion: 'no-preference' });
+
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
   });

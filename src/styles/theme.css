@@ -250,6 +250,8 @@ button {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    /* Zero (not 0.01ms) so layout changes like panel gaps never start an
+       implicit transition on the default `transition-property: all`. */
+    transition-duration: 0s !important;
   }
 }

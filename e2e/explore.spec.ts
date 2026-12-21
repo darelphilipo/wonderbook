@@ -1664,10 +1664,16 @@ test.describe('WonderBook explore feature', () => {
 
     await sizeToggle.click();
     await dialog.locator('[data-reader-font="larger"]').click();
+    await expect(dialog.locator('[data-reader-font-value]')).toHaveText(
+      'Size 3 of 4',
+    );
     expect(await fontSize()).toBeGreaterThan(baseSize);
 
     await dialog.locator('[data-reader-font="smaller"]').click();
     await dialog.locator('[data-reader-font="smaller"]').click();
+    await expect(dialog.locator('[data-reader-font-value]')).toHaveText(
+      'Size 1 of 4',
+    );
     expect(await fontSize()).toBeLessThan(baseSize);
 
     // Heart saves the story to favorites and the card heart follows along; a

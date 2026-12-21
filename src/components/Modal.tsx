@@ -225,7 +225,9 @@ export function Modal({
       if (openModalCount === 0) {
         document.body.style.overflow = previousBodyOverflow;
         const opener = openerRef.current;
-        if (opener?.isConnected) opener.focus();
+        // Explore and other screens restore their own scroll position; focusing
+        // without preventScroll would yank the page back to the opener card.
+        if (opener?.isConnected) opener.focus({ preventScroll: true });
       } else {
         // Another modal is still stacked below: hand focus back to its panel.
         openModalStack[openModalStack.length - 1]?.panel.focus({
