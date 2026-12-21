@@ -98,6 +98,9 @@ The build fails if:
 - Any `related_ids` slug does not exist in `manifest.json`.
 - Any story has no `related_ids` entry on another shelf (only links stories in its own category).
 - Any asset uses a non-allowlisted license.
+- Any story id in `content/shipped-ids.json` is missing from the packs, or any pack story id is not in `content/shipped-ids.json`.
+
+**Stable Story IDs (T-SCALE1):** Saved kid progress (reads, hearts, stars, badges, stamps, fact cards) is keyed by story id. Every story id ever shipped is listed in `content/shipped-ids.json`. When adding a story, append its new id to the list; never rename, merge or remove an old id.
 
 ---
 

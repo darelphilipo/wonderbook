@@ -51,6 +51,7 @@ function parseRoot() {
 
 const ROOT = parseRoot();
 const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
+const SHIPPED_IDS_PATH = path.join(ROOT, 'content', 'shipped-ids.json');
 const ARTICLES_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'articles');
 const ATTRIBUTION_PATH = path.join(ARTICLES_MEDIA_DIR, 'attribution.json');
 const PACKS_DIR = path.join(ROOT, 'public', 'packs');
@@ -702,6 +703,50 @@ export function checkAnswerSpread(articles, scope = 'pack') {
   return messages;
 }
 
+/**
+ * Shipped story ids never change (T-SCALE1): saved kid progress is keyed by
+ * story id, so an old id that disappears from the packs or a new pack id that
+ * was never appended to content/shipped-ids.json fails the build.
+ */
+export function checkShippedIds(shippedIds, packIds, scope = 'shipped-ids') {
+  const messages = [];
+  if (!Array.isArray(shippedIds) || shippedIds.length === 0) {
+    messages.push(`[${scope}] content/shipped-ids.json must have a non-empty ids array`);
+    return messages;
+  }
+  const shipped = new Set();
+  for (const id of shippedIds) {
+    if (!isNonEmptyString(id)) {
+      messages.push(`[${scope}] every shipped id must be a non-empty string`);
+      continue;
+    }
+    if (shipped.has(id)) {
+      messages.push(`[${scope}] duplicate shipped id "${id}"`);
+      continue;
+    }
+    shipped.add(id);
+  }
+  const pack = new Set();
+  for (const id of Array.isArray(packIds) ? packIds : []) {
+    if (isNonEmptyString(id)) pack.add(id);
+  }
+  for (const id of shipped) {
+    if (!pack.has(id)) {
+      messages.push(
+        `[${scope}] shipped id "${id}" is missing from the packs; never rename or remove a shipped id`,
+      );
+    }
+  }
+  for (const id of pack) {
+    if (!shipped.has(id)) {
+      messages.push(
+        `[${scope}] pack story id "${id}" is not in content/shipped-ids.json; append new ids and never edit old ones`,
+      );
+    }
+  }
+  return messages;
+}
+
 function checkStoryWords(scope, article, body, glance, taught) {
   const explorerText = [];
   addText(explorerText, 'hook', article.hook ?? '');
@@ -1233,6 +1278,21 @@ function main() {
     for (const article of articles) {
       if (article && isNonEmptyString(article.id)) knownIds.add(article.id);
     }
+  }
+
+  // 2b. Shipped story ids never change (T-SCALE1).
+  const shippedData = readJson(SHIPPED_IDS_PATH, 'shipped-ids');
+  if (!shippedData) {
+    error('shipped-ids', 'content/shipped-ids.json is missing or invalid');
+  } else {
+    const shippedIds = Array.isArray(shippedData) ? shippedData : shippedData.ids;
+    const packIds = [];
+    for (const { articles } of loadedPacks) {
+      for (const article of articles) {
+        if (article && isNonEmptyString(article.id)) packIds.push(article.id);
+      }
+    }
+    errors.push(...checkShippedIds(shippedIds, packIds, 'shipped-ids'));
   }
 
   // 3. Attribution + existing photo plates

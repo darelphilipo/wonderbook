@@ -7,7 +7,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkAnswerSpread, findMissingNumberComma, validateArticleForTest } from './validate-content.mjs';
+import {
+  checkAnswerSpread,
+  checkShippedIds,
+  findMissingNumberComma,
+  validateArticleForTest,
+} from './validate-content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES_DIR = path.join(ROOT, 'scripts', 'fixtures');
@@ -151,6 +156,49 @@ for (const testCase of numberCommaCases) {
   }
 }
 console.log(`number comma checks: ${numberCommaCases.length} cases checked.`);
+
+// Shipped story ids (T-SCALE1): saved kid progress is keyed by id, so a renamed
+// or removed shipped id fails, and an unlisted new pack id fails.
+const shippedIdCases = [
+  {
+    name: 'shipped ids: matching list passes',
+    shippedIds: ['blue-whale', 'giant-squid'],
+    packIds: ['blue-whale', 'giant-squid'],
+    expected: [],
+  },
+  {
+    name: 'shipped ids: renamed story id fails',
+    shippedIds: ['blue-whale', 'giant-squid'],
+    packIds: ['blue-whale', 'giant-squid-renamed'],
+    expected: [
+      'shipped id "giant-squid" is missing from the packs',
+      'pack story id "giant-squid-renamed" is not in content/shipped-ids.json',
+    ],
+  },
+  {
+    name: 'shipped ids: unlisted new story id fails',
+    shippedIds: ['blue-whale', 'giant-squid'],
+    packIds: ['blue-whale', 'giant-squid', 'brand-new-story'],
+    expected: ['pack story id "brand-new-story" is not in content/shipped-ids.json'],
+  },
+];
+
+for (const testCase of shippedIdCases) {
+  const messages = checkShippedIds(testCase.shippedIds, testCase.packIds);
+  for (const needle of testCase.expected) {
+    if (!messages.some((message) => message.includes(needle))) {
+      console.error(`${testCase.name}: expected "${needle}", got:`);
+      for (const message of messages) console.error(`  - ${message}`);
+      failures += 1;
+    }
+  }
+  if (testCase.expected.length === 0 && messages.length > 0) {
+    console.error(`${testCase.name}: expected no errors, got:`);
+    for (const message of messages) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
+console.log(`shipped id checks: ${shippedIdCases.length} cases checked.`);
 
 if (failures > 0) {
   process.exit(1);
