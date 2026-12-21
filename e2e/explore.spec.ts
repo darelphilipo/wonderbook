@@ -5,13 +5,10 @@ import {
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
   markStoryRead,
-  pickSurpriseStory,
-  pickUnreadArticle,
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
 import {
-  SURPRISE_HISTORY_LIMIT,
   leastExploredCategory,
   pickSurpriseRecommendation,
   recommendStories,
@@ -1087,15 +1084,12 @@ test.describe('WonderBook explore feature', () => {
   test('Surprise Me opens a random unread story and stays Back-aware', async ({
     page,
   }) => {
-    // Pure helpers: only unread stories are picked, the read list only grows,
-    // and Surprise Me keeps its own cycle list separate from read.v1.
+    // Pure helpers: the read list only grows, and Surprise Me keeps its own
+    // cycle list separate from read.v1.
     const onlyUnread = STARTER_ARTICLES[3];
     const allButOne = STARTER_ARTICLES.filter(
       (article) => article.id !== onlyUnread.id,
     ).map((article) => article.id);
-    expect(pickUnreadArticle(allButOne, () => 0.5).id).toBe(onlyUnread.id);
-    const allIds = STARTER_ARTICLES.map((article) => article.id);
-    expect(allIds).toContain(pickUnreadArticle(allIds, () => 0.99).id);
     expect(markStoryRead(allButOne, onlyUnread.id)).toEqual([
       ...allButOne,
       onlyUnread.id,
@@ -1104,18 +1098,8 @@ test.describe('WonderBook explore feature', () => {
     expect(markStoryRead([onlyUnread.id], onlyUnread.id)).toEqual([
       onlyUnread.id,
     ]);
-    const firstPick = pickSurpriseStory([], [], () => 0);
-    expect(firstPick.nextSurpriseIds).toEqual([firstPick.article.id]);
-    const secondPick = pickSurpriseStory(
-      [],
-      firstPick.nextSurpriseIds,
-      () => 0,
-    );
-    expect(secondPick.article.id).not.toBe(firstPick.article.id);
-    const fullCycle = pickSurpriseStory(allIds, allIds, () => 0);
-    expect(fullCycle.nextSurpriseIds).toEqual([fullCycle.article.id]);
 
-    // Seed 11 read stories so the only unread one is guaranteed to open.
+    // Seed every other story as read so the only unread one opens first.
     const target = STARTER_ARTICLES[5];
     const seededRead = STARTER_ARTICLES.filter(
       (article) => article.id !== target.id,
@@ -1167,7 +1151,7 @@ test.describe('WonderBook explore feature', () => {
           ),
         ),
       )
-      .toEqual([target.id]);
+      .toEqual({ version: 2, cycle: [target.id], picks: 1 });
     await expect
       .poll(() =>
         page.evaluate(() =>
@@ -1192,6 +1176,32 @@ test.describe('WonderBook explore feature', () => {
     );
     await page.goBack();
     await expect(nextDialog).toBeHidden();
+  });
+
+  test('8 Surprise Me taps open 8 different stories and Back returns to Explore', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const surprise = shelf.locator('[data-surprise-me]');
+    const seenTitles = new Set<string>();
+
+    for (let tap = 0; tap < 8; tap += 1) {
+      await expect(surprise).toBeVisible();
+      await surprise.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      const title = (
+        await dialog.locator('#article-reader-title').innerText()
+      ).trim();
+      expect(title.length).toBeGreaterThan(0);
+      expect(seenTitles.has(title)).toBe(false);
+      seenTitles.add(title);
+      await page.goBack();
+      await expect(dialog).toBeHidden();
+      await expect(shelf).toBeVisible();
+    }
+    expect(seenTitles.size).toBe(8);
   });
 
   test('a heart tap keeps saved favorites from stories not loaded now', async ({
@@ -7458,6 +7468,86 @@ test.describe('Wonder Trail recommendation engine', () => {
     );
     expect(next.pick.article.id).not.toBe(fourth.pick.article.id);
     expect(next.nextSurpriseIds).toHaveLength(2);
+
+    // The tap count keeps counting past 5, so the 8th pick is forced again.
+    let cycle = next.nextSurpriseIds;
+    for (let pickNumber = 6; pickNumber <= 7; pickNumber += 1) {
+      cycle = pickSurpriseRecommendation(
+        signals,
+        cycle,
+        pickNumber,
+        () => 0,
+      ).nextSurpriseIds;
+    }
+    const eighth = pickSurpriseRecommendation(signals, cycle, 8, () => 0);
+    expect(eighth.pick.article.category).toBe('space');
+    expect(eighth.pick.reason).toEqual({ kind: 'newShelf', category: 'space' });
+    expect(eighth.nextSurpriseIds).toHaveLength(5);
+  });
+
+  test('Surprise Me cycles through every story without repeats', () => {
+    const signals = { readIds: [], favoriteIds: [], starIds: [] };
+    const poolSize = STARTER_ARTICLES.length;
+    let seed = 42;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let value = seed;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+
+    let cycle: string[] = [];
+    const order: string[] = [];
+    for (let pickNumber = 1; pickNumber <= poolSize; pickNumber += 1) {
+      const result = pickSurpriseRecommendation(
+        signals,
+        cycle,
+        pickNumber,
+        random,
+      );
+      cycle = result.nextSurpriseIds;
+      order.push(result.pick.article.id);
+    }
+    expect(new Set(order).size).toBe(poolSize);
+    expect(cycle).toHaveLength(poolSize);
+
+    const next = pickSurpriseRecommendation(
+      signals,
+      cycle,
+      poolSize + 1,
+      random,
+    );
+    expect(next.pick.article.id).not.toBe(order[order.length - 1]);
+    expect(next.nextSurpriseIds).toEqual([next.pick.article.id]);
+  });
+
+  test('Surprise Me shows unread stories before read ones in a cycle', () => {
+    const unread = new Set(
+      STARTER_ARTICLES.slice(0, 2).map((article) => article.id),
+    );
+    const signals = {
+      readIds: STARTER_ARTICLES.filter(
+        (article) => !unread.has(article.id),
+      ).map((article) => article.id),
+      favoriteIds: [],
+      starIds: [],
+    };
+    let cycle: string[] = [];
+    for (let pickNumber = 1; pickNumber <= 2; pickNumber += 1) {
+      const result = pickSurpriseRecommendation(
+        signals,
+        cycle,
+        pickNumber,
+        () => 0,
+      );
+      expect(unread.has(result.pick.article.id)).toBe(true);
+      cycle = result.nextSurpriseIds;
+    }
+    expect(new Set(cycle).size).toBe(2);
+    const third = pickSurpriseRecommendation(signals, cycle, 3, () => 0);
+    expect(unread.has(third.pick.article.id)).toBe(false);
+    expect(cycle).not.toContain(third.pick.article.id);
   });
 
   test('seeded local records drive picks and reason lines', async ({ page }) => {
@@ -7505,7 +7595,7 @@ test.describe('Wonder Trail recommendation engine', () => {
     }
   });
 
-  test('remembers the last 5 Surprise Me picks from storage', async ({
+  test('keeps a full Surprise Me cycle and reads old saved lists', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -7515,10 +7605,10 @@ test.describe('Wonder Trail recommendation engine', () => {
         JSON.stringify([
           'blue-whale',
           'emperor-penguin',
+          'gone-story',
           'cheetah',
           'honeybee-dance',
           'axolotl',
-          'saturn-rings',
         ]),
       );
     });
@@ -7526,35 +7616,35 @@ test.describe('Wonder Trail recommendation engine', () => {
 
     const result = await page.evaluate(async (modulePath) => {
       const mod = await import(modulePath);
-      const loaded = mod.loadRecentSurpriseIds();
-      const picked = mod.pickSurpriseFromStorage(1, () => 0);
+      const legacy = mod.loadSurpriseState();
+      const picked = mod.pickSurpriseFromStorage(() => 0);
       return {
-        limit: mod.SURPRISE_HISTORY_LIMIT,
-        loaded,
-        saved: mod.loadRecentSurpriseIds(),
+        legacy,
+        saved: mod.loadSurpriseState(),
+        stored: JSON.parse(
+          window.localStorage.getItem(mod.SURPRISE_KEY) ?? 'null',
+        ),
         pickedId: picked.pick.article.id,
         pickedReason: mod.trailReasonText(picked.pick.reason),
       };
     }, '/src/content/recommend.ts');
 
-    const seeded = [
+    const legacyCycle = [
+      'blue-whale',
       'emperor-penguin',
       'cheetah',
       'honeybee-dance',
       'axolotl',
-      'saturn-rings',
     ];
-    expect(result.limit).toBe(SURPRISE_HISTORY_LIMIT);
-    expect(result.loaded).toEqual(seeded);
-    expect(result.saved).toHaveLength(SURPRISE_HISTORY_LIMIT);
-    expect(result.saved).toEqual([
-      'cheetah',
-      'honeybee-dance',
-      'axolotl',
-      'saturn-rings',
-      result.pickedId,
-    ]);
-    expect(seeded).not.toContain(result.pickedId);
+    expect(result.legacy).toEqual({ cycleIds: legacyCycle, picks: 5 });
+    expect(legacyCycle).not.toContain(result.pickedId);
+    expect(result.saved.cycleIds).toEqual([...legacyCycle, result.pickedId]);
+    expect(result.saved.picks).toBe(6);
+    expect(result.stored).toEqual({
+      version: 2,
+      cycle: [...legacyCycle, result.pickedId],
+      picks: 6,
+    });
     expect(result.pickedReason).not.toContain('—');
   });
 
@@ -7883,7 +7973,8 @@ test.describe('Wonder Trail in the app', () => {
     const saved = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.surprise.v1') ?? '[]'),
     );
-    expect(saved).toHaveLength(1);
+    expect(saved).toMatchObject({ version: 2, picks: 1 });
+    expect(saved.cycle).toHaveLength(1);
     await page.goBack();
     await expect(surprise).toBeHidden();
     await expect(shelf).toBeVisible();

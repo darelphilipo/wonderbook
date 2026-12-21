@@ -19,7 +19,6 @@ import {
 } from './explore';
 
 export const SURPRISE_KEY = 'wonderbook.surprise.v1';
-export const SURPRISE_HISTORY_LIMIT = 5;
 export const TRAIL_RECENT_READ_LIMIT = 5;
 export const TRAIL_PICK_LIMIT = 3;
 
@@ -417,67 +416,63 @@ function safeRandomIndex(random: () => number, length: number): number {
 }
 
 /**
- * Picks the next Surprise Me story. Every 4th pick (`pickIndex % 4 === 0`)
- * comes from the least-explored shelf, and the last 5 picks never repeat.
+ * Picks the next Surprise Me story from the whole bundled pool (never the top
+ * few scored stories). The cycle shows each story once before any repeat:
+ * unread stories not yet shown come first, then any story not yet shown. A
+ * completed cycle starts fresh without repeating the last story shown. Every
+ * 4th tap (`pickNumber % 4 === 0`) comes at random from the least-explored
+ * shelf. Saved ids for stories that are gone are dropped.
  */
 export function pickSurpriseRecommendation(
   signals: TrailSignals,
-  recentIds: string[],
-  pickIndex: number = recentIds.length + 1,
+  cycleIds: string[],
+  pickNumber: number = cycleIds.length + 1,
   random: () => number = Math.random,
 ): { pick: TrailPick; nextSurpriseIds: string[] } {
-  const history = uniqueKnown(recentIds).slice(-SURPRISE_HISTORY_LIMIT);
-  const historySet = new Set(history);
+  const pool = STARTER_ARTICLES;
+  const cycle = uniqueKnown(cycleIds);
+  let baseCycle = cycle;
+  let lastShown: string | null = null;
+  if (cycle.length > 0 && cycle.length >= pool.length) {
+    lastShown = cycle[cycle.length - 1] ?? null;
+    baseCycle = [];
+  }
+
+  const shown = new Set(baseCycle);
+  if (lastShown) shown.add(lastShown);
   const read = new Set(uniqueKnown(signals.readIds));
 
-  let pool = STARTER_ARTICLES.filter(
-    (article) => !read.has(article.id) && !historySet.has(article.id),
-  );
-  if (pool.length === 0) {
-    pool = STARTER_ARTICLES.filter((article) => !historySet.has(article.id));
-  }
-  if (pool.length === 0) pool = [...STARTER_ARTICLES];
+  const unseen = pool.filter((article) => !shown.has(article.id));
+  const unseenUnread = unseen.filter((article) => !read.has(article.id));
+  let candidates =
+    unseenUnread.length > 0
+      ? unseenUnread
+      : unseen.length > 0
+        ? unseen
+        : pool;
 
   const context = buildContext(signals);
-  const everyFourth = pickIndex > 0 && pickIndex % 4 === 0;
+  const everyFourth = pickNumber > 0 && pickNumber % 4 === 0;
   let forcedShelf: ExploreCategory | null = null;
-
   if (everyFourth) {
     const least = context.leastExplored;
-    const shelfPool = pool.filter((article) => article.category === least);
+    const shelfPool = candidates.filter(
+      (article) => article.category === least,
+    );
     if (shelfPool.length > 0) {
-      pool = shelfPool;
+      candidates = shelfPool;
       forcedShelf = least;
     }
   }
 
-  if (isColdStart(signals)) {
-    const iconicPool = pool.filter((article) => article.tier === 'iconic');
-    if (iconicPool.length > 0) pool = iconicPool;
-  }
-
-  const ranked = pool
-    .map((article) => scoreArticle(article, context))
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        (ORDER.get(a.article.id) ?? 0) - (ORDER.get(b.article.id) ?? 0),
-    );
-
-  const window = ranked.slice(0, Math.min(TRAIL_PICK_LIMIT, ranked.length));
-  const chosen = window[safeRandomIndex(random, window.length)];
+  const chosen = candidates[safeRandomIndex(random, candidates.length)];
+  const pick = scoreArticle(chosen, context);
   if (forcedShelf) {
-    chosen.reason = { kind: 'newShelf', category: forcedShelf };
-  } else if (isColdStart(signals)) {
-    chosen.reason = { kind: 'newShelf', category: chosen.article.category };
+    pick.reason = { kind: 'newShelf', category: forcedShelf };
   }
 
-  const nextSurpriseIds = [
-    ...history.filter((id) => id !== chosen.article.id),
-    chosen.article.id,
-  ].slice(-SURPRISE_HISTORY_LIMIT);
-
-  return { pick: chosen, nextSurpriseIds };
+  const nextSurpriseIds = [...baseCycle, chosen.id];
+  return { pick, nextSurpriseIds };
 }
 
 /** Reads the kid's local read, heart and star signals. */
@@ -496,47 +491,81 @@ export function recommendFromStorage(
   return recommendStories(loadTrailSignals(), limit);
 }
 
-/** Last 5 Surprise Me ids from `wonderbook.surprise.v1`, known stories only. */
-export function loadRecentSurpriseIds(): string[] {
+export type SurpriseState = {
+  cycleIds: string[];
+  picks: number;
+};
+
+type SurpriseStore = {
+  version: 2;
+  cycle: string[];
+  picks: number;
+};
+
+function cleanSavedIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const ids = value.filter((id): id is string => typeof id === 'string');
+  return uniqueKnown(ids);
+}
+
+/**
+ * Reads the full Surprise Me cycle and tap count from `wonderbook.surprise.v1`.
+ * Old saved lists of ids (an array) still load as the current cycle, so no
+ * saved progress is lost.
+ */
+export function loadSurpriseState(): SurpriseState {
   try {
     const raw = window.localStorage.getItem(SURPRISE_KEY);
-    if (!raw) return [];
+    if (!raw) return { cycleIds: [], picks: 0 };
     const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const ids = parsed.filter(
-      (id): id is string => typeof id === 'string' && BY_ID.has(id),
-    );
-    return uniqueKnown(ids).slice(-SURPRISE_HISTORY_LIMIT);
+    if (Array.isArray(parsed)) {
+      const cycleIds = cleanSavedIds(parsed);
+      return { cycleIds, picks: cycleIds.length };
+    }
+    if (parsed && typeof parsed === 'object') {
+      const store = parsed as { cycle?: unknown; picks?: unknown };
+      const cycleIds = cleanSavedIds(store.cycle);
+      const picks =
+        typeof store.picks === 'number' && Number.isFinite(store.picks)
+          ? Math.max(0, Math.floor(store.picks))
+          : cycleIds.length;
+      return { cycleIds, picks };
+    }
+    return { cycleIds: [], picks: 0 };
   } catch {
-    return [];
+    return { cycleIds: [], picks: 0 };
   }
 }
 
-/** Saves the last 5 Surprise Me ids, never repeating a recent pick. */
-export function saveRecentSurpriseIds(ids: string[]): string[] {
-  const clean = uniqueKnown(ids).slice(-SURPRISE_HISTORY_LIMIT);
+/** Saves the full cycle and tap count, keeping only bundled story ids. */
+export function saveSurpriseState(state: SurpriseState): SurpriseState {
+  const cycleIds = uniqueKnown(state.cycleIds);
+  const picks = Number.isFinite(state.picks)
+    ? Math.max(0, Math.floor(state.picks))
+    : cycleIds.length;
+  const store: SurpriseStore = { version: 2, cycle: cycleIds, picks };
   try {
-    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify(clean));
+    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify(store));
   } catch {
     // Storage unavailable: keep this session usable, just do not persist.
   }
-  return clean;
+  return { cycleIds, picks };
 }
 
-/** Picks a Surprise Me story from storage and remembers the last 5 picks. */
+/** Picks a Surprise Me story from storage, saving the cycle and tap count. */
 export function pickSurpriseFromStorage(
-  pickIndex?: number,
-  random?: () => number,
+  random: () => number = Math.random,
 ): { pick: TrailPick; nextSurpriseIds: string[] } {
   const signals = loadTrailSignals();
-  const recent = loadRecentSurpriseIds();
+  const state = loadSurpriseState();
+  const pickNumber = state.picks + 1;
   const result = pickSurpriseRecommendation(
     signals,
-    recent,
-    pickIndex,
+    state.cycleIds,
+    pickNumber,
     random,
   );
-  saveRecentSurpriseIds(result.nextSurpriseIds);
+  saveSurpriseState({ cycleIds: result.nextSurpriseIds, picks: pickNumber });
   return result;
 }
 

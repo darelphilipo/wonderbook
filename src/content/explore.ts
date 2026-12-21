@@ -463,38 +463,6 @@ export function markScholarRead(ids: string[], id: string): string[] {
   return [...ids, id];
 }
 
-const SURPRISE_KEY = 'wonderbook.surprise.v1';
-
-/** Reads the Surprise Me cycle ids, dropping unknown or duplicate entries. */
-export function loadSurpriseIds(): string[] {
-  try {
-    const raw = window.localStorage.getItem(SURPRISE_KEY);
-    if (!raw) return [];
-
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-
-    const seen = new Set<string>();
-    return parsed.filter((id): id is string => {
-      if (typeof id !== 'string' || !ARTICLE_IDS.has(id) || seen.has(id)) {
-        return false;
-      }
-      seen.add(id);
-      return true;
-    });
-  } catch {
-    return [];
-  }
-}
-
-export function saveSurpriseIds(ids: string[]): void {
-  try {
-    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify(ids));
-  } catch {
-    // Storage unavailable: keep this session usable, just don't persist.
-  }
-}
-
 const STARS_KEY = 'wonderbook.stars.v1';
 
 type StarStore = {
@@ -554,49 +522,6 @@ export function earnStar(id: string): string[] {
     }
   }
   return next;
-}
-
-/**
- * Picks one unread Starter story for Surprise Me. When every story is read it
- * falls back to the whole shelf instead of ever leaving a kid with no button.
- */
-export function pickUnreadArticle(
-  readIds: string[],
-  random: () => number = Math.random,
-): ExploreArticle {
-  return pickSurpriseStory(readIds, [], random).article;
-}
-
-/**
- * Picks a Surprise Me story and updates its own cycle list (kept in
- * `wonderbook.surprise.v1` so the permanent read list never resets). Unread
- * stories outside the cycle come first, then any story outside the cycle, and
- * a finished cycle starts fresh.
- */
-export function pickSurpriseStory(
-  readIds: string[],
-  surpriseIds: string[],
-  random: () => number = Math.random,
-): { article: ExploreArticle; nextSurpriseIds: string[] } {
-  const read = new Set(readIds);
-  const cycle = new Set(surpriseIds);
-  let pool = STARTER_ARTICLES.filter(
-    (article) => !read.has(article.id) && !cycle.has(article.id),
-  );
-  let base = surpriseIds;
-  if (pool.length === 0) {
-    pool = STARTER_ARTICLES.filter((article) => !cycle.has(article.id));
-  }
-  if (pool.length === 0) {
-    pool = STARTER_ARTICLES;
-    base = [];
-  }
-  const raw = random();
-  const safe = Number.isFinite(raw)
-    ? Math.min(Math.max(raw, 0), 0.999999)
-    : 0;
-  const article = pool[Math.floor(safe * pool.length)];
-  return { article, nextSurpriseIds: [...base, article.id] };
 }
 
 export type ShelfFilter = {

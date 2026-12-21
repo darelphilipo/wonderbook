@@ -12,7 +12,7 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy bridge; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle, mute guard); 56px brass `.sound-toggle`; `RexMascot.tsx` plays `rex-pop` on pop-in.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
-- **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; CI 4 workers; smoke each push; full+APK every 5th; WCAG AA.
+- **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; smoke each push; full+APK every 5th; WCAG AA.
 - **Gates:** `verify:artifacts` checks `.so` 16 KB alignment + APK/AAB size; `audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
 - **Size Budget (T-PERF1):** `npm run build` ends with `size-limit`: JS gzip <= 250 KB, CSS gzip <= 21 KB; raise only via TASKS.md.
 
@@ -20,28 +20,30 @@
 - **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*` pads; type `14/16/19/24/32px`; 64px topbar (44px medallion, 56px controls).
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel, textSize, setupComplete }`; sets `<html data-text-size>`.
-  - `wonderbook.favorites.v1`, `wonderbook.surprise.v1`, `wonderbook.stars.v1` (`src/content/explore.ts`): favorite IDs, Surprise Me cycle IDs, saved quiz star IDs.
+  - `wonderbook.favorites.v1`, `wonderbook.stars.v1` (`src/content/explore.ts`): favorite IDs, saved quiz star IDs.
+  - `wonderbook.surprise.v1` (`recommend.ts`): `{ cycle, picks }` v2; old arrays still load.
   - `wonderbook.read.v1` / `wonderbook.scholar.v1` (`src/content/explore.ts`): finished story IDs and Scholar-version reads, only grow.
   - `wonderbook.reader.v1`: `{ scaleIndex }` (`0.9 / 1 / 1.15 / 1.3 rem`).
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest survives cold start.
   - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
-  - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints/exits; Modal focus trap, Escape, backdrop, inert; `page` keeps shell live; badges wait on blocking pop-ups.
+  - `wonderbook.readinglog.v1` (local-day, 30-day prune); `wonderbook.days.v1` (explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (reads).
+- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one Back per layer; `useBackExitGuard()` hints/exits; Modal trap/Escape/backdrop/inert; `page` keeps shell live; badges wait.
 - **Error screens (T-SAFE1):** `ErrorBoundary` wraps `App` (Rex card, reload to Explore) and reader (Back-aware message); console-only log.
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
-- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap, show `N of M` once any story read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
-- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeated fact numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
+- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap, show `N of M` once read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
+- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep color + green `Read` check; sr-only `, read`.
 - **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome; empty: shelf picks, Surprise Me, Search all stories; un-heart re-picks.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; Explore restores scroll/card place.
-- **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
-- **Notebook:** tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact, hint); Speed Animals/Dinosaurs; disabled `.wb-btn` flat; page paper; `New page` 4s note + `Open`; 12 stamps; sheets pin X, one exit only.
+- **Surprise Me:** whole-pool random; unread unseen first; full cycle; every 4th least-explored shelf.
+- **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
+- **Notebook:** tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact); Speed Animals/Dinosaurs; flat disabled buttons; page paper; `New page` note + `Open`; 12 stamps; sheets pin X, one exit.
 - **My saves & Stamps (T-FIX37b):** Card dates, top-aligned grid, eager stamps, paper viewer.
-- **Page pin (T-FIX41b):** Card-linked pages survive the 60-page trim; deleting a linked drawing warns first and clears its card picture.
-- **Fill & Redraw (T-FIX39/42):** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.
-- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset (awaits clear); credits `Story text` (60, CC BY-SA 4.0).
-- **Reading Log & Timer:** `useReadingTime` re-reads saved day on start, visible/focus, `forceTimeUp`; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens; future date resets today.
+- **Page pin:** Card-linked pages survive the 60-page trim; deleting a linked drawing warns first and clears its card picture.
+- **Fill & Redraw:** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.
+- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; credits `Story text` (60, CC BY-SA 4.0).
+- **Reading Log & Timer:** `useReadingTime` re-reads day on start/focus, `forceTimeUp`; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens; future date resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips the last story).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portals body z40; card marked seen in `dismissBadge`; stars use bundled ids.
