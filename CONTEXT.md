@@ -32,9 +32,9 @@
 - **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap, show `N of M` once any story read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeated fact numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep colour + green `Read` check; sr-only `, read`.
-- **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome back; empty shows 3 picks + Surprise Me.
+- **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome; empty: shelf picks, Surprise Me, Search all stories; un-heart re-picks.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across; Explore restores scroll/opened-card place.
-- **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
+- **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
 - **Notebook:** tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact, hint); Speed Animals/Dinosaurs; `Card saved.` scrolls in; color keeps last brush; disabled `.wb-btn` flat; page paper; `New page` 4s note + 56px `Open`; 12 stamps; badge held; sheets pin X, one exit only (X + Back).
 - **My saves & Stamps (T-FIX37b):** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Page pin (T-FIX41b):** Card-linked pages survive the 60-page trim; deleting a linked drawing warns first and clears its card picture.
@@ -44,4 +44,4 @@
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips the story just left).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; 2/4-across; badge portals body z40; card marked seen in `dismissBadge`, so unclosed ones return; stars use bundled ids.
-- **Content:** 60 reviewed CC BY-SA texts; build runs validate-content (number commas) + check-grounding.
+- **Content:** 60 reviewed CC BY-SA texts; build runs validate-content + check-grounding.

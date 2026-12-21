@@ -2994,6 +2994,115 @@ test.describe('WonderBook explore feature', () => {
     await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
   });
 
+  test('empty search on a shelf says why, keeps shelf picks and searches all stories', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const spaceChip = shelf.locator('.shelf-cat[data-category="space"]');
+    const allChip = shelf.locator('.shelf-cat[data-category="all"]');
+    await spaceChip.click();
+    await expect(spaceChip).toHaveAttribute('aria-pressed', 'true');
+
+    await search.fill('whale');
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
+      format(copy.explore.noShelfMatches, { query: 'whale', shelf: 'space' }),
+    );
+    expect(copy.explore.noShelfMatches).not.toContain('—');
+
+    // Try cards come from the shelf the kid is looking at.
+    const picks = empty.locator('[data-shelf-try-card]');
+    await expect(picks).toHaveCount(3);
+    const spaceIds = STARTER_ARTICLES.filter(
+      (article) => article.category === 'space',
+    ).map((article) => article.id);
+    const pickIds = await picks.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('data-shelf-try-card')),
+    );
+    for (const id of pickIds) expect(spaceIds).toContain(id);
+    expect(new Set(pickIds).size).toBe(3);
+
+    // The way out turns the shelf off, keeps the words and shows the matches.
+    const searchAll = empty.locator('[data-shelf-search-all]');
+    await expect(searchAll).toContainText(copy.explore.searchAllStories);
+    const box = await searchAll.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+    await searchAll.click();
+    await expect(allChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(spaceChip).toHaveAttribute('aria-pressed', 'false');
+    await expect(search).toHaveValue('whale');
+    await expect(shelf.locator('[data-article-card="blue-whale"]')).toBeVisible();
+    await expect(empty).toHaveCount(0);
+  });
+
+  test('empty search in My favorites names the filter and searches all stories', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['great-white-shark']),
+      );
+    });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const favorites = shelf.locator('.shelf__fav-filter');
+    const search = shelf.getByRole('searchbox');
+    await favorites.click();
+    await expect(favorites).toHaveAttribute('aria-pressed', 'true');
+
+    await search.fill('whale');
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
+      format(copy.explore.noFavoriteMatches, { query: 'whale' }),
+    );
+    expect(copy.explore.noFavoriteMatches).not.toContain('—');
+
+    await empty.locator('[data-shelf-search-all]').click();
+    await expect(favorites).toHaveAttribute('aria-pressed', 'false');
+    await expect(search).toHaveValue('whale');
+    await expect(shelf.locator('[data-article-card="blue-whale"]')).toBeVisible();
+    await expect(empty).toHaveCount(0);
+  });
+
+  test('un-hearting a liked story works out the picks again', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const trail = shelf.locator('[data-picked-for-you]');
+    const oldReason = format(copy.explore.trail.reasons.liked, {
+      title: 'Blue Whale',
+    });
+    await expect(trail).toBeVisible();
+    await expect(trail.locator('[data-trail-reason]').first()).toHaveText(
+      oldReason,
+    );
+
+    const heart = shelf.locator('[data-favorite-toggle="blue-whale"]');
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    // The old "Because you liked Blue Whale" line is gone and, with no hearts
+    // or reads left, so is the Picked for you row.
+    await expect(page.getByText(oldReason)).toHaveCount(0);
+    await expect(trail).toHaveCount(0);
+  });
+
   test('My favorites shows every saved story, whatever shelf was picked', async ({
     page,
   }) => {

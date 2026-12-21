@@ -112,6 +112,9 @@
     },
     "favoritesEmpty": "Tap a heart to save a story here.",
     "noResults": "Nothing found. Try one of these:",
+    "noShelfMatches": "No \"{query}\" stories in {shelf}.",
+    "noFavoriteMatches": "None of your favorites match \"{query}\".",
+    "searchAllStories": "Search all stories",
     "results": "{count} stories",
     "resultOne": "1 story",
     "welcome": {

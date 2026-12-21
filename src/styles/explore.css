@@ -669,6 +669,12 @@
   margin-top: 8px;
 }
 
+/* T-FIX33: way out of a shelf or My favorites that hides the matches. */
+.shelf__empty-search-all {
+  align-self: stretch;
+  margin-top: 8px;
+}
+
 .shelf__grid {
   display: grid;
   gap: 12px;

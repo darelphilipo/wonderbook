@@ -301,6 +301,56 @@ export function recommendStories(
   return scoreCandidates(signals).slice(0, limit);
 }
 
+/**
+ * T-FIX33: the three try cards on an empty search. They stay the kid's own
+ * picks, but when a shelf is on every card comes from that shelf, so the empty
+ * card never suggests a story the kid just filtered out.
+ */
+export function tryAgainStories(
+  signals: TrailSignals,
+  category: ExploreCategory | 'all' = 'all',
+  limit: number = TRAIL_PICK_LIMIT,
+): TrailPick[] {
+  if (limit <= 0) return [];
+  if (category === 'all') return recommendStories(signals, limit);
+
+  const picks: TrailPick[] = [];
+  const seen = new Set<string>();
+  const add = (pick: TrailPick) => {
+    if (picks.length >= limit || seen.has(pick.article.id)) return;
+    seen.add(pick.article.id);
+    picks.push(pick);
+  };
+
+  recommendStories(signals, limit * 4)
+    .filter((pick) => pick.article.category === category)
+    .forEach(add);
+  for (const article of STARTER_ARTICLES) {
+    if (picks.length >= limit) break;
+    if (article.category !== category) continue;
+    add({ article, reason: { kind: 'newShelf', category }, score: 0 });
+  }
+  return picks;
+}
+
+/**
+ * T-FIX33: true when a shown pick says `Because you liked` or `More like` the
+ * story a kid just un-hearted, so Explore works the picks out again instead of
+ * keeping a reason that names a story that is no longer liked.
+ */
+export function pickReasonNamesStory(
+  picks: TrailPick[],
+  articleId: string,
+): boolean {
+  const article = BY_ID.get(articleId);
+  if (!article) return false;
+  return picks.some(
+    (pick) =>
+      (pick.reason.kind === 'liked' || pick.reason.kind === 'likeStory') &&
+      pick.reason.title === article.title,
+  );
+}
+
 export type ExplorePicksOptions = {
   signals: TrailSignals;
   excludeIds?: readonly string[];

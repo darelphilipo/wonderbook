@@ -712,6 +712,37 @@ export function filterArticles({
   });
 }
 
+export type EmptySearchHelp =
+  | { kind: 'shelf'; category: ExploreCategory }
+  | { kind: 'favorites' };
+
+/**
+ * T-FIX33: why a search came up empty. When a shelf or My favorites is on but
+ * the same words do find stories on All, the kid gets a plain reason and a
+ * `Search all stories` way out. Null means the words find nothing anywhere, so
+ * the calm "Nothing found" note stays.
+ */
+export function emptySearchHelp({
+  query,
+  category,
+  favoritesOnly,
+  readingLevel,
+}: ShelfFilter): EmptySearchHelp | null {
+  if (!query.trim()) return null;
+  if (category === 'all' && !favoritesOnly) return null;
+  const anywhere = filterArticles({
+    query,
+    category: 'all',
+    favoritesOnly: false,
+    favorites: [],
+    readingLevel,
+  });
+  if (anywhere.length === 0) return null;
+  if (favoritesOnly) return { kind: 'favorites' };
+  if (category === 'all') return null;
+  return { kind: 'shelf', category };
+}
+
 export function countByCategory(category: ExploreCategory): number {
   return STARTER_ARTICLES.filter((article) => article.category === category)
     .length;

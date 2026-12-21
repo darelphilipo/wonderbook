@@ -40,6 +40,7 @@ import {
   countByCategory,
   countReadByCategory,
   earnStar,
+  emptySearchHelp,
   filterArticles,
   hasEarnedStar,
   loadFavorites,
@@ -65,9 +66,10 @@ import {
   explainStory,
   explorePicks,
   loadTrailSignals,
+  pickReasonNamesStory,
   pickSurpriseFromStorage,
-  recommendStories,
   trailReasonText,
+  tryAgainStories,
   type TrailPick,
 } from '../content/recommend';
 import { copy, format } from '../i18n';
@@ -286,10 +288,27 @@ export function ExploreShelf({
     setPickRound((round) => round + 1);
   }, []);
 
-  // Empty search suggestions stay available to a new kid too (T-FIX17).
+  // T-FIX33: an empty search on a shelf or in My favorites says why and offers
+  // a way back to All, but only when the same words do find stories there.
+  const emptyHelp = useMemo(
+    () =>
+      results.length === 0
+        ? emptySearchHelp({
+            query,
+            category,
+            favoritesOnly,
+            favorites,
+            readingLevel,
+          })
+        : null,
+    [results.length, query, category, favoritesOnly, favorites, readingLevel],
+  );
+
+  // Empty search suggestions stay available to a new kid too (T-FIX17), and
+  // T-FIX33 keeps them on the shelf the kid is looking at.
   const tryPicks = useMemo(
-    () => recommendStories(trailSignals, TRAIL_PICK_LIMIT),
-    [trailSignals],
+    () => tryAgainStories(trailSignals, category, TRAIL_PICK_LIMIT),
+    [trailSignals, category],
   );
 
   const hasFilter =
@@ -435,6 +454,20 @@ export function ExploreShelf({
     setFavorites(next);
     playSound(wasSaved ? 'favorite-off' : 'favorite-on');
     void hapticTap();
+    // T-FIX33: a pick that says "Because you liked <story>" must not keep the
+    // name of a story the kid just un-hearted, so the row is worked out again.
+    if (wasSaved && pickReasonNamesStory(pickedForYou, id)) nextPickRound();
+  };
+
+  // T-FIX33: the way out of a shelf or My favorites that hides the matches.
+  // The words the kid typed stay, so the results they wanted appear at once.
+  const searchAllStories = () => {
+    playSound('tap');
+    void hapticTap();
+    setCategory('all');
+    setFavoritesOnly(false);
+    nextPickRound();
+    searchRef.current?.focus();
   };
 
   const clearSearch = () => {
@@ -773,11 +806,37 @@ export function ExploreShelf({
       {results.length === 0 ? (
         <div className="shelf__empty" data-shelf-empty>
           <RexMascot pose="magnifying" className="rex--empty" />
-          <p>
+          <p data-shelf-empty-note>
             {favoritesOnly && !query && category === 'all'
               ? copy.explore.favoritesEmpty
-              : copy.explore.noResults}
+              : emptyHelp?.kind === 'favorites'
+                ? format(copy.explore.noFavoriteMatches, {
+                    query: query.trim(),
+                  })
+                : emptyHelp?.kind === 'shelf'
+                  ? format(copy.explore.noShelfMatches, {
+                      query: query.trim(),
+                      shelf: copy.explore.categories[
+                        emptyHelp.category
+                      ].toLowerCase(),
+                    })
+                  : copy.explore.noResults}
           </p>
+          {emptyHelp && (
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost shelf__empty-search-all"
+              data-shelf-search-all
+              onClick={searchAllStories}
+            >
+              <MagnifyingGlass
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.explore.searchAllStories}</span>
+            </button>
+          )}
           {tryPicks.length > 0 && (
             <div className="shelf__try" data-shelf-try>
               <ul className="shelf__try-list">
