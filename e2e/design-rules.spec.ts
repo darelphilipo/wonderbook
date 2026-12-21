@@ -25,7 +25,44 @@ const EXIT_SELECTOR = [
   '[data-days-old-back]',
   '[data-days-old-close]',
   '[data-trophies-back]',
+  '[data-notebook-entries-back]',
+  '[data-notebook-stamps-back]',
+  '[data-notebook-drawing-back]',
+  '[data-parents-back]',
   '[data-error-action="app"]',
+].join(', ');
+
+/** Every tappable control the tap-guard check watches. */
+const TAP_SELECTOR = [
+  'button',
+  'a[href]',
+  'input',
+  'select',
+  'textarea',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="tab"]',
+  '[role="switch"]',
+  '[role="checkbox"]',
+  '[role="radio"]',
+  '[role="menuitem"]',
+].join(', ');
+
+/** Visible controls and form labels the close X must never cover. */
+const NEARBY_SELECTOR = [
+  'button',
+  'a[href]',
+  'input',
+  'select',
+  'textarea',
+  '[role="switch"]',
+  '[role="checkbox"]',
+  '[role="radio"]',
+  '[role="button"]',
+  'label',
+  'legend',
+  '.notebook__field-label',
+  '.setup__legend',
 ].join(', ');
 
 /** Button labels that also act as an exit, read from en.json. */
@@ -46,6 +83,7 @@ type Scan = {
   smallText: string[];
   smallTargets: string[];
   exits: string[];
+  disabledLooks: string[];
   text: string;
 };
 
@@ -96,10 +134,27 @@ async function scan(page: Page, rootSelector: string): Promise<Scan> {
         .filter((el) => el.matches(exitSelector) || labels.includes((el.textContent || '').trim()))
         .map(label);
 
+      // T-QA2: disabled .wb-btn controls must look faded and flat, never
+      // tappable with a press shadow.
+      const disabledLooks = new Set<string>();
+      for (const el of root.querySelectorAll(
+        '.wb-btn:disabled, .wb-btn[aria-disabled="true"]',
+      )) {
+        if (!shown(el)) continue;
+        const style = getComputedStyle(el);
+        const opacity = parseFloat(style.opacity);
+        if (!(opacity <= 0.6) || style.boxShadow !== 'none') {
+          disabledLooks.add(
+            `${label(el)} opacity ${opacity} shadow ${style.boxShadow}`,
+          );
+        }
+      }
+
       return {
         smallText: [...smallText],
         smallTargets: [...smallTargets],
         exits,
+        disabledLooks: [...disabledLooks],
         text: (root as HTMLElement).innerText,
       };
     },
@@ -113,12 +168,212 @@ async function scan(page: Page, rootSelector: string): Promise<Scan> {
   );
 }
 
+/**
+ * T-QA2 tap guard: every visible control on the screen must be the top element
+ * at its own center, so no floating card, bar or layer silently eats a tap.
+ */
+async function expectTapsClear(page: Page, screen: string): Promise<void> {
+  const blocked = await page.evaluate((controlSelector) => {
+    const clipRect = (el: Element): DOMRect | null => {
+      const r = el.getBoundingClientRect();
+      let left = Math.max(r.left, 0);
+      let top = Math.max(r.top, 0);
+      let right = Math.min(r.right, window.innerWidth);
+      let bottom = Math.min(r.bottom, window.innerHeight);
+      for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        const clipX = style.overflowX !== 'visible';
+        const clipY = style.overflowY !== 'visible';
+        if (!clipX && !clipY) continue;
+        const nr = node.getBoundingClientRect();
+        if (clipX) {
+          left = Math.max(left, nr.left);
+          right = Math.min(right, nr.right);
+        }
+        if (clipY) {
+          top = Math.max(top, nr.top);
+          bottom = Math.min(bottom, nr.bottom);
+        }
+      }
+      if (right - left <= 1 || bottom - top <= 1) return null;
+      return new DOMRect(left, top, right - left, bottom - top);
+    };
+    const label = (el: Element) =>
+      (el.getAttribute('aria-label') || el.textContent || el.tagName)
+        .trim()
+        .replace(/\s+/g, ' ')
+        .slice(0, 40);
+    const blocked = new Set<string>();
+    for (const el of document.querySelectorAll(controlSelector)) {
+      if (el.closest('[inert], [aria-hidden="true"]')) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const box = el.getBoundingClientRect();
+      if (box.width <= 2 || box.height <= 2) continue;
+      const visible = clipRect(el);
+      if (!visible) continue;
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+      if (cx < visible.left || cx > visible.right || cy < visible.top || cy > visible.bottom) {
+        continue;
+      }
+      const hit = document.elementFromPoint(cx, cy);
+      if (hit && (hit === el || el.contains(hit))) continue;
+      // Content can sit under pinned app chrome (for example the bottom tab
+      // bar) until the page scrolls. Skip only when the covering layer is
+      // fixed/sticky chrome and the control can still be scrolled into view.
+      let cover: Element | null = null;
+      if (hit) {
+        for (let node: Element | null = hit; node && node !== document.body; node = node.parentElement) {
+          const pos = getComputedStyle(node).position;
+          if ((pos === 'fixed' || pos === 'sticky') && !node.contains(el)) {
+            cover = node;
+            break;
+          }
+        }
+      }
+      let canScroll = document.scrollingElement
+        ? document.scrollingElement.scrollHeight > window.innerHeight + 1
+        : false;
+      if (cover && !canScroll) {
+        for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+          const style = getComputedStyle(node);
+          if (
+            /(auto|scroll)/.test(style.overflowY) &&
+            node.scrollHeight > node.clientHeight + 1
+          ) {
+            canScroll = true;
+            break;
+          }
+        }
+      }
+      if (cover && canScroll) continue;
+      blocked.add(`"${label(el)}" hit ${hit ? `"${label(hit)}"` : 'nothing'}`);
+    }
+    return [...blocked];
+  }, TAP_SELECTOR);
+  expect.soft(blocked, `Controls covered on ${screen}`).toEqual([]);
+}
+
+/**
+ * T-QA2 close-X guard: in a sheet or story, after scrolling to the top, middle
+ * and bottom, the pinned exit control never overlaps another tappable control
+ * or form label.
+ */
+async function expectExitClear(
+  page: Page,
+  screen: string,
+  exitSelector: string,
+  scrollSelector: string,
+): Promise<void> {
+  const overlaps = await page.evaluate(
+    ({ exitSelector, scrollSelector, nearbySelector }) => {
+      const exit = document.querySelector(exitSelector);
+      const scroller = document.querySelector(scrollSelector);
+      if (!exit) return [`missing exit ${exitSelector}`];
+      if (!scroller) return [`missing scroller ${scrollSelector}`];
+      const dialog = exit.closest('[role="dialog"]');
+      const label = (el: Element) =>
+        (el.getAttribute('aria-label') || el.textContent || el.tagName)
+          .trim()
+          .replace(/\s+/g, ' ')
+          .slice(0, 32);
+      const clipRect = (el: Element): DOMRect | null => {
+        const r = el.getBoundingClientRect();
+        let left = Math.max(r.left, 0);
+        let top = Math.max(r.top, 0);
+        let right = Math.min(r.right, window.innerWidth);
+        let bottom = Math.min(r.bottom, window.innerHeight);
+        for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+          const style = getComputedStyle(node);
+          const clipX = style.overflowX !== 'visible';
+          const clipY = style.overflowY !== 'visible';
+          if (!clipX && !clipY) continue;
+          const nr = node.getBoundingClientRect();
+          if (clipX) {
+            left = Math.max(left, nr.left);
+            right = Math.min(right, nr.right);
+          }
+          if (clipY) {
+            top = Math.max(top, nr.top);
+            bottom = Math.min(bottom, nr.bottom);
+          }
+        }
+        if (right - left <= 1 || bottom - top <= 1) return null;
+        return new DOMRect(left, top, right - left, bottom - top);
+      };
+      const max = Math.max(
+        0,
+        scroller.scrollHeight - (scroller as HTMLElement).clientHeight,
+      );
+      const overlaps = new Set<string>();
+      for (const top of [0, Math.round(max / 2), max]) {
+        (scroller as HTMLElement).scrollTop = top;
+        const exitBox = clipRect(exit);
+        if (!exitBox) continue;
+        for (const el of document.querySelectorAll(nearbySelector)) {
+          if (el === exit || exit.contains(el) || el.contains(exit)) continue;
+          if (el.closest('[inert], [aria-hidden="true"]')) continue;
+          if (dialog && !dialog.contains(el)) continue;
+          if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          const box = clipRect(el);
+          if (!box) continue;
+          const w =
+            Math.min(exitBox.right, box.right) - Math.max(exitBox.left, box.left);
+          const h =
+            Math.min(exitBox.bottom, box.bottom) - Math.max(exitBox.top, box.top);
+          if (w > 1 && h > 1) {
+            overlaps.add(`${label(el)} overlaps at scroll ${top}`);
+          }
+        }
+      }
+      (scroller as HTMLElement).scrollTop = 0;
+      return [...overlaps];
+    },
+    { exitSelector, scrollSelector, nearbySelector: NEARBY_SELECTOR },
+  );
+  expect.soft(overlaps, `Close X overlap in ${screen}`).toEqual([]);
+}
+
 function expectCleanScreen(result: Scan) {
   expect.soft(result.smallText, `Kid text under ${MIN_TEXT_PX}px`).toEqual([]);
   expect.soft(result.smallTargets, `Kid controls under ${MIN_TARGET_PX}px`).toEqual([]);
+  expect.soft(result.disabledLooks, 'Disabled buttons look tappable').toEqual([]);
   expect.soft(result.text, 'Em dash in Kid Mode').not.toContain('—');
   expect.soft(result.text, 'Parent copy in Kid Mode').not.toMatch(PARENT_COPY);
   expect.soft(result.text, 'Desktop words in Kid Mode').not.toMatch(DESKTOP_WORDS);
+}
+
+const PINNED_THUMB =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+/** Seed one saved drawing page in IndexedDB before opening My saves. */
+async function seedSavedDrawing(page: Page): Promise<void> {
+  await page.evaluate(async (thumbnail) => {
+    await new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open('wonderbook-notebook', 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains('pages')) {
+          const store = db.createObjectStore('pages', { keyPath: 'id' });
+          store.createIndex('createdAt', 'createdAt');
+        }
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction('pages', 'readwrite');
+        tx.objectStore('pages').put({
+          id: 'page-qa2',
+          createdAt: 3000,
+          thumbnail,
+          paper: '#fffdf7',
+          strokes: [],
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  }, PINNED_THUMB);
 }
 
 test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
@@ -175,10 +430,12 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
   test('Explore shelf and empty search follow the rules', async ({ page }) => {
     expectCleanScreen(await scan(page, '.app-shell'));
+    await expectTapsClear(page, 'Explore');
 
     await page.getByRole('searchbox').fill('xyzzy');
     await expect(page.locator('[data-shelf-empty]')).toBeVisible();
     expectCleanScreen(await scan(page, '.app-shell'));
+    await expectTapsClear(page, 'empty search');
   });
 
   test('story reader follows the rules, with one exit and a short line length', async ({
@@ -186,6 +443,27 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   }) => {
     await page.locator('[data-article-open]').first().click();
     const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expectTapsClear(page, 'story reader');
+    await expectExitClear(
+      page,
+      'story reader',
+      '[data-reader-back]',
+      '[role="dialog"] .modal__body',
+    );
+
+    // T-QA2: story photo zoom has one exit and every control is tappable.
+    await page.locator('[data-reader-photo-open]').click();
+    const lightbox = page.locator('[data-photo-lightbox]');
+    await expect(lightbox).toBeVisible();
+    const zoomResult = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(zoomResult);
+    expect
+      .soft(zoomResult.exits, 'Exactly one exit in photo zoom')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'story photo zoom');
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
     await expect(dialog).toBeVisible();
 
     // Answer one quiz question so the feedback and Next button are checked too.
@@ -219,6 +497,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const result = await scan(page, '[role="dialog"][aria-modal="true"]');
     expectCleanScreen(result);
     expect.soft(result.exits, 'Exactly one exit in Days Old').toHaveLength(1);
+    await expectTapsClear(page, 'Days Old');
 
     await page.goBack();
     await expect(page.locator('[data-days-old]')).toBeHidden();
@@ -339,6 +618,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const result = await scan(page, '[role="dialog"]');
     expectCleanScreen(result);
     expect.soft(result.exits, 'Exactly one exit in My Trophies').toHaveLength(1);
+    await expectTapsClear(page, 'My Trophies');
 
     await page.goBack();
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
@@ -348,6 +628,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.locator('[data-tab="notebook"]').first().click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     expectCleanScreen(await scan(page, '.app-shell'));
+    await expectTapsClear(page, 'Field Notebook');
   });
 
   test('both fact card sheets keep exactly one exit', async ({ page }) => {
@@ -359,11 +640,24 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const sheet = page.locator('.overlay__panel--sheet');
     await expect(sheet).toBeVisible();
 
+    // Clear the name so the disabled Save look is checked too.
+    const storySave = sheet.locator('[data-story-fact-card-save]');
+    await sheet.locator('[data-story-fact-card-name]').fill('');
+    await expect(storySave).toBeDisabled();
+    await expect(storySave).toHaveCSS('box-shadow', 'none');
+
     const storyResult = await scan(page, '.overlay__panel--sheet');
     expectCleanScreen(storyResult);
     expect
       .soft(storyResult.exits, 'Exactly one exit in the story fact card')
       .toHaveLength(1);
+    await expectTapsClear(page, 'story fact card sheet');
+    await expectExitClear(
+      page,
+      'story fact card sheet',
+      '.overlay__panel--sheet [data-overlay-close]',
+      '.overlay__sheet-body',
+    );
 
     await page.goBack();
     await expect(sheet).toBeHidden();
@@ -383,6 +677,13 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect
       .soft(notebookResult.exits, 'Exactly one exit in the notebook fact card')
       .toHaveLength(1);
+    await expectTapsClear(page, 'notebook fact card sheet');
+    await expectExitClear(
+      page,
+      'notebook fact card sheet',
+      '.overlay__panel--sheet [data-overlay-close]',
+      '.overlay__sheet-body',
+    );
 
     await page.goBack();
     await expect(cardForm).toBeHidden();
@@ -468,5 +769,138 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.locator('[data-tab="notebook"]').first().click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     expect(await lowestAtEnd('.content')).toBeLessThan(limit);
+  });
+
+  test('a new badge card over an open story stays tappable with one exit', async ({
+    page,
+  }) => {
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.reload();
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+
+    await page.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expectTapsClear(page, 'open story with a new badge card');
+
+    const result = await scan(page, '[role="dialog"]');
+    expect
+      .soft(result.exits, 'Exactly one exit with a badge card over a story')
+      .toHaveLength(1);
+
+    // A real tap closes the floating badge card while the story stays open.
+    await badge.locator('[data-badge-dismiss]').click();
+    await expect(badge).toBeHidden();
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  test('My stamps, My saves and the drawing preview follow the rules', async ({
+    page,
+  }) => {
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({
+          version: 1,
+          cards: [
+            {
+              id: 'card-qa2',
+              title: 'Snow Leopard',
+              size: 2,
+              habitat: 'High mountains',
+              funFact: 'It can leap far across the rocks.',
+              createdAt: 1000,
+            },
+          ],
+        }),
+      );
+    });
+    await page.locator('[data-tab="notebook"]').first().click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await seedSavedDrawing(page);
+
+    // My stamps: one Back exit and every visible control is tappable.
+    await page.locator('[data-notebook-stamps]').click();
+    const stamps = page.locator('[data-notebook-stamps-panel]');
+    await expect(stamps).toBeVisible();
+    const stampsResult = await scan(
+      page,
+      '[role="dialog"][aria-modal="true"]',
+    );
+    expectCleanScreen(stampsResult);
+    expect
+      .soft(stampsResult.exits, 'Exactly one exit in My stamps')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'My stamps');
+    await page.goBack();
+    await expect(stamps).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    // My saves: saved card and drawing, one Back exit, every control tappable.
+    await page.locator('[data-notebook-entries]').click();
+    const entries = page.locator('[data-notebook-entries-panel]');
+    await expect(entries).toBeVisible();
+    await expect(page.locator('[data-entry-card="card-qa2"]')).toBeVisible();
+    const entriesResult = await scan(
+      page,
+      '[role="dialog"][aria-modal="true"]',
+    );
+    expectCleanScreen(entriesResult);
+    expect
+      .soft(entriesResult.exits, 'Exactly one exit in My saves')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'My saves');
+
+    // Saved drawing preview: one Back exit and every control is tappable.
+    await page.locator('[data-entry-drawing-open="page-qa2"]').click();
+    const viewer = page.locator('[data-notebook-drawing-viewer]');
+    await expect(viewer).toBeVisible();
+    const viewerResult = await scan(
+      page,
+      '[role="dialog"][aria-modal="true"]',
+    );
+    expectCleanScreen(viewerResult);
+    expect
+      .soft(viewerResult.exits, 'Exactly one exit in the drawing preview')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'saved drawing preview');
+    await page.goBack();
+    await expect(viewer).toBeHidden();
+    await expect(entries).toBeVisible();
+    await page.goBack();
+    await expect(entries).toBeHidden();
+  });
+
+  test("Parents' Corner gate has one exit and every control is tappable", async ({
+    page,
+  }) => {
+    await page
+      .getByRole('button', { name: copy.parents.open })
+      .click();
+    const dialog = page.locator('[role="dialog"][aria-modal="true"]');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-gate-locked]')).toBeVisible();
+
+    const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(result);
+    expect
+      .soft(result.exits, "Exactly one exit in the Parents' Corner gate")
+      .toHaveLength(1);
+    await expectTapsClear(page, "Parents' Corner gate");
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 });
