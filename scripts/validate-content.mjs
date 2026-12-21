@@ -23,6 +23,11 @@
  *      quiz or `guess` answers in one slot, a `guess` question never repeats a
  *      quiz question, and a quiz answer with a number needs number choices.
  *   6. Metric units only: no mph, miles, feet, foot, ft, pounds or lb.
+ *   7. US spelling & word check (T-CONTENT2b-2): every lowercase kid-text
+ *      word must be known to `dictionary-en` (plurals and 's match their base)
+ *      or listed in content/words-ok.txt; science terms in
+ *      content/words-scholar.txt are allowed only in scholarBody, and title /
+ *      word_to_know terms count as taught.
  *
  * Usage: node scripts/validate-content.mjs [--root <dir>]
  * Wired into `npm run build` as a hard gate (exit code 1 on any failure).
@@ -32,6 +37,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { syllable } from 'syllable';
+import nspell from 'nspell';
+import dictionaryEn from 'dictionary-en';
 
 function parseRoot() {
   const index = process.argv.indexOf('--root');
@@ -47,6 +54,8 @@ const ARTICLES_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'articles');
 const ATTRIBUTION_PATH = path.join(ARTICLES_MEDIA_DIR, 'attribution.json');
 const PACKS_DIR = path.join(ROOT, 'public', 'packs');
 const I18N_PATH = path.join(ROOT, 'src', 'i18n', 'en.json');
+const WORDS_OK_PATH = path.join(ROOT, 'content', 'words-ok.txt');
+const WORDS_SCHOLAR_PATH = path.join(ROOT, 'content', 'words-scholar.txt');
 
 const errors = [];
 const stats = {
@@ -58,6 +67,88 @@ const stats = {
 
 function error(scope, message) {
   errors.push(`[${scope}] ${message}`);
+}
+
+// ------------------------------------------- US spelling & word check
+const spell = nspell(dictionaryEn);
+const spellCache = new Map();
+const WORD_TOKEN_RE = /(?<![A-Za-z0-9])[A-Za-z]+(?:['\u2019][A-Za-z]+)*(?![A-Za-z0-9])/g;
+
+function readWordList(filePath, scope) {
+  const words = new Set();
+  if (!fs.existsSync(filePath)) {
+    error(scope, `missing ${path.relative(ROOT, filePath)}`);
+    return words;
+  }
+  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  lines.forEach((line, index) => {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    if (!/^[a-z]+$/.test(trimmed)) {
+      error(scope, `line ${index + 1} must be one lowercase word, got "${trimmed}"`);
+      return;
+    }
+    words.add(trimmed);
+  });
+  return words;
+}
+
+const WORDS_OK = readWordList(WORDS_OK_PATH, 'words-ok');
+const WORDS_SCHOLAR = readWordList(WORDS_SCHOLAR_PATH, 'words-scholar');
+
+/** Base words to try: the word, its possessive, and common plural forms. */
+function wordBases(word) {
+  const normalized = word.toLowerCase().replace(/\u2019/g, "'");
+  const bases = new Set([normalized]);
+  if (normalized.endsWith("'s")) bases.add(normalized.slice(0, -2));
+  for (const base of [...bases]) {
+    if (base.endsWith('s')) {
+      bases.add(base.slice(0, -1));
+      if (base.endsWith('es')) bases.add(base.slice(0, -2));
+      if (base.endsWith('ies')) bases.add(`${base.slice(0, -3)}y`);
+    }
+    if (base.endsWith('ves')) {
+      bases.add(`${base.slice(0, -3)}f`);
+      bases.add(`${base.slice(0, -3)}fe`);
+    }
+  }
+  bases.delete('');
+  return [...bases];
+}
+
+function isSpellKnown(candidate) {
+  if (!spellCache.has(candidate)) {
+    spellCache.set(candidate, spell.correct(candidate));
+  }
+  return spellCache.get(candidate);
+}
+
+function addAllowedWordBases(set, text) {
+  if (typeof text !== 'string') return;
+  for (const raw of text.match(WORD_TOKEN_RE) ?? []) {
+    for (const base of wordBases(raw)) set.add(base);
+  }
+}
+
+function collectTaughtBases(article) {
+  const taught = new Set();
+  addAllowedWordBases(taught, article.title);
+  const glossaryRaw = article.word_to_know ?? article.glossary;
+  const glossary = Array.isArray(glossaryRaw)
+    ? glossaryRaw
+    : glossaryRaw && typeof glossaryRaw === 'object'
+      ? [glossaryRaw]
+      : [];
+  for (const item of glossary) {
+    const term =
+      typeof item === 'string'
+        ? item
+        : item && typeof item === 'object'
+          ? item.word ?? item.term
+          : null;
+    addAllowedWordBases(taught, term);
+  }
+  return taught;
 }
 
 function readJson(filePath, scope) {
@@ -610,6 +701,61 @@ export function checkAnswerSpread(articles, scope = 'pack') {
   return messages;
 }
 
+function checkStoryWords(scope, article, body, glance, taught) {
+  const explorerText = [];
+  addText(explorerText, 'hook', article.hook ?? '');
+  addText(explorerText, 'body', body ?? '');
+  addText(explorerText, 'chunk_headings', article.chunk_headings ?? []);
+  addText(explorerText, 'facts', article.facts ?? []);
+  addText(explorerText, 'at_a_glance', glance ?? []);
+  addText(explorerText, 'quiz', article.quiz ?? []);
+  addText(explorerText, 'guess', article.guess ?? {});
+  addText(explorerText, 'size_it_up', article.size_it_up ?? '');
+  addText(explorerText, 'weird_but_true', article.weird_but_true ?? '');
+  addText(explorerText, 'mystery', article.mystery ?? '');
+
+  for (const [field, text] of explorerText) {
+    const seen = new Set();
+    for (const rawToken of text.match(WORD_TOKEN_RE) ?? []) {
+      if (/^[A-Z]/.test(rawToken)) continue;
+      const word = rawToken.toLowerCase().replace(/\u2019/g, "'");
+      if (seen.has(word)) continue;
+      seen.add(word);
+      const bases = wordBases(word);
+      if (bases.some(isSpellKnown)) continue;
+      if (bases.some((base) => taught.has(base))) continue;
+      if (bases.some((base) => WORDS_OK.has(base))) continue;
+      if (bases.some((base) => WORDS_SCHOLAR.has(base))) {
+        error(
+          scope,
+          `${field} uses "${word}", which is in content/words-scholar.txt and only allowed in scholarBody`,
+        );
+        continue;
+      }
+      error(
+        scope,
+        `${field} uses the unknown word "${word}"; use US spelling, add a real word to content/words-ok.txt, or teach it in the title or word_to_know`,
+      );
+    }
+  }
+
+  const scholarSeen = new Set();
+  for (const rawToken of (article.scholarBody ?? '').match(WORD_TOKEN_RE) ?? []) {
+    if (/^[A-Z]/.test(rawToken)) continue;
+    const word = rawToken.toLowerCase().replace(/\u2019/g, "'");
+    if (scholarSeen.has(word)) continue;
+    scholarSeen.add(word);
+    const bases = wordBases(word);
+    if (bases.some(isSpellKnown)) continue;
+    if (bases.some((base) => taught.has(base))) continue;
+    if (bases.some((base) => WORDS_OK.has(base) || WORDS_SCHOLAR.has(base))) continue;
+    error(
+      scope,
+      `scholarBody uses the unknown word "${word}"; use US spelling, add it to content/words-ok.txt, or add a science term to content/words-scholar.txt`,
+    );
+  }
+}
+
 function validateArticle(article, index, context) {
   const baseScope = `pack:${context.pack}`;
   if (!article || typeof article !== 'object' || Array.isArray(article)) {
@@ -888,6 +1034,9 @@ function validateArticle(article, index, context) {
       );
     }
   }
+
+  // US spelling and dictionary/word-list check (T-CONTENT2b-2).
+  checkStoryWords(scope, article, body, glance, collectTaughtBases(article));
 
   // Every pack article needs a real bundled plate + attribution record.
   const photoFile = isNonEmptyString(article.photo)

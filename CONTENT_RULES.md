@@ -16,6 +16,8 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 ## 2. Target Audience & Editorial Tone (Ages 6–12)
 
 - **Language:** Clear, warm **US English** (e.g., *color*, *meters/feet*, *favorite*).
+- **US Spelling Only:** Always use US spellings (for example *color*, *gray*, *center*). Never add UK spellings (*colour*, *grey*, *centre*) to either word list.
+- **Word Check:** Every lowercase word in Explorer text (`hook`, `body`, `chunk_headings`, `facts`, `at_a_glance`, `quiz`, `guess`, `size_it_up`, `weird_but_true`, `mystery`) must come from the dictionary (`dictionary-en`), `content/words-ok.txt`, the story's title or its `word_to_know` list. Science and history terms in `content/words-scholar.txt` are allowed only in `scholarBody`. Plurals and `'s` match their base word, and words that start with a capital letter (names) are ignored.
 - **Zero Em Dashes:** Never use the em dash character (`—`) anywhere in Kid Mode copy (`title`, `hook`, `body`, `scholarBody`, `facts`, `word_to_know`, `mystery`, `quiz`). Use commas, periods, or parentheses instead.
 - **Fact-Grounding:** Every number, date, location, and claim in `at_a_glance`, `body`, `scholarBody`, `facts`, and `quiz` must appear in the cached Wikipedia source text. Do not invent facts or exaggerate numbers.
 - **No Homework Voice:** Lead with wonder, concrete comparisons (e.g., *"longer than three school buses"*), and surprising twists.

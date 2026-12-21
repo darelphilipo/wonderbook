@@ -1,0 +1,7 @@
+{
+  "description": "Explorer text uses UK spelling (colour) not in the dictionary",
+  "expected_error": "colour",
+  "overrides": {
+    "body": "A blue whale is the biggest animal on Earth. It is longer than three school buses in a row. Its heart is about the size of a small car. It lives in the open ocean and its colour is blue.\n\nA blue whale eats tiny animals called krill. It takes in a huge mouthful of water. Then it pushes the water out through baleen. The baleen keeps the krill inside like a strainer. A blue whale can eat thousands of krill in one day.\n\nBlue whales talk with deep, low sounds. Their calls carry across whole oceans. People still do not know why they sing. Every blue whale has a unique song."
+  }
+}

@@ -27,6 +27,8 @@ const BAD_FIXTURES = [
   'bad-search-words-count.json',
   'bad-search-words-digit.json',
   'bad-word-to-know-count.json',
+  'bad-us-spelling.json',
+  'bad-unknown-explorer-word.json',
 ];
 
 const base = JSON.parse(fs.readFileSync(BASE_PATH, 'utf8'));
