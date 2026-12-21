@@ -89,6 +89,7 @@ type SeededPage = {
   id: string;
   createdAt: number;
   thumbnail: string;
+  paper?: string;
 };
 
 /** Seed saved drawing pages directly in IndexedDB before opening My saves. */
@@ -112,13 +113,39 @@ async function seedSavedPages(
         const tx = db.transaction('pages', 'readwrite');
         const store = tx.objectStore('pages');
         for (const row of pages) {
-          store.put({ ...row, paper: '#fffdf7', strokes: [] });
+          store.put({ ...row, paper: row.paper ?? '#fffdf7', strokes: [] });
         }
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       };
     });
   }, rows);
+}
+
+/** Seed the shared cards, open the notebook, add saved pages and open My saves. */
+async function openEntriesWithPages(
+  page: Page,
+  rows: SeededPage[],
+): Promise<void> {
+  await seedKidMode(page);
+  await page.addInitScript((cards) => {
+    if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+    window.localStorage.setItem(
+      'wonderbook.cards.v1',
+      JSON.stringify({ version: 1, cards }),
+    );
+  }, savedEntries);
+  await page.goto('/');
+  await page
+    .getByRole('navigation', { name: copy.tabs.label })
+    .getByRole('button', { name: copy.tabs.notebook.label })
+    .click();
+  await expect(page.locator('[data-notebook]')).toHaveAttribute(
+    'data-notebook-migrated',
+    'true',
+  );
+  await seedSavedPages(page, rows);
+  await page.locator('[data-notebook-entries]').click();
 }
 
 async function readSavedPageIds(page: Page): Promise<string[]> {
@@ -2237,6 +2264,147 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     ).toHaveCount(STARTER_ARTICLES.length);
     await expect(dialog.locator('.stamps__item img')).toHaveCount(0);
     await expect(dialog).toContainText(copy.notebook.stampsHint);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Fact cards show their saved date beside the title', async ({
+    page,
+  }) => {
+    await openSavedEntries(page);
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(dialog).toBeVisible();
+
+    const fmt = (ms: number) =>
+      new Date(ms).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      });
+    for (const [id, createdAt] of [
+      ['card-1', 1000],
+      ['card-2', 2000],
+    ] as const) {
+      const card = page.locator(`[data-entry-card="${id}"]`);
+      const date = card.locator('[data-entry-card-date]');
+      await expect(date).toBeVisible();
+      await expect(date).toHaveText(fmt(createdAt));
+      await expect(date).toHaveText(/^[A-Z][a-z]{2} \d{1,2}$/);
+      // Same top line as the card title, on the right like drawings.
+      const titleBox = await card
+        .locator('.entries__card-title')
+        .boundingBox();
+      const dateBox = await date.boundingBox();
+      expect(titleBox).not.toBeNull();
+      expect(dateBox).not.toBeNull();
+      expect(Math.abs(titleBox!.y - dateBox!.y)).toBeLessThan(16);
+      expect(dateBox!.x).toBeGreaterThan(titleBox!.x);
+    }
+  });
+
+  test('a Drawing card keeps its own height beside a taller Fact card', async ({
+    page,
+  }) => {
+    await openEntriesWithPages(page, [
+      {
+        id: 'page-row',
+        createdAt: 3000,
+        thumbnail: PINNED_THUMB,
+      },
+    ]);
+    const list = page.locator('.entries__list');
+    await expect(list).toBeVisible();
+    await expect(list).toHaveCSS('align-items', 'start');
+
+    const drawing = page.locator('[data-entry-drawing="page-row"]');
+    const card = page.locator('[data-entry-card="card-2"]');
+    const drawingBox = await drawing.boundingBox();
+    const cardBox = await card.boundingBox();
+    expect(drawingBox).not.toBeNull();
+    expect(cardBox).not.toBeNull();
+    // The taller Fact card never stretches the Drawing card to match.
+    expect(drawingBox!.height).toBeLessThan(cardBox!.height - 20);
+    if (page.viewportSize()!.width >= 900) {
+      // Tablet puts both in one row, so the stretch bug would show here.
+      expect(Math.abs(drawingBox!.y - cardBox!.y)).toBeLessThan(2);
+      expect(cardBox!.x).toBeGreaterThan(drawingBox!.x);
+    }
+  });
+
+  test('a drawing on Sky, Sand or Mint paper fills the viewer with that paper', async ({
+    page,
+  }) => {
+    const papers = [
+      { id: 'sky', paper: '#e4f0fb', rgb: 'rgb(228, 240, 251)' },
+      { id: 'sand', paper: '#f7e8c6', rgb: 'rgb(247, 232, 198)' },
+      { id: 'mint', paper: '#e4f5e9', rgb: 'rgb(228, 245, 233)' },
+    ];
+    await openEntriesWithPages(
+      page,
+      papers.map((entry, index) => ({
+        id: `page-${entry.id}`,
+        createdAt: 3000 + index,
+        thumbnail: PINNED_THUMB,
+        paper: entry.paper,
+      })),
+    );
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    for (const entry of papers) {
+      await page.locator(`[data-entry-drawing-open="page-${entry.id}"]`).click();
+      await expect(viewer).toBeVisible();
+      const image = viewer.locator('[data-notebook-drawing-image]');
+      await expect(image).toBeVisible();
+      await expect(image).toHaveCSS('background-color', entry.rgb);
+      // Back closes only the drawing preview.
+      await page.goBack();
+      await expect(viewer).toHaveCount(0);
+      await expect(entriesDialog).toBeVisible();
+    }
+  });
+
+  test('My stamps loads every earned photo on first open', async ({ page }) => {
+    const lastStory = STARTER_ARTICLES[STARTER_ARTICLES.length - 1];
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, ['blue-whale', lastStory.id]);
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await page.locator('[data-notebook-stamps]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+
+    // No stamp photo waits for a scroll, and the last one is decoded.
+    const lazyCount = await dialog
+      .locator('img')
+      .evaluateAll(
+        (nodes) =>
+          nodes.filter((node) => node.getAttribute('loading') === 'lazy')
+            .length,
+      );
+    expect(lazyCount).toBe(0);
+    const lastPhoto = dialog.locator(
+      `[data-stamp-id="${lastStory.id}"] img`,
+    );
+    await expect(lastPhoto).toBeVisible();
+    await expect(lastPhoto).toHaveAttribute('decoding', 'async');
+    await expect
+      .poll(() =>
+        lastPhoto.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
   });

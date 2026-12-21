@@ -51,7 +51,7 @@ function sortEntries(entries: Entry[]): Entry[] {
     .map(({ entry }) => entry);
 }
 
-function drawingDate(createdAt: number): string {
+function savedDate(createdAt: number): string {
   try {
     const date = new Date(createdAt);
     if (Number.isNaN(date.getTime())) return '';
@@ -185,7 +185,7 @@ export function MyEntries({
     })),
   ]);
 
-  const viewerDate = viewerPage ? drawingDate(viewerPage.createdAt) : '';
+  const viewerDate = viewerPage ? savedDate(viewerPage.createdAt) : '';
   const viewerLinked = viewerPage
     ? cards.some((card) => card.pageId === viewerPage.id)
     : false;
@@ -251,7 +251,7 @@ export function MyEntries({
               {entries.map((entry) => {
                 if (entry.kind === 'drawing') {
                   const { page } = entry;
-                  const date = drawingDate(page.createdAt);
+                  const date = savedDate(page.createdAt);
                   return (
                     <li
                       key={entry.id}
@@ -281,11 +281,11 @@ export function MyEntries({
                             aria-hidden="true"
                           />
                         )}
-                        <span className="entries__drawing-meta">
+                        <span className="entries__card-meta">
                           <span className="entries__card-title">
                             {copy.notebook.drawingTitle}
                           </span>
-                          <span className="entries__drawing-date">
+                          <span className="entries__card-date">
                             {date}
                           </span>
                         </span>
@@ -295,6 +295,7 @@ export function MyEntries({
                 }
 
                 const { card } = entry;
+                const cardDate = savedDate(card.createdAt);
                 const armed = armedId === card.id;
                 const cardSpeed = cardSpeedValue(card);
                 const picturePage = card.pageId
@@ -310,7 +311,15 @@ export function MyEntries({
                     className="entries__card"
                     data-entry-card={card.id}
                   >
-                    <h3 className="entries__card-title">{card.title}</h3>
+                    <div className="entries__card-meta">
+                      <h3 className="entries__card-title">{card.title}</h3>
+                      <span
+                        className="entries__card-date"
+                        data-entry-card-date={card.id}
+                      >
+                        {cardDate}
+                      </span>
+                    </div>
 
                     {picture ? (
                       <img
@@ -491,11 +500,13 @@ export function MyEntries({
                 data-notebook-drawing-image
                 src={viewerPage.thumbnail}
                 alt={copy.notebook.drawingAlt}
+                style={{ background: viewerPage.paper }}
               />
             ) : (
               <div
                 className="drawing-viewer__image drawing-viewer__image--blank"
                 aria-hidden="true"
+                style={{ background: viewerPage.paper }}
               />
             )}
 

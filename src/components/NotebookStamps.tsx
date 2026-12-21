@@ -76,7 +76,7 @@ export function NotebookStamps({ onClose }: { onClose: () => void }) {
                       className="stamps__photo"
                       src={articlePhotoSrc(article)}
                       alt=""
-                      loading="lazy"
+                      decoding="async"
                       width={96}
                       height={96}
                     />

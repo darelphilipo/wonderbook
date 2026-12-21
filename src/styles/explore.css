@@ -2840,6 +2840,7 @@
 .entries__list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: start;
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -2859,6 +2860,7 @@
 }
 
 .entries__card-title {
+  min-width: 0;
   margin: 0;
   color: var(--ink-primary);
   font-size: var(--text-md);
@@ -2995,9 +2997,9 @@
   outline-offset: 3px;
 }
 
-/* T-POLISH12: saved drawing tiles keep the whole page (`contain`), and
-   MyEntries paints the letterbox with the page's own paper color through an
-   inline background, so there are no beige side bars. */
+/* T-POLISH12 / T-FIX37b: saved drawing tiles and the big drawing viewer
+   paint the letterbox with the page's own paper color through an inline
+   background, so there are no beige side bars. */
 .entries__thumb {
   display: block;
   width: 100%;
@@ -3014,7 +3016,7 @@
   border-style: dashed;
 }
 
-.entries__drawing-meta {
+.entries__card-meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -3022,7 +3024,7 @@
   width: 100%;
 }
 
-.entries__drawing-date {
+.entries__card-date {
   color: var(--ink-secondary);
   font-size: var(--text-sm);
   font-weight: 700;
