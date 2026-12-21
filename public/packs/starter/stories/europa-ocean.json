@@ -1,0 +1,81 @@
+{
+  "habitat": "Around Jupiter",
+  "chunk_headings": [
+    "A moon of Jupiter",
+    "Water under ice",
+    "Looking for life"
+  ],
+  "body": "Europa is a moon that goes around Jupiter. It is about 3,000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 km thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
+  "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3,000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Reddish streaks along some cracks may be salts left when water from below reached the surface. The Hubble Space Telescope has also seen signs of water vapor plumes near the south pole.\n\nEuropa was discovered by Simon Marius and Galileo Galilei in 1609 and 1610. It is named after a princess in Greek myths. Because its hidden ocean may be able to support life, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
+  "facts": [
+    "Europa is a moon that goes around Jupiter.",
+    "Scientists think a salty ocean is hidden under its ice.",
+    "A spacecraft called Europa Clipper will arrive in 2030."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Width",
+      "value": "About 3,000 km"
+    },
+    {
+      "label": "Where",
+      "value": "Around Jupiter"
+    },
+    {
+      "label": "Surface",
+      "value": "Ice with long cracks"
+    },
+    {
+      "label": "Water layer",
+      "value": "About 100 km thick"
+    }
+  ],
+  "word_to_know": {
+    "word": "Ice shell",
+    "meaning": "The frozen crust on top of a moon's hidden ocean."
+  },
+  "mystery": "Could living things hide in Europa's ocean? The ocean lies under a thick shell of ice, and scientists do not know yet whether anything lives there.",
+  "quiz": [
+    {
+      "prompt": "What is under Europa's icy surface?",
+      "choices": [
+        "A salty ocean",
+        "A pool of lava",
+        "A layer of gas"
+      ],
+      "answer": 0,
+      "because": "Scientists think there is a deep ocean of salty water under the ice."
+    },
+    {
+      "prompt": "Which planet pulls on Europa and makes heat?",
+      "choices": [
+        "Saturn",
+        "Jupiter",
+        "Earth"
+      ],
+      "answer": 1,
+      "because": "Jupiter pulls on Europa and squeezes it, which makes heat."
+    },
+    {
+      "prompt": "When will Europa Clipper arrive?",
+      "choices": [
+        "In 2022",
+        "In 2024",
+        "In 2030"
+      ],
+      "answer": 2,
+      "because": "The spacecraft will arrive at Europa in 2030."
+    }
+  ],
+  "size_it_up": "Europa's layer of water may be about 100 km thick, with a frozen crust above a salty ocean.",
+  "weird_but_true": "Tall water plumes may burst from Europa's south pole, shooting 200 km into space.",
+  "guess": {
+    "question": "How many times will the spacecraft fly past Europa?",
+    "choices": [
+      "4 times",
+      "14 times",
+      "49 times"
+    ],
+    "answer": "49 times"
+  }
+}

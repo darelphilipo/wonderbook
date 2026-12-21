@@ -1,0 +1,81 @@
+{
+  "habitat": "Oceans",
+  "chunk_headings": [
+    "A big fish",
+    "Rows of teeth",
+    "Ocean senses"
+  ],
+  "body": "The great white shark is the largest hunting fish in the sea. A big one can grow up to 6.4 meters long. It has a gray back and a white belly.\n\nA great white shark has about 300 teeth in many rows. The front teeth grab food, and a new tooth moves forward when an old one falls out. It eats fish, seals, squid and other sharks.\n\nGreat white sharks can swim faster than 56 km/h for a short time. White sharks do not normally hunt people, and most bites happen by curiosity or mistake. Sharks learn about new things by bumping or biting them. People watch them safely from boats or cages. They can sense tiny movements and even weak electric fields in the water.",
+  "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone. Its dark gray back and white underside are called countershading. It can roll its eyes backward into its skull to protect them from damage when it bites.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in oceans around the world, mostly in warm waters near the coast. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Special pits called ampullae of Lorenzini detect weak electric fields and help the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more. They are usually solitary. Their strong sense of smell also helps them find food.",
+  "facts": [
+    "A great white shark can grow up to 6.4 meters long.",
+    "It has about 300 teeth in many rows.",
+    "A great white shark can swim faster than 56 km/h."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "Up to 6.4 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "Up to 3,324 kg"
+    },
+    {
+      "label": "Teeth",
+      "value": "About 300"
+    },
+    {
+      "label": "Speed",
+      "value": "Over 56 km/h"
+    }
+  ],
+  "word_to_know": {
+    "word": "Cartilage",
+    "meaning": "Cartilage is a strong, bendy material that makes up a shark skeleton instead of bone."
+  },
+  "mystery": "Scientists still do not know where great white sharks mate. Some think they meet near the shore, while others think they meet far out in the open ocean.",
+  "quiz": [
+    {
+      "prompt": "How many teeth does a great white shark have?",
+      "choices": [
+        "About 30",
+        "About 3",
+        "About 300"
+      ],
+      "answer": 2,
+      "because": "A great white shark has about 300 teeth."
+    },
+    {
+      "prompt": "What is a great white shark skeleton made of?",
+      "choices": [
+        "Cartilage",
+        "Bone",
+        "Shell"
+      ],
+      "answer": 0,
+      "because": "Its skeleton is made of cartilage instead of bone."
+    },
+    {
+      "prompt": "How fast can a great white shark swim?",
+      "choices": [
+        "About 5 km/h",
+        "Over 56 km/h",
+        "About 20 km/h"
+      ],
+      "answer": 1,
+      "because": "Great white sharks can swim faster than 56 km/h."
+    }
+  ],
+  "size_it_up": "A great white shark is about as long as half a school bus.",
+  "weird_but_true": "A great white shark can leap right out of the water to catch a seal.",
+  "guess": {
+    "question": "What happens when a great white shark loses a tooth?",
+    "choices": [
+      "Its jaw stops working",
+      "A new tooth moves forward",
+      "It grows no more teeth"
+    ],
+    "answer": "A new tooth moves forward"
+  }
+}

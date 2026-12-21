@@ -1,0 +1,91 @@
+{
+  "habitat": "Ancient Egypt",
+  "chunk_headings": [
+    "Making a mummy",
+    "Coffins and masks",
+    "Reading with scans"
+  ],
+  "body": "Ancient Egyptians made mummies to keep a person for the next life. They believed the next life was a long journey. First, they dried the body with a natural salt called natron. Then they wrapped it in many layers of soft linen cloth. The whole process took about 70 days.\n\nPeople who could pay had their mummies placed in special coffins. The coffins were painted with faces and pictures. Some had a mask over the head. Families also put food, jewelry, and games in the tomb. They even mummified pets like cats and dogs. Over one million animal mummies have been found in Egypt.\n\nToday, scientists study mummies without opening their wrappings. They use X-rays to see inside. These tools help experts learn about a person's age, health, and life span. A mummy can show what diseases someone had and how they were treated. Each test adds a new clue to the story of ancient Egypt.",
+  "scholarBody": "Ancient Egyptians preserved bodies as mummies for thousands of years. They believed a person needed a preserved body for the next life. So they developed a careful process called mummification. The work took about 70 days. Workers dried the body using natron, a natural salt. Then they wrapped it in strips of linen with amulets. Priests recited prayers and burned incense during the wrapping.\n\nAfter drying, the body was wrapped in linen bandages. Depending on how rich the family was, the mummy could have a painted funeral mask and a decorated coffin. At the end of the Old Kingdom, mummy masks made from cartonnage appeared. Cartonnage is linen soaked in plaster, shaped, and painted. Coffins were often decorated with spells. Later coffins had painted eyes so the person could look through the coffin. A large stone box called a sarcophagus sometimes held the coffin inside.\n\nToday, scientists can study mummies without opening the wrappings. X-rays let them see inside a mummy. Chemical tests can also study embalming materials. In 2019, archaeologists found a 26th Dynasty embalming workshop at Saqqara. Clay beakers and bowls still carried notes such as 'to put on the head' and names of substances. A 2022 paper said some embalming materials came from trade outside Egypt. These finds help researchers learn about ancient Egyptian chemistry and beliefs.",
+  "facts": [
+    "Making a mummy took about 70 days.",
+    "Ancient Egyptians mummified cats, dogs, and birds.",
+    "In 2019, archaeologists found an embalming workshop at Saqqara."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Time to mummify",
+      "value": "About 70 days"
+    },
+    {
+      "label": "Animal mummies found",
+      "value": "Over one million"
+    },
+    {
+      "label": "Coffins",
+      "value": "Wood or stone"
+    },
+    {
+      "label": "Workshop found",
+      "value": "2019 at Saqqara"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "cartonnage",
+      "meaning": "A material made by soaking linen in plaster and painting it."
+    },
+    {
+      "word": "Natron",
+      "meaning": "Natron is a natural salt that dries things out."
+    },
+    {
+      "word": "Shabti",
+      "meaning": "A shabti was a small clay figure buried to work for a person in the next life."
+    }
+  ],
+  "mystery": "How did early Egyptians first start making mummies? No writing survived from the Predynastic period, so scholars still piece together the answer from early graves and ritual objects.",
+  "quiz": [
+    {
+      "prompt": "What natural salt did Egyptians use to dry a body?",
+      "choices": [
+        "Sugar",
+        "Natron",
+        "Sand"
+      ],
+      "answer": 1,
+      "because": "Embalmers dried the body using natron, a natural salt."
+    },
+    {
+      "prompt": "Why did ancient Egyptians make mummies?",
+      "choices": [
+        "To keep a body for the next life",
+        "To decorate a museum",
+        "To build a pyramid"
+      ],
+      "answer": 0,
+      "because": "They believed a person needed a preserved body for the next life."
+    },
+    {
+      "prompt": "What tool lets scientists see inside a mummy without opening it?",
+      "choices": [
+        "A telescope",
+        "A magnet",
+        "An X-ray"
+      ],
+      "answer": 2,
+      "because": "X-rays let scientists look at a mummy without opening the wrappings."
+    }
+  ],
+  "size_it_up": "Making a mummy took about 70 days, which is ten weeks.",
+  "weird_but_true": "Some tombs held more than four hundred shabti, small clay figures made to work for the person in the next life.",
+  "guess": {
+    "question": "About how many days did it take to make a mummy?",
+    "choices": [
+      "40 days",
+      "70 days",
+      "30 days"
+    ],
+    "answer": "70 days"
+  }
+}

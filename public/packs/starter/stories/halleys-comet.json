@@ -1,0 +1,81 @@
+{
+  "habitat": "The sky",
+  "chunk_headings": [
+    "A ball of ice",
+    "A bright tail",
+    "A visitor returns"
+  ],
+  "body": "Halley's Comet is a huge ball of ice and dust. The ice is frozen water, and the dust is tiny grains. It travels around the Sun on a long path. Every 75 or 76 years it comes near Earth, and you can see it without a telescope.\n\nNear the Sun the ice turns into gas. Gas and dust puff out and make a glowing cloud. They also make a long tail that points away from the Sun. The tail can stretch very far across the sky.\n\nPeople have watched this comet for more than 2,000 years. Edmond Halley worked out that it keeps coming back. It last visited in 1986, and it will return in 2061.",
+  "scholarBody": "Halley's Comet is the only known short-period comet that is consistently visible to the naked eye from Earth, returning every 74 to 79 years. Its nucleus is a lump of ice and dust only about 15 km long, 8 km wide and perhaps 8 km thick. Astronomers call such a body a dirty snowball, because it is a mix of ice and dark dust.\n\nAs the comet nears the Sun, its ices turn straight into gas. This makes a coma, a cloud of gas and dust that can reach 230,000 km from the nucleus, and a tail that may stretch more than 100 million km. The Giotto spacecraft flew past in March 1986 and gave the first detailed look at a comet nucleus. The two Vega spacecraft also flew past that month, coming within about 8,890 km and 8,030 km of the nucleus.\n\nRecords of the comet go back to at least 240 BC. Edmond Halley studied old reports in 1705 and predicted that the comet would return in 1758. It was seen again on 25 December 1758. The comet's orbit is long and narrow, with its farthest point about as far out as Pluto. The next visit is expected on 28 July 2061, when it should be easier to see than in 1986.",
+  "facts": [
+    "Halley's Comet comes back about every 75 years.",
+    "Its nucleus is only about 15 km long.",
+    "It will return in 2061."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What",
+      "value": "A comet of ice and dust"
+    },
+    {
+      "label": "Returns",
+      "value": "Every 75 or 76 years"
+    },
+    {
+      "label": "Next visit",
+      "value": "2061"
+    },
+    {
+      "label": "Nucleus",
+      "value": "About 15 km long"
+    }
+  ],
+  "word_to_know": {
+    "word": "Comet",
+    "meaning": "A comet is a ball of ice and dust that travels around the Sun."
+  },
+  "mystery": "Where did Earth's water come from? Some scientists thought comets like Halley brought it, but later measurements showed Halley's water is very different from ours.",
+  "quiz": [
+    {
+      "prompt": "What is Halley's Comet made of?",
+      "choices": [
+        "Rock and metal",
+        "Ice and dust",
+        "Gas only"
+      ],
+      "answer": 1,
+      "because": "Halley's Comet is a ball of ice and dust."
+    },
+    {
+      "prompt": "When will Halley's Comet come back?",
+      "choices": [
+        "2061",
+        "1986",
+        "1758"
+      ],
+      "answer": 0,
+      "because": "The next visit is expected in 2061."
+    },
+    {
+      "prompt": "Who worked out that the comet keeps returning?",
+      "choices": [
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Edmond Halley"
+      ],
+      "answer": 2,
+      "because": "Edmond Halley studied old reports and predicted its return."
+    }
+  ],
+  "size_it_up": "Halley's nucleus is only about 15 km long, yet its tail can stretch 100 million km.",
+  "weird_but_true": "Halley's Comet is as dark as coal and reflects only 4% of the sunlight that hits it.",
+  "guess": {
+    "question": "What does the comet's ice turn into near the Sun?",
+    "choices": [
+      "Gas",
+      "Rock",
+      "Metal"
+    ],
+    "answer": "Gas"
+  }
+}

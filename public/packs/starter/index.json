@@ -1,0 +1,1572 @@
+{
+  "pack": "starter",
+  "schema_version": 1,
+  "articles": [
+    {
+      "id": "blue-whale",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Blue Whale",
+      "hook": "The biggest animal that has ever lived on Earth.",
+      "photoAlt": "A blue whale swimming near the ocean surface",
+      "photoFocus": "65% 60%",
+      "related_ids": [
+        "giant-squid",
+        "narwhal",
+        "megalodon"
+      ],
+      "tags": [
+        "ocean",
+        "giants",
+        "animal-talk"
+      ],
+      "search_words": [
+        "whale",
+        "biggest animal",
+        "ocean",
+        "sea",
+        "mammal",
+        "song"
+      ]
+    },
+    {
+      "id": "emperor-penguin",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Emperor Penguin",
+      "hook": "A dad stands still for two months to keep one egg warm.",
+      "photoAlt": "Two adult emperor penguins and a fluffy gray chick standing on snow",
+      "related_ids": [
+        "blue-whale",
+        "narwhal",
+        "europa-ocean"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "ocean",
+        "survivors"
+      ],
+      "search_words": [
+        "penguin",
+        "bird",
+        "antarctica",
+        "ice",
+        "snow",
+        "south pole"
+      ],
+      "photoFocus": "35% 25%"
+    },
+    {
+      "id": "cheetah",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Cheetah",
+      "hook": "Why does a cheetah need a long tail?",
+      "photoAlt": "A cheetah standing in dry grass with dark spots and tear lines",
+      "related_ids": [
+        "great-white-shark",
+        "saber-toothed-cat",
+        "tyrannosaurus-rex"
+      ],
+      "tags": [
+        "speed",
+        "hunters",
+        "record-breakers"
+      ],
+      "search_words": [
+        "big cat",
+        "fastest",
+        "fast",
+        "running",
+        "africa"
+      ],
+      "photoFocus": "65% 55%"
+    },
+    {
+      "id": "honeybee-dance",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "The Honeybee Dance",
+      "hook": "Why do bees dance in a figure eight?",
+      "photoAlt": "A honey bee covered in yellow pollen resting on a flower",
+      "related_ids": [
+        "firefly-glow",
+        "jumping-spider",
+        "amber-fossils"
+      ],
+      "tags": [
+        "tiny-wonders",
+        "animal-talk",
+        "builders"
+      ],
+      "search_words": [
+        "bee",
+        "bees",
+        "honey",
+        "insect",
+        "bug",
+        "hive",
+        "flowers"
+      ]
+    },
+    {
+      "id": "great-white-shark",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Great White Shark",
+      "hook": "A giant shark with hundreds of teeth.",
+      "photoAlt": "A great white shark swimming in clear blue water",
+      "related_ids": [
+        "megalodon",
+        "blue-whale",
+        "cheetah"
+      ],
+      "tags": [
+        "ocean",
+        "hunters",
+        "speed"
+      ],
+      "search_words": [
+        "shark",
+        "jaws",
+        "fish",
+        "ocean",
+        "sea",
+        "teeth"
+      ]
+    },
+    {
+      "id": "axolotl",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Axolotl",
+      "hook": "Why does an axolotl keep its baby gills forever?",
+      "photoAlt": "A green-brown axolotl with feathery gills resting on pale gravel underwater",
+      "related_ids": [
+        "tardigrade",
+        "spinosaurus",
+        "mantis-shrimp"
+      ],
+      "tags": [
+        "super-powers",
+        "water-life"
+      ],
+      "search_words": [
+        "salamander",
+        "amphibian",
+        "mexico",
+        "regrow",
+        "lake",
+        "pet"
+      ]
+    },
+    {
+      "id": "tardigrade",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Tardigrade (Water Bear)",
+      "hook": "What tiny animal can survive years without water?",
+      "photoAlt": "A gray microscope image of a plump, eight-legged tardigrade with tiny claws",
+      "related_ids": [
+        "axolotl",
+        "international-space-station",
+        "europa-ocean"
+      ],
+      "tags": [
+        "tiny-wonders",
+        "super-powers",
+        "survivors"
+      ],
+      "search_words": [
+        "water bear",
+        "moss piglet",
+        "tiny",
+        "microscope",
+        "toughest",
+        "space"
+      ]
+    },
+    {
+      "id": "mantis-shrimp",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Mantis Shrimp",
+      "hook": "How can a tiny sea animal punch faster than a car?",
+      "photoAlt": "A bright red-orange mantis shrimp on pebbles against a dark background",
+      "related_ids": [
+        "mimic-octopus",
+        "giant-squid",
+        "petra"
+      ],
+      "tags": [
+        "ocean",
+        "super-powers",
+        "colors"
+      ],
+      "search_words": [
+        "shrimp",
+        "punch",
+        "colors",
+        "eyes",
+        "ocean",
+        "reef"
+      ],
+      "photoFocus": "25% 45%"
+    },
+    {
+      "id": "platypus",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Platypus",
+      "hook": "Which mammal lays eggs and swims with its eyes shut?",
+      "photoAlt": "A brown platypus swimming at the surface of a stream with its duck bill above the water",
+      "related_ids": [
+        "pangolin",
+        "axolotl",
+        "stegosaurus"
+      ],
+      "tags": [
+        "strange-bodies",
+        "water-life"
+      ],
+      "search_words": [
+        "duck bill",
+        "egg",
+        "mammal",
+        "australia",
+        "venom",
+        "river"
+      ],
+      "photoFocus": "70% 65%"
+    },
+    {
+      "id": "pangolin",
+      "category": "animals",
+      "tier": "weird",
+      "title": "Pangolin",
+      "hook": "Which mammal curls up into a ball when it is scared?",
+      "photoAlt": "A scaly brown pangolin walking through grass with a small baby clinging to its back",
+      "related_ids": [
+        "ankylosaurus",
+        "platypus",
+        "honeybee-dance"
+      ],
+      "tags": [
+        "armor",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "scales",
+        "armor",
+        "ants",
+        "anteater",
+        "ball",
+        "africa",
+        "asia"
+      ]
+    },
+    {
+      "id": "giant-squid",
+      "category": "animals",
+      "tier": "mystery",
+      "title": "Giant Squid",
+      "hook": "This deep-sea giant stayed hidden from people until 2004.",
+      "photoAlt": "A giant squid model with long tentacles on display in a museum",
+      "related_ids": [
+        "blue-whale",
+        "mimic-octopus",
+        "megalodon"
+      ],
+      "tags": [
+        "ocean",
+        "giants",
+        "deep-mysteries"
+      ],
+      "search_words": [
+        "squid",
+        "kraken",
+        "sea monster",
+        "deep sea",
+        "tentacles",
+        "eyes"
+      ]
+    },
+    {
+      "id": "mimic-octopus",
+      "category": "animals",
+      "tier": "mystery",
+      "title": "Mimic Octopus",
+      "hook": "This small octopus was not discovered by people until 1998.",
+      "photoAlt": "A brown and white mimic octopus resting on the sandy ocean floor",
+      "related_ids": [
+        "giant-squid",
+        "mantis-shrimp",
+        "petra"
+      ],
+      "tags": [
+        "ocean",
+        "colors",
+        "super-powers"
+      ],
+      "search_words": [
+        "octopus",
+        "disguise",
+        "copycat",
+        "camouflage",
+        "ocean",
+        "tentacles"
+      ]
+    },
+    {
+      "id": "narwhal",
+      "category": "animals",
+      "tier": "mystery",
+      "title": "Narwhal",
+      "hook": "This Arctic whale has a long tusk that looks like a unicorn's horn.",
+      "photoAlt": "Several narwhals swimming together in icy Arctic water",
+      "related_ids": [
+        "blue-whale",
+        "emperor-penguin",
+        "woolly-mammoth",
+        "viking-longships"
+      ],
+      "tags": [
+        "ocean",
+        "ice-and-cold",
+        "animal-talk"
+      ],
+      "search_words": [
+        "unicorn",
+        "tusk",
+        "whale",
+        "arctic",
+        "ice",
+        "horn"
+      ]
+    },
+    {
+      "id": "firefly-glow",
+      "category": "animals",
+      "tier": "mystery",
+      "title": "How Fireflies Glow",
+      "hook": "Which tiny beetle can make its own light on a summer night?",
+      "photoAlt": "A firefly glowing yellow-green while resting on a green leaf at night",
+      "related_ids": [
+        "honeybee-dance",
+        "northern-lights",
+        "mimic-octopus"
+      ],
+      "tags": [
+        "glow-and-light",
+        "animal-talk",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "firefly",
+        "lightning bug",
+        "glow",
+        "light",
+        "beetle",
+        "bug",
+        "insect"
+      ]
+    },
+    {
+      "id": "jumping-spider",
+      "category": "animals",
+      "tier": "mystery",
+      "title": "Jumping Spider",
+      "hook": "This tiny hunter catches food by leaping through the air.",
+      "photoAlt": "A tiny colorful peacock jumping spider with bright orange and blue markings on a leaf",
+      "related_ids": [
+        "mantis-shrimp",
+        "honeybee-dance",
+        "amber-fossils"
+      ],
+      "tags": [
+        "tiny-wonders",
+        "hunters",
+        "colors"
+      ],
+      "search_words": [
+        "spider",
+        "jump",
+        "bug",
+        "eyes",
+        "tiny",
+        "hunter"
+      ]
+    },
+    {
+      "id": "saturn-rings",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Saturn's Rings",
+      "hook": "Saturn wears a giant ring made of ice and dust.",
+      "photoAlt": "Saturn and its bright rings glowing against black space",
+      "related_ids": [
+        "jupiter-red-spot",
+        "emperor-penguin",
+        "voyager-1"
+      ],
+      "tags": [
+        "planets",
+        "ice-and-cold",
+        "record-breakers"
+      ],
+      "search_words": [
+        "saturn",
+        "rings",
+        "planet",
+        "ice",
+        "solar system"
+      ]
+    },
+    {
+      "id": "moon-footprints",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Footprints on the Moon",
+      "hook": "People walked on the Moon and left bootprints in the dust.",
+      "photoAlt": "A deep bootprint in the soft gray dust of the Moon",
+      "related_ids": [
+        "international-space-station",
+        "mars-rovers",
+        "wright-flyer"
+      ],
+      "tags": [
+        "explorers",
+        "moon"
+      ],
+      "search_words": [
+        "moon",
+        "astronaut",
+        "apollo",
+        "moon landing",
+        "armstrong",
+        "footprint"
+      ],
+      "photoFocus": "60% 65%"
+    },
+    {
+      "id": "olympus-mons",
+      "category": "space",
+      "tier": "iconic",
+      "title": "The Tallest Volcano",
+      "hook": "This Mars volcano is the tallest mountain in the Solar System.",
+      "photoAlt": "The huge shield volcano Olympus Mons rising from the red plains of Mars",
+      "related_ids": [
+        "mars-rovers",
+        "pompeii",
+        "jupiter-red-spot"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "planets",
+        "giants"
+      ],
+      "search_words": [
+        "volcano",
+        "mars",
+        "mountain",
+        "tallest",
+        "red planet"
+      ]
+    },
+    {
+      "id": "mars-rovers",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Mars Rovers",
+      "hook": "A robot car drives on Mars and studies the rocks.",
+      "photoAlt": "The Perseverance rover taking a selfie on the rocky surface of Mars",
+      "related_ids": [
+        "olympus-mons",
+        "moon-footprints",
+        "viking-longships"
+      ],
+      "tags": [
+        "robots",
+        "explorers",
+        "planets"
+      ],
+      "search_words": [
+        "mars",
+        "rover",
+        "robot",
+        "red planet",
+        "curiosity",
+        "perseverance"
+      ],
+      "photoFocus": "70% 60%"
+    },
+    {
+      "id": "solar-eclipse",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Total Solar Eclipse",
+      "hook": "The Moon slides in front of the Sun and the sky goes dark.",
+      "photoAlt": "A total solar eclipse with the Sun's glowing corona around the dark Moon",
+      "related_ids": [
+        "northern-lights",
+        "moon-footprints",
+        "stonehenge"
+      ],
+      "tags": [
+        "moon",
+        "glow-and-light"
+      ],
+      "search_words": [
+        "eclipse",
+        "sun",
+        "moon",
+        "shadow",
+        "dark sky"
+      ]
+    },
+    {
+      "id": "jupiter-red-spot",
+      "category": "space",
+      "tier": "weird",
+      "title": "Jupiter's Giant Storm",
+      "hook": "A giant storm on Jupiter has been spinning for hundreds of years.",
+      "photoAlt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
+      "related_ids": [
+        "saturn-rings",
+        "europa-ocean",
+        "giant-squid"
+      ],
+      "tags": [
+        "planets",
+        "storms",
+        "giants"
+      ],
+      "search_words": [
+        "jupiter",
+        "red spot",
+        "storm",
+        "biggest planet",
+        "planet"
+      ]
+    },
+    {
+      "id": "neptune-diamond-rain",
+      "category": "space",
+      "tier": "weird",
+      "title": "Diamond Rain on Neptune",
+      "hook": "Deep inside Neptune, tiny diamonds may fall like hailstones.",
+      "photoAlt": "The blue planet Neptune photographed by Voyager 2",
+      "related_ids": [
+        "saturn-rings",
+        "woolly-mammoth",
+        "jupiter-red-spot"
+      ],
+      "tags": [
+        "planets",
+        "storms",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "neptune",
+        "diamonds",
+        "rain",
+        "planet",
+        "ice giant",
+        "blue planet"
+      ]
+    },
+    {
+      "id": "astronaut-life",
+      "category": "space",
+      "tier": "weird",
+      "title": "Life as an Astronaut",
+      "hook": "Astronauts train, eat, sleep and work far above Earth.",
+      "photoAlt": "An astronaut getting a spacesuit ready inside a space station airlock",
+      "related_ids": [
+        "international-space-station",
+        "moon-footprints",
+        "wright-flyer"
+      ],
+      "tags": [
+        "explorers",
+        "inventions"
+      ],
+      "search_words": [
+        "astronaut",
+        "space suit",
+        "rocket",
+        "floating",
+        "space food",
+        "gravity"
+      ],
+      "photoFocus": "70% 50%"
+    },
+    {
+      "id": "halleys-comet",
+      "category": "space",
+      "tier": "weird",
+      "title": "Halley's Comet",
+      "hook": "Halley's Comet visits Earth's sky about every 75 years.",
+      "photoAlt": "Halley's Comet glowing in the dark sky, photographed in 1986",
+      "related_ids": [
+        "chicxulub-asteroid",
+        "voyager-1",
+        "solar-eclipse"
+      ],
+      "tags": [
+        "stars",
+        "ice-and-cold",
+        "explorers"
+      ],
+      "search_words": [
+        "comet",
+        "halley",
+        "tail",
+        "shooting star",
+        "ice",
+        "space"
+      ],
+      "photoFocus": "35% 45%"
+    },
+    {
+      "id": "northern-lights",
+      "category": "space",
+      "tier": "weird",
+      "title": "The Northern Lights",
+      "hook": "Bright green curtains of light dance across the night sky.",
+      "photoAlt": "Green northern lights rippling over a snowy air base in Alaska",
+      "related_ids": [
+        "solar-eclipse",
+        "international-space-station",
+        "firefly-glow"
+      ],
+      "tags": [
+        "glow-and-light",
+        "storms",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "aurora",
+        "lights",
+        "sky",
+        "colors",
+        "arctic",
+        "sun storm"
+      ],
+      "photoFocus": "50% 35%"
+    },
+    {
+      "id": "black-holes",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Black Holes",
+      "hook": "Some space objects pull so hard that even light cannot get out.",
+      "photoAlt": "The first image of a black hole, a dark center ringed by orange light",
+      "related_ids": [
+        "halleys-comet",
+        "james-webb-telescope",
+        "giant-squid"
+      ],
+      "tags": [
+        "stars",
+        "deep-mysteries",
+        "giants"
+      ],
+      "search_words": [
+        "black hole",
+        "gravity",
+        "star",
+        "light",
+        "galaxy",
+        "space"
+      ]
+    },
+    {
+      "id": "voyager-1",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Voyager 1 in Deep Space",
+      "hook": "This little spacecraft is the farthest thing people have ever made.",
+      "photoAlt": "A Voyager spacecraft with a big dish antenna and long booms in space",
+      "related_ids": [
+        "saturn-rings",
+        "great-wall",
+        "james-webb-telescope"
+      ],
+      "tags": [
+        "robots",
+        "explorers",
+        "record-breakers"
+      ],
+      "search_words": [
+        "voyager",
+        "probe",
+        "spacecraft",
+        "golden record",
+        "farthest",
+        "robot"
+      ]
+    },
+    {
+      "id": "international-space-station",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Living on the Space Station",
+      "hook": "Six people can live and work in this big home in the sky.",
+      "photoAlt": "The International Space Station orbiting above Earth",
+      "related_ids": [
+        "moon-footprints",
+        "northern-lights",
+        "tardigrade"
+      ],
+      "tags": [
+        "explorers",
+        "builders",
+        "robots"
+      ],
+      "search_words": [
+        "space station",
+        "iss",
+        "astronaut",
+        "orbit",
+        "floating",
+        "lab"
+      ]
+    },
+    {
+      "id": "james-webb-telescope",
+      "category": "space",
+      "tier": "mystery",
+      "title": "James Webb Space Telescope",
+      "hook": "This giant space camera looks back to the first stars.",
+      "photoAlt": "The James Webb Space Telescope with its gold mirror and silver sunshield",
+      "related_ids": [
+        "black-holes",
+        "wright-flyer",
+        "voyager-1"
+      ],
+      "tags": [
+        "robots",
+        "stars",
+        "inventions"
+      ],
+      "search_words": [
+        "telescope",
+        "webb",
+        "jwst",
+        "stars",
+        "galaxy",
+        "mirror"
+      ]
+    },
+    {
+      "id": "europa-ocean",
+      "category": "space",
+      "tier": "mystery",
+      "title": "Europa's Hidden Ocean",
+      "hook": "Under the ice of this moon, there may be a deep sea.",
+      "photoAlt": "The cracked icy surface of Europa, a moon of Jupiter",
+      "related_ids": [
+        "jupiter-red-spot",
+        "tardigrade",
+        "mars-rovers"
+      ],
+      "tags": [
+        "ocean",
+        "ice-and-cold",
+        "moon"
+      ],
+      "search_words": [
+        "europa",
+        "jupiter",
+        "moon",
+        "ocean",
+        "ice",
+        "alien life"
+      ]
+    },
+    {
+      "id": "great-wall",
+      "category": "history",
+      "tier": "iconic",
+      "title": "The Great Wall of China",
+      "hook": "How long is the Great Wall of China?",
+      "photoAlt": "The Great Wall of China winding over steep green mountains",
+      "related_ids": [
+        "terracotta-army",
+        "knights-and-castles",
+        "voyager-1"
+      ],
+      "tags": [
+        "builders",
+        "record-breakers",
+        "ancient-wonders"
+      ],
+      "search_words": [
+        "wall",
+        "china",
+        "chinese",
+        "longest",
+        "wall of china",
+        "guards"
+      ],
+      "photoFocus": "65% 50%"
+    },
+    {
+      "id": "pyramids-of-giza",
+      "category": "history",
+      "tier": "iconic",
+      "title": "The Pyramids of Giza",
+      "hook": "How big is the oldest wonder of the ancient world?",
+      "photoAlt": "The Great Pyramid of Giza rising from the desert",
+      "related_ids": [
+        "black-holes",
+        "petra",
+        "stonehenge"
+      ],
+      "tags": [
+        "builders",
+        "ancient-wonders",
+        "deep-mysteries"
+      ],
+      "search_words": [
+        "pyramid",
+        "egypt",
+        "pharaoh",
+        "sphinx",
+        "tomb",
+        "desert"
+      ]
+    },
+    {
+      "id": "petra",
+      "category": "history",
+      "tier": "iconic",
+      "title": "The Rose-Red City",
+      "hook": "How did people build a city in the desert?",
+      "photoAlt": "The rock-cut Treasury building in Petra glowing pink and red",
+      "related_ids": [
+        "pyramids-of-giza",
+        "machu-picchu",
+        "mimic-octopus"
+      ],
+      "tags": [
+        "builders",
+        "ancient-wonders",
+        "colors"
+      ],
+      "search_words": [
+        "petra",
+        "jordan",
+        "rock city",
+        "desert",
+        "carved",
+        "treasury"
+      ]
+    },
+    {
+      "id": "roman-aqueducts",
+      "category": "history",
+      "tier": "iconic",
+      "title": "Roman Water Bridges",
+      "hook": "How did Romans move water across a valley?",
+      "photoAlt": "The Pont du Gard, a tall Roman aqueduct bridge with arches",
+      "related_ids": [
+        "pompeii",
+        "great-wall",
+        "axolotl"
+      ],
+      "tags": [
+        "builders",
+        "water-life",
+        "ancient-wonders"
+      ],
+      "search_words": [
+        "aqueduct",
+        "rome",
+        "romans",
+        "bridge",
+        "water",
+        "arches"
+      ]
+    },
+    {
+      "id": "machu-picchu",
+      "category": "history",
+      "tier": "iconic",
+      "title": "Machu Picchu",
+      "hook": "Why did the Incas build a city high in the clouds?",
+      "photoAlt": "Stone ruins of Machu Picchu on a green mountain ridge",
+      "related_ids": [
+        "petra",
+        "olympus-mons",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "builders",
+        "ancient-wonders",
+        "volcanoes-and-mountains"
+      ],
+      "search_words": [
+        "inca",
+        "peru",
+        "mountain",
+        "lost city",
+        "andes",
+        "ruins"
+      ]
+    },
+    {
+      "id": "terracotta-army",
+      "category": "history",
+      "tier": "weird",
+      "title": "The Terracotta Army",
+      "hook": "Who built an army of clay soldiers 2,000 years ago?",
+      "photoAlt": "Rows of clay soldiers standing inside the Terracotta Army pit",
+      "related_ids": [
+        "great-wall",
+        "honeybee-dance",
+        "samurai-armor"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "builders"
+      ],
+      "search_words": [
+        "soldiers",
+        "statues",
+        "china",
+        "emperor",
+        "warriors",
+        "clay"
+      ]
+    },
+    {
+      "id": "pompeii",
+      "category": "history",
+      "tier": "weird",
+      "title": "The Buried City of Pompeii",
+      "hook": "What did a volcano hide for almost 2,000 years?",
+      "photoAlt": "Ancient stone streets and walls in Pompeii with Mount Vesuvius behind",
+      "related_ids": [
+        "roman-aqueducts",
+        "olympus-mons",
+        "amber-fossils"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "ancient-wonders",
+        "deep-mysteries"
+      ],
+      "search_words": [
+        "volcano",
+        "vesuvius",
+        "ash",
+        "rome",
+        "romans",
+        "eruption",
+        "lost city"
+      ]
+    },
+    {
+      "id": "viking-longships",
+      "category": "history",
+      "tier": "weird",
+      "title": "Viking Longships",
+      "hook": "How could a Viking ship sail on the ocean and a river?",
+      "photoAlt": "A wooden Viking longship with a striped sail on the water",
+      "related_ids": [
+        "knights-and-castles",
+        "wright-flyer",
+        "narwhal"
+      ],
+      "tags": [
+        "explorers",
+        "ocean",
+        "builders"
+      ],
+      "search_words": [
+        "vikings",
+        "viking",
+        "ship",
+        "boat",
+        "sailing",
+        "norse"
+      ],
+      "photoFocus": "40% 50%"
+    },
+    {
+      "id": "ancient-egyptian-mummies",
+      "category": "history",
+      "tier": "weird",
+      "title": "Ancient Egyptian Mummies",
+      "hook": "Why did ancient Egyptians wrap a body in so much linen?",
+      "photoAlt": "A painted ancient Egyptian coffin and mask in a museum",
+      "related_ids": [
+        "pyramids-of-giza",
+        "terracotta-army",
+        "amber-fossils"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "deep-mysteries"
+      ],
+      "search_words": [
+        "mummy",
+        "egypt",
+        "pharaoh",
+        "tomb",
+        "wrapped",
+        "pyramid"
+      ]
+    },
+    {
+      "id": "samurai-armor",
+      "category": "history",
+      "tier": "weird",
+      "title": "Samurai Armor",
+      "hook": "Why did samurai wear a helmet and face armor?",
+      "photoAlt": "A full suit of samurai armor with a helmet on display in a museum",
+      "related_ids": [
+        "knights-and-castles",
+        "terracotta-army",
+        "pangolin"
+      ],
+      "tags": [
+        "armor",
+        "colors"
+      ],
+      "search_words": [
+        "samurai",
+        "japan",
+        "warrior",
+        "helmet",
+        "sword",
+        "armor"
+      ]
+    },
+    {
+      "id": "stonehenge",
+      "category": "history",
+      "tier": "mystery",
+      "title": "Stonehenge",
+      "hook": "Who built this ring of giant stones, and why?",
+      "photoAlt": "A ring of tall standing stones on green grass under a bright sky",
+      "related_ids": [
+        "easter-island-moai",
+        "solar-eclipse",
+        "pyramids-of-giza"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "deep-mysteries",
+        "builders"
+      ],
+      "search_words": [
+        "stones",
+        "stone circle",
+        "england",
+        "britain",
+        "mystery",
+        "sun"
+      ]
+    },
+    {
+      "id": "easter-island-moai",
+      "category": "history",
+      "tier": "mystery",
+      "title": "Easter Island's Giant Statues",
+      "hook": "How did people move giant stone statues with no wheels?",
+      "photoAlt": "A row of giant stone statues standing on stone platforms facing inland",
+      "related_ids": [
+        "stonehenge",
+        "machu-picchu",
+        "giant-squid"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "deep-mysteries",
+        "ocean"
+      ],
+      "search_words": [
+        "moai",
+        "statues",
+        "heads",
+        "rapa nui",
+        "island",
+        "stone heads"
+      ]
+    },
+    {
+      "id": "ancient-olympics",
+      "category": "history",
+      "tier": "mystery",
+      "title": "The First Olympic Games",
+      "hook": "What prize did the first Olympic winners take home?",
+      "photoAlt": "Old stone ruins and columns at the training courtyard in Olympia",
+      "related_ids": [
+        "roman-aqueducts",
+        "petra",
+        "cheetah"
+      ],
+      "tags": [
+        "ancient-wonders",
+        "speed",
+        "record-breakers"
+      ],
+      "search_words": [
+        "olympics",
+        "greece",
+        "greek",
+        "sports",
+        "race",
+        "games"
+      ]
+    },
+    {
+      "id": "wright-flyer",
+      "category": "history",
+      "tier": "mystery",
+      "title": "The First Airplane Flight",
+      "hook": "Who flew the first airplane, and how far did it go?",
+      "photoAlt": "A small wooden airplane flying low above the sand",
+      "related_ids": [
+        "moon-footprints",
+        "microraptor",
+        "quetzalcoatlus"
+      ],
+      "tags": [
+        "flight",
+        "inventions",
+        "explorers"
+      ],
+      "search_words": [
+        "airplane",
+        "plane",
+        "wright brothers",
+        "flying",
+        "flight",
+        "first flight"
+      ],
+      "photoFocus": "45% 40%"
+    },
+    {
+      "id": "knights-and-castles",
+      "category": "history",
+      "tier": "mystery",
+      "title": "Knights and Castles",
+      "hook": "Why did castles have such thick, tall walls?",
+      "photoAlt": "A stone castle standing on a rocky hill under a cloudy sky",
+      "related_ids": [
+        "samurai-armor",
+        "great-wall",
+        "triceratops"
+      ],
+      "tags": [
+        "builders",
+        "armor"
+      ],
+      "search_words": [
+        "knight",
+        "castle",
+        "armor",
+        "sword",
+        "middle ages",
+        "horse"
+      ]
+    },
+    {
+      "id": "tyrannosaurus-rex",
+      "title": "Tyrannosaurus Rex",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A Tyrannosaurus rex skeleton standing in a museum hall",
+      "related_ids": [
+        "great-white-shark",
+        "triceratops",
+        "chicxulub-asteroid"
+      ],
+      "tags": [
+        "hunters",
+        "giants",
+        "fossils"
+      ],
+      "search_words": [
+        "t rex",
+        "trex",
+        "dino",
+        "dinosaur",
+        "king",
+        "meat eater"
+      ],
+      "hook": "What was it like to chomp right through bone?",
+      "photoFocus": "30% 40%"
+    },
+    {
+      "id": "triceratops",
+      "title": "Triceratops",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A Triceratops skeleton with its three horns and big frill",
+      "related_ids": [
+        "tyrannosaurus-rex",
+        "ankylosaurus",
+        "samurai-armor"
+      ],
+      "tags": [
+        "armor",
+        "fossils"
+      ],
+      "search_words": [
+        "three horns",
+        "horns",
+        "dino",
+        "dinosaur",
+        "frill",
+        "plant eater"
+      ],
+      "hook": "Which dinosaur had a giant bony shield on its head?",
+      "photoFocus": "70% 45%"
+    },
+    {
+      "id": "stegosaurus",
+      "title": "Stegosaurus",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A Stegosaurus skeleton with plates along its back",
+      "related_ids": [
+        "ankylosaurus",
+        "triceratops",
+        "pangolin"
+      ],
+      "tags": [
+        "armor",
+        "strange-bodies",
+        "fossils"
+      ],
+      "search_words": [
+        "plates",
+        "spikes",
+        "tail",
+        "dino",
+        "dinosaur",
+        "plant eater"
+      ],
+      "hook": "Why did Stegosaurus have two rows of plates on its back?"
+    },
+    {
+      "id": "brachiosaurus",
+      "title": "Brachiosaurus",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A tall Brachiosaurus skeleton reaching up in a museum",
+      "related_ids": [
+        "blue-whale",
+        "stegosaurus",
+        "woolly-mammoth"
+      ],
+      "tags": [
+        "giants",
+        "record-breakers",
+        "fossils"
+      ],
+      "search_words": [
+        "long neck",
+        "dino",
+        "dinosaur",
+        "tallest",
+        "plant eater",
+        "giant"
+      ],
+      "hook": "How high could Brachiosaurus reach when it stretched up its neck?",
+      "photoFocus": "55% 30%"
+    },
+    {
+      "id": "velociraptor",
+      "title": "Velociraptor",
+      "category": "dinosaurs",
+      "tier": "iconic",
+      "photoAlt": "A small Velociraptor skeleton with a long tail",
+      "related_ids": [
+        "microraptor",
+        "tyrannosaurus-rex",
+        "cheetah"
+      ],
+      "tags": [
+        "hunters",
+        "speed",
+        "fossils"
+      ],
+      "search_words": [
+        "raptor",
+        "dino",
+        "dinosaur",
+        "feathers",
+        "claw",
+        "fast"
+      ],
+      "hook": "Could a small dinosaur really have feathers?"
+    },
+    {
+      "id": "spinosaurus",
+      "title": "Spinosaurus",
+      "category": "dinosaurs",
+      "tier": "weird",
+      "photoAlt": "A Spinosaurus skeleton with a tall sail on its back",
+      "related_ids": [
+        "tyrannosaurus-rex",
+        "megalodon",
+        "great-white-shark"
+      ],
+      "tags": [
+        "hunters",
+        "water-life",
+        "giants"
+      ],
+      "search_words": [
+        "sail",
+        "swimming",
+        "dino",
+        "dinosaur",
+        "fish eater",
+        "river"
+      ],
+      "hook": "Could a giant hunter bigger than T. rex have fished in rivers?"
+    },
+    {
+      "id": "microraptor",
+      "title": "Microraptor (Four-Winged Dino)",
+      "category": "dinosaurs",
+      "tier": "weird",
+      "photoAlt": "A small Microraptor fossil with feathers on its arms and legs",
+      "related_ids": [
+        "velociraptor",
+        "honeybee-dance",
+        "amber-fossils"
+      ],
+      "tags": [
+        "flight",
+        "tiny-wonders",
+        "fossils"
+      ],
+      "search_words": [
+        "four wings",
+        "feathers",
+        "dino",
+        "dinosaur",
+        "flying",
+        "bird"
+      ],
+      "hook": "What surprising meals did a tiny dinosaur eat?",
+      "photoFocus": "35% 40%"
+    },
+    {
+      "id": "ankylosaurus",
+      "title": "Ankylosaurus",
+      "category": "dinosaurs",
+      "tier": "weird",
+      "photoAlt": "An Ankylosaurus skeleton with a bony club on its tail",
+      "related_ids": [
+        "stegosaurus",
+        "pangolin",
+        "triceratops"
+      ],
+      "tags": [
+        "armor",
+        "fossils"
+      ],
+      "search_words": [
+        "club tail",
+        "armor",
+        "tank",
+        "dino",
+        "dinosaur",
+        "spikes"
+      ],
+      "hook": "How did a slow dinosaur stay safe from hungry meat eaters?"
+    },
+    {
+      "id": "quetzalcoatlus",
+      "title": "Quetzalcoatlus",
+      "category": "dinosaurs",
+      "tier": "weird",
+      "photoAlt": "A Quetzalcoatlus skeleton with a long neck and huge wings",
+      "related_ids": [
+        "brachiosaurus",
+        "wright-flyer",
+        "microraptor"
+      ],
+      "tags": [
+        "flight",
+        "giants",
+        "record-breakers"
+      ],
+      "search_words": [
+        "pterosaur",
+        "pterodactyl",
+        "flying reptile",
+        "wings",
+        "biggest flyer",
+        "flying"
+      ],
+      "hook": "Could the biggest animal that ever flew really get off the ground?"
+    },
+    {
+      "id": "therizinosaurus",
+      "title": "Therizinosaurus",
+      "category": "dinosaurs",
+      "tier": "weird",
+      "photoAlt": "A Therizinosaurus skeleton with three long claws on each hand",
+      "related_ids": [
+        "spinosaurus",
+        "platypus",
+        "ankylosaurus"
+      ],
+      "tags": [
+        "strange-bodies",
+        "fossils"
+      ],
+      "search_words": [
+        "claws",
+        "long claws",
+        "dino",
+        "dinosaur",
+        "plant eater",
+        "feathers"
+      ],
+      "hook": "Why did a plant-eating dinosaur have giant scythe-like claws?"
+    },
+    {
+      "id": "megalodon",
+      "title": "Megalodon",
+      "category": "dinosaurs",
+      "tier": "mystery",
+      "photoAlt": "A Megalodon shark jaw fossil with rows of big teeth in a museum",
+      "related_ids": [
+        "blue-whale",
+        "giant-squid",
+        "spinosaurus"
+      ],
+      "tags": [
+        "ocean",
+        "giants",
+        "hunters"
+      ],
+      "search_words": [
+        "shark",
+        "giant shark",
+        "teeth",
+        "ocean",
+        "prehistoric",
+        "fossil"
+      ],
+      "hook": "How big was the biggest shark that ever swam?"
+    },
+    {
+      "id": "woolly-mammoth",
+      "title": "Woolly Mammoth",
+      "category": "dinosaurs",
+      "tier": "mystery",
+      "photoAlt": "A woolly mammoth skeleton with long curved tusks in a museum",
+      "related_ids": [
+        "saber-toothed-cat",
+        "narwhal",
+        "brachiosaurus"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "giants",
+        "fossils"
+      ],
+      "search_words": [
+        "mammoth",
+        "elephant",
+        "ice age",
+        "tusks",
+        "fur",
+        "prehistoric"
+      ],
+      "hook": "What kind of giant elephant lived in the ice ages?",
+      "photoFocus": "35% 45%"
+    },
+    {
+      "id": "saber-toothed-cat",
+      "title": "Saber-Toothed Cat",
+      "category": "dinosaurs",
+      "tier": "mystery",
+      "photoAlt": "A Smilodon saber-toothed cat skeleton with long upper teeth in a museum",
+      "related_ids": [
+        "woolly-mammoth",
+        "cheetah",
+        "tyrannosaurus-rex"
+      ],
+      "tags": [
+        "hunters",
+        "ice-and-cold",
+        "fossils"
+      ],
+      "search_words": [
+        "sabertooth",
+        "saber tooth",
+        "tiger",
+        "big cat",
+        "ice age",
+        "fangs"
+      ],
+      "hook": "What cat had giant teeth like blades?",
+      "photoFocus": "30% 50%"
+    },
+    {
+      "id": "chicxulub-asteroid",
+      "title": "The Dinosaur Asteroid",
+      "category": "dinosaurs",
+      "tier": "mystery",
+      "photoAlt": "A wide rocky meteor crater under a cloudy blue sky with people on the rim",
+      "related_ids": [
+        "tyrannosaurus-rex",
+        "halleys-comet",
+        "amber-fossils"
+      ],
+      "tags": [
+        "deep-mysteries",
+        "stars",
+        "survivors"
+      ],
+      "search_words": [
+        "asteroid",
+        "meteor",
+        "extinction",
+        "crater",
+        "dino",
+        "dinosaurs"
+      ],
+      "hook": "How did scientists find a giant crater nobody could see?"
+    },
+    {
+      "id": "amber-fossils",
+      "title": "Fossils Trapped in Amber",
+      "category": "dinosaurs",
+      "tier": "mystery",
+      "photoAlt": "A small insect trapped inside a clear piece of golden amber",
+      "related_ids": [
+        "microraptor",
+        "honeybee-dance",
+        "pompeii"
+      ],
+      "tags": [
+        "fossils",
+        "tiny-wonders",
+        "deep-mysteries"
+      ],
+      "search_words": [
+        "amber",
+        "fossil",
+        "insect",
+        "bug",
+        "trapped",
+        "tree sap"
+      ],
+      "hook": "How did a tiny bug end up inside a stone?"
+    }
+  ]
+}

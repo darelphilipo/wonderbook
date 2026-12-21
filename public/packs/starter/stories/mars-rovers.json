@@ -1,0 +1,81 @@
+{
+  "habitat": "Mars",
+  "chunk_headings": [
+    "A robot car",
+    "Tools on board",
+    "Air to oxygen"
+  ],
+  "body": "Perseverance is a robot rover on Mars. It is about the size of a car. NASA sent it to look for signs of old life. It also studies the rocks, the air, and the weather. The rover landed on February 18, 2021, in a big hole called Jezero Crater.\n\nThe rover carries many tools. It has 19 cameras and two microphones. It can drill into rocks and save small samples. A tiny helicopter named Ingenuity flew with it. The helicopter made the first flight on another planet. It flew 72 times before it stopped working.\n\nThe rover also made oxygen from the air on Mars. Air there is mostly carbon dioxide. A tool on the rover turned some of it into oxygen. This could help people visit Mars one day. The rover keeps driving and sends pictures back to Earth.",
+  "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1,025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in total, and 5.37 grams in one hour at its best. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
+  "facts": [
+    "Perseverance landed on Mars on February 18, 2021.",
+    "The rover has 19 cameras.",
+    "A small helicopter named Ingenuity flew 72 times."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Landed",
+      "value": "February 18, 2021"
+    },
+    {
+      "label": "Home",
+      "value": "Jezero Crater, Mars"
+    },
+    {
+      "label": "Cameras",
+      "value": "19"
+    },
+    {
+      "label": "Weight",
+      "value": "1,025 kg"
+    }
+  ],
+  "word_to_know": {
+    "word": "Rover",
+    "meaning": "A rover is a robot vehicle that drives around another world."
+  },
+  "mystery": "Did Mars ever have life? Perseverance found a rock with odd spots that may be signs of ancient microbes, but scientists cannot tell yet.",
+  "quiz": [
+    {
+      "prompt": "What is Perseverance?",
+      "choices": [
+        "A space station",
+        "A robot rover",
+        "A rocket"
+      ],
+      "answer": 1,
+      "because": "Perseverance is a rover that drives on Mars."
+    },
+    {
+      "prompt": "What did the little helicopter do?",
+      "choices": [
+        "It flew on Mars",
+        "It drove on Mars",
+        "It dug a deep hole"
+      ],
+      "answer": 0,
+      "because": "Ingenuity made the first flight on another planet."
+    },
+    {
+      "prompt": "What did a tool on the rover make from the air?",
+      "choices": [
+        "Water",
+        "Rocket fuel",
+        "Oxygen"
+      ],
+      "answer": 2,
+      "because": "MOXIE made oxygen from carbon dioxide in the Martian air."
+    }
+  ],
+  "size_it_up": "Perseverance is about the size of a car, and it weighs 1,025 kg.",
+  "weird_but_true": "A small rock got stuck in one of the rover's wheels and rode along for hundreds of days.",
+  "guess": {
+    "question": "Where did Perseverance land?",
+    "choices": [
+      "Gale Crater",
+      "Jezero Crater",
+      "Olympus Mons"
+    ],
+    "answer": "Jezero Crater"
+  }
+}

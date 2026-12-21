@@ -1,0 +1,81 @@
+{
+  "habitat": "The night sky",
+  "chunk_headings": [
+    "Lights up high",
+    "Sun bits hit air",
+    "Colors and glow"
+  ],
+  "body": "The northern lights are bright curtains of light in the night sky. They shine green, red and purple. People see them near the top of the world, in lands like Canada, Iceland and Alaska. Near the South Pole they are called the southern lights.\n\nThe Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.\n\nGreen is the most common color. Red glow shows higher up. The lights are about 100 km above the ground. You need a dark night to see them well.",
+  "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions. Then they give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide. The band is centered on 67 degrees north and south. Green light at 557.7 nanometers is the most common color. It comes from oxygen at lower altitudes. Red light at 630 nanometers appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high. None appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle. The best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A space weather forecast can give about 30 to 90 minutes of warning about the aurora. In 2016 citizen scientists named a strange ribbon of light STEVE. It turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
+  "facts": [
+    "The northern lights are made when particles from the Sun hit our air.",
+    "Green is the most common color of aurora.",
+    "Most auroras glow about 100 km above the ground."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where",
+      "value": "Near the poles"
+    },
+    {
+      "label": "Colors",
+      "value": "Green, red and purple"
+    },
+    {
+      "label": "Height",
+      "value": "About 100 km up"
+    },
+    {
+      "label": "Best time",
+      "value": "Dark nights"
+    }
+  ],
+  "word_to_know": {
+    "word": "Aurora",
+    "meaning": "An aurora is a glow of light in the sky near the poles."
+  },
+  "mystery": "Why do the northern lights show up more often around spring and autumn? Big geomagnetic storms seem to come more at those times, but scientists do not fully understand why.",
+  "quiz": [
+    {
+      "prompt": "What makes the air glow in an aurora?",
+      "choices": [
+        "The Moon",
+        "City lights",
+        "Particles from the Sun"
+      ],
+      "answer": 2,
+      "because": "Charged particles from the Sun hit the air and make it glow."
+    },
+    {
+      "prompt": "Which color is most common in the northern lights?",
+      "choices": [
+        "Red",
+        "Green",
+        "Blue"
+      ],
+      "answer": 1,
+      "because": "Green is the most common color."
+    },
+    {
+      "prompt": "Where do most auroras glow?",
+      "choices": [
+        "About 100 km up",
+        "About 70 km up",
+        "About 150 km up"
+      ],
+      "answer": 0,
+      "because": "Most auroras glow around 100 km above the ground."
+    }
+  ],
+  "size_it_up": "Most auroras glow about 100 km above the ground, near the edge of space.",
+  "weird_but_true": "The southern lights are almost the same as the northern lights, and they change at the same time.",
+  "guess": {
+    "question": "What are the lights near the South Pole called?",
+    "choices": [
+      "The southern lights",
+      "The southern stars",
+      "The polar rain"
+    ],
+    "answer": "The southern lights"
+  }
+}

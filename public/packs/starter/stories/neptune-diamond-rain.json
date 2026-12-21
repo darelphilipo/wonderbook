@@ -1,0 +1,81 @@
+{
+  "habitat": "Neptune",
+  "chunk_headings": [
+    "A far blue planet",
+    "Diamonds inside",
+    "One visitor"
+  ],
+  "body": "Neptune is the farthest planet from the Sun. It is a big blue world made of gas and ice. The planet is very cold on the outside. It is the fourth largest planet, and it has many moons. Neptune is 17 times heavier than Earth, and its winds are the fastest of any planet.\n\nDeep inside Neptune it is very hot and squashed. Scientists think methane there breaks up into tiny diamonds. The diamonds fall down like hailstones. This is called diamond rain.\n\nNo one has seen this rain yet. Scientists work it out from what they know about the planet. Only one spacecraft has visited Neptune. It was Voyager 2, and it flew past in 1989.",
+  "scholarBody": "Neptune is the eighth and farthest planet from the Sun, and the fourth largest. It is an ice giant about 17 times the mass of Earth. Its blue color comes from a little methane in its atmosphere. Winds on Neptune reach up to 2,100 km/h, the fastest measured on any planet. Neptune takes 164 years to travel once around the Sun, at an average distance of about 4.5 billion km.\n\nAt a depth of about 7,000 km the pressure and heat may be great enough to break methane apart into diamond crystals. These would fall like hailstones toward the center. Scientists think the same diamond rain may fall on Jupiter, Saturn and Uranus. Experiments with high pressure hint that the top of Neptune's mantle could be an ocean of liquid carbon with solid diamonds floating in it.\n\nNeptune was the first planet found by mathematics. In 1846 astronomers used the odd orbit of Uranus to work out where an unseen planet must be, and it was found that same year. Voyager 2 flew past on 25 August 1989 and is still the only spacecraft to visit. Neptune's surface is about -201 degrees C, making it the coldest planet. Its largest moon, Triton, orbits the other way and is the coldest object measured so far, at -235 degrees C.",
+  "facts": [
+    "Neptune is the farthest planet from the Sun.",
+    "Scientists think diamonds rain deep inside Neptune.",
+    "Voyager 2 is the only spacecraft to visit Neptune."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where",
+      "value": "Farthest planet"
+    },
+    {
+      "label": "Winds",
+      "value": "Up to 2,100 km/h"
+    },
+    {
+      "label": "Diamonds",
+      "value": "7,000 km down"
+    },
+    {
+      "label": "Visitor",
+      "value": "Voyager 2 in 1989"
+    }
+  ],
+  "word_to_know": {
+    "word": "Methane",
+    "meaning": "Methane is a gas that can make a planet look blue."
+  },
+  "mystery": "Why is Neptune so windy? It is far from the Sun, yet its winds are the fastest of any planet. Scientists are still not sure where all that energy comes from.",
+  "quiz": [
+    {
+      "prompt": "Which planet may have diamond rain inside it?",
+      "choices": [
+        "Venus",
+        "Mars",
+        "Neptune"
+      ],
+      "answer": 2,
+      "because": "Scientists think methane deep inside Neptune may turn into diamonds."
+    },
+    {
+      "prompt": "Which spacecraft visited Neptune?",
+      "choices": [
+        "Voyager 2",
+        "Voyager 1",
+        "Apollo 11"
+      ],
+      "answer": 0,
+      "because": "Voyager 2 flew past Neptune in 1989."
+    },
+    {
+      "prompt": "What makes Neptune look blue?",
+      "choices": [
+        "Red dust",
+        "Methane gas",
+        "Water vapor"
+      ],
+      "answer": 1,
+      "because": "A little methane in the air gives Neptune its blue color."
+    }
+  ],
+  "size_it_up": "Neptune is about 17 times heavier than Earth, and its winds are the fastest of any planet.",
+  "weird_but_true": "Neptune has five rings around it, but they are very hard to see from Earth.",
+  "guess": {
+    "question": "How many times heavier than Earth is Neptune?",
+    "choices": [
+      "7 times",
+      "17 times",
+      "70 times"
+    ],
+    "answer": "17 times"
+  }
+}

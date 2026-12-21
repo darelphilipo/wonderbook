@@ -1,0 +1,81 @@
+{
+  "habitat": "Forests of Africa and Asia",
+  "chunk_headings": [
+    "A walking pine cone",
+    "Hunting for insects",
+    "Curled up safe"
+  ],
+  "body": "A pangolin is a mammal covered in big, hard scales. The scales overlap like a pine cone. They are made of keratin, the same stuff as your fingernails. Pangolins live in Africa and Asia. When a pangolin is scared, it curls into a tight ball. Its sharp scales face out, and it tucks its face under its tail to stay safe.\n\nPangolins come out mostly at night to look for ants and termites. They have a very long, sticky tongue. A big pangolin can stick its tongue out as far as 40 cm. It uses strong front claws to tear open insect nests. Then it licks up the insects with its tongue. Pangolins have poor eyesight, but they can smell and hear very well.\n\nPangolins are in danger. People hunt them for meat and scales, and forests are cut down. All eight kinds are threatened, but people are working to protect them.",
+  "scholarBody": "Pangolins are mammals of the order Pholidota and are the only living mammals covered in scales. Eight species are recognized, living in Asia and sub-Saharan Africa. Their large, overlapping scales are made of keratin, the same material found in fingernails and claws. The scales are soft at birth. They harden within days. When threatened, a pangolin curls into a ball. It tucks its face beneath its tail and turns its sharp scales outward like armor.\n\nPangolins are mostly nocturnal and feed almost entirely on ants and termites. Their sense of smell is strong, but their eyesight is poor. They use powerful front claws to break into insect mounds. Their sticky tongue can stretch up to 40 cm to collect prey. Some tree-dwelling species have prehensile tails that help them hang from branches. Pangolins sometimes stand and walk on their hind legs. Their heavy tail helps keep them balanced. They are also very good swimmers.\n\nAll eight pangolin species are threatened, and three are critically endangered. They are among the most trafficked wild mammals. People want their scales and meat. Their forest habitats are also being cut down for timber. Conservation groups work to stop illegal trade and protect pangolins in the wild.",
+  "facts": [
+    "A pangolin's scales are made of keratin.",
+    "A pangolin can stick out its tongue up to 40 cm.",
+    "Pangolins curl into a ball to stay safe."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Home",
+      "value": "Africa and Asia"
+    },
+    {
+      "label": "Armor",
+      "value": "Keratin scales"
+    },
+    {
+      "label": "Tongue",
+      "value": "Up to 40 cm"
+    },
+    {
+      "label": "Status",
+      "value": "Threatened"
+    }
+  ],
+  "word_to_know": {
+    "word": "Keratin",
+    "meaning": "Keratin is a tough material that makes fingernails, claws and pangolin scales."
+  },
+  "mystery": "Is there a ninth kind of pangolin? In 2023, scientists reported one from confiscated scales, but nobody has seen it in the wild.",
+  "quiz": [
+    {
+      "prompt": "What do pangolins eat most of the time?",
+      "choices": [
+        "Ants and termites",
+        "Fish and frogs",
+        "Leaves and grass"
+      ],
+      "answer": 0,
+      "because": "Pangolins feed almost entirely on ants and termites."
+    },
+    {
+      "prompt": "What do pangolins do when they feel scared?",
+      "choices": [
+        "They run away quickly",
+        "They freeze and stay still",
+        "They curl into a ball"
+      ],
+      "answer": 2,
+      "because": "A scared pangolin curls into a tight ball to stay safe."
+    },
+    {
+      "prompt": "What is a pangolin's long tongue used for?",
+      "choices": [
+        "Tasting the air",
+        "Licking up insects",
+        "Grooming its scales"
+      ],
+      "answer": 1,
+      "because": "It uses its sticky tongue to lick up ants and termites."
+    }
+  ],
+  "size_it_up": "A big pangolin's tongue can stretch 40 cm, about as long as 2 pencils laid end to end.",
+  "weird_but_true": "A pangolin has no teeth and swallows tiny stones to help grind its food.",
+  "guess": {
+    "question": "What covers a pangolin's body?",
+    "choices": [
+      "Hard scales",
+      "Smooth skin",
+      "Soft feathers"
+    ],
+    "answer": "Hard scales"
+  }
+}

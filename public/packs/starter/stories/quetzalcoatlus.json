@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Giant flying reptile",
+    "Texas discovery",
+    "Fish or land food"
+  ],
+  "facts": [
+    "Quetzalcoatlus had wings about 10 to 12 meters wide.",
+    "It stood as tall as a giraffe.",
+    "Its first fossil was found in Texas in 1971."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Wingspan",
+      "value": "About 10 to 12 meters"
+    },
+    {
+      "label": "Height",
+      "value": "As tall as a giraffe"
+    },
+    {
+      "label": "Lived",
+      "value": "About 68 to 66 million years ago"
+    },
+    {
+      "label": "Home",
+      "value": "North America"
+    }
+  ],
+  "word_to_know": {
+    "word": "Pterosaur",
+    "meaning": "A pterosaur is a flying reptile that lived at the same time as dinosaurs."
+  },
+  "quiz": [
+    {
+      "prompt": "What kind of animal was Quetzalcoatlus?",
+      "choices": [
+        "A pterosaur",
+        "A dinosaur",
+        "A bird"
+      ],
+      "answer": 0,
+      "because": "Quetzalcoatlus was a flying reptile called a pterosaur."
+    },
+    {
+      "prompt": "Who found the first Quetzalcoatlus fossil?",
+      "choices": [
+        "Barnum Brown",
+        "Douglas Lawson",
+        "Ernst Stromer"
+      ],
+      "answer": 1,
+      "because": "Douglas Lawson was a college student who found the fossil in 1971."
+    },
+    {
+      "prompt": "What was odd about Quetzalcoatlus’s beak?",
+      "choices": [
+        "It had six rows of teeth",
+        "It was very short",
+        "It had no teeth"
+      ],
+      "answer": 2,
+      "because": "Its long beak had no teeth, so scientists still debate what it ate."
+    }
+  ],
+  "guess": {
+    "question": "What did the college student find sticking out of a rock?",
+    "choices": [
+      "A hollow bone",
+      "A fish tooth",
+      "A sea shell"
+    ],
+    "answer": "A hollow bone"
+  },
+  "body": "Quetzalcoatlus was a giant pterosaur, not a dinosaur. It lived about 68 to 66 million years ago in North America. When it stood on the ground, it was as tall as a giraffe. Its wings opened very wide, maybe 10 to 12 meters across. Yet its body was light.\n\nA college student named Douglas Lawson found the first fossil in 1971. He was in Big Bend National Park in Texas. He saw a hollow bone sticking out of a rock. It looked like a bird bone, so he dug with his teacher. They found many arm and wing bones. The rest of the animal has never been found.\n\nQuetzalcoatlus had a long neck and a long beak with no teeth. Its food is still a puzzle. Some scientists think it skimmed fish from the water. Others think it walked on land and grabbed small animals. Its flying is also debated. Most scientists now think it could fly.",
+  "scholarBody": "Quetzalcoatlus was a giant azhdarchid pterosaur from the Late Cretaceous of North America. It lived during the Maastrichtian age, about 68 to 66 million years ago, and its fossils come from the Javelina Formation in Big Bend National Park, Texas. It is often called the largest flying animal ever discovered. Estimates of its wingspan have changed over the years, and recent work suggests a span of about 10 to 12 meters. When it stood on the ground, it was about as tall as a giraffe.\n\nThe first fossils were found in 1971 by Douglas Lawson, a graduate student at the University of Texas. He spotted a hollow bone sticking out of a rock in Big Bend National Park. Its hollow structure suggested that it belonged to a flying reptile. Lawson named the genus in 1975. The name Quetzalcoatlus comes from Quetzalcoatl, the Aztec feathered serpent god, and the species name honors aircraft designer Jack Northrop. In 2021, scientists named a second species, Quetzalcoatlus lawsoni.\n\nScientists have debated what Quetzalcoatlus ate. One early idea was that it skimmed fish from the water like some modern birds. Later research suggested that its beak was not built for skimming. Instead, it may have hunted small prey on the ground, much like a stork. Its long neck and beak would have helped it grab animals from above. A smaller species, Q. lawsoni, may have lived near lakes and eaten small water animals. Its flight is also debated, though most researchers think such a large pterosaur could still fly.",
+  "mystery": "What did Quetzalcoatlus eat? Its long toothless beak could have caught fish, but no one has found its last meal, so scientists still argue about its diet.",
+  "size_it_up": "Quetzalcoatlus had wings about 10 to 12 meters wide, almost as wide as a school bus is long.",
+  "weird_but_true": "A science journal once put Quetzalcoatlus on its cover beside a large aircraft."
+}

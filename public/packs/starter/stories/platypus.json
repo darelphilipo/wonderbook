@@ -1,0 +1,81 @@
+{
+  "habitat": "Australian rivers",
+  "chunk_headings": [
+    "A mixed-up mammal",
+    "Hunting in dark water",
+    "Eggs and milk"
+  ],
+  "body": "The platypus is a small mammal from eastern Australia. It has brown fur, a flat tail, and a rubbery bill like a duck. It also has webbed feet for swimming. The platypus lays eggs instead of giving birth to live babies.\n\nPlatypuses live in rivers and streams. They sleep by day and hunt at night. When they swim, their eyes, ears, and nose close tight. They find food with their bill instead. The bill feels tiny electric signals made by animals in the water. This is called electroreception. It helps them catch worms, small shrimp, and water insects. The platypus steers with its tail and back feet.\n\nA mother platypus digs a long tunnel in the river bank. She builds a nest at the end and lays eggs there. When the babies hatch, they drink milk from their mother's skin. She has no nipples. After four months, the babies no longer need her milk.",
+  "scholarBody": "The platypus is a semiaquatic, egg-laying mammal found only in eastern Australia, including Tasmania. Together with four species of echidna, it is one of the five surviving monotremes. These are mammals that lay eggs rather than giving birth to live young. Adults have dense brown waterproof fur, a broad flat tail that stores fat, and a soft bill covered in skin. Males average about 50 cm in length and 1,700 g in weight. Females are smaller at about 43 cm and 900 g.\n\nWhen swimming, a platypus steers with its hind feet and tail while pushing forward with its front feet. Underwater its eyes, ears and nostrils close, so it relies on electrolocation instead. The skin of its bill holds about 40,000 electroreceptors. These detect tiny electric currents made by moving prey. This lets the animal find worms, insect larvae, shrimp and crayfish along muddy river bottoms, even in dark water. Platypuses also use their bill to dig prey from the bottom and store food in cheek pouches.\n\nFemales dig nesting burrows in river banks, sometimes up to 20 m long, and lay two small leathery eggs. After about ten days, the young hatch and feed on milk that comes from pores in the mother's skin, since platypuses have no nipples. The babies stay in the burrow for around four months. The species is classified as near threatened. Scientists warn that droughts, pollution and land clearing could make its situation worse.",
+  "facts": [
+    "A platypus is a mammal that lays eggs.",
+    "A male platypus is about 50 cm long.",
+    "A platypus can feel tiny electric signals with its bill."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 50 cm"
+    },
+    {
+      "label": "Home",
+      "value": "Eastern Australia"
+    },
+    {
+      "label": "Eggs",
+      "value": "Usually two"
+    },
+    {
+      "label": "Super sense",
+      "value": "Electric signals"
+    }
+  ],
+  "word_to_know": {
+    "word": "Electroreception",
+    "meaning": "Electroreception is the ability to sense tiny electric signals made by other animals."
+  },
+  "mystery": "Scientists still want to know exactly how a platypus tells where its prey is with its bill. It may compare tiny electric signals, but the full picture is not clear.",
+  "quiz": [
+    {
+      "prompt": "What does a platypus use to find food underwater?",
+      "choices": [
+        "Its eyes",
+        "Its ears",
+        "Electric signals"
+      ],
+      "answer": 2,
+      "because": "Its bill can feel tiny electric signals made by animals in the water."
+    },
+    {
+      "prompt": "How do platypus babies drink milk?",
+      "choices": [
+        "From nipples",
+        "Through skin pores",
+        "From a pouch"
+      ],
+      "answer": 1,
+      "because": "Milk comes from pores in the mother's skin."
+    },
+    {
+      "prompt": "What is one reason platypuses are in danger?",
+      "choices": [
+        "Droughts and pollution",
+        "Cold winters and snow",
+        "Too many beavers"
+      ],
+      "answer": 0,
+      "because": "Droughts, pollution and land clearing threaten their rivers."
+    }
+  ],
+  "size_it_up": "A male platypus about 50 cm long is about as long as a ruler and a pencil end to end.",
+  "weird_but_true": "Scientists once thought the first platypus was a fake sewn from other animals.",
+  "guess": {
+    "question": "What does a platypus use to steer while swimming?",
+    "choices": [
+      "Its front claws",
+      "Its ears",
+      "Its tail and back feet"
+    ],
+    "answer": "Its tail and back feet"
+  }
+}

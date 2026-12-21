@@ -1,0 +1,81 @@
+{
+  "habitat": "Arctic Ocean",
+  "chunk_headings": [
+    "Unicorn of the sea",
+    "Life in the ice",
+    "Deep divers"
+  ],
+  "body": "The narwhal is a whale that lives in the cold Arctic Ocean. It is sometimes called the unicorn of the sea. Male narwhals have a long spiraled tusk that sticks out of their upper jaw. The tusk is really a tooth and can grow at least 1.5 meters long. Thick blubber keeps the narwhal warm.\n\nNarwhals live in groups in the icy waters around Greenland, Canada and Russia. In summer they swim closer to land. In winter they move to deeper water and breathe through small holes in the ice. They eat fish, squid and shrimp. They have few teeth, so they suck their food in.\n\nA narwhal can dive at least 800 meters down to hunt. Some dives reach 1,500 meters. That makes it one of the deepest-diving whales. Its tusk may help in feeding or in contests between males. Narwhals talk with clicks, whistles and knocks.",
+  "scholarBody": "The narwhal, Monodon monoceros, is a toothed whale that lives in the Arctic waters of Canada, Greenland and Russia. It is one of the deepest-diving whales. Adult males can reach about 3.5 meters long, and a male's tusk can reach 1.5 meters or more. The tusk is a spiraled canine tooth that grows from the left side of the upper jaw. Some males grow two tusks, and a tusk can weigh up to 7.45 kg.\n\nNarwhals are social animals that usually travel in groups of three to eight. In summer, groups gather in shallow coastal waters, sometimes forming aggregations of 500 to over 1,000 whales. In winter, they move offshore under thick pack ice and surface through narrow cracks to breathe. Narwhals have few working teeth, so they feed by swimming close to prey and sucking it into their mouths. Their diet includes Arctic cod, Greenland halibut, shrimp and squid. They can dive to at least 800 meters more than 15 times a day, and many dives reach 1,500 meters.\n\nThe narwhal is closely related to the beluga whale, and the two are the only living members of their family. Narwhals communicate with clicks, whistles and knocks, and calls from the same pod sound more alike than calls from different pods. There are an estimated 170,000 narwhals in the world, and the species is listed as least concern by the IUCN. Climate change and hunting remain threats, and regulated subsistence hunting continues in Canada and Greenland.",
+  "facts": [
+    "A male narwhal's tusk is a tooth that can grow at least 1.5 meters long.",
+    "Narwhals can dive at least 800 meters below the surface.",
+    "Narwhals live in icy Arctic waters and breathe through holes in the ice."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 3.5 meters"
+    },
+    {
+      "label": "Home",
+      "value": "Arctic Ocean"
+    },
+    {
+      "label": "Dive",
+      "value": "Up to 1,500 meters"
+    },
+    {
+      "label": "Tusk",
+      "value": "At least 1.5 meters"
+    }
+  ],
+  "word_to_know": {
+    "word": "Tusk",
+    "meaning": "A tusk is a long tooth that sticks out of an animal's mouth."
+  },
+  "mystery": "Could a narwhal and a beluga whale have a baby that can have babies? Scientists found a hybrid whale called a narluga, but they still do not know if it can breed.",
+  "quiz": [
+    {
+      "prompt": "What is a narwhal's tusk really?",
+      "choices": [
+        "A long tooth",
+        "A sharp horn",
+        "A hard claw"
+      ],
+      "answer": 0,
+      "because": "The tusk is really a long canine tooth."
+    },
+    {
+      "prompt": "How deep can a narwhal dive?",
+      "choices": [
+        "About 8 meters",
+        "About 70 meters",
+        "About 800 meters"
+      ],
+      "answer": 2,
+      "because": "Narwhals can dive at least 800 meters down."
+    },
+    {
+      "prompt": "Where do narwhals live?",
+      "choices": [
+        "In warm coral reefs",
+        "In the icy Arctic Ocean",
+        "In deep freshwater lakes"
+      ],
+      "answer": 1,
+      "because": "Narwhals live in the cold Arctic Ocean."
+    }
+  ],
+  "size_it_up": "A narwhal can grow 3.5 meters long, a bit shorter than a car.",
+  "weird_but_true": "A narwhal's tusk has millions of nerve endings and can sense changes in the water.",
+  "guess": {
+    "question": "What do narwhals eat?",
+    "choices": [
+      "Seals and penguins",
+      "Seaweed and kelp",
+      "Fish, squid and shrimp"
+    ],
+    "answer": "Fish, squid and shrimp"
+  }
+}

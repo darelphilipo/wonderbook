@@ -1,0 +1,81 @@
+{
+  "habitat": "Space, far beyond the Moon",
+  "chunk_headings": [
+    "A big gold eye",
+    "Far from Earth",
+    "Old light"
+  ],
+  "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold-coated pieces, and the pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 km from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed young stars and faraway galaxies. Some of that light left those galaxies billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
+  "scholarBody": "The James Webb Space Telescope is the largest telescope in space. Its primary mirror is 6.5 meters across, which gives it about six times the collecting area of the Hubble Space Telescope. The mirror is built from 18 hexagonal pieces of gold-coated beryllium that folded up for launch and then opened in space. Gold reflects infrared light very well. A thin layer of glass protects the gold.\n\nWebb does not orbit Earth. It follows Earth around the Sun near a point called L2, about 1,500,000 km away, roughly four times farther than the Moon. A five-layer sunshield the size of a tennis court keeps the telescope cold and blocks heat from the Sun, Earth and Moon. Webb sees infrared light, which is why it can look through dust clouds and detect objects up to 100 times fainter than Hubble can.\n\nThe telescope launched on December 25, 2021, on an Ariane 5 rocket. Its first image was released on July 11, 2022. Astronomers use it to study the first stars and galaxies, the birth of new stars, and the air around planets that circle other stars. Its mirror segments can be moved in steps of 10 nanometers, so the huge eye can focus sharply on very faint, very distant light.",
+  "facts": [
+    "Webb has a gold-coated mirror made of 18 pieces.",
+    "It sits about 1,500,000 km from Earth.",
+    "Its first pictures came back in 2022."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Mirror",
+      "value": "6.5 meters wide"
+    },
+    {
+      "label": "Distance",
+      "value": "1,500,000 km from Earth"
+    },
+    {
+      "label": "Launched",
+      "value": "2021"
+    },
+    {
+      "label": "First pictures",
+      "value": "2022"
+    }
+  ],
+  "word_to_know": {
+    "word": "Infrared",
+    "meaning": "A kind of light our eyes cannot see that can make things feel warm."
+  },
+  "mystery": "Why were some early galaxies so huge? Webb found galaxies far bigger than scientists expected so soon after the Big Bang, and nobody yet knows for sure how they formed.",
+  "quiz": [
+    {
+      "prompt": "Why is Webb's mirror covered in gold?",
+      "choices": [
+        "It looks bright",
+        "It reflects infrared light",
+        "It keeps the mirror warm"
+      ],
+      "answer": 1,
+      "because": "Gold reflects infrared light very well."
+    },
+    {
+      "prompt": "How many pieces make up Webb's mirror?",
+      "choices": [
+        "8 pieces",
+        "48 pieces",
+        "18 pieces"
+      ],
+      "answer": 2,
+      "because": "The huge mirror is made of 18 pieces."
+    },
+    {
+      "prompt": "How far is Webb from Earth?",
+      "choices": [
+        "About 1,500,000 km",
+        "About 400,000 km",
+        "About 550 km"
+      ],
+      "answer": 0,
+      "because": "Webb sits about 1,500,000 km from Earth."
+    }
+  ],
+  "size_it_up": "Webb's sunshield is about as big as a tennis court, and it keeps the telescope cold.",
+  "weird_but_true": "Webb's sunshield blocks so much heat that its protection is like lotion with SPF 1,000,000.",
+  "guess": {
+    "question": "What keeps Webb cold and dark?",
+    "choices": [
+      "A big sunshield",
+      "A thick blanket",
+      "A giant ice cube"
+    ],
+    "answer": "A big sunshield"
+  }
+}

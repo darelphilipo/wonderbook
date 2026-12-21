@@ -1,0 +1,81 @@
+{
+  "habitat": "Northern China",
+  "chunk_headings": [
+    "A giant wall",
+    "Built to protect",
+    "Bricks and towers"
+  ],
+  "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21,196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, between 4000 and 5,500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
+  "scholarBody": "The Great Wall of China is not one single wall. It is a long series of fortifications built across the northern borders of ancient Chinese states and the later empire. The first walls date to the 7th century BC. In 221 BC, Qin Shi Huang united China and ordered new walls to connect the older defenses. Later dynasties, including the Han and Sui, repaired and extended the system. The best-known sections were built by the Ming dynasty, which ruled from 1368 to 1644.\n\nThe Ming walls stretched a long way across the north. A 2012 survey by China's National Cultural Heritage Administration measured the whole surviving system at 21,196.18 km, with the Ming Great Wall alone at 8,850 km. Builders tried to use local materials. In mountainous areas they used stone, while in flat plains they used rammed earth. During the Ming period, bricks became common because they were easier to shape and could carry more weight. Up to 25,000 watchtowers are thought to have been built along the wall. Between 1567 and 1570, about 1,200 watchtowers were added under general Qi Jiguang.\n\nWatchtowers were an important part of the defense system. Guards could watch the land and send signals from tower to tower using smoke or fire. The wall also helped control trade and travel along the Silk Road. In 2007, the Great Wall was named one of the New 7 Wonders of the World, and it is a UNESCO World Heritage Site. Today, parts of the wall are worn by weather and time. A 2012 report found that 22% of the Ming Great Wall, or 1,961 km, had disappeared. Careful repair and protection now help keep the remaining sections safe.",
+  "facts": [
+    "The Great Wall is 21,196.18 km long in total.",
+    "Ming builders used bricks, stone, dirt, and mortar.",
+    "Up to 25,000 watchtowers were built along the wall."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "21,196.18 km"
+    },
+    {
+      "label": "Built",
+      "value": "7th century BC to 17th century AD"
+    },
+    {
+      "label": "Ming walls",
+      "value": "4000 to 5,500 km"
+    },
+    {
+      "label": "Height",
+      "value": "7 to 8 m"
+    }
+  ],
+  "word_to_know": {
+    "word": "fortification",
+    "meaning": "A strong wall or tower built to protect a place."
+  },
+  "mystery": "What should count as part of the Great Wall? Historians have not agreed on a single definition, so the full course of the wall is hard to describe.",
+  "quiz": [
+    {
+      "prompt": "How long is the whole surviving Great Wall?",
+      "choices": [
+        "21,196.18 km",
+        "8,850 km",
+        "4,000 km"
+      ],
+      "answer": 0,
+      "because": "China measured the whole surviving wall system at 21,196.18 km."
+    },
+    {
+      "prompt": "Which dynasty built the best-known parts of the wall?",
+      "choices": [
+        "Qin",
+        "Ming",
+        "Han"
+      ],
+      "answer": 1,
+      "because": "The Ming dynasty, from 1368 to 1644, built the best-known sections."
+    },
+    {
+      "prompt": "What did Ming builders use to hold bricks together?",
+      "choices": [
+        "Mud only",
+        "Wooden pegs",
+        "Mortar"
+      ],
+      "answer": 2,
+      "because": "Builders used mortar along with bricks, stone, and dirt."
+    }
+  ],
+  "size_it_up": "The Ming wall is 7 to 8 m tall, about one and a half giraffes tall.",
+  "weird_but_true": "Sticky rice soup mixed with lime was used as mortar to hold many Great Wall bricks together.",
+  "guess": {
+    "question": "About how tall were the best-known Ming walls?",
+    "choices": [
+      "5 to 6 m",
+      "7 to 8 m",
+      "20 to 30 m"
+    ],
+    "answer": "7 to 8 m"
+  }
+}

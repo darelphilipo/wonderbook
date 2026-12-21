@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Walking armor",
+    "Tail club",
+    "Plant eater"
+  ],
+  "facts": [
+    "Ankylosaurus was about 8 meters long.",
+    "It ate plants like ferns.",
+    "Barnum Brown named Ankylosaurus in 1908."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 8 meters"
+    },
+    {
+      "label": "Height",
+      "value": "About 1.4 meters at the hips"
+    },
+    {
+      "label": "Lived",
+      "value": "About 70 to 66 million years ago"
+    },
+    {
+      "label": "Home",
+      "value": "North America"
+    }
+  ],
+  "word_to_know": {
+    "word": "Osteoderm",
+    "meaning": "An osteoderm is a bony plate that grows inside an animal’s skin."
+  },
+  "quiz": [
+    {
+      "prompt": "What kind of food did Ankylosaurus eat?",
+      "choices": [
+        "Meat",
+        "Fish",
+        "Plants"
+      ],
+      "answer": 2,
+      "because": "Ankylosaurus was a plant eater that browsed on low plants like ferns."
+    },
+    {
+      "prompt": "Who named Ankylosaurus?",
+      "choices": [
+        "Barnum Brown",
+        "Ernst Stromer",
+        "Douglas Lawson"
+      ],
+      "answer": 0,
+      "because": "Barnum Brown described Ankylosaurus in 1908."
+    },
+    {
+      "prompt": "What part of Ankylosaurus was covered in plates called osteoderms?",
+      "choices": [
+        "Its tongue",
+        "Its back and sides",
+        "Its eyes only"
+      ],
+      "answer": 1,
+      "because": "Armor plates called osteoderms were embedded in its skin."
+    }
+  ],
+  "guess": {
+    "question": "What was at the end of Ankylosaurus’s tail?",
+    "choices": [
+      "A long fin",
+      "A sharp spear",
+      "A bony club"
+    ],
+    "answer": "A bony club"
+  },
+  "body": "Ankylosaurus was a dinosaur covered in armor. It lived about 70 to 66 million years ago in North America. It was about 8 meters long and about 1.4 meters tall at the hips. It walked on four legs and ate plants, probably ferns and low bushes.\n\nIts back and sides were covered in thick plates of bone. These plates are called osteoderms. A hard layer of keratin sat on top of them. The plates came in many shapes, from flat slabs to small round knobs. Ankylosaurus also had a bony club at the end of its tail. The club was heavy bone. It could swing the club to scare or hurt a predator.\n\nScientists have never found a complete Ankylosaurus skeleton. The first fossils were found in Montana in 1906. Barnum Brown named the dinosaur in 1908. Its name means fused lizard. Many of its bones were fused together, which made them strong. It lived alongside Tyrannosaurus and Triceratops.",
+  "scholarBody": "Ankylosaurus was an armored dinosaur from the very end of the Cretaceous Period, about 70 to 66 million years ago. Its fossils have been found in western North America. They come from rock formations such as Hell Creek and the Scollard Formation. Barnum Brown named the genus in 1908. It contains one species, Ankylosaurus magniventris. A 2017 study said it could grow up to 8 meters long. Other estimates are based on the largest known skull. They suggest that some animals may have been even bigger.\n\nThe body of Ankylosaurus was broad and low. Fused bones made its skeleton strong. Its skull had two horns pointing backward from the back and two horns pointing down below them. Unlike other ankylosaurs, its nostrils faced sideways. Armor covered its body in bony plates called osteoderms. These were embedded in the skin and topped with keratin. Some plates were flat and wide. Others were small knobs. A massive club sat at the end of its tail. It was made of bone fused together. In 1910, Brown found the only known Ankylosaurus tail club in Alberta.\n\nAnkylosaurus was a plant eater. Its wide mouth and small leaf-shaped teeth were suited for browsing on low plants such as ferns and cycads. It was a slow walker. It could move quickly when it needed to, though. Scientists think the tail club was used for defense against predators like Tyrannosaurus, or in fights with other Ankylosaurus. It was probably rare in its home. A complete skeleton has never been found. Fossils show that it lived alongside Tyrannosaurus, Triceratops, and Edmontosaurus.",
+  "mystery": "Why did Ankylosaurus have big empty spaces in its nose? Scientists think they may have helped it stay cool or make sounds, but nobody knows for sure.",
+  "size_it_up": "Ankylosaurus was about 8 meters long, shorter than a school bus.",
+  "weird_but_true": "Unlike other ankylosaurs, its nostrils faced sideways instead of forward."
+}

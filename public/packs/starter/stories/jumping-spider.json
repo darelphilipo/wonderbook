@@ -1,0 +1,81 @@
+{
+  "habitat": "Many habitats, except Antarctica",
+  "chunk_headings": [
+    "Tiny leaping hunter",
+    "Eyes that watch",
+    "No web home"
+  ],
+  "body": "A jumping spider is a small spider with a big talent. It leaps through the air to catch insects. Some can jump as far as 16 cm. That is about the length of a pencil. They live on every continent except Antarctica, from forests to mountain slopes.\n\nJumping spiders have eight eyes. Two big eyes in front give them sharp sight. They can spot tiny insects, and some can see colors, including ultraviolet light. When it jumps, a jumping spider trails a thin silk line behind it. If the jump goes wrong, the spider can climb back up the line.\n\nJumping spiders are hunters. Most jumping spiders do not spin webs to catch food. They stalk insects and then pounce. Tiny sticky hairs on their feet help them walk up glass. At night they rest in silk tents. They only bite for food or to keep safe. A jumping spider that lands on your hand will not bite.",
+  "scholarBody": "Jumping spiders are spiders in the family Salticidae. They form the largest family of spiders, with around 7,000 described species, or about 13% of all spider species. They have eight eyes, including two very large front-middle eyes that give them some of the best vision among arthropods. Their faces are roughly flat and face forward, which helps them judge the distance to prey before they leap.\n\nJumping spiders are active daytime hunters that use sight to stalk prey. Before many jumps, a spider attaches a silk dragline to the surface beneath it. This safety line helps it brake and steady itself, and lets it climb back if the jump fails. Their silk also forms small tents where they rest at night, molt, lay eggs and spend the winter. Jumping spiders can walk on glass because sticky hairs called scopulae on their feet grip smooth surfaces.\n\nOne of the most striking features of many jumping spiders is their courtship display. Males of species such as peacock spiders have brightly colored hairs and fringed legs. They wave and shake these parts in a visual dance to attract females. Some males also make buzzes or drumming sounds. Jumping spiders live in many habitats, from tropical forests to mountain slopes, and have been found as high as Mount Everest. Their fossil record is sparse: the oldest known jumping spider fossils come from Baltic amber dating to 54 to 42 million years ago.",
+  "facts": [
+    "Jumping spiders have eight eyes.",
+    "Some jumping spiders can jump 16 cm.",
+    "Jumping spiders live on every continent except Antarctica."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Size",
+      "value": "Usually very small"
+    },
+    {
+      "label": "Jump",
+      "value": "Up to 16 cm"
+    },
+    {
+      "label": "Eyes",
+      "value": "Eight eyes"
+    },
+    {
+      "label": "Home",
+      "value": "Every continent except Antarctica"
+    }
+  ],
+  "word_to_know": {
+    "word": "Ultraviolet",
+    "meaning": "Ultraviolet is a kind of light that people cannot see."
+  },
+  "mystery": "How can a jumping spider with such a tiny brain plan a long detour to catch prey? Some Portia spiders walk down one bush and up another to reach a meal.",
+  "quiz": [
+    {
+      "prompt": "How many eyes does a jumping spider have?",
+      "choices": [
+        "Two eyes",
+        "Six eyes",
+        "Eight eyes"
+      ],
+      "answer": 2,
+      "because": "Jumping spiders have eight eyes."
+    },
+    {
+      "prompt": "Why does a jumping spider trail a silk line when it jumps?",
+      "choices": [
+        "To stay safe if the jump fails",
+        "To mark its home",
+        "To catch the wind"
+      ],
+      "answer": 0,
+      "because": "If a jump goes wrong, the spider can climb back up the line."
+    },
+    {
+      "prompt": "Where can you find jumping spiders?",
+      "choices": [
+        "Only on sandy beaches",
+        "On every continent except Antarctica",
+        "Only in deep caves"
+      ],
+      "answer": 1,
+      "because": "Jumping spiders live on every continent except Antarctica."
+    }
+  ],
+  "size_it_up": "A jumping spider can jump 16 cm, about as long as a pencil.",
+  "weird_but_true": "A jumping spider can see almost all the way around itself, with a near 360° view of the world.",
+  "guess": {
+    "question": "What do jumping spiders do at night?",
+    "choices": [
+      "They build huge webs",
+      "They rest in silk tents",
+      "They hunt in the dark"
+    ],
+    "answer": "They rest in silk tents"
+  }
+}

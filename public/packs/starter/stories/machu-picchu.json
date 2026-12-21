@@ -1,0 +1,81 @@
+{
+  "habitat": "Andes Mountains, Peru",
+  "chunk_headings": [
+    "City in the clouds",
+    "Stone walls and terraces",
+    "Lost and found"
+  ],
+  "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
+  "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
+  "facts": [
+    "Machu Picchu sits 2,430 m above sea level.",
+    "The Inca walls were built from stone without mortar.",
+    "Hiram Bingham brought the ruins to world attention in 1911."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Height",
+      "value": "2,430 m above sea level"
+    },
+    {
+      "label": "Built",
+      "value": "Around 1450"
+    },
+    {
+      "label": "Buildings",
+      "value": "About 200"
+    },
+    {
+      "label": "Distance",
+      "value": "80 km from Cusco"
+    }
+  ],
+  "word_to_know": {
+    "word": "terrace",
+    "meaning": "A flat step cut into a hillside so crops can grow there."
+  },
+  "mystery": "Why did the Incas leave Machu Picchu? The city was abandoned around the time the Spanish arrived, but nobody knows for sure what made the people go.",
+  "quiz": [
+    {
+      "prompt": "Who brought Machu Picchu to world attention?",
+      "choices": [
+        "Agustín Lizárraga",
+        "Hiram Bingham",
+        "Pachacuti"
+      ],
+      "answer": 1,
+      "because": "Hiram Bingham brought the site to international attention in 1911."
+    },
+    {
+      "prompt": "What are the main walls of Machu Picchu made of?",
+      "choices": [
+        "Concrete",
+        "Mud brick",
+        "Stone"
+      ],
+      "answer": 2,
+      "because": "Inca builders created finely fitted walls from local stone."
+    },
+    {
+      "prompt": "What did the Incas use the hillside terraces for?",
+      "choices": [
+        "Growing corn",
+        "Mining gold",
+        "Making pottery"
+      ],
+      "answer": 0,
+      "because": "The terraces were used for farming corn and potatoes."
+    }
+  ],
+  "size_it_up": "Machu Picchu sits 2,430 m above sea level, about as high as 200 school buses stacked up.",
+  "weird_but_true": "Machu Picchu sits 2,430 m high, but it is more than 1,000 m lower than the city of Cusco.",
+  "guess": {
+    "question": "How high is Machu Picchu above sea level?",
+    "choices": [
+      "1,420 m",
+      "1,800 m",
+      "2,430 m"
+    ],
+    "answer": "2,430 m"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "habitat": "Warm shallow seas",
+  "chunk_headings": [
+    "An odd ocean hunter",
+    "A super fast punch",
+    "Amazing eyes"
+  ],
+  "body": "Mantis shrimp are colorful sea animals that live in warm, shallow water. They are not really shrimp. They hide in holes in coral or sand. They have strong front claws shaped in two ways. Some have sharp spears for catching soft prey. Others have heavy clubs for cracking shells.\n\nSome mantis shrimp can swing a claw faster than a car on a highway. The club can break open a crab or snail shell. It makes tiny bubbles in the water. The bubbles pop and give the prey a second hit right after the claw. This trick is called cavitation.\n\nMantis shrimp have some of the most amazing eyes in the world. Their eyes sit on stalks and can move on their own. They can see many colors, including colors people cannot see. They can also see light that travels in a special direction, called polarized light. This may help them find clear prey and spot shimmering hunters.",
+  "scholarBody": "Mantis shrimp are marine crustaceans of the order Stomatopoda. They are not closely related to true shrimp. Most species live in shallow tropical and subtropical waters. There they shelter in burrows in sand or coral. Some are spearers and use spiny, barbed claws to seize soft prey. Others are smashers, using a heavy club-like appendage to crack the shells of crabs, snails and oysters. Their bodies can be brown or covered in vivid colors.\n\nThe smashing strike is one of the fastest movements known in nature. A smashing club can accelerate at 10,400 g. The fastest strikes reach 110 km/h, which is faster than a car on a highway. The strike creates cavitation bubbles in the water. When these bubbles collapse, they deliver a second shock wave. This wave can stun prey even if the claw misses. Because the movement is too fast for nerves to steer, the animal must plan the strike before it begins.\n\nMantis shrimp eyes are among the most complex in the animal kingdom. Each eye sits on a mobile stalk and can move independently of the other. Some species have 16 types of photoreceptor cells, compared with four in humans, which lets them detect ultraviolet light and polarized light. Their eyes may help them recognize transparent prey. They may also spot shimmering predators such as barracuda. Some species form pairs that share a burrow for up to 20 years.",
+  "facts": [
+    "A smasher mantis shrimp cracks shells with a heavy club.",
+    "Mantis shrimp can see ultraviolet light and polarized light.",
+    "Some mantis shrimp stay with the same partner for up to 20 years."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Home",
+      "value": "Warm shallow seas"
+    },
+    {
+      "label": "Size",
+      "value": "Often about 10 cm"
+    },
+    {
+      "label": "Strike",
+      "value": "Up to 110 km/h"
+    },
+    {
+      "label": "Eyes",
+      "value": "16 photoreceptor types"
+    }
+  ],
+  "word_to_know": {
+    "word": "Cavitation",
+    "meaning": "Cavitation is when tiny bubbles form in water and pop with a strong shock."
+  },
+  "mystery": "How do mantis shrimp see so many colors? Researchers suspect their eyes preprocess color signals before they reach the brain.",
+  "quiz": [
+    {
+      "prompt": "What do smasher mantis shrimp use to break shells?",
+      "choices": [
+        "A sharp spear",
+        "A heavy club",
+        "A pair of pincers"
+      ],
+      "answer": 1,
+      "because": "Smashers use a heavy club-like claw to crack shells."
+    },
+    {
+      "prompt": "How many types of photoreceptor cells can some mantis shrimp have?",
+      "choices": [
+        "4 types",
+        "8 types",
+        "16 types"
+      ],
+      "answer": 2,
+      "because": "Some species have 16 types of photoreceptor cells, compared with four in humans."
+    },
+    {
+      "prompt": "Where do most mantis shrimp make their homes?",
+      "choices": [
+        "In burrows",
+        "In deep ocean trenches",
+        "In freshwater lakes"
+      ],
+      "answer": 0,
+      "because": "Most species shelter in burrows in sand or coral."
+    }
+  ],
+  "size_it_up": "A mantis shrimp's club can swing at 110 km/h, faster than a car on a highway.",
+  "weird_but_true": "One kind of mantis shrimp can roll itself into a wheel and tumble along the sand.",
+  "guess": {
+    "question": "What happens when a mantis shrimp's club moves through water?",
+    "choices": [
+      "It makes a cloud of sand",
+      "It makes tiny bubbles",
+      "It makes a trail of ink"
+    ],
+    "answer": "It makes tiny bubbles"
+  }
+}

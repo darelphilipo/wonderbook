@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Big tooth",
+    "Giant shark",
+    "Finding teeth"
+  ],
+  "facts": [
+    "Megalodon teeth were over 18 centimeters long.",
+    "Its name means big tooth.",
+    "It lived about 23 to 3.6 million years ago."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "Up to about 20 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "Could reach 48 to 103 metric tons"
+    },
+    {
+      "label": "Lived",
+      "value": "23 to 3.6 million years ago"
+    },
+    {
+      "label": "Home",
+      "value": "Oceans around the world"
+    }
+  ],
+  "word_to_know": {
+    "word": "Prey",
+    "meaning": "Prey is an animal that another animal hunts to eat."
+  },
+  "quiz": [
+    {
+      "prompt": "What does the name Megalodon mean?",
+      "choices": [
+        "Big tooth",
+        "Big fin",
+        "Big eye"
+      ],
+      "answer": 0,
+      "because": "Megalodon means big tooth."
+    },
+    {
+      "prompt": "Which shark was once thought to be Megalodon's closest relative?",
+      "choices": [
+        "Whale shark",
+        "Great white shark",
+        "Hammerhead shark"
+      ],
+      "answer": 1,
+      "because": "For a long time, people thought Megalodon was a giant great white shark."
+    },
+    {
+      "prompt": "What did Megalodon most likely eat?",
+      "choices": [
+        "Plants and algae",
+        "Only small fish",
+        "Whales and seals"
+      ],
+      "answer": 2,
+      "because": "Its teeth and fossils suggest it hunted large sea animals like whales and seals."
+    }
+  ],
+  "guess": {
+    "question": "How long were the largest Megalodon teeth?",
+    "choices": [
+      "Over 18 centimeters",
+      "About three centimeters",
+      "About two meters"
+    ],
+    "answer": "Over 18 centimeters"
+  },
+  "body": "Long ago, a giant shark called Megalodon swam in the oceans. Its name means big tooth. It lived about 23 to 3.6 million years ago. Scientists think it was one of the largest sharks ever. It may have grown about 20 meters long. Scientists once thought it was a huge great white shark.\n\nMegalodon had very big teeth. Some teeth were over 18 centimeters long. They were thick and strong. They helped the shark grab prey and break bone. Megalodon likely hunted whales, seals and sea turtles. Its young lived in warm coastal water and ate fish and small whales.\n\nFor a long time, people found Megalodon teeth but did not know what they were. In 1667, a scientist named Nicolaus Steno showed that the teeth came from a giant shark. Today, scientists study Megalodon teeth to learn more about this huge hunter.",
+  "scholarBody": "Otodus megalodon was a giant mackerel shark. It lived about 23 to 3.6 million years ago, from the Early Miocene to the Early Pliocene. Its name means big tooth. Scientists once thought it was a close relative of the great white shark. Today it is grouped with the extinct family Otodontidae. Its fossil record is patchy, mostly teeth and vertebrae. So its exact body shape and maximum length remain uncertain. Some estimates put it near 20 meters long. Others suggest around 14 meters.\n\nMegalodon had thick, strong teeth. They were among the largest ever found, some over 18 centimeters long. Their shape worked for grabbing prey and breaking bone. Its large jaws may have exerted a powerful bite. It probably hunted large sea animals such as whales, seals and sea turtles. Young sharks lived in warm coastal waters. They fed on fish and small whales. It also shared the seas with whale-eating whales such as Livyatan.\n\nOcean cooling and falling sea levels during the start of the ice ages may have reduced its food and nursery areas. Megalodon went extinct around 3.6 million years ago. People have collected its fossil teeth since ancient times. In 1667, the scientist Nicolaus Steno argued that they came from giant sharks. That helped early fossil science grow.",
+  "mystery": "How did Megalodon really look? Scientists have found only its teeth and a few spine bones, so they still argue about its shape and its biggest size.",
+  "size_it_up": "Megalodon could grow about 20 meters long, about as long as four and a half cars.",
+  "weird_but_true": "Long ago, some people thought Megalodon teeth were giant tongues that fell from the sky."
+}

@@ -1,0 +1,81 @@
+{
+  "habitat": "Antarctic ice",
+  "chunk_headings": [
+    "Coldest home",
+    "Standing guard",
+    "Life at sea"
+  ],
+  "body": "Emperor penguins live in Antarctica, a land of ice and snow. They are the largest penguins in the world. A big one is about 1.1 meters tall and can weigh up to 45 kg. They are black and white, with bright yellow patches near their ears.\n\nIn winter, the mother lays one egg on the ice. The father keeps it on his feet and covers it with a warm fold of skin. He stands like that for about two months and does not eat. Other fathers huddle together to share body heat and keep out the wind.\n\nEmperor penguins are amazing swimmers. They can dive deeper than any other bird and can reach 535 meters below the sea. They eat fish, krill and squid. When the chick hatches, the mother returns with food, and the parents take turns keeping the chick warm.",
+  "scholarBody": "Emperor penguins are the largest penguins in the world today, and they live only in Antarctica. Adults stand about 1.1 meters tall and weigh from 22 to 45 kg. Dense feathers and a thick layer of blubber keep their bodies warm in extreme cold. Their black and white feathers stand out against the bright ice and dark sea.\n\nEmperor penguins breed during the Antarctic winter, when no other penguin breeds. Colonies can hold up to 20,000 birds, and the birds may walk or slide 50 to 120 km over the ice to reach them. The female lays a single egg and returns to the sea, while the male balances the egg on his feet beneath a brood pouch for 65 to 75 days. During this time he eats nothing and may lose half his weight.\n\nWhile hunting, an emperor penguin can stay under water for about 20 minutes and dive to 535 meters. Solid bones and a special way of using oxygen help it dive deep. Emperors can also swim at 15 km/h for a short time, which helps them escape leopard seals. They may live about 20 years in the wild, and some live much longer.",
+  "facts": [
+    "The deepest recorded emperor penguin dive is 535 meters.",
+    "A father can lose up to half his weight while he guards the egg.",
+    "Emperor penguins are about 1.1 meters tall."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Height",
+      "value": "About 1.1 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "Up to 45 kg"
+    },
+    {
+      "label": "Home",
+      "value": "Antarctica"
+    },
+    {
+      "label": "Dive",
+      "value": "Up to 535 meters"
+    }
+  ],
+  "word_to_know": {
+    "word": "Blubber",
+    "meaning": "Blubber is a thick layer of fat under the skin that keeps an animal warm."
+  },
+  "mystery": "Scientists still do not know how deep an emperor penguin can dive. The deepest divers may go further than our trackers can follow.",
+  "quiz": [
+    {
+      "prompt": "How long does a father keep the egg on his feet?",
+      "choices": [
+        "About 3 days",
+        "About 30 days",
+        "About two months"
+      ],
+      "answer": 2,
+      "because": "He stands like that for about two months and does not eat."
+    },
+    {
+      "prompt": "How deep can an emperor penguin dive?",
+      "choices": [
+        "A few meters",
+        "535 meters",
+        "About 50 meters"
+      ],
+      "answer": 1,
+      "because": "Emperor penguins can dive about 535 meters below the sea."
+    },
+    {
+      "prompt": "What do emperor penguins eat?",
+      "choices": [
+        "Fish, krill and squid",
+        "Seaweed and kelp",
+        "Only small fish"
+      ],
+      "answer": 0,
+      "because": "They eat fish, krill and squid."
+    }
+  ],
+  "size_it_up": "An emperor penguin is about as tall as a six year old kid.",
+  "weird_but_true": "A father emperor penguin makes a special milky food for his new chick.",
+  "guess": {
+    "question": "Where does a father penguin keep the egg?",
+    "choices": [
+      "In a nest",
+      "Under a rock",
+      "On his feet"
+    ],
+    "answer": "On his feet"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "A giant hunter",
+    "Teeth and bite",
+    "Famous fossils"
+  ],
+  "facts": [
+    "Tyrannosaurus rex was about 12 meters long.",
+    "Its bite was twice as strong as a hippo bite.",
+    "Sue is one of the best T. rex skeletons."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 12 meters"
+    },
+    {
+      "label": "Height",
+      "value": "About 4 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "About 8.8 tonnes"
+    },
+    {
+      "label": "Home",
+      "value": "Western North America"
+    }
+  ],
+  "word_to_know": {
+    "word": "Fossil",
+    "meaning": "A fossil is a bone or other trace of an animal that lived long ago."
+  },
+  "quiz": [
+    {
+      "prompt": "What does the name Tyrannosaurus rex mean?",
+      "choices": [
+        "King tyrant lizard",
+        "Three horned face",
+        "Arm lizard"
+      ],
+      "answer": 0,
+      "because": "Tyrannosaurus rex means king tyrant lizard."
+    },
+    {
+      "prompt": "About how long was the biggest T. rex tooth?",
+      "choices": [
+        "About 10 centimeters",
+        "About 30 centimeters",
+        "About 20 centimeters"
+      ],
+      "answer": 1,
+      "because": "The biggest tooth found was about 30 centimeters long."
+    },
+    {
+      "prompt": "Where did T. rex live?",
+      "choices": [
+        "South America",
+        "Western North America",
+        "Australia"
+      ],
+      "answer": 1,
+      "because": "T. rex lived in western North America."
+    }
+  ],
+  "guess": {
+    "question": "How many fingers did each T. rex arm have?",
+    "choices": [
+      "One",
+      "Two",
+      "Three"
+    ],
+    "answer": "Two"
+  },
+  "body": "Tyrannosaurus rex was a huge meat-eating dinosaur. It lived about 66 million years ago. Its name means king tyrant lizard. It walked on two strong legs and had a long, heavy tail. Its arms were short, with two clawed fingers. It was about 12 meters long and stood about 4 meters tall.\n\nT. rex had a big skull and very strong jaws. Its bite was twice as strong as a hippo bite. Its teeth were thick and curved. The biggest tooth found was about 30 centimeters long. With this bite, it could break the bones of smaller dinosaurs.\n\nScientists have found more than 30 T. rex skeletons. Their fossil bones are kept in museums. One of the best skeletons is named Sue. Sue was found in 1990. Another one, named Scotty, may be the biggest. T. rex lived in western North America. It vanished at the end of the age of dinosaurs.",
+  "scholarBody": "Tyrannosaurus rex was a large theropod dinosaur that lived in western North America about 68 to 66 million years ago, on an island continent called Laramidia. Paleontologists estimate that adults reached approximately 12 meters in length, stood roughly 4 meters tall at the head, and weighed approximately 8.8 tonnes. It walked on two powerful hind legs and balanced its huge head with a long, heavy tail. Its arms were short but strong, and each hand had two clawed fingers.\n\nThe skull of T. rex was massive, with a narrow snout and eyes that faced forward. Its jaws held thick, curved teeth, and the largest tooth found was about 30 centimeters long. Its bite was twice as strong as a hippo bite, three times as strong as a crocodile bite, and four times as strong as a lion bite. With this bite, it could break the bones of smaller dinosaurs. Most paleontologists now think T. rex was a hunter that also ate meat it found along the way.\n\nMore than 30 T. rex skeletons have been found. The most complete, named Sue, was discovered in 1990 and is about 12 meters long. Another skeleton, named Scotty, may be the largest known. T. rex vanished in the Cretaceous extinction, which wiped out half of all species on Earth. Its fossil bones are among the most famous in the world, and its skeletons draw crowds to museums.",
+  "mystery": "How did Tyrannosaurus rex use its tiny arms? Scientists have clever ideas, but they still do not agree on what those short arms were really for.",
+  "size_it_up": "Tyrannosaurus rex was about 12 meters long, about as long as a school bus.",
+  "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb."
+}

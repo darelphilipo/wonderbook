@@ -1,0 +1,81 @@
+{
+  "habitat": "Jupiter",
+  "chunk_headings": [
+    "A giant storm",
+    "Fast winds",
+    "Getting smaller"
+  ],
+  "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and two or three Earths could fit inside it.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
+  "scholarBody": "The Great Red Spot is a giant high-pressure storm in Jupiter's atmosphere and the largest of its kind in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins counterclockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around it. The red color may come from a sunburn effect, where sunlight hits chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the diameter of Earth, and scientists expect it to become round by 2040. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
+  "facts": [
+    "The Great Red Spot is a giant storm on Jupiter.",
+    "Its winds blow at up to 496 km/h.",
+    "Two or three Earths could fit inside it."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where",
+      "value": "On Jupiter"
+    },
+    {
+      "label": "Winds",
+      "value": "Up to 496 km/h"
+    },
+    {
+      "label": "Size",
+      "value": "Wider than Earth"
+    },
+    {
+      "label": "Age",
+      "value": "At least 340 years"
+    }
+  ],
+  "word_to_know": {
+    "word": "Telescope",
+    "meaning": "A telescope is a tool that makes faraway things look bigger."
+  },
+  "mystery": "Why is the Great Red Spot red? Scientists have ideas about sunlight and chemicals high in the clouds, but nobody knows for sure.",
+  "quiz": [
+    {
+      "prompt": "Which planet has the Great Red Spot?",
+      "choices": [
+        "Mars",
+        "Jupiter",
+        "Neptune"
+      ],
+      "answer": 1,
+      "because": "The Great Red Spot is a storm on Jupiter."
+    },
+    {
+      "prompt": "How fast can the winds in the Great Red Spot blow?",
+      "choices": [
+        "Up to 22 km/h",
+        "Up to 340 km/h",
+        "Up to 496 km/h"
+      ],
+      "answer": 2,
+      "because": "Its winds reach up to 496 km/h."
+    },
+    {
+      "prompt": "What is happening to the Great Red Spot?",
+      "choices": [
+        "It is getting smaller",
+        "It is getting bigger",
+        "It has gone away"
+      ],
+      "answer": 0,
+      "because": "Scientists have seen the storm shrink over many years."
+    }
+  ],
+  "size_it_up": "The Great Red Spot is wider than Earth, and two or three Earths could fit inside it.",
+  "weird_but_true": "A smaller storm on Jupiter turned red too, so people call it the Little Red Spot.",
+  "guess": {
+    "question": "What color is the Great Red Spot?",
+    "choices": [
+      "Blue",
+      "Red",
+      "Green"
+    ],
+    "answer": "Red"
+  }
+}

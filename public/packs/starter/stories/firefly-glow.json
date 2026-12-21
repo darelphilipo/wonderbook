@@ -1,0 +1,81 @@
+{
+  "habitat": "Marshes and wet woods",
+  "chunk_headings": [
+    "A tiny beetle",
+    "Making light",
+    "Night signals"
+  ],
+  "body": "A firefly is not a fly. It is a kind of beetle. There are more than 2,400 kinds of fireflies in the world. Most of them come out at night. They live in warm and mild places, often near ponds, streams or wet woods. Fireflies are easy to spot because many of them glow.\n\nA firefly makes light inside its body. Special cells in its belly mix a chemical called luciferin with oxygen. Helper chemicals join in. This reaction makes light. Baby fireflies, called larvae, glow too. Their light tells hungry animals that they taste bad.\n\nMany adult fireflies flash their lights in the dark. Each kind of firefly has its own pattern of flashes. Adult fireflies use their light to find a mate. In some places, thousands of fireflies flash at the same time along river banks. Fireflies are in trouble in many places. Bright lights, bug sprays and lost homes make life hard for them.",
+  "scholarBody": "Fireflies are beetles in the family Lampyridae. There are more than 2,400 kinds, and many of them can make light. They live in mild and warm regions. You can often find them in marshes, wet woods or near streams. Their larvae find food there. Fireflies go through complete change as they grow. Females lay eggs on or just below the soil. The eggs hatch three to four weeks later. Most fireflies spend the winter as larvae.\n\nFireflies make light through a chemical reaction called bioluminescence. Special organs called photophores sit on the lower belly. An enzyme called luciferase acts on luciferin. Oxygen and other helpers join in, and the reaction makes light. A tiny breathing tube brings oxygen to the organ. Some adults do not make light at all. These species often fly in the daytime and use chemical signals to find mates instead.\n\nAdult fireflies mainly use light to attract mates. Each species has its own flash pattern. Patterns differ in timing, number and rate of flashes. In some species, males fly around while searching, and females answer from the ground. Firefly larvae also glow. The light warns predators that they contain bad-tasting chemicals. Fireflies face many threats, including habitat loss, light pollution, pesticides and climate change. The oldest known firefly fossils come from Burmese amber and are about 99 million years old.",
+  "facts": [
+    "Fireflies are beetles, not flies.",
+    "Baby fireflies glow to warn predators that they taste bad.",
+    "Adult fireflies flash their lights to find a mate."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Species",
+      "value": "More than 2,400"
+    },
+    {
+      "label": "Home",
+      "value": "Marshes and wet woods"
+    },
+    {
+      "label": "Glow",
+      "value": "Lower belly"
+    },
+    {
+      "label": "Young",
+      "value": "Larvae eat snails and slugs"
+    }
+  ],
+  "word_to_know": {
+    "word": "Luciferin",
+    "meaning": "Luciferin is a chemical in a firefly's belly that makes light when it mixes with oxygen."
+  },
+  "mystery": "Why do fireflies on some river banks flash at the same time? Scientists have several ideas, such as diet, social life and altitude, but they do not know for sure.",
+  "quiz": [
+    {
+      "prompt": "What kind of animal is a firefly?",
+      "choices": [
+        "A butterfly",
+        "A beetle",
+        "A bee"
+      ],
+      "answer": 1,
+      "because": "Fireflies are beetles in the family Lampyridae."
+    },
+    {
+      "prompt": "When do most fireflies flash their lights?",
+      "choices": [
+        "At noon",
+        "In winter",
+        "At night"
+      ],
+      "answer": 2,
+      "because": "Most fireflies are nocturnal, which means they come out at night."
+    },
+    {
+      "prompt": "What does a firefly's glow warn predators about?",
+      "choices": [
+        "It tastes bad",
+        "It is too hot to eat",
+        "It is lost in the dark"
+      ],
+      "answer": 0,
+      "because": "Firefly larvae glow to warn predators that they taste bad."
+    }
+  ],
+  "size_it_up": "Firefly eggs hatch in three to four weeks, almost a whole month.",
+  "weird_but_true": "A firefly's light is a cold light with no infrared or ultraviolet, and it can be yellow, green or pale red.",
+  "guess": {
+    "question": "What do adult fireflies use their light for?",
+    "choices": [
+      "To find a mate",
+      "To stay warm",
+      "To help them see"
+    ],
+    "answer": "To find a mate"
+  }
+}

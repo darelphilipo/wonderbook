@@ -1,0 +1,81 @@
+{
+  "habitat": "Olympia, Greece",
+  "chunk_headings": [
+    "The first games",
+    "Races and prizes",
+    "The games end"
+  ],
+  "body": "The first Olympic Games began in 776 BC in Greece. They were held in a place called Olympia. The games honored Zeus, the king of the Greek gods. People came from many cities all over Greece to watch and to race.\n\nAt first, there was only one race. Runners sprinted about 190 m down a track. Later, the games added wrestling, boxing, chariot races, and throwing events. Winners got a wreath of olive leaves, palm branches, and wool ribbons.\n\nThe games came every four years for hundreds of years. Then they stopped. Many people think the last games were in 393 AD. The modern Olympic Games started again in 1896 in Athens.",
+  "scholarBody": "The ancient Olympic Games were athletic contests held at Olympia in Greece. They began in 776 BC and took place every four years. The four-year gap was called an Olympiad, and Greek historians used it to count years. Athletes came from city-states all over the Greek world, and the games were held in honor of Zeus. The games were always held at Olympia, not moved from city to city like the modern Olympics.\n\nAt first the only event was the stadion, a sprint of about 190 m. Over time the program grew to include wrestling, boxing, chariot racing, the long jump, the javelin and the discus. For many years only freeborn Greek men could take part. Winners received an olive wreath, palm branches and wool ribbons. The statue of Zeus at Olympia was so famous that it was counted as one of the Seven Wonders of the Ancient World.\n\nThe games continued even after Greece came under Roman rule. Their last recorded celebration was in 393 AD, when the emperor Theodosius I ruled. Some historians think the games went on a little longer, because archaeologists have found signs of activity after that date. The site was later buried by landslides. The modern games began in 1896 in Athens.",
+  "facts": [
+    "The first games were held in 776 BC.",
+    "Winners got a wreath of olive leaves.",
+    "The modern games began in 1896 in Athens."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First games",
+      "value": "776 BC"
+    },
+    {
+      "label": "Held every",
+      "value": "Four years"
+    },
+    {
+      "label": "First race",
+      "value": "About 190 m"
+    },
+    {
+      "label": "Modern games",
+      "value": "1896"
+    }
+  ],
+  "word_to_know": {
+    "word": "Olympiad",
+    "meaning": "The four years between one Olympic Games and the next."
+  },
+  "mystery": "Could girls watch the Olympic Games? Some old writers say no women were allowed. Others say unmarried girls could watch. The clues do not agree.",
+  "quiz": [
+    {
+      "prompt": "Where were the ancient Olympic Games held?",
+      "choices": [
+        "Sparta",
+        "Athens",
+        "Olympia"
+      ],
+      "answer": 2,
+      "because": "The games were always held at Olympia in Greece."
+    },
+    {
+      "prompt": "What did winners get at the ancient games?",
+      "choices": [
+        "A gold medal",
+        "A wreath of olive leaves",
+        "A silver cup"
+      ],
+      "answer": 1,
+      "because": "Winners received a wreath of olive leaves."
+    },
+    {
+      "prompt": "How often were the games held?",
+      "choices": [
+        "Every year",
+        "Every ten years",
+        "Every four years"
+      ],
+      "answer": 2,
+      "because": "The games took place every four years."
+    }
+  ],
+  "size_it_up": "The first race was about 190 m long, about as long as 21 classrooms side by side.",
+  "weird_but_true": "One rich man brought seven chariots to a single race and took first, second, and either third or fourth place.",
+  "guess": {
+    "question": "In which year did the first Olympic Games begin?",
+    "choices": [
+      "393 BC",
+      "1896 BC",
+      "776 BC"
+    ],
+    "answer": "776 BC"
+  }
+}

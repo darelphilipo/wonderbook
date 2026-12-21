@@ -1,0 +1,81 @@
+{
+  "habitat": "Europe and the Middle East",
+  "chunk_headings": [
+    "Homes and forts",
+    "How they were built",
+    "Life inside"
+  ],
+  "body": "A castle was a strong home for a king or a lord. It was also a fort. Castles were first built in the 9th century. Builders made them from wood at first, then from stone. Stone walls could last for hundreds of years.\n\nWorkers cut big blocks of stone and used cranes to lift them. Walls were thick and very tall. Some castles had a moat, a wide ditch of water around them. A gatehouse guarded the entrance. Builders put on crenellations, the tooth-shaped tops of walls.\n\nInside, a castle was busy. People cooked, fetched water, and lit fires. The great hall was the main room for eating and talking. The lord's family lived there with servants and guards. Today, most castles are ruins, and many are museums you can visit.",
+  "scholarBody": "Castles were medieval buildings that worked as both homes and forts. They were built in Europe and the Middle East from the 9th century to the 16th century, and similar buildings appeared in Japan. A castle showed how powerful its owner was, and its thick walls could keep out attackers.\n\nEarly castles were often built from earth and wood, and some stood on a raised mound called a motte. Later builders used stone, which cost more but lasted longer. Workers shaped blocks by hand and used cranes and wooden scaffolding to build the walls. Many castles stood beside rivers or on the edge of towns, where they could control travel routes and river crossings. A curtain wall ran around the outside, and a gatehouse protected the entrance.\n\nMany people lived and worked inside a castle. Servants fetched water, cooked meals, cleaned the stables and lit fires. The great hall was the main living and dining room, while the solar was a smaller private room upstairs. Important rooms had colorful tapestries on the walls. Fireplaces kept rooms warm, and windows had shutters to keep out the cold. Most castles today are ruins, but some are still used as homes or courts, and many are museums. France has about 45,000 castles, while England has about 2,700.",
+  "facts": [
+    "Castles were first built in the 9th century.",
+    "Builders used wood first and stone later.",
+    "France has about 45,000 castles."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First built",
+      "value": "9th century"
+    },
+    {
+      "label": "Last built",
+      "value": "16th century"
+    },
+    {
+      "label": "Castles in France",
+      "value": "About 45,000"
+    },
+    {
+      "label": "Castles in England",
+      "value": "About 2,700"
+    }
+  ],
+  "word_to_know": {
+    "word": "moat",
+    "meaning": "A wide ditch, often full of water, around a castle."
+  },
+  "mystery": "How many castles did people build long ago? No one has an exact number, because many left no records, and experts still argue about what counts as a real castle.",
+  "quiz": [
+    {
+      "prompt": "What was a castle's main job?",
+      "choices": [
+        "A shop and a market",
+        "A home and a fort",
+        "A church and a school"
+      ],
+      "answer": 1,
+      "because": "A castle was a strong home for a lord and also a fort."
+    },
+    {
+      "prompt": "What is a wide water ditch around a castle called?",
+      "choices": [
+        "A moat",
+        "A well",
+        "A mill"
+      ],
+      "answer": 0,
+      "because": "Some castles had a moat, a wide ditch of water around them."
+    },
+    {
+      "prompt": "What natural rock did builders cut into blocks for strong walls?",
+      "choices": [
+        "Clay",
+        "Brick",
+        "Stone"
+      ],
+      "answer": 2,
+      "because": "Later builders used stone, which cost more but lasted longer."
+    }
+  ],
+  "size_it_up": "A typical castle wall could be 12 m tall, about as tall as a school bus is long.",
+  "weird_but_true": "One castle moat was so shallow that an army could drain it, so it was mostly there to look grand.",
+  "guess": {
+    "question": "What shape are the tops of many castle walls?",
+    "choices": [
+      "Round",
+      "Flat",
+      "Tooth-shaped"
+    ],
+    "answer": "Tooth-shaped"
+  }
+}

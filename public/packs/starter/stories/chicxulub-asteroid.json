@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Hidden crater",
+    "Clues in clay",
+    "Finding the crater"
+  ],
+  "facts": [
+    "The Chicxulub crater is about 200 kilometers wide.",
+    "It was made by an asteroid about 10 kilometers wide.",
+    "The crater lies under the Yucatán Peninsula in Mexico."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Width",
+      "value": "About 200 kilometers"
+    },
+    {
+      "label": "Asteroid",
+      "value": "About 10 kilometers wide"
+    },
+    {
+      "label": "Age",
+      "value": "About 66 million years"
+    },
+    {
+      "label": "Location",
+      "value": "Yucatán Peninsula, Mexico"
+    }
+  ],
+  "word_to_know": {
+    "word": "Crater",
+    "meaning": "A crater is a big bowl-shaped hole made when a space rock hits the ground."
+  },
+  "quiz": [
+    {
+      "prompt": "Where is the Chicxulub crater?",
+      "choices": [
+        "Under the Yucatán Peninsula",
+        "Under the Sahara Desert",
+        "Under the Antarctic ice"
+      ],
+      "answer": 0,
+      "because": "The Chicxulub crater is buried under the Yucatán Peninsula in Mexico."
+    },
+    {
+      "prompt": "About how wide is the Chicxulub crater?",
+      "choices": [
+        "About 10 kilometers",
+        "About 66 kilometers",
+        "About 200 kilometers"
+      ],
+      "answer": 2,
+      "because": "Scientists estimate the crater is about 200 kilometers across."
+    },
+    {
+      "prompt": "What rare metal was found in the clay layer in Italy?",
+      "choices": [
+        "Gold",
+        "Iridium",
+        "Silver"
+      ],
+      "answer": 1,
+      "because": "The thin clay layer held iridium, a metal that is rare on Earth but common in asteroids."
+    }
+  ],
+  "guess": {
+    "question": "How deep is the buried crater?",
+    "choices": [
+      "About 1 meter",
+      "About 100 meters",
+      "About 1 kilometer"
+    ],
+    "answer": "About 1 kilometer"
+  },
+  "body": "A huge crater hides under the Yucatán Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide. It is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth. But it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
+  "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
+  "mystery": "Did one asteroid end the dinosaurs, or did volcanoes help? Most scientists blame Chicxulub, but a few still point to huge eruptions in India.",
+  "size_it_up": "The asteroid was about 10 kilometers wide, about a two-hour walk at walking speed.",
+  "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo."
+}

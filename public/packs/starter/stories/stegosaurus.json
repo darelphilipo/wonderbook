@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Plates and spikes",
+    "A small head",
+    "Old bones"
+  ],
+  "facts": [
+    "Stegosaurus had two rows of plates on its back.",
+    "Its tail had long spikes.",
+    "Its name means roofed lizard."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "7 to 9 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "Up to about 6.9 tonnes"
+    },
+    {
+      "label": "Lived",
+      "value": "155 to 145 million years ago"
+    },
+    {
+      "label": "Home",
+      "value": "Western North America"
+    }
+  ],
+  "word_to_know": {
+    "word": "Plate",
+    "meaning": "A plate is one of the big bony shapes that stood on a Stegosaurus back."
+  },
+  "quiz": [
+    {
+      "prompt": "What did Stegosaurus eat?",
+      "choices": [
+        "Plants",
+        "Meat",
+        "Insects"
+      ],
+      "answer": 0,
+      "because": "Stegosaurus was a plant-eating dinosaur."
+    },
+    {
+      "prompt": "What was on the end of its tail?",
+      "choices": [
+        "A club",
+        "Feathers",
+        "Long spikes"
+      ],
+      "answer": 2,
+      "because": "It also had long spikes on its tail."
+    },
+    {
+      "prompt": "What did people once say its brain was the size of?",
+      "choices": [
+        "A walnut",
+        "A lemon",
+        "A pea"
+      ],
+      "answer": 0,
+      "because": "People once said its brain was the size of a walnut."
+    }
+  ],
+  "guess": {
+    "question": "What shape were the plates on Stegosaurus?",
+    "choices": [
+      "Round",
+      "Square",
+      "Kite-shaped"
+    ],
+    "answer": "Kite-shaped"
+  },
+  "body": "Stegosaurus was a plant-eating dinosaur with a strange back. It had two rows of big, kite-shaped plates. The plates stood up along its spine. It also had long spikes on its tail. Stegosaurus was about 7 to 9 meters long. It weighed up to about 6.9 tonnes.\n\nStegosaurus had a small head and a beak, but no front teeth. Its back legs were longer than its front legs. So its head stayed close to the ground, and it ate low plants. Its brain was small. People once said it was the size of a walnut, but it was really bigger than that.\n\nStegosaurus lived about 155 to 145 million years ago in western North America. Scientists have found more than 80 skeletons. The bones show that the plates stood on edge, not flat like roof tiles. Its name means roofed lizard, because people first thought the plates lay flat. It is one of the most easily recognized dinosaurs.",
+  "scholarBody": "Stegosaurus was a large, four-legged plant eater from the Late Jurassic, approximately 155 to 145 million years ago. Its fossils come from the western United States and Portugal. Most adults measured approximately 7 to 9 meters in length and weighed up to about 6.9 tonnes. Its most famous features are the double row of upright, kite-shaped plates along its back and the long spikes near the end of its tail.\n\nThe plates were not attached to the skeleton. They grew from the skin. Scientists have found between 17 and 22 plates on one animal. Stegosaurus had a small head, a beak, and no front teeth. Its back legs were longer than its front legs, so it fed on low bushes and shrubs. Its brain was small compared with its body, but the old story that it was the size of a walnut is not true.\n\nScientists have argued about what the plates were for. Most now think they were mainly for display, and perhaps also helped the animal control its heat. The tail spikes were probably used for defense. Stegosaurus was named in 1877 by Othniel Charles Marsh. More than 80 individual animals have been found. The name Stegosaurus means roofed lizard, because Marsh first thought the plates lay flat like roof tiles.",
+  "mystery": "What were the plates on Stegosaurus for? They may have helped it show off or stay cool, but no one knows for sure.",
+  "size_it_up": "A Stegosaurus was about 9 meters long, about as long as two cars.",
+  "weird_but_true": "Stegosaurus had a bundle of nerves near its tail that was bigger than its brain."
+}

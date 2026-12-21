@@ -1,0 +1,81 @@
+{
+  "habitat": "Easter Island, Pacific Ocean",
+  "chunk_headings": [
+    "Stone faces",
+    "Carving and moving",
+    "What we still ask"
+  ],
+  "body": "Easter Island is a small island in the Pacific Ocean. Long ago, people there carved huge stone statues called moai. Most are 2.5 to 10 meters tall. Each has a huge head with a broad nose and a big chin. Some had a red stone topknot on top.\n\nThe statues were cut from soft rock in a quarry. Workers used stone tools. Then they moved the statues from the quarry to the coast. No one is sure how. They may have used wooden sleds, rollers, or ropes to rock each statue along.\n\nThere are about 1,000 statues on the island. Nearly 400 more are still in the quarry, not finished. The statues face inland, toward the villages. People think they honored ancestors and watched over the island.",
+  "scholarBody": "Moai are huge stone figures carved by the Rapa Nui people on Easter Island, which they call Rapa Nui. Most were made between 1250 and 1500. Nearly half still sit at Rano Raraku, the main quarry, while hundreds were moved to stone platforms called ahu around the coast.\n\nCarvers cut the figures from volcanic tuff, a rock made of hardened ash. They outlined a body in the cliff, then chipped away the rock until only the statue was left. The heads are very large compared with the bodies, about three-eighths of the whole statue. After carving, the surface was rubbed smooth with pumice. The statues also have long ears, heavy brows and arms carved along their bodies. Some statues wore a red stone topknot called a pukao.\n\nMoving the statues is the part that puzzles people most. The tallest one ever put up, called Paro, was almost 10 m high and weighed 82 tonnes. One unfinished statue would have been about 21 m tall. People have tried moving copies with ropes, sledges and rollers, but the exact method is still unknown. When Europeans first visited the island in 1722, the statues were still standing. By the late 19th century, all of them had fallen down.",
+  "facts": [
+    "Most moai are between 2.5 and 10 meters tall.",
+    "Nearly 400 statues are still in the quarry, not finished.",
+    "The statues face inland, toward the villages."
+  ],
+  "at_a_glance": [
+    {
+      "label": "How tall",
+      "value": "2.5 to 10 m"
+    },
+    {
+      "label": "Statues made",
+      "value": "About 1,000"
+    },
+    {
+      "label": "Tallest put up",
+      "value": "Almost 10 m"
+    },
+    {
+      "label": "Island",
+      "value": "Easter Island"
+    }
+  ],
+  "word_to_know": {
+    "word": "moai",
+    "meaning": "A giant stone statue carved on Easter Island."
+  },
+  "mystery": "How were the statues moved? People have tried wooden sleds, rollers and ropes, but nobody knows for sure which way the Rapa Nui used.",
+  "quiz": [
+    {
+      "prompt": "What are the giant statues on Easter Island called?",
+      "choices": [
+        "Moai",
+        "Totems",
+        "Sphinxes"
+      ],
+      "answer": 0,
+      "because": "The statues are called moai."
+    },
+    {
+      "prompt": "What rock were most of the statues carved from?",
+      "choices": [
+        "Granite",
+        "Volcanic tuff",
+        "Marble"
+      ],
+      "answer": 1,
+      "because": "Carvers cut the figures from volcanic tuff, a rock made of hardened ash."
+    },
+    {
+      "prompt": "What did some statues wear on their heads?",
+      "choices": [
+        "A red stone topknot",
+        "A wooden hat",
+        "A crown of shells"
+      ],
+      "answer": 0,
+      "because": "Some statues wore a red stone topknot called a pukao."
+    }
+  ],
+  "size_it_up": "The tallest statue ever put up is almost 10 m tall, about twice as tall as a giraffe.",
+  "weird_but_true": "The statues' empty eye sockets once held white coral eyes, and scientists only worked that out in 1979.",
+  "guess": {
+    "question": "What do the statues face?",
+    "choices": [
+      "The villages",
+      "The open sea",
+      "The quarry"
+    ],
+    "answer": "The villages"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Sail on its back",
+    "River hunter",
+    "Lost bones"
+  ],
+  "facts": [
+    "Spinosaurus grew up to 14 meters long.",
+    "The sail on its back was about two meters high.",
+    "Its first fossils were found in Egypt in 1912."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 14 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "About 7.4 metric tons"
+    },
+    {
+      "label": "Lived",
+      "value": "About 100 to 94 million years ago"
+    },
+    {
+      "label": "Home",
+      "value": "North Africa"
+    }
+  ],
+  "word_to_know": {
+    "word": "Sail",
+    "meaning": "A sail is the tall flap of skin that stood on Spinosaurus’s back."
+  },
+  "quiz": [
+    {
+      "prompt": "Which food is Spinosaurus known to have eaten?",
+      "choices": [
+        "Fish",
+        "Ferns",
+        "Berries"
+      ],
+      "answer": 0,
+      "because": "Spinosaurus is known to have eaten fish, and its long snout helped it catch them."
+    },
+    {
+      "prompt": "About how long was Spinosaurus?",
+      "choices": [
+        "About 4 meters",
+        "About 14 meters",
+        "About 30 meters"
+      ],
+      "answer": 1,
+      "because": "A 2022 study suggested Spinosaurus could reach about 14 meters in length."
+    },
+    {
+      "prompt": "Where were the first Spinosaurus fossils found?",
+      "choices": [
+        "Brazil",
+        "China",
+        "Egypt"
+      ],
+      "answer": 2,
+      "because": "The first remains were found in Egypt and described in 1915."
+    }
+  ],
+  "guess": {
+    "question": "What was on Spinosaurus’s back?",
+    "choices": [
+      "A tall sail",
+      "A hard shell",
+      "A row of horns"
+    ],
+    "answer": "A tall sail"
+  },
+  "body": "Spinosaurus was a giant dinosaur that lived in North Africa about 100 to 94 million years ago. It was one of the longest meat eaters that ever walked on land. Scientists think it grew up to 14 meters long and weighed about 7.4 metric tons. It had a long, narrow head like a crocodile.\n\nA tall sail stood on Spinosaurus’s back. The sail was about two meters high. Scientists have made a few guesses about why it was there. Some think it helped Spinosaurus look big or show off. Others think it helped keep its body cool. The idea that it trapped warmth is not likely.\n\nSpinosaurus lived near rivers and muddy flats. Its nostrils sat on top of its head, so it could dip its snout in water. It ate fish and may have grabbed them like a giant heron. Its first bones were found in Egypt in 1912. Ernst Stromer described them in 1915.",
+  "scholarBody": "Spinosaurus was a huge, water-loving dinosaur that lived in North Africa during the Late Cretaceous, about 100 to 94 million years ago. Its fossils come from the Bahariya Formation in Egypt and the Kem Kem beds in Morocco. A 2022 study said Spinosaurus could reach 14 meters in length and 7.4 metric tons in body mass. Its skull was long, low, and narrow like a modern crocodile’s, with straight cone-shaped teeth that had few serrations.\n\nThe most striking part of Spinosaurus was its sail. The sail was made of very long neural spines that grew up from its back bones. These spines were at least 1.65 meters long, and skin probably linked them. Scientists have offered several ideas for the sail, such as display to attract mates or scare rivals. Another idea is that it helped control body heat, but many researchers now think display is more likely. Some scientists even compare the sail to the fins of sailfish.\n\nFossil evidence suggests that Spinosaurus spent much of its time in water and ate both fish and land animals. Its leg bones had a high bone density, which may have helped it float in water. Its short hind limbs and long tail have caused a lively debate about how it moved. The first well-known fossils were found in Egypt in 1912 by collector Richard Markgraf. Scientist Ernst Stromer described the genus in 1915. The original bones were kept in Munich and were destroyed in a bombing raid in 1944.",
+  "mystery": "How well could Spinosaurus swim? Its bones show that it spent time in water, but scientists still argue about how much time it really lived in rivers.",
+  "size_it_up": "Spinosaurus was about 14 meters long, a little longer than a school bus.",
+  "weird_but_true": "Two fossil teeth were once thought to come from a fish called Saurocephalus."
+}

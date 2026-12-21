@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Feathered runner",
+    "Claws and hands",
+    "Desert fossils"
+  ],
+  "facts": [
+    "Velociraptor was about 1.5 to 2 meters long.",
+    "It had feathers.",
+    "Its fossils were first found in 1922."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "1.5 to 2 meters"
+    },
+    {
+      "label": "Height",
+      "value": "About 0.5 meters"
+    },
+    {
+      "label": "Lived",
+      "value": "75 to 71 million years ago"
+    },
+    {
+      "label": "Home",
+      "value": "Asia"
+    }
+  ],
+  "word_to_know": {
+    "word": "Sickle",
+    "meaning": "A sickle is a curved blade, and a sickle claw is curved like one."
+  },
+  "quiz": [
+    {
+      "prompt": "What covered the body of Velociraptor?",
+      "choices": [
+        "Scales only",
+        "Feathers",
+        "Thick fur"
+      ],
+      "answer": 1,
+      "because": "Velociraptor was a small, fast dinosaur with feathers."
+    },
+    {
+      "prompt": "Where were the first Velociraptor fossils found?",
+      "choices": [
+        "The Gobi Desert",
+        "The Sahara Desert",
+        "Antarctica"
+      ],
+      "answer": 0,
+      "because": "Scientists first found its fossils in the Gobi Desert in 1922."
+    },
+    {
+      "prompt": "Could Velociraptor fly?",
+      "choices": [
+        "Yes, it was a strong flyer",
+        "Yes, but only short flights",
+        "No, it could not fly"
+      ],
+      "answer": 2,
+      "because": "Even so, it could not fly."
+    }
+  ],
+  "guess": {
+    "question": "How long was the big claw on a Velociraptor?",
+    "choices": [
+      "About 2 centimeters",
+      "About 6.5 centimeters",
+      "About 15 centimeters"
+    ],
+    "answer": "About 6.5 centimeters"
+  },
+  "body": "Velociraptor was a small, fast dinosaur with feathers. It was about 1.5 to 2 meters long. It stood about 0.5 meters tall at its hip. It had a long tail and a narrow head. Its body was light and built for quick moves.\n\nVelociraptor had a curved claw on each foot. The big claw was about 6.5 centimeters long. It also had smaller claws on its hands. Its body was warm blooded, and its skin was covered in feathers. Even so, it could not fly.\n\nVelociraptor lived about 75 to 71 million years ago in Asia. Scientists first found its fossils in the Gobi Desert in 1922. One famous fossil shows a Velociraptor and a Protoceratops together. Velociraptor was a meat eater.",
+  "scholarBody": "Velociraptor was a small, lightly built meat-eating dinosaur from the Late Cretaceous, about 75 to 71 million years ago. It was a dromaeosaur, a group of dinosaurs known for a large curved claw on each foot. Adults were about 1.5 to 2 meters long and stood about 0.5 meters tall at the hip. Fossils have been found in Mongolia and northern China.\n\nThe sickle-shaped claw on each foot was about 6.5 centimeters long. Velociraptor also had smaller claws on its hands. Its bones were light, and its body was warm blooded. Scientists found quill knobs on the forearm of a Velociraptor from Mongolia. These bumps show where feathers were anchored, so Velociraptor was covered in feathers. It could not fly.\n\nThe first Velociraptor fossils were found in the Gobi Desert of Mongolia in 1922. In 1971, a famous fossil was found with a Velociraptor and a Protoceratops together. Several species are known, including V. mongoliensis from Mongolia and V. osmolskae from China. The area where they lived was dry, with sand dunes and occasional streams. Velociraptor probably used its feathers for display or for covering its nest. Its light body and long legs suggest it could move quickly.",
+  "mystery": "Why did Velociraptor have feathers if it could not fly? Scientists think they may have been for show or for covering its nest.",
+  "size_it_up": "Velociraptor was about 2 meters long, about half as long as a car.",
+  "weird_but_true": "In real life, Velociraptor was about the size of a turkey."
+}

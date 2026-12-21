@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Scythe claws",
+    "Heavy body",
+    "Fossil puzzle"
+  ],
+  "facts": [
+    "Therizinosaurus had claws about 90 centimeters long.",
+    "It lived in the Gobi Desert in Asia.",
+    "Scientists first found its bones in 1948."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "Up to 9 meters"
+    },
+    {
+      "label": "Height",
+      "value": "Up to 4 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "Possibly over 5 metric tons"
+    },
+    {
+      "label": "Home",
+      "value": "Asia"
+    }
+  ],
+  "word_to_know": {
+    "word": "Scythe",
+    "meaning": "A scythe is a tool with a long curved blade used to cut plants."
+  },
+  "quiz": [
+    {
+      "prompt": "What did most scientists think Therizinosaurus ate?",
+      "choices": [
+        "Meat only",
+        "Fish",
+        "Plants"
+      ],
+      "answer": 2,
+      "because": "Its wide body and long neck suggest it ate plants."
+    },
+    {
+      "prompt": "What did Evgeny Maleev first think Therizinosaurus was?",
+      "choices": [
+        "A giant bird",
+        "A turtle-like reptile",
+        "A fish"
+      ],
+      "answer": 1,
+      "because": "Maleev described the fossil in 1954 and thought it looked like a huge turtle-like reptile."
+    },
+    {
+      "prompt": "Where were the first Therizinosaurus bones found?",
+      "choices": [
+        "The Gobi Desert",
+        "The Sahara Desert",
+        "The Rocky Mountains"
+      ],
+      "answer": 0,
+      "because": "Mongolian expeditions found the first bones in the Gobi Desert in 1948."
+    }
+  ],
+  "guess": {
+    "question": "How long were the claws on Therizinosaurus’s hands?",
+    "choices": [
+      "About 9 centimeters",
+      "About 90 centimeters",
+      "About 4 meters"
+    ],
+    "answer": "About 90 centimeters"
+  },
+  "body": "Therizinosaurus was a huge dinosaur from Asia. It lived at the very end of the time of the dinosaurs. It could grow up to 9 meters long and 4 meters tall. It had three huge claws on each hand. Each claw was about 90 centimeters long. That is longer than a ruler!\n\nTherizinosaurus had a long neck and a wide belly. It walked on two legs. Its arms were strong and its hands looked like scythes. Most scientists think it ate plants. It used its long neck to reach leaves high in trees. Its claws may have pulled branches closer to its mouth.\n\nThe first Therizinosaurus bones were found in 1948 in the Gobi Desert. They were named in 1954 by Evgeny Maleev. At first, no one knew what kind of animal it was. Maleev thought the bones came from a giant turtle-like reptile. Later finds showed it was a theropod dinosaur.",
+  "scholarBody": "Therizinosaurus was a very large dinosaur from the late part of the Cretaceous. Its fossils come from the Nemegt Formation in the Gobi Desert of southwestern Mongolia. It is known from only a few bones, including three huge hand claws. It was possibly over 5 metric tons in weight. It could grow up to 9 meters long and 4 meters tall. Some estimates place it among the largest known maniraptorans.\n\nTherizinosaurus had the longest known manual claws of any land animal. Some were more than 50 centimeters long. They were stiff and straight, with curves only at the tips. Its arms were robust and measured about 2.4 meters in total length. Its neck was long, about 2.2 meters. Its skull ended in a horny beak. Like other therizinosaurs, it had a wide torso and a small head. It probably walked slowly on two strong legs.\n\nTherizinosaurus was probably mainly a plant eater. It used its long neck to browse on leaves and branches. Its claws may have pulled leafy branches toward its mouth. They may also have been used for defense or display. The first fossils were found in 1948 by Mongolian expeditions. Evgeny Maleev named the genus in 1954. Maleev first thought the bones belonged to a giant turtle-like reptile. Later finds of relatives such as Alxasaurus in 1993 and Beipiaosaurus in 1996 helped scientists learn that Therizinosaurus was a theropod dinosaur.",
+  "mystery": "What did Therizinosaurus use its giant claws for? Scientists have suggested pulling down branches, fighting rivals, or scaring predators, but nobody knows which job mattered most.",
+  "size_it_up": "Therizinosaurus was up to 9 meters long, about as long as two cars.",
+  "weird_but_true": "Like other therizinosaurs, Therizinosaurus probably had sparse feathers on its body."
+}

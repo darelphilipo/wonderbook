@@ -1,0 +1,81 @@
+{
+  "habitat": "Moss, lichen and water",
+  "chunk_headings": [
+    "A tiny water bear",
+    "Tough in dry times",
+    "Space and beyond"
+  ],
+  "body": "A tardigrade is a tiny animal with eight legs. It is often called a water bear. It is so small that you need a microscope to see it well. Most are about 0.5 mm long. They live in moss, lichen, soil, and water all over the world. Each short leg ends in little claws.\n\nWhen their home dries up, tardigrades can curl into a tight ball. They pull in their legs and slow their body down. In this state they are called tuns. They can wait years for water to return. When rain comes, they open up and walk away as if nothing happened.\n\nTardigrades can handle many extreme places. Some live on high mountains and in the sea. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.",
+  "scholarBody": "Tardigrades are microscopic, segmented animals that form the phylum Tardigrada. They are commonly called water bears or moss piglets. The names come from their plump bodies and slow, bear-like walk. Adults usually measure about 0.5 mm. The largest species can reach 1.3 mm. Four pairs of short legs end in claws or sticky pads. Their body has no lungs or gills. Gas exchange happens through the cuticle and fluid-filled body cavity.\n\nWhen water disappears, many tardigrades enter cryptobiosis. They pull their legs in and lose most of their water. This forms a shriveled tun with almost no metabolic activity. In that state they can go for years without food or water. They can resist temperatures from near absolute zero to above boiling point. They also survive high pressure, oxygen loss and radiation. Special proteins, including Dsup, appear to protect their DNA and cell membranes. These proteins help during extreme conditions.\n\nTardigrades live in moss, leaf litter, freshwater and the sea. In 2007, dehydrated samples spent 10 days in space on the FOTON-M3 mission. Back on Earth, some revived after rehydration. However, ultraviolet light harmed many of them. A 2019 lunar lander also carried tardigrades in a tun state. Fossils are rare. Amber from about 16 million years ago preserves an ancient genus.",
+  "facts": [
+    "An adult tardigrade is usually about 0.5 mm long.",
+    "There can be as many as 300,000 tardigrades in one square meter of soil.",
+    "Some tardigrades survived 10 days in outer space."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Size",
+      "value": "About 0.5 mm"
+    },
+    {
+      "label": "Legs",
+      "value": "Eight"
+    },
+    {
+      "label": "Home",
+      "value": "Moss and water"
+    },
+    {
+      "label": "Super power",
+      "value": "Surviving extreme conditions"
+    }
+  ],
+  "word_to_know": {
+    "word": "Cryptobiosis",
+    "meaning": "Cryptobiosis is a state where an animal slows its body down almost to a stop to survive hard conditions."
+  },
+  "mystery": "How do tardigrades protect their cells from extreme cold and drying out? Scientists are still learning how their special proteins keep delicate parts safe.",
+  "quiz": [
+    {
+      "prompt": "What is another common name for a tardigrade?",
+      "choices": [
+        "Water bear",
+        "Water flea",
+        "Dust mite"
+      ],
+      "answer": 0,
+      "because": "A tardigrade is often called a water bear."
+    },
+    {
+      "prompt": "What happens when a tardigrade dries out?",
+      "choices": [
+        "It digs a deep burrow",
+        "It curls into a tun",
+        "It hides under a leaf"
+      ],
+      "answer": 1,
+      "because": "When their home dries up, tardigrades curl into a tight ball and form a tun."
+    },
+    {
+      "prompt": "How long did tardigrades survive in outer space during a 2007 test?",
+      "choices": [
+        "10 minutes",
+        "10 hours",
+        "10 days"
+      ],
+      "answer": 2,
+      "because": "In 2007, some tardigrades survived 10 days in space."
+    }
+  ],
+  "size_it_up": "A water bear is about 0.5 mm long, about as long as a grain of sand.",
+  "weird_but_true": "Some tardigrades can survive being frozen for over 30 years.",
+  "guess": {
+    "question": "What is at the end of each tardigrade leg?",
+    "choices": [
+      "Little claws",
+      "Flat flippers",
+      "Tiny hooves"
+    ],
+    "answer": "Little claws"
+  }
+}

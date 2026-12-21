@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Ice age giant",
+    "Furry coat",
+    "Last mammoths"
+  ],
+  "facts": [
+    "Woolly mammoths were about the size of modern elephants.",
+    "Their closest living relatives are Asian elephants.",
+    "A newborn calf weighed about 90 kilograms."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Height",
+      "value": "About 2.67 to 3.49 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "About 3.9 to 8.2 metric tons"
+    },
+    {
+      "label": "Lived",
+      "value": "Until about 4,000 years ago"
+    },
+    {
+      "label": "Home",
+      "value": "Northern Eurasia and North America"
+    }
+  ],
+  "word_to_know": {
+    "word": "Tusk",
+    "meaning": "A tusk is a long, curved tooth that sticks out of an animal's mouth."
+  },
+  "quiz": [
+    {
+      "prompt": "What were woolly mammoths covered in to keep warm?",
+      "choices": [
+        "Smooth skin",
+        "Thin scales",
+        "Thick fur"
+      ],
+      "answer": 2,
+      "because": "Woolly mammoths had a thick coat of fur for the cold."
+    },
+    {
+      "prompt": "Which living animal is the closest relative of the woolly mammoth?",
+      "choices": [
+        "Asian elephant",
+        "African elephant",
+        "Manatee"
+      ],
+      "answer": 0,
+      "because": "DNA studies show that Asian elephants are their closest living relatives."
+    },
+    {
+      "prompt": "What did woolly mammoths mostly eat?",
+      "choices": [
+        "Fish and insects",
+        "Grasses and plants",
+        "Fruit and nuts"
+      ],
+      "answer": 1,
+      "because": "Their teeth were built for grinding grasses and other plants."
+    }
+  ],
+  "guess": {
+    "question": "How much did a newborn woolly mammoth calf weigh?",
+    "choices": [
+      "About 9 kilograms",
+      "About 300 kilograms",
+      "About 90 kilograms"
+    ],
+    "answer": "About 90 kilograms"
+  },
+  "body": "Long ago, woolly mammoths walked across the cold north. They lived during the ice ages. They were large elephants with long, curved tusks. Woolly mammoths are now extinct. Their closest living relatives are Asian elephants.\n\nWoolly mammoths had thick fur to keep warm. They had long outer hair and a short, woolly undercoat. Their ears were small and their tails were short. Male mammoths were about 2.67 to 3.49 meters tall at the shoulder. They weighed about 3.9 to 8.2 metric tons. A newborn calf weighed about 90 kilograms.\n\nWoolly mammoths ate grasses and other plants. They used their tusks and trunks to find food. People lived alongside them and hunted them for food. The last mammoths lived on a small island in the Arctic. They were gone about 4,000 years ago.",
+  "scholarBody": "The woolly mammoth, Mammuthus primigenius, was an extinct species of mammoth that lived from the Middle Pleistocene until the Holocene. It began to separate from the steppe mammoth about 800,000 years ago in Siberia. Its closest living relative is the Asian elephant. Frozen carcasses, bones, teeth and cave paintings have made it one of the best-studied prehistoric animals.\n\nMales reached shoulder heights between 2.67 and 3.49 meters and weighed between 3.9 and 8.2 metric tons. Females were smaller, at 2.3 to 2.6 meters and 2.8 to 4 metric tons. A newborn calf weighed about 90 kilograms. Its thick coat had long guard hairs and a shorter undercoat, and its small ears and short tail helped it keep warm. It had long, curved tusks and four molars that were replaced six times in its life. Its diet was mainly grasses and other plants, and it could probably live to about 60 years.\n\nWoolly mammoths shared their world with early humans, who hunted them and used their bones and tusks for tools, art and shelters. Their range shrank near the end of the last ice age. Isolated groups survived on St. Paul Island until 5,600 years ago and on Wrangel Island until 4,000 years ago. Scientists still debate whether hunting or climate change was the main cause of their extinction. In 1796, Georges Cuvier identified the mammoth as an extinct elephant species.",
+  "mystery": "What made the woolly mammoths disappear? Scientists still argue about whether hunting or climate change was the main cause of their extinction.",
+  "size_it_up": "A male woolly mammoth could stand about 3.49 meters tall, about as tall as three 6 year olds.",
+  "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow."
+}

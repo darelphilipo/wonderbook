@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Three horns",
+    "Beak and teeth",
+    "Last dinosaurs"
+  ],
+  "facts": [
+    "Triceratops means three horned face.",
+    "It was about 9 meters long.",
+    "One Triceratops skull was 2.5 meters long."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "Up to 9 meters"
+    },
+    {
+      "label": "Height",
+      "value": "About 3 meters"
+    },
+    {
+      "label": "Weight",
+      "value": "About 12 tonnes"
+    },
+    {
+      "label": "Home",
+      "value": "North America"
+    }
+  ],
+  "word_to_know": {
+    "word": "Frill",
+    "meaning": "A frill is the big bony shield behind a Triceratops head."
+  },
+  "quiz": [
+    {
+      "prompt": "What did Triceratops eat?",
+      "choices": [
+        "Meat",
+        "Plants",
+        "Fish"
+      ],
+      "answer": 1,
+      "because": "Triceratops was a big plant-eating dinosaur."
+    },
+    {
+      "prompt": "What is the bony shield behind its head called?",
+      "choices": [
+        "A frill",
+        "A sail",
+        "A shell"
+      ],
+      "answer": 0,
+      "because": "It had a huge bony frill behind its head."
+    },
+    {
+      "prompt": "How long was the largest Triceratops skull?",
+      "choices": [
+        "About 1 meter",
+        "About 2.5 meters",
+        "About 5 meters"
+      ],
+      "answer": 1,
+      "because": "One skull was 2.5 meters long."
+    }
+  ],
+  "guess": {
+    "question": "How many horns grew above the eyes of a Triceratops?",
+    "choices": [
+      "One",
+      "Two",
+      "Three"
+    ],
+    "answer": "Two"
+  },
+  "body": "Triceratops was a big plant-eating dinosaur. Its name means three horned face. It had one small horn on its nose and two long horns above its eyes. It also had a huge bony frill behind its head. Triceratops was about 9 meters long and 3 meters tall. It weighed about 12 tonnes.\n\nTriceratops had a strong beak. Its jaws held rows of teeth packed close together. It used them to grind tough plants. Its frill was solid bone, with no holes like other horned dinosaurs had. The frill may have helped it show off or stay cool.\n\nTriceratops lived in North America near the end of the age of dinosaurs. Scientists have found many of its fossils. In one place, they found 47 skulls in just ten years. One skull was 2.5 meters long. That is almost a third of the whole animal. Triceratops was one of the last dinosaurs before the big extinction.",
+  "scholarBody": "Triceratops was a large plant-eating ceratopsid dinosaur from the late Cretaceous of North America. Adults grew up to about 9 meters long and 3 meters tall, and they probably weighed around 12 tonnes. Its name means three horned face. It had a single short horn on its snout and a pair of horns about 1 meter long above its eyes, plus a large bony frill behind its head.\n\nThe skull of Triceratops was among the largest of any land animal. The largest known skull is estimated at 2.5 meters long, almost a third of the length of the whole animal. Its jaws were tipped with a deep, narrow beak, and its teeth were packed into groups called batteries. Each side of each jaw had 36 to 40 tooth columns, giving a total of 432 to 800 teeth. New teeth grew in as old ones wore down, so Triceratops could grind large amounts of tough plants.\n\nMost scientists think the frill and horns were mainly for display, though they may also have helped the animal stay cool. Fossils show healed tooth marks from Tyrannosaurus on some horns and frills, which means some Triceratops survived bites. The genus was named in 1889. Triceratops fossils are very common in the Hell Creek Formation, where 47 complete or partial skulls were found between 2000 and 2010. It was one of the last dinosaurs before the extinction.",
+  "mystery": "Why did Triceratops have such a big frill? It may have been for show, or for keeping cool, but scientists still do not agree.",
+  "size_it_up": "Triceratops was about 9 meters long, about as long as two cars.",
+  "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous."
+}

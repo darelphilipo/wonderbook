@@ -1,0 +1,87 @@
+{
+  "habitat": "Japan",
+  "chunk_headings": [
+    "Armor and helmets",
+    "Training and learning",
+    "A peaceful era"
+  ],
+  "body": "Samurai were fighters in old Japan. They started training as children. They learned to shoot a bow and ride a horse. They also learned to read and write. Samurai followed a code called bushido. It taught them to be loyal, show respect, and keep control.\n\nTheir armor was made for different jobs. High samurai on horses wore heavy armor. It was called o-yoroi. The word yoroi means armor in Japanese. Lower samurai on foot wore light armor. Over time, builders made armor stronger. It was also easier to make. They used fewer parts. Some suits had bold, strange shapes. Senior samurai added a helmet and face armor.\n\nJapan was at peace for about 250 years in the Edo period. Most samurai moved to castle towns. Many became teachers, officials, or artists. They read books, wrote poems, and held tea ceremonies. In 1868, the samurai class ended. Today, their families are still honored.",
+  "scholarBody": "Samurai were members of the warrior class in old Japan. They came from warrior families and trained from a young age. They learned archery, riding, and sword skills. They also studied writing, literature, and Chinese ideas. In 1192, the shogun created a group of warrior vassals called gokenin. The Kamakura shogunate ruled from 1185 to 1333. During this time, mounted warriors held land and served their lords. Over the years, the role of samurai changed with the government and society.\n\nArmor changed with the needs of each period. In the Heian period, high-ranking samurai on horseback wore heavy, expensive o-yoroi. Lower-ranking samurai on foot wore the lighter do-maru. Later, senior samurai added a helmet, face armor, and gauntlets. In the Sengoku period, a new armor style used fewer parts and lasted longer. Some suits had strange, bold designs.\n\nDuring the Tokugawa era, which began in 1603, Japan enjoyed a long period of peace. Most samurai moved to castle towns. They became officials, teachers, or artists. Some worked as police or managers. Many studied literature, writing, and Chinese ideas. Tea ceremonies were a place for samurai and lords to meet and talk. Samurai women learned to defend themselves and their children with a polearm called a naginata. In 1868, the samurai class ended after the Meiji Restoration.",
+  "facts": [
+    "Samurai trained from a young age in archery and horsemanship.",
+    "Heavy armor called o-yoroi was worn by high-ranking mounted samurai.",
+    "Japan became peaceful for about 250 years in the Edo period."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Time of peace",
+      "value": "About 250 years"
+    },
+    {
+      "label": "Edo period",
+      "value": "1603 to 1867"
+    },
+    {
+      "label": "Armor styles",
+      "value": "O-yoroi and do-maru"
+    },
+    {
+      "label": "Class ended",
+      "value": "1868"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "bushido",
+      "meaning": "The samurai code of loyalty, respect, and self-discipline."
+    },
+    {
+      "word": "Yoroi",
+      "meaning": "Yoroi is the Japanese word for armor, like the heavy o-yoroi worn by samurai on horses."
+    }
+  ],
+  "mystery": "When did the Sengoku period really end? Historians have about nine different ideas for the end date, ranging from 1568 to 1638.",
+  "quiz": [
+    {
+      "prompt": "What did samurai wear for extra protection on their heads?",
+      "choices": [
+        "A helmet",
+        "A cloth cap",
+        "A straw hat"
+      ],
+      "answer": 0,
+      "because": "Senior samurai added a helmet and face armor."
+    },
+    {
+      "prompt": "What was the samurai code of behavior called?",
+      "choices": [
+        "Judo",
+        "Bushido",
+        "Kendo"
+      ],
+      "answer": 1,
+      "because": "Samurai followed an ethical code called bushido."
+    },
+    {
+      "prompt": "What did many samurai become during the peaceful Edo period?",
+      "choices": [
+        "Miners and builders",
+        "Sailors and cooks",
+        "Teachers and artists"
+      ],
+      "answer": 2,
+      "because": "In peacetime, many samurai became teachers, officials, or artists."
+    }
+  ],
+  "size_it_up": "The peaceful Edo period lasted about 250 years, twenty-five times as long as a ten year old's life.",
+  "weird_but_true": "Some samurai kept private libraries, and one library held 20,000 volumes.",
+  "guess": {
+    "question": "How long did the peaceful Edo period last?",
+    "choices": [
+      "About 100 years",
+      "About 250 years",
+      "About 600 years"
+    ],
+    "answer": "About 250 years"
+  }
+}

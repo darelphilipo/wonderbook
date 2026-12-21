@@ -1,0 +1,81 @@
+{
+  "habitat": "Xi'an, China",
+  "chunk_headings": [
+    "Clay soldiers",
+    "Made in workshops",
+    "The big dig"
+  ],
+  "body": "The Terracotta Army is a group of clay soldiers in China. They stand in long rows near the city of Xi'an. Farmers found them in 1974 while digging a well. The statues are more than 2,000 years old. At least 6,000 more may still wait in the ground.\n\nEach soldier is carefully made of clay. Most are between 1.75 and 2 m tall. No two faces look the same. Artists made the heads, arms, and legs in parts. Then they put the parts together. They added small details to make each face special.\n\nWhen the statues were new, they were painted in bright colors. Today, much of the paint falls off in just four minutes after it meets the dry air. Each soldier once held a real weapon. Today, only some weapons are left. Visitors can see the army in a huge museum over the main pit.",
+  "scholarBody": "The Terracotta Army is a collection of life-sized clay statues near Xi'an in Shaanxi, China. They were made for Qin Shi Huang, the first emperor of China. The figures were placed in pits in a careful military formation. More than 8,000 soldiers, 130 chariots, and 520 horses are thought to wait in three main pits. Farmers discovered the site in March 1974 while digging a well about 1.5 km east of the tomb mound. Archaeologists have uncovered more than a thousand figures since then.\n\nEach figure is built from separate parts. Artisans shaped the heads, arms, legs, and torsos in workshops. Then they joined the pieces with clay. Scholars have identified at least ten base facial forms, and clay was added to give every soldier its own expression. The legs may have been made the same way as clay drainage pipes, which suggests an early assembly line. In those days, each workshop had to write its name on the items it made.\n\nThe statues were once painted in bright colors, including red, blue, green, purple, black, and pink. In Xi'an's dry air, the painted coating can curl in fifteen seconds and flake off in just four minutes after it leaves the ground. Many figures still carry traces of color. Over 40,000 bronze weapons have also been found, mostly arrowheads bundled in groups of 100. Scientists have studied the arrowheads to learn how the workshops organized their work. The site is now a UNESCO World Heritage Site and a museum with a roof over the largest pit.",
+  "facts": [
+    "Farmers found the Terracotta Army in 1974.",
+    "No two clay soldiers have the exact same face.",
+    "The statues were once painted in bright colors."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Found",
+      "value": "1974"
+    },
+    {
+      "label": "Soldiers in pits",
+      "value": "More than 8,000"
+    },
+    {
+      "label": "Height",
+      "value": "1.75 to 2 m"
+    },
+    {
+      "label": "Main pit length",
+      "value": "230 m"
+    }
+  ],
+  "word_to_know": {
+    "word": "terracotta",
+    "meaning": "Baked clay used to make statues and pottery."
+  },
+  "mystery": "The emperor's tomb has never been opened. Why does it stay closed? Scientists worry that air could damage the treasures inside, but they still do not know what lies within.",
+  "quiz": [
+    {
+      "prompt": "What did farmers find in 1974?",
+      "choices": [
+        "Bronze coins",
+        "Stone walls",
+        "Clay soldiers"
+      ],
+      "answer": 2,
+      "because": "Farmers found the clay soldiers while digging a well."
+    },
+    {
+      "prompt": "About how tall is a terracotta soldier?",
+      "choices": [
+        "About 2 m",
+        "About 3 m",
+        "About 4 m"
+      ],
+      "answer": 0,
+      "because": "Most of the clay soldiers are about 2 m tall."
+    },
+    {
+      "prompt": "About how many base face shapes have scholars found?",
+      "choices": [
+        "At least 4",
+        "At least 10",
+        "At least 40"
+      ],
+      "answer": 1,
+      "because": "Scholars have identified at least ten base facial forms."
+    }
+  ],
+  "size_it_up": "Each clay soldier is 1.75 to 2 m tall, shorter than a giraffe.",
+  "weird_but_true": "More than 700,000 workers were needed to build the emperor's underground city.",
+  "guess": {
+    "question": "How many more clay soldiers might still be in the ground?",
+    "choices": [
+      "At least 6,000",
+      "About 1,000",
+      "About 8,000"
+    ],
+    "answer": "At least 6,000"
+  }
+}

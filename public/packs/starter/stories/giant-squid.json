@@ -1,0 +1,81 @@
+{
+  "habitat": "Deep ocean",
+  "chunk_headings": [
+    "A deep-sea giant",
+    "How it hunts",
+    "First photos"
+  ],
+  "body": "The giant squid is a real animal that lives in the deep, cold ocean. It has a long body called a mantle, eight arms and two long tentacles. A giant squid can grow up to 13 meters long. That is longer than a school bus. Its arms are lined with suckers.\n\nThe giant squid catches food in the dark water. It uses its two long tentacles to grab deep-sea fish and other squid. Then it pulls the food to its strong beak. The squid uses a tongue with tiny teeth to cut its food into small pieces.\n\nFor a long time, no one had seen a live giant squid. People only found giant squid that had washed up on shore or been caught in fishing nets. Then, in 2004, a team from Japan took the first photos of a live giant squid in its deep home. They used a camera on a long line.",
+  "scholarBody": "The giant squid, Architeuthis dux, is a deep-ocean squid that can reach a remarkable size. Estimates put the maximum total length at about 13 meters for females and 10 meters for males, measured from the rear fins to the tips of the two long tentacles. Its mantle, the main part of its body, is about 2 meters long. Like other squid, it has eight arms and two feeding tentacles, plus a powerful beak shaped like a parrot's. Sharp rings of chitin line the suckers on its arms.\n\nThe giant squid lives in the deep ocean around the world, usually near continental and island slopes. Scientists have found its remains in the stomachs of sperm whales, which dive deep to hunt it. The squid catches deep-sea fish and other squid with its two long tentacles. It then draws the prey toward its beak and shreds it with a tongue covered in small, file-like teeth. Like many squid, it moves by jet propulsion: it pulls water into its mantle and pushes it out through a siphon.\n\nFor centuries, sailors told stories about giant squid, and the animals may have inspired the legend of the kraken. Until 2004, no one had officially seen a live giant squid. On 30 September 2004, Japanese researchers took the first images of a live giant squid in its natural habitat. They used a baited line and a camera at a depth of 900 meters. The squid grabbed the lure with a tentacle and stayed near it for hours. In 2013, scientists reported that DNA from giant squid around the world is so similar that there is probably only one species. Much about their reproduction is still a mystery.",
+  "facts": [
+    "A giant squid can grow up to 13 meters long.",
+    "It has eight arms and two long tentacles.",
+    "In 2004, scientists took the first photos of a live giant squid in the deep sea."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "Up to 13 meters"
+    },
+    {
+      "label": "Home",
+      "value": "Deep ocean"
+    },
+    {
+      "label": "Food",
+      "value": "Deep-sea fish and other squid"
+    },
+    {
+      "label": "Arms",
+      "value": "Eight arms and two tentacles"
+    }
+  ],
+  "word_to_know": {
+    "word": "Mantle",
+    "meaning": "A mantle is the main body part of a squid that holds its insides."
+  },
+  "mystery": "How do male giant squid pass sperm to the eggs? Scientists still do not agree, and the deep ocean hides how these animals begin their lives.",
+  "quiz": [
+    {
+      "prompt": "How long can a giant squid grow?",
+      "choices": [
+        "About 3 meters",
+        "About 13 meters",
+        "About 30 meters"
+      ],
+      "answer": 1,
+      "because": "A giant squid can grow up to about 13 meters long."
+    },
+    {
+      "prompt": "Where does a giant squid live?",
+      "choices": [
+        "In the deep ocean",
+        "In shallow rivers",
+        "On sandy beaches"
+      ],
+      "answer": 0,
+      "because": "Giant squid live in the deep, cold ocean."
+    },
+    {
+      "prompt": "What did Japanese scientists do in 2004?",
+      "choices": [
+        "They put a giant squid on show",
+        "They caught a giant squid in a net",
+        "They took the first photos of a live giant squid"
+      ],
+      "answer": 2,
+      "because": "Researchers from Japan took the first images of a live giant squid in 2004."
+    }
+  ],
+  "size_it_up": "A giant squid can be about 13 meters long, about as long as a school bus.",
+  "weird_but_true": "A giant squid has eyes at least 27 cm across, the biggest eyes of any living animal except maybe the colossal squid.",
+  "guess": {
+    "question": "What does a giant squid use to grab food?",
+    "choices": [
+      "Two long tentacles",
+      "Two strong claws",
+      "Eight hard legs"
+    ],
+    "answer": "Two long tentacles"
+  }
+}

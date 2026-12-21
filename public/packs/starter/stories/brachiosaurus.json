@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Long front legs",
+    "Reaching high",
+    "Tall skeleton"
+  ],
+  "facts": [
+    "Brachiosaurus means arm lizard.",
+    "It was about 25 meters long.",
+    "Its front legs were longer than its back legs."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 25 meters"
+    },
+    {
+      "label": "Height",
+      "value": "Up to 16 meters"
+    },
+    {
+      "label": "Lived",
+      "value": "Upper Jurassic"
+    },
+    {
+      "label": "Home",
+      "value": "North America and Asia"
+    }
+  ],
+  "word_to_know": {
+    "word": "Sauropod",
+    "meaning": "A sauropod is a big dinosaur with a long neck, a long tail and four thick legs."
+  },
+  "quiz": [
+    {
+      "prompt": "What did Brachiosaurus eat?",
+      "choices": [
+        "Plants",
+        "Fish",
+        "Meat"
+      ],
+      "answer": 0,
+      "because": "Brachiosaurus was a huge plant eater."
+    },
+    {
+      "prompt": "What does the name Brachiosaurus mean?",
+      "choices": [
+        "Roof lizard",
+        "Arm lizard",
+        "Tyrant lizard"
+      ],
+      "answer": 1,
+      "because": "Its name means arm lizard."
+    },
+    {
+      "prompt": "About how long was Brachiosaurus?",
+      "choices": [
+        "About 13 meters",
+        "About 25 meters",
+        "About 18 meters"
+      ],
+      "answer": 1,
+      "because": "Brachiosaurus was about 25 meters long."
+    }
+  ],
+  "guess": {
+    "question": "Which pair of legs was longer on Brachiosaurus?",
+    "choices": [
+      "Front legs",
+      "Back legs",
+      "They were the same"
+    ],
+    "answer": "Front legs"
+  },
+  "body": "Brachiosaurus was a huge plant eater. Its name means arm lizard. Its front legs were longer than its back legs. Most other dinosaurs had longer back legs. It was about 25 meters long. It could reach 16 meters high.\n\nIts long neck let it reach leaves high in the trees. It ate tall plants like conifers and cycads. Its teeth were peg-shaped and good for stripping leaves. Brachiosaurus was a sauropod. Sauropods are dinosaurs with long necks and long tails.\n\nIt lived in the Upper Jurassic period. Its fossils have been found in North America and Asia. It walked on four thick legs. Its huge size helped keep it safe. A Brachiosaurus skeleton in Berlin is the tallest complete dinosaur skeleton.",
+  "scholarBody": "Brachiosaurus was a sauropod dinosaur from the Late Jurassic of North America, about 155.6 to 145.5 million years ago. It was first described in 1903 from fossils found in western Colorado. Its name means arm lizard, because its front legs were longer than its back legs. That gave it a sloping back and a steeply held neck. Estimates put it at about 25 meters long and 13 to 18 meters tall.\n\nIts long neck allowed it to browse leaves that most other plant eaters could not reach. Fossil evidence suggests it fed mainly on conifers, cycads, and other tall plants. Its peg-like teeth were built for stripping leaves rather than chewing. Brachiosaurus was a high browser, and its head may have been more than 9 meters above the ground. It walked on four column-like legs and had a long, muscular tail.\n\nScientists still debate how Brachiosaurus held its neck. Some think it stood almost upright, like a giraffe, while others think it was held more horizontally. A skeleton in the Humboldt Museum in Berlin is the tallest and largest complete sauropod skeleton. Brachiosaurus had large air sacs in its neck and body, which made its bones lighter. It lived alongside other giant dinosaurs and likely moved in loose herds.",
+  "mystery": "How did Brachiosaurus hold its long neck? Scientists still argue about whether it stood up tall or reached out more flat.",
+  "size_it_up": "Brachiosaurus could reach 16 meters high, about as tall as three giraffes.",
+  "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms."
+}

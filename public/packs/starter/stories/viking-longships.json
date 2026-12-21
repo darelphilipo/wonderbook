@@ -1,0 +1,81 @@
+{
+  "habitat": "Scandinavia and the North Sea",
+  "chunk_headings": [
+    "Light and fast",
+    "Built of wood",
+    "Sailing across oceans"
+  ],
+  "body": "Viking longships were long, narrow boats made of wood. They were light and fast. Vikings could row them with oars or let the wind push them with a big cloth sail. They could sail on the open ocean and move up shallow rivers. This helped people travel, trade, and explore.\n\nBuilders made the hull from overlapping wooden planks. They fastened the planks with strong iron nails. The ship had a tall mast and a square wool sail. A long wooden rudder at the side helped the crew steer. The front and back often carried carved decorations, such as a dragon head.\n\nThe Gokstad ship is a famous example found in Norway. It is about 23 m long and could carry 32 people at the oars. In 1893, a copy of the Gokstad ship sailed across the Atlantic Ocean. It sailed through storms and heavy seas. In Denmark, archaeologists found Roskilde 6, the longest longship at 36 m.",
+  "scholarBody": "Longships were light, fast wooden vessels built by the Norse people during the Viking Age. Their hulls were constructed with the clinker method, in which overlapping planks are fastened with iron rivets. Because the ships were long and narrow, they could cut through waves and travel quickly under oars or sail. Their shallow hulls also allowed them to enter shallow rivers and land directly on beaches.\n\nShipbuilders split oak and pine logs into thin planks using axes and adzes. They shaped curved ribs from timber that had grown in the right bend, then lashed the ribs to the planks. The mast could be removed whenever a crew needed to row. A square sail woven from wool cloth caught the wind, while steering relied on a long rudder mounted on the starboard side, the right side of the ship. The Gokstad ship, excavated in Norway in 1880, measures about 23 m long and has 16 rowing positions.\n\nLongships supported trade, exploration, and the transport of settlers across the sea. Cargo ships called knarrs carried fewer oars and depended mainly on wind power. In 1893, a crew of 11 sailors sailed a replica of the Gokstad ship, named Viking, from Norway across the Atlantic Ocean to New York. The crew reported speeds greater than 10 knots during storms and heavy seas. In Roskilde, Denmark, archaeologists discovered the remains of Roskilde 6. At 36 m long, it is the longest Viking ship ever discovered.",
+  "facts": [
+    "Longships could sail on the ocean and row up shallow rivers.",
+    "The Gokstad ship is about 23 m long.",
+    "A copy of the Gokstad ship crossed the Atlantic in 1893."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Gokstad ship length",
+      "value": "About 23 m"
+    },
+    {
+      "label": "Oarsmen on Gokstad",
+      "value": "32"
+    },
+    {
+      "label": "Longest ship found",
+      "value": "36 m"
+    },
+    {
+      "label": "Atlantic crossing",
+      "value": "1893"
+    }
+  ],
+  "word_to_know": {
+    "word": "mast",
+    "meaning": "A tall pole on a ship that holds up the sail."
+  },
+  "mystery": "Did Vikings use special sunstones to help them find their way at sea? Sunstones could have been useful, but nobody knows for sure if Vikings ever used them.",
+  "quiz": [
+    {
+      "prompt": "What material was used to make the planks of a longship?",
+      "choices": [
+        "Stone",
+        "Wood",
+        "Clay"
+      ],
+      "answer": 1,
+      "because": "Viking longships were made of wood, with overlapping planks."
+    },
+    {
+      "prompt": "What does a long wooden rudder help a ship do?",
+      "choices": [
+        "Steer",
+        "Float",
+        "Carry cargo"
+      ],
+      "answer": 0,
+      "because": "A long rudder mounted on the side helped the crew steer the ship."
+    },
+    {
+      "prompt": "How long is the Gokstad ship?",
+      "choices": [
+        "10 m",
+        "40 m",
+        "23 m"
+      ],
+      "answer": 2,
+      "because": "The Gokstad ship is about 23 m long."
+    }
+  ],
+  "size_it_up": "The Gokstad ship is about 23 m long, about as long as two school buses end to end.",
+  "weird_but_true": "A big wool sail could need 100 km of strong yarn spun and woven into cloth.",
+  "guess": {
+    "question": "How long was Roskilde 6, the longest Viking ship ever found?",
+    "choices": [
+      "23 m",
+      "12 m",
+      "36 m"
+    ],
+    "answer": "36 m"
+  }
+}

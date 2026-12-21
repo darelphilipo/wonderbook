@@ -1,0 +1,81 @@
+{
+  "habitat": "Southern Jordan",
+  "chunk_headings": [
+    "A city of rock",
+    "Carved in pink",
+    "Lost and found"
+  ],
+  "body": "Petra is an ancient city in southern Jordan. The Nabataeans, a group of desert traders, made it their capital long ago. They carved houses, temples, and tombs out of rock. The stone is pink and red, so people call Petra the Rose City.\n\nThe most famous building is the Treasury. It is 24 m wide and 37 m tall. It sits at the end of the Siq, a narrow path between high rock walls. Carvers made it right into the sandstone cliff. Many visitors walk through the Siq to see it today.\n\nThe Nabataeans built channels and cisterns to save rainwater in the dry desert. In 106 AD, the Romans took control of Petra. Later, in 363, an earthquake broke many buildings. The city was mostly empty for hundreds of years. A Swiss traveler named Johann Ludwig Burckhardt found it again in 1812.",
+  "scholarBody": "Petra is an ancient city and archaeological site in southern Jordan. People lived in the area as early as 7000 BC, and the Nabataeans settled there in the 4th century BC. The city later became the capital of the Nabataean Kingdom in the second century BC. It grew rich by controlling trade routes that carried spices and other goods through the desert.\n\nPetra grew in the 1st century AD. Its population reached about 20,000 people. Its most famous building, Al-Khazneh or the Treasury, may have been the tomb of King Aretas IV. The Nabataeans were skilled water engineers. They built dams, cisterns, and channels. These controlled flash floods and stored water for dry seasons. This clever system let the city survive in the desert.\n\nIn 106 AD, Petra was absorbed into the Roman Empire. Sea trade routes grew, and the city became less important. An earthquake in 363 destroyed many buildings and damaged the water system. Christian churches were built later. By the early Islamic era, the city was mostly abandoned. In 1812, the Swiss traveler Johann Ludwig Burckhardt brought news of the ruins to the wider world. Petra became a UNESCO World Heritage Site in 1985 and was named one of the New 7 Wonders of the World in 2007.",
+  "facts": [
+    "Petra is called the Rose City because of its pink sandstone.",
+    "The Treasury is 24 m wide and 37 m tall.",
+    "Petra became a UNESCO World Heritage Site in 1985."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where",
+      "value": "Southern Jordan"
+    },
+    {
+      "label": "Rock color",
+      "value": "Pink and red sandstone"
+    },
+    {
+      "label": "Treasury size",
+      "value": "24 m wide and 37 m tall"
+    },
+    {
+      "label": "UNESCO year",
+      "value": "1985"
+    }
+  ],
+  "word_to_know": {
+    "word": "sandstone",
+    "meaning": "A soft rock made of grains of sand pressed together."
+  },
+  "mystery": "What was the huge platform discovered near Petra in 2016 used for? It faces away from the city, and researchers still cannot explain its purpose.",
+  "quiz": [
+    {
+      "prompt": "What is Petra carved out of?",
+      "choices": [
+        "Granite",
+        "Mud brick",
+        "Sandstone"
+      ],
+      "answer": 2,
+      "because": "The city is carved into pink and red sandstone rock."
+    },
+    {
+      "prompt": "Which people made Petra their capital?",
+      "choices": [
+        "The Nabataeans",
+        "The Romans",
+        "The Egyptians"
+      ],
+      "answer": 0,
+      "because": "Petra became the capital of the Nabataean Kingdom."
+    },
+    {
+      "prompt": "What happened to many buildings in Petra in 363?",
+      "choices": [
+        "They were moved to a museum",
+        "An earthquake destroyed them",
+        "A flood washed them away"
+      ],
+      "answer": 1,
+      "because": "An earthquake in 363 destroyed many buildings in Petra."
+    }
+  ],
+  "size_it_up": "The Treasury is 24 m wide, about as wide as two school buses end to end.",
+  "weird_but_true": "Petra's largest monument is the Monastery, carved into rock and standing 45 m tall and 50 m wide.",
+  "guess": {
+    "question": "How wide is the Treasury?",
+    "choices": [
+      "24 m wide",
+      "45 m wide",
+      "37 m wide"
+    ],
+    "answer": "24 m wide"
+  }
+}

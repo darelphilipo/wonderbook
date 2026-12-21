@@ -1,0 +1,80 @@
+{
+  "chunk_headings": [
+    "Sticky tree resin",
+    "Trapped bugs",
+    "Electric stone"
+  ],
+  "facts": [
+    "Amber is fossil tree resin.",
+    "Most amber is 30 to 90 million years old.",
+    "The oldest amber found is about 345 million years old."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Age",
+      "value": "Mostly 30 to 90 million years"
+    },
+    {
+      "label": "Oldest",
+      "value": "About 345 million years"
+    },
+    {
+      "label": "Made from",
+      "value": "Tree resin"
+    },
+    {
+      "label": "Found on",
+      "value": "All continents except polar regions"
+    }
+  ],
+  "word_to_know": {
+    "word": "Resin",
+    "meaning": "Resin is sticky stuff that comes out of some trees."
+  },
+  "quiz": [
+    {
+      "prompt": "What is amber made from?",
+      "choices": [
+        "Tree sap",
+        "Tree gum",
+        "Fossil tree resin"
+      ],
+      "answer": 2,
+      "because": "Amber is fossil tree resin, not sap or gum."
+    },
+    {
+      "prompt": "What is often left behind after a small animal is trapped in amber?",
+      "choices": [
+        "An empty hollow",
+        "A tiny bone",
+        "A drop of water"
+      ],
+      "answer": 0,
+      "because": "Often only an empty hollow is left behind."
+    },
+    {
+      "prompt": "What is the oldest amber in the world about?",
+      "choices": [
+        "About 345 million years old",
+        "About 90 million years old",
+        "About 30 million years old"
+      ],
+      "answer": 0,
+      "because": "The oldest amber is about 345 million years old."
+    }
+  ],
+  "guess": {
+    "question": "Where was the oldest amber found?",
+    "choices": [
+      "In Mexico",
+      "In the United States",
+      "In the Baltic Sea"
+    ],
+    "answer": "In the United States"
+  },
+  "body": "Amber is old tree resin that has hardened over time. Resin is sticky stuff that comes out of some trees. It is not tree sap or gum. Most amber is 30 to 90 million years old. The oldest amber is about 345 million years old. It was found in the United States.\n\nLong ago, a tiny bug might land in sticky resin. More resin fell on top of it. Over millions of years, the resin hardened into amber. Amber can hold insects, spiders and even small frogs. Often only an empty hollow is left. Amber keeps small parts of ancient life that would otherwise be lost.\n\nAmber can hold a small static electric charge. The word electricity is linked to amber. People have used amber for jewelry for a very long time. Most of the world's amber comes from the Baltic Sea area. People still find new pieces of amber today.",
+  "scholarBody": "Amber is fossilized tree resin. It forms from the sticky liquid that comes out of certain trees. Most amber in the world is 30 to 90 million years old. The oldest known amber is about 345 million years old. It comes from Northumberland in the United States. To turn into amber, resin must fight off decay. Most tree resin is broken down by weather, bacteria and fungi. The pieces that survive are changed by heat and pressure into amber. People use it to make jewelry.\n\nResin can trap small living things while it is still soft. Insects, spiders, frogs and other small animals have been found inside amber. Often only an empty hollow is left behind. Baltic amber from around the Baltic Sea formed in the late Eocene and early Oligocene. About 90% of the world's extractable amber comes from the Kaliningrad region. Its source trees were conifers in the family Sciadopityaceae. Their only living relative is the Japanese umbrella pine. Dominican amber is often clear and holds many fossil inclusions. These pieces have helped scientists rebuild an ancient tropical forest.\n\nPeople have valued amber as a gemstone since ancient times. Amber can hold a static electric charge. That is why its ancient Greek name elektron gave us the word electricity. People have made beautiful objects from amber, like the Amber Room in the Catherine Palace near Saint Petersburg. Amber is found on every continent except the polar regions. People still collect it today.",
+  "mystery": "Which trees made all the amber in the tropics? Scientists think an extinct tree called Hymenaea protera made Dominican amber, but they are not sure about every piece.",
+  "size_it_up": "The oldest amber found so far is about 345 million years old.",
+  "weird_but_true": "Long ago, the Norse people called amber the tears of Freya."
+}

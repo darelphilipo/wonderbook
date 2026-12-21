@@ -1,0 +1,81 @@
+{
+  "habitat": "Low Earth orbit",
+  "chunk_headings": [
+    "A home in orbit",
+    "A day in space",
+    "Built by many"
+  ],
+  "body": "The International Space Station is a big home in space. It flies about 400 km above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their legs do not get weak.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. Crews use it to watch spacewalks and robots outside.",
+  "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because their legs and muscles weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide. Astronauts use it to watch spacewalks and robotic arms outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. In total, 298 people from 26 countries have visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
+  "facts": [
+    "The station flies about 400 km above Earth.",
+    "People have lived on the station without a break since 2000.",
+    "The Cupola has seven windows for looking at Earth."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Height",
+      "value": "About 400 km up"
+    },
+    {
+      "label": "Trip around Earth",
+      "value": "About 90 minutes"
+    },
+    {
+      "label": "First crew",
+      "value": "2000"
+    },
+    {
+      "label": "Countries",
+      "value": "26"
+    }
+  ],
+  "word_to_know": {
+    "word": "Orbit",
+    "meaning": "The path one object takes as it goes around another."
+  },
+  "mystery": "What will happen to the space station after 2030? NASA plans to bring it down safely, but some people want to park it in a higher orbit instead.",
+  "quiz": [
+    {
+      "prompt": "How long does one trip around Earth take?",
+      "choices": [
+        "About 90 seconds",
+        "About 9 hours",
+        "About 90 minutes"
+      ],
+      "answer": 2,
+      "because": "The station goes around Earth in about 90 minutes."
+    },
+    {
+      "prompt": "What must astronauts do every day to stay healthy in space?",
+      "choices": [
+        "Exercise every day",
+        "Take long naps",
+        "Wear warm coats"
+      ],
+      "answer": 0,
+      "because": "Astronauts must exercise hard every day to stay healthy."
+    },
+    {
+      "prompt": "How high does the station fly?",
+      "choices": [
+        "About 90 km up",
+        "About 400 km up",
+        "About 500 km up"
+      ],
+      "answer": 1,
+      "because": "It flies about 400 km above Earth."
+    }
+  ],
+  "size_it_up": "The station flies about 400 km up, high above the clouds and the air we breathe.",
+  "weird_but_true": "Astronauts cannot put food on a plate, so they eat their meals out of pouches.",
+  "guess": {
+    "question": "What is the big window on the station called?",
+    "choices": [
+      "The Dome",
+      "The Lookout",
+      "The Cupola"
+    ],
+    "answer": "The Cupola"
+  }
+}

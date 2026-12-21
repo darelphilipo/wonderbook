@@ -1,0 +1,81 @@
+{
+  "habitat": "Kitty Hawk, North Carolina",
+  "chunk_headings": [
+    "Bikes to wings",
+    "The first flight",
+    "After the flight"
+  ],
+  "body": "Two brothers named Orville and Wilbur Wright built the first airplane that flew with a motor. They lived in Ohio. Before planes, they built and fixed bicycles. They watched birds and read books about flight.\n\nOn December 17, 1903, their plane took off in North Carolina. Orville flew first. The flight lasted 12 seconds. The plane went about 3 m above the sand. They flew four times that day. The last flight lasted 59 seconds.\n\nThe brothers had made a light motor and two propellers. They also found a way to steer the plane by twisting its wings. After 1903, they kept making better planes. Their first plane is now in a museum in Washington, D.C.",
+  "scholarBody": "The Wright Flyer made the first controlled, powered flight of a heavier-than-air machine. Orville and Wilbur Wright built it in Dayton, Ohio, and tested it near Kitty Hawk, North Carolina. Before that, they spent years flying gliders and testing wing shapes in a wind tunnel they built themselves. From 1900 to 1902 they tested gliders on the sandy dunes near Kitty Hawk.\n\nThe plane was a biplane with two wings, a front elevator and a rear rudder. A 12 horsepower motor turned two propellers through a chain drive, much like a bicycle. The pilot lay flat on the lower wing and steered with a hip cradle that twisted the wings. The brothers launched the plane from a wooden rail. Their steering system, called wing warping, led other builders to invent ailerons.\n\nOn December 17, 1903, they made four flights. The first lasted 12 seconds and the last lasted 59 seconds. The plane flew about 3 m above the ground, and the flights were straight with no turns. After the final landing, a gust of wind flipped it over and damaged it. The Flyer never flew again, and today it is on display in the National Air and Space Museum. In 1908 the brothers showed their plane in France, and people finally believed them.",
+  "facts": [
+    "The first powered flight was on December 17, 1903.",
+    "The first flight lasted 12 seconds.",
+    "The Wright brothers built bicycles before airplanes."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First flight",
+      "value": "December 17, 1903"
+    },
+    {
+      "label": "First flight time",
+      "value": "12 seconds"
+    },
+    {
+      "label": "Longest flight",
+      "value": "59 seconds"
+    },
+    {
+      "label": "Motor",
+      "value": "12 horsepower"
+    }
+  ],
+  "word_to_know": {
+    "word": "propeller",
+    "meaning": "A spinning blade that pushes a plane through the air."
+  },
+  "mystery": "Was the Wright Flyer a true airplane or a powered glider? It had a motor and propellers, but it took off from a wooden rail. Some people still argue about what counts as the first real airplane.",
+  "quiz": [
+    {
+      "prompt": "Where did the Wright brothers test their plane?",
+      "choices": [
+        "Ohio",
+        "North Carolina",
+        "France"
+      ],
+      "answer": 1,
+      "because": "They tested the Flyer near Kitty Hawk, North Carolina."
+    },
+    {
+      "prompt": "How long did the first flight last?",
+      "choices": [
+        "12 seconds",
+        "2 minutes",
+        "59 seconds"
+      ],
+      "answer": 0,
+      "because": "The first flight lasted 12 seconds."
+    },
+    {
+      "prompt": "What did the brothers build before airplanes?",
+      "choices": [
+        "Cars",
+        "Boats",
+        "Bicycles"
+      ],
+      "answer": 2,
+      "because": "They built and fixed bicycles before they built planes."
+    }
+  ],
+  "size_it_up": "The first flight went about as long as 3 school buses in a row.",
+  "weird_but_true": "The brothers tossed a coin to decide who would fly first, and Wilbur won.",
+  "guess": {
+    "question": "How many times did the brothers fly on December 17, 1903?",
+    "choices": [
+      "Two times",
+      "Four times",
+      "Ten times"
+    ],
+    "answer": "Four times"
+  }
+}

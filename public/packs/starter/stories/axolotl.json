@@ -1,0 +1,81 @@
+{
+  "habitat": "Freshwater lakes in Mexico",
+  "chunk_headings": [
+    "A smiling swimmer",
+    "Gills for life",
+    "Amazing regrowth"
+  ],
+  "body": "The axolotl is a kind of salamander that lives in Mexico. It has a wide head, no eyelids, and a mouth that looks like a little smile. Adults stay in water all their lives. They keep their fluffy gills instead of moving onto land. Most other salamanders leave the water when they grow up.\n\nMost axolotls are about 23 cm long. They live in fresh water. Wild axolotls are in danger. Mexico City has grown, and the water is dirty. Fish from other places also eat young axolotls. Today only about 50 to 1,000 wild adults may be left.\n\nAxolotls have a cool super power. If one loses a leg or part of its tail, it can grow it back. Scientists study them to learn how they do this. Their trick may one day help people heal from injuries.",
+  "scholarBody": "The axolotl is a freshwater salamander from Mexico. It lives in the lakes of the Valley of Mexico, especially Lake Xochimilco. Unlike most amphibians, it is neotenic. That means it can have young without going through metamorphosis. Adults stay fully aquatic and keep their external gills. They also have wide heads and no eyelids. Wild axolotls are usually brown or tan with gold spots. Some pet axolotls are white or pale pink. A typical adult is about 23 cm long. Anything longer than 30 cm is rare.\n\nAxolotls are carnivores. In the wild, they eat worms, insects, small fish and other salamanders. They suck prey into their mouths. They can also regenerate damaged limbs, tails and even parts of the heart, spinal cord and brain. A lost limb may regrow over weeks to months. Scientists think a special immune response helps cells rebuild tissue. The axolotl genome has 32 billion base pairs. Researchers study it for clues about healing that could help humans.\n\nIn the wild, axolotls are critically endangered. Lake Xochimilco has pollution and urban growth. Introduced fish such as tilapia and carp also live there. Surveys in 2008 found about 100 axolotls per square kilometer. A 2013 search found none for four months. Later, two were spotted. Scientists are working to protect the remaining habitat. They also study captive-bred animals for possible release.",
+  "facts": [
+    "An adult axolotl is usually about 23 cm long.",
+    "Axolotls keep their external gills when they grow up.",
+    "An axolotl can regrow a lost leg and parts of its heart."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Length",
+      "value": "About 23 cm"
+    },
+    {
+      "label": "Home",
+      "value": "Mexican freshwater lakes"
+    },
+    {
+      "label": "Status",
+      "value": "Critically endangered"
+    },
+    {
+      "label": "Super power",
+      "value": "Regrow body parts"
+    }
+  ],
+  "word_to_know": {
+    "word": "Regenerate",
+    "meaning": "To regenerate means to grow a new body part after one is lost."
+  },
+  "mystery": "How does an axolotl regrow a lost limb without scars? Scientists are still studying its special cells and immune response to find out.",
+  "quiz": [
+    {
+      "prompt": "Where do wild axolotls still live?",
+      "choices": [
+        "Lake Michigan",
+        "The Amazon River",
+        "Lake Xochimilco"
+      ],
+      "answer": 2,
+      "because": "Wild axolotls live in Lake Xochimilco in Mexico."
+    },
+    {
+      "prompt": "What feathery body part helps an axolotl breathe?",
+      "choices": [
+        "External gills",
+        "A blowhole",
+        "A swim bladder"
+      ],
+      "answer": 0,
+      "because": "Axolotls keep their feathery external gills all their lives."
+    },
+    {
+      "prompt": "How long can it take a lost axolotl limb to regrow?",
+      "choices": [
+        "A few days",
+        "Weeks to months",
+        "Many years"
+      ],
+      "answer": 1,
+      "because": "A lost limb may regrow over weeks to months."
+    }
+  ],
+  "size_it_up": "An axolotl about 23 cm long is a little longer than a pencil.",
+  "weird_but_true": "An axolotl can accept an eye or brain part transplanted from another axolotl.",
+  "guess": {
+    "question": "What kind of animal is an axolotl?",
+    "choices": [
+      "Frog",
+      "Fish",
+      "Salamander"
+    ],
+    "answer": "Salamander"
+  }
+}

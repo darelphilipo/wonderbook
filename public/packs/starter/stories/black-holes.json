@@ -1,0 +1,81 @@
+{
+  "habitat": "Centers of galaxies",
+  "chunk_headings": [
+    "A greedy space object",
+    "How they form",
+    "Seeing the unseen"
+  ],
+  "body": "A black hole is a place in space where gravity pulls very hard. It pulls so hard that nothing can get out, not even light. That is why it looks black. The edge of a black hole is called the event horizon. Once something crosses it, it cannot come back out.\n\nBlack holes form when very big stars run out of fuel and fall in on themselves. The star squeezes into a tiny space. Black holes can be very heavy. Some are millions of times heavier than our Sun, and these huge ones sit at the middle of many galaxies, including our own.\n\nWe cannot see a black hole, but we can see what happens near it. Gas and dust spin around it in a hot, bright disk, like water going down a drain. In 2019, people showed the first picture of a black hole, in a galaxy called Messier 87. Scientists still have big questions about them.",
+  "scholarBody": "A black hole is a place in space where gravity is so strong that nothing can escape, not even light. Its outer edge is called the event horizon. Anything that crosses the event horizon cannot come back. Albert Einstein's general theory of relativity explains how mass bends space and time. It predicts that a very compact mass will form a black hole. Because no light can leave the event horizon, telescopes see only a dark shadow ringed by glowing gas.\n\nMost black holes form when a very massive star runs out of fuel and falls in on itself. A star must be at least three times as massive as the Sun to leave a black hole behind. Supermassive black holes are millions or billions of times heavier than the Sun. Almost every large galaxy has one at its center. Matter that falls toward a black hole forms a spinning accretion disk. Friction heats the disk until it glows. Sometimes this glow is a quasar, one of the brightest objects in the universe.\n\nBlack holes are invisible, so astronomers look for their effects. They watch stars swinging around an unseen partner. They also see gas glowing in X-rays. In 2019, the Event Horizon Telescope released the first direct image of a black hole, in the galaxy Messier 87. The team linked radio telescopes around the world so they worked like one telescope the size of Earth. Near a black hole, time itself slows down. This effect is called gravitational time dilation. Stephen Hawking also showed that black holes slowly leak a tiny amount of energy, called Hawking radiation.",
+  "facts": [
+    "A black hole pulls so hard that even light cannot get away.",
+    "The edge of a black hole is called the event horizon.",
+    "The first picture of a black hole was shared in 2019."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What",
+      "value": "A place with huge gravity"
+    },
+    {
+      "label": "Edge",
+      "value": "The event horizon"
+    },
+    {
+      "label": "First photo",
+      "value": "2019"
+    },
+    {
+      "label": "Where",
+      "value": "Centers of many galaxies"
+    }
+  ],
+  "word_to_know": {
+    "word": "Event horizon",
+    "meaning": "The edge of a black hole, where nothing can turn back."
+  },
+  "mystery": "What happens to everything that falls into a black hole? Scientists can see the outside, but nothing can come back to tell us what is inside.",
+  "quiz": [
+    {
+      "prompt": "What is the edge of a black hole called?",
+      "choices": [
+        "The event horizon",
+        "The bright ring",
+        "The dark star"
+      ],
+      "answer": 0,
+      "because": "The outer edge of a black hole is called the event horizon."
+    },
+    {
+      "prompt": "What do gas and dust make near a black hole?",
+      "choices": [
+        "A cold dark cloud",
+        "A hot bright disk",
+        "A thin cold ring"
+      ],
+      "answer": 1,
+      "because": "Gas and dust spin around a black hole in a hot, bright disk."
+    },
+    {
+      "prompt": "How heavy can a supermassive black hole be?",
+      "choices": [
+        "About the same as the Sun",
+        "A few times heavier than the Sun",
+        "Millions of times heavier than the Sun"
+      ],
+      "answer": 2,
+      "because": "Supermassive black holes are millions of times heavier than our Sun."
+    }
+  ],
+  "size_it_up": "Some black holes are millions of times heavier than our Sun, and a few are billions.",
+  "weird_but_true": "Around a spinning black hole, space itself whirls around faster than the speed of light.",
+  "guess": {
+    "question": "Which galaxy had the first black hole picture?",
+    "choices": [
+      "Messier 87",
+      "The Milky Way",
+      "Andromeda"
+    ],
+    "answer": "Messier 87"
+  }
+}

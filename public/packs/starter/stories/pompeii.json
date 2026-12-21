@@ -1,0 +1,87 @@
+{
+  "habitat": "Near Naples, Italy",
+  "chunk_headings": [
+    "A busy town",
+    "The volcano erupts",
+    "Digging it up"
+  ],
+  "body": "Pompeii was a busy Roman town in Italy. It sat near Mount Vesuvius, a big volcano. About 11,000 people lived there. The town had shops, baths, bakeries, and a large amphitheater. Many Romans came to rest in holiday homes by the sea. Pompeii had nearly 100 snack bars called thermopolia, small shops that sold hot food.\n\nIn 79 AD, Mount Vesuvius erupted. Hot ash and rock fell from the sky for two days. The ash covered the whole town. It lay in a thick blanket. Most people had time to leave before the worst part came. The city stayed hidden under the ash for centuries.\n\nLong after, farmers and builders found bits of old walls. In 1748, a team began digging at the site. They uncovered streets, houses, and colorful paintings. Today, Pompeii is a protected place. Visitors can walk through an old Roman town. Scientists still study the site. They want to learn how people lived long ago.",
+  "scholarBody": "Pompeii was an ancient Roman city near Naples in southern Italy. It sat on a lava plateau about 40 m above sea level. It was roughly 8 km from Mount Vesuvius. The town grew wealthy from farming and trade. Its good soil produced wine and olive oil. Goods moved by sea and along nearby roads. At the time of the eruption, about 11,000 people lived within its walls. The town had a forum, public baths, bakeries, theaters, and an amphitheater built in 70 BC.\n\nIn 79 AD, Mount Vesuvius erupted. It covered the city in volcanic ash and pumice. The eruption lasted two days. The first phase sent pumice rain for about 18 hours. That gave most people time to escape. Later, fast clouds of hot ash swept down the mountain. They covered the town under layers of debris. The ash sealed the streets and buildings so well that many rooms, tools, and paintings were preserved for centuries. A severe earthquake in 62 had already damaged parts of Pompeii. Some buildings were still being repaired.\n\nThe city was rediscovered in the late 16th century. Major excavations did not begin until the mid-18th century. In 1748, a Spanish military engineer named Roque Joaquin de Alcubierre began digging at the site. In 1863, Giuseppe Fiorelli took charge. He divided the city into nine areas and blocks. Archaeologists have found graffiti scratched on walls, bakery ovens, and nearly 100 snack bars called thermopolia. A discovery in 2020 showed one shop still held pots with traces of meals. Today, about two-thirds of the city has been excavated. UNESCO protects it as a World Heritage Site.",
+  "facts": [
+    "Mount Vesuvius erupted in 79 AD.",
+    "The first ash rain lasted about 18 hours.",
+    "Pompeii had nearly 100 snack bars called thermopolia."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Eruption",
+      "value": "79 AD"
+    },
+    {
+      "label": "Distance from Vesuvius",
+      "value": "About 8 km away"
+    },
+    {
+      "label": "Town size",
+      "value": "About 11,000 people"
+    },
+    {
+      "label": "Protection",
+      "value": "UNESCO World Heritage Site"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "archaeologist",
+      "meaning": "A scientist who digs up and studies old objects and buildings."
+    },
+    {
+      "word": "Thermopolia",
+      "meaning": "Thermopolia were small Roman shops that sold hot food and drinks."
+    }
+  ],
+  "mystery": "What is still hidden under the ash? Parts of Pompeii have never been dug up, and new finds keep turning up, like a dining hall with rare paintings found in 2024.",
+  "quiz": [
+    {
+      "prompt": "Which town was covered by the ash of Mount Vesuvius?",
+      "choices": [
+        "Rome",
+        "Pompeii",
+        "Athens"
+      ],
+      "answer": 1,
+      "because": "Mount Vesuvius erupted in 79 AD and covered the town of Pompeii."
+    },
+    {
+      "prompt": "About how many people lived in Pompeii when the volcano erupted?",
+      "choices": [
+        "11,000",
+        "10,000",
+        "20,000"
+      ],
+      "answer": 0,
+      "because": "About 11,000 people lived within the walls of Pompeii."
+    },
+    {
+      "prompt": "What is a thermopolium?",
+      "choices": [
+        "A public bath",
+        "A town gate",
+        "A snack bar"
+      ],
+      "answer": 2,
+      "because": "Thermopolia were snack bars that served hot food and drinks."
+    }
+  ],
+  "size_it_up": "Pompeii sits about 40 m above sea level, about as tall as three school buses stacked.",
+  "weird_but_true": "A fresco in Pompeii shows a dog on a leash, perhaps reminding shop customers to leash their pets.",
+  "guess": {
+    "question": "What did Mount Vesuvius cover the town with?",
+    "choices": [
+      "Sand and salt",
+      "Snow and ice",
+      "Hot ash and rock"
+    ],
+    "answer": "Hot ash and rock"
+  }
+}

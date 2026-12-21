@@ -1,0 +1,87 @@
+{
+  "habitat": "Roman Empire",
+  "chunk_headings": [
+    "Water for cities",
+    "Bridges and arches",
+    "Still standing"
+  ],
+  "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity. No pumps pushed it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It stands 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges. They used a tool called a chorobates. It was a wooden frame with a water level. It helped them check the slope.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired. They were kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
+  "scholarBody": "Roman aqueducts were clever channels that brought fresh water from springs and lakes into cities and towns. Rome's first aqueduct, the Aqua Appia, was built in 312 BC. By the 3rd century AD, the city had eleven aqueducts. Their combined length is estimated at 780 to 800 km. About 47 km of that ran above ground on stone supports.\n\nThe water moved by gravity alone. So builders had to keep a very gentle downward slope. Conduits were usually flat-bottomed channels about 0.7 m wide and 1.5 m high. They were buried 0.5 to 1 m below the ground. When a valley blocked the route, builders crossed it with arched bridges called arcades. They also used pipes in an inverted siphon. The Pont du Gard in southern France spans the Gardon valley 48.8 m above the river. Its slope is only 34 cm per km, dropping 17 m along its 50 km length.\n\nRoman surveyors used tools such as the chorobates, groma, and dioptra to keep their lines level. In 97 AD, Frontinus served as Rome's water commissioner. He wrote a detailed report on the system. Workers cleared debris and mineral buildup from inside the channels. They also guarded clear corridors around them. Some aqueducts stayed in service for centuries. The Aqueduct of Segovia in Spain still stands today. In the eastern empire, the longest single conduit, over 240 km, was linked to the Valens Aqueduct of Constantinople.",
+  "facts": [
+    "Roman aqueducts moved water using gravity alone.",
+    "Rome's first aqueduct was built in 312 BC.",
+    "The Pont du Gard crosses 48.8 m above the river."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First aqueduct",
+      "value": "312 BC"
+    },
+    {
+      "label": "By 3rd century AD",
+      "value": "Eleven aqueducts"
+    },
+    {
+      "label": "Combined length",
+      "value": "780 to 800 km"
+    },
+    {
+      "label": "Pont du Gard height",
+      "value": "48.8 m"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "arcade",
+      "meaning": "A bridge made of a row of arches that carries an aqueduct."
+    },
+    {
+      "word": "Chorobates",
+      "meaning": "A chorobates was a wooden frame with a water level that Romans used to check the ground."
+    }
+  ],
+  "mystery": "How much water did Rome's aqueducts really carry? Modern estimates range from 520,000 to 1,000,000 cubic meters a day, and nobody agrees on the exact figure.",
+  "quiz": [
+    {
+      "prompt": "What did Roman aqueducts use to move water?",
+      "choices": [
+        "Gravity",
+        "Steam",
+        "Hand pumps"
+      ],
+      "answer": 0,
+      "because": "Water in Roman aqueducts flowed downhill by gravity alone."
+    },
+    {
+      "prompt": "What was a Roman aqueduct built to carry?",
+      "choices": [
+        "Stones",
+        "Water",
+        "Food"
+      ],
+      "answer": 1,
+      "because": "Aqueducts carried fresh water from outside sources into cities."
+    },
+    {
+      "prompt": "What tool did Roman engineers use to check level ground?",
+      "choices": [
+        "A compass",
+        "A telescope",
+        "A chorobates"
+      ],
+      "answer": 2,
+      "because": "The chorobates was a wooden frame with a water level for checking slopes."
+    }
+  ],
+  "size_it_up": "The Pont du Gard is 48.8 m above the river, about as tall as four school buses stacked.",
+  "weird_but_true": "Roman rules banned new buildings and trees along aqueduct channels to protect the water.",
+  "guess": {
+    "question": "How high does the Pont du Gard cross above the river?",
+    "choices": [
+      "17 m",
+      "48.8 m",
+      "240 m"
+    ],
+    "answer": "48.8 m"
+  }
+}

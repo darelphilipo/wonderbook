@@ -1,0 +1,81 @@
+{
+  "habitat": "The Moon",
+  "chunk_headings": [
+    "Three day trip",
+    "First steps",
+    "Home again"
+  ],
+  "body": "Apollo 11 was the first space trip to land people on the Moon. NASA ran the mission. The rocket launched on July 16, 1969. Three astronauts rode on top: Neil Armstrong, Buzz Aldrin, and Michael Collins. The trip to the Moon took about three days.\n\nOn July 20, 1969, the Eagle lander touched down in a flat place called the Sea of Tranquility. Armstrong stepped out first. Aldrin came out 19 minutes later. They walked on the Moon for about two and a half hours. Their boots left deep marks in the soft dust.\n\nThe astronauts set up a flag and some experiments. They also picked up 21.5 kg of Moon rock and dust. About 600 million people watched on TV. Then the crew flew home. They stayed apart from other people for three weeks, just to be safe.",
+  "scholarBody": "Apollo 11 was the American spaceflight that first landed humans on the Moon. It launched on July 16, 1969, on a Saturn V rocket from Kennedy Space Center in Florida. The crew was Neil Armstrong, Michael Collins, and Buzz Aldrin. After a three-day trip, Armstrong and Aldrin flew down to the surface in the lunar module Eagle, while Collins stayed in orbit in the command module Columbia.\n\nThe Eagle landed in the Sea of Tranquility on July 20, 1969. Armstrong stepped onto the surface about six hours later and said, \"That's one small step for a man, one giant leap for mankind.\" Aldrin joined him 19 minutes later. They spent about two and a half hours outside. They planted a flag, set up science instruments, and collected 21.5 kg of rock and dust.\n\nThe moonwalk was shown live on TV to about 600 million people. The crew returned to Earth on July 24 and spent three weeks in quarantine, in case they had brought back germs from the Moon. The samples helped scientists identify three minerals that were new to science. The descent stage of Eagle is still on the Moon, and the command module Columbia is kept in a Smithsonian museum.",
+  "facts": [
+    "Apollo 11 landed on the Moon on July 20, 1969.",
+    "The astronauts brought back 21.5 kg of Moon rock and dust.",
+    "About 600 million people watched the moonwalk on TV."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Landed",
+      "value": "July 20, 1969"
+    },
+    {
+      "label": "Crew",
+      "value": "3 astronauts"
+    },
+    {
+      "label": "Moon rocks",
+      "value": "21.5 kg"
+    },
+    {
+      "label": "Watched on TV",
+      "value": "About 600 million"
+    }
+  ],
+  "word_to_know": {
+    "word": "Astronaut",
+    "meaning": "An astronaut is a person who travels into space."
+  },
+  "mystery": "Where is the Eagle's upper part now? After the crew left, it may have crashed on the Moon, or it may still be circling the Moon.",
+  "quiz": [
+    {
+      "prompt": "When did Apollo 11 land on the Moon?",
+      "choices": [
+        "July 16, 1969",
+        "July 20, 1969",
+        "July 24, 1969"
+      ],
+      "answer": 1,
+      "because": "The Eagle landed on July 20, 1969."
+    },
+    {
+      "prompt": "How long did the astronauts walk on the Moon?",
+      "choices": [
+        "About two and a half hours",
+        "About 2 minutes",
+        "About two days"
+      ],
+      "answer": 0,
+      "because": "They spent about two and a half hours walking on the surface."
+    },
+    {
+      "prompt": "How much Moon rock and dust did the crew bring home?",
+      "choices": [
+        "21.5 kg",
+        "25 kg",
+        "50 kg"
+      ],
+      "answer": 0,
+      "because": "They collected 21.5 kg of lunar material."
+    }
+  ],
+  "size_it_up": "The Eagle landed with only 25 seconds of fuel left, about the time to count to 25.",
+  "weird_but_true": "Armstrong used a pen to fix a broken switch so the crew could leave the Moon.",
+  "guess": {
+    "question": "Who stayed in orbit around the Moon?",
+    "choices": [
+      "Neil Armstrong",
+      "Michael Collins",
+      "Buzz Aldrin"
+    ],
+    "answer": "Michael Collins"
+  }
+}
