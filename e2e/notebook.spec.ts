@@ -1396,6 +1396,48 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(afterReload.cards[0].title).toBe('Snow Leopard');
   });
 
+  test('the fact card close X never covers the form while scrolling', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    await page.locator('[data-notebook-card-open]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await expect(dialog).toBeVisible();
+
+    const close = dialog.locator('[data-overlay-close]');
+    await expect(close).toBeVisible();
+    const body = dialog.locator('[data-notebook-card-body]');
+
+    for (const ratio of [0, 0.5, 1]) {
+      await body.evaluate((node, value) => {
+        node.scrollTop = Math.round(
+          (node.scrollHeight - node.clientHeight) * value,
+        );
+      }, ratio);
+      const overlaps = await dialog.evaluate((panel) => {
+        const closeBox = panel
+          .querySelector('[data-overlay-close]')!
+          .getBoundingClientRect();
+        const fieldBox = panel
+          .querySelector('[data-notebook-card-name]')!
+          .getBoundingClientRect();
+        return !(
+          closeBox.right <= fieldBox.left ||
+          closeBox.left >= fieldBox.right ||
+          closeBox.bottom <= fieldBox.top ||
+          closeBox.top >= fieldBox.bottom
+        );
+      });
+      expect(overlaps).toBe(false);
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
   test('my saves lists saved cards newest first', async ({ page }) => {
     await openSavedEntries(page);
 

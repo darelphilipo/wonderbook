@@ -35,7 +35,7 @@
 - **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome back; empty shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
 - **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; Speed only Animals/Dinosaurs (hidden Speed not saved), `N left` at 30; shelf placeholders; My saves page paper; `New page` 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 stamps; badge held while open.
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; Speed only Animals/Dinosaurs (hidden Speed not saved), `N left` at 30; shelf placeholders; My saves page paper; `New page` 4s note + 56px `Open`; `NotebookStamps.tsx` = 12 stamps; badge held while open; fact sheets pin X top row over form.
 - **Fill & Redraw (T-FIX39/42):** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.
 - **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset (awaits drawing clear); X inset 16px; credits list `Story text` (60 titles + wiki, CC BY-SA 4.0).
 - **Reading Log & Timer:** `useReadingTime` re-reads saved day at reading start, visible/focus and in `forceTimeUp` (T-FIX40); Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens it; future date key resets today.

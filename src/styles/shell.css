@@ -759,6 +759,31 @@
   margin: -8px -8px -48px auto;
 }
 
+/* Long form sheets (T-FIX36b): the close X sits in its own pinned top row and
+   only the fields below scroll, so the X never sits over a photo, switch or
+   label on phone and tablet. */
+.overlay__panel--sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.overlay__panel--sheet > .overlay__close {
+  position: static;
+  flex: none;
+  margin: 8px 8px 0 auto;
+}
+
+.overlay__sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 22px 22px;
+}
+
 /* One left edge for every story block: category, title, hooks, prose, facts,
    quiz and next reads all sit in a centered 640px reading column. Only the
    hero photo may stretch wider than the text. */

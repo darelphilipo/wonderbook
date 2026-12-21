@@ -1139,9 +1139,11 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
       {cardOpen && (
         <Modal
           variant="dialog"
+          panelClassName="overlay__panel--sheet"
           labelledBy="notebook-card-title"
           onClose={closeCard}
         >
+          <div className="overlay__sheet-body" data-notebook-card-body>
           <h2 className="overlay__title" id="notebook-card-title">
             {copy.notebook.cardTitle}
           </h2>
@@ -1328,6 +1330,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
               </button>
             </div>
           </form>
+          </div>
         </Modal>
       )}
 

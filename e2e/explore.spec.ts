@@ -4708,6 +4708,62 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
   });
 
+  test('the fact card close X never covers the story photo row while scrolling', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const story = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+
+    await reader.locator('[data-make-fact-card]').click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+
+    const close = cardDialog.locator('[data-overlay-close]');
+    await expect(close).toBeVisible();
+    const body = cardDialog.locator('[data-story-fact-card-body]');
+    expect(
+      await body.evaluate((node) => node.scrollHeight > node.clientHeight),
+    ).toBe(true);
+
+    // T-FIX36b: at the top, middle and bottom the X has its own top row and
+    // never lands on the `Use the story photo` switch.
+    for (const ratio of [0, 0.5, 1]) {
+      await body.evaluate((node, value) => {
+        node.scrollTop = Math.round(
+          (node.scrollHeight - node.clientHeight) * value,
+        );
+      }, ratio);
+      const overlaps = await cardDialog.evaluate((dialog) => {
+        const closeBox = dialog
+          .querySelector('[data-overlay-close]')!
+          .getBoundingClientRect();
+        const rowBox = dialog
+          .querySelector('[data-story-fact-card-use-photo]')!
+          .getBoundingClientRect();
+        return !(
+          closeBox.right <= rowBox.left ||
+          closeBox.left >= rowBox.right ||
+          closeBox.bottom <= rowBox.top ||
+          closeBox.top >= rowBox.bottom
+        );
+      });
+      expect(overlaps).toBe(false);
+    }
+
+    // Back closes the sheet one level and returns to the story.
+    await page.goBack();
+    await expect(cardDialog).toBeHidden();
+    await expect(reader).toBeVisible();
+  });
+
   test('a History fact card hides Speed and warns when the fact box is nearly full', async ({
     page,
   }) => {

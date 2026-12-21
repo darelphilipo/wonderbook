@@ -85,10 +85,12 @@ export function StoryFactCard({
   return (
     <Modal
       variant="dialog"
+      panelClassName="overlay__panel--sheet"
       labelledBy="story-fact-card-title"
       describedBy="story-fact-card-intro"
       onClose={onClose}
     >
+      <div className="overlay__sheet-body" data-story-fact-card-body>
       <h2 className="overlay__title" id="story-fact-card-title">
         {copy.explore.factCardTitle}
       </h2>
@@ -307,6 +309,7 @@ export function StoryFactCard({
           </button>
         </div>
       </form>
+      </div>
     </Modal>
   );
 }
