@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { copy, seedKidMode } from './helpers';
 
@@ -1041,5 +1042,24 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('Parents Corner and setup use the shared text scale tokens (T-STYLE1b)', async () => {
+    for (const file of ['parents.css', 'setup.css']) {
+      const css = readFileSync(
+        new URL(`../src/styles/${file}`, import.meta.url),
+        'utf8',
+      );
+      const sizes = [...css.matchAll(/font-size\s*:\s*([^;]+);/g)].map(
+        (match) => match[1].trim(),
+      );
+      expect(sizes.length, `${file} has font-size rules`).toBeGreaterThan(0);
+      for (const value of sizes) {
+        expect(value, `${file}: ${value}`).not.toMatch(
+          /\d+(?:\.\d+)?(?:rem|px|em)\b/,
+        );
+        expect(value, `${file}: ${value}`).toContain('var(--text-');
+      }
+    }
   });
 });

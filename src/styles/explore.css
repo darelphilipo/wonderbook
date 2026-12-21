@@ -740,7 +740,7 @@
   padding: 3px 9px 3px 7px;
   border-radius: 999px;
   background: var(--brand);
-  color: #fffdf7;
+  color: var(--surface-card);
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.2;
@@ -3723,7 +3723,7 @@
 }
 
 .trophies__chart .trophies__section-title {
-  color: #fffdf7;
+  color: var(--surface-card);
 }
 
 .trophies__chart-intro {
@@ -3784,7 +3784,7 @@
 }
 
 .star-chart__line[data-lit='true'] {
-  stroke: #f4b942;
+  stroke: var(--accent-brass);
   stroke-width: 2;
 }
 
@@ -3813,7 +3813,7 @@
 }
 
 .star-chart__name {
-  color: #fffdf7;
+  color: var(--surface-card);
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.2;
@@ -3839,7 +3839,7 @@
 }
 
 .star-chart__wonder[data-unlocked='true'] {
-  border: 2px solid #f4b942;
+  border: 2px solid var(--accent-brass);
   background: rgba(251, 191, 36, 0.14);
   box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
 }
@@ -3869,7 +3869,7 @@
 }
 
 .star-chart__wonder-title {
-  color: #fffdf7;
+  color: var(--surface-card);
   font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.2;

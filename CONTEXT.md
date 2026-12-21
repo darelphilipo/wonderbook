@@ -17,7 +17,7 @@
 - **Size Budget (T-PERF1):** `size-limit` in build: JS gzip <= 250 KB, CSS <= 21 KB.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*` pads; type `14/16/19/24/32px`; icons `--icon-sm/md/lg`; 64px topbar (44px medallion, 56px controls); circle hearts, 16px story buttons, gold labels, pill Back.
+- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/parents; `--wb-safe-*`; `--text-*` 14/16/19/24/32px (parents/setup use tokens); `--icon-sm/md/lg`; 64px topbar, 56px controls, circle hearts, 16px story buttons, pill Back; raw white/brass use theme tokens.
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1` (`src/storage/preferences.ts`): `{ readingLevel, textSize, setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1` (`src/content/explore.ts`): favorite IDs, saved quiz star IDs.
