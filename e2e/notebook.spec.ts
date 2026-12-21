@@ -1431,11 +1431,12 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(pipBox!.width).toBeGreaterThanOrEqual(56);
       expect(pipBox!.height).toBeGreaterThanOrEqual(56);
     }
-    const cancelBox = await page
-      .locator('[data-notebook-card-cancel]')
+    const closeBox = await dialog
+      .locator('[data-overlay-close]')
       .boundingBox();
-    expect(cancelBox).not.toBeNull();
-    expect(cancelBox!.height).toBeGreaterThanOrEqual(56);
+    expect(closeBox).not.toBeNull();
+    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
 
     await page.locator('[data-notebook-card-name]').fill('Snow Leopard');
     await page
@@ -1825,7 +1826,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(dialog).toBeVisible();
     await expect(page.locator('[data-notebook-card-preview]')).toHaveCount(0);
     await expect(page.locator('[data-notebook-card-use-drawing]')).toHaveCount(0);
-    await page.locator('[data-notebook-card-cancel]').click();
+    await dialog.locator('[data-overlay-close]').click();
     await expect(dialog).toBeHidden();
 
     await drawStroke(page);

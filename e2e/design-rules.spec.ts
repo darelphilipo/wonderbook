@@ -243,6 +243,44 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expectCleanScreen(await scan(page, '.app-shell'));
   });
 
+  test('both fact card sheets keep exactly one exit', async ({ page }) => {
+    // Story sheet, opened from the end of a story.
+    await page.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog').first();
+    await expect(reader).toBeVisible();
+    await page.locator('[data-make-fact-card]').click();
+    const sheet = page.locator('.overlay__panel--sheet');
+    await expect(sheet).toBeVisible();
+
+    const storyResult = await scan(page, '.overlay__panel--sheet');
+    expectCleanScreen(storyResult);
+    expect
+      .soft(storyResult.exits, 'Exactly one exit in the story fact card')
+      .toHaveLength(1);
+
+    await page.goBack();
+    await expect(sheet).toBeHidden();
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Notebook sheet, opened from the Field Notebook.
+    await page.locator('[data-tab="notebook"]').first().click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('[data-notebook-card-open]').click();
+    const cardForm = page.locator('[data-notebook-card-form]');
+    await expect(cardForm).toBeVisible();
+
+    const notebookResult = await scan(page, '.overlay__panel--sheet');
+    expectCleanScreen(notebookResult);
+    expect
+      .soft(notebookResult.exits, 'Exactly one exit in the notebook fact card')
+      .toHaveLength(1);
+
+    await page.goBack();
+    await expect(cardForm).toBeHidden();
+  });
+
   test('Explore, reader, Days Old, My Trophies and Notebook clear the gesture bar', async ({
     page,
   }) => {

@@ -35,7 +35,7 @@
 - **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome back; empty shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
 - **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact, hint); Speed Animals/Dinosaurs; `Card saved.` scrolls in; color keeps last brush; disabled `.wb-btn` flat; page paper; `New page` 4s note + 56px `Open`; 12 stamps; badge held; sheets pin X.
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact, hint); Speed Animals/Dinosaurs; `Card saved.` scrolls in; color keeps last brush; disabled `.wb-btn` flat; page paper; `New page` 4s note + 56px `Open`; 12 stamps; badge held; sheets pin X, one exit only (X + Back).
 - **My saves & Stamps (T-FIX37b):** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Page pin (T-FIX41b):** Card-linked pages survive the 60-page trim; deleting a linked drawing warns first and clears its card picture.
 - **Fill & Redraw (T-FIX39/42):** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.

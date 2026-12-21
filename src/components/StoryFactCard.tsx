@@ -315,14 +315,6 @@ export function StoryFactCard({
               {saveHint}
             </p>
           )}
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost notebook__confirm-btn"
-            data-story-fact-card-cancel
-            onClick={onClose}
-          >
-            {copy.explore.factCardCancel}
-          </button>
         </div>
       </form>
       </div>

@@ -1354,14 +1354,6 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
                   {cardSaveHint}
                 </p>
               )}
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost notebook__confirm-btn"
-                data-notebook-card-cancel
-                onClick={closeCard}
-              >
-                {copy.notebook.cardCancel}
-              </button>
             </div>
           </form>
           </div>

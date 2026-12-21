@@ -139,7 +139,6 @@
     "factCardPhotoLabel": "Story photo",
     "factCardUsePhoto": "Use the story photo",
     "factCardSave": "Save card",
-    "factCardCancel": "Back",
     "factCardSaved": "Card saved. Find it in My saves.",
     "factCardPlaceholders": {
       "animals": {
@@ -439,7 +438,6 @@
     "cardFactLabel": "Fun fact",
     "cardFactPlaceholder": "It can leap far across the rocks.",
     "cardSave": "Save card",
-    "cardCancel": "Keep drawing",
     "cardSaved": "Card saved.",
     "cardMissingName": "Add a name.",
     "cardMissingFact": "Add a fun fact.",
