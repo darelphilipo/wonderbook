@@ -10,6 +10,12 @@
  */
 
 import type { ReadingLevel } from '../storage/preferences';
+import {
+  loadIdList,
+  loadStoredJson,
+  saveIdList,
+  saveStoredJson,
+} from '../storage/kidProgress';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
 import {
   buildStorySearch,
@@ -373,22 +379,7 @@ const ARTICLE_IDS = new Set(STARTER_ARTICLES.map((article) => article.id));
 
 /** Every saved story id, including ones the current pack does not ship. */
 function loadStoredFavorites(): string[] {
-  try {
-    const raw = window.localStorage.getItem(FAVORITES_KEY);
-    if (!raw) return [];
-
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-
-    const seen = new Set<string>();
-    return parsed.filter((id): id is string => {
-      if (typeof id !== 'string' || seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    });
-  } catch {
-    return [];
-  }
+  return loadIdList(FAVORITES_KEY);
 }
 
 /** Saved story ids that the current pack ships, for showing on screen. */
@@ -402,48 +393,23 @@ export function loadFavorites(): string[] {
  * heart tap never wipes a kid's favorite for good.
  */
 export function saveFavorites(ids: string[]): void {
-  try {
-    const hidden = loadStoredFavorites().filter((id) => !ARTICLE_IDS.has(id));
-    const next = [...hidden, ...ids.filter((id) => !hidden.includes(id))];
-    window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
-  } catch {
-    // Storage unavailable: keep this session usable, just don't persist.
-  }
+  const hidden = loadStoredFavorites().filter((id) => !ARTICLE_IDS.has(id));
+  const next = [...hidden, ...ids.filter((id) => !hidden.includes(id))];
+  saveIdList(FAVORITES_KEY, next);
 }
 
 const READ_KEY = 'wonderbook.read.v1';
 
 /** Reads finished story ids, dropping anything the current pack no longer ships. */
 export function loadReadIds(): string[] {
-  try {
-    const raw = window.localStorage.getItem(READ_KEY);
-    if (!raw) return [];
-
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-
-    const seen = new Set<string>();
-    return parsed.filter((id): id is string => {
-      if (typeof id !== 'string' || !ARTICLE_IDS.has(id) || seen.has(id)) {
-        return false;
-      }
-      seen.add(id);
-      return true;
-    });
-  } catch {
-    return [];
-  }
+  return loadIdList(READ_KEY, (id) => ARTICLE_IDS.has(id));
 }
 
 export function saveReadIds(ids: string[]): void {
-  try {
-    const before = new Set(loadReadIds());
-    window.localStorage.setItem(READ_KEY, JSON.stringify(ids));
-    for (const id of ids) {
-      if (!before.has(id)) recordTodayStory(id);
-    }
-  } catch {
-    // Storage unavailable: keep this session usable, just don't persist.
+  const before = new Set(loadReadIds());
+  if (!saveIdList(READ_KEY, ids)) return;
+  for (const id of ids) {
+    if (!before.has(id)) recordTodayStory(id);
   }
 }
 
@@ -460,32 +426,11 @@ const SCHOLAR_READ_KEY = 'wonderbook.scholar.v1';
 
 /** Story ids the kid read in Scholar mode, dropping unknown or duplicate ones. */
 export function loadScholarReadIds(): string[] {
-  try {
-    const raw = window.localStorage.getItem(SCHOLAR_READ_KEY);
-    if (!raw) return [];
-
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-
-    const seen = new Set<string>();
-    return parsed.filter((id): id is string => {
-      if (typeof id !== 'string' || !ARTICLE_IDS.has(id) || seen.has(id)) {
-        return false;
-      }
-      seen.add(id);
-      return true;
-    });
-  } catch {
-    return [];
-  }
+  return loadIdList(SCHOLAR_READ_KEY, (id) => ARTICLE_IDS.has(id));
 }
 
 export function saveScholarReadIds(ids: string[]): void {
-  try {
-    window.localStorage.setItem(SCHOLAR_READ_KEY, JSON.stringify(ids));
-  } catch {
-    // Storage unavailable: keep this session usable, just don't persist.
-  }
+  saveIdList(SCHOLAR_READ_KEY, ids);
 }
 
 /** Adds a Scholar-version read to the list. Like `read.v1`, it only grows. */
@@ -513,18 +458,12 @@ function cleanStarIds(value: unknown): string[] {
 
 /** Every story star saved on this device, including pack ids not loaded now. */
 export function loadStarIds(): string[] {
-  try {
-    const raw = window.localStorage.getItem(STARS_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (Array.isArray(parsed)) return cleanStarIds(parsed);
-    if (parsed && typeof parsed === 'object') {
-      return cleanStarIds((parsed as Partial<StarStore>).stars);
-    }
-    return [];
-  } catch {
-    return [];
+  const parsed = loadStoredJson(STARS_KEY);
+  if (Array.isArray(parsed)) return cleanStarIds(parsed);
+  if (parsed && typeof parsed === 'object') {
+    return cleanStarIds((parsed as Partial<StarStore>).stars);
   }
+  return [];
 }
 
 /** Saved quiz star ids that match a story bundled on this device. */
@@ -544,13 +483,8 @@ export function earnStar(id: string): string[] {
   const current = loadStarIds();
   const next = current.includes(id) ? current : [...current, id];
   if (next !== current) {
-    try {
-      const store: StarStore = { version: 1, stars: next };
-      window.localStorage.setItem(STARS_KEY, JSON.stringify(store));
-      recordTodayStar(id);
-    } catch {
-      // Storage unavailable: keep this session usable, just don't persist.
-    }
+    const store: StarStore = { version: 1, stars: next };
+    if (saveStoredJson(STARS_KEY, store)) recordTodayStar(id);
   }
   return next;
 }
@@ -760,32 +694,20 @@ const READER_KEY = 'wonderbook.reader.v1';
  */
 export function loadReaderSettings(): ReaderSettings {
   const fallback: ReaderSettings = { scaleIndex: READER_SCALE_DEFAULT };
+  const parsed = loadStoredJson(READER_KEY) as Partial<ReaderSettings> | null;
+  if (!parsed || typeof parsed !== 'object') return fallback;
 
-  try {
-    const raw = window.localStorage.getItem(READER_KEY);
-    if (!raw) return fallback;
+  const scaleIndex =
+    typeof parsed.scaleIndex === 'number' &&
+    Number.isInteger(parsed.scaleIndex) &&
+    parsed.scaleIndex >= 0 &&
+    parsed.scaleIndex < READER_FONT_SCALES.length
+      ? parsed.scaleIndex
+      : READER_SCALE_DEFAULT;
 
-    const parsed = JSON.parse(raw) as Partial<ReaderSettings> | null;
-    if (!parsed || typeof parsed !== 'object') return fallback;
-
-    const scaleIndex =
-      typeof parsed.scaleIndex === 'number' &&
-      Number.isInteger(parsed.scaleIndex) &&
-      parsed.scaleIndex >= 0 &&
-      parsed.scaleIndex < READER_FONT_SCALES.length
-        ? parsed.scaleIndex
-        : READER_SCALE_DEFAULT;
-
-    return { scaleIndex };
-  } catch {
-    return fallback;
-  }
+  return { scaleIndex };
 }
 
 export function saveReaderSettings(settings: ReaderSettings): void {
-  try {
-    window.localStorage.setItem(READER_KEY, JSON.stringify(settings));
-  } catch {
-    // Storage unavailable: keep this session usable, just don't persist.
-  }
+  saveStoredJson(READER_KEY, settings);
 }

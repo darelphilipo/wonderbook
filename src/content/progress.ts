@@ -10,6 +10,7 @@
 
 import { format, copy } from '../i18n';
 import { loadNotebookCards } from '../storage/cards';
+import { loadStoredJson, saveStoredJson } from '../storage/kidProgress';
 import {
   loadNotebookPages,
   type SavedNotebookPage,
@@ -46,28 +47,17 @@ type WelcomeStore = {
 
 /** Read the local `YYYY-MM-DD` day the Welcome Back card was last offered. */
 export function loadWelcomeSeenDay(): string {
-  try {
-    const raw = window.localStorage.getItem(WELCOME_KEY);
-    if (!raw) return '';
-    const parsed = JSON.parse(raw) as Partial<WelcomeStore> | null;
-    if (!parsed || typeof parsed !== 'object') return '';
-    return cleanDate(parsed.seenDay);
-  } catch {
-    return '';
-  }
+  const parsed = loadStoredJson(WELCOME_KEY) as Partial<WelcomeStore> | null;
+  if (!parsed || typeof parsed !== 'object') return '';
+  return cleanDate(parsed.seenDay);
 }
 
 /** Remember today locally so the card never repeats on the same day. */
 export function saveWelcomeSeenDay(dateKey: string): boolean {
   const seenDay = cleanDate(dateKey);
   if (!seenDay) return false;
-  try {
-    const store: WelcomeStore = { version: 1, seenDay };
-    window.localStorage.setItem(WELCOME_KEY, JSON.stringify(store));
-    return true;
-  } catch {
-    return false;
-  }
+  const store: WelcomeStore = { version: 1, seenDay };
+  return saveStoredJson(WELCOME_KEY, store);
 }
 
 /**
@@ -491,26 +481,21 @@ function cleanCelebratedIds(ids: unknown): string[] {
  * untouched so a future pack can add badges without wiping saved dates.
  */
 function readBadgeState(): BadgeState {
-  try {
-    const raw = window.localStorage.getItem(BADGES_KEY);
-    if (!raw) return { earned: {}, celebrated: [] };
-    const parsed: unknown = JSON.parse(raw);
-    const earnedSource =
-      isRecord(parsed) && isRecord(parsed.earned)
-        ? parsed.earned
-        : isRecord(parsed)
-          ? parsed
-          : {};
-    return {
-      earned: cleanEarnedDates(earnedSource),
-      celebrated:
-        isRecord(parsed) && Array.isArray(parsed.celebrated)
-          ? cleanCelebratedIds(parsed.celebrated)
-          : [],
-    };
-  } catch {
-    return { earned: {}, celebrated: [] };
-  }
+  const parsed = loadStoredJson(BADGES_KEY);
+  if (!parsed) return { earned: {}, celebrated: [] };
+  const earnedSource =
+    isRecord(parsed) && isRecord(parsed.earned)
+      ? parsed.earned
+      : isRecord(parsed)
+        ? parsed
+        : {};
+  return {
+    earned: cleanEarnedDates(earnedSource),
+    celebrated:
+      isRecord(parsed) && Array.isArray(parsed.celebrated)
+        ? cleanCelebratedIds(parsed.celebrated)
+        : [],
+  };
 }
 
 function writeBadgeState(state: BadgeState): boolean {
@@ -519,12 +504,7 @@ function writeBadgeState(state: BadgeState): boolean {
     earned: state.earned,
     celebrated: state.celebrated,
   };
-  try {
-    window.localStorage.setItem(BADGES_KEY, JSON.stringify(store));
-    return true;
-  } catch {
-    return false;
-  }
+  return saveStoredJson(BADGES_KEY, store);
 }
 
 /** Read saved badge dates. */

@@ -8,6 +8,7 @@
  */
 
 import { copy, format } from '../i18n';
+import { loadStoredJson, saveStoredJson } from '../storage/kidProgress';
 import {
   EXPLORE_CATEGORIES,
   STARTER_ARTICLES,
@@ -544,27 +545,21 @@ function cleanSavedIds(value: unknown): string[] {
  * saved progress is lost.
  */
 export function loadSurpriseState(): SurpriseState {
-  try {
-    const raw = window.localStorage.getItem(SURPRISE_KEY);
-    if (!raw) return { cycleIds: [], picks: 0 };
-    const parsed: unknown = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      const cycleIds = cleanSavedIds(parsed);
-      return { cycleIds, picks: cycleIds.length };
-    }
-    if (parsed && typeof parsed === 'object') {
-      const store = parsed as { cycle?: unknown; picks?: unknown };
-      const cycleIds = cleanSavedIds(store.cycle);
-      const picks =
-        typeof store.picks === 'number' && Number.isFinite(store.picks)
-          ? Math.max(0, Math.floor(store.picks))
-          : cycleIds.length;
-      return { cycleIds, picks };
-    }
-    return { cycleIds: [], picks: 0 };
-  } catch {
-    return { cycleIds: [], picks: 0 };
+  const parsed = loadStoredJson(SURPRISE_KEY);
+  if (Array.isArray(parsed)) {
+    const cycleIds = cleanSavedIds(parsed);
+    return { cycleIds, picks: cycleIds.length };
   }
+  if (parsed && typeof parsed === 'object') {
+    const store = parsed as { cycle?: unknown; picks?: unknown };
+    const cycleIds = cleanSavedIds(store.cycle);
+    const picks =
+      typeof store.picks === 'number' && Number.isFinite(store.picks)
+        ? Math.max(0, Math.floor(store.picks))
+        : cycleIds.length;
+    return { cycleIds, picks };
+  }
+  return { cycleIds: [], picks: 0 };
 }
 
 /** Saves the full cycle and tap count, keeping only bundled story ids. */
@@ -574,11 +569,7 @@ export function saveSurpriseState(state: SurpriseState): SurpriseState {
     ? Math.max(0, Math.floor(state.picks))
     : cycleIds.length;
   const store: SurpriseStore = { version: 2, cycle: cycleIds, picks };
-  try {
-    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify(store));
-  } catch {
-    // Storage unavailable: keep this session usable, just do not persist.
-  }
+  saveStoredJson(SURPRISE_KEY, store);
   return { cycleIds, picks };
 }
 
