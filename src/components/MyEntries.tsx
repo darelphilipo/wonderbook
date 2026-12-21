@@ -1,3 +1,4 @@
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, NotePencil, Trash } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
@@ -88,6 +89,13 @@ export function MyEntries({
   const [viewerPage, setViewerPage] = useState<SavedNotebookPage | null>(null);
   const [viewerArmed, setViewerArmed] = useState(false);
   const [viewerError, setViewerError] = useState(false);
+
+  // T-MOTION1: deleting a card or drawing lets the list glide closed.
+  // The library turns this off by itself under prefers-reduced-motion.
+  const [entriesRef] = useAutoAnimate<HTMLUListElement>({
+    duration: 220,
+    easing: 'ease-out',
+  });
 
   useEffect(() => {
     let active = true;
@@ -247,7 +255,7 @@ export function MyEntries({
               {copy.notebook.entriesEmpty}
             </p>
           ) : (
-            <ul className="entries__list">
+            <ul className="entries__list" ref={entriesRef}>
               {entries.map((entry) => {
                 if (entry.kind === 'drawing') {
                   const { page } = entry;

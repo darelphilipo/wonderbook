@@ -1,3 +1,4 @@
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import {
   useCallback,
   useEffect,
@@ -187,6 +188,26 @@ export function ExploreShelf({
   } | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
+
+  // T-MOTION1: the story grid only glides while a kid un-hearts stories in
+  // My favorites with no search typed. Shelf switches, search typing and
+  // Picked for you stay still. The library follows reduced motion, and the
+  // guard below keeps the enable switch from overriding it.
+  const gridMotionOn = favoritesOnly && query.trim().length === 0;
+  const [gridRef, setGridMotion] = useAutoAnimate<HTMLUListElement>({
+    duration: 220,
+    easing: 'ease-out',
+  });
+  // Disable in a layout effect so a shelf tap turns motion off before the
+  // list swaps, then enable after the filter's own render has settled.
+  useLayoutEffect(() => {
+    if (!gridMotionOn) setGridMotion(false);
+  }, [gridMotionOn, setGridMotion]);
+  useEffect(() => {
+    if (!gridMotionOn) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setGridMotion(true);
+  }, [gridMotionOn, setGridMotion]);
 
   // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
   // where the kid left it, and returning from a story keeps the opened card
@@ -898,7 +919,7 @@ export function ExploreShelf({
           </button>
         </div>
       ) : (
-        <ul className="shelf__grid">
+        <ul className="shelf__grid" ref={gridRef}>
           {results.map((article) => (
             <li
               key={article.id}

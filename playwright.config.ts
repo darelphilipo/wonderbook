@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: 'on-first-retry',
+    // T-MOTION1: keep card counts steady in every spec unless a test opts in.
+    reducedMotion: 'reduce',
   },
   projects: [
     {

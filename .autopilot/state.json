@@ -3,8 +3,8 @@
   "pause_reason": "",
   "cooldown_until": "2026-12-21T15:59:47.836Z",
   "last_run_at": "2026-12-21T15:54:47.836Z",
-  "last_outcome": "checkpoint",
-  "consecutive_failures": 2,
+  "last_outcome": "main",
+  "consecutive_failures": 0,
   "commits_since_regression": 0,
   "regression_fix_attempts": 0
 }

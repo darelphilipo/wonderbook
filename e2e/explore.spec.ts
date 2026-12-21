@@ -2415,6 +2415,8 @@ test.describe('WonderBook explore feature', () => {
     };
 
     // Inject stories into the dev module only.
+    // T-MOTION1: the suite defaults to reduced motion; opt in to check flips.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.route('**/src/content/explore.ts*', async (route) => {
       const response = await route.fetch();
       let body = await response.text();
@@ -3324,6 +3326,8 @@ test.describe('WonderBook explore feature', () => {
   test('Rex pops in once on Word to know and guide an empty search', async ({
     page,
   }, testInfo) => {
+    // T-MOTION1: this test checks the one-shot pop-in before turning it off.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
@@ -4287,6 +4291,8 @@ test.describe('WonderBook explore feature', () => {
   test('reader shows a Word to know glossary that search can reach', async ({
     page,
   }, testInfo) => {
+    // T-MOTION1: this test checks the peeking Rex pop-in animation.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     // Every Starter story ships at least one word, so no reader ends empty.
     for (const article of STARTER_ARTICLES) {
       expect(article.glossary?.length, article.id).toBeGreaterThan(0);
@@ -9040,6 +9046,49 @@ test.describe('WonderBook Days Old activity', () => {
       Object.keys(localStorage).sort(),
     );
     expect(keysAfter).toEqual(keysBefore);
+  });
+});
+}
+
+// ---- Motion (T-MOTION1) ----
+{
+test.describe('Explore card glide', () => {
+  // The rest of the suite runs with reduced motion; this one checks the glide.
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('un-hearting a story in My favorites glides its card away', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale', 'great-white-shark']),
+      );
+    });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const favorites = shelf.locator('.shelf__fav-filter');
+    await favorites.click();
+    await expect(favorites).toHaveAttribute('aria-pressed', 'true');
+
+    const whaleCard = shelf.locator('[data-article-card="blue-whale"]');
+    const sharkCard = shelf.locator('[data-article-card="great-white-shark"]');
+    await expect(whaleCard).toHaveCount(1);
+    await expect(sharkCard).toHaveCount(1);
+
+    await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
+    // AutoAnimate keeps the card mounted for the ~220ms fade, then removes it.
+    await expect(whaleCard).toHaveCount(0);
+    await expect(sharkCard).toHaveCount(1);
+
+    const saved = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.favorites.v1') ?? '[]',
+      ),
+    );
+    expect(saved).toEqual(['great-white-shark']);
   });
 });
 }

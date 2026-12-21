@@ -31,7 +31,7 @@
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer; `appExit` `backButton` steps history or hints/exits; Modal trap/Escape/backdrop/inert; `page` keeps shell live; badges wait.
 - **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (Back-aware).
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
-- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); chips snap, show `N of M` once read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
+- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); chips snap, show `N of M` once read; search/hearts/Surprise me; Aa Back-aware; 640px reader; cards glide only on My favorites un-heart + My saves delete (reduce-aware).
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep color + green `Read` check; sr-only `, read`.
 - **Search:** MiniSearch per level (`storySearch.ts`); boosts 3/2/1.5/1; starts 3+, 1-typo 4+; shelf starts (`dino`/`dinos`) show whole shelf first; shelf/favorites filters; search hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
