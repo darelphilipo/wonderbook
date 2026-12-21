@@ -10,14 +10,14 @@
 ## Tech Stack & 2026 Android Baseline
 - **Web:** Vite 7 + React 19 + TS (`base: './'`, StrictMode off for single history push). Local Atkinson Hyperlegible + `@phosphor-icons/react`.
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy bridge; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
-- **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle, mute); 56px brass `.sound-toggle`; `RexMascot.tsx` plays `rex-pop` on pop-in.
+- **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle, mute); 56px brass `.sound-toggle`; `RexMascot.tsx` plays `rex-pop`.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
 - **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; smoke each push; full+APK 5th; WCAG AA; `design-rules` guards taps, close-X, disabled, one exit.
 - **Gates:** `verify:artifacts` checks `.so` 16 KB alignment + APK/AAB size; `audit:lighthouse` Perf >=90, A11y >=95, CLS <0.1.
 - **Size Budget (T-PERF1):** `size-limit` in build: JS gzip <= 250 KB, CSS <= 21 KB.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/parents; `--text-*` 14-32px; 56px controls, hearts, pill Back; reduced-motion transitions 0s; `check-css-tokens` checks tokens.
+- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/parents; `--text-*` 14-32px; 56px controls, hearts, pill Back; reduced-motion transitions 0s; token check.
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
@@ -30,23 +30,24 @@
   - `wonderbook.readinglog.v1` (local-day, 30-day prune); `wonderbook.days.v1` (explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (reads).
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** shared `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome and badges.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts` draft I/O; `reset.ts` clears keys + awaits drawings; smoke guards storage APIs.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer (layout-effect push); `appExit` `backButton` steps history or hints/exits; Modal trap/Escape/backdrop/inert + `preventScroll` focus; `page` keeps shell live; badges wait.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer (layout effect push); `appExit` back steps history or hints/exits; Modal trap/Escape/backdrop/inert + focus; `page` keeps shell live; badges wait.
 - **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (`resetKey` resets error, Back-aware).
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit; one pointer path for double-tap/click.
 - **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); chips snap; search/hearts/Surprise me; Aa Back-aware; 640px reader; cards glide only on un-heart + delete (reduce-aware).
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep color + green `Read` check; sr-only `, read`.
-- **Search:** MiniSearch per level (`storySearch.ts`); boosts 3/2/1.5/1; starts 3+, 1-typo 4+; shelf starts (`dino`/`dinos`) show whole shelf first; shelf/favorites filters; search hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
+- **Search:** MiniSearch per level (`storySearch.ts`); boosts 3/2/1.5/1; starts 3+, 1-typo 4+; shelf starts show the shelf first; shelf/favorites filters; hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
 - **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
-- **Notebook:** canvas, autosave, 60 pages, Fact Cards via `FactCardForm.tsx`; Speed Animals/Dinosaurs; page paper; `New page` + `Open`; sheets pin X.
+- **Notebook:** canvas, autosave, 60 pages, Fact Cards via `FactCardForm.tsx`; page paper; `New page` + `Open`; sheets pin X.
+- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail); `FieldNotebook.tsx` keeps state.
 - **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Page pin:** Card-linked pages survive the 60-page trim; deleting a linked drawing warns + clears its card.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; story + text credits; `--danger-ink`.
-- **Reading Log & Timer:** `useReadingTime` re-reads day on start/focus, `forceTimeUp`; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; close flush never reopens.
+- **Reading Log & Timer:** `useReadingTime` re-reads day on start/focus, `forceTimeUp`; Back-aware `TimeUp` shows today's stories/stars after limit; close flush never reopens.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last story).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; from `All about me`.
-- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; card marked seen in `dismissBadge`; stars use bundled ids.
-- **Content:** 60 CC BY-SA texts; 4-8 `search_words` each (validated); build runs content + grounding.
+- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; seen in `dismissBadge`; stars use bundled ids.
+- **Content:** 60 CC BY-SA texts; 4-8 `search_words` each; build runs content + grounding.

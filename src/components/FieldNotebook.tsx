@@ -6,15 +6,6 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import {
-  ArrowCounterClockwise,
-  Books,
-  Eraser,
-  NotePencil,
-  PaintBucket,
-  Plus,
-  Stamp,
-} from '@phosphor-icons/react';
 import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -22,9 +13,6 @@ import {
   hasMigratedCurrentPage,
   markCurrentPageMigrated,
   saveNotebookPage,
-  type NotebookPageData,
-  type NotebookPoint,
-  type NotebookStroke,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
 import {
@@ -32,12 +20,27 @@ import {
   PAPERS,
   readPage,
   writePage,
-  type PaperId,
 } from '../storage/notebookDraft';
 import { FactCardForm } from './FactCardForm';
-import { fillRegion } from './floodFill';
 import { MyEntries } from './MyEntries';
 import { NotebookStamps } from './NotebookStamps';
+import {
+  BRUSHES,
+  COLORS,
+  NotebookTools,
+  type Tool,
+} from './NotebookTools';
+import {
+  drawStroke,
+  makeThumbnail,
+  paintPage,
+  pixelRatio,
+  SKETCH_INK,
+  toPixels,
+  type Page,
+  type Point,
+  type Stroke,
+} from './notebookCanvas';
 
 /** Wait until the finger lifts and pauses before writing the page. */
 const SAVE_DELAY_MS = 350;
@@ -45,161 +48,9 @@ const SAVE_DELAY_MS = 350;
 /** T-POLISH13: how long the "Saved to My saves" note stays near the canvas. */
 const SAVED_NOTICE_MS = 4000;
 
-/** The light gray pencil for a first sketch before final lines. */
-const SKETCH_INK = '#a99f91';
-
 const ERASER_WIDTH = 26;
 
-type Point = NotebookPoint;
-
-type Stroke = NotebookStroke;
-
-type Page = NotebookPageData;
-
-type Tool = 'sketch' | 'thin' | 'medium' | 'thick' | 'eraser' | 'fill';
-
 type SaveState = 'saved' | 'saving' | 'error';
-
-const COLORS = [
-  { id: 'charcoal', value: '#2b2118' },
-  { id: 'red', value: '#c81d3a' },
-  { id: 'blue', value: '#1d4ed8' },
-  { id: 'green', value: '#15803d' },
-  { id: 'orange', value: '#d9531e' },
-  { id: 'purple', value: '#6d28d9' },
-] as const;
-
-type ColorId = (typeof COLORS)[number]['id'];
-
-const BRUSHES: ReadonlyArray<{
-  id: Exclude<Tool, 'eraser' | 'fill'>;
-  width: number;
-  label: string;
-}> = [
-  { id: 'sketch', width: 2.5, label: copy.notebook.brushSketch },
-  { id: 'thin', width: 5, label: copy.notebook.brushThin },
-  { id: 'medium', width: 11, label: copy.notebook.brushMedium },
-  { id: 'thick', width: 20, label: copy.notebook.brushThick },
-];
-
-const PAPER_LABELS: Record<PaperId, string> = {
-  cream: copy.notebook.paperCream,
-  sand: copy.notebook.paperSand,
-  sky: copy.notebook.paperSky,
-  mint: copy.notebook.paperMint,
-};
-
-function toPixels(point: Point, width: number, height: number) {
-  return { x: point.x * width, y: point.y * height };
-}
-
-/**
- * Flood the connected paper region under a normalized point with one color.
- * Runs on the bitmap pixels directly so it works at any device pixel ratio;
- * the T-FIX39 core keeps the walk bounded with a visited list.
- */
-function floodFill(
-  ctx: CanvasRenderingContext2D,
-  point: Point,
-  fillColor: string,
-): void {
-  const { width, height } = ctx.canvas;
-  if (width === 0 || height === 0) return;
-
-  let image: ImageData;
-  try {
-    image = ctx.getImageData(0, 0, width, height);
-  } catch {
-    return;
-  }
-  const filled = fillRegion(
-    image,
-    { x: point.x * (width - 1), y: point.y * (height - 1) },
-    fillColor,
-  );
-  if (filled > 0) ctx.putImageData(image, 0, 0);
-}
-
-function drawStroke(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  stroke: Stroke,
-  paper: string,
-  onFill?: () => void,
-): void {
-  const { points } = stroke;
-  if (points.length === 0) return;
-
-  if (stroke.fill) {
-    onFill?.();
-    floodFill(ctx, points[0], stroke.color);
-    return;
-  }
-
-  ctx.strokeStyle = stroke.erase ? paper : stroke.color;
-  ctx.fillStyle = ctx.strokeStyle;
-  ctx.lineWidth = stroke.width;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  if (points.length === 1) {
-    const dot = toPixels(points[0], width, height);
-    ctx.beginPath();
-    ctx.arc(dot.x, dot.y, stroke.width / 2, 0, Math.PI * 2);
-    ctx.fill();
-    return;
-  }
-
-  ctx.beginPath();
-  const first = toPixels(points[0], width, height);
-  ctx.moveTo(first.x, first.y);
-  for (let i = 1; i < points.length; i += 1) {
-    const next = toPixels(points[i], width, height);
-    ctx.lineTo(next.x, next.y);
-  }
-  ctx.stroke();
-}
-
-function paintPage(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  page: Page,
-  onFill?: () => void,
-): void {
-  ctx.save();
-  ctx.fillStyle = page.paper;
-  ctx.fillRect(0, 0, width, height);
-  for (const stroke of page.strokes) {
-    drawStroke(ctx, width, height, stroke, page.paper, onFill);
-  }
-  ctx.restore();
-}
-
-function pixelRatio(): number {
-  return Math.min(window.devicePixelRatio || 1, 2.5);
-}
-
-/** Render a 600px-wide WebP (JPEG fallback) preview of a saved page. */
-function makeThumbnail(page: Page, width: number, height: number): string {
-  try {
-    const thumbWidth = 600;
-    const ratio = width > 0 ? height / width : 0.75;
-    const thumbHeight = Math.max(1, Math.round(thumbWidth * ratio));
-    const canvas = document.createElement('canvas');
-    canvas.width = thumbWidth;
-    canvas.height = thumbHeight;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return '';
-    paintPage(ctx, thumbWidth, thumbHeight, page);
-    const webp = canvas.toDataURL('image/webp', 0.82);
-    if (webp.startsWith('data:image/webp')) return webp;
-    return canvas.toDataURL('image/jpeg', 0.85);
-  } catch {
-    return '';
-  }
-}
 
 type Size = { width: number; height: number };
 
@@ -731,201 +582,20 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
         data-notebook-strokes={strokeCount}
         data-notebook-paper={currentPaperId}
       >
-        <div
-          className="notebook__rail"
-          role="group"
-          aria-label={copy.notebook.toolsLabel}
-          data-notebook-tools
-        >
-          <div className="notebook__field">
-            <span className="notebook__label">{copy.notebook.groupColor}</span>
-            <div
-              className="notebook__group"
-              role="group"
-              aria-label={copy.notebook.colorsLabel}
-              data-notebook-colors
-            >
-              {COLORS.map((entry) => {
-                const isActive =
-                  tool !== 'eraser' &&
-                  tool !== 'sketch' &&
-                  color === entry.value;
-                return (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    className="notebook__swatch wb-btn wb-btn--ghost"
-                    style={{ '--swatch': entry.value } as CSSProperties}
-                    data-notebook-color={entry.id}
-                    aria-pressed={isActive}
-                    aria-label={copy.notebook.colors[entry.id as ColorId]}
-                    onClick={() => pickColor(entry.value)}
-                  >
-                    <span className="notebook__swatch-dot" aria-hidden="true" />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="notebook__field">
-            <span className="notebook__label">{copy.notebook.groupSize}</span>
-            <div
-              className="notebook__group"
-              role="group"
-              aria-label={copy.notebook.brushesLabel}
-              data-notebook-brushes
-            >
-              {BRUSHES.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  className="notebook__tool wb-btn wb-btn--ghost"
-                  data-notebook-brush={entry.id}
-                  aria-pressed={tool === entry.id}
-                  aria-label={entry.label}
-                  onClick={() => pickTool(entry.id)}
-                >
-                  <span
-                    className="notebook__brush-dot"
-                    style={{
-                      width: Math.max(4, Math.min(22, entry.width)),
-                      height: Math.max(4, Math.min(22, entry.width)),
-                      background:
-                        entry.id === 'sketch' ? SKETCH_INK : color,
-                    }}
-                    aria-hidden="true"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="notebook__field">
-            <span className="notebook__label">{copy.notebook.groupTools}</span>
-            <div
-              className="notebook__group"
-              role="group"
-              aria-label={copy.notebook.groupTools}
-              data-notebook-tool-group
-            >
-              <button
-                type="button"
-                className="notebook__tool wb-btn wb-btn--ghost"
-                data-notebook-brush="eraser"
-                aria-pressed={tool === 'eraser'}
-                aria-label={copy.notebook.eraser}
-                onClick={() => pickTool('eraser')}
-              >
-                <Eraser weight="duotone" aria-hidden="true" focusable="false" />
-              </button>
-              <button
-                type="button"
-                className="notebook__tool wb-btn wb-btn--ghost"
-                data-notebook-brush="fill"
-                data-notebook-fill
-                aria-pressed={tool === 'fill'}
-                aria-label={copy.notebook.fillBucket}
-                onClick={() => pickTool('fill')}
-              >
-                <PaintBucket
-                  weight="duotone"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              </button>
-            </div>
-          </div>
-
-          <div className="notebook__field">
-            <span className="notebook__label">{copy.notebook.groupPaper}</span>
-            <div
-              className="notebook__group"
-              role="group"
-              aria-label={copy.notebook.paperLabel}
-              data-notebook-papers
-            >
-              {PAPERS.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  className="notebook__swatch notebook__swatch--paper wb-btn wb-btn--ghost"
-                  style={{ '--swatch': entry.value } as CSSProperties}
-                  data-notebook-paper-swatch={entry.id}
-                  aria-pressed={page.paper === entry.value}
-                  aria-label={PAPER_LABELS[entry.id]}
-                  onClick={() => pickPaper(entry.value)}
-                >
-                  <span className="notebook__swatch-dot" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="notebook__group notebook__group--actions">
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost notebook__action"
-              data-notebook-undo
-              disabled={strokeCount === 0}
-              onClick={undo}
-            >
-              <ArrowCounterClockwise
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.notebook.undo}</span>
-            </button>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost notebook__action"
-              data-notebook-new
-              onClick={startNewPage}
-            >
-              <Plus weight="bold" aria-hidden="true" focusable="false" />
-              <span>{copy.notebook.newPage}</span>
-            </button>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost notebook__action"
-              data-notebook-card-open
-              aria-haspopup="dialog"
-              onClick={openCard}
-            >
-              <NotePencil
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.notebook.factCard}</span>
-            </button>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost notebook__action"
-              data-notebook-stamps
-              aria-haspopup="dialog"
-              onClick={openStamps}
-            >
-              <Stamp weight="bold" aria-hidden="true" focusable="false" />
-              <span>{copy.notebook.stamps}</span>
-            </button>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost notebook__action"
-              data-notebook-entries
-              aria-haspopup="dialog"
-              onClick={openEntries}
-            >
-              <Books
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.notebook.entries}</span>
-            </button>
-          </div>
-        </div>
+        <NotebookTools
+          tool={tool}
+          color={color}
+          paper={page.paper}
+          strokeCount={strokeCount}
+          onPickColor={pickColor}
+          onPickTool={pickTool}
+          onPickPaper={pickPaper}
+          onUndo={undo}
+          onNewPage={startNewPage}
+          onOpenCard={openCard}
+          onOpenStamps={openStamps}
+          onOpenEntries={openEntries}
+        />
 
         <div
           className="notebook__stage"
