@@ -30,7 +30,7 @@
   - `wonderbook.readinglog.v1` (local-day, 30-day prune); `wonderbook.days.v1` (explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (reads).
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** shared `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome and badges.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts` draft I/O; `reset.ts` clears keys + awaits drawings; smoke guards storage APIs.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back per layer (layout effect push); `appExit` back steps history or hints/exits; Modal trap/Escape/backdrop/inert + focus; `page` keeps shell live; badges wait.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; `page` live; badge uses `hasBlockingOverlay()`.
 - **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (`resetKey` resets error, Back-aware).
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit; one pointer path for double-tap/click.
 - **Explore split:** `ExploreShelf` (search/shelves/cards), `ArticleReader.tsx`, `QuickQuiz.tsx`, `articleText.ts`; 60 stories, 4 shelves, 640px reader.

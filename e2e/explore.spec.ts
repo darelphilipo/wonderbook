@@ -6347,6 +6347,19 @@ test.describe('WonderBook progress model', () => {
       )
       .toBe(true);
 
+    // T-ARCH5: a real blocking dialog marks the card inert from Modal's open
+    // stack, and closing it restores the card without using up its Back step.
+    await page.locator('[data-parents-trigger]').click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+    await expect(card).toHaveAttribute('inert', '');
+    await expect(card).toHaveAttribute('aria-hidden', 'true');
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(card).not.toHaveAttribute('inert', '');
+    await expect(card).not.toHaveAttribute('aria-hidden', 'true');
+    await expect(card).toBeVisible();
+
     // A story still opens above the non-blocking card, and Back closes only
     // the story first.
     const fresh = animals[1];

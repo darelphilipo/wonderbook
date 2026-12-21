@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { BadgeId } from '../content/progress';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { hasBlockingOverlay, subscribeOverlayChange } from './Modal';
 
 type BadgeCelebrationProps = {
   badgeId: BadgeId;
@@ -28,6 +29,11 @@ export function BadgeCelebration({
 }: BadgeCelebrationProps) {
   const badge = copy.progress.badges[badgeId];
   const cardRef = useRef<HTMLElement>(null);
+  // T-ARCH5: ask Modal's open stack instead of searching the DOM for dialogs.
+  const blocked = useSyncExternalStore(
+    subscribeOverlayChange,
+    hasBlockingOverlay,
+  );
 
   const close = () => {
     playSound('tap');
@@ -43,13 +49,10 @@ export function BadgeCelebration({
   useEffect(() => {
     const card = cardRef.current;
     if (!card) return;
-    const blocked = Boolean(
-      document.querySelector('.overlay:not(.overlay--page)'),
-    );
     card.toggleAttribute('inert', blocked);
     if (blocked) card.setAttribute('aria-hidden', 'true');
     else card.removeAttribute('aria-hidden');
-  }, [badgeId]);
+  }, [badgeId, blocked]);
 
   return createPortal(
     <aside
