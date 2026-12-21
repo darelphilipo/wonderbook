@@ -26,7 +26,7 @@ import {
   saveGateState,
 } from '../storage/gate';
 import { readingLogLastDays } from '../storage/readingLog';
-import { clearNotebookPages } from '../storage/notebookPages';
+import { clearAllWonderBookData } from '../storage/reset';
 import {
   SCREEN_TIME_LIMITS,
   type ScreenTimeLimit,
@@ -123,28 +123,6 @@ type ParentsGateProps = {
   onScreenLimitChange: (limit: ScreenTimeLimit) => void;
   onLocalReset: () => void;
 };
-
-/** Every saved WonderBook key uses this prefix; unrelated keys stay untouched. */
-const LOCAL_DATA_PREFIX = 'wonderbook.';
-
-/**
- * Removes every locally saved WonderBook record. Collects keys first so
- * removing while walking storage never skips an entry, and reports failure
- * when the WebView blocks storage.
- */
-function clearLocalData(): boolean {
-  try {
-    const keys: string[] = [];
-    for (let i = 0; i < window.localStorage.length; i += 1) {
-      const key = window.localStorage.key(i);
-      if (key !== null && key.startsWith(LOCAL_DATA_PREFIX)) keys.push(key);
-    }
-    for (const key of keys) window.localStorage.removeItem(key);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Parental gate (never press-and-hold): a birth-year style math check keeps
@@ -323,20 +301,15 @@ export function ParentsGate({
   };
 
   const confirmReset = async () => {
-    if (!clearLocalData()) {
+    // Wait for saved drawings to go before the app resets, so a leftover page
+    // can never re-award First Drawing right after the reset (T-FIX40).
+    if (!(await clearAllWonderBookData())) {
       setResetError(true);
       setResetArmed(false);
       return;
     }
     setResetArmed(false);
-    // Saved Field Notebook drawings live in IndexedDB, outside localStorage.
-    // Wait for them to go before the app resets, so a leftover page can never
-    // re-award First Drawing right after the reset (T-FIX40).
-    try {
-      await clearNotebookPages();
-    } finally {
-      onLocalReset();
-    }
+    onLocalReset();
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

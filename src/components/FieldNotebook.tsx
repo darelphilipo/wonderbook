@@ -28,23 +28,23 @@ import {
   type NotebookStroke,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
+import {
+  compactPage,
+  PAPERS,
+  readPage,
+  writePage,
+  type PaperId,
+} from '../storage/notebookDraft';
 import { fillRegion } from './floodFill';
 import { Modal } from './Modal';
 import { MyEntries } from './MyEntries';
 import { NotebookStamps } from './NotebookStamps';
-
-/** Local page key. T4 will move this into SQLite without wiping saved art. */
-const NOTEBOOK_KEY = 'wonderbook.notebook.v1';
 
 /** Wait until the finger lifts and pauses before writing the page. */
 const SAVE_DELAY_MS = 350;
 
 /** T-POLISH13: how long the "Saved to My saves" note stays near the canvas. */
 const SAVED_NOTICE_MS = 4000;
-
-/** Saved points are rounded and tiny moves dropped so pages stay small. */
-const POINT_DECIMALS = 4;
-const MIN_POINT_DISTANCE = 0.002;
 
 /** The light gray pencil for a first sketch before final lines. */
 const SKETCH_INK = '#a99f91';
@@ -78,15 +78,6 @@ const COLORS = [
 
 type ColorId = (typeof COLORS)[number]['id'];
 
-const PAPERS = [
-  { id: 'cream', value: '#fffdf7' },
-  { id: 'sand', value: '#f7e8c6' },
-  { id: 'sky', value: '#e4f0fb' },
-  { id: 'mint', value: '#e4f5e9' },
-] as const;
-
-type PaperId = (typeof PAPERS)[number]['id'];
-
 const BRUSHES: ReadonlyArray<{
   id: Exclude<Tool, 'eraser' | 'fill'>;
   width: number;
@@ -104,108 +95,6 @@ const PAPER_LABELS: Record<PaperId, string> = {
   sky: copy.notebook.paperSky,
   mint: copy.notebook.paperMint,
 };
-
-function isPoint(value: unknown): value is Point {
-  if (!value || typeof value !== 'object') return false;
-  const point = value as Record<string, unknown>;
-  return (
-    typeof point.x === 'number' &&
-    Number.isFinite(point.x) &&
-    point.x >= 0 &&
-    point.x <= 1 &&
-    typeof point.y === 'number' &&
-    Number.isFinite(point.y) &&
-    point.y >= 0 &&
-    point.y <= 1
-  );
-}
-
-function isStroke(value: unknown): value is Stroke {
-  if (!value || typeof value !== 'object') return false;
-  const stroke = value as Record<string, unknown>;
-  return (
-    typeof stroke.color === 'string' &&
-    typeof stroke.width === 'number' &&
-    Number.isFinite(stroke.width) &&
-    stroke.width > 0 &&
-    stroke.width <= 64 &&
-    typeof stroke.erase === 'boolean' &&
-    (typeof stroke.fill === 'undefined' || typeof stroke.fill === 'boolean') &&
-    Array.isArray(stroke.points) &&
-    stroke.points.length > 0 &&
-    stroke.points.every(isPoint)
-  );
-}
-
-/** Read the saved page defensively; a corrupt value falls back to a blank page. */
-function readPage(): Page {
-  const blank: Page = { paper: PAPERS[0].value, strokes: [] };
-  try {
-    const raw = window.localStorage.getItem(NOTEBOOK_KEY);
-    if (!raw) return blank;
-    const parsed = JSON.parse(raw) as Partial<Page> | null;
-    const paper = PAPERS.some((entry) => entry.value === parsed?.paper)
-      ? (parsed!.paper as string)
-      : blank.paper;
-    const strokes = Array.isArray(parsed?.strokes)
-      ? parsed!.strokes.filter(isStroke)
-      : [];
-    return { paper, strokes };
-  } catch {
-    return blank;
-  }
-}
-
-function roundPoint(value: number): number {
-  const factor = 10 ** POINT_DECIMALS;
-  return Math.round(value * factor) / factor;
-}
-
-/** Round saved points and drop near-duplicate ones without capping strokes. */
-function compactPage(page: Page): Page {
-  return {
-    paper: page.paper,
-    strokes: page.strokes.map((stroke) => {
-      const points: Point[] = [];
-      for (const point of stroke.points) {
-        const rounded = { x: roundPoint(point.x), y: roundPoint(point.y) };
-        const last = points[points.length - 1];
-        if (
-          last &&
-          Math.hypot(rounded.x - last.x, rounded.y - last.y) <
-            MIN_POINT_DISTANCE
-        ) {
-          continue;
-        }
-        points.push(rounded);
-      }
-      return { ...stroke, points };
-    }),
-  };
-}
-
-type WriteResult = 'ok' | 'full' | 'unavailable';
-
-function isQuotaError(error: unknown): boolean {
-  if (!error || typeof error !== 'object') return false;
-  const candidate = error as { name?: string; code?: number };
-  return (
-    candidate.name === 'QuotaExceededError' ||
-    candidate.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
-    candidate.code === 22 ||
-    candidate.code === 1014
-  );
-}
-
-/** Only a full storage quota should show the save-failed message. */
-function writePage(page: Page): WriteResult {
-  try {
-    window.localStorage.setItem(NOTEBOOK_KEY, JSON.stringify(compactPage(page)));
-    return 'ok';
-  } catch (error) {
-    return isQuotaError(error) ? 'full' : 'unavailable';
-  }
-}
 
 function toPixels(point: Point, width: number, height: number) {
   return { x: point.x * width, y: point.y * height };

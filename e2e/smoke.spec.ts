@@ -1,5 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { TAB_IDS, VISIBLE_TAB_IDS, isTabReady } from '../src/tabs';
 import {
@@ -585,5 +588,31 @@ test.describe('WonderBook app shell', () => {
     );
     await expect(page.locator('jeep-sqlite')).toHaveCount(0);
     expect(sqliteRequests).toEqual([]);
+  });
+
+  test('keeps localStorage and indexedDB inside src/storage', async () => {
+    const srcDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else files.push(full);
+      }
+    };
+    walk(srcDir);
+
+    const offenders: string[] = [];
+    for (const file of files) {
+      const relative = file.slice(srcDir.length + 1).replaceAll('\\', '/');
+      if (relative.startsWith('storage/')) continue;
+      const source = readFileSync(file, 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|[^:])\/\/.*$/gm, '$1');
+      if (/\b(localStorage|indexedDB)\b/.test(source)) {
+        offenders.push(relative);
+      }
+    }
+    expect(offenders).toEqual([]);
   });
 });
