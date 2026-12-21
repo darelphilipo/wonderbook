@@ -590,6 +590,37 @@ test.describe('WonderBook app shell', () => {
     expect(sqliteRequests).toEqual([]);
   });
 
+  test('keeps source files small and components offline', () => {
+    const srcDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
+    const offenders: string[] = [];
+    const walk = (dir: string): string[] => {
+      const files: string[] = [];
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) files.push(...walk(full));
+        else files.push(full);
+      }
+      return files;
+    };
+    const check = (dir: string, maxLines: number, offline: boolean) => {
+      for (const file of walk(join(srcDir, dir))) {
+        const source = readFileSync(file, 'utf8');
+        const relative = file.slice(srcDir.length + 1).replaceAll('\\', '/');
+        const lines = source.trimEnd().split('\n').length;
+        if (lines > maxLines) {
+          offenders.push(`${relative}: ${lines} lines (max ${maxLines})`);
+        }
+        if (offline && /\bfetch\s*\(/.test(source)) {
+          offenders.push(`${relative}: calls fetch(`);
+        }
+      }
+    };
+
+    check('components', 1000, true);
+    check('styles', 1500, false);
+    expect(offenders).toEqual([]);
+  });
+
   test('keeps localStorage and indexedDB inside src/storage', async () => {
     const srcDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
     const files: string[] = [];

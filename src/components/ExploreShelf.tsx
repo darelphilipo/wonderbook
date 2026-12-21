@@ -62,6 +62,7 @@ import {
 import { localDateKey } from '../storage/readingLog';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
+import { ExploreTrail } from './ExploreTrail';
 import {
   clearStoryAnchor,
   rememberStoryAnchor,
@@ -684,115 +685,15 @@ export function ExploreShelf({
       </div>
 
       {!hasFilter && pickedForYou.length > 0 && (
-        <section
-          className="shelf-trail"
-          data-picked-for-you
-          aria-labelledby="shelf-trail-label"
-        >
-          <p className="shelf-trail__label" id="shelf-trail-label">
-            {copy.explore.pickedForYou}
-          </p>
-          <ul className="shelf-trail__list">
-            {pickedForYou.map((pick) => {
-              const article = pick.article;
-              const reasonText = trailReasonText(pick.reason);
-              const saved = favorites.includes(article.id);
-
-              return (
-                <li
-                  key={article.id}
-                  className="shelf-trail-card"
-                  data-trail-card={article.id}
-                  data-category={article.category}
-                >
-                  <button
-                    type="button"
-                    className="shelf-trail-card__open"
-                    data-trail-open={article.id}
-                    aria-haspopup="dialog"
-                    onClick={(event) =>
-                      showArticle(
-                        article.id,
-                        reasonText,
-                        false,
-                        false,
-                        event.currentTarget,
-                      )
-                    }
-                  >
-                    <span className="shelf-trail-card__media">
-                      <img
-                        className="shelf-trail-card__photo"
-                        src={articlePhotoSrc(article)}
-                        alt=""
-                        width="800"
-                        height="533"
-                        loading="lazy"
-                        decoding="async"
-                        style={photoFocusStyle(article)}
-                        data-trail-photo={article.id}
-                      />
-                      {readIds.includes(article.id) && (
-                        <span
-                          className="shelf-read-stamp"
-                          data-read-stamp={article.id}
-                          aria-hidden="true"
-                        >
-                          <CheckCircle weight="fill" focusable="false" />
-                          <span>{copy.explore.readStamp}</span>
-                        </span>
-                      )}
-                    </span>
-                    <span className="shelf-trail-card__badge">
-                      {copy.explore.categories[article.category]}
-                    </span>
-                    <span className="shelf-trail-card__title">
-                      {article.title}
-                    </span>
-                    <span
-                      className="shelf-trail-card__reason"
-                      data-trail-reason
-                    >
-                      {reasonText}
-                    </span>
-                    <span className="shelf-trail-card__more" aria-hidden="true">
-                      {copy.explore.openStory}
-                      <ArrowRight weight="bold" focusable="false" />
-                    </span>
-                    {readIds.includes(article.id) && (
-                      <span className="sr-only">
-                        {copy.explore.readStampSpoken}
-                      </span>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    className="wb-btn wb-btn--ghost shelf-card__fav"
-                    data-trail-favorite={article.id}
-                    aria-pressed={saved}
-                    aria-label={
-                      saved
-                        ? format(copy.explore.removeFavorite, {
-                            title: article.title,
-                          })
-                        : format(copy.explore.saveFavorite, {
-                            title: article.title,
-                          })
-                    }
-                    onClick={() => toggleFavorite(article.id)}
-                  >
-                    <Heart
-                      weight={saved ? 'fill' : 'duotone'}
-                      aria-hidden="true"
-                      focusable="false"
-                    />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <ExploreTrail
+          pickedForYou={pickedForYou}
+          favorites={favorites}
+          readIds={readIds}
+          onOpen={(id, reasonText, tapped) =>
+            showArticle(id, reasonText, false, false, tapped)
+          }
+          onToggleFavorite={toggleFavorite}
+        />
       )}
 
       {results.length > 0 && (
