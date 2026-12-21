@@ -40,6 +40,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 - Write `hook` as a question when it fits (`Why does a shark never stop swimming?`).
 - Every number in `chunk_headings`, `size_it_up`, `weird_but_true` and `guess` must be in the cached source.
 - These 4 parts are required for stories in `public/packs/starter/articles.json`; the 12 bundled Starter stories may skip them.
+- Every new story gets 4 to 8 `search_words` (nicknames, common names, topic words a kid might type, such as `t rex`, `trex`, `jaws` or `lightning bug`): lowercase, no digits, unique, no em dashes, and never words that point to the wrong thing. They are search only and never shown to the kid.
 
 ---
 

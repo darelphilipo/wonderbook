@@ -1,0 +1,7 @@
+{
+  "description": "search_words includes a word with a digit",
+  "expected_error": "search_words \"whale2\" must not contain digits",
+  "overrides": {
+    "search_words": ["whale", "blue whale", "whale2", "ocean"]
+  }
+}

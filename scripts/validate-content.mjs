@@ -13,8 +13,8 @@
  *   3. Pack articles (`public/packs/<pack>/articles.json`, when present):
  *      required Kid Mode fields, zero em dashes, no links or raw HTML,
  *      section 2 readability bounds (word counts + Flesch-Kincaid grade),
- *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids` and
- *      `tags`, the 4 story parts (`chunk_headings` + 3 paragraphs,
+ *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids`,
+ *      `tags` and `search_words`, the 4 story parts (`chunk_headings` + 3 paragraphs,
  *      `size_it_up`, `weird_but_true`, `guess`) required for starter pack
  *      stories, and a kid-safety word scan across every kid text field.
  *   4. `src/i18n/en.json`: zero em dashes in Kid Mode UI copy.
@@ -810,6 +810,31 @@ function validateArticle(article, index, context) {
         error(scope, 'tags must be non-empty strings');
       } else if (!context.manifestTags.has(tag)) {
         error(scope, `tag "${tag}" is not in the manifest shared tag list`);
+      }
+    });
+  }
+
+  // search_words: 4-8 unique lowercase words a kid might type (T-SEARCH1a).
+  const searchWords = article.search_words;
+  if (!Array.isArray(searchWords) || searchWords.length < 4 || searchWords.length > 8) {
+    error(scope, 'search_words must contain 4 to 8 words');
+  } else {
+    if (new Set(searchWords).size !== searchWords.length) {
+      error(scope, 'search_words must be unique');
+    }
+    searchWords.forEach((word) => {
+      if (!isNonEmptyString(word)) {
+        error(scope, 'search_words must be non-empty strings');
+        return;
+      }
+      if (word !== word.toLowerCase()) {
+        error(scope, `search_words "${word}" must be lowercase`);
+      }
+      if (/\d/.test(word)) {
+        error(scope, `search_words "${word}" must not contain digits`);
+      }
+      if (word.includes('\u2014')) {
+        error(scope, `search_words "${word}" contains an em dash (U+2014)`);
       }
     });
   }

@@ -145,6 +145,12 @@ export type ExploreArticle = {
   tier?: ExploreTier;
   /** Short topic tags shared with the manifest for the Wonder Trail engine. */
   tags?: string[];
+  /**
+   * Extra words a kid might type into search, such as `t rex`, `trex` or
+   * `lightning bug` (T-SEARCH1a). Search only: never shown on a card or in the
+   * reader.
+   */
+  search_words?: string[];
 };
 
 /**
@@ -203,6 +209,7 @@ type StarterPackArticle = {
   guess?: StoryGuess;
   related_ids?: string[];
   tags?: string[];
+  search_words?: string[];
 };
 
 const STARTER_PACK_ARTICLES = starterPack.articles as StarterPackArticle[];
@@ -242,6 +249,9 @@ function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
     ...(article.related_ids?.length ? { related: article.related_ids } : {}),
     ...(article.tier ? { tier: article.tier } : {}),
     ...(article.tags?.length ? { tags: article.tags } : {}),
+    ...(article.search_words?.length
+      ? { search_words: article.search_words }
+      : {}),
   };
 }
 

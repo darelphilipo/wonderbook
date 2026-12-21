@@ -1,0 +1,7 @@
+{
+  "description": "search_words has only 3 words instead of 4 to 8",
+  "expected_error": "search_words must contain 4 to 8 words",
+  "overrides": {
+    "search_words": ["whale", "blue whale", "ocean"]
+  }
+}
