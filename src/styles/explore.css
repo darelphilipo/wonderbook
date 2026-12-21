@@ -843,8 +843,8 @@
 }
 
 .shelf-card__fav svg {
-  width: 24px;
-  height: 24px;
+  width: var(--icon-md);
+  height: var(--icon-md);
 }
 
 .shelf-card__fav:focus-visible {
@@ -1031,8 +1031,13 @@
 }
 
 .reader__tool svg {
-  width: 22px;
-  height: 22px;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+/* T-STYLE1a: the reader favorite heart is the same 56px circle as on cards. */
+.reader__tool[data-reader-favorite] {
+  border-radius: 50%;
 }
 
 .reader__tool:active {
@@ -1329,12 +1334,12 @@
 .reader__read-it-btn {
   width: 100%;
   min-height: 56px;
-  font-size: var(--text-md);
+  font-size: var(--text-base);
 }
 
 .reader__read-it-btn svg {
-  width: 22px;
-  height: 22px;
+  width: var(--icon-md);
+  height: var(--icon-md);
   flex: none;
 }
 
@@ -1375,12 +1380,12 @@
 .reader__fact-card-btn {
   width: 100%;
   min-height: 56px;
-  font-size: var(--text-md);
+  font-size: var(--text-base);
 }
 
 .reader__fact-card-btn svg {
-  width: 22px;
-  height: 22px;
+  width: var(--icon-md);
+  height: var(--icon-md);
   flex: none;
 }
 
@@ -2504,10 +2509,12 @@
 }
 
 .notebook__label {
+  color: var(--accent-gold-ink);
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--ink-secondary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .notebook__group {
@@ -2922,6 +2929,8 @@
   color: var(--ink-secondary);
   font-size: var(--text-sm);
   font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .entries__pips {
@@ -3298,8 +3307,8 @@
 
 .trophies-trigger svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
 .trophies-trigger__count {

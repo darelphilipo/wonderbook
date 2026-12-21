@@ -438,6 +438,145 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expectTapsClear(page, 'empty search');
   });
 
+  test('same slot keeps the same icon, button and label look (T-STYLE1a)', async ({
+    page,
+  }) => {
+    const styles = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const style = getComputedStyle(node);
+          const svg = node.querySelector('svg');
+          return {
+            fontSize: parseFloat(style.fontSize),
+            radius: style.borderRadius,
+            color: style.color,
+            transform: style.textTransform,
+            svgWidth: svg
+              ? Math.round(svg.getBoundingClientRect().width)
+              : 0,
+            svgHeight: svg
+              ? Math.round(svg.getBoundingClientRect().height)
+              : 0,
+          };
+        });
+    const svgSize = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const box = node.getBoundingClientRect();
+          return { width: Math.round(box.width), height: Math.round(box.height) };
+        });
+
+    // Header: star, sound and lock share one 26px icon.
+    for (const selector of [
+      '.trophies-trigger svg',
+      '.sound-toggle svg',
+      '.parents-trigger svg',
+    ]) {
+      expect(await svgSize(selector), selector).toEqual({ width: 26, height: 26 });
+    }
+
+    // Read story is 16px with a 22px icon on phone and tablet.
+    const heroCta = await styles('.hero-card__cta');
+    expect(heroCta.fontSize).toBe(16);
+    expect(heroCta.svgWidth).toBe(22);
+
+    // Card heart and reader heart are the same 22px circle.
+    const cardHeart = await styles('.shelf-card__fav');
+    expect(cardHeart.svgWidth).toBe(22);
+    expect(cardHeart.radius).toBe('50%');
+
+    await page.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog').first();
+    await expect(reader).toBeVisible();
+    const readerHeart = await styles('[data-reader-favorite]');
+    expect(readerHeart.svgWidth).toBe(cardHeart.svgWidth);
+    expect(readerHeart.radius).toBe(cardHeart.radius);
+
+    // Story buttons (I read it! and Make a fact card) share 16px text and a
+    // 22px icon instead of the old 19px.
+    for (const selector of [
+      '.reader__read-it-btn',
+      '.reader__fact-card-btn',
+    ]) {
+      const button = await styles(selector);
+      expect(button.fontSize, selector).toBe(16);
+      expect(button.svgWidth, selector).toBe(22);
+    }
+
+    // Back is a pill in the reader and the fact card sheet keeps its round
+    // single exit.
+    const readerBack = await styles('[data-reader-back]');
+    expect(parseFloat(readerBack.radius)).toBeGreaterThanOrEqual(999);
+    await page.locator('[data-make-fact-card]').click();
+    const sheet = page.locator('.overlay__panel--sheet');
+    await expect(sheet).toBeVisible();
+    const sheetExit = await styles('.overlay__panel--sheet [data-overlay-close]');
+    expect(sheetExit.radius).toBe('50%');
+    await page.goBack();
+    await expect(sheet).toBeHidden();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // My Trophies Back is the same pill.
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    const trophiesBack = await styles('[data-trophies-back]');
+    expect(parseFloat(trophiesBack.radius)).toBeGreaterThanOrEqual(999);
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+
+    // Notebook group labels use the gold uppercase eyebrow look.
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({
+          version: 1,
+          cards: [
+            {
+              id: 'style-card',
+              title: 'Snow Leopard',
+              size: 2,
+              habitat: 'High mountains',
+              funFact: 'It can leap far across the rocks.',
+              createdAt: 1000,
+            },
+          ],
+        }),
+      );
+    });
+    await page.locator('[data-tab="notebook"]').first().click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    const labels = await page.locator('.notebook__label').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node);
+        return { color: style.color, transform: style.textTransform };
+      }),
+    );
+    expect(labels).toHaveLength(4);
+    for (const label of labels) {
+      expect(label.color).toBe('rgb(135, 101, 37)');
+      expect(label.transform).toBe('uppercase');
+    }
+
+    // Labels inside fact cards in My saves share one casing (uppercase).
+    await page.locator('[data-notebook-entries]').click();
+    const entries = page.locator('[data-notebook-entries-panel]');
+    await expect(entries).toBeVisible();
+    expect(
+      parseFloat((await styles('[data-notebook-entries-back]')).radius),
+    ).toBeGreaterThanOrEqual(999);
+    for (const selector of ['.entries__stat-label', '.entries__line-label']) {
+      const label = await styles(selector);
+      expect(label.transform, selector).toBe('uppercase');
+    }
+    await page.goBack();
+    await expect(entries).toBeHidden();
+  });
+
   test('story reader follows the rules, with one exit and a short line length', async ({
     page,
   }) => {

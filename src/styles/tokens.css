@@ -84,6 +84,10 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --tap: 56px;
+  /* One icon scale for every button slot: small, standard and header. */
+  --icon-sm: 18px;
+  --icon-md: 22px;
+  --icon-lg: 26px;
   /* Five-step Kid Mode type scale: 14, 16, 19, 24, 32px at the 16px root. */
   --text-sm: 0.875rem;
   --text-base: 1rem;
