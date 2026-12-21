@@ -51,4 +51,4 @@
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last story).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; seen in `dismissBadge`; stars use bundled ids.
-- **Content:** 60 CC BY-SA texts; 4-8 `search_words` each; build runs content + grounding; `countSyllables` uses `syllable` (dev dep).
+- **Content:** 60 CC BY-SA texts; 4-8 `search_words`; 1-3 `word_to_know` terms; build runs content + grounding; `countSyllables` uses `syllable` dev dep.

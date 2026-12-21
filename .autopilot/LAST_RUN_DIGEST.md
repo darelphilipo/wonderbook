@@ -1,16 +1,17 @@
-# WonderBook Last Run Digest — Run #250
-- **Timestamp (UTC):** 2026-12-21T21:46:54.054Z
-- **Outcome:** `no-op` | **Duration:** 1s | **Exit:** 1
-- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
-- **Review:** OFF | **Build:** skip | **Smoke E2E:** skip
+# WonderBook Last Run Digest — Run #251
+- **Timestamp (UTC):** 2026-12-21T22:34:33.148Z
+- **Outcome:** `main` | **Duration:** 111s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
+- **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
 M .autopilot/state.json
-```
-
-## OpenCode Signal / Error Tail
-```
-Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
-> build · deepseek-v4.1-flash-free
+ M CONTENT_RULES.md
+ M CONTEXT.md
+ M TASKS.md
+ M public/packs/starter/articles.json
+ M scripts/test-validate-content.mjs
+ M scripts/validate-content.mjs
+?? scripts/fixtures/bad-word-to-know-count.json
 ```

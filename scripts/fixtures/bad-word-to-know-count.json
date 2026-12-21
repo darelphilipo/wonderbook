@@ -1,0 +1,12 @@
+{
+  "description": "word_to_know has 4 terms instead of 1 to 3",
+  "expected_error": "word_to_know must define 1 to 3 terms",
+  "overrides": {
+    "word_to_know": [
+      { "word": "Ocean", "meaning": "A huge body of salt water." },
+      { "word": "Krill", "meaning": "Tiny shrimp-like animals that blue whales eat." },
+      { "word": "Baleen", "meaning": "A brushy filter in a whale's mouth." },
+      { "word": "Blowhole", "meaning": "A hole on top of a whale's head for breathing." }
+    ]
+  }
+}

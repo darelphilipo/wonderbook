@@ -28,7 +28,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 | `body` (`explorer`) | Ages 6–8 | 110–160 words | Flesch-Kincaid Grade 2.0–4.5 | Short sentences (max ~14 words), one idea per sentence, concrete everyday words. |
 | `scholarBody` (`scholar`) | Ages 9–12 | 200–320 words | Flesch-Kincaid Grade 5.0–7.5 | Richer vocabulary, mechanisms ("how" and "why"), real measurements and dates. |
 | `at_a_glance` | Both | 3–4 key-value pairs | Scannable | Short labels (`Size`, `Speed`, `Habitat`, `Age`, `Distance`) + crisp values. |
-| `word_to_know` | Both | 1 term + 1-sentence definition | Grade 3–5 | Define one cool science/history word used in the story. |
+| `word_to_know` | Both | 1 to 3 terms, each with a 1-sentence definition | Grade 3–5 | Teach a cool science/history word used in the story. A special word is welcome when it is worth learning, but it is explained in plain words the first time it appears and listed in `word_to_know` (at most 3 per story); swap it for a plain word only when it teaches nothing. |
 | `mystery` | Both | 1–2 sentences (20–40 words) | Grade 3–6 | *"Still a mystery!"*, one real question scientists or historians still haven't solved. |
 | `quiz` | Both | 3 multiple-choice questions (2 only when the source is thin) | Grade 3–6 | 3 choices, 1 correct answer, plus a gentle 1-sentence explanation for wrong picks. |
 | `chunk_headings` | Both | 3 headings, 2–4 words each | Grade 2–4 | Exactly 3 short headings (for example `What is it?`, `How does it work?`, `Wow!`); `body` and `scholarBody` each split into 3 paragraphs by a blank line, one per heading. |
@@ -38,6 +38,7 @@ This document is the build-time contract for `T14a` (60-article Starter Pack), `
 
 **Story part notes:**
 - Write `hook` as a question when it fits (`Why does a shark never stop swimming?`).
+- A quiz or guess may only use a hard word the story has already explained.
 - Every number in `chunk_headings`, `size_it_up`, `weird_but_true` and `guess` must be in the cached source.
 - These 4 parts are required for stories in `public/packs/starter/articles.json`; the 12 bundled Starter stories may skip them.
 - Every new story gets 4 to 8 `search_words` (nicknames, common names, topic words a kid might type, such as `t rex`, `trex`, `jaws` or `lightning bug`): lowercase, no digits, unique, no em dashes, and never words that point to the wrong thing. They are search only and never shown to the kid.

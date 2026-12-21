@@ -682,21 +682,22 @@ function validateArticle(article, index, context) {
     });
   }
 
-  // word_to_know: one term + one-sentence definition (also accepts glossary).
+  // word_to_know: 1 to 3 terms, each a term + one-sentence definition (also accepts glossary).
   const glossaryRaw = article.word_to_know ?? article.glossary;
   const glossary = Array.isArray(glossaryRaw)
     ? glossaryRaw
     : glossaryRaw && typeof glossaryRaw === 'object'
       ? [glossaryRaw]
       : null;
-  if (!glossary || glossary.length !== 1) {
-    error(scope, 'word_to_know must define exactly 1 term');
+  if (!glossary || glossary.length < 1 || glossary.length > 3) {
+    error(scope, 'word_to_know must define 1 to 3 terms');
   } else {
-    const item = glossary[0];
-    const term = item && (item.word ?? item.term);
-    const meaning = item && (item.meaning ?? item.definition);
-    if (!isNonEmptyString(term)) error(scope, 'word_to_know missing word/term');
-    if (!isNonEmptyString(meaning)) error(scope, 'word_to_know missing meaning/definition');
+    glossary.forEach((item, i) => {
+      const term = item && (item.word ?? item.term);
+      const meaning = item && (item.meaning ?? item.definition);
+      if (!isNonEmptyString(term)) error(scope, `word_to_know[${i}] missing word/term`);
+      if (!isNonEmptyString(meaning)) error(scope, `word_to_know[${i}] missing meaning/definition`);
+    });
   }
 
   if (!isNonEmptyString(article.mystery)) {

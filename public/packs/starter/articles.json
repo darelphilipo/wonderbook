@@ -2014,7 +2014,7 @@
         "Why it fits",
         "Look safely"
       ],
-      "body": "A solar eclipse happens when the Moon moves between Earth and the Sun. The Moon blocks the Sun's light. The sky can turn dark in the middle of the day. This only happens when the Sun, the Moon, and Earth line up. Then the Moon's shadow falls on Earth.\n\nThe Sun is about 400 times wider than the Moon. It is also about 400 times farther away. That is why the Sun and the Moon look about the same size in our sky. When they line up just right, the Moon covers the whole Sun. This is called a total eclipse.\n\nA total eclipse does not last long. The sky goes dark for only a few minutes. Then the Sun comes back. You can see the Sun's glowing crown, called the corona. Never look at the Sun without special eclipse glasses. Your eyes can be hurt even when the Sun looks dim.",
+      "body": "A solar eclipse happens when the Moon moves between Earth and the Sun. The Moon blocks the Sun's light. The sky can turn dark in the middle of the day. This only happens when the Sun, the Moon, and Earth line up. Then the Moon's shadow falls on Earth.\n\nThe Sun is about 400 times wider than the Moon. It is also about 400 times farther away. That is why the Sun and the Moon look about the same size in our sky. When they line up just right, the Moon covers the whole Sun. This is called a total eclipse.\n\nA total eclipse does not last long. The sky goes dark for a few minutes. Then the Sun comes back. You can see the Sun's glowing crown, called the corona. The Sun's bright surface is called the photosphere. Never look at the Sun without special eclipse glasses. Your eyes can be hurt even when the Sun looks dim.",
       "scholarBody": "A solar eclipse happens when the Moon passes between Earth and the Sun and hides the Sun from part of Earth. The Moon's orbit is tilted about 5 degrees to Earth's orbit, so its shadow usually misses our planet. Eclipses therefore happen only during eclipse seasons, about every six months. There are at least two and up to five solar eclipses each year, and no more than two of them can be total.\n\nThe Sun is about 400 times wider than the Moon and about 400 times farther away, so both look about the same size from Earth. When the Moon is near its closest point to Earth, it can cover the whole Sun. This makes a total eclipse, and the Sun's faint corona becomes visible. When the Moon is farther away, it looks smaller and leaves a bright ring of sunlight, called an annular eclipse.\n\nA total eclipse can last up to about 7 minutes at any one place, and the Moon's shadow races east at more than 1,700 km/h. Total eclipses happen somewhere on Earth about every 18 months, but the same spot may wait 360 to 410 years for another one. Never look at the Sun without a proper solar filter. Eclipse glasses are safe, but sunglasses are not.",
       "facts": [
         "A solar eclipse happens when the Moon blocks the Sun.",
@@ -2039,10 +2039,16 @@
           "value": "Use eclipse glasses"
         }
       ],
-      "word_to_know": {
-        "word": "Corona",
-        "meaning": "The corona is the glowing crown of light around the Sun."
-      },
+      "word_to_know": [
+        {
+          "word": "Corona",
+          "meaning": "The corona is the glowing crown of light around the Sun."
+        },
+        {
+          "word": "Photosphere",
+          "meaning": "The photosphere is the bright surface of the Sun that we can see."
+        }
+      ],
       "mystery": "Why did a pendulum swing strangely during a solar eclipse? A scientist saw odd movements in 1954 and 1959, and no one can fully explain them yet.",
       "quiz": [
         {
@@ -3484,7 +3490,7 @@
         "Bridges and arches",
         "Still standing"
       ],
-      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity. No pumps pushed it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It stands 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired. They were kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
+      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity. No pumps pushed it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It stands 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges. They used a tool called a chorobates. It was a wooden frame with a water level. It helped them check the slope.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired. They were kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
       "scholarBody": "Roman aqueducts were clever channels that brought fresh water from springs and lakes into cities and towns. Rome's first aqueduct, the Aqua Appia, was built in 312 BC. By the 3rd century AD, the city had eleven aqueducts. Their combined length is estimated at 780 to 800 km. About 47 km of that ran above ground on stone supports.\n\nThe water moved by gravity alone. So builders had to keep a very gentle downward slope. Conduits were usually flat-bottomed channels about 0.7 m wide and 1.5 m high. They were buried 0.5 to 1 m below the ground. When a valley blocked the route, builders crossed it with arched bridges called arcades. They also used pipes in an inverted siphon. The Pont du Gard in southern France spans the Gardon valley 48.8 m above the river. Its slope is only 34 cm per km, dropping 17 m along its 50 km length.\n\nRoman surveyors used tools such as the chorobates, groma, and dioptra to keep their lines level. In 97 AD, Frontinus served as Rome's water commissioner. He wrote a detailed report on the system. Workers cleared debris and mineral buildup from inside the channels. They also guarded clear corridors around them. Some aqueducts stayed in service for centuries. The Aqueduct of Segovia in Spain still stands today. In the eastern empire, the longest single conduit, over 240 km, was linked to the Valens Aqueduct of Constantinople.",
       "facts": [
         "Roman aqueducts moved water using gravity alone.",
@@ -3509,10 +3515,16 @@
           "value": "48.8 m"
         }
       ],
-      "word_to_know": {
-        "word": "arcade",
-        "meaning": "A bridge made of a row of arches that carries an aqueduct."
-      },
+      "word_to_know": [
+        {
+          "word": "arcade",
+          "meaning": "A bridge made of a row of arches that carries an aqueduct."
+        },
+        {
+          "word": "Chorobates",
+          "meaning": "A chorobates was a wooden frame with a water level that Romans used to check the ground."
+        }
+      ],
       "mystery": "How much water did Rome's aqueducts really carry? Modern estimates range from 520,000 to 1,000,000 cubic meters a day, and nobody agrees on the exact figure.",
       "quiz": [
         {
@@ -3798,7 +3810,7 @@
         "The volcano erupts",
         "Digging it up"
       ],
-      "body": "Pompeii was a busy Roman town in Italy. It sat near Mount Vesuvius, a big volcano. About 11,000 people lived there. The town had shops, baths, bakeries, and a large amphitheater. Many Romans came to rest in holiday homes by the sea.\n\nIn 79 AD, Mount Vesuvius erupted. Hot ash and rock fell from the sky for two days. The ash covered the whole town. It lay in a thick blanket. Most people had time to leave before the worst part came. The city stayed hidden under the ash for centuries.\n\nLong after, farmers and builders found bits of old walls. In 1748, a team began digging at the site. They uncovered streets, houses, and colorful paintings. Today, Pompeii is a protected place. Visitors can walk through an old Roman town. Scientists still study the site. They want to learn how people lived long ago.",
+      "body": "Pompeii was a busy Roman town in Italy. It sat near Mount Vesuvius, a big volcano. About 11,000 people lived there. The town had shops, baths, bakeries, and a large amphitheater. Many Romans came to rest in holiday homes by the sea. Pompeii had nearly 100 snack bars called thermopolia, small shops that sold hot food.\n\nIn 79 AD, Mount Vesuvius erupted. Hot ash and rock fell from the sky for two days. The ash covered the whole town. It lay in a thick blanket. Most people had time to leave before the worst part came. The city stayed hidden under the ash for centuries.\n\nLong after, farmers and builders found bits of old walls. In 1748, a team began digging at the site. They uncovered streets, houses, and colorful paintings. Today, Pompeii is a protected place. Visitors can walk through an old Roman town. Scientists still study the site. They want to learn how people lived long ago.",
       "scholarBody": "Pompeii was an ancient Roman city near Naples in southern Italy. It sat on a lava plateau about 40 m above sea level. It was roughly 8 km from Mount Vesuvius. The town grew wealthy from farming and trade. Its good soil produced wine and olive oil. Goods moved by sea and along nearby roads. At the time of the eruption, about 11,000 people lived within its walls. The town had a forum, public baths, bakeries, theaters, and an amphitheater built in 70 BC.\n\nIn 79 AD, Mount Vesuvius erupted. It covered the city in volcanic ash and pumice. The eruption lasted two days. The first phase sent pumice rain for about 18 hours. That gave most people time to escape. Later, fast clouds of hot ash swept down the mountain. They covered the town under layers of debris. The ash sealed the streets and buildings so well that many rooms, tools, and paintings were preserved for centuries. A severe earthquake in 62 had already damaged parts of Pompeii. Some buildings were still being repaired.\n\nThe city was rediscovered in the late 16th century. Major excavations did not begin until the mid-18th century. In 1748, a Spanish military engineer named Roque Joaquin de Alcubierre began digging at the site. In 1863, Giuseppe Fiorelli took charge. He divided the city into nine areas and blocks. Archaeologists have found graffiti scratched on walls, bakery ovens, and nearly 100 snack bars called thermopolia. A discovery in 2020 showed one shop still held pots with traces of meals. Today, about two-thirds of the city has been excavated. UNESCO protects it as a World Heritage Site.",
       "facts": [
         "Mount Vesuvius erupted in 79 AD.",
@@ -3823,10 +3835,16 @@
           "value": "UNESCO World Heritage Site"
         }
       ],
-      "word_to_know": {
-        "word": "archaeologist",
-        "meaning": "A scientist who digs up and studies old objects and buildings."
-      },
+      "word_to_know": [
+        {
+          "word": "archaeologist",
+          "meaning": "A scientist who digs up and studies old objects and buildings."
+        },
+        {
+          "word": "Thermopolia",
+          "meaning": "Thermopolia were small Roman shops that sold hot food and drinks."
+        }
+      ],
       "mystery": "What is still hidden under the ash? Parts of Pompeii have never been dug up, and new finds keep turning up, like a dining hall with rare paintings found in 2024.",
       "quiz": [
         {
@@ -4035,10 +4053,20 @@
           "value": "2019 at Saqqara"
         }
       ],
-      "word_to_know": {
-        "word": "cartonnage",
-        "meaning": "A material made by soaking linen in plaster and painting it."
-      },
+      "word_to_know": [
+        {
+          "word": "cartonnage",
+          "meaning": "A material made by soaking linen in plaster and painting it."
+        },
+        {
+          "word": "Natron",
+          "meaning": "Natron is a natural salt that dries things out."
+        },
+        {
+          "word": "Shabti",
+          "meaning": "A shabti was a small clay figure buried to work for a person in the next life."
+        }
+      ],
       "mystery": "How did early Egyptians first start making mummies? No writing survived from the Predynastic period, so scholars still piece together the answer from early graves and ritual objects.",
       "quiz": [
         {
@@ -4073,7 +4101,7 @@
         }
       ],
       "size_it_up": "Making a mummy took about 70 days, which is ten weeks.",
-      "weird_but_true": "Some tombs held more than four hundred clay shabti statues made to work for the person in the next life.",
+      "weird_but_true": "Some tombs held more than four hundred shabti, small clay figures made to work for the person in the next life.",
       "guess": {
         "question": "About how many days did it take to make a mummy?",
         "choices": [
@@ -4114,7 +4142,7 @@
         "Training and learning",
         "A peaceful era"
       ],
-      "body": "Samurai were fighters in old Japan. They started training as children. They learned to shoot a bow and ride a horse. They also learned to read and write. Samurai followed a code called bushido. It taught them to be loyal, show respect, and keep control.\n\nTheir armor was made for different jobs. High samurai on horses wore heavy armor. Lower samurai on foot wore light armor. Over time, builders made armor stronger. It was also easier to make. They used fewer parts. Some suits had bold, strange shapes. Senior samurai added a helmet and face armor.\n\nJapan was at peace for about 250 years in the Edo period. Most samurai moved to castle towns. Many became teachers, officials, or artists. They read books, wrote poems, and held tea ceremonies. In 1868, the samurai class ended. Today, their families are still honored.",
+      "body": "Samurai were fighters in old Japan. They started training as children. They learned to shoot a bow and ride a horse. They also learned to read and write. Samurai followed a code called bushido. It taught them to be loyal, show respect, and keep control.\n\nTheir armor was made for different jobs. High samurai on horses wore heavy armor. It was called o-yoroi. The word yoroi means armor in Japanese. Lower samurai on foot wore light armor. Over time, builders made armor stronger. It was also easier to make. They used fewer parts. Some suits had bold, strange shapes. Senior samurai added a helmet and face armor.\n\nJapan was at peace for about 250 years in the Edo period. Most samurai moved to castle towns. Many became teachers, officials, or artists. They read books, wrote poems, and held tea ceremonies. In 1868, the samurai class ended. Today, their families are still honored.",
       "scholarBody": "Samurai were members of the warrior class in old Japan. They came from warrior families and trained from a young age. They learned archery, riding, and sword skills. They also studied writing, literature, and Chinese ideas. In 1192, the shogun created a group of warrior vassals called gokenin. The Kamakura shogunate ruled from 1185 to 1333. During this time, mounted warriors held land and served their lords. Over the years, the role of samurai changed with the government and society.\n\nArmor changed with the needs of each period. In the Heian period, high-ranking samurai on horseback wore heavy, expensive o-yoroi. Lower-ranking samurai on foot wore the lighter do-maru. Later, senior samurai added a helmet, face armor, and gauntlets. In the Sengoku period, a new armor style used fewer parts and lasted longer. Some suits had strange, bold designs.\n\nDuring the Tokugawa era, which began in 1603, Japan enjoyed a long period of peace. Most samurai moved to castle towns. They became officials, teachers, or artists. Some worked as police or managers. Many studied literature, writing, and Chinese ideas. Tea ceremonies were a place for samurai and lords to meet and talk. Samurai women learned to defend themselves and their children with a polearm called a naginata. In 1868, the samurai class ended after the Meiji Restoration.",
       "facts": [
         "Samurai trained from a young age in archery and horsemanship.",
@@ -4139,10 +4167,16 @@
           "value": "1868"
         }
       ],
-      "word_to_know": {
-        "word": "bushido",
-        "meaning": "The samurai code of loyalty, respect, and self-discipline."
-      },
+      "word_to_know": [
+        {
+          "word": "bushido",
+          "meaning": "The samurai code of loyalty, respect, and self-discipline."
+        },
+        {
+          "word": "Yoroi",
+          "meaning": "Yoroi is the Japanese word for armor, like the heavy o-yoroi worn by samurai on horses."
+        }
+      ],
       "mystery": "When did the Sengoku period really end? Historians have about nine different ideas for the end date, ranging from 1568 to 1638.",
       "quiz": [
         {
