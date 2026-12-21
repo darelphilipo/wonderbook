@@ -10,6 +10,9 @@ import './styles/theme.css';
 import './styles/shell.css';
 import './styles/setup.css';
 import './styles/explore.css';
+import './styles/reader.css';
+import './styles/notebook.css';
+import './styles/trophies.css';
 import './styles/parents.css';
 
 const container = document.getElementById('root');

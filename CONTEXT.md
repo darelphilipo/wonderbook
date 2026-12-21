@@ -17,7 +17,7 @@
 - **Budget (T-PERF1):** `size-limit`: JS gzip <= 250 KB, CSS <= 21 KB.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/parents; `--text-*` 14-32px; 56px controls, hearts, pill Back; reduced-motion transitions 0s; token check.
+- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/notebook/trophies/parents; `--text-*`; 56px controls; reduced motion 0s; token check.
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete }`; sets `<html data-text-size>`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.

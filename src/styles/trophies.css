@@ -1,0 +1,833 @@
+/* ---------- Days Old mini-activity (T17) ---------- */
+
+.days-old {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.days-old__title {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.days-old__subtitle {
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  line-height: 1.4;
+}
+
+.days-old__picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.days-old__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px 12px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.days-old__unit-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.days-old__step {
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border-radius: 50%;
+}
+
+.days-old__step svg {
+  width: 22px;
+  height: 22px;
+}
+
+.days-old__step:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.days-old__value {
+  display: grid;
+  place-items: center;
+  min-height: 2.1rem;
+  color: var(--ink-primary);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.days-old__value--month {
+  font-size: var(--text-base);
+}
+
+.days-old__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 16px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 185, 66, 0.18), transparent 62%),
+    var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-card);
+  text-align: center;
+}
+
+.days-old__days {
+  color: var(--brand-deep);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.days-old__next {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.days-old__fact {
+  padding: 12px 14px 14px;
+  border: 0;
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.days-old__fact-label {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.days-old__fact-text {
+  margin-top: 4px;
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.days-old__future {
+  padding: 14px;
+  border: 2px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.days-old__close {
+  width: 100%;
+  margin-top: 2px;
+}
+
+@media (min-width: 900px) {
+  .days-old {
+    gap: 14px;
+  }
+
+  .days-old__picker {
+    gap: 14px;
+  }
+
+  .days-old__unit {
+    padding: 14px 10px 16px;
+  }
+
+  .days-old__value--month {
+    font-size: var(--text-md);
+  }
+
+  .days-old__days {
+    font-size: var(--text-xl);
+  }
+}
+
+/* ---------- My Trophies header trigger + page (T-PROG2) ---------- */
+
+/* Gold star count in the header: 56px target showing the kid's quiz stars. */
+.trophies-trigger {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border-color: var(--jewel-brass-lip);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    var(--gold-btn-light),
+    var(--gold-btn-dark)
+  );
+  color: var(--ink-on-gold);
+  box-shadow:
+    0 4px 0 var(--jewel-brass-lip),
+    0 6px 12px rgba(120, 53, 15, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophies-trigger:hover {
+    filter: brightness(1.07);
+  }
+}
+
+.trophies-trigger:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--jewel-brass-lip),
+    0 2px 4px rgba(120, 53, 15, 0.2);
+}
+
+.trophies-trigger svg {
+  flex: none;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.trophies-trigger__count {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* Three 56px header targets share one row on narrow phones, so the header
+   tightens its gaps while keeping the 44px brand medallion and the app name
+   on screen with zero sideways scroll. */
+@media (max-width: 599px) {
+  .topbar {
+    gap: 6px;
+    padding-right: calc(10px + var(--wb-safe-right));
+    padding-left: calc(10px + var(--wb-safe-left));
+  }
+
+  .wordmark {
+    gap: 8px;
+  }
+
+  .wordmark__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .topbar__actions {
+    gap: 6px;
+  }
+}
+
+/* T-POLISH8a: under 380px the app name would cut to WonderB..., so show
+   just the brass book medallion beside the three 56px header controls. */
+@media (max-width: 379px) {
+  .wordmark__text {
+    display: none;
+  }
+}
+
+/* One-time badge celebration card (T-PROG3c / T-FIX26): fixed above the bottom
+   bar on phones so scrolling never hides it, never a dialog, with celebrating
+   Rex and one Got it tap. */
+.badge-card {
+  position: fixed;
+  right: 12px;
+  bottom: calc(84px + var(--wb-safe-bottom));
+  left: 12px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+  padding: 10px 14px 14px;
+  border: 2px solid var(--accent-brass);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    var(--surface-card),
+    var(--surface-sunk)
+  );
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-float);
+}
+
+.badge-card .sr-only {
+  pointer-events: none;
+}
+
+.badge-card__rex {
+  width: 68px;
+  margin: -6px 0;
+}
+
+.badge-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.badge-card__eyebrow {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-card__title {
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.badge-card__praise {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  line-height: 1.3;
+}
+
+.badge-card__dismiss {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .badge-card {
+    right: auto;
+    bottom: 28px;
+    left: calc(50% + 74px);
+    width: min(640px, calc(100vw - 190px));
+    transform: translateX(-50%);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px 16px;
+    padding: 12px 18px;
+  }
+
+  .badge-card__rex {
+    width: 76px;
+  }
+
+  .badge-card__dismiss {
+    grid-column: auto;
+    width: auto;
+    min-width: 120px;
+  }
+}
+
+/* My Trophies full-screen page: stats + shelf bars, then the badge shelf. */
+.trophies {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trophies .overlay__body {
+  margin-top: 0;
+}
+
+/* T-POLISH6: Days Old now lives at the top of My Trophies. */
+.trophies__about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 8px 7px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.trophies__about-label {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trophies__days-old {
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trophies__days-old svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--ink-secondary);
+}
+
+.trophies__days-old:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.trophies__layout {
+  display: grid;
+  gap: 16px;
+}
+
+.trophies__side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.trophies__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trophies__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 4px 0 var(--lip-card);
+  text-align: center;
+}
+
+.trophies__stat-value {
+  color: var(--ink-primary);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.trophies__stat-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.trophies__section-title {
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  line-height: 1.2;
+}
+
+.trophies__shelves,
+.trophies__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.trophies__shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trophies__shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.trophies__shelf-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.trophies__shelf-count {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.trophies__bar {
+  height: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
+}
+
+.trophies__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--jewel-brass-light),
+    var(--jewel-brass-dark)
+  );
+}
+
+.trophies__badges-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.trophies__count {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.trophies__next {
+  padding: 10px 14px;
+  border: 0;
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.trophies__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trophies__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  text-align: center;
+}
+
+.trophies__badge[data-earned='true'] {
+  background: var(--surface-card);
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.trophies__medallion {
+  width: 56px;
+  height: 56px;
+}
+
+/* Earned badges are glossy brass medallions; not-yet badges are soft,
+   dashed outlines with a plain hint line and never a padlock. */
+.trophies__badge[data-earned='true'] .trophies__medallion {
+  --medallion-light: var(--jewel-brass-light);
+  --medallion-dark: var(--jewel-brass-dark);
+  --medallion-lip: var(--jewel-brass-lip);
+}
+
+.trophies__badge[data-earned='false'] .trophies__medallion {
+  border: 2px dashed var(--border-card);
+  background: var(--surface-sunk);
+  box-shadow: none;
+  color: var(--ink-faint);
+}
+
+.trophies__badge[data-earned='false'] .trophies__medallion svg {
+  filter: none;
+}
+
+.trophies__badge-title {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.trophies__badge-note,
+.trophies__badge-left {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.trophies__badge-left {
+  font-weight: 700;
+}
+
+/* T6b: four-constellation star chart inside My Trophies. A dark sky card
+   keeps the gold stars readable and the central Wonder Star sits between
+   the four shelves on both phone and tablet. */
+.trophies__chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid #27457c; /* token-ok: star chart navy */
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #172a4d 0%, #0e1c38 58%, #09142a 100%); /* token-ok: star chart navy */
+  box-shadow:
+    0 4px 0 #071022, /* token-ok: star chart navy */
+    0 10px 22px rgba(8, 19, 38, 0.22);
+}
+
+.trophies__chart-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trophies__chart .trophies__section-title {
+  color: var(--surface-card);
+}
+
+.trophies__chart-intro {
+  color: #d7e2f4; /* token-ok: star chart navy */
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.star-chart__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'animals space'
+    'wonder wonder'
+    'history dinosaurs';
+  gap: 8px;
+  align-items: stretch;
+}
+
+.star-chart__constellation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px 8px;
+  border: 1.5px solid rgba(244, 185, 66, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 247, 0.06);
+}
+
+.star-chart__constellation[data-constellation='animals'] {
+  grid-area: animals;
+}
+
+.star-chart__constellation[data-constellation='space'] {
+  grid-area: space;
+}
+
+.star-chart__constellation[data-constellation='history'] {
+  grid-area: history;
+}
+
+.star-chart__constellation[data-constellation='dinosaurs'] {
+  grid-area: dinosaurs;
+}
+
+.star-chart__svg {
+  display: block;
+  width: 100%;
+  height: 84px;
+}
+
+.star-chart__line {
+  stroke: rgba(203, 213, 225, 0.42);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.star-chart__line[data-lit='true'] {
+  stroke: var(--accent-brass);
+  stroke-width: 2;
+}
+
+.star-chart__line[data-placeholder='placeholder'] {
+  stroke-dasharray: 3 4;
+}
+
+.star-chart__star {
+  fill: #182745; /* token-ok: star chart navy */
+  stroke: #a9b9d4; /* token-ok: star chart navy */
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.star-chart__star[data-lit='true'] {
+  fill: #fbbf24; /* token-ok: star chart navy */
+  stroke: #fff7d6; /* token-ok: star chart navy */
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.9));
+}
+
+.star-chart__star[data-lit='placeholder'] {
+  fill: none;
+  stroke: #8fa2c2; /* token-ok: star chart navy */
+  stroke-dasharray: 2 2;
+}
+
+.star-chart__name {
+  color: var(--surface-card);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.star-chart__count {
+  color: #d7e2f4; /* token-ok: star chart navy */
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.star-chart__wonder {
+  grid-area: wonder;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px dashed rgba(169, 185, 212, 0.55);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 247, 0.04);
+}
+
+.star-chart__wonder[data-unlocked='true'] {
+  border: 2px solid var(--accent-brass);
+  background: rgba(251, 191, 36, 0.14);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+}
+
+.star-chart__wonder[data-unlocked='false'] .star-chart__wonder-medallion {
+  border: 2px dashed rgba(169, 185, 212, 0.7);
+  background: rgba(255, 253, 247, 0.05);
+  box-shadow: none;
+  color: #a9b9d4; /* token-ok: star chart navy */
+}
+
+.star-chart__wonder[data-unlocked='false'] .star-chart__wonder-medallion svg {
+  filter: none;
+}
+
+.star-chart__wonder[data-unlocked='true'] .star-chart__wonder-medallion {
+  box-shadow:
+    0 4px 0 var(--jewel-brass-lip),
+    0 0 16px rgba(251, 191, 36, 0.45);
+}
+
+.star-chart__wonder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.star-chart__wonder-title {
+  color: var(--surface-card);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.star-chart__wonder-note {
+  color: #d7e2f4; /* token-ok: star chart navy */
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+/* Tablet: the numbers and the shelf bars share one full-width row above the
+   badges, and badges sit 4 across, so no empty column is left beside them. */
+@media (min-width: 900px) {
+  .star-chart__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'animals wonder space'
+      'history wonder dinosaurs';
+    gap: 10px;
+  }
+
+  .star-chart__svg {
+    height: 104px;
+  }
+
+  .star-chart__wonder {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .trophies__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .trophies__shelf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .trophies__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

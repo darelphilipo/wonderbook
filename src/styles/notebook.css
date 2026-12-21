@@ -1,0 +1,859 @@
+/* ---------- Field Notebook drawing page (T9a) ---------- */
+
+.notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notebook__board {
+  display: flex;
+  /* Phone: paper on top, tool rows below so thumbs rest near the tools. */
+  flex-direction: column-reverse;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notebook__stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--paper, var(--surface-card));
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.notebook__canvas {
+  display: block;
+  width: 100%;
+  /* Phone: the paper takes more than 55% of the screen so kids have room. */
+  height: clamp(300px, 56vh, 560px);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.notebook__hint {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* T-POLISH13: calm note over the fresh page telling kids where the drawing went. */
+.notebook__saved {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-card);
+  text-align: center;
+}
+
+.notebook__saved-text {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.notebook__saved-open {
+  min-width: 96px;
+  min-height: var(--tap);
+}
+
+@media (min-width: 900px) {
+  .notebook__saved {
+    right: auto;
+    left: 50%;
+    min-width: 380px;
+    translate: -50% 0;
+  }
+}
+
+.notebook__rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.notebook__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.notebook__label {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.notebook__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.notebook__group--actions {
+  flex: 1 1 100%;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.notebook__swatch,
+.notebook__tool {
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border-radius: 50%;
+}
+
+.notebook__swatch--paper {
+  border-radius: var(--radius-md);
+}
+
+.notebook__swatch-dot {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(31, 26, 23, 0.28);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4);
+}
+
+.notebook__swatch--paper .notebook__swatch-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-thumb);
+}
+
+.notebook__swatch[aria-pressed='true'],
+.notebook__tool[aria-pressed='true'] {
+  border-color: var(--accent-gold-ink);
+  background: var(--surface-raised);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    0 0 0 3px color-mix(in srgb, var(--accent-gold) 55%, transparent);
+}
+
+.notebook__tool {
+  color: var(--ink-secondary);
+}
+
+.notebook__tool svg {
+  width: 24px;
+  height: 24px;
+}
+
+.notebook__brush-dot {
+  display: inline-block;
+  border-radius: 50%;
+}
+
+/* Phone keeps the five actions on one slim row with the icon over the word. */
+.notebook__action {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 3px 2px;
+  font-size: var(--text-sm);
+  line-height: 1.1;
+  white-space: normal;
+}
+
+.notebook__action svg {
+  width: 22px;
+  height: 22px;
+}
+
+.notebook button:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.notebook__status {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+.notebook__confirm {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.notebook__confirm-btn {
+  width: 100%;
+}
+
+.notebook__card-saved {
+  margin: 0;
+  color: var(--brand-deep);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+.notebook__card-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.notebook__card-form .notebook__confirm {
+  margin-top: 4px;
+}
+
+.notebook__card-picture {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notebook__card-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 190px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.notebook__card-preview[data-enabled='false'] {
+  opacity: 0.5;
+}
+
+.story-card__photo .notebook__card-preview {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.notebook__switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notebook__switch-track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.notebook__switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink-secondary);
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease;
+}
+
+.notebook__switch[aria-checked='true'] .notebook__switch-track {
+  border-color: var(--accent-gold-ink);
+  background: color-mix(in srgb, var(--accent-gold) 45%, var(--surface-raised));
+}
+
+.notebook__switch[aria-checked='true'] .notebook__switch-thumb {
+  transform: translateX(18px);
+  background: var(--accent-gold-ink);
+}
+
+.notebook__card-error {
+  margin: 0;
+  color: var(--danger-ink);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.notebook__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.notebook__field-label {
+  padding: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+/* T-POLISH14: `N left` under a fact box that is almost full. */
+.notebook__field-hint {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.notebook__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.notebook__input--fact {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.notebook__input:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.notebook__stat {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notebook__stat-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.notebook__stat-pip {
+  display: grid;
+  flex: 0 0 var(--tap);
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 7px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.notebook__stat-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-mark);
+  background: var(--surface-sunk);
+  box-shadow: inset 0 2px 3px rgba(31, 26, 23, 0.1);
+  transition: background 120ms ease;
+}
+
+.notebook__stat-pip[data-filled='true'] .notebook__stat-mark {
+  background: linear-gradient(
+    180deg,
+    var(--accent-brass),
+    var(--accent-gold)
+  );
+}
+
+.notebook__stat-pip[aria-pressed='true'] {
+  border-color: var(--accent-gold-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-gold) 45%, transparent);
+}
+
+.notebook__stat-pip:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+/* ---------- My Entries saved Fact Cards (T9b-2) ---------- */
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entries .overlay__body {
+  margin-top: 0;
+}
+
+.entries__empty {
+  margin: 0;
+  padding: 18px;
+  border: 2px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.entries__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.entries__card-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.entries__card-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.entries__card-picture[data-card-photo='true'] {
+  object-fit: cover;
+}
+
+.entries__card-medallion {
+  align-self: flex-start;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--border-card);
+  color: var(--ink-secondary);
+  background: var(--surface-sunk);
+  box-shadow: none;
+}
+
+.entries__card-medallion svg {
+  width: 24px;
+  height: 24px;
+  filter: none;
+}
+
+.entries__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.entries__stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.entries__stat-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.entries__pips {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.entries__pip {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunk);
+}
+
+.entries__pip[data-filled='true'] {
+  border-color: var(--accent-gold-ink);
+  background: var(--accent-gold);
+}
+
+.entries__line {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.entries__line-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.entries__line-text {
+  display: block;
+}
+
+.entries__delete {
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: auto;
+  gap: 8px;
+  color: var(--danger-ink);
+}
+
+.entries__delete svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.entries__delete[data-armed='true'] {
+  border-color: var(--danger-ink);
+  background: color-mix(in srgb, var(--danger-ink) 12%, var(--surface-raised));
+}
+
+.entries__drawing-open {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.entries__drawing-open:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+/* T-POLISH12 / T-FIX37b: saved drawing tiles and the big drawing viewer
+   paint the letterbox with the page's own paper color through an inline
+   background, so there are no beige side bars. */
+.entries__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.entries__thumb--blank {
+  background: var(--surface-raised);
+  border-style: dashed;
+}
+
+.entries__card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.entries__card-date {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.drawing-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.drawing-viewer .overlay__body {
+  margin-top: 0;
+}
+
+.drawing-viewer__image {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 520px);
+  object-fit: contain;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.drawing-viewer__image--blank {
+  height: 240px;
+  border-style: dashed;
+}
+
+.drawing-viewer__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.drawing-viewer__btn {
+  width: 100%;
+  min-height: var(--tap);
+  gap: 8px;
+}
+
+.drawing-viewer__btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.drawing-viewer__delete {
+  color: var(--danger-ink);
+}
+
+.drawing-viewer__delete[data-armed='true'] {
+  border-color: var(--danger-ink);
+  background: color-mix(in srgb, var(--danger-ink) 12%, var(--surface-raised));
+}
+
+/* ---------- My Stamps collection (T9c-4a) ---------- */
+
+.stamps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.stamps__count {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.stamps__hint {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.stamps__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 12px 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stamps__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+.stamps__ring {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border: 3px solid var(--surface-card);
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  box-shadow:
+    0 0 0 2px var(--accent-gold),
+    0 4px 8px rgba(31, 26, 23, 0.18);
+}
+
+.stamps__item[data-stamp-earned='false'] .stamps__ring {
+  border: 2px dashed var(--border-card);
+  background: var(--surface-raised);
+  box-shadow: none;
+}
+
+.stamps__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stamps__outline {
+  width: 36px;
+  height: 36px;
+  color: var(--ink-faint);
+}
+
+.stamps__name {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.stamps__item[data-stamp-earned='false'] .stamps__name {
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 900px) {
+  .stamps__list {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 16px 12px;
+  }
+
+  .stamps__ring {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Phone: the drawing page owns the screen. */
+  .panel[data-tab='notebook'] {
+    gap: 10px;
+  }
+}
+
+@media (min-width: 900px) {
+  .notebook__board {
+    display: grid;
+    /* Room for four paper tiles in one row without a lone wrap. */
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .notebook__rail {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .notebook__group {
+    gap: 6px;
+  }
+
+  .notebook__group--actions {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+
+  .notebook__action {
+    flex: 1 1 calc(50% - 3px);
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 8px;
+    font-size: var(--text-sm);
+  }
+
+  .notebook__stage {
+    display: flex;
+  }
+
+  .notebook__canvas {
+    /* Fill the rest of the tablet screen under the topbar, leaving room for
+       the status line, board gap/border and content padding. */
+    height: max(
+      420px,
+      calc(
+        100dvh - var(--topbar-height) - 30px - 24px - 21px - 8px - 4px -
+          var(--wb-safe-bottom)
+      )
+    );
+  }
+
+  .drawing-viewer__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
