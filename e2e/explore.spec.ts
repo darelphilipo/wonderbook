@@ -5507,7 +5507,7 @@ test.describe('WonderBook progress model', () => {
     page,
   }) => {
     await seedKidMode(page);
-    await page.clock.install();
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     await page.goto('/');
 
     const article = animals[0];

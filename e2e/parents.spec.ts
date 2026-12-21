@@ -616,7 +616,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('gate rests for 30 seconds after three wrong answers', async ({
     page,
   }) => {
-    await page.clock.install();
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     await page.goto('/');
 
     const trigger = page.getByRole('button', { name: copy.parents.open });
@@ -708,7 +708,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('a rest saved before the clock moved back never lasts past 30 seconds', async ({
     page,
   }) => {
-    await page.clock.install();
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     // A rest that ends a full day from now, as if the clock was set back a day.
     await page.addInitScript(() => {
       window.localStorage.setItem(
@@ -885,7 +885,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('daily reading log counts minutes with a story open and shows seven bars', async ({
     page,
   }) => {
-    await page.clock.install();
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     await page.goto('/');
 
     const whale = STARTER_ARTICLES.find(
@@ -1231,7 +1231,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('screen-time timer pauses stories after the limit and extra time works right away', async ({
     page,
   }) => {
-    await page.clock.install();
+    // Pin the time so the 16-minute fast-forward can never cross local midnight
+    // and reset the daily total mid-test.
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     await page.goto('/');
 
     await unlockParents(page);
