@@ -8147,6 +8147,55 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('Back steps out of Days Old, My Trophies and a story one level at a time while a new badge waits (T-FIX38c)', async ({
+    page,
+  }) => {
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [animals[0].id]);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+
+    const story = animals[1];
+    await page.locator(`[data-article-open="${story.id}"]`).click();
+    // A covered page is aria-hidden, so keep the reader by its stable class.
+    const reader = page.locator('.reader');
+    await expect(reader).toBeVisible();
+
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await trophies.locator('[data-days-old-open]').click();
+    const days = page.locator('[data-days-old]');
+    await expect(days).toBeVisible();
+
+    // One Back closes only Days Old; My Trophies and the story stay.
+    await page.goBack();
+    await expect(days).toBeHidden();
+    await expect(trophies).toBeVisible();
+    await expect(reader).toBeVisible();
+
+    // The next Back closes only My Trophies; the story and badge stay.
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(badge).toBeVisible();
+
+    // The third Back closes the story and lands back on Explore.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
   test('header star count refreshes when a new quiz star is saved', async ({
     page,
   }) => {

@@ -2247,6 +2247,80 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
   });
 
+  test('Stamps closes on Back one level while a new badge waits (T-FIX38c)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, ['blue-whale']);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    // The earned badge waits quietly while the Notebook is open.
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    await page.locator('[data-notebook-stamps]').click();
+    const stamps = page.getByRole('dialog', {
+      name: copy.notebook.stampsTitle,
+    });
+    await expect(stamps).toBeVisible();
+
+    await page.goBack();
+    await expect(stamps).toBeHidden();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('Make a fact card closes on Back one level while a new badge waits (T-FIX38c)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, ['blue-whale']);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    await page.locator('[data-notebook-card-open]').click();
+    const card = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await expect(card).toBeVisible();
+
+    await page.goBack();
+    await expect(card).toBeHidden();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.cards.v1'),
+      ),
+    ).toBeNull();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
   test('with no finished stories every stamp is a soft outline', async ({
     page,
   }) => {

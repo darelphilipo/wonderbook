@@ -27,7 +27,7 @@
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest survives cold start.
   - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB `wonderbook-notebook` (600px, max 60); `wonderbook.cards.v1`: Fact Cards JSON.
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
-- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints/exits; `Modal`: focus trap, Escape, backdrop, top-only inert, `<- Back`, 56px X; `page` keeps topbar/tabs live.
+- **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints/exits; `Modal`: focus trap, Escape, backdrop, inert; `page` keeps shell live; new badges wait on blocking pop-ups (T-FIX38c).
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
 - **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap, show `N of M` once any story read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeated fact numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.

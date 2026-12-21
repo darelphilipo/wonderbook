@@ -44,6 +44,24 @@ let openModalCount = 0;
 let previousBodyOverflow = '';
 /** Open modals oldest-to-newest so stacked overlays react one level at a time. */
 let openModalStack: OpenModal[] = [];
+const overlayListeners = new Set<() => void>();
+
+/** True while a dimmed dialog or full-screen sheet covers the app shell. */
+export function hasBlockingOverlay(): boolean {
+  return openModalStack.some((modal) => !modal.isPage);
+}
+
+/** Subscribe to dialog stack changes (for delaying badge cards calmly). */
+export function subscribeOverlayChange(listener: () => void): () => void {
+  overlayListeners.add(listener);
+  return () => {
+    overlayListeners.delete(listener);
+  };
+}
+
+function notifyOverlayChange(): void {
+  for (const listener of overlayListeners) listener();
+}
 
 /**
  * Dimmed dialogs and full-screen sheets block the whole app shell as before.
@@ -153,6 +171,7 @@ export function Modal({
     }
     syncAppShellInert();
     syncModalAccessibility();
+    notifyOverlayChange();
     if (panel) panel.focus({ preventScroll: true });
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -202,6 +221,7 @@ export function Modal({
       openModalCount = Math.max(0, openModalCount - 1);
       syncAppShellInert();
       syncModalAccessibility();
+      notifyOverlayChange();
       if (openModalCount === 0) {
         document.body.style.overflow = previousBodyOverflow;
         const opener = openerRef.current;

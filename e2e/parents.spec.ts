@@ -262,6 +262,108 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
   });
 
+  test('Back closes the Lock gate over Explore while a new badge waits (T-FIX38c)', async ({
+    page,
+  }) => {
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [STARTER_ARTICLES[0].id]);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await page.locator('[data-parents-trigger]').click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('Back closes the Lock gate when it opens before a waiting badge mounts (T-FIX38c)', async ({
+    page,
+  }) => {
+    await page.addInitScript((ids) => {
+      if (!window.localStorage.getItem('wonderbook.read.v1')) {
+        window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+      }
+      const probe = window as unknown as { __wbNotebookReads?: number };
+      probe.__wbNotebookReads = 0;
+      const originalGetAll = IDBObjectStore.prototype.getAll;
+      IDBObjectStore.prototype.getAll = function (
+        this: IDBObjectStore,
+        ...args: []
+      ) {
+        const request = originalGetAll.apply(this, args);
+        request.addEventListener('success', () => {
+          probe.__wbNotebookReads = (probe.__wbNotebookReads ?? 0) + 1;
+        });
+        return request;
+      };
+      const openLock = () => {
+        const trigger = document.querySelector<HTMLElement>(
+          '[data-parents-trigger]',
+        );
+        if (!trigger) return false;
+        trigger.click();
+        return true;
+      };
+      const watchForLock = () => {
+        if (openLock()) return;
+        const observer = new MutationObserver(() => {
+          if (openLock()) observer.disconnect();
+        });
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+      };
+      if (document.documentElement) watchForLock();
+      else document.addEventListener('DOMContentLoaded', watchForLock);
+    }, [STARTER_ARTICLES[0].id]);
+
+    await page.goto('/');
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+
+    // Let the async badge check finish while the gate is already open. The
+    // earned badge card must wait instead of mounting on top of the gate.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as unknown as { __wbNotebookReads?: number })
+              .__wbNotebookReads ?? 0,
+        ),
+      )
+      .toBeGreaterThanOrEqual(1);
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }),
+    );
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(
+      page.locator('[data-badge-celebration="first-story"]'),
+    ).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
   test('parents corner lists bundled photo credits as plain text', async ({
     page,
   }, testInfo) => {

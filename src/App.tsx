@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -22,6 +28,10 @@ import {
   rememberExploreScroll,
 } from './components/explorePlace';
 import { FieldNotebook } from './components/FieldNotebook';
+import {
+  hasBlockingOverlay,
+  subscribeOverlayChange,
+} from './components/Modal';
 import { MyTrophies } from './components/MyTrophies';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
@@ -277,10 +287,27 @@ export default function App() {
   // T-FIX26b: saving in the Field Notebook still checks badges on the spot,
   // but the fixed card waits until the kid leaves the Notebook tab so it never
   // covers the drawing tools. Explore and My Trophies show it as before.
-  const currentBadgeId =
+  // T-FIX38c: a badge waiting while a blocking pop-up is open also waits, so a
+  // hidden card can never take the Back step meant for the pop-up. A card that
+  // was already on screen stays put under the pop-up and keeps its place.
+  const blockingOverlayOpen = useSyncExternalStore(
+    subscribeOverlayChange,
+    hasBlockingOverlay,
+  );
+  const badgeCandidate =
     preferences.setupComplete && (activeTab !== 'notebook' || trophiesOpen)
       ? badgeQueue[0]
       : undefined;
+  const shownBadgeRef = useRef<BadgeId | undefined>(undefined);
+  const currentBadgeId =
+    badgeCandidate &&
+    (!blockingOverlayOpen || shownBadgeRef.current === badgeCandidate)
+      ? badgeCandidate
+      : undefined;
+
+  useEffect(() => {
+    shownBadgeRef.current = currentBadgeId;
+  }, [currentBadgeId]);
 
   // Play the milestone earcon once per badge card. The card is only marked as
   // seen in `dismissBadge` (T-FIX40), so a card the kid never got to close
