@@ -31,6 +31,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { syllable } from 'syllable';
+
 function parseRoot() {
   const index = process.argv.indexOf('--root');
   if (index >= 0 && process.argv[index + 1]) {
@@ -268,13 +270,7 @@ function countSentences(text) {
 function countSyllables(word) {
   const clean = word.toLowerCase().replace(/[^a-z]/g, '');
   if (!clean) return 1;
-  if (clean.length <= 3) return 1;
-  let groups = clean
-    .replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '')
-    .replace(/^y/, '')
-    .match(/[aeiouy]{1,2}/g);
-  const count = groups ? groups.length : 1;
-  return Math.max(1, count);
+  return Math.max(1, syllable(clean));
 }
 
 /** Flesch-Kincaid Grade Level. */
