@@ -354,6 +354,8 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const cardSavedRef = useRef<HTMLParagraphElement | null>(null);
+  const lastBrushRef = useRef<'thin' | 'medium' | 'thick'>('medium');
   const draftRef = useRef<Stroke | null>(null);
   const firstSaveRef = useRef(true);
   const pageRef = useRef(page);
@@ -406,6 +408,16 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     },
     [],
   );
+
+  /** T-FIX37a: bring the "Card saved." line into view after the form closes. */
+  useEffect(() => {
+    if (!cardSaved) return;
+    // Wait one frame so the closed dialog has handed scrolling back to the page.
+    const frame = window.requestAnimationFrame(() => {
+      cardSavedRef.current?.scrollIntoView({ block: 'center', inline: 'nearest' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [cardSaved]);
 
   const closeCard = useCallback(() => {
     setCardError(false);
@@ -711,13 +723,16 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     playSound('tap');
     void hapticTap();
     setColor(value);
-    // A color pick while erasing or sketching switches back to a brush.
-    if (tool === 'eraser' || tool === 'sketch') setTool('medium');
+    // A color pick while erasing or sketching goes back to the last brush size.
+    if (tool === 'eraser' || tool === 'sketch') setTool(lastBrushRef.current);
   };
 
   const pickTool = (next: Tool) => {
     playSound('tap');
     void hapticTap();
+    if (next === 'thin' || next === 'medium' || next === 'thick') {
+      lastBrushRef.current = next;
+    }
     setTool(next);
   };
 
@@ -790,6 +805,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     setCardPreview(preview);
     setUseDrawing(preview !== '');
     setCardError(false);
+    setCardSaved(false);
     setCardOpen(true);
   };
 
@@ -809,7 +825,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   };
 
   const saveCard = async () => {
-    if (!cardName.trim() || savingCardRef.current) return;
+    if (!cardName.trim() || !cardFact.trim() || savingCardRef.current) return;
     savingCardRef.current = true;
     setCardError(false);
     const current = pageRef.current;
@@ -867,6 +883,14 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const strokeCount = page.strokes.length;
   const currentPaperId =
     PAPERS.find((entry) => entry.value === page.paper)?.id ?? 'cream';
+  const canSaveCard = Boolean(cardName.trim() && cardFact.trim());
+  const cardSaveHint = canSaveCard
+    ? ''
+    : !cardName.trim() && !cardFact.trim()
+      ? copy.notebook.cardMissingBoth
+      : !cardName.trim()
+        ? copy.notebook.cardMissingName
+        : copy.notebook.cardMissingFact;
 
   return (
     <div
@@ -1128,6 +1152,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
 
       {cardSaved && (
         <p
+          ref={cardSavedRef}
           className="notebook__card-saved"
           role="status"
           data-notebook-card-status="saved"
@@ -1316,10 +1341,19 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
                 type="submit"
                 className="wb-btn wb-btn--gold notebook__confirm-btn"
                 data-notebook-card-save
-                disabled={!cardName.trim()}
+                disabled={!canSaveCard}
               >
                 {copy.notebook.cardSave}
               </button>
+              {!canSaveCard && (
+                <p
+                  className="notebook__field-hint"
+                  data-notebook-card-hint
+                  aria-live="polite"
+                >
+                  {cardSaveHint}
+                </p>
+              )}
               <button
                 type="button"
                 className="wb-btn wb-btn--ghost notebook__confirm-btn"

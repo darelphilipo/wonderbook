@@ -6235,6 +6235,7 @@ test.describe('WonderBook progress model', () => {
     });
     await expect(cardForm).toBeVisible();
     await page.locator('[data-notebook-card-name]').fill('Snow Leopard');
+    await page.locator('[data-notebook-card-fact]').fill('It leaps on rocks.');
     await page.locator('[data-notebook-card-save]').click();
     await expect(cardForm).toBeHidden();
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);

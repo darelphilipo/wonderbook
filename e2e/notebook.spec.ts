@@ -1459,6 +1459,122 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(afterReload.cards[0].title).toBe('Snow Leopard');
   });
 
+  test('disabled Save card is faded, names what is missing and needs a fun fact', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await page.locator('[data-notebook-card-open]').click();
+    await expect(dialog).toBeVisible();
+
+    const save = page.locator('[data-notebook-card-save]');
+    const hint = page.locator('[data-notebook-card-hint]');
+    await expect(save).toBeDisabled();
+    await expect(hint).toHaveText(copy.notebook.cardMissingBoth);
+
+    const look = await save.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { opacity: Number(style.opacity), shadow: style.boxShadow };
+    });
+    expect(look.opacity).toBeLessThanOrEqual(0.6);
+    expect(look.shadow).toBe('none');
+
+    const form = page.locator('[data-notebook-card-form]');
+    const name = page.locator('[data-notebook-card-name]');
+    const fact = page.locator('[data-notebook-card-fact]');
+
+    // A name alone is not enough: the Save card stays off and a submit still
+    // cannot save the card.
+    await name.fill('Snow Leopard');
+    await expect(save).toBeDisabled();
+    await expect(hint).toHaveText(copy.notebook.cardMissingFact);
+    await form.evaluate((node) => (node as HTMLFormElement).requestSubmit());
+    await expect(dialog).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.cards.v1'),
+      ),
+    ).toBeNull();
+
+    await fact.fill('   ');
+    await expect(save).toBeDisabled();
+    await expect(hint).toHaveText(copy.notebook.cardMissingFact);
+
+    await fact.fill('It can leap far across the rocks.');
+    await expect(save).toBeEnabled();
+    await expect(hint).toHaveCount(0);
+
+    await name.fill('   ');
+    await expect(save).toBeDisabled();
+    await expect(hint).toHaveText(copy.notebook.cardMissingName);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
+  test('Card saved. scrolls into view after saving', async ({ page }) => {
+    await openNotebook(page);
+    await page.locator('[data-notebook-card-open]').click();
+    await page.locator('[data-notebook-card-name]').fill('Snow Leopard');
+    await page
+      .locator('[data-notebook-card-fact]')
+      .fill('It can leap far across the rocks.');
+    await page.locator('[data-notebook-card-save]').click();
+
+    const saved = page.locator('[data-notebook-card-status]');
+    await expect(saved).toBeVisible();
+    await expect(saved).toHaveText(copy.notebook.cardSaved);
+    await expect
+      .poll(() =>
+        saved.evaluate((node) => {
+          const box = node.getBoundingClientRect();
+          const middle = document.elementFromPoint(
+            box.left + box.width / 2,
+            box.top + box.height / 2,
+          );
+          return (
+            box.top >= 0 &&
+            box.bottom <= window.innerHeight &&
+            (middle === node || (middle !== null && node.contains(middle)))
+          );
+        }),
+      )
+      .toBe(true);
+  });
+
+  test('a color goes back to the last brush size after Eraser or Sketch', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const thick = page.locator('[data-notebook-brush="thick"]');
+    const eraser = page.locator('[data-notebook-brush="eraser"]');
+    const sketch = page.locator('[data-notebook-brush="sketch"]');
+    const blue = page.locator('[data-notebook-color="blue"]');
+    const red = page.locator('[data-notebook-color="red"]');
+
+    await thick.click();
+    await expect(thick).toHaveAttribute('aria-pressed', 'true');
+
+    await eraser.click();
+    await expect(eraser).toHaveAttribute('aria-pressed', 'true');
+    await expect(thick).toHaveAttribute('aria-pressed', 'false');
+
+    await blue.click();
+    await expect(blue).toHaveAttribute('aria-pressed', 'true');
+    await expect(eraser).toHaveAttribute('aria-pressed', 'false');
+    await expect(thick).toHaveAttribute('aria-pressed', 'true');
+
+    await sketch.click();
+    await expect(sketch).toHaveAttribute('aria-pressed', 'true');
+    await red.click();
+    await expect(red).toHaveAttribute('aria-pressed', 'true');
+    await expect(sketch).toHaveAttribute('aria-pressed', 'false');
+    await expect(thick).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('the fact card close X never covers the form while scrolling', async ({
     page,
   }) => {
@@ -1723,6 +1839,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(preview).toHaveAttribute('data-enabled', 'true');
 
     await page.locator('[data-notebook-card-name]').fill('My Dino');
+    await page
+      .locator('[data-notebook-card-fact]')
+      .fill('It has big teeth.');
     await page.locator('[data-notebook-card-save]').click();
     await expect(dialog).toBeHidden();
 
@@ -1758,6 +1877,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-checked', 'false');
     await page.locator('[data-notebook-card-name]').fill('Dino Ref');
+    await page
+      .locator('[data-notebook-card-fact]')
+      .fill('It has big teeth.');
     await page.locator('[data-notebook-card-save]').click();
     await expect(dialog).toBeHidden();
     const storedBoth = await page.evaluate(() =>

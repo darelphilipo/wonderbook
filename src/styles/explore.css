@@ -2587,16 +2587,6 @@
   height: 22px;
 }
 
-.notebook__action:disabled {
-  opacity: 0.45;
-  cursor: default;
-  box-shadow: 0 4px 0 var(--lip-card);
-}
-
-.notebook__action:disabled:active {
-  transform: none;
-}
-
 .notebook button:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 3px;

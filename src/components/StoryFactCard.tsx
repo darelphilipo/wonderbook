@@ -54,6 +54,13 @@ export function StoryFactCard({
   const placeholders = copy.explore.factCardPlaceholders[article.category];
   const factLeft = FACT_MAX_LENGTH - fact.length;
   const canSave = Boolean(name.trim() && fact.trim());
+  const saveHint = canSave
+    ? ''
+    : !name.trim() && !fact.trim()
+      ? copy.notebook.cardMissingBoth
+      : !name.trim()
+        ? copy.notebook.cardMissingName
+        : copy.notebook.cardMissingFact;
 
   const pickFact = (next: string) => {
     playSound('tap');
@@ -299,6 +306,15 @@ export function StoryFactCard({
           >
             {copy.explore.factCardSave}
           </button>
+          {!canSave && (
+            <p
+              className="notebook__field-hint"
+              data-story-fact-card-hint
+              aria-live="polite"
+            >
+              {saveHint}
+            </p>
+          )}
           <button
             type="button"
             className="wb-btn wb-btn--ghost notebook__confirm-btn"

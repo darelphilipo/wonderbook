@@ -177,6 +177,38 @@ button {
   box-shadow: 0 1px 0 var(--lip-card);
 }
 
+/* T-FIX37a: disabled buttons look faded and flat so a kid never taps a dead
+   button. Shared by every .wb-btn variant. */
+.wb-btn:disabled,
+.wb-btn[aria-disabled='true'],
+.button-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+
+.wb-btn:disabled:active,
+.wb-btn[aria-disabled='true']:active,
+.wb-btn--gold:disabled:active,
+.wb-btn--ghost:disabled:active,
+.button-primary:disabled:active {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wb-btn:disabled:hover,
+  .button-primary:disabled:hover {
+    filter: none;
+  }
+
+  .wb-btn--ghost:disabled:hover {
+    background: var(--surface-card);
+  }
+}
+
 .button-primary {
   width: 100%;
 }
