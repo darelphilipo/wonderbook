@@ -8,7 +8,6 @@ import {
 } from '../src/content/progress';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
-import discoveryAttribution from '../public/media/discovery/attribution.json' with { type: 'json' };
 import manifest from '../content/manifest.json' with { type: 'json' };
 import {
   PHONE,
@@ -415,17 +414,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const summary = credits.locator('[data-parents-credits-summary]');
     await expect(summary).toContainText(copy.parents.creditsTitle);
     expect(copy.parents.creditsTitle).toBe('Photo & Media Credits');
-    expect(creditRequests).toHaveLength(2);
+    expect(creditRequests).toHaveLength(1);
     expect(creditRequests.some((url) => url.includes('/media/articles/'))).toBe(
-      true,
-    );
-    expect(creditRequests.some((url) => url.includes('/media/discovery/'))).toBe(
       true,
     );
 
     // Credits stay collapsed in one quiet accordion until a grown-up opens it.
     const items = credits.locator('[data-photo-credit]');
-    await expect(items).toHaveCount(attribution.length + 1);
+    await expect(items).toHaveCount(attribution.length);
     const isOpen = () =>
       credits.evaluate((node) => (node as HTMLDetailsElement).open);
     expect(await isOpen()).toBe(false);
@@ -434,10 +430,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await summary.click();
     expect(await isOpen()).toBe(true);
     await expect(items.first()).toBeVisible();
-    await expect(summary).toContainText(String(attribution.length + 1));
+    await expect(summary).toContainText(
+      copy.parents.creditsCount.replace('{count}', String(attribution.length)),
+    );
 
-    // Every bundled photo plate plus the Discovery hero is credited with a
-    // clean story title (no raw Wikimedia file names) plus author and license.
+    // Every bundled photo plate is credited with a clean story title (no raw
+    // Wikimedia file names) plus author and license.
     for (const credit of attribution) {
       const item = credits.locator(
         `[data-photo-credit="${credit.article}"]`,
@@ -449,12 +447,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await expect(item).toContainText(credit.author);
       await expect(item).toContainText(credit.license);
     }
-    const discoveryCredit = credits.locator(
-      '[data-photo-credit="blue-marble"]',
+    const creditedIds = await items.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('data-photo-credit')),
     );
-    await expect(discoveryCredit).toContainText(copy.discovery.storyTitle);
-    await expect(discoveryCredit).toContainText(discoveryAttribution.author);
-    await expect(discoveryCredit).toContainText(discoveryAttribution.license);
+    expect(new Set(creditedIds)).toEqual(
+      new Set(attribution.map((credit) => credit.article)),
+    );
 
     for (const rawName of [
       'Bluewhale877',
@@ -513,9 +511,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         b.y + b.height <= a.y
       );
     expect(overlaps(backBox!, lastCreditBox!)).toBe(false);
-    await expect(
-      credits.locator('[data-photo-credit="blue-marble"]'),
-    ).toBeVisible();
+    await expect(items.last()).toBeVisible();
 
     // Android / browser Back still closes the unlocked Parents' Corner.
     await page.goBack();
@@ -607,7 +603,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(credits).toBeVisible();
     await credits.locator('[data-parents-credits-summary]').click();
     const items = credits.locator('[data-photo-credit]');
-    await expect(items).toHaveCount(attribution.length + 1);
+    await expect(items).toHaveCount(attribution.length);
     await expect(
       credits.locator('[data-photo-credit="broken-plate"]'),
     ).toHaveCount(0);

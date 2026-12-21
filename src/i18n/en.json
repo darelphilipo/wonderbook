@@ -496,8 +496,7 @@
   },
   "discovery": {
     "eyebrow": "Today's Discovery",
-    "cta": "Read story",
-    "storyTitle": "Our Blue Marble"
+    "cta": "Read story"
   },
   "timeUp": {
     "eyebrow": "Reading time",

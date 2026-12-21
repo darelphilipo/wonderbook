@@ -2717,7 +2717,7 @@
 
 .notebook__card-error {
   margin: 0;
-  color: var(--danger-ink, #b42318);
+  color: var(--danger-ink);
   font-size: var(--text-base);
   font-weight: 700;
 }
@@ -2967,7 +2967,7 @@
   min-height: var(--tap);
   margin-top: auto;
   gap: 8px;
-  color: var(--danger-ink, #b42318);
+  color: var(--danger-ink);
 }
 
 .entries__delete svg {
@@ -2977,8 +2977,8 @@
 }
 
 .entries__delete[data-armed='true'] {
-  border-color: var(--danger-ink, #b42318);
-  background: color-mix(in srgb, var(--danger-ink, #b42318) 12%, var(--surface-raised));
+  border-color: var(--danger-ink);
+  background: color-mix(in srgb, var(--danger-ink) 12%, var(--surface-raised));
 }
 
 .entries__drawing-open {
@@ -3084,12 +3084,12 @@
 }
 
 .drawing-viewer__delete {
-  color: var(--danger-ink, #b42318);
+  color: var(--danger-ink);
 }
 
 .drawing-viewer__delete[data-armed='true'] {
-  border-color: var(--danger-ink, #b42318);
-  background: color-mix(in srgb, var(--danger-ink, #b42318) 12%, var(--surface-raised));
+  border-color: var(--danger-ink);
+  background: color-mix(in srgb, var(--danger-ink) 12%, var(--surface-raised));
 }
 
 /* ---------- My Stamps collection (T9c-4a) ---------- */

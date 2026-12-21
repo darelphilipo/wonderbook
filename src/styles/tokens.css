@@ -23,6 +23,8 @@
   --accent-gold-ink: #876525;
   --accent-brass: #f4b942;
   --accent-brass-deep: #b8860b;
+  /* Dark ink for delete and error text (5.7:1 on sunk parchment). */
+  --danger-ink: #b42318;
   /* Dark ink for icons/labels that sit on a solid brass fill (9.8:1). */
   --ink-on-gold: #1f1912;
 
@@ -119,4 +121,5 @@
   --accent-gold-ink: #fbbf24;
   --accent-brass: #fbbf24;
   --accent-brass-deep: #d97706;
+  --danger-ink: #fca5a5;
 }

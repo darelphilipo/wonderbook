@@ -42,7 +42,7 @@
 - **My saves & Stamps (T-FIX37b):** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Page pin:** Card-linked pages survive the 60-page trim; deleting a linked drawing warns first and clears its card picture.
 - **Fill & Redraw:** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.
-- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; credits `Story text` (60, CC BY-SA 4.0).
+- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset; credits 60 story photos (no old Earth file) + `Story text` (60, CC BY-SA 4.0); `--danger-ink` token used for delete/error text.
 - **Reading Log & Timer:** `useReadingTime` re-reads day on start/focus, `forceTimeUp`; Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens; future date resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips the last story).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from `All about me`.

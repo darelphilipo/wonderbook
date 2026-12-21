@@ -761,6 +761,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await remove.click();
     await expect(remove).toHaveAttribute('data-armed', 'true');
     await expect(remove).toContainText(copy.notebook.deleteDrawingConfirm);
+    await expect
+      .poll(() => remove.evaluate((node) => getComputedStyle(node).color))
+      .toBe('rgb(180, 35, 24)');
 
     // Back closes the viewer and never deletes the drawing.
     await page.goBack();
@@ -1745,6 +1748,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await deleteSnow.click();
     await expect(deleteSnow).toHaveAttribute('data-armed', 'true');
     await expect(deleteSnow).toContainText(copy.notebook.deleteCardConfirm);
+    await expect
+      .poll(() => deleteSnow.evaluate((node) => getComputedStyle(node).color))
+      .toBe('rgb(180, 35, 24)');
     await expect(snow).toBeVisible();
 
     await deleteWhale.click();

@@ -78,7 +78,6 @@ function lockSecondsLeft(lockedUntil: number): number {
 }
 
 const ARTICLES_CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
-const DISCOVERY_CREDITS_URL = `${import.meta.env.BASE_URL}media/discovery/attribution.json`;
 
 /** Story titles keep the credit list quiet; raw Wikimedia file names stay out. */
 const STORY_TITLES = new Map(
@@ -86,7 +85,6 @@ const STORY_TITLES = new Map(
 );
 
 function creditStoryTitle(credit: PhotoCredit): string {
-  if (credit.article === 'blue-marble') return copy.discovery.storyTitle;
   return STORY_TITLES.get(credit.article) ?? credit.article;
 }
 
@@ -265,19 +263,10 @@ export function ParentsGate({
 
     const loadCredits = async () => {
       try {
-        const responses = await Promise.all([
-          fetch(ARTICLES_CREDITS_URL),
-          fetch(DISCOVERY_CREDITS_URL),
-        ]);
-        for (const response of responses) {
-          if (!response.ok) throw new Error(`Credits ${response.status}`);
-        }
-        const creditPayloads: unknown[] = await Promise.all(
-          responses.map((response) => response.json()),
-        );
-        const [articlesData, discoveryData] = creditPayloads;
-        if (!Array.isArray(articlesData)) throw new Error('Credits format');
-        const rawCredits: unknown[] = [...articlesData, discoveryData];
+        const response = await fetch(ARTICLES_CREDITS_URL);
+        if (!response.ok) throw new Error(`Credits ${response.status}`);
+        const rawCredits: unknown = await response.json();
+        if (!Array.isArray(rawCredits)) throw new Error('Credits format');
         // One bad entry must never hide the valid photo credits around it.
         const parsed = rawCredits
           .map(toPhotoCredit)
