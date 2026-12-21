@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-ARCH3b (Split ExploreShelf):** Do after T-ARCH3a. Refactor only: no change to copy, CSS classes, `data-*` attributes or behavior, and existing tests change only their imports. `src/components/ExploreShelf.tsx` holds the whole Explore screen, the story reader and the quiz. Move `ArticleReader` (with `StoryHistoryStep`) into `src/components/ArticleReader.tsx`, `QuickQuiz` and `shuffleChoices` into `src/components/QuickQuiz.tsx`, and the plain text helpers (`photoFocusStyle`, `numberTokens`, `normalizedWords`, `factsWithoutSizeRepeats`) into `src/content/articleText.ts`. ExploreShelf keeps search, shelves and cards. Run `e2e/explore.spec.ts`.
 - [ ] **T-ARCH3c (Split Parents' Corner & One Credits Loader):** Do after T-ARCH3b. Refactor only: no change to copy, CSS classes, `data-*` attributes or behavior, and existing tests change only their imports. `src/components/ParentsGate.tsx` is 985 lines (gate, reading log, screen-time timer, credits, privacy, reset) and will pass 1,000 when T11 adds more. Move the reading log, screen-time and credits panels into their own components next to it. `ParentsGate.tsx` and `PhotoLightbox.tsx` each `fetch` `attribution.json` themselves: add one cached loader in `src/content/attribution.ts` and use it in both. Run `e2e/parents.spec.ts` and the photo zoom tests in `e2e/explore.spec.ts`.
 - [ ] **T-ARCH3d (Split explore.css by Feature):** Do after T-ARCH3c. `src/styles/explore.css` is 3,905 lines (64% of all CSS) and holds Explore, reader, quiz, lightbox, Days Old, Notebook, My saves, stamps, badge card and Trophies. Move each feature's rules, unchanged and in the same order, into `explore.css`, `reader.css`, `notebook.css` and `trophies.css`, imported in the same order so the cascade stays the same. Before moving, save the computed styles of the main elements on Explore, a story, the Notebook, My saves and My Trophies on phone and tablet; after moving, check they are identical. No rule may change. `npm run build` and `e2e/design-rules.spec.ts` pass.
 - [ ] **T-ARCH5 (Badge Card Asks Modal, Not the Page):** Do after T-ARCH3d. `BadgeCelebration.tsx` finds open dialogs with `document.querySelector('.overlay:not(.overlay--page)')`. Export a small `hasBlockingOverlay()` from `src/components/Modal.tsx` (read from its existing `openModalStack`) and use it there instead. Do not merge `openModalStack` with the Back stack in `useOverlayHistory.ts`: that part is heavily tested and has no open bug. Run the badge and Back tests in `e2e/explore.spec.ts`.
@@ -61,6 +60,8 @@
 - [ ] **T-CU2d (Write: Kids Around the World, 40 Stories):** Do after T-CU2c. Same steps and Handoff line as T-CU2a (with `/40`), for `world-wonders-countries`, following the T-CU0 respect and photo rules. Every country story has its `If you were a kid in ...` part.
 
 ## Done
+
+- [x] **T-ARCH3b:** Split ExploreShelf (1972 to 1019 lines) into ArticleReader, QuickQuiz and articleText helpers; same copy/markup; explore spec 221 pass.
 
 - [x] **T-ARCH3a:** Split `FieldNotebook.tsx` (1001 to 671 lines) into plain `notebookCanvas.ts` draw/fill/thumbnail helpers and `NotebookTools.tsx` tool rail; same markup; notebook spec 79 pass.
 
