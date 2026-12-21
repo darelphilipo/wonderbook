@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-ARCH3c (Split Parents' Corner & One Credits Loader):** Do after T-ARCH3b. Refactor only: no change to copy, CSS classes, `data-*` attributes or behavior, and existing tests change only their imports. `src/components/ParentsGate.tsx` is 985 lines (gate, reading log, screen-time timer, credits, privacy, reset) and will pass 1,000 when T11 adds more. Move the reading log, screen-time and credits panels into their own components next to it. `ParentsGate.tsx` and `PhotoLightbox.tsx` each `fetch` `attribution.json` themselves: add one cached loader in `src/content/attribution.ts` and use it in both. Run `e2e/parents.spec.ts` and the photo zoom tests in `e2e/explore.spec.ts`.
 - [ ] **T-ARCH3d (Split explore.css by Feature):** Do after T-ARCH3c. `src/styles/explore.css` is 3,905 lines (64% of all CSS) and holds Explore, reader, quiz, lightbox, Days Old, Notebook, My saves, stamps, badge card and Trophies. Move each feature's rules, unchanged and in the same order, into `explore.css`, `reader.css`, `notebook.css` and `trophies.css`, imported in the same order so the cascade stays the same. Before moving, save the computed styles of the main elements on Explore, a story, the Notebook, My saves and My Trophies on phone and tablet; after moving, check they are identical. No rule may change. `npm run build` and `e2e/design-rules.spec.ts` pass.
 - [ ] **T-ARCH5 (Badge Card Asks Modal, Not the Page):** Do after T-ARCH3d. `BadgeCelebration.tsx` finds open dialogs with `document.querySelector('.overlay:not(.overlay--page)')`. Export a small `hasBlockingOverlay()` from `src/components/Modal.tsx` (read from its existing `openModalStack`) and use it there instead. Do not merge `openModalStack` with the Back stack in `useOverlayHistory.ts`: that part is heavily tested and has no open bug. Run the badge and Back tests in `e2e/explore.spec.ts`.
 - [ ] **T-ARCH4 (Checks That Keep the Code Clean):** Do after T-ARCH3b. (1) Add `jscpd` as a dev dependency and run it in `npm run build` on `src/` (min 8 lines, 60 tokens) with `--threshold 1`, so copy-paste over 1% fails the build (it is about 0.4% today and lower after T-ARCH1a). (2) Add a test in `e2e/smoke.spec.ts` that reads every file under `src/components/` and fails if one is over 1000 lines, or if a file under `src/styles/` is over 1500 lines, or if a file under `src/components/` calls `fetch(`. (3) Add `madge` as a dev dependency and run `madge --circular --extensions ts,tsx src` in `npm run build`, so two files that import each other fail the build (there are none today; the T-ARCH moves are when one could appear). Do not change app code in this task; if a check fails, add a T-ARCH task for it instead.
@@ -60,6 +59,8 @@
 - [ ] **T-CU2d (Write: Kids Around the World, 40 Stories):** Do after T-CU2c. Same steps and Handoff line as T-CU2a (with `/40`), for `world-wonders-countries`, following the T-CU0 respect and photo rules. Every country story has its `If you were a kid in ...` part.
 
 ## Done
+
+- [x] **T-ARCH3c:** Split Parents' Corner into `ReadingLogPanel`, `ScreenTimePanel` and `CreditsPanel`; shared cached `loadAttribution()` for Credits and PhotoLightbox; parents 52 + photo zoom 2 pass.
 
 - [x] **T-ARCH3b:** Split ExploreShelf (1972 to 1019 lines) into ArticleReader, QuickQuiz and articleText helpers; same copy/markup; explore spec 221 pass.
 

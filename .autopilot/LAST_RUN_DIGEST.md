@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #243
-- **Timestamp (UTC):** 2026-12-21T19:10:32.806Z
-- **Outcome:** `main` | **Duration:** 470s | **Exit:** 0
+# WonderBook Last Run Digest — Run #244
+- **Timestamp (UTC):** 2026-12-21T19:20:57.495Z
+- **Outcome:** `main` | **Duration:** 216s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 60 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -9,8 +9,10 @@
 M .autopilot/state.json
  M CONTEXT.md
  M TASKS.md
- M src/components/ExploreShelf.tsx
-?? src/components/ArticleReader.tsx
-?? src/components/QuickQuiz.tsx
-?? src/content/articleText.ts
+ M src/components/ParentsGate.tsx
+ M src/components/PhotoLightbox.tsx
+?? src/components/CreditsPanel.tsx
+?? src/components/ReadingLogPanel.tsx
+?? src/components/ScreenTimePanel.tsx
+?? src/content/attribution.ts
 ```

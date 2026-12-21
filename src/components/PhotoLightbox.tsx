@@ -11,6 +11,7 @@ import {
   type ExploreArticle,
 } from '../content/explore';
 import { copy, format } from '../i18n';
+import { loadAttribution } from '../content/attribution';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
 
@@ -20,8 +21,6 @@ const DOUBLE_TAP_MS = 320;
 const DOUBLE_TAP_DISTANCE = 32;
 /** Small finger or mouse wobble still counts as a tap, not a pan. */
 const TAP_SLOP = 10;
-
-const ARTICLES_CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
 
 type View = {
   scale: number;
@@ -119,9 +118,7 @@ export function PhotoLightbox({
 
     const loadCredit = async () => {
       try {
-        const response = await fetch(ARTICLES_CREDITS_URL);
-        if (!response.ok) return;
-        const data: unknown = await response.json();
+        const data = await loadAttribution();
         const match = findCredit(data, article);
         if (!cancelled && match) setCredit(match);
       } catch {

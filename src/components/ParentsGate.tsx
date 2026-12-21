@@ -1,18 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
-import { STARTER_ARTICLES } from '../content/explore';
-import { STORY_TEXT_CREDITS } from '../content/storyCredits';
-import {
-  calculateProgress,
-  evaluateBadges,
-  loadBadgeDates,
-  loadProgressSnapshot,
-  visibleBadges,
-} from '../content/progress';
+import { CreditsPanel } from './CreditsPanel';
+import { ReadingLogPanel } from './ReadingLogPanel';
+import { ScreenTimePanel } from './ScreenTimePanel';
 import {
   READING_LEVELS,
   TEXT_SIZES,
@@ -25,12 +19,8 @@ import {
   loadGateState,
   saveGateState,
 } from '../storage/gate';
-import { readingLogLastDays } from '../storage/readingLog';
 import { clearAllWonderBookData } from '../storage/reset';
-import {
-  SCREEN_TIME_LIMITS,
-  type ScreenTimeLimit,
-} from '../storage/screenTime';
+import type { ScreenTimeLimit } from '../storage/screenTime';
 
 type Challenge = {
   a: number;
@@ -46,26 +36,9 @@ function createChallenge(): Challenge {
   return { a, b, answer: a * b };
 }
 
-type PhotoCredit = {
-  article: string;
-  title: string;
-  author: string;
-  license: string;
-};
-
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
   textSize?: TextSize;
-};
-
-type ParentsSummary = {
-  badgesEarned: number;
-  badgeTotal: number;
-  stories: number;
-  stars: number;
-  cards: number;
-  drawings: number;
-  days: number;
 };
 
 /** Wrong answers allowed before the gate rests, and how long it stays shut. */
@@ -75,42 +48,6 @@ const MAX_WRONG_TRIES = 3;
 function lockSecondsLeft(lockedUntil: number): number {
   const msLeft = lockedUntil - Date.now();
   return msLeft > 0 ? Math.ceil(msLeft / 1000) : 0;
-}
-
-const ARTICLES_CREDITS_URL = `${import.meta.env.BASE_URL}media/articles/attribution.json`;
-
-/** Story titles keep the credit list quiet; raw Wikimedia file names stay out. */
-const STORY_TITLES = new Map(
-  STARTER_ARTICLES.map((article) => [article.id, article.title]),
-);
-
-function creditStoryTitle(credit: PhotoCredit): string {
-  return STORY_TITLES.get(credit.article) ?? credit.article;
-}
-
-function toPhotoCredit(raw: unknown): PhotoCredit | null {
-  if (!raw || typeof raw !== 'object') return null;
-  const record = raw as Record<string, unknown>;
-  if (
-    typeof record.title !== 'string' ||
-    typeof record.author !== 'string' ||
-    typeof record.license !== 'string'
-  ) {
-    return null;
-  }
-  const article =
-    typeof record.article === 'string'
-      ? record.article
-      : typeof record.file === 'string'
-        ? (record.file.split('/').pop()?.replace(/\.[^.]+$/, '') ?? '')
-        : '';
-  if (!article) return null;
-  return {
-    article,
-    title: record.title,
-    author: record.author,
-    license: record.license,
-  };
 }
 
 type ParentsGateProps = {
@@ -159,60 +96,14 @@ export function ParentsGate({
       : 0;
   });
   const [unlocked, setUnlocked] = useState(false);
-  const [credits, setCredits] = useState<PhotoCredit[] | null>(null);
-  const [creditsError, setCreditsError] = useState(false);
   const [resetArmed, setResetArmed] = useState(false);
   const [resetError, setResetError] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [attributionOpen, setAttributionOpen] = useState(false);
-  const [summary, setSummary] = useState<ParentsSummary | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const keepDataRef = useRef<HTMLButtonElement>(null);
 
   const locked = lockedUntil !== null;
-
-  // Read the 7-day log only once the gate is solved; nothing loads before.
-  const logDays = useMemo(
-    () => (unlocked ? readingLogLastDays(7) : []),
-    [unlocked],
-  );
-
-  // Badge and stats summary is read-only: no badge dates are saved here.
-  useEffect(() => {
-    if (!unlocked) {
-      setSummary(null);
-      return;
-    }
-    let cancelled = false;
-    const loadSummary = async () => {
-      const stats = calculateProgress(await loadProgressSnapshot());
-      const visible = visibleBadges(
-        evaluateBadges(stats, loadBadgeDates()),
-      );
-      if (cancelled) return;
-      setSummary({
-        badgesEarned: visible.earned,
-        badgeTotal: visible.total,
-        stories: stats.stories.total,
-        stars: stats.quizStars,
-        cards: stats.factCards,
-        drawings: stats.drawings,
-        days: stats.daysExplored,
-      });
-    };
-    void loadSummary().catch(() => {
-      if (!cancelled) setSummary(null);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [unlocked]);
-  const logToday = logDays.length > 0 ? logDays[logDays.length - 1] : null;
-  const logMaxMinutes = Math.max(1, ...logDays.map((day) => day.minutes));
-  const remainingMinutes =
-    screenLimit > 0
-      ? Math.max(0, Math.ceil((screenLimit * 60 - usedSeconds) / 60))
-      : 0;
 
   // Count down the short rest after repeated wrong answers, then let the
   // grown-up try a fresh sum.
@@ -232,36 +123,6 @@ export function ParentsGate({
     const timer = window.setInterval(tick, 250);
     return () => window.clearInterval(timer);
   }, [lockedUntil]);
-
-  useEffect(() => {
-    // Bundled local JSON only, and only after the gate is solved so credits
-    // never load while the locked gate is on screen.
-    if (!unlocked) return;
-    let cancelled = false;
-
-    const loadCredits = async () => {
-      try {
-        const response = await fetch(ARTICLES_CREDITS_URL);
-        if (!response.ok) throw new Error(`Credits ${response.status}`);
-        const rawCredits: unknown = await response.json();
-        if (!Array.isArray(rawCredits)) throw new Error('Credits format');
-        // One bad entry must never hide the valid photo credits around it.
-        const parsed = rawCredits
-          .map(toPhotoCredit)
-          .filter((credit): credit is PhotoCredit => credit !== null);
-        if (parsed.length === 0) throw new Error('Credits format');
-        if (cancelled) return;
-        setCredits(parsed);
-      } catch {
-        if (!cancelled) setCreditsError(true);
-      }
-    };
-
-    void loadCredits();
-    return () => {
-      cancelled = true;
-    };
-  }, [unlocked]);
 
   useEffect(() => {
     if (resetArmed) keepDataRef.current?.focus();
@@ -461,236 +322,15 @@ export function ParentsGate({
               <p className="parents-prefs__saved">{copy.parents.saved}</p>
             </div>
 
-            <section
-              className="parents-log"
-              data-parents-log
-              aria-labelledby="parents-log-title"
-            >
-              <h3 className="parents-log__title" id="parents-log-title">
-                {copy.parents.readingLogTitle}
-              </h3>
-              <p className="parents-log__body">{copy.parents.readingLogBody}</p>
-              <p className="parents-log__today" data-parents-log-today>
-                {format(copy.parents.readingLogToday, {
-                  minutes: logToday?.minutes ?? 0,
-                })}
-              </p>
-              <ul className="parents-log__bars">
-                {logDays.map((day) => {
-                  const dayName = copy.parents.readingLogDays[day.dayIndex];
-                  const height =
-                    day.minutes > 0
-                      ? Math.max(8, Math.round((day.minutes / logMaxMinutes) * 100))
-                      : 4;
-                  return (
-                    <li
-                      key={day.dateKey}
-                      className="parents-log__day"
-                      data-log-bar={day.dateKey}
-                      data-minutes={day.minutes}
-                    >
-                      <span className="parents-log__track" aria-hidden="true">
-                        <span
-                          className="parents-log__fill"
-                          style={{ height: `${height}%` }}
-                        />
-                      </span>
-                      <span className="parents-log__count" aria-hidden="true">
-                        {day.minutes}
-                      </span>
-                      <span className="parents-log__label" aria-hidden="true">
-                        {dayName}
-                      </span>
-                      <span className="sr-only">
-                        {format(copy.parents.readingLogBar, {
-                          day: dayName,
-                          minutes: day.minutes,
-                        })}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              {summary && (
-                <div className="parents-log__summary" data-parents-summary>
-                  <h4 className="parents-log__summary-title">
-                    {copy.parents.summaryTitle}
-                  </h4>
-                  <p
-                    className="parents-log__summary-badges"
-                    data-parents-summary-badges
-                  >
-                    {format(copy.parents.summaryBadges, {
-                      earned: summary.badgesEarned,
-                      total: summary.badgeTotal,
-                    })}
-                  </p>
-                  <dl className="parents-log__stats">
-                    {(
-                      [
-                        [
-                          'stories',
-                          copy.parents.statStories,
-                          summary.stories,
-                        ],
-                        ['stars', copy.parents.statStars, summary.stars],
-                        ['cards', copy.parents.statCards, summary.cards],
-                        [
-                          'drawings',
-                          copy.parents.statDrawings,
-                          summary.drawings,
-                        ],
-                        ['days', copy.parents.statDays, summary.days],
-                      ] as const
-                    ).map(([key, label, value]) => (
-                      <div
-                        className="parents-log__stat"
-                        key={key}
-                        data-parents-stat={key}
-                      >
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
-            </section>
+            <ReadingLogPanel />
 
-            <section
-              className="parents-timer"
-              data-parents-timer
-              aria-labelledby="parents-timer-title"
-            >
-              <h3 className="parents-timer__title" id="parents-timer-title">
-                {copy.parents.screenTimeTitle}
-              </h3>
-              <p className="parents-timer__body">{copy.parents.screenTimeBody}</p>
-              <div
-                className="parents-timer__options"
-                role="group"
-                aria-label={copy.parents.screenTimeTitle}
-              >
-                {SCREEN_TIME_LIMITS.map((limit) => (
-                  <button
-                    key={limit}
-                    type="button"
-                    className="wb-btn wb-btn--ghost parents-timer__option"
-                    data-parents-limit={limit}
-                    data-selected={screenLimit === limit}
-                    aria-pressed={screenLimit === limit}
-                    onClick={() => {
-                      playSound('tap');
-                      void hapticTap();
-                      onScreenLimitChange(limit);
-                    }}
-                  >
-                    {limit === 0
-                      ? copy.parents.screenTimeOff
-                      : format(copy.parents.screenTimeMinutes, {
-                          minutes: limit,
-                        })}
-                  </button>
-                ))}
-              </div>
-              <p
-                className="parents-timer__status"
-                data-parents-timer-status
-                aria-live="polite"
-              >
-                {screenLimit === 0
-                  ? copy.parents.screenTimeOffNote
-                  : format(copy.parents.screenTimeRemaining, {
-                      minutes: remainingMinutes,
-                    })}
-              </p>
-            </section>
+            <ScreenTimePanel
+              screenLimit={screenLimit}
+              usedSeconds={usedSeconds}
+              onScreenLimitChange={onScreenLimitChange}
+            />
 
-            <details className="parents-credits" data-parents-credits>
-              <summary
-                className="parents-credits__summary"
-                data-parents-credits-summary
-              >
-                <span className="parents-credits__summary-text">
-                  {copy.parents.creditsTitle}
-                </span>
-                {credits && (
-                  <span className="parents-credits__summary-count">
-                    {format(copy.parents.creditsCount, {
-                      count: credits.length,
-                    })}
-                  </span>
-                )}
-              </summary>
-
-              <div className="parents-credits__panel">
-                <p className="parents-credits__body">
-                  {copy.parents.creditsBody}
-                </p>
-                {credits ? (
-                  <ul className="parents-credits__list">
-                    {credits.map((credit) => (
-                      <li
-                        key={credit.article}
-                        className="parents-credits__item"
-                        data-photo-credit={credit.article}
-                      >
-                        <span className="parents-credits__photo">
-                          {creditStoryTitle(credit)}
-                        </span>
-                        <span className="parents-credits__meta">
-                          {format(copy.parents.creditMeta, {
-                            author: credit.author,
-                            license: credit.license,
-                          })}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="parents-credits__body" role="status">
-                    {creditsError
-                      ? copy.parents.creditsError
-                      : copy.parents.creditsLoading}
-                  </p>
-                )}
-
-                {/* Story text stays a plain credit list: no links, no buttons. */}
-                <section
-                  className="parents-credits__story"
-                  data-parents-story-credits
-                  aria-labelledby="parents-story-credits-heading"
-                >
-                  <h3
-                    className="parents-credits__story-title"
-                    id="parents-story-credits-heading"
-                  >
-                    {copy.parents.storyCreditsTitle}
-                  </h3>
-                  <p className="parents-credits__body">
-                    {copy.parents.storyCreditsBody}
-                  </p>
-                  <ul className="parents-credits__list">
-                    {STORY_TEXT_CREDITS.map((entry) => (
-                      <li
-                        key={entry.id}
-                        className="parents-credits__item"
-                        data-story-credit={entry.id}
-                      >
-                        <span className="parents-credits__photo">
-                          {entry.title}
-                        </span>
-                        <span className="parents-credits__meta">
-                          {format(copy.parents.storyCreditsMeta, {
-                            article: entry.source,
-                          })}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              </div>
-            </details>
+            <CreditsPanel />
 
             <section
               className="parents-attribution"
