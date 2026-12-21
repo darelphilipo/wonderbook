@@ -96,6 +96,7 @@ The build fails if:
 - Any `manifest.json` entry has a missing photo or missing attribution record.
 - Any Kid Mode text field contains `—` (U+2014), raw HTML/Markdown links, or fails the readability bounds.
 - Any `related_ids` slug does not exist in `manifest.json`.
+- Any story has no `related_ids` entry on another shelf (only links stories in its own category).
 - Any asset uses a non-allowlisted license.
 
 ---

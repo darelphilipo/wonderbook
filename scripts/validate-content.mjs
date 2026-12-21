@@ -13,8 +13,9 @@
  *   3. Pack articles (`public/packs/<pack>/articles.json`, when present):
  *      required Kid Mode fields, zero em dashes, no links or raw HTML,
  *      section 2 readability bounds (word counts + Flesch-Kincaid grade),
- *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids`,
- *      `tags` and `search_words`, the 4 story parts (`chunk_headings` + 3 paragraphs,
+ *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids`
+ *      (including at least one story on another shelf), `tags` and
+ *      `search_words`, the 4 story parts (`chunk_headings` + 3 paragraphs,
  *      `size_it_up`, `weird_but_true`, `guess`) required for starter pack
  *      stories, and a kid-safety word scan across every kid text field.
  *   4. `src/i18n/en.json`: zero em dashes in Kid Mode UI copy.
@@ -922,12 +923,15 @@ function validateArticle(article, index, context) {
     error(scope, 'missing guess');
   }
 
-  // related_ids: every id exists in the manifest or loaded packs, never self.
+  // related_ids: every id exists in the manifest or loaded packs, never self,
+  // and at least one link crosses to another shelf (T-CONTENT3).
   const related = article.related_ids ?? article.related;
   if (!Array.isArray(related) || related.length === 0) {
     error(scope, 'related_ids must be a non-empty array');
   } else {
     const seen = new Set();
+    const articleCategory = isNonEmptyString(article.category) ? article.category : null;
+    let hasCrossShelf = false;
     related.forEach((relatedId) => {
       if (!isNonEmptyString(relatedId)) {
         error(scope, 'related_ids must contain non-empty strings');
@@ -938,8 +942,19 @@ function validateArticle(article, index, context) {
       if (relatedId === article.id) error(scope, 'related_ids must not point to itself');
       if (!context.knownIds.has(relatedId)) {
         error(scope, `related_ids references unknown id "${relatedId}"`);
+        return;
+      }
+      const relatedCategory = context.categoryById?.get(relatedId);
+      if (articleCategory && relatedCategory && relatedCategory !== articleCategory) {
+        hasCrossShelf = true;
       }
     });
+    if (articleCategory && !hasCrossShelf) {
+      error(
+        scope,
+        `related_ids needs at least one story on another shelf (not only "${articleCategory}")`,
+      );
+    }
   }
 
   // tags: 2-3 unique tags from the shared manifest tag list.
@@ -1121,6 +1136,7 @@ function main() {
           continue;
         }
         const seen = new Set();
+        let hasCrossShelf = false;
         for (const relatedId of entry.related_ids) {
           if (!isNonEmptyString(relatedId)) {
             error(scope, 'related_ids must contain non-empty strings');
@@ -1131,7 +1147,22 @@ function main() {
           if (relatedId === entry.id) error(scope, 'related_ids must not point to itself');
           if (!knownIds.has(relatedId)) {
             error(scope, `related_ids references unknown id "${relatedId}"`);
+            continue;
           }
+          const relatedCategory = manifestById.get(relatedId)?.category;
+          if (
+            isNonEmptyString(entry.category) &&
+            relatedCategory &&
+            relatedCategory !== entry.category
+          ) {
+            hasCrossShelf = true;
+          }
+        }
+        if (isNonEmptyString(entry.category) && !hasCrossShelf) {
+          error(
+            scope,
+            `related_ids needs at least one story on another shelf (not only "${entry.category}")`,
+          );
         }
       }
 
@@ -1248,6 +1279,17 @@ function main() {
   }
 
   // 4. Pack article field checks (public/packs/<pack>/articles.json)
+  const categoryById = new Map();
+  for (const [id, entry] of manifestById) {
+    if (isNonEmptyString(entry.category)) categoryById.set(id, entry.category);
+  }
+  for (const { articles } of loadedPacks) {
+    for (const article of articles) {
+      if (article && isNonEmptyString(article.id) && isNonEmptyString(article.category)) {
+        categoryById.set(article.id, article.category);
+      }
+    }
+  }
   stats.packsFound = loadedPacks.length;
   for (const { pack, articles } of loadedPacks) {
     for (let index = 0; index < articles.length; index += 1) {
@@ -1257,6 +1299,7 @@ function main() {
         manifestById,
         categories,
         knownIds,
+        categoryById,
         manifestTags,
         attributionByArticle,
       });

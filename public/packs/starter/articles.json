@@ -197,7 +197,7 @@
       "related_ids": [
         "blue-whale",
         "narwhal",
-        "great-white-shark"
+        "europa-ocean"
       ],
       "tags": [
         "ice-and-cold",
@@ -618,7 +618,7 @@
       },
       "related_ids": [
         "tardigrade",
-        "platypus",
+        "spinosaurus",
         "mantis-shrimp"
       ],
       "tags": [
@@ -828,7 +828,7 @@
       "related_ids": [
         "mimic-octopus",
         "giant-squid",
-        "axolotl"
+        "petra"
       ],
       "tags": [
         "ocean",
@@ -934,7 +934,7 @@
       "related_ids": [
         "pangolin",
         "axolotl",
-        "narwhal"
+        "stegosaurus"
       ],
       "tags": [
         "strange-bodies",
@@ -1249,7 +1249,7 @@
       "related_ids": [
         "giant-squid",
         "mantis-shrimp",
-        "firefly-glow"
+        "petra"
       ],
       "tags": [
         "ocean",
@@ -1670,7 +1670,7 @@
       },
       "related_ids": [
         "jupiter-red-spot",
-        "neptune-diamond-rain",
+        "emperor-penguin",
         "voyager-1"
       ],
       "tags": [
@@ -1984,7 +1984,7 @@
       "related_ids": [
         "olympus-mons",
         "moon-footprints",
-        "europa-ocean"
+        "viking-longships"
       ],
       "tags": [
         "robots",
@@ -2199,7 +2199,7 @@
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
-        "neptune-diamond-rain"
+        "giant-squid"
       ],
       "tags": [
         "planets",
@@ -2302,7 +2302,7 @@
       },
       "related_ids": [
         "saturn-rings",
-        "voyager-1",
+        "woolly-mammoth",
         "jupiter-red-spot"
       ],
       "tags": [
@@ -2408,7 +2408,7 @@
       "related_ids": [
         "international-space-station",
         "moon-footprints",
-        "james-webb-telescope"
+        "wright-flyer"
       ],
       "tags": [
         "explorers",
@@ -2725,7 +2725,7 @@
       "related_ids": [
         "halleys-comet",
         "james-webb-telescope",
-        "voyager-1"
+        "giant-squid"
       ],
       "tags": [
         "stars",
@@ -2829,7 +2829,7 @@
       },
       "related_ids": [
         "saturn-rings",
-        "neptune-diamond-rain",
+        "great-wall",
         "james-webb-telescope"
       ],
       "tags": [
@@ -3039,7 +3039,7 @@
       },
       "related_ids": [
         "black-holes",
-        "astronaut-life",
+        "wright-flyer",
         "voyager-1"
       ],
       "tags": [
@@ -3250,7 +3250,7 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "roman-aqueducts"
+        "voyager-1"
       ],
       "tags": [
         "builders",
@@ -3354,7 +3354,7 @@
         "answer": "146.5 m"
       },
       "related_ids": [
-        "ancient-egyptian-mummies",
+        "black-holes",
         "petra",
         "stonehenge"
       ],
@@ -3461,7 +3461,7 @@
       "related_ids": [
         "pyramids-of-giza",
         "machu-picchu",
-        "ancient-olympics"
+        "mimic-octopus"
       ],
       "tags": [
         "builders",
@@ -3572,7 +3572,7 @@
       "related_ids": [
         "pompeii",
         "great-wall",
-        "machu-picchu"
+        "axolotl"
       ],
       "tags": [
         "builders",
@@ -3676,7 +3676,7 @@
       },
       "related_ids": [
         "petra",
-        "easter-island-moai",
+        "olympus-mons",
         "roman-aqueducts"
       ],
       "tags": [
@@ -3781,7 +3781,7 @@
       },
       "related_ids": [
         "great-wall",
-        "ancient-egyptian-mummies",
+        "honeybee-dance",
         "samurai-armor"
       ],
       "tags": [
@@ -4433,7 +4433,7 @@
       "related_ids": [
         "stonehenge",
         "machu-picchu",
-        "pyramids-of-giza"
+        "giant-squid"
       ],
       "tags": [
         "ancient-wonders",
@@ -4749,7 +4749,7 @@
       "related_ids": [
         "samurai-armor",
         "great-wall",
-        "viking-longships"
+        "triceratops"
       ],
       "tags": [
         "builders",
@@ -4844,7 +4844,7 @@
         "answer": "Two"
       },
       "related_ids": [
-        "spinosaurus",
+        "great-white-shark",
         "triceratops",
         "chicxulub-asteroid"
       ],
@@ -4951,7 +4951,7 @@
       "related_ids": [
         "tyrannosaurus-rex",
         "ankylosaurus",
-        "stegosaurus"
+        "samurai-armor"
       ],
       "tags": [
         "armor",
@@ -5055,7 +5055,7 @@
       "related_ids": [
         "ankylosaurus",
         "triceratops",
-        "brachiosaurus"
+        "pangolin"
       ],
       "tags": [
         "armor",
@@ -5368,7 +5368,7 @@
       "related_ids": [
         "tyrannosaurus-rex",
         "megalodon",
-        "therizinosaurus"
+        "great-white-shark"
       ],
       "tags": [
         "hunters",
@@ -5471,7 +5471,7 @@
       },
       "related_ids": [
         "velociraptor",
-        "quetzalcoatlus",
+        "honeybee-dance",
         "amber-fossils"
       ],
       "tags": [
@@ -5783,7 +5783,7 @@
       },
       "related_ids": [
         "spinosaurus",
-        "velociraptor",
+        "platypus",
         "ankylosaurus"
       ],
       "tags": [

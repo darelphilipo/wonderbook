@@ -1,0 +1,7 @@
+{
+  "description": "every related_ids link stays on the story's own shelf",
+  "expected_error": "related_ids needs at least one story on another shelf",
+  "overrides": {
+    "related_ids": ["giant-squid", "narwhal"]
+  }
+}

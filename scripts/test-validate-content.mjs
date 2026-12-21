@@ -29,14 +29,26 @@ const BAD_FIXTURES = [
   'bad-word-to-know-count.json',
   'bad-us-spelling.json',
   'bad-unknown-explorer-word.json',
+  'bad-related-same-shelf.json',
 ];
 
 const base = JSON.parse(fs.readFileSync(BASE_PATH, 'utf8'));
 const context = {
   pack: 'starter',
-  manifestById: new Map([['blue-whale', { category: 'animals' }]]),
+  manifestById: new Map([
+    ['blue-whale', { category: 'animals' }],
+    ['giant-squid', { category: 'animals' }],
+    ['narwhal', { category: 'animals' }],
+    ['petra', { category: 'history' }],
+  ]),
   categories: new Set(['animals']),
-  knownIds: new Set(['blue-whale', 'giant-squid', 'narwhal']),
+  knownIds: new Set(['blue-whale', 'giant-squid', 'narwhal', 'petra']),
+  categoryById: new Map([
+    ['blue-whale', 'animals'],
+    ['giant-squid', 'animals'],
+    ['narwhal', 'animals'],
+    ['petra', 'history'],
+  ]),
   manifestTags: new Set(['ocean', 'giants', 'animal-talk']),
   attributionByArticle: new Map([['blue-whale', { article: 'blue-whale' }]]),
 };
