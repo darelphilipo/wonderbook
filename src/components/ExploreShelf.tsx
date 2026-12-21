@@ -84,6 +84,7 @@ import {
 } from '../content/progress';
 import { localDateKey } from '../storage/readingLog';
 import { Modal } from './Modal';
+import { ErrorBoundary, crashIfRequested } from './ErrorBoundary';
 import {
   clearStoryAnchor,
   rememberStoryAnchor,
@@ -985,24 +986,30 @@ export function ExploreShelf({
       )}
 
       {activeArticle && (
-        <ArticleReader
-          article={activeArticle}
-          readingLevel={readingLevel}
-          isFavorite={favorites.includes(activeArticle.id)}
-          isRead={readIds.includes(activeArticle.id)}
-          trailReason={
-            trailReason?.articleId === activeArticle.id
-              ? trailReason.text
-              : null
-          }
-          previousArticleId={previousArticleId}
-          onToggleFavorite={() => toggleFavorite(activeArticle.id)}
-          onMarkRead={markRead}
-          onMarkScholarRead={recordScholarRead}
-          onOpenArticle={openNextArticle}
-          onStarEarned={onStarEarned}
-          onClose={stepBackArticle}
-        />
+        <ErrorBoundary
+          key={activeArticle.id}
+          variant="story"
+          onBack={stepBackArticle}
+        >
+          <ArticleReader
+            article={activeArticle}
+            readingLevel={readingLevel}
+            isFavorite={favorites.includes(activeArticle.id)}
+            isRead={readIds.includes(activeArticle.id)}
+            trailReason={
+              trailReason?.articleId === activeArticle.id
+                ? trailReason.text
+                : null
+            }
+            previousArticleId={previousArticleId}
+            onToggleFavorite={() => toggleFavorite(activeArticle.id)}
+            onMarkRead={markRead}
+            onMarkScholarRead={recordScholarRead}
+            onOpenArticle={openNextArticle}
+            onStarEarned={onStarEarned}
+            onClose={stepBackArticle}
+          />
+        </ErrorBoundary>
       )}
       {activeArticle &&
         storyPath.slice(1).map((id, index) => (
@@ -1091,6 +1098,7 @@ function ArticleReader({
   onStarEarned,
   onClose,
 }: ArticleReaderProps) {
+  crashIfRequested('story');
   const [scaleIndex, setScaleIndex] = useState<number>(
     () => loadReaderSettings().scaleIndex,
   );

@@ -8,6 +8,11 @@
   "sound": {
     "label": "Sound"
   },
+  "error": {
+    "appMessage": "Oops, something went wrong.",
+    "appAction": "Back to Explore",
+    "storyMessage": "This story could not open."
+  },
   "setup": {
     "eyebrow": "Grown-ups' setup",
     "title": "Welcome to WonderBook",

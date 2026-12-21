@@ -1,0 +1,122 @@
+import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { ArrowLeft } from '@phosphor-icons/react';
+import { copy } from '../i18n';
+import { hapticTap } from '../platform/haptics';
+import { playSound } from '../platform/sound';
+import { Modal } from './Modal';
+import { RexMascot } from './RexMascot';
+
+declare global {
+  interface Window {
+    /** Test-only crash switch; unset in normal app use. */
+    __wbTestCrash?: 'app' | 'story';
+  }
+}
+
+/** Test-only crash trigger: only throws when a test sets window.__wbTestCrash. */
+export function crashIfRequested(kind: 'app' | 'story'): void {
+  if (typeof window !== 'undefined' && window.__wbTestCrash === kind) {
+    throw new Error(`WonderBook test crash (${kind})`);
+  }
+}
+
+/** Calm parchment recovery card for a whole-app render error. */
+function AppErrorScreen() {
+  return (
+    <main className="error-screen" data-error-screen="app" role="alert">
+      <div className="error-card">
+        <RexMascot pose="teaching" className="error-card__rex" />
+        <h1 className="error-card__title">{copy.error.appMessage}</h1>
+        <button
+          type="button"
+          className="wb-btn wb-btn--gold error-card__button"
+          data-error-action="app"
+          onClick={() => window.location.reload()}
+        >
+          {copy.error.appAction}
+        </button>
+      </div>
+    </main>
+  );
+}
+
+/** Story reader fallback: normal Back button, live header and tabs around it. */
+function StoryErrorScreen({ onBack }: { onBack: () => void }) {
+  return (
+    <Modal
+      variant="page"
+      labelledBy="story-error-title"
+      onClose={onBack}
+      barClassName="reader__bar"
+      topBar={
+        <div className="reader__nav">
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost reader__back"
+            data-reader-back
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              onBack();
+            }}
+          >
+            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+            <span>{copy.explore.readerBack}</span>
+          </button>
+        </div>
+      }
+    >
+      <div
+        className="error-card error-card--story"
+        data-error-screen="story"
+        role="alert"
+      >
+        <RexMascot pose="peeking" className="error-card__rex" />
+        <h2 className="error-card__title" id="story-error-title">
+          {copy.error.storyMessage}
+        </h2>
+      </div>
+    </Modal>
+  );
+}
+
+type ErrorBoundaryProps = {
+  variant: 'app' | 'story';
+  onBack?: () => void;
+  children: ReactNode;
+};
+
+type ErrorBoundaryState = {
+  hasError: boolean;
+};
+
+/**
+ * T-SAFE1: last line of defense for render errors. Keeps a calm parchment
+ * screen with a way out, never clears or changes saved data, never sends
+ * anything anywhere and logs only to the console.
+ */
+export class ErrorBoundary extends Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error(
+      'WonderBook caught a render error.',
+      error,
+      info.componentStack,
+    );
+  }
+
+  render(): ReactNode {
+    if (!this.state.hasError) return this.props.children;
+    if (this.props.variant === 'app') return <AppErrorScreen />;
+    const onBack = this.props.onBack ?? (() => window.location.reload());
+    return <StoryErrorScreen onBack={onBack} />;
+  }
+}

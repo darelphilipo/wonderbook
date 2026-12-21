@@ -5,6 +5,7 @@ import '@fontsource/atkinson-hyperlegible/latin-400.css';
 import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import './styles/theme.css';
 import './styles/shell.css';
 import './styles/setup.css';
@@ -16,4 +17,8 @@ if (!container) {
   throw new Error('WonderBook root container is missing from index.html');
 }
 
-createRoot(container).render(<App />);
+createRoot(container).render(
+  <ErrorBoundary variant="app">
+    <App />
+  </ErrorBoundary>,
+);

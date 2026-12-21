@@ -25,6 +25,7 @@ const EXIT_SELECTOR = [
   '[data-days-old-back]',
   '[data-days-old-close]',
   '[data-trophies-back]',
+  '[data-error-action="app"]',
 ].join(', ');
 
 /** Button labels that also act as an exit, read from en.json. */
@@ -222,6 +223,112 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.goBack();
     await expect(page.locator('[data-days-old]')).toBeHidden();
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  });
+
+  test('app crash shows a calm card and Back to Explore keeps saved progress', async ({
+    page,
+  }) => {
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.reload();
+
+    const card = page.locator('[data-article-card="blue-whale"]');
+    await expect(card.locator('[data-favorite-toggle]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(card.locator('[data-read-stamp]').first()).toBeVisible();
+
+    await page.evaluate(() => {
+      window.__wbTestCrash = 'app';
+    });
+    await page
+      .locator('.tabbar')
+      .getByRole('button', { name: copy.tabs.explore.label })
+      .click();
+
+    const errorScreen = page.locator('[data-error-screen="app"]');
+    await expect(errorScreen).toBeVisible();
+    await expect(errorScreen).toContainText(copy.error.appMessage);
+    await expect(errorScreen.locator('.rex')).toBeVisible();
+
+    const result = await scan(page, '[data-error-screen="app"]');
+    expectCleanScreen(result);
+    expect
+      .soft(result.exits, 'Exactly one exit on the app error card')
+      .toHaveLength(1);
+
+    const button = errorScreen.locator('[data-error-action="app"]');
+    await expect(button).toHaveText(copy.error.appAction);
+    const box = (await button.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(box.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+
+    await button.click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(
+      page.locator('[data-article-card="blue-whale"] [data-favorite-toggle]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('[data-article-card="blue-whale"] [data-read-stamp]').first(),
+    ).toBeVisible();
+  });
+
+  test('story crash leaves header and tabs working and Back closes it', async ({
+    page,
+  }) => {
+    const shelf = page.locator('[data-explore-shelf]');
+    await page.evaluate(() => {
+      window.__wbTestCrash = 'story';
+    });
+    await shelf.locator('[data-article-open]').first().click();
+
+    const errorScreen = page.locator('[data-error-screen="story"]');
+    await expect(errorScreen).toBeVisible();
+    await expect(errorScreen).toContainText(copy.error.storyMessage);
+    await expect(errorScreen.locator('.rex')).toBeVisible();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const result = await scan(page, '[role="dialog"]');
+    expectCleanScreen(result);
+    expect
+      .soft(result.exits, 'Exactly one exit on the story error card')
+      .toHaveLength(1);
+
+    const back = dialog.locator('[data-reader-back]');
+    await expect(back).toHaveText(copy.explore.readerBack);
+    const backBox = (await back.boundingBox())!;
+    expect(backBox.width).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(backBox.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+
+    // The header stays live while the story error page is open.
+    const sound = page.locator('[data-sound-toggle]');
+    await expect(sound).toHaveAttribute('data-sound-state', 'on');
+    await sound.click();
+    await expect(sound).toHaveAttribute('data-sound-state', 'muted');
+
+    await page.goBack();
+    await expect(errorScreen).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Tabs stay live while a story error is open.
+    await shelf.locator('[data-article-open]').first().click();
+    await expect(errorScreen).toBeVisible();
+    await page
+      .locator('.tabbar')
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(errorScreen).toBeHidden();
   });
 
   test('My Trophies follows the rules with one exit', async ({ page }) => {

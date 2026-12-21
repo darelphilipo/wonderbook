@@ -15,6 +15,7 @@ import {
   Star,
 } from '@phosphor-icons/react';
 import { BadgeCelebration } from './components/BadgeCelebration';
+import { crashIfRequested } from './components/ErrorBoundary';
 import { loadKnownStarIds, todaysDiscovery } from './content/explore';
 import {
   findUncelebratedBadges,
@@ -71,6 +72,7 @@ function trophiesLabel(count: number): string {
 }
 
 export default function App() {
+  crashIfRequested('app');
   const [preferences, setPreferences] =
     useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
