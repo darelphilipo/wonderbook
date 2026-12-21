@@ -461,6 +461,50 @@ export function findImperialUnit(text) {
   return null;
 }
 
+// ------------------------------------------- Number comma checks (T-FIX31)
+const NUMBER_UNIT_WORDS =
+  'km\\/h|kilometers?|kilograms?|millimeters?|meters?|km|kg|mm|sq|square|m|g';
+const NUMBER_BEFORE_UNIT_RE = new RegExp(`^\\s*(?:${NUMBER_UNIT_WORDS})\\b`, 'i');
+// A run of digits and commas that ends on a digit, so "1,500," keeps its number.
+const DIGIT_RUN_RE = /\d(?:[\d,]*\d)?/g;
+const GROUPED_NUMBER_RE = /^\d{1,3}(?:,\d{3})+$/;
+
+/**
+ * Returns the number that needs commas, or null. A number of 5 or more digits
+ * always needs commas; a 4 digit number needs them only right before a unit,
+ * so years like 1969 and 2061 stay as they are.
+ */
+export function findMissingNumberComma(text) {
+  if (typeof text !== 'string') return null;
+  DIGIT_RUN_RE.lastIndex = 0;
+  let match;
+  while ((match = DIGIT_RUN_RE.exec(text)) !== null) {
+    const raw = match[0];
+    const digits = raw.replace(/,/g, '');
+    if (!/^\d+$/.test(digits)) continue;
+    const grouped = GROUPED_NUMBER_RE.test(raw);
+    if (digits.length >= 5) {
+      if (!grouped) {
+        return {
+          raw,
+          message: `has the number "${raw}" with no commas; write it like 100,000`,
+        };
+      }
+      continue;
+    }
+    if (digits.length === 4 && !grouped) {
+      const rest = text.slice(match.index + raw.length);
+      if (NUMBER_BEFORE_UNIT_RE.test(rest)) {
+        return {
+          raw,
+          message: `has the number "${raw}" before a unit with no comma; write it like 4,800 km`,
+        };
+      }
+    }
+  }
+  return null;
+}
+
 function quizQuestionList(quiz) {
   if (Array.isArray(quiz)) return quiz;
   if (quiz && typeof quiz === 'object' && Array.isArray(quiz.questions)) return quiz.questions;
@@ -810,6 +854,10 @@ function validateArticle(article, index, context) {
   addText(kidText, 'photoAlt', article.photoAlt ?? '');
   for (const [field, value] of kidText) {
     scanKidText(scope, field, value);
+    const numberIssue = findMissingNumberComma(value);
+    if (numberIssue) {
+      error(scope, `${field} ${numberIssue.message}`);
+    }
     const unit = findImperialUnit(value);
     if (unit) {
       error(

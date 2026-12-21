@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkAnswerSpread, validateArticleForTest } from './validate-content.mjs';
+import { checkAnswerSpread, findMissingNumberComma, validateArticleForTest } from './validate-content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES_DIR = path.join(ROOT, 'scripts', 'fixtures');
@@ -20,6 +20,8 @@ const BAD_FIXTURES = [
   'bad-quiz-questions.json',
   'bad-quiz-slots.json',
   'bad-imperial-unit.json',
+  'bad-number-commas.json',
+  'bad-number-unit.json',
   'bad-guess-repeat.json',
   'bad-quiz-number.json',
 ];
@@ -107,6 +109,31 @@ for (const testCase of spreadCases) {
   }
 }
 console.log(`answer spread checks: ${spreadCases.length} cases checked.`);
+
+// Number commas (T-FIX31): 5+ digits always need commas, 4 digits only before
+// a unit, and years stay as they are.
+const numberCommaCases = [
+  { text: 'It was built in 1969.', needsComma: false },
+  { text: 'The comet comes back in 2061.', needsComma: false },
+  { text: 'It is 4,800 km long.', needsComma: false },
+  { text: 'It is 150,000,000 km away.', needsComma: false },
+  { text: 'It can weigh about 90 kg.', needsComma: false },
+  { text: 'It is 4800 km long.', needsComma: true },
+  { text: 'It is 4800 meters long.', needsComma: true },
+  { text: 'It weighs 120000 kg.', needsComma: true },
+  { text: 'It has 1000000 tiny teeth.', needsComma: true },
+];
+
+for (const testCase of numberCommaCases) {
+  const found = findMissingNumberComma(testCase.text) !== null;
+  if (found !== testCase.needsComma) {
+    console.error(
+      `number commas: "${testCase.text}" expected ${testCase.needsComma ? 'an error' : 'no error'}`,
+    );
+    failures += 1;
+  }
+}
+console.log(`number comma checks: ${numberCommaCases.length} cases checked.`);
 
 if (failures > 0) {
   process.exit(1);

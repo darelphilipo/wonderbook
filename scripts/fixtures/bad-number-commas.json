@@ -1,0 +1,7 @@
+{
+  "description": "size_it_up has a 6 digit number with no commas",
+  "expected_error": "with no commas",
+  "overrides": {
+    "size_it_up": "A blue whale can weigh about 100000 kilograms."
+  }
+}

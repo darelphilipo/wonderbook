@@ -1,0 +1,7 @@
+{
+  "description": "size_it_up has a 4 digit number right before a unit with no comma",
+  "expected_error": "before a unit with no comma",
+  "overrides": {
+    "size_it_up": "A blue whale is longer than 4800 m from nose to tail."
+  }
+}
