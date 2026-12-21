@@ -17,6 +17,10 @@ import {
   type BadgeId,
 } from './content/progress';
 import { ExploreShelf } from './components/ExploreShelf';
+import {
+  forgetExplorePlace,
+  rememberExploreScroll,
+} from './components/explorePlace';
 import { FieldNotebook } from './components/FieldNotebook';
 import { MyTrophies } from './components/MyTrophies';
 import { ParentSetup } from './components/ParentSetup';
@@ -170,13 +174,17 @@ export default function App() {
     if (!isTabReady(next)) return;
     playSound('tap');
     void hapticTap();
+    // T-FIX38b: remember where the kid was on Explore before leaving the tab.
+    if (activeTab === 'explore' && next !== 'explore') {
+      rememberExploreScroll();
+    }
     // A tab tap closes an open story through the overlay history first, so a
     // hidden story never reopens on Back (T-FIX20).
     setStoryCloseRequest((request) => request + 1);
     setActiveTab(next);
     setStarCount(loadKnownStarIds().length);
     refreshBadges();
-  }, [refreshBadges]);
+  }, [activeTab, refreshBadges]);
 
   const openDiscovery = useCallback(() => {
     if (readingOverLimit) {
@@ -250,6 +258,14 @@ export default function App() {
   // Warm the bundled earcons once so the first kid tap is instant.
   useEffect(() => {
     preloadSounds();
+  }, []);
+
+  // T-FIX38b: Explore puts itself back in place when a story closes, so stop
+  // the browser's default history scroll restoration from racing that move.
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
   }, []);
 
   // Look for badges already earned on this device when Kid Mode first opens.
@@ -327,6 +343,7 @@ export default function App() {
   // Local data reset clears storage in Parents' Corner; mirror that in memory
   // so the app returns to first-launch setup without keeping stale preferences.
   const resetLocalData = useCallback(() => {
+    forgetExplorePlace();
     setDiscoveryRequest(null);
     setShelfReading(false);
     setTrophiesOpen(false);

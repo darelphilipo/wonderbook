@@ -4385,6 +4385,117 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(keptScroll);
   });
 
+  test('Explore keeps the kid place across a Notebook tab switch and a 3-story Keep exploring chain (T-FIX38b)', async ({
+    page,
+  }) => {
+    const titleFor = (id: string) =>
+      STARTER_ARTICLES.find((article) => article.id === id)!.title;
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+
+    // Switching to Notebook and back restores the shelf scroll position.
+    const scrolledTo = await page.evaluate(() => {
+      const card = document.querySelector<HTMLElement>(
+        '[data-article-open="blue-whale"]',
+      );
+      const cardTop = card
+        ? card.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, cardTop - 110));
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelf).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
+
+    // A fresh kid has no Picked for you row yet. Open a card lower down and
+    // heart the story, which makes that row appear above the grid.
+    const openedTop = await page.evaluate(() => {
+      const card = document.querySelector<HTMLElement>(
+        '[data-article-open="pyramids-of-giza"]',
+      );
+      const cardTop = card
+        ? card.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, cardTop - 120));
+      return (
+        document
+          .querySelector<HTMLElement>('[data-article-open="pyramids-of-giza"]')!
+          .getBoundingClientRect().top
+      );
+    });
+    const beforeChain = await page.evaluate(() => window.scrollY);
+    expect(beforeChain).toBeGreaterThan(0);
+    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
+
+    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    const heart = reader.locator('[data-reader-favorite]');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+
+    // 3 stories: Pyramids of Giza -> Petra -> one more Keep exploring hop.
+    await reader.locator('[data-reader-next-story="petra"]').click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('petra'),
+    );
+    const nextCards = reader.locator('[data-reader-next-story]');
+    const nextId = await nextCards.first().getAttribute('data-reader-next-story');
+    expect(nextId).not.toBeNull();
+    await nextCards.first().click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor(nextId!),
+    );
+
+    // Back walks the whole chain and then returns to Explore.
+    await page.goBack();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('petra'),
+    );
+    await page.goBack();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('pyramids-of-giza'),
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Picked for you now appears, moving the grid down. The opened card stays
+    // at the same height on screen instead of landing about 110px off.
+    await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
+    const cardTop = () =>
+      page.evaluate(() => {
+        const card = document.querySelector<HTMLElement>(
+          '[data-article-open="pyramids-of-giza"]',
+        );
+        return card ? card.getBoundingClientRect().top : 0;
+      });
+    await expect
+      .poll(async () => Math.abs((await cardTop()) - openedTop))
+      .toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(
+      beforeChain,
+    );
+
+    // Closing from the reader's Back button works the same way when clearing
+    // the heart makes Picked for you disappear again.
+    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    await expect(reader).toBeVisible();
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await reader.locator('[data-reader-back]').click();
+    await expect(reader).toBeHidden();
+    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
+    await expect
+      .poll(async () => Math.abs((await cardTop()) - openedTop))
+      .toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(beforeChain);
+  });
+
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
     page,
   }, testInfo) => {

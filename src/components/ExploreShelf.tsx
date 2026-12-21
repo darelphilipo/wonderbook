@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -81,6 +82,11 @@ import {
 } from '../content/progress';
 import { localDateKey } from '../storage/readingLog';
 import { Modal } from './Modal';
+import {
+  clearStoryAnchor,
+  rememberStoryAnchor,
+  restoreExploreScroll,
+} from './explorePlace';
 import { PhotoLightbox } from './PhotoLightbox';
 import { RexMascot } from './RexMascot';
 import { StoryFactCard } from './StoryFactCard';
@@ -178,6 +184,41 @@ export function ExploreShelf({
   } | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
+
+  // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
+  // where the kid left it, and returning from a story keeps the opened card
+  // at the same height even when the Picked for you row changes height.
+  useLayoutEffect(() => {
+    restoreExploreScroll();
+  }, []);
+
+  useEffect(() => {
+    clearStoryAnchor();
+  }, []);
+
+  const wasOpenRef = useRef(openArticleId !== null);
+  const restoreAfterCloseRef = useRef(false);
+  useLayoutEffect(() => {
+    const isOpen = openArticleId !== null;
+    if (wasOpenRef.current && !isOpen) {
+      restoreExploreScroll();
+      restoreAfterCloseRef.current = true;
+    }
+    wasOpenRef.current = isOpen;
+  }, [openArticleId]);
+
+  useEffect(() => {
+    if (!restoreAfterCloseRef.current) return;
+    restoreAfterCloseRef.current = false;
+    // The story modal restores body scrolling in its own cleanup, so run once
+    // more after it closes to be sure the shelf lands in place.
+    restoreExploreScroll();
+    const frame = window.requestAnimationFrame(() => {
+      restoreExploreScroll();
+      clearStoryAnchor();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [openArticleId]);
 
   useEffect(() => {
     const today = localDateKey();
@@ -291,11 +332,18 @@ export function ExploreShelf({
   }, [readingBlocked, nextPickRound]);
 
   const showArticle = useCallback(
-    (id: string, reasonText?: string, silent = false, asHop = false) => {
+    (
+      id: string,
+      reasonText?: string,
+      silent = false,
+      asHop = false,
+      tapped?: HTMLElement | null,
+    ) => {
       if (readingBlocked) {
         onReadingBlocked();
         return;
       }
+      if (!asHop) rememberStoryAnchor(id, tapped);
       if (!silent) playSound('story-open');
       void hapticTap();
       setTrailReason(
@@ -629,7 +677,15 @@ export function ExploreShelf({
                     className="shelf-trail-card__open"
                     data-trail-open={article.id}
                     aria-haspopup="dialog"
-                    onClick={() => showArticle(article.id, reasonText)}
+                    onClick={(event) =>
+                      showArticle(
+                        article.id,
+                        reasonText,
+                        false,
+                        false,
+                        event.currentTarget,
+                      )
+                    }
                   >
                     <span className="shelf-trail-card__media">
                       <img
@@ -732,7 +788,15 @@ export function ExploreShelf({
                       className="wb-btn wb-btn--ghost shelf__try-card"
                       data-shelf-try-card={article.id}
                       aria-haspopup="dialog"
-                      onClick={() => showArticle(article.id)}
+                      onClick={(event) =>
+                        showArticle(
+                          article.id,
+                          undefined,
+                          false,
+                          false,
+                          event.currentTarget,
+                        )
+                      }
                     >
                       <span className="shelf__try-media" aria-hidden="true">
                         <img
@@ -783,7 +847,15 @@ export function ExploreShelf({
                 className="shelf-card__open"
                 data-article-open={article.id}
                 aria-haspopup="dialog"
-                onClick={() => showArticle(article.id)}
+                onClick={(event) =>
+                  showArticle(
+                    article.id,
+                    undefined,
+                    false,
+                    false,
+                    event.currentTarget,
+                  )
+                }
               >
                 <span className="shelf-card__media">
                   <img

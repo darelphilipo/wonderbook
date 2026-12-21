@@ -29,13 +29,13 @@
   - `wonderbook.readinglog.v1` (local-day secs, 30-day prune); `wonderbook.days.v1` (permanent explored days); `wonderbook.screentime.v1` (limit/used); `wonderbook.welcome.v1` (last Explore day); `wonderbook.today.v1` (today's reads).
 - **Overlays & Back (`useOverlayHistory.ts`, `Modal.tsx`):** one level per Back; `useBackExitGuard()` hints/exits; `Modal`: focus trap, Escape, backdrop, top-only inert, `<- Back`, 56px X; `page` keeps topbar/tabs live.
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit.
-- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap and show `N of M` on every chip once any story is read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
+- **Explore & Reader:** 60 Starter stories on 4 shelves (15 each); teal Dinosaurs; chips snap, show `N of M` once any story read; search/hearts/Surprise me; Aa Back-aware; 640px reader.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeated fact numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** Read cards keep colour + green `Read` check; sr-only `, read`.
 - **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome back; empty shows 3 picks + Surprise Me.
-- **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
+- **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across; Explore restores scroll/opened-card place.
 - **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact, hint); Speed Animals/Dinosaurs; `Card saved.` scrolls in; color keeps last brush; disabled `.wb-btn` flat; page paper; `New page` 4s note + 56px `Open`; 12 stamps; badge held; sheets pin X, one exit only (X + Back).
+- **Notebook:** tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact, hint); Speed Animals/Dinosaurs; `Card saved.` scrolls in; color keeps last brush; disabled `.wb-btn` flat; page paper; `New page` 4s note + 56px `Open`; 12 stamps; badge held; sheets pin X, one exit only (X + Back).
 - **My saves & Stamps (T-FIX37b):** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Page pin (T-FIX41b):** Card-linked pages survive the 60-page trim; deleting a linked drawing warns first and clears its card picture.
 - **Fill & Redraw (T-FIX39/42):** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load.
