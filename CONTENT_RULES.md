@@ -139,6 +139,7 @@ Try candidates in this order and take the first one that passes every rights and
 ## 9. Photo Safety for Ages 6 to 12
 - No human remains: no unwrapped mummies, bones of people, Pompeii body casts or graves.
 - Animals are shown alive and calm, or as museum skeletons and fossils. No prey, kills, blood, dead or rotting animals, and no extreme close-ups of fangs, stingers or eyes.
+- **Extinct animals (Dinosaurs shelf, mammoths, saber-toothed cats, megalodon):** the main photo shows a full-body, museum-quality life-size model or reconstruction when one passes every rule here, so kids see what the animal may have looked like. The skeleton or fossil goes in `more_photos`. Never toy-like, cartoon or AI-made models, and no open-jaw close-ups.
 - No photos of living people as the hero image, except astronauts and crews in NASA mission photos.
 - Bright, clear daylight shots over dark or blurry ones (space photos excepted).
 - **Owner check:** the build writes `content/review/starter-photos.html`, a contact sheet of every chosen photo with its title, license and safe_angle note. The owner looks it over before a release (see P-CONTENT in TASKS.md).
