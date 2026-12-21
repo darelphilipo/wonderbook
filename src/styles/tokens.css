@@ -78,11 +78,19 @@
   /* Calmer brass for the header sound switch so it never outshines content. */
   --sound-brass-light: #d9b46a;
   --sound-brass-dark: #b88a3e;
+  --sound-brass-lip: #7a5a22;
 
   /* Shape, touch & type */
+  --radius-xs: 4px;
+  --radius-mark: 6px;
+  --radius-thumb: 8px;
   --radius-sm: 12px;
+  --radius-input: 14px;
   --radius-md: 16px;
   --radius-lg: 24px;
+  --radius-pill: 999px;
+  --radius-card-inner: calc(var(--radius-lg) - 2px);
+  --radius-thumb-inner: calc(var(--radius-md) - 2px);
   --tap: 56px;
   /* One icon scale for every button slot: small, standard and header. */
   --icon-sm: 18px;
@@ -94,6 +102,9 @@
   --text-md: 1.1875rem;
   --text-lg: 1.5rem;
   --text-xl: 2rem;
+  /* Grown-up text size steps for the rem type scale (shell.css). */
+  --root-text-large: 18px;
+  --root-text-xlarge: 20px;
   --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --shadow-card: 0 12px 28px rgba(58, 46, 24, 0.08);
   --shadow-float: 0 18px 42px rgba(31, 26, 23, 0.24);

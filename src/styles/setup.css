@@ -140,7 +140,7 @@
 
 .setup__level-age {
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--level-light) 16%, var(--surface-card));
   color: var(--level-lip);
   font-size: var(--text-sm);

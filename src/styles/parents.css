@@ -87,7 +87,7 @@
   width: 100%;
   max-width: 28px;
   height: 72px;
-  border-radius: 6px;
+  border-radius: var(--radius-mark);
   background: var(--surface-card);
   box-shadow: inset 0 0 0 1px var(--border-card);
   overflow: hidden;
@@ -96,7 +96,7 @@
 .parents-log__fill {
   display: block;
   width: 100%;
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--radius-mark) var(--radius-mark) 0 0;
   background: var(--brand);
 }
 

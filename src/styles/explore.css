@@ -63,7 +63,7 @@
   width: var(--tap);
   min-width: var(--tap);
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .shelf-welcome__dismiss svg {
@@ -97,7 +97,7 @@
   min-height: var(--tap);
   padding: 10px 68px 10px 48px;
   border: 2px solid var(--border-card);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   appearance: none;
   background: var(--surface-card);
   box-shadow: 0 3px 0 var(--lip-card);
@@ -280,7 +280,7 @@
   /* 6px side padding keeps two-digit counts like `60 stories` compact inside
      the tile while the webfont is still swapping in (T14a-5). */
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);
   font-size: var(--text-sm);
@@ -315,7 +315,7 @@
   min-width: 0;
   min-height: var(--tap);
   padding: 0 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -347,7 +347,7 @@
 
 .shelf__fav-count {
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-raised));
   color: var(--accent-brass-deep);
   font-size: var(--text-sm);
@@ -425,7 +425,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0 0;
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
   background: var(--surface-sunk);
 }
 
@@ -441,7 +441,7 @@
   display: inline-block;
   margin: 10px 14px 0;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);
   font-size: var(--text-sm);
@@ -519,7 +519,7 @@
     grid-column: 1;
     grid-row: 1 / span 2;
     width: 64px;
-    border-radius: calc(var(--radius-md) - 2px);
+    border-radius: var(--radius-thumb-inner);
   }
 
   .shelf-trail-card__photo {
@@ -631,7 +631,7 @@
   width: 64px;
   height: 48px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-thumb);
   background: var(--surface-sunk);
 }
 
@@ -724,7 +724,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0 0;
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
   background: var(--surface-sunk);
 }
 
@@ -738,7 +738,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 9px 3px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--brand);
   color: var(--surface-card);
   font-size: var(--text-sm);
@@ -770,7 +770,7 @@
   display: inline-block;
   margin: 12px 16px 0;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
   color: var(--cat-lip);
   font-size: var(--text-sm);
@@ -960,7 +960,7 @@
   margin: 10px 0 0;
   padding: 5px 11px;
   border: 1.5px solid var(--border-card);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-sunk);
   color: var(--ink-secondary);
   font-size: var(--text-sm);
@@ -990,7 +990,7 @@
   gap: 6px;
   min-height: var(--tap);
   padding: 0 16px 0 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: var(--text-base);
 }
 
@@ -1181,7 +1181,6 @@
   align-items: center;
   justify-content: center;
   color: var(--accent-gold-ink);
-  font-size: 18px;
   line-height: 1.4;
 }
 
@@ -1759,7 +1758,7 @@
   gap: 4px;
   flex: none;
   padding: 3px 9px 3px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-sunk);
   color: var(--ink-primary);
   font-size: var(--text-sm);
@@ -1952,7 +1951,7 @@
   margin-top: 4px;
   padding: 4px 9px;
   border: 1.5px solid var(--border-card);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-sunk);
   color: var(--ink-secondary);
   font-size: var(--text-sm);
@@ -2115,7 +2114,7 @@
   border-left: 0;
   border-right: 0;
   border-radius: 0;
-  background: #1c1512;
+  background: #1c1512; /* token-ok: photo lightbox dark */
   box-shadow: none;
 }
 
@@ -2124,7 +2123,7 @@
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  background: #1c1512;
+  background: #1c1512; /* token-ok: photo lightbox dark */
 }
 
 .lightbox {
@@ -2166,7 +2165,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background: #1c1512;
+  background: #1c1512; /* token-ok: photo lightbox dark */
   color: inherit;
   font: inherit;
   cursor: zoom-in;
@@ -2541,7 +2540,7 @@
 }
 
 .notebook__swatch--paper {
-  border-radius: 16px;
+  border-radius: var(--radius-md);
 }
 
 .notebook__swatch-dot {
@@ -2556,7 +2555,7 @@
 .notebook__swatch--paper .notebook__swatch-dot {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-thumb);
 }
 
 .notebook__swatch[aria-pressed='true'],
@@ -2692,7 +2691,7 @@
   width: 46px;
   height: 28px;
   border: 2px solid var(--border-card);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-sunk);
   transition:
     background-color 140ms ease,
@@ -2803,7 +2802,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 6px;
+  border-radius: var(--radius-mark);
   background: var(--surface-sunk);
   box-shadow: inset 0 2px 3px rgba(31, 26, 23, 0.1);
   transition: background 120ms ease;
@@ -2942,7 +2941,7 @@
   width: 14px;
   height: 14px;
   border: 1px solid var(--border-card);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--surface-sunk);
 }
 
@@ -3480,7 +3479,7 @@
   gap: 8px;
   min-height: var(--tap);
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -3594,14 +3593,14 @@
   height: 14px;
   overflow: hidden;
   border: 2px solid var(--border-card);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-sunk);
 }
 
 .trophies__bar-fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(
     90deg,
     var(--jewel-brass-light),
@@ -3708,11 +3707,11 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px;
-  border: 2px solid #27457c;
+  border: 2px solid #27457c; /* token-ok: star chart navy */
   border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, #172a4d 0%, #0e1c38 58%, #09142a 100%);
+  background: linear-gradient(155deg, #172a4d 0%, #0e1c38 58%, #09142a 100%); /* token-ok: star chart navy */
   box-shadow:
-    0 4px 0 #071022,
+    0 4px 0 #071022, /* token-ok: star chart navy */
     0 10px 22px rgba(8, 19, 38, 0.22);
 }
 
@@ -3727,7 +3726,7 @@
 }
 
 .trophies__chart-intro {
-  color: #d7e2f4;
+  color: #d7e2f4; /* token-ok: star chart navy */
   font-size: var(--text-sm);
   line-height: 1.35;
 }
@@ -3793,22 +3792,22 @@
 }
 
 .star-chart__star {
-  fill: #182745;
-  stroke: #a9b9d4;
+  fill: #182745; /* token-ok: star chart navy */
+  stroke: #a9b9d4; /* token-ok: star chart navy */
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
 
 .star-chart__star[data-lit='true'] {
-  fill: #fbbf24;
-  stroke: #fff7d6;
+  fill: #fbbf24; /* token-ok: star chart navy */
+  stroke: #fff7d6; /* token-ok: star chart navy */
   stroke-width: 1.5;
   filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.9));
 }
 
 .star-chart__star[data-lit='placeholder'] {
   fill: none;
-  stroke: #8fa2c2;
+  stroke: #8fa2c2; /* token-ok: star chart navy */
   stroke-dasharray: 2 2;
 }
 
@@ -3821,7 +3820,7 @@
 }
 
 .star-chart__count {
-  color: #d7e2f4;
+  color: #d7e2f4; /* token-ok: star chart navy */
   font-size: var(--text-sm);
   line-height: 1.25;
   text-align: center;
@@ -3848,7 +3847,7 @@
   border: 2px dashed rgba(169, 185, 212, 0.7);
   background: rgba(255, 253, 247, 0.05);
   box-shadow: none;
-  color: #a9b9d4;
+  color: #a9b9d4; /* token-ok: star chart navy */
 }
 
 .star-chart__wonder[data-unlocked='false'] .star-chart__wonder-medallion svg {
@@ -3876,7 +3875,7 @@
 }
 
 .star-chart__wonder-note {
-  color: #d7e2f4;
+  color: #d7e2f4; /* token-ok: star chart navy */
   font-size: var(--text-sm);
   line-height: 1.3;
 }
