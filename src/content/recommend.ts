@@ -415,22 +415,52 @@ function safeRandomIndex(random: () => number, length: number): number {
   return Math.floor(safe * length);
 }
 
+export type SurpriseScope = {
+  category?: ExploreCategory | 'all';
+  favoritesOnly?: boolean;
+  favoriteIds?: readonly string[];
+};
+
+function surprisePool(scope: SurpriseScope): ExploreArticle[] {
+  if (scope.favoritesOnly) {
+    const favorites = new Set(scope.favoriteIds ?? []);
+    const favoritesPool = STARTER_ARTICLES.filter((article) =>
+      favorites.has(article.id),
+    );
+    if (favoritesPool.length >= 2) return favoritesPool;
+  }
+  const category = scope.category ?? 'all';
+  if (category !== 'all') {
+    const shelfPool = STARTER_ARTICLES.filter(
+      (article) => article.category === category,
+    );
+    if (shelfPool.length > 0) return shelfPool;
+  }
+  return STARTER_ARTICLES;
+}
+
 /**
- * Picks the next Surprise Me story from the whole bundled pool (never the top
- * few scored stories). The cycle shows each story once before any repeat:
- * unread stories not yet shown come first, then any story not yet shown. A
- * completed cycle starts fresh without repeating the last story shown. Every
- * 4th tap (`pickNumber % 4 === 0`) comes at random from the least-explored
- * shelf. Saved ids for stories that are gone are dropped.
+ * Picks the next Surprise Me story from the bundled pool (never the top few
+ * scored stories). The cycle shows each story once before any repeat: unread
+ * stories not yet shown come first, then any story not yet shown. A completed
+ * cycle starts fresh without repeating the last story shown. Every 4th tap
+ * (`pickNumber % 4 === 0`) comes at random from the least-explored shelf.
+ * Saved ids for stories that are gone are dropped.
+ *
+ * T-FIX32b: when a shelf is on, the pool is that shelf only. When My favorites
+ * is on with 2 or more bundled favorites, the pool is those favorites. The
+ * cycle rules stay the same inside the scoped pool.
  */
 export function pickSurpriseRecommendation(
   signals: TrailSignals,
   cycleIds: string[],
   pickNumber: number = cycleIds.length + 1,
   random: () => number = Math.random,
+  scope: SurpriseScope = {},
 ): { pick: TrailPick; nextSurpriseIds: string[] } {
-  const pool = STARTER_ARTICLES;
-  const cycle = uniqueKnown(cycleIds);
+  const pool = surprisePool(scope);
+  const poolIds = new Set(pool.map((article) => article.id));
+  const cycle = uniqueKnown(cycleIds).filter((id) => poolIds.has(id));
   let baseCycle = cycle;
   let lastShown: string | null = null;
   if (cycle.length > 0 && cycle.length >= pool.length) {
@@ -555,6 +585,7 @@ export function saveSurpriseState(state: SurpriseState): SurpriseState {
 /** Picks a Surprise Me story from storage, saving the cycle and tap count. */
 export function pickSurpriseFromStorage(
   random: () => number = Math.random,
+  scope: SurpriseScope = {},
 ): { pick: TrailPick; nextSurpriseIds: string[] } {
   const signals = loadTrailSignals();
   const state = loadSurpriseState();
@@ -564,6 +595,7 @@ export function pickSurpriseFromStorage(
     state.cycleIds,
     pickNumber,
     random,
+    scope,
   );
   saveSurpriseState({ cycleIds: result.nextSurpriseIds, picks: pickNumber });
   return result;

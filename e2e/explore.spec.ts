@@ -1204,6 +1204,68 @@ test.describe('WonderBook explore feature', () => {
     expect(seenTitles.size).toBe(8);
   });
 
+  test('Surprise Me follows the active shelf and My favorites', async ({
+    page,
+  }) => {
+    const favorites = ['animals', 'history', 'dinosaurs'].map((category) =>
+      STARTER_ARTICLES.find((article) => article.category === category)!,
+    );
+    await page.addInitScript((ids) => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(ids),
+      );
+    }, favorites.map((article) => article.id));
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const surprise = shelf.locator('[data-surprise-me]');
+    const dialog = page.getByRole('dialog');
+
+    // With Space on, 5 taps open 5 different Space stories.
+    const spaceChip = shelf.locator('.shelf__cats [data-category="space"]');
+    await spaceChip.click();
+    await expect(spaceChip).toHaveAttribute('aria-pressed', 'true');
+    const spaceTitles = new Set(
+      STARTER_ARTICLES.filter((article) => article.category === 'space').map(
+        (article) => article.title,
+      ),
+    );
+    const spaceSeen = new Set<string>();
+    for (let tap = 0; tap < 5; tap += 1) {
+      await surprise.click();
+      await expect(dialog).toBeVisible();
+      const title = (
+        await dialog.locator('#article-reader-title').innerText()
+      ).trim();
+      expect(spaceTitles.has(title)).toBe(true);
+      expect(spaceSeen.has(title)).toBe(false);
+      spaceSeen.add(title);
+      await page.goBack();
+      await expect(dialog).toBeHidden();
+    }
+    expect(spaceSeen.size).toBe(5);
+
+    // With My favorites on and 3 favorites, 3 taps open those 3.
+    const favoriteTitles = new Set(favorites.map((article) => article.title));
+    const favoriteFilter = shelf.locator('.shelf__fav-filter');
+    await favoriteFilter.click();
+    await expect(favoriteFilter).toHaveAttribute('aria-pressed', 'true');
+    const favoriteSeen = new Set<string>();
+    for (let tap = 0; tap < 3; tap += 1) {
+      await surprise.click();
+      await expect(dialog).toBeVisible();
+      const title = (
+        await dialog.locator('#article-reader-title').innerText()
+      ).trim();
+      expect(favoriteTitles.has(title)).toBe(true);
+      expect(favoriteSeen.has(title)).toBe(false);
+      favoriteSeen.add(title);
+      await page.goBack();
+      await expect(dialog).toBeHidden();
+    }
+    expect(favoriteSeen.size).toBe(3);
+  });
+
   test('a heart tap keeps saved favorites from stories not loaded now', async ({
     page,
   }) => {

@@ -36,7 +36,7 @@
 - **Read Stamp:** Read cards keep color + green `Read` check; sr-only `, read`.
 - **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome; empty: shelf picks, Surprise Me, Search all stories; un-heart re-picks.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; Explore restores scroll/card place.
-- **Surprise Me:** whole-pool random; unread unseen first; full cycle; every 4th least-explored shelf.
+- **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
 - **Notebook:** tablet canvas, autosave, 60 pages, Fact Cards (name + fun fact); Speed Animals/Dinosaurs; flat disabled buttons; page paper; `New page` note + `Open`; 12 stamps; sheets pin X, one exit.
 - **My saves & Stamps (T-FIX37b):** Card dates, top-aligned grid, eager stamps, paper viewer.

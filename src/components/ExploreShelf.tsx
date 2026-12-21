@@ -412,7 +412,11 @@ export function ExploreShelf({
       onReadingBlocked();
       return;
     }
-    const { pick } = pickSurpriseFromStorage();
+    const { pick } = pickSurpriseFromStorage(Math.random, {
+      category,
+      favoritesOnly,
+      favoriteIds: favorites,
+    });
     showArticle(pick.article.id, trailReasonText(pick.reason));
   };
 
