@@ -3,7 +3,7 @@
  * Runs every 15 minutes via Cron Trigger.
  * - Never overlaps active runs.
  * - Pauses automatically if a `needs-human-plan` issue is open or state.paused === true.
- * - Honors smart cooldowns (20m normal, 2h on OpenCode rate-limit/quota exhaustion).
+ * - Honors smart cooldowns set by the workflow (5m normal, 30m on OpenCode rate-limit/quota exhaustion).
  * - Trips a 3-failure circuit breaker and opens a `needs-human-plan` issue.
  */
 
@@ -73,7 +73,7 @@ async function checkAndTrigger(env) {
     return { action: 'circuit-breaker', reason: 'Opened needs-human-plan issue after 3 failures' };
   }
 
-  // 5. Enforce cooldown (20m normal, 2h rate-limit)
+  // 5. Enforce cooldown (5m normal, 30m rate-limit)
   const cooldownMs = Date.parse(state.cooldown_until || '1970-01-01T00:00:00Z');
   if (Date.now() < cooldownMs) {
     const minsLeft = Math.ceil((cooldownMs - Date.now()) / 60000);
