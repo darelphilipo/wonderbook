@@ -14,6 +14,7 @@
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
 - **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; CI 4 workers; pinned fake clocks; smoke each push; full+APK every 5th; WCAG AA.
 - **Gates:** `verify:artifacts` checks `.so` 16 KB alignment + APK/AAB size; `audit:lighthouse` gates phone + tablet on Perf >=90, A11y >=95, CLS <0.1.
+- **Size Budget (T-PERF1):** `npm run build` ends with `size-limit`: JS gzip <= 250 KB, CSS gzip <= 21 KB; raise only via TASKS.md.
 
 ## Active Architecture & State Keys
 - **Styles (`src/styles/`):** `tokens/theme/shell/setup/explore/parents.css`; `--wb-safe-*` pads `.content`/`.modal__body`; type `14/16/19/24/32px`; `.reader` `--reader-scale`; 64px topbar (44px medallion, 56px controls).
@@ -34,11 +35,11 @@
 - **Search:** Shelf names + 1-letter typos match; typing hides Discovery + Welcome back; empty shows 3 picks + Surprise Me.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons, stays until story return; tablet 3 across.
 - **Quick Quiz:** 3 questions (T-SCHOLAR2 later); `Your pick` tag; unpicked choices fade ≥4.5:1; retry; star on pick 3 with celebrating Rex + earcon.
-- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; `StoryFactCard` Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` shows 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; badge card is held while Notebook is open and shows once on leaving; tool groups carry 14px Color/Size/Tools/Paper labels.
+- **Notebook:** sr-only h1, tablet canvas, autosave, 60 pages, Fact Cards; Speed only Animals/Dinosaurs, `N left` at 30; My saves tiles use page paper; `New page` 4s `Saved to My saves` + 56px `Open`; `NotebookStamps.tsx` = 12 read stamps; badge held while open, shows on leaving.
 - **Fill & Redraw (T-FIX39/42):** `fillRegion` marks visited pixels; one added stroke draws on top (no fill replay), full replay only on Undo/paper/resize/load; canvas `paints`/`fills` data counts.
-- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset (awaits drawing clear); X inset 16px; credits accordion lists `Story text` (60 titles + wiki, CC BY-SA 4.0).
+- **Parents' Corner (`ParentsGate.tsx`):** `ParentSetup` -> *Hand to Kid*; math gate (30s rest) opens level, text size, Reading Log, Timer, Back-aware Privacy/Attribution, Reset (awaits drawing clear); X inset 16px; credits list `Story text` (60 titles + wiki, CC BY-SA 4.0).
 - **Reading Log & Timer:** `useReadingTime` re-reads saved day at reading start, visible/focus and in `forceTimeUp` (T-FIX40); Back-aware `TimeUp` shows today's stories/stars after limit + 60s grace; closing flush never re-opens it; future date key resets today.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips story just left), swaps at top.
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware, no saving; opens from My Trophies `All about me`.
-- **Progress & Trophies:** `visibleBadges()` 17 at 60; Next line; `days.v1`; 2/4-across; badge portals body z40 (over stories); card marked seen in `dismissBadge` (T-FIX40), so unclosed ones return; stars use bundled ids only.
+- **Progress & Trophies:** `visibleBadges()` 17 at 60; Next line; `days.v1`; 2/4-across; badge portals body z40 (over stories); card marked seen in `dismissBadge` (T-FIX40), so unclosed ones return; stars use bundled ids.
 - **Content:** 60 reviewed CC BY-SA texts; build runs validate-content (number commas) + check-grounding.

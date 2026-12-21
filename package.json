@@ -6,10 +6,11 @@
   "description": "WonderBook — ad-free, 100% offline field guide encyclopedia for curious kids aged 6–12.",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate-content.mjs && node scripts/check-grounding.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/validate-content.mjs && node scripts/check-grounding.mjs && tsc --noEmit && vite build && size-limit",
     "validate:content": "node scripts/validate-content.mjs",
     "check:grounding": "node scripts/check-grounding.mjs",
     "typecheck": "tsc --noEmit",
+    "size": "size-limit",
     "preview": "vite preview",
     "android:sync": "npm run build && npx cap sync android",
     "verify:android": "node scripts/verify-android-compliance.mjs",
@@ -32,11 +33,13 @@
     "@axe-core/playwright": "^4.14.1",
     "@capacitor/cli": "8.4.0",
     "@playwright/test": "1.66.0",
+    "@size-limit/file": "^14.3.0",
     "@types/node": "^22.10.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.2.0",
     "lighthouse": "^13.9.0",
+    "size-limit": "^14.3.0",
     "typescript": "5.9.3",
     "vite": "7.3.8"
   }
