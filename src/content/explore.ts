@@ -11,6 +11,11 @@
 
 import type { ReadingLevel } from '../storage/preferences';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
+import {
+  buildStorySearch,
+  searchStoryIds,
+  type StorySearch,
+} from './storySearch';
 import starterPack from '../../public/packs/starter/articles.json' with { type: 'json' };
 
 export const EXPLORE_CATEGORIES = [
@@ -266,6 +271,22 @@ export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
     quiz: article.quiz ?? [],
   }),
 );
+
+const ARTICLE_BY_ID = new Map(
+  STARTER_ARTICLES.map((article) => [article.id, article]),
+);
+
+/**
+ * T-SEARCH1b: one MiniSearch index per reading level, built once when the
+ * module loads, so Explorer search never reaches Scholar-only words.
+ */
+const SEARCH_INDEXES: Record<ReadingLevel, StorySearch> = {
+  explorer: buildStorySearch(STARTER_ARTICLES, (article) => article.body),
+  scholar: buildStorySearch(
+    STARTER_ARTICLES,
+    (article) => article.scholarBody,
+  ),
+};
 
 /** T-POLISH14 / T-FIX36: only Animals and Dinosaurs cards carry a Speed bar. */
 const SPEED_CATEGORIES: ReadonlySet<ExploreCategory> = new Set([
@@ -542,65 +563,40 @@ export type ShelfFilter = {
   readingLevel: ReadingLevel;
 };
 
-/** Escapes regex metacharacters so a kid's typing can never break the match. */
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/** Shelf names a kid may type when they want every story on that shelf. */
-const SHELF_ALIASES: Record<string, ExploreCategory> = {
+/**
+ * Shelf names and short names a kid may type when they want every story on
+ * that shelf (T-SEARCH1b adds `dino` and `dinos`).
+ */
+const SHELF_SEARCH_NAMES: Record<string, ExploreCategory> = {
   animal: 'animals',
   animals: 'animals',
   space: 'space',
   history: 'history',
   dinosaur: 'dinosaurs',
   dinosaurs: 'dinosaurs',
+  dino: 'dinosaurs',
+  dinos: 'dinosaurs',
 };
 
-/** Split a title or tag into simple lowercase words for gentle typo matching. */
-function storySearchWords(article: ExploreArticle): string[] {
-  return [article.title, ...(article.tags ?? [])]
-    .flatMap((value) => value.toLowerCase().split(/[^a-z0-9]+/))
-    .filter((word) => word.length >= 4);
-}
-
-/** True when two words are at most one letter apart (wrong, missing or extra). */
-function withinOneEdit(left: string, right: string): boolean {
-  if (Math.abs(left.length - right.length) > 1) return false;
-  let leftIndex = 0;
-  let rightIndex = 0;
-  let edits = 0;
-
-  while (leftIndex < left.length && rightIndex < right.length) {
-    if (left[leftIndex] === right[rightIndex]) {
-      leftIndex += 1;
-      rightIndex += 1;
-      continue;
-    }
-    edits += 1;
-    if (edits > 1) return false;
-    if (left.length > right.length) {
-      leftIndex += 1;
-    } else if (right.length > left.length) {
-      rightIndex += 1;
-    } else {
-      leftIndex += 1;
-      rightIndex += 1;
-    }
+/**
+ * The shelf a query asks for by name or by its start: a word of 4 or more
+ * letters that starts a shelf name (`dino`, `anim`, `hist`, `spac`) shows that
+ * whole shelf. Shorter words never grab a shelf by accident.
+ */
+function shelfForQuery(needle: string): ExploreCategory | null {
+  if (needle.length < 4) return null;
+  for (const [name, category] of Object.entries(SHELF_SEARCH_NAMES)) {
+    if (name.startsWith(needle)) return category;
   }
-
-  if (leftIndex < left.length || rightIndex < right.length) edits += 1;
-  return edits <= 1;
+  return null;
 }
 
 /**
- * Case-insensitive search that only matches the start of a word, so a short
- * query like `ant` never lands on `elephants` in the middle of a word. It reads
- * the story text for the grown-up's reading level plus the shared title, hook,
- * quick facts, tags and glossary, so the shelf matches what the kid can see.
- * Typed shelf names (for example `space` or `animals`) show the whole shelf,
- * and words of four or more letters also forgive one letter of fuzziness in a
- * story title or tag, so `wale` finds Blue Whale and `pengin` finds Penguin.
+ * T-SEARCH1b: ranked search through MiniSearch. A shelf name or start shows
+ * that whole shelf first, then any other ranked matches, so typing `dino`
+ * lists all 15 Dinosaurs stories before anything else. Word starts count from
+ * 3 letters (`ant` never lands on `elephants`), and the shelf and My favorites
+ * filters still narrow the list after ranking.
  */
 export function filterArticles({
   query,
@@ -618,32 +614,21 @@ export function filterArticles({
     });
   }
 
-  const shelfAlias = SHELF_ALIASES[needle];
-  const wordStart = new RegExp(
-    `(?:^|[^a-z0-9])${escapeRegExp(needle)}`,
-    'i',
-  );
-  const allowFuzzy = needle.length >= 4;
+  const ranked = searchStoryIds(SEARCH_INDEXES[readingLevel], needle)
+    .map((id) => ARTICLE_BY_ID.get(id))
+    .filter((article): article is ExploreArticle => Boolean(article));
+  const shelf = shelfForQuery(needle);
+  const ordered = shelf
+    ? [
+        ...STARTER_ARTICLES.filter((article) => article.category === shelf),
+        ...ranked.filter((article) => article.category !== shelf),
+      ]
+    : ranked;
 
-  return STARTER_ARTICLES.filter((article) => {
+  return ordered.filter((article) => {
     if (category !== 'all' && article.category !== category) return false;
     if (favoritesOnly && !favorites.includes(article.id)) return false;
-    if (shelfAlias) return article.category === shelfAlias;
-
-    const fields = [
-      article.title,
-      article.hook,
-      readerBody(article, readingLevel),
-      ...article.facts,
-      ...(article.tags ?? []),
-      ...(article.glossary ?? []).flatMap((entry) => [entry.word, entry.meaning]),
-    ];
-    if (fields.some((field) => wordStart.test(field))) return true;
-    if (!allowFuzzy) return false;
-
-    return storySearchWords(article).some((word) =>
-      withinOneEdit(needle, word),
-    );
+    return true;
   });
 }
 

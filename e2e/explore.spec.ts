@@ -967,9 +967,13 @@ test.describe('WonderBook explore feature', () => {
       shelf.locator('[data-article-card="blue-whale"]'),
     ).toHaveCount(0);
 
-    // Whole words still find their story. Megalodon's story mentions whales.
+    // Best matches lead, not pack order. Fuzzy only reaches a word of 4+
+    // letters one small typo away, so a real match always sits on top.
     await search.fill('whale');
-    await expect(cards).toHaveCount(3);
+    await expect(cards.first()).toHaveAttribute(
+      'data-article-card',
+      'blue-whale',
+    );
     for (const id of ['blue-whale', 'narwhal', 'megalodon']) {
       await expect(
         shelf.locator(`[data-article-card="${id}"]`),
@@ -1021,28 +1025,44 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
     await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
 
+    // Shelf names and starts of shelf names lead with the whole shelf, then
+    // any other ranked matches.
+    const shelfLead = async (total: number, category: string) => {
+      const lead = await cards.evaluateAll(
+        (nodes, count) =>
+          nodes
+            .slice(0, count)
+            .map((node) => node.getAttribute('data-category')),
+        total,
+      );
+      expect(lead).toHaveLength(total);
+      expect(lead.every((value) => value === category)).toBe(true);
+      await expect(
+        shelf.locator(`[data-article-card][data-category="${category}"]`),
+      ).toHaveCount(total);
+    };
+
     const spaceTotal = STARTER_ARTICLES.filter(
       (article) => article.category === 'space',
     ).length;
     await search.fill('space');
-    await expect(cards).toHaveCount(spaceTotal);
-    await expect(
-      shelf.locator('[data-article-card][data-category="space"]'),
-    ).toHaveCount(spaceTotal);
+    await shelfLead(spaceTotal, 'space');
+    await expect.poll(() => cards.count()).toBeGreaterThanOrEqual(spaceTotal);
 
     const animalTotal = STARTER_ARTICLES.filter(
       (article) => article.category === 'animals',
     ).length;
-    for (const word of ['animal', 'animals']) {
+    for (const word of ['animal', 'animals', 'anim']) {
       await search.fill(word);
-      await expect(cards).toHaveCount(animalTotal);
+      await shelfLead(animalTotal, 'animals');
+      expect(await cards.count()).toBeGreaterThanOrEqual(animalTotal);
     }
 
     const historyTotal = STARTER_ARTICLES.filter(
       (article) => article.category === 'history',
     ).length;
     await search.fill('history');
-    await expect(cards).toHaveCount(historyTotal);
+    await shelfLead(historyTotal, 'history');
 
     // A word with no story falls into the non-dead-end suggestions.
     await search.fill('xylophone');
@@ -1051,6 +1071,88 @@ test.describe('WonderBook explore feature', () => {
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
     await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
+  });
+
+  test('ranked search puts the best match first and knows shelf starts and extra words', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const cards = shelf.locator('[data-article-card]');
+
+    // Best match first, not pack order: Great White Shark leads shark.
+    await search.fill('shark');
+    await expect(cards.first()).toHaveAttribute(
+      'data-article-card',
+      'great-white-shark',
+    );
+    await expect(
+      shelf.locator('[data-article-card="megalodon"]'),
+    ).toBeVisible();
+
+    // A tiny typo still finds the right story.
+    await search.fill('pengin');
+    await expect(
+      shelf.locator('[data-article-card="emperor-penguin"]'),
+    ).toBeVisible();
+
+    // Shelf starts show all 15 stories of that shelf first.
+    const dinoIds = STARTER_ARTICLES.filter(
+      (article) => article.category === 'dinosaurs',
+    ).map((article) => article.id);
+    expect(dinoIds).toHaveLength(15);
+    for (const word of ['dino', 'dinos']) {
+      await search.fill(word);
+      for (const id of dinoIds) {
+        await expect(
+          shelf.locator(`[data-article-card="${id}"]`),
+        ).toBeVisible();
+      }
+      const lead = await cards.evaluateAll(
+        (nodes, count) =>
+          nodes
+            .slice(0, count)
+            .map((node) => node.getAttribute('data-category')),
+        dinoIds.length,
+      );
+      expect(lead.every((value) => value === 'dinosaurs')).toBe(true);
+    }
+
+    const animalIds = STARTER_ARTICLES.filter(
+      (article) => article.category === 'animals',
+    ).map((article) => article.id);
+    expect(animalIds).toHaveLength(15);
+    await search.fill('anim');
+    for (const id of animalIds) {
+      await expect(shelf.locator(`[data-article-card="${id}"]`)).toBeVisible();
+    }
+    const animalLead = await cards.evaluateAll(
+      (nodes, count) =>
+        nodes
+          .slice(0, count)
+          .map((node) => node.getAttribute('data-category')),
+      animalIds.length,
+    );
+    expect(animalLead.every((value) => value === 'animals')).toBe(true);
+
+    // Extra search words a kid might type find the story even when the words
+    // are not in the title.
+    await search.fill('trex');
+    await expect(
+      shelf.locator('[data-article-card="tyrannosaurus-rex"]'),
+    ).toBeVisible();
+
+    await search.fill('jaws');
+    await expect(
+      shelf.locator('[data-article-card="great-white-shark"]'),
+    ).toBeVisible();
+
+    await search.fill('lightning bug');
+    await expect(
+      shelf.locator('[data-article-card="firefly-glow"]'),
+    ).toBeVisible();
   });
 
   test('favorites use the same heart on cards, filter and reader', async ({
@@ -3078,11 +3180,11 @@ test.describe('WonderBook explore feature', () => {
     await spaceChip.click();
     await expect(spaceChip).toHaveAttribute('aria-pressed', 'true');
 
-    await search.fill('whale');
+    await search.fill('pyramid');
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
-      format(copy.explore.noShelfMatches, { query: 'whale', shelf: 'space' }),
+      format(copy.explore.noShelfMatches, { query: 'pyramid', shelf: 'space' }),
     );
     expect(copy.explore.noShelfMatches).not.toContain('—');
 
@@ -3107,8 +3209,10 @@ test.describe('WonderBook explore feature', () => {
     await searchAll.click();
     await expect(allChip).toHaveAttribute('aria-pressed', 'true');
     await expect(spaceChip).toHaveAttribute('aria-pressed', 'false');
-    await expect(search).toHaveValue('whale');
-    await expect(shelf.locator('[data-article-card="blue-whale"]')).toBeVisible();
+    await expect(search).toHaveValue('pyramid');
+    await expect(
+      shelf.locator('[data-article-card="pyramids-of-giza"]'),
+    ).toBeVisible();
     await expect(empty).toHaveCount(0);
   });
 
