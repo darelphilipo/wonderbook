@@ -77,9 +77,11 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Random picks and loops: test anything random over many picks with a seeded random (no early repeats, every shelf reached), not only `() => 0`, and with more picks than any history cap, since a counter taken from a capped list stops moving. Loops over pixels, queues or lists mark visited items, keep a hard bound, and get tests just inside and just outside any tolerance, with a time limit.
    - Fix every copy of a bug: before closing a fix, search `src/` for the same pattern (for example both fact card forms) and fix them all in the same run.
 6. **Where code lives (keep it clean):**
-   - Rules and math go in `src/content/` as plain functions with no React, so they can be tested alone. Saving and loading go only in `src/storage/`. Screens go in `src/components/`. Android and web bits go in `src/platform/`.
+   - Rules and math go in `src/content/` as plain functions with no React, so they can be tested alone. Saving and loading go only in `src/storage/`. Screens go in `src/components/`. Android and web bits go in `src/platform/`. Reading a bundled file (story files, credits, search index) goes through one cached loader in `src/content/`, never a `fetch` inside a component.
+   - Broken data never crashes the app: saved data and story data are checked when loaded, and a bad item is skipped, never shown as a white screen. New screens sit inside the existing error boundary (T-SAFE1).
+   - Components learn about each other through props, hooks or exported helpers, never by searching the page (`document.querySelector`) for another component's element. Page searches are only for focus and scroll.
    - One copy only: before writing a function, form or panel, search `src/` for one that does the same job and reuse it. If two pieces differ only a little, make one shared function or component with a parameter for the difference.
-   - When a task edits a component over 600 lines, move one clear part (a panel, a sub-view or plain helpers) into its own file in the same run if the task stays within 5 files; otherwise add a T-ARCH task for it.
+   - When a task edits a component over 600 lines, move one clear part (a panel, a sub-view or plain helpers) into its own file in the same run if the task stays within 5 files; otherwise add a T-ARCH task for it. New styles go in the CSS file for that feature; a CSS file over 1,200 lines gets the same treatment.
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
