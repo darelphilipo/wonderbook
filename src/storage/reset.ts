@@ -11,11 +11,14 @@ import { clearNotebookPages } from './notebookPages';
 const LOCAL_DATA_PREFIX = 'wonderbook.';
 
 /**
- * Removes every locally saved WonderBook record. Collects keys first so
- * removing while walking storage never skips an entry, and reports failure
- * when the WebView blocks storage. Saved drawings are awaited before return.
+ * Removes every locally saved WonderBook record. Clears saved drawings first
+ * and stops before touching anything else when that fails, so the grown-up
+ * sees the error and the kid's progress is kept (T-FIX50). Collects keys first
+ * so removing while walking storage never skips an entry, and reports failure
+ * when the WebView blocks storage.
  */
 export async function clearAllWonderBookData(): Promise<boolean> {
+  if (!(await clearNotebookPages())) return false;
   try {
     const keys: string[] = [];
     for (let i = 0; i < window.localStorage.length; i += 1) {
@@ -26,6 +29,5 @@ export async function clearAllWonderBookData(): Promise<boolean> {
   } catch {
     return false;
   }
-  await clearNotebookPages();
   return true;
 }

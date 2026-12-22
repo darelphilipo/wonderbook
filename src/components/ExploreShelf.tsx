@@ -111,7 +111,7 @@ type ExploreShelfProps = {
   readingLevel: ReadingLevel;
   readingBlocked: boolean;
   onReadingChange: (open: boolean) => void;
-  onReadingBlocked: () => void;
+  onReadingBlocked: () => boolean;
   /** T-FIX22: lets the header star update while a story stays open. */
   onStarEarned?: () => void;
   requestedArticleId: string | null;
@@ -344,10 +344,7 @@ export function ExploreShelf({
       asHop = false,
       tapped?: HTMLElement | null,
     ) => {
-      if (readingBlocked) {
-        onReadingBlocked();
-        return;
-      }
+      if (readingBlocked && onReadingBlocked()) return;
       if (!asHop) rememberStoryAnchor(id, tapped);
       if (!silent) playSound('story-open');
       void hapticTap();
@@ -393,10 +390,7 @@ export function ExploreShelf({
   }, []);
 
   const surpriseMe = () => {
-    if (readingBlocked) {
-      onReadingBlocked();
-      return;
-    }
+    if (readingBlocked && onReadingBlocked()) return;
     const { pick } = pickSurpriseFromStorage(Math.random, {
       category,
       favoritesOnly,

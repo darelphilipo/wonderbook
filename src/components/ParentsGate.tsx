@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import { ArrowLeft } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
-import { CreditsPanel } from './CreditsPanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ScreenTimePanel } from './ScreenTimePanel';
 import {
@@ -21,6 +27,14 @@ import {
 } from '../storage/gate';
 import { clearAllWonderBookData } from '../storage/reset';
 import type { ScreenTimeLimit } from '../storage/screenTime';
+
+// T-FIX50: the story source list stays out of the main JS file until a
+// grown-up unlocks Parents' Corner.
+const CreditsPanel = lazy(() =>
+  import('./CreditsPanel').then((module) => ({
+    default: module.CreditsPanel,
+  })),
+);
 
 type Challenge = {
   a: number;
@@ -176,7 +190,11 @@ export function ParentsGate({
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (locked) return;
-    if (Number(value) === challenge.answer) {
+    // T-FIX50: an empty answer (for example Enter with nothing typed) never
+    // counts as a wrong try toward the 30 second rest.
+    const answer = value.trim();
+    if (answer === '') return;
+    if (Number(answer) === challenge.answer) {
       setWrongAttempt(false);
       setWrongTries(0);
       clearGateState();
@@ -330,7 +348,9 @@ export function ParentsGate({
               onScreenLimitChange={onScreenLimitChange}
             />
 
-            <CreditsPanel />
+            <Suspense fallback={null}>
+              <CreditsPanel />
+            </Suspense>
 
             <section
               className="parents-attribution"
@@ -575,7 +595,7 @@ export function ParentsGate({
               <button
                 type="submit"
                 className="wb-btn wb-btn--gold gate__submit"
-                disabled={locked}
+                disabled={locked || value.trim() === ''}
               >
                 {copy.parents.submit}
               </button>

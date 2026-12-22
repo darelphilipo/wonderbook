@@ -25,7 +25,7 @@ export type ReadingTime = {
   timeUp: boolean;
   overLimit: boolean;
   setLimitMinutes: (limit: ScreenTimeLimit) => void;
-  forceTimeUp: () => void;
+  forceTimeUp: () => boolean;
   dismissTimeUp: () => void;
   resetReadingTime: () => void;
 };
@@ -179,11 +179,15 @@ export function useReadingTime(reading: boolean): ReadingTime {
   }, []);
 
   const forceTimeUp = useCallback(() => {
-    // Re-read first: on a new day the kid is allowed to read again.
+    // Re-read first: on a new day the kid is allowed to read again. Return
+    // true only while still over the limit so the caller can carry on after
+    // midnight (T-FIX50).
     syncUsed();
     if (overReadingLimit(usedRef.current, limitRef.current)) {
       setTimeUp(true);
+      return true;
     }
+    return false;
   }, [syncUsed]);
 
   const dismissTimeUp = useCallback(() => setTimeUp(false), []);

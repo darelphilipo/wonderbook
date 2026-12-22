@@ -202,10 +202,7 @@ export default function App() {
   }, [activeTab, refreshBadges]);
 
   const openDiscovery = useCallback(() => {
-    if (readingOverLimit) {
-      forceTimeUp();
-      return;
-    }
+    if (readingOverLimit && forceTimeUp()) return;
     playSound('discovery-twinkle');
     void hapticTap();
     setDiscoveryRequest(discovery.id);

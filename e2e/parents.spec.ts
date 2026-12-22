@@ -798,10 +798,61 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.clock.fastForward(31_000);
     await expect(form).toHaveAttribute('data-gate-locked', 'false');
     await expect(input).toBeEnabled();
-    await expect(submit).toBeEnabled();
+    // Submit stays off until something is typed (T-FIX50).
+    await expect(submit).toBeDisabled();
     expect(await storedGate()).toBeNull();
 
     await unlockParents(page, { gateOpen: true });
+  });
+
+  test('empty gate submits never count as wrong tries or lock the gate', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    const form = dialog.locator('form.gate');
+    const input = dialog.getByRole('textbox');
+    const submit = dialog.getByRole('button', { name: copy.parents.submit });
+    const storedGate = () =>
+      page.evaluate(() => window.localStorage.getItem('wonderbook.gate.v1'));
+
+    // Nothing typed yet: Submit is off, faded and flat.
+    await expect(submit).toBeDisabled();
+    const style = await submit.evaluate((node) => {
+      const computed = getComputedStyle(node);
+      return { opacity: Number(computed.opacity), boxShadow: computed.boxShadow };
+    });
+    expect(style.opacity).toBeLessThanOrEqual(0.6);
+    expect(style.boxShadow).toBe('none');
+
+    // Keyboard submits with an empty box never count as wrong tries.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      await input.press('Enter');
+      await form.evaluate((node) => {
+        node.dispatchEvent(
+          new Event('submit', { bubbles: true, cancelable: true }),
+        );
+      });
+    }
+    await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    await expect(dialog.getByRole('alert')).toHaveCount(0);
+    expect(await storedGate()).toBeNull();
+
+    // Spaces are ignored too, so the box stays empty and Submit stays off.
+    await input.fill('   ');
+    await expect(input).toHaveValue('');
+    await expect(submit).toBeDisabled();
+
+    // Typing a number turns Submit on and still counts a real wrong try.
+    await input.fill('1');
+    await expect(submit).toBeEnabled();
+    await submit.click();
+    await expect(dialog.getByRole('alert')).toBeVisible();
+    expect(JSON.parse((await storedGate()) ?? '{}')).toEqual({
+      wrongAttempts: 1,
+      lockedUntil: 0,
+    });
   });
 
   test('a rest saved before the clock moved back never lasts past 30 seconds', async ({
@@ -1545,14 +1596,91 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(timeUp).toBeHidden();
 
     // A tablet left open all night comes back on a brand new day. No restart
-    // is needed: the app re-reads the saved day and the kid can read again.
+    // and no focus event is needed: the first story tap opens the story
+    // (T-FIX50).
     await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await openWhale();
     await expect(reader).toBeVisible();
     await expect(timeUp).toBeHidden();
     await page.goBack();
     await expect(reader).toBeHidden();
+  });
+
+  test("after midnight the first Today's Discovery tap opens the story", async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey: '2026-12-17',
+          usedSeconds: 16 * 60,
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    const readerText = page.locator('[data-reader-text]');
+    const discoveryCta = page.locator('[data-discovery-trigger]');
+    const discoveryTitle = await page.locator('#discovery-title').innerText();
+
+    // Same day: trying the Discovery story shows the friendly limit card.
+    await discoveryCta.click();
+    await expect(timeUp).toBeVisible();
+    await expect(readerText).toBeHidden();
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+
+    await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
+    await discoveryCta.click();
+    await expect(
+      page.getByRole('dialog', { name: discoveryTitle }),
+    ).toBeVisible();
+    await expect(readerText).toBeVisible();
+    await expect(timeUp).toBeHidden();
+    await page.goBack();
+    await expect(readerText).toBeHidden();
+  });
+
+  test('after midnight the first Surprise Me tap opens a story', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey: '2026-12-17',
+          usedSeconds: 16 * 60,
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    const readerText = page.locator('[data-reader-text]');
+    const surprise = page.locator('[data-surprise-me]');
+
+    await surprise.click();
+    await expect(timeUp).toBeVisible();
+    await expect(readerText).toBeHidden();
+    await page.goBack();
+    await expect(timeUp).toBeHidden();
+
+    await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
+    await surprise.click();
+    await expect(readerText).toBeVisible();
+    await expect(timeUp).toBeHidden();
+    await page.goBack();
+    await expect(readerText).toBeHidden();
   });
 
   test('full attribution modal explains CC BY-SA text and media licenses behind the gate', async ({
@@ -1759,6 +1887,70 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
+  });
+
+  test('a failed drawing delete shows the reset error and keeps kid progress', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem('unrelated.key', 'keep me');
+      const originalOpen = IDBFactory.prototype.open;
+      IDBFactory.prototype.open = function (
+        this: IDBFactory,
+        name: string,
+        version?: number,
+      ) {
+        if (name === 'wonderbook-notebook') {
+          throw new Error('Drawing storage blocked');
+        }
+        return version === undefined
+          ? originalOpen.call(this, name)
+          : originalOpen.call(this, name, version);
+      };
+    });
+    await page.goto('/');
+
+    await unlockParents(page);
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await page.locator('[data-parents-reset-button]').click();
+    await expect(page.locator('[data-parents-reset-confirm]')).toBeVisible();
+    await page.locator('[data-parents-reset-confirm-button]').click();
+
+    const error = page.locator('[data-parents-reset-error]');
+    await expect(error).toBeVisible();
+    await expect(error).toHaveAttribute('role', 'alert');
+    await expect(error).toHaveText(copy.parents.resetError);
+    await expect(page.locator('[data-parents-reset-confirm]')).toHaveCount(0);
+    await expect(page.locator('[data-parents-reset-button]')).toBeVisible();
+    await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    expect(
+      await page.evaluate(() => ({
+        read: window.localStorage.getItem('wonderbook.read.v1'),
+        favorites: window.localStorage.getItem('wonderbook.favorites.v1'),
+        unrelated: window.localStorage.getItem('unrelated.key'),
+      })),
+    ).toEqual({
+      read: JSON.stringify(['blue-whale']),
+      favorites: JSON.stringify(['blue-whale']),
+      unrelated: 'keep me',
+    });
+
+    // Back on Explore the kid's read stamp and heart are still there.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-read-stamp="blue-whale"]')).toHaveCount(1);
+    await expect(
+      page.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('local data reset asks first, clears every WonderBook key and returns to setup', async ({

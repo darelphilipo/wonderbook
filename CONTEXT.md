@@ -45,9 +45,9 @@
 - **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Keep drawing & page pin:** keeps canvas, draft, card-used pages; full or failed save stops and never trims; delete linked warns + clears.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens level, text size, Reading Log, Timer, Privacy/Attribution, Reset.
+- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, lazy credits, privacy, reset (drawings first).
 - **Parents' panels:** `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; `loadAttribution()` caches credits.
-- **Reading Log & Timer:** `useReadingTime` re-reads day on focus, `forceTimeUp`; Back-aware `TimeUp` shows today's reads/stars; close flush never reopens.
+- **Reading Log & Timer:** `forceTimeUp` is true only while over limit (first tap opens after midnight); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link (validator).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; `dismissBadge` seen; bundled-id stars; Welcome card refreshes on story close.
