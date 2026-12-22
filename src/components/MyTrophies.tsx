@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Anchor,
   ArrowLeft,
+  ArrowRight,
   Binoculars,
   BookOpen,
   Books,
@@ -25,6 +26,7 @@ import {
 import type { LevelProgress } from '../content/levels';
 import {
   ACTIVE_PROGRESS_SHELVES,
+  BADGE_RULES,
   loadProgress,
   visibleBadges,
   type BadgeId,
@@ -35,8 +37,27 @@ import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { loadLevelProgress } from '../storage/levels';
 import { DaysOld } from './DaysOld';
+import type { CategoryFilter } from './ExploreSearch';
 import { LevelCard } from './LevelCard';
 import { Modal } from './Modal';
+
+/** T-LEVEL1d: where a not-yet badge takes the kid when tapped. */
+export type TrophyTarget =
+  | { tab: 'explore'; shelf: CategoryFilter }
+  | { tab: 'notebook' };
+
+/** Shelf badges open their shelf, drawing/card badges open Notebook, and
+ * reading badges open Explore on All. */
+function badgeTarget(id: BadgeId): TrophyTarget {
+  const rule = BADGE_RULES.find((item) => item.id === id);
+  if (rule?.metric === 'drawings' || rule?.metric === 'cards') {
+    return { tab: 'notebook' };
+  }
+  if (rule?.metric === 'shelf' && rule.shelf) {
+    return { tab: 'explore', shelf: rule.shelf };
+  }
+  return { tab: 'explore', shelf: 'all' };
+}
 
 /** One jewel medallion icon for each local badge, keyed by badge id. */
 const BADGE_ICONS = {
@@ -90,7 +111,13 @@ function friendlyDate(dateKey: string | null): string {
  * Opening saves any newly earned badge date. Back-aware through Modal and
  * `useOverlayHistory`, with one left Back exit.
  */
-export function MyTrophies({ onClose }: { onClose: () => void }) {
+export function MyTrophies({
+  onClose,
+  onOpenTarget,
+}: {
+  onClose: () => void;
+  onOpenTarget: (target: TrophyTarget) => void;
+}) {
   const [report, setReport] = useState<ProgressReport | null>(null);
   const [level, setLevel] = useState<LevelProgress | null>(null);
   const [failed, setFailed] = useState(false);
@@ -329,13 +356,9 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                     badge.remaining === 1
                       ? unitCopy.unitOne
                       : unitCopy.unitMany;
-                  return (
-                    <li
-                      key={badge.id}
-                      className="trophies__badge"
-                      data-trophy-badge={badge.id}
-                      data-earned={badge.earned}
-                    >
+                  const target = badge.earned ? null : badgeTarget(badge.id);
+                  const badgeContent = (
+                    <>
                       <span
                         className="wb-medallion trophies__medallion"
                         data-trophy-medallion={badge.id}
@@ -365,6 +388,34 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                             unit,
                           })}
                         </p>
+                      )}
+                    </>
+                  );
+                  return (
+                    <li
+                      key={badge.id}
+                      className="trophies__badge-cell"
+                      data-trophy-badge={badge.id}
+                      data-earned={badge.earned}
+                    >
+                      {target ? (
+                        <button
+                          type="button"
+                          className="trophies__badge trophies__badge--target"
+                          data-trophy-open={badge.id}
+                          onClick={() => onOpenTarget(target)}
+                        >
+                          {badgeContent}
+                          <span
+                            className="trophies__badge-go"
+                            data-trophy-arrow
+                            aria-hidden="true"
+                          >
+                            <ArrowRight weight="bold" focusable="false" />
+                          </span>
+                        </button>
+                      ) : (
+                        <div className="trophies__badge">{badgeContent}</div>
                       )}
                     </li>
                   );

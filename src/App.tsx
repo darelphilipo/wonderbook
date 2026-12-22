@@ -32,6 +32,7 @@ import {
 import { ExploreShelf } from './components/ExploreShelf';
 import {
   forgetExplorePlace,
+  rememberExploreFilters,
   rememberExploreScroll,
 } from './components/explorePlace';
 import { FieldNotebook } from './components/FieldNotebook';
@@ -39,7 +40,7 @@ import {
   hasBlockingOverlay,
   subscribeOverlayChange,
 } from './components/Modal';
-import { MyTrophies } from './components/MyTrophies';
+import { MyTrophies, type TrophyTarget } from './components/MyTrophies';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
@@ -92,6 +93,8 @@ export default function App() {
   const [exploreSearching, setExploreSearching] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
+  // T-LEVEL1d: remount Explore on a fresh shelf when a badge sends the kid there.
+  const [exploreResetKey, setExploreResetKey] = useState(0);
   const [levelNumber, setLevelNumber] = useState(() => (preferences.setupComplete ? loadLevelProgress().level : 1));
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
   const [discovery, setDiscovery] = useState(() => todaysDiscovery());
@@ -196,6 +199,26 @@ export default function App() {
     setActiveTab(next);
     refreshCelebrations();
   }, [activeTab, refreshCelebrations]);
+
+  // T-LEVEL1d: a not-yet badge closes My Trophies and opens its shelf, All, or
+  // the Field Notebook. Explore starts fresh on the target shelf so old search
+  // words or scroll never hide where the badge was pointing.
+  const openTrophyTarget = useCallback(
+    (target: TrophyTarget) => {
+      setTrophiesOpen(false);
+      if (target.tab === 'explore') {
+        forgetExplorePlace();
+        rememberExploreFilters({
+          category: target.shelf,
+          favoritesOnly: false,
+          query: '',
+        });
+        setExploreResetKey((key) => key + 1);
+      }
+      changeTab(target.tab);
+    },
+    [changeTab],
+  );
 
   const openDiscovery = useCallback(() => {
     if (readingOverLimit && forceTimeUp()) return;
@@ -538,6 +561,7 @@ export default function App() {
 
           {tabId === 'explore' ? (
             <ExploreShelf
+              key={exploreResetKey}
               readingLevel={preferences.readingLevel}
               readingBlocked={readingOverLimit}
               onReadingChange={handleShelfReading}
@@ -568,7 +592,9 @@ export default function App() {
 
       <TabBar activeTab={tabId} onChange={changeTab} repaint={barRepaint} />
 
-      {trophiesOpen && <MyTrophies onClose={closeTrophies} />}
+      {trophiesOpen && (
+        <MyTrophies onClose={closeTrophies} onOpenTarget={openTrophyTarget} />
+      )}
       {parentsOpen && (
         <ParentsGate
           onClose={closeParents}

@@ -366,6 +366,139 @@ async function seedLevelPage(
   );
 }
 
+test.describe('Badges show the way (T-LEVEL1d)', () => {
+  test('unearned badges open their place and Back never reopens My Trophies', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    const animal = FULL_STORIES.find((story) => story.category === 'animals')!;
+    const spaceStory = FULL_STORIES.find((story) => story.category === 'space')!;
+    await page.addInitScript(
+      ({ readIds }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(readIds),
+        );
+        window.localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: { 'first-story': '2026-12-20' },
+            celebrated: ['first-story'],
+          }),
+        );
+      },
+      { readIds: [animal.id] },
+    );
+    await page.goto('/');
+
+    const overlayTrimmed = () =>
+      expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              typeof (
+                window.history.state as Record<string, unknown> | null
+              )?.wonderbookOverlay === 'string',
+          ),
+        )
+        .toBe(false);
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    // Earned badges are not buttons and show no arrow.
+    const earned = dialog.locator(
+      '[data-trophy-badge="first-story"][data-earned="true"]',
+    );
+    await expect(earned).toBeVisible();
+    await expect(earned.locator('button')).toHaveCount(0);
+    await expect(earned.locator('[data-trophy-arrow]')).toHaveCount(0);
+
+    // A not-yet Space badge keeps its hint, shows an arrow and is 56px+.
+    const spaceBadge = dialog.locator(
+      '[data-trophy-badge="space-expert"][data-earned="false"]',
+    );
+    await expect(spaceBadge).toBeVisible();
+    await expect(
+      spaceBadge.locator('[data-trophy-left="space-expert"]'),
+    ).toHaveText('10 more stories to go');
+    const spaceButton = spaceBadge.locator(
+      '[data-trophy-open="space-expert"]',
+    );
+    await expect(spaceButton).toBeVisible();
+    await expect(spaceButton.locator('[data-trophy-arrow]')).toBeVisible();
+    const spaceBox = (await spaceButton.boundingBox())!;
+    expect(spaceBox.width).toBeGreaterThanOrEqual(56);
+    expect(spaceBox.height).toBeGreaterThanOrEqual(56);
+
+    await spaceButton.click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(
+      page.locator('button[data-category="space"][aria-pressed="true"]'),
+    ).toBeVisible();
+    await expect(
+      page.locator(`[data-article-open="${spaceStory.id}"]`),
+    ).toBeVisible();
+    await expect(
+      page.locator(`[data-article-open="${animal.id}"]`),
+    ).toHaveCount(0);
+
+    await overlayTrimmed();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // A drawing badge opens the Field Notebook.
+    await trigger.click();
+    const drawingDialog = page.getByRole('dialog', {
+      name: copy.trophies.title,
+    });
+    await expect(drawingDialog).toBeVisible();
+    const drawingButton = drawingDialog.locator(
+      '[data-trophy-badge="first-drawing"][data-earned="false"] [data-trophy-open="first-drawing"]',
+    );
+    await expect(drawingButton.locator('[data-trophy-arrow]')).toBeVisible();
+    await drawingButton.click();
+    await expect(drawingDialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(
+      page.locator('.tabbar [data-tab="notebook"][aria-current="page"]'),
+    ).toBeVisible();
+    await overlayTrimmed();
+    await page.goBack();
+    await expect(drawingDialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    // A reading badge opens Explore on All.
+    await trigger.click();
+    const readingDialog = page.getByRole('dialog', {
+      name: copy.trophies.title,
+    });
+    await expect(readingDialog).toBeVisible();
+    await readingDialog
+      .locator(
+        '[data-trophy-badge="stories-5"][data-earned="false"] [data-trophy-open="stories-5"]',
+      )
+      .click();
+    await expect(readingDialog).toBeHidden();
+    await expect(
+      page.locator('button[data-category="all"][aria-pressed="true"]'),
+    ).toBeVisible();
+    await expect(
+      page.locator(`[data-article-open="${animal.id}"]`),
+    ).toBeVisible();
+    await overlayTrimmed();
+    await page.goBack();
+    await expect(readingDialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+});
+
 test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
   test('shows the seeded level, title and stories to next in one and many forms', async ({
     page,

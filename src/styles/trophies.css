@@ -556,22 +556,58 @@
   gap: 10px;
 }
 
+.trophies__badge-cell {
+  display: flex;
+  min-width: 0;
+}
+
 .trophies__badge {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  min-width: 0;
+  width: 100%;
+  min-width: var(--tap);
+  min-height: var(--tap);
   padding: 12px 10px;
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
+  color: inherit;
+  font: inherit;
   text-align: center;
 }
 
-.trophies__badge[data-earned='true'] {
+.trophies__badge-cell[data-earned='true'] .trophies__badge {
   background: var(--surface-card);
   box-shadow: 0 4px 0 var(--lip-card);
+}
+
+/* T-LEVEL1d: only a not-yet badge that leads somewhere presses like a card. */
+.trophies__badge--target {
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--lip-card);
+}
+
+.trophies__badge--target:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.trophies__badge-go {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-secondary);
+}
+
+.trophies__badge-go svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 
 .trophies__medallion {
@@ -581,20 +617,20 @@
 
 /* Earned badges are glossy brass medallions; not-yet badges are soft,
    dashed outlines with a plain hint line and never a padlock. */
-.trophies__badge[data-earned='true'] .trophies__medallion {
+.trophies__badge-cell[data-earned='true'] .trophies__medallion {
   --medallion-light: var(--jewel-brass-light);
   --medallion-dark: var(--jewel-brass-dark);
   --medallion-lip: var(--jewel-brass-lip);
 }
 
-.trophies__badge[data-earned='false'] .trophies__medallion {
+.trophies__badge-cell[data-earned='false'] .trophies__medallion {
   border: 2px dashed var(--border-card);
   background: var(--surface-sunk);
   box-shadow: none;
   color: var(--ink-faint);
 }
 
-.trophies__badge[data-earned='false'] .trophies__medallion svg {
+.trophies__badge-cell[data-earned='false'] .trophies__medallion svg {
   filter: none;
 }
 
@@ -619,7 +655,7 @@
 /* T-POLISH18: when one badge sits alone on the last row, let it fill that
    row on phone, for any number of badges. */
 @media (max-width: 899px) {
-  .trophies__badge:last-child:nth-child(odd) {
+  .trophies__badge-cell:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
@@ -778,7 +814,7 @@
   }
 
   /* T-POLISH18: on tablet a lone badge on the last row fills all 4 columns. */
-  .trophies__badge:last-child:nth-child(4n + 1) {
+  .trophies__badge-cell:last-child:nth-child(4n + 1) {
     grid-column: 1 / -1;
   }
 }
