@@ -7,12 +7,15 @@ import {
   loadReadIds,
   STARTER_ARTICLES,
 } from '../content/explore';
+import { SHELVES } from '../content/shelves';
 import { Modal } from './Modal';
 
 /**
  * T9c-4a: My Stamps shows one round photo stamp per Starter story the kid
  * finished. The stamp is cut from the story photo, so it needs no new assets.
  * Unearned stamps stay a soft outline with the story name, never a padlock.
+ * T-SCALE4b: Stamps are grouped by shelf with a shelf count. Only the first
+ * shelf loads photos at once; later shelves use lazy loading while scrolling.
  * Back steps out one level through Modal + useOverlayHistory.
  */
 export function NotebookStamps({ onClose }: { onClose: () => void }) {
@@ -20,6 +23,15 @@ export function NotebookStamps({ onClose }: { onClose: () => void }) {
   const earnedCount = STARTER_ARTICLES.filter((article) =>
     readIds.has(article.id),
   ).length;
+  const shelfGroups = SHELVES.map((shelf, index) => {
+    const articles = STARTER_ARTICLES.filter(
+      (article) => article.category === shelf.id,
+    );
+    const earned = articles.filter((article) =>
+      readIds.has(article.id),
+    ).length;
+    return { shelf, articles, earned, eager: index === 0 };
+  });
 
   const close = () => {
     playSound('tap');
@@ -60,45 +72,74 @@ export function NotebookStamps({ onClose }: { onClose: () => void }) {
         </p>
         <p className="stamps__hint">{copy.notebook.stampsHint}</p>
 
-        <ul className="stamps__list" aria-label={copy.notebook.stampsGridLabel}>
-          {STARTER_ARTICLES.map((article) => {
-            const earned = readIds.has(article.id);
+        <div className="stamps__groups">
+          {shelfGroups.map(({ shelf, articles, earned: shelfEarned, eager }) => {
+            const label = copy.explore.categories[shelf.labelKey];
+            const headingId = `stamps-shelf-${shelf.id}`;
             return (
-              <li
-                key={article.id}
-                className="stamps__item"
-                data-stamp-id={article.id}
-                data-stamp-earned={earned ? 'true' : 'false'}
+              <section
+                key={shelf.id}
+                className="stamps__shelf"
+                data-stamp-shelf={shelf.id}
+                aria-labelledby={headingId}
               >
-                <span className="stamps__ring" aria-hidden="true">
-                  {earned ? (
-                    <img
-                      className="stamps__photo"
-                      src={articleThumbSrc(article)}
-                      alt=""
-                      decoding="async"
-                      width={96}
-                      height={96}
-                    />
-                  ) : (
-                    <Stamp
-                      className="stamps__outline"
-                      weight="duotone"
-                      aria-hidden="true"
-                      focusable="false"
-                    />
-                  )}
-                </span>
-                <span className="stamps__name">{article.title}</span>
-                <span className="sr-only">
-                  {earned
-                    ? format(copy.notebook.stampsAlt, { title: article.title })
-                    : `${article.title}. ${copy.notebook.stampsLocked}`}
-                </span>
-              </li>
+                <div className="stamps__shelf-head">
+                  <h3 className="stamps__shelf-title" id={headingId}>
+                    {label}
+                  </h3>
+                  <span className="stamps__shelf-count" data-stamp-shelf-count>
+                    {format(copy.explore.shelfReadProgress, {
+                      current: shelfEarned,
+                      total: articles.length,
+                    })}
+                  </span>
+                </div>
+                <ul className="stamps__list" aria-labelledby={headingId}>
+                  {articles.map((article) => {
+                    const earned = readIds.has(article.id);
+                    return (
+                      <li
+                        key={article.id}
+                        className="stamps__item"
+                        data-stamp-id={article.id}
+                        data-stamp-earned={earned ? 'true' : 'false'}
+                      >
+                        <span className="stamps__ring" aria-hidden="true">
+                          {earned ? (
+                            <img
+                              className="stamps__photo"
+                              src={articleThumbSrc(article)}
+                              alt=""
+                              decoding="async"
+                              loading={eager ? undefined : 'lazy'}
+                              width={96}
+                              height={96}
+                            />
+                          ) : (
+                            <Stamp
+                              className="stamps__outline"
+                              weight="duotone"
+                              aria-hidden="true"
+                              focusable="false"
+                            />
+                          )}
+                        </span>
+                        <span className="stamps__name">{article.title}</span>
+                        <span className="sr-only">
+                          {earned
+                            ? format(copy.notebook.stampsAlt, {
+                                title: article.title,
+                              })
+                            : `${article.title}. ${copy.notebook.stampsLocked}`}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             );
           })}
-        </ul>
+        </div>
       </div>
     </Modal>
   );

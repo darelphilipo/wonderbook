@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
+import { SHELVES } from '../src/content/shelves';
 import { fillRegion, type FillImage } from '../src/components/floodFill';
 import { copy, reloadSettled, seedKidMode } from './helpers';
 
@@ -2804,6 +2805,32 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       dialog.locator('[data-stamp-earned="false"]'),
     ).toHaveCount(STARTER_ARTICLES.length - 2);
 
+    // Stamps are grouped by shelf in order, each with its own read count.
+    await expect(dialog.locator('.stamps__shelf-title')).toHaveText(
+      SHELVES.map((shelf) => copy.explore.categories[shelf.labelKey]),
+    );
+    for (const shelf of SHELVES) {
+      const group = dialog.locator(`[data-stamp-shelf="${shelf.id}"]`);
+      const shelfArticles = STARTER_ARTICLES.filter(
+        (article) => article.category === shelf.id,
+      );
+      const earnedHere = shelfArticles.filter((article) =>
+        ['blue-whale', 'cheetah'].includes(article.id),
+      ).length;
+      await expect(
+        group.getByRole('heading', {
+          level: 3,
+          name: copy.explore.categories[shelf.labelKey],
+        }),
+      ).toBeVisible();
+      await expect(group.locator('[data-stamp-shelf-count]')).toHaveText(
+        `${earnedHere} of ${shelfArticles.length}`,
+      );
+      await expect(group.locator('.stamps__item')).toHaveCount(
+        shelfArticles.length,
+      );
+    }
+
     // Earned stamps show the round story photo, cut from the story plate.
     const whale = dialog.locator('[data-stamp-id="blue-whale"]');
     await expect(whale).toHaveAttribute('data-stamp-earned', 'true');
@@ -2828,6 +2855,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     // Each viewport keeps a tidy multi-column grid with zero sideways scroll.
     const columns = await dialog
       .locator('.stamps__list')
+      .first()
       .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     expect(columns).toBeGreaterThanOrEqual(
       testInfo.project.name === 'phone' ? 3 : 4,
@@ -3040,13 +3068,21 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     }
   });
 
-  test('My stamps loads every earned photo on first open', async ({ page }) => {
-    const lastStory = STARTER_ARTICLES[STARTER_ARTICLES.length - 1];
+  test('My stamps loads first-shelf photos at once and later shelves as they scroll', async ({
+    page,
+  }) => {
+    const onePerShelf = SHELVES.map((shelf) => {
+      const article = STARTER_ARTICLES.find(
+        (entry) => entry.category === shelf.id,
+      );
+      expect(article).toBeTruthy();
+      return article!.id;
+    });
     await seedKidMode(page);
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
-    }, ['blue-whale', lastStory.id]);
+    }, onePerShelf);
     await page.goto('/');
     await page
       .getByRole('navigation', { name: copy.tabs.label })
@@ -3058,25 +3094,33 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     });
     await expect(dialog).toBeVisible();
 
-    // No stamp photo waits for a scroll, and the last one is decoded.
-    const lazyCount = await dialog
-      .locator('img')
-      .evaluateAll(
-        (nodes) =>
-          nodes.filter((node) => node.getAttribute('loading') === 'lazy')
-            .length,
-      );
-    expect(lazyCount).toBe(0);
-    const lastPhoto = dialog.locator(
-      `[data-stamp-id="${lastStory.id}"] img`,
+    // The first shelf loads at once, with no lazy photos in its group.
+    const firstShelf = SHELVES[0];
+    const firstGroup = dialog.locator(`[data-stamp-shelf="${firstShelf.id}"]`);
+    const firstGroupsLazy = await firstGroup.locator('img').evaluateAll(
+      (nodes) =>
+        nodes.filter((node) => node.getAttribute('loading') === 'lazy').length,
     );
-    await expect(lastPhoto).toBeVisible();
-    await expect(lastPhoto).toHaveAttribute('decoding', 'async');
+    expect(firstGroupsLazy).toBe(0);
+    const firstPhoto = firstGroup.locator(
+      `[data-stamp-id="${onePerShelf[0]}"] img`,
+    );
+    await expect(firstPhoto).toBeVisible();
+    await expect(firstPhoto).toHaveAttribute('decoding', 'async');
     await expect
       .poll(() =>
-        lastPhoto.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+        firstPhoto.evaluate((node) => (node as HTMLImageElement).naturalWidth),
       )
       .toBeGreaterThan(0);
+
+    // Later shelves wait until the kid scrolls to them.
+    for (let i = 1; i < SHELVES.length; i += 1) {
+      const laterPhoto = dialog.locator(
+        `[data-stamp-id="${onePerShelf[i]}"] img`,
+      );
+      await expect(laterPhoto).toHaveAttribute('loading', 'lazy');
+    }
+
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
