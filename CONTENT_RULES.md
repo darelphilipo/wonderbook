@@ -1,6 +1,6 @@
 # WonderBook Content & Media Fetch Ruleset (`CONTENT_RULES.md`)
 
-This document is the build-time contract for `T14a` (60-article Starter Pack), `T14b` (bundled Expansion Packs), and `Wild Sound Lab` audio assets. Every article, photo, and audio clip must pass these rules before compiling into SQLite FTS5 or `public/media/`.
+This document is the build-time contract for `T14a` (Starter Pack, at least 15 stories per shelf), `T14b` (bundled Expansion Packs), and `Wild Sound Lab` audio assets. Every article, photo, and audio clip must pass these rules before compiling into SQLite FTS5 or `public/media/`.
 
 ---
 

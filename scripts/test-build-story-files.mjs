@@ -6,8 +6,8 @@
  *  - splitStory keeps only INDEX_FIELDS present in the source (missing fields
  *    stay missing, extra fields go to the story file),
  *  - index entry + story file deep-equals the original article,
- *  - running the script on the Starter pack writes 60 story files and every
- *    index entry + story file rebuilds its source article (deep equal),
+ *  - running the script on the Starter pack writes one story file per story
+ *    and every index entry + story file rebuilds its source article (deep equal),
  *  - stale story files are removed and bad ids fail.
  */
 import assert from 'node:assert/strict';
@@ -83,10 +83,11 @@ check('splitStory partitions fields and rebuilds the exact article', () => {
 });
 
 // 2. Integration on a temp copy of the real Starter pack.
-check('starter pack writes 60 story files that rebuild articles.json', () => {
+check('starter pack writes one story file per story that rebuilds articles.json', () => {
   const payload = JSON.parse(fs.readFileSync(ARTICLES_PATH, 'utf8'));
   const articles = readPackArticles(payload);
-  assert.equal(articles.length, 60);
+  const expectedCount = articles.length;
+  assert.ok(expectedCount > 0, 'starter pack has no stories');
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wonderbook-story-files-'));
   const packDir = path.join(dir, 'public', 'packs', 'starter');
@@ -103,13 +104,13 @@ check('starter pack writes 60 story files that rebuild articles.json', () => {
     .readdirSync(path.join(packDir, 'stories'))
     .filter((name) => name.endsWith('.json'))
     .sort();
-  assert.equal(storyFiles.length, 60);
+  assert.equal(storyFiles.length, expectedCount);
   assert.equal(storyFiles.includes('removed-story.json'), false);
 
   const indexPayload = JSON.parse(fs.readFileSync(path.join(packDir, 'index.json'), 'utf8'));
   assert.equal(indexPayload.pack, payload.pack);
   assert.equal(indexPayload.schema_version, payload.schema_version);
-  assert.equal(indexPayload.articles.length, 60);
+  assert.equal(indexPayload.articles.length, expectedCount);
 
   const byId = new Map(articles.map((article) => [article.id, article]));
   for (const entry of indexPayload.articles) {

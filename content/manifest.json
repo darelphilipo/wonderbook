@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "target_audience": "ages 6-12",
-  "starter_formula": "5 iconic + 5 weird + 5 mystery per category (60 total)",
+  "starter_formula": "at least 15 stories per shelf",
   "categories": ["animals", "space", "history", "dinosaurs"],
   "starter_articles": [
     {

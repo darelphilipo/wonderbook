@@ -3,8 +3,8 @@
  * Fixture + output test for T-SCALE2b-2 scripts/build-search-index.mjs.
  *
  * Checks:
- *  - the script writes search-explorer.json and search-scholar.json for all
- *    60 Starter stories (ids present, no duplicates),
+ *  - the script writes search-explorer.json and search-scholar.json for every
+ *    Starter story (ids present, no duplicates),
  *  - the app's cached `loadStorySearch(level)` loads the files from fetch,
  *    retries after a failed load and caches the same promise after success,
  *  - 6 queries return the same ranked ids from the loaded files as from the
@@ -47,7 +47,8 @@ async function check(name, fn) {
 
 const payload = JSON.parse(fs.readFileSync(ARTICLES_PATH, 'utf8'));
 const rawArticles = Array.isArray(payload) ? payload : payload.articles;
-assert.equal(rawArticles.length, 60);
+const expectedCount = rawArticles.length;
+assert.ok(expectedCount > 0, 'starter pack has no stories');
 const articles = rawArticles.map((article) => ({
   id: article.id,
   category: article.category,
@@ -72,7 +73,7 @@ fs.copyFileSync(OPTIONS_PATH, path.join(dir, 'src', 'content', 'searchOptions.js
 const result = spawnSync(process.execPath, [SCRIPT, '--root', dir], { encoding: 'utf8' });
 let filesWritten = false;
 
-await check('script writes both search indexes with all 60 ids', () => {
+await check('script writes both search indexes for every Starter story', () => {
   assert.equal(result.status, 0, `script failed:\n${result.stdout}${result.stderr}`);
   const expectedIds = new Set(rawArticles.map((article) => article.id));
   for (const level of ['explorer', 'scholar']) {
@@ -80,8 +81,8 @@ await check('script writes both search indexes with all 60 ids', () => {
     assert.ok(fs.existsSync(filePath), `missing search-${level}.json`);
     const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     const ids = Object.values(data.documentIds ?? {});
-    assert.equal(ids.length, 60);
-    assert.equal(new Set(ids).size, 60);
+    assert.equal(ids.length, expectedCount);
+    assert.equal(new Set(ids).size, expectedCount);
     for (const id of ids) assert.ok(expectedIds.has(id), `unknown id ${id}`);
   }
   filesWritten = true;

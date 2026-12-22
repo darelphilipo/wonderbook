@@ -297,3 +297,4 @@
 | 2026-12-22 21:35 | #304 | 182s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-22 22:06 | #305 | 235s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-22 22:16 | #306 | 2s | no | yes | n/a | OFF | skip | skip | no-op |
+| 2026-12-22 23:05 | #307 | 135s | no | no | 83 tokens | OFF | pass | pass | main |
