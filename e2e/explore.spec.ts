@@ -37,6 +37,8 @@ import {
   factForDate,
 } from '../src/content/daysOld';
 import { format } from '../src/i18n';
+import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
+import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
 import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
   PHONE,
@@ -9114,6 +9116,179 @@ test.describe('Explore card glide', () => {
       ),
     );
     expect(saved).toEqual(['great-white-shark']);
+  });
+});
+}
+
+// ---- Story loader (T-SCALE2b-1) ----
+{
+test.describe('Story loader', () => {
+  test('loads a story once, caches it, and peekStory reads the cached body', async () => {
+    const id = 'loader-cache-test';
+    const raw = {
+      body: 'Short Explorer body.',
+      scholarBody: 'Longer Scholar body.',
+      facts: ['One fact.'],
+      word_to_know: { word: 'Glow', meaning: 'A soft light.' },
+    };
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      calls += 1;
+      expect(String(input)).toContain(
+        `packs/starter/stories/${id}.json`,
+      );
+      return new Response(JSON.stringify(raw), { status: 200 });
+    }) as typeof fetch;
+    try {
+      expect(peekStory(id)).toBeUndefined();
+      const first = loadStory(id);
+      const second = loadStory(id);
+      expect(second).toBe(first);
+      const [a, b] = await Promise.all([first, second]);
+      expect(calls).toBe(1);
+      expect(b).toBe(a);
+      expect(a.quiz).toEqual([]);
+      expect(a.glossary).toEqual([{ word: 'Glow', meaning: 'A soft light.' }]);
+      expect(peekStory(id)).toEqual(a);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('preloadStory starts the load and ignores failures', async () => {
+    const id = 'loader-preload-test';
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      return new Response(
+        JSON.stringify({
+          body: 'Preloaded body.',
+          scholarBody: 'Preloaded Scholar body.',
+          facts: [],
+        }),
+        { status: 200 },
+      );
+    }) as typeof fetch;
+    try {
+      preloadStory(id);
+      const loaded = await loadStory(id);
+      expect(calls).toBe(1);
+      expect(loaded.body).toBe('Preloaded body.');
+      expect(peekStory(id)).toEqual(loaded);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    const badId = 'loader-preload-bad-test';
+    globalThis.fetch = (async () =>
+      new Response('missing', { status: 404 })) as typeof fetch;
+    try {
+      preloadStory(badId);
+      await expect(loadStory(badId)).rejects.toThrow(/was not found/);
+      expect(peekStory(badId)).toBeUndefined();
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('rejects a missing or bad story file and retries on the next call', async () => {
+    const originalFetch = globalThis.fetch;
+    const good = {
+      body: 'Good body.',
+      scholarBody: 'Good Scholar body.',
+      facts: ['A good fact.'],
+    };
+
+    const checkBad = async (
+      id: string,
+      firstResponse: Response,
+      pattern: RegExp,
+    ) => {
+      let calls = 0;
+      globalThis.fetch = (async () => {
+        calls += 1;
+        return calls === 1
+          ? firstResponse
+          : new Response(JSON.stringify(good), { status: 200 });
+      }) as typeof fetch;
+      try {
+        await expect(loadStory(id)).rejects.toThrow(pattern);
+        expect(peekStory(id)).toBeUndefined();
+        const loaded = await loadStory(id);
+        expect(calls).toBe(2);
+        expect(loaded.body).toBe('Good body.');
+        expect(peekStory(id)).toEqual(loaded);
+      } finally {
+        globalThis.fetch = originalFetch;
+      }
+    };
+
+    await checkBad(
+      'loader-missing-test',
+      new Response('missing', { status: 404 }),
+      /was not found/,
+    );
+    await checkBad(
+      'loader-bad-body-test',
+      new Response(
+        JSON.stringify({ body: '', scholarBody: 'ok', facts: [] }),
+        { status: 200 },
+      ),
+      /Explorer text/,
+    );
+    await checkBad(
+      'loader-bad-quiz-test',
+      new Response(
+        JSON.stringify({
+          ...good,
+          quiz: [{ prompt: 'Pick one', choices: [], answer: 0 }],
+        }),
+        { status: 200 },
+      ),
+      /choices and an answer/,
+    );
+  });
+
+  test('mapped blue-whale body equals the bundled STARTER_ARTICLES entry', async () => {
+    const whale = STARTER_ARTICLES.find(
+      (article) => article.id === 'blue-whale',
+    );
+    expect(whale).toBeTruthy();
+    const indexKeys = new Set([
+      'id',
+      'category',
+      'tier',
+      'title',
+      'hook',
+      'photo',
+      'photoAlt',
+      'photoFocus',
+      'tags',
+      'related',
+      'search_words',
+    ]);
+    const expectedBody = Object.fromEntries(
+      Object.entries(whale!).filter(([key]) => !indexKeys.has(key)),
+    );
+
+    const originalFetch = globalThis.fetch;
+    const urls: string[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      urls.push(String(input));
+      return new Response(JSON.stringify(blueWhaleStoryFile), {
+        status: 200,
+      });
+    }) as typeof fetch;
+    try {
+      const body = await loadStory('blue-whale');
+      expect(urls).toHaveLength(1);
+      expect(urls[0]).toContain('packs/starter/stories/blue-whale.json');
+      expect(body).toEqual(expectedBody);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });
 }

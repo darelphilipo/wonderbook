@@ -22,6 +22,7 @@ import {
   searchStoryIds,
   type StorySearch,
 } from './storySearch';
+import { mapStoryBody, type StoryBodySource } from './storyLoader';
 import starterPack from '../../public/packs/starter/articles.json' with { type: 'json' };
 
 export const EXPLORE_CATEGORIES = [
@@ -72,11 +73,52 @@ export type StoryGuess = {
   answer: string;
 };
 
-export type ExploreArticle = {
+/**
+ * Lightweight fields shown on cards, Today's Discovery, Picked for you and
+ * search, kept in `index.json` so the main bundle stays small.
+ */
+export type StoryIndexEntry = {
   id: string;
   category: ExploreCategory;
+  /** Content tier from the manifest; cold-start Trail picks show `iconic`. */
+  tier?: ExploreTier;
   title: string;
   hook: string;
+  /**
+   * Optional file name inside `public/media/articles/`. Starter stories ship
+   * `<id>.webp`, so a generated T14a/T14b pack can point at any bundled plate
+   * without touching the shelf UI. Never a remote URL: Explore stays offline.
+   */
+  photo?: string;
+  /**
+   * Kid-simple description of what the bundled photo shows, read aloud by
+   * screen readers in the reader hero. Packs that omit it fall back to the
+   * story title via `articlePhotoAlt`.
+   */
+  photoAlt?: string;
+  /**
+   * Optional CSS `object-position` focus point (for example `65% 60%`) so a
+   * cropped photo keeps its subject in frame in cards and the reader banner.
+   */
+  photoFocus?: string;
+  /** Short topic tags shared with the manifest for the Wonder Trail engine. */
+  tags?: string[];
+  /**
+   * Optional next-read ids for the "Keep exploring" cards at the end of the
+   * reader. Unknown ids are skipped and any empty slot fills from the shelf,
+   * so a story always offers two real next reads.
+   */
+  related?: string[];
+  /**
+   * Extra words a kid might type into search, such as `t rex`, `trex` or
+   * `lightning bug` (T-SEARCH1a). Search only: never shown on a card or in the
+   * reader.
+   */
+  search_words?: string[];
+};
+
+/** The reading text and reader extras stored in `stories/<id>.json`. */
+export type StoryBody = {
   /**
    * Kid-simple home for the story's subject (`at_a_glance` habitat in the
    * content manifest). T9c-3 prefills the Field Notebook fact card with it;
@@ -129,40 +171,10 @@ export type ExploreArticle = {
    * Falls back to `quiz` when a pack only ships one tier.
    */
   scholarQuiz?: QuizQuestion[];
-  /**
-   * Optional file name inside `public/media/articles/`. Starter stories ship
-   * `<id>.webp`, so a generated T14a/T14b pack can point at any bundled plate
-   * without touching the shelf UI. Never a remote URL: Explore stays offline.
-   */
-  photo?: string;
-  /**
-   * Kid-simple description of what the bundled photo shows, read aloud by
-   * screen readers in the reader hero. Packs that omit it fall back to the
-   * story title via `articlePhotoAlt`.
-   */
-  photoAlt?: string;
-  /**
-   * Optional CSS `object-position` focus point (for example `65% 60%`) so a
-   * cropped photo keeps its subject in frame in cards and the reader banner.
-   */
-  photoFocus?: string;
-  /**
-   * Optional next-read ids for the "Keep exploring" cards at the end of the
-   * reader. Unknown ids are skipped and any empty slot fills from the shelf,
-   * so a story always offers two real next reads.
-   */
-  related?: string[];
-  /** Content tier from the manifest; cold-start Trail picks show `iconic`. */
-  tier?: ExploreTier;
-  /** Short topic tags shared with the manifest for the Wonder Trail engine. */
-  tags?: string[];
-  /**
-   * Extra words a kid might type into search, such as `t rex`, `trex` or
-   * `lightning bug` (T-SEARCH1a). Search only: never shown on a card or in the
-   * reader.
-   */
-  search_words?: string[];
 };
+
+/** Index fields plus story text for the reader and fact card. */
+export type ExploreArticle = StoryIndexEntry & StoryBody;
 
 /**
  * Local photo path for a story. Bundled with the app, so the radio can stay
@@ -198,26 +210,14 @@ export function articlePhotoAlt(article: ExploreArticle): string {
   return alt ? alt : `${article.title} photo`;
 }
 
-type StarterPackArticle = {
+type StarterPackArticle = StoryBodySource & {
   id: string;
   category: ExploreCategory;
   tier?: ExploreTier;
   title: string;
   hook: string;
-  habitat?: string;
   photoAlt?: string;
   photoFocus?: string;
-  chunk_headings?: string[];
-  body: string;
-  scholarBody: string;
-  facts: string[];
-  at_a_glance?: AtAGlanceEntry[];
-  word_to_know?: GlossaryEntry | GlossaryEntry[];
-  mystery?: string;
-  quiz?: QuizQuestion[];
-  size_it_up?: string;
-  weird_but_true?: string;
-  guess?: StoryGuess;
   related_ids?: string[];
   tags?: string[];
   search_words?: string[];
@@ -228,32 +228,15 @@ const STARTER_PACK_ARTICLES = starterPack.articles as StarterPackArticle[];
 /**
  * Maps one story from `public/packs/starter/articles.json` to the app's
  * synchronous `ExploreArticle` shape. All 60 Starter stories ship across the
- * Animals, Space, History and Dinosaurs shelves (15 each).
+ * Animals, Space, History and Dinosaurs shelves (15 each). The body fields go
+ * through `mapStoryBody` so story files and the seed share one mapper.
  */
 function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
-  const word = article.word_to_know;
-  const glossary = Array.isArray(word) ? word : word ? [word] : undefined;
   return {
     id: article.id,
     category: article.category as ExploreCategory,
     title: article.title,
     hook: article.hook,
-    ...(article.habitat ? { habitat: article.habitat } : {}),
-    body: article.body,
-    scholarBody: article.scholarBody,
-    ...(article.chunk_headings?.length
-      ? { chunk_headings: article.chunk_headings }
-      : {}),
-    ...(article.size_it_up ? { size_it_up: article.size_it_up } : {}),
-    ...(article.weird_but_true
-      ? { weird_but_true: article.weird_but_true }
-      : {}),
-    ...(article.guess ? { guess: article.guess } : {}),
-    ...(article.at_a_glance ? { at_a_glance: article.at_a_glance } : {}),
-    facts: article.facts,
-    ...(glossary?.length ? { glossary } : {}),
-    ...(article.mystery ? { mystery: article.mystery } : {}),
-    ...(article.quiz ? { quiz: article.quiz } : {}),
     photo: `${article.id}.webp`,
     ...(article.photoAlt ? { photoAlt: article.photoAlt } : {}),
     ...(article.photoFocus ? { photoFocus: article.photoFocus } : {}),
@@ -263,6 +246,7 @@ function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
     ...(article.search_words?.length
       ? { search_words: article.search_words }
       : {}),
+    ...mapStoryBody(article),
   };
 }
 
