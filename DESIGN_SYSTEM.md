@@ -90,7 +90,7 @@
 - **One Way Out:** Full-screen views (reader, activities, Parents' Corner) show exactly one exit: `<- Back` on the left. Compact pop-ups (the locked parent gate, confirm dialogs) show exactly one exit: the 56px X. Never two visible controls that do the same thing. Android Back always closes one level (`useOverlayHistory`).
 - **Every Kid Control Is 56px:** Secondary and tiny-looking controls too (search clear, close, swatches, steppers). Visually smaller icons sit inside a 56px hit area.
 - **Plus Goes Up:** In an up-and-down stepper, `+` is on top and `-` is below the value. In a side-by-side stepper, `-` is on the left and `+` is on the right.
-- **Group by Purpose:** Filters sit with filters (categories, favorites). Shortcuts and activities (Surprise Me, Days Old, future mini-activities) sit in their own row or card, never mixed into the filter row.
+- **Group by Purpose:** Filters sit with filters (categories, favorites). On tablets, shortcuts and activities (Surprise Me, Days Old, future mini-activities) sit in their own row or card. On phones, Surprise Me sits beside the search box and My favorites is a shelf chip right after All, so stories start on the first screen. The results count line only shows when a search or filter is on, since the All chip already shows the full story count.
 - **Pictures Open Things:** When a card has a photo, a title and one button, tapping the photo or title does the same as the button.
 - **Every Switch Goes Both Ways:** When a kid changes how something looks or reads (longer story, filter, paper), the way back is in the same place and easy to see.
 - **Say Why:** A search result, pick or suggestion shows a short reason a kid can understand, and the reason never names the story that is already open.
@@ -120,7 +120,7 @@
 ## 11. Fit & Alignment Rules (Every Size)
 - **Nothing Overlaps:** Text never runs under a button, badge, photo or Rex. If it does not fit, the layout changes; the text never gets covered.
 - **Stack Before You Squeeze:** Below 400px wide, a row with text and a button stacks (text on top, full-width button below). Never shrink text or crush a photo to keep things side by side.
-- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. The WonderBook name always shows, at 360px too. A row that scrolls sideways fades at each edge that has more to see.
+- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. The WonderBook name always shows in full, at 360px too, by tightening the header gaps, never clipped with dots. `Find a story` also shows in full at 360px by tightening the search padding. A row that scrolls sideways gets a soft parchment fade only on an edge that has more chips past it, and none at the end.
 - **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column.
 - **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the `:active` 3D press is the feedback.
 - **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar. When a tap makes a next step appear (such as the quiz Next button), scroll it into view above the bottom bar.
@@ -129,6 +129,6 @@
 - **Tools Get the Room:** On a drawing or tool page, the tool fills the space left on screen. No 3-line page heading above a canvas.
 - **Labels Fit on One Line:** Nav labels fit on one line in the 148px tablet rail and the phone bar. Use a short label (and keep the full name in `aria-label`). Icons in one row share the same weight and size.
 - **One Story Page:** Every way into a story (card, Today's Discovery, Picked for you, Surprise Me, search) opens the same story page with `I read it!`. Never a second, shorter reader.
-- **Stories on the First Screen:** On a phone, the first screen of Explore shows at least one full row of story cards above the bottom bar. Controls never push every story off the first screen. At 390x844 the whole first card shows. At 360x740 its photo and title show.
+- **Stories on the First Screen:** On a phone, the first screen of Explore shows at least one full row of story cards above the bottom bar. Controls never push every story off the first screen: search and Surprise Me share one row, My favorites is a shelf chip right after All, the results line hides when no search or filter is on, and shelf card photos are 16:9. At 390x844 the whole first card shows. At 360x740 its photo and title show. Tablets keep the full-width search, 5-up shelf grid, 3:2 photos and separate My favorites + Surprise Me row.
 - **Show a Story Once:** The same story does not appear twice in the top part of a screen (for example Today's Discovery and Picked for you).
 - **No Empty Zeros:** Hide counters that are `0` (favorites, badges). A zero gives a kid nothing to do.

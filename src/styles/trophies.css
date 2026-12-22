@@ -231,35 +231,27 @@
 }
 
 /* Three 56px header targets share one row on narrow phones, so the header
-   tightens its gaps while keeping the 44px brand medallion and the app name
-   on screen with zero sideways scroll. */
+   tightens its gaps while keeping the 44px brand medallion and the full
+   WonderBook name on screen at 360px with zero sideways scroll (T-POLISH17). */
 @media (max-width: 599px) {
   .topbar {
-    gap: 6px;
-    padding-right: calc(10px + var(--wb-safe-right));
-    padding-left: calc(10px + var(--wb-safe-left));
+    gap: 4px;
+    padding-right: calc(8px + var(--wb-safe-right));
+    padding-left: calc(8px + var(--wb-safe-left));
   }
 
   .wordmark {
-    gap: 8px;
+    gap: 4px;
   }
 
   .wordmark__name {
-    overflow: hidden;
+    overflow: visible;
     white-space: nowrap;
-    text-overflow: ellipsis;
+    text-overflow: clip;
   }
 
   .topbar__actions {
-    gap: 6px;
-  }
-}
-
-/* T-POLISH8a: under 380px the app name would cut to WonderB..., so show
-   just the brass book medallion beside the three 56px header controls. */
-@media (max-width: 379px) {
-  .wordmark__text {
-    display: none;
+    gap: 4px;
   }
 }
 

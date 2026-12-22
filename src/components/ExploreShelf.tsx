@@ -6,24 +6,17 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import {
   ArrowRight,
-  Bank,
   CheckCircle,
-  Footprints,
   Heart,
-  PawPrint,
-  Planet,
-  Shuffle,
-  SquaresFour,
 } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import {
   STARTER_ARTICLES,
   articlePhotoSrc,
-  countByCategory,
-  countReadByCategory,
   filterArticles,
   loadFavorites,
   loadReadIds,
@@ -43,11 +36,7 @@ import {
   trailReasonText,
   type TrailPick,
 } from '../content/recommend';
-import {
-  SHELVES,
-  shelfColorStyle,
-  type ShelfIcon,
-} from '../content/shelves';
+import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -55,11 +44,8 @@ import { preloadStory } from '../content/storyLoader';
 import { useStorySearch } from '../hooks/useStorySearch';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
-import {
-  ExploreEmptySearch,
-  ExploreSearch,
-  type CategoryFilter,
-} from './ExploreSearch';
+import { ExploreControls } from './ExploreControls';
+import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
 import {
   clearStoryAnchor,
@@ -71,30 +57,25 @@ import {
 import { WelcomeCard } from './WelcomeCard';
 import type { ReadingLevel } from '../storage/preferences';
 
-const SHELF_ICONS = {
-  PawPrint,
-  Planet,
-  Bank,
-  Footprints,
-} as const satisfies Record<ShelfIcon, unknown>;
+/** Same 900px breakpoint as the CSS tablet layout. */
+const PHONE_LAYOUT_QUERY = '(max-width: 899px)';
 
-/** New kids see the shelf size (`5 stories`), never a zero count. */
-/**
- * T-POLISH16b: every chip uses one format. Until the kid reads a story the
- * chips show shelf sizes (`15 stories`); after that every chip, empty ones too,
- * shows the same `2 of 15` read count so no chip looks unfinished.
- */
-function shelfProgressLabel(
-  current: number,
-  total: number,
-  anyRead: boolean,
-): string {
-  if (anyRead) {
-    return format(copy.explore.shelfReadProgress, { current, total });
-  }
-  return total === 1
-    ? copy.explore.shelfStory
-    : format(copy.explore.shelfStories, { total });
+function subscribePhoneLayout(onChange: () => void): () => void {
+  const query = window.matchMedia(PHONE_LAYOUT_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function phoneLayoutSnapshot(): boolean {
+  return window.matchMedia(PHONE_LAYOUT_QUERY).matches;
+}
+
+function usePhoneLayout(): boolean {
+  return useSyncExternalStore(
+    subscribePhoneLayout,
+    phoneLayoutSnapshot,
+    () => true,
+  );
 }
 
 /**
@@ -138,6 +119,7 @@ export function ExploreShelf({
   storyCloseRequest = 0,
   onSearchActiveChange,
 }: ExploreShelfProps) {
+  const isPhone = usePhoneLayout();
   // T-FIX49: come back from another tab on the same shelf, My favorites
   // switch and search words instead of resetting the list to All.
   const [initialFilters] = useState(loadExploreFilters);
@@ -303,7 +285,6 @@ export function ExploreShelf({
   // T-SCALE2b-3c: wait for the index instead of flashing "Nothing found" when
   // the quick match has no hits yet.
   const searchPending = searching && !searchSettled && results.length === 0;
-  const anyRead = readIds.length > 0;
 
   useEffect(() => {
     onSearchActiveChange?.(searching);
@@ -461,12 +442,33 @@ export function ExploreShelf({
     searchRef.current?.focus();
   };
 
+  const pickShelf = (id: CategoryFilter) => {
+    playSound('tap');
+    void hapticTap();
+    setCategory(id);
+    // T-FIX21: picking a shelf shows every story on it, so My favorites turns
+    // off instead of stacking a second filter.
+    setFavoritesOnly(false);
+    nextPickRound();
+  };
+
+  const toggleFavoritesFilter = () => {
+    playSound('tap');
+    void hapticTap();
+    // T-FIX21: My favorites shows every saved story, so the shelf goes back to
+    // All. Turning a shelf on later turns favorites off.
+    setFavoritesOnly((current) => !current);
+    setCategory('all');
+    nextPickRound();
+  };
+
   return (
     <div className="shelf" data-explore-shelf>
       <WelcomeCard hidden={searching} refreshKey={welcomeRefreshKey} />
 
-      <ExploreSearch
-        inputRef={searchRef}
+      <ExploreControls
+        isPhone={isPhone}
+        searchRef={searchRef}
         query={query}
         onQueryChange={(value) => {
           setQuery(value);
@@ -479,129 +481,15 @@ export function ExploreShelf({
           }
         }}
         onClear={clearSearch}
+        category={category}
+        favoritesOnly={favoritesOnly}
+        favoritesCount={favorites.length}
+        readIds={readIds}
+        onPickAll={() => pickShelf('all')}
+        onPickShelf={pickShelf}
+        onToggleFavorites={toggleFavoritesFilter}
+        onSurprise={surpriseMe}
       />
-
-      <div className="shelf__cats" role="group" aria-label={copy.explore.categoriesLabel}>
-        <button
-          type="button"
-          className="shelf-cat"
-          style={shelfColorStyle('all')}
-          data-category="all"
-          data-active={category === 'all'}
-          aria-pressed={category === 'all'}
-          onClick={() => {
-            playSound('tap');
-            void hapticTap();
-            setCategory('all');
-            // T-FIX21: a shelf and My favorites never hide each other's stories.
-            setFavoritesOnly(false);
-            nextPickRound();
-          }}
-        >
-          <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
-            <SquaresFour weight="duotone" focusable="false" />
-          </span>
-          <span className="shelf-cat__body">
-            <span className="shelf-cat__label">
-              {copy.explore.allSubjects}
-            </span>
-            <span className="shelf-cat__count" data-shelf-read-progress="all">
-              {shelfProgressLabel(
-                readIds.length,
-                STARTER_ARTICLES.length,
-                anyRead,
-              )}
-            </span>
-          </span>
-        </button>
-
-        {SHELVES.map((shelf) => {
-          const id = shelf.id;
-          const Icon = SHELF_ICONS[shelf.icon];
-
-          return (
-            <button
-              key={id}
-              type="button"
-              className="shelf-cat"
-              style={shelfColorStyle(id)}
-              data-category={id}
-              data-active={category === id}
-              aria-pressed={category === id}
-              onClick={() => {
-                playSound('tap');
-                void hapticTap();
-                setCategory(id);
-                // T-FIX21: picking a shelf shows every story on it, so My
-                // favorites turns off instead of stacking a second filter.
-                setFavoritesOnly(false);
-                nextPickRound();
-              }}
-            >
-              <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
-                <Icon weight="duotone" focusable="false" />
-              </span>
-              <span className="shelf-cat__body">
-                <span className="shelf-cat__label">
-                  {copy.explore.categories[id]}
-                </span>
-                <span
-                  className="shelf-cat__count"
-                  data-shelf-read-progress={id}
-                >
-                  {shelfProgressLabel(
-                    countReadByCategory(readIds, id),
-                    countByCategory(id),
-                    anyRead,
-                  )}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="shelf__bar">
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost shelf__fav-filter"
-          data-active={favoritesOnly}
-          aria-pressed={favoritesOnly}
-          onClick={() => {
-            playSound('tap');
-            void hapticTap();
-            // T-FIX21: My favorites shows every saved story, so the shelf goes
-            // back to All. Turning a shelf on later turns favorites off.
-            setFavoritesOnly((current) => !current);
-            setCategory('all');
-            nextPickRound();
-          }}
-        >
-          <Heart
-            weight={favoritesOnly ? 'fill' : 'duotone'}
-            aria-hidden="true"
-            focusable="false"
-          />
-          <span>{copy.explore.favorites}</span>
-          {favorites.length > 0 && (
-            <span className="shelf__fav-count">{favorites.length}</span>
-          )}
-        </button>
-
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost shelf__surprise"
-          data-surprise-me
-          onClick={surpriseMe}
-        >
-          <Shuffle
-            weight="duotone"
-            aria-hidden="true"
-            focusable="false"
-          />
-          <span>{copy.explore.surpriseMe}</span>
-        </button>
-      </div>
 
       {!hasFilter && pickedForYou.length > 0 && (
         <ExploreTrail
@@ -616,7 +504,12 @@ export function ExploreShelf({
       )}
 
       {results.length > 0 && (
-        <p className="shelf__results" data-shelf-results aria-live="polite">
+        <p
+          className="shelf__results"
+          data-shelf-results
+          aria-live="polite"
+          hidden={isPhone && !hasFilter}
+        >
           {results.length === 1
             ? copy.explore.resultOne
             : format(copy.explore.results, { count: results.length })}

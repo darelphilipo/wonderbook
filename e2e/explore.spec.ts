@@ -352,13 +352,14 @@ test.describe('WonderBook explore feature', () => {
     await expect(trigger).toHaveAttribute('aria-label', copy.trophies.openEmpty);
     await expect(trigger).toHaveAccessibleName(copy.trophies.openEmpty);
 
-    // At 390px and 1024px the WonderBook name stays beside the medallion;
-    // under 380px only the brass book medallion remains.
+    // At 390px, 1024px and 360px the full WonderBook name stays beside the
+    // brass book medallion (T-POLISH17).
     await expect(page.locator('.wordmark__name')).toBeVisible();
     await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
     if (testInfo.project.name === 'phone') {
       await page.setViewportSize({ width: 360, height: 740 });
-      await expect(page.locator('.wordmark__text')).toBeHidden();
+      await expect(page.locator('.wordmark__text')).toBeVisible();
+      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
       await expect(page.locator('.wordmark__mark')).toBeVisible();
       const mark = (await page.locator('.wordmark__mark').boundingBox())!;
       expect(Math.round(mark.width)).toBe(44);
@@ -561,15 +562,22 @@ test.describe('WonderBook explore feature', () => {
       }));
       expect(cats.scrollWidth).toBeGreaterThan(cats.clientWidth);
 
-      // My favorites and Surprise Me share one row with a 10px gap.
+      // My favorites is the chip right after All in the same shelf row.
       const fav = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
+      expect(fav.height).toBeGreaterThanOrEqual(56);
+      expect(fav.height).toBeLessThanOrEqual(60);
+      expect(Math.abs(fav.y - boxes[0].y)).toBeLessThan(1);
+      expect(fav.x).toBeGreaterThanOrEqual(boxes[0].x + boxes[0].width);
+      expect(fav.x + fav.width).toBeLessThanOrEqual(boxes[1].x);
+
+      // Surprise me sits to the right of the search box in the same row.
+      const search = (await shelf.locator('.shelf__search').boundingBox())!;
       const surprise = (await shelf
         .locator('[data-surprise-me]')
         .boundingBox())!;
-      expect(Math.abs(surprise.y - fav.y)).toBeLessThan(1);
-      expect(surprise.x - (fav.x + fav.width)).toBeGreaterThanOrEqual(9);
-      expect(surprise.x - (fav.x + fav.width)).toBeLessThanOrEqual(11);
-      expect(fav.height).toBeGreaterThanOrEqual(56);
+      expect(Math.abs(surprise.y - search.y)).toBeLessThan(1);
+      expect(surprise.x).toBeGreaterThanOrEqual(search.x + search.width);
+      expect(search.height).toBeGreaterThanOrEqual(56);
       expect(surprise.height).toBeGreaterThanOrEqual(56);
 
       const tabbar = (await page.locator('.tabbar').boundingBox())!;
@@ -805,15 +813,21 @@ test.describe('WonderBook explore feature', () => {
     );
     expect(brokenPlates).toEqual([]);
 
-    // The card plate is a calm 3:2 field-guide crop, not a squashed image.
+    // The card plate is a calm field-guide crop, not a squashed image: 16:9
+    // on phones so a whole card fits on the first screen, 3:2 on tablets.
     const firstPlate = shelf.locator(
       '[data-article-card="blue-whale"] [data-article-photo]',
     );
     await expect(firstPlate).toBeVisible();
     const plateBox = await firstPlate.boundingBox();
     expect(plateBox).not.toBeNull();
-    expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.42);
-    expect(plateBox!.width / plateBox!.height).toBeLessThan(1.58);
+    if (testInfo.project.name === 'phone') {
+      expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.72);
+      expect(plateBox!.width / plateBox!.height).toBeLessThan(1.84);
+    } else {
+      expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.42);
+      expect(plateBox!.width / plateBox!.height).toBeLessThan(1.58);
+    }
 
     // Every subject tile plus "All" is a 56px+ kid target.
     const tiles = shelf.locator('.shelf-cat');
@@ -881,7 +895,11 @@ test.describe('WonderBook explore feature', () => {
 
     await clear.click();
     await expect(cards).toHaveCount(FULL_STORIES.length);
-    await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
+    if (testInfo.project.name === 'phone') {
+      await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
+    } else {
+      await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
+    }
 
     // Subject tiles filter the shelves.
     await shelf.locator('.shelf-cat[data-category="space"]').click();
@@ -1253,7 +1271,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('Surprise Me opens a random unread story and stays Back-aware', async ({
     page,
-  }) => {
+  }, testInfo) => {
     // Pure helpers: the read list only grows, and Surprise Me keeps its own
     // cycle list separate from read.v1.
     const onlyUnread = FULL_STORIES[3];
@@ -1287,22 +1305,37 @@ test.describe('WonderBook explore feature', () => {
     await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // Both chunky shelf buttons sit next to each other as 56px+ kid targets.
+    // Both are chunky 56px+ kid targets in their phone or tablet slots.
     const favBox = await favorites.boundingBox();
     const surpriseBox = await surprise.boundingBox();
-    const barBox = await shelf.locator('.shelf__bar').boundingBox();
     expect(favBox).not.toBeNull();
     expect(surpriseBox).not.toBeNull();
-    expect(barBox).not.toBeNull();
     for (const box of [favBox!, surpriseBox!]) {
       expect(box.width).toBeGreaterThanOrEqual(56);
       expect(box.height).toBeGreaterThanOrEqual(56);
-      expect(box.x).toBeGreaterThanOrEqual(barBox!.x - 1);
-      expect(box.x + box.width).toBeLessThanOrEqual(
-        barBox!.x + barBox!.width + 1,
-      );
     }
-    expect(favBox!.x + favBox!.width).toBeLessThanOrEqual(surpriseBox!.x + 1);
+    if (testInfo.project.name === 'tablet') {
+      const barBox = await shelf.locator('.shelf__bar').boundingBox();
+      expect(barBox).not.toBeNull();
+      for (const box of [favBox!, surpriseBox!]) {
+        expect(box.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(
+          barBox!.x + barBox!.width + 1,
+        );
+      }
+      expect(favBox!.x + favBox!.width).toBeLessThanOrEqual(surpriseBox!.x + 1);
+    } else {
+      const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
+      const allBox = (await shelf
+        .locator('.shelf__cats [data-category="all"]')
+        .boundingBox())!;
+      expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
+      expect(surpriseBox!.x).toBeGreaterThanOrEqual(
+        searchBox.x + searchBox.width,
+      );
+      expect(Math.abs(favBox!.y - allBox.y)).toBeLessThan(1);
+      expect(favBox!.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
+    }
 
     await surprise.click();
     const dialog = page.getByRole('dialog', { name: target.title });
@@ -3995,7 +4028,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('category tiles stay compact, count sits above grid, favorites read as buttons', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
 
@@ -4011,9 +4044,9 @@ test.describe('WonderBook explore feature', () => {
       expect(mark!.height).toBeLessThanOrEqual(38);
     }
 
-    // Count label sits directly above the story grid, not beside favorites.
+    // Count label sits directly above the story grid, and is hidden on a
+    // phone when no search or filter is on because the All chip has the count.
     const results = shelf.locator('[data-shelf-results]');
-    await expect(results).toHaveText(`${FULL_STORIES.length} stories`);
     const readResults = () =>
       results.evaluate((node) => {
         const grid = node.parentElement!.querySelector('.shelf__grid')!;
@@ -4024,18 +4057,27 @@ test.describe('WonderBook explore feature', () => {
           gap: gridBox.top - box.bottom,
         };
       });
-    const order = await readResults();
-    expect(order.directlyBeforeGrid).toBe(true);
-    expect(order.gap).toBeGreaterThanOrEqual(0);
-    expect(order.gap).toBeLessThanOrEqual(20);
+    if (testInfo.project.name === 'phone') {
+      await expect(results).toBeHidden();
+    } else {
+      await expect(results).toHaveText(`${FULL_STORIES.length} stories`);
+      const order = await readResults();
+      expect(order.directlyBeforeGrid).toBe(true);
+      expect(order.gap).toBeGreaterThanOrEqual(0);
+      expect(order.gap).toBeLessThanOrEqual(20);
+    }
 
     // Filtering updates the count and keeps it above the shorter grid.
     const spaceCount = FULL_STORIES.filter(
       (article) => article.category === 'space',
     ).length;
     await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await expect(results).toBeVisible();
     await expect(results).toHaveText(`${spaceCount} stories`);
-    expect(await readResults()).toMatchObject({ directlyBeforeGrid: true });
+    const filteredOrder = await readResults();
+    expect(filteredOrder.directlyBeforeGrid).toBe(true);
+    expect(filteredOrder.gap).toBeGreaterThanOrEqual(0);
+    expect(filteredOrder.gap).toBeLessThanOrEqual(20);
 
     // Favorite star is an opaque 56px bordered button with a clear edge.
     const card = shelf.locator('[data-article-card]').first();
@@ -4082,12 +4124,13 @@ test.describe('WonderBook explore feature', () => {
     await expect(gold).toHaveCount(1);
     await expect(gold).toHaveText(copy.discovery.cta);
 
-    // Every other Explore action shares the cream .wb-btn--ghost style.
-    for (const selector of [
-      '.shelf__fav-filter',
-      '[data-surprise-me]',
-      '.shelf-card__fav',
-    ]) {
+    // Every other Explore shortcut shares the cream .wb-btn--ghost style.
+    // On phones My favorites is the shelf chip right after All instead.
+    const ghostSelectors =
+      testInfo.project.name === 'phone'
+        ? ['[data-surprise-me]', '.shelf-card__fav']
+        : ['.shelf__fav-filter', '[data-surprise-me]', '.shelf-card__fav'];
+    for (const selector of ghostSelectors) {
       const control = shelf.locator(selector).first();
       await expect(control).toHaveClass(/\bwb-btn\b/);
       await expect(control).toHaveClass(/\bwb-btn--ghost\b/);
@@ -4104,26 +4147,53 @@ test.describe('WonderBook explore feature', () => {
             shadow: style.boxShadow,
           };
         });
-    const secondaryStyles = await Promise.all([
-      readButtonStyle('.shelf__fav-filter'),
-      readButtonStyle('[data-surprise-me]'),
-    ]);
-    for (const style of secondaryStyles) {
-      expect(style).toEqual(secondaryStyles[0]);
+    if (testInfo.project.name === 'tablet') {
+      const secondaryStyles = await Promise.all([
+        readButtonStyle('.shelf__fav-filter'),
+        readButtonStyle('[data-surprise-me]'),
+      ]);
+      for (const style of secondaryStyles) {
+        expect(style).toEqual(secondaryStyles[0]);
+      }
+    } else {
+      const favChip = shelf.locator('.shelf__fav-filter').first();
+      await expect(favChip).toHaveClass(/\bshelf-fav-chip\b/);
+      const favBox = await favChip.boundingBox();
+      expect(favBox!.height).toBeGreaterThanOrEqual(56);
     }
 
-    // My favorites + Surprise Me are left aligned in one row with a 10px gap.
-    const bar = shelf.locator('.shelf__bar');
-    const barBox = (await bar.boundingBox())!;
-    const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
-    const surpriseBox = (await shelf
-      .locator('[data-surprise-me]')
-      .boundingBox())!;
-    expect(Math.abs(favBox.x - barBox.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(surpriseBox.y - favBox.y)).toBeLessThanOrEqual(1);
-    const gap = surpriseBox.x - (favBox.x + favBox.width);
-    expect(gap).toBeGreaterThanOrEqual(9);
-    expect(gap).toBeLessThanOrEqual(11);
+    if (testInfo.project.name === 'tablet') {
+      // Tablet: My favorites + Surprise Me share one row with a 10px gap.
+      const bar = shelf.locator('.shelf__bar');
+      const barBox = (await bar.boundingBox())!;
+      const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
+      const surpriseBox = (await shelf
+        .locator('[data-surprise-me]')
+        .boundingBox())!;
+      expect(Math.abs(favBox.x - barBox.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(surpriseBox.y - favBox.y)).toBeLessThanOrEqual(1);
+      const gap = surpriseBox.x - (favBox.x + favBox.width);
+      expect(gap).toBeGreaterThanOrEqual(9);
+      expect(gap).toBeLessThanOrEqual(11);
+    } else {
+      // Phone: Surprise Me sits beside search; favorites follows All.
+      const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
+      const surpriseBox = (await shelf
+        .locator('[data-surprise-me]')
+        .boundingBox())!;
+      expect(Math.abs(surpriseBox.y - searchBox.y)).toBeLessThanOrEqual(1);
+      const searchGap = surpriseBox.x - (searchBox.x + searchBox.width);
+      expect(searchGap).toBeGreaterThanOrEqual(7);
+      expect(searchGap).toBeLessThanOrEqual(9);
+      const allBox = (await shelf
+        .locator('.shelf__cats [data-category="all"]')
+        .boundingBox())!;
+      const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
+      expect(Math.abs(favBox.y - allBox.y)).toBeLessThanOrEqual(1);
+      const favGap = favBox.x - (allBox.x + allBox.width);
+      expect(favGap).toBeGreaterThanOrEqual(7);
+      expect(favGap).toBeLessThanOrEqual(9);
+    }
 
     // Days Old moved to My Trophies, so Explore has no Try this card.
     await expect(shelf.locator('[data-shelf-try-card]')).toHaveCount(0);

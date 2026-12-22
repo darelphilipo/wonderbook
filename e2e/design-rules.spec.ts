@@ -429,6 +429,209 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     }
   });
 
+  test('Explore stories start on the first phone screen at 390 and 360 (T-POLISH17)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = page.locator('#explore-search');
+    await expect(search).toHaveValue('');
+    await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
+    await page.evaluate(() => document.fonts?.ready);
+
+    const waitFrames = () =>
+      page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+
+    const measure = () =>
+      page.evaluate(() => {
+        const rect = (selector: string) => {
+          const el = document.querySelector(selector);
+          if (!el) return null;
+          const box = el.getBoundingClientRect();
+          return {
+            left: box.left,
+            top: box.top,
+            right: box.right,
+            bottom: box.bottom,
+            width: box.width,
+            height: box.height,
+          };
+        };
+        const card = document.querySelector('[data-article-card]');
+        const photo = card?.querySelector('[data-article-photo]');
+        const title = card?.querySelector('.shelf-card__title');
+        const boxOf = (el?: Element | null) => {
+          if (!el) return null;
+          const box = el.getBoundingClientRect();
+          return {
+            left: box.left,
+            top: box.top,
+            right: box.right,
+            bottom: box.bottom,
+            width: box.width,
+            height: box.height,
+          };
+        };
+        const input = document.querySelector<HTMLInputElement>('#explore-search')!;
+        const inputStyle = getComputedStyle(input);
+        const probe = document.createElement('span');
+        probe.textContent = input.placeholder;
+        probe.style.position = 'absolute';
+        probe.style.visibility = 'hidden';
+        probe.style.whiteSpace = 'nowrap';
+        probe.style.fontFamily = inputStyle.fontFamily;
+        probe.style.fontSize = inputStyle.fontSize;
+        probe.style.fontWeight = inputStyle.fontWeight;
+        probe.style.letterSpacing = inputStyle.letterSpacing;
+        document.body.append(probe);
+        const placeholderWidth = probe.getBoundingClientRect().width;
+        probe.remove();
+        const inputContentWidth =
+          input.getBoundingClientRect().width -
+          parseFloat(inputStyle.borderLeftWidth) -
+          parseFloat(inputStyle.borderRightWidth) -
+          parseFloat(inputStyle.paddingLeft) -
+          parseFloat(inputStyle.paddingRight);
+
+        const name = document.querySelector('.wordmark__name')!;
+        const nameStyle = getComputedStyle(name);
+        const nameBox = name.getBoundingClientRect();
+        const actions = rect('.topbar__actions')!;
+        const topbar = rect('.topbar')!;
+        const wordmarkText = document.querySelector('.wordmark__text')!;
+        const catsWrap = document.querySelector('.shelf__cats-wrap')!;
+        const photoBox = boxOf(photo);
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          card: boxOf(card),
+          photo: photoBox,
+          title: boxOf(title),
+          photoRatio: photoBox ? photoBox.width / photoBox.height : 0,
+          tabbar: rect('.tabbar'),
+          resultsHidden: document.querySelector('[data-shelf-results]')?.hasAttribute('hidden') ?? false,
+          search: rect('.shelf__search'),
+          surprise: rect('[data-surprise-me]'),
+          allChip: rect('.shelf__cats [data-category="all"]'),
+          favChip: rect('.shelf__cats .shelf__fav-filter'),
+          animalsChip: rect('.shelf__cats [data-category="animals"]'),
+          placeholderWidth,
+          inputContentWidth,
+          nameText: name.textContent?.trim() ?? '',
+          nameVisible:
+            nameStyle.display !== 'none' &&
+            getComputedStyle(wordmarkText).display !== 'none' &&
+            nameBox.width > 0 &&
+            nameBox.height > 0,
+          nameScrollWidth: name.scrollWidth,
+          nameClientWidth: name.clientWidth,
+          nameTextOverflow: nameStyle.textOverflow,
+          nameLeft: nameBox.left,
+          nameRight: nameBox.right,
+          actionsLeft: actions.left,
+          actionsRight: actions.right,
+          topbarRight: topbar.right,
+          fadeLeft: catsWrap.getAttribute('data-fade-left'),
+          fadeRight: catsWrap.getAttribute('data-fade-right'),
+        };
+      });
+
+    const expectHeaderFits = async () => {
+      const view = await measure();
+      expect(view.overflow).toBeLessThanOrEqual(1);
+      expect(view.nameText).toBe(copy.app.name);
+      expect(view.nameVisible).toBe(true);
+      expect(view.nameTextOverflow).not.toBe('ellipsis');
+      expect(view.nameScrollWidth).toBeLessThanOrEqual(
+        view.nameClientWidth + 1,
+      );
+      expect(view.nameLeft).toBeGreaterThanOrEqual(0);
+      expect(view.nameRight).toBeLessThanOrEqual(view.actionsLeft);
+      expect(view.actionsRight).toBeLessThanOrEqual(view.topbarRight + 0.5);
+      return view;
+    };
+
+    // 390x844: the whole first story card clears the bottom bar.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await waitFrames();
+    const regular = await expectHeaderFits();
+    expect(regular.resultsHidden).toBe(true);
+    expect(regular.card).not.toBeNull();
+    expect(regular.tabbar).not.toBeNull();
+    expect(regular.card!.bottom).toBeLessThanOrEqual(
+      regular.tabbar!.top + 0.5,
+    );
+    expect(regular.photoRatio).toBeGreaterThan(1.7);
+    expect(regular.photoRatio).toBeLessThan(1.86);
+
+    // Phone controls: Surprise me sits beside search; My favorites is the chip
+    // right after All.
+    expect(regular.search).not.toBeNull();
+    expect(regular.surprise).not.toBeNull();
+    expect(Math.abs(regular.surprise!.top - regular.search!.top)).toBeLessThan(1);
+    expect(regular.surprise!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(regular.surprise!.left).toBeGreaterThanOrEqual(regular.search!.right);
+    expect(regular.allChip).not.toBeNull();
+    expect(regular.favChip).not.toBeNull();
+    expect(regular.animalsChip).not.toBeNull();
+    expect(regular.favChip!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(Math.abs(regular.favChip!.top - regular.allChip!.top)).toBeLessThan(1);
+    expect(regular.favChip!.left).toBeGreaterThanOrEqual(regular.allChip!.right);
+    expect(regular.favChip!.right).toBeLessThan(regular.animalsChip!.left);
+
+    // Fade only at an edge that still has chips past it.
+    expect(regular.fadeLeft).toBe('false');
+    expect(regular.fadeRight).toBe('true');
+
+    // 360x740: the first card photo and title clear the bottom bar, the
+    // search hint shows in full, and the WonderBook name is not cut off.
+    await page.setViewportSize({ width: 360, height: 740 });
+    await waitFrames();
+    const narrow = await expectHeaderFits();
+    expect(narrow.photo).not.toBeNull();
+    expect(narrow.title).not.toBeNull();
+    expect(narrow.tabbar).not.toBeNull();
+    expect(narrow.photo!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top + 0.5);
+    expect(narrow.title!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top + 0.5);
+    expect(narrow.inputContentWidth).toBeGreaterThan(0);
+    expect(narrow.placeholderWidth).toBeLessThanOrEqual(
+      narrow.inputContentWidth + 0.5,
+    );
+
+    const cats = shelf.locator('.shelf__cats');
+    const catsWrap = shelf.locator('.shelf__cats-wrap');
+    await cats.evaluate((row) => {
+      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2;
+    });
+    await expect
+      .poll(() => catsWrap.getAttribute('data-fade-left'))
+      .toBe('true');
+    await expect
+      .poll(() => catsWrap.getAttribute('data-fade-right'))
+      .toBe('true');
+    await cats.evaluate((row) => {
+      row.scrollLeft = row.scrollWidth;
+    });
+    await expect
+      .poll(() => catsWrap.getAttribute('data-fade-right'))
+      .toBe('false');
+    await expect
+      .poll(() => catsWrap.getAttribute('data-fade-left'))
+      .toBe('true');
+    await expect
+      .poll(() =>
+        catsWrap.evaluate((node) => ({
+          before: getComputedStyle(node, '::before').opacity,
+          after: getComputedStyle(node, '::after').opacity,
+        })),
+      )
+      .toEqual({ before: '1', after: '0' });
+  });
+
   test('Explore shelf and empty search follow the rules', async ({ page }) => {
     expectCleanScreen(await scan(page, '.app-shell'));
     await expectTapsClear(page, 'Explore');
