@@ -40,10 +40,10 @@
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
 - **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
-- **Notebook:** canvas, autosave, 60 pages, Fact Cards via `FactCardForm.tsx`; page paper; `New page` + `Open`; sheets pin X with 8px bottom gap.
-- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail); `FieldNotebook.tsx` holds state.
+- **Notebook:** canvas, autosave (blocked = not saved), 60 pages, Fact Cards; paper; `New page` off when empty + `Open`; sheets pin X 8px gap.
+- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
 - **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
-- **Page pin:** linked pages survive the 60-page trim; deleting a linked drawing warns + clears its card.
+- **Keep drawing & page pin:** keeps canvas, draft, card-used pages; failed save stops; delete linked warns + clears; trim pins.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens level, text size, Reading Log, Timer, Privacy/Attribution, Reset.
 - **Parents' panels:** `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; `loadAttribution()` caches credits.

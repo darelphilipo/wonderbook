@@ -221,6 +221,7 @@ export function NotebookTools({
           type="button"
           className="wb-btn wb-btn--ghost notebook__action"
           data-notebook-new
+          disabled={strokeCount === 0}
           onClick={onNewPage}
         >
           <Plus weight="bold" aria-hidden="true" focusable="false" />

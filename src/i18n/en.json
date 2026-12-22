@@ -472,6 +472,7 @@
     "drawingViewerTitle": "My drawing",
     "drawingViewerDate": "Made {date}",
     "keepDrawing": "Keep drawing",
+    "keepDrawingFailed": "Could not keep this drawing. Try again.",
     "deleteDrawing": "Delete",
     "deleteDrawingConfirm": "Tap again to delete",
     "deleteDrawingUsed": "A card uses this picture. It will lose its picture.",

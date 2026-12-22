@@ -148,27 +148,39 @@ async function openEntriesWithPages(
   await page.locator('[data-notebook-entries]').click();
 }
 
-async function readSavedPageIds(page: Page): Promise<string[]> {
+async function readSavedPages(
+  page: Page,
+): Promise<Array<{ id: string; strokes: number }>> {
   return page.evaluate(
     () =>
-      new Promise<string[]>((resolve, reject) => {
-        const request = indexedDB.open('wonderbook-notebook', 1);
-        request.onerror = () => reject(request.error);
-        request.onsuccess = () => {
-          const db = request.result;
-          const tx = db.transaction('pages', 'readonly');
-          const all = tx.objectStore('pages').getAll();
-          all.onsuccess = () =>
-            resolve(
-              (all.result ?? []).map(
-                (row: { id?: unknown }) =>
-                  typeof row.id === 'string' ? row.id : '',
-              ),
-            );
-          all.onerror = () => reject(all.error);
-        };
-      }),
+      new Promise<Array<{ id: string; strokes: number }>>(
+        (resolve, reject) => {
+          const request = indexedDB.open('wonderbook-notebook', 1);
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const db = request.result;
+            const tx = db.transaction('pages', 'readonly');
+            const all = tx.objectStore('pages').getAll();
+            all.onsuccess = () =>
+              resolve(
+                (all.result ?? []).map(
+                  (row: { id?: unknown; strokes?: unknown }) => ({
+                    id: typeof row.id === 'string' ? row.id : '',
+                    strokes: Array.isArray(row.strokes)
+                      ? row.strokes.length
+                      : 0,
+                  }),
+                ),
+              );
+            all.onerror = () => reject(all.error);
+          };
+        },
+      ),
   );
+}
+
+async function readSavedPageIds(page: Page): Promise<string[]> {
+  return (await readSavedPages(page)).map((row) => row.id);
 }
 
 /** Sample the canvas pixel under the middle of the test stroke. */
@@ -639,8 +651,8 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(notice).toHaveCount(0);
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
 
-    // With no new drawing there is nothing to announce.
-    await page.locator('[data-notebook-new]').click();
+    // T-FIX47: New page is off on an empty page and nothing is announced.
+    await expect(page.locator('[data-notebook-new]')).toBeDisabled();
     await expect(notice).toHaveCount(0);
 
     // The note also goes away by itself after about 4 seconds.
@@ -726,6 +738,243 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
     await page.locator('[data-notebook-entries]').click();
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(0);
+  });
+
+  test('Keep drawing saves the canvas first and keeps both drawings', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+
+    // Draw 2 lines, then tap New page to save them to My saves.
+    await drawStroke(page);
+    await drawStroke(page);
+    await waitForSaved(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    const firstIds = await readSavedPageIds(page);
+    expect(firstIds).toHaveLength(1);
+    const firstId = firstIds[0];
+
+    // Draw 5 more lines on the fresh page.
+    for (let i = 0; i < 5; i += 1) await drawStroke(page);
+    await waitForSaved(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '5');
+
+    // Keep the first drawing: the 5 lines are saved first, then the 2 lines load.
+    await page.locator('[data-notebook-entries]').click();
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    await page.locator(`[data-entry-drawing-open="${firstId}"]`).click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+    await expect(viewer).toHaveCount(0);
+    await expect(entriesDialog).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
+      'data-notebook-status',
+      'saved',
+    );
+
+    // The 5 lines were kept as their own saved page; the picked page is gone.
+    const pages = await readSavedPages(page);
+    expect(pages.map((row) => row.strokes)).toEqual([5]);
+    expect(pages.map((row) => row.id)).not.toContain(firstId);
+
+    // The drawing the kid kept is the current page and survives reload.
+    const stored = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null',
+      ),
+    );
+    expect(stored.strokes).toHaveLength(2);
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await page.locator('[data-notebook-entries]').click();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+  });
+
+  test('a card keeps its picture after Keep drawing', async ({ page }) => {
+    await seedKidMode(page);
+    await page.addInitScript((card) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards: [card] }),
+      );
+    }, {
+      id: 'card-keep',
+      title: 'Kept Dino',
+      speed: 3,
+      size: 4,
+      habitat: 'Valley',
+      funFact: 'It has a long tail.',
+      createdAt: 5000,
+      pageId: 'page-card',
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await seedSavedPages(page, [
+      {
+        id: 'page-card',
+        createdAt: 9000,
+        thumbnail: PINNED_THUMB,
+      },
+    ]);
+    await drawStroke(page);
+    await waitForSaved(page);
+
+    await page.locator('[data-notebook-entries]').click();
+    await page.locator('[data-entry-drawing-open="page-card"]').click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+    await expect(viewer).toHaveCount(0);
+
+    // The card's picture page stays in My saves and keeps its link.
+    expect(await readSavedPageIds(page)).toContain('page-card');
+    await page.locator('[data-notebook-entries]').click();
+    const cardEntry = page.locator('[data-entry-card="card-keep"]');
+    const picture = cardEntry.locator('[data-entry-card-picture]');
+    await expect(picture).toHaveAttribute('src', PINNED_THUMB);
+    await expect(cardEntry.locator('[data-entry-card-medallion]')).toHaveCount(
+      0,
+    );
+    const stored = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.cards.v1') ?? 'null',
+      ),
+    );
+    expect(stored.cards[0].pageId).toBe('page-card');
+  });
+
+  test('a failed save keeps the viewer open and changes nothing', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    const firstIds = await readSavedPageIds(page);
+    expect(firstIds).toHaveLength(1);
+    const savedId = firstIds[0];
+
+    for (let i = 0; i < 3; i += 1) await drawStroke(page);
+    await waitForSaved(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+
+    // Block the page draft write the same way a full quota does.
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key === 'wonderbook.notebook.v1') {
+          const error = new Error('full');
+          error.name = 'QuotaExceededError';
+          throw error;
+        }
+        return original.call(this, key, value);
+      };
+    });
+
+    await page.locator('[data-notebook-entries]').click();
+    await page.locator(`[data-entry-drawing-open="${savedId}"]`).click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+
+    // The viewer stays open with a short error and the canvas is untouched.
+    await expect(viewer).toBeVisible();
+    const error = viewer.locator('[data-notebook-drawing-error]');
+    await expect(error).toBeVisible();
+    await expect(error).toContainText(copy.notebook.keepDrawingFailed);
+    await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
+      'data-notebook-status',
+      'error',
+    );
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    expect(await readSavedPageIds(page)).toContain(savedId);
+    const stored = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null',
+      ),
+    );
+    expect(stored.strokes).toHaveLength(3);
+
+    // Back closes only the viewer and the canvas still has all 3 lines.
+    await page.goBack();
+    await expect(viewer).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+  });
+
+  test('New page is off on an empty page and looks flat like Undo', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const newPage = page.locator('[data-notebook-new]');
+    const undo = page.locator('[data-notebook-undo]');
+
+    await expect(newPage).toBeDisabled();
+    await expect(undo).toBeDisabled();
+    const looks = await Promise.all(
+      [newPage, undo].map((button) =>
+        button.evaluate((node) => {
+          const style = getComputedStyle(node);
+          return { opacity: Number(style.opacity), shadow: style.boxShadow };
+        }),
+      ),
+    );
+    expect(looks[0].opacity).toBeLessThanOrEqual(0.6);
+    expect(looks[0].shadow).toBe('none');
+    expect(looks[0]).toEqual(looks[1]);
+
+    await drawStroke(page);
+    await expect(newPage).toBeEnabled();
+    await waitForSaved(page);
+    await newPage.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await expect(newPage).toBeDisabled();
+  });
+
+  test('blocked storage says the page was not saved', async ({ page }) => {
+    await openNotebook(page);
+    const status = page.locator('[data-notebook-status]');
+    // A browser that blocks localStorage makes writePage return unavailable.
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key === 'wonderbook.notebook.v1') {
+          throw new Error('blocked');
+        }
+        return original.call(this, key, value);
+      };
+    });
+    await drawStroke(page);
+    await expect(status).toHaveAttribute('data-notebook-status', 'error');
+    await expect(status).toContainText(copy.notebook.saveFailed);
   });
 
   test('two-tap delete removes a drawing and Back never deletes', async ({

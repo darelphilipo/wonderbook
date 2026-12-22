@@ -12,17 +12,21 @@ import { playSound } from '../platform/sound';
 import {
   hasMigratedCurrentPage,
   markCurrentPageMigrated,
+  removeNotebookPage,
   saveNotebookPage,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
+import { loadNotebookCards } from '../storage/cards';
 import {
   compactPage,
   PAPERS,
   readPage,
   writePage,
+  type WriteResult,
 } from '../storage/notebookDraft';
 import { FactCardForm } from './FactCardForm';
 import { MyEntries } from './MyEntries';
+import { NotebookSavedNotice } from './NotebookSavedNotice';
 import { NotebookStamps } from './NotebookStamps';
 import {
   BRUSHES,
@@ -51,6 +55,11 @@ const SAVED_NOTICE_MS = 4000;
 const ERASER_WIDTH = 26;
 
 type SaveState = 'saved' | 'saving' | 'error';
+
+/** T-FIX47: a blocked or full storage is never shown as saved. */
+function saveStateForWrite(result: WriteResult): SaveState {
+  return result === 'ok' ? 'saved' : 'error';
+}
 
 type Size = { width: number; height: number };
 
@@ -138,18 +147,22 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
 
   const closeStamps = useCallback(() => setStampsOpen(false), []);
 
-  const flushPendingSave = useCallback((updateState: boolean) => {
+  /** Drop a queued autosave so the next write starts from a clean slate. */
+  const clearPendingSave = useCallback(() => {
+    pendingSaveRef.current = false;
     if (saveTimerRef.current !== null) {
       window.clearTimeout(saveTimerRef.current);
       saveTimerRef.current = null;
     }
-    if (!pendingSaveRef.current) return;
-    pendingSaveRef.current = false;
-    const result = writePage(pageRef.current);
-    if (updateState) {
-      setSaveState(result === 'full' ? 'error' : 'saved');
-    }
   }, []);
+
+  const flushPendingSave = useCallback((updateState: boolean) => {
+    const hadPending = pendingSaveRef.current;
+    clearPendingSave();
+    if (!hadPending) return;
+    const result = writePage(pageRef.current);
+    if (updateState) setSaveState(saveStateForWrite(result));
+  }, [clearPendingSave]);
 
   // Autosave after each stroke or paper change, debounced.
   useEffect(() => {
@@ -166,7 +179,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
       saveTimerRef.current = null;
       pendingSaveRef.current = false;
       const result = writePage(page);
-      setSaveState(result === 'full' ? 'error' : 'saved');
+      setSaveState(saveStateForWrite(result));
     }, SAVE_DELAY_MS);
   }, [page]);
 
@@ -460,32 +473,35 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     setPage((prev) => ({ ...prev, strokes: prev.strokes.slice(0, -1) }));
   };
 
+  /** Save what is on the canvas as its own page; New page and Keep drawing share this. */
+  const saveCurrentPage = useCallback(async (): Promise<SavedNotebookPage | null> => {
+    const current = pageRef.current;
+    if (current.strokes.length === 0) return null;
+    if (size.width <= 0 || size.height <= 0) return null;
+    const thumbnail = makeThumbnail(current, size.width, size.height);
+    const snapshot = compactPage(current);
+    return saveNotebookPage({
+      paper: snapshot.paper,
+      strokes: snapshot.strokes,
+      thumbnail,
+    });
+  }, [size.height, size.width]);
+
   const startNewPage = () => {
     if (savingPageRef.current) return;
     playSound('tap');
     void hapticTap();
-    const current = pageRef.current;
-    if (current.strokes.length === 0) return;
+    if (pageRef.current.strokes.length === 0) return;
     if (size.width <= 0 || size.height <= 0) return;
     savingPageRef.current = true;
     setSaveState('saving');
-    const thumbnail = makeThumbnail(current, size.width, size.height);
-    const snapshot = compactPage(current);
-    void saveNotebookPage({
-      paper: snapshot.paper,
-      strokes: snapshot.strokes,
-      thumbnail,
-    }).then((saved) => {
+    void saveCurrentPage().then((saved) => {
       savingPageRef.current = false;
       if (!saved) {
         setSaveState('error');
         return;
       }
-      pendingSaveRef.current = false;
-      if (saveTimerRef.current !== null) {
-        window.clearTimeout(saveTimerRef.current);
-        saveTimerRef.current = null;
-      }
+      clearPendingSave();
       setPage((prev) => ({ paper: prev.paper, strokes: [] }));
       setSaveState('saved');
       showSavedNotice();
@@ -493,16 +509,56 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     });
   };
 
-  const keepDrawing = useCallback((saved: SavedNotebookPage) => {
-    pendingSaveRef.current = false;
-    if (saveTimerRef.current !== null) {
-      window.clearTimeout(saveTimerRef.current);
-      saveTimerRef.current = null;
-    }
-    setEntriesOpen(false);
-    setSaveState('saving');
-    setPage({ paper: saved.paper, strokes: saved.strokes });
-  }, []);
+  /**
+   * T-FIX47: Keep drawing never loses a picture. First the canvas is saved as
+   * its own page, then the picked drawing becomes the current page, then the
+   * picked page leaves My saves only when no Fact Card uses its picture.
+   * A failed save changes nothing and keeps the viewer open.
+   */
+  const keepDrawing = useCallback(
+    async (saved: SavedNotebookPage): Promise<boolean> => {
+      if (savingPageRef.current) return false;
+      savingPageRef.current = true;
+      setSaveState('saving');
+      try {
+        let savedCurrent = false;
+        if (pageRef.current.strokes.length > 0) {
+          const copyOfCurrent = await saveCurrentPage();
+          if (!copyOfCurrent) {
+            setSaveState('error');
+            return false;
+          }
+          savedCurrent = true;
+        }
+
+        const result = writePage({
+          paper: saved.paper,
+          strokes: saved.strokes,
+        });
+        if (result !== 'ok') {
+          setSaveState('error');
+          return false;
+        }
+        clearPendingSave();
+
+        // A card that uses this picture keeps its saved copy, so the kid works
+        // on a copy instead of losing the card's picture.
+        const usedByCard = loadNotebookCards().some(
+          (card) => card.pageId === saved.id,
+        );
+        if (!usedByCard) await removeNotebookPage(saved.id);
+
+        setPage({ paper: saved.paper, strokes: saved.strokes });
+        setSaveState('saved');
+        setEntriesOpen(false);
+        if (savedCurrent) onProgressChange?.();
+        return true;
+      } finally {
+        savingPageRef.current = false;
+      }
+    },
+    [clearPendingSave, onProgressChange, saveCurrentPage],
+  );
 
   const openCard = () => {
     playSound('tap');
@@ -617,25 +673,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
               {copy.notebook.emptyHint}
             </p>
           )}
-          {savedNotice && (
-            <div
-              className="notebook__saved"
-              role="status"
-              data-notebook-saved-notice
-            >
-              <span className="notebook__saved-text">
-                {copy.notebook.savedToSaves}
-              </span>
-              <button
-                type="button"
-                className="wb-btn wb-btn--gold notebook__saved-open"
-                data-notebook-saved-open
-                onClick={openEntries}
-              >
-                {copy.notebook.savedOpen}
-              </button>
-            </div>
-          )}
+          {savedNotice && <NotebookSavedNotice onOpen={openEntries} />}
         </div>
       </div>
 

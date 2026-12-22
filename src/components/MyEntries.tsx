@@ -75,7 +75,8 @@ export function MyEntries({
   onKeepDrawing,
 }: {
   onClose: () => void;
-  onKeepDrawing: (page: SavedNotebookPage) => void;
+  /** T-FIX47: the notebook owns the whole keep step; true means it worked. */
+  onKeepDrawing: (page: SavedNotebookPage) => Promise<boolean>;
 }) {
   const [cards, setCards] = useState<NotebookCard[]>(() =>
     loadNotebookCards(),
@@ -88,7 +89,9 @@ export function MyEntries({
   const [deleteError, setDeleteError] = useState(false);
   const [viewerPage, setViewerPage] = useState<SavedNotebookPage | null>(null);
   const [viewerArmed, setViewerArmed] = useState(false);
-  const [viewerError, setViewerError] = useState(false);
+  const [viewerError, setViewerError] = useState<'delete' | 'keep' | null>(
+    null,
+  );
 
   // T-MOTION1: deleting a card or drawing lets the list glide closed.
   // The library turns this off by itself under prefers-reduced-motion.
@@ -135,14 +138,14 @@ export function MyEntries({
     playSound('tap');
     void hapticTap();
     setViewerArmed(false);
-    setViewerError(false);
+    setViewerError(null);
     setViewerPage(page);
   };
 
   const closeViewer = () => {
     setViewerPage(null);
     setViewerArmed(false);
-    setViewerError(false);
+    setViewerError(null);
   };
 
   const deleteDrawing = async () => {
@@ -150,14 +153,14 @@ export function MyEntries({
     if (!page) return;
     playSound('tap');
     void hapticTap();
-    setViewerError(false);
+    setViewerError(null);
     if (!viewerArmed) {
       setViewerArmed(true);
       return;
     }
     const removed = await removeNotebookPage(page.id);
     if (!removed) {
-      setViewerError(true);
+      setViewerError('delete');
       return;
     }
     // T-FIX41b: cards that used this drawing lose their link and plain look.
@@ -167,15 +170,23 @@ export function MyEntries({
     setViewerArmed(false);
   };
 
+  /**
+   * T-FIX47: the notebook does the saving and the removing. This panel only
+   * asks, then closes on success or keeps the drawing open with a short error.
+   */
   const keepDrawing = async () => {
     const page = viewerPage;
     if (!page) return;
     playSound('tap');
     void hapticTap();
-    await removeNotebookPage(page.id);
+    setViewerError(null);
+    const kept = await onKeepDrawing(page);
+    if (!kept) {
+      setViewerError('keep');
+      return;
+    }
     setViewerArmed(false);
     setViewerPage(null);
-    onKeepDrawing(page);
   };
 
   const entries = sortEntries([
@@ -522,9 +533,11 @@ export function MyEntries({
               <p
                 className="notebook__card-error"
                 role="alert"
-                data-notebook-drawing-error
+                data-notebook-drawing-error={viewerError}
               >
-                {copy.notebook.drawingDeleteFailed}
+                {viewerError === 'keep'
+                  ? copy.notebook.keepDrawingFailed
+                  : copy.notebook.drawingDeleteFailed}
               </p>
             )}
 
