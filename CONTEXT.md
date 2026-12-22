@@ -49,7 +49,7 @@
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
 - **Reading Log & Timer:** `forceTimeUp` is true only while over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link.
-- **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware.
+- **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats faster, stops at edges/release/leave), `You are N days old!`, birthday fact, Back-aware.
 - **Progress & Trophies:** `visibleBadges()` 17; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; quiz/card badges.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom keep full.

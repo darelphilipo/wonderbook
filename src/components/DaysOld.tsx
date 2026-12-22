@@ -1,4 +1,12 @@
-import { useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { ArrowLeft, Minus, Plus } from '@phosphor-icons/react';
 import {
   birthdayInfo,
@@ -13,6 +21,55 @@ import { Modal } from './Modal';
 type Unit = 'month' | 'day' | 'year';
 
 const MIN_AGE_YEARS = 100;
+/** T-FIX54c: hold starts with one repeat, then speeds up on each step. */
+const HOLD_START_MS = 350;
+const HOLD_ACCEL = 0.78;
+const HOLD_MIN_MS = 70;
+
+function nextBirth(
+  prev: BirthDate,
+  unit: Unit,
+  delta: number,
+  minYear: number,
+  maxYear: number,
+): BirthDate {
+  if (unit === 'month') {
+    const month = ((prev.month - 1 + delta + 12) % 12) + 1;
+    return {
+      ...prev,
+      month,
+      day: Math.min(prev.day, daysInMonth(prev.year, month)),
+    };
+  }
+  if (unit === 'day') {
+    const limit = daysInMonth(prev.year, prev.month);
+    return { ...prev, day: Math.min(limit, Math.max(1, prev.day + delta)) };
+  }
+  const year = Math.min(maxYear, Math.max(minYear, prev.year + delta));
+  return {
+    ...prev,
+    year,
+    day: Math.min(prev.day, daysInMonth(year, prev.month)),
+  };
+}
+
+function atEdge(
+  next: BirthDate,
+  unit: Unit,
+  delta: number,
+  minYear: number,
+  maxYear: number,
+): boolean {
+  if (unit === 'day') {
+    return delta > 0
+      ? next.day >= daysInMonth(next.year, next.month)
+      : next.day <= 1;
+  }
+  if (unit === 'year') {
+    return delta > 0 ? next.year >= maxYear : next.year <= minYear;
+  }
+  return false;
+}
 
 /**
  * T17: offline "How Many Days Old Am I?" mini-activity. Three 56px steppers
@@ -30,37 +87,99 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
     month: 1,
     day: 1,
   }));
+  const birthRef = useRef(birth);
+  const holdRef = useRef<{ timer: number | null; pointerId: number | null }>({
+    timer: null,
+    pointerId: null,
+  });
 
   const info = useMemo(() => birthdayInfo(birth, today), [birth, today]);
   const maxDay = daysInMonth(birth.year, birth.month);
   const months = copy.daysOld.months;
   const monthName = months[birth.month - 1] ?? String(birth.month);
 
-  const step = (unit: Unit, delta: number) => {
-    playSound('tap');
-    void hapticTap();
-    setBirth((prev) => {
-      if (unit === 'month') {
-        const month = ((prev.month - 1 + delta + 12) % 12) + 1;
-        return {
-          ...prev,
-          month,
-          day: Math.min(prev.day, daysInMonth(prev.year, month)),
-        };
-      }
-      if (unit === 'day') {
-        const limit = daysInMonth(prev.year, prev.month);
-        const day = Math.min(limit, Math.max(1, prev.day + delta));
-        return { ...prev, day };
-      }
-      const year = Math.min(maxYear, Math.max(minYear, prev.year + delta));
-      return {
-        ...prev,
-        year,
-        day: Math.min(prev.day, daysInMonth(year, prev.month)),
-      };
-    });
+  const stopHold = useCallback(() => {
+    const hold = holdRef.current;
+    if (hold.timer !== null) {
+      window.clearTimeout(hold.timer);
+      hold.timer = null;
+    }
+    hold.pointerId = null;
+  }, []);
+
+  useEffect(() => stopHold, [stopHold]);
+
+  // Returns true while a held button may keep stepping.
+  const applyStep = (unit: Unit, delta: number, feel = true): boolean => {
+    const prev = birthRef.current;
+    const next = nextBirth(prev, unit, delta, minYear, maxYear);
+    if (
+      next.year === prev.year &&
+      next.month === prev.month &&
+      next.day === prev.day
+    ) {
+      return false;
+    }
+    if (feel) {
+      playSound('tap');
+      void hapticTap();
+    }
+    birthRef.current = next;
+    setBirth(next);
+    return !atEdge(next, unit, delta, minYear, maxYear);
   };
+
+  const startHold =
+    (unit: Unit, delta: number) =>
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      stopHold();
+      const hold = holdRef.current;
+      hold.pointerId = event.pointerId;
+      let keepGoing = applyStep(unit, delta);
+      if (!keepGoing) {
+        stopHold();
+        return;
+      }
+      const schedule = (delay: number) => {
+        hold.timer = window.setTimeout(() => {
+          hold.timer = null;
+          if (hold.pointerId === null) return;
+          keepGoing = applyStep(unit, delta, false);
+          if (!keepGoing) {
+            stopHold();
+            return;
+          }
+          schedule(Math.max(HOLD_MIN_MS, Math.round(delay * HOLD_ACCEL)));
+        }, delay);
+      };
+      schedule(HOLD_START_MS);
+    };
+
+  const moveHold = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const hold = holdRef.current;
+    if (hold.pointerId === null || event.pointerId !== hold.pointerId) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const outside =
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom;
+    if (outside) stopHold();
+  };
+
+  const stepProps = (unit: Unit, delta: number) => ({
+    onPointerDown: startHold(unit, delta),
+    onPointerUp: stopHold,
+    onPointerCancel: stopHold,
+    onPointerLeave: stopHold,
+    onPointerMove: moveHold,
+    onContextMenu: (event: ReactMouseEvent) => event.preventDefault(),
+    onClick: (event: ReactMouseEvent<HTMLButtonElement>) => {
+      // Pointer taps already step on pointer down; keyboard/AT clicks step here.
+      if (event.detail === 0) applyStep(unit, delta);
+    },
+  });
 
   const nextText =
     info.status === 'ok'
@@ -115,7 +234,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               className="wb-btn wb-btn--ghost days-old__step"
               data-days-step="month-after"
               aria-label={copy.daysOld.monthAfter}
-              onClick={() => step('month', 1)}
+              {...stepProps('month', 1)}
             >
               <Plus weight="bold" aria-hidden="true" focusable="false" />
             </button>
@@ -131,7 +250,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               className="wb-btn wb-btn--ghost days-old__step"
               data-days-step="month-before"
               aria-label={copy.daysOld.monthBefore}
-              onClick={() => step('month', -1)}
+              {...stepProps('month', -1)}
             >
               <Minus weight="bold" aria-hidden="true" focusable="false" />
             </button>
@@ -145,7 +264,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               data-days-step="day-after"
               aria-label={copy.daysOld.dayAfter}
               disabled={birth.day >= maxDay}
-              onClick={() => step('day', 1)}
+              {...stepProps('day', 1)}
             >
               <Plus weight="bold" aria-hidden="true" focusable="false" />
             </button>
@@ -162,7 +281,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               data-days-step="day-before"
               aria-label={copy.daysOld.dayBefore}
               disabled={birth.day <= 1}
-              onClick={() => step('day', -1)}
+              {...stepProps('day', -1)}
             >
               <Minus weight="bold" aria-hidden="true" focusable="false" />
             </button>
@@ -176,7 +295,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               data-days-step="year-after"
               aria-label={copy.daysOld.yearAfter}
               disabled={birth.year >= maxYear}
-              onClick={() => step('year', 1)}
+              {...stepProps('year', 1)}
             >
               <Plus weight="bold" aria-hidden="true" focusable="false" />
             </button>
@@ -193,7 +312,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
               data-days-step="year-before"
               aria-label={copy.daysOld.yearBefore}
               disabled={birth.year <= minYear}
-              onClick={() => step('year', -1)}
+              {...stepProps('year', -1)}
             >
               <Minus weight="bold" aria-hidden="true" focusable="false" />
             </button>

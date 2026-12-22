@@ -10125,6 +10125,72 @@ test.describe('WonderBook Days Old activity', () => {
     );
     expect(keysAfter).toEqual(keysBefore);
   });
+
+  test('holding a stepper repeats faster, stops on release, leaving and at the last day', async ({
+    page,
+  }) => {
+    const fixedToday = new Date(2026, 11, 16, 12, 0, 0);
+    await seedKidMode(page);
+    await page.clock.setFixedTime(fixedToday);
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    await page.locator('[data-days-old-open]').click();
+    const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(dialog).toBeVisible();
+
+    const yearValue = dialog.locator('[data-days-value="year"]');
+    const dayValue = dialog.locator('[data-days-value="day"]');
+    const yearAfter = dialog.locator('[data-days-step="year-after"]');
+    const yearBefore = dialog.locator('[data-days-step="year-before"]');
+    const dayAfter = dialog.locator('[data-days-step="day-after"]');
+
+    // One real tap still moves exactly one step.
+    await expect(yearValue).toHaveText('2018');
+    await yearAfter.click();
+    await expect(yearValue).toHaveText('2019');
+
+    const pointer = {
+      pointerId: 11,
+      pointerType: 'touch',
+      button: 0,
+      isPrimary: true,
+      clientX: 40,
+      clientY: 40,
+    };
+
+    // Hold year minus for 1 second: more than 3 years, then stops on release.
+    await yearBefore.dispatchEvent('pointerdown', pointer);
+    await page.waitForTimeout(1000);
+    await yearBefore.dispatchEvent('pointerup', pointer);
+    const afterHold = Number(await yearValue.textContent());
+    expect(2019 - afterHold).toBeGreaterThan(3);
+    await page.waitForTimeout(450);
+    await expect(yearValue).toHaveText(String(afterHold));
+
+    // Sliding the finger off the button stops the hold too.
+    await yearAfter.dispatchEvent('pointerdown', pointer);
+    await expect(yearValue).toHaveText(String(afterHold + 1));
+    await yearAfter.dispatchEvent('pointermove', {
+      ...pointer,
+      clientX: -20,
+      clientY: -20,
+    });
+    await page.waitForTimeout(450);
+    await expect(yearValue).toHaveText(String(afterHold + 1));
+
+    // Hold day plus until the month ends: it stops at Jan 31 and never wraps.
+    await dayAfter.dispatchEvent('pointerdown', pointer);
+    await page.waitForTimeout(3400);
+    await dayAfter.dispatchEvent('pointerup', pointer);
+    await expect(dayValue).toHaveText('31');
+    await expect(dayAfter).toBeDisabled();
+    await page.waitForTimeout(300);
+    await expect(dayValue).toHaveText('31');
+
+    await dialog.locator('[data-days-old-back]').click();
+    await expect(dialog).toBeHidden();
+  });
 });
 }
 
