@@ -213,7 +213,15 @@
       "Expedition Leader",
       "Grand Discoverer",
       "WonderBook Legend"
-    ]
+    ],
+    "card": {
+      "eyebrow": "Your level",
+      "levelLabel": "Level {level}",
+      "progressLabel": "Level {level} progress",
+      "storiesToNext": "{count} more stories to Level {level}",
+      "storiesToNextOne": "1 more story to Level {level}",
+      "maxLevel": "You reached Level {level}!"
+    }
   },
   "progress": {
     "moreToGo": "{count} more {unit} to go",
@@ -394,18 +402,7 @@
     "badgesTitle": "Badges",
     "earnedCount": "{earned} of {total}",
     "earnedOn": "Earned {date}",
-    "earned": "Earned",
-    "starChart": {
-      "title": "Star chart",
-      "intro": "Finish a quiz to light a star.",
-      "skyLabel": "{shelf} constellation, {lit} of {total} stars lit",
-      "skySoonLabel": "{shelf} constellation, more stories soon",
-      "count": "{lit} of {total} stars",
-      "soon": "More stories soon.",
-      "wonderStar": "Wonder Star",
-      "wonderLocked": "Light all {total} stars to get the Wonder Star.",
-      "wonderUnlocked": "You lit all {total} stars! You got the Wonder Star!"
-    }
+    "earned": "Earned"
   },
   "daysOld": {
     "open": "Days Old",

@@ -50,9 +50,9 @@
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
 - **Reading Log & Timer:** `forceTimeUp` only when over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link.
-- **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats, stops at edges/leave), `You are N days old!`, birthday fact, Back-aware.
+- **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats, stops at edges/leave), birthday fact, Back-aware.
 - **Progress & Trophies:** shelf goals 10 or all under 10; 100/250 wait; visible 17; 1-count; `long story`; lone badge row; z40; quiz/card.
-- **Levels:** `levels.ts` XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `storage/levels.ts` `level.v1` floor.
+- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` floor; `LevelCard` tops Trophies (bar anim, off reduced).
 - **Content:** 60 CC BY-SA texts; `shipped-ids.json` append only; build: content+grounding, US spelling+words; `syllable`.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom keep full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.

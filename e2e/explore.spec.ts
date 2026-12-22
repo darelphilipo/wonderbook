@@ -20,7 +20,6 @@ import {
   BADGE_RULES,
   SHELF_BADGE_GOAL,
   WELCOME_KEY,
-  buildStarChart,
   calculateProgress,
   evaluateBadges,
   nextBadge,
@@ -5970,9 +5969,6 @@ const animals = FULL_STORIES.filter(
 const space = FULL_STORIES.filter(
   (article) => article.category === 'space',
 );
-const dinosaurArticles = FULL_STORIES.filter(
-  (article) => article.category === 'dinosaurs',
-);
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -6058,12 +6054,6 @@ test.describe('WonderBook progress model', () => {
     const shelves = [...SHELVES, testShelf];
 
     const stats = calculateProgress(EMPTY, shelves);
-    expect(stats.starChart.constellations).toHaveLength(SHELVES.length + 1);
-    expect(
-      stats.starChart.constellations.some(
-        (row) => String(row.shelf) === 'test-shelf',
-      ),
-    ).toBe(true);
     expect(stats.stories.byShelf['test-shelf']).toBe(0);
     expect(stats.stories.shelfTotals['test-shelf']).toBe(0);
 
@@ -6086,43 +6076,12 @@ test.describe('WonderBook progress model', () => {
       starIds: ['story-from-a-pack-not-loaded', 'blue-whale'],
     });
     expect(stats.quizStars).toBe(1);
-    expect(stats.starChart.litStars).toBe(1);
 
     const unknownOnly = calculateProgress({
       ...EMPTY,
       starIds: ['story-from-a-pack-not-loaded'],
     });
     expect(unknownOnly.quizStars).toBe(0);
-    expect(unknownOnly.starChart.litStars).toBe(0);
-  });
-
-  test('builds the star chart from quiz stars and unlocks the Wonder Star', () => {
-    const partial = buildStarChart(['blue-whale', 'moon', 'blue-whale', '']);
-    expect(partial.constellations).toHaveLength(4);
-    const animalsChart = partial.constellations.find(
-      (constellation) => constellation.shelf === 'animals',
-    );
-    expect(animalsChart?.lit).toBe(1);
-    expect(animalsChart?.total).toBe(animals.length);
-    // Unknown story ids stay out of the chart, so `moon` lights nothing.
-    expect(
-      partial.constellations.find(
-        (constellation) => constellation.shelf === 'space',
-      )?.lit,
-    ).toBe(0);
-    expect(
-      partial.constellations.find(
-        (constellation) => constellation.shelf === 'dinosaurs',
-      )?.total,
-    ).toBe(dinosaurArticles.length);
-    expect(partial.totalStars).toBe(FULL_STORIES.length);
-    expect(partial.litStars).toBe(1);
-    expect(partial.wonderStarUnlocked).toBe(false);
-
-    const allIds = FULL_STORIES.map((article) => article.id);
-    const complete = buildStarChart(allIds);
-    expect(complete.litStars).toBe(FULL_STORIES.length);
-    expect(complete.wonderStarUnlocked).toBe(true);
   });
 
   test('next badge gives a short kid line and skips empty shelves', () => {
@@ -9421,16 +9380,13 @@ test.describe('Wonder Trail in the app', () => {
 });
 }
 
-// ---- My Trophies and Star Chart (merged from e2e/trophies.spec.ts) ----
+// ---- My Trophies (merged from e2e/trophies.spec.ts) ----
 {
 const animals = FULL_STORIES.filter(
   (article) => article.category === 'animals',
 );
 const space = FULL_STORIES.filter(
   (article) => article.category === 'space',
-);
-const history = FULL_STORIES.filter(
-  (article) => article.category === 'history',
 );
 const dinosaurArticles = FULL_STORIES.filter(
   (article) => article.category === 'dinosaurs',
@@ -9941,21 +9897,16 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(panel.locator('[data-trophy-earned-count]')).toHaveText(
       /^\d+ of \d+$/,
     );
-    await expect(panel.locator('[data-star-chart-intro]')).toHaveText(
-      copy.trophies.starChart.intro,
-    );
-    await expect(panel.locator('[data-wonder-star-note]')).toHaveText(
-      copy.trophies.starChart.wonderLocked.replace(
-        '{total}',
-        String(FULL_STORIES.length),
-      ),
+    await expect(panel.locator('[data-level-card]')).toBeVisible();
+    await expect(panel.locator('[data-level-title]')).toHaveText(
+      copy.levels.titles[0],
     );
 
     const cutOff = await panel.evaluate((root) => {
       const viewport = window.innerWidth;
       const bad: string[] = [];
       for (const el of root.querySelectorAll(
-        '.trophies__shelf-line, .trophies__shelf-count, .trophies__section-title, .trophies__count, .trophies__chart-intro, .trophies__badge-title, .trophies__badge-left, .star-chart__wonder-note',
+        '.trophies__shelf-line, .trophies__shelf-count, .trophies__section-title, .trophies__count, .level-card__eyebrow, .level-card__title, .level-card__next, .trophies__badge-title, .trophies__badge-left',
       )) {
         const box = el.getBoundingClientRect();
         if (box.width <= 0 || box.height <= 0) continue;
@@ -9998,160 +9949,6 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Star Chart lights story stars and unlocks the Wonder Star', async ({
-    page,
-  }, testInfo) => {
-    const fill = (
-      template: string,
-      values: Record<string, string | number>,
-    ) =>
-      Object.entries(values).reduce(
-        (text, [key, value]) => text.replace(`{${key}}`, String(value)),
-        template,
-      );
-
-    await seedKidMode(page);
-    await seedTrophies(page, [animals[0].id, space[0].id, history[0].id]);
-    await page.goto('/');
-
-    await page.locator('[data-trophies-trigger]').click();
-    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
-    const chart = dialog.locator('[data-star-chart]');
-    await expect(chart).toBeVisible();
-    await expect(chart.locator('[data-constellation]')).toHaveCount(4);
-
-    // One story star lights per finished Quick Quiz on its own shelf.
-    const animalConstellation = chart.locator(
-      '[data-constellation="animals"]',
-    );
-    await expect(animalConstellation).toHaveAttribute('data-lit-count', '1');
-    await expect(animalConstellation).toHaveAttribute(
-      'data-star-total',
-      String(animals.length),
-    );
-    await expect(
-      chart.locator('[data-constellation-count="animals"]'),
-    ).toHaveText(
-      fill(copy.trophies.starChart.count, {
-        lit: 1,
-        total: animals.length,
-      }),
-    );
-    await expect(
-      chart.locator('[data-star-story="blue-whale"]'),
-    ).toHaveAttribute('data-lit', 'true');
-    await expect(
-      chart.locator(`[data-star-story="${animals[1].id}"]`),
-    ).toHaveAttribute('data-lit', 'false');
-    await expect(chart.locator('[data-star-story="saturn-rings"]')).toHaveAttribute(
-      'data-lit',
-      'true',
-    );
-    await expect(
-      chart.locator('[data-constellation="history"]'),
-    ).toHaveAttribute('data-lit-count', '1');
-
-    // Dinosaurs now ships 15 story stars, all unlit until a quiz is done.
-    const dinosaurs = chart.locator('[data-constellation="dinosaurs"]');
-    await expect(dinosaurs).toHaveAttribute(
-      'data-star-total',
-      String(dinosaurArticles.length),
-    );
-    await expect(
-      dinosaurs.locator('[data-constellation-count="dinosaurs"]'),
-    ).toHaveText(
-      fill(copy.trophies.starChart.count, {
-        lit: 0,
-        total: dinosaurArticles.length,
-      }),
-    );
-    await expect(dinosaurs.locator('[data-star-story]')).toHaveCount(
-      dinosaurArticles.length,
-    );
-    await expect(
-      dinosaurs.locator('.star-chart__star[data-lit="placeholder"]'),
-    ).toHaveCount(0);
-
-    await expect(chart.locator('[data-star-chart-intro]')).toHaveText(
-      copy.trophies.starChart.intro,
-    );
-    const wonder = chart.locator('[data-wonder-star]');
-    await expect(wonder).toHaveAttribute('data-unlocked', 'false');
-    await expect(wonder.locator('[data-wonder-star-note]')).toHaveText(
-      fill(copy.trophies.starChart.wonderLocked, {
-        total: FULL_STORIES.length,
-      }),
-    );
-    await expect(chart).not.toContainText('—');
-
-    // The Wonder Star sits in the center between the four constellations.
-    const box = async (selector: string) =>
-      (await chart.locator(selector).boundingBox())!;
-    const animalBox = await box('[data-constellation="animals"]');
-    const spaceBox = await box('[data-constellation="space"]');
-    const historyBox = await box('[data-constellation="history"]');
-    const dinoBox = await box('[data-constellation="dinosaurs"]');
-    const wonderBox = await box('[data-wonder-star]');
-    expect(animalBox.x).toBeLessThan(spaceBox.x);
-    expect(historyBox.x).toBeLessThan(dinoBox.x);
-    if (testInfo.project.name === 'phone') {
-      expect(wonderBox.y).toBeGreaterThanOrEqual(
-        Math.max(
-          animalBox.y + animalBox.height,
-          spaceBox.y + spaceBox.height,
-        ) - 1,
-      );
-      expect(historyBox.y).toBeGreaterThanOrEqual(
-        wonderBox.y + wonderBox.height - 1,
-      );
-    } else {
-      expect(wonderBox.x).toBeGreaterThanOrEqual(
-        animalBox.x + animalBox.width - 1,
-      );
-      expect(spaceBox.x).toBeGreaterThanOrEqual(
-        wonderBox.x + wonderBox.width - 1,
-      );
-      expect(historyBox.y).toBeGreaterThanOrEqual(
-        animalBox.y + animalBox.height - 1,
-      );
-      expect(dinoBox.y).toBeGreaterThanOrEqual(
-        spaceBox.y + spaceBox.height - 1,
-      );
-    }
-
-    await page.goBack();
-    await expect(dialog).toBeHidden();
-
-    // Finishing every story quiz lights all stars and unlocks the Wonder Star.
-    await page.evaluate((ids) => {
-      localStorage.setItem(
-        'wonderbook.stars.v1',
-        JSON.stringify({ version: 1, stars: ids }),
-      );
-    }, FULL_STORIES.map((article) => article.id));
-
-    await page.locator('[data-trophies-trigger]').click();
-    const reopened = page.getByRole('dialog', { name: copy.trophies.title });
-    const fullChart = reopened.locator('[data-star-chart]');
-    await expect(fullChart).toBeVisible();
-    await expect(
-      fullChart.locator('[data-star-story][data-lit="true"]'),
-    ).toHaveCount(FULL_STORIES.length);
-    await expect(fullChart.locator('[data-wonder-star]')).toHaveAttribute(
-      'data-unlocked',
-      'true',
-    );
-    await expect(
-      fullChart.locator('[data-wonder-star-note]'),
-    ).toHaveText(
-      fill(copy.trophies.starChart.wonderUnlocked, {
-        total: FULL_STORIES.length,
-      }),
-    );
-
-    await page.goBack();
-    await expect(reopened).toBeHidden();
-  });
 });
 }
 
@@ -10292,14 +10089,14 @@ test.describe('WonderBook Days Old activity', () => {
     await page.clock.setFixedTime(fixedToday);
     await page.goto('/');
 
-    const keysBefore = await page.evaluate(() =>
-      Object.keys(localStorage).sort(),
-    );
-
     // Days Old now opens from the All about me card in My Trophies.
     await page.locator('[data-trophies-trigger]').click();
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(trophies).toBeVisible();
+    await expect(trophies.locator('[data-level-card]')).toBeVisible();
+    const keysBefore = await page.evaluate(() =>
+      Object.keys(localStorage).sort(),
+    );
     const opener = trophies.locator('[data-days-old-open]');
     await expect(opener).toBeVisible();
     const openerBox = await opener.boundingBox();

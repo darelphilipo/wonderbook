@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
 import {
   MAX_LEVEL,
@@ -8,7 +8,8 @@ import {
   xpForLevel,
   xpFromRecords,
 } from '../src/content/levels';
-import { copy } from './helpers';
+import { BADGE_IDS } from '../src/content/progress';
+import { copy, seedKidMode } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
 const TITLES = [
@@ -260,5 +261,186 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
       storiesToNext: 8,
     });
     expect(result.secondSaved).toEqual({ highest: 23, celebrated: 23 });
+  });
+});
+
+async function seedLevelPage(
+  page: Page,
+  seed: { readIds: string[]; starIds?: string[] },
+): Promise<void> {
+  await seedKidMode(page);
+  await page.addInitScript(
+    ({ readIds, starIds, badgeIds }) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(readIds),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: starIds }),
+      );
+      const earned: Record<string, string> = {};
+      for (const id of badgeIds) earned[id] = '2026-12-20';
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned,
+          celebrated: badgeIds,
+        }),
+      );
+    },
+    {
+      readIds: seed.readIds,
+      starIds: seed.starIds ?? [],
+      badgeIds: [...BADGE_IDS],
+    },
+  );
+}
+
+test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
+  test('shows the seeded level, title and stories to next in one and many forms', async ({
+    page,
+  }) => {
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator('[data-level-card]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-level-medallion]')).toHaveAttribute(
+      'aria-label',
+      'Level 3',
+    );
+    await expect(card.locator('[data-level-number]')).toHaveText('3');
+    await expect(card.locator('[data-level-title]')).toHaveText('Curious Cub');
+    await expect(card.locator('[data-level-next]')).toHaveText(
+      '1 more story to Level 4',
+    );
+    const bar = card.getByRole('progressbar');
+    await expect(bar).toHaveAttribute('aria-valuenow', '20');
+    await expect(bar).toHaveAttribute('aria-valuemax', '30');
+    await expect(card.locator('[data-level-bar]')).toHaveAttribute(
+      'style',
+      /width:\s*67%/,
+    );
+    await expect(dialog).not.toContainText('—');
+    await expect(dialog.locator('[data-star-chart]')).toHaveCount(0);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // The many form: two reads put a new explorer at Level 2 with 2 to go.
+    await page.evaluate((ids) => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(ids),
+      );
+      window.localStorage.removeItem('wonderbook.stars.v1');
+      window.localStorage.removeItem('wonderbook.level.v1');
+    }, STORY_IDS.slice(0, 2));
+
+    await page.locator('[data-trophies-trigger]').click();
+    const reopened = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(reopened).toBeVisible();
+    await expect(reopened.locator('[data-level-number]')).toHaveText('2');
+    await expect(reopened.locator('[data-level-title]')).toHaveText(
+      'Curious Cub',
+    );
+    await expect(reopened.locator('[data-level-next]')).toHaveText(
+      '2 more stories to Level 3',
+    );
+    await expect(reopened.locator('[data-level-bar]')).toHaveAttribute(
+      'style',
+      /width:\s*20%/,
+    );
+
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+  });
+
+  test('bar fills after reading a story with a short animation', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seedLevelPage(page, { readIds: STORY_IDS.slice(0, 2) });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const before = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(before).toBeVisible();
+    await expect(before.locator('[data-level-next]')).toHaveText(
+      '2 more stories to Level 3',
+    );
+    await expect(before.locator('[data-level-bar]')).toHaveAttribute(
+      'style',
+      /width:\s*20%/,
+    );
+    await page.goBack();
+    await expect(before).toBeHidden();
+
+    await page.locator(`[data-article-open="${STORY_IDS[2]}"]`).click();
+    const reader = page.locator('.reader');
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    await page.locator('[data-trophies-trigger]').click();
+    const after = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(after).toBeVisible();
+    await expect(after.locator('[data-level-number]')).toHaveText('2');
+    await expect(after.locator('[data-level-next]')).toHaveText(
+      '1 more story to Level 3',
+    );
+    const fill = after.locator('[data-level-bar]');
+    await expect(fill).toHaveAttribute('style', /width:\s*60%/);
+    await expect(fill).toHaveAttribute('data-animate', 'true');
+    const animation = await fill.evaluate((node) => {
+      const style = window.getComputedStyle(node);
+      return { name: style.animationName, duration: style.animationDuration };
+    });
+    expect(animation.name).toBe('level-bar-fill');
+    expect(parseFloat(animation.duration)).toBeGreaterThan(0);
+
+    await page.goBack();
+    await expect(after).toBeHidden();
+  });
+
+  test('reduced motion shows the bar filled with no animation', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const fill = dialog.locator('[data-level-bar]');
+    await expect(fill).toHaveAttribute('data-animate', 'false');
+    await expect(fill).toHaveAttribute('style', /width:\s*67%/);
+    const motion = await fill.evaluate((node) => {
+      const style = window.getComputedStyle(node);
+      return {
+        name: style.animationName,
+        running: node.getAnimations().length,
+      };
+    });
+    expect(motion.name).toBe('none');
+    expect(motion.running).toBe(0);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 });

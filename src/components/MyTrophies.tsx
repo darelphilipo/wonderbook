@@ -22,18 +22,20 @@ import {
   Sun,
   Trophy,
 } from '@phosphor-icons/react';
+import type { LevelProgress } from '../content/levels';
 import {
   ACTIVE_PROGRESS_SHELVES,
   loadProgress,
   visibleBadges,
   type BadgeId,
   type ProgressReport,
-  type StarChartConstellation,
 } from '../content/progress';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { loadLevelProgress } from '../storage/levels';
 import { DaysOld } from './DaysOld';
+import { LevelCard } from './LevelCard';
 import { Modal } from './Modal';
 
 /** One jewel medallion icon for each local badge, keyed by badge id. */
@@ -81,133 +83,16 @@ function friendlyDate(dateKey: string | null): string {
   }
 }
 
-const SKY_WIDTH = 160;
-const SKY_HEIGHT = 90;
-
-/** Fixed star shapes for the bundled shelf sizes, plus a zigzag for packs. */
-const CURATED_SKY_POINTS: Record<
-  number,
-  ReadonlyArray<readonly [number, number]>
-> = {
-  1: [[80, 44]],
-  2: [[48, 58], [112, 30]],
-  3: [[30, 62], [80, 20], [130, 58]],
-  4: [[24, 56], [60, 20], [110, 30], [136, 68]],
-  5: [[20, 60], [44, 22], [80, 48], [116, 18], [142, 58]],
-};
-
-function skyPoints(count: number): Array<{ x: number; y: number }> {
-  const curated = CURATED_SKY_POINTS[count];
-  if (curated) return curated.map(([x, y]) => ({ x, y }));
-  if (count <= 0) return skyPoints(3);
-  const cols = 5;
-  const rows = Math.ceil(count / cols);
-  const marginX = 18;
-  const marginY = 16;
-  const points: Array<{ x: number; y: number }> = [];
-  for (let index = 0; index < count; index += 1) {
-    const row = Math.floor(index / cols);
-    const col = index % cols;
-    const offset =
-      rows > 1 ? (row * (SKY_HEIGHT - marginY * 2)) / (rows - 1) : 0;
-    let x =
-      marginX + (col * (SKY_WIDTH - marginX * 2)) / (cols - 1);
-    if (row % 2 === 1) x = SKY_WIDTH - x;
-    points.push({ x, y: marginY + offset });
-  }
-  return points;
-}
-
-function starPolygon(
-  cx: number,
-  cy: number,
-  outer: number,
-  inner: number,
-): string {
-  const coords: string[] = [];
-  for (let i = 0; i < 10; i += 1) {
-    const radius = i % 2 === 0 ? outer : inner;
-    const angle = (Math.PI / 5) * i - Math.PI / 2;
-    coords.push(
-      `${(cx + Math.cos(angle) * radius).toFixed(1)},${(
-        cy +
-        Math.sin(angle) * radius
-      ).toFixed(1)}`,
-    );
-  }
-  return coords.join(' ');
-}
-
-/** One shelf's sky: stars light one by one as its Quick Quizzes are done. */
-function ConstellationSky({
-  constellation,
-}: {
-  constellation: StarChartConstellation;
-}) {
-  const { shelf, stars, lit, total } = constellation;
-  const soon = total === 0;
-  const points = skyPoints(total);
-  const outer = soon ? 6.2 : total > 9 ? 4.6 : total > 5 ? 5.8 : 7.4;
-  const inner = outer * 0.46;
-  const shelfName = copy.trophies.shelves[shelf];
-  const label = soon
-    ? format(copy.trophies.starChart.skySoonLabel, { shelf: shelfName })
-    : format(copy.trophies.starChart.skyLabel, {
-        shelf: shelfName,
-        lit,
-        total,
-      });
-
-  return (
-    <svg
-      className="star-chart__svg"
-      viewBox={`0 0 ${SKY_WIDTH} ${SKY_HEIGHT}`}
-      role="img"
-      aria-label={label}
-    >
-      {points.slice(0, -1).map((from, index) => {
-        const to = points[index + 1];
-        const lineLit = Boolean(
-          !soon && stars[index]?.lit && stars[index + 1]?.lit,
-        );
-        return (
-          <line
-            key={`line-${index}`}
-            className="star-chart__line"
-            data-star-line
-            data-lit={soon ? 'placeholder' : lineLit}
-            x1={from.x}
-            y1={from.y}
-            x2={to.x}
-            y2={to.y}
-          />
-        );
-      })}
-      {points.map((point, index) => {
-        const story = stars[index];
-        const litStar = Boolean(!soon && story?.lit);
-        return (
-          <polygon
-            key={story?.storyId ?? `sky-star-${index}`}
-            className="star-chart__star"
-            data-star-story={story?.storyId}
-            data-lit={soon ? 'placeholder' : litStar}
-            points={starPolygon(point.x, point.y, outer, inner)}
-          />
-        );
-      })}
-    </svg>
-  );
-}
-
 /**
  * T-PROG2: My Trophies is a read-only window onto the kid's local progress.
  * Stats, shelf bars and the badge shelf all come from `content/progress.ts`,
- * which saves any newly earned badge date on open. Back-aware through Modal
- * and `useOverlayHistory`, with one left Back exit.
+ * and the level card comes from the saved story records in `storage/levels.ts`.
+ * Opening saves any newly earned badge date. Back-aware through Modal and
+ * `useOverlayHistory`, with one left Back exit.
  */
 export function MyTrophies({ onClose }: { onClose: () => void }) {
   const [report, setReport] = useState<ProgressReport | null>(null);
+  const [level, setLevel] = useState<LevelProgress | null>(null);
   const [failed, setFailed] = useState(false);
   const [daysOldOpen, setDaysOldOpen] = useState(false);
 
@@ -215,7 +100,9 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
     let active = true;
     void loadProgress()
       .then((next) => {
-        if (active) setReport(next);
+        if (!active) return;
+        setReport(next);
+        setLevel(loadLevelProgress());
       })
       .catch(() => {
         if (active) setFailed(true);
@@ -270,6 +157,8 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
           {copy.trophies.title}
         </h2>
 
+        {!failed && report && level && <LevelCard progress={level} />}
+
         <section
           className="trophies__about"
           data-trophies-about
@@ -302,84 +191,12 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
           >
             {copy.trophies.loadFailed}
           </p>
-        ) : !report ? (
+        ) : !report || !level ? (
           <p className="entries__empty" data-trophies-loading>
             {copy.trophies.loading}
           </p>
         ) : (
           <>
-            <section
-              className="trophies__chart"
-              data-star-chart
-              aria-labelledby="star-chart-title"
-            >
-              <div className="trophies__chart-head">
-                <h3
-                  className="trophies__section-title"
-                  id="star-chart-title"
-                >
-                  {copy.trophies.starChart.title}
-                </h3>
-                <p className="trophies__chart-intro" data-star-chart-intro>
-                  {copy.trophies.starChart.intro}
-                </p>
-              </div>
-              <div className="star-chart__grid">
-                {report.stats.starChart.constellations.map((constellation) => (
-                  <div
-                    key={constellation.shelf}
-                    className="star-chart__constellation"
-                    data-constellation={constellation.shelf}
-                    data-lit-count={constellation.lit}
-                    data-star-total={constellation.total}
-                  >
-                    <ConstellationSky constellation={constellation} />
-                    <p className="star-chart__name">
-                      {copy.trophies.shelves[constellation.shelf]}
-                    </p>
-                    <p
-                      className="star-chart__count"
-                      data-constellation-count={constellation.shelf}
-                    >
-                      {constellation.total > 0
-                        ? format(copy.trophies.starChart.count, {
-                            lit: constellation.lit,
-                            total: constellation.total,
-                          })
-                        : copy.trophies.starChart.soon}
-                    </p>
-                  </div>
-                ))}
-                <div
-                  className="star-chart__wonder"
-                  data-wonder-star
-                  data-unlocked={report.stats.starChart.wonderStarUnlocked}
-                >
-                  <span
-                    className="wb-medallion wb-medallion--brass star-chart__wonder-medallion"
-                    aria-hidden="true"
-                  >
-                    <Star weight="fill" focusable="false" />
-                  </span>
-                  <div className="star-chart__wonder-text">
-                    <p className="star-chart__wonder-title">
-                      {copy.trophies.starChart.wonderStar}
-                    </p>
-                    <p
-                      className="star-chart__wonder-note"
-                      data-wonder-star-note
-                    >
-                      {format(
-                        report.stats.starChart.wonderStarUnlocked
-                          ? copy.trophies.starChart.wonderUnlocked
-                          : copy.trophies.starChart.wonderLocked,
-                        { total: report.stats.starChart.totalStars },
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
             <div className="trophies__layout">
             <div className="trophies__side">
               <section

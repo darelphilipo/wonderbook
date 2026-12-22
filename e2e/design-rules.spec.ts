@@ -416,6 +416,12 @@ async function checkTrophiesRules(page: Page): Promise<Scan> {
   await page.locator('[data-trophies-trigger]').click();
   const panel = page.locator('[data-trophies-panel]');
   await expect(panel).toBeVisible();
+  await expect(panel.locator('[data-level-card]')).toBeVisible();
+  await expect(panel.locator('[data-level-medallion]')).toBeVisible();
+  await expect(panel.locator('[data-level-number]')).not.toBeEmpty();
+  await expect(panel.locator('[data-level-title]')).not.toBeEmpty();
+  await expect(panel.locator('[data-level-bar]')).toHaveCount(1);
+  await expect(panel.locator('[data-level-next]')).not.toBeEmpty();
   await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
   const result = await scan(page, '[role="dialog"]');
   expectCleanScreen(result);
@@ -461,10 +467,9 @@ async function checkMySavesRules(page: Page): Promise<Locator> {
   return entries;
 }
 
-/** Grids from DESIGN_SYSTEM section 8: badges, notebook colors, paper and the star chart. */
+/** Grids from DESIGN_SYSTEM section 8: badges, notebook colors and paper. */
 const BALANCED_GRID_SELECTORS = [
   '.trophies__grid',
-  '.star-chart__grid',
   '[data-notebook-colors]',
   '[data-notebook-papers]',
 ];
@@ -1497,7 +1502,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-notebook-entries-panel]')).toBeHidden();
   });
 
-  test('badges, colors, paper and star charts keep balanced rows (T-QA4)', async ({
+  test('badges, colors and paper keep balanced rows (T-QA4)', async ({
     page,
   }, testInfo) => {
     const sizes =
