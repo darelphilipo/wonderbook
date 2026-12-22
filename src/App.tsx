@@ -16,7 +16,13 @@ import {
 import { BadgeCelebration } from './components/BadgeCelebration';
 import { crashIfRequested } from './components/ErrorBoundary';
 import { DiscoveryHero } from './components/DiscoveryHero';
-import { loadKnownStarIds, todaysDiscovery } from './content/explore';
+import {
+  celebrationKey,
+  mergeCelebrations,
+  removeCelebration,
+  type Celebration,
+} from './content/celebrations';
+import { todaysDiscovery } from './content/explore';
 import {
   findUncelebratedBadges,
   markBadgesCelebrated,
@@ -49,6 +55,11 @@ import {
 import { hapticTap } from './platform/haptics';
 import { playSound, preloadSounds } from './platform/sound';
 import {
+  loadLevelProgress,
+  loadLevelState,
+  markLevelCelebrated,
+} from './storage/levels';
+import {
   DEFAULT_PREFERENCES,
   applyTextSize,
   loadPreferences,
@@ -68,13 +79,6 @@ import { isTabReady, type TabId } from './tabs';
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
 
-/** Kid-friendly label for the header star, with a singular word for one. */
-function trophiesLabel(count: number): string {
-  if (count <= 0) return copy.trophies.openEmpty;
-  if (count === 1) return copy.trophies.openOne;
-  return format(copy.trophies.open, { count });
-}
-
 export default function App() {
   crashIfRequested('app');
   const [preferences, setPreferences] =
@@ -88,84 +92,75 @@ export default function App() {
   const [exploreSearching, setExploreSearching] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
-  const [starCount, setStarCount] = useState(() => loadKnownStarIds().length);
+  const [levelNumber, setLevelNumber] = useState(() => (preferences.setupComplete ? loadLevelProgress().level : 1));
   const [soundMuted, setSoundMuted] = useState<boolean>(loadSoundMuted);
   const [discovery, setDiscovery] = useState(() => todaysDiscovery());
   const [backHint, setBackHint] = useState(false);
   const backHintTimer = useRef<number | null>(null);
-  const [badgeQueue, setBadgeQueue] = useState<BadgeId[]>([]);
-  const badgeCheckRef = useRef(0);
-  const announcedBadgesRef = useRef<Set<string>>(new Set());
+  const [celebrationQueue, setCelebrationQueue] = useState<Celebration[]>([]);
+  const celebrationCheckRef = useRef(0);
+  const announcedCelebrationsRef = useRef<Set<string>>(new Set());
 
-  // Check local progress for uncelebrated earned badges without blocking the
-  // current screen or syncing badge dates yet. A newer check cancels an older
-  // in-flight one.
-  const refreshBadges = useCallback(() => {
+  // Check local progress for uncelebrated earned badges and levels without
+  // blocking the current screen or saving badge dates yet. A newer check
+  // cancels an older in-flight one.
+  const refreshCelebrations = useCallback(() => {
     if (!preferences.setupComplete) return;
-    const ticket = badgeCheckRef.current + 1;
-    badgeCheckRef.current = ticket;
+    const ticket = celebrationCheckRef.current + 1;
+    celebrationCheckRef.current = ticket;
+    const { progress, pendingCelebration } = loadLevelState();
+    setLevelNumber(progress.level);
+    const applyBadges = (pendingIds: BadgeId[]) => {
+      if (ticket !== celebrationCheckRef.current) return;
+      setCelebrationQueue((current) =>
+        mergeCelebrations(current, pendingIds, pendingCelebration),
+      );
+    };
     void findUncelebratedBadges()
-      .then((pending) => {
-        if (ticket !== badgeCheckRef.current) return;
-        if (pending.length === 0) return;
-        setBadgeQueue((current) => {
-          const have = new Set(current);
-          const next = [...current];
-          for (const badge of pending) {
-            if (have.has(badge.id)) continue;
-            have.add(badge.id);
-            next.push(badge.id);
-          }
-          return next.length === current.length ? current : next;
-        });
-      })
+      .then((pending) => applyBadges(pending.map((badge) => badge.id)))
       .catch(() => {
         // Badges are a calm extra; a storage hiccup never interrupts Explore.
+        applyBadges([]);
       });
   }, [preferences.setupComplete]);
 
-  const dismissBadge = useCallback((id: BadgeId) => {
+  const dismissCelebration = useCallback((item: Celebration) => {
     // T-FIX40: a card counts as seen only when the kid closes it, so a card
     // hidden by a pop-up or lost to an app restart comes back next time.
-    markBadgesCelebrated([id]);
-    recordBadgeEarnedDates([id]);
-    const removeDismissed = (pendingIds: BadgeId[]) => {
-      setBadgeQueue((current) => {
-        const next = current.filter((item) => item !== id);
-        const have = new Set(next);
-        for (const badgeId of pendingIds) {
-          if (badgeId === id || have.has(badgeId)) continue;
-          have.add(badgeId);
-          next.push(badgeId);
-        }
-        return next;
-      });
+    const key = celebrationKey(item);
+    if (item.kind === 'badge') {
+      markBadgesCelebrated([item.badgeId]);
+      recordBadgeEarnedDates([item.badgeId]);
+    } else {
+      markLevelCelebrated(item.level);
+    }
+    const ticket = celebrationCheckRef.current + 1;
+    celebrationCheckRef.current = ticket;
+    const { progress, pendingCelebration } = loadLevelState();
+    setLevelNumber(progress.level);
+    const applyNext = (pendingIds: BadgeId[]) => {
+      if (ticket !== celebrationCheckRef.current) return;
+      setCelebrationQueue((current) =>
+        removeCelebration(current, key, pendingIds, pendingCelebration),
+      );
     };
-    // T-FIX35: check for the next earned badge before removing the last one
-    // so the card can swap in place without adding a Back step over a story.
+    // T-FIX35: check for the next card before removing the last one so cards
+    // swap in place without adding a Back step over a story.
     void findUncelebratedBadges()
-      .then((pending) => removeDismissed(pending.map((badge) => badge.id)))
-      .catch(() => removeDismissed([]));
+      .then((pending) => applyNext(pending.map((badge) => badge.id)))
+      .catch(() => applyNext([]));
   }, []);
 
   const closeParents = useCallback(() => setParentsOpen(false), []);
-  const syncStarCount = useCallback(() => {
-    setStarCount(loadKnownStarIds().length);
-  }, []);
+  const syncLevelNumber = useCallback(() => setLevelNumber(loadLevelProgress().level), []);
   const closeTrophies = useCallback(() => {
     setTrophiesOpen(false);
-    refreshBadges();
-  }, [refreshBadges]);
-  const handleShelfReading = useCallback(
-    (open: boolean) => {
-      setShelfReading(open);
-      if (!open) {
-        setStarCount(loadKnownStarIds().length);
-        refreshBadges();
-      }
-    },
-    [refreshBadges],
-  );
+    refreshCelebrations();
+  }, [refreshCelebrations]);
+  const handleShelfReading = useCallback((open: boolean) => {
+    setShelfReading(open);
+    if (!open) refreshCelebrations();
+  }, [refreshCelebrations]);
   const readingTime = useReadingTime(shelfReading);
   const {
     overLimit: readingOverLimit,
@@ -199,9 +194,8 @@ export default function App() {
     // hidden story never reopens on Back (T-FIX20).
     setStoryCloseRequest((request) => request + 1);
     setActiveTab(next);
-    setStarCount(loadKnownStarIds().length);
-    refreshBadges();
-  }, [activeTab, refreshBadges]);
+    refreshCelebrations();
+  }, [activeTab, refreshCelebrations]);
 
   const openDiscovery = useCallback(() => {
     if (readingOverLimit && forceTimeUp()) return;
@@ -210,9 +204,7 @@ export default function App() {
     setDiscoveryRequest(discovery.id);
   }, [discovery.id, readingOverLimit, forceTimeUp]);
 
-  const clearDiscoveryRequest = useCallback(() => {
-    setDiscoveryRequest(null);
-  }, []);
+  const clearDiscoveryRequest = useCallback(() => setDiscoveryRequest(null), []);
 
   const openParents = useCallback(() => {
     playSound('tap');
@@ -223,7 +215,7 @@ export default function App() {
   const openTrophies = useCallback(() => {
     playSound('tap');
     void hapticTap();
-    setStarCount(loadKnownStarIds().length);
+    setLevelNumber(loadLevelProgress().level);
     setTrophiesOpen(true);
   }, []);
 
@@ -293,11 +285,10 @@ export default function App() {
     }
   }, []);
 
-  // Look for badges already earned on this device when Kid Mode first opens.
+  // Look for badges and level-ups already earned when Kid Mode first opens.
   useEffect(() => {
-    if (!preferences.setupComplete) return;
-    refreshBadges();
-  }, [preferences.setupComplete, refreshBadges]);
+    if (preferences.setupComplete) refreshCelebrations();
+  }, [preferences.setupComplete, refreshCelebrations]);
 
   // T-FIX26b: saving in the Field Notebook still checks badges on the spot,
   // but the fixed card waits until the kid leaves the Notebook tab so it never
@@ -309,30 +300,35 @@ export default function App() {
     subscribeOverlayChange,
     hasBlockingOverlay,
   );
-  const badgeCandidate =
+  const celebrationCandidate =
     preferences.setupComplete && (activeTab !== 'notebook' || trophiesOpen)
-      ? badgeQueue[0]
+      ? celebrationQueue[0]
       : undefined;
-  const shownBadgeRef = useRef<BadgeId | undefined>(undefined);
-  const currentBadgeId =
-    badgeCandidate &&
-    (!blockingOverlayOpen || shownBadgeRef.current === badgeCandidate)
-      ? badgeCandidate
+  const shownCelebrationRef = useRef<string | undefined>(undefined);
+  const currentCelebrationKey = celebrationCandidate
+    ? celebrationKey(celebrationCandidate)
+    : undefined;
+  const currentCelebration =
+    celebrationCandidate &&
+    (!blockingOverlayOpen ||
+      shownCelebrationRef.current === currentCelebrationKey)
+      ? celebrationCandidate
       : undefined;
 
   useEffect(() => {
-    shownBadgeRef.current = currentBadgeId;
-  }, [currentBadgeId]);
+    shownCelebrationRef.current = currentCelebrationKey;
+  }, [currentCelebrationKey]);
 
-  // Play the milestone earcon once per badge card. The card is only marked as
-  // seen in `dismissBadge` (T-FIX40), so a card the kid never got to close
-  // comes back on the next launch.
+  // Play the milestone earcon once per badge or level card. The card is only
+  // marked as seen in `dismissCelebration` (T-FIX40), so a card the kid never
+  // got to close comes back on the next launch.
   useEffect(() => {
-    if (!currentBadgeId) return;
-    if (announcedBadgesRef.current.has(currentBadgeId)) return;
-    announcedBadgesRef.current.add(currentBadgeId);
+    if (!currentCelebration) return;
+    const key = celebrationKey(currentCelebration);
+    if (announcedCelebrationsRef.current.has(key)) return;
+    announcedCelebrationsRef.current.add(key);
     playSound('celebration', { force: true });
-  }, [currentBadgeId]);
+  }, [currentCelebration]);
 
   // An app left open past local midnight refreshes Today's Discovery as soon
   // as the kid comes back to the screen.
@@ -389,12 +385,12 @@ export default function App() {
     setDiscoveryRequest(null);
     setShelfReading(false);
     setTrophiesOpen(false);
-    setStarCount(0);
+    setLevelNumber(1);
     setActiveTab('explore');
     setSoundMuted(false);
-    badgeCheckRef.current += 1;
-    setBadgeQueue([]);
-    announcedBadgesRef.current.clear();
+    celebrationCheckRef.current += 1;
+    setCelebrationQueue([]);
+    announcedCelebrationsRef.current.clear();
     setPreferences({ ...DEFAULT_PREFERENCES });
     setParentsOpen(false);
     resetReadingTime();
@@ -448,17 +444,21 @@ export default function App() {
             type="button"
             className="trophies-trigger wb-btn"
             data-trophies-trigger
-            data-star-count={starCount}
+            data-level={levelNumber}
             aria-haspopup="dialog"
-            aria-label={trophiesLabel(starCount)}
+            aria-label={format(copy.levels.card.levelLabel, {
+              level: levelNumber,
+            })}
             onClick={openTrophies}
           >
             <Star weight="fill" aria-hidden="true" focusable="false" />
-            {starCount > 0 && (
-              <span className="trophies-trigger__count" aria-hidden="true">
-                {starCount}
-              </span>
-            )}
+            <span
+              className="trophies-trigger__count"
+              aria-hidden="true"
+              data-header-level
+            >
+              {levelNumber}
+            </span>
           </button>
 
           <button
@@ -491,10 +491,10 @@ export default function App() {
       </header>
 
       <main id="main" className="content" tabIndex={-1}>
-        {currentBadgeId && (
+        {currentCelebration && (
           <BadgeCelebration
-            badgeId={currentBadgeId}
-            onDismiss={() => dismissBadge(currentBadgeId)}
+            celebration={currentCelebration}
+            onDismiss={() => dismissCelebration(currentCelebration)}
           />
         )}
         <section
@@ -542,8 +542,8 @@ export default function App() {
               readingBlocked={readingOverLimit}
               onReadingChange={handleShelfReading}
               onReadingBlocked={forceTimeUp}
-              onStarEarned={syncStarCount}
-              onProgressChange={refreshBadges}
+              onStarEarned={syncLevelNumber}
+              onProgressChange={refreshCelebrations}
               requestedArticleId={discoveryRequest}
               onRequestHandled={clearDiscoveryRequest}
               discoveryId={discovery.id}
@@ -551,7 +551,7 @@ export default function App() {
               onSearchActiveChange={setExploreSearching}
             />
           ) : tabId === 'notebook' ? (
-            <FieldNotebook onProgressChange={refreshBadges} />
+            <FieldNotebook onProgressChange={refreshCelebrations} />
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">

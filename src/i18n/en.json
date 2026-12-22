@@ -221,6 +221,11 @@
       "storiesToNext": "{count} more stories to Level {level}",
       "storiesToNextOne": "1 more story to Level {level}",
       "maxLevel": "You reached Level {level}!"
+    },
+    "celebration": {
+      "eyebrow": "New level",
+      "title": "Level {level}!",
+      "praise": "You are a {title} now."
     }
   },
   "progress": {
@@ -374,9 +379,6 @@
     }
   },
   "trophies": {
-    "open": "My Trophies, {count} quiz stars",
-    "openOne": "My Trophies, 1 quiz star",
-    "openEmpty": "My Trophies, no quiz stars yet",
     "title": "My Trophies",
     "allAboutMe": "All about me",
     "back": "Back",

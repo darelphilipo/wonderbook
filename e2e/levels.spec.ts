@@ -9,7 +9,7 @@ import {
   xpFromRecords,
 } from '../src/content/levels';
 import { BADGE_IDS } from '../src/content/progress';
-import { copy, seedKidMode } from './helpers';
+import { FULL_STORIES, copy, reloadSettled, seedKidMode } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
 const TITLES = [
@@ -233,7 +233,7 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
         xpIntoLevel: number;
         storiesToNext: number;
       };
-      firstSaved: { highest: number; celebrated: number };
+      firstSaved: { version: number; highest: number; celebrated: number };
       second: {
         level: number;
         title: string;
@@ -241,7 +241,7 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
         xpIntoLevel: number;
         storiesToNext: number;
       };
-      secondSaved: { highest: number; celebrated: number };
+      secondSaved: { version: number; highest: number; celebrated: number };
     };
 
     expect(result.first).toMatchObject({
@@ -251,7 +251,11 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
       xpIntoLevel: 64,
       storiesToNext: 1,
     });
-    expect(result.firstSaved).toEqual({ highest: 23, celebrated: 23 });
+    expect(result.firstSaved).toEqual({
+      version: 2,
+      highest: 23,
+      celebrated: 23,
+    });
 
     expect(result.second).toMatchObject({
       level: 23,
@@ -260,7 +264,70 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
       xpIntoLevel: 0,
       storiesToNext: 8,
     });
-    expect(result.secondSaved).toEqual({ highest: 23, celebrated: 23 });
+    expect(result.secondSaved).toEqual({
+      version: 2,
+      highest: 23,
+      celebrated: 23,
+    });
+  });
+
+  test('one story passing several levels waits as one card for the highest (T-LEVEL1c)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const result = (await page.evaluate(
+      async ({ modulePath, ids }) => {
+        const mod = (await import(/* @vite-ignore */ modulePath)) as {
+          loadLevelState: () => {
+            progress: { level: number };
+            pendingCelebration: number | null;
+          };
+          markLevelCelebrated: (level: number) => boolean;
+        };
+        localStorage.clear();
+        localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: 1, celebrated: 1 }),
+        );
+        localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+        localStorage.setItem(
+          'wonderbook.stars.v1',
+          JSON.stringify({ version: 1, stars: ids }),
+        );
+        localStorage.setItem('wonderbook.scholar.v1', JSON.stringify(ids));
+
+        const first = mod.loadLevelState();
+        const savedBefore = JSON.parse(
+          localStorage.getItem('wonderbook.level.v1') ?? 'null',
+        );
+        mod.markLevelCelebrated(first.pendingCelebration ?? 0);
+        const savedAfter = JSON.parse(
+          localStorage.getItem('wonderbook.level.v1') ?? 'null',
+        );
+        const next = mod.loadLevelState();
+        return { first, savedBefore, savedAfter, next };
+      },
+      { modulePath: '/src/storage/levels.ts', ids: STORY_IDS },
+    )) as {
+      first: { progress: { level: number }; pendingCelebration: number | null };
+      savedBefore: { version: number; highest: number; celebrated: number };
+      savedAfter: { version: number; highest: number; celebrated: number };
+      next: { progress: { level: number }; pendingCelebration: number | null };
+    };
+
+    expect(result.first.progress.level).toBe(23);
+    expect(result.first.pendingCelebration).toBe(23);
+    expect(result.savedBefore).toEqual({
+      version: 2,
+      highest: 23,
+      celebrated: 1,
+    });
+    expect(result.savedAfter).toEqual({
+      version: 2,
+      highest: 23,
+      celebrated: 23,
+    });
+    expect(result.next.pendingCelebration).toBeNull();
   });
 });
 
@@ -442,5 +509,147 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+});
+
+test.describe('Level up card and header level (T-LEVEL1c)', () => {
+  test('shows the level in the header and seeded old progress opens with no level card', async ({
+    page,
+  }) => {
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    // An old pre-T-LEVEL1c level store never triggers cards for old levels.
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.level.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ highest: 2, celebrated: 2 }),
+      );
+    });
+    await page.goto('/');
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-level', '3');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
+    await expect(trigger).toHaveAccessibleName('Level 3');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('3');
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+
+    const saved = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('wonderbook.level.v1') ?? 'null'),
+    );
+    expect(saved).toEqual({ version: 2, highest: 3, celebrated: 3 });
+
+    await reloadSettled(page);
+    await expect(trigger).toHaveAttribute('data-level', '3');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+  });
+
+  test('a level up and a new badge show one after the other, and Back closes only the level card', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['emperor-penguin']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-20' },
+          celebrated: ['first-story'],
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-level', '1');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+
+    const quiz = reader.locator('[data-reader-quiz]');
+    const questions = whale.quiz!;
+    for (let index = 0; index < questions.length; index += 1) {
+      const question = questions[index];
+      await quiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      if (index < questions.length - 1) {
+        await quiz.locator('[data-quiz-next]').click();
+      }
+    }
+    await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
+
+    // The First Star badge shows first, then the Level 2 card waits its turn.
+    const firstStar = page.locator('[data-badge-celebration="first-star"]');
+    await expect(firstStar).toBeVisible();
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    const savedLevel = () =>
+      page.evaluate(() =>
+        JSON.parse(localStorage.getItem('wonderbook.level.v1') ?? 'null'),
+      );
+    await expect.poll(savedLevel).toMatchObject({
+      version: 2,
+      highest: 2,
+      celebrated: 1,
+    });
+
+    await firstStar.locator('[data-badge-dismiss]').click();
+    await expect(firstStar).toHaveCount(0);
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    await expect(levelCard).toBeVisible();
+    await expect(levelCard.locator('.badge-card__title')).toHaveText(
+      'Level 2!',
+    );
+    await expect(levelCard.locator('[data-level-praise]')).toHaveText(
+      'You are a Curious Cub now.',
+    );
+    await expect(levelCard).not.toContainText('\u2014');
+    await expect(trigger).toHaveAttribute('data-level', '2');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+    await expect(reader).toBeVisible();
+
+    // The level is only saved as celebrated when its card is dismissed.
+    await expect.poll(savedLevel).toMatchObject({
+      version: 2,
+      highest: 2,
+      celebrated: 1,
+    });
+    await page.goBack();
+    await expect(levelCard).toHaveCount(0);
+    await expect(reader).toBeVisible();
+    await expect.poll(savedLevel).toMatchObject({
+      version: 2,
+      highest: 2,
+      celebrated: 2,
+    });
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await reloadSettled(page);
+    await expect(trigger).toHaveAttribute('data-level', '2');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
   });
 });

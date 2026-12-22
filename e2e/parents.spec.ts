@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { todaysDiscovery } from '../src/content/explore';
+import { calculateLevel, xpFromRecords } from '../src/content/levels';
 import {
   BADGE_RULES,
   calculateProgress,
@@ -2313,7 +2314,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'muted',
     );
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
 
+    const level = calculateLevel(
+      xpFromRecords({ readIds, starIds, scholarReadIds }),
+    ).level;
     const stats = calculateProgress({
       readIds,
       starIds,
@@ -2369,17 +2374,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toHaveAttribute('aria-pressed', 'false');
 
     const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('data-level', String(level));
     await expect(trigger).toHaveAttribute(
-      'data-star-count',
-      String(starIds.length),
+      'aria-label',
+      copy.levels.card.levelLabel.replace('{level}', String(level)),
     );
-    const starLabel =
-      starIds.length === 0
-        ? copy.trophies.openEmpty
-        : starIds.length === 1
-          ? copy.trophies.openOne
-          : copy.trophies.open.replace('{count}', String(starIds.length));
-    await expect(trigger).toHaveAttribute('aria-label', starLabel);
 
     await trigger.click();
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });

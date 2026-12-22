@@ -327,7 +327,7 @@ test.describe('WonderBook explore feature', () => {
     }
   });
 
-  test('a new kid sees shelf sizes with no zeros and a star with no number', async ({
+  test('a new kid sees shelf sizes with no zeros and Level 1 in the header', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -350,12 +350,12 @@ test.describe('WonderBook explore feature', () => {
       expect(count).not.toContain('0 of');
     }
 
-    // The header star hides its number until the first quiz star is earned.
+    // The header star shows the reading level number from the start.
     const trigger = page.locator('[data-trophies-trigger]');
-    await expect(trigger).toHaveAttribute('data-star-count', '0');
-    await expect(trigger.locator('.trophies-trigger__count')).toHaveCount(0);
-    await expect(trigger).toHaveAttribute('aria-label', copy.trophies.openEmpty);
-    await expect(trigger).toHaveAccessibleName(copy.trophies.openEmpty);
+    await expect(trigger).toHaveAttribute('data-level', '1');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
+    await expect(trigger).toHaveAccessibleName('Level 1');
 
     // At 390px, 1024px and 360px the full WonderBook name stays beside the
     // brass book medallion (T-POLISH17).
@@ -375,7 +375,7 @@ test.describe('WonderBook explore feature', () => {
       expect(overflow).toBeLessThanOrEqual(1);
     }
 
-    // Once a quiz star is saved the number appears beside the star.
+    // A quiz star alone stays at Level 1; removed stories never add XP.
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.stars.v1')) return;
       window.localStorage.setItem(
@@ -384,14 +384,9 @@ test.describe('WonderBook explore feature', () => {
       );
     });
     await reloadSettled(page);
-    await expect(trigger).toHaveAttribute('data-star-count', '1');
-    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
-    await expect(trigger).toHaveAttribute(
-      'aria-label',
-      copy.trophies.openOne,
-    );
+    await expect(trigger).toHaveAttribute('data-level', '1');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
 
-    // A saved star for a story not on the device does not count (T-FIX41a).
     await page.evaluate(() => {
       window.localStorage.setItem(
         'wonderbook.stars.v1',
@@ -402,7 +397,7 @@ test.describe('WonderBook explore feature', () => {
       );
     });
     await reloadSettled(page);
-    await expect(trigger).toHaveAttribute('data-star-count', '0');
+    await expect(trigger).toHaveAttribute('data-level', '1');
   });
 
   test('Dinosaurs shelf opens its 15 stories and a dinosaur story on phone and tablet', async ({
@@ -8288,62 +8283,66 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
   });
 
-  test('header star updates while the story is open and uses one and many labels', async ({
-    page,
-  }) => {
+  test('header level updates while the story is open', async ({ page }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['emperor-penguin']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-20' },
+          celebrated: ['first-story'],
+        }),
+      );
+    });
     await page.goto('/');
     const trigger = page.locator('[data-trophies-trigger]');
-    await expect(trigger).toHaveAttribute('data-star-count', '0');
+    await expect(trigger).toHaveAttribute('data-level', '1');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
 
-    const finishQuiz = async (articleId: string) => {
-      const article = FULL_STORIES.find(
-        (item) => item.id === articleId,
-      )!;
-      await page.locator(`[data-article-open="${articleId}"]`).click();
-      const reader = page.getByRole('dialog', { name: article.title });
-      await expect(reader).toBeVisible();
-      const quiz = reader.locator('[data-reader-quiz]');
-      await expect(quiz).toBeVisible();
-      const questions = article.quiz!;
-      for (let index = 0; index < questions.length; index += 1) {
-        const question = questions[index];
-        await quiz
-          .getByRole('button', {
-            name: question.choices[question.answer],
-            exact: true,
-          })
-          .click();
-        if (index < questions.length - 1) {
-          await quiz.locator('[data-quiz-next]').click();
-        }
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const quiz = reader.locator('[data-reader-quiz]');
+    await expect(quiz).toBeVisible();
+    const questions = whale.quiz!;
+    for (let index = 0; index < questions.length; index += 1) {
+      const question = questions[index];
+      await quiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      if (index < questions.length - 1) {
+        await quiz.locator('[data-quiz-next]').click();
       }
-      await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
-      return reader;
-    };
+    }
+    await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
 
-    // First star: the header updates before the story is closed.
-    const firstReader = await finishQuiz('blue-whale');
-    await expect(firstReader).toBeVisible();
-    await expect(trigger).toHaveAttribute('data-star-count', '1');
-    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
-    await expect(trigger).toHaveAttribute('aria-label', copy.trophies.openOne);
-    await expect(trigger).toHaveAccessibleName(copy.trophies.openOne);
+    // One read + one star = 15 XP reaches Level 2 while the story stays open.
+    await expect(trigger).toHaveAttribute('data-level', '2');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('2');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+    await expect(trigger).toHaveAccessibleName('Level 2');
 
     const firstStar = page.locator('[data-badge-celebration="first-star"]');
     await expect(firstStar).toBeVisible();
     await firstStar.locator('[data-badge-dismiss]').click();
     await expect(firstStar).toHaveCount(0);
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    await expect(levelCard).toBeVisible();
     await page.goBack();
-    await expect(firstReader).toBeHidden();
-
-    // Second star: the label switches to the plural copy.
-    const secondReader = await finishQuiz('emperor-penguin');
-    await expect(secondReader).toBeVisible();
-    await expect(trigger).toHaveAttribute('data-star-count', '2');
-    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('2');
-    const twoLabel = format(copy.trophies.open, { count: 2 });
-    await expect(trigger).toHaveAttribute('aria-label', twoLabel);
-    await expect(trigger).toHaveAccessibleName(twoLabel);
+    await expect(levelCard).toHaveCount(0);
+    await expect(reader).toBeVisible();
   });
 
   test('Scholar kids and Try-the-Scholar use the same quiz and Deep Diver reads are saved', async ({
@@ -9442,11 +9441,8 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     const trigger = page.locator('[data-trophies-trigger]');
     await expect(trigger).toBeVisible();
-    await expect(trigger).toHaveAttribute('data-star-count', '2');
-    await expect(trigger).toHaveAttribute(
-      'aria-label',
-      copy.trophies.open.replace('{count}', '2'),
-    );
+    await expect(trigger).toHaveAttribute('data-level', '3');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
 
     // The gold star button is a chunky 56px target beside sound and lock.
     const triggerBox = (await trigger.boundingBox())!;
@@ -9781,7 +9777,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     );
   });
 
-  test('header star count refreshes when a new quiz star is saved', async ({
+  test('header level refreshes when reading progress changes', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -9789,33 +9785,29 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.goto('/');
 
     const trigger = page.locator('[data-trophies-trigger]');
-    await expect(trigger).toHaveAttribute('data-star-count', '2');
+    await expect(trigger).toHaveAttribute('data-level', '3');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
 
-    await page.evaluate(() => {
+    await page.evaluate((extraIds) => {
+      const current = JSON.parse(
+        localStorage.getItem('wonderbook.read.v1') ?? '[]',
+      ) as string[];
       localStorage.setItem(
-        'wonderbook.stars.v1',
-        JSON.stringify({
-          version: 1,
-          stars: ['blue-whale', 'moon-footprints', 'honeybee-dance'],
-        }),
+        'wonderbook.read.v1',
+        JSON.stringify([...current, ...extraIds]),
       );
-    });
+    }, ['honeybee-dance', 'axolotl', 'olympus-mons']);
 
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('[data-trophy-stat="stars"]')).toContainText(
-      '3',
-    );
-    await expect(trigger).toHaveAttribute('data-star-count', '3');
-    await expect(trigger).toHaveAttribute(
-      'aria-label',
-      copy.trophies.open.replace('{count}', '3'),
-    );
+    await expect(dialog.locator('[data-level-number]')).toHaveText('4');
+    await expect(trigger).toHaveAttribute('data-level', '4');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 4');
 
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await expect(trigger).toHaveAttribute('data-star-count', '3');
+    await expect(trigger).toHaveAttribute('data-level', '4');
   });
 
   test('a brand new explorer sees zero stats and soft badge outlines', async ({
@@ -9825,7 +9817,8 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.goto('/');
 
     const trigger = page.locator('[data-trophies-trigger]');
-    await expect(trigger).toHaveAttribute('data-star-count', '0');
+    await expect(trigger).toHaveAttribute('data-level', '1');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
     await trigger.click();
 
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });

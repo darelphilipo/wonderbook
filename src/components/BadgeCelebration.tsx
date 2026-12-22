@@ -1,39 +1,53 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import type { BadgeId } from '../content/progress';
+import type { Celebration } from '../content/celebrations';
+import { levelTitle } from '../content/levels';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
-import { copy } from '../i18n';
+import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { hasBlockingOverlay, subscribeOverlayChange } from './Modal';
 
 type BadgeCelebrationProps = {
-  badgeId: BadgeId;
+  celebration: Celebration;
   onDismiss: () => void;
 };
 
 /**
- * T-PROG3c: one calm celebration card for a newly earned badge.
+ * T-PROG3c / T-LEVEL1c: one calm celebration card for a newly earned badge or
+ * a new reading level.
  *
  * It floats fixed above the bottom bar on phones and at bottom center on
  * tablets instead of being a dialog, so it stays in view without blocking
  * reading. The card closes with one tap on `Got it` or Android/Browser Back
  * through `useOverlayHistory`.
  * The celebrating Rex pose renders directly (without the rex-pop earcon) so
- * only the milestone `celebration` earcon plays. `App` marks the badge shown in
- * `wonderbook.badges.v1` so each card appears at most once per badge.
+ * only the milestone `celebration` earcon plays. `App` marks the badge or
+ * level shown only when the kid dismisses it, so each card appears at most once.
  */
 export function BadgeCelebration({
-  badgeId,
+  celebration,
   onDismiss,
 }: BadgeCelebrationProps) {
-  const badge = copy.progress.badges[badgeId];
   const cardRef = useRef<HTMLElement>(null);
+  const isLevel = celebration.kind === 'level';
   // T-ARCH5: ask Modal's open stack instead of searching the DOM for dialogs.
   const blocked = useSyncExternalStore(
     subscribeOverlayChange,
     hasBlockingOverlay,
   );
+
+  const eyebrow = isLevel
+    ? copy.levels.celebration.eyebrow
+    : copy.progress.celebration.eyebrow;
+  const title = isLevel
+    ? format(copy.levels.celebration.title, { level: celebration.level })
+    : copy.progress.badges[celebration.badgeId].title;
+  const praise = isLevel
+    ? format(copy.levels.celebration.praise, {
+        title: levelTitle(celebration.level),
+      })
+    : copy.progress.badges[celebration.badgeId].praise;
 
   const close = () => {
     playSound('tap');
@@ -52,17 +66,19 @@ export function BadgeCelebration({
     card.toggleAttribute('inert', blocked);
     if (blocked) card.setAttribute('aria-hidden', 'true');
     else card.removeAttribute('aria-hidden');
-  }, [badgeId, blocked]);
+  }, [celebration, blocked]);
 
   return createPortal(
     <aside
       ref={cardRef}
       className="badge-card"
       aria-labelledby="badge-celebration-title"
-      data-badge-celebration={badgeId}
+      {...(isLevel
+        ? { 'data-level-celebration': celebration.level }
+        : { 'data-badge-celebration': celebration.badgeId })}
     >
       <p className="sr-only" role="status">
-        {copy.progress.celebration.eyebrow}: {badge.title}. {badge.praise}
+        {eyebrow}: {title}. {praise}
       </p>
       <img
         className="rex rex--celebrating badge-card__rex"
@@ -76,14 +92,17 @@ export function BadgeCelebration({
         data-rex-pose="celebrating"
       />
       <div className="badge-card__body">
-        <p className="badge-card__eyebrow">
-          {copy.progress.celebration.eyebrow}
-        </p>
+        <p className="badge-card__eyebrow">{eyebrow}</p>
         <h2 className="badge-card__title" id="badge-celebration-title">
-          {badge.title}
+          {title}
         </h2>
-        <p className="badge-card__praise" data-badge-praise>
-          {badge.praise}
+        <p
+          className="badge-card__praise"
+          {...(isLevel
+            ? { 'data-level-praise': true }
+            : { 'data-badge-praise': true })}
+        >
+          {praise}
         </p>
       </div>
       <button

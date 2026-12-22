@@ -1,11 +1,11 @@
 # WonderBook — Architecture & Context
 
 ## Product Lock
-- **Target:** Ages 6–12 (Google Play Families). Museum / NatGeo look (`#FFFDF7`).
-- **Store Claim:** `Ad-Free Offline Kids Encyclopedia`
-- **4 Tabs (`src/tabs.ts`):** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + `Parents' Corner` lock; Kid Mode shows shipped tabs.
+- **Target:** Ages 6–12 (Google Play Families). Museum / NatGeo (`#FFFDF7`).
+- **Store:** `Ad-Free Offline Kids Encyclopedia`
+- **4 Tabs (`src/tabs.ts`):** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + `Parents' Corner` lock; Kid Mode shows live tabs.
 - **Monetization:** Free Starter + bundled Packs + Pass (Play Billing `>= 8.0`); buys/restores/reviews gated.
-- **Copy & Media:** US kid English, zero em dashes in Kid Mode; media CC0/PD/CC BY/CC BY-SA only; no NC/ND/AI.
+- **Copy & Media:** US kid English, zero em dashes in Kid Mode; media CC0/PD/CC BY/CC BY-SA; no NC/ND/AI.
 
 ## Tech Stack & 2026 Android Baseline
 - **Web:** Vite 7 + React 19 + TS (`base: './'`, no StrictMode); local Atkinson Hyperlegible + `@phosphor-icons/react`.
@@ -52,7 +52,7 @@
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link.
 - **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats, stops at edges/leave), birthday fact, Back-aware.
 - **Progress & Trophies:** shelf goals 10 or all under 10; 100/250 wait; visible 17; 1-count; `long story`; lone badge row; z40; quiz/card.
-- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` floor; `LevelCard` tops Trophies (bar anim, off reduced).
+- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; header level; `LevelCard` tops Trophies (bar anim, reduced off).
 - **Content:** 60 CC BY-SA texts; `shipped-ids.json` append only; build: content+grounding, US spelling+words; `syllable`.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom keep full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
