@@ -1,8 +1,59 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
+import { STARTER_ARTICLES, type ExploreArticle } from '../src/content/explore';
+import {
+  mapStoryBody,
+  type StoryBodySource,
+} from '../src/content/storyLoader';
+import starterPack from '../public/packs/starter/articles.json' with { type: 'json' };
 
 export const copy: Copy = en;
+
+const PACK_STORIES = new Map(
+  (
+    starterPack.articles as Array<StoryBodySource & { id: string }>
+  ).map((article) => [article.id, article]),
+);
+
+/** Bundled index entries merged with their full story text for tests. */
+export const FULL_STORIES: ExploreArticle[] = STARTER_ARTICLES.map(
+  (article) => {
+    const raw = PACK_STORIES.get(article.id);
+    if (!raw) throw new Error(`Missing pack story for "${article.id}".`);
+    return { ...article, ...mapStoryBody(raw) };
+  },
+);
+
+/**
+ * Adds test stories to the dev Explore module and answers their local story
+ * file requests so the reader can load their text.
+ */
+export async function injectStories(
+  page: Page,
+  stories: Array<Record<string, unknown>>,
+): Promise<void> {
+  const injected = stories.map((story) => JSON.stringify(story)).join(',\n');
+  await page.route('**/src/content/explore.ts*', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      'const STARTER_ARTICLES_BASE = [',
+      `const STARTER_ARTICLES_BASE = [\n${injected},`,
+    );
+    await route.fulfill({ response, body });
+  });
+  for (const story of stories) {
+    const raw: Record<string, unknown> = { ...story };
+    if ('glossary' in raw) {
+      raw.word_to_know = raw.glossary;
+      delete raw.glossary;
+    }
+    const id = String(story.id);
+    await page.route(`**/packs/starter/stories/${id}.json`, (route) =>
+      route.fulfill({ json: raw }),
+    );
+  }
+}
 export const PHONE = { width: 390, height: 844 };
 export const TABLET = { width: 1024, height: 768 };
 export const SETUP_KEY = 'wonderbook.preferences.v1';

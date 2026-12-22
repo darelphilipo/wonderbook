@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
+import { todaysDiscovery } from '../src/content/explore';
 import {
   BADGE_RULES,
   calculateProgress,
@@ -10,6 +10,7 @@ import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import manifest from '../content/manifest.json' with { type: 'json' };
 import {
+  FULL_STORIES,
   PHONE,
   SETUP_KEY,
   TABLET,
@@ -267,7 +268,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
-    }, [STARTER_ARTICLES[0].id]);
+    }, [FULL_STORIES[0].id]);
     await page.goto('/');
 
     const badge = page.locator('[data-badge-celebration="first-story"]');
@@ -326,7 +327,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       };
       if (document.documentElement) watchForLock();
       else document.addEventListener('DOMContentLoaded', watchForLock);
-    }, [STARTER_ARTICLES[0].id]);
+    }, [FULL_STORIES[0].id]);
 
     await page.goto('/');
     const gate = page.getByRole('dialog', { name: copy.parents.title });
@@ -441,7 +442,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         `[data-photo-credit="${credit.article}"]`,
       );
       const storyTitle =
-        STARTER_ARTICLES.find((article) => article.id === credit.article)
+        FULL_STORIES.find((article) => article.id === credit.article)
           ?.title ?? credit.article;
       await expect(item).toContainText(storyTitle);
       await expect(item).toContainText(credit.author);
@@ -925,7 +926,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // The new level flows straight into the reader: no per-story switch, and
     // the taller Explorer / Scholar row no longer pushes the title down.
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page
@@ -986,7 +987,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     await page.goto('/');
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page
@@ -1223,7 +1224,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -1348,7 +1349,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const reader = page.getByRole('dialog', { name: whale.title });
@@ -1438,7 +1439,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await page.goto('/');
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const reader = page.getByRole('dialog', { name: whale.title });
@@ -1483,7 +1484,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await page.goto('/');
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const reader = page.getByRole('dialog', { name: whale.title });
@@ -1526,7 +1527,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await page.goto('/');
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const reader = page.getByRole('dialog', { name: whale.title });

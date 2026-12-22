@@ -3,7 +3,6 @@ import {
   DISCOVERY_ROTATION,
   EXPLORE_CATEGORIES,
   READER_RELATED_COUNT,
-  STARTER_ARTICLES,
   markStoryRead,
   relatedStories,
   todaysDiscovery,
@@ -41,11 +40,13 @@ import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
 import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
 import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
+  FULL_STORIES,
   PHONE,
   TABLET,
   computedToken,
   contrastRatio,
   copy,
+  injectStories,
   reloadSettled,
   seedKidMode,
 } from './helpers';
@@ -328,9 +329,9 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
     await expect(
       shelf.locator('[data-shelf-read-progress="all"]'),
-    ).toHaveText(`${STARTER_ARTICLES.length} stories`);
+    ).toHaveText(`${FULL_STORIES.length} stories`);
     for (const category of EXPLORE_CATEGORIES) {
-      const total = STARTER_ARTICLES.filter(
+      const total = FULL_STORIES.filter(
         (article) => article.category === category,
       ).length;
       await expect(
@@ -421,7 +422,7 @@ test.describe('WonderBook explore feature', () => {
       shelf.locator('[data-article-card="tyrannosaurus-rex"]'),
     ).toBeVisible();
 
-    const rex = STARTER_ARTICLES.find(
+    const rex = FULL_STORIES.find(
       (article) => article.id === 'tyrannosaurus-rex',
     )!;
     await shelf
@@ -464,14 +465,14 @@ test.describe('WonderBook explore feature', () => {
     // A new kid sees the plain story grid, with no Picked for you row yet.
     await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
     await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      STARTER_ARTICLES.length,
+      FULL_STORIES.length,
     );
 
     // Heart one story from the same shelf as Today's Discovery.
-    const discoveryArticle = STARTER_ARTICLES.find(
+    const discoveryArticle = FULL_STORIES.find(
       (article) => article.id === discovery.id,
     )!;
-    const heartStory = STARTER_ARTICLES.find(
+    const heartStory = FULL_STORIES.find(
       (article) =>
         article.category === discoveryArticle.category &&
         article.id !== discovery.id,
@@ -615,14 +616,15 @@ test.describe('WonderBook explore feature', () => {
     );
 
     const bundledIds = new Set(
-      STARTER_ARTICLES.map((article) => article.id),
+      FULL_STORIES.map((article) => article.id),
     );
     expect(DISCOVERY_ROTATION).toHaveLength(bundledIds.size);
     const seen = new Set<string>();
     for (let day = 0; day < DISCOVERY_ROTATION.length; day++) {
       const pick = todaysDiscovery(new Date(2026, 0, 1 + day, 12));
       expect(bundledIds.has(pick.id)).toBe(true);
-      expect(pick.facts.length).toBeGreaterThanOrEqual(3);
+      const pickStory = FULL_STORIES.find((article) => article.id === pick.id)!;
+      expect(pickStory.facts.length).toBeGreaterThanOrEqual(3);
       expect(JSON.stringify(pick)).not.toContain('—');
       seen.add(pick.id);
     }
@@ -648,10 +650,10 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       dialog.locator(`[data-reader-photo="${discovery.id}"]`),
     ).toBeVisible();
-    await expectReaderBody(dialog, discovery.explorerBody);
-    const discoveryArticle = STARTER_ARTICLES.find(
+    const discoveryArticle = FULL_STORIES.find(
       (article) => article.id === discovery.id,
     )!;
+    await expectReaderBody(dialog, discoveryArticle.body);
     await expect(dialog).toContainText(
       factsWithoutSizeRepeats(discoveryArticle)[0],
     );
@@ -667,7 +669,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }) => {
     const discovery = todaysDiscovery();
-    const article = STARTER_ARTICLES.find(
+    const article = FULL_STORIES.find(
       (item) => item.id === discovery.id,
     )!;
     await page.goto('/');
@@ -677,10 +679,10 @@ test.describe('WonderBook explore feature', () => {
     const shelfProgress = shelf.locator(
       `[data-shelf-read-progress="${article.category}"]`,
     );
-    const shelfTotal = STARTER_ARTICLES.filter(
+    const shelfTotal = FULL_STORIES.filter(
       (item) => item.category === article.category,
     ).length;
-    await expect(allProgress).toHaveText(`${STARTER_ARTICLES.length} stories`);
+    await expect(allProgress).toHaveText(`${FULL_STORIES.length} stories`);
     await expect(shelfProgress).toHaveText(`${shelfTotal} stories`);
 
     const trigger = page.getByRole('button', { name: copy.discovery.cta });
@@ -695,7 +697,7 @@ test.describe('WonderBook explore feature', () => {
     await reader.locator('[data-reader-back]').click();
     await expect(reader).toBeHidden();
     await expect(allProgress).toHaveText(
-      `1 of ${STARTER_ARTICLES.length}`,
+      `1 of ${FULL_STORIES.length}`,
     );
     await expect(shelfProgress).toHaveText(`1 of ${shelfTotal}`);
 
@@ -766,7 +768,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
 
     const cards = shelf.locator('[data-article-card]');
-    await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+    await expect(cards).toHaveCount(FULL_STORIES.length);
 
     // Every card leads with its own bundled real photo, never a remote URL.
     const plates = await cards.evaluateAll((nodes) =>
@@ -876,7 +878,7 @@ test.describe('WonderBook explore feature', () => {
     expect(clearBox!.height).toBeGreaterThanOrEqual(56);
 
     await clear.click();
-    await expect(cards).toHaveCount(STARTER_ARTICLES.length);
+    await expect(cards).toHaveCount(FULL_STORIES.length);
     await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
 
     // Subject tiles filter the shelves.
@@ -885,7 +887,7 @@ test.describe('WonderBook explore feature', () => {
       shelf.locator('.shelf-cat[data-category="space"]'),
     ).toHaveAttribute('aria-pressed', 'true');
     await expect(cards).toHaveCount(
-      STARTER_ARTICLES.filter((article) => article.category === 'space').length,
+      FULL_STORIES.filter((article) => article.category === 'space').length,
     );
     // The honeybee story is an animal story, not a space story.
     await expect(
@@ -898,7 +900,7 @@ test.describe('WonderBook explore feature', () => {
     await shelf.locator('.shelf-cat[data-category="space"]').click();
 
     // Reading a story opens a Back-aware overlay.
-    const saturn = STARTER_ARTICLES.find(
+    const saturn = FULL_STORIES.find(
       (article) => article.id === 'saturn-rings',
     )!;
     const saturnCard = shelf.locator('[data-article-card="saturn-rings"]');
@@ -1050,14 +1052,14 @@ test.describe('WonderBook explore feature', () => {
       ).toHaveCount(total);
     };
 
-    const spaceTotal = STARTER_ARTICLES.filter(
+    const spaceTotal = FULL_STORIES.filter(
       (article) => article.category === 'space',
     ).length;
     await search.fill('space');
     await shelfLead(spaceTotal, 'space');
     await expect.poll(() => cards.count()).toBeGreaterThanOrEqual(spaceTotal);
 
-    const animalTotal = STARTER_ARTICLES.filter(
+    const animalTotal = FULL_STORIES.filter(
       (article) => article.category === 'animals',
     ).length;
     for (const word of ['animal', 'animals', 'anim']) {
@@ -1066,7 +1068,7 @@ test.describe('WonderBook explore feature', () => {
       expect(await cards.count()).toBeGreaterThanOrEqual(animalTotal);
     }
 
-    const historyTotal = STARTER_ARTICLES.filter(
+    const historyTotal = FULL_STORIES.filter(
       (article) => article.category === 'history',
     ).length;
     await search.fill('history');
@@ -1107,7 +1109,7 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
 
     // Shelf starts show all 15 stories of that shelf first.
-    const dinoIds = STARTER_ARTICLES.filter(
+    const dinoIds = FULL_STORIES.filter(
       (article) => article.category === 'dinosaurs',
     ).map((article) => article.id);
     expect(dinoIds).toHaveLength(15);
@@ -1128,7 +1130,7 @@ test.describe('WonderBook explore feature', () => {
       expect(lead.every((value) => value === 'dinosaurs')).toBe(true);
     }
 
-    const animalIds = STARTER_ARTICLES.filter(
+    const animalIds = FULL_STORIES.filter(
       (article) => article.category === 'animals',
     ).map((article) => article.id);
     expect(animalIds).toHaveLength(15);
@@ -1196,8 +1198,8 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     // Pure helpers: the read list only grows, and Surprise Me keeps its own
     // cycle list separate from read.v1.
-    const onlyUnread = STARTER_ARTICLES[3];
-    const allButOne = STARTER_ARTICLES.filter(
+    const onlyUnread = FULL_STORIES[3];
+    const allButOne = FULL_STORIES.filter(
       (article) => article.id !== onlyUnread.id,
     ).map((article) => article.id);
     expect(markStoryRead(allButOne, onlyUnread.id)).toEqual([
@@ -1210,8 +1212,8 @@ test.describe('WonderBook explore feature', () => {
     ]);
 
     // Seed every other story as read so the only unread one opens first.
-    const target = STARTER_ARTICLES[5];
-    const seededRead = STARTER_ARTICLES.filter(
+    const target = FULL_STORIES[5];
+    const seededRead = FULL_STORIES.filter(
       (article) => article.id !== target.id,
     ).map((article) => article.id);
     await page.addInitScript((ids) => {
@@ -1318,7 +1320,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }) => {
     const favorites = ['animals', 'history', 'dinosaurs'].map((category) =>
-      STARTER_ARTICLES.find((article) => article.category === category)!,
+      FULL_STORIES.find((article) => article.category === category)!,
     );
     await page.addInitScript((ids) => {
       window.localStorage.setItem(
@@ -1336,7 +1338,7 @@ test.describe('WonderBook explore feature', () => {
     await spaceChip.click();
     await expect(spaceChip).toHaveAttribute('aria-pressed', 'true');
     const spaceTitles = new Set(
-      STARTER_ARTICLES.filter((article) => article.category === 'space').map(
+      FULL_STORIES.filter((article) => article.category === 'space').map(
         (article) => article.title,
       ),
     );
@@ -1415,7 +1417,7 @@ test.describe('WonderBook explore feature', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
 
@@ -1537,7 +1539,7 @@ test.describe('WonderBook explore feature', () => {
     // The reader hero describes what the photo shows for screen readers, and
     // every Starter story ships a real description instead of an empty alt.
     await expect(hero).toHaveAttribute('alt', whale.photoAlt!);
-    for (const article of STARTER_ARTICLES) {
+    for (const article of FULL_STORIES) {
       expect(article.photoAlt?.trim().length ?? 0).toBeGreaterThan(12);
       expect(article.photoAlt).not.toContain('—');
     }
@@ -1765,7 +1767,7 @@ test.describe('WonderBook explore feature', () => {
   test('Back closes only the text size panel and closing it by tap leaves no extra history step (T-FIX25)', async ({
     page,
   }) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page.goto('/');
@@ -1838,10 +1840,10 @@ test.describe('WonderBook explore feature', () => {
   test('Explorer kids can try the Scholar version after finishing a story without changing their level', async ({
     page,
   }) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
-    const cheetah = STARTER_ARTICLES.find(
+    const cheetah = FULL_STORIES.find(
       (article) => article.id === 'cheetah',
     )!;
 
@@ -1986,15 +1988,10 @@ test.describe('WonderBook explore feature', () => {
     };
 
     // Inject one story with mystery and one without into the dev module only.
-    await page.route('**/src/content/explore.ts*', async (route) => {
-      const response = await route.fetch();
-      let body = await response.text();
-      body = body.replace(
-        'const STARTER_ARTICLES_BASE = [',
-        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify({ ...testStory, quiz: testQuiz })},\n${JSON.stringify(plainStory)},`,
-      );
-      await route.fulfill({ response, body });
-    });
+    await injectStories(page, [
+      { ...testStory, quiz: testQuiz },
+      plainStory,
+    ]);
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
@@ -2157,15 +2154,7 @@ test.describe('WonderBook explore feature', () => {
     };
 
     // Inject one story with both parts and one with neither into the dev module.
-    await page.route('**/src/content/explore.ts*', async (route) => {
-      const response = await route.fetch();
-      let body = await response.text();
-      body = body.replace(
-        'const STARTER_ARTICLES_BASE = [',
-        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(chunkStory)},\n${JSON.stringify(plainStory)},`,
-      );
-      await route.fulfill({ response, body });
-    });
+    await injectStories(page, [chunkStory, plainStory]);
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
@@ -2350,15 +2339,7 @@ test.describe('WonderBook explore feature', () => {
       ],
     };
 
-    await page.route('**/src/content/explore.ts*', async (route) => {
-      const response = await route.fetch();
-      let body = await response.text();
-      body = body.replace(
-        'const STARTER_ARTICLES_BASE = [',
-        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(dedupeStory)},`,
-      );
-      await route.fulfill({ response, body });
-    });
+    await injectStories(page, [dedupeStory]);
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
@@ -2431,15 +2412,7 @@ test.describe('WonderBook explore feature', () => {
     // Inject stories into the dev module only.
     // T-MOTION1: the suite defaults to reduced motion; opt in to check flips.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.route('**/src/content/explore.ts*', async (route) => {
-      const response = await route.fetch();
-      let body = await response.text();
-      body = body.replace(
-        'const STARTER_ARTICLES_BASE = [',
-        `const STARTER_ARTICLES_BASE = [\n${JSON.stringify(weirdStory)},\n${JSON.stringify(questionStory)},\n${JSON.stringify(hostStory)},`,
-      );
-      await route.fulfill({ response, body });
-    });
+    await injectStories(page, [weirdStory, questionStory, hostStory]);
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
@@ -2646,7 +2619,7 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
 
@@ -2746,7 +2719,7 @@ test.describe('WonderBook explore feature', () => {
       'xlarge',
     );
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const opener = page.locator(
@@ -2846,7 +2819,7 @@ test.describe('WonderBook explore feature', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
 
@@ -2947,7 +2920,7 @@ test.describe('WonderBook explore feature', () => {
   test('reader caps line length, matches facts weight, focuses Blue Whale and keeps meanings readable', async ({
     page,
   }, testInfo) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     expect(whale.photoFocus).toBe('65% 60%');
@@ -3037,7 +3010,7 @@ test.describe('WonderBook explore feature', () => {
     test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
     await page.goto('/');
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -3207,7 +3180,7 @@ test.describe('WonderBook explore feature', () => {
     // Try cards come from the shelf the kid is looking at.
     const picks = empty.locator('[data-shelf-try-card]');
     await expect(picks).toHaveCount(3);
-    const spaceIds = STARTER_ARTICLES.filter(
+    const spaceIds = FULL_STORIES.filter(
       (article) => article.category === 'space',
     ).map((article) => article.id);
     const pickIds = await picks.evaluateAll((nodes) =>
@@ -3333,7 +3306,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(favorites).toHaveAttribute('aria-pressed', 'false');
     await expect(blueWhale).toBeVisible();
     await expect(
-      shelf.locator(`[data-article-card="${STARTER_ARTICLES[0].id}"]`),
+      shelf.locator(`[data-article-card="${FULL_STORIES[0].id}"]`),
     ).toHaveCount(1);
   });
 
@@ -3390,7 +3363,7 @@ test.describe('WonderBook explore feature', () => {
 
     // Reader: one Rex per story. The peeking mascot on Word to know stays;
     // Quick facts carry no mascot at all.
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await shelf.locator('[data-article-open="blue-whale"]').click();
@@ -3501,7 +3474,7 @@ test.describe('WonderBook explore feature', () => {
     // The Explore reader carries the same single Back exit, and the pinned top
     // bar keeps its place while a long story scrolls in the body wrapper.
     // A short story fits a phone screen, so cap the body to force scrolling.
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -3559,12 +3532,12 @@ test.describe('WonderBook explore feature', () => {
         }
       }
     };
-    walk({ copy, articles: STARTER_ARTICLES }, 'bundled');
+    walk({ copy, articles: FULL_STORIES }, 'bundled');
 
     // US spelling stays consistent across Kid Mode copy and stories.
     expect(JSON.stringify(copy)).not.toContain('Colour');
     expect(copy.tabs.notebook.card.note).toContain('Colors');
-    const articleText = JSON.stringify(STARTER_ARTICLES).toLowerCase();
+    const articleText = JSON.stringify(FULL_STORIES).toLowerCase();
     // The Starter Pack uses metric "tonnes" in a few science stats, so the
     // shared spelling guard checks the other UK forms.
     for (const ukSpelling of [
@@ -3648,7 +3621,7 @@ test.describe('WonderBook explore feature', () => {
     const faintInfo = contrastRatio(placeholder.color, placeholder.background);
     expect(faintInfo).toBeGreaterThanOrEqual(4.8);
 
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -3726,7 +3699,7 @@ test.describe('WonderBook explore feature', () => {
     expect(await sizeOf('.shelf-cat__count')).toBeGreaterThanOrEqual(14);
 
     // Reader text, Word to know and "Question 1 of 3".
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -3832,10 +3805,10 @@ test.describe('WonderBook explore feature', () => {
     expect(active.borderColor).not.toBe(quiet.borderColor);
 
     // Fresh local data shows each shelf's size with no zeros.
-    expect(active.badgeText).toBe(`${STARTER_ARTICLES.length} stories`);
+    expect(active.badgeText).toBe(`${FULL_STORIES.length} stories`);
     expect(quiet.badgeText).toBe(
       `${
-        STARTER_ARTICLES.filter((article) => article.category === 'space')
+        FULL_STORIES.filter((article) => article.category === 'space')
           .length
       } stories`,
     );
@@ -3872,7 +3845,7 @@ test.describe('WonderBook explore feature', () => {
     // A chip still opens a Back-aware story reader.
     await page.locator('[data-article-open="saturn-rings"]').click();
     const dialog = page.getByRole('dialog', {
-      name: STARTER_ARTICLES.find((article) => article.id === 'saturn-rings')!
+      name: FULL_STORIES.find((article) => article.id === 'saturn-rings')!
         .title,
     });
     await expect(dialog).toBeVisible();
@@ -3982,7 +3955,7 @@ test.describe('WonderBook explore feature', () => {
 
     // Count label sits directly above the story grid, not beside favorites.
     const results = shelf.locator('[data-shelf-results]');
-    await expect(results).toHaveText(`${STARTER_ARTICLES.length} stories`);
+    await expect(results).toHaveText(`${FULL_STORIES.length} stories`);
     const readResults = () =>
       results.evaluate((node) => {
         const grid = node.parentElement!.querySelector('.shelf__grid')!;
@@ -3999,7 +3972,7 @@ test.describe('WonderBook explore feature', () => {
     expect(order.gap).toBeLessThanOrEqual(20);
 
     // Filtering updates the count and keeps it above the shorter grid.
-    const spaceCount = STARTER_ARTICLES.filter(
+    const spaceCount = FULL_STORIES.filter(
       (article) => article.category === 'space',
     ).length;
     await shelf.locator('.shelf-cat[data-category="space"]').click();
@@ -4308,7 +4281,7 @@ test.describe('WonderBook explore feature', () => {
     // T-MOTION1: this test checks the peeking Rex pop-in animation.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // Every Starter story ships at least one word, so no reader ends empty.
-    for (const article of STARTER_ARTICLES) {
+    for (const article of FULL_STORIES) {
       expect(article.glossary?.length, article.id).toBeGreaterThan(0);
       for (const entry of article.glossary ?? []) {
         expect(entry.word.trim(), article.id).not.toBe('');
@@ -4317,7 +4290,7 @@ test.describe('WonderBook explore feature', () => {
       }
     }
 
-    const petra = STARTER_ARTICLES.find((article) => article.id === 'petra')!;
+    const petra = FULL_STORIES.find((article) => article.id === 'petra')!;
     const glossary = petra.glossary ?? [];
 
     await page.goto('/');
@@ -4333,7 +4306,7 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
     await search.fill('');
     await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      STARTER_ARTICLES.length,
+      FULL_STORIES.length,
     );
 
     await shelf
@@ -4460,7 +4433,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }, testInfo) => {
     // Every Starter story suggests two other real stories, never itself.
-    for (const article of STARTER_ARTICLES) {
+    for (const article of FULL_STORIES) {
       const picks = relatedStories(article);
       expect(picks).toHaveLength(READER_RELATED_COUNT);
       expect(new Set(picks.map((pick) => pick.id)).size).toBe(
@@ -4476,7 +4449,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // A pack's own `related` ids lead, and unknown ids fill from the shelf.
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const custom = relatedStories({
@@ -4487,7 +4460,7 @@ test.describe('WonderBook explore feature', () => {
     expect(custom).toHaveLength(READER_RELATED_COUNT);
     expect(custom[1].id).not.toBe('petra');
     expect(custom[1].id).not.toBe('blue-whale');
-    expect(STARTER_ARTICLES.map((article) => article.id)).toContain(
+    expect(FULL_STORIES.map((article) => article.id)).toContain(
       custom[1].id,
     );
 
@@ -4588,7 +4561,8 @@ test.describe('WonderBook explore feature', () => {
     await section.locator(`[data-reader-next-story="${pick.id}"]`).click();
 
     await expect(dialog.locator('#article-reader-title')).toHaveText(pick.title);
-    await expectReaderBody(dialog, pick.body);
+    const pickStory = FULL_STORIES.find((article) => article.id === pick.id)!;
+    await expectReaderBody(dialog, pickStory.body);
     await expect(
       dialog.locator(`[data-reader-photo="${pick.id}"]`),
     ).toBeVisible();
@@ -4614,7 +4588,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }) => {
     const titleFor = (id: string) =>
-      STARTER_ARTICLES.find((article) => article.id === id)!.title;
+      FULL_STORIES.find((article) => article.id === id)!.title;
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
     const reader = page.getByRole('dialog');
@@ -4694,7 +4668,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }) => {
     const titleFor = (id: string) =>
-      STARTER_ARTICLES.find((article) => article.id === id)!.title;
+      FULL_STORIES.find((article) => article.id === id)!.title;
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
 
@@ -4804,7 +4778,7 @@ test.describe('WonderBook explore feature', () => {
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
     page,
   }, testInfo) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const viewport = testInfo.project.name === 'phone' ? PHONE : TABLET;
@@ -4992,7 +4966,7 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const story = STARTER_ARTICLES.find(
+    const story = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await shelf
@@ -5129,7 +5103,7 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const story = STARTER_ARTICLES.find(
+    const story = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     await shelf.locator('[data-article-open="blue-whale"]').click();
@@ -5185,7 +5159,7 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const story = STARTER_ARTICLES.find(
+    const story = FULL_STORIES.find(
       (article) => article.id === 'pyramids-of-giza',
     )!;
     await shelf.locator(`[data-article-open="${story.id}"]`).click();
@@ -5233,7 +5207,7 @@ test.describe('WonderBook explore feature', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const story = STARTER_ARTICLES.find(
+    const story = FULL_STORIES.find(
       (article) => article.id === 'saturn-rings',
     )!;
     const hints = copy.explore.factCardPlaceholders.space;
@@ -5355,13 +5329,13 @@ const EMPTY: ProgressSnapshot = {
   readingDays: [],
 };
 
-const animals = STARTER_ARTICLES.filter(
+const animals = FULL_STORIES.filter(
   (article) => article.category === 'animals',
 );
-const space = STARTER_ARTICLES.filter(
+const space = FULL_STORIES.filter(
   (article) => article.category === 'space',
 );
-const dinosaurArticles = STARTER_ARTICLES.filter(
+const dinosaurArticles = FULL_STORIES.filter(
   (article) => article.category === 'dinosaurs',
 );
 
@@ -5472,13 +5446,13 @@ test.describe('WonderBook progress model', () => {
         (constellation) => constellation.shelf === 'dinosaurs',
       )?.total,
     ).toBe(dinosaurArticles.length);
-    expect(partial.totalStars).toBe(STARTER_ARTICLES.length);
+    expect(partial.totalStars).toBe(FULL_STORIES.length);
     expect(partial.litStars).toBe(1);
     expect(partial.wonderStarUnlocked).toBe(false);
 
-    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const allIds = FULL_STORIES.map((article) => article.id);
     const complete = buildStarChart(allIds);
-    expect(complete.litStars).toBe(STARTER_ARTICLES.length);
+    expect(complete.litStars).toBe(FULL_STORIES.length);
     expect(complete.wonderStarUnlocked).toBe(true);
   });
 
@@ -5996,13 +5970,13 @@ test.describe('WonderBook progress model', () => {
   test('Explore shelf buttons show read progress on phone and tablet', async ({
     page,
   }) => {
-    const space = STARTER_ARTICLES.filter(
+    const space = FULL_STORIES.filter(
       (article) => article.category === 'space',
     );
-    const history = STARTER_ARTICLES.filter(
+    const history = FULL_STORIES.filter(
       (article) => article.category === 'history',
     );
-    const dinosaurs = STARTER_ARTICLES.filter(
+    const dinosaurs = FULL_STORIES.filter(
       (article) => article.category === 'dinosaurs',
     );
     const seeded = [animals[0].id, animals[1].id, space[0].id];
@@ -6022,7 +5996,7 @@ test.describe('WonderBook progress model', () => {
       shelf.locator(`[data-shelf-read-progress="${category}"]`);
 
     await expect(progress('all')).toHaveText(
-      `3 of ${STARTER_ARTICLES.length}`,
+      `3 of ${FULL_STORIES.length}`,
     );
     await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
     await expect(progress('space')).toHaveText(`1 of ${space.length}`);
@@ -6083,7 +6057,7 @@ test.describe('WonderBook progress model', () => {
     await expect(dialog).toBeHidden();
     await expect(progress('animals')).toHaveText(`3 of ${animals.length}`);
     await expect(progress('all')).toHaveText(
-      `4 of ${STARTER_ARTICLES.length}`,
+      `4 of ${FULL_STORIES.length}`,
     );
 
     expect(copy.explore.shelfReadProgress).toBe('{current} of {total}');
@@ -6158,14 +6132,14 @@ test.describe('WonderBook progress model', () => {
     page,
   }) => {
     // Pure check: finishing all stories keeps every id and never resets.
-    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const allIds = FULL_STORIES.map((article) => article.id);
     let running: string[] = [];
     for (const id of allIds) running = markStoryRead(running, id);
     expect(running).toEqual(allIds);
     expect(markStoryRead(running, allIds[0])).toEqual(allIds);
 
     // UI check: finish the last unread story with a quiz answer.
-    const last = STARTER_ARTICLES[STARTER_ARTICLES.length - 1];
+    const last = FULL_STORIES[FULL_STORIES.length - 1];
     const seeded = allIds.filter((id) => id !== last.id);
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
@@ -6177,7 +6151,7 @@ test.describe('WonderBook progress model', () => {
     const shelf = page.locator('[data-explore-shelf]');
     await expect(
       shelf.locator('[data-shelf-read-progress="all"]'),
-    ).toHaveText(`${STARTER_ARTICLES.length - 1} of ${STARTER_ARTICLES.length}`);
+    ).toHaveText(`${FULL_STORIES.length - 1} of ${FULL_STORIES.length}`);
 
     await page.locator(`[data-article-open="${last.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: last.title });
@@ -6197,17 +6171,17 @@ test.describe('WonderBook progress model', () => {
             ) as string[]).length,
         ),
       )
-      .toBe(STARTER_ARTICLES.length);
+      .toBe(FULL_STORIES.length);
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(
       shelf.locator('[data-shelf-read-progress="all"]'),
     ).toHaveText(
-      `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
+      `${FULL_STORIES.length} of ${FULL_STORIES.length}`,
     );
 
     // Reopening an already-read story shows the calm badge with no way back.
-    const again = STARTER_ARTICLES[0];
+    const again = FULL_STORIES[0];
     await page.locator(`[data-article-open="${again.id}"]`).click();
     const againDialog = page.getByRole('dialog', { name: again.title });
     await expect(againDialog).toBeVisible();
@@ -6218,7 +6192,7 @@ test.describe('WonderBook progress model', () => {
     await expect(
       shelf.locator('[data-shelf-read-progress="all"]'),
     ).toHaveText(
-      `${STARTER_ARTICLES.length} of ${STARTER_ARTICLES.length}`,
+      `${FULL_STORIES.length} of ${FULL_STORIES.length}`,
     );
     const stored = await page.evaluate(
       () =>
@@ -6422,7 +6396,7 @@ test.describe('WonderBook progress model', () => {
   test('badge card over a story is tappable, queues the next badge and keeps Back for the story', async ({
     page,
   }) => {
-    const seededRead = STARTER_ARTICLES.slice(0, 4).map(
+    const seededRead = FULL_STORIES.slice(0, 4).map(
       (article) => article.id,
     );
     await page.addInitScript((ids) => {
@@ -6438,7 +6412,7 @@ test.describe('WonderBook progress model', () => {
     const first = page.locator('[data-badge-celebration="first-story"]');
     await expect(first).toBeVisible();
 
-    const fifth = STARTER_ARTICLES[4];
+    const fifth = FULL_STORIES[4];
     await page.locator(`[data-article-open="${fifth.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: fifth.title });
     await expect(dialog).toBeVisible();
@@ -6509,10 +6483,10 @@ test.describe('WonderBook progress model', () => {
   test('badge card stays fixed in view and waits until the kid leaves the Notebook', async ({
     page,
   }, testInfo) => {
-    const seededRead = STARTER_ARTICLES.slice(0, 4).map(
+    const seededRead = FULL_STORIES.slice(0, 4).map(
       (article) => article.id,
     );
-    const fifth = STARTER_ARTICLES[4];
+    const fifth = FULL_STORIES[4];
     await page.addInitScript(
       ({ ids, badgesKey }) => {
         if (window.localStorage.getItem('wonderbook.read.v1')) return;
@@ -7034,7 +7008,7 @@ test.describe('WonderBook progress model', () => {
     page,
   }) => {
     // A kid who has finished every story still gets picks, all stamped.
-    const allIds = STARTER_ARTICLES.map((article) => article.id);
+    const allIds = FULL_STORIES.map((article) => article.id);
     const celebrated = BADGE_RULES.map((rule) => rule.id);
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
@@ -7124,7 +7098,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       }
     };
 
-    for (const article of STARTER_ARTICLES) {
+    for (const article of FULL_STORIES) {
       // Starter pack stories ship one quiz, used for both reading levels.
       expect(article.scholarQuiz, article.id).toBeUndefined();
       checkQuestions(article.id, article.quiz ?? []);
@@ -7134,7 +7108,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
   test('teaches a wrong pick, saves the star on the third pick, and Back still closes the reader', async ({
     page,
   }) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const quizData = whale.quiz!;
@@ -7343,7 +7317,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(trigger).toHaveAttribute('data-star-count', '0');
 
     const finishQuiz = async (articleId: string) => {
-      const article = STARTER_ARTICLES.find(
+      const article = FULL_STORIES.find(
         (item) => item.id === articleId,
       )!;
       await page.locator(`[data-article-open="${articleId}"]`).click();
@@ -7392,10 +7366,10 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
   test('Scholar kids and Try-the-Scholar use the same quiz and Deep Diver reads are saved', async ({
     page,
   }) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
-    const cheetah = STARTER_ARTICLES.find(
+    const cheetah = FULL_STORIES.find(
       (article) => article.id === 'cheetah',
     )!;
     const scholarKey = 'wonderbook.scholar.v1';
@@ -7450,7 +7424,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
   test('Try again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
     page,
   }, testInfo) => {
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
     const quizData = whale.quiz!;
@@ -7552,7 +7526,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
 test.describe('Wonder Trail recommendation engine', () => {
   test('scores related stories, shared tags and shelf streaks', () => {
     // Manifest tags and tiers ride along on the bundled stories.
-    const whale = STARTER_ARTICLES.find((item) => item.id === 'blue-whale')!;
+    const whale = FULL_STORIES.find((item) => item.id === 'blue-whale')!;
     expect(whale.tier).toBe('iconic');
     expect(whale.tags).toContain('ocean');
 
@@ -7686,7 +7660,7 @@ test.describe('Wonder Trail recommendation engine', () => {
 
   test('Surprise Me cycles through every story without repeats', () => {
     const signals = { readIds: [], favoriteIds: [], starIds: [] };
-    const poolSize = STARTER_ARTICLES.length;
+    const poolSize = FULL_STORIES.length;
     let seed = 42;
     const random = () => {
       seed = (seed + 0x6d2b79f5) | 0;
@@ -7723,10 +7697,10 @@ test.describe('Wonder Trail recommendation engine', () => {
 
   test('Surprise Me shows unread stories before read ones in a cycle', () => {
     const unread = new Set(
-      STARTER_ARTICLES.slice(0, 2).map((article) => article.id),
+      FULL_STORIES.slice(0, 2).map((article) => article.id),
     );
     const signals = {
-      readIds: STARTER_ARTICLES.filter(
+      readIds: FULL_STORIES.filter(
         (article) => !unread.has(article.id),
       ).map((article) => article.id),
       favoriteIds: [],
@@ -8138,7 +8112,7 @@ test.describe('Wonder Trail in the app', () => {
     await seedKidMode(page);
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const whale = STARTER_ARTICLES.find(
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
 
@@ -8183,16 +8157,16 @@ test.describe('Wonder Trail in the app', () => {
 
 // ---- My Trophies and Star Chart (merged from e2e/trophies.spec.ts) ----
 {
-const animals = STARTER_ARTICLES.filter(
+const animals = FULL_STORIES.filter(
   (article) => article.category === 'animals',
 );
-const space = STARTER_ARTICLES.filter(
+const space = FULL_STORIES.filter(
   (article) => article.category === 'space',
 );
-const history = STARTER_ARTICLES.filter(
+const history = FULL_STORIES.filter(
   (article) => article.category === 'history',
 );
-const dinosaurArticles = STARTER_ARTICLES.filter(
+const dinosaurArticles = FULL_STORIES.filter(
   (article) => article.category === 'dinosaurs',
 );
 
@@ -8608,7 +8582,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(panel.locator('[data-wonder-star-note]')).toHaveText(
       copy.trophies.starChart.wonderLocked.replace(
         '{total}',
-        String(STARTER_ARTICLES.length),
+        String(FULL_STORIES.length),
       ),
     );
 
@@ -8721,7 +8695,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(wonder).toHaveAttribute('data-unlocked', 'false');
     await expect(wonder.locator('[data-wonder-star-note]')).toHaveText(
       fill(copy.trophies.starChart.wonderLocked, {
-        total: STARTER_ARTICLES.length,
+        total: FULL_STORIES.length,
       }),
     );
     await expect(chart).not.toContainText('—');
@@ -8770,7 +8744,7 @@ test.describe('My Trophies (T-PROG2)', () => {
         'wonderbook.stars.v1',
         JSON.stringify({ version: 1, stars: ids }),
       );
-    }, STARTER_ARTICLES.map((article) => article.id));
+    }, FULL_STORIES.map((article) => article.id));
 
     await page.locator('[data-trophies-trigger]').click();
     const reopened = page.getByRole('dialog', { name: copy.trophies.title });
@@ -8778,7 +8752,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(fullChart).toBeVisible();
     await expect(
       fullChart.locator('[data-star-story][data-lit="true"]'),
-    ).toHaveCount(STARTER_ARTICLES.length);
+    ).toHaveCount(FULL_STORIES.length);
     await expect(fullChart.locator('[data-wonder-star]')).toHaveAttribute(
       'data-unlocked',
       'true',
@@ -8787,7 +8761,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       fullChart.locator('[data-wonder-star-note]'),
     ).toHaveText(
       fill(copy.trophies.starChart.wonderUnlocked, {
-        total: STARTER_ARTICLES.length,
+        total: FULL_STORIES.length,
       }),
     );
 
@@ -9251,8 +9225,8 @@ test.describe('Story loader', () => {
     );
   });
 
-  test('mapped blue-whale body equals the bundled STARTER_ARTICLES entry', async () => {
-    const whale = STARTER_ARTICLES.find(
+  test('mapped blue-whale body equals the bundled full story entry', async () => {
+    const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     );
     expect(whale).toBeTruthy();

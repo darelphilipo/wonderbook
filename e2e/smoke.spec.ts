@@ -3,10 +3,11 @@ import { expect, test, type Locator } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
+import { todaysDiscovery } from '../src/content/explore';
 import { factsWithoutSizeRepeats } from '../src/content/articleText';
 import { TAB_IDS, VISIBLE_TAB_IDS, isTabReady } from '../src/tabs';
 import {
+  FULL_STORIES,
   computedToken,
   contrastRatio,
   copy,
@@ -175,7 +176,7 @@ test.describe('WonderBook app shell', () => {
     });
     expect(discoveryBackdrop.background).toBe('rgba(0, 0, 0, 0)');
     expect(discoveryBackdrop.backdropFilter).toBe('none');
-    const discoveryArticle = STARTER_ARTICLES.find(
+    const discoveryArticle = FULL_STORIES.find(
       (article) => article.id === todaysDiscovery().id,
     )!;
     await expect(
@@ -229,7 +230,7 @@ test.describe('WonderBook app shell', () => {
     await expect(story).toBeHidden();
 
     // Explore story reader.
-    const article = STARTER_ARTICLES[0];
+    const article = FULL_STORIES[0];
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expectOpensAtTop(reader);
@@ -364,7 +365,7 @@ test.describe('WonderBook app shell', () => {
 
     // Closing a story with its own button must not disarm the guard: only a
     // kid pressing Back may trigger the hint.
-    const article = STARTER_ARTICLES[0];
+    const article = FULL_STORIES[0];
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
@@ -396,8 +397,8 @@ test.describe('WonderBook app shell', () => {
     page,
   }) => {
     await page.goto('/');
-    const first = STARTER_ARTICLES[0];
-    const second = STARTER_ARTICLES[1];
+    const first = FULL_STORIES[0];
+    const second = FULL_STORIES[1];
     const firstReader = page.getByRole('dialog', { name: first.title });
     const secondReader = page.getByRole('dialog', { name: second.title });
 
@@ -536,7 +537,7 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(story).toBeHidden();
 
-    const article = STARTER_ARTICLES[0];
+    const article = FULL_STORIES[0];
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
