@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-SCALE2b-2 (Search Index File):** Add `scripts/build-search-index.mjs` writing `public/packs/starter/search-explorer.json` and `search-scholar.json` before vite build with shared MiniSearch options; `storySearch.ts` gets cached `loadStorySearch(level)` and keeps `searchStoryIds`; validator checks files exist and ids match index.json. Tests: 6 queries match in-memory ids.
 - [ ] **T-SCALE2b-3 (Explore Uses the Index Only):** `explore.ts` imports `index.json` only; `STARTER_ARTICLES` becomes `StoryIndexEntry[]`; Search loads index on focus or existing query with title/hook/tags/search_words fallback; cards call `loadStory(id)` and open reader at once with calm body block, guard stale loads, restore scroll after body; preload Discovery and Keep exploring. Dual-viewport tests incl. delayed and 404 story files + Back.
 - [ ] **T-SCALE2b-4 (Fact Card, Size Check & Tidy):** Story fact card reads facts/at_a_glance/habitat from loaded `StoryBody`; lower JS size-limit by 60 KB gzipped; smoke checks main JS omits known blue-whale body text; remove leftover articles.json reads in `src/`; update CONTEXT.md. Tests: fact card from open story on phone and tablet; build + smoke pass.
 - [ ] **T-SCALE3a (Shelf List in One Place):** Do after T-SCALE1. The 4 shelves are hard-coded in `src/content/explore.ts` (shelf list, speed shelves, search aliases) and `src/content/progress.ts` (progress shelves, one expert badge per shelf). Add `src/content/shelves.ts` with one entry per shelf: id, label key, color token, icon, `speed` true or false, search aliases. Make explore.ts and progress.ts read from it, so adding a shelf is one entry plus its `en.json` labels and color token. Refactor only: no visible change, same ids and order. Test: a unit test that feeds the badge and progress builders a shelf list with a fifth test shelf gets one more shelf badge and one more progress row, with no other code change.
@@ -53,6 +52,7 @@
 
 ## Done
 
+- [x] **T-SCALE2b-2:** Added `build-search-index.mjs` (shared `searchOptions.json`), cached `loadStorySearch`, validator index/id checks; build, typecheck and 6-query parity test pass.
 - [x] **T-SCALE2b-1:** Split explore types into index/body; added cached `storyLoader.ts` with validation, retry and shared mapper; build, typecheck and 229 explore tests pass.
 - [x] **T-FIX45:** Discovery reader tests now expect the first fact after size_it_up repeats are removed, so smoke and explore pass on any day's pick.
 - [x] **T-SCALE2a:** Added `scripts/build-story-files.mjs` (runs before vite build) writing `starter/index.json` + 60 `stories/<id>.json`; test rebuilds every story deep-equal.

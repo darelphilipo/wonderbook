@@ -1280,6 +1280,39 @@ function main() {
     }
   }
 
+  /**
+   * T-SCALE2b-2: check a pack's prebuilt search indexes exist and index exactly
+   * the same story ids as its index.json.
+   */
+  const searchProblems = [];
+  for (const { pack } of loadedPacks) {
+    const packDir = path.join(PACKS_DIR, pack);
+    const indexPath = path.join(packDir, 'index.json');
+    if (!fs.existsSync(indexPath)) {
+      searchProblems.push(`[pack:${pack}] index.json is missing; run scripts/build-story-files.mjs`);
+      continue;
+    }
+    let indexData;
+    try {
+      indexData = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    } catch (err) {
+      searchProblems.push(`[pack:${pack}] index.json is not valid JSON: ${err.message}`);
+      continue;
+    }
+    const entries = Array.isArray(indexData) ? indexData : indexData?.articles;
+    if (!Array.isArray(entries)) {
+      searchProblems.push(`[pack:${pack}] index.json has no articles list`);
+      continue;
+    }
+    const ids = entries
+      .map((entry) => entry?.id)
+      .filter((id) => isNonEmptyString(id));
+    for (const message of checkPackSearchIndexes(packDir, ids)) {
+      searchProblems.push(`[search:${pack}] ${message}`);
+    }
+  }
+  errors.push(...searchProblems);
+
   // 2b. Shipped story ids never change (T-SCALE1).
   const shippedData = readJson(SHIPPED_IDS_PATH, 'shipped-ids');
   if (!shippedData) {
@@ -1399,6 +1432,60 @@ function main() {
       `${stats.attributionEntries} attribution records, ` +
       `${stats.packArticles} pack articles across ${stats.packsFound} pack(s))`,
   );
+}
+
+/**
+ * T-SCALE2b-2: compares a pack's prebuilt search indexes against the ids in its
+ * index.json. Returns plain problem strings so tests can call it directly.
+ */
+export function checkPackSearchIndexes(packDir, expectedIds) {
+  const problems = [];
+  const expected = new Set(expectedIds);
+  for (const level of ['explorer', 'scholar']) {
+    const fileName = `search-${level}.json`;
+    const filePath = path.join(packDir, fileName);
+    if (!fs.existsSync(filePath)) {
+      problems.push(`${fileName} is missing`);
+      continue;
+    }
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    } catch (err) {
+      problems.push(`${fileName} is not valid JSON: ${err.message}`);
+      continue;
+    }
+    const documentIds =
+      data && typeof data === 'object' && !Array.isArray(data)
+        ? data.documentIds
+        : null;
+    if (
+      !documentIds ||
+      typeof documentIds !== 'object' ||
+      Array.isArray(documentIds)
+    ) {
+      problems.push(`${fileName} has no document ids`);
+      continue;
+    }
+    const values = Object.values(documentIds);
+    const actual = values.filter((id) => typeof id === 'string');
+    if (actual.length !== values.length) {
+      problems.push(`${fileName} has a non-string document id`);
+    }
+    const actualSet = new Set(actual);
+    if (actualSet.size !== actual.length) {
+      problems.push(`${fileName} has duplicate document ids`);
+    }
+    const missing = [...expected].filter((id) => !actualSet.has(id));
+    const extra = [...actualSet].filter((id) => !expected.has(id));
+    if (missing.length > 0) {
+      problems.push(`${fileName} is missing ids: ${missing.join(', ')}`);
+    }
+    if (extra.length > 0) {
+      problems.push(`${fileName} has unknown ids: ${extra.join(', ')}`);
+    }
+  }
+  return problems;
 }
 
 /** Test hook: validates one article and returns only the errors it produced. */

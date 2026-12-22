@@ -1,0 +1,26 @@
+{
+  "idField": "id",
+  "fields": [
+    "title",
+    "search_words",
+    "tags",
+    "hook",
+    "facts",
+    "glossary",
+    "body"
+  ],
+  "storeFields": ["id"],
+  "boost": {
+    "title": 3,
+    "search_words": 2,
+    "tags": 1.5,
+    "hook": 1.5,
+    "facts": 1,
+    "glossary": 1,
+    "body": 1
+  },
+  "prefixMinLength": 3,
+  "fuzzyMinLength": 4,
+  "fuzzyRatio": 0.2,
+  "combineWith": "AND"
+}

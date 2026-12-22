@@ -1,17 +1,21 @@
 /**
- * T-SEARCH1b: ranked story search built on MiniSearch (MIT, bundled, no
- * network). The index is plain data with no React, so `filterArticles` in
- * `explore.ts` can keep one search entry point for the shelf, the reader and
- * the empty-search help.
+ * T-SEARCH1b / T-SCALE2b-2: ranked story search built on MiniSearch (MIT,
+ * bundled, no network). The index is plain data with no React, so
+ * `filterArticles` in `explore.ts` can keep one search entry point for the
+ * shelf, the reader and the empty-search help.
  *
- * Fields and boosts follow the task: title 3, search words 2, tags and hook
- * 1.5, facts, glossary words and the reading-level body 1. A word start of 3
- * or more letters matches (`ant` never lands on `elephants`), and a word of 4
- * or more letters also forgives one small typo (fuzzy 0.2), so `pengin` finds
+ * Fields, boosts and match rules live in `searchOptions.json`, shared with
+ * `scripts/build-search-index.mjs` so the prebuilt pack indexes and the
+ * in-memory index always agree. Title 3, search words 2, tags and hook 1.5,
+ * facts, glossary words and the reading-level body 1. A word start of 3 or
+ * more letters matches (`ant` never lands on `elephants`), and a word of 4 or
+ * more letters also forgives one small typo (fuzzy 0.2), so `pengin` finds
  * Emperor Penguin and `wale` still finds Blue Whale.
  */
 import MiniSearch from 'minisearch';
+import type { ReadingLevel } from '../storage/preferences';
 import type { ExploreArticle } from './explore';
+import searchOptions from './searchOptions.json' with { type: 'json' };
 
 /** One story as MiniSearch sees it. Long lists are joined into plain text. */
 type StorySearchDoc = {
@@ -27,26 +31,19 @@ type StorySearchDoc = {
 
 export type StorySearch = MiniSearch<StorySearchDoc>;
 
-/** Every field MiniSearch reads, in the order the task ranks them. */
-const SEARCH_FIELDS: (keyof StorySearchDoc)[] = [
-  'title',
-  'search_words',
-  'tags',
-  'hook',
-  'facts',
-  'glossary',
-  'body',
-];
-
-const SEARCH_BOOST: Record<string, number> = {
-  title: 3,
-  search_words: 2,
-  tags: 1.5,
-  hook: 1.5,
-  facts: 1,
-  glossary: 1,
-  body: 1,
+/** MiniSearch constructor options shared with the index builder. */
+const SEARCH_OPTIONS = {
+  idField: searchOptions.idField,
+  fields: [...searchOptions.fields],
+  storeFields: [...searchOptions.storeFields],
 };
+
+const SEARCH_BOOST: Record<string, number> = searchOptions.boost;
+
+const SEARCH_COMBINE_WITH = searchOptions.combineWith as
+  | 'AND'
+  | 'OR'
+  | 'AND_NOT';
 
 function searchDoc(
   article: ExploreArticle,
@@ -75,15 +72,64 @@ export function buildStorySearch(
   articles: ExploreArticle[],
   bodyFor: (article: ExploreArticle) => string,
 ): StorySearch {
-  const index = new MiniSearch<StorySearchDoc>({
-    idField: 'id',
-    fields: SEARCH_FIELDS,
-    storeFields: ['id'],
-  });
+  const index = new MiniSearch<StorySearchDoc>(SEARCH_OPTIONS);
   index.addAll(
     articles.map((article) => searchDoc(article, bodyFor(article))),
   );
   return index;
+}
+
+/** Local search index file path for one reading level. */
+function storySearchUrl(level: ReadingLevel): string {
+  const base = import.meta.env?.BASE_URL ?? '/';
+  return `${base}packs/starter/search-${level}.json`;
+}
+
+async function fetchStorySearch(level: ReadingLevel): Promise<StorySearch> {
+  const response = await fetch(storySearchUrl(level));
+  if (!response.ok) {
+    throw new Error(
+      `Search index "${level}" was not found (HTTP ${response.status}).`,
+    );
+  }
+  const text = await response.text();
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error(`Search index "${level}" is not valid JSON.`);
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`Search index "${level}" is not a JSON object.`);
+  }
+  const documentIds = (parsed as { documentIds?: unknown }).documentIds;
+  if (
+    !documentIds ||
+    typeof documentIds !== 'object' ||
+    Array.isArray(documentIds)
+  ) {
+    throw new Error(`Search index "${level}" has no document ids.`);
+  }
+  return MiniSearch.loadJSON<StorySearchDoc>(text, SEARCH_OPTIONS);
+}
+
+/** One pending or resolved search index per reading level. */
+const SEARCH_PROMISES = new Map<ReadingLevel, Promise<StorySearch>>();
+
+/**
+ * T-SCALE2b-2: loads one reading level's prebuilt search index once and
+ * caches the same promise per level. A failed load is removed so a later focus
+ * or query can retry.
+ */
+export function loadStorySearch(level: ReadingLevel): Promise<StorySearch> {
+  const pending = SEARCH_PROMISES.get(level);
+  if (pending) return pending;
+  const request = fetchStorySearch(level).catch((error: unknown) => {
+    SEARCH_PROMISES.delete(level);
+    throw error;
+  });
+  SEARCH_PROMISES.set(level, request);
+  return request;
 }
 
 /**
@@ -100,9 +146,12 @@ export function searchStoryIds(
 
   const results = index.search(needle, {
     boost: SEARCH_BOOST,
-    prefix: (term: string) => term.length >= 3,
-    fuzzy: (term: string) => (term.length >= 4 ? 0.2 : false),
-    combineWith: 'AND',
+    prefix: (term: string) => term.length >= searchOptions.prefixMinLength,
+    fuzzy: (term: string) =>
+      term.length >= searchOptions.fuzzyMinLength
+        ? searchOptions.fuzzyRatio
+        : false,
+    combineWith: SEARCH_COMBINE_WITH,
   });
   return results.map((result) => String(result.id));
 }
