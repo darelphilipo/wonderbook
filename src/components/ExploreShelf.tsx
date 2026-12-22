@@ -13,13 +13,10 @@ import {
   CheckCircle,
   Footprints,
   Heart,
-  MagnifyingGlass,
   PawPrint,
   Planet,
   Shuffle,
-  Sparkle,
   SquaresFour,
-  X,
 } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import {
@@ -27,7 +24,6 @@ import {
   articlePhotoSrc,
   countByCategory,
   countReadByCategory,
-  emptySearchHelp,
   filterArticles,
   loadFavorites,
   loadReadIds,
@@ -38,7 +34,6 @@ import {
   saveFavorites,
   saveReadIds,
   saveScholarReadIds,
-  type ExploreCategory,
 } from '../content/explore';
 import {
   TRAIL_PICK_LIMIT,
@@ -46,7 +41,6 @@ import {
   pickReasonNamesStory,
   pickSurpriseFromStorage,
   trailReasonText,
-  tryAgainStories,
   type TrailPick,
 } from '../content/recommend';
 import {
@@ -57,24 +51,22 @@ import {
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
-import {
-  loadProgress,
-  loadWelcomeSeenDay,
-  saveWelcomeSeenDay,
-  welcomeForDay,
-} from '../content/progress';
 import { preloadStory } from '../content/storyLoader';
 import { useStorySearch } from '../hooks/useStorySearch';
-import { localDateKey } from '../storage/readingLog';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
+import {
+  ExploreEmptySearch,
+  ExploreSearch,
+  type CategoryFilter,
+} from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
 import {
   clearStoryAnchor,
   rememberStoryAnchor,
   restoreExploreScroll,
 } from './explorePlace';
-import { RexMascot } from './RexMascot';
+import { WelcomeCard } from './WelcomeCard';
 import type { ReadingLevel } from '../storage/preferences';
 
 const SHELF_ICONS = {
@@ -83,8 +75,6 @@ const SHELF_ICONS = {
   Bank,
   Footprints,
 } as const satisfies Record<ShelfIcon, unknown>;
-
-type CategoryFilter = ExploreCategory | 'all';
 
 /** New kids see the shelf size (`5 stories`), never a zero count. */
 /**
@@ -164,35 +154,8 @@ export function ExploreShelf({
     articleId: string;
     text: string;
   } | null>(null);
-  // T-PROG4a: once-a-day welcome note, dismissed with one tap, never a nag.
-  const [welcome, setWelcome] = useState<{
-    stories: number;
-    nextMessage: string | null;
-  } | null>(null);
-  const welcomeOpenRef = useRef(false);
-  useEffect(() => {
-    welcomeOpenRef.current = welcome !== null;
-  }, [welcome]);
-
   const searchRef = useRef<HTMLInputElement>(null);
-
-  // T-FIX46: keep the Welcome back numbers fresh while the card is showing.
-  const refreshWelcome = useCallback(() => {
-    void loadProgress()
-      .then((report) => {
-        setWelcome((current) =>
-          current
-            ? {
-                stories: report.stats.stories.total,
-                nextMessage: report.nextBadge?.message ?? null,
-              }
-            : current,
-        );
-      })
-      .catch(() => {
-        // A calm extra; a storage hiccup never interrupts Explore.
-      });
-  }, []);
+  const [welcomeRefreshKey, setWelcomeRefreshKey] = useState(0);
 
   // T-MOTION1: the story grid only glides while a kid un-hearts stories in
   // My favorites with no search typed. Shelf switches, search typing and
@@ -247,7 +210,7 @@ export function ExploreShelf({
     restoreAfterCloseRef.current = false;
     // T-FIX46: a story read since the card opened updates its count and Next
     // line as soon as the kid comes back to Explore.
-    if (welcomeOpenRef.current) refreshWelcome();
+    setWelcomeRefreshKey((key) => key + 1);
     // The story modal restores body scrolling in its own cleanup, so run once
     // more after it closes to be sure the shelf lands in place.
     restoreExploreScroll();
@@ -256,30 +219,7 @@ export function ExploreShelf({
       clearStoryAnchor();
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [openArticleId, refreshWelcome]);
-
-  useEffect(() => {
-    const today = localDateKey();
-    const decision = welcomeForDay(loadWelcomeSeenDay(), today);
-    if (decision === 'seen') return;
-    saveWelcomeSeenDay(today);
-    if (decision !== 'show') return;
-    let cancelled = false;
-    void loadProgress()
-      .then((report) => {
-        if (cancelled || report.stats.stories.total <= 0) return;
-        setWelcome({
-          stories: report.stats.stories.total,
-          nextMessage: report.nextBadge?.message ?? null,
-        });
-      })
-      .catch(() => {
-        // A calm extra; a storage hiccup never interrupts Explore.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  }, [openArticleId]);
 
   // T-SCALE2b-3c: load the reading level's search index only once the kid
   // taps the search box or there is already text in it.
@@ -333,38 +273,6 @@ export function ExploreShelf({
   const nextPickRound = useCallback(() => {
     setPickRound((round) => round + 1);
   }, []);
-
-  // T-FIX33: an empty search on a shelf or in My favorites says why and offers
-  // a way back to All, but only when the same words do find stories there.
-  const emptyHelp = useMemo(
-    () =>
-      results.length === 0
-        ? emptySearchHelp({
-            query,
-            category,
-            favoritesOnly,
-            favorites,
-            readingLevel,
-            searchIndex,
-          })
-        : null,
-    [
-      results.length,
-      query,
-      category,
-      favoritesOnly,
-      favorites,
-      readingLevel,
-      searchIndex,
-    ],
-  );
-
-  // Empty search suggestions stay available to a new kid too (T-FIX17), and
-  // T-FIX33 keeps them on the shelf the kid is looking at.
-  const tryPicks = useMemo(
-    () => tryAgainStories(trailSignals, category, TRAIL_PICK_LIMIT),
-    [trailSignals, category],
-  );
 
   const hasFilter =
     query.trim().length > 0 || category !== 'all' || favoritesOnly;
@@ -541,96 +449,23 @@ export function ExploreShelf({
 
   return (
     <div className="shelf" data-explore-shelf>
-      {welcome && !searching && (
-        <aside
-          className="shelf-welcome"
-          data-shelf-welcome
-          aria-labelledby="shelf-welcome-title"
-        >
-          <span
-            className="shelf-welcome__mark wb-medallion wb-medallion--brass"
-            aria-hidden="true"
-          >
-            <Sparkle weight="duotone" focusable="false" />
-          </span>
-          <div className="shelf-welcome__body">
-            <p className="shelf-welcome__title" id="shelf-welcome-title">
-              {copy.explore.welcome.title}
-            </p>
-            <p className="shelf-welcome__line" data-welcome-stories>
-              {welcome.stories === 1
-                ? copy.explore.welcome.storyRead
-                : format(copy.explore.welcome.storiesRead, {
-                    count: welcome.stories,
-                  })}
-            </p>
-            {welcome.nextMessage && (
-              <p className="shelf-welcome__next" data-welcome-next>
-                {welcome.nextMessage}
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost shelf-welcome__dismiss"
-            data-welcome-dismiss
-            aria-label={copy.app.closeOverlay}
-            onClick={() => {
-              playSound('tap');
-              void hapticTap();
-              setWelcome(null);
-            }}
-          >
-            <X weight="bold" aria-hidden="true" focusable="false" />
-          </button>
-        </aside>
-      )}
+      <WelcomeCard hidden={searching} refreshKey={welcomeRefreshKey} />
 
-      <form
-        className="shelf__search"
-        role="search"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <label className="sr-only" htmlFor="explore-search">
-          {copy.explore.searchLabel}
-        </label>
-        <MagnifyingGlass
-          className="shelf__search-icon"
-          weight="bold"
-          aria-hidden="true"
-          focusable="false"
-        />
-        <input
-          ref={searchRef}
-          id="explore-search"
-          className="shelf__search-input"
-          type="search"
-          autoComplete="off"
-          enterKeyHint="search"
-          placeholder={copy.explore.searchPlaceholder}
-          value={query}
-          onFocus={() => {
-            setSearchWanted(true);
-            if (searchSettled && !searchIndex) {
-              setSearchAttempt((count) => count + 1);
-            }
-          }}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            nextPickRound();
-          }}
-        />
-        {query && (
-          <button
-            type="button"
-            className="shelf__search-clear wb-btn wb-btn--ghost"
-            aria-label={copy.explore.clearSearch}
-            onClick={clearSearch}
-          >
-            <X weight="bold" aria-hidden="true" focusable="false" />
-          </button>
-        )}
-      </form>
+      <ExploreSearch
+        inputRef={searchRef}
+        query={query}
+        onQueryChange={(value) => {
+          setQuery(value);
+          nextPickRound();
+        }}
+        onSearchFocus={() => {
+          setSearchWanted(true);
+          if (searchSettled && !searchIndex) {
+            setSearchAttempt((count) => count + 1);
+          }
+        }}
+        onClear={clearSearch}
+      />
 
       <div className="shelf__cats" role="group" aria-label={copy.explore.categoriesLabel}>
         <button
@@ -776,92 +611,20 @@ export function ExploreShelf({
 
       {results.length === 0 ? (
         searchPending ? null : (
-        <div className="shelf__empty" data-shelf-empty>
-          <RexMascot pose="magnifying" className="rex--empty" />
-          <p data-shelf-empty-note>
-            {favoritesOnly && !query && category === 'all'
-              ? copy.explore.favoritesEmpty
-              : emptyHelp?.kind === 'favorites'
-                ? format(copy.explore.noFavoriteMatches, {
-                    query: query.trim(),
-                  })
-                : emptyHelp?.kind === 'shelf'
-                  ? format(copy.explore.noShelfMatches, {
-                      query: query.trim(),
-                      shelf: copy.explore.categories[emptyHelp.category],
-                    })
-                  : copy.explore.noResults}
-          </p>
-          {emptyHelp && (
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost shelf__empty-search-all"
-              data-shelf-search-all
-              onClick={searchAllStories}
-            >
-              <MagnifyingGlass
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.explore.searchAllStories}</span>
-            </button>
-          )}
-          {tryPicks.length > 0 && (
-            <div className="shelf__try" data-shelf-try>
-              <ul className="shelf__try-list">
-                {tryPicks.map(({ article }) => (
-                  <li key={article.id}>
-                    <button
-                      type="button"
-                      className="wb-btn wb-btn--ghost shelf__try-card"
-                      data-shelf-try-card={article.id}
-                      aria-haspopup="dialog"
-                      onClick={(event) =>
-                        showArticle(
-                          article.id,
-                          undefined,
-                          false,
-                          false,
-                          event.currentTarget,
-                        )
-                      }
-                    >
-                      <span className="shelf__try-media" aria-hidden="true">
-                        <img
-                          src={articlePhotoSrc(article)}
-                          alt=""
-                          width="800"
-                          height="533"
-                          loading="lazy"
-                          decoding="async"
-                          style={photoFocusStyle(article)}
-                        />
-                      </span>
-                      <span className="shelf__try-body">
-                        <span className="shelf__try-badge">
-                          {copy.explore.categories[article.category]}
-                        </span>
-                        <span className="shelf__try-title">
-                          {article.title}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost shelf__empty-surprise"
-            data-shelf-empty-surprise
-            onClick={surpriseMe}
-          >
-            <Shuffle weight="duotone" aria-hidden="true" focusable="false" />
-            <span>{copy.explore.surpriseMe}</span>
-          </button>
-        </div>
+          <ExploreEmptySearch
+            query={query}
+            category={category}
+            favoritesOnly={favoritesOnly}
+            favorites={favorites}
+            readingLevel={readingLevel}
+            searchIndex={searchIndex}
+            trailSignals={trailSignals}
+            onOpenArticle={(articleId, tapped) =>
+              showArticle(articleId, undefined, false, false, tapped)
+            }
+            onSearchAll={searchAllStories}
+            onSurpriseMe={surpriseMe}
+          />
         )
       ) : (
         <ul className="shelf__grid" ref={gridRef}>

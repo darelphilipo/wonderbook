@@ -33,7 +33,7 @@
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge uses `hasBlockingOverlay()`.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for double-tap/click.
-- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; one list feeds ids/chips/search/badges/progress; `shelfColorStyle`.
+- **Explore (`shelves.ts`):** `ExploreShelf` (<800), `ExploreSearch`+empty help, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; `shelfColorStyle`.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards, pinned CTA; 1 Rex.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
 - **Search:** Index loads on first focus; starts 3+ on all fields; 1-typo 4+ only on `fuzzyFields` (title/search_words/tags); fallback; shelf starts; shelf picks/Surprise.
