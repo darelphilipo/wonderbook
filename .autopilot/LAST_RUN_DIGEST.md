@@ -1,15 +1,16 @@
-# WonderBook Last Run Digest — Run #266
-- **Timestamp (UTC):** 2026-12-22T06:56:08.088Z
-- **Outcome:** `main` | **Duration:** 504s | **Exit:** 0
-- **Timeout:** no | **Rate Limited:** no | **Tokens:** n/a
+# WonderBook Last Run Digest — Run #267
+- **Timestamp (UTC):** 2026-12-22T07:18:39.235Z
+- **Outcome:** `main` | **Duration:** 71s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
 M .autopilot/state.json
+ M .size-limit.json
  M CONTEXT.md
+ D PLAN_RESPONSE.md
  M TASKS.md
- M src/content/explore.ts
- M src/content/recommend.ts
- M src/content/storySearch.ts
+ M package.json
+?? scripts/check-no-story-text.mjs
 ```

@@ -6,7 +6,7 @@
   "description": "WonderBook — ad-free, 100% offline field guide encyclopedia for curious kids aged 6–12.",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate-content.mjs && node scripts/check-css-tokens.mjs && node scripts/check-grounding.mjs && madge --circular --extensions ts,tsx src && jscpd src --min-lines 8 --min-tokens 60 --threshold 1 && tsc --noEmit && node scripts/build-story-files.mjs && node scripts/build-search-index.mjs && vite build && size-limit",
+    "build": "node scripts/validate-content.mjs && node scripts/check-css-tokens.mjs && node scripts/check-grounding.mjs && madge --circular --extensions ts,tsx src && jscpd src --min-lines 8 --min-tokens 60 --threshold 1 && tsc --noEmit && node scripts/build-story-files.mjs && node scripts/build-search-index.mjs && vite build && node scripts/check-no-story-text.mjs && size-limit",
     "validate:content": "node scripts/validate-content.mjs",
     "check:grounding": "node scripts/check-grounding.mjs",
     "typecheck": "tsc --noEmit",

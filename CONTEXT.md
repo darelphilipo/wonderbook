@@ -14,7 +14,7 @@
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
 - **Testing:** Playwright phone/tablet/tablet-wide; `reloadSettled`; smoke each push; full+APK 5th; WCAG AA; `design-rules` taps/close X/disabled/one exit.
 - **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; build runs `madge` + `jscpd` <1%.
-- **Budget (T-PERF1):** `size-limit`: JS gzip <= 255 KB temp (190 KB in 2b-4), CSS <= 21 KB.
+- **Budget (T-PERF1):** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects blue-whale body text in JS.
 
 ## Active Architecture & State Keys
 - **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/notebook/trophies/parents; `--text-*`; 56px controls; reduced motion 0s; token check.
@@ -52,4 +52,4 @@
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; seen in `dismissBadge`; stars use bundled ids.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
-- **Story files:** `index.json` for Explore cards/search; cached loaders; `useStory` (loading block, error throw, preload); e2e `FULL_STORIES`/`injectStories`.
+- **Story files:** `index.json` for Explore cards/search; cached loaders; `useStory` (loading block, error throw, preload); e2e `FULL_STORIES`/`injectStories`; no `articles.json` reads in `src/`.
