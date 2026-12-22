@@ -36,7 +36,7 @@
 - **Explore split:** `ExploreShelf`, `ExploreTrail.tsx`, `ArticleReader.tsx`, `QuickQuiz.tsx`, `articleText.ts`; 60 stories, 4 shelves, 640px reader.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
-- **Search:** MiniSearch per level; starts 3+, 1-typo 4+; shelf starts/filters; hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
+- **Search:** Index loads on first focus (`useStorySearch`); title/hook/tag fallback; starts 3+, 1-typo 4+; shelf starts; no empty flash; shelf picks/Surprise.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
 - **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.

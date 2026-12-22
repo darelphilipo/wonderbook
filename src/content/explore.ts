@@ -18,8 +18,8 @@ import {
 } from '../storage/kidProgress';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
 import {
-  buildStorySearch,
   searchStoryIds,
+  simpleStorySearchIds,
   type StorySearch,
 } from './storySearch';
 import { mapStoryBody, type StoryBodySource } from './storyLoader';
@@ -266,18 +266,6 @@ const ARTICLE_BY_ID = new Map(
   STARTER_ARTICLES.map((article) => [article.id, article]),
 );
 
-/**
- * T-SEARCH1b: one MiniSearch index per reading level, built once when the
- * module loads, so Explorer search never reaches Scholar-only words.
- */
-const SEARCH_INDEXES: Record<ReadingLevel, StorySearch> = {
-  explorer: buildStorySearch(STARTER_ARTICLES, (article) => article.body),
-  scholar: buildStorySearch(
-    STARTER_ARTICLES,
-    (article) => article.scholarBody,
-  ),
-};
-
 /** T-POLISH14 / T-FIX36: only Animals and Dinosaurs cards carry a Speed bar. */
 const SPEED_CATEGORIES: ReadonlySet<ExploreCategory> = new Set([
   'animals',
@@ -479,6 +467,8 @@ export type ShelfFilter = {
   favoritesOnly: boolean;
   favorites: string[];
   readingLevel: ReadingLevel;
+  /** Prebuilt index for the level, or null while it loads or after failure. */
+  searchIndex: StorySearch | null;
 };
 
 /**
@@ -514,14 +504,15 @@ function shelfForQuery(needle: string): ExploreCategory | null {
  * that whole shelf first, then any other ranked matches, so typing `dino`
  * lists all 15 Dinosaurs stories before anything else. Word starts count from
  * 3 letters (`ant` never lands on `elephants`), and the shelf and My favorites
- * filters still narrow the list after ranking.
+ * filters still narrow the list after ranking. T-SCALE2b-3c falls back to a
+ * quick title/hook/tag match while the level's index loads or if it failed.
  */
 export function filterArticles({
   query,
   category,
   favoritesOnly,
   favorites,
-  readingLevel,
+  searchIndex,
 }: ShelfFilter): ExploreArticle[] {
   const needle = query.trim().toLowerCase();
   if (!needle) {
@@ -532,7 +523,10 @@ export function filterArticles({
     });
   }
 
-  const ranked = searchStoryIds(SEARCH_INDEXES[readingLevel], needle)
+  const rankedIds = searchIndex
+    ? searchStoryIds(searchIndex, needle)
+    : simpleStorySearchIds(STARTER_ARTICLES, needle);
+  const ranked = rankedIds
     .map((id) => ARTICLE_BY_ID.get(id))
     .filter((article): article is ExploreArticle => Boolean(article));
   const shelf = shelfForQuery(needle);
@@ -565,6 +559,7 @@ export function emptySearchHelp({
   category,
   favoritesOnly,
   readingLevel,
+  searchIndex,
 }: ShelfFilter): EmptySearchHelp | null {
   if (!query.trim()) return null;
   if (category === 'all' && !favoritesOnly) return null;
@@ -574,6 +569,7 @@ export function emptySearchHelp({
     favoritesOnly: false,
     favorites: [],
     readingLevel,
+    searchIndex,
   });
   if (anywhere.length === 0) return null;
   if (favoritesOnly) return { kind: 'favorites' };

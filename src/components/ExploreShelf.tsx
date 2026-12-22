@@ -60,6 +60,7 @@ import {
   welcomeForDay,
 } from '../content/progress';
 import { preloadStory } from '../content/storyLoader';
+import { useStorySearch } from '../hooks/useStorySearch';
 import { localDateKey } from '../storage/readingLog';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
@@ -142,6 +143,8 @@ export function ExploreShelf({
   onSearchActiveChange,
 }: ExploreShelfProps) {
   const [query, setQuery] = useState('');
+  const [searchWanted, setSearchWanted] = useState(false);
+  const [searchAttempt, setSearchAttempt] = useState(0);
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
@@ -249,6 +252,15 @@ export function ExploreShelf({
     };
   }, []);
 
+  // T-SCALE2b-3c: load the reading level's search index only once the kid
+  // taps the search box or there is already text in it.
+  const searchQueryOn = query.trim().length > 0;
+  const { index: searchIndex, settled: searchSettled } = useStorySearch(
+    readingLevel,
+    searchWanted || searchQueryOn,
+    searchAttempt,
+  );
+
   const results = useMemo(
     () =>
       filterArticles({
@@ -257,8 +269,9 @@ export function ExploreShelf({
         favoritesOnly,
         favorites,
         readingLevel,
+        searchIndex,
       }),
-    [query, category, favoritesOnly, favorites, readingLevel],
+    [query, category, favoritesOnly, favorites, readingLevel, searchIndex],
   );
 
   // T-POLISH8b: Picked for you waits for a first read or heart, skips Today's
@@ -303,9 +316,18 @@ export function ExploreShelf({
             favoritesOnly,
             favorites,
             readingLevel,
+            searchIndex,
           })
         : null,
-    [results.length, query, category, favoritesOnly, favorites, readingLevel],
+    [
+      results.length,
+      query,
+      category,
+      favoritesOnly,
+      favorites,
+      readingLevel,
+      searchIndex,
+    ],
   );
 
   // Empty search suggestions stay available to a new kid too (T-FIX17), and
@@ -320,7 +342,10 @@ export function ExploreShelf({
 
   // T-POLISH16b: while the search box has text, Today's Discovery and the
   // Welcome Back card step aside so results start right under the search box.
-  const searching = query.trim().length > 0;
+  const searching = searchQueryOn;
+  // T-SCALE2b-3c: wait for the index instead of flashing "Nothing found" when
+  // the quick match has no hits yet.
+  const searchPending = searching && !searchSettled && results.length === 0;
   const anyRead = readIds.length > 0;
 
   useEffect(() => {
@@ -555,6 +580,12 @@ export function ExploreShelf({
           enterKeyHint="search"
           placeholder={copy.explore.searchPlaceholder}
           value={query}
+          onFocus={() => {
+            setSearchWanted(true);
+            if (searchSettled && !searchIndex) {
+              setSearchAttempt((count) => count + 1);
+            }
+          }}
           onChange={(event) => {
             setQuery(event.target.value);
             nextPickRound();
@@ -712,6 +743,7 @@ export function ExploreShelf({
       )}
 
       {results.length === 0 ? (
+        searchPending ? null : (
         <div className="shelf__empty" data-shelf-empty>
           <RexMascot pose="magnifying" className="rex--empty" />
           <p data-shelf-empty-note>
@@ -800,6 +832,7 @@ export function ExploreShelf({
             <span>{copy.explore.surpriseMe}</span>
           </button>
         </div>
+        )
       ) : (
         <ul className="shelf__grid" ref={gridRef}>
           {results.map((article) => (

@@ -9494,4 +9494,123 @@ test.describe('Story reader loads its own text', () => {
     await expect(shelf).toBeVisible();
   });
 });
+
+// ---- Search loads its index on first use (T-SCALE2b-3c) ----
+{
+test.describe('Search loads its index on first use', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  const explorerIndex = '**/packs/starter/search-explorer.json';
+
+  test('requests no search file before the search box is tapped', async ({
+    page,
+  }) => {
+    const requested: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/packs/starter/search-')) {
+        requested.push(request.url());
+      }
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(
+      FULL_STORIES.length,
+    );
+    expect(requested).toEqual([]);
+
+    const responsePromise = page.waitForResponse((response) =>
+      response.url().includes('/packs/starter/search-explorer.json'),
+    );
+    await search.click();
+    const response = await responsePromise;
+    expect(response.ok()).toBe(true);
+    await expect.poll(() => requested.length).toBe(1);
+    expect(requested[0]).toContain('search-explorer.json');
+    expect(requested.some((url) => url.includes('search-scholar'))).toBe(false);
+  });
+
+  test('with the search file held back, title match works at once and a body-only word waits calmly', async ({
+    page,
+  }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(explorerIndex, async (route) => {
+      await gate;
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const empty = shelf.locator('[data-shelf-empty]');
+
+    // Simple title match works before the index arrives.
+    await search.fill('whale');
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+    await expect(empty).toHaveCount(0);
+
+    // `krill` is only in Blue Whale story text, so the quick match finds
+    // nothing yet and the calm empty state must not flash.
+    await search.fill('krill');
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toHaveCount(0);
+    await expect(empty).toHaveCount(0);
+    await expect(page.getByText(copy.explore.noResults)).toHaveCount(0);
+
+    release();
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+    await expect(empty).toHaveCount(0);
+  });
+
+  test('with a 404 search file, title search still works and the next focus retries the index', async ({
+    page,
+  }) => {
+    let missing = true;
+    let requests = 0;
+    await page.route(explorerIndex, async (route) => {
+      requests += 1;
+      if (missing) {
+        await route.fulfill({ status: 404, body: 'missing' });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+
+    await search.fill('whale');
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+    await expect.poll(() => requests).toBe(1);
+
+    // A typo needs the index: after the 404 settles the calm empty state shows.
+    await search.fill('pengin');
+    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
+
+    // The next focus retries the failed load and now finds the typo.
+    missing = false;
+    await search.blur();
+    await search.focus();
+    await expect.poll(() => requests).toBe(2);
+    await expect(
+      shelf.locator('[data-article-card="emperor-penguin"]'),
+    ).toBeVisible();
+    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
+  });
+});
+}
 }

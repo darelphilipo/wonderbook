@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-SCALE2b-3c (Search Loads Its Index on First Use):** (Plan approved in issue #15, skip the Complexity Gate) Add `useStorySearch`, load search index on focus or existing query, simple fallback match and no flash of empty help; dual-viewport tests. Full steps: PLAN_RESPONSE.md.
 - [ ] **T-SCALE2b-3d (Switch to index.json):** (Plan approved in issue #15, skip the Complexity Gate) Import `index.json` only, drop body fields from Discovery and switch `recommend.ts` types; build, typecheck, explore and smoke specs. Full steps: PLAN_RESPONSE.md.
 - [ ] **T-SCALE2b-4 (Fact Card, Size Check & Tidy):** (Plan approved in issue #15, skip the Complexity Gate) Story fact card from `StoryBody`; lower JS size-limit to 190 KB gzipped; smoke checks main JS omits blue-whale body text; remove `articles.json` reads; update CONTEXT.md. Full steps: PLAN_RESPONSE.md.
 - [ ] **T-SCALE3a (Shelf List in One Place):** Do after T-SCALE1. The 4 shelves are hard-coded in `src/content/explore.ts` (shelf list, speed shelves, search aliases) and `src/content/progress.ts` (progress shelves, one expert badge per shelf). Add `src/content/shelves.ts` with one entry per shelf: id, label key, color token, icon, `speed` true or false, search aliases. Make explore.ts and progress.ts read from it, so adding a shelf is one entry plus its `en.json` labels and color token. Refactor only: no visible change, same ids and order. Test: a unit test that feeds the badge and progress builders a shelf list with a fifth test shelf gets one more shelf badge and one more progress row, with no other code change.
@@ -59,6 +58,7 @@
 
 ## Done
 
+- [x] **T-SCALE2b-3c:** Search index loads on first focus with title/hook/tag fallback, no empty flash and retry after 404; build, typecheck, 243 explore tests pass.
 - [x] **T-SCALE2b-3b:** Added `useStory` loading block and story error screen in `ArticleReader`, preloads Discovery and next reads; build, typecheck and 237 explore tests pass.
 - [x] **T-SCALE2b-3a:** Added `FULL_STORIES` and `injectStories` in `e2e/helpers.ts`; explore, smoke and parents tests read text from full stories and injected stories answer story files.
 - [x] **T-SCALE2b-2:** Added `build-search-index.mjs` (shared `searchOptions.json`), cached `loadStorySearch`, validator index/id checks; build, typecheck and 6-query parity test pass.

@@ -66,7 +66,8 @@ function searchDoc(
 
 /**
  * Builds one index for one reading level, so an Explorer search never reaches
- * a word only the Scholar text has. Called once when `explore.ts` loads.
+ * a word only the Scholar text has. Kept for the build parity test; the app
+ * loads the prebuilt index with `loadStorySearch`.
  */
 export function buildStorySearch(
   articles: ExploreArticle[],
@@ -130,6 +131,48 @@ export function loadStorySearch(level: ReadingLevel): Promise<StorySearch> {
   });
   SEARCH_PROMISES.set(level, request);
   return request;
+}
+
+/** Splits text into lowercase word tokens for the quick fallback match. */
+function wordTokens(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+/**
+ * T-SCALE2b-3c: quick match used before the search index is ready or when it
+ * could not load. Every typed word must match a word (or word start from
+ * `prefixMinLength`) in the title, hook, tags or search words, so `whale`
+ * finds Blue Whale at once and body-only words wait for the index.
+ */
+export function simpleStorySearchIds(
+  articles: ExploreArticle[],
+  query: string,
+): string[] {
+  const words = wordTokens(query);
+  if (words.length === 0) return [];
+  const prefixMinLength = searchOptions.prefixMinLength;
+  return articles
+    .filter((article) => {
+      const tokens = wordTokens(
+        [
+          article.title,
+          article.hook,
+          ...(article.tags ?? []),
+          ...(article.search_words ?? []),
+        ].join(' '),
+      );
+      return words.every((word) =>
+        tokens.some(
+          (token) =>
+            token === word ||
+            (word.length >= prefixMinLength && token.startsWith(word)),
+        ),
+      );
+    })
+    .map((article) => article.id);
 }
 
 /**
