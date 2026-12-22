@@ -40,6 +40,11 @@ import { fileURLToPath } from 'node:url';
 import { syllable } from 'syllable';
 import nspell from 'nspell';
 import dictionaryEn from 'dictionary-en';
+import {
+  THUMB_MAX_BYTES,
+  isThumbFileName,
+  thumbFileName,
+} from './make-thumbs.mjs';
 
 function parseRoot() {
   const index = process.argv.indexOf('--root');
@@ -1106,6 +1111,20 @@ function validateArticle(article, index, context) {
   if (!fs.existsSync(photoAbs)) {
     error(scope, `missing bundled photo "public/media/articles/${photoFile}"`);
   }
+  // T-SCALE5: every story photo needs a small card thumbnail (<= 20 KB).
+  const thumbFile = thumbFileName(photoFile);
+  const thumbAbs = path.join(ARTICLES_MEDIA_DIR, thumbFile);
+  if (!fs.existsSync(thumbAbs)) {
+    error(scope, `missing thumbnail "public/media/articles/${thumbFile}"`);
+  } else {
+    const thumbBytes = fs.statSync(thumbAbs).size;
+    if (thumbBytes > THUMB_MAX_BYTES) {
+      error(
+        scope,
+        `thumbnail "public/media/articles/${thumbFile}" is ${thumbBytes} bytes (max ${THUMB_MAX_BYTES} bytes)`,
+      );
+    }
+  }
   if (!context.attributionByArticle.has(article.id)) {
     error(scope, 'missing attribution record in public/media/articles/attribution.json');
   }
@@ -1345,6 +1364,7 @@ function main() {
     if (fs.existsSync(ARTICLES_MEDIA_DIR)) {
       for (const file of fs.readdirSync(ARTICLES_MEDIA_DIR)) {
         if (!/\.webp$/i.test(file)) continue;
+        if (isThumbFileName(file)) continue;
         const articleId = file.replace(/\.webp$/i, '');
         const hasRecord =
           usedPhotos.has(`${articleId}::${file}`) ||

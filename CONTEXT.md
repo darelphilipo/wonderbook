@@ -52,4 +52,5 @@
 - **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware.
 - **Progress & Trophies:** `visibleBadges()` 17; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; quiz/card badges.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
+- **Card thumbs:** `scripts/make-thumbs.mjs` makes 400x267 `*-thumb.webp` <=20 KB; picker writes on save; validator checks missing/oversize.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` reads in `src/`.

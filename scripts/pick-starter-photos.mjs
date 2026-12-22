@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { writeThumbForPhoto } from './make-thumbs.mjs';
 import { isAllowedLicense } from './validate-content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -1049,7 +1050,10 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
   }
 
   ensureDir(ARTICLES_DIR);
-  fs.writeFileSync(path.join(ARTICLES_DIR, `${article.id}.webp`), encoded.buffer);
+  const platePath = path.join(ARTICLES_DIR, `${article.id}.webp`);
+  fs.writeFileSync(platePath, encoded.buffer);
+  // T-SCALE5: every saved photo gets its small card thumbnail too.
+  await writeThumbForPhoto(platePath);
 
   const entry = buildAttributionEntry(article, chosen, {
     ...renderMode,
