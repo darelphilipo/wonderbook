@@ -37,11 +37,11 @@
 - **Explore (`shelves.ts`):** `App` (<600), `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; chip scroll, useScrollFade.
 - **Small phones (<360px):** hides app name, 56px icon-only Surprise me (aria-label); 6px header gap from 360px.
 - **Reader (`ArticleReader` 543):** 3:2 hero ≤45vh; chunks; size_it_up skips; weird flip; swap; read counts; `ReaderSizeControl`/`Extras`/`NextReads`.
-- **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
+- **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (first 10, `searchMatch.ts`); restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason: Goes well for open story.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
-- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + sound.
+- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex; keeps step/picks on swap.
 - **Notebook:** autosave, 200/300 max; 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered, note over bar 6s.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (rail), `NotebookSavedNotice.tsx`; `FieldNotebook` state.
 - **My saves:** dated cards, top-aligned, eager stamps, paper view; keeps canvas/draft/card pages; full stop, no trim; linked delete warns; previews use paper.

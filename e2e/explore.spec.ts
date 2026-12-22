@@ -8305,6 +8305,88 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
+  test('Switching between the shorter and longer story keeps the quiz question and answer', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const quizData = whale.quiz!;
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    const quiz = reader.locator('[data-reader-quiz]');
+    const choose = (text: string) =>
+      quiz.getByRole('button', { name: text, exact: true });
+
+    // Move to question 2 and pick a wrong answer so feedback is showing.
+    const first = quizData[0];
+    await choose(first.choices[first.answer]).click();
+    await quiz.locator('[data-quiz-next]').click();
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(2),
+    );
+    const second = quizData[1];
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      second.prompt,
+    );
+    const secondWrong = second.choices[(second.answer + 1) % 3];
+    await choose(secondWrong).click();
+    const wrongNote = copy.explore.quizWrong.replace(
+      '{answer}',
+      second.choices[second.answer],
+    );
+    await expect(quiz.locator('[data-quiz-result]')).toHaveText(wrongNote);
+
+    // Mark the shorter story read so the longer-story offer appears, then swap.
+    await reader.locator('[data-read-it]').click();
+    const offer = reader.locator('[data-try-scholar]');
+    await expect(offer).toBeVisible();
+    await offer.click();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(2),
+    );
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      second.prompt,
+    );
+    await expect(quiz.locator('[data-quiz-result]')).toHaveText(wrongNote);
+    await expect(quiz.locator('[data-choice-state="wrong"]')).toContainText(
+      secondWrong,
+    );
+    await expect(quiz.locator('[data-quiz-next]')).toBeVisible();
+
+    // Swap back to the shorter story: still on question 2, answer kept.
+    await reader.locator('[data-read-shorter="top"]').click();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(2),
+    );
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      second.prompt,
+    );
+    await expect(quiz.locator('[data-quiz-result]')).toHaveText(wrongNote);
+
+    // Next moves on to question 3, not back to question 1.
+    await quiz.locator('[data-quiz-next]').click();
+    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+      quizProgress(3),
+    );
+    await expect(quiz.locator('[data-quiz-question]')).toHaveText(
+      quizData[2].prompt,
+    );
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('Try again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
     page,
   }, testInfo) => {

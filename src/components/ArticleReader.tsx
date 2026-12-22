@@ -202,6 +202,13 @@ export function ArticleReader({
   if (error) throw error;
 
   const quizQuestions = story ? quizForTier(story, readerTier) : [];
+  // T-POLISH20c: switching between the shorter and longer story keeps the
+  // quiz question and answers, unless the longer version has other questions.
+  const quizKey = `${article.id}-${quizQuestions
+    .map((question) =>
+      JSON.stringify([question.prompt, question.choices, question.answer]),
+    )
+    .join('|')}`;
   const quickFacts = story ? factsWithoutSizeRepeats(story) : [];
   // T-READER3a: a story with chunk_headings shows each short heading right
   // above its paragraph; a story without them keeps the single body paragraph.
@@ -422,7 +429,7 @@ export function ArticleReader({
 
         {quizQuestions.length > 0 && (
           <QuickQuiz
-            key={`${article.id}-${readerTier}`}
+            key={quizKey}
             articleId={article.id}
             questions={quizQuestions}
             onStarEarned={onStarEarned}
