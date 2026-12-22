@@ -605,6 +605,14 @@
   font-weight: 700;
 }
 
+/* T-POLISH18: when one badge sits alone on the last row, let it fill that
+   row on phone, for any number of badges. */
+@media (max-width: 899px) {
+  .trophies__badge:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* T6b: four-constellation star chart inside My Trophies. A dark sky card
    keeps the gold stars readable and the central Wonder Star sits between
    the four shelves on both phone and tablet. */
@@ -821,5 +829,10 @@
 
   .trophies__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* T-POLISH18: on tablet a lone badge on the last row fills all 4 columns. */
+  .trophies__badge:last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
   }
 }

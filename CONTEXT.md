@@ -40,16 +40,16 @@
 - **Wonder Trail (`recommend.ts`):** Picked needs read/heart, skips Discovery; plain reasons; Explore keeps scroll/card, shelf, favorites, words.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
-- **Notebook:** canvas, autosave (blocked = not saved), 200 pages, 300 cards, full note; paper; `New page` off when empty + `Open`; sheets pin X 8px gap.
+- **Notebook:** autosave, 200 pages, 300 cards; phone 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
 - **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
 - **Keep drawing & page pin:** keeps canvas, draft, card-used pages; full or failed save stops and never trims; delete linked warns + clears.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, lazy credits, privacy, reset (drawings first).
-- **Parents' panels:** `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; `loadAttribution()` caches credits.
+- **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
 - **Reading Log & Timer:** `forceTimeUp` is true only while over limit (first tap opens after midnight); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link (validator).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
-- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; `dismissBadge` seen; bundled-id stars; Welcome card refreshes on story close.
+- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; 1-count labels; `long story` unit; lone last badge fills row; z40 portal; Welcome refreshes.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory` (loading, error, preload); e2e `FULL_STORIES`; no `articles.json` reads in `src/`.

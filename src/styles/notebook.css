@@ -117,8 +117,24 @@
   gap: 4px;
 }
 
+/* T-POLISH18: six color swatches fit one row at 390px; narrow phones and
+   the tablet rail show them 3 across so no swatch sits alone. */
+[data-notebook-colors] {
+  display: grid;
+  grid-template-columns: repeat(6, var(--tap));
+  gap: 4px;
+}
+
+@media (max-width: 379px) {
+  [data-notebook-colors] {
+    grid-template-columns: repeat(3, var(--tap));
+  }
+}
+
 .notebook__group--actions {
+  display: grid;
   flex: 1 1 100%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 6px;
 }
@@ -175,9 +191,9 @@
   border-radius: 50%;
 }
 
-/* Phone keeps the five actions on one slim row with the icon over the word. */
+/* T-POLISH18: phone actions sit in two rows (Undo + New page, then Fact
+   card, Stamps and My saves) with the icon over a one-line label. */
 .notebook__action {
-  flex: 1 1 0;
   flex-direction: column;
   gap: 1px;
   min-width: 0;
@@ -185,7 +201,16 @@
   padding: 3px 2px;
   font-size: var(--text-sm);
   line-height: 1.1;
-  white-space: normal;
+  white-space: nowrap;
+}
+
+.notebook__action:nth-child(1),
+.notebook__action:nth-child(2) {
+  grid-column: span 3;
+}
+
+.notebook__action:nth-child(n + 3) {
+  grid-column: span 2;
 }
 
 .notebook__action svg {
@@ -822,7 +847,13 @@
     gap: 6px;
   }
 
+  [data-notebook-colors] {
+    grid-template-columns: repeat(3, var(--tap));
+    gap: 6px;
+  }
+
   .notebook__group--actions {
+    display: flex;
     flex: 0 0 auto;
     flex-wrap: wrap;
     margin-top: 0;
@@ -834,6 +865,12 @@
     gap: 8px;
     padding: 10px 8px;
     font-size: var(--text-sm);
+  }
+
+  /* T-POLISH18: center the Saved line under the drawing page, not the
+     full board width with the 260px tool rail attached. */
+  .notebook__status {
+    margin-left: calc(260px + 16px);
   }
 
   .notebook__stage {

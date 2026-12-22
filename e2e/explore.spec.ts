@@ -8777,6 +8777,105 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('one-count labels, long story units and a filled last badge row (T-POLISH18)', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale'] }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.days.v1',
+        JSON.stringify({ version: 1, days: ['2026-12-20'] }),
+      );
+      window.localStorage.removeItem('wonderbook.badges.v1');
+    });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    const stories = dialog.locator('[data-trophy-stat="stories"]');
+    const stars = dialog.locator('[data-trophy-stat="stars"]');
+    const days = dialog.locator('[data-trophy-stat="days"]');
+    await expect(stories.locator('.trophies__stat-value')).toHaveText('1');
+    await expect(stories.locator('.trophies__stat-label')).toHaveText(
+      copy.trophies.stats.storiesOne,
+    );
+    await expect(stars.locator('.trophies__stat-value')).toHaveText('1');
+    await expect(stars.locator('.trophies__stat-label')).toHaveText(
+      copy.trophies.stats.starsOne,
+    );
+    await expect(days.locator('.trophies__stat-value')).toHaveText('1');
+    await expect(days.locator('.trophies__stat-label')).toHaveText(
+      copy.trophies.stats.daysOne,
+    );
+    expect(copy.trophies.stats.storiesOne).toBe('Story read');
+    expect(copy.trophies.stats.starsOne).toBe('Quiz star');
+    expect(copy.trophies.stats.daysOne).toBe('Day explored');
+
+    // Deep Diver reads as a plain count of long stories.
+    await expect(dialog.locator('[data-trophy-left="deep-diver"]')).toHaveText(
+      '3 more long stories to go',
+    );
+    expect(copy.progress.badges['deep-diver'].unitOne).toBe('long story');
+    expect(copy.progress.badges['deep-diver'].unitMany).toBe('long stories');
+
+    // A lone badge on the last row fills that row on phone (2 across) and
+    // tablet (4 across). Check the current count, one fewer (even rows), and
+    // one more (two badges on the last row) with temporary DOM clones.
+    const badgeRow = await dialog
+      .locator('.trophies__grid')
+      .evaluate((node) => {
+        const grid = node as HTMLElement;
+        const columns = getComputedStyle(grid)
+          .gridTemplateColumns.split(' ').length;
+        const gridWidth = grid.getBoundingClientRect().width;
+        const measure = () => {
+          const items = Array.from(grid.children) as HTMLElement[];
+          const last = items[items.length - 1];
+          const ys = items.map((item) =>
+            Math.round(item.getBoundingClientRect().y),
+          );
+          const maxY = Math.max(...ys);
+          return {
+            rowCount: ys.filter((y) => y === maxY).length,
+            lastWidth: last.getBoundingClientRect().width,
+          };
+        };
+        const current = measure();
+        const original = grid.lastElementChild as HTMLElement;
+        original.remove();
+        const even = measure();
+        const clone = original.cloneNode(true) as HTMLElement;
+        grid.append(original, clone);
+        const more = measure();
+        clone.remove();
+        return { columns, gridWidth, current, even, more };
+      });
+    expect(badgeRow.columns).toBe(
+      testInfo.project.name === 'phone' ? 2 : 4,
+    );
+    expect(badgeRow.current.rowCount).toBe(1);
+    expect(
+      Math.abs(badgeRow.current.lastWidth - badgeRow.gridWidth),
+    ).toBeLessThanOrEqual(2);
+    expect(badgeRow.even.lastWidth).toBeLessThan(badgeRow.gridWidth - 20);
+    expect(badgeRow.more.rowCount).toBeGreaterThan(1);
+    expect(badgeRow.more.lastWidth).toBeLessThan(badgeRow.gridWidth - 20);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('All about me card opens Days Old and Back returns to My Trophies', async ({
     page,
   }) => {
@@ -9015,6 +9114,25 @@ test.describe('My Trophies (T-PROG2)', () => {
       return bad;
     });
     expect(cutOff).toEqual([]);
+    // T-POLISH18: at 360px a lone last badge fills the row.
+    const badgeRow = await panel.locator('.trophies__grid').evaluate((node) => {
+      const grid = node as HTMLElement;
+      const items = Array.from(grid.children) as HTMLElement[];
+      const last = items[items.length - 1];
+      const ys = items.map((item) =>
+        Math.round(item.getBoundingClientRect().y),
+      );
+      const maxY = Math.max(...ys);
+      return {
+        rowCount: ys.filter((y) => y === maxY).length,
+        lastWidth: last.getBoundingClientRect().width,
+        gridWidth: grid.getBoundingClientRect().width,
+      };
+    });
+    expect(badgeRow.rowCount).toBe(1);
+    expect(
+      Math.abs(badgeRow.lastWidth - badgeRow.gridWidth),
+    ).toBeLessThanOrEqual(2);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );

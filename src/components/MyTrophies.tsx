@@ -387,7 +387,9 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                     {report.stats.stories.total}
                   </span>
                   <span className="trophies__stat-label">
-                    {copy.trophies.stats.stories}
+                    {report.stats.stories.total === 1
+                      ? copy.trophies.stats.storiesOne
+                      : copy.trophies.stats.stories}
                   </span>
                 </div>
                 <div className="trophies__stat" data-trophy-stat="stars">
@@ -395,7 +397,9 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                     {report.stats.quizStars}
                   </span>
                   <span className="trophies__stat-label">
-                    {copy.trophies.stats.stars}
+                    {report.stats.quizStars === 1
+                      ? copy.trophies.stats.starsOne
+                      : copy.trophies.stats.stars}
                   </span>
                 </div>
                 <div className="trophies__stat" data-trophy-stat="days">
@@ -403,7 +407,9 @@ export function MyTrophies({ onClose }: { onClose: () => void }) {
                     {report.stats.daysExplored}
                   </span>
                   <span className="trophies__stat-label">
-                    {copy.trophies.stats.days}
+                    {report.stats.daysExplored === 1
+                      ? copy.trophies.stats.daysOne
+                      : copy.trophies.stats.days}
                   </span>
                 </div>
               </section>

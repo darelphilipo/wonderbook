@@ -1343,17 +1343,22 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(c.width).toBeGreaterThanOrEqual(340);
       expect(c.height).toBeGreaterThanOrEqual(240);
       expect(t.y).toBeGreaterThanOrEqual(c.y + c.height);
-      // The paper takes more than 55% of the screen, and the tools stay compact.
+      // The paper takes more than 55% of the screen, and the tools stay compact
+      // with the two action rows required by T-POLISH18.
       expect(c.height / v.height).toBeGreaterThan(0.55);
-      expect(t.height).toBeLessThanOrEqual(320);
-      // The five actions sit on one slim row below the swatches.
+      expect(t.height).toBeLessThanOrEqual(380);
+      // T-POLISH18: the five actions sit in two rows (Undo + New page,
+      // then Fact card, Stamps and My saves).
       const actionYs = await page
         .locator('.notebook__action')
         .evaluateAll((nodes) =>
           nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
         );
       expect(actionYs).toHaveLength(5);
-      expect(new Set(actionYs).size).toBe(1);
+      expect(actionYs[0]).toBe(actionYs[1]);
+      expect(actionYs[2]).toBe(actionYs[3]);
+      expect(actionYs[3]).toBe(actionYs[4]);
+      expect(actionYs[2]).toBeGreaterThan(actionYs[0]);
     } else {
       // Tablet: tools sit in a left rail, canvas fills the rest.
       expect(t.x + t.width).toBeLessThanOrEqual(c.x + 1);
@@ -1383,6 +1388,72 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     }
 
     expect(c.x + c.width).toBeLessThanOrEqual(viewport!.width);
+  });
+
+  test('action labels stay on one line, colors never sit alone and Saved is centered (T-POLISH18)', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+
+    const actionLines = () =>
+      page.locator('.notebook__action span').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          return range.getClientRects().length;
+        }),
+      );
+    const colorRows = () =>
+      page.locator('[data-notebook-colors] button').evaluateAll((nodes) => {
+        const rows: number[] = [];
+        let lastY: number | null = null;
+        for (const node of nodes) {
+          const y = Math.round(node.getBoundingClientRect().y);
+          if (y !== lastY) {
+            rows.push(1);
+            lastY = y;
+          } else {
+            rows[rows.length - 1] += 1;
+          }
+        }
+        return rows;
+      });
+    const savedCentered = async () => {
+      const status = await page
+        .locator('[data-notebook-status]')
+        .boundingBox();
+      const canvas = await page
+        .locator('[data-notebook-canvas]')
+        .boundingBox();
+      expect(status).not.toBeNull();
+      expect(canvas).not.toBeNull();
+      return Math.abs(
+        status!.x +
+          status!.width / 2 -
+          (canvas!.x + canvas!.width / 2),
+      );
+    };
+
+    expect((await actionLines()).every((count) => count === 1)).toBe(true);
+    expect(await savedCentered()).toBeLessThanOrEqual(2);
+
+    if (testInfo.project.name === 'phone') {
+      // 390px keeps all six colors on one row.
+      expect(await colorRows()).toEqual([6]);
+
+      // 360px wraps them 3 across, never leaving one color alone.
+      await page.setViewportSize({ width: 360, height: 740 });
+      expect(await colorRows()).toEqual([3, 3]);
+      expect((await actionLines()).every((count) => count === 1)).toBe(true);
+      expect(await savedCentered()).toBeLessThanOrEqual(2);
+    } else {
+      // Tablet shows the six colors 3 across (two even rows).
+      expect(await colorRows()).toEqual([3, 3]);
+    }
+
+    const rows = await colorRows();
+    expect(rows.reduce((sum, count) => sum + count, 0)).toBe(6);
+    expect(rows.every((count) => count > 1)).toBe(true);
   });
 
   test('tab uses a short one-line label with the full name, and action icons match', async ({

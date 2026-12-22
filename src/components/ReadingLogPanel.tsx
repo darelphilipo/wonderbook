@@ -121,11 +121,29 @@ export function ReadingLogPanel() {
           <dl className="parents-log__stats">
             {(
               [
-                ['stories', copy.parents.statStories, summary.stories],
-                ['stars', copy.parents.statStars, summary.stars],
+                [
+                  'stories',
+                  summary.stories === 1
+                    ? copy.parents.statStoriesOne
+                    : copy.parents.statStories,
+                  summary.stories,
+                ],
+                [
+                  'stars',
+                  summary.stars === 1
+                    ? copy.parents.statStarsOne
+                    : copy.parents.statStars,
+                  summary.stars,
+                ],
                 ['cards', copy.parents.statCards, summary.cards],
                 ['drawings', copy.parents.statDrawings, summary.drawings],
-                ['days', copy.parents.statDays, summary.days],
+                [
+                  'days',
+                  summary.days === 1
+                    ? copy.parents.statDaysOne
+                    : copy.parents.statDays,
+                  summary.days,
+                ],
               ] as const
             ).map(([key, label, value]) => (
               <div className="parents-log__stat" key={key} data-parents-stat={key}>

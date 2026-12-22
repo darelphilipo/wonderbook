@@ -1156,7 +1156,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     const expected: Record<string, [string, string]> = {
       stories: [copy.parents.statStories, '2'],
-      stars: [copy.parents.statStars, '1'],
+      stars: [copy.parents.statStarsOne, '1'],
       cards: [copy.parents.statCards, '0'],
       drawings: [copy.parents.statDrawings, '0'],
       days: [copy.parents.statDays, '0'],
@@ -1192,6 +1192,52 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }));
     expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
     await expect(summary).not.toContainText('—');
+
+    await page.goBack();
+    await expect(
+      page.getByRole('dialog', { name: copy.parents.title }),
+    ).toBeHidden();
+  });
+
+  test('reading log uses one-count labels at 1 (T-POLISH18)', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale'] }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.days.v1',
+        JSON.stringify({ version: 1, days: ['2026-12-20'] }),
+      );
+    });
+    await page.goto('/');
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    await unlockParents(page, { gateOpen: true });
+
+    const summary = page.locator('[data-parents-summary]');
+    await expect(summary).toBeVisible();
+    const expected: Record<string, [string, string]> = {
+      stories: [copy.parents.statStoriesOne, '1'],
+      stars: [copy.parents.statStarsOne, '1'],
+      cards: [copy.parents.statCards, '0'],
+      drawings: [copy.parents.statDrawings, '0'],
+      days: [copy.parents.statDaysOne, '1'],
+    };
+    for (const [key, [label, value]] of Object.entries(expected)) {
+      const stat = summary.locator(`[data-parents-stat="${key}"]`);
+      await expect(stat.locator('dt')).toHaveText(label);
+      await expect(stat.locator('dd')).toHaveText(value);
+    }
+    expect(copy.parents.statStoriesOne).toBe('Story read');
+    expect(copy.parents.statStarsOne).toBe('Quiz star');
+    expect(copy.parents.statDaysOne).toBe('Day read');
 
     await page.goBack();
     await expect(

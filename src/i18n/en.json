@@ -289,8 +289,8 @@
         "title": "Deep Diver",
         "hint": "Read 3 longer stories",
         "praise": "You read 3 longer stories!",
-        "unitOne": "longer story",
-        "unitMany": "longer stories"
+        "unitOne": "long story",
+        "unitMany": "long stories"
       },
       "first-drawing": {
         "title": "First Drawing",
@@ -341,8 +341,11 @@
     "statsLabel": "Your numbers",
     "stats": {
       "stories": "Stories read",
+      "storiesOne": "Story read",
       "stars": "Quiz stars",
-      "days": "Days explored"
+      "starsOne": "Quiz star",
+      "days": "Days explored",
+      "daysOne": "Day explored"
     },
     "shelvesTitle": "Shelves",
     "shelfProgress": "{current} of {total}",
@@ -546,10 +549,13 @@
     "summaryTitle": "Badges and Stats",
     "summaryBadges": "{earned} of {total} badges earned",
     "statStories": "Stories read",
+    "statStoriesOne": "Story read",
     "statStars": "Quiz stars",
+    "statStarsOne": "Quiz star",
     "statCards": "Fact cards",
     "statDrawings": "Drawings",
     "statDays": "Days read",
+    "statDaysOne": "Day read",
     "screenTimeTitle": "Screen-Time Timer",
     "screenTimeBody": "Pick a daily reading limit. Extra time you add here works right away.",
     "screenTimeOff": "Off",
