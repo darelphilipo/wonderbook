@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { copy, seedKidMode } from './helpers';
 
 /**
@@ -375,6 +375,315 @@ async function seedSavedDrawing(page: Page): Promise<void> {
       };
     });
   }, PINNED_THUMB);
+}
+
+/**
+ * Seeds one saved Fact Card so My saves has a real entry to check.
+ */
+async function seedSavedCard(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    window.localStorage.setItem(
+      'wonderbook.cards.v1',
+      JSON.stringify({
+        version: 1,
+        cards: [
+          {
+            id: 'card-qa2',
+            title: 'Snow Leopard',
+            size: 2,
+            habitat: 'High mountains',
+            funFact: 'It can leap far across the rocks.',
+            createdAt: 1000,
+          },
+        ],
+      }),
+    );
+  });
+}
+
+/** Shared main-screen checks, reused at 390x844, 360x740 and 1024x768. */
+async function checkExploreRules(
+  page: Page,
+  screen = 'Explore',
+): Promise<Scan> {
+  const result = await scan(page, '.app-shell');
+  expectCleanScreen(result);
+  await expectTapsClear(page, screen);
+  return result;
+}
+
+async function checkTrophiesRules(page: Page): Promise<Scan> {
+  await page.locator('[data-trophies-trigger]').click();
+  const panel = page.locator('[data-trophies-panel]');
+  await expect(panel).toBeVisible();
+  await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
+  const result = await scan(page, '[role="dialog"]');
+  expectCleanScreen(result);
+  expect.soft(result.exits, 'Exactly one exit in My Trophies').toHaveLength(1);
+  await expectTapsClear(page, 'My Trophies');
+  return result;
+}
+
+async function checkNotebookRules(page: Page): Promise<Scan> {
+  await page.locator('[data-tab="notebook"]').first().click();
+  await expect(page.locator('[data-notebook]')).toBeVisible();
+  const result = await scan(page, '.app-shell');
+  expectCleanScreen(result);
+  await expectTapsClear(page, 'Field Notebook');
+  return result;
+}
+
+async function checkStoryRules(page: Page) {
+  await page.locator('[data-article-open]').first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expectTapsClear(page, 'story reader');
+  await expectExitClear(
+    page,
+    'story reader',
+    '[data-reader-back]',
+    '[role="dialog"] .modal__body',
+  );
+  const result = await scan(page, '[role="dialog"]');
+  expectCleanScreen(result);
+  expect.soft(result.exits, 'Exactly one exit in the reader').toHaveLength(1);
+  return dialog;
+}
+
+async function checkMySavesRules(page: Page): Promise<Locator> {
+  const entries = page.locator('[data-notebook-entries-panel]');
+  await expect(entries).toBeVisible();
+  await expect(entries.locator('.entries__card').first()).toBeVisible();
+  const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+  expectCleanScreen(result);
+  expect.soft(result.exits, 'Exactly one exit in My saves').toHaveLength(1);
+  await expectTapsClear(page, 'My saves');
+  return entries;
+}
+
+/** Grids from DESIGN_SYSTEM section 8: badges, notebook colors, paper and the star chart. */
+const BALANCED_GRID_SELECTORS = [
+  '.trophies__grid',
+  '.star-chart__grid',
+  '[data-notebook-colors]',
+  '[data-notebook-papers]',
+];
+
+/**
+ * T-QA4: a grid may stretch a lone last item across the row, but it never
+ * leaves one narrow item alone on its last row.
+ */
+async function expectBalancedGrids(page: Page, screen: string): Promise<void> {
+  const issues = await page.evaluate((selectors) => {
+    const found = new Set<string>();
+    const shown = (el: Element) => {
+      if (el.closest('[inert], [aria-hidden="true"]')) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width <= 2 || r.height <= 2) return false;
+      return el.checkVisibility({
+        opacityProperty: true,
+        visibilityProperty: true,
+      });
+    };
+    const label = (el: Element) =>
+      (el.getAttribute('aria-label') || el.textContent || el.tagName)
+        .trim()
+        .replace(/\s+/g, ' ')
+        .slice(0, 40);
+    for (const selector of selectors) {
+      for (const grid of document.querySelectorAll(selector)) {
+        if (!shown(grid)) continue;
+        const items = [...grid.children].filter(shown);
+        if (items.length <= 1) continue;
+        const tops = items.map((el) => ({
+          el,
+          top: Math.round(el.getBoundingClientRect().top),
+        }));
+        const maxTop = Math.max(...tops.map((item) => item.top));
+        const lastRow = tops
+          .filter((item) => Math.abs(item.top - maxTop) <= 2)
+          .map((item) => item.el);
+        if (lastRow.length !== 1) continue;
+        const gridWidth = grid.getBoundingClientRect().width;
+        const itemWidth = lastRow[0].getBoundingClientRect().width;
+        if (itemWidth < gridWidth - 4) {
+          found.add(
+            `${selector} leaves "${label(lastRow[0])}" alone at ${Math.round(
+              itemWidth,
+            )}px of ${Math.round(gridWidth)}px`,
+          );
+        }
+      }
+    }
+    return [...found];
+  }, BALANCED_GRID_SELECTORS);
+  expect.soft(issues, `Narrow item alone on the last row (${screen})`).toEqual([]);
+}
+
+/**
+ * T-QA4: no button label, title or search hint is cut off by a tiny box.
+ * Horizontally scrolling chip rows are allowed to run past the screen edge.
+ */
+async function expectLabelsFit(page: Page, screen: string): Promise<void> {
+  const issues = await page.evaluate(() => {
+    const found = new Set<string>();
+    const shown = (el: Element) => {
+      if (el.closest('[inert], [aria-hidden="true"]')) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width <= 2 || r.height <= 2) return false;
+      return el.checkVisibility({
+        opacityProperty: true,
+        visibilityProperty: true,
+      });
+    };
+    const label = (el: Element) =>
+      (el.getAttribute('aria-label') || el.textContent || el.tagName)
+        .trim()
+        .replace(/\s+/g, ' ')
+        .slice(0, 50);
+    const inHorizontalScroller = (el: Element) => {
+      for (
+        let node = el.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
+        const style = getComputedStyle(node);
+        if (
+          /(auto|scroll)/.test(style.overflowX) &&
+          node.scrollWidth > node.clientWidth + 1
+        ) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const selectors = [
+      'button',
+      'a[href]',
+      '[role="button"]',
+      '[role="tab"]',
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'legend',
+      'label',
+      '[class*="title"]',
+      '[class*="__name"]',
+      '.shelf-cat__label',
+      '.notebook__label',
+      '.wordmark__name',
+    ].join(', ');
+    for (const el of document.querySelectorAll(selectors)) {
+      if (!shown(el)) continue;
+      if (!(el.textContent ?? '').trim() && !el.matches('input')) continue;
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      if (el.scrollWidth > el.clientWidth + 1) {
+        found.add(
+          `"${label(el)}" is clipped sideways (${
+            el.scrollWidth
+          }px in ${el.clientWidth}px)`,
+        );
+      }
+      if (
+        /(hidden|clip)/.test(style.overflowY) &&
+        el.scrollHeight > el.clientHeight + 1 &&
+        el.matches('button, a[href], [role="button"], [role="tab"]')
+      ) {
+        found.add(
+          `"${label(el)}" is clipped vertically (${
+            el.scrollHeight
+          }px in ${el.clientHeight}px)`,
+        );
+      }
+      if (
+        !inHorizontalScroller(el) &&
+        (box.left < -1 || box.right > window.innerWidth + 1)
+      ) {
+        found.add(`"${label(el)}" sits past the screen edge`);
+      }
+    }
+    for (const input of document.querySelectorAll<HTMLInputElement>(
+      'input[placeholder]',
+    )) {
+      if (!shown(input)) continue;
+      const style = getComputedStyle(input);
+      const probe = document.createElement('span');
+      probe.textContent = input.placeholder;
+      probe.style.position = 'absolute';
+      probe.style.visibility = 'hidden';
+      probe.style.whiteSpace = 'nowrap';
+      probe.style.fontFamily = style.fontFamily;
+      probe.style.fontSize = style.fontSize;
+      probe.style.fontWeight = style.fontWeight;
+      probe.style.letterSpacing = style.letterSpacing;
+      document.body.append(probe);
+      const needed = probe.getBoundingClientRect().width;
+      probe.remove();
+      const contentWidth =
+        input.getBoundingClientRect().width -
+        parseFloat(style.borderLeftWidth) -
+        parseFloat(style.borderRightWidth) -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      if (needed > contentWidth + 0.5) {
+        found.add(
+          `Search hint "${input.placeholder}" needs ${Math.round(
+            needed,
+          )}px but has ${Math.round(contentWidth)}px`,
+        );
+      }
+    }
+    return [...found];
+  });
+  expect.soft(issues, `Cut-off labels (${screen})`).toEqual([]);
+}
+
+const CUT_CHECK_SIZES = [
+  { width: 390, height: 844 },
+  { width: 360, height: 740 },
+];
+
+/** Visit Explore, a story, Notebook, My Trophies and My saves for T-QA4. */
+async function visitMainScreens(
+  page: Page,
+  size: { width: number; height: number },
+  visit: (screen: string) => Promise<void>,
+): Promise<void> {
+  await page.setViewportSize(size);
+  await page.goto('/');
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  const tag = `${size.width}x${size.height}`;
+  await visit(`Explore ${tag}`);
+
+  const dialog = page.getByRole('dialog');
+  await page.locator('[data-article-open]').first().click();
+  await expect(dialog).toBeVisible();
+  await visit(`story ${tag}`);
+  await page.goBack();
+  await expect(dialog).toBeHidden();
+
+  await page.locator('[data-tab="notebook"]').first().click();
+  await expect(page.locator('[data-notebook]')).toBeVisible();
+  await expect(page.locator('[data-notebook]')).toHaveAttribute(
+    'data-notebook-migrated',
+    'true',
+  );
+  await visit(`Notebook ${tag}`);
+
+  await page.locator('[data-trophies-trigger]').click();
+  await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
+  await visit(`My Trophies ${tag}`);
+  await page.goBack();
+  await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+
+  await seedSavedCard(page);
+  await seedSavedDrawing(page);
+  await page.locator('[data-notebook-entries]').click();
+  await expect(page.locator('[data-notebook-entries-panel]')).toBeVisible();
+  await visit(`My saves ${tag}`);
 }
 
 test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
@@ -773,8 +1082,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   });
 
   test('Explore shelf and empty search follow the rules', async ({ page }) => {
-    expectCleanScreen(await scan(page, '.app-shell'));
-    await expectTapsClear(page, 'Explore');
+    await checkExploreRules(page);
 
     // T-ARCH6: the tablet shelf grid rules moved to explore.css unchanged.
     const tablet = (page.viewportSize()?.width ?? 0) >= 900;
@@ -801,8 +1109,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     await page.getByRole('searchbox').fill('xyzzy');
     await expect(page.locator('[data-shelf-empty]')).toBeVisible();
-    expectCleanScreen(await scan(page, '.app-shell'));
-    await expectTapsClear(page, 'empty search');
+    await checkExploreRules(page, 'empty search');
   });
 
   test('same slot keeps the same icon, button and label look (T-STYLE1a)', async ({
@@ -947,16 +1254,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   test('story reader follows the rules, with one exit and a short line length', async ({
     page,
   }) => {
-    await page.locator('[data-article-open]').first().click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await expectTapsClear(page, 'story reader');
-    await expectExitClear(
-      page,
-      'story reader',
-      '[data-reader-back]',
-      '[role="dialog"] .modal__body',
-    );
+    const dialog = await checkStoryRules(page);
 
     // T-QA2: story photo zoom has one exit and every control is tappable.
     await page.locator('[data-reader-photo-open]').click();
@@ -1158,24 +1456,73 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   });
 
   test('My Trophies follows the rules with one exit', async ({ page }) => {
-    await page.locator('[data-trophies-trigger]').click();
-    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
-    await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
-
-    const result = await scan(page, '[role="dialog"]');
-    expectCleanScreen(result);
-    expect.soft(result.exits, 'Exactly one exit in My Trophies').toHaveLength(1);
-    await expectTapsClear(page, 'My Trophies');
+    await checkTrophiesRules(page);
 
     await page.goBack();
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
   });
 
   test('Field Notebook follows the rules', async ({ page }) => {
-    await page.locator('[data-tab="notebook"]').first().click();
-    await expect(page.locator('[data-notebook]')).toBeVisible();
-    expectCleanScreen(await scan(page, '.app-shell'));
-    await expectTapsClear(page, 'Field Notebook');
+    await checkNotebookRules(page);
+  });
+
+  test('main screens keep the rules on a small phone at 360x740 (T-QA4)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    await checkExploreRules(page, 'Explore 360x740');
+
+    const dialog = await checkStoryRules(page);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    await checkTrophiesRules(page);
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+
+    await checkNotebookRules(page);
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await seedSavedCard(page);
+    await seedSavedDrawing(page);
+    await page.locator('[data-notebook-entries]').click();
+    await checkMySavesRules(page);
+    await page.goBack();
+    await expect(page.locator('[data-notebook-entries-panel]')).toBeHidden();
+  });
+
+  test('badges, colors, paper and star charts keep balanced rows (T-QA4)', async ({
+    page,
+  }, testInfo) => {
+    const sizes =
+      testInfo.project.name === 'phone'
+        ? CUT_CHECK_SIZES
+        : [{ width: 1024, height: 768 }];
+    for (const size of sizes) {
+      await visitMainScreens(page, size, (screen) =>
+        expectBalancedGrids(page, screen),
+      );
+    }
+  });
+
+  test('button labels, titles and search hints are never cut off (T-QA4)', async ({
+    page,
+  }, testInfo) => {
+    const sizes =
+      testInfo.project.name === 'phone'
+        ? CUT_CHECK_SIZES
+        : [{ width: 1024, height: 768 }];
+    for (const size of sizes) {
+      await visitMainScreens(page, size, (screen) =>
+        expectLabelsFit(page, screen),
+      );
+    }
   });
 
   test('both fact card sheets keep exactly one exit', async ({ page }) => {
@@ -1353,24 +1700,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   test('My stamps, My saves and the drawing preview follow the rules', async ({
     page,
   }) => {
-    await page.evaluate(() => {
-      window.localStorage.setItem(
-        'wonderbook.cards.v1',
-        JSON.stringify({
-          version: 1,
-          cards: [
-            {
-              id: 'card-qa2',
-              title: 'Snow Leopard',
-              size: 2,
-              habitat: 'High mountains',
-              funFact: 'It can leap far across the rocks.',
-              createdAt: 1000,
-            },
-          ],
-        }),
-      );
-    });
+    await seedSavedCard(page);
     await page.locator('[data-tab="notebook"]').first().click();
     await expect(page.locator('[data-notebook]')).toHaveAttribute(
       'data-notebook-migrated',
@@ -1397,18 +1727,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     // My saves: saved card and drawing, one Back exit, every control tappable.
     await page.locator('[data-notebook-entries]').click();
-    const entries = page.locator('[data-notebook-entries-panel]');
-    await expect(entries).toBeVisible();
+    const entries = await checkMySavesRules(page);
     await expect(page.locator('[data-entry-card="card-qa2"]')).toBeVisible();
-    const entriesResult = await scan(
-      page,
-      '[role="dialog"][aria-modal="true"]',
-    );
-    expectCleanScreen(entriesResult);
-    expect
-      .soft(entriesResult.exits, 'Exactly one exit in My saves')
-      .toHaveLength(1);
-    await expectTapsClear(page, 'My saves');
 
     // Saved drawing preview: one Back exit and every control is tappable.
     await page.locator('[data-entry-drawing-open="page-qa2"]').click();
