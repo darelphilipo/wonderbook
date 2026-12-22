@@ -91,6 +91,9 @@
 - **Every Kid Control Is 56px:** Secondary and tiny-looking controls too (search clear, close, swatches, steppers). Visually smaller icons sit inside a 56px hit area.
 - **Plus Goes Up:** In an up-and-down stepper, `+` is on top and `-` is below the value. In a side-by-side stepper, `-` is on the left and `+` is on the right.
 - **Group by Purpose:** Filters sit with filters (categories, favorites). Shortcuts and activities (Surprise Me, Days Old, future mini-activities) sit in their own row or card, never mixed into the filter row.
+- **Pictures Open Things:** When a card has a photo, a title and one button, tapping the photo or title does the same as the button.
+- **Every Switch Goes Both Ways:** When a kid changes how something looks or reads (longer story, filter, paper), the way back is in the same place and easy to see.
+- **Say Why:** A search result, pick or suggestion shows a short reason a kid can understand, and the reason never names the story that is already open.
 - **Chrome Is Quieter Than Content:** The header, rail, sound and lock buttons never use the brightest color on the screen. Bright gold is reserved for the primary button.
 - **One Rex Per Screen:** At most one mascot per screen, only at moments that matter (empty states, celebrations, one teaching moment per story).
 
