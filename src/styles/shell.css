@@ -51,6 +51,16 @@
   color: var(--ink-on-header);
 }
 
+/* T-FIX55: a one-step tint flip on the bars gives Android WebView a real
+   background change to paint after a long Explore page goes away. */
+.topbar[data-repaint='b'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-header-raised) 99%, var(--ink-on-header)),
+    var(--bg-header)
+  );
+}
+
 .wordmark {
   display: flex;
   align-items: center;
@@ -487,6 +497,10 @@
   border-top: 2px solid var(--border-card);
   background: var(--surface-raised);
   box-shadow: 0 -10px 26px rgba(58, 46, 24, 0.12);
+}
+
+.tabbar[data-repaint='b'] {
+  background: color-mix(in srgb, var(--surface-raised) 99%, var(--ink-primary));
 }
 
 .tabbar__button {

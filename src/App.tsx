@@ -38,6 +38,7 @@ import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
 import { TimeUp } from './components/TimeUp';
+import { useBarRepaint } from './hooks/useBarRepaint';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { useReadingTime } from './hooks/useReadingTime';
 import { copy, format } from './i18n';
@@ -79,6 +80,7 @@ export default function App() {
   const [preferences, setPreferences] =
     useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
+  const barRepaint = useBarRepaint(activeTab);
   const [parentsOpen, setParentsOpen] = useState(false);
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
@@ -428,7 +430,7 @@ export default function App() {
         {copy.app.skipToContent}
       </a>
 
-      <header className="topbar">
+      <header className="topbar" data-repaint={barRepaint}>
         <div className="wordmark">
           <span
             className="wordmark__mark wb-medallion wb-medallion--brass"
@@ -609,7 +611,7 @@ export default function App() {
         </section>
       </main>
 
-      <TabBar activeTab={tabId} onChange={changeTab} />
+      <TabBar activeTab={tabId} onChange={changeTab} repaint={barRepaint} />
 
       {trophiesOpen && <MyTrophies onClose={closeTrophies} />}
       {parentsOpen && (

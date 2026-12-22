@@ -91,6 +91,174 @@ test.describe('WonderBook app shell', () => {
     await expect(page.locator('[data-back-hint]')).toBeVisible();
   });
 
+  test('repaints both bars after each tab switch without moving layout, focus or scroll', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const topbar = page.locator('.topbar');
+    const tabbar = page.locator('.tabbar');
+    const notebookTab = tabbar.locator('[data-tab="notebook"]');
+    const exploreTab = tabbar.locator('[data-tab="explore"]');
+
+    await expect(topbar).toHaveAttribute('data-repaint', 'a');
+    await expect(tabbar).toHaveAttribute('data-repaint', 'a');
+
+    const boxOf = async (locator: Locator) => {
+      const box = await locator.boundingBox();
+      expect(box).not.toBeNull();
+      return { width: box!.width, height: box!.height };
+    };
+    const topbarSize = await boxOf(topbar);
+    const tabbarSize = await boxOf(tabbar);
+    const notebookSize = await boxOf(notebookTab);
+    const exploreSize = await boxOf(exploreTab);
+
+    // Scroll Explore down so the switch has a real scroll place to keep.
+    const scrolledTo = await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+
+    // Watch both bars so a quick first flip plus the 250ms flip are both seen.
+    await page.evaluate(() => {
+      type BarRecord = {
+        topbar: string[];
+        tabbar: string[];
+        backgrounds: string[];
+      };
+      const record: BarRecord = {
+        topbar: [],
+        tabbar: [],
+        backgrounds: [],
+      };
+      (
+        window as unknown as { __repaintRecord?: BarRecord }
+      ).__repaintRecord = record;
+      const remember = (node: Element, bar: 'topbar' | 'tabbar') => {
+        const value = node.getAttribute('data-repaint') ?? '';
+        if (record[bar][record[bar].length - 1] !== value) {
+          record[bar].push(value);
+        }
+        const style = getComputedStyle(node);
+        const background =
+          bar === 'topbar'
+            ? style.backgroundImage
+            : style.backgroundColor;
+        const tag = `${bar}:${value}:${background}`;
+        if (!record.backgrounds.includes(tag)) {
+          record.backgrounds.push(tag);
+        }
+      };
+      const top = document.querySelector('.topbar');
+      const tab = document.querySelector('.tabbar');
+      if (top) remember(top, 'topbar');
+      if (tab) remember(tab, 'tabbar');
+      const observer = new MutationObserver(() => {
+        if (top) remember(top, 'topbar');
+        if (tab) remember(tab, 'tabbar');
+      });
+      if (top) {
+        observer.observe(top, {
+          attributes: true,
+          attributeFilter: ['data-repaint'],
+        });
+      }
+      if (tab) {
+        observer.observe(tab, {
+          attributes: true,
+          attributeFilter: ['data-repaint'],
+        });
+      }
+    });
+
+    const resetRecord = () =>
+      page.evaluate(() => {
+        const record = (
+          window as unknown as {
+            __repaintRecord?: {
+              topbar: string[];
+              tabbar: string[];
+              backgrounds: string[];
+            };
+          }
+        ).__repaintRecord;
+        if (!record) return;
+        record.topbar = [];
+        record.tabbar = [];
+        record.backgrounds = [];
+      });
+
+    const readRecord = () =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as {
+              __repaintRecord?: {
+                topbar: string[];
+                tabbar: string[];
+                backgrounds: string[];
+              };
+            }
+          ).__repaintRecord,
+      );
+
+    const expectRepaintFlip = async () => {
+      await expect
+        .poll(async () => {
+          const record = await readRecord();
+          return {
+            topbar: record?.topbar ?? [],
+            tabbar: record?.tabbar ?? [],
+          };
+        })
+        .toEqual({ topbar: ['b', 'a'], tabbar: ['b', 'a'] });
+    };
+
+    // Explore -> Notebook: both bars repaint, focus stays on the tapped tab.
+    await resetRecord();
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(notebookTab).toBeFocused();
+    await expectRepaintFlip();
+    expect(await boxOf(topbar)).toEqual(topbarSize);
+    expect(await boxOf(tabbar)).toEqual(tabbarSize);
+    expect(await boxOf(notebookTab)).toEqual(notebookSize);
+    expect(await boxOf(exploreTab)).toEqual(exploreSize);
+
+    const backgrounds = (await readRecord())?.backgrounds ?? [];
+    const backgroundOf = (prefix: string) =>
+      backgrounds.find((tag) => tag.startsWith(prefix));
+    const topA = backgroundOf('topbar:a:');
+    const topB = backgroundOf('topbar:b:');
+    const tabA = backgroundOf('tabbar:a:');
+    const tabB = backgroundOf('tabbar:b:');
+    expect(topA && topB && tabA && tabB).toBeTruthy();
+    expect(topA).not.toBe(topB);
+    expect(tabA).not.toBe(tabB);
+
+    // Notebook -> Explore: repaint again, scroll place and focus are kept.
+    await resetRecord();
+    await exploreTab.click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(exploreTab).toBeFocused();
+    await expectRepaintFlip();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(scrolledTo);
+    expect(await boxOf(topbar)).toEqual(topbarSize);
+    expect(await boxOf(tabbar)).toEqual(tabbarSize);
+    expect(await boxOf(exploreTab)).toEqual(exploreSize);
+
+    // Coming back to the screen repaints both bars the same way.
+    await resetRecord();
+    await page.evaluate(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expectRepaintFlip();
+  });
+
   test('sound-on button uses a dark speaker icon on calmer brass', async ({
     page,
   }) => {
