@@ -5186,6 +5186,9 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf.locator('[data-shelf-results]')).toHaveText(
       format(copy.explore.results, { count: 25 }),
     );
+    // T-FIX53: fact-only matches swap their hook for a matching sentence
+    // after the index loads; wait for that layout before reading the scroll.
+    await expect(shelf.locator('[data-search-match]').first()).toBeVisible();
     const searchScroll = await scrollToEnd();
     expect(searchScroll).toBeGreaterThan(0);
     await notebookTab.click();

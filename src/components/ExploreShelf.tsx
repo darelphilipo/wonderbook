@@ -219,24 +219,6 @@ export function ExploreShelf({
     searchAttempt,
   );
 
-  // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
-  // where the kid left it, and returning from a story keeps the opened card
-  // at the same height even when the Picked for you row changes height.
-  // T-FIX49: with search words restored, wait for the search index so the
-  // scroll target lands on the full result list instead of a shorter fallback.
-  const restoredScrollRef = useRef(false);
-  useLayoutEffect(() => {
-    if (restoredScrollRef.current) return;
-    if (searchQueryOn && !searchSettled) return;
-    restoredScrollRef.current = true;
-    restoreExploreScroll();
-  }, [searchQueryOn, searchSettled]);
-
-  useEffect(() => {
-    if (!restoredScrollRef.current) return;
-    clearStoryAnchor();
-  }, [searchQueryOn, searchSettled]);
-
   const matchedResults = useMemo(
     () =>
       filterArticleMatches({
@@ -322,6 +304,28 @@ export function ExploreShelf({
 
   const matchLines =
     matchState.key === matchKey ? matchState.lines : null;
+
+  // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
+  // where the kid left it, and returning from a story keeps the opened card
+  // at the same height even when the Picked for you row changes height.
+  // T-FIX49: with search words restored, wait for the search index so the
+  // scroll target lands on the full result list instead of a shorter fallback.
+  // T-FIX53: also wait for the matching sentences, since swapping a hook for
+  // a sentence changes card heights and would shift the restored scroll.
+  const restoredScrollRef = useRef(false);
+  const matchLinesWaiting =
+    searchQueryOn && matchCandidates.length > 0 && matchLines === null;
+  useLayoutEffect(() => {
+    if (restoredScrollRef.current) return;
+    if (searchQueryOn && (!searchSettled || matchLinesWaiting)) return;
+    restoredScrollRef.current = true;
+    restoreExploreScroll();
+  }, [searchQueryOn, searchSettled, matchLinesWaiting, matchLines]);
+
+  useEffect(() => {
+    if (!restoredScrollRef.current) return;
+    clearStoryAnchor();
+  }, [searchQueryOn, searchSettled, matchLinesWaiting, matchLines]);
 
   // T-POLISH8b: Picked for you waits for a first read or heart, skips Today's
   // Discovery, and only shows cards with a real reason from the kid's trail.

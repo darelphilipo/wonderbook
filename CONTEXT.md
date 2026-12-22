@@ -37,7 +37,7 @@
 - **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen cards, edge fade.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts on I read it!
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
-- **Search:** Index on first focus; starts 3+; 1-typo 4+ `fuzzyFields`; shelf starts. Body/fact/glossary-only hits show a bold-word sentence (first 10, `searchMatch.ts`), hook until loaded.
+- **Search:** Index on first focus; 3+; 1-typo 4+ `fuzzyFields`; shelf starts. Text-only hits show bold sentence (first 10, `searchMatch.ts`); restore waits for it.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason says Goes well for open story.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + sound.

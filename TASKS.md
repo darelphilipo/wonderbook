@@ -72,7 +72,7 @@
 - [x] **T-POLISH18:** Notebook two action rows, 1-line labels, colors 6/390 and 3/360+tablet; tablet Saved centered; lone last badge fills row; 1-count + long story copy; tests pass.
 - [x] **T-POLISH17:** Phone Explore puts Surprise Me beside search, My favorites chip after All, hides count, 16:9 cards, edge fade, full name at 360px; dual-viewport tests pass.
 - [x] **T-FIX50:** Empty gate submits ignored; reset clears drawings first and stops on error; midnight first taps open stories; CreditsPanel lazy; parents spec 60 pass.
-- [x] **T-FIX49:** Explore keeps shelf, My favorites and search words across tab switch; Surprise Me keeps other-shelf shown ids; dual-viewport + seeded tests pass.
+- [x] **T-FIX49:** Explore keeps shelf, My favorites and search words across tab switch; restore waits for match sentences; Surprise Me keeps shown ids; tests pass.
 - [x] **T-ARCH7:** Split Welcome card and Explore search/empty help into `WelcomeCard.tsx` and `ExploreSearch.tsx`; ExploreShelf now 754 lines; smoke and explore pass.
 - [x] **T-FIX48:** Card limit 300 and drawing limit 200 refuse new saves with a short full note and never trim; failed card save removes its new drawing; notebook spec passes.
 - [x] **T-FIX47:** Keep drawing now saves the canvas first, writes the draft, keeps card-used pages and stops on error; New page is off when empty; blocked storage says not saved.
