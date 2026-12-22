@@ -414,6 +414,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(nameBox.height).toBeLessThanOrEqual(28);
     expect(await page.locator('.wordmark__tagline').count()).toBe(0);
     expect(await page.getByText('A guide for curious kids').count()).toBe(0);
+    const star = page.locator('[data-trophies-trigger]');
+    const starBox = (await star.boundingBox())!;
+    expect(starBox.x - (nameBox.x + nameBox.width)).toBeGreaterThanOrEqual(6);
 
     // Star, sound and lock stay 56px controls on one row.
     const controls = [
@@ -630,6 +633,143 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         })),
       )
       .toEqual({ before: '1', after: '0' });
+  });
+
+  test('Explore fits small phones and keeps both words from 360 up (T-POLISH20a)', async ({
+    page,
+  }, testInfo) => {
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = page.locator('#explore-search');
+    await expect(search).toHaveValue('');
+    if (testInfo.project.name === 'phone') {
+      await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
+    }
+    await page.evaluate(() => document.fonts?.ready);
+
+    const waitFrames = () =>
+      page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+
+    const measure = () =>
+      page.evaluate(() => {
+        const rect = (el: Element) => {
+          const r = el.getBoundingClientRect();
+          return {
+            left: r.left,
+            top: r.top,
+            right: r.right,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+          };
+        };
+        const input = document.querySelector<HTMLInputElement>('#explore-search')!;
+        const inputStyle = getComputedStyle(input);
+        const probe = document.createElement('span');
+        probe.textContent = input.placeholder;
+        probe.style.position = 'absolute';
+        probe.style.visibility = 'hidden';
+        probe.style.whiteSpace = 'nowrap';
+        probe.style.fontFamily = inputStyle.fontFamily;
+        probe.style.fontSize = inputStyle.fontSize;
+        probe.style.fontWeight = inputStyle.fontWeight;
+        probe.style.letterSpacing = inputStyle.letterSpacing;
+        document.body.append(probe);
+        const placeholderWidth = probe.getBoundingClientRect().width;
+        probe.remove();
+        const inputContentWidth =
+          input.getBoundingClientRect().width -
+          parseFloat(inputStyle.borderLeftWidth) -
+          parseFloat(inputStyle.borderRightWidth) -
+          parseFloat(inputStyle.paddingLeft) -
+          parseFloat(inputStyle.paddingRight);
+        const name = document.querySelector('.wordmark__name')!;
+        const nameStyle = getComputedStyle(name);
+        const nameBox = name.getBoundingClientRect();
+        const surprise = document.querySelector('[data-surprise-me]')!;
+        const surpriseLabel = surprise.querySelector('span')!;
+        const surpriseStyle = getComputedStyle(surpriseLabel);
+        const surpriseBox = surprise.getBoundingClientRect();
+        const icon = surprise.querySelector('svg')!.getBoundingClientRect();
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          topbar: rect(document.querySelector('.topbar')!),
+          mark: rect(document.querySelector('.wordmark__mark')!),
+          actions: rect(document.querySelector('.topbar__actions')!),
+          nameVisible:
+            nameStyle.display !== 'none' &&
+            nameBox.width > 0 &&
+            nameBox.height > 0,
+          nameRight: nameBox.right,
+          starLeft: rect(document.querySelector('[data-trophies-trigger]')!).left,
+          surprise: {
+            left: surpriseBox.left,
+            right: surpriseBox.right,
+            top: surpriseBox.top,
+            width: surpriseBox.width,
+            height: surpriseBox.height,
+          },
+          surpriseLabelVisible:
+            surpriseStyle.display !== 'none' &&
+            surpriseLabel.getBoundingClientRect().width > 0,
+          surpriseText: surpriseLabel.textContent?.trim() ?? '',
+          surpriseAria: surprise.getAttribute('aria-label'),
+          icon: { width: icon.width, height: icon.height },
+          search: rect(document.querySelector('.shelf__search')!),
+          placeholderWidth,
+          inputContentWidth,
+        };
+      });
+
+    const phone = testInfo.project.name === 'phone';
+    const sizes = phone
+      ? [
+          { width: 390, height: 844 },
+          { width: 360, height: 740 },
+          { width: 345, height: 740 },
+        ]
+      : [{ width: 1024, height: 768 }];
+
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      await waitFrames();
+      const view = await measure();
+      const label = `${size.width}x${size.height}`;
+      expect(view.overflow, label).toBeLessThanOrEqual(1);
+      expect(view.placeholderWidth, label).toBeLessThanOrEqual(
+        view.inputContentWidth + 0.5,
+      );
+      expect(view.mark.left, label).toBeGreaterThanOrEqual(view.topbar.left);
+      expect(view.mark.right, label).toBeLessThanOrEqual(view.actions.left);
+      expect(view.actions.right, label).toBeLessThanOrEqual(
+        view.topbar.right + 0.5,
+      );
+      expect(view.surprise.height, label).toBeGreaterThanOrEqual(56);
+      expect(view.surprise.width, label).toBeGreaterThanOrEqual(56);
+      expect(view.surprise.right, label).toBeLessThanOrEqual(size.width);
+      if (phone) {
+        expect(Math.abs(view.surprise.top - view.search.top), label).toBeLessThan(1);
+        expect(view.surprise.left, label).toBeGreaterThanOrEqual(view.search.right);
+      }
+      expect(view.surpriseAria, label).toBe(copy.explore.surpriseMe);
+      expect(view.surpriseText, label).toBe(copy.explore.surpriseMe);
+      if (size.width < 360) {
+        expect(view.nameVisible, label).toBe(false);
+        expect(view.surpriseLabelVisible, label).toBe(false);
+        expect(Math.round(view.surprise.width), label).toBe(56);
+        expect(Math.round(view.surprise.height), label).toBe(56);
+        expect(view.icon.width, label).toBeGreaterThanOrEqual(20);
+        expect(view.icon.height, label).toBeGreaterThanOrEqual(20);
+      } else {
+        expect(view.nameVisible, label).toBe(true);
+        expect(view.surpriseLabelVisible, label).toBe(true);
+        expect(view.starLeft - view.nameRight, label).toBeGreaterThanOrEqual(6);
+      }
+    }
   });
 
   test('Explore shelf and empty search follow the rules', async ({ page }) => {

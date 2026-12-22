@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-POLISH20a (Explore on Small Phones):** Do after T-FIX51. Below 360px wide (a 360px phone with a larger display size in Android settings) the WonderBook name runs under the star button and the `Find a story` hint is cut. Below 360px hide the name again and show `Surprise me` as its icon only, 56px, with the same `aria-label`. At 360px and wider keep both words, with at least 6px between the name and the star. Test in `e2e/`: at 345x740 no text is cut or covered.
 - [ ] **T-POLISH20b (Picked Chip & Picked Row):** Do after T-FIX51. (1) The picked shelf chip can be off the screen: coming back from the Notebook to Dinosaurs shows the row at its start. When Explore opens and when the shelf changes, scroll the picked chip fully into view inside its row only, never moving the page. (2) Hide the scroll bar on the Picked for you row the same way as the shelf row, with the same edge fade, sharing one hook or component. Tests in `e2e/`: on phone the picked Dinosaurs chip is fully in view after a tab switch and the scroll place is kept.
 - [ ] **T-POLISH20c (Quiz Stays on Question):** Do after T-FIX51. Moving between the shorter and longer story starts the Quick quiz again at question 1. Keep the question number and answers of that story while it stays open, unless its longer version has other questions. Test in `e2e/`: the quiz stays on question 2 after a switch.
 - [ ] **T-QA4 (Design Check on Small Phones):** Do after T-POLISH17 and T-POLISH18. DESIGN_SYSTEM section 8 says every screen is checked at 360x740, but `e2e/design-rules.spec.ts` never uses that size. In the phone project, run its existing checks for the main screens (Explore, a story, Notebook, My Trophies, My saves) at 360x740 as well, sharing the same helper functions. Add two checks at 390x844, 360x740 and 1024x768: no grid of badges, colors, paper or star charts has one narrow item alone on its last row, and no button label, title or search hint is cut off. Fix small layout problems it finds; add a new task for anything bigger. Keep the added time under 30 seconds.
@@ -61,6 +60,7 @@
 
 ## Done
 
+- [x] **T-POLISH20a:** Below 360px Explore hides the name and shows a 56px icon-only Surprise me; at 360px+ both words fit with a 6px header gap; 345x740 test passes.
 - [x] **T-POLISH20d:** Fact Card form preview and My saves card picture now paint tall-drawing letterbox sides in the drawing's own paper color; dual-viewport notebook tests pass.
 - [x] **T-FIX54c:** Days Old steppers repeat faster on hold, stop on release/leave/edge, and a tap still moves one step; dual-viewport tests pass.
 - [x] **T-FIX54b:** Phone Saved note now pins just above the tab bar for 6 seconds after New page; dual-viewport notebook tests pass.

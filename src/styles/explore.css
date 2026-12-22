@@ -545,6 +545,23 @@
   }
 }
 
+/* T-POLISH20a: below 360px Surprise me becomes one 56px icon button so the
+   search hint still has room for all its words. */
+@media (max-width: 359px) {
+  .shelf__search-row .shelf__surprise {
+    width: var(--tap);
+    min-width: var(--tap);
+    height: var(--tap);
+    min-height: var(--tap);
+    padding: 0;
+    gap: 0;
+  }
+
+  .shelf__search-row .shelf__surprise span {
+    display: none;
+  }
+}
+
 /* T-FIX14: phones keep each pick about 100px tall, as a photo thumb beside the
    title and reason, so the first story card still peeks above the tab bar. */
 @media (max-width: 599px) {

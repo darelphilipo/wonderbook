@@ -139,6 +139,7 @@ export function ExploreControls({
       type="button"
       className="wb-btn wb-btn--ghost shelf__surprise"
       data-surprise-me
+      aria-label={copy.explore.surpriseMe}
       onClick={onSurprise}
     >
       <Shuffle weight="duotone" aria-hidden="true" focusable="false" />
