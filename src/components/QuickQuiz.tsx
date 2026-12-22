@@ -45,10 +45,13 @@ export function QuickQuiz({
   articleId,
   questions,
   onStarEarned,
+  onQuizFinished,
 }: {
   articleId: string;
   questions: QuizQuestion[];
   onStarEarned?: () => void;
+  /** T-FIX54a: check for earned badges right after the last answer. */
+  onQuizFinished?: () => void;
 }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -76,6 +79,8 @@ export function QuickQuiz({
       earnStar(articleId);
       // T-FIX22: refresh the header star right away, while the story is open.
       onStarEarned?.();
+      // T-FIX54a: check badges right after the last answer is done.
+      onQuizFinished?.();
       // T-SOUND1b: the star unlock is the one big win in a story, so play
       // the celebration earcon instead of a plain tap.
       playSound('celebration');

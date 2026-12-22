@@ -100,6 +100,8 @@ type ExploreShelfProps = {
   onReadingBlocked: () => boolean;
   /** T-FIX22: lets the header star update while a story stays open. */
   onStarEarned?: () => void;
+  /** T-FIX54a: check for earned badges right after a quiz or fact card. */
+  onProgressChange?: () => void;
   requestedArticleId: string | null;
   onRequestHandled: () => void;
   discoveryId: string;
@@ -118,6 +120,7 @@ export function ExploreShelf({
   onReadingChange,
   onReadingBlocked,
   onStarEarned,
+  onProgressChange,
   requestedArticleId,
   onRequestHandled,
   discoveryId,
@@ -742,6 +745,7 @@ export function ExploreShelf({
             onMarkScholarRead={recordScholarRead}
             onOpenArticle={openNextArticle}
             onStarEarned={onStarEarned}
+            onProgressChange={onProgressChange}
             onClose={stepBackArticle}
           />
         </ErrorBoundary>

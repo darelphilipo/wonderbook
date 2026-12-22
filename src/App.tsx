@@ -543,6 +543,7 @@ export default function App() {
               onReadingChange={handleShelfReading}
               onReadingBlocked={forceTimeUp}
               onStarEarned={syncStarCount}
+              onProgressChange={refreshBadges}
               requestedArticleId={discoveryRequest}
               onRequestHandled={clearDiscoveryRequest}
               discoveryId={discovery.id}

@@ -5501,6 +5501,15 @@ test.describe('WonderBook explore feature', () => {
     await expect(savedStatus).toBeVisible();
     await expect(savedStatus).toHaveText(copy.explore.factCardSaved);
 
+    // T-FIX54a: the First Card badge shows over the story after the form closes.
+    const firstCardBadge = page.locator(
+      '[data-badge-celebration="first-card"]',
+    );
+    await expect(firstCardBadge).toBeVisible();
+    await expect(reader).toBeVisible();
+    await firstCardBadge.locator('[data-badge-dismiss]').click();
+    await expect(firstCardBadge).toHaveCount(0);
+
     // The card lands in the same local store the Field Notebook reads.
     const cards = await page.evaluate(() => {
       const raw = window.localStorage.getItem('wonderbook.cards.v1');
@@ -5735,6 +5744,13 @@ test.describe('WonderBook explore feature', () => {
     expect(cards).toHaveLength(1);
     expect(cards[0].speed).toBeUndefined();
     expect(cards[0].photo).toBe('saturn-rings.webp');
+
+    const firstCardBadge = page.locator(
+      '[data-badge-celebration="first-card"]',
+    );
+    await expect(firstCardBadge).toBeVisible();
+    await firstCardBadge.locator('[data-badge-dismiss]').click();
+    await expect(firstCardBadge).toHaveCount(0);
 
     const openNotebookSaves = async () => {
       await page
@@ -7161,6 +7177,83 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
+  test('First Star card shows over the story right after the quiz and Back keeps the story open', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const quiz = reader.locator('[data-reader-quiz]');
+    const badge = page.locator('[data-badge-celebration="first-star"]');
+    const questions = whale.quiz!;
+
+    for (let index = 0; index < questions.length; index += 1) {
+      // No badge card shows while a question is still waiting for an answer.
+      await expect(badge).toHaveCount(0);
+      const question = questions[index];
+      await quiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      if (index < questions.length - 1) {
+        await expect(badge).toHaveCount(0);
+        await quiz.locator('[data-quiz-next]').click();
+      }
+    }
+
+    await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expect(reader).toBeVisible();
+
+    // Back closes only the First Star card and leaves the story open.
+    await page.goBack();
+    await expect(badge).toHaveCount(0);
+    await expect(reader).toBeVisible();
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('First Card badge waits for the story fact card form to close and Back keeps the story open', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-make-fact-card]').click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+    const badge = page.locator('[data-badge-celebration="first-card"]');
+    await expect(badge).toHaveCount(0);
+
+    await cardDialog.locator('[data-story-fact-card-save]').click();
+    await expect(cardDialog).toBeHidden();
+    await expect(badge).toBeVisible();
+    await expect(reader).toBeVisible();
+
+    // Back closes only the badge card and leaves the story open.
+    await page.goBack();
+    await expect(badge).toHaveCount(0);
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('only uncelebrated earned badges wait for a card', () => {
     const report = evaluateBadges(
       calculateProgress({
@@ -7925,7 +8018,14 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     expect(retryBox).not.toBeNull();
     expect(retryBox!.height).toBeGreaterThanOrEqual(56);
 
-    // One Back closes the reader instead of leaving the app.
+    // T-FIX54a: First Star shows over the story; Back closes only the card.
+    const starBadge = page.locator('[data-badge-celebration="first-star"]');
+    await expect(starBadge).toBeVisible();
+    await page.goBack();
+    await expect(starBadge).toHaveCount(0);
+    await expect(reader).toBeVisible();
+
+    // One more Back closes the reader instead of leaving the app.
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
@@ -7982,6 +8082,10 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(trigger).toHaveAttribute('aria-label', copy.trophies.openOne);
     await expect(trigger).toHaveAccessibleName(copy.trophies.openOne);
 
+    const firstStar = page.locator('[data-badge-celebration="first-star"]');
+    await expect(firstStar).toBeVisible();
+    await firstStar.locator('[data-badge-dismiss]').click();
+    await expect(firstStar).toHaveCount(0);
     await page.goBack();
     await expect(firstReader).toBeHidden();
 
@@ -8092,6 +8196,12 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(
       quiz.locator('[data-quiz-done] [data-rex-pose="celebrating"]'),
     ).toHaveCount(1);
+
+    // T-FIX54a: dismiss the First Star card before retrying the quiz.
+    const starBadge = page.locator('[data-badge-celebration="first-star"]');
+    await expect(starBadge).toBeVisible();
+    await starBadge.locator('[data-badge-dismiss]').click();
+    await expect(starBadge).toHaveCount(0);
 
     await quiz.locator('[data-quiz-retry]').click();
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(

@@ -70,6 +70,8 @@ type ArticleReaderProps = {
   onMarkScholarRead: (id: string) => void;
   onOpenArticle: (id: string) => void;
   onStarEarned?: () => void;
+  /** T-FIX54a: check for earned badges right after a quiz or fact card. */
+  onProgressChange?: () => void;
   onClose: () => void;
 };
 
@@ -85,6 +87,7 @@ export function ArticleReader({
   onMarkScholarRead,
   onOpenArticle,
   onStarEarned,
+  onProgressChange,
   onClose,
 }: ArticleReaderProps) {
   crashIfRequested('story');
@@ -423,6 +426,7 @@ export function ArticleReader({
             articleId={article.id}
             questions={quizQuestions}
             onStarEarned={onStarEarned}
+            onQuizFinished={onProgressChange}
           />
         )}
 
@@ -528,7 +532,10 @@ export function ArticleReader({
           article={article}
           story={story}
           onClose={() => setFactCardOpen(false)}
-          onSaved={() => setFactCardSaved(true)}
+          onSaved={() => {
+            setFactCardSaved(true);
+            onProgressChange?.();
+          }}
         />
       )}
 

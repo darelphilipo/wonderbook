@@ -48,8 +48,8 @@
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, credits, privacy, reset (drawings first).
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
 - **Reading Log & Timer:** `forceTimeUp` is true only while over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
-- **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link (validator).
-- **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
-- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; Welcome refreshes.
+- **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link.
+- **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware.
+- **Progress & Trophies:** `visibleBadges()` 17; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; quiz/card badges.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` reads in `src/`.
