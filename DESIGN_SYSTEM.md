@@ -97,7 +97,7 @@
 ## 8. Tablet Layout Rules (1024x768 and Wider)
 - **Stories Are Pages, Not Pop-ups:** A story opens as a full page (phone) or fills the content area beside the rail (tablet). Pop-up dialogs are only for small choices, like the parent gate or a confirm.
 - **Use the Width on Purpose:** Every tablet layout either splits into panes (Explore list + story, notebook tools + canvas) or caps its content width. Never just stretch the phone layout.
-- **No Orphans or Holes:** Grids never leave an empty cell or a single wrapped item (for example 3 quiz answers go in 1 column or 3 across, never a 2x2 with a hole; swatch rows divide evenly).
+- **No Orphans or Holes:** Grids never leave an empty cell or a single wrapped item (for example 3 quiz answers go in 1 column or 3 across, never a 2x2 with a hole; swatch rows divide evenly). This holds on phones too, and for any number of items: when a grid can grow (badges, shelves), an item alone on the last row stretches to fill it. Never add an item just to even out a row.
 - **Header Spans the Top:** The walnut header runs the full width, above the left navigation rail.
 - **Check Three Sizes:** Every UI change is looked at on a small phone (360x740), a phone (390x844) and a tablet (1024x768) before it ships. Many Android phones are 360px wide.
 
@@ -117,15 +117,15 @@
 ## 11. Fit & Alignment Rules (Every Size)
 - **Nothing Overlaps:** Text never runs under a button, badge, photo or Rex. If it does not fit, the layout changes; the text never gets covered.
 - **Stack Before You Squeeze:** Below 400px wide, a row with text and a button stacks (text on top, full-width button below). Never shrink text or crush a photo to keep things side by side.
-- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens.
+- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. The WonderBook name always shows, at 360px too. A row that scrolls sideways fades at each edge that has more to see.
 - **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column.
 - **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the `:active` 3D press is the feedback.
-- **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar.
+- **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar. When a tap makes a next step appear (such as the quiz Next button), scroll it into view above the bottom bar.
 - **Slim Chrome:** The header stays at most 64px tall plus the status bar, so the content gets the space.
 - **One Home for Each Tool:** The Explore home holds only Discovery, search, shelves and stories. Small tools (like `Days Old`) live on their own page, never as a lone card on the home screen.
 - **Tools Get the Room:** On a drawing or tool page, the tool fills the space left on screen. No 3-line page heading above a canvas.
 - **Labels Fit on One Line:** Nav labels fit on one line in the 148px tablet rail and the phone bar. Use a short label (and keep the full name in `aria-label`). Icons in one row share the same weight and size.
 - **One Story Page:** Every way into a story (card, Today's Discovery, Picked for you, Surprise Me, search) opens the same story page with `I read it!`. Never a second, shorter reader.
-- **Stories on the First Screen:** On a phone, the first screen of Explore shows at least one full row of story cards above the bottom bar. Controls never push every story off the first screen.
+- **Stories on the First Screen:** On a phone, the first screen of Explore shows at least one full row of story cards above the bottom bar. Controls never push every story off the first screen. At 390x844 the whole first card shows. At 360x740 its photo and title show.
 - **Show a Story Once:** The same story does not appear twice in the top part of a screen (for example Today's Discovery and Picked for you).
 - **No Empty Zeros:** Hide counters that are `0` (favorites, badges). A zero gives a kid nothing to do.
