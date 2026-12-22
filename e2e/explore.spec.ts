@@ -7474,6 +7474,14 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     }
   });
 
+  test('Dinosaur shelf stories say they were not dinosaurs at both levels', () => {
+    for (const id of ['megalodon', 'woolly-mammoth', 'saber-toothed-cat']) {
+      const article = FULL_STORIES.find((item) => item.id === id)!;
+      expect(article.body, id).toContain('not a dinosaur');
+      expect(article.scholarBody, id).toContain('not a dinosaur');
+    }
+  });
+
   test('teaches a wrong pick, saves the star on the third pick, and Back still closes the reader', async ({
     page,
   }) => {
@@ -7519,6 +7527,19 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const first = quizData[0];
     const wrongChoice = first.choices[(first.answer + 1) % 3];
     const correctText = first.choices[first.answer];
+    // Sit the answer choices near the bottom edge, as when a kid scrolls down.
+    await choose(wrongChoice).evaluate((node) => {
+      const scroller = node.closest<HTMLElement>('[data-modal-body]');
+      if (!scroller) return;
+      const tabbar = document.querySelector<HTMLElement>('.tabbar');
+      const fixedBar =
+        tabbar && getComputedStyle(tabbar).position === 'fixed' ? tabbar : null;
+      const limit = fixedBar
+        ? fixedBar.getBoundingClientRect().top
+        : window.innerHeight;
+      const rect = node.getBoundingClientRect();
+      scroller.scrollTop += rect.bottom - limit + 12;
+    });
     await choose(wrongChoice).click();
     const feedback = quiz.locator('[data-quiz-feedback]');
     await expect(feedback).toBeVisible();
@@ -7585,8 +7606,35 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
     ).toBeNull();
 
-    // Question 2: a right pick gives calm praise.
-    await quiz.locator('[data-quiz-next]').click();
+    // T-POLISH19: the answer note and Next button are in view above the phone
+    // tab bar, so Next can be tapped right away without more scrolling.
+    const nextButton = quiz.locator('[data-quiz-next]');
+    await expect(nextButton).toBeVisible();
+    await expect
+      .poll(async () => {
+        const nextBox = await nextButton.boundingBox();
+        const noteBox = await feedback.boundingBox();
+        if (!nextBox || !noteBox) return false;
+        const viewport = page.viewportSize()!;
+        const phone = viewport.width < 900;
+        const tabbarBox = phone
+          ? await page.locator('.tabbar').boundingBox()
+          : null;
+        const limit =
+          phone && tabbarBox ? tabbarBox.y - 4 : viewport.height;
+        return (
+          nextBox.y >= 0 &&
+          nextBox.y + nextBox.height <= limit &&
+          noteBox.y >= 0 &&
+          noteBox.y + noteBox.height <= limit
+        );
+      })
+      .toBe(true);
+    const nextBox = (await nextButton.boundingBox())!;
+    await page.touchscreen.tap(
+      nextBox.x + nextBox.width / 2,
+      nextBox.y + nextBox.height / 2,
+    );
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(2),
     );

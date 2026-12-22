@@ -39,7 +39,7 @@
 - **Search:** Index loads on first focus; starts 3+ on all fields; 1-typo 4+ only on `fuzzyFields` (title/search_words/tags); fallback; shelf starts; shelf picks/Surprise.
 - **Wonder Trail (`recommend.ts`):** Picked needs read/heart, skips Discovery; plain reasons; Explore keeps scroll/card, shelf, favorites, words.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
-- **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
+- **Quick Quiz:** 3 questions; `Your pick` tag; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + earcon.
 - **Notebook:** autosave, 200 pages, 300 cards; phone 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
 - **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.

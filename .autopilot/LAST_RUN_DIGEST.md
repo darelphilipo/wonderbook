@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #278
-- **Timestamp (UTC):** 2026-12-22T11:59:11.297Z
-- **Outcome:** `main` | **Duration:** 689s | **Exit:** 0
+# WonderBook Last Run Digest — Run #279
+- **Timestamp (UTC):** 2026-12-22T12:27:03.108Z
+- **Outcome:** `main` | **Duration:** 567s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -11,11 +11,13 @@ M .autopilot/state.json
  M README.md
  M TASKS.md
  M e2e/explore.spec.ts
- M e2e/notebook.spec.ts
- M e2e/parents.spec.ts
- M src/components/MyTrophies.tsx
- M src/components/ReadingLogPanel.tsx
- M src/i18n/en.json
- M src/styles/notebook.css
- M src/styles/trophies.css
+ M public/packs/starter/articles.json
+ M public/packs/starter/search-explorer.json
+ M public/packs/starter/search-scholar.json
+ M public/packs/starter/stories/blue-whale.json
+ M public/packs/starter/stories/megalodon.json
+ M public/packs/starter/stories/saber-toothed-cat.json
+ M public/packs/starter/stories/woolly-mammoth.json
+ M src/components/QuickQuiz.tsx
+ M src/styles/shell.css
 ```

@@ -1082,6 +1082,8 @@
 @media (max-width: 899px) {
   .overlay--page .modal__body {
     padding-bottom: calc(88px + var(--wb-safe-bottom));
+    /* Scroll-into-view keeps controls clear of the live bottom tab bar. */
+    scroll-padding-bottom: calc(84px + var(--wb-safe-bottom));
   }
 }
 

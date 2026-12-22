@@ -2,7 +2,7 @@
  * T-ARCH3b: Quick Quiz at the end of a story, moved out of ExploreShelf
  * without changing copy, markup or behavior.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowClockwise,
   ArrowRight,
@@ -57,6 +57,7 @@ export function QuickQuiz({
   );
   const [earnedNow, setEarnedNow] = useState(false);
   const [starSaved, setStarSaved] = useState(() => hasEarnedStar(articleId));
+  const nextRef = useRef<HTMLButtonElement>(null);
 
   const total = questions.length;
   const question = questions[questionIndex];
@@ -88,6 +89,24 @@ export function QuickQuiz({
       setEarnedNow(true);
     }
   };
+
+  // T-POLISH19: after an answer, the note and Next button can land behind the
+  // phone tab bar. Keep Next above that bar, scrolling calmly unless the kid
+  // asked for reduced motion.
+  useEffect(() => {
+    if (!answered || isLast) return;
+    const frame = window.requestAnimationFrame(() => {
+      const reduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+      nextRef.current?.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [answered, isLast, questionIndex]);
 
   const nextQuestion = () => {
     playSound('tap');
@@ -212,6 +231,7 @@ export function QuickQuiz({
 
       {answered && !isLast && (
         <button
+          ref={nextRef}
           type="button"
           className="wb-btn wb-btn--gold reader__quiz-next"
           data-quiz-next
