@@ -53,6 +53,6 @@
 - **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats, stops at edges/leave), birthday fact, Back-aware.
 - **Progress & Trophies:** goal 10/all; 1-count; unearned opens its place; earned static; confetti 48, ≤1.6s, reduced motion off.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; header level; `LevelCard` tops Trophies (bar anim, reduced off).
-- **Content:** 60 texts; rule >=15/shelf; script tests read pack counts; shipped-ids append only; build: content+grounding, US spelling, syllable.
+- **Content:** 60 texts; rule >=15/shelf; script/e2e counts read pack data; shipped-ids append only; build: content+grounding, US spelling, syllable.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.

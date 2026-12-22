@@ -12,6 +12,9 @@ import { BADGE_IDS } from '../src/content/progress';
 import { FULL_STORIES, copy, reloadSettled, seedKidMode } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
+const ALL_STORY_XP = STORY_IDS.length * 20;
+const ALL_STORY_LEVEL = levelForXp(ALL_STORY_XP);
+const ALL_STORY_TITLE = levelTitle(ALL_STORY_LEVEL);
 const TITLES = [
   'Curious Cub',
   'Trail Finder',
@@ -58,15 +61,17 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
       }),
     ).toBe(25);
 
-    // One fully done story earns 10 + 5 + 5 = 20 XP; all 60 earn 1,200.
+    // One fully done story earns 10 + 5 + 5 = 20 XP; all bundled stories
+    // earn STORY_IDS.length * 20.
     const allDone = xpFromRecords({
       readIds: STORY_IDS,
       starIds: STORY_IDS,
       scholarReadIds: STORY_IDS,
     });
-    expect(allDone).toBe(1200);
-    expect(calculateLevel(allDone).level).toBe(23);
-    expect(calculateLevel(allDone).title).toBe('Fact Hunter');
+    expect(allDone).toBe(ALL_STORY_XP);
+    const allDoneProgress = calculateLevel(allDone);
+    expect(allDoneProgress.level).toBe(ALL_STORY_LEVEL);
+    expect(allDoneProgress.title).toBe(ALL_STORY_TITLE);
 
     // A removed story no longer counts toward new XP.
     expect(
@@ -170,14 +175,18 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
   });
 
   test('a removed story never lowers the shown level', () => {
-    const before = calculateLevel(1200);
-    expect(before.level).toBe(23);
+    const before = calculateLevel(ALL_STORY_XP);
+    expect(before.level).toBe(ALL_STORY_LEVEL);
 
     const after = calculateLevel(0, before.level);
-    expect(after.level).toBe(23);
-    expect(after.title).toBe('Fact Hunter');
+    expect(after.level).toBe(before.level);
+    expect(after.title).toBe(levelTitle(before.level));
     expect(after.xpIntoLevel).toBe(0);
-    expect(after.storiesToNext).toBe(8);
+    expect(after.storiesToNext).toBe(
+      Math.ceil(
+        (xpForLevel(before.level + 1) - xpForLevel(before.level)) / 10,
+      ),
+    );
   });
 
   test('loads a level from saved stories and keeps the highest level saved', async ({
@@ -244,30 +253,34 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
       secondSaved: { version: number; highest: number; celebrated: number };
     };
 
+    const allStoryProgress = calculateLevel(ALL_STORY_XP);
+    const droppedXp = STORY_IDS.slice(0, 5).length * 10;
+    const droppedProgress = calculateLevel(droppedXp, ALL_STORY_LEVEL);
+
     expect(result.first).toMatchObject({
-      level: 23,
-      title: 'Fact Hunter',
-      xp: 1200,
-      xpIntoLevel: 64,
-      storiesToNext: 1,
+      level: ALL_STORY_LEVEL,
+      title: ALL_STORY_TITLE,
+      xp: ALL_STORY_XP,
+      xpIntoLevel: allStoryProgress.xpIntoLevel,
+      storiesToNext: allStoryProgress.storiesToNext,
     });
     expect(result.firstSaved).toEqual({
       version: 2,
-      highest: 23,
-      celebrated: 23,
+      highest: ALL_STORY_LEVEL,
+      celebrated: ALL_STORY_LEVEL,
     });
 
     expect(result.second).toMatchObject({
-      level: 23,
-      title: 'Fact Hunter',
-      xp: 50,
-      xpIntoLevel: 0,
-      storiesToNext: 8,
+      level: ALL_STORY_LEVEL,
+      title: ALL_STORY_TITLE,
+      xp: droppedXp,
+      xpIntoLevel: droppedProgress.xpIntoLevel,
+      storiesToNext: droppedProgress.storiesToNext,
     });
     expect(result.secondSaved).toEqual({
       version: 2,
-      highest: 23,
-      celebrated: 23,
+      highest: ALL_STORY_LEVEL,
+      celebrated: ALL_STORY_LEVEL,
     });
   });
 
@@ -315,17 +328,17 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
       next: { progress: { level: number }; pendingCelebration: number | null };
     };
 
-    expect(result.first.progress.level).toBe(23);
-    expect(result.first.pendingCelebration).toBe(23);
+    expect(result.first.progress.level).toBe(ALL_STORY_LEVEL);
+    expect(result.first.pendingCelebration).toBe(ALL_STORY_LEVEL);
     expect(result.savedBefore).toEqual({
       version: 2,
-      highest: 23,
+      highest: ALL_STORY_LEVEL,
       celebrated: 1,
     });
     expect(result.savedAfter).toEqual({
       version: 2,
-      highest: 23,
-      celebrated: 23,
+      highest: ALL_STORY_LEVEL,
+      celebrated: ALL_STORY_LEVEL,
     });
     expect(result.next.pendingCelebration).toBeNull();
   });

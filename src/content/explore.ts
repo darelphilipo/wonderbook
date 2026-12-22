@@ -237,9 +237,9 @@ const STARTER_PACK_ARTICLES = starterPack.articles as StarterPackArticle[];
 
 /**
  * Maps one story from `public/packs/starter/index.json` to the app's
- * `StoryIndexEntry` shape. All 60 Starter stories ship across the Animals,
- * Space, History and Dinosaurs shelves (15 each). Story text lives in
- * `stories/<id>.json` and loads in the reader.
+ * `StoryIndexEntry` shape. Bundled Starter stories ship across the Animals,
+ * Space, History and Dinosaurs shelves, at least 15 per shelf. Story text
+ * lives in `stories/<id>.json` and loads in the reader.
  */
 function mapStarterPackArticle(article: StarterPackArticle): StoryIndexEntry {
   return {
