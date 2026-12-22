@@ -8,6 +8,7 @@
 import type {
   AtAGlanceEntry,
   GlossaryEntry,
+  MorePhoto,
   QuizQuestion,
   StoryBody,
   StoryGuess,
@@ -23,6 +24,7 @@ export type StoryBodySource = {
   weird_but_true?: string;
   guess?: StoryGuess;
   at_a_glance?: AtAGlanceEntry[];
+  more_photos?: MorePhoto[];
   facts: string[];
   word_to_know?: GlossaryEntry | GlossaryEntry[];
   mystery?: string;
@@ -55,6 +57,9 @@ export function mapStoryBody(article: StoryBodySource): StoryBody {
       : {}),
     ...(article.guess ? { guess: article.guess } : {}),
     ...(article.at_a_glance ? { at_a_glance: article.at_a_glance } : {}),
+    ...(article.more_photos?.length
+      ? { more_photos: article.more_photos }
+      : {}),
     facts: article.facts,
     ...(glossary?.length ? { glossary } : {}),
     ...(article.mystery ? { mystery: article.mystery } : {}),
@@ -81,6 +86,26 @@ function validateStory(id: string, value: unknown): StoryBodySource {
   }
   if (!Array.isArray(raw.facts)) {
     throw new Error(`Story "${id}" is missing its facts list.`);
+  }
+  if (raw.more_photos !== undefined) {
+    if (!Array.isArray(raw.more_photos)) {
+      throw new Error(`Story "${id}" has a bad more_photos list.`);
+    }
+    for (const item of raw.more_photos) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new Error(`Story "${id}" has a bad more_photos item.`);
+      }
+      const photo = item as Partial<MorePhoto>;
+      if (
+        typeof photo.file !== 'string' ||
+        typeof photo.alt !== 'string' ||
+        typeof photo.caption !== 'string'
+      ) {
+        throw new Error(
+          `Story "${id}" has a more_photos item missing file, alt or caption.`,
+        );
+      }
+    }
   }
   if (raw.quiz !== undefined) {
     if (!Array.isArray(raw.quiz)) {

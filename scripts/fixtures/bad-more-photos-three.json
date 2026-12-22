@@ -1,0 +1,22 @@
+{
+  "overrides": {
+    "more_photos": [
+      {
+        "file": "blue-whale-2.webp",
+        "alt": "A blue whale swims beside a small boat",
+        "caption": "Small boat beside a whale"
+      },
+      {
+        "file": "blue-whale-3.webp",
+        "alt": "A blue whale tail lifts above the water",
+        "caption": "Tail above the water"
+      },
+      {
+        "file": "blue-whale-4.webp",
+        "alt": "A blue whale blows water from its blowhole",
+        "caption": "Water from the blowhole"
+      }
+    ]
+  },
+  "expected_error": "more_photos has 3 items (max 2)"
+}

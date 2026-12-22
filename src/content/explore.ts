@@ -67,6 +67,20 @@ export type AtAGlanceEntry = {
   value: string;
 };
 
+/**
+ * One extra story photo from a pack's optional `more_photos` list
+ * (T-PHOTO1a-1). Files live in `public/media/articles/` and are named
+ * `<id>-2.webp` and `<id>-3.webp`, with their own attribution records.
+ */
+export type MorePhoto = {
+  /** Bundled file name inside `public/media/articles/`. */
+  file: string;
+  /** Kid-simple description of what the photo shows (5 to 20 words). */
+  alt: string;
+  /** Short caption shown under the thumbnail (3 to 12 words). */
+  caption: string;
+};
+
 /** One "Guess first!" question from a bundled story pack (T-READER4). */
 export type StoryGuess = {
   question: string;
@@ -150,6 +164,8 @@ export type StoryBody = {
   guess?: StoryGuess;
   /** Optional structured quick facts from a story pack. */
   at_a_glance?: AtAGlanceEntry[];
+  /** Optional 0 to 2 extra photos shown after the story parts (T-PHOTO1a). */
+  more_photos?: MorePhoto[];
   facts: string[];
   /**
    * Mini-glossary shown near the end of the reader. Starter stories ship one

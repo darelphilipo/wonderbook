@@ -1,0 +1,12 @@
+{
+  "overrides": {
+    "more_photos": [
+      {
+        "file": "blue-whale-2.webp",
+        "alt": "A blue whale swims beside a small boat",
+        "caption": "Small boat beside a whale"
+      }
+    ]
+  },
+  "expected_error": "more_photos[0] missing attribution record"
+}

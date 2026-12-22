@@ -35,6 +35,9 @@ const BAD_FIXTURES = [
   'bad-us-spelling.json',
   'bad-unknown-explorer-word.json',
   'bad-related-same-shelf.json',
+  'bad-more-photos-missing-file.json',
+  'bad-more-photos-missing-credit.json',
+  'bad-more-photos-three.json',
 ];
 
 const base = JSON.parse(fs.readFileSync(BASE_PATH, 'utf8'));
@@ -131,6 +134,86 @@ for (const testCase of spreadCases) {
   }
 }
 console.log(`answer spread checks: ${spreadCases.length} cases checked.`);
+
+// More photos (T-PHOTO1a-1): exact attribution/credit checks and a valid pair.
+const extraPhoto = {
+  file: 'blue-whale-2.webp',
+  alt: 'A blue whale swims beside a small boat',
+  caption: 'Small boat beside a whale',
+};
+const extraAttribution = {
+  file: 'public/media/articles/blue-whale-2.webp',
+  article: 'blue-whale',
+  title: 'Blue whale test photo',
+  author: 'NOAA',
+  license: 'Public domain',
+  source: 'NOAA',
+};
+const morePhotoCases = [
+  {
+    name: 'more photos: valid extra photo passes',
+    context: {
+      ...context,
+      fileExists: () => true,
+      attributionByFile: new Map([['blue-whale-2.webp', extraAttribution]]),
+    },
+    photo: extraPhoto,
+    expected: [],
+  },
+  {
+    name: 'more photos: missing credit fails even when the file exists',
+    context: {
+      ...context,
+      fileExists: () => true,
+      attributionByFile: new Map(),
+    },
+    photo: extraPhoto,
+    expected: ['more_photos[0] missing attribution record'],
+  },
+  {
+    name: 'more photos: missing author fails',
+    context: {
+      ...context,
+      fileExists: () => true,
+      attributionByFile: new Map([
+        ['blue-whale-2.webp', { ...extraAttribution, author: '' }],
+      ]),
+    },
+    photo: extraPhoto,
+    expected: ['more_photos[0] attribution record needs an author and an allowlisted license'],
+  },
+  {
+    name: 'more photos: non-allowlisted license fails',
+    context: {
+      ...context,
+      fileExists: () => true,
+      attributionByFile: new Map([
+        ['blue-whale-2.webp', { ...extraAttribution, license: 'CC BY-NC 4.0' }],
+      ]),
+    },
+    photo: extraPhoto,
+    expected: ['more_photos[0] attribution record needs an author and an allowlisted license'],
+  },
+];
+for (const testCase of morePhotoCases) {
+  const errors = validateArticleForTest(
+    { ...base, more_photos: [testCase.photo] },
+    testCase.context,
+  );
+  for (const needle of testCase.expected) {
+    if (!errors.some((message) => message.includes(needle))) {
+      console.error(`${testCase.name}: expected "${needle}", got:`);
+      for (const message of errors) console.error(`  - ${message}`);
+      failures += 1;
+    }
+  }
+  if (testCase.expected.length === 0 && errors.length > 0) {
+    console.error(`${testCase.name}: expected no errors, got:`);
+    for (const message of errors) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
+console.log(`more photo checks: ${morePhotoCases.length} cases checked.`);
 
 // Number commas (T-FIX31): 5+ digits always need commas, 4 digits only before
 // a unit, and years stay as they are.

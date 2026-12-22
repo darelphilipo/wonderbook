@@ -130,7 +130,7 @@ Try candidates in this order and take the first one that passes every rights and
 - **Round space objects:** planets, moons and stars are center-padded onto black, never cropped.
 - **Size:** hero source `>= 800px` wide preferred, `>= 640px` allowed; gallery photos `>= 640px`. Never upscale more than 1.25x.
 - **Black and white:** fine when the photo is clear (history photos, early flight, Apollo).
-- **Gallery:** each article may add up to 2 extra photos (`gallery`, `< 90 KB` each) that show something the hero photo does not (size, habitat, a close detail).
+- **More photos:** each article may add up to 2 extra photos in `more_photos` that show something the hero photo does not (rules below).
 
 **Rights rules (never relaxed):**
 - **Accept only** Public Domain, CC0, CC BY and CC BY-SA, including ported versions such as `CC BY-SA 3.0 de` or `CC BY 2.0 fr`.
@@ -143,6 +143,14 @@ Try candidates in this order and take the first one that passes every rights and
 - **No living people as the subject:** skip portraits and photos where a recognizable person is the focus, except astronauts and crews in NASA mission photos. Skip Commons files with a `Personality rights` warning.
 - **Reject:** SVG files, maps, diagrams, scale charts, collages, watermarks, museum labels and text-heavy shots.
 - Save the top 3 candidates and why each passed or failed in `.content-cache/photos/<id>.json`, so every choice can be checked.
+
+### More Photos (`more_photos`, T-PHOTO1a)
+- **Storage:** optional story-file field `more_photos` (not in `index.json`) holding 0 to 2 items of `{ file, alt, caption }`. Files live in `public/media/articles/` and are named `<id>-2.webp` and `<id>-3.webp`. Each file needs its own entry in `public/media/articles/attribution.json` with an author and an allowed license.
+- **Picker:** same rights gates and photo safety as sections 4, 8 and 9, same 800x533 WebP under 120 KB, EXIF stripped. Prefer Commons Featured, Quality and Valued images. Keep polite fetching (section 6) and the cache.
+- **Different view:** each extra must show something different from the hero photo and from the other extra (a close-up, where it lives, its size next to something, a different view of a place), never a second shot of the same scene.
+- **Extinct animals:** Dinosaurs may use fossils, skeletons and human-made paleoart with a named artist, never AI art. T-PHOTO2b puts the skeleton here when the main photo becomes a model.
+- **Copy and files:** `alt` is 5 to 20 words and `caption` is 3 to 12 words, with zero em dashes. No file may be used twice.
+- **QA gate:** `scripts/validate-content.mjs` fails on more than 2 extras, a missing file, a bad or missing credit, a wrong file name, a duplicate file, or out-of-range/em-dash `alt` and `caption`.
 
 ## 9. Photo Safety for Ages 6 to 12
 - No human remains: no unwrapped mummies, bones of people, Pompeii body casts or graves.

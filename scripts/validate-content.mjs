@@ -807,6 +807,90 @@ function checkStoryWords(scope, article, body, glance, taught) {
   }
 }
 
+function validateMorePhotos(scope, article, context) {
+  const raw = article.more_photos;
+  if (raw === undefined) return;
+  if (!Array.isArray(raw)) {
+    error(scope, 'more_photos must be an array of 0 to 2 photos');
+    return;
+  }
+  if (raw.length > 2) {
+    error(scope, `more_photos has ${raw.length} items (max 2)`);
+  }
+  const mainFile = isNonEmptyString(article.photo)
+    ? article.photo
+    : `${article.id}.webp`;
+  const seen = new Set();
+  raw.forEach((item, i) => {
+    const field = `more_photos[${i}]`;
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      error(scope, `${field} must be { file, alt, caption }`);
+      return;
+    }
+    const expectedFile = `${article.id}-${i + 2}.webp`;
+    if (!isNonEmptyString(item.file)) {
+      error(scope, `${field} missing file`);
+    } else {
+      const file = item.file;
+      if (file !== expectedFile) {
+        error(scope, `${field} file must be "${expectedFile}"`);
+      }
+      if (seen.has(file)) {
+        error(scope, `${field} reuses file "${file}"`);
+      }
+      seen.add(file);
+      if (file === mainFile) {
+        error(scope, `${field} reuses the main photo file "${file}"`);
+      }
+      const exists =
+        context.fileExists ??
+        ((name) => fs.existsSync(path.join(ARTICLES_MEDIA_DIR, name)));
+      if (!exists(file)) {
+        error(scope, `${field} missing photo file "public/media/articles/${file}"`);
+      }
+      const attribution =
+        context.attributionByFile?.get(file) ??
+        context.attributionByFile?.get(path.basename(file));
+      if (!attribution) {
+        error(
+          scope,
+          `${field} missing attribution record in public/media/articles/attribution.json`,
+        );
+      } else {
+        if (
+          !isNonEmptyString(attribution.author) ||
+          !isNonEmptyString(attribution.license) ||
+          !isAllowedLicense(attribution.license)
+        ) {
+          error(
+            scope,
+            `${field} attribution record needs an author and an allowlisted license`,
+          );
+        }
+        if (
+          isNonEmptyString(attribution.article) &&
+          attribution.article !== article.id
+        ) {
+          error(
+            scope,
+            `${field} attribution record points to article "${attribution.article}"`,
+          );
+        }
+      }
+    }
+    if (!isNonEmptyString(item.alt)) {
+      error(scope, `${field}.alt must be a non-empty string`);
+    } else {
+      checkWordRange(scope, `${field}.alt`, item.alt, 5, 20);
+    }
+    if (!isNonEmptyString(item.caption)) {
+      error(scope, `${field}.caption must be a non-empty string`);
+    } else {
+      checkWordRange(scope, `${field}.caption`, item.caption, 3, 12);
+    }
+  });
+}
+
 function validateArticle(article, index, context) {
   const baseScope = `pack:${context.pack}`;
   if (!article || typeof article !== 'object' || Array.isArray(article)) {
@@ -896,6 +980,8 @@ function validateArticle(article, index, context) {
       if (!isNonEmptyString(meaning)) error(scope, `word_to_know[${i}] missing meaning/definition`);
     });
   }
+
+  validateMorePhotos(scope, article, context);
 
   if (!isNonEmptyString(article.mystery)) {
     error(scope, 'missing mystery');
@@ -1085,6 +1171,7 @@ function validateArticle(article, index, context) {
   addText(kidText, 'weird_but_true', article.weird_but_true ?? '');
   addText(kidText, 'guess', article.guess ?? {});
   addText(kidText, 'photoAlt', article.photoAlt ?? '');
+  addText(kidText, 'more_photos', article.more_photos ?? []);
   for (const [field, value] of kidText) {
     scanKidText(scope, field, value);
     const numberIssue = findMissingNumberComma(value);
@@ -1350,6 +1437,7 @@ function main() {
   // 3. Attribution + existing photo plates
   const attribution = readJson(ATTRIBUTION_PATH, 'attribution');
   const attributionByArticle = new Map();
+  const attributionByFile = new Map();
   const usedPhotos = new Set();
   if (!Array.isArray(attribution)) {
     error('attribution', 'public/media/articles/attribution.json must be an array');
@@ -1359,6 +1447,9 @@ function main() {
       checkAttributionEntry(entry, index, knownIds, usedPhotos);
       if (entry && isNonEmptyString(entry.article)) {
         attributionByArticle.set(entry.article, entry);
+      }
+      if (entry && isNonEmptyString(entry.file)) {
+        attributionByFile.set(path.basename(entry.file), entry);
       }
     });
     if (fs.existsSync(ARTICLES_MEDIA_DIR)) {
@@ -1415,6 +1506,7 @@ function main() {
         categoryById,
         manifestTags,
         attributionByArticle,
+        attributionByFile,
       });
     }
     errors.push(...checkAnswerSpread(articles, `pack:${pack}`));
