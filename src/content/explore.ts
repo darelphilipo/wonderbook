@@ -191,6 +191,15 @@ export function articlePhotoFile(article: StoryIndexEntry): string {
   return article.photo ?? `${article.id}.webp`;
 }
 
+/** Small 400x267 card thumbnail path beside a story's full photo (T-SCALE5b). */
+export function articleThumbSrc(article: StoryIndexEntry): string {
+  const thumbFile = articlePhotoFile(article).replace(
+    /\.webp$/i,
+    '-thumb.webp',
+  );
+  return storyPhotoSrc(thumbFile);
+}
+
 /** Local photo path for a bundled story photo file name. */
 export function storyPhotoSrc(file: string): string {
   return `${assetBase()}media/articles/${file}`;

@@ -1,6 +1,6 @@
 import { ArrowRight, CheckCircle, Heart } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
-import { articlePhotoSrc } from '../content/explore';
+import { articleThumbSrc } from '../content/explore';
 import { trailReasonText, type TrailPick } from '../content/recommend';
 import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
@@ -63,10 +63,10 @@ export function ExploreTrail({
                 <span className="shelf-trail-card__media">
                   <img
                     className="shelf-trail-card__photo"
-                    src={articlePhotoSrc(article)}
+                    src={articleThumbSrc(article)}
                     alt=""
-                    width="800"
-                    height="533"
+                    width="400"
+                    height="267"
                     loading="lazy"
                     decoding="async"
                     style={photoFocusStyle(article)}

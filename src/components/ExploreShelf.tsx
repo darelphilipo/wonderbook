@@ -16,7 +16,7 @@ import {
 import { photoFocusStyle } from '../content/articleText';
 import {
   STARTER_ARTICLES,
-  articlePhotoSrc,
+  articleThumbSrc,
   filterArticleMatches,
   loadFavorites,
   loadReadIds,
@@ -647,10 +647,10 @@ export function ExploreShelf({
                 <span className="shelf-card__media">
                   <img
                     className="shelf-card__photo"
-                    src={articlePhotoSrc(article)}
+                    src={articleThumbSrc(article)}
                     alt=""
-                    width="800"
-                    height="533"
+                    width="400"
+                    height="267"
                     loading="lazy"
                     decoding="async"
                     style={photoFocusStyle(article)}

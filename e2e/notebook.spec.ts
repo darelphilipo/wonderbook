@@ -2733,7 +2733,12 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const whale = dialog.locator('[data-stamp-id="blue-whale"]');
     await expect(whale).toHaveAttribute('data-stamp-earned', 'true');
     const photo = whale.locator('img');
-    await expect(photo).toHaveAttribute('src', /blue-whale\.webp$/);
+    await expect(photo).toHaveAttribute('src', /blue-whale-thumb\.webp$/);
+    for (const stampPhoto of await dialog
+      .locator('[data-stamp-earned="true"] img')
+      .all()) {
+      expect(await stampPhoto.getAttribute('src')).toMatch(/-thumb\.webp$/);
+    }
     await expect(whale.locator('.stamps__ring')).toHaveCSS(
       'border-radius',
       '50%',

@@ -828,7 +828,7 @@ test.describe('WonderBook explore feature', () => {
       })),
     );
     for (const plate of plates) {
-      expect(plate.src).toContain(`media/articles/${plate.id}.webp`);
+      expect(plate.src).toContain(`media/articles/${plate.id}-thumb.webp`);
       expect(plate.src).not.toMatch(/^https?:/);
     }
 
@@ -1012,6 +1012,74 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       reloadedShelf.locator('[data-article-card="saturn-rings"]'),
     ).toBeVisible();
+  });
+
+  test('cards, Picked for you and search picks use small thumbnails while the reader keeps the full photo', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const thumbSrc = /\/media\/articles\/[a-z0-9-]+-thumb\.webp$/;
+
+    // Every story card uses its small 400x267 thumbnail, never the full plate.
+    const cardSrcs = await shelf
+      .locator('[data-article-card] [data-article-photo]')
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src') ?? ''));
+    expect(cardSrcs).toHaveLength(FULL_STORIES.length);
+    for (const src of cardSrcs) {
+      expect(src).toMatch(thumbSrc);
+      expect(src.endsWith('-thumb.webp')).toBe(true);
+    }
+
+    // Picked for you cards use the small thumbnails too.
+    const trailPhotos = shelf.locator('[data-picked-for-you] [data-trail-photo]');
+    await expect(trailPhotos).toHaveCount(3);
+    for (const photo of await trailPhotos.all()) {
+      expect(await photo.getAttribute('src')).toMatch(thumbSrc);
+    }
+
+    // Search result cards use the small thumbnails.
+    const search = shelf.getByRole('searchbox');
+    await search.fill('whale');
+    const searchPhotos = shelf.locator(
+      '[data-article-card] [data-article-photo]',
+    );
+    expect(await searchPhotos.count()).toBeGreaterThan(0);
+    for (const photo of await searchPhotos.all()) {
+      expect(await photo.getAttribute('src')).toMatch(thumbSrc);
+    }
+
+    // Empty search picks use the small thumbnails.
+    await search.fill('xylophone');
+    const tryPhotos = shelf.locator('[data-shelf-try-card] img');
+    await expect(tryPhotos).toHaveCount(3);
+    for (const photo of await tryPhotos.all()) {
+      expect(await photo.getAttribute('src')).toMatch(thumbSrc);
+    }
+
+    // The reader hero keeps the full 800x533 photo.
+    await search.fill('whale');
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const dialog = page.getByRole('dialog');
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    await expect(hero).toBeVisible();
+    expect(await hero.getAttribute('src')).toMatch(
+      /\/media\/articles\/blue-whale\.webp$/,
+    );
+    await expect
+      .poll(() =>
+        hero.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBe(800);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 
   test('search matches word starts and only reads the active reading level', async ({

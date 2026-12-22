@@ -3,7 +3,7 @@ import { ArrowLeft, Stamp } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { playSound } from '../platform/sound';
 import {
-  articlePhotoSrc,
+  articleThumbSrc,
   loadReadIds,
   STARTER_ARTICLES,
 } from '../content/explore';
@@ -74,7 +74,7 @@ export function NotebookStamps({ onClose }: { onClose: () => void }) {
                   {earned ? (
                     <img
                       className="stamps__photo"
-                      src={articlePhotoSrc(article)}
+                      src={articleThumbSrc(article)}
                       alt=""
                       decoding="async"
                       width={96}

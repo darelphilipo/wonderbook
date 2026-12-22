@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { MagnifyingGlass, Shuffle, X } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import {
-  articlePhotoSrc,
+  articleThumbSrc,
   emptySearchHelp,
   type ExploreCategory,
 } from '../content/explore';
@@ -175,10 +175,10 @@ export function ExploreEmptySearch({
                 >
                   <span className="shelf__try-media" aria-hidden="true">
                     <img
-                      src={articlePhotoSrc(article)}
+                      src={articleThumbSrc(article)}
                       alt=""
-                      width="800"
-                      height="533"
+                      width="400"
+                      height="267"
                       loading="lazy"
                       decoding="async"
                       style={photoFocusStyle(article)}
