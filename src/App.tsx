@@ -6,7 +6,6 @@ import {
   useSyncExternalStore,
 } from 'react';
 import {
-  ArrowRight,
   BookOpen,
   LockKey,
   Sparkle,
@@ -16,6 +15,7 @@ import {
 } from '@phosphor-icons/react';
 import { BadgeCelebration } from './components/BadgeCelebration';
 import { crashIfRequested } from './components/ErrorBoundary';
+import { DiscoveryHero } from './components/DiscoveryHero';
 import { loadKnownStarIds, todaysDiscovery } from './content/explore';
 import {
   findUncelebratedBadges,
@@ -511,53 +511,7 @@ export default function App() {
           )}
 
           {tabId === 'explore' && !exploreSearching && (
-            <section
-              className="hero-card"
-              data-discovery-hero
-              aria-labelledby="discovery-title"
-            >
-              <img
-                className="hero-card__photo wb-hero-frame"
-                src={discovery.photoSrc}
-                alt={discovery.photoAlt}
-                width="800"
-                height="800"
-                loading="eager"
-                decoding="async"
-                data-discovery-photo
-                onClick={openDiscovery}
-              />
-              <div className="hero-card__body">
-                <p className="hero-card__eyebrow">
-                  {copy.discovery.eyebrow}
-                </p>
-                <h2
-                  className="hero-card__title"
-                  id="discovery-title"
-                  data-discovery-title
-                  onClick={openDiscovery}
-                >
-                  {discovery.title}
-                </h2>
-                <p
-                  className="hero-card__hook"
-                  data-discovery-hook
-                  onClick={openDiscovery}
-                >
-                  {discovery.hook}
-                </p>
-                <button
-                  type="button"
-                  className="wb-btn wb-btn--gold hero-card__cta"
-                  data-discovery-trigger
-                  aria-haspopup="dialog"
-                  onClick={openDiscovery}
-                >
-                  {copy.discovery.cta}
-                  <ArrowRight weight="bold" aria-hidden="true" />
-                </button>
-              </div>
-            </section>
+            <DiscoveryHero discovery={discovery} onOpen={openDiscovery} />
           )}
 
           {tabId !== 'explore' && tabId !== 'notebook' && (

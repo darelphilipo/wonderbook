@@ -12,7 +12,7 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), sqlite `8.1.1` (lazy; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle); 56px `.sound-toggle`; `RexMascot.tsx` `rex-pop`.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android` checks.
-- **Testing:** Playwright phone/tablet/tablet-wide; `reloadSettled`; smoke push; full+APK 5th; WCAG AA; `design-rules` X/taps.
+- **Testing:** Playwright phone/tablet/wide; `reloadSettled`; smoke push; full+APK 5th; WCAG AA; `design-rules` X/taps.
 - **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; `madge` + `jscpd` <1%.
 - **Budget:** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects story body in JS.
 
@@ -34,8 +34,8 @@
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; hidden 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for taps/click.
-- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen cards, edge fade.
-- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts on I read it!
+- **Explore (`shelves.ts`):** `App` (<600) + `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone cards, edge fade.
+- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
 - **Search:** Index on first focus; 3+; 1-typo 4+ `fuzzyFields`; shelf starts. Text-only hits show bold sentence (first 10, `searchMatch.ts`); restore waits for it.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason says Goes well for open story.
