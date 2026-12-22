@@ -59,6 +59,7 @@ import {
   saveWelcomeSeenDay,
   welcomeForDay,
 } from '../content/progress';
+import { preloadStory } from '../content/storyLoader';
 import { localDateKey } from '../storage/readingLog';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
@@ -194,6 +195,12 @@ export function ExploreShelf({
   useEffect(() => {
     clearStoryAnchor();
   }, []);
+
+  // T-SCALE2b-3b: Today's Discovery is a small local file, so load its text
+  // once Explore opens so the first tap shows straight away.
+  useEffect(() => {
+    preloadStory(discoveryId);
+  }, [discoveryId]);
 
   const wasOpenRef = useRef(openArticleId !== null);
   const restoreAfterCloseRef = useRef(false);

@@ -181,12 +181,12 @@ export type ExploreArticle = StoryIndexEntry & StoryBody;
  * off; every plate is a real CC0 / PD / CC BY / CC BY-SA photograph listed in
  * `public/media/articles/attribution.json`.
  */
-export function articlePhotoSrc(article: ExploreArticle): string {
+export function articlePhotoSrc(article: StoryIndexEntry): string {
   return storyPhotoSrc(articlePhotoFile(article));
 }
 
 /** Photo file name for a story, saved on a card so its photo can be shown. */
-export function articlePhotoFile(article: ExploreArticle): string {
+export function articlePhotoFile(article: StoryIndexEntry): string {
   return article.photo ?? `${article.id}.webp`;
 }
 
@@ -205,7 +205,7 @@ function assetBase(): string {
  * `photoAlt`; a pack that omits it still gets a spoken label from the title
  * instead of an empty image.
  */
-export function articlePhotoAlt(article: ExploreArticle): string {
+export function articlePhotoAlt(article: StoryIndexEntry): string {
   const alt = article.photoAlt?.trim();
   return alt ? alt : `${article.title} photo`;
 }
@@ -301,7 +301,7 @@ export function storyCategoryForPhoto(
 
 /** Pick the Explorer or Scholar quiz for the reader's current tier. */
 export function quizForTier(
-  article: ExploreArticle,
+  article: StoryBody,
   tier: ReadingLevel,
 ): QuizQuestion[] {
   const base = article.quiz ?? [];
@@ -612,7 +612,7 @@ export const READER_RELATED_COUNT = 2;
  * `excludeIds` skips the story the kid just came from so hops never ping-pong.
  */
 export function relatedStories(
-  article: ExploreArticle,
+  article: StoryIndexEntry,
   count: number = READER_RELATED_COUNT,
   excludeIds: readonly string[] = [],
 ): ExploreArticle[] {
@@ -650,7 +650,7 @@ export function relatedStories(
 
 /** The story text for the grown-up's global reading level. */
 export function readerBody(
-  article: ExploreArticle,
+  article: StoryBody,
   level: ReadingLevel,
 ): string {
   return level === 'scholar' ? article.scholarBody : article.body;

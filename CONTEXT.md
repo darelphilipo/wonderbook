@@ -12,9 +12,9 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy bridge; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle); 56px `.sound-toggle`; `RexMascot.tsx` plays `rex-pop`.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
-- **Testing:** Playwright `phone`/`tablet`/`tablet-wide`; `reloadSettled` waits history; smoke each push; full+APK 5th; WCAG AA; `design-rules` guards taps/close X/disabled/one exit.
+- **Testing:** Playwright phone/tablet/tablet-wide; `reloadSettled`; smoke each push; full+APK 5th; WCAG AA; `design-rules` taps/close X/disabled/one exit.
 - **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; build runs `madge` + `jscpd` <1%.
-- **Budget (T-PERF1):** `size-limit`: JS gzip <= 250 KB, CSS <= 21 KB.
+- **Budget (T-PERF1):** `size-limit`: JS gzip <= 255 KB temp (190 KB in 2b-4), CSS <= 21 KB.
 
 ## Active Architecture & State Keys
 - **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/notebook/trophies/parents; `--text-*`; 56px controls; reduced motion 0s; token check.
@@ -36,7 +36,7 @@
 - **Explore split:** `ExploreShelf`, `ExploreTrail.tsx`, `ArticleReader.tsx`, `QuickQuiz.tsx`, `articleText.ts`; 60 stories, 4 shelves, 640px reader.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
-- **Search:** MiniSearch per level (`storySearch.ts`); starts 3+, 1-typo 4+; shelf starts/filters; hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
+- **Search:** MiniSearch per level; starts 3+, 1-typo 4+; shelf starts/filters; hides Discovery/Welcome; empty: shelf picks, Surprise Me, Search all.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
 - **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
@@ -52,4 +52,4 @@
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; seen in `dismissBadge`; stars use bundled ids.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
-- **Story files:** `build-story-files.mjs` + `build-search-index.mjs` write pack JSON; loaders cache; e2e `FULL_STORIES`/`injectStories` supply text.
+- **Story files:** pack JSON builders + cached loaders; `useStory` (loading block, error throw, preload); e2e `FULL_STORIES`/`injectStories`.

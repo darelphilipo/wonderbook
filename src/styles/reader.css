@@ -260,6 +260,15 @@
   text-align: center;
 }
 
+/* T-SCALE2b-3b: calm parchment block while the story text file loads. */
+.reader__loading {
+  min-height: 60vh;
+  margin-top: 16px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+}
+
 .reader__text {
   max-width: 640px;
   margin-right: auto;

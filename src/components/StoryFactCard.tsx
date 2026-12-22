@@ -2,12 +2,14 @@ import {
   articlePhotoAlt,
   articlePhotoFile,
   articlePhotoSrc,
-  type ExploreArticle,
+  type StoryBody,
+  type StoryIndexEntry,
 } from '../content/explore';
 import { FactCardForm } from './FactCardForm';
 
 type StoryFactCardProps = {
-  article: ExploreArticle;
+  article: StoryIndexEntry;
+  story: StoryBody;
   onClose: () => void;
   onSaved: () => void;
 };
@@ -19,6 +21,7 @@ type StoryFactCardProps = {
  */
 export function StoryFactCard({
   article,
+  story,
   onClose,
   onSaved,
 }: StoryFactCardProps) {
@@ -28,9 +31,9 @@ export function StoryFactCard({
       open
       category={article.category}
       initialName={article.title}
-      initialHabitat={article.habitat ?? ''}
-      initialFact={article.facts[0] ?? ''}
-      facts={article.facts}
+      initialHabitat={story.habitat ?? ''}
+      initialFact={story.facts[0] ?? ''}
+      facts={story.facts}
       photo={{
         src: articlePhotoSrc(article),
         alt: articlePhotoAlt(article),

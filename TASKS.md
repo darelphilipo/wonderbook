@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-SCALE2b-3b (Reader Loads Its Own Text):** (Plan approved in issue #15, skip the Complexity Gate) Add `useStory`, load story text in `ArticleReader` with calm loading block and error throw, preload Keep exploring and Discovery; dual-viewport delayed/404/Back tests. Full steps: PLAN_RESPONSE.md.
 - [ ] **T-SCALE2b-3c (Search Loads Its Index on First Use):** (Plan approved in issue #15, skip the Complexity Gate) Add `useStorySearch`, load search index on focus or existing query, simple fallback match and no flash of empty help; dual-viewport tests. Full steps: PLAN_RESPONSE.md.
 - [ ] **T-SCALE2b-3d (Switch to index.json):** (Plan approved in issue #15, skip the Complexity Gate) Import `index.json` only, drop body fields from Discovery and switch `recommend.ts` types; build, typecheck, explore and smoke specs. Full steps: PLAN_RESPONSE.md.
 - [ ] **T-SCALE2b-4 (Fact Card, Size Check & Tidy):** (Plan approved in issue #15, skip the Complexity Gate) Story fact card from `StoryBody`; lower JS size-limit to 190 KB gzipped; smoke checks main JS omits blue-whale body text; remove `articles.json` reads; update CONTEXT.md. Full steps: PLAN_RESPONSE.md.
@@ -54,6 +53,7 @@
 
 ## Done
 
+- [x] **T-SCALE2b-3b:** Added `useStory` loading block and story error screen in `ArticleReader`, preloads Discovery and next reads; build, typecheck and 237 explore tests pass.
 - [x] **T-SCALE2b-3a:** Added `FULL_STORIES` and `injectStories` in `e2e/helpers.ts`; explore, smoke and parents tests read text from full stories and injected stories answer story files.
 - [x] **T-SCALE2b-2:** Added `build-search-index.mjs` (shared `searchOptions.json`), cached `loadStorySearch`, validator index/id checks; build, typecheck and 6-query parity test pass.
 - [x] **T-SCALE2b-1:** Split explore types into index/body; added cached `storyLoader.ts` with validation, retry and shared mapper; build, typecheck and 229 explore tests pass.

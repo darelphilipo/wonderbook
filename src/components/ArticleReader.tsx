@@ -31,8 +31,9 @@ import {
   readerBody,
   relatedStories,
   saveReaderSettings,
-  type ExploreArticle,
+  type StoryIndexEntry,
 } from '../content/explore';
+import { preloadStory } from '../content/storyLoader';
 import {
   explainStory,
   loadTrailSignals,
@@ -40,6 +41,7 @@ import {
 } from '../content/recommend';
 import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
+import { useStory } from '../hooks/useStory';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import type { ReadingLevel } from '../storage/preferences';
@@ -62,7 +64,7 @@ export function StoryHistoryStep({ onBack }: { onBack: () => void }) {
 }
 
 type ArticleReaderProps = {
-  article: ExploreArticle;
+  article: StoryIndexEntry;
   readingLevel: ReadingLevel;
   isFavorite: boolean;
   isRead: boolean;
@@ -91,6 +93,8 @@ export function ArticleReader({
   onClose,
 }: ArticleReaderProps) {
   crashIfRequested('story');
+  // T-SCALE2b-3b: the story text comes from its own local story file.
+  const { story, error } = useStory(article.id);
   const [scaleIndex, setScaleIndex] = useState<number>(
     () => loadReaderSettings().scaleIndex,
   );
@@ -112,14 +116,15 @@ export function ArticleReader({
   // T-FIX13: the kid's own tap on "I read it!" marks the story read. The list
   // only grows, so a finished story never goes back to unread.
   const markReadNow = useCallback(() => {
-    if (readRef.current) return;
+    // A kid can only finish a story once its text is there.
+    if (!story || readRef.current) return;
     readRef.current = true;
     setStoryRead(true);
     // T-SCHOLAR1b: a story finished in Scholar mode counts for Deep Diver.
     if (readerTier === 'scholar') onMarkScholarRead(article.id);
     playSound('celebration');
     onMarkRead(article.id);
-  }, [article.id, onMarkRead, onMarkScholarRead, readerTier]);
+  }, [article.id, onMarkRead, onMarkScholarRead, readerTier, story]);
 
   // A story swap should not leave the text-size popover or a photo lightbox
   // open over the new one.
@@ -192,19 +197,31 @@ export function ArticleReader({
   if (related.length === 0 && previousArticleId) {
     related = relatedStories(article);
   }
+
+  // T-SCALE2b-3b: once the open story is ready, warm the two Keep exploring
+  // story files so the next hop opens with no wait.
+  useEffect(() => {
+    if (!story) return;
+    for (const next of related) preloadStory(next.id);
+  }, [story, article.id, previousArticleId]);
+
+  // A broken story file shows the calm story error screen with Back. The
+  // loader forgets failed loads, so opening the story again tries once more.
+  if (error) throw error;
+
   const nextPicks = related.map((next) => ({
     article: next,
     reasonText: trailReasonText(explainStory(next, trailSignals).reason),
   }));
-  const quizQuestions = quizForTier(article, readerTier);
-  const weirdFact = article.weird_but_true?.trim();
-  const quickFacts = factsWithoutSizeRepeats(article);
+  const quizQuestions = story ? quizForTier(story, readerTier) : [];
+  const weirdFact = story?.weird_but_true?.trim();
+  const quickFacts = story ? factsWithoutSizeRepeats(story) : [];
   // T-READER3a: a story with chunk_headings shows each short heading right
   // above its paragraph; a story without them keeps the single body paragraph.
-  const chunkHeadings = (article.chunk_headings ?? [])
+  const chunkHeadings = (story?.chunk_headings ?? [])
     .map((heading) => heading.trim())
     .filter(Boolean);
-  const chunkParagraphs = readerBody(article, readerTier)
+  const chunkParagraphs = (story ? readerBody(story, readerTier) : '')
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
@@ -382,6 +399,14 @@ export function ArticleReader({
             </p>
           )}
 
+          {!story ? (
+            <div
+              className="reader__loading"
+              data-reader-loading
+              aria-busy="true"
+            />
+          ) : (
+            <>
           <div className="reader__text" data-reader-text data-reader-tier={readerTier}>
             {chunkedBody ? (
               <div
@@ -408,14 +433,14 @@ export function ArticleReader({
               </div>
             ) : (
               <p className="overlay__body reader__body" data-reader-body>
-                {readerBody(article, readerTier)}
+                {readerBody(story, readerTier)}
               </p>
             )}
 
           <div className="reader__facts" data-reader-facts>
             <p className="story__facts-label">{copy.explore.factsLabel}</p>
             <ul className="story__facts">
-              {article.size_it_up?.trim() && (
+              {story.size_it_up?.trim() && (
                 <li
                   className="story__fact reader__size-it-up"
                   data-reader-size-it-up
@@ -426,7 +451,7 @@ export function ArticleReader({
                   >
                     <Ruler weight="duotone" focusable="false" />
                   </span>
-                  <span>{article.size_it_up.trim()}</span>
+                  <span>{story.size_it_up.trim()}</span>
                 </li>
               )}
               {quickFacts.map((fact) => (
@@ -481,7 +506,7 @@ export function ArticleReader({
           </section>
         )}
 
-        {article.glossary && article.glossary.length > 0 && (
+        {story.glossary && story.glossary.length > 0 && (
           <section
             className="reader__glossary"
             data-reader-glossary
@@ -492,7 +517,7 @@ export function ArticleReader({
                 {copy.explore.wordToKnow}
               </p>
               <dl className="reader__glossary-list">
-                {article.glossary.map((entry) => (
+                {story.glossary.map((entry) => (
                   <div
                     key={entry.word}
                     className="reader__glossary-item"
@@ -508,7 +533,7 @@ export function ArticleReader({
           </section>
         )}
 
-        {article.mystery?.trim() && (
+        {story.mystery?.trim() && (
           <section
             className="reader__mystery"
             data-reader-mystery
@@ -525,7 +550,7 @@ export function ArticleReader({
                 {copy.explore.mysteryLabel}
               </p>
               <p className="reader__mystery-text" data-reader-mystery-text>
-                {article.mystery.trim()}
+                {story.mystery.trim()}
               </p>
             </div>
           </section>
@@ -685,13 +710,16 @@ export function ArticleReader({
             </ul>
           </section>
         )}
+            </>
+          )}
         </div>
       </div>
       </Modal>
 
-      {factCardOpen && (
+      {factCardOpen && story && (
         <StoryFactCard
           article={article}
+          story={story}
           onClose={() => setFactCardOpen(false)}
           onSaved={() => setFactCardSaved(true)}
         />

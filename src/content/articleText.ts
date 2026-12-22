@@ -2,10 +2,10 @@
  * T-ARCH3b: plain text helpers shared by Explore cards and the story reader.
  * No React here, so they can be tested alone.
  */
-import type { ExploreArticle } from './explore';
+import type { StoryBody, StoryIndexEntry } from './explore';
 
 export function photoFocusStyle(
-  article: ExploreArticle,
+  article: StoryIndexEntry,
 ): { objectPosition: string } | undefined {
   return article.photoFocus
     ? { objectPosition: article.photoFocus }
@@ -30,7 +30,7 @@ export function normalizedWords(text: string): string {
  * shown in the size_it_up ruler row, or repeats the whole ruler sentence,
  * so neither block says the same thing twice.
  */
-export function factsWithoutSizeRepeats(article: ExploreArticle): string[] {
+export function factsWithoutSizeRepeats(article: StoryBody): string[] {
   const sizeText = article.size_it_up ?? '';
   const sizeNumbers = numberTokens(sizeText);
   const sizePhrase = normalizedWords(sizeText);

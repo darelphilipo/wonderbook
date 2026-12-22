@@ -8,7 +8,7 @@ import {
 import {
   articlePhotoAlt,
   articlePhotoSrc,
-  type ExploreArticle,
+  type StoryIndexEntry,
 } from '../content/explore';
 import { copy, format } from '../i18n';
 import { loadAttribution } from '../content/attribution';
@@ -62,7 +62,7 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 /** Reads only the bundled local credit list; unknown or bad rows are skipped. */
-function findCredit(data: unknown, article: ExploreArticle): PhotoCredit | null {
+function findCredit(data: unknown, article: StoryIndexEntry): PhotoCredit | null {
   if (!Array.isArray(data)) return null;
   const photoFile = article.photo ?? `${article.id}.webp`;
   for (const item of data) {
@@ -95,7 +95,7 @@ export function PhotoLightbox({
   article,
   onClose,
 }: {
-  article: ExploreArticle;
+  article: StoryIndexEntry;
   onClose: () => void;
 }) {
   const caption = articlePhotoAlt(article);

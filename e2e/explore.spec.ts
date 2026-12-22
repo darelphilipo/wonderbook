@@ -9266,3 +9266,232 @@ test.describe('Story loader', () => {
   });
 });
 }
+
+// ---- Reader loads its own text (T-SCALE2b-3b) ----
+{
+test.describe('Story reader loads its own text', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+  const whaleStart = whale.body.slice(0, 48);
+  const whaleFact = factsWithoutSizeRepeats(whale)[0];
+  const whaleFile = '**/packs/starter/stories/blue-whale.json';
+
+  test('shows photo and title with a calm loading block, then the story, facts and quiz', async ({
+    page,
+  }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(whaleFile, async (route) => {
+      await gate;
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    // Photo, shelf name, title and hook show straight away.
+    await expect(
+      reader.locator('[data-reader-photo="blue-whale"]'),
+    ).toBeVisible();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(reader.locator('[data-reader-eyebrow]')).toBeVisible();
+    await expect(reader.locator('.reader__hook')).toHaveText(whale.hook);
+
+    // One plain parchment block, no words, spinner or taps below it.
+    const loading = reader.locator('[data-reader-loading]');
+    await expect(loading).toBeVisible();
+    await expect(loading).toHaveAttribute('aria-busy', 'true');
+    expect((await loading.innerText()).trim()).toBe('');
+    await expect(loading.locator('svg, img')).toHaveCount(0);
+    const loadingBox = await loading.boundingBox();
+    const viewport = page.viewportSize();
+    expect(loadingBox).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(loadingBox!.height).toBeGreaterThanOrEqual(
+      viewport!.height * 0.55,
+    );
+    for (const selector of [
+      '[data-reader-text]',
+      '[data-reader-facts]',
+      '[data-reader-weird]',
+      '[data-reader-glossary]',
+      '[data-reader-mystery]',
+      '[data-reader-quiz]',
+      '[data-reader-read-it]',
+      '[data-reader-fact-card]',
+      '[data-reader-scholar-offer]',
+      '[data-reader-next]',
+      '[data-read-it]',
+    ]) {
+      await expect(reader.locator(selector)).toHaveCount(0);
+    }
+
+    release();
+    await expect(loading).toHaveCount(0);
+    await expect(reader.locator('[data-reader-text]')).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+    await expect(reader.locator('[data-reader-facts]')).toContainText(
+      whaleFact,
+    );
+    await expect(reader.locator('[data-reader-quiz]')).toBeVisible();
+    await expect(reader.locator('[data-read-it]')).toBeVisible();
+  });
+
+  test('Back while the story file is loading closes the reader with no console error', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(whaleFile, async (route) => {
+      await gate;
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader.locator('[data-reader-loading]')).toBeVisible();
+
+    const response = page.waitForResponse((item) =>
+      item.url().includes('packs/starter/stories/blue-whale.json'),
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // The late answer arrives after the reader closed and is ignored.
+    release();
+    await response;
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => resolve());
+          });
+        }),
+    );
+    expect(errors).toEqual([]);
+    await expect(reader).toBeHidden();
+  });
+
+  test('a 404 story file shows the story error screen with Back, then the same story opens once the file works', async ({
+    page,
+  }) => {
+    let missing = true;
+    await page.route(whaleFile, async (route) => {
+      if (missing) {
+        await route.fulfill({ status: 404, body: 'missing' });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const openWhale = async () => {
+      await shelf
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+    };
+
+    await openWhale();
+    const errorScreen = page.locator('[data-error-screen="story"]');
+    await expect(errorScreen).toBeVisible();
+    await expect(errorScreen).toContainText(copy.error.storyMessage);
+    await expect(page.locator('[data-reader-loading]')).toHaveCount(0);
+
+    await page.goBack();
+    await expect(errorScreen).toHaveCount(0);
+    await expect(shelf).toBeVisible();
+
+    // The loader forgets the failed load, so tapping the story retries.
+    missing = false;
+    await openWhale();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-loading]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+  });
+
+  test('a Keep exploring hop shows the next story own text and Back steps back one story', async ({
+    page,
+  }) => {
+    const next = relatedStories(whale)[0];
+    const nextStory = FULL_STORIES.find(
+      (article) => article.id === next.id,
+    )!;
+    const nextStart = nextStory.body.slice(0, 48);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog');
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+
+    await reader.locator(`[data-reader-next-story="${next.id}"]`).click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      next.title,
+    );
+    await expect(reader.locator('[data-reader-loading]')).toHaveCount(0);
+    await expect(
+      reader.locator(`[data-reader-photo="${next.id}"]`),
+    ).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      nextStart,
+    );
+    await expect(reader.locator('[data-reader-body]')).not.toContainText(
+      whaleStart,
+    );
+
+    await page.goBack();
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(
+      reader.locator('[data-reader-photo="blue-whale"]'),
+    ).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+});
+}
