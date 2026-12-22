@@ -52,4 +52,4 @@
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; seen in `dismissBadge`; stars use bundled ids.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
-- **Story files:** pack JSON builders + cached loaders; `useStory` (loading block, error throw, preload); e2e `FULL_STORIES`/`injectStories`.
+- **Story files:** `index.json` for Explore cards/search; cached loaders; `useStory` (loading block, error throw, preload); e2e `FULL_STORIES`/`injectStories`.

@@ -14,7 +14,7 @@
  */
 import MiniSearch from 'minisearch';
 import type { ReadingLevel } from '../storage/preferences';
-import type { ExploreArticle } from './explore';
+import type { ExploreArticle, StoryIndexEntry } from './explore';
 import searchOptions from './searchOptions.json' with { type: 'json' };
 
 /** One story as MiniSearch sees it. Long lists are joined into plain text. */
@@ -148,7 +148,7 @@ function wordTokens(text: string): string[] {
  * finds Blue Whale at once and body-only words wait for the index.
  */
 export function simpleStorySearchIds(
-  articles: ExploreArticle[],
+  articles: StoryIndexEntry[],
   query: string,
 ): string[] {
   const words = wordTokens(query);

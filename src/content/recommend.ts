@@ -15,8 +15,8 @@ import {
   loadFavorites,
   loadReadIds,
   loadStarIds,
-  type ExploreArticle,
   type ExploreCategory,
+  type StoryIndexEntry,
 } from './explore';
 
 export const SURPRISE_KEY = 'wonderbook.surprise.v1';
@@ -42,7 +42,7 @@ export type TrailReason =
   | { kind: 'newShelf'; category: ExploreCategory };
 
 export type TrailPick = {
-  article: ExploreArticle;
+  article: StoryIndexEntry;
   reason: TrailReason;
   score: number;
 };
@@ -171,7 +171,7 @@ export function leastExploredCategory(
   return buildContext(signals).leastExplored;
 }
 
-function linked(source: ExploreArticle, candidate: ExploreArticle): boolean {
+function linked(source: StoryIndexEntry, candidate: StoryIndexEntry): boolean {
   return (
     Boolean(source.related?.includes(candidate.id)) ||
     Boolean(candidate.related?.includes(source.id))
@@ -179,7 +179,7 @@ function linked(source: ExploreArticle, candidate: ExploreArticle): boolean {
 }
 
 function scoreArticle(
-  article: ExploreArticle,
+  article: StoryIndexEntry,
   context: TrailContext,
 ): TrailPick {
   const articleTags = new Set(article.tags ?? []);
@@ -422,7 +422,7 @@ export type SurpriseScope = {
   favoriteIds?: readonly string[];
 };
 
-function surprisePool(scope: SurpriseScope): ExploreArticle[] {
+function surprisePool(scope: SurpriseScope): StoryIndexEntry[] {
   if (scope.favoritesOnly) {
     const favorites = new Set(scope.favoriteIds ?? []);
     const favoritesPool = STARTER_ARTICLES.filter((article) =>
@@ -594,7 +594,7 @@ export function pickSurpriseFromStorage(
 
 /** Explains why one story fits the kid's local trail, using the same scoring. */
 export function explainStory(
-  article: ExploreArticle,
+  article: StoryIndexEntry,
   signals: TrailSignals = loadTrailSignals(),
 ): TrailPick {
   return scoreArticle(article, buildContext(signals));

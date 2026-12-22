@@ -22,8 +22,7 @@ import {
   simpleStorySearchIds,
   type StorySearch,
 } from './storySearch';
-import { mapStoryBody, type StoryBodySource } from './storyLoader';
-import starterPack from '../../public/packs/starter/articles.json' with { type: 'json' };
+import starterPack from '../../public/packs/starter/index.json' with { type: 'json' };
 
 export const EXPLORE_CATEGORIES = [
   'animals',
@@ -210,7 +209,7 @@ export function articlePhotoAlt(article: StoryIndexEntry): string {
   return alt ? alt : `${article.title} photo`;
 }
 
-type StarterPackArticle = StoryBodySource & {
+type StarterPackArticle = {
   id: string;
   category: ExploreCategory;
   tier?: ExploreTier;
@@ -226,15 +225,15 @@ type StarterPackArticle = StoryBodySource & {
 const STARTER_PACK_ARTICLES = starterPack.articles as StarterPackArticle[];
 
 /**
- * Maps one story from `public/packs/starter/articles.json` to the app's
- * synchronous `ExploreArticle` shape. All 60 Starter stories ship across the
- * Animals, Space, History and Dinosaurs shelves (15 each). The body fields go
- * through `mapStoryBody` so story files and the seed share one mapper.
+ * Maps one story from `public/packs/starter/index.json` to the app's
+ * `StoryIndexEntry` shape. All 60 Starter stories ship across the Animals,
+ * Space, History and Dinosaurs shelves (15 each). Story text lives in
+ * `stories/<id>.json` and loads in the reader.
  */
-function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
+function mapStarterPackArticle(article: StarterPackArticle): StoryIndexEntry {
   return {
     id: article.id,
-    category: article.category as ExploreCategory,
+    category: article.category,
     title: article.title,
     hook: article.hook,
     photo: `${article.id}.webp`,
@@ -246,7 +245,6 @@ function mapStarterPackArticle(article: StarterPackArticle): ExploreArticle {
     ...(article.search_words?.length
       ? { search_words: article.search_words }
       : {}),
-    ...mapStoryBody(article),
   };
 }
 
@@ -254,13 +252,8 @@ const STARTER_ARTICLES_BASE = [
   ...STARTER_PACK_ARTICLES.map(mapStarterPackArticle),
 ];
 
-/** Bundled Starter stories. Scholar uses the same quiz when no swap exists. */
-export const STARTER_ARTICLES: ExploreArticle[] = STARTER_ARTICLES_BASE.map(
-  (article) => ({
-    ...article,
-    quiz: article.quiz ?? [],
-  }),
-);
+/** Bundled Starter story index entries. */
+export const STARTER_ARTICLES: StoryIndexEntry[] = STARTER_ARTICLES_BASE;
 
 const ARTICLE_BY_ID = new Map(
   STARTER_ARTICLES.map((article) => [article.id, article]),
@@ -309,9 +302,6 @@ export type DiscoveryPick = {
   hook: string;
   photoSrc: string;
   photoAlt: string;
-  explorerBody: string;
-  scholarBody: string;
-  facts: string[];
 };
 
 /** Every bundled Discovery pick: all Starter stories. */
@@ -322,9 +312,6 @@ export const DISCOVERY_ROTATION: DiscoveryPick[] = STARTER_ARTICLES.map(
     hook: article.hook,
     photoSrc: articlePhotoSrc(article),
     photoAlt: articlePhotoAlt(article),
-    explorerBody: article.body,
-    scholarBody: article.scholarBody,
-    facts: article.facts,
   }),
 );
 
@@ -513,7 +500,7 @@ export function filterArticles({
   favoritesOnly,
   favorites,
   searchIndex,
-}: ShelfFilter): ExploreArticle[] {
+}: ShelfFilter): StoryIndexEntry[] {
   const needle = query.trim().toLowerCase();
   if (!needle) {
     return STARTER_ARTICLES.filter((article) => {
@@ -528,7 +515,7 @@ export function filterArticles({
     : simpleStorySearchIds(STARTER_ARTICLES, needle);
   const ranked = rankedIds
     .map((id) => ARTICLE_BY_ID.get(id))
-    .filter((article): article is ExploreArticle => Boolean(article));
+    .filter((article): article is StoryIndexEntry => Boolean(article));
   const shelf = shelfForQuery(needle);
   const ordered = shelf
     ? [
@@ -611,11 +598,11 @@ export function relatedStories(
   article: StoryIndexEntry,
   count: number = READER_RELATED_COUNT,
   excludeIds: readonly string[] = [],
-): ExploreArticle[] {
-  const picked: ExploreArticle[] = [];
+): StoryIndexEntry[] {
+  const picked: StoryIndexEntry[] = [];
   const seen = new Set<string>([article.id, ...excludeIds]);
 
-  const add = (candidate: ExploreArticle | undefined) => {
+  const add = (candidate: StoryIndexEntry | undefined) => {
     if (!candidate || picked.length >= count || seen.has(candidate.id)) return;
     seen.add(candidate.id);
     picked.push(candidate);
