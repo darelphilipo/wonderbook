@@ -698,7 +698,11 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
         open={cardOpen}
         photo={
           cardPreview && strokeCount > 0
-            ? { src: cardPreview, alt: copy.notebook.cardPictureAlt }
+            ? {
+                src: cardPreview,
+                alt: copy.notebook.cardPictureAlt,
+                paper: page.paper,
+              }
             : undefined
         }
         saveDrawing={saveCardDrawing}

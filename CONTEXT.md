@@ -43,7 +43,7 @@
 - **Quick Quiz:** 3 questions; `Your pick` tag; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + sound.
 - **Notebook:** autosave, 200/300 max; 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered, note over bar 6s.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
-- **My saves:** dated cards, top-aligned, eager stamps, paper viewer; keeps canvas/draft/card-used pages; full stop, no trim; linked delete warns + clears.
+- **My saves:** dated cards, top-aligned, eager stamps, paper viewer; keeps canvas/draft/card-used pages; full stop, no trim; linked delete warns + clears; card preview/picture sides use drawing paper.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, credits, privacy, reset (drawings first).
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.

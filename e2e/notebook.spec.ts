@@ -2318,6 +2318,61 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
   });
 
+  test('fact card preview and My saves picture use the drawing paper color (T-POLISH20d)', async ({
+    page,
+  }) => {
+    const skyRgb = 'rgb(228, 240, 251)';
+    await openNotebook(page);
+    await page.locator('[data-notebook-paper-swatch="sky"]').click();
+    await waitForSaved(page);
+    await drawStroke(page);
+    await waitForSaved(page);
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await page.locator('[data-notebook-card-open]').click();
+    await expect(dialog).toBeVisible();
+    const preview = page.locator('[data-notebook-card-preview]');
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveCSS('background-color', skyRgb);
+    await page.locator('[data-notebook-card-name]').fill('Sky Dino');
+    await page
+      .locator('[data-notebook-card-fact]')
+      .fill('It stomps in the mud.');
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(dialog).toBeHidden();
+
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    const pageId = stored.cards[0].pageId as string;
+    expect(typeof pageId).toBe('string');
+
+    await page.locator('[data-notebook-entries]').click();
+    const cardEntry = page.locator('[data-entry-card]').filter({
+      hasText: 'Sky Dino',
+    });
+    const picture = cardEntry.locator('[data-entry-card-picture]');
+    await expect(picture).toBeVisible();
+    await expect(picture).toHaveCSS('background-color', skyRgb);
+
+    const savedPaper = (await page.evaluate(async (id) => {
+      return await new Promise<string | null>((resolve, reject) => {
+        const request = indexedDB.open('wonderbook-notebook', 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('pages', 'readonly');
+          const get = tx.objectStore('pages').get(id);
+          get.onsuccess = () => resolve(get.result?.paper ?? null);
+          get.onerror = () => reject(get.error);
+        };
+      });
+    }, pageId)) as string | null;
+    expect(savedPaper).toBe('#e4f0fb');
+  });
+
   test('saving page 61 keeps the picture of a card made from a drawing', async ({
     page,
   }) => {

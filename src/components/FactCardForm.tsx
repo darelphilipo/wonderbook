@@ -77,6 +77,8 @@ export type FactCardPhoto = {
   alt: string;
   /** Bundled story photo saved on a story card. */
   file?: string;
+  /** Notebook drawing paper color for the letterbox sides. */
+  paper?: string;
 };
 
 type FactCardFormProps = {
@@ -332,6 +334,9 @@ export function FactCardForm({
                     data-enabled={usePhoto}
                     src={photo.src}
                     alt={photo.alt}
+                    style={
+                      photo.paper ? { background: photo.paper } : undefined
+                    }
                   />
                   <button
                     type="button"

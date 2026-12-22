@@ -351,6 +351,11 @@ export function MyEntries({
                             ? copy.notebook.cardStoryPhotoAlt
                             : copy.notebook.cardPictureAlt
                         }
+                        style={
+                          drawingPicture && picturePage
+                            ? { background: picturePage.paper }
+                            : undefined
+                        }
                       />
                     ) : (
                       <span
