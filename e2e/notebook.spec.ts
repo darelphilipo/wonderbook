@@ -598,7 +598,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
   test('New page says where the drawing went and Open shows My saves', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await openNotebook(page);
     const board = page.locator('[data-notebook-board]');
     const notice = page.locator('[data-notebook-saved-notice]');
@@ -606,6 +606,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
     await drawStroke(page);
     await waitForSaved(page);
+    await page.locator('[data-notebook-new]').scrollIntoViewIfNeeded();
     await page.locator('[data-notebook-new]').click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
 
@@ -613,21 +614,40 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(notice).toBeVisible();
     await expect(notice).toContainText(copy.notebook.savedToSaves);
 
-    // It sits over the canvas and stays fully inside the screen.
-    const canvasBox = await page.locator('[data-notebook-canvas]').boundingBox();
+    // T-FIX54b: the note is fully on screen after New page. On phones it pins
+    // just above the bottom tab bar; on tablets it sits over the top of the
+    // paper (already in view without scrolling).
     const noticeBox = await notice.boundingBox();
-    expect(canvasBox).not.toBeNull();
     expect(noticeBox).not.toBeNull();
-    expect(noticeBox!.y).toBeGreaterThanOrEqual(canvasBox!.y);
-    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
-      canvasBox!.y + canvasBox!.height,
-    );
-    expect(noticeBox!.x).toBeGreaterThanOrEqual(0);
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
+    expect(noticeBox!.x).toBeGreaterThanOrEqual(0);
     expect(noticeBox!.x + noticeBox!.width).toBeLessThanOrEqual(
       viewport!.width,
     );
+    expect(noticeBox!.y).toBeGreaterThanOrEqual(0);
+    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
+      viewport!.height,
+    );
+    if (testInfo.project.name === 'phone') {
+      const tabbarBox = await page.locator('.tabbar').boundingBox();
+      expect(tabbarBox).not.toBeNull();
+      expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
+        tabbarBox!.y,
+      );
+      expect(
+        tabbarBox!.y - (noticeBox!.y + noticeBox!.height),
+      ).toBeLessThanOrEqual(20);
+    } else {
+      const canvasBox = await page
+        .locator('[data-notebook-canvas]')
+        .boundingBox();
+      expect(canvasBox).not.toBeNull();
+      expect(noticeBox!.y).toBeGreaterThanOrEqual(canvasBox!.y);
+      expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
+        canvasBox!.y + canvasBox!.height,
+      );
+    }
 
     // The Open button is a real 56px kid target that lands in My saves.
     const open = page.locator('[data-notebook-saved-open]');

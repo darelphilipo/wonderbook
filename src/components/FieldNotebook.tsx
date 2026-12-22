@@ -51,7 +51,7 @@ import {
 const SAVE_DELAY_MS = 350;
 
 /** T-POLISH13: how long the "Saved to My saves" note stays near the canvas. */
-const SAVED_NOTICE_MS = 4000;
+const SAVED_NOTICE_MS = 6000;
 
 const ERASER_WIDTH = 26;
 
