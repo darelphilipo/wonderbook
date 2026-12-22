@@ -2257,7 +2257,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'true',
     );
 
-    // Seed the cap of 60 pages; the oldest one is the card's picture.
+    // Seed 60 pages; the oldest one is the card's picture.
     await seedSavedPages(
       page,
       Array.from({ length: 60 }, (_, index) => ({
@@ -2275,11 +2275,17 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         const ids = await readSavedPageIds(page);
         return {
           count: ids.length,
+          oldCount: ids.filter((id) => id.endsWith('-old')).length,
           pinned: ids.includes('page-00-old'),
-          oldestUnpinnedGone: !ids.includes('page-01-old'),
+          oldestUnpinnedKept: ids.includes('page-01-old'),
         };
       })
-      .toEqual({ count: 60, pinned: true, oldestUnpinnedGone: true });
+      .toEqual({
+        count: 61,
+        oldCount: 60,
+        pinned: true,
+        oldestUnpinnedKept: true,
+      });
 
     const storedCards = await page.evaluate(() =>
       JSON.parse(
@@ -2297,6 +2303,191 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(cardEntry.locator('[data-entry-card-medallion]')).toHaveCount(
       0,
     );
+  });
+
+  test('card 61 keeps card 1', async ({ page }) => {
+    await seedKidMode(page);
+    await page.addInitScript((cards) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards }),
+      );
+    }, Array.from({ length: 60 }, (_, index) => ({
+      id: `card-${String(index).padStart(2, '0')}`,
+      title: `Card ${index + 1}`,
+      speed: 3,
+      size: 3,
+      habitat: 'Home',
+      funFact: `Fun fact ${index + 1}.`,
+      createdAt: 1000 + index,
+    })));
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+
+    const dialog = page.getByRole('dialog', { name: copy.notebook.cardTitle });
+    await page.locator('[data-notebook-card-open]').click();
+    await expect(dialog).toBeVisible();
+    await page.locator('[data-notebook-card-name]').fill('Card 61');
+    await page.locator('[data-notebook-card-fact]').fill('A brand new fact.');
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(dialog).toBeHidden();
+
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(stored.cards).toHaveLength(61);
+    expect(stored.cards[0].id).toBe('card-00');
+    expect(stored.cards[0].title).toBe('Card 1');
+    expect(stored.cards[60].title).toBe('Card 61');
+  });
+
+  test('at the limit the message shows and nothing is deleted', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((cards) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards }),
+      );
+    }, Array.from({ length: 300 }, (_, index) => ({
+      id: `card-${String(index).padStart(3, '0')}`,
+      title: `Card ${index + 1}`,
+      speed: 3,
+      size: 3,
+      habitat: 'Home',
+      funFact: `Fun fact ${index + 1}.`,
+      createdAt: 1000 + index,
+    })));
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await seedSavedPages(
+      page,
+      Array.from({ length: 200 }, (_, index) => ({
+        id: `page-${String(index).padStart(3, '0')}-old`,
+        createdAt: 1000 + index,
+        thumbnail: index === 0 ? PINNED_THUMB : '',
+      })),
+    );
+
+    // A new drawing page at the 200-page limit is refused and stays drawn.
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    const status = page.locator('[data-notebook-status]');
+    await expect(status).toHaveAttribute('data-notebook-status', 'full');
+    await expect(status).toContainText(copy.notebook.savesFull);
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '1',
+    );
+    await expect
+      .poll(async () => {
+        const ids = await readSavedPageIds(page);
+        return {
+          count: ids.length,
+          oldest: ids.includes('page-000-old'),
+          newest: ids.includes('page-199-old'),
+        };
+      })
+      .toEqual({ count: 200, oldest: true, newest: true });
+
+    // A new card at the 300-card limit is refused and stays filled in.
+    const dialog = page.getByRole('dialog', { name: copy.notebook.cardTitle });
+    await page.locator('[data-notebook-card-open]').click();
+    await expect(dialog).toBeVisible();
+    const toggle = page.locator('[data-notebook-card-use-drawing]');
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await page.locator('[data-notebook-card-name]').fill('Card 301');
+    await page.locator('[data-notebook-card-fact]').fill('It will not save.');
+    await page.locator('[data-notebook-card-save]').click();
+    const error = page.locator('[data-notebook-card-error]');
+    await expect(error).toBeVisible();
+    await expect(error).toContainText(copy.notebook.savesFull);
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-card-name]')).toHaveValue(
+      'Card 301',
+    );
+    await expect(page.locator('[data-notebook-card-fact]')).toHaveValue(
+      'It will not save.',
+    );
+    const storedCards = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.cards.v1') ?? 'null'),
+    );
+    expect(storedCards.cards).toHaveLength(300);
+    expect(storedCards.cards[0].id).toBe('card-000');
+    expect(storedCards.cards[299].id).toBe('card-299');
+    expect(
+      storedCards.cards.some(
+        (card: { title?: string }) => card.title === 'Card 301',
+      ),
+    ).toBe(false);
+    expect(await readSavedPageIds(page)).toHaveLength(200);
+  });
+
+  test('a failed card save leaves no extra drawing', async ({ page }) => {
+    await openNotebook(page);
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key === 'wonderbook.cards.v1') {
+          const error = new Error('full');
+          error.name = 'QuotaExceededError';
+          throw error;
+        }
+        return original.call(this, key, value);
+      };
+    });
+
+    const dialog = page.getByRole('dialog', { name: copy.notebook.cardTitle });
+    await page.locator('[data-notebook-card-open]').click();
+    await expect(dialog).toBeVisible();
+    const toggle = page.locator('[data-notebook-card-use-drawing]');
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+    await page.locator('[data-notebook-card-name]').fill('No Save');
+    await page.locator('[data-notebook-card-fact]').fill('The card fails.');
+    await page.locator('[data-notebook-card-save]').click();
+    const error = page.locator('[data-notebook-card-error]');
+    await expect(error).toBeVisible();
+    await expect(error).toContainText(copy.notebook.cardSaveFailed);
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-card-name]')).toHaveValue(
+      'No Save',
+    );
+    expect(await readSavedPageIds(page)).toHaveLength(0);
+
+    // A second try removes its own new drawing too.
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(error).toBeVisible();
+    await expect
+      .poll(async () => (await readSavedPageIds(page)).length)
+      .toBe(0);
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '1',
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 
   test('deleting a drawing a card uses warns first and leaves the card plain', async ({

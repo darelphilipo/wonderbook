@@ -15,6 +15,7 @@ import {
   removeNotebookPage,
   saveNotebookPage,
   type SavedNotebookPage,
+  type SaveNotebookPageResult,
 } from '../storage/notebookPages';
 import { loadNotebookCards } from '../storage/cards';
 import {
@@ -54,7 +55,7 @@ const SAVED_NOTICE_MS = 4000;
 
 const ERASER_WIDTH = 26;
 
-type SaveState = 'saved' | 'saving' | 'error';
+type SaveState = 'saved' | 'saving' | 'error' | 'full';
 
 /** T-FIX47: a blocked or full storage is never shown as saved. */
 function saveStateForWrite(result: WriteResult): SaveState {
@@ -301,7 +302,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
       paper: snapshot.paper,
       strokes: snapshot.strokes,
       thumbnail,
-    }).then((saved) => {
+    }).then(({ page: saved }) => {
       if (saved) {
         markCurrentPageMigrated();
         setPagesMigrated(true);
@@ -474,10 +475,10 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   };
 
   /** Save what is on the canvas as its own page; New page and Keep drawing share this. */
-  const saveCurrentPage = useCallback(async (): Promise<SavedNotebookPage | null> => {
+  const saveCurrentPage = useCallback(async (): Promise<SaveNotebookPageResult> => {
     const current = pageRef.current;
-    if (current.strokes.length === 0) return null;
-    if (size.width <= 0 || size.height <= 0) return null;
+    if (current.strokes.length === 0) return { page: null, full: false };
+    if (size.width <= 0 || size.height <= 0) return { page: null, full: false };
     const thumbnail = makeThumbnail(current, size.width, size.height);
     const snapshot = compactPage(current);
     return saveNotebookPage({
@@ -495,10 +496,10 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     if (size.width <= 0 || size.height <= 0) return;
     savingPageRef.current = true;
     setSaveState('saving');
-    void saveCurrentPage().then((saved) => {
+    void saveCurrentPage().then((result) => {
       savingPageRef.current = false;
-      if (!saved) {
-        setSaveState('error');
+      if (!result.page) {
+        setSaveState(result.full ? 'full' : 'error');
         return;
       }
       clearPendingSave();
@@ -524,8 +525,8 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
         let savedCurrent = false;
         if (pageRef.current.strokes.length > 0) {
           const copyOfCurrent = await saveCurrentPage();
-          if (!copyOfCurrent) {
-            setSaveState('error');
+          if (!copyOfCurrent.page) {
+            setSaveState(copyOfCurrent.full ? 'full' : 'error');
             return false;
           }
           savedCurrent = true;
@@ -590,7 +591,11 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   };
 
   /** T9c-2: save the drawing as a notebook page for the card's picture. */
-  const saveCardDrawing = async (): Promise<string | undefined> => {
+  const saveCardDrawing = async (): Promise<{
+    pageId?: string;
+    full?: boolean;
+    failed?: boolean;
+  }> => {
     const current = pageRef.current;
     if (
       !cardPreview ||
@@ -598,15 +603,16 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
       size.width <= 0 ||
       size.height <= 0
     ) {
-      return undefined;
+      return {};
     }
     const snapshot = compactPage(current);
-    const savedPage = await saveNotebookPage({
+    const result = await saveNotebookPage({
       paper: snapshot.paper,
       strokes: snapshot.strokes,
       thumbnail: cardPreview,
     });
-    return savedPage?.id;
+    if (result.page) return { pageId: result.page.id };
+    return result.full ? { full: true } : { failed: true };
   };
 
   const handleCardSaved = () => {
@@ -618,9 +624,11 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const statusText =
     saveState === 'error'
       ? copy.notebook.saveFailed
-      : saveState === 'saving'
-        ? copy.notebook.saving
-        : copy.notebook.saved;
+      : saveState === 'full'
+        ? copy.notebook.savesFull
+        : saveState === 'saving'
+          ? copy.notebook.saving
+          : copy.notebook.saved;
 
   const strokeCount = page.strokes.length;
   const currentPaperId =

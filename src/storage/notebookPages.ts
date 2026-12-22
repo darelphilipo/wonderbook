@@ -7,8 +7,6 @@
  * notebook, and older data in `wonderbook.notebook.v1` is migrated in (never
  * deleted) on first open.
  */
-import { loadNotebookCards } from './cards';
-
 export type NotebookPoint = { x: number; y: number };
 
 export type NotebookStroke = {
@@ -32,7 +30,8 @@ export type SavedNotebookPage = NotebookPageData & {
 
 export const NOTEBOOK_DB_NAME = 'wonderbook-notebook';
 export const NOTEBOOK_PAGES_STORE = 'pages';
-export const MAX_NOTEBOOK_PAGES = 60;
+/** T-FIX48: a kid's whole drawing collection stays; new pages wait at the cap. */
+export const MAX_NOTEBOOK_PAGES = 200;
 
 /** Marks that the old single current page has been copied into the page list. */
 export const NOTEBOOK_MIGRATED_KEY = 'wonderbook.notebook.migrated.v1';
@@ -169,13 +168,22 @@ export async function loadNotebookPages(): Promise<{
   }
 }
 
-/** Save one drawing page and prune the oldest pages past the 60-page cap. */
+export type SaveNotebookPageResult = {
+  page: SavedNotebookPage | null;
+  /** True when the page cap is reached, so the caller avoids deleting work. */
+  full: boolean;
+};
+
+/**
+ * Save one drawing page. T-FIX48: older pages are never deleted. At the cap
+ * the new page is refused with `full: true` and nothing changes.
+ */
 export async function saveNotebookPage(input: {
   paper: string;
   strokes: NotebookStroke[];
   thumbnail: string;
   createdAt?: number;
-}): Promise<SavedNotebookPage | null> {
+}): Promise<SaveNotebookPageResult> {
   try {
     const db = await openNotebookDb();
     const createdAt = input.createdAt ?? Date.now();
@@ -191,42 +199,26 @@ export async function saveNotebookPage(input: {
       thumbnail: input.thumbnail,
     };
 
+    let full = false;
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(NOTEBOOK_PAGES_STORE, 'readwrite');
       const store = tx.objectStore(NOTEBOOK_PAGES_STORE);
-      store.put(record);
-      const allRequest = store.getAll();
-      allRequest.onsuccess = () => {
-        const rows = Array.isArray(allRequest.result) ? allRequest.result : [];
-        const valid = rows
-          .map(normalizePage)
-          .filter((page): page is SavedNotebookPage => page !== null);
-        if (valid.length > MAX_NOTEBOOK_PAGES) {
-          // T-FIX41b: keep any page a Fact Card points to, so a card made from
-          // a drawing never loses its picture when older pages are trimmed.
-          const pinnedIds = new Set(
-            loadNotebookCards()
-              .map((card) => card.pageId)
-              .filter((id): id is string => Boolean(id)),
-          );
-          const oldPages = valid
-            .filter((page) => !pinnedIds.has(page.id))
-            .sort(
-              (a, b) =>
-                a.createdAt - b.createdAt || a.id.localeCompare(b.id),
-            )
-            .slice(0, valid.length - MAX_NOTEBOOK_PAGES);
-          for (const old of oldPages) store.delete(old.id);
+      const countRequest = store.count();
+      countRequest.onsuccess = () => {
+        if (countRequest.result >= MAX_NOTEBOOK_PAGES) {
+          full = true;
+          return;
         }
+        store.put(record);
       };
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error);
     });
 
-    return record;
+    return { page: full ? null : record, full };
   } catch {
-    return null;
+    return { page: null, full: false };
   }
 }
 

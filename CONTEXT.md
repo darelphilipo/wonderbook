@@ -26,7 +26,7 @@
   - `wonderbook.reader.v1`: `{ scaleIndex }` (0.9/1/1.15/1.3 rem).
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest persists.
-  - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB (600px, max 60); `wonderbook.cards.v1`: Fact Cards.
+  - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB (600px, max 200); `wonderbook.cards.v1`: Fact Cards (max 300); full refuses, never trims.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's reads.
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome, badges.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts` drafts; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
@@ -40,10 +40,10 @@
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
 - **Surprise Me:** pool follows shelf (or 2+ favorites); unread unseen first; full cycle; every 4th least-explored.
 - **Quick Quiz:** 3 questions; `Your pick` tag; unpicked fade ≥4.5:1; retry; star on pick 3 with Rex + earcon.
-- **Notebook:** canvas, autosave (blocked = not saved), 60 pages, Fact Cards; paper; `New page` off when empty + `Open`; sheets pin X 8px gap.
+- **Notebook:** canvas, autosave (blocked = not saved), 200 pages, 300 cards, full note; paper; `New page` off when empty + `Open`; sheets pin X 8px gap.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
 - **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
-- **Keep drawing & page pin:** keeps canvas, draft, card-used pages; failed save stops; delete linked warns + clears; trim pins.
+- **Keep drawing & page pin:** keeps canvas, draft, card-used pages; full or failed save stops and never trims; delete linked warns + clears.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens level, text size, Reading Log, Timer, Privacy/Attribution, Reset.
 - **Parents' panels:** `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; `loadAttribution()` caches credits.

@@ -486,6 +486,7 @@
     "saved": "Saved",
     "saving": "Saving...",
     "saveFailed": "Could not save this page.",
+    "savesFull": "My saves is full. Delete an old one first.",
     "colors": {
       "charcoal": "Charcoal",
       "red": "Red",

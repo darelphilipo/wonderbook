@@ -11,6 +11,7 @@ import {
   CARD_STAT_MAX,
   CARD_STAT_MIN,
 } from '../storage/cards';
+import { removeNotebookPage } from '../storage/notebookPages';
 import { Modal } from './Modal';
 
 const STAT_LEVELS = Array.from(
@@ -92,7 +93,11 @@ type FactCardFormProps = {
   /** Photo or drawing preview; leaving it out hides the picture row. */
   photo?: FactCardPhoto;
   /** Notebook only: save the current drawing and return its page id. */
-  saveDrawing?: () => Promise<string | undefined>;
+  saveDrawing?: () => Promise<{
+    pageId?: string;
+    full?: boolean;
+    failed?: boolean;
+  }>;
   /** Notebook only: show the "Card saved." line below the sheet. */
   saved?: boolean;
   onClose: () => void;
@@ -128,7 +133,7 @@ export function FactCardForm({
   const [habitat, setHabitat] = useState(initialHabitat);
   const [fact, setFact] = useState(initialFact);
   const [usePhoto, setUsePhoto] = useState(Boolean(photo));
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<'failed' | 'full' | null>(null);
   const savingRef = useRef(false);
   const savedRef = useRef<HTMLParagraphElement | null>(null);
 
@@ -191,7 +196,7 @@ export function FactCardForm({
   // Opening the notebook sheet defaults the drawing switch on when a preview
   // exists; closing drops any old error, as the separate sheets did before.
   useEffect(() => {
-    setError(false);
+    setError(null);
     if (!open) return;
     if (!isStory) setUsePhoto(Boolean(photo?.src));
   }, [open, isStory, photo?.src]);
@@ -214,12 +219,20 @@ export function FactCardForm({
   const save = async () => {
     if (!canSave || savingRef.current) return;
     savingRef.current = true;
-    setError(false);
+    setError(null);
     let pageId: string | undefined;
     if (!isStory && usePhoto && saveDrawing) {
-      pageId = await saveDrawing();
+      const drawing = await saveDrawing();
+      if (drawing.full || drawing.failed) {
+        savingRef.current = false;
+        playSound('tap');
+        void hapticTap();
+        setError(drawing.full ? 'full' : 'failed');
+        return;
+      }
+      pageId = drawing.pageId;
     }
-    const { saved: didSave } = addNotebookCard({
+    const result = addNotebookCard({
       title: name,
       ...(showSpeed ? { speed } : {}),
       size,
@@ -229,14 +242,19 @@ export function FactCardForm({
         ? { photo: usePhoto ? photo?.file : undefined }
         : { pageId }),
     });
-    savingRef.current = false;
-    playSound(didSave ? 'favorite-on' : 'tap');
-    void hapticTap();
-    if (!didSave) {
-      setError(true);
+    if (!result.saved) {
+      // T-FIX48: a retry must not leave a copy of the drawing behind.
+      if (!isStory && pageId) await removeNotebookPage(pageId);
+      savingRef.current = false;
+      playSound('tap');
+      void hapticTap();
+      setError(result.full ? 'full' : 'failed');
       return;
     }
-    setError(false);
+    savingRef.current = false;
+    playSound('favorite-on');
+    void hapticTap();
+    setError(null);
     setName('');
     setSpeed(3);
     setSize(3);
@@ -288,7 +306,9 @@ export function FactCardForm({
                   role="alert"
                   {...{ [attrs.error]: true }}
                 >
-                  {copy.notebook.cardSaveFailed}
+                  {error === 'full'
+                    ? copy.notebook.savesFull
+                    : copy.notebook.cardSaveFailed}
                 </p>
               )}
 

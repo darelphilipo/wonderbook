@@ -7,8 +7,8 @@
  */
 export const NOTEBOOK_CARDS_KEY = 'wonderbook.cards.v1';
 
-/** Keep the local list small enough for a fast cold start on low-end phones. */
-export const MAX_NOTEBOOK_CARDS = 60;
+/** T-FIX48: a kid's whole card collection stays; new cards wait at the cap. */
+export const MAX_NOTEBOOK_CARDS = 300;
 
 export const CARD_STAT_MIN = 1;
 export const CARD_STAT_MAX = 5;
@@ -119,8 +119,7 @@ export function loadNotebookCards(): NotebookCard[] {
         : [];
     return list
       .map(normalizeCard)
-      .filter((card): card is NotebookCard => card !== null)
-      .slice(-MAX_NOTEBOOK_CARDS);
+      .filter((card): card is NotebookCard => card !== null);
   } catch {
     return [];
   }
@@ -130,8 +129,7 @@ export function loadNotebookCards(): NotebookCard[] {
 export function saveNotebookCards(cards: NotebookCard[]): boolean {
   const clean = cards
     .map(normalizeCard)
-    .filter((card): card is NotebookCard => card !== null)
-    .slice(-MAX_NOTEBOOK_CARDS);
+    .filter((card): card is NotebookCard => card !== null);
   const store: CardStore = { version: 1, cards: clean };
   try {
     window.localStorage.setItem(NOTEBOOK_CARDS_KEY, JSON.stringify(store));
@@ -161,15 +159,22 @@ export function createNotebookCard(draft: NotebookCardDraft): NotebookCard {
   };
 }
 
-/** Append one new card to the local store, keeping older saved cards intact. */
+/**
+ * Append one new card to the local store, keeping older saved cards intact.
+ * T-FIX48: when the list is full the new card is refused, never swapped in.
+ */
 export function addNotebookCard(draft: NotebookCardDraft): {
   cards: NotebookCard[];
   saved: boolean;
+  full?: boolean;
 } {
   const existing = loadNotebookCards();
   const card = createNotebookCard(draft);
   if (!card.title) return { cards: existing, saved: false };
-  const next = [...existing, card].slice(-MAX_NOTEBOOK_CARDS);
+  if (existing.length >= MAX_NOTEBOOK_CARDS) {
+    return { cards: existing, saved: false, full: true };
+  }
+  const next = [...existing, card];
   return { cards: next, saved: saveNotebookCards(next) };
 }
 
