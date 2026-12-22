@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
+import { factsWithoutSizeRepeats } from '../src/content/articleText';
 import { TAB_IDS, VISIBLE_TAB_IDS, isTabReady } from '../src/tabs';
 import {
   computedToken,
@@ -174,7 +175,12 @@ test.describe('WonderBook app shell', () => {
     });
     expect(discoveryBackdrop.background).toBe('rgba(0, 0, 0, 0)');
     expect(discoveryBackdrop.backdropFilter).toBe('none');
-    await expect(dialog.getByText(todaysDiscovery().facts[0])).toBeVisible();
+    const discoveryArticle = STARTER_ARTICLES.find(
+      (article) => article.id === todaysDiscovery().id,
+    )!;
+    await expect(
+      dialog.getByText(factsWithoutSizeRepeats(discoveryArticle)[0]),
+    ).toBeVisible();
 
     await page.goBack();
     await expect(dialog).toBeHidden();

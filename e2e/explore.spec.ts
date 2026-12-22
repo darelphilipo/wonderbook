@@ -8,6 +8,7 @@ import {
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
+import { factsWithoutSizeRepeats } from '../src/content/articleText';
 import {
   leastExploredCategory,
   pickSurpriseRecommendation,
@@ -646,7 +647,12 @@ test.describe('WonderBook explore feature', () => {
       dialog.locator(`[data-reader-photo="${discovery.id}"]`),
     ).toBeVisible();
     await expectReaderBody(dialog, discovery.explorerBody);
-    await expect(dialog).toContainText(discovery.facts[0]);
+    const discoveryArticle = STARTER_ARTICLES.find(
+      (article) => article.id === discovery.id,
+    )!;
+    await expect(dialog).toContainText(
+      factsWithoutSizeRepeats(discoveryArticle)[0],
+    );
 
     await page.goBack();
     await expect(dialog).toBeHidden();

@@ -51,6 +51,7 @@
 
 ## Done
 
+- [x] **T-FIX45:** Discovery reader tests now expect the first fact after size_it_up repeats are removed, so smoke and explore pass on any day's pick.
 - [x] **T-SCALE2a:** Added `scripts/build-story-files.mjs` (runs before vite build) writing `starter/index.json` + 60 `stories/<id>.json`; test rebuilds every story deep-equal.
 - [x] **T-SCALE1:** Added `content/shipped-ids.json` (60 ids); validator fails on missing/renamed shipped ids or unlisted pack ids; 3 shipped-id test cases + build pass.
 - [x] **T-CONTENT3:** Added a cross-shelf link to the 27 same-shelf stories; validator now needs one cross-shelf `related_ids` link; fixture + Keep exploring tests pass.
