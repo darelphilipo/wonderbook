@@ -11,15 +11,11 @@ import {
 } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
-  CaretDown,
   CheckCircle,
   Heart,
   MagnifyingGlassPlus,
   NotePencil,
-  QuestionMark,
   Ruler,
-  Sparkle,
 } from '@phosphor-icons/react';
 import {
   READER_FONT_SCALES,
@@ -36,11 +32,6 @@ import {
 } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
 import { preloadStory } from '../content/storyLoader';
-import {
-  explainStory,
-  loadTrailSignals,
-  trailReasonText,
-} from '../content/recommend';
 import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { useStory } from '../hooks/useStory';
@@ -52,7 +43,9 @@ import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { QuickQuiz } from './QuickQuiz';
-import { RexMascot } from './RexMascot';
+import { ReaderExtras } from './ReaderExtras';
+import { ReaderNextReads } from './ReaderNextReads';
+import { ReaderSizeControl } from './ReaderSizeControl';
 import { StoryFactCard } from './StoryFactCard';
 
 /**
@@ -100,7 +93,6 @@ export function ArticleReader({
   const [scaleIndex, setScaleIndex] = useState<number>(
     () => loadReaderSettings().scaleIndex,
   );
-  const [sizeOpen, setSizeOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [storyRead, setStoryRead] = useState(isRead);
   const [scholarPreview, setScholarPreview] = useState(false);
@@ -109,9 +101,6 @@ export function ArticleReader({
   );
   const [factCardOpen, setFactCardOpen] = useState(false);
   const [factCardSaved, setFactCardSaved] = useState(false);
-  const [weirdOpen, setWeirdOpen] = useState(false);
-  const sizeRef = useRef<HTMLDivElement>(null);
-  const sizeToggleRef = useRef<HTMLButtonElement>(null);
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
   const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
@@ -134,44 +123,18 @@ export function ArticleReader({
     onMarkRead(article.id);
   }, [article.id, onMarkRead, onMarkScholarRead, readerTier, story]);
 
-  // A story swap should not leave the text-size popover or a photo lightbox
-  // open over the new one.
+  // A story swap should not leave a photo lightbox open over the new one.
   useEffect(() => {
     readRef.current = isRead;
     setStoryRead(isRead);
-    setSizeOpen(false);
     setPhotoOpen(false);
     setScholarPreview(false);
     setScholarRead(loadScholarReadIds().includes(article.id));
     setFactCardOpen(false);
     setFactCardSaved(false);
-    setWeirdOpen(false);
   }, [article.id]);
 
-  // T-FIX25: Back closes only the text-size panel and returns focus to Aa.
-  // Tapping Aa, tapping outside or Escape sets `sizeOpen` false through the
-  // same entry, so the hook trims its history step instead of stacking one.
-  const closeSizeFromBack = useCallback(() => {
-    setSizeOpen(false);
-    window.requestAnimationFrame(() => sizeToggleRef.current?.focus());
-  }, []);
-  useOverlayHistory(sizeOpen, closeSizeFromBack);
-
-  useEffect(() => {
-    if (!sizeOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      const root = sizeRef.current;
-      if (root && event.target instanceof Node && !root.contains(event.target)) {
-        setSizeOpen(false);
-      }
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
-  }, [sizeOpen]);
-
-  const applyScale = (next: number) => {
-    playSound('tap');
-    void hapticTap();
+  const changeScale = (next: number) => {
     setScaleIndex(next);
     saveReaderSettings({ scaleIndex: next });
   };
@@ -216,7 +179,6 @@ export function ArticleReader({
     ? format(copy.explore.removeFavorite, { title: article.title })
     : format(copy.explore.saveFavorite, { title: article.title });
 
-  const trailSignals = loadTrailSignals();
   // T-FIX24: never offer a hop straight back to the story just left while
   // other stories can fill the two next-read cards.
   const avoidPrevious = previousArticleId ? [previousArticleId] : [];
@@ -236,15 +198,7 @@ export function ArticleReader({
   // loader forgets failed loads, so opening the story again tries once more.
   if (error) throw error;
 
-  const nextPicks = related.map((next) => ({
-    article: next,
-    reasonText: trailReasonText(
-      explainStory(next, trailSignals).reason,
-      article.title,
-    ),
-  }));
   const quizQuestions = story ? quizForTier(story, readerTier) : [];
-  const weirdFact = story?.weird_but_true?.trim();
   const quickFacts = story ? factsWithoutSizeRepeats(story) : [];
   // T-READER3a: a story with chunk_headings shows each short heading right
   // above its paragraph; a story without them keeps the single body paragraph.
@@ -302,74 +256,11 @@ export function ArticleReader({
               />
             </button>
 
-            <div
-              className="reader__size"
-              ref={sizeRef}
-              data-reader-size
-              onKeyDown={(event) => {
-                if (event.key !== 'Escape' || !sizeOpen) return;
-                event.stopPropagation();
-                setSizeOpen(false);
-                sizeToggleRef.current?.focus();
-              }}
-            >
-              <button
-                type="button"
-                ref={sizeToggleRef}
-                className="reader__tool reader__size-toggle"
-                data-reader-size-toggle
-                aria-expanded={sizeOpen}
-                aria-controls="reader-size-popover"
-                aria-label={copy.explore.readerTextLabel}
-                onClick={() => {
-                  playSound('tap');
-                  setSizeOpen((open) => !open);
-                }}
-              >
-                <span aria-hidden="true">Aa</span>
-              </button>
-
-              {sizeOpen && (
-                <div
-                  id="reader-size-popover"
-                  className="reader__size-pop"
-                  data-reader-size-pop
-                  role="group"
-                  aria-label={copy.explore.readerTextLabel}
-                >
-                  <button
-                    type="button"
-                    className="reader__font-btn"
-                    data-reader-font="smaller"
-                    aria-label={copy.explore.readerTextSmaller}
-                    disabled={clampedScale === 0}
-                    onClick={() => applyScale(clampedScale - 1)}
-                  >
-                    <span aria-hidden="true">A−</span>
-                  </button>
-                  <span
-                    className="reader__font-value"
-                    data-reader-font-value
-                    aria-live="polite"
-                  >
-                    {format(copy.explore.readerTextStep, {
-                      step: clampedScale + 1,
-                      total: READER_FONT_SCALES.length,
-                    })}
-                  </span>
-                  <button
-                    type="button"
-                    className="reader__font-btn"
-                    data-reader-font="larger"
-                    aria-label={copy.explore.readerTextLarger}
-                    disabled={clampedScale === lastScale}
-                    onClick={() => applyScale(clampedScale + 1)}
-                  >
-                    <span aria-hidden="true">A+</span>
-                  </button>
-                </div>
-              )}
-            </div>
+            <ReaderSizeControl
+              key={article.id}
+              scaleIndex={scaleIndex}
+              onScaleChange={changeScale}
+            />
           </div>
         </div>
       }
@@ -524,98 +415,7 @@ export function ArticleReader({
             )}
         </div>
 
-        {weirdFact && (
-          <section className="reader__weird" data-reader-weird>
-            <button
-              type="button"
-              className="reader__weird-toggle"
-              data-reader-weird-toggle
-              aria-expanded={weirdOpen}
-              aria-controls="reader-weird-fact"
-              onClick={() => {
-                playSound('tap');
-                void hapticTap();
-                setWeirdOpen((open) => !open);
-              }}
-            >
-              <span
-                className="wb-medallion reader__weird-mark"
-                aria-hidden="true"
-              >
-                <Sparkle weight="duotone" focusable="false" />
-              </span>
-              <span className="reader__weird-label" data-reader-weird-label>
-                {copy.explore.weirdLabel}
-              </span>
-              <CaretDown
-                className="reader__weird-caret"
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
-                data-reader-weird-caret
-              />
-            </button>
-            {weirdOpen && (
-              <p
-                className="reader__weird-text"
-                id="reader-weird-fact"
-                data-reader-weird-text
-              >
-                {weirdFact}
-              </p>
-            )}
-          </section>
-        )}
-
-        {story.glossary && story.glossary.length > 0 && (
-          <section
-            className="reader__glossary"
-            data-reader-glossary
-            aria-label={copy.explore.wordToKnow}
-          >
-            <div className="reader__glossary-body">
-              <p className="reader__glossary-label" data-reader-glossary-label>
-                {copy.explore.wordToKnow}
-              </p>
-              <dl className="reader__glossary-list">
-                {story.glossary.map((entry) => (
-                  <div
-                    key={entry.word}
-                    className="reader__glossary-item"
-                    data-glossary-word={entry.word}
-                  >
-                    <dt className="reader__glossary-word">{entry.word}</dt>
-                    <dd className="reader__glossary-meaning">{entry.meaning}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <RexMascot pose="peeking" className="rex--glossary" />
-          </section>
-        )}
-
-        {story.mystery?.trim() && (
-          <section
-            className="reader__mystery"
-            data-reader-mystery
-            aria-label={copy.explore.mysteryLabel}
-          >
-            <span
-              className="wb-medallion reader__mystery-mark"
-              aria-hidden="true"
-            >
-              <QuestionMark weight="duotone" focusable="false" />
-            </span>
-            <div className="reader__mystery-body">
-              <p className="reader__mystery-label" data-reader-mystery-label>
-                {copy.explore.mysteryLabel}
-              </p>
-              <p className="reader__mystery-text" data-reader-mystery-text>
-                {story.mystery.trim()}
-              </p>
-            </div>
-          </section>
-        )}
+        <ReaderExtras key={article.id} story={story} />
 
         {quizQuestions.length > 0 && (
           <QuickQuiz
@@ -712,67 +512,11 @@ export function ArticleReader({
           </section>
         )}
 
-        {nextPicks.length > 0 && (
-          <section
-            className="reader__next"
-            data-reader-next
-            aria-labelledby="reader-next-label"
-          >
-            <p
-              className="reader__next-label"
-              id="reader-next-label"
-              data-reader-next-label
-            >
-              {copy.explore.keepExploring}
-            </p>
-            <ul className="reader__next-list">
-              {nextPicks.map(({ article: next, reasonText }) => (
-                <li key={next.id}>
-                  <button
-                    type="button"
-                    className="reader__next-card"
-                    data-reader-next-story={next.id}
-                    onClick={() => onOpenArticle(next.id)}
-                  >
-                    <span
-                      className="reader__next-badge"
-                      style={shelfColorStyle(next.category)}
-                      data-category={next.category}
-                    >
-                      {copy.explore.categories[next.category]}
-                    </span>
-                    <span className="reader__next-title">{next.title}</span>
-                    {next.hook.trim().endsWith('?') && (
-                      <span
-                        className="reader__next-hook"
-                        data-reader-next-hook
-                      >
-                        {next.hook.trim()}
-                      </span>
-                    )}
-                    <span
-                      className="reader__next-reason"
-                      data-reader-next-reason
-                    >
-                      {reasonText}
-                    </span>
-                    <span
-                      className="reader__next-more"
-                      data-reader-next-more
-                    >
-                      {copy.explore.openStory}
-                      <ArrowRight
-                        weight="bold"
-                        aria-hidden="true"
-                        focusable="false"
-                      />
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <ReaderNextReads
+          article={article}
+          related={related}
+          onOpenArticle={onOpenArticle}
+        />
             </>
           )}
         </div>
