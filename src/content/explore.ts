@@ -18,9 +18,10 @@ import {
 } from '../storage/kidProgress';
 import { recordTodayStar, recordTodayStory } from '../storage/readingLog';
 import {
-  searchStoryIds,
+  searchStoryHits,
   simpleStorySearchIds,
   type StorySearch,
+  type StorySearchHit,
 } from './storySearch';
 import starterPack from '../../public/packs/starter/index.json' with { type: 'json' };
 import {
@@ -474,35 +475,49 @@ function shelfForQuery(needle: string): ExploreCategory | null {
   return null;
 }
 
+export type MatchedArticle = {
+  article: StoryIndexEntry;
+  /** MiniSearch fields that matched, or empty for shelf/filter-only cards. */
+  matchedFields: string[];
+};
+
 /**
- * T-SEARCH1b: ranked search through MiniSearch. A shelf name or start shows
- * that whole shelf first, then any other ranked matches, so typing `dino`
- * lists all 15 Dinosaurs stories before anything else. Word starts count from
- * 3 letters (`ant` never lands on `elephants`), and the shelf and My favorites
- * filters still narrow the list after ranking. T-SCALE2b-3c falls back to a
- * quick title/hook/tag match while the level's index loads or if it failed.
+ * T-SEARCH1b / T-FIX53: ranked search through MiniSearch, with the fields
+ * that matched each story so a card can say why a body-only hit appeared. A
+ * shelf name or start shows that whole shelf first, then any other ranked
+ * matches, so typing `dino` lists all 15 Dinosaurs stories before anything
+ * else. Word starts count from 3 letters (`ant` never lands on `elephants`),
+ * and the shelf and My favorites filters still narrow the list after ranking.
+ * T-SCALE2b-3c falls back to a quick title/hook/tag match while the level's
+ * index loads or if it failed.
  */
-export function filterArticles({
+export function filterArticleMatches({
   query,
   category,
   favoritesOnly,
   favorites,
   searchIndex,
-}: ShelfFilter): StoryIndexEntry[] {
+}: ShelfFilter): MatchedArticle[] {
   const needle = query.trim().toLowerCase();
   if (!needle) {
     return STARTER_ARTICLES.filter((article) => {
       if (category !== 'all' && article.category !== category) return false;
       if (favoritesOnly && !favorites.includes(article.id)) return false;
       return true;
-    });
+    }).map((article) => ({ article, matchedFields: [] }));
   }
 
-  const rankedIds = searchIndex
-    ? searchStoryIds(searchIndex, needle)
-    : simpleStorySearchIds(STARTER_ARTICLES, needle);
-  const ranked = rankedIds
-    .map((id) => ARTICLE_BY_ID.get(id))
+  const hits: StorySearchHit[] = searchIndex
+    ? searchStoryHits(searchIndex, needle)
+    : simpleStorySearchIds(STARTER_ARTICLES, needle).map((id) => ({
+        id,
+        fields: [],
+      }));
+  const fieldsById = new Map(
+    hits.map((hit) => [hit.id, hit.fields] as const),
+  );
+  const ranked = hits
+    .map((hit) => ARTICLE_BY_ID.get(hit.id))
     .filter((article): article is StoryIndexEntry => Boolean(article));
   const shelf = shelfForQuery(needle);
   const ordered = shelf
@@ -512,11 +527,21 @@ export function filterArticles({
       ]
     : ranked;
 
-  return ordered.filter((article) => {
-    if (category !== 'all' && article.category !== category) return false;
-    if (favoritesOnly && !favorites.includes(article.id)) return false;
-    return true;
-  });
+  return ordered
+    .filter((article) => {
+      if (category !== 'all' && article.category !== category) return false;
+      if (favoritesOnly && !favorites.includes(article.id)) return false;
+      return true;
+    })
+    .map((article) => ({
+      article,
+      matchedFields: fieldsById.get(article.id) ?? [],
+    }));
+}
+
+/** Ranked stories only, for callers that do not need the match fields. */
+export function filterArticles(filter: ShelfFilter): StoryIndexEntry[] {
+  return filterArticleMatches(filter).map((item) => item.article);
 }
 
 export type EmptySearchHelp =

@@ -854,6 +854,11 @@
   line-height: 1.35;
 }
 
+.shelf-card__hook strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
 /* Pin the Read story link to the bottom so cards in one row line up. */
 .shelf-card__more {
   display: inline-flex;

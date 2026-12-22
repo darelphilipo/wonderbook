@@ -38,6 +38,10 @@ import {
 } from '../src/content/daysOld';
 import { format } from '../src/i18n';
 import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
+import {
+  isStoryTextOnlyMatch,
+  sentenceWithMatch,
+} from '../src/content/searchMatch';
 import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
 import { VISIBLE_TAB_IDS } from '../src/tabs';
 import {
@@ -10632,6 +10636,142 @@ test.describe('Shelf colors come from the shelf list', () => {
 
     await page.goBack();
     await expect(reader).toBeHidden();
+  });
+});
+}
+
+// ---- Search says why (T-FIX53) ----
+{
+test.describe('Search says why', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('dog shows a matching sentence with dogs in bold on Mummies, and whale keeps the Blue Whale hook', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+
+    await search.fill('dog');
+    const mummies = shelf.locator(
+      '[data-article-card="ancient-egyptian-mummies"]',
+    );
+    await expect(mummies).toBeVisible();
+    const line = mummies.locator(
+      '[data-search-match="ancient-egyptian-mummies"]',
+    );
+    await expect(line).toBeVisible();
+    const strong = line.locator('strong');
+    await expect(strong).toHaveText('dogs');
+    expect(
+      await strong.evaluate((node) =>
+        Number(getComputedStyle(node).fontWeight),
+      ),
+    ).toBeGreaterThanOrEqual(700);
+    const mummiesStory = FULL_STORIES.find(
+      (article) => article.id === 'ancient-egyptian-mummies',
+    )!;
+    await expect(line).toContainText('dogs');
+    await expect(mummies.locator('.shelf-card__hook')).not.toHaveText(
+      mummiesStory.hook,
+    );
+
+    await search.fill('whale');
+    const blue = shelf.locator('[data-article-card="blue-whale"]');
+    await expect(blue).toBeVisible();
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await expect(blue.locator('.shelf-card__hook')).toHaveText(whale.hook);
+    await expect(blue.locator('[data-search-match]')).toHaveCount(0);
+  });
+
+  test('the card keeps its size while the matching line loads', async ({
+    page,
+  }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(
+      '**/packs/starter/stories/ancient-egyptian-mummies.json',
+      async (route) => {
+        await gate;
+        await route.continue();
+      },
+    );
+    const mummiesStory = FULL_STORIES.find(
+      (article) => article.id === 'ancient-egyptian-mummies',
+    )!;
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf.getByRole('searchbox').fill('dog');
+    const mummies = shelf.locator(
+      '[data-article-card="ancient-egyptian-mummies"]',
+    );
+    await expect(mummies).toBeVisible();
+    await expect(mummies.locator('.shelf-card__hook')).toHaveText(
+      mummiesStory.hook,
+    );
+    const loadingBox = await mummies.boundingBox();
+    expect(loadingBox?.height ?? 0).toBeGreaterThan(0);
+
+    release();
+    await expect(mummies.locator('[data-search-match]')).toBeVisible();
+    await expect(mummies.locator('.shelf-card__hook strong')).toHaveText(
+      'dogs',
+    );
+  });
+
+  test('matching sentence finds a word at the start, middle and end of a story', () => {
+    expect(
+      sentenceWithMatch(
+        'Dogs like to run. Cats nap in the sun. Birds sing in the trees.',
+        'dog',
+      ),
+    ).toEqual({ before: '', match: 'Dogs', after: ' like to run.' });
+
+    expect(
+      sentenceWithMatch(
+        'Kids can learn a lot from animals. Dogs can learn new tricks. Birds sing in the trees.',
+        'dog',
+      ),
+    ).toEqual({ before: '', match: 'Dogs', after: ' can learn new tricks.' });
+
+    expect(
+      sentenceWithMatch(
+        'The sun is bright. Birds sing in the trees. Dogs like to run.',
+        'dog',
+      ),
+    ).toEqual({ before: '', match: 'Dogs', after: ' like to run.' });
+
+    expect(
+      sentenceWithMatch('Kids love to pet dogs and cats.', 'dog'),
+    ).toEqual({ before: 'Kids love to pet ', match: 'dogs', after: ' and cats.' });
+
+    expect(
+      sentenceWithMatch('Kids love to pet cats and dogs.', 'dog'),
+    ).toEqual({ before: 'Kids love to pet cats and ', match: 'dogs', after: '.' });
+
+    const long = sentenceWithMatch(
+      'Scientists who study very old stories often find that ancient Egyptian families kept many kinds of pets including cats and dogs in their homes near the river.',
+      'dog',
+    );
+    expect(long).not.toBeNull();
+    const line = long!.before + long!.match + long!.after;
+    expect(long!.match).toBe('dogs');
+    expect(line).toContain('dogs');
+    expect(line.length).toBeLessThanOrEqual(100);
+    expect(line.startsWith(' ')).toBe(false);
+    expect(line.endsWith(' ')).toBe(false);
+
+    expect(sentenceWithMatch('Cats nap in the sun.', 'whale')).toBeNull();
+    expect(isStoryTextOnlyMatch(['facts', 'body'])).toBe(true);
+    expect(isStoryTextOnlyMatch(['title', 'body'])).toBe(false);
+    expect(isStoryTextOnlyMatch([])).toBe(false);
   });
 });
 }

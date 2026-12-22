@@ -4,20 +4,20 @@
 - **Target:** Ages 6–12 (Google Play Families). Museum / NatGeo look (`#FFFDF7`).
 - **Store Claim:** `Ad-Free Offline Kids Encyclopedia`
 - **4 Tabs (`src/tabs.ts`):** `Explore`, `Wild Sound Lab`, `Top 10`, `Field Notebook` + `Parents' Corner` lock; Kid Mode shows shipped tabs.
-- **Monetization:** Free Starter + bundled Packs + Lifetime Pass (Play Billing `>= 8.0`); buys/restores/reviews gated.
+- **Monetization:** Free Starter + bundled Packs + Pass (Play Billing `>= 8.0`); buys/restores/reviews gated.
 - **Copy & Media:** US kid English, zero em dashes in Kid Mode; media CC0/PD/CC BY/CC BY-SA only; no NC/ND/AI.
 
 ## Tech Stack & 2026 Android Baseline
 - **Web:** Vite 7 + React 19 + TS (`base: './'`, no StrictMode); local Atkinson Hyperlegible + `@phosphor-icons/react`.
-- **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), `@capacitor-community/sqlite@8.1.1` (lazy; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
-- **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle); 56px `.sound-toggle`; `RexMascot.tsx` plays `rex-pop`.
-- **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, allowBackup=false; checked by `npm run verify:android`.
-- **Testing:** Playwright phone/tablet/tablet-wide; `reloadSettled`; smoke each push; full+APK 5th; WCAG AA; `design-rules` X/taps.
-- **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; build runs `madge` + `jscpd` <1%.
-- **Budget (T-PERF1):** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects story body in JS.
+- **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), sqlite `8.1.1` (lazy; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
+- **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle); 56px `.sound-toggle`; `RexMascot.tsx` `rex-pop`.
+- **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android` checks.
+- **Testing:** Playwright phone/tablet/tablet-wide; `reloadSettled`; smoke push; full+APK 5th; WCAG AA; `design-rules` X/taps.
+- **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; `madge` + `jscpd` <1%.
+- **Budget:** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects story body in JS.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/notebook/trophies/parents; `--text-*`; 56px; 0s reduced motion; token check.
+- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/notebook/trophies/parents; `--text-*`; 56px; 0s reduced motion.
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete }`; sets `data-text-size`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
@@ -30,19 +30,19 @@
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's.
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome, badges.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts` drafts; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge uses `hasBlockingOverlay()`.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge wait uses `hasBlockingOverlay()`.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for taps/click.
-- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen card layout, edge fade.
+- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen cards, edge fade.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts on I read it!
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
-- **Search:** Index loads on first focus; starts 3+ all fields; 1-typo 4+ `fuzzyFields` only (title/search_words/tags); fallback; shelf starts; shelf picks/Surprise.
-- **Wonder Trail (`recommend.ts`):** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery till last; next reason says Goes well for open story.
+- **Search:** Index on first focus; starts 3+; 1-typo 4+ `fuzzyFields`; shelf starts. Body/fact/glossary-only hits show a bold-word sentence (first 10, `searchMatch.ts`), hook until loaded.
+- **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason says Goes well for open story.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
 - **Quick Quiz:** 3 questions; `Your pick` tag; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + sound.
 - **Notebook:** autosave, 200 pages, 300 cards; phone 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
-- **My saves & drawing pin:** Card dates, top-aligned grid, eager stamps, paper viewer; keeps canvas, draft, card-used pages; full or failed save stops and never trims; delete linked warns + clears.
+- **My saves:** Cards dated, top-aligned, eager stamps, paper viewer; keeps canvas/draft/card-used pages; full/failed save stops, no trim; linked delete warns + clears.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, credits, privacy, reset (drawings first).
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
@@ -51,4 +51,4 @@
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; Welcome refreshes.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
-- **Story files:** `index.json` for cards/search; cached loaders; `useStory` (loading/error/preload); e2e `FULL_STORIES`; no `articles.json` reads in `src/`.
+- **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` reads in `src/`.

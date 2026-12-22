@@ -17,7 +17,7 @@ import { photoFocusStyle } from '../content/articleText';
 import {
   STARTER_ARTICLES,
   articlePhotoSrc,
-  filterArticles,
+  filterArticleMatches,
   loadFavorites,
   loadReadIds,
   loadScholarReadIds,
@@ -40,7 +40,12 @@ import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
-import { preloadStory } from '../content/storyLoader';
+import { loadStory, preloadStory } from '../content/storyLoader';
+import {
+  isStoryTextOnlyMatch,
+  matchingStorySentence,
+  type SentenceMatch,
+} from '../content/searchMatch';
 import { useStorySearch } from '../hooks/useStorySearch';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
@@ -232,9 +237,9 @@ export function ExploreShelf({
     clearStoryAnchor();
   }, [searchQueryOn, searchSettled]);
 
-  const results = useMemo(
+  const matchedResults = useMemo(
     () =>
-      filterArticles({
+      filterArticleMatches({
         query,
         category,
         favoritesOnly,
@@ -244,6 +249,79 @@ export function ExploreShelf({
       }),
     [query, category, favoritesOnly, favorites, readingLevel, searchIndex],
   );
+  const results = useMemo(
+    () => matchedResults.map((item) => item.article),
+    [matchedResults],
+  );
+
+  // T-FIX53: for the first 10 results that matched only in facts, word
+  // meanings or story text, load the cached story file and show one matching
+  // sentence on the card in place of the hook. Until it loads (or if no
+  // sentence is found) the hook stays, so the card keeps its size.
+  const matchCandidates = useMemo(
+    () =>
+      searchQueryOn
+        ? matchedResults
+            .filter((item) => isStoryTextOnlyMatch(item.matchedFields))
+            .slice(0, 10)
+            .map((item) => ({
+              id: item.article.id,
+              fields: item.matchedFields,
+            }))
+        : [],
+    [matchedResults, searchQueryOn],
+  );
+  const matchKey = `${readingLevel}|${query.trim().toLowerCase()}|${matchCandidates
+    .map((candidate) => candidate.id)
+    .join(',')}`;
+  const [matchState, setMatchState] = useState<{
+    key: string;
+    lines: Record<string, SentenceMatch>;
+  }>({ key: '', lines: {} });
+
+  useEffect(() => {
+    if (matchCandidates.length === 0) {
+      setMatchState((current) =>
+        current.key === '' && Object.keys(current.lines).length === 0
+          ? current
+          : { key: '', lines: {} },
+      );
+      return;
+    }
+    let cancelled = false;
+    const key = matchKey;
+    Promise.all(
+      matchCandidates.map(async ({ id, fields }) => {
+        try {
+          const story = await loadStory(id);
+          return [
+            id,
+            matchingStorySentence(
+              story,
+              query,
+              readingLevel,
+              fields,
+            ),
+          ] as const;
+        } catch {
+          return [id, null] as const;
+        }
+      }),
+    ).then((entries) => {
+      if (cancelled) return;
+      const lines: Record<string, SentenceMatch> = {};
+      for (const [id, line] of entries) {
+        if (line) lines[id] = line;
+      }
+      setMatchState({ key, lines });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [matchKey, matchCandidates, query, readingLevel]);
+
+  const matchLines =
+    matchState.key === matchKey ? matchState.lines : null;
 
   // T-POLISH8b: Picked for you waits for a first read or heart, skips Today's
   // Discovery, and only shows cards with a real reason from the kid's trail.
@@ -586,7 +664,18 @@ export function ExploreShelf({
                   {copy.explore.categories[article.category]}
                 </span>
                 <span className="shelf-card__title">{article.title}</span>
-                <span className="shelf-card__hook">{article.hook}</span>
+                {matchLines?.[article.id] ? (
+                  <span
+                    className="shelf-card__hook"
+                    data-search-match={article.id}
+                  >
+                    {matchLines[article.id].before}
+                    <strong>{matchLines[article.id].match}</strong>
+                    {matchLines[article.id].after}
+                  </span>
+                ) : (
+                  <span className="shelf-card__hook">{article.hook}</span>
+                )}
                 <span className="shelf-card__more" aria-hidden="true">
                   {copy.explore.openStory}
                   <ArrowRight weight="bold" focusable="false" />

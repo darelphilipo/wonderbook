@@ -34,6 +34,13 @@ type StorySearchDoc = {
 
 export type StorySearch = MiniSearch<StorySearchDoc>;
 
+/** T-FIX53: one ranked hit with the story fields its words matched. */
+export type StorySearchHit = {
+  id: string;
+  /** Every field named in MiniSearch's `match`, without duplicates. */
+  fields: string[];
+};
+
 /** MiniSearch constructor options shared with the index builder. */
 const SEARCH_OPTIONS = {
   idField: searchOptions.idField,
@@ -51,6 +58,14 @@ const SEARCH_COMBINE_WITH = searchOptions.combineWith as
 const FUZZY_FIELDS: readonly string[] = searchOptions.fuzzyFields;
 const EXACT_FIELDS = searchOptions.fields.filter(
   (field) => !FUZZY_FIELDS.includes(field),
+);
+/** Fields already shown on a card, so a match there needs no story reason. */
+const SUMMARY_FIELDS = new Set(['title', 'search_words', 'tags', 'hook']);
+const SUMMARY_FUZZY_FIELDS = FUZZY_FIELDS.filter((field) =>
+  SUMMARY_FIELDS.has(field),
+);
+const SUMMARY_EXACT_FIELDS = EXACT_FIELDS.filter((field) =>
+  SUMMARY_FIELDS.has(field),
 );
 
 /** Same split MiniSearch uses for typed words, minus the lowercasing. */
@@ -224,6 +239,69 @@ function storySearchQuery(needle: string): Query | null {
   return { combineWith: SEARCH_COMBINE_WITH, queries: wordQueries };
 }
 
+/** Fields a hit matched from MiniSearch's `match` map. */
+function resultFields(match: Record<string, string[]> | undefined): string[] {
+  return [...new Set(Object.values(match ?? {}).flat())];
+}
+
+/**
+ * T-FIX53: ranked hits with the fields that matched each story, best match
+ * first. The combined OR query's MiniSearch `match` can let the last branch
+ * overwrite the first for the same word, so each word also checks the fields
+ * already shown on a card (title, search words, tags and hook). That keeps a
+ * title match like Blue Whale from looking like a story-text-only match.
+ */
+export function searchStoryHits(
+  index: StorySearch,
+  query: string,
+): StorySearchHit[] {
+  const needle = query.trim();
+  if (!needle) return [];
+  const searchQuery = storySearchQuery(needle);
+  if (!searchQuery) return [];
+
+  const results = index.search(searchQuery, { boost: SEARCH_BOOST });
+  const summaryFields = new Map<string, Set<string>>();
+  for (const word of needle.split(WORD_SPLIT).filter(Boolean)) {
+    const wordQuery: QueryCombination = {
+      combineWith: 'OR',
+      queries: [
+        {
+          fields: [...SUMMARY_FUZZY_FIELDS],
+          queries: [word],
+          prefix: PREFIX_TERM,
+          fuzzy: FUZZY_TERM,
+        },
+        {
+          fields: [...SUMMARY_EXACT_FIELDS],
+          queries: [word],
+          prefix: PREFIX_TERM,
+          fuzzy: false,
+        },
+      ],
+    };
+    for (const result of index.search(wordQuery, { boost: SEARCH_BOOST })) {
+      const id = String(result.id);
+      const fields = summaryFields.get(id) ?? new Set<string>();
+      for (const field of resultFields(result.match)) fields.add(field);
+      summaryFields.set(id, fields);
+    }
+  }
+
+  return results.map((result) => {
+    const id = String(result.id);
+    return {
+      id,
+      fields: [
+        ...new Set([
+          ...resultFields(result.match),
+          ...(summaryFields.get(id) ?? []),
+        ]),
+      ],
+    };
+  });
+}
+
 /**
  * Ranked story ids for a kid's words, best match first. Word starts count from
  * 3 letters on every field; one-letter typos are forgiven on words of 4 or
@@ -234,11 +312,5 @@ export function searchStoryIds(
   index: StorySearch,
   query: string,
 ): string[] {
-  const needle = query.trim();
-  if (!needle) return [];
-  const searchQuery = storySearchQuery(needle);
-  if (!searchQuery) return [];
-
-  const results = index.search(searchQuery, { boost: SEARCH_BOOST });
-  return results.map((result) => String(result.id));
+  return searchStoryHits(index, query).map((hit) => hit.id);
 }
