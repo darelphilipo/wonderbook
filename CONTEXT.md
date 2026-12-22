@@ -12,13 +12,13 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), sqlite `8.1.1` (lazy; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle); 56px `.sound-toggle`; `RexMascot.tsx` `rex-pop`.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android` checks.
-- **Testing:** Playwright phone/tablet/wide; `reloadSettled`; saved-data fixture; smoke push; full+APK 5th; WCAG AA; `design-rules` X/taps, 360x740, labels.
+- **Testing:** Playwright phone/tablet/wide; `reloadSettled`; saved-data fixture; smoke push; full+APK 5th; WCAG AA; `design-rules` taps/X, 360, labels.
 - **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; `madge` + `jscpd` <1%.
 - **Budget:** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects story body in JS.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** per-feature files; `--text-*`; 56px; 0s reduced motion.
-- **Storage Keys (guarded `localStorage`, versioned):**
+- **Styles (`src/styles/`):** per-feature; `--text-*`; 56px; 0s reduced motion.
+- **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete }`; sets `data-text-size`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
   - `wonderbook.surprise.v1` (`recommend.ts`): `{ cycle, picks }` v2; old arrays still load.
@@ -30,11 +30,11 @@
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's.
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge wait uses `hasBlockingOverlay()`.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge waits on `hasBlockingOverlay()`.
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for taps/click.
-- **Explore (`shelves.ts`):** `App` (<600), `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; chips, fade.
+- **Explore (`shelves.ts`):** `App`, `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; chips, fade.
 - **Small phones (<360px):** hides app name, 56px icon-only Surprise me (aria-label); 6px header gap from 360px.
 - **Reader (`ArticleReader` 543):** 3:2 hero ≤45vh; chunks; size_it_up skips; weird flip; swap; read counts; `ReaderSizeControl`/`Extras`/`NextReads`.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
@@ -42,16 +42,17 @@
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason: Goes well for open story.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex; keeps step/picks on swap.
-- **Notebook:** autosave, 200/300 max; 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered, note over bar 6s.
+- **Notebook:** autosave, 200/300 max; 2 action rows, 1-line labels; colors 6/390, 3/360+tablet; Saved centered, note 6s.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (rail), `NotebookSavedNotice.tsx`; `FieldNotebook` state.
-- **My saves:** dated cards, top-aligned, eager stamps, paper view; keeps canvas/draft/card pages; full stop, no trim; linked delete warns; previews use paper.
+- **My saves:** dated cards, top-aligned, eager stamps, paper view; keeps canvas/draft/card pages; full stop, no trim; linked delete warns.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs/log/timer/credits/privacy/reset (drawings first).
+- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens prefs/log/timer/credits/privacy/reset (drawings first).
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
 - **Reading Log & Timer:** `forceTimeUp` only when over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link.
 - **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats, stops at edges/leave), `You are N days old!`, birthday fact, Back-aware.
-- **Progress & Trophies:** shelf goals 10 or all under 10; 100/250 tiers wait; visible 17; 1-count; `long story`; lone badge row; z40; quiz/card.
-- **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks ids (append only); build: content+grounding, US spelling+words; `syllable`.
+- **Progress & Trophies:** shelf goals 10 or all under 10; 100/250 wait; visible 17; 1-count; `long story`; lone badge row; z40; quiz/card.
+- **Levels:** `levels.ts` XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `storage/levels.ts` `level.v1` floor.
+- **Content:** 60 CC BY-SA texts; `shipped-ids.json` append only; build: content+grounding, US spelling+words; `syllable`.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom keep full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.

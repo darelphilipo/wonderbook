@@ -201,6 +201,20 @@
       "dinosaurs": "Dinosaurs"
     }
   },
+  "levels": {
+    "titles": [
+      "Curious Cub",
+      "Trail Finder",
+      "Fact Hunter",
+      "Nature Detective",
+      "Map Maker",
+      "Star Gazer",
+      "Wise Owl",
+      "Expedition Leader",
+      "Grand Discoverer",
+      "WonderBook Legend"
+    ]
+  },
   "progress": {
     "moreToGo": "{count} more {unit} to go",
     "nextUp": "Next: {title}. {message}.",
