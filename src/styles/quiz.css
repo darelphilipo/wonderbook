@@ -1,0 +1,255 @@
+/* ---------- Reader: Quick Quiz (T6a) ---------- */
+
+.reader__quiz {
+  margin-top: 20px;
+  padding: 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.reader__quiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.reader__quiz-title {
+  margin: 0;
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader__quiz-progress {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.reader__quiz-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.reader__quiz-saved svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.reader__quiz-question {
+  margin: 10px 0 0;
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.reader__quiz-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reader__quiz-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: 0 4px 0 var(--lip-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 160ms ease;
+}
+
+.reader__quiz-choice:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader__quiz-choice:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.reader__quiz-choice:disabled {
+  opacity: 1;
+  cursor: default;
+  transform: none;
+  box-shadow: 0 2px 0 var(--lip-card);
+}
+
+.reader__quiz-choice svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.reader__quiz-choice[data-choice-state='correct'] {
+  border-color: var(--jewel-explore-dark);
+  background: var(--surface-card);
+  box-shadow: 0 2px 0 var(--jewel-explore-lip);
+  color: var(--jewel-explore-lip);
+}
+
+.reader__quiz-choice[data-choice-state='wrong'] {
+  border-color: var(--jewel-wonders-dark);
+  background: var(--surface-card);
+  box-shadow: 0 2px 0 var(--jewel-wonders-lip);
+  color: var(--jewel-wonders-lip);
+}
+
+/* T-POLISH16a: options the kid did not pick fade a little, while the picked
+   one and the right answer stay full. Ink-secondary keeps 4.5:1 on cards. */
+.reader__quiz-choice[data-choice-faded] {
+  border-color: color-mix(in srgb, var(--border-card) 55%, var(--surface-card));
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--lip-card) 45%, var(--surface-card));
+  color: var(--ink-secondary);
+}
+
+/* T-POLISH14: a wrong pick is never shown by colour alone. */
+.reader__quiz-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 3px 9px 3px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reader__quiz-choice .reader__quiz-pick svg {
+  width: 16px;
+  height: 16px;
+}
+
+.reader__quiz-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.reader__quiz-result {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.reader__quiz-why {
+  margin: 6px 0 0;
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  line-height: 1.45;
+}
+
+.reader__quiz-why strong {
+  color: var(--accent-gold-ink);
+}
+
+.reader__quiz-next,
+.reader__quiz-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 12px;
+}
+
+.reader__quiz-next svg,
+.reader__quiz-retry svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.reader__quiz-done {
+  margin-top: 12px;
+}
+
+/* Celebrating Rex sits beside the earned-star lines in his own column. */
+.reader__quiz-celebrate {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.reader__quiz-celebrate-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reader__quiz-celebrate .rex--quiz {
+  width: 68px;
+  margin: -12px -2px 0 0;
+}
+
+.reader__quiz-earned {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--accent-gold-ink);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.reader__quiz-earned svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--accent-brass-deep);
+}
+
+@media (min-width: 900px) {
+  .reader__quiz-celebrate .rex--quiz {
+    width: 84px;
+    margin-top: -16px;
+  }
+
+  .reader__quiz {
+    padding: 18px;
+  }
+
+  /* Three quiz answers sit in one row of three on tablet (no 2 x 2 hole). */
+  .reader__quiz-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

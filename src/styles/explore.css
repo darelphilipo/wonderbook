@@ -936,3 +936,67 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+/* Empty search: Rex lifts the fallback so a typo never feels like a dead end. */
+.shelf__empty .rex--empty {
+  width: 104px;
+  margin-bottom: -2px;
+}
+
+/* ---------- Tablet: Explore shelf grid ---------- */
+
+@media (min-width: 900px) {
+  /* Explore shelf: five category tiles in one row, two story cards per row. */
+  .shelf {
+    gap: 16px;
+  }
+
+  .shelf__cats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .shelf-cat {
+    min-width: 0;
+    padding: 8px 12px;
+  }
+
+  .shelf__fav-filter,
+  .shelf__surprise {
+    flex: 0 0 auto;
+    padding: 0 12px;
+  }
+
+  .shelf__grid {
+    /* T-POLISH8b: three story cards across on tablets, matching Picked for
+       you, so more stories fit on screen. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .shelf__try-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Tablet: Picked for you fits all 3 picks in one row without scrolling. */
+  .shelf-trail__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .shelf-trail-card {
+    min-width: 0;
+  }
+
+  .shelf__empty .rex--empty {
+    width: 120px;
+  }
+}

@@ -636,6 +636,29 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expectCleanScreen(await scan(page, '.app-shell'));
     await expectTapsClear(page, 'Explore');
 
+    // T-ARCH6: the tablet shelf grid rules moved to explore.css unchanged.
+    const tablet = (page.viewportSize()?.width ?? 0) >= 900;
+    const shelfLook = await page.locator('[data-explore-shelf]').evaluate(
+      (node) => {
+        const grid = node.querySelector('.shelf__grid')!;
+        const cats = node.querySelector('.shelf__cats')!;
+        return {
+          gap: getComputedStyle(node).gap,
+          gridGap: getComputedStyle(grid).gap,
+          gridColumns: getComputedStyle(grid).gridTemplateColumns
+            .split(' ')
+            .filter(Boolean).length,
+          catsDisplay: getComputedStyle(cats).display,
+        };
+      },
+    );
+    expect(shelfLook).toEqual({
+      gap: tablet ? '16px' : '12px',
+      gridGap: tablet ? '16px' : '12px',
+      gridColumns: tablet ? 3 : 1,
+      catsDisplay: tablet ? 'grid' : 'flex',
+    });
+
     await page.getByRole('searchbox').fill('xyzzy');
     await expect(page.locator('[data-shelf-empty]')).toBeVisible();
     expectCleanScreen(await scan(page, '.app-shell'));
@@ -799,6 +822,29 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.locator('[data-reader-photo-open]').click();
     const lightbox = page.locator('[data-photo-lightbox]');
     await expect(lightbox).toBeVisible();
+
+    // T-ARCH6: the lightbox rules moved to lightbox.css unchanged.
+    const lightboxLook = await page
+      .locator('.overlay__panel--lightbox')
+      .evaluate((panel) => {
+        const panelStyle = getComputedStyle(panel);
+        const stageStyle = getComputedStyle(
+          panel.querySelector('.lightbox__stage')!,
+        );
+        return {
+          background: panelStyle.backgroundColor,
+          radius: panelStyle.borderRadius,
+          stageBackground: stageStyle.backgroundColor,
+          stageDisplay: stageStyle.display,
+        };
+      });
+    expect(lightboxLook).toEqual({
+      background: 'rgb(28, 21, 18)',
+      radius: '0px',
+      stageBackground: 'rgb(28, 21, 18)',
+      stageDisplay: 'grid',
+    });
+
     const zoomResult = await scan(page, '[role="dialog"][aria-modal="true"]');
     expectCleanScreen(zoomResult);
     expect
@@ -814,6 +860,24 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     if (await choice.count()) {
       await choice.scrollIntoViewIfNeeded();
       await choice.click();
+
+      // T-ARCH6: the Quick quiz rules moved to quiz.css unchanged.
+      const quizLook = await dialog.locator('.reader__quiz').evaluate((node) => {
+        const choices = node.querySelector('.reader__quiz-choices')!;
+        return {
+          padding: getComputedStyle(node).paddingTop,
+          columns: getComputedStyle(choices).gridTemplateColumns
+            .split(' ')
+            .filter(Boolean).length,
+          gap: getComputedStyle(choices).gap,
+        };
+      });
+      const tablet = (page.viewportSize()?.width ?? 0) >= 900;
+      expect(quizLook).toEqual({
+        padding: tablet ? '18px' : '14px',
+        columns: tablet ? 3 : 1,
+        gap: tablet ? '12px' : '10px',
+      });
     }
 
     const result = await scan(page, '[role="dialog"]');

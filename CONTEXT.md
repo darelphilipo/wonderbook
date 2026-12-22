@@ -17,7 +17,7 @@
 - **Budget:** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects story body in JS.
 
 ## Active Architecture & State Keys
-- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/notebook/trophies/parents; `--text-*`; 56px; 0s reduced motion.
+- **Styles (`src/styles/`):** tokens/theme/shell/setup/explore/reader/quiz/lightbox/notebook/trophies/parents; `--text-*`; 56px; 0s reduced motion.
 - **Storage Keys (guarded `localStorage`, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete }`; sets `data-text-size`.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
