@@ -12,7 +12,7 @@
 - **Native:** Capacitor `8.4.0` (`compileSdk/targetSdk 36`, AGP `8.13.0`), sqlite `8.1.1` (lazy; 16 KB aligned), haptics `8.0.2`, app `8.1.2`.
 - **Audio & Mascot:** `sound.ts` preloads 9 MP3 earcons (60ms throttle); 56px `.sound-toggle`; `RexMascot.tsx` `rex-pop`.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android` checks.
-- **Testing:** Playwright phone/tablet/wide; `reloadSettled`; smoke push; full+APK 5th; WCAG AA; `design-rules` X/taps.
+- **Testing:** Playwright phone/tablet/wide; `reloadSettled`; saved-data fixture (progress + keys); smoke push; full+APK 5th; WCAG AA; `design-rules` X/taps.
 - **Gates:** `verify:artifacts` `.so` 16 KB + APK/AAB; `audit:lighthouse` Perf/A11y ≥90, CLS <0.1; `madge` + `jscpd` <1%.
 - **Budget:** `size-limit`: JS gzip <= 190 KB, CSS <= 21 KB; build rejects story body in JS.
 
@@ -26,7 +26,7 @@
   - `wonderbook.reader.v1`: `{ scaleIndex }` (0.9/1/1.15/1.3 rem).
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest persists.
-  - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB (600px, max 200); `wonderbook.cards.v1`: Fact Cards (max 300); full refuses, no trim.
+  - `notebook.v1`: migration flag; drawings in IndexedDB (600px, max 200); `cards.v1`: Fact Cards (max 300); full refuses, no trim.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's.
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
@@ -34,7 +34,7 @@
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for taps/click.
-- **Explore (`shelves.ts`):** `App` (<600), `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; chip scroll, useScrollFade.
+- **Explore (`shelves.ts`):** `App` (<600), `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; chips, fade.
 - **Small phones (<360px):** hides app name, 56px icon-only Surprise me (aria-label); 6px header gap from 360px.
 - **Reader (`ArticleReader` 543):** 3:2 hero ≤45vh; chunks; size_it_up skips; weird flip; swap; read counts; `ReaderSizeControl`/`Extras`/`NextReads`.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.

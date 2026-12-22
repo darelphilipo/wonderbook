@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #296
-- **Timestamp (UTC):** 2026-12-22T18:50:14.005Z
-- **Outcome:** `main` | **Duration:** 178s | **Exit:** 0
+# WonderBook Last Run Digest — Run #297
+- **Timestamp (UTC):** 2026-12-22T19:07:02.284Z
+- **Outcome:** `main` | **Duration:** 263s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,8 +8,7 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
- M e2e/explore.spec.ts
- M src/components/ArticleReader.tsx
+ M e2e/parents.spec.ts
+?? e2e/fixtures/
 ```

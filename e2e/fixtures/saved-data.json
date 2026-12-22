@@ -1,0 +1,70 @@
+{
+  "localStorage": {
+    "wonderbook.preferences.v1": "{\"readingLevel\":\"scholar\",\"textSize\":\"xlarge\",\"setupComplete\":true}",
+    "wonderbook.reader.v1": "{\"scaleIndex\":2}",
+    "wonderbook.read.v1": "[\"blue-whale\",\"emperor-penguin\",\"cheetah\",\"saturn-rings\",\"moon-footprints\",\"great-wall\"]",
+    "wonderbook.favorites.v1": "[\"blue-whale\",\"saturn-rings\"]",
+    "wonderbook.stars.v1": "{\"version\":1,\"stars\":[\"blue-whale\",\"saturn-rings\"]}",
+    "wonderbook.scholar.v1": "[\"blue-whale\",\"emperor-penguin\",\"saturn-rings\"]",
+    "wonderbook.badges.v1": "{\"version\":1,\"earned\":{\"first-story\":\"2026-12-14\",\"stories-5\":\"2026-12-17\",\"first-star\":\"2026-12-15\",\"deep-diver\":\"2026-12-17\",\"first-drawing\":\"2026-12-16\",\"first-card\":\"2026-12-16\",\"days-3\":\"2026-12-16\"},\"celebrated\":[\"first-story\",\"stories-5\",\"first-star\",\"deep-diver\",\"first-drawing\",\"first-card\",\"days-3\"]}",
+    "wonderbook.days.v1": "{\"version\":1,\"days\":[\"2026-12-14\",\"2026-12-15\",\"2026-12-16\",\"2026-12-17\"]}",
+    "wonderbook.readinglog.v1": "{\"version\":1,\"profiles\":{\"default\":{\"2026-12-14\":180,\"2026-12-15\":240,\"2026-12-16\":300,\"2026-12-17\":150}}}",
+    "wonderbook.today.v1": "{\"version\":1,\"day\":\"2026-12-17\",\"storyIds\":[\"blue-whale\"],\"starIds\":[\"saturn-rings\"]}",
+    "wonderbook.cards.v1": "{\"version\":1,\"cards\":[{\"id\":\"card-saved-whale\",\"title\":\"Blue Whale\",\"speed\":4,\"size\":5,\"habitat\":\"Every ocean\",\"funFact\":\"It eats tiny krill, one of the smallest sea animals.\",\"createdAt\":1797498000000,\"pageId\":\"page-saved-1\"},{\"id\":\"card-saved-saturn\",\"title\":\"Saturn\",\"size\":5,\"habitat\":\"Far out in space\",\"funFact\":\"Its rings are made of ice and rock.\",\"createdAt\":1797411600000,\"photo\":\"saturn-rings.webp\"}]}",
+    "wonderbook.sound.v1": "off",
+    "wonderbook.surprise.v1": "{\"version\":2,\"cycle\":[\"axolotl\",\"olympus-mons\"],\"picks\":2}",
+    "wonderbook.screentime.v1": "{\"version\":1,\"limitMinutes\":30,\"dateKey\":\"2026-12-17\",\"usedSeconds\":180}",
+    "wonderbook.welcome.v1": "{\"version\":1,\"seenDay\":\"2026-12-16\"}",
+    "wonderbook.gate.v1": "{\"wrongAttempts\":0,\"lockedUntil\":0}",
+    "wonderbook.notebook.migrated.v1": "1",
+    "wonderbook.notebook.v1": "{\"paper\":\"#f7e8c6\",\"strokes\":[{\"color\":\"#2c2a27\",\"width\":10,\"erase\":false,\"points\":[{\"x\":0.25,\"y\":0.25},{\"x\":0.75,\"y\":0.6}]}]}"
+  },
+  "notebookPages": [
+    {
+      "id": "page-saved-1",
+      "createdAt": 1797530400000,
+      "paper": "#fffdf7",
+      "strokes": [
+        {
+          "color": "#2c2a27",
+          "width": 10,
+          "erase": false,
+          "points": [
+            {
+              "x": 0.2,
+              "y": 0.2
+            },
+            {
+              "x": 0.6,
+              "y": 0.55
+            }
+          ]
+        }
+      ],
+      "thumbnail": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23fffdf7%22%2F%3E%3Cpath%20d%3D%22M120%20240%20L480%20120%22%20stroke%3D%22%232c2a27%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "page-saved-2",
+      "createdAt": 1797415200000,
+      "paper": "#e4f0fb",
+      "strokes": [
+        {
+          "color": "#c0392b",
+          "width": 16,
+          "erase": false,
+          "points": [
+            {
+              "x": 0.3,
+              "y": 0.7
+            },
+            {
+              "x": 0.7,
+              "y": 0.3
+            }
+          ]
+        }
+      ],
+      "thumbnail": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23fffdf7%22%2F%3E%3Cpath%20d%3D%22M120%20240%20L480%20120%22%20stroke%3D%22%232c2a27%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    }
+  ]
+}

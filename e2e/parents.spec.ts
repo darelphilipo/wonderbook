@@ -9,6 +9,7 @@ import {
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import manifest from '../content/manifest.json' with { type: 'json' };
+import savedData from './fixtures/saved-data.json' with { type: 'json' };
 import {
   FULL_STORIES,
   PHONE,
@@ -2224,5 +2225,319 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.locator('[data-badge-celebration="first-drawing"]'),
     ).toHaveCount(0);
+  });
+
+  test('saved data from an earlier version still shows for the kid (T-QA3)', async ({
+    page,
+  }) => {
+    const fixtureStorage = savedData.localStorage as Record<string, string>;
+    const fixturePages = savedData.notebookPages;
+    const readIds = JSON.parse(
+      fixtureStorage['wonderbook.read.v1'],
+    ) as string[];
+    const favoriteIds = JSON.parse(
+      fixtureStorage['wonderbook.favorites.v1'],
+    ) as string[];
+    const starIds = (
+      JSON.parse(fixtureStorage['wonderbook.stars.v1']) as { stars: string[] }
+    ).stars;
+    const scholarReadIds = JSON.parse(
+      fixtureStorage['wonderbook.scholar.v1'],
+    ) as string[];
+    const badgeStore = JSON.parse(
+      fixtureStorage['wonderbook.badges.v1'],
+    ) as { earned: Record<string, string>; celebrated: string[] };
+    const days = (
+      JSON.parse(fixtureStorage['wonderbook.days.v1']) as { days: string[] }
+    ).days;
+    const cards = (
+      JSON.parse(fixtureStorage['wonderbook.cards.v1']) as {
+        cards: Array<{ id: string; title: string; funFact: string }>;
+      }
+    ).cards;
+
+    await page.goto('/');
+    await page.evaluate(
+      async ({ storage, pages }) => {
+        window.localStorage.clear();
+        for (const [key, value] of Object.entries(storage)) {
+          window.localStorage.setItem(key, value);
+        }
+        await new Promise<void>((resolve, reject) => {
+          const request = indexedDB.open('wonderbook-notebook', 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains('pages')) {
+              const store = db.createObjectStore('pages', { keyPath: 'id' });
+              store.createIndex('createdAt', 'createdAt');
+            }
+          };
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const db = request.result;
+            const tx = db.transaction('pages', 'readwrite');
+            const store = tx.objectStore('pages');
+            for (const item of pages) store.put(item);
+            tx.oncomplete = () => {
+              db.close();
+              resolve();
+            };
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+          };
+        });
+      },
+      { storage: fixtureStorage, pages: fixturePages },
+    );
+    await reloadSettled(page);
+
+    // Saved reading level and text size apply right away, and progress already
+    // seen never replays a badge card.
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const bodyFontSize = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.body).fontSize),
+    );
+    expect(bodyFontSize).toBeGreaterThanOrEqual(20);
+    await expect(page.locator('[data-sound-toggle]')).toHaveAttribute(
+      'data-sound-state',
+      'muted',
+    );
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    const stats = calculateProgress({
+      readIds,
+      starIds,
+      scholarReadIds,
+      factCards: cards.length,
+      drawings: fixturePages.length,
+      readingDays: days,
+    });
+    const progressText = (current: number, total: number) =>
+      copy.explore.shelfReadProgress
+        .replace('{current}', String(current))
+        .replace('{total}', String(total));
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+
+    for (const id of readIds) {
+      await expect(
+        shelf.locator(
+          `[data-article-card="${id}"] [data-read-stamp="${id}"]`,
+        ),
+      ).toHaveCount(1);
+    }
+    await expect(
+      shelf.locator('[data-article-card="axolotl"] [data-read-stamp]'),
+    ).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-read-progress="all"]')).toHaveText(
+      progressText(stats.stories.total, FULL_STORIES.length),
+    );
+    for (const category of ['animals', 'space', 'history', 'dinosaurs'] as const) {
+      await expect(
+        shelf.locator(`[data-shelf-read-progress="${category}"]`),
+      ).toHaveText(
+        progressText(
+          stats.stories.byShelf[category],
+          stats.stories.shelfTotals[category],
+        ),
+      );
+    }
+
+    for (const id of favoriteIds) {
+      const article = FULL_STORIES.find((item) => item.id === id)!;
+      const heart = shelf.locator(
+        `[data-article-card="${id}"] [data-favorite-toggle]`,
+      );
+      await expect(heart).toHaveAttribute('aria-pressed', 'true');
+      await expect(heart).toHaveAttribute(
+        'aria-label',
+        copy.explore.removeFavorite.replace('{title}', article.title),
+      );
+    }
+    await expect(
+      shelf.locator('[data-article-card="axolotl"] [data-favorite-toggle]'),
+    ).toHaveAttribute('aria-pressed', 'false');
+
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute(
+      'data-star-count',
+      String(starIds.length),
+    );
+    const starLabel =
+      starIds.length === 0
+        ? copy.trophies.openEmpty
+        : starIds.length === 1
+          ? copy.trophies.openOne
+          : copy.trophies.open.replace('{count}', String(starIds.length));
+    await expect(trigger).toHaveAttribute('aria-label', starLabel);
+
+    await trigger.click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    await expect(trophies.locator('[data-trophy-stat="stories"]')).toContainText(
+      String(stats.stories.total),
+    );
+    await expect(trophies.locator('[data-trophy-stat="stars"]')).toContainText(
+      String(stats.quizStars),
+    );
+    await expect(trophies.locator('[data-trophy-stat="days"]')).toContainText(
+      String(stats.daysExplored),
+    );
+    const earnedPrefix = copy.trophies.earnedOn.replace('{date}', '').trim();
+    for (const badgeId of Object.keys(badgeStore.earned)) {
+      const badge = trophies.locator(`[data-trophy-badge="${badgeId}"]`);
+      await expect(badge).toHaveAttribute('data-earned', 'true');
+      const earnedDate = badge.locator(
+        `[data-trophy-earned-date="${badgeId}"]`,
+      );
+      await expect(earnedDate).toBeVisible();
+      await expect(earnedDate).toContainText(earnedPrefix);
+    }
+    await expect(
+      trophies.locator('[data-trophy-badge="stories-10"]'),
+    ).toHaveAttribute('data-earned', 'false');
+    const expectedBadges = visibleBadges(
+      evaluateBadges(stats, badgeStore.earned),
+    );
+    await expect(trophies.locator('[data-trophy-earned-count]')).toHaveText(
+      copy.trophies.earnedCount
+        .replace('{earned}', String(expectedBadges.earned))
+        .replace('{total}', String(expectedBadges.total)),
+    );
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+
+    // The saved Scholar reading level shows the longer story text.
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whale.scholarBody.split(/\n\s*\n/)[0].trim(),
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // My saves keeps both saved cards and both saved drawings.
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    const notebook = page.locator('[data-notebook]');
+    await expect(notebook).toBeVisible();
+    await notebook.locator('[data-notebook-entries]').click();
+    const entries = page.locator('[data-notebook-entries-panel]');
+    await expect(entries).toBeVisible();
+    await expect(entries.locator('[data-entry-card]')).toHaveCount(
+      cards.length,
+    );
+    await expect(entries.locator('[data-entry-drawing]')).toHaveCount(
+      fixturePages.length,
+    );
+    for (const card of cards) {
+      const entry = entries.locator(`[data-entry-card="${card.id}"]`);
+      await expect(entry).toBeVisible();
+      await expect(entry.locator('.entries__card-title')).toHaveText(
+        card.title,
+      );
+      await expect(entry).toContainText(card.funFact);
+    }
+    for (const savedPage of fixturePages) {
+      const entry = entries.locator(
+        `[data-entry-drawing="${savedPage.id}"]`,
+      );
+      await expect(entry).toBeVisible();
+      const thumb = entry.locator(
+        `[data-entry-drawing-thumb="${savedPage.id}"]`,
+      );
+      await expect(thumb).toBeVisible();
+      await expect
+        .poll(() =>
+          thumb.evaluate(
+            (node) =>
+              (node as HTMLImageElement).complete &&
+              (node as HTMLImageElement).naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+    }
+    await page.goBack();
+    await expect(entries).toBeHidden();
+    await expect(notebook).toBeVisible();
+
+    // Every saved key stays present and keeps its kid data.
+    const stored = await page.evaluate(() => {
+      const out: Record<string, string> = {};
+      for (let index = 0; index < window.localStorage.length; index += 1) {
+        const key = window.localStorage.key(index);
+        if (key?.startsWith('wonderbook.')) {
+          out[key] = window.localStorage.getItem(key) ?? '';
+        }
+      }
+      return out;
+    });
+    for (const key of Object.keys(fixtureStorage)) {
+      const value = stored[key];
+      expect(value, `${key} was removed`).toBeTruthy();
+      expect(value.trim(), `${key} was emptied`).not.toBe('');
+      if (value.trim().startsWith('[') || value.trim().startsWith('{')) {
+        const parsed = JSON.parse(value) as unknown;
+        if (Array.isArray(parsed)) {
+          expect(parsed.length, `${key} was emptied`).toBeGreaterThan(0);
+        } else if (parsed && typeof parsed === 'object') {
+          expect(Object.keys(parsed).length, `${key} was emptied`).toBeGreaterThan(
+            0,
+          );
+        }
+      }
+    }
+    expect(
+      JSON.parse(stored['wonderbook.read.v1']) as string[],
+    ).toEqual(expect.arrayContaining(readIds));
+    expect(
+      JSON.parse(stored['wonderbook.favorites.v1']) as string[],
+    ).toEqual(expect.arrayContaining(favoriteIds));
+    expect(
+      (
+        JSON.parse(stored['wonderbook.stars.v1']) as { stars: string[] }
+      ).stars,
+    ).toEqual(expect.arrayContaining(starIds));
+    expect(
+      JSON.parse(stored['wonderbook.scholar.v1']) as string[],
+    ).toEqual(expect.arrayContaining(scholarReadIds));
+    expect(
+      (
+        JSON.parse(stored['wonderbook.cards.v1']) as {
+          cards: Array<{ id: string }>;
+        }
+      ).cards.map((card) => card.id),
+    ).toEqual(expect.arrayContaining(cards.map((card) => card.id)));
+    expect(
+      (
+        JSON.parse(stored['wonderbook.days.v1']) as { days: string[] }
+      ).days,
+    ).toEqual(expect.arrayContaining(days));
+    const storedBadges = JSON.parse(stored['wonderbook.badges.v1']) as {
+      earned: Record<string, string>;
+      celebrated: string[];
+    };
+    expect(storedBadges.earned).toMatchObject(badgeStore.earned);
+    expect(storedBadges.celebrated).toEqual(
+      expect.arrayContaining(badgeStore.celebrated),
+    );
+    expect(
+      JSON.parse(stored['wonderbook.preferences.v1']) as unknown,
+    ).toEqual(
+      JSON.parse(fixtureStorage['wonderbook.preferences.v1']) as unknown,
+    );
   });
 });
