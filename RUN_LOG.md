@@ -248,3 +248,4 @@
 | 2026-12-21 23:06 | #253 | 265s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-21 23:34 | #254 | 135s | no | no | n/a | OFF | pass | pass | main |
 | 2026-12-21 23:50 | #255 | 162s | no | no | n/a | OFF | pass | pass | main |
+| 2026-12-22 00:05 | #256 | 158s | no | no | 83 tokens | OFF | pass | fail | checkpoint |
