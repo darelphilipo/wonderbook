@@ -21,6 +21,12 @@ import {
   unlockParents,
 } from './helpers';
 
+/** Story tiers above the bundled 60 wait until enough stories ship (T-SCALE4a). */
+const visibleBadgeTotal = BADGE_RULES.filter(
+  (rule) =>
+    rule.metric !== 'stories' || (rule.goal ?? 0) <= FULL_STORIES.length,
+).length;
+
 test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
@@ -1133,7 +1139,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(summary).toBeVisible();
     await expect(summary).toContainText(copy.parents.summaryTitle);
     // T-FIX23: the count uses the same visible badge list as My Trophies,
-    // including the Dinosaurs shelf and 50 story badge once they ship.
+    // including the Dinosaurs shelf and 50 story badge once they ship, while
+    // the 100 and 250 story tiers wait for enough stories (T-SCALE4a).
     const expectedBadges = visibleBadges(
       evaluateBadges(
         calculateProgress({
@@ -1146,7 +1153,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       ),
     );
     expect(expectedBadges.earned).toBe(2);
-    expect(expectedBadges.total).toBe(BADGE_RULES.length);
+    expect(expectedBadges.total).toBe(visibleBadgeTotal);
     await expect(
       summary.locator('[data-parents-summary-badges]'),
     ).toHaveText(
@@ -1275,7 +1282,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const trophyText = (await trophyCount.innerText()).trim();
     const [earnedText, totalText] = trophyText.split(' of ');
     expect(earnedText).toBe('1');
-    expect(Number(totalText)).toBe(BADGE_RULES.length);
+    expect(Number(totalText)).toBe(visibleBadgeTotal);
 
     await page.goBack();
     await expect(trophies).toBeHidden();

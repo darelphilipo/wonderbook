@@ -51,7 +51,7 @@
 - **Reading Log & Timer:** `forceTimeUp` only when over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link.
 - **Days Old (`DaysOld.tsx`):** calendar math, 56px steppers (hold repeats, stops at edges/leave), `You are N days old!`, birthday fact, Back-aware.
-- **Progress & Trophies:** `visibleBadges()` 17; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; quiz/card badges.
+- **Progress & Trophies:** shelf goals 10 or all under 10; 100/250 tiers wait; visible 17; 1-count; `long story`; lone badge row; z40; quiz/card.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks ids (append only); build: content+grounding, US spelling+words; `syllable`.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom keep full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.

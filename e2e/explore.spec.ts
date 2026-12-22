@@ -18,11 +18,13 @@ import {
 import {
   BADGES_KEY,
   BADGE_RULES,
+  SHELF_BADGE_GOAL,
   WELCOME_KEY,
   buildStarChart,
   calculateProgress,
   evaluateBadges,
   nextBadge,
+  shelfBadgeGoal,
   uncelebratedBadges,
   visibleBadges,
   welcomeForDay,
@@ -6144,7 +6146,7 @@ test.describe('WonderBook progress model', () => {
     const dino = evaluateBadges(near).find(
       (badge) => badge.id === 'dinosaurs-expert',
     );
-    expect(dino?.goal).toBe(dinosaurArticles.length);
+    expect(dino?.goal).toBe(SHELF_BADGE_GOAL);
     expect(dino?.earned).toBe(false);
     expect(next?.id).not.toBe('dinosaurs-expert');
 
@@ -6174,7 +6176,8 @@ test.describe('WonderBook progress model', () => {
   test('story-count badges wait until the app ships enough stories', () => {
     const report = evaluateBadges(calculateProgress(EMPTY));
 
-    // With 60 bundled stories the 25 and 50 story badges are both reachable.
+    // With 60 bundled stories the 25 and 50 story badges are both reachable,
+    // while the 100 and 250 tiers wait for enough stories to ship (T-SCALE4a).
     const bundled = visibleBadges(report);
     expect(bundled.badges.some((badge) => badge.id === 'stories-25')).toBe(
       true,
@@ -6185,6 +6188,13 @@ test.describe('WonderBook progress model', () => {
     expect(bundled.badges.some((badge) => badge.id === 'stories-10')).toBe(
       true,
     );
+    expect(bundled.badges.some((badge) => badge.id === 'stories-100')).toBe(
+      false,
+    );
+    expect(bundled.badges.some((badge) => badge.id === 'stories-250')).toBe(
+      false,
+    );
+    expect(bundled.total).toBe(BADGE_RULES.length - 2);
     expect(nextBadge(report)?.id).not.toBe('stories-50');
 
     // A 45-story pack hides only the 50 story badge, with no code change.
@@ -6213,6 +6223,19 @@ test.describe('WonderBook progress model', () => {
     expect(hundred.badges.some((badge) => badge.id === 'stories-50')).toBe(
       true,
     );
+    expect(hundred.badges.some((badge) => badge.id === 'stories-100')).toBe(
+      true,
+    );
+    expect(hundred.badges.some((badge) => badge.id === 'stories-250')).toBe(
+      false,
+    );
+    const twoFifty = visibleBadges(report, 250);
+    expect(twoFifty.badges.some((badge) => badge.id === 'stories-100')).toBe(
+      true,
+    );
+    expect(twoFifty.badges.some((badge) => badge.id === 'stories-250')).toBe(
+      true,
+    );
 
     // A badge already earned never hides, even if the app ships fewer stories.
     const earned = evaluateBadges(calculateProgress(EMPTY), {
@@ -6221,6 +6244,126 @@ test.describe('WonderBook progress model', () => {
     expect(
       visibleBadges(earned).badges.some((badge) => badge.id === 'stories-50'),
     ).toBe(true);
+  });
+
+  test('shelf badges ask for 10 stories, or every story on a smaller shelf (T-SCALE4a)', () => {
+    for (const shelf of SHELVES) {
+      const ids = FULL_STORIES.filter(
+        (article) => article.category === shelf.id,
+      ).map((article) => article.id);
+      expect(ids.length).toBeGreaterThan(SHELF_BADGE_GOAL);
+
+      const nine = evaluateBadges(
+        calculateProgress({ ...EMPTY, readIds: ids.slice(0, 9) }),
+      ).find((badge) => badge.id === `${shelf.id}-expert`);
+      expect(nine?.goal).toBe(SHELF_BADGE_GOAL);
+      expect(nine?.current).toBe(9);
+      expect(nine?.remaining).toBe(1);
+      expect(nine?.earned).toBe(false);
+
+      const ten = evaluateBadges(
+        calculateProgress({ ...EMPTY, readIds: ids.slice(0, 10) }),
+      ).find((badge) => badge.id === `${shelf.id}-expert`);
+      expect(ten?.goal).toBe(SHELF_BADGE_GOAL);
+      expect(ten?.current).toBe(10);
+      expect(ten?.remaining).toBe(0);
+      expect(ten?.earned).toBe(true);
+    }
+    expect(shelfBadgeGoal(0)).toBe(0);
+    expect(shelfBadgeGoal(6)).toBe(6);
+    expect(shelfBadgeGoal(15)).toBe(SHELF_BADGE_GOAL);
+
+    // A shelf with 6 stories asks for all 6, not 10.
+    const smallShelf: ShelfDefinition = {
+      id: 'small-shelf',
+      labelKey: 'small-shelf',
+      colorToken: 'jewel-test',
+      icon: 'PawPrint',
+      speed: false,
+      searchAliases: ['small-shelf'],
+    };
+    const shelves = [...SHELVES, smallShelf];
+    const base = calculateProgress(EMPTY, shelves);
+    const statsWith = (readOnSmallShelf: number) => ({
+      ...base,
+      stories: {
+        ...base.stories,
+        byShelf: {
+          ...base.stories.byShelf,
+          'small-shelf': readOnSmallShelf,
+        },
+        shelfTotals: { ...base.stories.shelfTotals, 'small-shelf': 6 },
+      },
+    });
+    const five = evaluateBadges(statsWith(5), {}, shelves).find(
+      (badge) => String(badge.id) === 'small-shelf-expert',
+    );
+    expect(five?.goal).toBe(6);
+    expect(five?.current).toBe(5);
+    expect(five?.remaining).toBe(1);
+    expect(five?.earned).toBe(false);
+    expect(five?.hint).toBe('Read every small-shelf story');
+    const six = evaluateBadges(statsWith(6), {}, shelves).find(
+      (badge) => String(badge.id) === 'small-shelf-expert',
+    );
+    expect(six?.goal).toBe(6);
+    expect(six?.remaining).toBe(0);
+    expect(six?.earned).toBe(true);
+  });
+
+  test('earned badges keep their dates after the shelf goal change (T-SCALE4a)', () => {
+    const stats = calculateProgress(EMPTY);
+    const badges = evaluateBadges(stats, {
+      'animals-expert': '2026-01-03',
+      'stories-100': '2026-01-04',
+    });
+
+    const animal = badges.find((badge) => badge.id === 'animals-expert');
+    expect(animal?.earned).toBe(true);
+    expect(animal?.earnedDate).toBe('2026-01-03');
+    expect(animal?.remaining).toBe(0);
+    expect(
+      visibleBadges(badges).badges.some(
+        (badge) => badge.id === 'animals-expert',
+      ),
+    ).toBe(true);
+
+    const hundred = badges.find((badge) => badge.id === 'stories-100');
+    expect(hundred?.earned).toBe(true);
+    expect(hundred?.earnedDate).toBe('2026-01-04');
+    expect(
+      visibleBadges(badges).badges.some(
+        (badge) => badge.id === 'stories-100',
+      ),
+    ).toBe(true);
+  });
+
+  test('every badge has a reachable next-step line with its own unit (T-SCALE4a)', () => {
+    const badges = evaluateBadges(calculateProgress(EMPTY));
+    for (const rule of BADGE_RULES) {
+      const target = badges.find((badge) => badge.id === rule.id);
+      expect(target, rule.id).toBeDefined();
+      const onlyTargetLeft = badges.map((badge) => ({
+        ...badge,
+        earned: badge.id === rule.id ? false : true,
+        remaining: badge.id === rule.id ? target!.remaining : 0,
+      }));
+      const reachableTotal = Math.max(FULL_STORIES.length, target!.goal);
+      const line = nextBadge(onlyTargetLeft, reachableTotal);
+      expect(line?.id, rule.id).toBe(rule.id);
+      const badgeCopy = copy.progress.badges[rule.id];
+      const unit =
+        target!.remaining === 1 ? badgeCopy.unitOne : badgeCopy.unitMany;
+      expect(line?.message).toBe(
+        format(copy.progress.nextUp, {
+          title: target!.title,
+          message: format(copy.progress.moreToGo, {
+            count: target!.remaining,
+            unit,
+          }),
+        }),
+      );
+    }
   });
 
   test('loads seeded local records and saves badge dates on phone and tablet', async ({
@@ -9765,7 +9908,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     ).toHaveCount(1);
     await expect(
       dialog.locator('[data-trophy-left="dinosaurs-expert"]'),
-    ).toHaveText(`${dinosaurArticles.length} more stories to go`);
+    ).toHaveText(`${SHELF_BADGE_GOAL} more stories to go`);
 
     await page.goBack();
     await expect(dialog).toBeHidden();

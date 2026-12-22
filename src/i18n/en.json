@@ -209,6 +209,12 @@
       "eyebrow": "New badge",
       "dismiss": "Got it"
     },
+    "shelfBadges": {
+      "tenHint": "Read 10 {shelf} stories",
+      "tenPraise": "You read 10 {shelf} stories!",
+      "allHint": "Read every {shelf} story",
+      "allPraise": "You read every {shelf} story!"
+    },
     "badges": {
       "first-story": {
         "title": "First Story",
@@ -245,31 +251,45 @@
         "unitOne": "story",
         "unitMany": "stories"
       },
+      "stories-100": {
+        "title": "Hundred Stories",
+        "hint": "Read 100 stories",
+        "praise": "You read 100 stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "stories-250": {
+        "title": "Story Legend",
+        "hint": "Read 250 stories",
+        "praise": "You read 250 stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
       "animals-expert": {
         "title": "Animal Expert",
-        "hint": "Read every animal story",
-        "praise": "You read every animal story!",
+        "hint": "Read 10 animal stories",
+        "praise": "You read 10 animal stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "space-expert": {
         "title": "Space Expert",
-        "hint": "Read every space story",
-        "praise": "You read every space story!",
+        "hint": "Read 10 space stories",
+        "praise": "You read 10 space stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "history-expert": {
         "title": "History Expert",
-        "hint": "Read every history story",
-        "praise": "You read every history story!",
+        "hint": "Read 10 history stories",
+        "praise": "You read 10 history stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
       "dinosaurs-expert": {
         "title": "Dinosaur Expert",
-        "hint": "Read every dinosaur story",
-        "praise": "You read every dinosaur story!",
+        "hint": "Read 10 dinosaur stories",
+        "praise": "You read 10 dinosaur stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },

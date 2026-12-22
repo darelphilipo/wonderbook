@@ -140,9 +140,12 @@ type BadgeRule = {
   metric: BadgeMetric;
   /** Goal for every metric except a shelf Expert badge. */
   goal?: number;
-  /** Shelf used by an Expert badge; its goal is the shelf story total. */
+  /** Shelf used by an Expert badge; goal is 10 stories or the shelf total if smaller. */
   shelf?: ProgressShelf;
 };
+
+/** T-SCALE4a: shelf badges stay reachable when a shelf grows past 10 stories. */
+export const SHELF_BADGE_GOAL = 10;
 
 export const BADGE_IDS = [
   'first-story',
@@ -150,6 +153,8 @@ export const BADGE_IDS = [
   'stories-10',
   'stories-25',
   'stories-50',
+  'stories-100',
+  'stories-250',
   'animals-expert',
   'space-expert',
   'history-expert',
@@ -172,6 +177,8 @@ const CORE_BADGE_RULES_BEFORE_SHELVES: readonly BadgeRule[] = [
   { id: 'stories-10', metric: 'stories', goal: 10 },
   { id: 'stories-25', metric: 'stories', goal: 25 },
   { id: 'stories-50', metric: 'stories', goal: 50 },
+  { id: 'stories-100', metric: 'stories', goal: 100 },
+  { id: 'stories-250', metric: 'stories', goal: 250 },
 ];
 
 const CORE_BADGE_RULES_AFTER_SHELVES: readonly BadgeRule[] = [
@@ -247,22 +254,48 @@ type BadgeCopy = {
 
 const KNOWN_BADGE_COPY: Record<string, BadgeCopy> = copy.progress.badges;
 
+function shelfLabel(shelf: ShelfDefinition): string {
+  const categoryLabels: Record<string, string> = copy.explore.categories;
+  return categoryLabels[shelf.labelKey] ?? shelf.labelKey;
+}
+
 /**
  * Badge words for any shelf list. Saved shelves use their `en.json` copy; a
  * new test shelf gets calm words built from its label with no en.json edit.
+ * A shelf with fewer than 10 stories asks the kid to read all of them.
  */
-function badgeCopyFor(id: string, shelf?: ShelfDefinition): BadgeCopy {
+function badgeCopyFor(
+  id: string,
+  shelf?: ShelfDefinition,
+  goal?: number,
+): BadgeCopy {
   const known = KNOWN_BADGE_COPY[id];
-  if (known) return known;
-  const categoryLabels: Record<string, string> = copy.explore.categories;
-  const label = shelf
-    ? (categoryLabels[shelf.labelKey] ?? shelf.labelKey)
-    : id;
+  if (known) {
+    if (!shelf || goal === undefined || goal >= SHELF_BADGE_GOAL) return known;
+    const lower = shelfLabel(shelf).toLowerCase();
+    return {
+      ...known,
+      hint: format(copy.progress.shelfBadges.allHint, { shelf: lower }),
+      praise: format(copy.progress.shelfBadges.allPraise, { shelf: lower }),
+    };
+  }
+  const label = shelf ? shelfLabel(shelf) : id;
   const lower = label.toLowerCase();
+  const ten = (goal ?? 0) >= SHELF_BADGE_GOAL;
   return {
     title: `${label} Expert`,
-    hint: `Read every ${lower} story`,
-    praise: `You read every ${lower} story!`,
+    hint: format(
+      ten
+        ? copy.progress.shelfBadges.tenHint
+        : copy.progress.shelfBadges.allHint,
+      { shelf: lower },
+    ),
+    praise: format(
+      ten
+        ? copy.progress.shelfBadges.tenPraise
+        : copy.progress.shelfBadges.allPraise,
+      { shelf: lower },
+    ),
     unitOne: 'story',
     unitMany: 'stories',
   };
@@ -297,7 +330,16 @@ function cleanIds(ids: unknown[]): string[] {
   });
 }
 
-/** Count every shelf total from the bundled stories, so an Expert badge is fair. */
+/**
+ * Shelf badge target: 10 stories, or every story while a shelf has fewer
+ * than 10. An empty shelf asks for 0, so its badge stays hidden and unearned.
+ */
+export function shelfBadgeGoal(storyTotal: number): number {
+  const total = cleanCount(storyTotal);
+  return total > 0 ? Math.min(total, SHELF_BADGE_GOAL) : 0;
+}
+
+/** Count every shelf total from the bundled stories, so a shelf badge is fair. */
 function shelfTotals(
   shelves: readonly ShelfDefinition[] = SHELVES,
 ): ShelfCounts {
@@ -388,8 +430,8 @@ function badgeNumbers(rule: BadgeRule, stats: ProgressStats): {
 } {
   if (rule.metric === 'shelf' && rule.shelf) {
     return {
-      current: stats.stories.byShelf[rule.shelf],
-      goal: stats.stories.shelfTotals[rule.shelf],
+      current: stats.stories.byShelf[rule.shelf] ?? 0,
+      goal: shelfBadgeGoal(stats.stories.shelfTotals[rule.shelf] ?? 0),
     };
   }
 
@@ -428,7 +470,11 @@ export function evaluateBadges(
     const savedDate = earnedDates[rule.id] ?? null;
     const earned =
       Boolean(savedDate) || (goal > 0 && current >= goal);
-    const badgeCopy = badgeCopyFor(rule.id, shelfForRule(rule, shelves));
+    const badgeCopy = badgeCopyFor(
+      rule.id,
+      shelfForRule(rule, shelves),
+      goal,
+    );
 
     return {
       id: rule.id as BadgeId,
