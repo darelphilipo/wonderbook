@@ -8,11 +8,14 @@
  * `scripts/build-search-index.mjs` so the prebuilt pack indexes and the
  * in-memory index always agree. Title 3, search words 2, tags and hook 1.5,
  * facts, glossary words and the reading-level body 1. A word start of 3 or
- * more letters matches (`ant` never lands on `elephants`), and a word of 4 or
- * more letters also forgives one small typo (fuzzy 0.2), so `pengin` finds
- * Emperor Penguin and `wale` still finds Blue Whale.
+ * more letters matches (`ant` never lands on `elephants`). T-FIX46: one-letter
+ * typos (fuzzy 0.2 on words of 4 or more letters) only look at `fuzzyFields`
+ * (title, search words, tags), so `pengin` finds Emperor Penguin and `wale`
+ * finds Blue Whale, while `whale` never lands on stories that only say
+ * `whole` or `while` in the body.
  */
 import MiniSearch from 'minisearch';
+import type { Query, QueryCombination } from 'minisearch';
 import type { ReadingLevel } from '../storage/preferences';
 import type { ExploreArticle, StoryIndexEntry } from './explore';
 import searchOptions from './searchOptions.json' with { type: 'json' };
@@ -44,6 +47,22 @@ const SEARCH_COMBINE_WITH = searchOptions.combineWith as
   | 'AND'
   | 'OR'
   | 'AND_NOT';
+
+const FUZZY_FIELDS: readonly string[] = searchOptions.fuzzyFields;
+const EXACT_FIELDS = searchOptions.fields.filter(
+  (field) => !FUZZY_FIELDS.includes(field),
+);
+
+/** Same split MiniSearch uses for typed words, minus the lowercasing. */
+const WORD_SPLIT = /[\n\r\p{Z}\p{P}]+/u;
+
+const PREFIX_TERM = (term: string) =>
+  term.length >= searchOptions.prefixMinLength;
+
+const FUZZY_TERM = (term: string) =>
+  term.length >= searchOptions.fuzzyMinLength
+    ? searchOptions.fuzzyRatio
+    : false;
 
 function searchDoc(
   article: ExploreArticle,
@@ -176,9 +195,40 @@ export function simpleStorySearchIds(
 }
 
 /**
+ * T-FIX46: one typed word is an OR of an exact/prefix search on every field
+ * and a search that also forgives one typo on `fuzzyFields` only. Words are
+ * joined with AND so every typed word must match.
+ */
+function storySearchQuery(needle: string): Query | null {
+  const words = needle.split(WORD_SPLIT).filter(Boolean);
+  if (words.length === 0) return null;
+  const wordQueries = words.map(
+    (word): QueryCombination => ({
+      combineWith: 'OR',
+      queries: [
+        {
+          fields: [...FUZZY_FIELDS],
+          queries: [word],
+          prefix: PREFIX_TERM,
+          fuzzy: FUZZY_TERM,
+        },
+        {
+          fields: [...EXACT_FIELDS],
+          queries: [word],
+          prefix: PREFIX_TERM,
+          fuzzy: false,
+        },
+      ],
+    }),
+  );
+  return { combineWith: SEARCH_COMBINE_WITH, queries: wordQueries };
+}
+
+/**
  * Ranked story ids for a kid's words, best match first. Word starts count from
- * 3 letters; one-letter typos are forgiven on words of 4 or more letters
- * (fuzzy 0.2), so `pengin` finds Emperor Penguin.
+ * 3 letters on every field; one-letter typos are forgiven on words of 4 or
+ * more letters (fuzzy 0.2) in title, search words and tags only, so `pengin`
+ * finds Emperor Penguin and `whale` never matches `whole` or `while`.
  */
 export function searchStoryIds(
   index: StorySearch,
@@ -186,15 +236,9 @@ export function searchStoryIds(
 ): string[] {
   const needle = query.trim();
   if (!needle) return [];
+  const searchQuery = storySearchQuery(needle);
+  if (!searchQuery) return [];
 
-  const results = index.search(needle, {
-    boost: SEARCH_BOOST,
-    prefix: (term: string) => term.length >= searchOptions.prefixMinLength,
-    fuzzy: (term: string) =>
-      term.length >= searchOptions.fuzzyMinLength
-        ? searchOptions.fuzzyRatio
-        : false,
-    combineWith: SEARCH_COMBINE_WITH,
-  });
+  const results = index.search(searchQuery, { boost: SEARCH_BOOST });
   return results.map((result) => String(result.id));
 }

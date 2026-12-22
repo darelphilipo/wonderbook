@@ -772,7 +772,7 @@
 .overlay__panel--sheet > .overlay__close {
   position: static;
   flex: none;
-  margin: 8px 8px 0 auto;
+  margin: 8px 8px 8px auto;
 }
 
 .overlay__sheet-body {

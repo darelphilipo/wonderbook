@@ -10,6 +10,7 @@
     "body"
   ],
   "storeFields": ["id"],
+  "fuzzyFields": ["title", "search_words", "tags"],
   "boost": {
     "title": 3,
     "search_words": 2,

@@ -169,8 +169,30 @@ export function ExploreShelf({
     stories: number;
     nextMessage: string | null;
   } | null>(null);
+  const welcomeOpenRef = useRef(false);
+  useEffect(() => {
+    welcomeOpenRef.current = welcome !== null;
+  }, [welcome]);
 
   const searchRef = useRef<HTMLInputElement>(null);
+
+  // T-FIX46: keep the Welcome back numbers fresh while the card is showing.
+  const refreshWelcome = useCallback(() => {
+    void loadProgress()
+      .then((report) => {
+        setWelcome((current) =>
+          current
+            ? {
+                stories: report.stats.stories.total,
+                nextMessage: report.nextBadge?.message ?? null,
+              }
+            : current,
+        );
+      })
+      .catch(() => {
+        // A calm extra; a storage hiccup never interrupts Explore.
+      });
+  }, []);
 
   // T-MOTION1: the story grid only glides while a kid un-hearts stories in
   // My favorites with no search typed. Shelf switches, search typing and
@@ -223,6 +245,9 @@ export function ExploreShelf({
   useEffect(() => {
     if (!restoreAfterCloseRef.current) return;
     restoreAfterCloseRef.current = false;
+    // T-FIX46: a story read since the card opened updates its count and Next
+    // line as soon as the kid comes back to Explore.
+    if (welcomeOpenRef.current) refreshWelcome();
     // The story modal restores body scrolling in its own cleanup, so run once
     // more after it closes to be sure the shelf lands in place.
     restoreExploreScroll();
@@ -231,7 +256,7 @@ export function ExploreShelf({
       clearStoryAnchor();
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [openArticleId]);
+  }, [openArticleId, refreshWelcome]);
 
   useEffect(() => {
     const today = localDateKey();
@@ -763,9 +788,7 @@ export function ExploreShelf({
                 : emptyHelp?.kind === 'shelf'
                   ? format(copy.explore.noShelfMatches, {
                       query: query.trim(),
-                      shelf: copy.explore.categories[
-                        emptyHelp.category
-                      ].toLowerCase(),
+                      shelf: copy.explore.categories[emptyHelp.category],
                     })
                   : copy.explore.noResults}
           </p>

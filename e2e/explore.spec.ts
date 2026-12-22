@@ -1166,6 +1166,62 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
   });
 
+  test('typo matching stays on titles, search words and tags, never the body', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    let shelf = page.locator('[data-explore-shelf]');
+    let search = shelf.getByRole('searchbox');
+
+    // Typos of 4+ letters still find the right story.
+    await search.fill('wale');
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
+    await search.fill('pengin');
+    await expect(
+      shelf.locator('[data-article-card="emperor-penguin"]'),
+    ).toBeVisible();
+    await search.fill('sharc');
+    await expect(
+      shelf.locator('[data-article-card="great-white-shark"]'),
+    ).toBeVisible();
+
+    // On Scholar, whale must find the four real whale stories only, never
+    // stories that just say whole or while somewhere in the body.
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'scholar',
+          textSize: 'regular',
+          setupComplete: true,
+        }),
+      );
+    });
+    await reloadSettled(page);
+    shelf = page.locator('[data-explore-shelf]');
+    search = shelf.getByRole('searchbox');
+    const cards = shelf.locator('[data-article-card]');
+    await search.fill('whale');
+    await expect(cards).toHaveCount(4);
+    for (const id of ['blue-whale', 'narwhal', 'megalodon', 'giant-squid']) {
+      await expect(shelf.locator(`[data-article-card="${id}"]`)).toBeVisible();
+    }
+
+    // The empty message names the shelf as the chip spells it.
+    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
+      format(copy.explore.noShelfMatches, { query: 'whale', shelf: 'Space' }),
+    );
+    await expect(empty.locator('[data-shelf-empty-note]')).toContainText(
+      'in Space.',
+    );
+  });
+
   test('favorites use the same heart on cards, filter and reader', async ({
     page,
   }) => {
@@ -3174,7 +3230,7 @@ test.describe('WonderBook explore feature', () => {
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
-      format(copy.explore.noShelfMatches, { query: 'pyramid', shelf: 'space' }),
+      format(copy.explore.noShelfMatches, { query: 'pyramid', shelf: 'Space' }),
     );
     expect(copy.explore.noShelfMatches).not.toContain('—');
 
@@ -5124,6 +5180,32 @@ test.describe('WonderBook explore feature', () => {
       await body.evaluate((node) => node.scrollHeight > node.clientHeight),
     ).toBe(true);
 
+    // T-FIX46: the X's bottom margin keeps its 3D edge clear of the sheet
+    // body, even when a scroll brings the story photo to the top edge.
+    const bodyBox = await body.boundingBox();
+    const closeBox = await close.boundingBox();
+    expect(bodyBox).not.toBeNull();
+    expect(closeBox).not.toBeNull();
+    expect(bodyBox!.y - (closeBox!.y + closeBox!.height)).toBeGreaterThanOrEqual(
+      8 - 0.5,
+    );
+    await body.evaluate((node) => {
+      const photo = node.querySelector('[data-story-fact-card-preview]')!;
+      const row = node.getBoundingClientRect();
+      const photoBox = photo.getBoundingClientRect();
+      node.scrollTop += photoBox.top - row.top;
+    });
+    const photoClear = await cardDialog.evaluate((dialog) => {
+      const closeRect = dialog
+        .querySelector('[data-overlay-close]')!
+        .getBoundingClientRect();
+      const photoRect = dialog
+        .querySelector('[data-story-fact-card-preview]')!
+        .getBoundingClientRect();
+      return photoRect.top - (closeRect.bottom + 4);
+    });
+    expect(photoClear).toBeGreaterThanOrEqual(4 - 0.5);
+
     // T-FIX36b: at the top, middle and bottom the X has its own top row and
     // never lands on the `Use the story photo` switch.
     for (const ratio of [0, 0.5, 1]) {
@@ -6854,6 +6936,84 @@ test.describe('WonderBook progress model', () => {
     await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+  });
+
+  test('Welcome Back card refreshes its count and Next line after a story', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const yesterday = await page.evaluate(() => {
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const now = new Date();
+      const date = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - 1,
+      );
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+        date.getDate(),
+      )}`;
+    });
+    const readIds = FULL_STORIES.slice(0, 5).map((article) => article.id);
+    const target = FULL_STORIES[5];
+    await page.evaluate(
+      (seed) => {
+        localStorage.setItem('wonderbook.read.v1', JSON.stringify(seed.readIds));
+        localStorage.removeItem('wonderbook.stars.v1');
+        localStorage.removeItem('wonderbook.badges.v1');
+        localStorage.setItem(
+          seed.welcomeKey,
+          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
+        );
+      },
+      { readIds, yesterday, welcomeKey: WELCOME_KEY },
+    );
+    await reloadSettled(page);
+
+    const card = page.locator('[data-shelf-welcome]');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-welcome-stories]')).toHaveText(
+      '5 stories read.',
+    );
+    await expect(card.locator('[data-welcome-next]')).toBeVisible();
+
+    // Reading a sixth story updates the card when the kid comes back.
+    await shelf
+      .locator(`[data-article-card="${target.id}"] [data-article-open]`)
+      .click();
+    const reader = page.getByRole('dialog', { name: target.title });
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-welcome-stories]')).toHaveText(
+      '6 stories read.',
+    );
+    const nextAfter = nextBadge(
+      evaluateBadges(
+        calculateProgress({
+          readIds: [...readIds, target.id],
+          starIds: [],
+          factCards: 0,
+          drawings: 0,
+          readingDays: [],
+        }),
+      ),
+    );
+    expect(nextAfter).not.toBeNull();
+    await expect(card.locator('[data-welcome-next]')).toHaveText(
+      nextAfter!.message,
+    );
+
+    // Dismissing still hides the card for the rest of the day.
+    await card.locator('[data-welcome-dismiss]').click();
+    await expect(card).toHaveCount(0);
   });
 
   test('typing a search tucks Today\'s Discovery and Welcome back away, then brings them back', async ({

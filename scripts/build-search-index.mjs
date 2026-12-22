@@ -45,6 +45,7 @@ export function readSearchOptions(root) {
     idField: options.idField,
     fields: options.fields,
     storeFields: options.storeFields,
+    fuzzyFields: options.fuzzyFields ?? [],
     boost: options.boost,
     prefixMinLength: options.prefixMinLength,
     fuzzyMinLength: options.fuzzyMinLength,
@@ -62,15 +63,36 @@ export function indexOptionsFrom(options) {
   };
 }
 
-/** Query options extracted from the shared config. */
-export function queryOptionsFrom(options) {
+/**
+ * T-FIX46: query tree matching `storySearchQuery` in storySearch.ts. Each
+ * typed word is an OR of exact/prefix on every field and exact/prefix plus
+ * one-letter typo on `fuzzyFields` only; words are joined with AND.
+ */
+export function buildSearchQuery(query, options) {
+  const words = query.split(/[\n\r\p{Z}\p{P}]+/u).filter(Boolean);
+  if (words.length === 0) return null;
+  const fuzzyFields = options.fuzzyFields ?? [];
+  const exactFields = options.fields.filter(
+    (field) => !fuzzyFields.includes(field),
+  );
+  const prefix = (term) => term.length >= options.prefixMinLength;
+  const fuzzy = (term) =>
+    term.length >= options.fuzzyMinLength ? options.fuzzyRatio : false;
   return {
-    boost: options.boost,
-    prefix: (term) => term.length >= options.prefixMinLength,
-    fuzzy: (term) =>
-      term.length >= options.fuzzyMinLength ? options.fuzzyRatio : false,
     combineWith: options.combineWith,
+    queries: words.map((word) => ({
+      combineWith: 'OR',
+      queries: [
+        { fields: [...fuzzyFields], queries: [word], prefix, fuzzy },
+        { fields: [...exactFields], queries: [word], prefix, fuzzy: false },
+      ],
+    })),
   };
+}
+
+/** Search options passed with the nested query from the shared config. */
+export function queryOptionsFrom(options) {
+  return { boost: options.boost };
 }
 
 /** Normalizes `word_to_know` (one entry or a list) into glossary text. */
@@ -106,7 +128,9 @@ export function buildSearchIndex(articles, level, options) {
 export function searchIds(index, query, options) {
   const needle = query.trim();
   if (!needle) return [];
-  const results = index.search(needle, queryOptionsFrom(options));
+  const searchQuery = buildSearchQuery(needle, options);
+  if (!searchQuery) return [];
+  const results = index.search(searchQuery, queryOptionsFrom(options));
   return results.map((result) => String(result.id));
 }
 
