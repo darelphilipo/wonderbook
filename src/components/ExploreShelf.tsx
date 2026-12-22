@@ -63,6 +63,8 @@ import {
 import { ExploreTrail } from './ExploreTrail';
 import {
   clearStoryAnchor,
+  loadExploreFilters,
+  rememberExploreFilters,
   rememberStoryAnchor,
   restoreExploreScroll,
 } from './explorePlace';
@@ -136,11 +138,18 @@ export function ExploreShelf({
   storyCloseRequest = 0,
   onSearchActiveChange,
 }: ExploreShelfProps) {
-  const [query, setQuery] = useState('');
+  // T-FIX49: come back from another tab on the same shelf, My favorites
+  // switch and search words instead of resetting the list to All.
+  const [initialFilters] = useState(loadExploreFilters);
+  const [query, setQuery] = useState(initialFilters.query);
   const [searchWanted, setSearchWanted] = useState(false);
   const [searchAttempt, setSearchAttempt] = useState(0);
-  const [category, setCategory] = useState<CategoryFilter>('all');
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [category, setCategory] = useState<CategoryFilter>(
+    initialFilters.category,
+  );
+  const [favoritesOnly, setFavoritesOnly] = useState(
+    initialFilters.favoritesOnly,
+  );
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   // T-FIX24: opened story ids, oldest first. Every Keep exploring hop adds
@@ -177,16 +186,9 @@ export function ExploreShelf({
     setGridMotion(true);
   }, [gridMotionOn, setGridMotion]);
 
-  // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
-  // where the kid left it, and returning from a story keeps the opened card
-  // at the same height even when the Picked for you row changes height.
-  useLayoutEffect(() => {
-    restoreExploreScroll();
-  }, []);
-
   useEffect(() => {
-    clearStoryAnchor();
-  }, []);
+    rememberExploreFilters({ query, category, favoritesOnly });
+  }, [query, category, favoritesOnly]);
 
   // T-SCALE2b-3b: Today's Discovery is a small local file, so load its text
   // once Explore opens so the first tap shows straight away.
@@ -229,6 +231,24 @@ export function ExploreShelf({
     searchWanted || searchQueryOn,
     searchAttempt,
   );
+
+  // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
+  // where the kid left it, and returning from a story keeps the opened card
+  // at the same height even when the Picked for you row changes height.
+  // T-FIX49: with search words restored, wait for the search index so the
+  // scroll target lands on the full result list instead of a shorter fallback.
+  const restoredScrollRef = useRef(false);
+  useLayoutEffect(() => {
+    if (restoredScrollRef.current) return;
+    if (searchQueryOn && !searchSettled) return;
+    restoredScrollRef.current = true;
+    restoreExploreScroll();
+  }, [searchQueryOn, searchSettled]);
+
+  useEffect(() => {
+    if (!restoredScrollRef.current) return;
+    clearStoryAnchor();
+  }, [searchQueryOn, searchSettled]);
 
   const results = useMemo(
     () =>

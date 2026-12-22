@@ -461,11 +461,16 @@ export function pickSurpriseRecommendation(
 ): { pick: TrailPick; nextSurpriseIds: string[] } {
   const pool = surprisePool(scope);
   const poolIds = new Set(pool.map((article) => article.id));
-  const cycle = uniqueKnown(cycleIds).filter((id) => poolIds.has(id));
-  let baseCycle = cycle;
+  const cycle = uniqueKnown(cycleIds);
+  // T-FIX49: keep remembered stories from other shelves when a shelf or My
+  // favorites is on. A fully shown shelf forgets only its own stories, so a
+  // tap on Space never makes the All list forget what was already shown.
+  const outsideCycle = cycle.filter((id) => !poolIds.has(id));
+  const poolCycle = cycle.filter((id) => poolIds.has(id));
+  let baseCycle = poolCycle;
   let lastShown: string | null = null;
-  if (cycle.length > 0 && cycle.length >= pool.length) {
-    lastShown = cycle[cycle.length - 1] ?? null;
+  if (poolCycle.length > 0 && poolCycle.length >= pool.length) {
+    lastShown = poolCycle[poolCycle.length - 1] ?? null;
     baseCycle = [];
   }
 
@@ -502,7 +507,7 @@ export function pickSurpriseRecommendation(
     pick.reason = { kind: 'newShelf', category: forcedShelf };
   }
 
-  const nextSurpriseIds = [...baseCycle, chosen.id];
+  const nextSurpriseIds = [...outsideCycle, ...baseCycle, chosen.id];
   return { pick, nextSurpriseIds };
 }
 

@@ -50,6 +50,7 @@ import {
   injectStories,
   reloadSettled,
   seedKidMode,
+  unlockParents,
 } from './helpers';
 
 // ---- Explore, reader and overlays (merged from e2e/explore.spec.ts) ----
@@ -4832,6 +4833,109 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(beforeChain);
   });
 
+  test('Explore keeps Space, My favorites and search words across a Notebook switch and reset opens on All (T-FIX49)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const notebookTab = page.locator('.tabbar [data-tab="notebook"]');
+    const exploreTab = page.locator('.tabbar [data-tab="explore"]');
+    const spaceStories = FULL_STORIES.filter(
+      (article) => article.category === 'space',
+    );
+    const scrollToEnd = () =>
+      page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        return window.scrollY;
+      });
+
+    // Pick Space, scroll down, switch to Notebook and back: Space stays picked
+    // and the shelf lands at the same scroll place.
+    const spaceChip = shelf.locator('.shelf__cats [data-category="space"]');
+    await spaceChip.click();
+    await expect(spaceChip).toHaveAttribute('aria-pressed', 'true');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(
+      spaceStories.length,
+    );
+    const spaceScroll = await scrollToEnd();
+    expect(spaceScroll).toBeGreaterThan(0);
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await exploreTab.click();
+    await expect(shelf).toBeVisible();
+    await expect(
+      shelf.locator('.shelf__cats [data-category="space"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    const restoredSpaceCategories = await shelf
+      .locator('[data-article-card]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-category')),
+      );
+    expect(restoredSpaceCategories).toHaveLength(spaceStories.length);
+    expect(new Set(restoredSpaceCategories)).toEqual(new Set(['space']));
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(spaceScroll);
+
+    // My favorites switch comes back too.
+    await shelf.locator('.shelf__cats [data-category="all"]').click();
+    await shelf.locator('[data-favorite-toggle]').first().click();
+    const favoritesFilter = shelf.locator('.shelf__fav-filter');
+    await favoritesFilter.click();
+    await expect(favoritesFilter).toHaveAttribute('aria-pressed', 'true');
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await exploreTab.click();
+    await expect(shelf).toBeVisible();
+    await expect(shelf.locator('.shelf__fav-filter')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
+
+    // Search words come back with the full result list and scroll place.
+    await shelf.locator('.shelf__cats [data-category="all"]').click();
+    await expect(shelf.locator('.shelf__fav-filter')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    const search = shelf.getByRole('searchbox');
+    await search.fill('water');
+    await expect(shelf.locator('[data-shelf-results]')).toHaveText(
+      format(copy.explore.results, { count: 25 }),
+    );
+    const searchScroll = await scrollToEnd();
+    expect(searchScroll).toBeGreaterThan(0);
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await exploreTab.click();
+    await expect(shelf).toBeVisible();
+    await expect(shelf.getByRole('searchbox')).toHaveValue('water');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(25);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(searchScroll);
+
+    // A local reset forgets every remembered filter and opens on All.
+    await unlockParents(page);
+    await page.locator('[data-parents-reset-button]').click();
+    await page.locator('[data-parents-reset-confirm-button]').click();
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(shelf).toBeVisible();
+    await expect(
+      shelf.locator('.shelf__cats [data-category="all"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(shelf.locator('.shelf__fav-filter')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await expect(shelf.getByRole('searchbox')).toHaveValue('');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(
+      FULL_STORIES.length,
+    );
+  });
+
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
     page,
   }, testInfo) => {
@@ -7851,6 +7955,47 @@ test.describe('Wonder Trail recommendation engine', () => {
     expect(eighth.pick.article.category).toBe('space');
     expect(eighth.pick.reason).toEqual({ kind: 'newShelf', category: 'space' });
     expect(eighth.nextSurpriseIds).toHaveLength(5);
+  });
+
+  test('Surprise Me remembers other shelves after a scoped pick (T-FIX49)', () => {
+    const signals = { readIds: [], favoriteIds: [], starIds: [] };
+    let seed = 20261222;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let value = seed;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+
+    let cycle: string[] = [];
+    let pickNumber = 0;
+    const order: string[] = [];
+    const pick = (scope: { category?: 'all' | 'space' } = {}) => {
+      pickNumber += 1;
+      const result = pickSurpriseRecommendation(
+        signals,
+        cycle,
+        pickNumber,
+        random,
+        scope,
+      );
+      cycle = result.nextSurpriseIds;
+      order.push(result.pick.article.id);
+      return result;
+    };
+
+    // 20 picks on All, 1 on Space, then 39 more on All show all 60 once.
+    for (let index = 0; index < 20; index += 1) pick();
+    const spacePick = pick({ category: 'space' });
+    expect(spacePick.pick.article.category).toBe('space');
+    for (let index = 0; index < 39; index += 1) pick();
+
+    expect(order).toHaveLength(FULL_STORIES.length);
+    expect(new Set(order).size).toBe(FULL_STORIES.length);
+    expect([...order].sort()).toEqual(
+      FULL_STORIES.map((article) => article.id).sort(),
+    );
   });
 
   test('Surprise Me cycles through every story without repeats', () => {

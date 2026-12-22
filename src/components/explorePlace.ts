@@ -1,9 +1,13 @@
 /**
  * T-FIX38b: keeps the kid's place on Explore across a tab switch or a story
- * visit. The state lives in memory for the current app session only: a reload
- * starts fresh at the top, while switching tabs or closing a story lands back
- * on the card the kid was looking at.
+ * visit. T-FIX49 also keeps the picked shelf, the My favorites switch and the
+ * search words, so coming back lands on the same list. The state lives in
+ * memory for the current app session only: a reload starts fresh at the top
+ * on All, while switching tabs or closing a story lands back on the card the
+ * kid was looking at.
  */
+import type { CategoryFilter } from './ExploreSearch';
+
 type StoryAnchor = {
   id: string;
   selector: string | null;
@@ -11,8 +15,21 @@ type StoryAnchor = {
   element: HTMLElement | null;
 };
 
+export type ExploreFilters = {
+  category: CategoryFilter;
+  favoritesOnly: boolean;
+  query: string;
+};
+
+const EMPTY_FILTERS: ExploreFilters = {
+  category: 'all',
+  favoritesOnly: false,
+  query: '',
+};
+
 let savedScrollY: number | null = null;
 let storyAnchor: StoryAnchor | null = null;
+let savedFilters: ExploreFilters = { ...EMPTY_FILTERS };
 
 function anchorSelector(element: HTMLElement): string | null {
   const open = element.getAttribute('data-article-open');
@@ -39,6 +56,16 @@ function findStoryCard(articleId: string): HTMLElement | null {
 /** Remember the current shelf scroll before switching to another tab. */
 export function rememberExploreScroll(): void {
   savedScrollY = window.scrollY;
+}
+
+/** Remember the picked shelf, My favorites switch and search words. */
+export function rememberExploreFilters(filters: ExploreFilters): void {
+  savedFilters = { ...filters };
+}
+
+/** Start Explore from the last shelf, My favorites switch and search words. */
+export function loadExploreFilters(): ExploreFilters {
+  return { ...savedFilters };
 }
 
 /**
@@ -105,4 +132,5 @@ export function clearStoryAnchor(): void {
 export function forgetExplorePlace(): void {
   savedScrollY = null;
   storyAnchor = null;
+  savedFilters = { ...EMPTY_FILTERS };
 }
