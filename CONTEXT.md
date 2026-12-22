@@ -34,7 +34,7 @@
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for double-tap/click.
 - **Explore (`shelves.ts`):** `ExploreShelf` (661), `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen card layout, edge fade.
-- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards, pinned CTA; 1 Rex.
+- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts on I read it!.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
 - **Search:** Index loads on first focus; starts 3+ on all fields; 1-typo 4+ only on `fuzzyFields` (title/search_words/tags); fallback; shelf starts; shelf picks/Surprise.
 - **Wonder Trail (`recommend.ts`):** Picked needs read/heart, skips Discovery; plain reasons; Explore keeps scroll/card, shelf, favorites, words.

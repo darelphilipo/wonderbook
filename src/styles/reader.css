@@ -610,6 +610,10 @@
   font-size: var(--text-md);
 }
 
+.reader__scholar--top {
+  margin: 0 auto 16px;
+}
+
 /* ---------- Reader: Weird but true! card (T-READER3b) ---------- */
 
 /* Sits right after Quick facts in the same 640px column. The whole header is

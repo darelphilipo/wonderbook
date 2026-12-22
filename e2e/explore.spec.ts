@@ -2005,6 +2005,72 @@ test.describe('WonderBook explore feature', () => {
       .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
       .toBe(0);
 
+    // T-FIX51: the shorter-story button sits at the top of the text and again
+    // after the facts, so the kid is never stuck in the longer story.
+    const shorterTop = dialog.locator('[data-read-shorter="top"]');
+    const shorterBottom = dialog.locator('[data-read-shorter="bottom"]');
+    await expect(shorterTop).toBeVisible();
+    await expect(shorterBottom).toBeVisible();
+    await expect(shorterTop).toHaveText(copy.explore.readShorter);
+    await expect(shorterBottom).toHaveText(copy.explore.readShorter);
+    expect(copy.explore.readShorter).not.toContain('—');
+    for (const button of [shorterTop, shorterBottom]) {
+      const box = await button.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    const topBox = await shorterTop.boundingBox();
+    const bottomBox = await shorterBottom.boundingBox();
+    const longerBodyBox = await dialog
+      .locator('[data-reader-body]')
+      .boundingBox();
+    const factsBox = await dialog.locator('[data-reader-facts]').boundingBox();
+    expect(topBox).not.toBeNull();
+    expect(bottomBox).not.toBeNull();
+    expect(longerBodyBox).not.toBeNull();
+    expect(factsBox).not.toBeNull();
+    expect(topBox!.y + topBox!.height).toBeLessThanOrEqual(
+      longerBodyBox!.y + 1,
+    );
+    expect(bottomBox!.y).toBeGreaterThanOrEqual(
+      factsBox!.y + factsBox!.height - 1,
+    );
+
+    // The bottom button swaps back to the shorter text and jumps to the top.
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await shorterBottom.click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, whale.body);
+    await expect(dialog.locator('[data-read-shorter]')).toHaveCount(0);
+    await expect(dialog.locator('[data-try-scholar]')).toBeVisible();
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+
+    // Going longer again and tapping the top button brings the shorter story
+    // back too.
+    await dialog.locator('[data-try-scholar]').click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await shorterTop.click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, whale.body);
+    await expect(dialog.locator('[data-try-scholar]')).toBeVisible();
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+
     const saved = await page.evaluate(() =>
       JSON.parse(
         window.localStorage.getItem('wonderbook.preferences.v1') ?? '{}',
@@ -2040,8 +2106,112 @@ test.describe('WonderBook explore feature', () => {
     );
     await expectReaderBody(dialog, whale.scholarBody);
     await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+    await expect(dialog.locator('[data-read-shorter]')).toHaveCount(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('Longer story needs its own I read it! tap and Back still closes in one step', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const scholarKey = 'wonderbook.scholar.v1';
+    const storedScholar = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '[]'),
+        scholarKey,
+      );
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    const bodyScroll = dialog.locator('[data-modal-body]');
+
+    // Finish the shorter story, then open the longer one.
+    await dialog.locator('[data-read-it]').click();
+    await dialog.locator('[data-try-scholar]').click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expectReaderBody(dialog, whale.scholarBody);
+
+    // Opening the longer story alone does not count it, and it gets its own
+    // I read it! button at the end of the longer text.
+    expect(await storedScholar()).toEqual([]);
+    const readIt = dialog.locator('[data-reader-read-it]');
+    await expect(readIt).toHaveAttribute('data-scholar-read', 'false');
+    await expect(readIt.locator('[data-read-it]')).toBeVisible();
+    await expect(readIt.locator('[data-read-it]')).toHaveText(
+      copy.explore.readItButton,
+    );
+
+    // Back closes the story in one step while the longer text is showing.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Reopen and tap I read it! in the longer story: now it counts once.
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const again = page.getByRole('dialog', { name: whale.title });
+    await again.locator('[data-try-scholar]').click();
+    await expect(again.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    expect(await storedScholar()).toEqual([]);
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await again.locator('[data-read-it]').click();
+    await expect.poll(storedScholar).toEqual(['blue-whale']);
+    await expect(
+      again.locator('[data-reader-read-it]'),
+    ).toHaveAttribute('data-scholar-read', 'true');
+    await expect(again.locator('[data-read-it-done]')).toHaveText(
+      copy.explore.readItDone,
+    );
+    await page.goBack();
+    await expect(again).toBeHidden();
+
+    // Already-counted longer stories stay counted after a reload, and the
+    // kid sees the done line instead of another counting button.
+    await reloadSettled(page);
+    expect(await storedScholar()).toEqual(['blue-whale']);
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const third = page.getByRole('dialog', { name: whale.title });
+    await third.locator('[data-try-scholar]').click();
+    const thirdReadIt = third.locator('[data-reader-read-it]');
+    await expect(thirdReadIt).toHaveAttribute('data-scholar-read', 'true');
+    await expect(thirdReadIt.locator('[data-read-it]')).toHaveCount(0);
+    await expect(thirdReadIt.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(third).toBeHidden();
+
+    // A Scholar-level kid still finishes straight from the shorter flow with
+    // no shorter-story buttons anywhere.
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await reloadSettled(page);
+    await page.locator('[data-article-open="cheetah"]').click();
+    const cheetah = FULL_STORIES.find(
+      (article) => article.id === 'cheetah',
+    )!;
+    const scholarReader = page.getByRole('dialog', { name: cheetah.title });
+    await expect(scholarReader.locator('[data-read-shorter]')).toHaveCount(0);
+    await expect(
+      scholarReader.locator('[data-try-scholar]'),
+    ).toHaveCount(0);
+    await scholarReader.locator('[data-read-it]').click();
+    await expect.poll(storedScholar).toEqual(['blue-whale', 'cheetah']);
+    await page.goBack();
+    await expect(scholarReader).toBeHidden();
   });
 
   test('Still a mystery! card shows between Word to know and Quick quiz only when a story has mystery', async ({
@@ -7804,12 +7974,15 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       whale.quiz![0].prompt,
     );
 
-    // Explorer kids finish the story then try the Scholar version.
+    // Explorer kids finish the story then try the Scholar version. Opening the
+    // longer story does not count it until the kid taps I read it! there.
     await reader.locator('[data-read-it]').click();
     await reader.locator('[data-try-scholar]').click();
     await expect(quiz.locator('[data-quiz-question]')).toHaveText(
       whale.quiz![0].prompt,
     );
+    expect(await storedScholar()).toEqual([]);
+    await reader.locator('[data-read-it]').click();
     await expect.poll(storedScholar).toEqual(['blue-whale']);
 
     // One Back closes the reader instead of leaving the app.

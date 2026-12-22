@@ -27,6 +27,7 @@ import {
   articlePhotoAlt,
   articlePhotoSrc,
   loadReaderSettings,
+  loadScholarReadIds,
   quizForTier,
   readerBody,
   relatedStories,
@@ -103,6 +104,9 @@ export function ArticleReader({
   const [photoOpen, setPhotoOpen] = useState(false);
   const [storyRead, setStoryRead] = useState(isRead);
   const [scholarPreview, setScholarPreview] = useState(false);
+  const [scholarRead, setScholarRead] = useState<boolean>(() =>
+    loadScholarReadIds().includes(article.id),
+  );
   const [factCardOpen, setFactCardOpen] = useState(false);
   const [factCardSaved, setFactCardSaved] = useState(false);
   const [weirdOpen, setWeirdOpen] = useState(false);
@@ -122,7 +126,10 @@ export function ArticleReader({
     readRef.current = true;
     setStoryRead(true);
     // T-SCHOLAR1b: a story finished in Scholar mode counts for Deep Diver.
-    if (readerTier === 'scholar') onMarkScholarRead(article.id);
+    if (readerTier === 'scholar') {
+      setScholarRead(true);
+      onMarkScholarRead(article.id);
+    }
     playSound('celebration');
     onMarkRead(article.id);
   }, [article.id, onMarkRead, onMarkScholarRead, readerTier, story]);
@@ -135,6 +142,7 @@ export function ArticleReader({
     setSizeOpen(false);
     setPhotoOpen(false);
     setScholarPreview(false);
+    setScholarRead(loadScholarReadIds().includes(article.id));
     setFactCardOpen(false);
     setFactCardSaved(false);
     setWeirdOpen(false);
@@ -174,17 +182,35 @@ export function ArticleReader({
 
   // T-SCHOLAR1a: let an Explorer kid peek at the richer version in the same
   // reader, then jump back to the top without changing the saved level.
-  const tryScholarVersion = () => {
-    playSound('tap');
-    void hapticTap();
+  const scrollReaderToTop = () => {
     const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
-    // T-SCHOLAR1b: trying the Scholar version counts as a Scholar read.
-    onMarkScholarRead(article.id);
-    setScholarPreview(true);
     window.requestAnimationFrame(() => {
       body?.scrollTo({ top: 0 });
     });
   };
+
+  const tryScholarVersion = () => {
+    playSound('tap');
+    void hapticTap();
+    setScholarPreview(true);
+    scrollReaderToTop();
+  };
+
+  // T-FIX51: the kid can always swap back to the shorter text and start over.
+  const tryShorterVersion = () => {
+    playSound('tap');
+    void hapticTap();
+    setScholarPreview(false);
+    scrollReaderToTop();
+  };
+
+  // T-FIX51: the longer story only counts when the kid taps I read it! there.
+  const markScholarReadNow = useCallback(() => {
+    if (!story || !scholarPreview || scholarRead) return;
+    setScholarRead(true);
+    playSound('celebration');
+    onMarkScholarRead(article.id);
+  }, [article.id, onMarkScholarRead, scholarPreview, scholarRead, story]);
 
   const favoriteLabel = isFavorite
     ? format(copy.explore.removeFavorite, { title: article.title })
@@ -410,6 +436,21 @@ export function ArticleReader({
           ) : (
             <>
           <div className="reader__text" data-reader-text data-reader-tier={readerTier}>
+            {scholarPreview && (
+              <div
+                className="reader__scholar reader__scholar--top"
+                data-reader-shorter-top
+              >
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--ghost reader__scholar-btn"
+                  data-read-shorter="top"
+                  onClick={tryShorterVersion}
+                >
+                  <span>{copy.explore.readShorter}</span>
+                </button>
+              </div>
+            )}
             {chunkedBody ? (
               <div
                 className="overlay__body reader__body reader__chunks"
@@ -463,6 +504,21 @@ export function ArticleReader({
               ))}
             </ul>
           </div>
+            {scholarPreview && (
+              <div
+                className="reader__scholar reader__scholar--bottom"
+                data-reader-shorter-bottom
+              >
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--ghost reader__scholar-btn"
+                  data-read-shorter="bottom"
+                  onClick={tryShorterVersion}
+                >
+                  <span>{copy.explore.readShorter}</span>
+                </button>
+              </div>
+            )}
         </div>
 
         {weirdFact && (
@@ -572,9 +628,10 @@ export function ArticleReader({
           className="reader__read-it"
           data-reader-read-it
           data-story-read={storyRead ? 'true' : 'false'}
+          data-scholar-read={scholarRead ? 'true' : 'false'}
           aria-label={copy.explore.readItButton}
         >
-          {storyRead ? (
+          {(scholarPreview ? scholarRead : storyRead) ? (
             <p
               className="reader__read-it-done"
               data-read-it-done
@@ -594,7 +651,7 @@ export function ArticleReader({
               type="button"
               className="wb-btn wb-btn--gold reader__read-it-btn"
               data-read-it
-              onClick={markReadNow}
+              onClick={scholarPreview ? markScholarReadNow : markReadNow}
             >
               <CheckCircle
                 className="reader__read-it-check"
