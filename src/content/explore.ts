@@ -23,15 +23,16 @@ import {
   type StorySearch,
 } from './storySearch';
 import starterPack from '../../public/packs/starter/index.json' with { type: 'json' };
+import {
+  SHELF_IDS,
+  shelfById,
+  shelfSearchAliases,
+  type ShelfId,
+} from './shelves';
 
-export const EXPLORE_CATEGORIES = [
-  'animals',
-  'space',
-  'history',
-  'dinosaurs',
-] as const;
+export const EXPLORE_CATEGORIES = SHELF_IDS;
 
-export type ExploreCategory = (typeof EXPLORE_CATEGORIES)[number];
+export type ExploreCategory = ShelfId;
 
 /** Content tier from `content/manifest.json` (cold-start picks use `iconic`). */
 export type ExploreTier = 'iconic' | 'weird' | 'mystery';
@@ -260,14 +261,9 @@ const ARTICLE_BY_ID = new Map(
 );
 
 /** T-POLISH14 / T-FIX36: only Animals and Dinosaurs cards carry a Speed bar. */
-const SPEED_CATEGORIES: ReadonlySet<ExploreCategory> = new Set([
-  'animals',
-  'dinosaurs',
-]);
-
 /** True when a story shelf's fact cards should show the Speed picker. */
 export function categoryHasSpeed(category: ExploreCategory): boolean {
-  return SPEED_CATEGORIES.has(category);
+  return shelfById(category)?.speed ?? false;
 }
 
 /** Shelf of the bundled story a saved card photo came from, if any. */
@@ -460,18 +456,10 @@ export type ShelfFilter = {
 
 /**
  * Shelf names and short names a kid may type when they want every story on
- * that shelf (T-SEARCH1b adds `dino` and `dinos`).
+ * that shelf (T-SEARCH1b adds `dino` and `dinos`), read from the shelf list.
  */
-const SHELF_SEARCH_NAMES: Record<string, ExploreCategory> = {
-  animal: 'animals',
-  animals: 'animals',
-  space: 'space',
-  history: 'history',
-  dinosaur: 'dinosaurs',
-  dinosaurs: 'dinosaurs',
-  dino: 'dinosaurs',
-  dinos: 'dinosaurs',
-};
+const SHELF_SEARCH_NAMES: Record<string, ExploreCategory> =
+  shelfSearchAliases();
 
 /**
  * The shelf a query asks for by name or by its start: a word of 4 or more

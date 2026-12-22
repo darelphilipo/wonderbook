@@ -33,8 +33,8 @@
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; `page` live; badge uses `hasBlockingOverlay()`.
 - **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (`resetKey` resets error, Back-aware).
 - **Photo Lightbox:** Hero tap opens Back-aware zoom + credit; one pointer path for double-tap/click.
-- **Explore split:** `ExploreShelf`, `ExploreTrail.tsx`, `ArticleReader.tsx`, `QuickQuiz.tsx`, `articleText.ts`; 60 stories, 4 shelves, 640px reader.
-- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeat numbers; 56px weird flip; equal Keep exploring cards, pinned CTA; one Rex.
+- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`, `articleText`; one shelf list feeds ids/chips/search/badges/progress.
+- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards, pinned CTA; 1 Rex.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
 - **Search:** Index loads on first focus (`useStorySearch`); title/hook/tag fallback; starts 3+, 1-typo 4+; shelf starts; no empty flash; shelf picks/Surprise.
 - **Wonder Trail (`recommend.ts`):** Picked needs a read/heart, skips Discovery, wraps titles, plain 14px reasons; tablet 3 across; restores scroll/card place.
@@ -52,4 +52,4 @@
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
 - **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; badge portal z40; seen in `dismissBadge`; stars use bundled ids.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
-- **Story files:** `index.json` for Explore cards/search; cached loaders; `useStory` (loading block, error throw, preload); e2e `FULL_STORIES`/`injectStories`; no `articles.json` reads in `src/`.
+- **Story files:** `index.json` for cards/search; cached loaders; `useStory` (loading, error, preload); e2e `FULL_STORIES`; no `articles.json` reads in `src/`.

@@ -23,7 +23,6 @@ import {
 } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import {
-  EXPLORE_CATEGORIES,
   STARTER_ARTICLES,
   articlePhotoSrc,
   countByCategory,
@@ -50,6 +49,7 @@ import {
   tryAgainStories,
   type TrailPick,
 } from '../content/recommend';
+import { SHELVES, type ShelfIcon } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -73,12 +73,12 @@ import {
 import { RexMascot } from './RexMascot';
 import type { ReadingLevel } from '../storage/preferences';
 
-const CATEGORY_ICONS = {
-  animals: PawPrint,
-  space: Planet,
-  history: Bank,
-  dinosaurs: Footprints,
-} as const;
+const SHELF_ICONS = {
+  PawPrint,
+  Planet,
+  Bank,
+  Footprints,
+} as const satisfies Record<ShelfIcon, unknown>;
 
 type CategoryFilter = ExploreCategory | 'all';
 
@@ -636,8 +636,9 @@ export function ExploreShelf({
           </span>
         </button>
 
-        {EXPLORE_CATEGORIES.map((id) => {
-          const Icon = CATEGORY_ICONS[id];
+        {SHELVES.map((shelf) => {
+          const id = shelf.id;
+          const Icon = SHELF_ICONS[shelf.icon];
 
           return (
             <button

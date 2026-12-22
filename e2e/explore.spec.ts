@@ -29,6 +29,7 @@ import {
   type ProgressReport,
   type ProgressSnapshot,
 } from '../src/content/progress';
+import { SHELVES, type ShelfDefinition } from '../src/content/shelves';
 import {
   birthdayInfo,
   daysBetween,
@@ -5409,6 +5410,40 @@ test.describe('WonderBook progress model', () => {
     expect(stats.factCards).toBe(2);
     expect(stats.drawings).toBe(3);
     expect(stats.daysExplored).toBe(2);
+  });
+
+  test('a new shelf adds one expert badge and one progress row with no code change', () => {
+    const testShelf: ShelfDefinition = {
+      id: 'test-shelf',
+      labelKey: 'test-shelf',
+      colorToken: 'jewel-test',
+      icon: 'PawPrint',
+      speed: false,
+      searchAliases: ['test-shelf'],
+    };
+    const shelves = [...SHELVES, testShelf];
+
+    const stats = calculateProgress(EMPTY, shelves);
+    expect(stats.starChart.constellations).toHaveLength(SHELVES.length + 1);
+    expect(
+      stats.starChart.constellations.some(
+        (row) => String(row.shelf) === 'test-shelf',
+      ),
+    ).toBe(true);
+    expect(stats.stories.byShelf['test-shelf']).toBe(0);
+    expect(stats.stories.shelfTotals['test-shelf']).toBe(0);
+
+    const badges = evaluateBadges(stats, {}, shelves);
+    expect(badges).toHaveLength(BADGE_RULES.length + 1);
+    expect(
+      badges.filter((badge) => String(badge.id).endsWith('-expert')),
+    ).toHaveLength(SHELVES.length + 1);
+    const testBadge = badges.find(
+      (badge) => String(badge.id) === 'test-shelf-expert',
+    );
+    expect(testBadge).toBeDefined();
+    expect(testBadge?.goal).toBe(0);
+    expect(testBadge?.earned).toBe(false);
   });
 
   test('a saved star for an unknown story id does not count (T-FIX41a)', () => {

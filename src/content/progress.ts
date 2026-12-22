@@ -17,22 +17,22 @@ import {
 } from '../storage/notebookPages';
 import { loadExploreDays, localDateKey } from '../storage/readingLog';
 import {
-  EXPLORE_CATEGORIES,
   STARTER_ARTICLES,
   loadReadIds,
   loadScholarReadIds,
   loadStarIds,
 } from './explore';
+import {
+  SHELF_IDS,
+  SHELVES,
+  type ShelfDefinition,
+  type ShelfId,
+} from './shelves';
 
-/** Shelves that can earn an Expert badge, including the coming Dinosaurs shelf. */
-export const PROGRESS_SHELVES = [
-  'animals',
-  'space',
-  'history',
-  'dinosaurs',
-] as const;
+/** Shelves that can earn an Expert badge, read from the one shelf list. */
+export const PROGRESS_SHELVES = SHELF_IDS;
 
-export type ProgressShelf = (typeof PROGRESS_SHELVES)[number];
+export type ProgressShelf = ShelfId;
 
 /** Versioned key so T4 migrates badge dates instead of resetting them. */
 export const BADGES_KEY = 'wonderbook.badges.v1';
@@ -90,7 +90,8 @@ export type ProgressSnapshot = {
   readingDays: string[];
 };
 
-export type ShelfCounts = Record<ProgressShelf, number>;
+export type ShelfCounts = Record<ProgressShelf, number> &
+  Record<string, number>;
 
 export type StarChartStar = {
   storyId: string;
@@ -165,17 +166,15 @@ export const BADGE_IDS = [
 
 export type BadgeId = (typeof BADGE_IDS)[number];
 
-/** About 15 calm milestones, ordered from first steps to long adventures. */
-export const BADGE_RULES: readonly BadgeRule[] = [
+const CORE_BADGE_RULES_BEFORE_SHELVES: readonly BadgeRule[] = [
   { id: 'first-story', metric: 'stories', goal: 1 },
   { id: 'stories-5', metric: 'stories', goal: 5 },
   { id: 'stories-10', metric: 'stories', goal: 10 },
   { id: 'stories-25', metric: 'stories', goal: 25 },
   { id: 'stories-50', metric: 'stories', goal: 50 },
-  { id: 'animals-expert', metric: 'shelf', shelf: 'animals' },
-  { id: 'space-expert', metric: 'shelf', shelf: 'space' },
-  { id: 'history-expert', metric: 'shelf', shelf: 'history' },
-  { id: 'dinosaurs-expert', metric: 'shelf', shelf: 'dinosaurs' },
+];
+
+const CORE_BADGE_RULES_AFTER_SHELVES: readonly BadgeRule[] = [
   { id: 'first-star', metric: 'stars', goal: 1 },
   { id: 'stars-10', metric: 'stars', goal: 10 },
   { id: 'deep-diver', metric: 'scholar', goal: 3 },
@@ -185,6 +184,25 @@ export const BADGE_RULES: readonly BadgeRule[] = [
   { id: 'days-7', metric: 'days', goal: 7 },
   { id: 'days-14', metric: 'days', goal: 14 },
 ];
+
+/** Build the badge rules from a shelf list, one Expert badge per shelf. */
+export function badgeRulesForShelves(
+  shelves: readonly ShelfDefinition[] = SHELVES,
+): BadgeRule[] {
+  const shelfRules: BadgeRule[] = shelves.map((shelf) => ({
+    id: `${shelf.id}-expert` as BadgeId,
+    metric: 'shelf',
+    shelf: shelf.id as ProgressShelf,
+  }));
+  return [
+    ...CORE_BADGE_RULES_BEFORE_SHELVES,
+    ...shelfRules,
+    ...CORE_BADGE_RULES_AFTER_SHELVES,
+  ];
+}
+
+/** About 15 calm milestones, ordered from first steps to long adventures. */
+export const BADGE_RULES: readonly BadgeRule[] = badgeRulesForShelves();
 
 export type BadgeStatus = {
   id: BadgeId;
@@ -219,8 +237,51 @@ type BadgeState = {
   celebrated: string[];
 };
 
-function emptyShelfCounts(): ShelfCounts {
-  return { animals: 0, space: 0, history: 0, dinosaurs: 0 };
+type BadgeCopy = {
+  title: string;
+  hint: string;
+  praise: string;
+  unitOne: string;
+  unitMany: string;
+};
+
+const KNOWN_BADGE_COPY: Record<string, BadgeCopy> = copy.progress.badges;
+
+/**
+ * Badge words for any shelf list. Saved shelves use their `en.json` copy; a
+ * new test shelf gets calm words built from its label with no en.json edit.
+ */
+function badgeCopyFor(id: string, shelf?: ShelfDefinition): BadgeCopy {
+  const known = KNOWN_BADGE_COPY[id];
+  if (known) return known;
+  const categoryLabels: Record<string, string> = copy.explore.categories;
+  const label = shelf
+    ? (categoryLabels[shelf.labelKey] ?? shelf.labelKey)
+    : id;
+  const lower = label.toLowerCase();
+  return {
+    title: `${label} Expert`,
+    hint: `Read every ${lower} story`,
+    praise: `You read every ${lower} story!`,
+    unitOne: 'story',
+    unitMany: 'stories',
+  };
+}
+
+function shelfForRule(
+  rule: BadgeRule,
+  shelves: readonly ShelfDefinition[],
+): ShelfDefinition | undefined {
+  if (!rule.shelf) return undefined;
+  return shelves.find((shelf) => shelf.id === rule.shelf);
+}
+
+function emptyShelfCounts(
+  shelves: readonly ShelfDefinition[] = SHELVES,
+): ShelfCounts {
+  const counts: Record<string, number> = {};
+  for (const shelf of shelves) counts[shelf.id] = 0;
+  return counts as ShelfCounts;
 }
 
 function cleanCount(value: number): number {
@@ -237,10 +298,12 @@ function cleanIds(ids: unknown[]): string[] {
 }
 
 /** Count every shelf total from the bundled stories, so an Expert badge is fair. */
-function shelfTotals(): ShelfCounts {
-  const totals = emptyShelfCounts();
+function shelfTotals(
+  shelves: readonly ShelfDefinition[] = SHELVES,
+): ShelfCounts {
+  const totals = emptyShelfCounts(shelves);
   for (const article of STARTER_ARTICLES) {
-    totals[article.category] += 1;
+    totals[article.category] = (totals[article.category] ?? 0) + 1;
   }
   return totals;
 }
@@ -252,17 +315,20 @@ function shelfTotals(): ShelfCounts {
  * soft preview until its stories ship, and the central Wonder Star unlocks
  * only when every available star is lit.
  */
-export function buildStarChart(starIds: string[]): StarChart {
+export function buildStarChart(
+  starIds: string[],
+  shelves: readonly ShelfDefinition[] = SHELVES,
+): StarChart {
   const lit = new Set(cleanIds(starIds));
-  const constellations = PROGRESS_SHELVES.map((shelf) => {
+  const constellations = shelves.map((shelf) => {
     const stars = STARTER_ARTICLES.filter(
-      (article) => article.category === shelf,
+      (article) => article.category === shelf.id,
     ).map((article) => ({
       storyId: article.id,
       lit: lit.has(article.id),
     }));
     return {
-      shelf,
+      shelf: shelf.id as ProgressShelf,
       stars,
       lit: stars.filter((star) => star.lit).length,
       total: stars.length,
@@ -279,7 +345,10 @@ export function buildStarChart(starIds: string[]): StarChart {
 }
 
 /** Pure calculation from a snapshot, so tests and T-PROG2 can reuse it. */
-export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
+export function calculateProgress(
+  snapshot: ProgressSnapshot,
+  shelves: readonly ShelfDefinition[] = SHELVES,
+): ProgressStats {
   const articleIds = new Set(STARTER_ARTICLES.map((article) => article.id));
   const read = new Set(
     cleanIds(snapshot.readIds).filter((id) => articleIds.has(id)),
@@ -290,21 +359,23 @@ export function calculateProgress(snapshot: ProgressSnapshot): ProgressStats {
   const scholar = new Set(
     cleanIds(snapshot.scholarReadIds ?? []).filter((id) => articleIds.has(id)),
   );
-  const byShelf = emptyShelfCounts();
+  const byShelf = emptyShelfCounts(shelves);
 
   for (const article of STARTER_ARTICLES) {
-    if (read.has(article.id)) byShelf[article.category] += 1;
+    if (read.has(article.id)) {
+      byShelf[article.category] = (byShelf[article.category] ?? 0) + 1;
+    }
   }
 
   return {
     stories: {
       total: read.size,
       byShelf,
-      shelfTotals: shelfTotals(),
+      shelfTotals: shelfTotals(shelves),
     },
     quizStars: starIds.length,
     scholarStories: scholar.size,
-    starChart: buildStarChart(starIds),
+    starChart: buildStarChart(starIds, shelves),
     factCards: cleanCount(snapshot.factCards),
     drawings: cleanCount(snapshot.drawings),
     daysExplored: cleanIds(snapshot.readingDays).length,
@@ -348,16 +419,19 @@ function badgeNumbers(rule: BadgeRule, stats: ProgressStats): {
 export function evaluateBadges(
   stats: ProgressStats,
   earnedDates: Record<string, string> = {},
+  shelves: readonly ShelfDefinition[] = SHELVES,
 ): BadgeStatus[] {
-  return BADGE_RULES.map((rule) => {
+  const rules =
+    shelves === SHELVES ? BADGE_RULES : badgeRulesForShelves(shelves);
+  return rules.map((rule) => {
     const { current, goal } = badgeNumbers(rule, stats);
     const savedDate = earnedDates[rule.id] ?? null;
     const earned =
       Boolean(savedDate) || (goal > 0 && current >= goal);
-    const badgeCopy = copy.progress.badges[rule.id];
+    const badgeCopy = badgeCopyFor(rule.id, shelfForRule(rule, shelves));
 
     return {
-      id: rule.id,
+      id: rule.id as BadgeId,
       title: badgeCopy.title,
       hint: badgeCopy.hint,
       current,
@@ -416,17 +490,22 @@ export function visibleBadges(
 export function nextBadge(
   badges: BadgeStatus[],
   storyTotal: number = STARTER_ARTICLES.length,
+  rules: readonly BadgeRule[] = BADGE_RULES,
 ): NextBadge | null {
+  const order = (id: string) => {
+    const index = rules.findIndex((rule) => rule.id === id);
+    return index === -1 ? rules.length : index;
+  };
   const candidates = badges
     .filter((badge) => !badge.earned && isBadgeReachable(badge, storyTotal))
     .sort((a, b) => {
       if (a.remaining !== b.remaining) return a.remaining - b.remaining;
-      return BADGE_IDS.indexOf(a.id) - BADGE_IDS.indexOf(b.id);
+      return order(a.id) - order(b.id);
     });
   const badge = candidates[0];
   if (!badge) return null;
 
-  const badgeCopy = copy.progress.badges[badge.id];
+  const badgeCopy = badgeCopyFor(badge.id);
   const unit =
     badge.remaining === 1 ? badgeCopy.unitOne : badgeCopy.unitMany;
   return {
@@ -585,7 +664,7 @@ export function syncEarnedBadges(
     const { current, goal } = badgeNumbers(rule, stats);
     if (goal > 0 && current >= goal) {
       earned[rule.id] = today;
-      newlyEarned.push(rule.id);
+      newlyEarned.push(rule.id as BadgeId);
     }
   }
 
@@ -626,6 +705,4 @@ export async function loadProgress(
 
 /** Shelves that ship today; used by future UI to avoid an empty shelf badge. */
 export const ACTIVE_PROGRESS_SHELVES: readonly ProgressShelf[] =
-  PROGRESS_SHELVES.filter((shelf) =>
-    (EXPLORE_CATEGORIES as readonly string[]).includes(shelf),
-  );
+  PROGRESS_SHELVES;
