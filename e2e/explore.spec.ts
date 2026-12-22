@@ -9649,3 +9649,132 @@ test.describe('Search loads its index on first use', () => {
 });
 }
 }
+
+// ---- Shelf colors come from the shelf list (T-SCALE3b) ----
+{
+const SHELF_COLORS: Record<
+  string,
+  { light: string; dark: string; lip: string }
+> = {
+  all: {
+    light: 'rgb(20, 184, 166)',
+    dark: 'rgb(15, 118, 110)',
+    lip: 'rgb(17, 94, 89)',
+  },
+  animals: {
+    light: 'rgb(34, 197, 94)',
+    dark: 'rgb(21, 128, 61)',
+    lip: 'rgb(20, 83, 45)',
+  },
+  space: {
+    light: 'rgb(59, 130, 246)',
+    dark: 'rgb(29, 78, 216)',
+    lip: 'rgb(30, 58, 138)',
+  },
+  history: {
+    light: 'rgb(244, 63, 94)',
+    dark: 'rgb(190, 18, 60)',
+    lip: 'rgb(136, 19, 55)',
+  },
+  dinosaurs: {
+    light: 'rgb(20, 184, 166)',
+    dark: 'rgb(15, 118, 110)',
+    lip: 'rgb(17, 94, 89)',
+  },
+};
+
+test.describe('Shelf colors come from the shelf list', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('chips, cards, trail cards and reader badges keep their shelf colors', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+
+    for (const category of [
+      'all',
+      'animals',
+      'space',
+      'history',
+      'dinosaurs',
+    ]) {
+      const tile = shelf.locator(
+        `.shelf-cat[data-category="${category}"]`,
+      );
+      await expect(tile).toBeVisible();
+      const colors = await tile.evaluate((node) => {
+        const count = getComputedStyle(
+          node.querySelector('.shelf-cat__count')!,
+        );
+        const mark = getComputedStyle(
+          node.querySelector('.shelf-cat__mark')!,
+        );
+        return { count: count.color, medallion: mark.backgroundImage };
+      });
+      const expected = SHELF_COLORS[category];
+      expect(colors.count, `${category} chip count`).toBe(expected.lip);
+      expect(colors.medallion, `${category} chip medallion`).toContain(
+        expected.light,
+      );
+      expect(colors.medallion, `${category} chip medallion`).toContain(
+        expected.dark,
+      );
+    }
+
+    for (const category of ['animals', 'space', 'history', 'dinosaurs']) {
+      const card = shelf
+        .locator(`[data-article-card][data-category="${category}"]`)
+        .first();
+      await expect(card).toBeVisible();
+      const color = await card
+        .locator('.shelf-card__badge')
+        .evaluate((node) => getComputedStyle(node).color);
+      expect(color, `${category} card badge`).toBe(
+        SHELF_COLORS[category].lip,
+      );
+    }
+
+    // Heart a story so Picked for you appears with its shelf badge.
+    const heartStory = FULL_STORIES.find(
+      (article) => article.category === 'space',
+    )!;
+    await shelf
+      .locator(`[data-favorite-toggle="${heartStory.id}"]`)
+      .click();
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const trailCard = trail.locator('[data-trail-card]').first();
+    const trailCategory = (await trailCard.getAttribute('data-category'))!;
+    const trailColor = await trailCard
+      .locator('.shelf-trail-card__badge')
+      .evaluate((node) => getComputedStyle(node).color);
+    expect(trailColor, 'trail card badge').toBe(
+      SHELF_COLORS[trailCategory].lip,
+    );
+
+    // Reader eyebrow and Keep exploring badges keep their shelf colors.
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: 'Blue Whale' });
+    await expect(reader).toBeVisible();
+    const eyebrow = reader.locator('[data-reader-eyebrow]');
+    expect(await eyebrow.getAttribute('data-category')).toBe('animals');
+    expect(
+      await eyebrow.evaluate((node) => getComputedStyle(node).color),
+      'reader eyebrow',
+    ).toBe(SHELF_COLORS.animals.dark);
+    const nextBadge = reader.locator('.reader__next-badge').first();
+    await expect(nextBadge).toBeVisible();
+    const nextCategory = (await nextBadge.getAttribute('data-category'))!;
+    expect(
+      await nextBadge.evaluate((node) => getComputedStyle(node).color),
+      'next story badge',
+    ).toBe(SHELF_COLORS[nextCategory].dark);
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+});
+}

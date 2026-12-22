@@ -49,7 +49,11 @@ import {
   tryAgainStories,
   type TrailPick,
 } from '../content/recommend';
-import { SHELVES, type ShelfIcon } from '../content/shelves';
+import {
+  SHELVES,
+  shelfColorStyle,
+  type ShelfIcon,
+} from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -607,6 +611,7 @@ export function ExploreShelf({
         <button
           type="button"
           className="shelf-cat"
+          style={shelfColorStyle('all')}
           data-category="all"
           data-active={category === 'all'}
           aria-pressed={category === 'all'}
@@ -645,6 +650,7 @@ export function ExploreShelf({
               key={id}
               type="button"
               className="shelf-cat"
+              style={shelfColorStyle(id)}
               data-category={id}
               data-active={category === id}
               aria-pressed={category === id}
@@ -840,6 +846,7 @@ export function ExploreShelf({
             <li
               key={article.id}
               className="shelf-card"
+              style={shelfColorStyle(article.category)}
               data-article-card={article.id}
               data-category={article.category}
             >

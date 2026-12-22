@@ -33,6 +33,7 @@ import {
   saveReaderSettings,
   type StoryIndexEntry,
 } from '../content/explore';
+import { shelfColorStyle } from '../content/shelves';
 import { preloadStory } from '../content/storyLoader';
 import {
   explainStory,
@@ -381,6 +382,7 @@ export function ArticleReader({
         <div className="story-column">
           <p
             className="overlay__eyebrow reader__eyebrow"
+            style={shelfColorStyle(article.category)}
             data-reader-eyebrow
             data-category={article.category}
           >
@@ -674,6 +676,7 @@ export function ArticleReader({
                   >
                     <span
                       className="reader__next-badge"
+                      style={shelfColorStyle(next.category)}
                       data-category={next.category}
                     >
                       {copy.explore.categories[next.category]}

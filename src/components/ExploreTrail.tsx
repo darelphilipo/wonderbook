@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle, Heart } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import { articlePhotoSrc } from '../content/explore';
 import { trailReasonText, type TrailPick } from '../content/recommend';
+import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 
 type ExploreTrailProps = {
@@ -46,6 +47,7 @@ export function ExploreTrail({
             <li
               key={article.id}
               className="shelf-trail-card"
+              style={shelfColorStyle(article.category)}
               data-trail-card={article.id}
               data-category={article.category}
             >

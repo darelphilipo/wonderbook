@@ -5,6 +5,7 @@
  * jewel color token. Everything else reads this list, so the ids and order
  * stay in one place.
  */
+import type { CSSProperties } from 'react';
 
 export type ShelfIcon = 'PawPrint' | 'Planet' | 'Bank' | 'Footprints';
 
@@ -68,6 +69,29 @@ export function shelfById(id: string): ShelfDefinition | undefined {
     if (shelf.id === id) return shelf;
   }
   return undefined;
+}
+
+/** The `All subjects` chip borrows the Dinosaurs jewel, as it always has. */
+const ALL_CATEGORY_COLOR_TOKEN = 'jewel-dino';
+
+export type ShelfColorStyle = CSSProperties & {
+  '--cat-light': string;
+  '--cat-dark': string;
+  '--cat-lip': string;
+};
+
+/**
+ * T-SCALE3b: inline shelf color variables for a shelf chip, card, trail card,
+ * reader eyebrow or next badge. Colors come from the shelf's token in
+ * `tokens.css`, so one CSS rule per part covers every shelf.
+ */
+export function shelfColorStyle(category: string): ShelfColorStyle {
+  const token = shelfById(category)?.colorToken ?? ALL_CATEGORY_COLOR_TOKEN;
+  return {
+    '--cat-light': `var(--${token}-light)`,
+    '--cat-dark': `var(--${token}-dark)`,
+    '--cat-lip': `var(--${token}-lip)`,
+  };
 }
 
 /** Search alias to shelf id map built from the one shelf list. */

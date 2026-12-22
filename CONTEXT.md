@@ -28,12 +28,12 @@
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest persists.
   - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB (600px, max 60); `wonderbook.cards.v1`: Fact Cards.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: reading log (local 30-day), explored days, screen limit/used, last Explore, today's reads.
-- **Kid progress I/O (`src/storage/kidProgress.ts`):** shared `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome and badges.
-- **Storage boundary (`src/storage/`):** `notebookDraft.ts` draft I/O; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
+- **Kid progress I/O (`src/storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome and badges.
+- **Storage boundary (`src/storage/`):** `notebookDraft.ts` drafts; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; `page` live; badge uses `hasBlockingOverlay()`.
 - **Error screens:** `ErrorBoundary` wraps `App` (Rex card) and reader (`resetKey` resets error, Back-aware).
-- **Photo Lightbox:** Hero tap opens Back-aware zoom + credit; one pointer path for double-tap/click.
-- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`, `articleText`; one shelf list feeds ids/chips/search/badges/progress.
+- **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for double-tap/click.
+- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; one list feeds ids/chips/search/badges/progress; `shelfColorStyle` sets shelf CSS vars.
 - **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards, pinned CTA; 1 Rex.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
 - **Search:** Index loads on first focus (`useStorySearch`); title/hook/tag fallback; starts 3+, 1-typo 4+; shelf starts; no empty flash; shelf picks/Surprise.
