@@ -34,7 +34,7 @@
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
 - **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for taps/click.
-- **Explore (`shelves.ts`):** `App` (<600), `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; phone cards.
+- **Explore (`shelves.ts`):** `App` (<600), `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; chip scroll, useScrollFade.
 - **Small phones (<360px):** hides app name, 56px icon-only Surprise me (aria-label); 6px header gap from 360px.
 - **Reader (`ArticleReader` 543):** 3:2 hero ≤45vh; chunks; size_it_up skips; weird flip; swap; read counts; `ReaderSizeControl`/`Extras`/`NextReads`.
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.

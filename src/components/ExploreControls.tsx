@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect } from 'react';
 import type { RefObject } from 'react';
 import {
   Bank,
@@ -21,6 +21,7 @@ import {
   type ShelfId,
 } from '../content/shelves';
 import { copy, format } from '../i18n';
+import { useScrollFade } from '../hooks/useScrollFade';
 import { ExploreSearch, type CategoryFilter } from './ExploreSearch';
 
 const SHELF_ICONS = {
@@ -85,44 +86,42 @@ export function ExploreControls({
   onToggleFavorites,
   onSurprise,
 }: ExploreControlsProps) {
-  const catsWrapRef = useRef<HTMLDivElement>(null);
-  const catsRef = useRef<HTMLDivElement>(null);
   const anyRead = readIds.length > 0;
+  const { wrapRef: catsWrapRef, rowRef: catsRef } = useScrollFade<HTMLDivElement>(
+    isPhone,
+    [readIds, favoritesCount, category, favoritesOnly],
+  );
 
-  // Soft parchment fade on a scrolling phone shelf row only at edges that
-  // still have more chips past them, never at the start or the end.
+  // T-POLISH20b: when Explore opens or the shelf changes, bring the picked
+  // chip fully into view inside its own row. Only the row scrolls sideways,
+  // so the page scroll place never moves.
   useLayoutEffect(() => {
-    const wrap = catsWrapRef.current;
     const row = catsRef.current;
-    if (!wrap || !row) return;
-    if (!isPhone) {
-      wrap.dataset.fadeLeft = 'false';
-      wrap.dataset.fadeRight = 'false';
-      return;
+    if (!isPhone || !row) return;
+    const active = row.querySelector<HTMLElement>('[data-active="true"]');
+    if (!active) return;
+    const rowBox = row.getBoundingClientRect();
+    const chipBox = active.getBoundingClientRect();
+    const pad = 4;
+    let next = row.scrollLeft;
+    if (chipBox.left < rowBox.left + pad) {
+      next -= rowBox.left + pad - chipBox.left;
+    } else if (chipBox.right > rowBox.right - pad) {
+      next += chipBox.right - (rowBox.right - pad);
     }
-    const update = () => {
-      const max = row.scrollWidth - row.clientWidth;
-      // Scroll snapping parks the start at 2px, so ignore a tiny offset.
-      wrap.dataset.fadeLeft = row.scrollLeft > 4 ? 'true' : 'false';
-      wrap.dataset.fadeRight =
-        max > 4 && row.scrollLeft < max - 4 ? 'true' : 'false';
-    };
-    update();
-    row.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(row);
-    window.addEventListener('resize', update);
-    let cancelled = false;
-    void document.fonts?.ready.then(() => {
-      if (!cancelled) update();
-    });
-    return () => {
-      cancelled = true;
-      row.removeEventListener('scroll', update);
-      observer.disconnect();
-      window.removeEventListener('resize', update);
-    };
-  }, [isPhone, readIds, favoritesCount, category, favoritesOnly]);
+    next = Math.min(
+      Math.max(0, next),
+      Math.max(0, row.scrollWidth - row.clientWidth),
+    );
+    if (Math.abs(next - row.scrollLeft) >= 1) row.scrollLeft = next;
+  }, [
+    isPhone,
+    catsRef,
+    category,
+    favoritesOnly,
+    favoritesCount,
+    readIds,
+  ]);
 
   const search = (
     <ExploreSearch
@@ -179,7 +178,7 @@ export function ExploreControls({
       )}
 
       <div
-        className="shelf__cats-wrap"
+        className="shelf-scroll-wrap shelf__cats-wrap"
         ref={catsWrapRef}
         data-fade-left="false"
         data-fade-right="false"

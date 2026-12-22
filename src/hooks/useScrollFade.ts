@@ -1,0 +1,57 @@
+import { useLayoutEffect, useRef, type RefObject } from 'react';
+
+export type ScrollFadeRefs<T extends HTMLElement> = {
+  wrapRef: RefObject<HTMLDivElement | null>;
+  rowRef: RefObject<T | null>;
+};
+
+/**
+ * T-POLISH20b: shared edge fade for a sideways-scrolling phone row (shelf
+ * chips and Picked for you). The fade only appears at an edge that still has
+ * more cards past it, never at the start or the end. Tablets do not scroll
+ * these rows, so both flags stay off.
+ */
+export function useScrollFade<T extends HTMLElement>(
+  active: boolean,
+  deps: readonly unknown[] = [],
+): ScrollFadeRefs<T> {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<T>(null);
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const row = rowRef.current;
+    if (!wrap || !row) return;
+    if (!active) {
+      wrap.dataset.fadeLeft = 'false';
+      wrap.dataset.fadeRight = 'false';
+      return;
+    }
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      // Scroll snapping parks the start at 2px, so ignore a tiny offset.
+      wrap.dataset.fadeLeft = row.scrollLeft > 4 ? 'true' : 'false';
+      wrap.dataset.fadeRight =
+        max > 4 && row.scrollLeft < max - 4 ? 'true' : 'false';
+    };
+    update();
+    row.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    window.addEventListener('resize', update);
+    let cancelled = false;
+    void document.fonts?.ready.then(() => {
+      if (!cancelled) update();
+    });
+    return () => {
+      cancelled = true;
+      row.removeEventListener('scroll', update);
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
+    // The caller lists what can change the row's overflow width or content.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, ...deps]);
+
+  return { wrapRef, rowRef };
+}

@@ -3,9 +3,11 @@ import { photoFocusStyle } from '../content/articleText';
 import { articleThumbSrc } from '../content/explore';
 import { trailReasonText, type TrailPick } from '../content/recommend';
 import { shelfColorStyle } from '../content/shelves';
+import { useScrollFade } from '../hooks/useScrollFade';
 import { copy, format } from '../i18n';
 
 type ExploreTrailProps = {
+  isPhone: boolean;
   pickedForYou: TrailPick[];
   favorites: string[];
   readIds: string[];
@@ -22,12 +24,20 @@ type ExploreTrailProps = {
  * shelf component stays under 1000 lines. Same markup and behavior.
  */
 export function ExploreTrail({
+  isPhone,
   pickedForYou,
   favorites,
   readIds,
   onOpen,
   onToggleFavorite,
 }: ExploreTrailProps) {
+  // T-POLISH20b: same edge fade and hidden scroll bar as the shelf chip row.
+  const { wrapRef, rowRef } = useScrollFade<HTMLUListElement>(isPhone, [
+    pickedForYou,
+    favorites,
+    readIds,
+  ]);
+
   return (
     <section
       className="shelf-trail"
@@ -37,7 +47,13 @@ export function ExploreTrail({
       <p className="shelf-trail__label" id="shelf-trail-label">
         {copy.explore.pickedForYou}
       </p>
-      <ul className="shelf-trail__list">
+      <div
+        className="shelf-scroll-wrap shelf-trail__wrap"
+        ref={wrapRef}
+        data-fade-left="false"
+        data-fade-right="false"
+      >
+        <ul className="shelf-trail__list" ref={rowRef}>
         {pickedForYou.map((pick) => {
           const article = pick.article;
           const reasonText = trailReasonText(pick.reason);
@@ -129,6 +145,7 @@ export function ExploreTrail({
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

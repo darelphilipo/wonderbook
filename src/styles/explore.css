@@ -161,15 +161,17 @@
 
 /* T-POLISH8a: one sideways-scrolling row of 56px shelf chips on phones, so
    stories start higher on the first screen. Tablets keep the 4-up grid. */
-.shelf__cats-wrap {
+/* T-POLISH20b: shared sideways-scroll wrapper for the shelf chips and the
+   Picked for you row. */
+.shelf-scroll-wrap {
   position: relative;
   min-width: 0;
 }
 
 /* T-POLISH17: a soft parchment fade on a scrolling shelf row only at an edge
    that still has more chips past it, never at the start or the end. */
-.shelf__cats-wrap::before,
-.shelf__cats-wrap::after {
+.shelf-scroll-wrap::before,
+.shelf-scroll-wrap::after {
   position: absolute;
   top: 0;
   bottom: 4px;
@@ -181,18 +183,18 @@
   transition: opacity 140ms ease;
 }
 
-.shelf__cats-wrap::before {
+.shelf-scroll-wrap::before {
   left: -2px;
   background: linear-gradient(to right, var(--bg-canvas), transparent);
 }
 
-.shelf__cats-wrap::after {
+.shelf-scroll-wrap::after {
   right: -2px;
   background: linear-gradient(to left, var(--bg-canvas), transparent);
 }
 
-.shelf__cats-wrap[data-fade-left='true']::before,
-.shelf__cats-wrap[data-fade-right='true']::after {
+.shelf-scroll-wrap[data-fade-left='true']::before,
+.shelf-scroll-wrap[data-fade-right='true']::after {
   opacity: 1;
 }
 
@@ -207,7 +209,13 @@
   scrollbar-width: none;
 }
 
-.shelf__cats::-webkit-scrollbar {
+.shelf__cats,
+.shelf-trail__list {
+  scrollbar-width: none;
+}
+
+.shelf__cats::-webkit-scrollbar,
+.shelf-trail__list::-webkit-scrollbar {
   display: none;
 }
 

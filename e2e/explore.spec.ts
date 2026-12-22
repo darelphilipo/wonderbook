@@ -5289,6 +5289,83 @@ test.describe('WonderBook explore feature', () => {
     );
   });
 
+  test('phone Explore reveals the picked chip on return and Picked for you uses the shared row fade (T-POLISH20b)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const row = shelf.locator('.shelf__cats');
+    const dino = row.locator('[data-category="dinosaurs"]');
+
+    // Picked for you hides its scroll bar and shows the same edge fade as the
+    // shelf row, only at edges that still have cards past them.
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const trailList = trail.locator('.shelf-trail__list');
+    const trailWrap = trail.locator('.shelf-trail__wrap');
+    expect(
+      await trailList.evaluate((node) => getComputedStyle(node).scrollbarWidth),
+    ).toBe('none');
+    await expect(trailWrap).toHaveAttribute('data-fade-left', 'false');
+    await expect(trailWrap).toHaveAttribute('data-fade-right', 'true');
+    await trailList.evaluate((node) => {
+      node.scrollLeft = (node.scrollWidth - node.clientWidth) / 2;
+    });
+    await expect(trailWrap).toHaveAttribute('data-fade-left', 'true');
+    await expect(trailWrap).toHaveAttribute('data-fade-right', 'true');
+    await trailList.evaluate((node) => {
+      node.scrollLeft = 0;
+    });
+    await expect(trailWrap).toHaveAttribute('data-fade-left', 'false');
+
+    // Pick Dinosaurs, scroll the page down, switch tabs and come back.
+    await dino.click();
+    await expect(dino).toHaveAttribute('aria-pressed', 'true');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(15);
+    const scrollPlace = await page.evaluate(() => {
+      window.scrollTo(
+        0,
+        Math.min(420, document.documentElement.scrollHeight - window.innerHeight),
+      );
+      return window.scrollY;
+    });
+    expect(scrollPlace).toBe(420);
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelf).toBeVisible();
+    await expect(
+      shelf.locator('.shelf__cats [data-category="dinosaurs"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(scrollPlace);
+    await expect
+      .poll(async () => {
+        return row.evaluate((node) => {
+          const chip = node.querySelector<HTMLElement>(
+            '[data-category="dinosaurs"]',
+          )!;
+          const rowBox = node.getBoundingClientRect();
+          const chipBox = chip.getBoundingClientRect();
+          return (
+            node.scrollLeft > 0 &&
+            chipBox.left >= rowBox.left - 0.5 &&
+            chipBox.right <= rowBox.right + 0.5
+          );
+        });
+      })
+      .toBe(true);
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollPlace);
+  });
+
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
     page,
   }, testInfo) => {
@@ -8846,6 +8923,11 @@ test.describe('Wonder Trail in the app', () => {
     if (testInfo.project.name === 'phone') {
       expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
       expect(['auto', 'scroll']).toContain(metrics.overflowX);
+      // T-POLISH20b: the picked row hides its scroll bar like the shelf row.
+      const scrollbarWidth = await list.evaluate(
+        (node) => getComputedStyle(node).scrollbarWidth,
+      );
+      expect(scrollbarWidth).toBe('none');
     } else {
       expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1);
       expect(metrics.overflowX).toBe('visible');

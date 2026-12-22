@@ -579,6 +579,7 @@ export function ExploreShelf({
 
       {!hasFilter && pickedForYou.length > 0 && (
         <ExploreTrail
+          isPhone={isPhone}
           pickedForYou={pickedForYou}
           favorites={favorites}
           readIds={readIds}
