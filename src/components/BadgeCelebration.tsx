@@ -13,6 +13,45 @@ type BadgeCelebrationProps = {
   onDismiss: () => void;
 };
 
+/** DESIGN_SYSTEM jewel accents for the one small celebration burst. */
+const CONFETTI_TOKENS = [
+  '--jewel-explore-light',
+  '--jewel-sounds-light',
+  '--jewel-top10-light',
+  '--jewel-notebook-light',
+  '--jewel-dino-light',
+  '--jewel-wonders-light',
+  '--jewel-brass-light',
+] as const;
+const CONFETTI_FALLBACKS = [
+  '#22c55e',
+  '#f97316',
+  '#f59e0b',
+  '#3b82f6',
+  '#14b8a6',
+  '#f43f5e',
+  '#f4b942',
+];
+/** T-JOY1: at most 60 pieces, gone well under 2 seconds. */
+const CONFETTI_PIECES = 48;
+const CONFETTI_LIFETIME_MS = 1600;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function jewelColors(): string[] {
+  const styles = getComputedStyle(document.documentElement);
+  return CONFETTI_TOKENS.map(
+    (token, index) =>
+      styles.getPropertyValue(token).trim() || CONFETTI_FALLBACKS[index],
+  );
+}
+
 /**
  * T-PROG3c / T-LEVEL1c: one calm celebration card for a newly earned badge or
  * a new reading level.
@@ -56,6 +95,69 @@ export function BadgeCelebration({
   };
 
   useOverlayHistory(true, close);
+
+  const celebrationId = isLevel
+    ? `level:${celebration.level}`
+    : `badge:${celebration.badgeId}`;
+
+  // T-JOY1: one short, calm confetti burst for each new card. The library
+  // loads only when a card is actually shown, is skipped for reduced motion,
+  // and its canvas never blocks taps and is removed well within 2 seconds.
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    let cleanupCanvas: (() => void) | undefined;
+
+    void import('canvas-confetti')
+      .then(({ default: confetti }) => {
+        if (cancelled || prefersReducedMotion()) return;
+        const canvas = document.createElement('canvas');
+        canvas.className = 'confetti-canvas';
+        canvas.setAttribute('data-confetti', '');
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.position = 'fixed';
+        canvas.style.inset = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '45';
+        document.body.append(canvas);
+
+        const burst = confetti.create(canvas, {
+          resize: true,
+          useWorker: false,
+          disableForReducedMotion: true,
+        });
+        const remove = () => {
+          if (timer !== undefined) {
+            window.clearTimeout(timer);
+            timer = undefined;
+          }
+          burst.reset();
+          canvas.remove();
+        };
+        cleanupCanvas = remove;
+        burst({
+          particleCount: CONFETTI_PIECES,
+          spread: 64,
+          startVelocity: 32,
+          scalar: 0.85,
+          ticks: 75,
+          colors: jewelColors(),
+          disableForReducedMotion: true,
+        });
+        timer = window.setTimeout(remove, CONFETTI_LIFETIME_MS);
+      })
+      .catch(() => {
+        // Confetti is a calm extra; a missing chunk never blocks a card.
+      });
+
+    return () => {
+      cancelled = true;
+      cleanupCanvas?.();
+    };
+  }, [celebrationId]);
 
   // T-FIX35: the card lives in body, not inert `main`, so Got it works over a
   // story page. Real dialogs still cover it, so hide it from assistive tech

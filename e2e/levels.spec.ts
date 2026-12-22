@@ -786,3 +786,105 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
   });
 });
+
+test.describe('Small calming confetti for badge and level cards (T-JOY1)', () => {
+  async function seedBadgeOnOpen(page: Page): Promise<void> {
+    await seedKidMode(page);
+    await page.addInitScript((readIds) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(readIds),
+      );
+    }, STORY_IDS.slice(0, 1));
+  }
+
+  test('earning a badge adds one non-blocking confetti canvas that is gone within 3 seconds', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seedBadgeOnOpen(page);
+    await page.goto('/');
+
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+    const confetti = page.locator('canvas[data-confetti]');
+    await expect(confetti).toHaveCount(1);
+    await expect(card).toBeVisible();
+    const pointerEvents = await confetti.evaluate(
+      (node) => window.getComputedStyle(node).pointerEvents,
+    );
+    expect(pointerEvents).toBe('none');
+    await expect(confetti).toHaveCount(0, { timeout: 3000 });
+    await expect(card).toBeVisible();
+  });
+
+  test('reaching a new level adds one confetti canvas that is gone within 3 seconds', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seedKidMode(page);
+    await page.addInitScript((readIds) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(readIds),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-20' },
+          celebrated: ['first-story'],
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 1, celebrated: 1 }),
+      );
+    }, STORY_IDS.slice(0, 2));
+    await page.goto('/');
+
+    const card = page.locator('[data-level-celebration="2"]');
+    await expect(card).toBeVisible();
+    const confetti = page.locator('canvas[data-confetti]');
+    await expect(confetti).toHaveCount(1);
+    await expect(card).toBeVisible();
+    const pointerEvents = await confetti.evaluate(
+      (node) => window.getComputedStyle(node).pointerEvents,
+    );
+    expect(pointerEvents).toBe('none');
+    await expect(confetti).toHaveCount(0, { timeout: 3000 });
+    await expect(card).toBeVisible();
+  });
+
+  test('reduced motion shows badge and level cards with no confetti canvas', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seedKidMode(page);
+    await page.addInitScript((readIds) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(readIds),
+      );
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 1, celebrated: 1 }),
+      );
+    }, STORY_IDS.slice(0, 2));
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await page.waitForTimeout(600);
+    await expect(page.locator('canvas[data-confetti]')).toHaveCount(0);
+
+    await badge.locator('[data-badge-dismiss]').click();
+    const level = page.locator('[data-level-celebration="2"]');
+    await expect(level).toBeVisible();
+    await page.waitForTimeout(600);
+    await expect(page.locator('canvas[data-confetti]')).toHaveCount(0);
+  });
+});
