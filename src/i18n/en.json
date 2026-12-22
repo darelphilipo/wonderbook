@@ -112,7 +112,8 @@
         "liked": "Because you liked {title}",
         "read": "Because you read {title}",
         "likeStory": "More like {title}",
-        "moreShelf": "More {shelf}"
+        "moreShelf": "More {shelf}",
+        "goesWell": "Goes well with this story"
       }
     },
     "favoritesEmpty": "Tap a heart to save a story here.",

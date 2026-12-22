@@ -250,6 +250,14 @@
   aspect-ratio: 1;
 }
 
+/* T-FIX52: the photo, title and hook open the story too; the Read story
+   button stays the one real button for keyboard and screen readers. */
+.hero-card__photo,
+.hero-card__title,
+.hero-card__hook {
+  cursor: pointer;
+}
+
 .hero-card__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

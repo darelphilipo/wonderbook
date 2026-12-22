@@ -522,15 +522,28 @@ export default function App() {
                 height="800"
                 loading="eager"
                 decoding="async"
+                data-discovery-photo
+                onClick={openDiscovery}
               />
               <div className="hero-card__body">
                 <p className="hero-card__eyebrow">
                   {copy.discovery.eyebrow}
                 </p>
-                <h2 className="hero-card__title" id="discovery-title">
+                <h2
+                  className="hero-card__title"
+                  id="discovery-title"
+                  data-discovery-title
+                  onClick={openDiscovery}
+                >
                   {discovery.title}
                 </h2>
-                <p className="hero-card__hook">{discovery.hook}</p>
+                <p
+                  className="hero-card__hook"
+                  data-discovery-hook
+                  onClick={openDiscovery}
+                >
+                  {discovery.hook}
+                </p>
                 <button
                   type="button"
                   className="wb-btn wb-btn--gold hero-card__cta"

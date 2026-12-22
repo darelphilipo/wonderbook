@@ -238,7 +238,10 @@ export function ArticleReader({
 
   const nextPicks = related.map((next) => ({
     article: next,
-    reasonText: trailReasonText(explainStory(next, trailSignals).reason),
+    reasonText: trailReasonText(
+      explainStory(next, trailSignals).reason,
+      article.title,
+    ),
   }));
   const quizQuestions = story ? quizForTier(story, readerTier) : [];
   const weirdFact = story?.weird_but_true?.trim();

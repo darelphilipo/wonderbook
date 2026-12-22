@@ -376,6 +376,7 @@ export function ExploreShelf({
       category,
       favoritesOnly,
       favoriteIds: favorites,
+      skipId: discoveryId,
     });
     showArticle(pick.article.id, trailReasonText(pick.reason));
   };

@@ -420,6 +420,8 @@ export type SurpriseScope = {
   category?: ExploreCategory | 'all';
   favoritesOnly?: boolean;
   favoriteIds?: readonly string[];
+  /** T-FIX52: Today's Discovery id to skip while other stories can be shown. */
+  skipId?: string;
 };
 
 function surprisePool(scope: SurpriseScope): StoryIndexEntry[] {
@@ -480,12 +482,26 @@ export function pickSurpriseRecommendation(
 
   const unseen = pool.filter((article) => !shown.has(article.id));
   const unseenUnread = unseen.filter((article) => !read.has(article.id));
-  let candidates =
-    unseenUnread.length > 0
-      ? unseenUnread
-      : unseen.length > 0
-        ? unseen
-        : pool;
+  // T-FIX52: never offer Today's Discovery while another story is left to
+  // show in the pool. When it is the only story left, it still gets its turn.
+  const skipId = scope.skipId;
+  const withoutSkip = (list: StoryIndexEntry[]) =>
+    skipId ? list.filter((article) => article.id !== skipId) : list;
+  const unseenUnreadFit = withoutSkip(unseenUnread);
+  const unseenFit = withoutSkip(unseen);
+  const freshPool = withoutSkip(pool);
+  let candidates: StoryIndexEntry[];
+  if (unseenUnreadFit.length > 0) {
+    candidates = unseenUnreadFit;
+  } else if (unseenFit.length > 0) {
+    candidates = unseenFit;
+  } else if (unseenUnread.length > 0) {
+    candidates = unseenUnread;
+  } else if (unseen.length > 0) {
+    candidates = unseen;
+  } else {
+    candidates = freshPool.length > 0 ? freshPool : pool;
+  }
 
   const context = buildContext(signals);
   const everyFourth = pickNumber > 0 && pickNumber % 4 === 0;
@@ -605,14 +621,29 @@ export function explainStory(
   return scoreArticle(article, buildContext(signals));
 }
 
-/** Kid-simple reason line from `en.json` for any Trail pick. */
-export function trailReasonText(reason: TrailReason): string {
+/**
+ * Kid-simple reason line from `en.json` for any Trail pick. T-FIX52: when the
+ * reason names the story that is open, say it goes well with this story.
+ */
+export function trailReasonText(
+  reason: TrailReason,
+  openTitle?: string,
+): string {
   switch (reason.kind) {
     case 'liked':
+      if (openTitle !== undefined && reason.title === openTitle) {
+        return copy.explore.trail.reasons.goesWell;
+      }
       return format(copy.explore.trail.reasons.liked, { title: reason.title });
     case 'read':
+      if (openTitle !== undefined && reason.title === openTitle) {
+        return copy.explore.trail.reasons.goesWell;
+      }
       return format(copy.explore.trail.reasons.read, { title: reason.title });
     case 'likeStory':
+      if (openTitle !== undefined && reason.title === openTitle) {
+        return copy.explore.trail.reasons.goesWell;
+      }
       return format(copy.explore.trail.reasons.likeStory, {
         title: reason.title,
       });

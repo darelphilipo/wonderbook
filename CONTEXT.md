@@ -27,29 +27,28 @@
   - `wonderbook.sound.v1` (`src/storage/sound.ts`): mute boolean (`<html data-sound="on|off">`).
   - `wonderbook.gate.v1` (`src/storage/gate.ts`): Parent Gate `{ wrongAttempts, lockedUntil }`, 30s rest persists.
   - `wonderbook.notebook.v1`: migration flag; drawings in IndexedDB (600px, max 200); `wonderbook.cards.v1`: Fact Cards (max 300); full refuses, never trims.
-  - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's reads.
+  - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's.
 - **Kid progress I/O (`src/storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers for explore, Trail, welcome, badges.
 - **Storage boundary (`src/storage/`):** `notebookDraft.ts` drafts; `reset.ts` clears keys + awaits drawings; smoke guards APIs, sizes, no fetch.
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge uses `hasBlockingOverlay()`.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back-aware).
-- **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for double-tap/click.
-- **Explore (`shelves.ts`):** `ExploreShelf` (661), `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen card layout, edge fade.
-- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts on I read it!.
+- **Photo Lightbox:** Hero tap opens zoom + credit; one pointer path for taps/click.
+- **Explore (`shelves.ts`):** `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`, `ArticleReader`, `QuickQuiz`; phone first-screen card layout, edge fade.
+- **Reader extras:** 3:2 hero ≤45vh; chunk headings; size_it_up skips repeats; weird flip; equal next cards; longer/shorter swap; longer read counts on I read it!
 - **Read Stamp:** green `Read` check keeps card color; sr-only `, read`.
-- **Search:** Index loads on first focus; starts 3+ on all fields; 1-typo 4+ only on `fuzzyFields` (title/search_words/tags); fallback; shelf starts; shelf picks/Surprise.
-- **Wonder Trail (`recommend.ts`):** Picked needs read/heart, skips Discovery; plain reasons; Explore keeps scroll/card, shelf, favorites, words.
+- **Search:** Index loads on first focus; starts 3+ all fields; 1-typo 4+ `fuzzyFields` only (title/search_words/tags); fallback; shelf starts; shelf picks/Surprise.
+- **Wonder Trail (`recommend.ts`):** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery till last; next reason says Goes well for open story.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; full cycle; keeps other-shelf ids, resets only full shelf.
-- **Quick Quiz:** 3 questions; `Your pick` tag; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + earcon.
+- **Quick Quiz:** 3 questions; `Your pick` tag; fade 4.5:1; Next clears phone tab bar; retry; star on 3 with Rex + sound.
 - **Notebook:** autosave, 200 pages, 300 cards; phone 2-row actions, 1-line labels; colors 6/390, 3/360+tablet; Saved centered.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (tool rail), `NotebookSavedNotice.tsx`; `FieldNotebook.tsx` state.
-- **My saves:** Card dates, top-aligned grid, eager stamps, paper viewer.
-- **Keep drawing & page pin:** keeps canvas, draft, card-used pages; full or failed save stops and never trims; delete linked warns + clears.
+- **My saves & drawing pin:** Card dates, top-aligned grid, eager stamps, paper viewer; keeps canvas, draft, card-used pages; full or failed save stops and never trims; delete linked warns + clears.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, lazy credits, privacy, reset (drawings first).
+- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s, empty Submit off) opens prefs, log, timer, credits, privacy, reset (drawings first).
 - **Parents' panels:** `ReadingLogPanel` (1-count labels), `ScreenTimePanel`, `CreditsPanel`; credits cached.
-- **Reading Log & Timer:** `forceTimeUp` is true only while over limit (first tap opens after midnight); `useReadingTime` re-reads day; Back-aware `TimeUp`.
+- **Reading Log & Timer:** `forceTimeUp` is true only while over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring (`relatedStories`):** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf `related_ids` link (validator).
 - **Days Old (`DaysOld.tsx`):** local calendar math, 56px steppers, `You are N days old!`, birthday fact, Back-aware; from `All about me`.
-- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; 1-count labels; `long story` unit; lone last badge fills row; z40 portal; Welcome refreshes.
+- **Progress & Trophies:** `visibleBadges()` 17 at 60; `days.v1`; 1-count labels; `long story`; lone last badge fills row; z40 portal; Welcome refreshes.
 - **Content:** 60 CC BY-SA texts; `content/shipped-ids.json` locks story ids (append only); build runs content+grounding; US spelling+word check; `syllable`.
-- **Story files:** `index.json` for cards/search; cached loaders; `useStory` (loading, error, preload); e2e `FULL_STORIES`; no `articles.json` reads in `src/`.
+- **Story files:** `index.json` for cards/search; cached loaders; `useStory` (loading/error/preload); e2e `FULL_STORIES`; no `articles.json` reads in `src/`.

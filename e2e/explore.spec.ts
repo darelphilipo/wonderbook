@@ -719,6 +719,41 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
   });
 
+  test('Today\'s Discovery photo, title and hook open the story once and Back closes it', async ({
+    page,
+  }) => {
+    const discovery = todaysDiscovery();
+    await page.goto('/');
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(hero).toBeVisible();
+
+    for (const selector of [
+      '[data-discovery-photo]',
+      '[data-discovery-title]',
+      '[data-discovery-hook]',
+    ]) {
+      await hero.locator(selector).click();
+      const dialog = page.getByRole('dialog', { name: discovery.title });
+      await expect(dialog).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(1);
+      await expect(
+        dialog.locator(`[data-reader-photo="${discovery.id}"]`),
+      ).toBeVisible();
+      await page.goBack();
+      await expect(dialog).toBeHidden();
+      await expect(hero).toBeVisible();
+    }
+
+    // The one real button for keyboard and screen readers still opens once.
+    await hero.getByRole('button', { name: copy.discovery.cta }).click();
+    const dialog = page.getByRole('dialog', { name: discovery.title });
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(hero).toBeVisible();
+  });
+
   test('refreshes Today\'s Discovery when returning after local midnight', async ({
     page,
   }) => {
@@ -1288,7 +1323,10 @@ test.describe('WonderBook explore feature', () => {
     ]);
 
     // Seed every other story as read so the only unread one opens first.
-    const target = FULL_STORIES[5];
+    // Keep the target off Today's Discovery, which Surprise Me now skips.
+    const discoveryId = todaysDiscovery().id;
+    const target =
+      FULL_STORIES[5].id === discoveryId ? FULL_STORIES[6] : FULL_STORIES[5];
     const seededRead = FULL_STORIES.filter(
       (article) => article.id !== target.id,
     ).map((article) => article.id);
@@ -8354,6 +8392,62 @@ test.describe('Wonder Trail recommendation engine', () => {
     expect(cycle).not.toContain(third.pick.article.id);
   });
 
+  test('Surprise Me skips Today\'s Discovery while other stories remain', async ({
+    page,
+  }) => {
+    const discovery = todaysDiscovery();
+    const signals = { readIds: [], favoriteIds: [], starIds: [] };
+    let seed = 20261222;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let value = seed;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+
+    let cycle: string[] = [];
+    const picked: string[] = [];
+    const total = FULL_STORIES.length;
+    for (let pickNumber = 1; pickNumber < total; pickNumber += 1) {
+      const result = pickSurpriseRecommendation(
+        signals,
+        cycle,
+        pickNumber,
+        random,
+        { skipId: discovery.id },
+      );
+      cycle = result.nextSurpriseIds;
+      picked.push(result.pick.article.id);
+    }
+    expect(picked).not.toContain(discovery.id);
+    expect(new Set(picked).size).toBe(total - 1);
+
+    // The Discovery story still counts toward showing every story: once it is
+    // the only one left, it gets its turn.
+    const last = pickSurpriseRecommendation(
+      signals,
+      cycle,
+      total,
+      random,
+      { skipId: discovery.id },
+    );
+    expect(last.pick.article.id).toBe(discovery.id);
+    expect(new Set(last.nextSurpriseIds).size).toBe(total);
+
+    // In the app, a fresh Surprise Me tap never opens Today's Discovery.
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-surprise-me]').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#article-reader-title')).not.toHaveText(
+      discovery.title,
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
   test('seeded local records drive picks and reason lines', async ({ page }) => {
     await seedKidMode(page);
     await page.addInitScript(() => {
@@ -8782,6 +8876,55 @@ test.describe('Wonder Trail in the app', () => {
     await page.goBack();
     await expect(surprise).toBeHidden();
     await expect(shelf).toBeVisible();
+  });
+
+  test('Keep exploring never names the open story in its reason line', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    // Pure helper: a reason that names the open story uses the shared copy.
+    for (const reason of [
+      { kind: 'liked', title: whale.title },
+      { kind: 'read', title: whale.title },
+      { kind: 'likeStory', title: whale.title },
+    ] as const) {
+      expect(trailReasonText(reason, whale.title)).toBe(
+        copy.explore.trail.reasons.goesWell,
+      );
+    }
+    expect(copy.explore.trail.reasons.goesWell).not.toContain('—');
+
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const reasons = reader.locator('[data-reader-next-reason]');
+    await expect(reasons).toHaveCount(READER_RELATED_COUNT);
+    for (const reason of await reasons.all()) {
+      const text = (await reason.innerText()).trim();
+      expect(text).not.toContain(whale.title);
+      expect(text).not.toBe(
+        format(copy.explore.trail.reasons.liked, { title: whale.title }),
+      );
+    }
+    await expect(reasons.first()).toHaveText(
+      copy.explore.trail.reasons.goesWell,
+    );
+    await expect(reasons.nth(1)).toHaveText(
+      copy.explore.trail.reasons.goesWell,
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 });
 }
