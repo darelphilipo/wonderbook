@@ -1326,7 +1326,7 @@ test.describe('WonderBook explore feature', () => {
       shelf.locator('[data-article-card="great-white-shark"]'),
     ).toBeVisible();
 
-    // On Scholar, whale must find the four real whale stories only, never
+    // On Scholar, whale must find the five real whale stories only, never
     // stories that just say whole or while somewhere in the body.
     await page.evaluate(() => {
       window.localStorage.setItem(
@@ -1343,8 +1343,8 @@ test.describe('WonderBook explore feature', () => {
     search = shelf.getByRole('searchbox');
     const cards = shelf.locator('[data-article-card]');
     await search.fill('whale');
-    await expect(cards).toHaveCount(4);
-    for (const id of ['blue-whale', 'narwhal', 'megalodon', 'giant-squid']) {
+    await expect(cards).toHaveCount(5);
+    for (const id of ['blue-whale', 'narwhal', 'megalodon', 'giant-squid', 'dolphins']) {
       await expect(shelf.locator(`[data-article-card="${id}"]`)).toBeVisible();
     }
 
@@ -11013,6 +11013,52 @@ test.describe('Shelf colors come from the shelf list', () => {
 test.describe('Search says why', () => {
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
+  });
+
+  test('everyday searches put their own story first at both reading levels', async ({
+    page,
+  }) => {
+    const everydaySearches: Array<[string, string]> = [
+      ['dog', 'dogs'],
+      ['cat', 'cats'],
+      ['elephant', 'elephants'],
+      ['dolphin', 'dolphins'],
+      ['lion', 'lions'],
+      ['panda', 'giant-pandas'],
+      ['sun', 'sun'],
+      ['earth', 'planet-earth'],
+      ['pirate', 'pirates'],
+    ];
+
+    await page.goto('/');
+    for (const level of ['explorer', 'scholar'] as const) {
+      if (level === 'scholar') {
+        await page.evaluate(() => {
+          window.localStorage.setItem(
+            'wonderbook.preferences.v1',
+            JSON.stringify({
+              readingLevel: 'scholar',
+              textSize: 'regular',
+              setupComplete: true,
+            }),
+          );
+        });
+        await reloadSettled(page);
+      }
+      const shelf = page.locator('[data-explore-shelf]');
+      const search = shelf.getByRole('searchbox');
+      const cards = shelf.locator('[data-article-card]');
+      for (const [query, id] of everydaySearches) {
+        await search.fill(query);
+        await expect(
+          cards.first(),
+          `${query} at ${level} reading level`,
+        ).toHaveAttribute('data-article-card', id);
+        await expect(
+          shelf.locator(`[data-article-card="${id}"]`),
+        ).toBeVisible();
+      }
+    }
   });
 
   test('dog shows a matching sentence with dogs in bold on Mummies, and whale keeps the Blue Whale hook', async ({

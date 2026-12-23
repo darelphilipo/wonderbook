@@ -63,6 +63,7 @@ const PREFERRED_FILES = {
   'pangolin': 'Philippine Pangolins by Gregg Yan.jpg',
   'jumping-spider': 'Maratus volans 152652557.jpg',
   'cats': 'Siam lilacpoint.jpg',
+  'pirates': 'Pirate Ship (10257622805).jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -80,6 +81,8 @@ const REJECT_FILE_KEYS = new Map([
 
 /** Round space objects are center-padded onto black, never cropped (CONTENT_RULES section 8). */
 const ROUND_SPACE_IDS = new Set([
+  'sun',
+  'planet-earth',
   'solar-eclipse',
   'jupiter-red-spot',
   'neptune-diamond-rain',

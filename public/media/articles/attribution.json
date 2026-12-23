@@ -658,5 +658,35 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Giant_Panda_2004-03-2.jpg",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sun.webp",
+    "article": "sun",
+    "title": "Sun white.jpg",
+    "author": "Geoff Elston",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_white.jpg",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/planet-earth.webp",
+    "article": "planet-earth",
+    "title": "The Blue Marble, AS17-148-22727.jpg",
+    "author": "Harrison Schmitt / Apollo 17",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pirates.webp",
+    "article": "pirates",
+    "title": "Pirate Ship (10257622805).jpg",
+    "author": "Daniel Ramirez from Honolulu, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pirate_Ship_(10257622805).jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

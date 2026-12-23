@@ -1,0 +1,81 @@
+{
+  "habitat": "The Solar System",
+  "chunk_headings": [
+    "An ocean world",
+    "A hidden shield",
+    "Tilt and seasons"
+  ],
+  "body": "Earth is our home planet. It is the third planet from the Sun. Earth is the only place we know where life exists. It is also an ocean world. About 71% of Earth's surface is covered by water. The rest is dry land.\n\nEarth is not a perfect ball. It spins, so it bulges a little at the equator. The equator is about 43 kilometers wider than the distance from pole to pole. Earth has a rocky outer shell called the crust. Deep inside, hot liquid metal makes a magnetic field. This field shields Earth from most harmful solar wind from the Sun.\n\nEarth's air is mostly nitrogen and oxygen. A layer of ozone high above blocks harmful rays from the Sun. Earth's axis is tilted. That tilt gives us seasons as Earth orbits the Sun. The Moon also helps keep the tilt steady. One day on Earth takes about 24 hours.",
+  "scholarBody": "Earth is the third planet from the Sun and the only known world with life. It is a rocky planet and an ocean world. Water covers about 71% of its surface, while the rest is dry land. Earth's outer layer, the crust, is broken into large tectonic plates. These plates move slowly and shape mountains, volcanoes, and earthquakes. At the center, a hot liquid outer core creates Earth's magnetic field, called the magnetosphere. This field deflects most of the solar wind and cosmic radiation that would otherwise reach the surface.\n\nEarth is not a perfect sphere. Its spin makes it bulge slightly at the equator, so the distance around the equator is about 43 kilometers wider than pole to pole. The planet's average diameter is about 12,742 kilometers. Its atmosphere is mostly nitrogen and oxygen, with clouds of water vapor. The atmosphere traps heat from the Sun, keeping the average surface temperature around 15 degrees C. It also blocks most meteoroids and harmful ultraviolet light. An ozone layer high in the atmosphere shields living things from the Sun's strongest rays.\n\nEarth's axis is tilted. As Earth travels around the Sun, the tilt changes how much sunlight each half of the planet receives, creating the seasons. The Moon orbits Earth at about 384,400 kilometers and helps keep this tilt stable. Its gravity also raises ocean tides and slowly lengthens our day. Earth formed about 4.5 billion years ago. Life appeared in its oceans within the first billion years, and tiny bacteria later filled the air with oxygen. Today, humans are changing the planet's climate and habitats in ways that many scientists say are not sustainable.",
+  "facts": [
+    "About 71% of Earth's surface is covered by water.",
+    "Earth's magnetic field shields it from most solar wind.",
+    "The Moon helps keep Earth's tilt steady for seasons."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Water",
+      "value": "About 71% of the surface"
+    },
+    {
+      "label": "Width",
+      "value": "About 12,742 km across"
+    },
+    {
+      "label": "Day",
+      "value": "About 24 hours"
+    },
+    {
+      "label": "Moon",
+      "value": "1 moon, 384,400 km away"
+    }
+  ],
+  "word_to_know": {
+    "word": "Magnetic field",
+    "meaning": "A magnetic field is the invisible force around Earth that pushes harmful space rays away."
+  },
+  "mystery": "Earth is the only planet we know with life. Scientists still study how life first began in the early oceans, and how the Moon formed from a giant crash long ago.",
+  "quiz": [
+    {
+      "prompt": "What covers most of Earth's surface?",
+      "choices": [
+        "Dry land",
+        "Liquid water",
+        "Ice"
+      ],
+      "answer": 1,
+      "because": "About 71% of Earth's surface is covered by water."
+    },
+    {
+      "prompt": "What makes Earth have seasons?",
+      "choices": [
+        "Its tilted axis",
+        "Its magnetic field",
+        "Its clouds"
+      ],
+      "answer": 0,
+      "because": "Earth's tilted axis changes how much sunlight each half gets."
+    },
+    {
+      "prompt": "What creates Earth's magnetic field?",
+      "choices": [
+        "The Moon",
+        "The ozone layer",
+        "The hot liquid outer core"
+      ],
+      "answer": 2,
+      "because": "A hot liquid outer core creates Earth's magnetic field."
+    }
+  ],
+  "size_it_up": "If you walked around Earth at the equator, you would travel about 40,000 kilometers.",
+  "weird_but_true": "Mount Everest is tall, but Chimborazo in Ecuador is farther from Earth's center because Earth bulges.",
+  "guess": {
+    "question": "Which layer of Earth is broken into moving plates?",
+    "choices": [
+      "The crust",
+      "The core",
+      "The Moon"
+    ],
+    "answer": "The crust"
+  }
+}

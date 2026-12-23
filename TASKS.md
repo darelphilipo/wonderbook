@@ -3,8 +3,6 @@
 > Tasks tagged with `[research]` trigger Pre-Flight Reddit/Web UX research (`.autopilot/research/<id>.md`) automatically before coding.
 
 ## In Progress
-- [ ] **T-MORE1b (Everyday Favorites, 9 Stories):** Do after T-MORE1a-2. Kids search first for animals and things they know, and the app has no story for them. Write 9 Starter stories: Dogs, Cats, Elephants, Dolphins, Lions and Giant Pandas (`animals`), The Sun and Planet Earth (`space`), and Pirates (`history`). Follow `CONTENT_RULES.md` exactly as the other Starter stories were made: manifest entry, fetched source in `content/sources/`, both reading levels, quiz, search words, tags, related stories both ways, `scripts/check-grounding.mjs`, and a photo that passes sections 4, 8 and 9. Give each a surprising angle from its source, not a list of basic facts. Pirates: ships, flags, maps and daily life, no gore, and say plainly which parts are legend. Up to 3 stories per run in this order, then `npm run build`. Keep this task in In Progress with a Handoff line `Stories done: <n>/9. Next: <topic>.` until all 9 pass. Test in the last run: searching `dog`, `cat`, `elephant`, `dolphin`, `lion`, `panda`, `sun`, `earth` and `pirate` shows its own story first at both reading levels.
-  - **Handoff:** Stories done: 6/9. Next: The Sun. Dolphins, Lions and Giant Pandas done with photos, sources and both reading levels; build passes.
 
 ## Queue
 - [ ] **T-PHOTO1a-2 (More Photos: Picker):** Do after T-PHOTO1a-1. Extend `scripts/pick-starter-photos.mjs` with `--extra`: same rights gates (CONTENT_RULES sections 4, 8) and photo safety (section 9), same 800x533 WebP under 120 KB, EXIF stripped. Prefer Commons Featured, Quality and Valued images. Each extra must show something different from the main photo and from the other extra (a close-up, where it lives, its size next to something, a fossil or skeleton for Dinosaurs (T-PHOTO2b puts the skeleton here when the main photo becomes a model), a different view of a place), never a second shot of the same scene. Dinosaurs may use fossils, skeletons and human-made paleoart with a named artist, never AI art. Keep polite fetching (section 6) and the cache. Run it for `blue-whale` and `platypus` only, so T-PHOTO1b has real photos to test with. `npm run build` passes.
@@ -48,6 +46,7 @@
 
 ## Done
 
+- [x] **T-MORE1b:** Finished 9 Everyday Favorites stories (Dogs, Cats, Elephants, Dolphins, Lions, Giant Pandas, The Sun, Planet Earth, Pirates) with grounded text, photos, both levels and passing search tests.
 - [x] **T-PHOTO1a-1:** Added optional `more_photos` type, loader mapping, validator rules with 3 bad fixtures + credit checks, and CONTENT_RULES section 8; build and typecheck pass.
 - [x] **T-MORE1a-2:** Explore and levels e2e specs derive story counts, labels, loops and all-story level from pack data; 61-story trial and targeted specs pass.
 - [x] **T-MORE1a-1:** Starter rule is `at least 15 stories per shelf`; build-story-files and search-index tests now derive all counts from pack data; build and 61-story trial pass.

@@ -28,7 +28,8 @@
         "narwhal",
         "megalodon",
         "elephants",
-        "dolphins"
+        "dolphins",
+        "planet-earth"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -366,7 +367,8 @@
       "related_ids": [
         "honeybee-dance",
         "northern-lights",
-        "mimic-octopus"
+        "mimic-octopus",
+        "sun"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -521,7 +523,8 @@
       "related_ids": [
         "northern-lights",
         "moon-footprints",
-        "stonehenge"
+        "stonehenge",
+        "sun"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -546,7 +549,8 @@
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
-        "giant-squid"
+        "giant-squid",
+        "sun"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -651,7 +655,9 @@
         "solar-eclipse",
         "international-space-station",
         "firefly-glow",
-        "dogs"
+        "dogs",
+        "sun",
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -782,7 +788,8 @@
         "jupiter-red-spot",
         "tardigrade",
         "mars-rovers",
-        "dolphins"
+        "dolphins",
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -985,7 +992,8 @@
       "related_ids": [
         "knights-and-castles",
         "wright-flyer",
-        "narwhal"
+        "narwhal",
+        "pirates"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1168,7 +1176,8 @@
       "related_ids": [
         "samurai-armor",
         "great-wall",
-        "triceratops"
+        "triceratops",
+        "pirates"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1662,7 +1671,8 @@
         "blue-whale",
         "narwhal",
         "giant-squid",
-        "europa-ocean"
+        "europa-ocean",
+        "pirates"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -1721,6 +1731,86 @@
         "animal-talk",
         "survivors",
         "colors"
+      ]
+    },
+    {
+      "id": "sun",
+      "category": "space",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "The Sun",
+      "en_wiki": "Sun",
+      "simple_wiki": "Sun",
+      "media_priority": [
+        "nasa",
+        "wikimedia"
+      ],
+      "media_query": "Sun solar flare NASA",
+      "has_existing_photo": false,
+      "related_ids": [
+        "solar-eclipse",
+        "northern-lights",
+        "firefly-glow",
+        "jupiter-red-spot"
+      ],
+      "sound_lab_candidate": false,
+      "tags": [
+        "stars",
+        "glow-and-light",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "planet-earth",
+      "category": "space",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Planet Earth",
+      "en_wiki": "Earth",
+      "simple_wiki": "Earth",
+      "media_priority": [
+        "nasa",
+        "wikimedia"
+      ],
+      "media_query": "Earth Blue Marble NASA",
+      "has_existing_photo": false,
+      "related_ids": [
+        "sun",
+        "northern-lights",
+        "blue-whale",
+        "europa-ocean"
+      ],
+      "sound_lab_candidate": false,
+      "tags": [
+        "planets",
+        "ocean",
+        "survivors"
+      ]
+    },
+    {
+      "id": "pirates",
+      "category": "history",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Pirates",
+      "en_wiki": "Piracy",
+      "simple_wiki": "Piracy",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Pirate ship replica sailing",
+      "has_existing_photo": false,
+      "related_ids": [
+        "viking-longships",
+        "knights-and-castles",
+        "dolphins"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on ships, flags, maps, trade routes and daily life. No gore or battles. Say plainly which parts are legend.",
+      "tags": [
+        "explorers",
+        "ocean",
+        "builders"
       ]
     }
   ],

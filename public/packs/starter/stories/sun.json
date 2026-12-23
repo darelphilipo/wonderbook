@@ -1,0 +1,81 @@
+{
+  "habitat": "The center of the Solar System",
+  "chunk_headings": [
+    "A white star",
+    "Power deep inside",
+    "Sunspots and flares"
+  ],
+  "body": "The Sun is a star, a huge ball of hot gas at the center of our solar system. It looks yellow in our sky. But its light is really white. Our air makes it look yellow from the ground. From space, the Sun looks white.\n\nThe Sun is made mostly of hydrogen and helium. Deep inside, hydrogen is squeezed together into helium. This is called nuclear fusion. It gives off huge amounts of light and heat. Sunlight takes about 8 minutes to travel 150 million kilometers to Earth.\n\nThe Sun is about 109 times wider than Earth. It is about 4.6 billion years old. Dark spots called sunspots come and go on its surface. They are caused by the Sun's magnetic field. The Sun keeps our planet warm and makes life possible.",
+  "scholarBody": "The Sun is a G-type main-sequence star at the center of the Solar System. It is a nearly perfect sphere of hot plasma, mostly hydrogen and helium. It holds about 99.86% of the mass of the Solar System, so its gravity controls the orbits of all the planets, moons, asteroids, and comets. Its diameter is about 1.39 million kilometers, or about 109 times the width of Earth. It formed about 4.6 billion years ago from a collapsing cloud of gas and dust.\n\nDeep in the Sun's core, nuclear fusion turns hydrogen into helium. Every second, the Sun fuses about 600 billion kilograms of hydrogen into helium. This releases energy that moves slowly outward, then radiates into space as light and heat. Sunlight takes about 8 minutes to cross the 150 million kilometers to Earth. That distance is called 1 astronomical unit, or AU.\n\nThe Sun does not look like a calm ball of light up close. Its magnetic field creates dark sunspots, bright flares, and huge arches of hot gas called prominences. The number of sunspots rises and falls in a cycle of about 11 years. The Sun looks yellow from Earth because our atmosphere scatters blue light, but its true color is white. In about 5 billion years, the Sun will run out of hydrogen in its core and grow into a red giant.",
+  "facts": [
+    "The Sun is a star made mostly of hydrogen and helium.",
+    "The Sun is about 109 times wider than Earth.",
+    "Sunlight takes about 8 minutes to reach Earth."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Width",
+      "value": "About 109 Earths wide"
+    },
+    {
+      "label": "Made of",
+      "value": "Hydrogen and helium"
+    },
+    {
+      "label": "Age",
+      "value": "About 4.6 billion years"
+    },
+    {
+      "label": "Distance",
+      "value": "About 150 million km away"
+    }
+  ],
+  "word_to_know": {
+    "word": "Nuclear fusion",
+    "meaning": "Nuclear fusion is when hydrogen joins to make helium and release energy."
+  },
+  "mystery": "Scientists still wonder why the Sun's outer air is much hotter than its surface. Its sunspots also rise and fall in a cycle of about 11 years.",
+  "quiz": [
+    {
+      "prompt": "What is the Sun mostly made of?",
+      "choices": [
+        "Rock and iron",
+        "Hydrogen and helium",
+        "Liquid water"
+      ],
+      "answer": 1,
+      "because": "The Sun is mostly hydrogen and helium."
+    },
+    {
+      "prompt": "How long does sunlight take to reach Earth?",
+      "choices": [
+        "About 8 seconds",
+        "About 8 hours",
+        "About 8 minutes"
+      ],
+      "answer": 2,
+      "because": "Sunlight takes about 8 minutes to travel to Earth."
+    },
+    {
+      "prompt": "Why does the Sun look yellow from Earth?",
+      "choices": [
+        "Our air scatters blue light",
+        "It is made of yellow gas",
+        "It is close to Earth"
+      ],
+      "answer": 0,
+      "because": "Earth's air scatters blue light, so the Sun looks yellow from the ground."
+    }
+  ],
+  "size_it_up": "The Sun is about 109 times wider than Earth, and about 1.3 million Earths could fit inside it.",
+  "weird_but_true": "The Sun looks yellow from Earth, but its light is really white.",
+  "guess": {
+    "question": "What process turns hydrogen into helium inside the Sun?",
+    "choices": [
+      "Nuclear fusion",
+      "Erosion",
+      "Echolocation"
+    ],
+    "answer": "Nuclear fusion"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "habitat": "Oceans and sea routes",
+  "chunk_headings": [
+    "Ships and flags",
+    "Life on board",
+    "Stories or real?"
+  ],
+  "body": "Pirates are people who rob ships at sea. Long ago, many crews sailed small, fast boats. They chose ships that were easy to catch. Then they took cargo like food, water, rope, and clothing. They did not usually steal chests of gold.\n\nA pirate crew was like a small town on the water. The captain led the ship, but the crew could vote on rules. A ship officer called the quartermaster could even say no to the captain's orders. Many crews shared their stolen goods by a set of rules.\n\nPirates flew flags to warn other ships. The most famous is the Jolly Roger, a skull with crossed bones. Many pirate stories come from old books and films, not from real ships. Real pirates rarely, if ever, buried treasure. Most of what we picture today is legend.",
+  "scholarBody": "Piracy is stealing at sea. Pirates use small boats to raid other ships. Fast boats could catch big cargo ships that were slow to turn. Pirates took goods such as food, water, rope, anchors, and clothing, and sometimes captured a whole ship. The first written records of piracy come from the 14th century BC. Piracy appeared in many places, from the Mediterranean to the coast of China. Narrow sea routes forced ships to pass through the same channels.\n\nThe best-known era is called the Golden Age of Piracy. It lasted in the Caribbean from about 1650 until the mid-1720s. After peace treaties ended a big European conflict in 1713 and 1714, thousands of sailors lost their jobs. Some turned to piracy. Busy trade routes between Europe, Africa, and the Americas offered rich targets. Pirate crews were often more democratic than other jobs at the time. They elected officers and wrote rules. They shared plunder. A quartermaster checked the captain and could veto his decisions. Flags like the Jolly Roger helped crews signal other ships.\n\nMuch of what people picture comes from legend. A General History of the Pyrates came out in London in 1724. It mixed real people with stories and became a source for the novels Treasure Island in 1883 and Peter Pan in 1911. Famous pirates such as Blackbeard were real. Divers have found wrecks like the Whydah and Queen Anne's Revenge. But only a few crews buried treasure, and most of what they took was useful cargo for daily life.",
+  "facts": [
+    "Pirates robbed ships at sea and often used small, fast boats.",
+    "Many pirate crews voted on rules and shared their stolen goods.",
+    "Real pirates rarely buried treasure, even though stories say they did."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Ships",
+      "value": "Small and fast"
+    },
+    {
+      "label": "Flag",
+      "value": "The Jolly Roger"
+    },
+    {
+      "label": "Leaders",
+      "value": "Captain and quartermaster"
+    },
+    {
+      "label": "Stole",
+      "value": "Food, rope, and cargo"
+    }
+  ],
+  "word_to_know": {
+    "word": "Quartermaster",
+    "meaning": "A quartermaster is a pirate officer who checked the captain and shared out goods."
+  },
+  "mystery": "Did every pirate crew follow the same rules? Each ship made its own articles, and many crews voted on how to share stolen goods and settle problems.",
+  "quiz": [
+    {
+      "prompt": "What did real pirates usually steal?",
+      "choices": [
+        "Chests of gold",
+        "Useful cargo like food and rope",
+        "Buried treasure maps"
+      ],
+      "answer": 1,
+      "because": "Pirates took useful cargo such as food, water, rope, and clothing."
+    },
+    {
+      "prompt": "Who could veto the captain's orders on many pirate ships?",
+      "choices": [
+        "The quartermaster",
+        "The cook",
+        "The map maker"
+      ],
+      "answer": 0,
+      "because": "A quartermaster could veto the captain's orders."
+    },
+    {
+      "prompt": "When was A General History of the Pyrates published?",
+      "choices": [
+        "1650",
+        "1883",
+        "1724"
+      ],
+      "answer": 2,
+      "because": "The book was published in London in 1724."
+    }
+  ],
+  "size_it_up": "The earliest written records of piracy date all the way back to the 14th century BC.",
+  "weird_but_true": "Many pirate crews voted on their own rules and could share stolen goods fairly.",
+  "guess": {
+    "question": "What was the famous pirate flag with a skull and crossed bones called?",
+    "choices": [
+      "The Jolly Roger",
+      "The Union Jack",
+      "The Blue Star"
+    ],
+    "answer": "The Jolly Roger"
+  }
+}

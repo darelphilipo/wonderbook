@@ -15,7 +15,8 @@
         "narwhal",
         "megalodon",
         "elephants",
-        "dolphins"
+        "dolphins",
+        "planet-earth"
       ],
       "tags": [
         "ocean",
@@ -361,7 +362,8 @@
       "related_ids": [
         "honeybee-dance",
         "northern-lights",
-        "mimic-octopus"
+        "mimic-octopus",
+        "sun"
       ],
       "tags": [
         "glow-and-light",
@@ -517,7 +519,8 @@
       "related_ids": [
         "northern-lights",
         "moon-footprints",
-        "stonehenge"
+        "stonehenge",
+        "sun"
       ],
       "tags": [
         "moon",
@@ -541,7 +544,8 @@
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
-        "giant-squid"
+        "giant-squid",
+        "sun"
       ],
       "tags": [
         "planets",
@@ -646,7 +650,9 @@
         "solar-eclipse",
         "international-space-station",
         "firefly-glow",
-        "dogs"
+        "dogs",
+        "sun",
+        "planet-earth"
       ],
       "tags": [
         "glow-and-light",
@@ -778,7 +784,8 @@
         "jupiter-red-spot",
         "tardigrade",
         "mars-rovers",
-        "dolphins"
+        "dolphins",
+        "planet-earth"
       ],
       "tags": [
         "ocean",
@@ -988,7 +995,8 @@
       "related_ids": [
         "knights-and-castles",
         "wright-flyer",
-        "narwhal"
+        "narwhal",
+        "pirates"
       ],
       "tags": [
         "explorers",
@@ -1171,7 +1179,8 @@
       "related_ids": [
         "samurai-armor",
         "great-wall",
-        "triceratops"
+        "triceratops",
+        "pirates"
       ],
       "tags": [
         "builders",
@@ -1678,7 +1687,8 @@
         "blue-whale",
         "narwhal",
         "giant-squid",
-        "europa-ocean"
+        "europa-ocean",
+        "pirates"
       ],
       "tags": [
         "ocean",
@@ -1751,6 +1761,90 @@
         "china",
         "cub",
         "thumb"
+      ]
+    },
+    {
+      "id": "sun",
+      "category": "space",
+      "tier": "iconic",
+      "title": "The Sun",
+      "hook": "The Sun is a white star that makes life on Earth possible.",
+      "photoAlt": "The white Sun with dark sunspots against black space",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "solar-eclipse",
+        "northern-lights",
+        "firefly-glow",
+        "jupiter-red-spot"
+      ],
+      "tags": [
+        "stars",
+        "glow-and-light",
+        "record-breakers"
+      ],
+      "search_words": [
+        "sun",
+        "solar",
+        "star",
+        "sunlight",
+        "sunshine",
+        "fusion"
+      ]
+    },
+    {
+      "id": "planet-earth",
+      "category": "space",
+      "tier": "iconic",
+      "title": "Planet Earth",
+      "hook": "Earth is an ocean world that is not quite a perfect ball.",
+      "photoAlt": "Planet Earth showing blue oceans, white clouds, and brown land",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "sun",
+        "northern-lights",
+        "blue-whale",
+        "europa-ocean"
+      ],
+      "tags": [
+        "planets",
+        "ocean",
+        "survivors"
+      ],
+      "search_words": [
+        "earth",
+        "planet",
+        "world",
+        "home",
+        "globe",
+        "water"
+      ]
+    },
+    {
+      "id": "pirates",
+      "category": "history",
+      "tier": "iconic",
+      "title": "Pirates",
+      "hook": "Pirates stole food, rope, and ships, not just gold and jewels.",
+      "photoAlt": "A black replica pirate ship with a skull flag on blue water",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "viking-longships",
+        "knights-and-castles",
+        "dolphins"
+      ],
+      "tags": [
+        "explorers",
+        "ocean",
+        "builders"
+      ],
+      "search_words": [
+        "pirate",
+        "pirates",
+        "ship",
+        "flag",
+        "treasure",
+        "jolly roger",
+        "sail"
       ]
     }
   ]
