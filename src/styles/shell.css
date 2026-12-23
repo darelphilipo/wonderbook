@@ -338,8 +338,8 @@
       'cta cta';
     grid-template-columns: 80px minmax(0, 1fr);
     align-items: start;
-    gap: 2px 12px;
-    padding: 10px 12px;
+    gap: 1px 12px;
+    padding: 8px 12px;
   }
 
   .hero-card__photo {
@@ -372,7 +372,7 @@
     grid-area: cta;
     justify-content: center;
     width: 100%;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 }
 

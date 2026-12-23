@@ -1144,11 +1144,16 @@ test.describe('WonderBook explore feature', () => {
     const search = shelf.getByRole('searchbox');
     const cards = shelf.locator('[data-article-card]');
 
-    // "ant" starts words like "Antarctic" and "ants", but must never land
-    // mid-word on "elephants" in the whale story.
+    // "ant" starts words like "Antarctic", "ants" and "antelopes", but must
+    // never land mid-word on "elephants" in the whale story.
     await search.fill('ant');
-    await expect(cards).toHaveCount(3);
-    for (const id of ['emperor-penguin', 'pangolin', 'jumping-spider']) {
+    await expect(cards).toHaveCount(4);
+    for (const id of [
+      'emperor-penguin',
+      'pangolin',
+      'jumping-spider',
+      'lions',
+    ]) {
       await expect(
         shelf.locator(`[data-article-card="${id}"]`),
       ).toBeVisible();
@@ -8403,11 +8408,12 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
           : null;
         const limit =
           phone && tabbarBox ? tabbarBox.y - 4 : viewport.height;
+        // 1px tolerance for subpixel scroll rounding at the page edge.
         return (
           nextBox.y >= 0 &&
-          nextBox.y + nextBox.height <= limit &&
+          nextBox.y + nextBox.height <= limit + 1 &&
           noteBox.y >= 0 &&
-          noteBox.y + noteBox.height <= limit
+          noteBox.y + noteBox.height <= limit + 1
         );
       })
       .toBe(true);
@@ -9163,7 +9169,7 @@ test.describe('Wonder Trail recommendation engine', () => {
     expect(picks.map((pick) => pick.id)).toEqual([
       'great-white-shark',
       'ancient-olympics',
-      'megalodon',
+      'lions',
     ]);
     expect(picks[0].reasonText).toBe('Because you liked Blue Whale');
     for (const pick of picks) {

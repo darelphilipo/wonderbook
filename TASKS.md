@@ -43,6 +43,7 @@
 
 ## Done
 
+- [x] **T-FIX56:** Fixed Priority #0: compact narrow Discovery card so first story title clears the bar at 360, updated stale search/pick expectations and quiz scroll tolerance; tests pass.
 - [x] **T-PHOTO2a:** Added `--model` dinosaur model picker with photo gates; T. rex uses an NHM model with its skeleton first in `More photos`; microraptor alt says model.
 - [x] **T-PHOTO1b:** Added `More photos` strip after part 2 plus lightbox arrows, 1x swipe, count and per-photo credit; credits list extras by file; tests pass.
 - [x] **T-PHOTO1a-2:** Added `--extra` picker with different-view picks, rights/safety gates and cache; blue-whale and platypus now have 2 extra plates, credits and `more_photos`; build passes.
