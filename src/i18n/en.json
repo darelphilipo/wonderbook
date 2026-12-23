@@ -139,6 +139,7 @@
     "weirdLabel": "Weird but true!",
     "readItButton": "I read it!",
     "readItDone": "You read it!",
+    "readItStamp": "You got the {title} stamp!",
     "factCardButton": "Make a fact card",
     "factCardTitle": "Make a fact card",
     "factCardIntro": "Pick a fact or write your own.",

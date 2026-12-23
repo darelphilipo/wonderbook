@@ -23,6 +23,7 @@ import {
   READER_RELATED_COUNT,
   articlePhotoAlt,
   articlePhotoSrc,
+  articleThumbSrc,
   loadReaderSettings,
   loadScholarReadIds,
   quizForTier,
@@ -99,6 +100,9 @@ export function ArticleReader({
   );
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [storyRead, setStoryRead] = useState(isRead);
+  // T-STAMP2: only the tap that first earns the stamp animates it. A story
+  // opened again later keeps the stamp still and quiet.
+  const [justRead, setJustRead] = useState(false);
   const [scholarPreview, setScholarPreview] = useState(false);
   const [scholarRead, setScholarRead] = useState<boolean>(() =>
     loadScholarReadIds().includes(article.id),
@@ -118,12 +122,14 @@ export function ArticleReader({
     if (!story || readRef.current) return;
     readRef.current = true;
     setStoryRead(true);
+    setJustRead(true);
     // T-SCHOLAR1b: a story finished in Scholar mode counts for Deep Diver.
     if (readerTier === 'scholar') {
       setScholarRead(true);
       onMarkScholarRead(article.id);
     }
-    playSound('celebration');
+    // T-STAMP2: one soft tap as the story stamp lands.
+    playSound('tap');
     onMarkRead(article.id);
   }, [article.id, onMarkRead, onMarkScholarRead, readerTier, story]);
 
@@ -131,6 +137,7 @@ export function ArticleReader({
   useEffect(() => {
     readRef.current = isRead;
     setStoryRead(isRead);
+    setJustRead(false);
     setPhotoIndex(null);
     setScholarPreview(false);
     setScholarRead(loadScholarReadIds().includes(article.id));
@@ -175,7 +182,9 @@ export function ArticleReader({
   const markScholarReadNow = useCallback(() => {
     if (!story || !scholarPreview || scholarRead) return;
     setScholarRead(true);
-    playSound('celebration');
+    // T-STAMP2: the story and its stamp were earned on the shorter read, so
+    // the longer read shows the same stamp quietly.
+    setJustRead(false);
     onMarkScholarRead(article.id);
   }, [article.id, onMarkScholarRead, scholarPreview, scholarRead, story]);
 
@@ -467,13 +476,37 @@ export function ArticleReader({
               role="status"
               aria-live="polite"
             >
-              <CheckCircle
-                className="reader__read-it-check"
-                weight="fill"
+              <span
+                className="stamps__ring reader__read-stamp"
+                data-read-it-stamp={article.id}
+                data-stamp-animate={justRead ? 'true' : 'false'}
                 aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.explore.readItDone}</span>
+              >
+                <img
+                  className="stamps__photo"
+                  src={articleThumbSrc(article)}
+                  alt=""
+                  width={64}
+                  height={64}
+                  decoding="async"
+                />
+              </span>
+              <span className="reader__read-it-copy">
+                <span className="reader__read-it-label">
+                  <CheckCircle
+                    className="reader__read-it-check"
+                    weight="fill"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                  <span>{copy.explore.readItDone}</span>
+                </span>
+                <span className="reader__read-it-got" data-read-it-stamp-name>
+                  {format(copy.explore.readItStamp, {
+                    title: article.title,
+                  })}
+                </span>
+              </span>
             </p>
           ) : (
             <button

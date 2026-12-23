@@ -36,7 +36,7 @@
 - **Photo Lightbox:** Hero/extra tap zooms (2.5x/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
 - **Explore (`shelves.ts`):** `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`.
 - **Small phones (<360px):** hides name; 56px icon-only Surprise me; 6px gap at 360+; compact Discovery.
-- **Reader (`ArticleReader` 574):** 3:2 hero ≤45vh; chunks; extras after 2; size_it_up skips; flip/swap; read checks cards; SizeControl/Extras/NextReads.
+- **Reader (`ArticleReader` 607):** 3:2 hero ≤45vh; chunks; extras after 2; size_it_up skips; flip/swap; read checks cards; stamp in read line; SizeControl/Extras/NextReads.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (first 10); restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason open story.

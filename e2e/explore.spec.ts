@@ -2407,7 +2407,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       again.locator('[data-reader-read-it]'),
     ).toHaveAttribute('data-scholar-read', 'true');
-    await expect(again.locator('[data-read-it-done]')).toHaveText(
+    await expect(again.locator('[data-read-it-done]')).toContainText(
       copy.explore.readItDone,
     );
     const levelCard = page.locator('[data-level-celebration="2"]');
@@ -7052,7 +7052,16 @@ test.describe('WonderBook progress model', () => {
     await expect(readIt.locator('[data-read-it]')).toHaveCount(0);
     const done = readIt.locator('[data-read-it-done]');
     await expect(done).toBeVisible();
-    await expect(done).toHaveText(copy.explore.readItDone);
+    await expect(done).toContainText(copy.explore.readItDone);
+    const stamp = done.locator(`[data-read-it-stamp="${article.id}"]`);
+    await expect(stamp).toBeVisible();
+    await expect(stamp.locator('img')).toHaveAttribute(
+      'src',
+      /blue-whale-thumb\.webp$/,
+    );
+    await expect(done.locator('[data-read-it-stamp-name]')).toHaveText(
+      format(copy.explore.readItStamp, { title: article.title }),
+    );
     await expect.poll(() =>
       page.evaluate(() =>
         JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
@@ -7090,9 +7099,146 @@ test.describe('WonderBook progress model', () => {
     await againReadIt.scrollIntoViewIfNeeded();
     await expect(againReadIt).toHaveAttribute('data-story-read', 'true');
     await expect(againReadIt.locator('[data-read-it]')).toHaveCount(0);
-    await expect(againReadIt.locator('[data-read-it-done]')).toHaveText(
+    await expect(againReadIt.locator('[data-read-it-done]')).toContainText(
       copy.explore.readItDone,
     );
+    await expect(
+      againReadIt.locator(`[data-read-it-stamp="${article.id}"]`),
+    ).toHaveAttribute('data-stamp-animate', 'false');
+    await page.goBack();
+    await expect(again).toBeHidden();
+  });
+
+  test('first read lands the story stamp, keeps it clear of a badge card, and reopens it still', async ({
+    page,
+  }) => {
+    const article = FULL_STORIES.find(
+      (entry) => entry.id === 'blue-whale',
+    )!;
+    await page.addInitScript(() => {
+      const played: string[] = [];
+      (window as unknown as { __soundsPlayed: string[] }).__soundsPlayed =
+        played;
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function play(
+        this: HTMLMediaElement,
+      ) {
+        played.push(this.src);
+        return originalPlay.call(this);
+      };
+    });
+    await seedKidMode(page);
+    await page.goto('/');
+
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expect(reader).toBeVisible();
+    await page.evaluate(() => {
+      (
+        window as unknown as { __soundsPlayed: string[] }
+      ).__soundsPlayed.length = 0;
+    });
+
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await readIt.locator('[data-read-it]').click();
+    const done = readIt.locator('[data-read-it-done]');
+    await expect(done).toBeVisible();
+    const stamp = done.locator(`[data-read-it-stamp="${article.id}"]`);
+    await expect(stamp).toBeVisible();
+    await expect(stamp).toHaveAttribute('data-stamp-animate', 'true');
+    await expect(stamp).toHaveCSS('border-radius', '50%');
+    await expect(done.locator('[data-read-it-stamp-name]')).toHaveText(
+      `You got the ${article.title} stamp!`,
+    );
+    const photo = stamp.locator('img');
+    await expect(photo).toHaveAttribute('src', /blue-whale-thumb\.webp$/);
+    expect(
+      await photo.evaluate(
+        (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+      ),
+    ).toBe(true);
+
+    // With reduced motion it is a plain fade, and the stamp lands with one
+    // soft existing app sound.
+    const reduced = await stamp.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        name: style.animationName,
+        duration: parseFloat(style.animationDuration),
+      };
+    });
+    expect(reduced.name).toBe('reader-stamp-fade');
+    expect(reduced.duration).toBeGreaterThan(0);
+    expect(reduced.duration).toBeLessThanOrEqual(0.25);
+    const played = await page.evaluate(
+      () =>
+        (window as unknown as { __soundsPlayed: string[] }).__soundsPlayed,
+    );
+    expect(played.filter((src) => src.includes('/tap.mp3'))).toHaveLength(1);
+    expect(played.every((src) => src.includes('/media/sfx/'))).toBe(true);
+
+    // The First Story badge card shows at the same time. The stamp stays in
+    // the page, so scrolling the read-it line clear shows both without the
+    // badge card covering the stamp.
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await reader.locator('[data-modal-body]').evaluate((node) => {
+      const target = node.querySelector('[data-read-it-stamp]');
+      if (!target) return;
+      const top =
+        target.getBoundingClientRect().top -
+        node.getBoundingClientRect().top +
+        node.scrollTop;
+      node.scrollTop = Math.max(0, top - 16);
+    });
+    const stampBox = await stamp.boundingBox();
+    const badgeBox = await badge.boundingBox();
+    expect(stampBox).not.toBeNull();
+    expect(badgeBox).not.toBeNull();
+    await expect(stamp).toBeInViewport();
+    await expect(badge).toBeInViewport();
+    expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(
+      badgeBox!.y + 1,
+    );
+
+    await badge.locator('[data-badge-dismiss]').click();
+    await expect(badge).toHaveCount(0);
+    await expect(stamp).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Reopening the read story shows the same stamp quietly: no move and no
+    // stamp sound.
+    await page.evaluate(() => {
+      (
+        window as unknown as { __soundsPlayed: string[] }
+      ).__soundsPlayed.length = 0;
+    });
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const again = page.getByRole('dialog', { name: article.title });
+    await expect(again).toBeVisible();
+    const againReadIt = again.locator('[data-reader-read-it]');
+    await againReadIt.scrollIntoViewIfNeeded();
+    const stillStamp = againReadIt.locator(
+      `[data-read-it-stamp="${article.id}"]`,
+    );
+    await expect(stillStamp).toBeVisible();
+    await expect(stillStamp).toHaveAttribute('data-stamp-animate', 'false');
+    await expect(stillStamp).toHaveCSS('animation-name', 'none');
+    await expect(
+      againReadIt.locator('[data-read-it-stamp-name]'),
+    ).toHaveText(`You got the ${article.title} stamp!`);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (
+              window as unknown as { __soundsPlayed: string[] }
+            ).__soundsPlayed.some((src) => src.includes('/tap.mp3')),
+        ),
+      )
+      .toBe(false);
     await page.goBack();
     await expect(again).toBeHidden();
   });
@@ -11274,6 +11420,31 @@ test.describe('Explore card glide', () => {
       ),
     );
     expect(saved).toEqual(['great-white-shark']);
+  });
+
+  test('the story stamp lands with one short press-down move when motion is on', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await readIt.locator('[data-read-it]').click();
+    const stamp = readIt.locator('[data-read-it-stamp="blue-whale"]');
+    await expect(stamp).toBeVisible();
+    const motion = await stamp.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        name: style.animationName,
+        duration: parseFloat(style.animationDuration),
+      };
+    });
+    expect(motion.name).toBe('reader-stamp-land');
+    expect(motion.duration).toBeGreaterThan(0.1);
+    expect(motion.duration).toBeLessThanOrEqual(0.6);
   });
 });
 }
