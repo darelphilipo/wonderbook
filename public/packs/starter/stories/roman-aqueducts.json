@@ -83,5 +83,17 @@
       "240 m"
     ],
     "answer": "48.8 m"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "roman-aqueducts-2.webp",
+      "alt": "Tall stone arches of the Roman aqueduct in Segovia under a blue sky",
+      "caption": "The Roman aqueduct in Segovia"
+    },
+    {
+      "file": "roman-aqueducts-3.webp",
+      "alt": "Long rows of old Roman aqueduct arches stand across a green field",
+      "caption": "Old arches of the Aqua Claudia"
+    }
+  ]
 }

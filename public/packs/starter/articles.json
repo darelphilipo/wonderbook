@@ -3759,6 +3759,18 @@
         "sphinx",
         "tomb",
         "desert"
+      ],
+      "more_photos": [
+        {
+          "file": "pyramids-of-giza-2.webp",
+          "alt": "The Great Pyramid of Giza fills the view under a clear blue sky",
+          "caption": "The Great Pyramid of Giza up close"
+        },
+        {
+          "file": "pyramids-of-giza-3.webp",
+          "alt": "A huge pyramid at Giza stands behind horses and people on the sand",
+          "caption": "A Giza pyramid across the sandy plateau"
+        }
       ]
     },
     {
@@ -3864,6 +3876,18 @@
         "desert",
         "carved",
         "treasury"
+      ],
+      "more_photos": [
+        {
+          "file": "petra-2.webp",
+          "alt": "Red sandstone cliffs and sandy ground at Petra under a blue sky",
+          "caption": "Sandstone hills of Petra"
+        },
+        {
+          "file": "petra-3.webp",
+          "alt": "A carved rock monument sits in a valley between tall cliffs at Petra",
+          "caption": "A carved monument in the Petra valley"
+        }
       ]
     },
     {
@@ -3975,6 +3999,18 @@
         "bridge",
         "water",
         "arches"
+      ],
+      "more_photos": [
+        {
+          "file": "roman-aqueducts-2.webp",
+          "alt": "Tall stone arches of the Roman aqueduct in Segovia under a blue sky",
+          "caption": "The Roman aqueduct in Segovia"
+        },
+        {
+          "file": "roman-aqueducts-3.webp",
+          "alt": "Long rows of old Roman aqueduct arches stand across a green field",
+          "caption": "Old arches of the Aqua Claudia"
+        }
       ]
     },
     {
@@ -4080,6 +4116,18 @@
         "lost city",
         "andes",
         "ruins"
+      ],
+      "more_photos": [
+        {
+          "file": "machu-picchu-2.webp",
+          "alt": "A stone path leads to the ruins of Machu Picchu high in green mountains",
+          "caption": "Machu Picchu seen from the Sun Gate"
+        },
+        {
+          "file": "machu-picchu-3.webp",
+          "alt": "Stone walls and big rocks of the Machu Picchu ruins on a hillside",
+          "caption": "Stone walls at Machu Picchu"
+        }
       ]
     },
     {
@@ -4184,6 +4232,18 @@
         "emperor",
         "warriors",
         "clay"
+      ],
+      "more_photos": [
+        {
+          "file": "terracotta-army-2.webp",
+          "alt": "Clay horses and soldiers stand close together in a pit at the Terracotta Army",
+          "caption": "Clay horses and soldiers in a pit"
+        },
+        {
+          "file": "terracotta-army-3.webp",
+          "alt": "Close view of several clay Terracotta Army warrior faces",
+          "caption": "Faces of the clay warriors"
+        }
       ]
     },
     {
@@ -4296,6 +4356,18 @@
         "romans",
         "eruption",
         "lost city"
+      ],
+      "more_photos": [
+        {
+          "file": "pompeii-2.webp",
+          "alt": "Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind",
+          "caption": "The Pompeii forum with Mount Vesuvius"
+        },
+        {
+          "file": "pompeii-3.webp",
+          "alt": "Red brick columns stand across the open forum ruins at Pompeii",
+          "caption": "Red brick columns in the forum"
+        }
       ]
     },
     {

@@ -83,5 +83,17 @@
       "Hot ash and rock"
     ],
     "answer": "Hot ash and rock"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "pompeii-2.webp",
+      "alt": "Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind",
+      "caption": "The Pompeii forum with Mount Vesuvius"
+    },
+    {
+      "file": "pompeii-3.webp",
+      "alt": "Red brick columns stand across the open forum ruins at Pompeii",
+      "caption": "Red brick columns in the forum"
+    }
+  ]
 }

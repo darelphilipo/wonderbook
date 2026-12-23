@@ -77,5 +77,17 @@
       "About 8,000"
     ],
     "answer": "At least 6,000"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "terracotta-army-2.webp",
+      "alt": "Clay horses and soldiers stand close together in a pit at the Terracotta Army",
+      "caption": "Clay horses and soldiers in a pit"
+    },
+    {
+      "file": "terracotta-army-3.webp",
+      "alt": "Close view of several clay Terracotta Army warrior faces",
+      "caption": "Faces of the clay warriors"
+    }
+  ]
 }

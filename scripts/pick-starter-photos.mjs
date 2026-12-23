@@ -229,6 +229,46 @@ const REJECT_FILE_KEYS = new Map([
     'webb mirrors on wheels (8003588313).jpg',
     'wrapped container with workers, not the gold mirrors',
   ],
+  [
+    "albumblad met zes foto's. linksboven jenny visser-hooft en ph.c. visser in oude, bestanddeelnr 24 7.jpg",
+    'album page with six small photos and numbers, not one clear photo',
+  ],
+  [
+    'egypt (23).jpg',
+    'old creased print with a torn border and tiny people and camels in front',
+  ],
+  [
+    '01895jfroads orion pilar limay bataan bridge landmarksfvf 01.jpg',
+    'road and water tower in a town, not a Roman aqueduct',
+  ],
+  [
+    'schwetzingen - schlossgarten - großer weiher - westende mit brücke im herbst 2.jpg',
+    'park pond and small wooden bridge, not a Roman aqueduct',
+  ],
+  [
+    'aqua claudia 04.jpg',
+    'wire fence posts and wires cross in front of the aqueduct arches',
+  ],
+  [
+    'machu picchu, 2023 (047).jpg',
+    'close-up of rocks and grass, the ruins are not visible',
+  ],
+  [
+    'exhibition hall of the terracotta army 20240806.jpg',
+    'museum building entrance with signs, not the clay warriors',
+  ],
+  [
+    'imax cinema at scac-20250813.jpg',
+    'cinema lobby with an IMAX sign and a white statue, not the Terracotta Army',
+  ],
+  [
+    'interieur van het casa dei fornai te pompeï, rp-f-00-4197.jpg',
+    'book page with a wide margin and printed caption, not a clean photo',
+  ],
+  [
+    'gezicht op de ruïnes van pompeï, rp-p-2004-473.jpg',
+    'old engraved print, not a photograph',
+  ],
 ]);
 
 /**
@@ -372,6 +412,78 @@ const RERENDER_MODE = process.argv.includes('--rerender');
  * gate; the search fallback picks the next passing candidate when one fails.
  */
 const EXTRA_PICKS = {
+  'pompeii': [
+    {
+      fileTitle: 'Forum (Pompeii) and the Vesuvio.jpg',
+      alt: 'Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind',
+      caption: 'The Pompeii forum with Mount Vesuvius',
+    },
+    {
+      fileTitle: 'Forum Pompei red columns.jpg',
+      alt: 'Red brick columns stand across the open forum ruins at Pompeii',
+      caption: 'Red brick columns in the forum',
+    },
+  ],
+  'terracotta-army': [
+    {
+      fileTitle: 'Qin Terracotta Warriors, Pit 1 Horses & Soldiers.jpg',
+      alt: 'Clay horses and soldiers stand close together in a pit at the Terracotta Army',
+      caption: 'Clay horses and soldiers in a pit',
+    },
+    {
+      fileTitle: '2016 Qin Shihuang Terracotta Warriors, Pit 1.jpg',
+      alt: 'Close view of several clay Terracotta Army warrior faces',
+      caption: 'Faces of the clay warriors',
+    },
+  ],
+  'machu-picchu': [
+    {
+      fileTitle: 'Machu Picchu from the Sun Gate.jpg',
+      alt: 'A stone path leads to the ruins of Machu Picchu high in green mountains',
+      caption: 'Machu Picchu seen from the Sun Gate',
+    },
+    {
+      fileTitle: 'Machu Picchu, 2023 (048).jpg',
+      alt: 'Stone walls and big rocks of the Machu Picchu ruins on a hillside',
+      caption: 'Stone walls at Machu Picchu',
+    },
+  ],
+  'roman-aqueducts': [
+    {
+      fileTitle: 'Aqueduct of Segovia 01.jpg',
+      alt: 'Tall stone arches of the Roman aqueduct in Segovia under a blue sky',
+      caption: 'The Roman aqueduct in Segovia',
+    },
+    {
+      fileTitle: 'Aqua Claudia 05.jpg',
+      alt: 'Long rows of old Roman aqueduct arches stand across a green field',
+      caption: 'Old arches of the Aqua Claudia',
+    },
+  ],
+  'petra': [
+    {
+      fileTitle: 'Sandstone ridges at Petra, Jordan, 2018.jpg',
+      alt: 'Red sandstone cliffs and sandy ground at Petra under a blue sky',
+      caption: 'Sandstone hills of Petra',
+    },
+    {
+      fileTitle: 'Monument in a rocky valley seen from above, Petra, Jordan, 2018.jpg',
+      alt: 'A carved rock monument sits in a valley between tall cliffs at Petra',
+      caption: 'A carved monument in the Petra valley',
+    },
+  ],
+  'pyramids-of-giza': [
+    {
+      fileTitle: 'Giseh 13.jpg',
+      alt: 'The Great Pyramid of Giza fills the view under a clear blue sky',
+      caption: 'The Great Pyramid of Giza up close',
+    },
+    {
+      fileTitle: 'Giseh 14.jpg',
+      alt: 'A huge pyramid at Giza stands behind horses and people on the sand',
+      caption: 'A Giza pyramid across the sandy plateau',
+    },
+  ],
   'blue-whale': [
     {
       fileTitle: 'Blue whale tail fluke.JPG',

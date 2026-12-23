@@ -1538,5 +1538,137 @@
     "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_crossing_hilly_terrain,_China,_ca.1917-1923_(IMP-YDS-RG224-OV1-0000-0010).jpg",
     "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pyramids-of-giza-2.webp",
+    "article": "pyramids-of-giza",
+    "title": "Giseh 13.jpg",
+    "author": "Olaf Tausch",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giseh_13.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pyramids-of-giza-3.webp",
+    "article": "pyramids-of-giza",
+    "title": "Giseh 14.jpg",
+    "author": "Olaf Tausch",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giseh_14.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/petra-2.webp",
+    "article": "petra",
+    "title": "Sandstone ridges at Petra, Jordan, 2018.jpg",
+    "author": "Middle East Minorities",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandstone_ridges_at_Petra,_Jordan,_2018.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/petra-3.webp",
+    "article": "petra",
+    "title": "Monument in a rocky valley seen from above, Petra, Jordan, 2018.jpg",
+    "author": "Middle East Minorities",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monument_in_a_rocky_valley_seen_from_above,_Petra,_Jordan,_2018.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/roman-aqueducts-2.webp",
+    "article": "roman-aqueducts",
+    "title": "Aqueduct of Segovia 01.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_01.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/roman-aqueducts-3.webp",
+    "article": "roman-aqueducts",
+    "title": "Aqua Claudia 05.jpg",
+    "author": "Chris 73",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aqua_Claudia_05.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/machu-picchu-2.webp",
+    "article": "machu-picchu",
+    "title": "Machu Picchu from the Sun Gate.jpg",
+    "author": "Brian Jeffery Beggerly",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_from_the_Sun_Gate.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/machu-picchu-3.webp",
+    "article": "machu-picchu",
+    "title": "Machu Picchu, 2023 (048).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(048).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/terracotta-army-2.webp",
+    "article": "terracotta-army",
+    "title": "Qin Terracotta Warriors, Pit 1 Horses & Soldiers.jpg",
+    "author": "Gary Todd",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Warriors,_Pit_1_Horses_%26_Soldiers.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/terracotta-army-3.webp",
+    "article": "terracotta-army",
+    "title": "2016 Qin Shihuang Terracotta Warriors, Pit 1.jpg",
+    "author": "Gary Todd",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Qin_Shihuang_Terracotta_Warriors,_Pit_1.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pompeii-2.webp",
+    "article": "pompeii",
+    "title": "Forum (Pompeii) and the Vesuvio.jpg",
+    "author": "Commonists",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pompeii-3.webp",
+    "article": "pompeii",
+    "title": "Forum Pompei red columns.jpg",
+    "author": "Jebulon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Forum_Pompei_red_columns.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
