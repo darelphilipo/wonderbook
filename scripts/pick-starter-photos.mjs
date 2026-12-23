@@ -278,6 +278,34 @@ const REJECT_FILE_KEYS = new Map([
     'gezicht op de ruïnes van pompeï, rp-p-2004-473.jpg',
     'old engraved print, not a photograph',
   ],
+  [
+    'velociraptor willow sculpture - coates english willow visitor centre 2025-07-26.jpg',
+    'outdoor willow art sculpture with a sign and two open-jaw models, not a museum model',
+  ],
+  [
+    'furculae wiki.jpg',
+    'labeled scientific montage with letter labels and scale bars, not a clear photo',
+  ],
+  [
+    'jurassic world fallen kingdom japan premiere red carpet j. a. bayona (42383350394).jpg',
+    'red carpet photo with a living person and a movie sign, not a museum model',
+  ],
+  [
+    'jurassic world fallen kingdom japan premiere red carpet bryce dallas howard (41290643550).jpg',
+    'red carpet photo with a living person and a movie sign, not a museum model',
+  ],
+  [
+    'velociraptor specimen igm.jpg',
+    'dim museum case with glass glare and a metal circle over the fossil',
+  ],
+  [
+    'raptor taming (28733059873).jpg',
+    'outdoor movie prop with open jaw and a sign, not a museum model',
+  ],
+  [
+    'raptor taming (28733062543).jpg',
+    'outdoor movie prop with open jaw and a sign, not a museum model',
+  ],
 ]);
 
 /**
@@ -421,6 +449,18 @@ const RERENDER_MODE = process.argv.includes('--rerender');
  * gate; the search fallback picks the next passing candidate when one fails.
  */
 const EXTRA_PICKS = {
+  velociraptor: [
+    {
+      fileTitle: 'Fighting dinosaurs (2).jpg',
+      alt: 'A museum slab shows a Velociraptor and Protoceratops fossil locked together',
+      caption: 'The famous Velociraptor and Protoceratops fossil',
+    },
+    {
+      fileTitle: 'Fred Wierum Velociraptor.png',
+      alt: 'A painted Velociraptor covered in feathers with a long stiff tail',
+      caption: 'A painted Velociraptor with feathers',
+    },
+  ],
   'wright-flyer': [
     {
       fileTitle: '1903 Wright Flyer (Full size Mock-up) (48128313278).jpg',
@@ -1222,7 +1262,7 @@ const REJECT_TEXT_PATTERNS = [
   [/\b(mummy|mummies|unwrapped|human remains|dead body|dead bodies|grave|graves|tomb|tombs|burial|burials)\b/i, 'human remains or burial'],
   [/\b(slaughter|massacre|genocide|torture|execution|victims|casualties|death toll)\b/i, 'violence'],
   [/\b(kill|kills|killed|killing|prey|feeding|feeding on|eating|eating a|devouring|attack|attacks|attacking|attack scene|battle|battles|war|warfare|siege)\b/i, 'violence or predator kill'],
-  [/(?<!-)\bportrait\b|\bliving people\b|\bpersonality rights\b|\bpeople posing\b|\bman in\b|\bwoman in\b|\bgirl in\b|\bboy in\b|\bcrowd of people\b|\bmission manager\b|\btakes a selfie\b|\bcelebrating employees\b/i, 'living people or portrait'],
+  [/(?<!-)\bportrait\b|\bliving people\b|\bpersonality rights\b|\bpeople posing\b|\bman in\b|\bwoman in\b|\bgirl in\b|\bboy in\b|\bcrowd of people\b|\bmission manager\b|\btakes a selfie\b|\bcelebrating employees\b|\bred carpet\b|\bpremiere\b|\bcosplay\b|\bfilm still\b|\bmovie still\b/i, 'living people or portrait'],
   [/\b(museum label|scale bar|text-heavy|infographic|screenshot)\b/i, 'text-heavy image'],
 ];
 
@@ -1329,7 +1369,7 @@ export function inspectRejectReason(meta, article, options = {}) {
     options.extra && article.category === 'dinosaurs';
   const dinosaurPaleoart =
     dinosaurExtra &&
-    /\b(paleoart|paleo-art|paleo illustration|artist'?s impression|life restoration|restoration|reconstruction)\b/i.test(
+    /\b(paleoart|paleo-art|paleo illustration|artist'?s impression|life restorations?|restorations?|reconstructions?)\b/i.test(
       haystack,
     ) &&
     !/\b(svg|diagram|map|maps|chart|graph|collage|watermark|logo|logos|coat of arms|flag|flags|stamp|currency|banknote|cartoon|drawing|drawings|poster|papyrus|scroll)\b/i.test(

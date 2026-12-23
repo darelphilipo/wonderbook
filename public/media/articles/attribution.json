@@ -1890,5 +1890,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_skull_cast_Denver_1.jpg",
     "shot": "skeleton",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/velociraptor-2.webp",
+    "article": "velociraptor",
+    "title": "Fighting dinosaurs (2).jpg",
+    "author": "Yuya Tamai from Gifu, Japan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fighting_dinosaurs_(2).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/velociraptor-3.webp",
+    "article": "velociraptor",
+    "title": "Fred Wierum Velociraptor.png",
+    "author": "Fred Wierum",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fred_Wierum_Velociraptor.png",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/spinosaurus-3.webp",
+    "article": "spinosaurus",
+    "title": "Spinosaurus life restoration based on fossil reconstruction.png",
+    "author": "Brondon Bobah",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinosaurus_life_restoration_based_on_fossil_reconstruction.png",
+    "shot": "fossil",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   }
 ]

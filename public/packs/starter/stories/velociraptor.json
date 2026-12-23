@@ -76,5 +76,17 @@
   "scholarBody": "Velociraptor was a small, lightly built meat-eating dinosaur from the Late Cretaceous, about 75 to 71 million years ago. It was a dromaeosaur, a group of dinosaurs known for a large curved claw on each foot. Adults were about 1.5 to 2 meters long and stood about 0.5 meters tall at the hip. Fossils have been found in Mongolia and northern China.\n\nThe sickle-shaped claw on each foot was about 6.5 centimeters long. Velociraptor also had smaller claws on its hands. Its bones were light, and its body was warm blooded. Scientists found quill knobs on the forearm of a Velociraptor from Mongolia. These bumps show where feathers were anchored, so Velociraptor was covered in feathers. It could not fly.\n\nThe first Velociraptor fossils were found in the Gobi Desert of Mongolia in 1922. In 1971, a famous fossil was found with a Velociraptor and a Protoceratops together. Several species are known, including V. mongoliensis from Mongolia and V. osmolskae from China. The area where they lived was dry, with sand dunes and occasional streams. Velociraptor probably used its feathers for display or for covering its nest. Its light body and long legs suggest it could move quickly.",
   "mystery": "Why did Velociraptor have feathers if it could not fly? Scientists think they may have been for show or for covering its nest.",
   "size_it_up": "Velociraptor was about 2 meters long, about half as long as a car.",
-  "weird_but_true": "In real life, Velociraptor was about the size of a turkey."
+  "weird_but_true": "In real life, Velociraptor was about the size of a turkey.",
+  "more_photos": [
+    {
+      "file": "velociraptor-2.webp",
+      "alt": "A museum slab shows a Velociraptor and Protoceratops fossil locked together",
+      "caption": "The famous Velociraptor and Protoceratops fossil"
+    },
+    {
+      "file": "velociraptor-3.webp",
+      "alt": "A painted Velociraptor covered in feathers with a long stiff tail",
+      "caption": "A painted Velociraptor with feathers"
+    }
+  ]
 }
