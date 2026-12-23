@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { copy, seedKidMode } from './helpers';
+import { copy, reloadSettled, seedKidMode, unlockParents } from './helpers';
 
 /**
  * Design rules from DESIGN_SYSTEM.md sections 5 to 8, checked on the main Kid
@@ -1899,6 +1899,265 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('Read story labels keep plain casing on Explore and Keep exploring (T-POLISH22)', async ({
+    page,
+  }) => {
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await reloadSettled(page);
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
+
+    const exploreStyles = await shelf
+      .locator('.hero-card__cta, .shelf-card__more, .shelf-trail-card__more')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          return {
+            text: (node.textContent ?? '').trim().replace(/\s+/g, ' '),
+            transform: style.textTransform,
+            spacing: style.letterSpacing,
+          };
+        }),
+      );
+    expect(exploreStyles.length).toBeGreaterThanOrEqual(3);
+    for (const style of exploreStyles) {
+      expect(style.text).toBe(copy.explore.openStory);
+      expect(style.transform).toBe('none');
+    }
+    for (const selector of ['.shelf-card__more', '.shelf-trail-card__more']) {
+      const spacing = await shelf
+        .locator(selector)
+        .first()
+        .evaluate((node) => getComputedStyle(node).letterSpacing);
+      expect(spacing, selector).toBe('normal');
+    }
+
+    await shelf.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog').last();
+    await expect(reader).toBeVisible();
+    const nextStyles = await reader
+      .locator('[data-reader-next-more]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          text: (node.textContent ?? '').trim().replace(/\s+/g, ' '),
+          transform: getComputedStyle(node).textTransform,
+        })),
+      );
+    expect(nextStyles.length).toBeGreaterThan(0);
+    for (const style of nextStyles) {
+      expect(style.text).toBe(copy.explore.openStory);
+      expect(style.transform).toBe('none');
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  test("Parents' Corner attribution and privacy pop-ups keep one pinned exit (T-POLISH22)", async ({
+    page,
+  }) => {
+    const parents = await unlockParents(page);
+    await expect(parents.locator('[data-parents-prefs]')).toBeVisible();
+
+    for (const kind of ['attribution', 'privacy'] as const) {
+      const title =
+        kind === 'attribution'
+          ? copy.parents.attributionTitle
+          : copy.parents.privacyTitle;
+      const section = page.locator(`[data-parents-${kind}]`);
+      await section.locator(`[data-parents-${kind}-button]`).click();
+      const popup = page.getByRole('dialog', { name: title });
+      await expect(popup).toBeVisible();
+      await expect(popup.locator('button')).toHaveCount(1);
+      await expect(popup).not.toContainText("Back to Parents' Corner");
+
+      const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+      expect.soft(result.smallText, `Small text in ${kind}`).toEqual([]);
+      expect.soft(result.smallTargets, `Small targets in ${kind}`).toEqual([]);
+      expect
+        .soft(result.disabledLooks, `Disabled look in ${kind}`)
+        .toEqual([]);
+      expect.soft(result.text, `Em dash in ${kind}`).not.toContain('—');
+      expect
+        .soft(result.exits, `Exactly one exit in ${kind}`)
+        .toHaveLength(1);
+      await expectTapsClear(page, `Parents' Corner ${kind}`);
+
+      const close = popup.locator('[data-overlay-close]');
+      const closeBox = await close.boundingBox();
+      expect(closeBox).not.toBeNull();
+      expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+      expect(
+        await close.evaluate((node) => getComputedStyle(node).position),
+      ).toBe('sticky');
+      const scrollable = await popup.evaluate((node) => {
+        const canScroll = node.scrollHeight > node.clientHeight;
+        node.scrollTop = node.scrollHeight;
+        return canScroll;
+      });
+      if (scrollable) await expect(close).toBeInViewport();
+
+      await page.goBack();
+      await expect(popup).toHaveCount(0);
+      await expect(parents).toBeVisible();
+    }
+
+    await page.goBack();
+    await expect(parents).toBeHidden();
+  });
+
+  test('My saves uses one column on phones and two equal columns on tablets (T-POLISH22)', async ({
+    page,
+  }, testInfo) => {
+    const twoCards = [
+      {
+        id: 'card-p22-a',
+        title: 'Snow Leopard',
+        size: 2,
+        habitat: 'High mountains',
+        funFact: 'It can leap far across the rocks.',
+        createdAt: 1000,
+      },
+      {
+        id: 'card-p22-b',
+        title: 'Blue Whale',
+        size: 5,
+        habitat: 'Open ocean',
+        funFact: 'It is the biggest animal on Earth.',
+        photo: 'blue-whale.webp',
+        createdAt: 2000,
+      },
+    ];
+    await page.evaluate((cards) => {
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards }),
+      );
+    }, twoCards);
+    await markBadgesSeen(page, ['first-card']);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('[data-notebook-entries]').click();
+    const entries = page.locator('[data-notebook-entries-panel]');
+    await expect(entries).toBeVisible();
+    const boxes = await entries.locator('.entries__list > .entries__card').evaluateAll(
+      (nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return { x: box.x, y: box.y, width: box.width };
+        }),
+    );
+    expect(boxes).toHaveLength(2);
+    expect(Math.abs(boxes[0].width - boxes[1].width)).toBeLessThanOrEqual(1);
+    if (testInfo.project.name === 'phone') {
+      expect(Math.abs(boxes[0].x - boxes[1].x)).toBeLessThanOrEqual(1);
+      expect(boxes[1].y).toBeGreaterThan(boxes[0].y + 10);
+    } else {
+      expect(Math.abs(boxes[0].y - boxes[1].y)).toBeLessThanOrEqual(1);
+      expect(boxes[1].x).toBeGreaterThan(boxes[0].x + 5);
+    }
+    const twoColumnWidth = boxes[0].width;
+    await page.goBack();
+    await expect(entries).toBeHidden();
+
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({
+          version: 1,
+          cards: [
+            {
+              id: 'card-p22-b',
+              title: 'Blue Whale',
+              size: 5,
+              habitat: 'Open ocean',
+              funFact: 'It is the biggest animal on Earth.',
+              photo: 'blue-whale.webp',
+              createdAt: 2000,
+            },
+          ],
+        }),
+      );
+    });
+    await page.locator('[data-notebook-entries]').click();
+    await expect(entries).toBeVisible();
+    const listBox = await page.locator('.entries__list').boundingBox();
+    const singleCard = entries.locator('.entries__list > .entries__card');
+    await expect(singleCard).toHaveCount(1);
+    const singleBox = await singleCard.boundingBox();
+    expect(listBox).not.toBeNull();
+    expect(singleBox).not.toBeNull();
+    expect(Math.abs(singleBox!.width - twoColumnWidth)).toBeLessThanOrEqual(1.5);
+    if (testInfo.project.name === 'phone') {
+      expect(Math.abs(singleBox!.width - listBox!.width)).toBeLessThanOrEqual(1.5);
+    } else {
+      expect(singleBox!.width).toBeLessThanOrEqual(listBox!.width / 2 + 1);
+    }
+    const pictureBox = await entries
+      .locator('[data-entry-card-picture]')
+      .boundingBox();
+    expect(pictureBox).not.toBeNull();
+    expect(pictureBox!.height).toBeLessThan(400);
+    await page.goBack();
+    await expect(entries).toBeHidden();
+  });
+
+  test('Days Old uses one value size that fits September at 360 (T-POLISH22)', async ({
+    page,
+  }, testInfo) => {
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+    }
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.locator('[data-trophies-panel] [data-days-old-open]').click();
+    const days = page.getByRole('dialog', { name: copy.daysOld.title });
+    await expect(days).toBeVisible();
+    for (let i = 0; i < 8; i += 1) {
+      await days.locator('[data-days-step="month-after"]').click();
+    }
+    await expect(days.locator('[data-days-value="month"]')).toHaveText(
+      copy.daysOld.months[8],
+    );
+    expect(copy.daysOld.months[8]).toBe('September');
+
+    const metrics = await days
+      .locator('[data-days-value]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return {
+            unit: node.getAttribute('data-days-value'),
+            fontSize: parseFloat(getComputedStyle(node).fontSize),
+            scrollWidth: node.scrollWidth,
+            clientWidth: node.clientWidth,
+            left: box.left,
+            right: box.right,
+          };
+        }),
+      );
+    expect(new Set(metrics.map((metric) => metric.fontSize)).size).toBe(1);
+    const viewportWidth = testInfo.project.name === 'phone' ? 360 : 1024;
+    for (const metric of metrics) {
+      expect(metric.scrollWidth, String(metric.unit)).toBeLessThanOrEqual(
+        metric.clientWidth + 1,
+      );
+      expect(metric.left, String(metric.unit)).toBeGreaterThanOrEqual(0);
+      expect(metric.right, String(metric.unit)).toBeLessThanOrEqual(
+        viewportWidth,
+      );
+    }
+    await page.goBack();
+    await expect(days).toBeHidden();
   });
 
   test('Parents Corner and setup use the shared text scale tokens (T-STYLE1b)', async () => {

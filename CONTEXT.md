@@ -34,7 +34,7 @@
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back).
 - **Photo Lightbox:** Hero/extra tap zooms (2.5x/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
-- **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; order held per start, unread-first; phone My favorites last until a heart.
+- **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; order held per start, unread-first; phone My favorites last until a heart; plain `Read story`.
 - **Small phones (<360px):** hides name; 56px icon-only Surprise me; 6px gap at 360+; compact Discovery.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 18px chunk gap; photos 2 even, 1 ≤420px; flip/swap; read checks cards; stamp line.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
@@ -44,13 +44,13 @@
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex; keeps step/picks.
 - **Notebook:** autosave 200/300; phone Undo+New above 35vh page; Saved in Color row on phone, centered on tablet; saves check cards.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools/Actions/SavedNotice.tsx`; state.
-- **My saves:** dated cards, top-aligned, paper view; empty shows 56px Start drawing; keeps canvas/card pages; full stop; linked delete warns.
+- **My saves:** dated cards, paper; 1 col phone / 2 equal tablet (even one); empty 56px Start; keeps pages; linked delete warns.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens prefs/log/timer/credits/privacy/reset.
+- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; gate 30s opens prefs/log/timer/credits/privacy/reset; policy popups 1 pinned X.
 - **Parents' panels:** `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; credits cached by file.
 - **Reading Log & Timer:** `forceTimeUp` only over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf link.
-- **Days Old (`DaysOld.tsx`):** calendar math, 56px hold steppers with `Hold a button to go faster.` hint, birthday fact, Back-aware.
+- **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
 - **Progress/Trophies:** goal 10/all; earned newest first + jewel colors; rest closest first; lone last centered; unearned opens; confetti 48; StoryStamps.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; header; `LevelCard` first.
 - **Content:** 69 texts; >=15/shelf; e2e counts pack; shipped-ids append only; build: content+grounding, US spelling, syllable.

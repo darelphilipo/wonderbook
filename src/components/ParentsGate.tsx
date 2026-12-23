@@ -418,14 +418,6 @@ export function ParentsGate({
                     </section>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  className="wb-btn wb-btn--gold overlay__dismiss"
-                  data-parents-attribution-close
-                  onClick={closeAttribution}
-                >
-                  {copy.parents.attributionClose}
-                </button>
               </Modal>
             )}
 
@@ -471,14 +463,6 @@ export function ParentsGate({
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  className="wb-btn wb-btn--gold overlay__dismiss"
-                  data-parents-privacy-close
-                  onClick={closePrivacy}
-                >
-                  {copy.parents.privacyClose}
-                </button>
               </Modal>
             )}
 

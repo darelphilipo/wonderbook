@@ -517,12 +517,18 @@
 
 .entries__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 900px) {
+  .entries__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .entries__card {

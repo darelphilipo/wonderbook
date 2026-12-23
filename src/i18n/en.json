@@ -622,7 +622,7 @@
         "points": [
           "Stories are simplified and written for WonderBook from open sources, including Simple English Wikipedia and English Wikipedia.",
           "Wikipedia text is used under CC BY-SA 4.0. WonderBook changed and shortened the text. Wikipedia does not endorse WonderBook.",
-          "Every story is checked for simple, kid-safe school English with zero em dashes."
+          "Every story is checked for simple, kid-safe school English."
         ]
       },
       {
@@ -642,7 +642,6 @@
         ]
       }
     ],
-    "attributionClose": "Back to Parents' Corner",
     "privacyTitle": "Privacy Policy",
     "privacyBody": "See what stays on this device and what never leaves it.",
     "privacyButton": "Read the Privacy Policy",
@@ -654,7 +653,6 @@
       "Reset local data in this area deletes every saved WonderBook record on this device.",
       "Story text is written for WonderBook. Photos are CC0, Public Domain, CC BY or CC BY-SA. Photo credits are listed above."
     ],
-    "privacyClose": "Back to Parents' Corner",
     "resetTitle": "Reset local data",
     "resetBody": "Delete all saved stories, favorites, drawings, fact cards and grown-up settings from this device.",
     "resetButton": "Reset local data",

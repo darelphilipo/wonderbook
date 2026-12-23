@@ -84,15 +84,11 @@
   place-items: center;
   min-height: 2.1rem;
   color: var(--ink-primary);
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
-}
-
-.days-old__value--month {
-  font-size: var(--text-base);
 }
 
 .days-old__result {
@@ -177,10 +173,6 @@
 
   .days-old__unit {
     padding: 14px 10px 16px;
-  }
-
-  .days-old__value--month {
-    font-size: var(--text-md);
   }
 
   .days-old__days {

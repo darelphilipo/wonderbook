@@ -1830,7 +1830,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       attributionBox!.x + attributionBox!.width,
     );
 
-    const close = attribution.locator('[data-parents-attribution-close]');
+    const close = attribution.locator('[data-overlay-close]');
+    await expect(attribution.locator('button')).toHaveCount(1);
     const closeBox = await close.boundingBox();
     expect(closeBox).not.toBeNull();
     expect(closeBox!.height).toBeGreaterThanOrEqual(56);
@@ -1918,7 +1919,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await privacy.evaluate((node) => node.scrollWidth - node.clientWidth),
     ).toBeLessThanOrEqual(1);
 
-    const close = privacy.locator('[data-parents-privacy-close]');
+    const close = privacy.locator('[data-overlay-close]');
+    await expect(privacy.locator('button')).toHaveCount(1);
     const closeBox = await close.boundingBox();
     expect(closeBox).not.toBeNull();
     expect(closeBox!.height).toBeGreaterThanOrEqual(56);
