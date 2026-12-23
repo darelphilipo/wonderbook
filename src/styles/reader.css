@@ -318,6 +318,76 @@
   margin: 0;
 }
 
+/* T-PHOTO1b: extra photos sit inside the story after its second part, as a
+   small row of tappable 3:2 thumbnails with their captions underneath. One
+   extra fills the row; two split it evenly on phone and tablet. */
+.reader__more {
+  margin-top: 18px;
+}
+
+.reader__more-label {
+  margin: 0 0 8px;
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader__more-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 220px));
+  align-items: start;
+  gap: 12px;
+}
+
+.reader__more-item {
+  min-width: 0;
+}
+
+.reader__more-btn {
+  display: block;
+  width: 100%;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  box-shadow: 0 3px 0 var(--lip-card);
+  cursor: zoom-in;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.reader__more-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader__more-btn:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.reader__more-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.reader__more-caption {
+  margin: 6px 0 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .reader__size-it-up {
   display: flex;
   align-items: flex-start;

@@ -5,6 +5,7 @@ import { STARTER_ARTICLES } from '../content/explore';
 import { STORY_TEXT_CREDITS } from '../content/storyCredits';
 
 type PhotoCredit = {
+  id: string;
   article: string;
   title: string;
   author: string;
@@ -30,14 +31,17 @@ function toPhotoCredit(raw: unknown): PhotoCredit | null {
   ) {
     return null;
   }
+  const file = typeof record.file === 'string' ? record.file : '';
+  const fileId =
+    file
+      .split('/')
+      .pop()
+      ?.replace(/\.[^.]+$/, '') ?? '';
   const article =
-    typeof record.article === 'string'
-      ? record.article
-      : typeof record.file === 'string'
-        ? (record.file.split('/').pop()?.replace(/\.[^.]+$/, '') ?? '')
-        : '';
+    typeof record.article === 'string' ? record.article : fileId;
   if (!article) return null;
   return {
+    id: fileId || article,
     article,
     title: record.title,
     author: record.author,
@@ -96,9 +100,9 @@ export function CreditsPanel() {
           <ul className="parents-credits__list">
             {credits.map((credit) => (
               <li
-                key={credit.article}
+                key={credit.id}
                 className="parents-credits__item"
-                data-photo-credit={credit.article}
+                data-photo-credit={credit.id}
               >
                 <span className="parents-credits__photo">
                   {creditStoryTitle(credit)}

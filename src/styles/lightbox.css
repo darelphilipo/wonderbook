@@ -108,6 +108,58 @@
   line-height: 1.35;
 }
 
+/* T-PHOTO1b: one row of photo navigation above the caption when a story has
+   extra photos. Both arrows are 56px round cream buttons, like the close X. */
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lightbox__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 2px solid var(--border-card);
+  border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow: 0 3px 0 var(--lip-card);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.lightbox__arrow svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.lightbox__arrow:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.lightbox__arrow:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.lightbox__count {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .lightbox__hint {
   margin-top: 4px;
   color: var(--ink-secondary);

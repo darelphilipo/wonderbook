@@ -3,6 +3,7 @@
  * ExploreShelf without changing copy, markup or behavior.
  */
 import {
+  Fragment,
   useCallback,
   useEffect,
   useRef,
@@ -43,7 +44,7 @@ import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { QuickQuiz } from './QuickQuiz';
-import { ReaderExtras } from './ReaderExtras';
+import { ReaderExtras, ReaderMorePhotos } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
 import { ReaderSizeControl } from './ReaderSizeControl';
 import { StoryFactCard } from './StoryFactCard';
@@ -96,7 +97,7 @@ export function ArticleReader({
   const [scaleIndex, setScaleIndex] = useState<number>(
     () => loadReaderSettings().scaleIndex,
   );
-  const [photoOpen, setPhotoOpen] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [storyRead, setStoryRead] = useState(isRead);
   const [scholarPreview, setScholarPreview] = useState(false);
   const [scholarRead, setScholarRead] = useState<boolean>(() =>
@@ -130,7 +131,7 @@ export function ArticleReader({
   useEffect(() => {
     readRef.current = isRead;
     setStoryRead(isRead);
-    setPhotoOpen(false);
+    setPhotoIndex(null);
     setScholarPreview(false);
     setScholarRead(loadScholarReadIds().includes(article.id));
     setFactCardOpen(false);
@@ -226,6 +227,10 @@ export function ArticleReader({
           text,
         }))
       : null;
+  const morePhotos = story?.more_photos ?? [];
+  const morePhotosAfter = chunkedBody
+    ? Math.min(1, chunkedBody.length - 1)
+    : -1;
 
   return (
     <>
@@ -292,7 +297,7 @@ export function ArticleReader({
           onClick={() => {
             playSound('tap');
             void hapticTap();
-            setPhotoOpen(true);
+            setPhotoIndex(0);
           }}
         >
           <img
@@ -361,27 +366,37 @@ export function ArticleReader({
                 data-reader-body
               >
                 {chunkedBody.map((section, index) => (
-                  <div
-                    key={`${article.id}-chunk-${index}`}
-                    className="reader__chunk"
-                    data-reader-chunk
-                  >
-                    {section.heading && (
-                      <h3
-                        className="reader__chunk-heading"
-                        data-reader-chunk-heading
-                      >
-                        {section.heading}
-                      </h3>
+                  <Fragment key={`${article.id}-chunk-${index}`}>
+                    <div className="reader__chunk" data-reader-chunk>
+                      {section.heading && (
+                        <h3
+                          className="reader__chunk-heading"
+                          data-reader-chunk-heading
+                        >
+                          {section.heading}
+                        </h3>
+                      )}
+                      <p className="reader__chunk-text">{section.text}</p>
+                    </div>
+                    {index === morePhotosAfter && (
+                      <ReaderMorePhotos
+                        photos={morePhotos}
+                        onOpenPhoto={(photo) => setPhotoIndex(photo + 1)}
+                      />
                     )}
-                    <p className="reader__chunk-text">{section.text}</p>
-                  </div>
+                  </Fragment>
                 ))}
               </div>
             ) : (
-              <p className="overlay__body reader__body" data-reader-body>
-                {readerBody(story, readerTier)}
-              </p>
+              <>
+                <p className="overlay__body reader__body" data-reader-body>
+                  {readerBody(story, readerTier)}
+                </p>
+                <ReaderMorePhotos
+                  photos={morePhotos}
+                  onOpenPhoto={(photo) => setPhotoIndex(photo + 1)}
+                />
+              </>
             )}
 
           <div className="reader__facts" data-reader-facts>
@@ -546,10 +561,12 @@ export function ArticleReader({
         />
       )}
 
-      {photoOpen && (
+      {photoIndex !== null && (
         <PhotoLightbox
           article={article}
-          onClose={() => setPhotoOpen(false)}
+          morePhotos={morePhotos}
+          initialIndex={photoIndex}
+          onClose={() => setPhotoIndex(null)}
         />
       )}
     </>

@@ -4,11 +4,76 @@
  */
 import { useState } from 'react';
 import { CaretDown, QuestionMark, Sparkle } from '@phosphor-icons/react';
-import type { StoryBody } from '../content/explore';
-import { copy } from '../i18n';
+import {
+  storyPhotoSrc,
+  type MorePhoto,
+  type StoryBody,
+} from '../content/explore';
+import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { RexMascot } from './RexMascot';
+
+/**
+ * T-PHOTO1b: up to two extra photos shown inside the story text as a small
+ * strip. Each 3:2 thumbnail is a real 56px+ button with its caption below.
+ * Returns nothing when a story has no extra photos.
+ */
+export function ReaderMorePhotos({
+  photos,
+  onOpenPhoto,
+}: {
+  photos: MorePhoto[];
+  onOpenPhoto: (index: number) => void;
+}) {
+  if (photos.length === 0) return null;
+
+  return (
+    <section
+      className="reader__more"
+      data-reader-more-photos
+      aria-label={copy.explore.morePhotos}
+    >
+      <p className="reader__more-label" data-reader-more-label>
+        {copy.explore.morePhotos}
+      </p>
+      <ul className="reader__more-list">
+        {photos.map((photo, index) => (
+          <li key={photo.file} className="reader__more-item">
+            <button
+              type="button"
+              className="reader__more-btn"
+              data-more-photo={photo.file}
+              aria-haspopup="dialog"
+              aria-label={format(copy.explore.openPhoto, {
+                title: photo.caption,
+              })}
+              onClick={() => {
+                playSound('tap');
+                void hapticTap();
+                onOpenPhoto(index);
+              }}
+            >
+              <img
+                className="reader__more-img"
+                src={storyPhotoSrc(
+                  photo.file.replace(/\.webp$/i, '-thumb.webp'),
+                )}
+                alt={photo.alt}
+                width="400"
+                height="267"
+                decoding="async"
+              />
+            </button>
+            <p className="reader__more-caption" data-more-photo-caption>
+              {photo.caption}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 type ReaderExtrasProps = {
   story: StoryBody;

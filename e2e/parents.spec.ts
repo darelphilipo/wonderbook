@@ -444,10 +444,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
 
     // Every bundled photo plate is credited with a clean story title (no raw
-    // Wikimedia file names) plus author and license.
+    // Wikimedia file names) plus author and license. Extra story photos have
+    // their own row and file-based id, so each one is checked too.
+    const photoId = (file: string) =>
+      file.split('/').pop()?.replace(/\.[^.]+$/, '') ?? file;
     for (const credit of attribution) {
       const item = credits.locator(
-        `[data-photo-credit="${credit.article}"]`,
+        `[data-photo-credit="${photoId(credit.file)}"]`,
       );
       const storyTitle =
         FULL_STORIES.find((article) => article.id === credit.article)
@@ -460,7 +463,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       nodes.map((node) => node.getAttribute('data-photo-credit')),
     );
     expect(new Set(creditedIds)).toEqual(
-      new Set(attribution.map((credit) => credit.article)),
+      new Set(attribution.map((credit) => photoId(credit.file))),
     );
 
     for (const rawName of [

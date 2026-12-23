@@ -5,9 +5,13 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import {
   articlePhotoAlt,
+  articlePhotoFile,
   articlePhotoSrc,
+  storyPhotoSrc,
+  type MorePhoto,
   type StoryIndexEntry,
 } from '../content/explore';
 import { copy, format } from '../i18n';
@@ -21,6 +25,14 @@ const DOUBLE_TAP_MS = 320;
 const DOUBLE_TAP_DISTANCE = 32;
 /** Small finger or mouse wobble still counts as a tap, not a pan. */
 const TAP_SLOP = 10;
+/** A horizontal swipe at 1x changes the photo once it passes this distance. */
+const SWIPE_MIN = 48;
+
+type LightboxPhoto = {
+  file: string;
+  src: string;
+  caption: string;
+};
 
 type View = {
   scale: number;
@@ -61,47 +73,82 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-/** Reads only the bundled local credit list; unknown or bad rows are skipped. */
-function findCredit(data: unknown, article: StoryIndexEntry): PhotoCredit | null {
+/**
+ * Reads only the bundled local credit list; unknown or bad rows are skipped.
+ * Each extra photo has its own attribution row, so match the exact file first.
+ * Older main-photo rows without a file still fall back to the article id.
+ */
+function findCredit(
+  data: unknown,
+  file: string,
+  articleId: string,
+  isMain: boolean,
+): PhotoCredit | null {
   if (!Array.isArray(data)) return null;
-  const photoFile = article.photo ?? `${article.id}.webp`;
+  let fallback: PhotoCredit | null = null;
   for (const item of data) {
     if (!item || typeof item !== 'object') continue;
     const row = item as Record<string, unknown>;
-    const file = typeof row.file === 'string' ? row.file : '';
-    const id = typeof row.article === 'string' ? row.article : '';
-    const matchesArticle =
-      id === article.id ||
-      file === photoFile ||
-      file.endsWith(`/${photoFile}`);
-    if (!matchesArticle) continue;
+    const rowFile = typeof row.file === 'string' ? row.file : '';
+    const rowArticle = typeof row.article === 'string' ? row.article : '';
+    const fileMatches = rowFile === file || rowFile.endsWith(`/${file}`);
+    const legacyMain =
+      isMain && !rowFile && rowArticle === articleId;
+    if (!fileMatches && !legacyMain) continue;
     const author = typeof row.author === 'string' ? row.author.trim() : '';
     const license = typeof row.license === 'string' ? row.license.trim() : '';
     if (!author || !license) continue;
-    return { author, license };
+    if (fileMatches) return { author, license };
+    fallback = fallback ?? { author, license };
   }
-  return null;
+  return fallback;
+}
+
+/** Stable data key for a photo file, such as `blue-whale-2`. */
+function photoKey(file: string): string {
+  return file.replace(/\.[^.]+$/, '');
 }
 
 /**
  * Kid-friendly photo zoom lightbox (T5b-2). Tapping the reader photo opens the
  * plate on a dark stage with a solid parchment caption strip below. Kids can
  * double-tap (or double-click) for 2.5x and pinch up to 4x; panning stays
- * inside the photo edges, and every open starts again at 1x. The 56px X and
- * Android/browser Back close only the lightbox, leaving the story underneath.
- * Tapping the dark area never closes it, so a pinch cannot drop the photo.
+ * inside the photo edges, and every open starts again at 1x. T-PHOTO1b adds the
+ * story's extra photos: two 56px arrows and a swipe at 1x move through the
+ * main photo and its extras, each with its own caption, count and credit. The
+ * 56px X and Android/browser Back close only the lightbox, leaving the story
+ * underneath. Tapping the dark area never closes it, so a pinch cannot drop
+ * the photo.
  */
 export function PhotoLightbox({
   article,
+  morePhotos = [],
+  initialIndex = 0,
   onClose,
 }: {
   article: StoryIndexEntry;
+  morePhotos?: MorePhoto[];
+  initialIndex?: number;
   onClose: () => void;
 }) {
-  const caption = articlePhotoAlt(article);
-  const photoSrc = articlePhotoSrc(article);
+  const photos: LightboxPhoto[] = [
+    {
+      file: articlePhotoFile(article),
+      src: articlePhotoSrc(article),
+      caption: articlePhotoAlt(article),
+    },
+    ...morePhotos.map((photo) => ({
+      file: photo.file,
+      src: storyPhotoSrc(photo.file),
+      caption: photo.alt,
+    })),
+  ];
+  const [index, setIndex] = useState(() =>
+    clamp(Math.round(initialIndex), 0, photos.length - 1),
+  );
+  const current = photos[index] ?? photos[0];
 
-  const [credit, setCredit] = useState<PhotoCredit | null>(null);
+  const [attribution, setAttribution] = useState<unknown | null>(null);
   const [view, setView] = useState<View>({ scale: 1, x: 0, y: 0 });
 
   const viewRef = useRef(view);
@@ -116,22 +163,28 @@ export function PhotoLightbox({
   useEffect(() => {
     let cancelled = false;
 
-    const loadCredit = async () => {
+    const loadCredits = async () => {
       try {
         const data = await loadAttribution();
-        const match = findCredit(data, article);
-        if (!cancelled && match) setCredit(match);
+        if (!cancelled) setAttribution(data);
       } catch {
         // Offline-safe: the photo still opens, and Parents' Corner lists all
         // bundled photo credits with full attribution.
       }
     };
 
-    void loadCredit();
+    void loadCredits();
     return () => {
       cancelled = true;
     };
-  }, [article]);
+  }, []);
+
+  const credit = findCredit(
+    attribution,
+    current.file,
+    article.id,
+    index === 0,
+  );
 
   const clampView = (scale: number, x: number, y: number): View => {
     const stage = stageRef.current;
@@ -152,6 +205,22 @@ export function PhotoLightbox({
   const commitView = (next: View) => {
     viewRef.current = next;
     setView(next);
+  };
+
+  /** Moves to another photo in the set and starts it again at 1x. */
+  const goToPhoto = (nextIndex: number) => {
+    const total = photos.length;
+    if (total <= 1) return;
+    const next = ((nextIndex % total) + total) % total;
+    if (next === index) return;
+    playSound('tap');
+    setIndex(next);
+    commitView({ scale: 1, x: 0, y: 0 });
+    pointersRef.current.clear();
+    pinchRef.current = null;
+    dragRef.current = null;
+    multiTouchRef.current = false;
+    lastTapRef.current = null;
   };
 
   /** Double-tap toggles between 1x and 2.5x, keeping the tapped spot in view. */
@@ -313,9 +382,24 @@ export function PhotoLightbox({
       event.type !== 'pointerup' ||
       !point ||
       !drag ||
-      drag.id !== event.pointerId ||
-      drag.moved
+      drag.id !== event.pointerId
     ) {
+      return;
+    }
+
+    if (drag.moved) {
+      // T-PHOTO1b: swipe changes photos only at 1x, so panning a zoomed photo
+      // and pinch zooming keep working exactly as before.
+      if (viewRef.current.scale <= 1.01 && photos.length > 1) {
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (
+          Math.abs(dx) >= SWIPE_MIN &&
+          Math.abs(dx) > Math.abs(dy) * 1.2
+        ) {
+          goToPhoto(index + (dx < 0 ? 1 : -1));
+        }
+      }
       return;
     }
 
@@ -369,13 +453,14 @@ export function PhotoLightbox({
           <img
             ref={imgRef}
             className="lightbox__img"
-            src={photoSrc}
+            src={current.src}
             alt=""
             width="800"
             height="533"
             draggable={false}
             decoding="async"
-            data-lightbox-photo={article.id}
+            data-lightbox-photo={photoKey(current.file)}
+            data-lightbox-index={index}
             style={
               {
                 transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
@@ -385,8 +470,48 @@ export function PhotoLightbox({
         </button>
 
         <figure className="lightbox__caption" data-lightbox-caption-wrap>
+          {photos.length > 1 && (
+            <div className="lightbox__nav" data-lightbox-nav>
+              <button
+                type="button"
+                className="lightbox__arrow"
+                data-lightbox-prev
+                aria-label={copy.explore.photoPrevious}
+                onClick={() => goToPhoto(index - 1)}
+              >
+                <CaretLeft
+                  weight="bold"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              </button>
+              <span
+                className="lightbox__count"
+                data-lightbox-count
+                aria-live="polite"
+              >
+                {format(copy.explore.photoCount, {
+                  current: index + 1,
+                  total: photos.length,
+                })}
+              </span>
+              <button
+                type="button"
+                className="lightbox__arrow"
+                data-lightbox-next
+                aria-label={copy.explore.photoNext}
+                onClick={() => goToPhoto(index + 1)}
+              >
+                <CaretRight
+                  weight="bold"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              </button>
+            </div>
+          )}
           <figcaption id="photo-lightbox-caption" data-lightbox-caption>
-            {caption}
+            {current.caption}
           </figcaption>
           <p className="lightbox__hint" data-lightbox-hint>
             {copy.explore.photoZoomHint}

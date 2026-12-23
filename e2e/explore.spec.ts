@@ -5572,6 +5572,175 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
   });
 
+  test('a story with extra photos shows the More photos strip and lightbox arrows move through them', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    const extras = whale.more_photos!;
+    expect(extras).toHaveLength(2);
+    await page.goto('/');
+
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const strip = reader.locator('[data-reader-more-photos]');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('[data-reader-more-label]')).toHaveText(
+      copy.explore.morePhotos,
+    );
+    expect(copy.explore.morePhotos).not.toContain('—');
+    const thumbs = strip.locator('[data-more-photo]');
+    await expect(thumbs).toHaveCount(2);
+    for (let index = 0; index < extras.length; index += 1) {
+      const thumb = thumbs.nth(index);
+      await expect(thumb).toHaveAttribute('data-more-photo', extras[index].file);
+      await expect(thumb.locator('img')).toHaveAttribute(
+        'alt',
+        extras[index].alt,
+      );
+      await expect(thumb.locator('img')).toHaveAttribute(
+        'src',
+        new RegExp(extras[index].file.replace(/\.webp$/, '-thumb\\.webp')),
+      );
+      expect(
+        await thumb.locator('img').evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(
+        strip.locator('[data-more-photo-caption]').nth(index),
+      ).toHaveText(extras[index].caption);
+      const box = await thumb.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // The strip sits after the second story part and before the third.
+    const stripOrder = await reader.evaluate((node) => {
+      const chunks = [...node.querySelectorAll('[data-reader-chunk]')];
+      const more = node.querySelector('[data-reader-more-photos]');
+      if (!more || chunks.length < 3) return false;
+      const follows = (a: Element, b: Element) =>
+        Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return follows(chunks[1], more) && follows(more, chunks[2]);
+    });
+    expect(stripOrder).toBe(true);
+
+    // Tapping the second extra opens the lightbox on that photo.
+    await thumbs.nth(1).click();
+    const lightbox = page.locator('.overlay__panel--lightbox');
+    await expect(lightbox).toBeVisible();
+    const count = lightbox.locator('[data-lightbox-count]');
+    const credit = lightbox.locator('[data-lightbox-credit]');
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale-3"]'),
+    ).toBeVisible();
+    await expect(lightbox.locator('[data-lightbox-caption]')).toHaveText(
+      extras[1].alt,
+    );
+    await expect(count).toHaveText('3 of 3');
+    await expect(credit).toContainText('AWeith');
+    await expect(credit).toContainText('CC BY-SA 4.0');
+
+    const prev = lightbox.locator('[data-lightbox-prev]');
+    const next = lightbox.locator('[data-lightbox-next]');
+    for (const arrow of [prev, next]) {
+      const box = await arrow.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    await expect(prev).toHaveAccessibleName(copy.explore.photoPrevious);
+    await expect(next).toHaveAccessibleName(copy.explore.photoNext);
+
+    // Previous moves to the middle photo with its own caption and credit.
+    await prev.click();
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale-2"]'),
+    ).toBeVisible();
+    await expect(count).toHaveText('2 of 3');
+    await expect(lightbox.locator('[data-lightbox-caption]')).toHaveText(
+      extras[0].alt,
+    );
+    await expect(credit).toContainText('Shulman');
+
+    // Swiping left at 1x moves to the next photo.
+    const stage = lightbox.locator('[data-lightbox-stage]');
+    const stageBox = await stage.boundingBox();
+    expect(stageBox).not.toBeNull();
+    const cy = stageBox!.y + stageBox!.height / 2;
+    const sendPointer = async (type: string, x: number, y: number) => {
+      await stage.evaluate(
+        (node, event) => {
+          node.dispatchEvent(
+            new PointerEvent(event.type, {
+              bubbles: true,
+              cancelable: true,
+              pointerId: 21,
+              pointerType: 'touch',
+              isPrimary: true,
+              button: 0,
+              buttons: event.type === 'pointerup' ? 0 : 1,
+              clientX: event.x,
+              clientY: event.y,
+            }),
+          );
+        },
+        { type, x, y },
+      );
+    };
+    const startX = stageBox!.x + stageBox!.width * 0.75;
+    const endX = stageBox!.x + stageBox!.width * 0.25;
+    await sendPointer('pointerdown', startX, cy);
+    await sendPointer('pointermove', (startX + endX) / 2, cy);
+    await sendPointer('pointermove', endX, cy);
+    await sendPointer('pointerup', endX, cy);
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale-3"]'),
+    ).toBeVisible();
+    await expect(count).toHaveText('3 of 3');
+
+    // Next arrow wraps to the main photo and its own credit.
+    await next.click();
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale"]'),
+    ).toBeVisible();
+    await expect(count).toHaveText('1 of 3');
+    await expect(credit).toContainText(
+      'NMFS Northeast Fisheries Science Center (NOAA)',
+    );
+
+    // While zoomed, a swipe pans and never changes the photo.
+    await stage.dblclick();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '2.50');
+    await sendPointer('pointerdown', startX, cy);
+    await sendPointer('pointermove', endX, cy);
+    await sendPointer('pointerup', endX, cy);
+    await expect(count).toHaveText('1 of 3');
+
+    // Back closes only the lightbox and stays in the story.
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+
+    // A story without extra photos shows no strip.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    const penguin = FULL_STORIES.find(
+      (article) => article.id === 'emperor-penguin',
+    )!;
+    await page.locator('[data-article-open="emperor-penguin"]').click();
+    const otherReader = page.getByRole('dialog', { name: penguin.title });
+    await expect(otherReader).toBeVisible();
+    await expect(otherReader.locator('[data-reader-more-photos]')).toHaveCount(
+      0,
+    );
+  });
+
   test('a story makes a fact card filled in from the story and stays Back-aware', async ({
     page,
   }) => {
