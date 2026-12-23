@@ -3,12 +3,9 @@ import { copy } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { clearPin, hasPin, savePin } from '../storage/gate';
+import { PinFields, pinPairStatus } from './PinFields';
 
 type PinStatus = 'saved' | 'removed' | 'error' | null;
-
-function onlyDigits(value: string): string {
-  return value.replace(/[^0-9]/g, '').slice(0, 4);
-}
 
 /** Grown-up PIN setup inside Parents' Corner: set, change or remove the PIN. */
 export function ParentPinPanel() {
@@ -19,12 +16,11 @@ export function ParentPinPanel() {
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<PinStatus>(null);
 
-  const mismatch = confirm.length > 0 && confirm !== pin;
-  const saveOff =
-    saving ||
-    pin.length !== 4 ||
-    confirm.length !== 4 ||
-    pin !== confirm;
+  const pairStatus = pinPairStatus(pin, confirm);
+  const mismatch =
+    pairStatus === 'mismatch' ||
+    (pairStatus === 'partial' && confirm.length > 0);
+  const saveOff = saving || pairStatus !== 'ready';
 
   const startEditing = () => {
     playSound('tap');
@@ -100,36 +96,20 @@ export function ParentPinPanel() {
 
       {editing ? (
         <form className="parents-pin__form" onSubmit={handleSave}>
-          <label className="parents-pin__label" htmlFor="parents-pin-new">
-            {copy.parents.pinNewLabel}
-          </label>
-          <input
-            id="parents-pin-new"
-            className="gate__input gate__input--pin"
-            type="password"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            autoComplete="off"
-            maxLength={4}
-            value={pin}
-            onChange={(event) => setPin(onlyDigits(event.target.value))}
-          />
-          <label className="parents-pin__label" htmlFor="parents-pin-confirm">
-            {copy.parents.pinConfirmLabel}
-          </label>
-          <input
-            id="parents-pin-confirm"
-            className="gate__input gate__input--pin"
-            type="password"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            autoComplete="off"
-            maxLength={4}
-            value={confirm}
-            onChange={(event) => setConfirm(onlyDigits(event.target.value))}
+          <PinFields
+            idPrefix="parents-pin"
+            pin={pin}
+            confirm={confirm}
+            describedBy={mismatch ? 'parents-pin-mismatch' : undefined}
+            onPinChange={setPin}
+            onConfirmChange={setConfirm}
           />
           {mismatch && (
-            <p className="parents-pin__hint" role="status">
+            <p
+              className="parents-pin__hint"
+              id="parents-pin-mismatch"
+              role="status"
+            >
               {copy.parents.pinMismatch}
             </p>
           )}

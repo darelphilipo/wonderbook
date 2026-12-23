@@ -46,7 +46,7 @@
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools/Actions/SavedNotice.tsx`; state.
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet (even one); empty 56px Start; keeps pages; linked delete warns.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; gate 30s opens prefs/log/timer/credits/privacy/reset; policy popups 1 pinned X.
+- **Parents' Corner:** `ParentSetup` (+ optional PIN) -> *Hand to Kid*; gate PIN/sum, 30s rest, prefs/log/timer/credits/privacy/reset; policy popups 1 pinned X.
 - **Parents' panels:** `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; cached.
 - **Reading Log & Timer:** `forceTimeUp` only over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf link.

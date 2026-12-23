@@ -256,6 +256,186 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
   });
 
+  test('setup with a parent PIN asks for it at the gate (T-PIN1b)', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+
+    const setup = page.locator('[data-parent-setup]');
+    const pinSection = setup.locator('[data-setup-pin]');
+    await expect(pinSection).toBeVisible();
+    await expect(pinSection.locator('legend')).toHaveText(
+      copy.setup.pinLabel,
+    );
+    await expect(pinSection).toContainText(copy.setup.pinHint);
+    await expect(pinSection).not.toContainText('—');
+
+    const newPin = page.locator('#setup-pin-new');
+    const confirmPin = page.locator('#setup-pin-confirm');
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+    await expect(newPin).toHaveAttribute('type', 'password');
+    await expect(confirmPin).toHaveAttribute('type', 'password');
+    expect((await newPin.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    expect((await confirmPin.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+
+    // PIN is optional: empty keeps Hand to Kid working.
+    await expect(cta).toBeEnabled();
+
+    // One filled box says what is missing and blocks hand-off.
+    await newPin.fill('4826');
+    await expect(pinSection).toContainText(copy.setup.pinIncomplete);
+    await expect(cta).toBeDisabled();
+
+    // Different digits show the mismatch and still block.
+    await confirmPin.fill('4827');
+    await expect(pinSection).toContainText(copy.parents.pinMismatch);
+    await expect(cta).toBeDisabled();
+
+    // Clearing both boxes returns to the no-PIN path.
+    await newPin.fill('');
+    await confirmPin.fill('');
+    await expect(pinSection).not.toContainText(copy.setup.pinIncomplete);
+    await expect(pinSection).not.toContainText(copy.parents.pinMismatch);
+    await expect(cta).toBeEnabled();
+
+    // Matching digits save a salted hash and hand over.
+    await newPin.fill('4826');
+    await confirmPin.fill('4826');
+    await expect(cta).toBeEnabled();
+    await cta.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(setup).toHaveCount(0);
+
+    const raw = await page.evaluate(() =>
+      window.localStorage.getItem('wonderbook.pin.v1'),
+    );
+    expect(raw).not.toBeNull();
+    expect(raw!).not.toContain('4826');
+    const record = JSON.parse(raw!);
+    expect(Object.keys(record).sort()).toEqual(['hash', 'salt']);
+    expect(record.salt).toMatch(/^[0-9a-f]{32}$/);
+    expect(record.hash).toMatch(/^[0-9a-f]{64}$/);
+
+    // The gate now asks for the PIN, not the sum.
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(dialog).toBeVisible();
+    const input = dialog.locator('#parents-answer');
+    await expect(input).toHaveAttribute('type', 'password');
+    await expect(dialog.locator('.gate__label')).toHaveText(
+      copy.parents.pinPrompt,
+    );
+    await input.fill('4826');
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+  });
+
+  test('setup without a PIN keeps the math gate (T-PIN1b)', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+
+    const setup = page.locator('[data-parent-setup]');
+    await expect(setup.locator('[data-setup-pin]')).toBeVisible();
+    await expect(setup).not.toContainText(copy.setup.pinIncomplete);
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+    await expect(cta).toBeEnabled();
+    await cta.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.pin.v1'),
+      ),
+    ).toBeNull();
+
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(dialog).toBeVisible();
+    const input = dialog.getByRole('textbox');
+    await expect(input).not.toHaveAttribute('type', 'password');
+    const question = await dialog.locator('.gate__label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
+    expect(numbers).not.toBeNull();
+    await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+  });
+
+  test('setup PIN labels and messages fit and scroll at 360x740 with Extra large text (T-PIN1b)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/?setup=1');
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const overflow = () =>
+      page.evaluate(() => ({
+        page:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+        card:
+          document.querySelector('.setup__card')!.scrollWidth -
+          document.querySelector('.setup__card')!.clientWidth,
+      }));
+    expect(await overflow()).toEqual({ page: 0, card: 0 });
+
+    const newPin = page.locator('#setup-pin-new');
+    const confirmPin = page.locator('#setup-pin-confirm');
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+
+    // Both new messages stay inside the card at the smallest phone + XL text.
+    await newPin.fill('4826');
+    await expect(page.locator('[data-setup-pin]')).toContainText(
+      copy.setup.pinIncomplete,
+    );
+    expect(await overflow()).toEqual({ page: 0, card: 0 });
+    await confirmPin.fill('4827');
+    await expect(page.locator('[data-setup-pin]')).toContainText(
+      copy.parents.pinMismatch,
+    );
+    expect(await overflow()).toEqual({ page: 0, card: 0 });
+    for (const locator of [
+      page.locator('#setup-pin-hint'),
+      page.locator('[data-setup-pin] .setup__pin-message'),
+    ]) {
+      const box = await locator.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+    }
+
+    // Clear the PIN, focus a field, then shrink the height like an open keyboard.
+    await newPin.fill('');
+    await confirmPin.fill('');
+    await expect(cta).toBeEnabled();
+    await confirmPin.focus();
+    await page.setViewportSize({ width: 360, height: 400 });
+    await confirmPin.scrollIntoViewIfNeeded();
+    const inputBox = await confirmPin.boundingBox();
+    expect(inputBox).not.toBeNull();
+    expect(inputBox!.y).toBeGreaterThanOrEqual(0);
+    expect(inputBox!.y + inputBox!.height).toBeLessThanOrEqual(400);
+    expect(await overflow()).toEqual({ page: 0, card: 0 });
+
+    await cta.scrollIntoViewIfNeeded();
+    const ctaBox = await cta.boundingBox();
+    expect(ctaBox).not.toBeNull();
+    expect(ctaBox!.y).toBeGreaterThanOrEqual(0);
+    expect(ctaBox!.y + ctaBox!.height).toBeLessThanOrEqual(400);
+    await cta.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+  });
+
   test('nested overlays step back one level at a time', async ({ page }) => {
     await page.goto('/');
 

@@ -20,6 +20,10 @@
     "levelsLabel": "Reading level",
     "textSizeLabel": "Text size",
     "soundLabel": "Sound effects",
+    "pinLabel": "Parent PIN",
+    "pinHint": "Keeps kids out of Parents' Corner. You can skip this.",
+    "pinNewLabel": "4-digit PIN",
+    "pinIncomplete": "Type 4 digits in both boxes.",
     "sounds": {
       "on": "On",
       "off": "Off"

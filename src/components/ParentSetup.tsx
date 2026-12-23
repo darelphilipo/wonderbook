@@ -15,6 +15,8 @@ import {
   type TextSize,
 } from '../storage/preferences';
 import { applySoundMuted, type SoundState } from '../storage/sound';
+import { savePin } from '../storage/gate';
+import { PinFields, pinPairStatus } from './PinFields';
 
 const LEVEL_ICONS = {
   explorer: Compass,
@@ -58,6 +60,19 @@ export function ParentSetup({
     initialSoundMuted ? 'off' : 'on',
   );
   const soundMuted = soundState === 'off';
+  const [pin, setPin] = useState('');
+  const [confirmPin, setConfirmPin] = useState('');
+  const [savingPin, setSavingPin] = useState(false);
+  const [pinSaveError, setPinSaveError] = useState(false);
+  const pinStatus = pinPairStatus(pin, confirmPin);
+  const pinMessage =
+    pinStatus === 'partial'
+      ? copy.setup.pinIncomplete
+      : pinStatus === 'mismatch'
+        ? copy.parents.pinMismatch
+        : null;
+  const pinBlocked = pinMessage !== null;
+  const pinBaseId = 'setup-pin';
 
   // Live preview: picking a size scales this card before it is handed over.
   useEffect(() => {
@@ -68,6 +83,21 @@ export function ParentSetup({
   useEffect(() => {
     applySoundMuted(soundMuted);
   }, [soundMuted]);
+
+  const handleComplete = async () => {
+    if (pinBlocked || savingPin) return;
+    if (pinStatus === 'ready') {
+      setSavingPin(true);
+      setPinSaveError(false);
+      const saved = await savePin(pin);
+      setSavingPin(false);
+      if (!saved) {
+        setPinSaveError(true);
+        return;
+      }
+    }
+    onComplete(readingLevel, textSize, soundMuted);
+  };
 
   return (
     <main className="setup" data-parent-setup>
@@ -193,12 +223,59 @@ export function ParentSetup({
           </div>
         </fieldset>
 
+        <fieldset className="setup__pin" data-setup-pin>
+          <legend className="setup__legend">{copy.setup.pinLabel}</legend>
+          <p
+            className="setup__pin-hint"
+            id={`${pinBaseId}-hint`}
+          >
+            {copy.setup.pinHint}
+          </p>
+          <div className="setup__pin-fields">
+            <PinFields
+              idPrefix={pinBaseId}
+              pin={pin}
+              confirm={confirmPin}
+              newLabel={copy.setup.pinNewLabel}
+              confirmLabel={copy.parents.pinConfirmLabel}
+              describedBy={
+                pinMessage
+                  ? `${pinBaseId}-message`
+                  : `${pinBaseId}-hint`
+              }
+              onPinChange={(next) => {
+                setPin(next);
+                setPinSaveError(false);
+              }}
+              onConfirmChange={(next) => {
+                setConfirmPin(next);
+                setPinSaveError(false);
+              }}
+            />
+          </div>
+          {pinMessage && (
+            <p
+              className="setup__pin-message"
+              id={`${pinBaseId}-message`}
+              role="status"
+            >
+              {pinMessage}
+            </p>
+          )}
+          {pinSaveError && (
+            <p className="setup__pin-message" role="alert">
+              {copy.parents.pinError}
+            </p>
+          )}
+        </fieldset>
+
         <p className="setup__trust">{copy.setup.trust}</p>
 
         <button
           type="button"
           className="wb-btn wb-btn--gold setup__cta"
-          onClick={() => onComplete(readingLevel, textSize, soundMuted)}
+          disabled={pinBlocked || savingPin}
+          onClick={() => void handleComplete()}
         >
           {copy.setup.cta}
           <ArrowRight weight="bold" aria-hidden="true" />

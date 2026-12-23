@@ -2,7 +2,9 @@
 
 .setup {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
   min-height: 100dvh;
   padding: calc(20px + env(safe-area-inset-top)) 16px
     calc(20px + env(safe-area-inset-bottom));
@@ -10,6 +12,7 @@
 
 .setup__card {
   width: min(560px, 100%);
+  min-width: 0;
   padding: 24px 22px;
   border: 2px solid var(--border-card);
   border-radius: var(--radius-lg);
@@ -45,6 +48,7 @@
   margin: 18px 0 0;
   padding: 0;
   border: 0;
+  min-width: 0;
 }
 
 .setup__options {
@@ -158,6 +162,7 @@
   margin: 18px 0 0;
   padding: 0;
   border: 0;
+  min-width: 0;
 }
 
 .setup__size-options {
@@ -205,6 +210,35 @@
   margin: 18px 0 0;
   padding: 0;
   border: 0;
+  min-width: 0;
+}
+
+.setup__pin {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.setup__pin-hint {
+  margin: 0 0 10px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.setup__pin-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setup__pin-message {
+  margin-top: 8px;
+  color: var(--danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .setup__sound-options {
