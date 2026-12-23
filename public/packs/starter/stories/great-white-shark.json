@@ -77,5 +77,17 @@
       "It grows no more teeth"
     ],
     "answer": "A new tooth moves forward"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "great-white-shark-2.webp",
+      "alt": "A great white shark glides through bright blue water",
+      "caption": "Great white shark in blue water"
+    },
+    {
+      "file": "great-white-shark-3.webp",
+      "alt": "A great white shark swims at the surface in green water",
+      "caption": "Shark swimming at the surface"
+    }
+  ]
 }

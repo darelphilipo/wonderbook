@@ -99,6 +99,58 @@ const EXTRA_QUERIES = {
 const REJECT_FILE_KEYS = new Map([
   ['viking longship.png', 'hand-drawn illustration, not a photo'],
   ['asteroid mining (7680749368).jpg', 'off-topic equipment photo'],
+  [
+    'robin williams (6451555147).jpg',
+    'person with a mascot costume, not an emperor penguin',
+  ],
+  [
+    'robin williams (6451568981).jpg',
+    'person with a mascot costume, not an emperor penguin',
+  ],
+  [
+    'cheetah in habitat at national zoo 02.jpg',
+    'cheetah feeding on meat behind a fence',
+  ],
+  [
+    'zoolog. inst. hro-20160411 195759.jpg',
+    'museum plaque, not a bee photo',
+  ],
+  ['braun max 1850 rostock 1.jpg', 'museum plaque, not a bee photo'],
+  [
+    'great white shark (14730744390).jpg',
+    'tail is cut off at the right edge',
+  ],
+  ['nature timespiral.png', 'timeline diagram, not a tardigrade photo'],
+  ['occhio canocchia.png', 'labeled eye diagram, not a photo'],
+  [
+    'when sand is your home (5285862938).jpg',
+    'photo of a fish, not a mantis shrimp',
+  ],
+  [
+    'odontodactylus scyllarus 108286947.jpg',
+    'watermark over the photo',
+  ],
+  [
+    'odontodactylus scyllarus (14326467056).jpg',
+    'watermark over the photo',
+  ],
+  [
+    '2016, wakatobi, the zoo, peacock mantis shrimp (31350506661).jpg',
+    'watermark over the photo',
+  ],
+  [
+    'taxidermied pangolin, held by polish customs authorities, warsaw chopin airport, april, 2019.jpg',
+    'taxidermy behind glass with a museum label',
+  ],
+  ['manis javanica 101596.jpg', 'watermark over the photo'],
+  [
+    'grrlscientistnhmlondonspiritcollectiontour.jpg',
+    'tentacle sucker close-up in a jar, not clear at thumbnail size',
+  ],
+  [
+    'giant squid paper - animals exhibition, british library.jpg',
+    'museum display with a text label, not a squid photo',
+  ],
 ]);
 
 /**
@@ -268,12 +320,144 @@ const EXTRA_PICKS = {
       caption: 'A close look at a platypus',
     },
   ],
+  'emperor-penguin': [
+    {
+      fileTitle: 'Penguin in Antarctica jumping out of the water.jpg',
+      alt: 'An emperor penguin leaps from the sea onto the ice',
+      caption: 'A penguin jumps onto the ice',
+    },
+    {
+      fileTitle:
+        'Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg',
+      alt: 'Two emperor penguins stand beside a fluffy gray chick',
+      caption: 'Two parents and a fluffy chick',
+    },
+  ],
+  cheetah: [
+    {
+      fileTitle:
+        '037 Cheetah close-up in the Serengeti National Park Photo by Giles Laurent.jpg',
+      alt: "A cheetah's spotted face and dark eye stripes in close-up",
+      caption: "Close look at a cheetah's face",
+    },
+    {
+      fileTitle:
+        'Cheetah standing in grass close up - DPLA - 6a8c9737c1e0bccbd163371eccdb98e6.jpg',
+      alt: 'A cheetah stands alert in tall green grass',
+      caption: 'Cheetah standing in the grass',
+    },
+  ],
+  'honeybee-dance': [
+    {
+      fileTitle: 'Honey Bees on Comb 1.jpg',
+      alt: 'Many honeybees crawl over a bright yellow honeycomb',
+      caption: 'Bees busy on honeycomb',
+    },
+    {
+      fileTitle: 'European honey bee extracts nectar.jpg',
+      alt: 'A fuzzy honeybee covered in yellow pollen rests on a purple flower',
+      caption: 'A pollen-covered bee on a purple flower',
+    },
+  ],
+  'great-white-shark': [
+    {
+      fileTitle: 'Guadalupe Island Great White Shark Up Close.jpg',
+      alt: 'A great white shark glides through bright blue water',
+      caption: 'Great white shark in blue water',
+    },
+    {
+      fileTitle: 'Carcharodon carcharias, Gansbaai (South Africa).jpg',
+      alt: 'A great white shark swims at the surface in green water',
+      caption: 'Shark swimming at the surface',
+    },
+  ],
+  axolotl: [
+    {
+      fileTitle: 'Lake Xochimilco in Southern Mexico.jpg',
+      alt: 'Lake Xochimilco in Southern Mexico with green trees and water',
+      caption: 'Lake Xochimilco in Mexico',
+    },
+    {
+      fileTitle: '2leucistic axolotls.jpg',
+      alt: 'Two pale pink axolotls with feathery gills rest under a log',
+      caption: 'Two pale axolotls under a log',
+    },
+  ],
+  tardigrade: [
+    {
+      fileTitle:
+        'Tardigrado del orden Echiniscoidea en campo claro.jpg',
+      alt: 'A tiny water bear seen under a light microscope on a white background',
+      caption: 'A water bear under a microscope',
+    },
+    {
+      fileTitle: 'Isohypibius malawiensis Paratype.jpg',
+      alt: "A close-up shows a water bear's hooked claws and round body",
+      caption: 'A close look at a water bear',
+    },
+  ],
+  'mantis-shrimp': [
+    {
+      fileTitle:
+        'Mantis shrimp at Sodwana Bay, South Africa (3059956183).jpg',
+      alt: 'A green and blue peacock mantis shrimp rests on a coral reef',
+      caption: 'A peacock mantis shrimp on the reef',
+    },
+    {
+      fileTitle: 'Odontodactylus scyllarus (26121064084).jpg',
+      alt: 'A pale banded mantis shrimp walks across a sandy seabed',
+      caption: 'A mantis shrimp on the sand',
+    },
+  ],
+  pangolin: [
+    {
+      fileTitle:
+        'Trenggiling Sunda Sunda Pangolin Manis javanica.jpg',
+      alt: 'A Sunda pangolin with dark scales climbs through green branches',
+      caption: 'A pangolin climbs in a tree',
+    },
+    {
+      fileTitle: 'Manis javanica 544775179.jpg',
+      alt: 'A scaly pangolin walks across pale sand toward the camera',
+      caption: 'Pangolin walking on sand',
+    },
+  ],
+  'giant-squid': [
+    {
+      fileTitle:
+        'Museo Nacional de Ciencias Naturales (Madrid)-Architeuthis.jpg',
+      alt: 'A giant squid model stretches its long arms in a museum',
+      caption: 'Giant squid model in a museum',
+    },
+    {
+      fileTitle: 'Giant Squid Replica.jpg',
+      alt: 'A bright red giant squid model hangs from a museum ceiling',
+      caption: 'Giant squid model in Tokyo',
+    },
+  ],
+  'mimic-octopus': [
+    {
+      fileTitle: 'Mimic Octopus2.jpg',
+      alt: 'A mimic octopus curls its long striped arms on the sand',
+      caption: 'A mimic octopus on the sand',
+    },
+    {
+      fileTitle: 'Mimic Octopus3.jpg',
+      alt: 'A brown mimic octopus rests its arms on the sandy sea floor',
+      caption: 'Mimic octopus resting on the sand',
+    },
+  ],
 };
 
 /** Extra searches for the first stories, each query aiming at a different view. */
 const EXTRA_MEDIA_QUERIES = {
   'blue-whale': ['Blue whale tail fluke', 'Blue whale blow', 'Blue whale'],
   platypus: ['Platypus burrow', 'Duck-billed platypus Scottsdale', 'Platypus swimming'],
+  'emperor-penguin': [
+    'Emperor penguin jumping',
+    'Emperor penguin chick',
+    'Emperor penguin',
+  ],
 };
 
 const EXTRA_COPY_BY_KEY = new Map();

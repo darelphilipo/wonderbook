@@ -227,7 +227,19 @@
         "snow",
         "south pole"
       ],
-      "photoFocus": "35% 25%"
+      "photoFocus": "35% 25%",
+      "more_photos": [
+        {
+          "file": "emperor-penguin-2.webp",
+          "alt": "An emperor penguin leaps from the sea onto the ice",
+          "caption": "A penguin jumps onto the ice"
+        },
+        {
+          "file": "emperor-penguin-3.webp",
+          "alt": "Two emperor penguins stand beside a fluffy gray chick",
+          "caption": "Two parents and a fluffy chick"
+        }
+      ]
     },
     {
       "id": "cheetah",
@@ -334,7 +346,19 @@
         "running",
         "africa"
       ],
-      "photoFocus": "65% 55%"
+      "photoFocus": "65% 55%",
+      "more_photos": [
+        {
+          "file": "cheetah-2.webp",
+          "alt": "A cheetah's spotted face and dark eye stripes in close-up",
+          "caption": "Close look at a cheetah's face"
+        },
+        {
+          "file": "cheetah-3.webp",
+          "alt": "A cheetah stands alert in tall green grass",
+          "caption": "Cheetah standing in the grass"
+        }
+      ]
     },
     {
       "id": "honeybee-dance",
@@ -440,6 +464,18 @@
         "bug",
         "hive",
         "flowers"
+      ],
+      "more_photos": [
+        {
+          "file": "honeybee-dance-2.webp",
+          "alt": "Many honeybees crawl over a bright yellow honeycomb",
+          "caption": "Bees busy on honeycomb"
+        },
+        {
+          "file": "honeybee-dance-3.webp",
+          "alt": "A fuzzy honeybee covered in yellow pollen rests on a purple flower",
+          "caption": "A pollen-covered bee on a purple flower"
+        }
       ]
     },
     {
@@ -545,6 +581,18 @@
         "ocean",
         "sea",
         "teeth"
+      ],
+      "more_photos": [
+        {
+          "file": "great-white-shark-2.webp",
+          "alt": "A great white shark glides through bright blue water",
+          "caption": "Great white shark in blue water"
+        },
+        {
+          "file": "great-white-shark-3.webp",
+          "alt": "A great white shark swims at the surface in green water",
+          "caption": "Shark swimming at the surface"
+        }
       ]
     },
     {
@@ -649,6 +697,18 @@
         "regrow",
         "lake",
         "pet"
+      ],
+      "more_photos": [
+        {
+          "file": "axolotl-2.webp",
+          "alt": "Lake Xochimilco in Southern Mexico with green trees and water",
+          "caption": "Lake Xochimilco in Mexico"
+        },
+        {
+          "file": "axolotl-3.webp",
+          "alt": "Two pale pink axolotls with feathery gills rest under a log",
+          "caption": "Two pale axolotls under a log"
+        }
       ]
     },
     {
@@ -754,6 +814,18 @@
         "microscope",
         "toughest",
         "space"
+      ],
+      "more_photos": [
+        {
+          "file": "tardigrade-2.webp",
+          "alt": "A tiny water bear seen under a light microscope on a white background",
+          "caption": "A water bear under a microscope"
+        },
+        {
+          "file": "tardigrade-3.webp",
+          "alt": "A close-up shows a water bear's hooked claws and round body",
+          "caption": "A close look at a water bear"
+        }
       ]
     },
     {
@@ -860,7 +932,19 @@
         "ocean",
         "reef"
       ],
-      "photoFocus": "25% 45%"
+      "photoFocus": "25% 45%",
+      "more_photos": [
+        {
+          "file": "mantis-shrimp-2.webp",
+          "alt": "A green and blue peacock mantis shrimp rests on a coral reef",
+          "caption": "A peacock mantis shrimp on the reef"
+        },
+        {
+          "file": "mantis-shrimp-3.webp",
+          "alt": "A pale banded mantis shrimp walks across a sandy seabed",
+          "caption": "A mantis shrimp on the sand"
+        }
+      ]
     },
     {
       "id": "platypus",
@@ -1083,6 +1167,18 @@
         "ball",
         "africa",
         "asia"
+      ],
+      "more_photos": [
+        {
+          "file": "pangolin-2.webp",
+          "alt": "A Sunda pangolin with dark scales climbs through green branches",
+          "caption": "A pangolin climbs in a tree"
+        },
+        {
+          "file": "pangolin-3.webp",
+          "alt": "A scaly pangolin walks across pale sand toward the camera",
+          "caption": "Pangolin walking on sand"
+        }
       ]
     },
     {
@@ -1189,6 +1285,18 @@
         "deep sea",
         "tentacles",
         "eyes"
+      ],
+      "more_photos": [
+        {
+          "file": "giant-squid-2.webp",
+          "alt": "A giant squid model stretches its long arms in a museum",
+          "caption": "Giant squid model in a museum"
+        },
+        {
+          "file": "giant-squid-3.webp",
+          "alt": "A bright red giant squid model hangs from a museum ceiling",
+          "caption": "Giant squid model in Tokyo"
+        }
       ]
     },
     {
@@ -1294,6 +1402,18 @@
         "camouflage",
         "ocean",
         "tentacles"
+      ],
+      "more_photos": [
+        {
+          "file": "mimic-octopus-2.webp",
+          "alt": "A mimic octopus curls its long striped arms on the sand",
+          "caption": "A mimic octopus on the sand"
+        },
+        {
+          "file": "mimic-octopus-3.webp",
+          "alt": "A brown mimic octopus rests its arms on the sandy sea floor",
+          "caption": "Mimic octopus resting on the sand"
+        }
       ]
     },
     {

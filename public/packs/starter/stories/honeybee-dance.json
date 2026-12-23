@@ -77,5 +77,17 @@
       "Which way to fly"
     ],
     "answer": "Which way to fly"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "honeybee-dance-2.webp",
+      "alt": "Many honeybees crawl over a bright yellow honeycomb",
+      "caption": "Bees busy on honeycomb"
+    },
+    {
+      "file": "honeybee-dance-3.webp",
+      "alt": "A fuzzy honeybee covered in yellow pollen rests on a purple flower",
+      "caption": "A pollen-covered bee on a purple flower"
+    }
+  ]
 }

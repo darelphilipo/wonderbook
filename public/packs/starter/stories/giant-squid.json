@@ -77,5 +77,17 @@
       "Eight hard legs"
     ],
     "answer": "Two long tentacles"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "giant-squid-2.webp",
+      "alt": "A giant squid model stretches its long arms in a museum",
+      "caption": "Giant squid model in a museum"
+    },
+    {
+      "file": "giant-squid-3.webp",
+      "alt": "A bright red giant squid model hangs from a museum ceiling",
+      "caption": "Giant squid model in Tokyo"
+    }
+  ]
 }
