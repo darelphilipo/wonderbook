@@ -452,6 +452,16 @@
   {
     "file": "public/media/articles/tyrannosaurus-rex.webp",
     "article": "tyrannosaurus-rex",
+    "title": "Tyrannosaurus rex model of the Natural History Museum, London.jpg",
+    "author": "APK",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_model_of_the_Natural_History_Museum,_London.jpg",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tyrannosaurus-rex-2.webp",
+    "article": "tyrannosaurus-rex",
     "title": "Tyrannosaurus Rex Holotype.jpg",
     "author": "ScottRobertAnselmo",
     "license": "CC BY-SA 3.0",

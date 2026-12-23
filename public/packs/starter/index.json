@@ -1200,7 +1200,7 @@
       "title": "Tyrannosaurus Rex",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A Tyrannosaurus rex skeleton standing in a museum hall",
+      "photoAlt": "A life-size Tyrannosaurus rex model standing in a museum",
       "related_ids": [
         "great-white-shark",
         "triceratops",
@@ -1220,7 +1220,7 @@
         "meat eater"
       ],
       "hook": "What was it like to chomp right through bone?",
-      "photoFocus": "30% 40%"
+      "photoFocus": "50% 35%"
     },
     {
       "id": "triceratops",
@@ -1358,7 +1358,7 @@
       "title": "Microraptor (Four-Winged Dino)",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A small Microraptor fossil with feathers on its arms and legs",
+      "photoAlt": "A green Microraptor model with feathers on its arms and legs",
       "related_ids": [
         "velociraptor",
         "honeybee-dance",

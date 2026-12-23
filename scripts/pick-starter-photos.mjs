@@ -14,10 +14,15 @@
  * - with `--extra`, picks up to 2 extra `more_photos` plates per story
  *   (`<id>-2.webp`, `<id>-3.webp`), each different from the hero photo, and
  *   adds their `more_photos` copy to public/packs/starter/articles.json
+ * - with `--model`, picks a full-body museum-quality life-size model or
+ *   museum reconstruction for a Dinosaurs story, moves the old skeleton/fossil
+ *   hero to `<id>-2.webp` as the first `more_photos` item, keeps its credit
+ *   with the new path, and updates both thumbnails
  *
  * Usage:
  *   node scripts/pick-starter-photos.mjs [--only <article-id>] [--refresh]
  *   node scripts/pick-starter-photos.mjs --extra --only <article-id>
+ *   node scripts/pick-starter-photos.mjs --model --only <article-id>
  */
 
 import crypto from 'node:crypto';
@@ -84,6 +89,82 @@ const REJECT_FILE_KEYS = new Map([
   ['asteroid mining (7680749368).jpg', 'off-topic equipment photo'],
 ]);
 
+/**
+ * T-PHOTO2a: visually checked model candidates that break the dinosaur model
+ * safety rules (people/fence/sign in front or open-jaw close-up). Metadata on
+ * Commons did not name these problems, so they stay rejected by file title.
+ */
+const MODEL_REJECT_FILE_KEYS = new Map([
+  [
+    'tyrannosaurus rex model of the natural history museum london.jpg',
+    'open-jaw close-up, not a full-body model',
+  ],
+  [
+    'tyrannosaurus model at nhm.jpg',
+    'open-jaw museum model, not a calm full-body view',
+  ],
+  [
+    'tyrannosaurus model, dino parque, lourinhã, portugal julesvernex2.jpg',
+    'outdoor park model with open jaw and tree blocking it',
+  ],
+  [
+    'tyrannosaurus reconstruction - muja.jpg',
+    'outdoor model with open jaw and sign',
+  ],
+  [
+    'tyrannosaurus limbs biomechanical model.png',
+    'digital scientific model, not a museum display',
+  ],
+  [
+    'tyrannosaurus floating model.png',
+    'digital floating model, not a museum display',
+  ],
+  [
+    'tyrannosaurus rex model of the natural history museum 2026-09-03.jpg',
+    'people and a barrier in front of the model',
+  ],
+  [
+    'tyrannosaurus model dinosaur valley state park texas 2023.jpg',
+    'fence in front of the model',
+  ],
+  [
+    'tyrannosaurus rex - geograph.org.uk - 1545485.jpg',
+    'fence in front of the model',
+  ],
+  [
+    'life-size t. rex - geograph.org.uk - 4325121.jpg',
+    'person in front and open-jaw close-up',
+  ],
+  [
+    'model of a tyrannosaurus rex, 1936.jpg',
+    'people standing in front of the model',
+  ],
+  [
+    'tyrannosaurus rex, expo dinosaurios 2023 - a740970.jpg',
+    'open-jaw close-up and signs',
+  ],
+  [
+    'tyrannosaurus rex, expo dinosaurios 2023 - a740976.jpg',
+    'other model and open jaw in front',
+  ],
+  [
+    'tyrannosaurus rex, expo dinosaurios 2023 - a740966.jpg',
+    'rope barrier in front of the model',
+  ],
+  [
+    'tyrannosaurus rex, expo dinosaurios 2023 - a740998.jpg',
+    'rope barrier and signs in front of the model',
+  ],
+  [
+    'tyrannosaurus rex a74002320250204.jpg',
+    'people, barriers and signs in front of the model',
+  ],
+  [
+    'tyrannosaurus rex juvenil a74002620250204.jpg',
+    'barrier and sign in front of the model',
+  ],
+]);
+
 /** Round space objects are center-padded onto black, never cropped (CONTENT_RULES section 8). */
 const ROUND_SPACE_IDS = new Set([
   'sun',
@@ -100,6 +181,7 @@ const ONLY_INDEX = process.argv.indexOf('--only');
 const ONLY_ID = ONLY_INDEX >= 0 ? process.argv[ONLY_INDEX + 1] : null;
 const REFRESH = process.argv.includes('--refresh');
 const EXTRA_MODE = process.argv.includes('--extra');
+const MODEL_MODE = process.argv.includes('--model');
 
 /**
  * T-PHOTO1a-2: owner-curated extra photo titles for the first stories with
@@ -369,6 +451,91 @@ const REJECT_TEXT_PATTERNS = [
   [/\b(museum label|scale bar|text-heavy|infographic|screenshot)\b/i, 'text-heavy image'],
 ];
 
+/**
+ * T-PHOTO2a: Dinosaurs main photos should be calm, full-body, museum-quality
+ * life-size models or museum reconstructions. These gates reject toy-like or
+ * theme-park figures, cartoons/drawings/renders, people or fences in front,
+ * signs as the main thing, open-jaw shots and close-up or partial views.
+ */
+function inspectModelRejectReason(meta, key) {
+  if (MODEL_REJECT_FILE_KEYS.has(key)) return MODEL_REJECT_FILE_KEYS.get(key);
+  const title = cleanFileTitle(meta.fileTitle).toLowerCase();
+  const haystack = [
+    title,
+    meta.description || '',
+    (meta.categories || []).join(' '),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  if (
+    /\b(toy|toys|toy[- ]?like|lego|legos|plush|stuffed|action figures?|figurines?|dolls?|playmobil|funko|papier[- ]?mache|inflatable|balloons?|mascot|costume|puppet|mini[- ]?golf|adventure golf|amusement|theme park|carnival|funfair)\b/.test(
+      haystack,
+    ) ||
+    /\binaccurate dinosaur(?: models?| restorations?)?\b/.test(haystack)
+  ) {
+    return 'toy-like, inaccurate or theme-park model';
+  }
+  if (
+    /\b(cartoon|cartoony|comic|toon|chibi|kawaii|drawn|drawing|drawings|sketch|sketches|illustration|illustrations|painting|paintings|paleoart|paleo-art|artist'?s impression|life reconstruction|life restoration|life restorations?|3d|3-d|render|rendered|cgi|computer[- ]generated|digital art|digital reconstruction|vector|pixel art|animation|animated|film still|movie|video game|game asset)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'cartoon, drawn or digital model';
+  }
+  if (
+    /\b(people|person|persons|visitor|visitors|tourist|tourists|crowd|crowds|child|children|kid|kids|toddler|toddlers|boy|boys|girl|girls|man|men|woman|women|family|families|guest|guests|onlooker|onlookers|spectator|spectators|school group|someone)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'people in front of the model';
+  }
+  if (
+    /\b(fence|fences|fencing|railing|railings|guardrail|guardrails|barrier|barriers|barred|stanchion|stanchions|rope|ropes|behind glass|glass case|display case|cage|caged|enclosure)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'fence or barrier in front of the model';
+  }
+  if (
+    /\b(sign|signs|signage|signboard|signboards|placard|placards|plaque|plaques|notice|noticeboard|information board|info board|interpretive sign|label|labels|billboard|poster|posters|banner|banners|advertisement|advertising|ticket booth)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'sign or label is the main thing';
+  }
+  if (
+    /\b(open[- ]?jaws?|open[- ]?jawed|open[- ]?mouth|open[- ]?mouthed|mouth open|jaws? open|roaring|roars?|snarling|snarls?|baring|bared|gaping|gape|gnashing)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'open-jaw view, not a calm model';
+  }
+  if (
+    /\b(close[- ]?up|closeup|macro|headshot|head[- ]?shot|portrait|detail shot)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'close-up, not a full-body model';
+  }
+  if (
+    /\b(skull|skulls|head|heads|jaw|jaws|teeth|tooth|claw|claws|skeleton|skeletons|bone|bones|fossil|fossils)\b/.test(
+      title,
+    )
+  ) {
+    return 'partial view, not a full-body model';
+  }
+  const physical =
+    /\b(models?|life[- ]?size|replica|statue|sculpture|animatronic)\b/.test(
+      haystack,
+    ) ||
+    (/\breconstruction\b/.test(haystack) &&
+      /\b(museum|exhibit|display|gallery)\b/.test(haystack) &&
+      !/\blife reconstruction\b/.test(haystack));
+  if (!physical) return 'not a physical model or museum reconstruction';
+  return null;
+}
+
 function inspectRejectReason(meta, article, options = {}) {
   const title = cleanFileTitle(meta.fileTitle);
   const key = normalizeFileKey(meta.fileTitle);
@@ -396,6 +563,10 @@ function inspectRejectReason(meta, article, options = {}) {
     return `unsupported file type (${path.extname(title).slice(1)})`;
   }
   if (/\.svg$/i.test(meta.descriptionUrl || '')) return 'SVG file';
+  if (options.model) {
+    const modelReason = inspectModelRejectReason(meta, key);
+    if (modelReason) return modelReason;
+  }
 
   for (const [pattern, reason] of REJECT_TEXT_PATTERNS) {
     const match = haystack.match(pattern);
@@ -559,6 +730,7 @@ function buildCandidate(meta, sourceType, article, options = {}) {
     author: authorText(meta),
     licenseInfo: null,
     aspect: meta.width && meta.height ? meta.width / meta.height : null,
+    model: Boolean(options.model),
     outcome: 'pending',
     reason: '',
   };
@@ -768,6 +940,17 @@ function searchScore(candidate) {
   if (candidate.aspect && candidate.aspect > 2.5) score -= 12;
   if (candidate.description) score += 2;
   if (/nasa/i.test(candidate.author)) score += 4;
+  if (candidate.model) {
+    const modelText =
+      `${candidate.fileTitle} ${candidate.description} ${candidate.categories.join(' ')}`.toLowerCase();
+    if (/\b(natural history museum|museum|smithsonian|royal tyrrell|field museum|american museum)\b/.test(modelText)) {
+      score += 25;
+    }
+    if (/\blife[- ]?size\b/.test(modelText)) score += 8;
+    if (/\b(park|state park|dino\s*park|dinopark|outdoor|garden|expo|exhibition|convention|comic con|fair|festival|mall|golf|zoo)\b/.test(modelText)) {
+      score -= 30;
+    }
+  }
   if (typeof candidate.searchRank === 'number') {
     score += Math.max(0, 18 - candidate.searchRank * 1.2);
   }
@@ -1552,6 +1735,325 @@ async function pickExtrasForArticle(article, packArticle, attribution, usedStems
   return { action: note.action, photos, entries, notes: note };
 }
 
+const MODEL_BONES_CAPTION = 'Its real bones in a museum';
+
+/** Dinosaur model searches: life-size models and museum reconstructions only. */
+function modelQueriesFor(article) {
+  const name = String(article.en_wiki || article.title || '').trim();
+  return [`${name} model`, `${name} life-size`, `${name} reconstruction`];
+}
+
+function attributionLooksLikeModel(entry) {
+  const title = entry?.title || '';
+  if (
+    /\b(skeleton|skeletal|fossil|fossils|bone|bones|skull|skulls|jaw|jaws|holotype)\b/i.test(
+      title,
+    )
+  ) {
+    return false;
+  }
+  return /\b(model|life[- ]?size|replica|statue|sculpture|reconstruction|animatronic)\b/i.test(
+    title,
+  );
+}
+
+/**
+ * T-PHOTO2a: pick a calm, full-body museum-quality model for a Dinosaurs
+ * story. On success the model becomes `<id>.webp`, the old skeleton plate is
+ * copied to `<id>-2.webp` as the first `more_photos` item with its credit kept,
+ * and both thumbnails are rewritten. When nothing passes, keep the skeleton.
+ */
+async function pickModelForArticle(
+  article,
+  packArticle,
+  attribution,
+  usedStems,
+) {
+  const mainFile = `${article.id}.webp`;
+  const skeletonFile = `${article.id}-2.webp`;
+  const mainIndex = attribution.findIndex(
+    (entry) =>
+      entry?.article === article.id &&
+      path.basename(entry.file || '') === mainFile,
+  );
+  const mainEntry = mainIndex >= 0 ? attribution[mainIndex] : null;
+  const skeletonIndex = attribution.findIndex(
+    (entry) =>
+      entry?.article === article.id &&
+      path.basename(entry.file || '') === skeletonFile,
+  );
+  if (mainEntry && attributionLooksLikeModel(mainEntry) && skeletonIndex >= 0) {
+    return { action: 'kept-model', photos: [], entries: [], notes: null };
+  }
+  if (!mainEntry) {
+    return {
+      action: 'skipped',
+      photos: [],
+      entries: [],
+      notes: null,
+      reason: 'missing main attribution entry',
+    };
+  }
+  const existingExtras = attribution.filter(
+    (entry) =>
+      entry?.article === article.id &&
+      path.basename(entry.file || '') !== mainFile,
+  );
+  const existingMore = Array.isArray(packArticle.more_photos)
+    ? packArticle.more_photos
+    : [];
+  if (existingExtras.length > 0 || existingMore.length > 0) {
+    return {
+      action: 'skipped',
+      photos: [],
+      entries: [],
+      notes: null,
+      reason: 'story already has extra photos',
+    };
+  }
+
+  const queries = modelQueriesFor(article);
+  const candidateLog = [];
+  const seen = new Set();
+  const candidates = [];
+  for (const query of queries) {
+    searchRequests += 1;
+    let pages = [];
+    try {
+      pages = await commonsSearchWithRetry(article, query);
+    } catch (error) {
+      console.warn(`Model search failed for ${article.id}: ${error.message}`);
+      candidateLog.push({
+        sourceType: 'commons-model',
+        searchQuery: query,
+        outcome: 'fail',
+        reason: `search failed: ${error.message}`,
+      });
+      continue;
+    }
+    for (let rank = 0; rank < pages.length; rank += 1) {
+      const candidate = candidateFromSearchPage(pages[rank], article, {
+        model: true,
+        sourceType: 'commons-model',
+      });
+      if (!candidate) continue;
+      candidate.articleId = article.id;
+      candidate.searchRank = rank;
+      candidate.searchQuery = query;
+      if (seen.has(candidate.key)) continue;
+      seen.add(candidate.key);
+      candidates.push(candidate);
+      candidateLog.push({
+        sourceType: candidate.sourceType,
+        fileTitle: cleanFileTitle(candidate.fileTitle),
+        author: candidate.author,
+        license: candidate.licenseInfo?.license || '',
+        outcome: candidate.outcome,
+        reason: candidate.reason,
+        searchQuery: query,
+      });
+    }
+  }
+
+  const passing = candidates.filter(
+    (candidate) =>
+      candidate.outcome === 'pass' &&
+      !usedStems.has(stemKey(candidate.fileTitle)),
+  );
+  const pick = sortCandidates(passing)[0] || null;
+  const baseNote = {
+    article: article.id,
+    title: article.title,
+    pickedAt: new Date().toISOString(),
+    queries,
+    candidates: candidateLog.slice(0, 30),
+  };
+  if (!pick) {
+    const note = {
+      ...baseNote,
+      action: 'no-model',
+      passing: passing.length,
+    };
+    writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}-model.json`), note);
+    return {
+      action: 'no-model',
+      photos: [],
+      entries: [],
+      notes: note,
+      reason: 'no model passed the rights and safety gates',
+    };
+  }
+
+  const oldMainPath = path.join(ARTICLES_DIR, mainFile);
+  const skeletonPath = path.join(ARTICLES_DIR, skeletonFile);
+  try {
+    if (!fs.existsSync(oldMainPath)) {
+      throw new Error(`old main plate ${mainFile} is missing`);
+    }
+    const imageBuffer = await downloadImage(pick, article);
+    const renderMode = renderModeFor(article, pick);
+    const encoded = await encodePlate(imageBuffer, pick.mime, renderMode);
+    fs.copyFileSync(oldMainPath, skeletonPath);
+    await writeThumbForPhoto(skeletonPath);
+    fs.writeFileSync(oldMainPath, encoded.buffer);
+    await writeThumbForPhoto(oldMainPath);
+
+    const entry = buildAttributionEntry(
+      article,
+      pick,
+      { ...renderMode, quality: encoded.quality },
+      mainFile,
+    );
+    if (encoded.bytes > MAX_BYTES) {
+      entry.notes += ' Over 150 KB after quality reduction.';
+    }
+    const skeletonEntry = {
+      ...mainEntry,
+      article: article.id,
+      file: `public/media/articles/${skeletonFile}`,
+    };
+    attribution.splice(mainIndex, 1, entry, skeletonEntry);
+    usedStems.add(stemKey(entry.title));
+
+    const skeletonAlt =
+      (typeof packArticle.photoAlt === 'string' &&
+        packArticle.photoAlt.trim()) ||
+      `A ${article.title} skeleton in a museum`;
+    const skeletonItem = {
+      file: skeletonFile,
+      alt: skeletonAlt,
+      caption: MODEL_BONES_CAPTION,
+    };
+    packArticle.more_photos = [skeletonItem];
+
+    const note = {
+      ...baseNote,
+      action: 'picked-model',
+      chosen: {
+        file: mainFile,
+        fileTitle: cleanFileTitle(pick.fileTitle),
+        author: pick.author,
+        license: pick.licenseInfo.license,
+        source: pick.descriptionUrl,
+        width: pick.width,
+        height: pick.height,
+        mode: renderMode.mode,
+        quality: encoded.quality,
+        bytes: encoded.bytes,
+      },
+      skeleton: {
+        file: skeletonFile,
+        title: skeletonEntry.title,
+        alt: skeletonAlt,
+        caption: MODEL_BONES_CAPTION,
+      },
+    };
+    writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}-model.json`), note);
+    return {
+      action: 'picked-model',
+      photos: [skeletonItem],
+      entries: [entry, skeletonEntry],
+      notes: note,
+    };
+  } catch (error) {
+    const note = {
+      ...baseNote,
+      action: 'failed',
+      error: error.message,
+    };
+    writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}-model.json`), note);
+    return {
+      action: 'failed',
+      photos: [],
+      entries: [],
+      notes: note,
+      reason: error.message,
+    };
+  }
+}
+
+async function runModelMode(manifest) {
+  const articles = manifest.starter_articles;
+  ensureDir(PHOTO_CACHE_DIR);
+  ensureDir(SEARCH_CACHE_DIR);
+  ensureDir(DOWNLOAD_CACHE_DIR);
+  ensureDir(ARTICLES_DIR);
+
+  const attribution = readJson(ATTRIBUTION_PATH);
+  if (!Array.isArray(attribution)) {
+    throw new Error(`Could not read ${ATTRIBUTION_PATH}`);
+  }
+  const pack = readJson(PACK_ARTICLES_PATH);
+  const packArticles = Array.isArray(pack) ? pack : pack?.articles;
+  if (!Array.isArray(packArticles)) {
+    throw new Error(`No pack articles found in ${PACK_ARTICLES_PATH}`);
+  }
+  const packById = new Map(
+    packArticles
+      .filter((article) => article?.id)
+      .map((article) => [article.id, article]),
+  );
+  const usedStems = new Set(
+    attribution
+      .filter((entry) => entry?.title)
+      .map((entry) => stemKey(entry.title)),
+  );
+
+  let attributionChanged = false;
+  let packChanged = false;
+  let processed = 0;
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  try {
+    for (const article of articles) {
+      if (ONLY_ID && article.id !== ONLY_ID) continue;
+      if (article.category !== 'dinosaurs') continue;
+      processed += 1;
+      const packArticle = packById.get(article.id);
+      if (!packArticle) {
+        console.warn(`No pack article found for ${article.id}`);
+        continue;
+      }
+      const outcome = await pickModelForArticle(
+        article,
+        packArticle,
+        attribution,
+        usedStems,
+      );
+      if (outcome.action === 'picked-model') {
+        attributionChanged = true;
+        packChanged = true;
+      }
+      let label = outcome.action;
+      if (outcome.action === 'picked-model') {
+        label = `${outcome.notes.chosen.fileTitle} (skeleton moved to ${article.id}-2.webp)`;
+      } else if (outcome.reason) {
+        label = `${outcome.action} (${outcome.reason})`;
+      }
+      console.log(`[${outcome.action.toUpperCase()}] ${article.id}: ${label}`);
+    }
+  } finally {
+    await browser.close();
+    browser = null;
+  }
+
+  if (attributionChanged) writeJson(ATTRIBUTION_PATH, attribution);
+  if (packChanged) writeJson(PACK_ARTICLES_PATH, pack);
+
+  console.log('');
+  console.log('WonderBook dinosaur model photo picker');
+  console.log(
+    `Dinosaurs processed: ${processed}, attribution updated: ${attributionChanged ? 'yes' : 'no'}, story extras updated: ${packChanged ? 'yes' : 'no'}`,
+  );
+  console.log(
+    `Network this run: ${apiRequests} requests (${searchRequests} searches, ${downloads} image downloads)`,
+  );
+  if (ONLY_ID && processed === 0) {
+    console.warn(`No Dinosaurs story found for --only ${ONLY_ID}`);
+    process.exitCode = 1;
+  }
+}
+
 async function runExtraMode(manifest) {
   const articles = manifest.starter_articles;
   ensureDir(PHOTO_CACHE_DIR);
@@ -1723,6 +2225,11 @@ async function main() {
   ensureDir(photoCacheDir());
   ensureDir(SEARCH_CACHE_DIR);
   ensureDir(DOWNLOAD_CACHE_DIR);
+
+  if (MODEL_MODE) {
+    await runModelMode(manifest);
+    return;
+  }
 
   if (EXTRA_MODE) {
     await runExtraMode(manifest);

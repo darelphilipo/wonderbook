@@ -449,12 +449,53 @@ test.describe('WonderBook explore feature', () => {
       .click();
     const dialog = page.getByRole('dialog', { name: rex.title });
     await expect(dialog).toBeVisible();
-    await expect(
-      dialog.locator('[data-reader-photo="tyrannosaurus-rex"]'),
-    ).toBeVisible();
+    const rexHero = dialog.locator(
+      '[data-reader-photo="tyrannosaurus-rex"]',
+    );
+    await expect(rexHero).toBeVisible();
+    const rexAlt = rex.photoAlt ?? '';
+    expect(rexAlt.length).toBeGreaterThan(0);
+    await expect(rexHero).toHaveAttribute('alt', rexAlt);
+    expect(
+      await rexHero.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0;
+      }),
+    ).toBe(true);
     await expect(dialog.locator('[data-reader-eyebrow]')).toHaveText(
       copy.explore.categories.dinosaurs,
     );
+
+    // T-PHOTO2a: when a model photo became the hero, the old skeleton waits
+    // first in the More photos strip, with its loaded thumbnail and caption.
+    const rexExtras = rex.more_photos ?? [];
+    if (rexExtras.length > 0) {
+      const strip = dialog.locator('[data-reader-more-photos]');
+      await expect(strip).toBeVisible();
+      const thumbs = strip.locator('[data-more-photo]');
+      await expect(thumbs).toHaveCount(rexExtras.length);
+      const skeleton =
+        rexExtras.find((photo) =>
+          /skeleton|bones/i.test(`${photo.alt} ${photo.caption}`),
+        ) ?? rexExtras[0];
+      const skeletonThumb = strip.locator(
+        `[data-more-photo="${skeleton.file}"]`,
+      );
+      await expect(skeletonThumb).toBeVisible();
+      await expect(skeletonThumb.locator('img')).toHaveAttribute(
+        'alt',
+        skeleton.alt,
+      );
+      expect(
+        await skeletonThumb.locator('img').evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(
+        strip.locator('[data-more-photo-caption]').first(),
+      ).toHaveText(skeleton.caption);
+    }
 
     await page.goBack();
     await expect(dialog).toBeHidden();

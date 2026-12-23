@@ -76,5 +76,12 @@
   "scholarBody": "Tyrannosaurus rex was a large theropod dinosaur that lived in western North America about 68 to 66 million years ago, on an island continent called Laramidia. Paleontologists estimate that adults reached approximately 12 meters in length, stood roughly 4 meters tall at the head, and weighed approximately 8.8 tonnes. It walked on two powerful hind legs and balanced its huge head with a long, heavy tail. Its arms were short but strong, and each hand had two clawed fingers.\n\nThe skull of T. rex was massive, with a narrow snout and eyes that faced forward. Its jaws held thick, curved teeth, and the largest tooth found was about 30 centimeters long. Its bite was twice as strong as a hippo bite, three times as strong as a crocodile bite, and four times as strong as a lion bite. With this bite, it could break the bones of smaller dinosaurs. Most paleontologists now think T. rex was a hunter that also ate meat it found along the way.\n\nMore than 30 T. rex skeletons have been found. The most complete, named Sue, was discovered in 1990 and is about 12 meters long. Another skeleton, named Scotty, may be the largest known. T. rex vanished in the Cretaceous extinction, which wiped out half of all species on Earth. Its fossil bones are among the most famous in the world, and its skeletons draw crowds to museums.",
   "mystery": "How did Tyrannosaurus rex use its tiny arms? Scientists have clever ideas, but they still do not agree on what those short arms were really for.",
   "size_it_up": "Tyrannosaurus rex was about 12 meters long, about as long as a school bus.",
-  "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb."
+  "weird_but_true": "Tyrannosaurus rex bones had tiny air spaces inside, like a honeycomb.",
+  "more_photos": [
+    {
+      "file": "tyrannosaurus-rex-2.webp",
+      "alt": "A Tyrannosaurus rex skeleton standing in a museum hall",
+      "caption": "Its real bones in a museum"
+    }
+  ]
 }
