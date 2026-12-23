@@ -25,9 +25,9 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Every modal, lightbox, article view, or sub-view must integrate with `useOverlayHistory` so pressing Android/Browser Back steps back one level cleanly instead of exiting the app.
    - Every feature adding an overlay/sub-view must include a `page.goBack()` Playwright assertion.
 6. **Parents' Corner & Kid Mode Separation (Strict Parental Gate):**
-   - **First Launch:** 1-time Parent Setup screen for reading level & setup -> *"Hand to Kid"*. Any purchase/upgrade button must pass through the **Birth-Year or Math Gate** first.
+   - **First Launch:** 1-time Parent Setup screen for reading level & setup -> *"Hand to Kid"*. Any purchase/upgrade button must pass through the **Parent Gate** first.
    - **Kid Mode:** Zero padlocks, zero buy prompts, zero nags, zero clickable external URLs, and **zero Play In-App Review prompts**.
-   - **Parents' Corner:** Protected by a **Birth-Year or Math Gate** (never press-and-hold). Holds Expansion Packs, Restore Purchases, Play In-App Review trigger, Daily Reading Log, 15/30/45m Screen-Time Timer, "Read Myself Only" toggle, Profile Add/Edit/Delete, Local Data Reset, Privacy Policy link, and CC BY-SA 4.0 Attribution.
+   - **Parents' Corner:** Protected by a **Parent Gate**: a 4-digit parent PIN, or the math sum when no PIN is set or it is forgotten, never the phone lock code (never press-and-hold). Holds Expansion Packs, Restore Purchases, Play In-App Review trigger, Daily Reading Log, 15/30/45m Screen-Time Timer, "Read Myself Only" toggle, Profile Add/Edit/Delete, Local Data Reset, Privacy Policy link, and CC BY-SA 4.0 Attribution.
 7. **Commercial-Safe Content & Media Rules (`CONTENT_RULES.md`):**
    - Any task touching articles, photos, or Sound Lab audio (`T14a`, `T14b`, `T7`, `T-LEARN1`) MUST read and follow `CONTENT_RULES.md` and `content/manifest.json`.
    - Strictly allowlist `CC0`, `Public Domain`, `CC BY`, and `CC BY-SA` (hard-reject `NC`/`ND`/AI-generated media), enforce zero em dashes and readability bounds, and wire `scripts/validate-content.mjs` into `npm run build` as a hard QA gate.
