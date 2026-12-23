@@ -7,10 +7,17 @@ import {
   type FormEvent,
 } from 'react';
 import { ArrowLeft } from '@phosphor-icons/react';
-import { copy, format } from '../i18n';
+import { copy } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
+import {
+  ParentGateForm,
+  createChallenge,
+  type Challenge,
+  type GateMode,
+} from './ParentGateForm';
+import { ParentPinPanel } from './ParentPinPanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ScreenTimePanel } from './ScreenTimePanel';
 import {
@@ -22,8 +29,10 @@ import {
 import {
   LOCKOUT_MS,
   clearGateState,
+  hasPin,
   loadGateState,
   saveGateState,
+  verifyPin,
 } from '../storage/gate';
 import { clearAllWonderBookData } from '../storage/reset';
 import type { ScreenTimeLimit } from '../storage/screenTime';
@@ -35,20 +44,6 @@ const CreditsPanel = lazy(() =>
     default: module.CreditsPanel,
   })),
 );
-
-type Challenge = {
-  a: number;
-  b: number;
-  answer: number;
-};
-
-function createChallenge(): Challenge {
-  // Two-digit x two-digit multiplication (16-29 x 12-19) is hard enough for
-  // young kids to need a grown-up's help, while staying quick for adults.
-  const a = 16 + Math.floor(Math.random() * 14);
-  const b = 12 + Math.floor(Math.random() * 8);
-  return { a, b, answer: a * b };
-}
 
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
@@ -92,6 +87,9 @@ export function ParentsGate({
   onScreenLimitChange,
   onLocalReset,
 }: ParentsGateProps) {
+  const [mode, setMode] = useState<GateMode>(() =>
+    hasPin() ? 'pin' : 'sum',
+  );
   const [challenge, setChallenge] = useState<Challenge>(createChallenge);
   const [value, setValue] = useState('');
   const [wrongAttempt, setWrongAttempt] = useState(false);
@@ -116,6 +114,7 @@ export function ParentsGate({
   const [attributionOpen, setAttributionOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const keepDataRef = useRef<HTMLButtonElement>(null);
+  const verifyingRef = useRef(false);
 
   const locked = lockedUntil !== null;
 
@@ -187,14 +186,25 @@ export function ParentsGate({
     onLocalReset();
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (locked) return;
-    // T-FIX50: an empty answer (for example Enter with nothing typed) never
-    // counts as a wrong try toward the 30 second rest.
+    if (locked || verifyingRef.current) return;
+    // T-FIX50: an empty or short answer (for example Enter with nothing typed)
+    // never counts as a wrong try toward the 30 second rest.
     const answer = value.trim();
     if (answer === '') return;
-    if (Number(answer) === challenge.answer) {
+
+    let correct = false;
+    if (mode === 'pin') {
+      if (!/^\d{4}$/.test(answer)) return;
+      verifyingRef.current = true;
+      correct = await verifyPin(answer);
+      verifyingRef.current = false;
+    } else {
+      correct = Number(answer) === challenge.answer;
+    }
+
+    if (correct) {
       setWrongAttempt(false);
       setWrongTries(0);
       clearGateState();
@@ -220,6 +230,16 @@ export function ParentsGate({
     setWrongTries(tries);
     saveGateState({ wrongAttempts: tries, lockedUntil: 0 });
     inputRef.current?.focus();
+  };
+
+  const switchToSum = () => {
+    if (locked) return;
+    playSound('tap');
+    void hapticTap();
+    setMode('sum');
+    setValue('');
+    setWrongAttempt(false);
+    setChallenge(createChallenge());
   };
 
   return (
@@ -339,6 +359,8 @@ export function ParentsGate({
 
               <p className="parents-prefs__saved">{copy.parents.saved}</p>
             </div>
+
+            <ParentPinPanel />
 
             <ReadingLogPanel />
 
@@ -531,59 +553,18 @@ export function ParentsGate({
             <p className="overlay__subtitle" id="parents-subtitle">
               {copy.parents.subtitle}
             </p>
-            <form
-              className="gate"
-              data-gate-locked={locked}
+            <ParentGateForm
+              mode={mode}
+              challenge={challenge}
+              value={value}
+              locked={locked}
+              lockSeconds={lockSeconds}
+              wrongAttempt={wrongAttempt}
+              inputRef={inputRef}
+              onChange={setValue}
               onSubmit={handleSubmit}
-            >
-              <label className="gate__label" htmlFor="parents-answer">
-                {format(copy.parents.question, {
-                  a: challenge.a,
-                  b: challenge.b,
-                })}
-              </label>
-              <input
-                ref={inputRef}
-                id="parents-answer"
-                className="gate__input"
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                autoComplete="off"
-                placeholder={copy.parents.answerPlaceholder}
-                disabled={locked}
-                aria-describedby={
-                  locked || wrongAttempt ? 'parents-error' : undefined
-                }
-                value={value}
-                onChange={(event) =>
-                  setValue(event.target.value.replace(/[^0-9]/g, ''))
-                }
-              />
-              {locked ? (
-                <p
-                  className="gate__error"
-                  id="parents-error"
-                  role="status"
-                  data-gate-lock-message
-                >
-                  {format(copy.parents.locked, { seconds: lockSeconds })}
-                </p>
-              ) : (
-                wrongAttempt && (
-                  <p className="gate__error" id="parents-error" role="alert">
-                    {copy.parents.wrong}
-                  </p>
-                )
-              )}
-              <button
-                type="submit"
-                className="wb-btn wb-btn--gold gate__submit"
-                disabled={locked || value.trim() === ''}
-              >
-                {copy.parents.submit}
-              </button>
-            </form>
+              onForgotPin={switchToSum}
+            />
           </>
         )}
     </Modal>

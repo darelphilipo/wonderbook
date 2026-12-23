@@ -28,6 +28,70 @@
   line-height: 1.4;
 }
 
+/* ---------- Parents' Corner: parent PIN ---------- */
+
+.parents-pin {
+  margin-top: 22px;
+  padding: 14px;
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+}
+
+.parents-pin__title {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.parents-pin__body,
+.parents-pin__status,
+.parents-pin__hint {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.parents-pin__hint {
+  margin-top: 0;
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.parents-pin__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.parents-pin__label {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.parents-pin__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.parents-pin__button,
+.gate__forgot {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font-size: var(--text-sm);
+}
+
+.gate__forgot {
+  margin-top: -4px;
+}
+
 /* ---------- Parents' Corner: daily reading log + screen-time timer ---------- */
 
 .parents-log,

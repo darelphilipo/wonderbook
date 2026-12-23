@@ -28,6 +28,19 @@ const visibleBadgeTotal = BADGE_RULES.filter(
     rule.metric !== 'stories' || (rule.goal ?? 0) <= FULL_STORIES.length,
 ).length;
 
+/** Builds the same salted SHA-256 PIN record the app stores (T-PIN1a). */
+async function pinRecord(pin: string): Promise<string> {
+  const salt = '00112233445566778899aabbccddeeff';
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(`${salt}:${pin}`),
+  );
+  const hash = Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
+  return JSON.stringify({ salt, hash });
+}
+
 test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
@@ -896,6 +909,274 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('parent PIN can be set, stored as a hash, and unlocks Parents Corner', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const dialog = await unlockParents(page);
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+
+    const panel = dialog.locator('[data-parents-pin]');
+    await expect(panel).toBeVisible();
+    const setButton = panel.locator('[data-parents-pin-set]');
+    expect((await setButton.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    await setButton.click();
+
+    const newPin = panel.locator('#parents-pin-new');
+    const confirmPin = panel.locator('#parents-pin-confirm');
+    const save = panel.locator('[data-parents-pin-save]');
+    await expect(newPin).toHaveAttribute('type', 'password');
+    await expect(confirmPin).toHaveAttribute('type', 'password');
+    expect((await newPin.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    expect((await save.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    await expect(save).toBeDisabled();
+
+    // Save stays off until both fields have the same 4 digits.
+    await newPin.fill('4826');
+    await expect(save).toBeDisabled();
+    await confirmPin.fill('4827');
+    await expect(save).toBeDisabled();
+    await expect(panel).toContainText(copy.parents.pinMismatch);
+    await confirmPin.fill('4826');
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(panel.locator('[data-parents-pin-status="saved"]')).toHaveText(
+      copy.parents.pinSaved,
+    );
+    await expect(panel.locator('[data-parents-pin-change]')).toBeVisible();
+    await expect(panel.locator('[data-parents-pin-remove]')).toBeVisible();
+
+    // Saved value is a salted hash, never the plain digits.
+    const raw = await page.evaluate(() =>
+      window.localStorage.getItem('wonderbook.pin.v1'),
+    );
+    expect(raw).not.toBeNull();
+    expect(raw!).not.toContain('4826');
+    const record = JSON.parse(raw!);
+    expect(Object.keys(record).sort()).toEqual(['hash', 'salt']);
+    expect(record.salt).toMatch(/^[0-9a-f]{32}$/);
+    expect(record.hash).toMatch(/^[0-9a-f]{64}$/);
+
+    // Back closes Parents' Corner; reopening asks for the PIN.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    await expect(dialog).toBeVisible();
+    const input = dialog.locator('#parents-answer');
+    await expect(input).toHaveAttribute('type', 'password');
+    await expect(dialog.locator('.gate__label')).toHaveText(
+      copy.parents.pinPrompt,
+    );
+    await expect(dialog.locator('[data-parents-prefs]')).toHaveCount(0);
+
+    // Back closes the locked gate without unlocking it.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-parents-prefs]')).toHaveCount(0);
+
+    // Short or empty PIN never submits or counts as a wrong try.
+    const form = dialog.locator('form.gate');
+    const submit = dialog.getByRole('button', { name: copy.parents.submit });
+    await input.fill('12');
+    await expect(submit).toBeDisabled();
+    await form.evaluate((node) => {
+      node.dispatchEvent(
+        new Event('submit', { bubbles: true, cancelable: true }),
+      );
+    });
+    await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    await expect(dialog.getByRole('alert')).toHaveCount(0);
+
+    // The right PIN opens Parents' Corner.
+    await input.fill('4826');
+    await submit.click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(dialog.locator('[data-parents-pin]')).toBeVisible();
+  });
+
+  test('PIN and sum share three tries, the 30 second rest and Forgot PIN', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    const record = await pinRecord('4826');
+    await page.addInitScript((value) => {
+      window.localStorage.setItem('wonderbook.pin.v1', value);
+    }, record);
+    await page.goto('/');
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+
+    const form = dialog.locator('form.gate');
+    const input = dialog.locator('#parents-answer');
+    const submit = dialog.getByRole('button', { name: copy.parents.submit });
+    const storedGate = () =>
+      page.evaluate(() => window.localStorage.getItem('wonderbook.gate.v1'));
+    await expect(input).toHaveAttribute('type', 'password');
+
+    // Two wrong PINs keep the shared count.
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      await input.fill(attempt === 1 ? '1111' : '2222');
+      await submit.click();
+      await expect(dialog.getByRole('alert')).toHaveText(copy.parents.wrongPin);
+      await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    }
+    expect(JSON.parse((await storedGate()) ?? '{}')).toEqual({
+      wrongAttempts: 2,
+      lockedUntil: 0,
+    });
+
+    // Forgot PIN shows the sum without giving extra tries.
+    const forgot = dialog.locator('[data-gate-forgot-pin]');
+    expect((await forgot.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    await forgot.click();
+    await expect(dialog.locator('.gate__label')).toContainText('×');
+    await expect(input).toHaveAttribute('type', 'text');
+    expect(JSON.parse((await storedGate()) ?? '{}')).toEqual({
+      wrongAttempts: 2,
+      lockedUntil: 0,
+    });
+
+    // The third wrong answer, now on the sum, locks both ways for 30s.
+    const question = await dialog.locator('.gate__label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+    await input.fill(String(Number(numbers[1]) * Number(numbers[2]) + 1));
+    await submit.click();
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await expect(input).toBeDisabled();
+    await expect(submit).toBeDisabled();
+    await expect(dialog.locator('[data-gate-lock-message]')).toContainText(
+      '30 seconds',
+    );
+    await expect(dialog.locator('[data-parents-prefs]')).toHaveCount(0);
+
+    // Back and reopen still shows the rest, then it clears after 30 seconds.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await page.clock.fastForward(31_000);
+    await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    await expect(input).toBeEnabled();
+    expect(await storedGate()).toBeNull();
+  });
+
+  test('PIN can be changed, removed, and cleared by local reset', async ({
+    page,
+  }) => {
+    const record = await pinRecord('4826');
+    await page.addInitScript((value) => {
+      window.localStorage.setItem('wonderbook.pin.v1', value);
+    }, record);
+    await page.goto('/');
+
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await trigger.click();
+    await dialog.locator('#parents-answer').fill('4826');
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+
+    // Change PIN asks twice and saves the new one.
+    const panel = dialog.locator('[data-parents-pin]');
+    await panel.locator('[data-parents-pin-change]').click();
+    const newPin = panel.locator('#parents-pin-new');
+    const confirmPin = panel.locator('#parents-pin-confirm');
+    const save = panel.locator('[data-parents-pin-save]');
+    await expect(newPin).toHaveValue('');
+    await newPin.fill('7351');
+    await confirmPin.fill('7351');
+    await save.click();
+    await expect(panel.locator('[data-parents-pin-status="saved"]')).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await trigger.click();
+    await expect(dialog.locator('#parents-answer')).toHaveAttribute(
+      'type',
+      'password',
+    );
+    await dialog.locator('#parents-answer').fill('7351');
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+
+    // Remove PIN brings the math gate back.
+    await panel.locator('[data-parents-pin-remove]').click();
+    await expect(panel.locator('[data-parents-pin-status="removed"]')).toHaveText(
+      copy.parents.pinRemoved,
+    );
+    await expect(panel.locator('[data-parents-pin-set]')).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.pin.v1'),
+      ),
+    ).toBeNull();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await trigger.click();
+    await expect(dialog.locator('.gate__label')).toContainText('×');
+    await expect(dialog.locator('#parents-answer')).toHaveAttribute(
+      'type',
+      'text',
+    );
+
+    // Set one again, then Local Data Reset removes it with every saved key.
+    const question = await dialog.locator('.gate__label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+    await dialog
+      .locator('#parents-answer')
+      .fill(String(Number(numbers[1]) * Number(numbers[2])));
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await panel.locator('[data-parents-pin-set]').click();
+    await panel.locator('#parents-pin-new').fill('2468');
+    await panel.locator('#parents-pin-confirm').fill('2468');
+    await panel.locator('[data-parents-pin-save]').click();
+    await expect(panel.locator('[data-parents-pin-status="saved"]')).toBeVisible();
+
+    await page.locator('[data-parents-reset-button]').click();
+    await page.locator('[data-parents-reset-confirm-button]').click();
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.pin.v1'),
+      ),
+    ).toBeNull();
+  });
+
+  test('broken saved PIN data shows the math gate instead of locking out', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    const trigger = page.getByRole('button', { name: copy.parents.open });
+
+    for (const bad of [
+      '4826',
+      '{"salt":"not-hex","hash":"1234"}',
+      '{"salt":"00112233445566778899aabbccddeeff"}',
+    ]) {
+      await page.evaluate((value) => {
+        window.localStorage.setItem('wonderbook.pin.v1', value);
+      }, bad);
+      await trigger.click();
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('.gate__label')).toContainText('×');
+      await expect(dialog.locator('#parents-answer')).toHaveAttribute(
+        'type',
+        'text',
+      );
+      await page.goBack();
+      await expect(dialog).toBeHidden();
+    }
   });
 
   test('grown-ups re-edit reading level and text size behind the gate', async ({
