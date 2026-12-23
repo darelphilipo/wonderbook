@@ -1406,5 +1406,137 @@
     "source": "https://commons.wikimedia.org/wiki/File:Church_of_light.jpg",
     "shot": "space",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/black-holes-2.webp",
+    "article": "black-holes",
+    "title": "Sag A*.jpg",
+    "author": "EHT Collaboration",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sag_A*.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/black-holes-3.webp",
+    "article": "black-holes",
+    "title": "Black Hole Outflows From Centaurus A.jpg",
+    "author": "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillimetre); NASA/CXC/CfA/R.Kraft et al. (X-ray) Derivative work including grading and crop: Julian Herzog",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Hole_Outflows_From_Centaurus_A.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/voyager-1-2.webp",
+    "article": "voyager-1",
+    "title": "Record is attached to Voyager 1.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Record_is_attached_to_Voyager_1.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/voyager-1-3.webp",
+    "article": "voyager-1",
+    "title": "Voyager 1 reencapsulated.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Voyager_1_reencapsulated.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/international-space-station-2.webp",
+    "article": "international-space-station",
+    "title": "Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210) (cropped).jpg",
+    "author": "NASA/Goddard Space Flight Center",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dramatic_Views_of_Hurricane_Florence_from_the_International_Space_Station_From_9_12_(42828603210)_(cropped).jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/international-space-station-3.webp",
+    "article": "international-space-station",
+    "title": "STS-135 final flyaround of ISS 1.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:STS-135_final_flyaround_of_ISS_1.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/james-webb-telescope-2.webp",
+    "article": "james-webb-telescope",
+    "title": "Critical Deployment of NASA Webb’s Secondary Mirror a Success (48474280047).jpg",
+    "author": "Northrop Grumman",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Critical_Deployment_of_NASA_Webb%E2%80%99s_Secondary_Mirror_a_Success_(48474280047).jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/james-webb-telescope-3.webp",
+    "article": "james-webb-telescope",
+    "title": "HDR JWST Full-scale model (8518333481).jpg",
+    "author": "NASA's James Webb Space Telescope from Greenbelt, MD, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HDR_JWST_Full-scale_model_(8518333481).jpg",
+    "shot": "model",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/europa-ocean-2.webp",
+    "article": "europa-ocean",
+    "title": "PIA19048 realistic color Europa mosaic edited.jpg",
+    "author": "NASA / Jet Propulsion Lab-Caltech / SETI Institute",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:PIA19048_realistic_color_Europa_mosaic_edited.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/europa-ocean-3.webp",
+    "article": "europa-ocean",
+    "title": "Europa Ice Rafts.jpg",
+    "author": "NASA/JPL",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Europa_Ice_Rafts.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/great-wall-2.webp",
+    "article": "great-wall",
+    "title": "2018-10-17-Great Wall of China.jpg",
+    "author": "Pixelwuwu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018-10-17-Great_Wall_of_China.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/great-wall-3.webp",
+    "article": "great-wall",
+    "title": "Great Wall of China crossing hilly terrain, China, ca.1917-1923 (IMP-YDS-RG224-OV1-0000-0010).jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_crossing_hilly_terrain,_China,_ca.1917-1923_(IMP-YDS-RG224-OV1-0000-0010).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

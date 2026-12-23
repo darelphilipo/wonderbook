@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/**
+ * T-PHOTO1c unit checks:
+ *   - render / rendered / 3D model view / artist impression / illustration /
+ *     diagram / CGI files are rejected by the photo gates
+ *   - ordinary photo titles that contain "surrender" still pass
+ *   - no existing attribution record in the app has a rejected title
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { inspectRejectReason } from './pick-starter-photos.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+let failures = 0;
+
+function assert(condition, message) {
+  if (condition) {
+    console.log(`OK: ${message}`);
+  } else {
+    console.error(`FAIL: ${message}`);
+    failures += 1;
+  }
+}
+
+const article = { id: 'sample', category: 'space' };
+
+function metaFor(fileTitle, extra = {}) {
+  return {
+    fileTitle,
+    description: '',
+    categories: [],
+    restrictions: '',
+    mime: 'image/jpeg',
+    descriptionUrl: 'https://commons.wikimedia.org/wiki/File:Sample.jpg',
+    ...extra,
+  };
+}
+
+const rejectedCases = [
+  ['Olympus Mons render.jpg', 'olympus mons render'],
+  ['Mountain rendered in Maya.jpg', 'rendered'],
+  ['Mars 3D model view.jpg', '3D model view'],
+  ['Volcano artist impression.jpg', 'artist impression'],
+  ['Ancient city illustration.jpg', 'illustration'],
+  ['Artist\u2019s impression of a star.jpg', 'curly-apostrophe artist impression'],
+  ['Cutaway diagram of a volcano.png', 'diagram'],
+  ['Lunar base CGI.jpg', 'CGI'],
+  [
+    'Plain title.jpg',
+    'categories include a render',
+    { categories: ['Digital renders of Mars'] },
+  ],
+  [
+    'Plain title.jpg',
+    'description says CGI',
+    { description: 'This picture is a CGI image of a planet' },
+  ],
+];
+
+for (const [title, label, extra] of rejectedCases) {
+  const reason = inspectRejectReason(metaFor(title, extra), article);
+  assert(
+    typeof reason === 'string' && /render|illustration|diagram/i.test(reason),
+    `rejects ${label}: "${title}" (${reason || 'NOT REJECTED'})`,
+  );
+}
+
+const allowedCases = [
+  ['Surrender at Yorktown.jpg', 'surrender in a photo title'],
+  ['Surrender of Lord Cornwallis.jpg', 'surrender subtitle'],
+  ['Blue whale tail fluke.JPG', 'ordinary animal photo'],
+];
+
+for (const [title, label] of allowedCases) {
+  const reason = inspectRejectReason(metaFor(title), article);
+  assert(
+    reason === null || !/render|illustration|diagram/i.test(reason),
+    `allows ${label}: "${title}" (${reason || 'pass'})`,
+  );
+}
+
+// Check every extra already shipped in the app against the new rule.
+const attribution = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'media', 'articles', 'attribution.json'),
+    'utf8',
+  ),
+);
+const attributionFlagged = [];
+for (const record of attribution) {
+  if (!record?.article || !record?.file) continue;
+  const stem = path.basename(record.file);
+  if (stem === `${record.article}.webp`) continue;
+  const reason = inspectRejectReason(
+    metaFor(record.title || '', { description: '', categories: [] }),
+    { id: '__existing_extra__', category: '' },
+  );
+  if (reason) attributionFlagged.push(`${record.file} (${reason})`);
+}
+assert(
+  attributionFlagged.length === 0,
+  `existing extras pass the render check${attributionFlagged.length ? `: ${attributionFlagged.join('; ')}` : ''}`,
+);
+
+if (failures > 0) {
+  console.error(`${failures} check(s) failed`);
+  process.exitCode = 1;
+} else {
+  console.log('All pick-starter-photos checks passed');
+}

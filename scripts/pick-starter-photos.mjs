@@ -201,6 +201,34 @@ const REJECT_FILE_KEYS = new Map([
     'comet halley by pioneer 12 118532main ac86-0107-5.jpg',
     'pixelated false-color heat image, not clear for kids',
   ],
+  [
+    'voyager 1 entering heliosheath region.jpg',
+    'labeled diagram with arrows, not a photo',
+  ],
+  [
+    'voyager 1 entering heliosheath region cat.jpg',
+    'labeled Catalan diagram with arrows, not a photo',
+  ],
+  [
+    'james webb space telescope "pathfinder" backplane\'s path to nasa (14711591550).jpg',
+    'cargo plane with a container, does not show the telescope',
+  ],
+  [
+    'james webb space telescope instrument installation (26613388744).jpg',
+    'close-up of a person in a clean room, not the telescope',
+  ],
+  [
+    'deployment of the secondary mirror boom (17069792135).jpg',
+    'busy clean-room scene with people and a lift, telescope not clear',
+  ],
+  [
+    "the webb telescope's 'golden spider' (7881887874).jpg",
+    'tangled gold foil frame, hard to tell what it is',
+  ],
+  [
+    'webb mirrors on wheels (8003588313).jpg',
+    'wrapped container with workers, not the gold mirrors',
+  ],
 ]);
 
 /**
@@ -368,6 +396,81 @@ const EXTRA_PICKS = {
         'Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale 4.jpg',
       alt: 'A platypus swimming in shallow water shows its bill and tail',
       caption: 'A close look at a platypus',
+    },
+  ],
+  'black-holes': [
+    {
+      fileTitle: 'Sag A*.jpg',
+      alt: 'A glowing orange ring of gas around a dark center, the black hole Sagittarius A*',
+      caption: 'Sagittarius A* seen by the Event Horizon Telescope',
+    },
+    {
+      fileTitle: 'Black Hole Outflows From Centaurus A.jpg',
+      alt: 'The galaxy Centaurus A with a bright center and an orange jet of material',
+      caption: 'Jets powered by the black hole in Centaurus A',
+    },
+  ],
+  'voyager-1': [
+    {
+      fileTitle: 'Record is attached to Voyager 1.jpg',
+      alt: 'Two workers in white suits attach the golden record to Voyager 1',
+      caption: 'Putting the golden record on Voyager 1',
+    },
+    {
+      fileTitle: 'Voyager 1 reencapsulated.jpg',
+      alt: 'The Voyager 1 spacecraft with its wide white dish antenna',
+      caption: 'Voyager 1 during assembly',
+    },
+  ],
+  'international-space-station': [
+    {
+      fileTitle:
+        'Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210) (cropped).jpg',
+      alt: 'A giant swirl of white storm clouds over blue ocean seen from space',
+      caption: 'Hurricane Florence seen from the space station',
+    },
+    {
+      fileTitle: 'STS-135 final flyaround of ISS 1.jpg',
+      alt: "The International Space Station with its solar panels above Earth's blue edge",
+      caption: 'The space station in orbit above Earth',
+    },
+  ],
+  'james-webb-telescope': [
+    {
+      fileTitle:
+        'Critical Deployment of NASA Webb\u2019s Secondary Mirror a Success (48474280047).jpg',
+      alt: 'Gold hexagonal mirrors and a round secondary mirror on the Webb telescope',
+      caption: 'The gold mirrors of the Webb telescope',
+    },
+    {
+      fileTitle: 'HDR JWST Full-scale model (8518333481).jpg',
+      alt: 'A full-size model of the Webb telescope with gold hexagon mirrors and a wide sunshield',
+      caption: 'A full-size model of the Webb telescope',
+    },
+  ],
+  'europa-ocean': [
+    {
+      fileTitle: 'PIA19048 realistic color Europa mosaic edited.jpg',
+      alt: "A close view of Europa's icy globe covered with red-brown cracks",
+      caption: "Europa's cracked icy surface",
+    },
+    {
+      fileTitle: 'Europa Ice Rafts.jpg',
+      alt: "Broken plates of gray ice on Europa's surface seen from above",
+      caption: "Broken plates of ice on Europa's crust",
+    },
+  ],
+  'great-wall': [
+    {
+      fileTitle: '2018-10-17-Great Wall of China.jpg',
+      alt: 'A stone watchtower and the Great Wall run along green and autumn hills',
+      caption: 'The Great Wall winds over the hills during autumn',
+    },
+    {
+      fileTitle:
+        'Great Wall of China crossing hilly terrain, China, ca.1917-1923 (IMP-YDS-RG224-OV1-0000-0010).jpg',
+      alt: 'An old hand-colored photo of the Great Wall with two stone watchtowers',
+      caption: 'The Great Wall as it looked over 100 years ago',
     },
   ],
   'emperor-penguin': [
@@ -862,8 +965,11 @@ function licenseRejected(license) {
 const REJECT_TEXT_PATTERNS = [
   [/\b(ai[- ]?generated|midjourney|dall[- ]?e|stable diffusion|synthetic)\b/i, 'AI-generated media'],
   [/\b(svg|diagram|map|maps|chart|graph|collage|watermark|logo|logos|coat of arms|flag|flags|stamp|currency|banknote)\b/i, 'diagram/logo/map/collage'],
-  [/\b(drawing|drawings|painting|paintings|illustration|illustrations|engraving|lithograph|woodcut|cartoon|poster|paleoart|artist'?s impression|papyrus|scroll)\b/i, 'illustration/diagram'],
+  [/\b(render|renders|rendered|rendering|cgi|3d|3d model|3d model view|3-d|computer[- ]generated|digital render|digital model)\b/i, 'computer render or CGI'],
+  [/\b(drawing|drawings|painting|paintings|illustration|illustrations|engraving|lithograph|woodcut|cartoon|poster|paleoart|artist(?:['’]s|s['’]|s)? impression|papyrus|scroll)\b/i, 'illustration/diagram'],
   [/\b(watermark|stock photo|shutterstock|getty images|alamy|dreamstime|123rf)\b/i, 'watermarked stock photo'],
+  [/\bjwstart\b|\bart\.science\.gallery\b/i, 'art exhibit photo, not the telescope'],
+  [/\bunboxing\b/i, 'crate unboxing photo, not the subject'],
   [/\b(nude|naked|nudity|sex|sexual|erotic|genital|genitalia|lingerie)\b/i, 'adult content'],
   [/\b(gore|gory|blood|bloody|bleeding|wound|wounded|corpse|corpses|carcass|decapitat|dismember)\b/i, 'graphic content'],
   [/\b(mummy|mummies|unwrapped|human remains|dead body|dead bodies|grave|graves|tomb|tombs|burial|burials)\b/i, 'human remains or burial'],
@@ -965,7 +1071,7 @@ function inspectModelRejectReason(meta, key) {
   return null;
 }
 
-function inspectRejectReason(meta, article, options = {}) {
+export function inspectRejectReason(meta, article, options = {}) {
   const title = cleanFileTitle(meta.fileTitle);
   const key = normalizeFileKey(meta.fileTitle);
   if (REJECT_FILE_KEYS.has(key)) return REJECT_FILE_KEYS.get(key);
@@ -1016,8 +1122,13 @@ function inspectRejectReason(meta, article, options = {}) {
 
   // Yellow-flag extra checks from manifest safe_angle notes.
   const safeAngle = `${article.safe_angle || ''}`.toLowerCase();
-  if (
-    article.id === 'emperor-penguin' &&
+  if (article.id === 'black-holes' && /devils hole|pupfish|death valley|black rabbit/i.test(haystack)) {
+    return 'off-topic photo, not about black holes in space';
+  }
+  if (article.id === 'great-wall' && /rp-f-f12882|beeldengalerij/i.test(haystack)) {
+    return 'old stereo card with two panels, not a single photo';
+  }
+  if (article.id === 'emperor-penguin' &&
     /black.and.white|monochrome/i.test(haystack)
   ) {
     return 'black and white photo';

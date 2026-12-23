@@ -77,5 +77,17 @@
       "49 times"
     ],
     "answer": "49 times"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "europa-ocean-2.webp",
+      "alt": "A close view of Europa's icy globe covered with red-brown cracks",
+      "caption": "Europa's cracked icy surface"
+    },
+    {
+      "file": "europa-ocean-3.webp",
+      "alt": "Broken plates of gray ice on Europa's surface seen from above",
+      "caption": "Broken plates of ice on Europa's crust"
+    }
+  ]
 }

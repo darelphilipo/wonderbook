@@ -3053,6 +3053,18 @@
         "light",
         "galaxy",
         "space"
+      ],
+      "more_photos": [
+        {
+          "file": "black-holes-2.webp",
+          "alt": "A glowing orange ring of gas around a dark center, the black hole Sagittarius A*",
+          "caption": "Sagittarius A* seen by the Event Horizon Telescope"
+        },
+        {
+          "file": "black-holes-3.webp",
+          "alt": "The galaxy Centaurus A with a bright center and an orange jet of material",
+          "caption": "Jets powered by the black hole in Centaurus A"
+        }
       ]
     },
     {
@@ -3158,6 +3170,18 @@
         "golden record",
         "farthest",
         "robot"
+      ],
+      "more_photos": [
+        {
+          "file": "voyager-1-2.webp",
+          "alt": "Two workers in white suits attach the golden record to Voyager 1",
+          "caption": "Putting the golden record on Voyager 1"
+        },
+        {
+          "file": "voyager-1-3.webp",
+          "alt": "The Voyager 1 spacecraft with its wide white dish antenna",
+          "caption": "Voyager 1 during assembly"
+        }
       ]
     },
     {
@@ -3263,6 +3287,18 @@
         "orbit",
         "floating",
         "lab"
+      ],
+      "more_photos": [
+        {
+          "file": "international-space-station-2.webp",
+          "alt": "A giant swirl of white storm clouds over blue ocean seen from space",
+          "caption": "Hurricane Florence seen from the space station"
+        },
+        {
+          "file": "international-space-station-3.webp",
+          "alt": "The International Space Station with its solar panels above Earth's blue edge",
+          "caption": "The space station in orbit above Earth"
+        }
       ]
     },
     {
@@ -3368,6 +3404,18 @@
         "stars",
         "galaxy",
         "mirror"
+      ],
+      "more_photos": [
+        {
+          "file": "james-webb-telescope-2.webp",
+          "alt": "Gold hexagonal mirrors and a round secondary mirror on the Webb telescope",
+          "caption": "The gold mirrors of the Webb telescope"
+        },
+        {
+          "file": "james-webb-telescope-3.webp",
+          "alt": "A full-size model of the Webb telescope with gold hexagon mirrors and a wide sunshield",
+          "caption": "A full-size model of the Webb telescope"
+        }
       ]
     },
     {
@@ -3475,6 +3523,18 @@
         "ocean",
         "ice",
         "alien life"
+      ],
+      "more_photos": [
+        {
+          "file": "europa-ocean-2.webp",
+          "alt": "A close view of Europa's icy globe covered with red-brown cracks",
+          "caption": "Europa's cracked icy surface"
+        },
+        {
+          "file": "europa-ocean-3.webp",
+          "alt": "Broken plates of gray ice on Europa's surface seen from above",
+          "caption": "Broken plates of ice on Europa's crust"
+        }
       ]
     },
     {
@@ -3582,7 +3642,19 @@
         "wall of china",
         "guards"
       ],
-      "photoFocus": "65% 50%"
+      "photoFocus": "65% 50%",
+      "more_photos": [
+        {
+          "file": "great-wall-2.webp",
+          "alt": "A stone watchtower and the Great Wall run along green and autumn hills",
+          "caption": "The Great Wall winds over the hills during autumn"
+        },
+        {
+          "file": "great-wall-3.webp",
+          "alt": "An old hand-colored photo of the Great Wall with two stone watchtowers",
+          "caption": "The Great Wall as it looked over 100 years ago"
+        }
+      ]
     },
     {
       "id": "pyramids-of-giza",

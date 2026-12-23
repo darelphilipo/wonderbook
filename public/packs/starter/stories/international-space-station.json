@@ -77,5 +77,17 @@
       "The Cupola"
     ],
     "answer": "The Cupola"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "international-space-station-2.webp",
+      "alt": "A giant swirl of white storm clouds over blue ocean seen from space",
+      "caption": "Hurricane Florence seen from the space station"
+    },
+    {
+      "file": "international-space-station-3.webp",
+      "alt": "The International Space Station with its solar panels above Earth's blue edge",
+      "caption": "The space station in orbit above Earth"
+    }
+  ]
 }
