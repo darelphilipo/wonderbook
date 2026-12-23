@@ -700,11 +700,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
   }) => {
     await seedKidMode(page);
     await page.addInitScript(() => {
-      if (window.localStorage.getItem('wonderbook.read.v1')) return;
-      window.localStorage.setItem(
-        'wonderbook.read.v1',
-        JSON.stringify(['emperor-penguin']),
-      );
+      if (window.localStorage.getItem('wonderbook.badges.v1')) return;
       window.localStorage.setItem(
         'wonderbook.badges.v1',
         JSON.stringify({

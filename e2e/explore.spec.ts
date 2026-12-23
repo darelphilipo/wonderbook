@@ -2179,8 +2179,16 @@ test.describe('WonderBook explore feature', () => {
     await expectReaderBody(dialog, whale.body);
     await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
 
-    // Finishing the story reveals the Scholar offer under I read it!.
+    // Finishing the story shows First Story over the open reader.
     await dialog.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+
+    // Finishing the story reveals the Scholar offer under I read it!.
     const offer = dialog.locator('[data-try-scholar]');
     await expect(offer).toBeVisible();
     await expect(offer).toHaveText(copy.explore.tryScholar);
@@ -2351,8 +2359,14 @@ test.describe('WonderBook explore feature', () => {
     const dialog = page.getByRole('dialog', { name: whale.title });
     const bodyScroll = dialog.locator('[data-modal-body]');
 
-    // Finish the shorter story, then open the longer one.
+    // Finish the shorter story, close First Story, then open the longer one.
     await dialog.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
     await dialog.locator('[data-try-scholar]').click();
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
@@ -2395,6 +2409,10 @@ test.describe('WonderBook explore feature', () => {
     await expect(again.locator('[data-read-it-done]')).toHaveText(
       copy.explore.readItDone,
     );
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    await expect(levelCard).toBeVisible();
+    await levelCard.locator('[data-badge-dismiss]').click();
+    await expect(levelCard).toHaveCount(0);
     await page.goBack();
     await expect(again).toBeHidden();
 
@@ -7049,6 +7067,15 @@ test.describe('WonderBook progress model', () => {
       contrastRatio(colors.color, colors.background),
     ).toBeGreaterThanOrEqual(4.5);
 
+    // First Story shows over the open story; Got it leaves the reader open.
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
     // Android Back still closes the story after scrolling to the button.
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -7213,6 +7240,13 @@ test.describe('WonderBook progress model', () => {
     await expect(readIt).toHaveAttribute('data-story-read', 'true');
     await expect(readIt.locator('[data-read-it-done]')).toBeVisible();
     await expect.poll(storedRead).toEqual([article.id]);
+
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -7723,8 +7757,6 @@ test.describe('WonderBook progress model', () => {
     await expect(dialog).toBeVisible();
     await dialog.locator('[data-read-it]').click();
     await expect(dialog.locator('[data-read-it-done]')).toBeVisible();
-    await page.goBack();
-    await expect(dialog).toBeHidden();
 
     const viewport = page.viewportSize()!;
     const tabbar = page.getByRole('navigation', { name: copy.tabs.label });
@@ -7753,8 +7785,12 @@ test.describe('WonderBook progress model', () => {
       expect(box!.y + box!.height).toBeLessThanOrEqual(tabBox!.y);
     }
 
-    await page.goBack();
+    // Got it closes only the card; Back then closes the story.
+    await card.locator('[data-badge-dismiss]').click();
     await expect(card).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
     // A first drawing saved on the Notebook tab waits until the kid leaves
@@ -7930,6 +7966,151 @@ test.describe('WonderBook progress model', () => {
     await expect(reader).toBeVisible();
     await page.goBack();
     await expect(reader).toBeHidden();
+  });
+
+  test('First Story card shows over the story right after I read it! and Back closes one layer at a time', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toHaveCount(0);
+
+    await readIt.locator('[data-read-it]').click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['first-story'].praise,
+    );
+    await expect(reader).toBeVisible();
+
+    // Back closes only the card and keeps the story open.
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(reader).toBeVisible();
+
+    // The next Back closes the story and returns to Explore.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('Got it keeps the story open and an already read story shows no new card', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await readIt.locator('[data-read-it]').click();
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+
+    // Got it closes only the card, leaving the open story in place.
+    await card.locator('[data-badge-dismiss]').click();
+    await expect(card).toHaveCount(0);
+    await expect(reader).toBeVisible();
+    await expect(readIt.locator('[data-read-it-done]')).toBeVisible();
+
+    // Reopening the read story offers no button and shows no second card.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const again = page.getByRole('dialog', { name: whale.title });
+    await expect(again).toBeVisible();
+    await expect(again.locator('[data-read-it]')).toHaveCount(0);
+    await expect(again.locator('[data-read-it-done]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+  });
+
+  test('the longer story I read it! shows its own badge over the open story and Back closes one layer', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const seededRead = FULL_STORIES.find(
+      (article) => article.id !== whale.id,
+    )!;
+    const seededScholar = FULL_STORIES.filter(
+      (article) =>
+        article.id !== whale.id && article.id !== seededRead.id,
+    )
+      .slice(0, 2)
+      .map((article) => article.id);
+    await page.addInitScript(
+      ({ readId, scholarIds }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify([readId]),
+        );
+        window.localStorage.setItem(
+          'wonderbook.scholar.v1',
+          JSON.stringify(scholarIds),
+        );
+        window.localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: { 'first-story': '2026-12-20' },
+            celebrated: ['first-story'],
+          }),
+        );
+        window.localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: 2, celebrated: 2 }),
+        );
+      },
+      { readId: seededRead.id, scholarIds: seededScholar },
+    );
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+
+    // The shorter read earns nothing new, so no card appears yet.
+    await readIt.locator('[data-read-it]').click();
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    // The longer story earns Deep Diver only when its own button is tapped.
+    await reader.locator('[data-try-scholar]').click();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(readIt).toHaveAttribute('data-scholar-read', 'false');
+    await readIt.locator('[data-read-it]').click();
+    await expect(readIt).toHaveAttribute('data-scholar-read', 'true');
+    const card = page.locator('[data-badge-celebration="deep-diver"]');
+    await expect(card).toBeVisible();
+    await expect(reader).toBeVisible();
+
+    // Back closes only the card; the next Back closes the story.
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
   test('only uncelebrated earned badges wait for a card', () => {
@@ -8298,6 +8479,12 @@ test.describe('WonderBook progress model', () => {
       'data-story-read',
       'true',
     );
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
 
@@ -8809,6 +8996,12 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     // Explorer kids finish the story then try the Scholar version. Opening the
     // longer story does not count it until the kid taps I read it! there.
     await reader.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
     await reader.locator('[data-try-scholar]').click();
     await expect(quiz.locator('[data-quiz-question]')).toHaveText(
       whale.quiz![0].prompt,
@@ -8816,6 +9009,10 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     expect(await storedScholar()).toEqual([]);
     await reader.locator('[data-read-it]').click();
     await expect.poll(storedScholar).toEqual(['blue-whale']);
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    await expect(levelCard).toBeVisible();
+    await levelCard.locator('[data-badge-dismiss]').click();
+    await expect(levelCard).toHaveCount(0);
 
     // One Back closes the reader instead of leaving the app.
     await page.goBack();
@@ -8879,6 +9076,12 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
 
     // Mark the shorter story read so the longer-story offer appears, then swap.
     await reader.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
     const offer = reader.locator('[data-try-scholar]');
     await expect(offer).toBeVisible();
     await offer.click();
@@ -9649,6 +9852,12 @@ test.describe('Wonder Trail in the app', () => {
     await expect(reader).toBeVisible();
     await reader.locator('[data-read-it]').click();
     await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
     await page.goBack();
     await expect(reader).toBeHidden();
     const after = await cardIds();

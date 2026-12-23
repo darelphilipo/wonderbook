@@ -6,7 +6,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import {
   ArrowRight,
@@ -46,6 +45,7 @@ import {
   matchingStorySentence,
   type SentenceMatch,
 } from '../content/searchMatch';
+import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useStorySearch } from '../hooks/useStorySearch';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
@@ -61,27 +61,6 @@ import {
 } from './explorePlace';
 import { WelcomeCard } from './WelcomeCard';
 import type { ReadingLevel } from '../storage/preferences';
-
-/** Same 900px breakpoint as the CSS tablet layout. */
-const PHONE_LAYOUT_QUERY = '(max-width: 899px)';
-
-function subscribePhoneLayout(onChange: () => void): () => void {
-  const query = window.matchMedia(PHONE_LAYOUT_QUERY);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-}
-
-function phoneLayoutSnapshot(): boolean {
-  return window.matchMedia(PHONE_LAYOUT_QUERY).matches;
-}
-
-function usePhoneLayout(): boolean {
-  return useSyncExternalStore(
-    subscribePhoneLayout,
-    phoneLayoutSnapshot,
-    () => true,
-  );
-}
 
 /**
  * Explore shelf: search, jewel category grid, story cards and a local Favorites
@@ -439,21 +418,31 @@ export function ExploreShelf({
     onRequestHandled();
   }, [requestedArticleId, onRequestHandled, showArticle]);
 
-  const markRead = useCallback((id: string) => {
-    setReadIds((current) => {
+  // T-FIX58: save the read list before checking progress, so a new badge or
+  // level card shows right over the open story.
+  const markRead = useCallback(
+    (id: string) => {
+      const current = loadReadIds();
       const next = markStoryRead(current, id);
-      if (next === current) return current;
+      if (next === current) return;
       saveReadIds(next);
-      return next;
-    });
-  }, []);
+      setReadIds(next);
+      onProgressChange?.();
+    },
+    [onProgressChange],
+  );
 
   // T-SCHOLAR1b: remember Scholar-version reads for the Deep Diver badge.
-  const recordScholarRead = useCallback((id: string) => {
-    const current = loadScholarReadIds();
-    const next = markScholarRead(current, id);
-    if (next !== current) saveScholarReadIds(next);
-  }, []);
+  const recordScholarRead = useCallback(
+    (id: string) => {
+      const current = loadScholarReadIds();
+      const next = markScholarRead(current, id);
+      if (next === current) return;
+      saveScholarReadIds(next);
+      onProgressChange?.();
+    },
+    [onProgressChange],
+  );
 
   const surpriseMe = () => {
     if (readingBlocked && onReadingBlocked()) return;
