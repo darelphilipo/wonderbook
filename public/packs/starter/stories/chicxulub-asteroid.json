@@ -76,5 +76,12 @@
   "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
   "mystery": "Did one asteroid end the dinosaurs, or did volcanoes help? Most scientists blame Chicxulub, but a few still point to huge eruptions in India.",
   "size_it_up": "The asteroid was about 10 kilometers wide, about a two-hour walk at walking speed.",
-  "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo."
+  "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo.",
+  "more_photos": [
+    {
+      "file": "chicxulub-asteroid-2.webp",
+      "alt": "A painting of an asteroid hitting the sea with pterosaurs flying above",
+      "caption": "A painting of the Chicxulub impact"
+    }
+  ]
 }

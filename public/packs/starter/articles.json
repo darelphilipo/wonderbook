@@ -6834,6 +6834,11 @@
           "file": "saber-toothed-cat-2.webp",
           "alt": "A Smilodon saber-toothed cat skeleton with long upper teeth in a museum",
           "caption": "Its real bones in a museum"
+        },
+        {
+          "file": "saber-toothed-cat-3.webp",
+          "alt": "A painting of a brown spotted saber-toothed cat walking on white",
+          "caption": "An artist's painting of a saber-toothed cat"
         }
       ]
     },
@@ -6939,7 +6944,14 @@
       "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
       "mystery": "Did one asteroid end the dinosaurs, or did volcanoes help? Most scientists blame Chicxulub, but a few still point to huge eruptions in India.",
       "size_it_up": "The asteroid was about 10 kilometers wide, about a two-hour walk at walking speed.",
-      "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo."
+      "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo.",
+      "more_photos": [
+        {
+          "file": "chicxulub-asteroid-2.webp",
+          "alt": "A painting of an asteroid hitting the sea with pterosaurs flying above",
+          "caption": "A painting of the Chicxulub impact"
+        }
+      ]
     },
     {
       "id": "amber-fossils",
@@ -7043,7 +7055,19 @@
       "scholarBody": "Amber is fossilized tree resin. It forms from the sticky liquid that comes out of certain trees. Most amber in the world is 30 to 90 million years old. The oldest known amber is about 345 million years old. It comes from Northumberland in the United States. To turn into amber, resin must fight off decay. Most tree resin is broken down by weather, bacteria and fungi. The pieces that survive are changed by heat and pressure into amber. People use it to make jewelry.\n\nResin can trap small living things while it is still soft. Insects, spiders, frogs and other small animals have been found inside amber. Often only an empty hollow is left behind. Baltic amber from around the Baltic Sea formed in the late Eocene and early Oligocene. About 90% of the world's extractable amber comes from the Kaliningrad region. Its source trees were conifers in the family Sciadopityaceae. Their only living relative is the Japanese umbrella pine. Dominican amber is often clear and holds many fossil inclusions. These pieces have helped scientists rebuild an ancient tropical forest.\n\nPeople have valued amber as a gemstone since ancient times. Amber can hold a static electric charge. That is why its ancient Greek name elektron gave us the word electricity. People have made beautiful objects from amber, like the Amber Room in the Catherine Palace near Saint Petersburg. Amber is found on every continent except the polar regions. People still collect it today.",
       "mystery": "Which trees made all the amber in the tropics? Scientists think an extinct tree called Hymenaea protera made Dominican amber, but they are not sure about every piece.",
       "size_it_up": "The oldest amber found so far is about 345 million years old.",
-      "weird_but_true": "Long ago, the Norse people called amber the tears of Freya."
+      "weird_but_true": "Long ago, the Norse people called amber the tears of Freya.",
+      "more_photos": [
+        {
+          "file": "amber-fossils-2.webp",
+          "alt": "A golden piece of amber holds a tiny lizard inside on a pale gray background",
+          "caption": "A small lizard trapped in amber"
+        },
+        {
+          "file": "amber-fossils-3.webp",
+          "alt": "A polished dark piece of amber with plant pieces inside on white",
+          "caption": "Plant pieces trapped in amber"
+        }
+      ]
     },
     {
       "id": "dogs",
@@ -7150,6 +7174,18 @@
         "pup",
         "pet",
         "canine"
+      ],
+      "more_photos": [
+        {
+          "file": "dogs-2.webp",
+          "alt": "Four dogs run across a green field near village houses at sunset",
+          "caption": "Four dogs run through a village field"
+        },
+        {
+          "file": "dogs-3.webp",
+          "alt": "Two sled dogs in harness stand on snow under a blue sky",
+          "caption": "Two sled dogs rest on snow"
+        }
       ]
     },
     {
@@ -7253,6 +7289,18 @@
         "pet",
         "purr",
         "feline"
+      ],
+      "more_photos": [
+        {
+          "file": "cats-2.webp",
+          "alt": "A brown tabby cat walks across white snow and looks back",
+          "caption": "A tabby cat walking in snow"
+        },
+        {
+          "file": "cats-3.webp",
+          "alt": "A small orange kitten lies on a wooden deck in sunlight",
+          "caption": "A tiny orange kitten resting"
+        }
       ]
     },
     {
@@ -7361,6 +7409,18 @@
         "tusk",
         "memory",
         "herd"
+      ],
+      "more_photos": [
+        {
+          "file": "elephants-2.webp",
+          "alt": "A herd of elephants walks across dry grass with a snow capped mountain behind",
+          "caption": "Elephants walking below Mount Kilimanjaro"
+        },
+        {
+          "file": "elephants-3.webp",
+          "alt": "A large elephant faces forward in tall green grass with wide ears",
+          "caption": "An elephant standing in green grass"
+        }
       ]
     },
     {

@@ -2022,5 +2022,115 @@
     "source": "https://commons.wikimedia.org/wiki/File:Female_mammoth_Vika_from_Serbia.jpg",
     "shot": "fossil",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/saber-toothed-cat-3.webp",
+    "article": "saber-toothed-cat",
+    "title": "Reconstrucción del felino dientes de cimitarra.jpg",
+    "author": "Disfrasaurio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reconstrucci%C3%B3n_del_felino_dientes_de_cimitarra.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/chicxulub-asteroid-2.webp",
+    "article": "chicxulub-asteroid",
+    "title": "Chicxulub impact - artist impression.jpg",
+    "author": "Donald E. Davis",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicxulub_impact_-_artist_impression.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/amber-fossils-2.webp",
+    "article": "amber-fossils",
+    "title": "Eridechse in Bernstein.jpg",
+    "author": "Author photo: Stanislaw Pokrowski",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eridechse_in_Bernstein.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/amber-fossils-3.webp",
+    "article": "amber-fossils",
+    "title": "AmberLeavesMusSanCris.JPG",
+    "author": "AlejandroLinaresGarcia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AmberLeavesMusSanCris.JPG",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dogs-2.webp",
+    "article": "dogs",
+    "title": "Four dogs running at golden hour in the countryside of Don Det Laos.jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Four_dogs_running_at_golden_hour_in_the_countryside_of_Don_Det_Laos.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dogs-3.webp",
+    "article": "dogs",
+    "title": "Close-up two sled dogs.jpg",
+    "author": "Markus Trienke",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_two_sled_dogs.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/cats-2.webp",
+    "article": "cats",
+    "title": "Felis catus-cat on snow.jpg",
+    "author": "Von.grzanka",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/cats-3.webp",
+    "article": "cats",
+    "title": "Red Kitten 01.jpg",
+    "author": "Mathias Erhart from Nenzing, Austria",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/elephants-2.webp",
+    "article": "elephants",
+    "title": "Elephants at Amboseli national park against Mount Kilimanjaro.jpg",
+    "author": "Amoghavarsha JS amoghavarsha.com",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/elephants-3.webp",
+    "article": "elephants",
+    "title": "Elephant near ndutu.jpg",
+    "author": "The author is nickandmel2006 on flickr",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephant_near_ndutu.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

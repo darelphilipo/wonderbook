@@ -602,6 +602,66 @@ const REJECT_FILE_KEYS = new Map([
     'raptor taming (28733062543).jpg',
     'outdoor movie prop with open jaw and a sign, not a museum model',
   ],
+  [
+    'felipeda miramarensis huellas de smilodon.jpg',
+    'fossil footprints with a museum label sign, not a clear animal view',
+  ],
+  [
+    'juvenile glyptotherium texanum skull with bite marks 2.jpg',
+    'skull of a different animal, not a saber-toothed cat',
+  ],
+  [
+    'juvenile glyptotherium texanum skull with bite marks.jpg',
+    'skull of a different animal, not a saber-toothed cat',
+  ],
+  [
+    'juvenile glyptotherium texanum skull with bite marks (cropped).jpg',
+    'skull of a different animal, not a saber-toothed cat',
+  ],
+  [
+    'memorial de la quinta extinción - a1.jpg',
+    'museum building and sign with text, not a clear view of the impact or crater',
+  ],
+  [
+    'memorial de la quinta extinción - a2.jpg',
+    'museum building and sign with text, not a clear view of the impact or crater',
+  ],
+  [
+    'chicxulub radar topography.jpg',
+    'shaded relief map with labels, not a photo',
+  ],
+  [
+    'chicxulub.jpg',
+    'shaded relief map comparison, not a clear photo',
+  ],
+  [
+    'chicxulub impact crater, gulf of mexico (33789560443).jpg',
+    'satellite view of a coastline does not show the crater clearly',
+  ],
+  [
+    'santo domingo - museo de ámbar 0651.jpg',
+    'dark museum display case with a text label sign',
+  ],
+  [
+    '636782 malbork zamek wystawa monet i bursztynu 07.jpg',
+    'amber piece on pins in a dim display, not a clear trapped fossil view',
+  ],
+  [
+    'canoe dogs close up (7018895681).jpg',
+    'people in canoes are the main subject, dogs are tiny in the water',
+  ],
+  [
+    'dogs habitat.jpg',
+    'right edge cuts off part of the older dog',
+  ],
+  [
+    'schotse hooglander zoekt verkoeling in het water. locatie, natuurgebied delleboersterheide – catspoele 02.jpg',
+    'highland cow in water, not a cat',
+  ],
+  [
+    '101 african bush elephant face close-up in etosha national park photo by giles laurent.jpg',
+    'extreme gray face close-up crops the elephant and hides its eyes',
+  ],
 ]);
 
 /**
@@ -1325,6 +1385,70 @@ const EXTRA_PICKS = {
       fileTitle: 'Megalodon tooth fossil, Florida, USA.jpg',
       alt: 'A dark Megalodon tooth fossil with a pointed crown on white',
       caption: 'A Megalodon tooth fossil from Florida',
+    },
+  ],
+  'saber-toothed-cat': [
+    {
+      fileTitle: 'Reconstrucción del felino dientes de cimitarra.jpg',
+      alt: 'A painting of a brown spotted saber-toothed cat walking on white',
+      caption: "An artist's painting of a saber-toothed cat",
+    },
+  ],
+  'chicxulub-asteroid': [
+    {
+      fileTitle: 'Chicxulub impact - artist impression.jpg',
+      alt: 'A painting of an asteroid hitting the sea with pterosaurs flying above',
+      caption: "A painting of the Chicxulub impact",
+    },
+  ],
+  'amber-fossils': [
+    {
+      fileTitle: 'Eridechse in Bernstein.jpg',
+      alt: 'A golden piece of amber holds a tiny lizard inside on a pale gray background',
+      caption: 'A small lizard trapped in amber',
+    },
+    {
+      fileTitle: 'AmberLeavesMusSanCris.JPG',
+      alt: 'A polished dark piece of amber with plant pieces inside on white',
+      caption: 'Plant pieces trapped in amber',
+    },
+  ],
+  dogs: [
+    {
+      fileTitle:
+        'Four dogs running at golden hour in the countryside of Don Det Laos.jpg',
+      alt: 'Four dogs run across a green field near village houses at sunset',
+      caption: 'Four dogs run through a village field',
+    },
+    {
+      fileTitle: 'Close-up two sled dogs.jpg',
+      alt: 'Two sled dogs in harness stand on snow under a blue sky',
+      caption: 'Two sled dogs rest on snow',
+    },
+  ],
+  cats: [
+    {
+      fileTitle: 'Felis catus-cat on snow.jpg',
+      alt: 'A brown tabby cat walks across white snow and looks back',
+      caption: 'A tabby cat walking in snow',
+    },
+    {
+      fileTitle: 'Red Kitten 01.jpg',
+      alt: 'A small orange kitten lies on a wooden deck in sunlight',
+      caption: 'A tiny orange kitten resting',
+    },
+  ],
+  elephants: [
+    {
+      fileTitle:
+        'Elephants at Amboseli national park against Mount Kilimanjaro.jpg',
+      alt: 'A herd of elephants walks across dry grass with a snow capped mountain behind',
+      caption: 'Elephants walking below Mount Kilimanjaro',
+    },
+    {
+      fileTitle: 'Elephant near ndutu.jpg',
+      alt: 'A large elephant faces forward in tall green grass with wide ears',
+      caption: 'An elephant standing in green grass',
     },
   ],
 };

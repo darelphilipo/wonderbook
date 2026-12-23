@@ -73,5 +73,17 @@
       "Ear"
     ],
     "answer": "Tongue"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "cats-2.webp",
+      "alt": "A brown tabby cat walks across white snow and looks back",
+      "caption": "A tabby cat walking in snow"
+    },
+    {
+      "file": "cats-3.webp",
+      "alt": "A small orange kitten lies on a wooden deck in sunlight",
+      "caption": "A tiny orange kitten resting"
+    }
+  ]
 }
