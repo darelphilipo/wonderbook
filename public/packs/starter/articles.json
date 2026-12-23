@@ -4475,7 +4475,19 @@
         "sailing",
         "norse"
       ],
-      "photoFocus": "40% 50%"
+      "photoFocus": "40% 50%",
+      "more_photos": [
+        {
+          "file": "viking-longships-2.webp",
+          "alt": "A colorful wooden Viking longship rests by a grassy green bank",
+          "caption": "A colorful Viking longship on the water"
+        },
+        {
+          "file": "viking-longships-3.webp",
+          "alt": "Two people paddle a wooden Viking longship on a calm lake",
+          "caption": "A wooden Viking longship on a lake"
+        }
+      ]
     },
     {
       "id": "ancient-egyptian-mummies",
@@ -4590,6 +4602,18 @@
         "tomb",
         "wrapped",
         "pyramid"
+      ],
+      "more_photos": [
+        {
+          "file": "ancient-egyptian-mummies-2.webp",
+          "alt": "The gold and blue mask of King Tutankhamun",
+          "caption": "The golden mask of King Tut"
+        },
+        {
+          "file": "ancient-egyptian-mummies-3.webp",
+          "alt": "A gold-painted face on an ancient Egyptian coffin",
+          "caption": "A gold coffin face with stripes"
+        }
       ]
     },
     {
@@ -4700,6 +4724,18 @@
         "helmet",
         "sword",
         "armor"
+      ],
+      "more_photos": [
+        {
+          "file": "samurai-armor-2.webp",
+          "alt": "A full dark samurai armor stands on a white display pedestal",
+          "caption": "Samurai armor on display"
+        },
+        {
+          "file": "samurai-armor-3.webp",
+          "alt": "A golden samurai helmet with two tall horn-like crests",
+          "caption": "A golden samurai helmet"
+        }
       ]
     },
     {
@@ -4805,6 +4841,18 @@
         "britain",
         "mystery",
         "sun"
+      ],
+      "more_photos": [
+        {
+          "file": "stonehenge-2.webp",
+          "alt": "Two huge pairs of standing stones at Stonehenge",
+          "caption": "Huge standing stones at Stonehenge"
+        },
+        {
+          "file": "stonehenge-3.webp",
+          "alt": "Dark stones of Stonehenge stand against a glowing sunset sky",
+          "caption": "Stonehenge at sunset"
+        }
       ]
     },
     {
@@ -4910,6 +4958,18 @@
         "rapa nui",
         "island",
         "stone heads"
+      ],
+      "more_photos": [
+        {
+          "file": "easter-island-moai-2.webp",
+          "alt": "A single stone moai statue stands on a grassy hillside under blue sky",
+          "caption": "A moai statue on a grassy hillside"
+        },
+        {
+          "file": "easter-island-moai-3.webp",
+          "alt": "A tall moai statue stands near fallen rocks on a green hillside",
+          "caption": "Moai statues on the grassy hillside"
+        }
       ]
     },
     {
@@ -5015,6 +5075,18 @@
         "sports",
         "race",
         "games"
+      ],
+      "more_photos": [
+        {
+          "file": "ancient-olympics-2.webp",
+          "alt": "A long dirt running track lies across the ancient Olympic stadium",
+          "caption": "The stadium at ancient Olympia"
+        },
+        {
+          "file": "ancient-olympics-3.webp",
+          "alt": "Tall stone columns stand among the ruins of the Temple of Hera",
+          "caption": "The Temple of Hera at Olympia"
+        }
       ]
     },
     {

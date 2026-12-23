@@ -1670,5 +1670,137 @@
     "source": "https://commons.wikimedia.org/wiki/File:Forum_Pompei_red_columns.jpg",
     "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/viking-longships-2.webp",
+    "article": "viking-longships",
+    "title": "Viking Longship.jpg",
+    "author": "Marilyn Sherman",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Viking_Longship.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ancient-egyptian-mummies-2.webp",
+    "article": "ancient-egyptian-mummies",
+    "title": "Golden mask of Tutankhamun.jpg",
+    "author": "Thomas Clouet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_mask_of_Tutankhamun.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ancient-egyptian-mummies-3.webp",
+    "article": "ancient-egyptian-mummies",
+    "title": "Gilded face of an Ancient Egyptian anthropoid coffin, Musée de la civilisation.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Gilded_face_of_an_Ancient_Egyptian_anthropoid_coffin,_Mus%C3%A9e_de_la_civilisation.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/samurai-armor-2.webp",
+    "article": "samurai-armor",
+    "title": "Queen's Gallery 2023 - Japan - Samurai armour, 1600-1750.jpg",
+    "author": "Gaius Cornelius",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Queen%27s_Gallery_2023_-_Japan_-_Samurai_armour,_1600-1750.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/stonehenge-2.webp",
+    "article": "stonehenge",
+    "title": "2 trilithons at Stonehenge.jpg",
+    "author": "TobyEditor",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2_trilithons_at_Stonehenge.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/stonehenge-3.webp",
+    "article": "stonehenge",
+    "title": "Stonehenge - 4006196474.jpg",
+    "author": "Andy Powell",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stonehenge_-_4006196474.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/easter-island-moai-2.webp",
+    "article": "easter-island-moai",
+    "title": "Moai rano raraku.jpg",
+    "author": "EzequielEsposito",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moai_rano_raraku.jpg",
+    "shot": "place",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/easter-island-moai-3.webp",
+    "article": "easter-island-moai",
+    "title": "Ahu, Rano Raraku, Rapa Nui.jpg",
+    "author": "Yayaymane",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ahu,_Rano_Raraku,_Rapa_Nui.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ancient-olympics-2.webp",
+    "article": "ancient-olympics",
+    "title": "Ancient Olympia Stadium in Greece (51224128585).jpg",
+    "author": "dronepicr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancient_Olympia_Stadium_in_Greece_(51224128585).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ancient-olympics-3.webp",
+    "article": "ancient-olympics",
+    "title": "Temple of Hera in Olympia (2019).jpg",
+    "author": "Annatsach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Hera_in_Olympia_(2019).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/viking-longships-3.webp",
+    "article": "viking-longships",
+    "title": "Дракар Гунгнір (2020).jpg",
+    "author": "Олександр Войтюк",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%80%D0%B0%D0%BA%D0%B0%D1%80_%D0%93%D1%83%D0%BD%D0%B3%D0%BD%D1%96%D1%80_(2020).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/samurai-armor-3.webp",
+    "article": "samurai-armor",
+    "title": "Armor in Do-Maru style, Japan, 19th century, view 2 (helmet in Kamakura style) - Glenbow Museum - DSC00785.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Armor_in_Do-Maru_style,_Japan,_19th_century,_view_2_(helmet_in_Kamakura_style)_-_Glenbow_Museum_-_DSC00785.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

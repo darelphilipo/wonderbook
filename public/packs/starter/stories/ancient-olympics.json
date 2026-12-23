@@ -77,5 +77,17 @@
       "776 BC"
     ],
     "answer": "776 BC"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "ancient-olympics-2.webp",
+      "alt": "A long dirt running track lies across the ancient Olympic stadium",
+      "caption": "The stadium at ancient Olympia"
+    },
+    {
+      "file": "ancient-olympics-3.webp",
+      "alt": "Tall stone columns stand among the ruins of the Temple of Hera",
+      "caption": "The Temple of Hera at Olympia"
+    }
+  ]
 }

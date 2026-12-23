@@ -77,5 +77,17 @@
       "The quarry"
     ],
     "answer": "The villages"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "easter-island-moai-2.webp",
+      "alt": "A single stone moai statue stands on a grassy hillside under blue sky",
+      "caption": "A moai statue on a grassy hillside"
+    },
+    {
+      "file": "easter-island-moai-3.webp",
+      "alt": "A tall moai statue stands near fallen rocks on a green hillside",
+      "caption": "Moai statues on the grassy hillside"
+    }
+  ]
 }

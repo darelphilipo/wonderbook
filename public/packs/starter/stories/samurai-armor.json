@@ -83,5 +83,17 @@
       "About 600 years"
     ],
     "answer": "About 250 years"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "samurai-armor-2.webp",
+      "alt": "A full dark samurai armor stands on a white display pedestal",
+      "caption": "Samurai armor on display"
+    },
+    {
+      "file": "samurai-armor-3.webp",
+      "alt": "A golden samurai helmet with two tall horn-like crests",
+      "caption": "A golden samurai helmet"
+    }
+  ]
 }

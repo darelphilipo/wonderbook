@@ -837,6 +837,80 @@ const EXTRA_PICKS = {
       caption: 'A storm swirls on Neptune',
     },
   ],
+  'viking-longships': [
+    {
+      fileTitle: 'Viking Longship.jpg',
+      alt: 'A colorful wooden Viking longship rests by a grassy green bank',
+      caption: 'A colorful Viking longship on the water',
+    },
+    {
+      fileTitle: 'Дракар Гунгнір (2020).jpg',
+      alt: 'Two people paddle a wooden Viking longship on a calm lake',
+      caption: 'A wooden Viking longship on a lake',
+    },
+  ],
+  'ancient-egyptian-mummies': [
+    {
+      fileTitle: 'Golden mask of Tutankhamun.jpg',
+      alt: 'The gold and blue mask of King Tutankhamun',
+      caption: 'The golden mask of King Tut',
+    },
+    {
+      fileTitle:
+        'Gilded face of an Ancient Egyptian anthropoid coffin, Musée de la civilisation.jpg',
+      alt: 'A gold-painted face on an ancient Egyptian coffin',
+      caption: 'A gold coffin face with stripes',
+    },
+  ],
+  'samurai-armor': [
+    {
+      fileTitle: "Queen's Gallery 2023 - Japan - Samurai armour, 1600-1750.jpg",
+      alt: 'A full dark samurai armor stands on a white display pedestal',
+      caption: 'Samurai armor on display',
+    },
+    {
+      fileTitle:
+        'Armor in Do-Maru style, Japan, 19th century, view 2 (helmet in Kamakura style) - Glenbow Museum - DSC00785.JPG',
+      alt: 'A golden samurai helmet with two tall horn-like crests',
+      caption: 'A golden samurai helmet',
+    },
+  ],
+  stonehenge: [
+    {
+      fileTitle: '2 trilithons at Stonehenge.jpg',
+      alt: 'Two huge pairs of standing stones at Stonehenge',
+      caption: 'Huge standing stones at Stonehenge',
+    },
+    {
+      fileTitle: 'Stonehenge - 4006196474.jpg',
+      alt: 'Dark stones of Stonehenge stand against a glowing sunset sky',
+      caption: 'Stonehenge at sunset',
+    },
+  ],
+  'easter-island-moai': [
+    {
+      fileTitle: 'Moai rano raraku.jpg',
+      alt: 'A single stone moai statue stands on a grassy hillside under blue sky',
+      caption: 'A moai statue on a grassy hillside',
+    },
+    {
+      fileTitle: 'Ahu, Rano Raraku, Rapa Nui.jpg',
+      alt: 'A tall moai statue stands near fallen rocks on a green hillside',
+      caption: 'Moai statues on the grassy hillside',
+    },
+  ],
+  'ancient-olympics': [
+    {
+      fileTitle: 'Ancient Olympia Stadium in Greece (51224128585).jpg',
+      alt: 'A long dirt running track lies across the ancient Olympic stadium',
+      caption: 'The stadium at ancient Olympia',
+    },
+    {
+      fileTitle: 'Temple of Hera in Olympia (2019).jpg',
+      alt: 'Tall stone columns stand among the ruins of the Temple of Hera',
+      caption: 'The Temple of Hera at Olympia',
+    },
+  ],
 };
 
 /** Extra searches for the first stories, each query aiming at a different view. */

@@ -87,5 +87,17 @@
       "30 days"
     ],
     "answer": "70 days"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "ancient-egyptian-mummies-2.webp",
+      "alt": "The gold and blue mask of King Tutankhamun",
+      "caption": "The golden mask of King Tut"
+    },
+    {
+      "file": "ancient-egyptian-mummies-3.webp",
+      "alt": "A gold-painted face on an ancient Egyptian coffin",
+      "caption": "A gold coffin face with stripes"
+    }
+  ]
 }
