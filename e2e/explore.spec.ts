@@ -3686,6 +3686,34 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('Brachiosaurus keeps its head in the phone crop and updated photo alts are set', async ({
+    page,
+  }) => {
+    const brachiosaurus = FULL_STORIES.find(
+      (article) => article.id === 'brachiosaurus',
+    )!;
+    const ankylosaurus = FULL_STORIES.find(
+      (article) => article.id === 'ankylosaurus',
+    )!;
+    const therizinosaurus = FULL_STORIES.find(
+      (article) => article.id === 'therizinosaurus',
+    )!;
+    expect(brachiosaurus.photoFocus).toBe('40% 0%');
+    expect(ankylosaurus.photoAlt).toBe(
+      'Armored Ankylosaurus fossil in a museum case',
+    );
+    expect(therizinosaurus.photoAlt).toBe(
+      'Therizinosaurus arm bones in a museum',
+    );
+
+    await page.goto('/');
+    const cardPhoto = page.locator('[data-article-photo="brachiosaurus"]');
+    await expect(cardPhoto).toBeVisible();
+    expect(
+      await cardPhoto.evaluate((node) => getComputedStyle(node).objectPosition),
+    ).toBe('40% 0%');
+  });
+
   test('tablet story blocks share one centered 640px left edge', async ({
     page,
   }, testInfo) => {

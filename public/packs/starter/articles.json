@@ -5246,7 +5246,7 @@
       "mystery": "How did Brachiosaurus hold its long neck? Scientists still argue about whether it stood up tall or reached out more flat.",
       "size_it_up": "Brachiosaurus could reach 16 meters high, about as tall as three giraffes.",
       "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms.",
-      "photoFocus": "40% 45%",
+      "photoFocus": "40% 0%",
       "more_photos": [
         {
           "file": "brachiosaurus-2.webp",
@@ -5581,7 +5581,7 @@
       "title": "Ankylosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "An Ankylosaurus skeleton with a bony club on its tail",
+      "photoAlt": "Armored Ankylosaurus fossil in a museum case",
       "chunk_headings": [
         "Walking armor",
         "Tail club",
@@ -5796,7 +5796,7 @@
       "title": "Therizinosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A Therizinosaurus skeleton with three long claws on each hand",
+      "photoAlt": "Therizinosaurus arm bones in a museum",
       "chunk_headings": [
         "Scythe claws",
         "Heavy body",

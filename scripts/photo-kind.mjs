@@ -59,7 +59,7 @@ const TITLE_KIND_HINTS = [
 const ALT_KIND_WORDS = {
   model:
     /\b(models?|replicas?|reconstructions?|statues?|sculptures?)\b/i,
-  skeleton: /\b(skeletons?|skeletal|bones?|skulls?)\b/i,
+  skeleton: /\b(skeletons?|skeletal|bones?|skulls?|fossils?)\b/i,
   fossil: /\b(fossils?|fossilized|fossilised|amber)\b/i,
 };
 

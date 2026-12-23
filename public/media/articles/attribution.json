@@ -63,7 +63,7 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
     "shot": "alive",
-    "notes": "Real photograph, centre-cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/tardigrade.webp",
@@ -85,7 +85,7 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus2.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/platypus.webp",
@@ -96,7 +96,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Wild_Platypus_4.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/pangolin.webp",
@@ -140,7 +140,7 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Pod_Monodon_monoceros.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/firefly-glow.webp",
@@ -415,7 +415,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:VIKING_LONGSHIP_%22SEA_STALLION%22_ARRIVES_IN_DUBLIN.jpg",
     "shot": "object",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/ancient-egyptian-mummies.webp",
@@ -503,7 +503,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_model_of_the_Natural_History_Museum,_London.jpg",
     "shot": "model",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/tyrannosaurus-rex-2.webp",
@@ -547,7 +547,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Stegosaurus_reconstruction_-_MUJA.jpg",
     "shot": "model",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/stegosaurus-2.webp",
@@ -591,7 +591,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Velociraptor_fruita_2.jpg",
     "shot": "skeleton",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/spinosaurus.webp",
@@ -613,7 +613,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg",
     "shot": "skeleton",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/microraptor.webp",
@@ -657,7 +657,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:QuetzalcoatlusROM.JPG",
     "shot": "skeleton",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/therizinosaurus.webp",
@@ -668,7 +668,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_arms.jpg",
     "shot": "skeleton",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/megalodon.webp",
@@ -756,7 +756,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Amber2.jpg",
     "shot": "fossil",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/dogs.webp",
@@ -778,7 +778,7 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
     "shot": "alive",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/elephants.webp",
@@ -877,7 +877,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Blow_of_a_blue_whale_in_the_Arctic_sea.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/platypus-2.webp",

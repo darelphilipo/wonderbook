@@ -53,8 +53,9 @@
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
 - **Progress/Trophies:** goal 10/all; earned newest first + jewel colors; rest closest first; lone last centered; unearned opens; confetti 48; StoryStamps.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; header; `LevelCard` first.
-- **Content:** 69 texts; >=15/shelf; e2e counts; append-only ids; build: content+grounding, US spell, syllable; 7 photo shots, shelf picker, alt check.
+- **Content:** 69 texts; >=15/shelf; append-only ids; build: content+grounding, US spell, syllable, 7 photo shots, shelf picker, alt check.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; bad skipped; `--extra` views; strip after 2; blue-whale/platypus 2; T. rex 1 skeleton.
+- **Photo plates (`photo-render.mjs`):** animal/dino >1.6 whole; blur/plain fill; space black; `--rerender`.
 - **Dino models:** 9 models, 3 skeletons kept; old `<id>-2.webp`; alt/focus set; open-jaw/glass out.

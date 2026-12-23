@@ -18,11 +18,15 @@
  *   museum reconstruction for a Dinosaurs story, moves the old skeleton/fossil
  *   hero to `<id>-2.webp` as the first `more_photos` item, keeps its credit
  *   with the new path, and updates both thumbnails
+ * - with `--rerender --only <id-or-file-stem>`, re-renders the same source
+ *   from `attribution.json` with the current render rules, updating the plate,
+ *   its thumbnail and its `notes` line without picking a new photo
  *
  * Usage:
  *   node scripts/pick-starter-photos.mjs [--only <article-id>] [--refresh]
  *   node scripts/pick-starter-photos.mjs --extra --only <article-id>
  *   node scripts/pick-starter-photos.mjs --model --only <article-id>
+ *   node scripts/pick-starter-photos.mjs --rerender --only <id-or-file-stem>
  */
 
 import crypto from 'node:crypto';
@@ -33,6 +37,11 @@ import { chromium } from 'playwright';
 import { writeThumbForPhoto } from './make-thumbs.mjs';
 import { isAllowedLicense } from './validate-content.mjs';
 import { detectPhotoKind, PHOTO_KINDS } from './photo-kind.mjs';
+import {
+  ROUND_SPACE_IDS,
+  photoNotesFor,
+  renderModeFor,
+} from './photo-render.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
@@ -218,23 +227,12 @@ const MODEL_REJECT_FILE_KEYS = new Map([
   ],
 ]);
 
-/** Round space objects are center-padded onto black, never cropped (CONTENT_RULES section 8). */
-const ROUND_SPACE_IDS = new Set([
-  'sun',
-  'planet-earth',
-  'solar-eclipse',
-  'jupiter-red-spot',
-  'neptune-diamond-rain',
-  'europa-ocean',
-  'black-holes',
-  'saturn-rings',
-]);
-
 const ONLY_INDEX = process.argv.indexOf('--only');
 const ONLY_ID = ONLY_INDEX >= 0 ? process.argv[ONLY_INDEX + 1] : null;
 const REFRESH = process.argv.includes('--refresh');
 const EXTRA_MODE = process.argv.includes('--extra');
 const MODEL_MODE = process.argv.includes('--model');
+const RERENDER_MODE = process.argv.includes('--rerender');
 
 /**
  * T-PHOTO1a-2: owner-curated extra photo titles for the first stories with
@@ -1138,7 +1136,7 @@ async function downloadImage(candidate, article) {
 async function encodePlate(imageBuffer, mime, options) {
   const dataUrl = `data:${mime || 'image/jpeg'};base64,${imageBuffer.toString('base64')}`;
   const render = await page.evaluate(
-    async ({ src, width, height, mode, background, qualities, anchorY }) => {
+    async ({ src, width, height, mode, background, fill, qualities, anchorY }) => {
       const img = new Image();
       img.src = src;
       await img.decode();
@@ -1152,10 +1150,84 @@ async function encodePlate(imageBuffer, mime, options) {
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
+      let backgroundKind = 'solid';
 
       if (mode === 'contain') {
-        ctx.fillStyle = background;
-        ctx.fillRect(0, 0, width, height);
+        if (fill === 'auto') {
+          // Sample the source border at low resolution. When almost all edge
+          // pixels share one plain color (for example a studio white sweep),
+          // fill with that color instead of blur.
+          const plain = (() => {
+            const N = 48;
+            const sample = document.createElement('canvas');
+            sample.width = N;
+            sample.height = N;
+            const sctx = sample.getContext('2d', { willReadFrequently: true });
+            sctx.drawImage(img, 0, 0, N, N);
+            const data = sctx.getImageData(0, 0, N, N).data;
+            const pixels = [];
+            for (let x = 0; x < N; x += 1) {
+              pixels.push(x * 4, ((N - 1) * N + x) * 4);
+            }
+            for (let y = 0; y < N; y += 1) {
+              pixels.push(y * N * 4, (y * N + N - 1) * 4);
+            }
+            const channels = [[], [], []];
+            for (const index of pixels) {
+              channels[0].push(data[index]);
+              channels[1].push(data[index + 1]);
+              channels[2].push(data[index + 2]);
+            }
+            const median = channels.map((values) => {
+              const sorted = [...values].sort((a, b) => a - b);
+              return sorted[Math.floor(sorted.length / 2)];
+            });
+            let inlierCount = 0;
+            const sums = [0, 0, 0];
+            for (const index of pixels) {
+              const r = data[index];
+              const g = data[index + 1];
+              const b = data[index + 2];
+              if (
+                Math.abs(r - median[0]) <= 32 &&
+                Math.abs(g - median[1]) <= 32 &&
+                Math.abs(b - median[2]) <= 32
+              ) {
+                inlierCount += 1;
+                sums[0] += r;
+                sums[1] += g;
+                sums[2] += b;
+              }
+            }
+            if (inlierCount / pixels.length < 0.92) return null;
+            return sums.map((sum) => Math.round(sum / inlierCount));
+          })();
+          if (plain) {
+            backgroundKind = 'plain';
+            ctx.fillStyle = `rgb(${plain[0]}, ${plain[1]}, ${plain[2]})`;
+            ctx.fillRect(0, 0, width, height);
+          } else {
+            backgroundKind = 'blur';
+            const coverScale = Math.max(width / sourceW, height / sourceH) * 1.08;
+            const blurW = sourceW * coverScale;
+            const blurH = sourceH * coverScale;
+            ctx.save();
+            ctx.filter = 'blur(28px)';
+            ctx.drawImage(
+              img,
+              (width - blurW) / 2,
+              (height - blurH) / 2,
+              blurW,
+              blurH,
+            );
+            ctx.restore();
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            ctx.fillRect(0, 0, width, height);
+          }
+        } else {
+          ctx.fillStyle = background;
+          ctx.fillRect(0, 0, width, height);
+        }
         const scale = Math.min(width / sourceW, height / sourceH);
         const drawW = sourceW * scale;
         const drawH = sourceH * scale;
@@ -1189,6 +1261,7 @@ async function encodePlate(imageBuffer, mime, options) {
         results,
         sourceW,
         sourceH,
+        backgroundKind,
       };
     },
     {
@@ -1197,6 +1270,7 @@ async function encodePlate(imageBuffer, mime, options) {
       height: PLATE_HEIGHT,
       mode: options.mode,
       background: options.background,
+      fill: options.fill,
       qualities: options.qualities || [0.78, 0.7, 0.62, 0.54, 0.46, 0.38, 0.3],
       anchorY: options.anchorY,
     },
@@ -1215,28 +1289,8 @@ async function encodePlate(imageBuffer, mime, options) {
     bytes: pick.bytes,
     sourceWidth: render.sourceW,
     sourceHeight: render.sourceH,
+    backgroundKind: render.backgroundKind,
   };
-}
-
-function renderModeFor(article, candidate) {
-  if (ROUND_SPACE_IDS.has(article.id)) {
-    return { mode: 'contain', background: '#000000', anchorY: 0.5 };
-  }
-  const aspect = candidate.aspect || 1;
-  if (aspect < 1.25) {
-    return {
-      mode: 'contain',
-      background: article.category === 'space' ? '#000000' : '#FFFDF7',
-      anchorY: 0.2,
-    };
-  }
-  const anchorY =
-    article.category === 'animals' || article.category === 'dinosaurs'
-      ? 0.18
-      : article.category === 'history'
-        ? 0.15
-        : 0.25;
-  return { mode: 'cover', background: '#000000', anchorY };
 }
 
 function buildAttributionEntry(
@@ -1245,10 +1299,6 @@ function buildAttributionEntry(
   renderInfo,
   fileName = `${article.id}.webp`,
 ) {
-  const widthNote =
-    renderInfo.mode === 'contain'
-      ? 'center-padded whole photo, 800x533 WebP'
-      : `cropped to 800x533 WebP (quality ${Math.round(renderInfo.quality * 100)})`;
   return {
     file: `public/media/articles/${fileName}`,
     article: article.id,
@@ -1262,7 +1312,7 @@ function buildAttributionEntry(
       candidate.categories,
       candidate.description,
     ),
-    notes: `Real photograph, ${widthNote}, EXIF stripped.`,
+    notes: photoNotesFor(renderInfo),
   };
 }
 
@@ -1515,6 +1565,7 @@ async function pickForArticle(
   const entry = buildAttributionEntry(article, chosen, {
     ...renderMode,
     quality: encoded.quality,
+    backgroundKind: encoded.backgroundKind,
   });
   if (encoded.bytes > MAX_BYTES) {
     entry.notes += ' Over 150 KB after quality reduction.';
@@ -1836,7 +1887,11 @@ async function pickExtrasForArticle(
       const entry = buildAttributionEntry(
         article,
         candidate,
-        { ...renderMode, quality: encoded.quality },
+        {
+          ...renderMode,
+          quality: encoded.quality,
+          backgroundKind: encoded.backgroundKind,
+        },
         fileName,
       );
       if (encoded.bytes > MAX_BYTES) {
@@ -2054,7 +2109,11 @@ async function pickModelForArticle(
     const entry = buildAttributionEntry(
       article,
       pick,
-      { ...renderMode, quality: encoded.quality },
+      {
+        ...renderMode,
+        quality: encoded.quality,
+        backgroundKind: encoded.backgroundKind,
+      },
       mainFile,
     );
     if (encoded.bytes > MAX_BYTES) {
@@ -2127,6 +2186,111 @@ async function pickModelForArticle(
       reason: error.message,
     };
   }
+}
+
+function commonsTitleFromAttribution(entry) {
+  const source = String(entry?.source || '');
+  const match = source.match(/\/wiki\/(File:[^?#]+)/);
+  if (match) {
+    return decodeURIComponent(match[1]).replace(/_/g, ' ');
+  }
+  const title = cleanFileTitle(entry?.title || '');
+  if (!title) return '';
+  return /\.(jpe?g|png|webp|gif)$/i.test(title) ? `File:${title}` : `File:${title}.jpg`;
+}
+
+/**
+ * T-PHOTO4a: re-render one existing photo from its saved attribution record
+ * and its Commons source file. No new candidate is picked, and the credit
+ * fields stay as they are; only the plate, thumbnail and notes line change.
+ */
+async function runRerenderMode(manifest) {
+  if (!ONLY_ID) {
+    throw new Error('--rerender needs --only <id-or-file-stem>');
+  }
+  ensureDir(PHOTO_CACHE_DIR);
+  ensureDir(SEARCH_CACHE_DIR);
+  ensureDir(DOWNLOAD_CACHE_DIR);
+  ensureDir(ARTICLES_DIR);
+
+  const attribution = readJson(ATTRIBUTION_PATH);
+  if (!Array.isArray(attribution)) {
+    throw new Error('attribution.json is missing or not an array');
+  }
+  const targets = attribution.filter((entry) => {
+    if (!entry?.file) return false;
+    const stem = path.basename(entry.file).replace(/\.webp$/i, '');
+    return stem === ONLY_ID || entry.article === ONLY_ID;
+  });
+  if (targets.length === 0) {
+    console.warn(`No attribution photo found for --only ${ONLY_ID}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const articleById = new Map(
+    manifest.starter_articles.map((article) => [article.id, article]),
+  );
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  let changed = 0;
+
+  for (const entry of targets) {
+    const article = articleById.get(entry.article);
+    if (!article) {
+      throw new Error(`No story found for attribution entry "${entry.article}"`);
+    }
+    const fileTitle = commonsTitleFromAttribution(entry);
+    if (!fileTitle) {
+      throw new Error(`No Commons file title for ${entry.file}`);
+    }
+    const pages = await commonsTitlesWithRetry(article, [fileTitle]);
+    const pageRecord = pages.find(
+      (record) => record?.imageinfo?.[0]?.width && record?.imageinfo?.[0]?.height,
+    );
+    if (!pageRecord) {
+      throw new Error(`Commons metadata missing for ${fileTitle}`);
+    }
+    const info = pageRecord.imageinfo[0];
+    const candidate = {
+      sourceType: 'rerender',
+      fileTitle: pageRecord.title || fileTitle,
+      key: normalizeFileKey(pageRecord.title || fileTitle),
+      descriptionUrl: info.descriptionurl || entry.source || '',
+      downloadUrl: info.url || '',
+      width: info.width,
+      height: info.height,
+      mime: info.mime || 'image/jpeg',
+      aspect: info.width / info.height,
+    };
+    const imageBuffer = await downloadImage(candidate, article);
+    const renderMode = renderModeFor(article, candidate);
+    const encoded = await encodePlate(imageBuffer, candidate.mime, renderMode);
+    const platePath = path.join(ROOT, entry.file);
+    fs.writeFileSync(platePath, encoded.buffer);
+    await writeThumbForPhoto(platePath);
+    entry.notes = photoNotesFor({
+      ...renderMode,
+      quality: encoded.quality,
+      backgroundKind: encoded.backgroundKind,
+    });
+    if (encoded.bytes > MAX_BYTES) {
+      entry.notes += ' Over 150 KB after quality reduction.';
+    }
+    changed += 1;
+    console.log(
+      `[RERENDERED] ${path.basename(entry.file)}: ${renderMode.mode} (${renderMode.fill === 'auto' ? encoded.backgroundKind : renderMode.background}), quality ${encoded.quality}, ${encoded.bytes} bytes`,
+    );
+  }
+
+  await browser.close();
+  browser = null;
+  if (changed > 0) writeJson(ATTRIBUTION_PATH, attribution);
+  console.log('');
+  console.log(`WonderBook photo rerender: ${changed} photo(s) updated`);
+  console.log(
+    `Network this run: ${apiRequests} requests (${searchRequests} searches, ${downloads} image downloads)`,
+  );
 }
 
 async function runModelMode(manifest) {
@@ -2386,6 +2550,11 @@ async function main() {
   ensureDir(photoCacheDir());
   ensureDir(SEARCH_CACHE_DIR);
   ensureDir(DOWNLOAD_CACHE_DIR);
+
+  if (RERENDER_MODE) {
+    await runRerenderMode(manifest);
+    return;
+  }
 
   if (MODEL_MODE) {
     await runModelMode(manifest);

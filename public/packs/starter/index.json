@@ -1300,7 +1300,7 @@
         "giant"
       ],
       "hook": "How high could Brachiosaurus reach when it stretched up its neck?",
-      "photoFocus": "40% 45%"
+      "photoFocus": "40% 0%"
     },
     {
       "id": "velociraptor",
@@ -1387,7 +1387,7 @@
       "title": "Ankylosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "An Ankylosaurus skeleton with a bony club on its tail",
+      "photoAlt": "Armored Ankylosaurus fossil in a museum case",
       "related_ids": [
         "stegosaurus",
         "pangolin",
@@ -1439,7 +1439,7 @@
       "title": "Therizinosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A Therizinosaurus skeleton with three long claws on each hand",
+      "photoAlt": "Therizinosaurus arm bones in a museum",
       "related_ids": [
         "spinosaurus",
         "platypus",
