@@ -5,10 +5,10 @@
     "Built by lava",
     "A huge dip"
   ],
-  "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 km high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 km wide. Its base covers about 300,000 sq km, which is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 km by 80 km across. It is up to 3.2 km deep. The volcano last erupted 25 million years ago. It may still be active, so scientists keep watching it.",
+  "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 kilometers high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 kilometers wide. Its base covers about 300,000 square kilometers. That is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 kilometers by 80 kilometers across. It is up to 3.2 kilometers deep. The volcano last erupted 25 million years ago. It may still be active. So scientists keep watching it.",
   "scholarBody": "Olympus Mons is a shield volcano on Mars. It is the tallest volcano on any planet we know. By the usual measure it stands about 27 km high, roughly three times the height of Mount Everest. The exact number depends on where scientists start measuring. Its base is about 600 km wide and covers roughly 300,000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
   "facts": [
-    "Olympus Mons is 27 km high.",
+    "Olympus Mons is 27 kilometers high.",
     "It is about three times taller than Mount Everest.",
     "It is the tallest volcano in the Solar System."
   ],
@@ -49,12 +49,12 @@
     {
       "prompt": "How tall is Olympus Mons?",
       "choices": [
-        "About 7 km",
-        "About 27 km",
-        "About 72 km"
+        "About 7 kilometers",
+        "About 27 kilometers",
+        "About 72 kilometers"
       ],
       "answer": 1,
-      "because": "Olympus Mons is 27 km high."
+      "because": "Olympus Mons is 27 kilometers high."
     },
     {
       "prompt": "What sits at the top of the volcano?",
@@ -67,16 +67,16 @@
       "because": "Six nested calderas form a dip at the summit."
     }
   ],
-  "size_it_up": "Olympus Mons is 27 km tall, about three times taller than Mount Everest.",
+  "size_it_up": "Olympus Mons is 27 kilometers tall, about three times taller than Mount Everest.",
   "weird_but_true": "A person standing on Olympus Mons would not know they were on a huge mountain.",
   "guess": {
     "question": "How wide is Olympus Mons?",
     "choices": [
-      "About 6 km wide",
-      "About 60 km wide",
-      "About 600 km wide"
+      "About 6 kilometers wide",
+      "About 60 kilometers wide",
+      "About 600 kilometers wide"
     ],
-    "answer": "About 600 km wide"
+    "answer": "About 600 kilometers wide"
   },
   "more_photos": [
     {

@@ -39,9 +39,9 @@
     {
       "prompt": "What did real pirates usually steal?",
       "choices": [
-        "Chests of gold",
+        "Big chests full of gold coins",
         "Useful cargo like food and rope",
-        "Buried treasure maps"
+        "Old maps to buried treasure"
       ],
       "answer": 1,
       "because": "Pirates took useful cargo such as food, water, rope, and clothing."

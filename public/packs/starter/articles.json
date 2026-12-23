@@ -136,7 +136,7 @@
         "Standing guard",
         "Life at sea"
       ],
-      "body": "Emperor penguins live in Antarctica, a land of ice and snow. They are the largest penguins in the world. A big one is about 1.1 meters tall and can weigh up to 45 kg. They are black and white, with bright yellow patches near their ears.\n\nIn winter, the mother lays one egg on the ice. The father keeps it on his feet and covers it with a warm fold of skin. He stands like that for about two months and does not eat. Other fathers huddle together to share body heat and keep out the wind.\n\nEmperor penguins are amazing swimmers. They can dive deeper than any other bird and can reach 535 meters below the sea. They eat fish, krill and squid. When the chick hatches, the mother returns with food, and the parents take turns keeping the chick warm.",
+      "body": "Emperor penguins live in Antarctica, a land of ice and snow. They are the largest penguins in the world. A big one is about 1.1 meters tall and can weigh up to 45 kilograms. They are black and white, with bright yellow patches near their ears.\n\nIn winter, the mother lays one egg on the ice. The father keeps it on his feet and covers it with a warm fold of skin. He stands like that for about two months and does not eat. Other fathers huddle together to share body heat and keep out the wind.\n\nEmperor penguins are amazing swimmers. They can dive deeper than any other bird and can reach 535 meters below the sea. They eat fish, krill and squid. When the chick hatches, the mother returns with food, and the parents take turns keeping the chick warm.",
       "scholarBody": "Emperor penguins are the largest penguins in the world today, and they live only in Antarctica. Adults stand about 1.1 meters tall and weigh from 22 to 45 kg. Dense feathers and a thick layer of blubber keep their bodies warm in extreme cold. Their black and white feathers stand out against the bright ice and dark sea.\n\nEmperor penguins breed during the Antarctic winter, when no other penguin breeds. Colonies can hold up to 20,000 birds, and the birds may walk or slide 50 to 120 km over the ice to reach them. The female lays a single egg and returns to the sea, while the male balances the egg on his feet beneath a brood pouch for 65 to 75 days. During this time he eats nothing and may lose half his weight.\n\nWhile hunting, an emperor penguin can stay under water for about 20 minutes and dive to 535 meters. Solid bones and a special way of using oxygen help it dive deep. Emperors can also swim at 15 km/h for a short time, which helps them escape leopard seals. They may live about 20 years in the wild, and some live much longer.",
       "facts": [
         "The deepest recorded emperor penguin dive is 535 meters.",
@@ -254,10 +254,10 @@
         "A short chase",
         "Growing up"
       ],
-      "body": "The cheetah is the fastest land animal. It can run up to 104 km/h. It can go from 0 to 100 km/h in about 3 seconds. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 or 4 cubs, and she teaches them to hunt for about 20 months before they leave her.",
+      "body": "The cheetah is the fastest land animal. It can run up to 104 kilometers per hour. It can go from 0 to 100 kilometers per hour in about 3 seconds. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time. So it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 or 4 cubs. She teaches them to hunt for about 20 months before they leave her.",
       "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs cannot pull their claws all the way back, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
       "facts": [
-        "A cheetah can go from 0 to 100 km/h in about 3 seconds.",
+        "A cheetah can go from 0 to 100 kilometers per hour in about 3 seconds.",
         "Cheetahs live in the savannas of Africa.",
         "A cheetah has black tear lines on its face."
       ],
@@ -288,12 +288,12 @@
         {
           "prompt": "How fast can a cheetah run?",
           "choices": [
-            "Up to 104 km/h",
-            "Up to 40 km/h",
-            "Up to 20 km/h"
+            "Up to 104 kilometers per hour",
+            "Up to 40 kilometers per hour",
+            "Up to 20 kilometers per hour"
           ],
           "answer": 0,
-          "because": "A cheetah can run up to 104 km/h."
+          "because": "A cheetah can run up to 104 kilometers per hour."
         },
         {
           "prompt": "What helps a cheetah steer when it runs?",
@@ -367,16 +367,16 @@
       "title": "The Honeybee Dance",
       "hook": "Why do bees dance in a figure eight?",
       "habitat": "Beehives",
-      "photoAlt": "A honey bee covered in yellow pollen resting on a flower",
+      "photoAlt": "A honeybee covered in yellow pollen resting on a flower",
       "chunk_headings": [
         "A dancing bee",
         "Telling the way",
         "Busy hive"
       ],
-      "body": "Honey bees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance and hear it. Bees use this dance to share news of food with the whole hive.",
-      "scholarBody": "Honey bees live in large colonies with one queen and many female workers. A worker that finds nectar or pollen returns to the hive and performs a dance that shares the direction and distance of the food. This is called the waggle dance, and it often follows a figure-eight pattern.\n\nThe dance changes with distance. When food is about 10 meters away, a bee may do a round dance. At 20 to 30 meters, the dance becomes a mix of round and waggle moves. Beyond about 40 meters, the bee uses the full waggle dance, running in a straight line while shaking her body. The more excited the bee is, the faster she waggles, which helps her get attention from the other workers.\n\nThe angle of the waggle run shows the direction of the food compared with the sun. The length of the waggle tells other bees how far away it is. Karl von Frisch was one of the first scientists to decode this dance language, and his work helped people understand how insects share information. Bees can also use the dance to point to water or a new place to build a nest. The dance can change from day to day as the sun moves.",
+      "body": "Honeybees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance and hear it. Bees use this dance to share news of food with the whole hive.",
+      "scholarBody": "Honeybees live in large colonies with one queen and many female workers. A worker that finds nectar or pollen returns to the hive and performs a dance that shares the direction and distance of the food. This is called the waggle dance, and it often follows a figure-eight pattern.\n\nThe dance changes with distance. When food is about 10 meters away, a bee may do a round dance. At 20 to 30 meters, the dance becomes a mix of round and waggle moves. Beyond about 40 meters, the bee uses the full waggle dance, running in a straight line while shaking her body. The more excited the bee is, the faster she waggles, which helps her get attention from the other workers.\n\nThe angle of the waggle run shows the direction of the food compared with the sun. The length of the waggle tells other bees how far away it is. Karl von Frisch was one of the first scientists to decode this dance language, and his work helped people understand how insects share information. Bees can also use the dance to point to water or a new place to build a nest. The dance can change from day to day as the sun moves.",
       "facts": [
-        "Honey bees share news of flowers by dancing.",
+        "Honeybees share news of flowers by dancing.",
         "The waggle dance looks a bit like a figure eight.",
         "Karl von Frisch helped decode the bee dance."
       ],
@@ -405,7 +405,7 @@
       "mystery": "Why do many bees ignore the direction in a dance? In one experiment, most bees that watched a dance went back to feeding spots they already knew.",
       "quiz": [
         {
-          "prompt": "How does a honey bee share news of flowers?",
+          "prompt": "How does a honeybee share news of flowers?",
           "choices": [
             "By singing",
             "By dancing",
@@ -435,7 +435,7 @@
           "because": "Karl von Frisch was one of the first scientists to work out what the dance means."
         }
       ],
-      "size_it_up": "A honey bee is about as long as half a paper clip.",
+      "size_it_up": "A honeybee is about as long as half a paper clip.",
       "weird_but_true": "Dancing bees make tiny electric fields that other bees can feel.",
       "guess": {
         "question": "What does the dance tell the other bees?",
@@ -491,12 +491,12 @@
         "Rows of teeth",
         "Ocean senses"
       ],
-      "body": "The great white shark is the largest hunting fish in the sea. A big one can grow up to 6.4 meters long. It has a gray back and a white belly.\n\nA great white shark has about 300 teeth in many rows. The front teeth grab food, and a new tooth moves forward when an old one falls out. It eats fish, seals, squid and other sharks.\n\nGreat white sharks can swim faster than 56 km/h for a short time. White sharks do not normally hunt people, and most bites happen by curiosity or mistake. Sharks learn about new things by bumping or biting them. People watch them safely from boats or cages. They can sense tiny movements and even weak electric fields in the water.",
+      "body": "The great white shark is the largest hunting fish in the sea. A big one can grow up to 6.4 meters long. It has a gray back and a white belly.\n\nA great white shark has about 300 teeth in many rows. The front teeth grab food, and a new tooth moves forward when an old one falls out. It eats fish, seals, squid and other sharks.\n\nGreat white sharks can swim faster than 56 kilometers per hour for a short time. White sharks do not normally hunt people, and most bites happen by curiosity or mistake. Sharks learn about new things by bumping or biting them. People watch them safely from boats or cages. They can sense tiny movements and even weak electric fields in the water.",
       "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone. Its dark gray back and white underside are called countershading. It can roll its eyes backward into its skull to protect them from damage when it bites.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in oceans around the world, mostly in warm waters near the coast. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Special pits called ampullae of Lorenzini detect weak electric fields and help the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more. They are usually solitary. Their strong sense of smell also helps them find food.",
       "facts": [
         "A great white shark can grow up to 6.4 meters long.",
         "It has about 300 teeth in many rows.",
-        "A great white shark can swim faster than 56 km/h."
+        "A great white shark can swim faster than 56 kilometers per hour."
       ],
       "at_a_glance": [
         {
@@ -545,12 +545,12 @@
         {
           "prompt": "How fast can a great white shark swim?",
           "choices": [
-            "About 5 km/h",
-            "Over 56 km/h",
-            "About 20 km/h"
+            "About 5 kilometers per hour",
+            "Over 56 kilometers per hour",
+            "About 20 kilometers per hour"
           ],
           "answer": 1,
-          "because": "Great white sharks can swim faster than 56 km/h."
+          "because": "Great white sharks can swim faster than 56 kilometers per hour."
         }
       ],
       "size_it_up": "A great white shark is about as long as half a school bus.",
@@ -608,10 +608,10 @@
         "Gills for life",
         "Amazing regrowth"
       ],
-      "body": "The axolotl is a kind of salamander that lives in Mexico. It has a wide head, no eyelids, and a mouth that looks like a little smile. Adults stay in water all their lives. They keep their fluffy gills instead of moving onto land. Most other salamanders leave the water when they grow up.\n\nMost axolotls are about 23 cm long. They live in fresh water. Wild axolotls are in danger. Mexico City has grown, and the water is dirty. Fish from other places also eat young axolotls. Today only about 50 to 1,000 wild adults may be left.\n\nAxolotls have a cool super power. If one loses a leg or part of its tail, it can grow it back. Scientists study them to learn how they do this. Their trick may one day help people heal from injuries.",
+      "body": "The axolotl is a kind of salamander that lives in Mexico. It has a wide head, no eyelids, and a mouth that looks like a little smile. Adults stay in water all their lives. They keep their fluffy gills instead of moving onto land. Most other salamanders leave the water when they grow up.\n\nMost axolotls are about 23 centimeters long. They live in fresh water. Wild axolotls are in danger. Mexico City has grown, and the water is dirty. Fish from other places also eat young axolotls. Today only about 50 to 1,000 wild adults may be left.\n\nAxolotls have a cool super power. If one loses a leg or part of its tail, it can grow it back. Scientists study them to learn how they do this. Their trick may one day help people heal from injuries.",
       "scholarBody": "The axolotl is a freshwater salamander from Mexico. It lives in the lakes of the Valley of Mexico, especially Lake Xochimilco. Unlike most amphibians, it is neotenic. That means it can have young without going through metamorphosis. Adults stay fully aquatic and keep their external gills. They also have wide heads and no eyelids. Wild axolotls are usually brown or tan with gold spots. Some pet axolotls are white or pale pink. A typical adult is about 23 cm long. Anything longer than 30 cm is rare.\n\nAxolotls are carnivores. In the wild, they eat worms, insects, small fish and other salamanders. They suck prey into their mouths. They can also regenerate damaged limbs, tails and even parts of the heart, spinal cord and brain. A lost limb may regrow over weeks to months. Scientists think a special immune response helps cells rebuild tissue. The axolotl genome has 32 billion base pairs. Researchers study it for clues about healing that could help humans.\n\nIn the wild, axolotls are critically endangered. Lake Xochimilco has pollution and urban growth. Introduced fish such as tilapia and carp also live there. Surveys in 2008 found about 100 axolotls per square kilometer. A 2013 search found none for four months. Later, two were spotted. Scientists are working to protect the remaining habitat. They also study captive-bred animals for possible release.",
       "facts": [
-        "An adult axolotl is usually about 23 cm long.",
+        "An adult axolotl is usually about 23 centimeters long.",
         "Axolotls keep their external gills when they grow up.",
         "An axolotl can regrow a lost leg and parts of its heart."
       ],
@@ -670,7 +670,7 @@
           "because": "A lost limb may regrow over weeks to months."
         }
       ],
-      "size_it_up": "An axolotl about 23 cm long is a little longer than a pencil.",
+      "size_it_up": "An axolotl about 23 centimeters long is a little longer than a pencil.",
       "weird_but_true": "An axolotl can accept an eye or brain part transplanted from another axolotl.",
       "guess": {
         "question": "What kind of animal is an axolotl?",
@@ -724,10 +724,10 @@
         "Tough in dry times",
         "Space and beyond"
       ],
-      "body": "A tardigrade is a tiny animal with eight legs. It is often called a water bear. It is so small that you need a microscope to see it well. Most are about 0.5 mm long. They live in moss, lichen, soil, and water all over the world. Each short leg ends in little claws.\n\nWhen their home dries up, tardigrades can curl into a tight ball. They pull in their legs and slow their body down. In this state they are called tuns. They can wait years for water to return. When rain comes, they open up and walk away as if nothing happened.\n\nTardigrades can handle many extreme places. Some live on high mountains and in the sea. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.",
+      "body": "A tardigrade is a tiny animal with eight legs. It is often called a water bear. It is so small that you need a microscope to see it well. Most are about 0.5 millimeters long. They live in moss, lichen, soil, and water all over the world. Each short leg ends in little claws.\n\nWhen their home dries up, tardigrades can curl into a tight ball. They pull in their legs and slow their body down. In this state they are called tuns. They can wait years for water to return. When rain comes, they open up and walk away as if nothing happened.\n\nTardigrades can handle many extreme places. Some live on high mountains and in the sea. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.",
       "scholarBody": "Tardigrades are microscopic, segmented animals that form the phylum Tardigrada. They are commonly called water bears or moss piglets. The names come from their plump bodies and slow, bear-like walk. Adults usually measure about 0.5 mm. The largest species can reach 1.3 mm. Four pairs of short legs end in claws or sticky pads. Their body has no lungs or gills. Gas exchange happens through the cuticle and fluid-filled body cavity.\n\nWhen water disappears, many tardigrades enter cryptobiosis. They pull their legs in and lose most of their water. This forms a shriveled tun with almost no metabolic activity. In that state they can go for years without food or water. They can resist temperatures from near absolute zero to above boiling point. They also survive high pressure, oxygen loss and radiation. Special proteins, including Dsup, appear to protect their DNA and cell membranes. These proteins help during extreme conditions.\n\nTardigrades live in moss, leaf litter, freshwater and the sea. In 2007, dehydrated samples spent 10 days in space on the FOTON-M3 mission. Back on Earth, some revived after rehydration. However, ultraviolet light harmed many of them. A 2019 lunar lander also carried tardigrades in a tun state. Fossils are rare. Amber from about 16 million years ago preserves an ancient genus.",
       "facts": [
-        "An adult tardigrade is usually about 0.5 mm long.",
+        "An adult tardigrade is usually about 0.5 millimeters long.",
         "There can be as many as 300,000 tardigrades in one square meter of soil.",
         "Some tardigrades survived 10 days in outer space."
       ],
@@ -786,7 +786,7 @@
           "because": "In 2007, some tardigrades survived 10 days in space."
         }
       ],
-      "size_it_up": "A water bear is about 0.5 mm long, about as long as a grain of sand.",
+      "size_it_up": "A water bear is about 0.5 millimeters long, about as long as a grain of sand.",
       "weird_but_true": "Some tardigrades can survive being frozen for over 30 years.",
       "guess": {
         "question": "What is at the end of each tardigrade leg?",
@@ -903,7 +903,7 @@
           "because": "Most species shelter in burrows in sand or coral."
         }
       ],
-      "size_it_up": "A mantis shrimp's club can swing at 110 km/h, faster than a car on a highway.",
+      "size_it_up": "A mantis shrimp's club can swing at 110 kilometers per hour, faster than a car on a highway.",
       "weird_but_true": "One kind of mantis shrimp can roll itself into a wheel and tumble along the sand.",
       "guess": {
         "question": "What happens when a mantis shrimp's club moves through water?",
@@ -963,7 +963,7 @@
       "scholarBody": "The platypus is a semiaquatic, egg-laying mammal found only in eastern Australia, including Tasmania. Together with four species of echidna, it is one of the five surviving monotremes. These are mammals that lay eggs rather than giving birth to live young. Adults have dense brown waterproof fur, a broad flat tail that stores fat, and a soft bill covered in skin. Males average about 50 cm in length and 1,700 g in weight. Females are smaller at about 43 cm and 900 g.\n\nWhen swimming, a platypus steers with its hind feet and tail while pushing forward with its front feet. Underwater its eyes, ears and nostrils close, so it relies on electrolocation instead. The skin of its bill holds about 40,000 electroreceptors. These detect tiny electric currents made by moving prey. This lets the animal find worms, insect larvae, shrimp and crayfish along muddy river bottoms, even in dark water. Platypuses also use their bill to dig prey from the bottom and store food in cheek pouches.\n\nFemales dig nesting burrows in river banks, sometimes up to 20 m long, and lay two small leathery eggs. After about ten days, the young hatch and feed on milk that comes from pores in the mother's skin, since platypuses have no nipples. The babies stay in the burrow for around four months. The species is classified as near threatened. Scientists warn that droughts, pollution and land clearing could make its situation worse.",
       "facts": [
         "A platypus is a mammal that lays eggs.",
-        "A male platypus is about 50 cm long.",
+        "A male platypus is about 50 centimeters long.",
         "A platypus can feel tiny electric signals with its bill."
       ],
       "at_a_glance": [
@@ -1021,7 +1021,7 @@
           "because": "Droughts, pollution and land clearing threaten their rivers."
         }
       ],
-      "size_it_up": "A male platypus about 50 cm long is about as long as a ruler and a pencil end to end.",
+      "size_it_up": "A male platypus about 50 centimeters long is about as long as a ruler and a pencil end to end.",
       "weird_but_true": "Scientists once thought the first platypus was a fake sewn from other animals.",
       "guess": {
         "question": "What does a platypus use to steer while swimming?",
@@ -1076,11 +1076,11 @@
         "Hunting for insects",
         "Curled up safe"
       ],
-      "body": "A pangolin is a mammal covered in big, hard scales. The scales overlap like a pine cone. They are made of keratin, the same stuff as your fingernails. Pangolins live in Africa and Asia. When a pangolin is scared, it curls into a tight ball. Its sharp scales face out, and it tucks its face under its tail to stay safe.\n\nPangolins come out mostly at night to look for ants and termites. They have a very long, sticky tongue. A big pangolin can stick its tongue out as far as 40 cm. It uses strong front claws to tear open insect nests. Then it licks up the insects with its tongue. Pangolins have poor eyesight, but they can smell and hear very well.\n\nPangolins are in danger. People hunt them for meat and scales, and forests are cut down. All eight kinds are threatened, but people are working to protect them.",
+      "body": "A pangolin is a mammal covered in big, hard scales. The scales overlap like a pine cone. They are made of keratin, the same stuff as your fingernails. Pangolins live in Africa and Asia. When a pangolin is scared, it curls into a tight ball. Its sharp scales face out, and it tucks its face under its tail to stay safe.\n\nPangolins come out mostly at night to look for ants and termites. They have a very long, sticky tongue. A big pangolin can stick its tongue out as far as 40 centimeters. It uses strong front claws to tear open insect nests. Then it licks up the insects with its tongue. Pangolins have poor eyesight, but they can smell and hear very well.\n\nPangolins are in danger. People hunt them for meat and scales, and forests are cut down. All eight kinds are threatened, but people are working to protect them.",
       "scholarBody": "Pangolins are mammals of the order Pholidota and are the only living mammals covered in scales. Eight species are recognized, living in Asia and sub-Saharan Africa. Their large, overlapping scales are made of keratin, the same material found in fingernails and claws. The scales are soft at birth. They harden within days. When threatened, a pangolin curls into a ball. It tucks its face beneath its tail and turns its sharp scales outward like armor.\n\nPangolins are mostly nocturnal and feed almost entirely on ants and termites. Their sense of smell is strong, but their eyesight is poor. They use powerful front claws to break into insect mounds. Their sticky tongue can stretch up to 40 cm to collect prey. Some tree-dwelling species have prehensile tails that help them hang from branches. Pangolins sometimes stand and walk on their hind legs. Their heavy tail helps keep them balanced. They are also very good swimmers.\n\nAll eight pangolin species are threatened, and three are critically endangered. They are among the most trafficked wild mammals. People want their scales and meat. Their forest habitats are also being cut down for timber. Conservation groups work to stop illegal trade and protect pangolins in the wild.",
       "facts": [
         "A pangolin's scales are made of keratin.",
-        "A pangolin can stick out its tongue up to 40 cm.",
+        "A pangolin can stick out its tongue up to 40 centimeters.",
         "Pangolins curl into a ball to stay safe."
       ],
       "at_a_glance": [
@@ -1138,7 +1138,7 @@
           "because": "It uses its sticky tongue to lick up ants and termites."
         }
       ],
-      "size_it_up": "A big pangolin's tongue can stretch 40 cm, about as long as 2 pencils laid end to end.",
+      "size_it_up": "A big pangolin's tongue can stretch 40 centimeters, about as long as 2 pencils laid end to end.",
       "weird_but_true": "A pangolin has no teeth and swallows tiny stones to help grind its food.",
       "guess": {
         "question": "What covers a pangolin's body?",
@@ -1194,8 +1194,8 @@
         "How it hunts",
         "First photos"
       ],
-      "body": "The giant squid is a real animal that lives in the deep, cold ocean. It has a long body called a mantle, eight arms and two long tentacles. A giant squid can grow up to 13 meters long. That is longer than a school bus. Its arms are lined with suckers.\n\nThe giant squid catches food in the dark water. It uses its two long tentacles to grab deep-sea fish and other squid. Then it pulls the food to its strong beak. The squid uses a tongue with tiny teeth to cut its food into small pieces.\n\nFor a long time, no one had seen a live giant squid. People only found giant squid that had washed up on shore or been caught in fishing nets. Then, in 2004, a team from Japan took the first photos of a live giant squid in its deep home. They used a camera on a long line.",
-      "scholarBody": "The giant squid, Architeuthis dux, is a deep-ocean squid that can reach a remarkable size. Estimates put the maximum total length at about 13 meters for females and 10 meters for males, measured from the rear fins to the tips of the two long tentacles. Its mantle, the main part of its body, is about 2 meters long. Like other squid, it has eight arms and two feeding tentacles, plus a powerful beak shaped like a parrot's. Sharp rings of chitin line the suckers on its arms.\n\nThe giant squid lives in the deep ocean around the world, usually near continental and island slopes. Scientists have found its remains in the stomachs of sperm whales, which dive deep to hunt it. The squid catches deep-sea fish and other squid with its two long tentacles. It then draws the prey toward its beak and shreds it with a tongue covered in small, file-like teeth. Like many squid, it moves by jet propulsion: it pulls water into its mantle and pushes it out through a siphon.\n\nFor centuries, sailors told stories about giant squid, and the animals may have inspired the legend of the kraken. Until 2004, no one had officially seen a live giant squid. On 30 September 2004, Japanese researchers took the first images of a live giant squid in its natural habitat. They used a baited line and a camera at a depth of 900 meters. The squid grabbed the lure with a tentacle and stayed near it for hours. In 2013, scientists reported that DNA from giant squid around the world is so similar that there is probably only one species. Much about their reproduction is still a mystery.",
+      "body": "The giant squid is a real animal that lives in the deep, cold ocean. It has a long body called a mantle, eight arms and two long tentacles. A giant squid can grow up to 13 meters long. That is longer than a school bus. Its arms are lined with suckers.\n\nThe giant squid catches food in the dark water. It uses its two long tentacles to grab deep-sea fish and other squid. Then it pulls the food to its strong beak. The squid uses a tongue with tiny teeth to cut its food into small pieces.\n\nFor a long time, no one had seen a live giant squid. People only found giant squid that had washed up on shore or been caught in fishing nets. Then, in 2004, a team from Japan took the first photos of a live giant squid. It was in its deep home. They used a camera on a long line.",
+      "scholarBody": "The giant squid, Architeuthis dux, is a deep-ocean squid that can reach a remarkable size. Estimates put the maximum total length at about 13 meters for females and 10 meters for males. That is measured from the rear fins to the tips of the two long tentacles. Its mantle, the main part of its body, is about 2 meters long. Like other squid, it has eight arms and two feeding tentacles, plus a powerful beak shaped like a parrot's. Sharp rings of chitin line the suckers on its arms.\n\nThe giant squid lives in the deep ocean around the world, usually near continental and island slopes. Scientists have found its remains in the stomachs of sperm whales, which dive deep to hunt it. The squid catches deep-sea fish and other squid with its two long tentacles. It then draws the prey toward its beak and shreds it with a tongue covered in small, file-like teeth. Like many squid, it moves by jet propulsion: it pulls water into its mantle and pushes it out through a siphon.\n\nFor centuries, sailors told stories about giant squid, and the animals may have inspired the legend of the kraken. Until 2004, no one had officially seen a live giant squid. On 30 September 2004, Japanese researchers took the first images of a live giant squid in its natural habitat. They used a baited line and a camera at a depth of 900 meters. The squid grabbed the lure with a tentacle and stayed near it for hours. In 2013, scientists reported that DNA from giant squid around the world is so similar that there is probably only one species. Much about their reproduction is still a mystery.",
       "facts": [
         "A giant squid can grow up to 13 meters long.",
         "It has eight arms and two long tentacles.",
@@ -1257,7 +1257,7 @@
         }
       ],
       "size_it_up": "A giant squid can be about 13 meters long, about as long as a school bus.",
-      "weird_but_true": "A giant squid has eyes at least 27 cm across, the biggest eyes of any living animal except maybe the colossal squid.",
+      "weird_but_true": "A giant squid has eyes at least 27 centimeters across, the biggest eyes of any living animal except maybe the colossal squid.",
       "guess": {
         "question": "What does a giant squid use to grab food?",
         "choices": [
@@ -1312,10 +1312,10 @@
         "Clever disguises",
         "Life on the sand"
       ],
-      "body": "The mimic octopus is a small octopus that lives in shallow water. It is light brown with white stripes or spots. It can grow about 60 cm long, including its arms. It was first found off the coast of Indonesia in 1998. Now people see it in many parts of the Indo-Pacific.\n\nThe mimic octopus is famous because it pretends to be other animals. It can look like a flatfish, a sea snake, a lionfish or even a jellyfish. To look like a sea snake, it hides six arms and holds the other two side by side. To look like a lionfish, it spreads its arms out wide.\n\nThe mimic octopus eats small fish, crabs and worms. It uses a jet of water to glide over the sand. It lives near river mouths and muddy places, not on coral reefs. It can switch its disguise when danger comes near.",
+      "body": "The mimic octopus is a small octopus that lives in shallow water. It is light brown with white stripes or spots. It can grow about 60 centimeters long, including its arms. It was first found off the coast of Indonesia in 1998. Now people see it in many parts of the Indo-Pacific.\n\nThe mimic octopus is famous because it pretends to be other animals. It can look like a flatfish, a sea snake, a lionfish or even a jellyfish. To look like a sea snake, it hides six arms. It holds the other two side by side. To look like a lionfish, it spreads its arms out wide.\n\nThe mimic octopus eats small fish, crabs and worms. It uses a jet of water to glide over the sand. It lives near river mouths and muddy places, not on coral reefs. It can switch its disguise when danger comes near.",
       "scholarBody": "The mimic octopus is a species of octopus from the Indo-Pacific region. It grows to about 60 cm long, including its arms. Its body is only about as wide as a pencil at its widest point. It was first found off the coast of Sulawesi, Indonesia, in 1998. People have since seen it from the Red Sea to New Caledonia. It lives in shallow water less than 15 meters deep.\n\nMost octopuses hide in reefs. The mimic octopus likes muddy river mouths and sandy estuaries instead. It pushes water through its funnel to glide above the sand. It looks for small fish, crabs, worms and other crustaceans. It can imitate many animals, such as flatfish, sea snakes, lionfish, jellyfish, sponges and tube worms. It changes its shape and the way it swims to copy each one. In a 2008 study, one octopus copied a flatfish nearly 500 times over five days.\n\nThe mimic octopus can control its skin in amazing ways. Its skin is quite reflective. Because it lives in shallow, murky water, its disguises may help it hide from predators and sneak up on prey. For example, one octopus was bothered by damselfish. It made itself look like a banded sea snake, which eats damselfish. Scientists think the octopus may pick a disguise to fit the situation. They are still studying this behavior. Octopuses have big brains for invertebrates. Their brains have about 300 million neurons, and their arms have 50 million.",
       "facts": [
-        "A mimic octopus can grow about 60 cm long.",
+        "A mimic octopus can grow about 60 centimeters long.",
         "It was first discovered off the coast of Indonesia in 1998.",
         "It can copy the shape of a flatfish, a sea snake or a jellyfish."
       ],
@@ -1346,12 +1346,12 @@
         {
           "prompt": "How long can a mimic octopus grow?",
           "choices": [
-            "About 6 cm",
-            "About 18 cm",
-            "About 60 cm"
+            "About 6 centimeters",
+            "About 18 centimeters",
+            "About 60 centimeters"
           ],
           "answer": 2,
-          "because": "The mimic octopus grows to about 60 cm long, including its arms."
+          "because": "The mimic octopus grows to about 60 centimeters long, including its arms."
         },
         {
           "prompt": "What does a mimic octopus like to eat?",
@@ -1374,7 +1374,7 @@
           "because": "It is light brown with white stripes or spots."
         }
       ],
-      "size_it_up": "A mimic octopus can be 60 cm long, about as long as 2 rulers laid end to end.",
+      "size_it_up": "A mimic octopus can be 60 centimeters long, about as long as 2 rulers laid end to end.",
       "weird_but_true": "The mimic octopus is colorblind, yet it can change color to look like up to 18 different animals.",
       "guess": {
         "question": "What does a mimic octopus do to stay safe?",
@@ -1667,11 +1667,11 @@
         "Eyes that watch",
         "No web home"
       ],
-      "body": "A jumping spider is a small spider with a big talent. It leaps through the air to catch insects. Some can jump as far as 16 cm. That is about the length of a pencil. They live on every continent except Antarctica, from forests to mountain slopes.\n\nJumping spiders have eight eyes. Two big eyes in front give them sharp sight. They can spot tiny insects, and some can see colors, including ultraviolet light. When it jumps, a jumping spider trails a thin silk line behind it. If the jump goes wrong, the spider can climb back up the line.\n\nJumping spiders are hunters. Most jumping spiders do not spin webs to catch food. They stalk insects and then pounce. Tiny sticky hairs on their feet help them walk up glass. At night they rest in silk tents. They only bite for food or to keep safe. A jumping spider that lands on your hand will not bite.",
+      "body": "A jumping spider is a small spider with a big talent. It leaps through the air to catch insects. Some can jump as far as 16 centimeters. That is about the length of a pencil. They live on every continent except Antarctica, from forests to mountain slopes.\n\nJumping spiders have eight eyes. Two big eyes in front give them sharp sight. They can spot tiny insects, and some can see colors, including ultraviolet light. When it jumps, a jumping spider trails a thin silk line behind it. If the jump goes wrong, the spider can climb back up the line.\n\nJumping spiders are hunters. Most jumping spiders do not spin webs to catch food. They stalk insects and then pounce. Tiny sticky hairs on their feet help them walk up glass. At night they rest in silk tents. They only bite for food or to keep safe. A jumping spider that lands on your hand will not bite.",
       "scholarBody": "Jumping spiders are spiders in the family Salticidae. They form the largest family of spiders, with around 7,000 described species, or about 13% of all spider species. They have eight eyes, including two very large front-middle eyes that give them some of the best vision among arthropods. Their faces are roughly flat and face forward, which helps them judge the distance to prey before they leap.\n\nJumping spiders are active daytime hunters that use sight to stalk prey. Before many jumps, a spider attaches a silk dragline to the surface beneath it. This safety line helps it brake and steady itself, and lets it climb back if the jump fails. Their silk also forms small tents where they rest at night, molt, lay eggs and spend the winter. Jumping spiders can walk on glass because sticky hairs called scopulae on their feet grip smooth surfaces.\n\nOne of the most striking features of many jumping spiders is their courtship display. Males of species such as peacock spiders have brightly colored hairs and fringed legs. They wave and shake these parts in a visual dance to attract females. Some males also make buzzes or drumming sounds. Jumping spiders live in many habitats, from tropical forests to mountain slopes, and have been found as high as Mount Everest. Their fossil record is sparse: the oldest known jumping spider fossils come from Baltic amber dating to 54 to 42 million years ago.",
       "facts": [
         "Jumping spiders have eight eyes.",
-        "Some jumping spiders can jump 16 cm.",
+        "Some jumping spiders can jump 16 centimeters.",
         "Jumping spiders live on every continent except Antarctica."
       ],
       "at_a_glance": [
@@ -1712,8 +1712,8 @@
           "prompt": "Why does a jumping spider trail a silk line when it jumps?",
           "choices": [
             "To stay safe if the jump fails",
-            "To mark its home",
-            "To catch the wind"
+            "To mark the way back home",
+            "To help it float on the wind"
           ],
           "answer": 0,
           "because": "If a jump goes wrong, the spider can climb back up the line."
@@ -1721,15 +1721,15 @@
         {
           "prompt": "Where can you find jumping spiders?",
           "choices": [
-            "Only on sandy beaches",
-            "On every continent except Antarctica",
-            "Only in deep caves"
+            "Only on warm sandy beaches",
+            "On all continents but Antarctica",
+            "Only deep inside dark caves"
           ],
           "answer": 1,
           "because": "Jumping spiders live on every continent except Antarctica."
         }
       ],
-      "size_it_up": "A jumping spider can jump 16 cm, about as long as a pencil.",
+      "size_it_up": "A jumping spider can jump 16 centimeters, about as long as a pencil.",
       "weird_but_true": "A jumping spider can see almost all the way around itself, with a near 360° view of the world.",
       "guess": {
         "question": "What do jumping spiders do at night?",
@@ -1784,11 +1784,11 @@
         "Handles in the sky",
         "Thin and fading"
       ],
-      "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4,800 km wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 m thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
+      "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4,800 kilometers wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 meters thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
       "scholarBody": "Saturn has the most complex ring system of any planet in the Solar System. The rings circle the planet in its equatorial plane and are made almost entirely of water ice, with a small amount of rocky material. The ring particles range from specks of dust to chunks as large as a house. From Earth, the rings are not visible to the naked eye, but a telescope shows them easily.\n\nGalileo Galilei first saw the rings in 1610, though he could not tell what they were and called them handles. Christiaan Huygens described a thin, flat ring in 1655. In 1675, Giovanni Domenico Cassini found that the ring was made of many smaller rings with gaps between them. The largest gap, the Cassini Division, is 4,800 km wide and separates the A Ring from the B Ring. James Clerk Maxwell showed in 1859 that the rings must be made of many small particles, each on its own orbit.\n\nThe rings lie between 6,630 km and 120,700 km above Saturn's equator, yet most are only about 10 m thick. Saturn's axial tilt is 26.7 degrees, so our view of the rings changes as the planet moves around the Sun. Data from the Cassini spacecraft suggest the rings formed within the last 100 million years. They are slowly losing material and may disappear in 300 million years.",
       "facts": [
         "The rings are made mostly of water ice.",
-        "The biggest gap in the rings is 4,800 km wide.",
+        "The biggest gap in the rings is 4,800 kilometers wide.",
         "Saturn has seven named rings."
       ],
       "at_a_glance": [
@@ -1846,16 +1846,16 @@
           "because": "The rings lose material and may be gone in 300 million years."
         }
       ],
-      "size_it_up": "The main rings are only about 10 m thick, about as thick as a school bus is long.",
+      "size_it_up": "The main rings are only about 10 meters thick, about as thick as a school bus is long.",
       "weird_but_true": "If all the air around the rings were squashed onto them, it would be about one atom thick.",
       "guess": {
         "question": "How thick are most of Saturn's rings?",
         "choices": [
-          "About 10 m thick",
-          "About 10 km thick",
-          "About 10 cm thick"
+          "About 10 meters thick",
+          "About 10 kilometers thick",
+          "About 10 centimeters thick"
         ],
-        "answer": "About 10 m thick"
+        "answer": "About 10 meters thick"
       },
       "related_ids": [
         "jupiter-red-spot",
@@ -1900,11 +1900,11 @@
         "First steps",
         "Home again"
       ],
-      "body": "Apollo 11 was the first space trip to land people on the Moon. NASA ran the mission. The rocket launched on July 16, 1969. Three astronauts rode on top: Neil Armstrong, Buzz Aldrin, and Michael Collins. The trip to the Moon took about three days.\n\nOn July 20, 1969, the Eagle lander touched down in a flat place called the Sea of Tranquility. Armstrong stepped out first. Aldrin came out 19 minutes later. They walked on the Moon for about two and a half hours. Their boots left deep marks in the soft dust.\n\nThe astronauts set up a flag and some experiments. They also picked up 21.5 kg of Moon rock and dust. About 600 million people watched on TV. Then the crew flew home. They stayed apart from other people for three weeks, just to be safe.",
+      "body": "Apollo 11 was the first space trip to land people on the Moon. NASA ran the mission. The rocket launched on July 16, 1969. Three astronauts rode on top: Neil Armstrong, Buzz Aldrin, and Michael Collins. The trip to the Moon took about three days.\n\nOn July 20, 1969, the Eagle lander touched down in a flat place called the Sea of Tranquility. Armstrong stepped out first. Aldrin came out 19 minutes later. They walked on the Moon for about two and a half hours. Their boots left deep marks in the soft dust.\n\nThe astronauts set up a flag and some experiments. They also picked up 21.5 kilograms of Moon rock and dust. About 600 million people watched on TV. Then the crew flew home. They stayed apart from other people for three weeks, just to be safe.",
       "scholarBody": "Apollo 11 was the American spaceflight that first landed humans on the Moon. It launched on July 16, 1969, on a Saturn V rocket from Kennedy Space Center in Florida. The crew was Neil Armstrong, Michael Collins, and Buzz Aldrin. After a three-day trip, Armstrong and Aldrin flew down to the surface in the lunar module Eagle, while Collins stayed in orbit in the command module Columbia.\n\nThe Eagle landed in the Sea of Tranquility on July 20, 1969. Armstrong stepped onto the surface about six hours later and said, \"That's one small step for a man, one giant leap for mankind.\" Aldrin joined him 19 minutes later. They spent about two and a half hours outside. They planted a flag, set up science instruments, and collected 21.5 kg of rock and dust.\n\nThe moonwalk was shown live on TV to about 600 million people. The crew returned to Earth on July 24 and spent three weeks in quarantine, in case they had brought back germs from the Moon. The samples helped scientists identify three minerals that were new to science. The descent stage of Eagle is still on the Moon, and the command module Columbia is kept in a Smithsonian museum.",
       "facts": [
         "Apollo 11 landed on the Moon on July 20, 1969.",
-        "The astronauts brought back 21.5 kg of Moon rock and dust.",
+        "The astronauts brought back 21.5 kilograms of Moon rock and dust.",
         "About 600 million people watched the moonwalk on TV."
       ],
       "at_a_glance": [
@@ -1945,8 +1945,8 @@
           "prompt": "How long did the astronauts walk on the Moon?",
           "choices": [
             "About two and a half hours",
-            "About 2 minutes",
-            "About two days"
+            "About two and a half minutes",
+            "About two and a half days"
           ],
           "answer": 0,
           "because": "They spent about two and a half hours walking on the surface."
@@ -1954,12 +1954,12 @@
         {
           "prompt": "How much Moon rock and dust did the crew bring home?",
           "choices": [
-            "21.5 kg",
-            "25 kg",
-            "50 kg"
+            "21.5 kilograms",
+            "25 kilograms",
+            "50 kilograms"
           ],
           "answer": 0,
-          "because": "They collected 21.5 kg of lunar material."
+          "because": "They collected 21.5 kilograms of lunar material."
         }
       ],
       "size_it_up": "The Eagle landed with only 25 seconds of fuel left, about the time to count to 25.",
@@ -2017,10 +2017,10 @@
         "Built by lava",
         "A huge dip"
       ],
-      "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 km high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 km wide. Its base covers about 300,000 sq km, which is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 km by 80 km across. It is up to 3.2 km deep. The volcano last erupted 25 million years ago. It may still be active, so scientists keep watching it.",
+      "body": "Olympus Mons is a giant volcano on Mars. It is the tallest volcano and the tallest mountain in the Solar System. It is 27 kilometers high. That is about three times taller than Mount Everest, the highest mountain on Earth.\n\nThe volcano is very wide too. It is about 600 kilometers wide. Its base covers about 300,000 square kilometers. That is about the size of Italy. Its sides slope gently, like a huge shield lying on the ground. Long ago, runny lava flowed out and spread in thin layers. Over time, the layers built up into a giant mountain.\n\nThe top of Olympus Mons has a huge dip. It is made of six collapsed craters. The dip is 60 kilometers by 80 kilometers across. It is up to 3.2 kilometers deep. The volcano last erupted 25 million years ago. It may still be active. So scientists keep watching it.",
       "scholarBody": "Olympus Mons is a shield volcano on Mars. It is the tallest volcano on any planet we know. By the usual measure it stands about 27 km high, roughly three times the height of Mount Everest. The exact number depends on where scientists start measuring. Its base is about 600 km wide and covers roughly 300,000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
       "facts": [
-        "Olympus Mons is 27 km high.",
+        "Olympus Mons is 27 kilometers high.",
         "It is about three times taller than Mount Everest.",
         "It is the tallest volcano in the Solar System."
       ],
@@ -2061,12 +2061,12 @@
         {
           "prompt": "How tall is Olympus Mons?",
           "choices": [
-            "About 7 km",
-            "About 27 km",
-            "About 72 km"
+            "About 7 kilometers",
+            "About 27 kilometers",
+            "About 72 kilometers"
           ],
           "answer": 1,
-          "because": "Olympus Mons is 27 km high."
+          "because": "Olympus Mons is 27 kilometers high."
         },
         {
           "prompt": "What sits at the top of the volcano?",
@@ -2079,16 +2079,16 @@
           "because": "Six nested calderas form a dip at the summit."
         }
       ],
-      "size_it_up": "Olympus Mons is 27 km tall, about three times taller than Mount Everest.",
+      "size_it_up": "Olympus Mons is 27 kilometers tall, about three times taller than Mount Everest.",
       "weird_but_true": "A person standing on Olympus Mons would not know they were on a huge mountain.",
       "guess": {
         "question": "How wide is Olympus Mons?",
         "choices": [
-          "About 6 km wide",
-          "About 60 km wide",
-          "About 600 km wide"
+          "About 6 kilometers wide",
+          "About 60 kilometers wide",
+          "About 600 kilometers wide"
         ],
-        "answer": "About 600 km wide"
+        "answer": "About 600 kilometers wide"
       },
       "related_ids": [
         "mars-rovers",
@@ -2133,7 +2133,7 @@
         "Tools on board",
         "Air to oxygen"
       ],
-      "body": "Perseverance is a robot rover on Mars. It is about the size of a car. NASA sent it to look for signs of old life. It also studies the rocks, the air, and the weather. The rover landed on February 18, 2021, in a big hole called Jezero Crater.\n\nThe rover carries many tools. It has 19 cameras and two microphones. It can drill into rocks and save small samples. A tiny helicopter named Ingenuity flew with it. The helicopter made the first flight on another planet. It flew 72 times before it stopped working.\n\nThe rover also made oxygen from the air on Mars. Air there is mostly carbon dioxide. A tool on the rover turned some of it into oxygen. This could help people visit Mars one day. The rover keeps driving and sends pictures back to Earth.",
+      "body": "Perseverance is a robot rover on Mars. It is about the size of a car. NASA sent it to look for signs of old life. It also studies the rocks, the air, and the weather. The rover landed on February 18, 2021, in a big hole called Jezero Crater.\n\nThe rover carries many tools. It has 19 cameras and two microphones. It can drill into rocks and save small samples. A tiny helicopter named Ingenuity flew with it. The helicopter made the first flight on another planet. It flew 72 times before it stopped working.\n\nThe rover also made oxygen from the air on Mars. Air there is mostly a gas called carbon dioxide. A tool on the rover turned some of it into oxygen. This could help people visit Mars one day. The rover keeps driving and sends pictures back to Earth.",
       "scholarBody": "Perseverance is a NASA rover that has explored Mars since February 18, 2021, as part of the Mars 2020 mission. It was built by the Jet Propulsion Laboratory and launched on July 30, 2020. The car-sized rover landed in Jezero Crater, a place chosen for its ancient river delta, which may hold signs of past microbial life. Perseverance weighs 1,025 kg, heavier than the Curiosity rover before it.\n\nThe rover carries seven scientific instruments and 19 cameras. Its arm is 2.1 m long and holds a drill that cuts small cores from rocks and seals them in tubes. Its wheels are 52.5 cm across, with cleats for grip on soft sand. A small helicopter called Ingenuity flew to Mars with the rover. It weighed 1.8 kg and made 72 flights, far more than the five that were planned.\n\nPerseverance tests technology for future astronauts. Its MOXIE instrument made oxygen from the carbon dioxide in the Martian air, producing 122 grams in total, and 5.37 grams in one hour at its best. The rover also records sound, and its microphones show that sound travels more slowly on Mars than on Earth. Its samples are stored for a future mission that could bring them back to Earth.",
       "facts": [
         "Perseverance landed on Mars on February 18, 2021.",
@@ -2195,7 +2195,7 @@
           "because": "MOXIE made oxygen from carbon dioxide in the Martian air."
         }
       ],
-      "size_it_up": "Perseverance is about the size of a car, and it weighs 1,025 kg.",
+      "size_it_up": "Perseverance is about the size of a car, and it weighs 1,025 kilograms.",
       "weird_but_true": "A small rock got stuck in one of the rover's wheels and rode along for hundreds of days.",
       "guess": {
         "question": "Where did Perseverance land?",
@@ -2373,11 +2373,11 @@
         "Fast winds",
         "Getting smaller"
       ],
-      "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and it is wider than our whole Earth.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
+      "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and it is wider than our whole Earth.\n\nThe storm spins and spins. Its winds blow at up to 496 kilometers per hour. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
       "scholarBody": "The Great Red Spot is a giant high-pressure storm in Jupiter's atmosphere and the largest of its kind in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins counterclockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around it. The red color may come from a sunburn effect, where sunlight hits chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the diameter of Earth, and scientists expect it to become round by 2040. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
       "facts": [
         "The Great Red Spot is a giant storm on Jupiter.",
-        "Its winds blow at up to 496 km/h.",
+        "Its winds blow at up to 496 kilometers per hour.",
         "It is wider than our whole Earth."
       ],
       "at_a_glance": [
@@ -2417,12 +2417,12 @@
         {
           "prompt": "How fast can the winds in the Great Red Spot blow?",
           "choices": [
-            "Up to 22 km/h",
-            "Up to 340 km/h",
-            "Up to 496 km/h"
+            "Up to 22 kilometers per hour",
+            "Up to 340 kilometers per hour",
+            "Up to 496 kilometers per hour"
           ],
           "answer": 2,
-          "because": "Its winds reach up to 496 km/h."
+          "because": "Its winds reach up to 496 kilometers per hour."
         },
         {
           "prompt": "What is happening to the Great Red Spot?",
@@ -2607,11 +2607,11 @@
         "Food and sleep",
         "Health and work"
       ],
-      "body": "Astronauts are people who travel into space. NASA astronauts train for about 20 months before they fly. They learn how to live and work together in a small space. In space they float, because gravity pulls them only a little.\n\nFood comes in small packs, about 830 g for each meal. Water is limited, so astronauts use only a little. Some of them find it hard to sleep up there.\n\nAstronauts must stay healthy in space. Space travel can make bones and muscles weak. They also do science and take spacewalks outside their station. Alexei Leonov made the first spacewalk in 1965. The station is a big home where people stay and work for a long time.",
+      "body": "Astronauts are people who travel into space. NASA astronauts train for about 20 months before they fly. They learn how to live and work together in a small space. In space they float, because gravity pulls them only a little.\n\nFood comes in small packs, about 830 grams for each meal. Water is limited, so astronauts use only a little. Some of them find it hard to sleep up there.\n\nAstronauts must stay healthy in space. Space travel can make bones and muscles weak. They also do science and take spacewalks outside their station. Alexei Leonov made the first spacewalk in 1965. The station is a big home where people stay and work for a long time.",
       "scholarBody": "Astronauts are trained by space agencies to fly in spacecraft. Space agencies select candidates from many different countries and a wide variety of professional jobs. NASA astronauts go through about 20 months of training, which includes practice in a huge water tank and flights in fast jet aircraft. Training may also include brief periods of weightlessness during special flights in an aircraft. They must learn how their spacecraft works and how the space station is laid out.\n\nFood and water are planned in detail on the space station. Each astronaut needs about 830 g of food per meal, including the packaging. Water is carefully limited, so the crew uses only a small amount each day. Being in space can also cause sleep problems and make bones and muscles weak.\n\nMedical teams watch the health of astronauts closely during every mission. As of 2026, 781 people have flown in space, and more than 290 have visited the space station. Alexei Leonov made the first spacewalk in 1965. Oleg Kononenko has spent more than 1,100 days in space, the longest total. Peggy Whitson holds the record for a woman, at 695 days. The youngest person to reach space was 18 years and 11 months old. Long trips in space can also cause eye problems, and doctors continue to study these health risks.",
       "facts": [
         "NASA astronauts train for about 20 months before they fly.",
-        "An astronaut needs about 830 g of food for each meal.",
+        "An astronaut needs about 830 grams of food for each meal.",
         "Space travel can make bones and muscles weak."
       ],
       "at_a_glance": [
@@ -2669,16 +2669,16 @@
           "because": "Alexei Leonov went outside his spacecraft in 1965."
         }
       ],
-      "size_it_up": "Each astronaut needs about 830 g of food for each meal in space.",
+      "size_it_up": "Each astronaut needs about 830 grams of food for each meal in space.",
       "weird_but_true": "Space travelers have spent more than 41,790 days in space altogether, counting every person.",
       "guess": {
         "question": "About how much food does an astronaut need for one meal?",
         "choices": [
-          "About 120 g",
-          "About 1,100 g",
-          "About 830 g"
+          "About 120 grams",
+          "About 1,100 grams",
+          "About 830 grams"
         ],
-        "answer": "About 830 g"
+        "answer": "About 830 grams"
       },
       "related_ids": [
         "international-space-station",
@@ -2728,7 +2728,7 @@
       "scholarBody": "Halley's Comet is the only known short-period comet that is consistently visible to the naked eye from Earth, returning every 74 to 79 years. Its nucleus is a lump of ice and dust only about 15 km long, 8 km wide and perhaps 8 km thick. Astronomers call such a body a dirty snowball, because it is a mix of ice and dark dust.\n\nAs the comet nears the Sun, its ices turn straight into gas. This makes a coma, a cloud of gas and dust that can reach 230,000 km from the nucleus, and a tail that may stretch more than 100 million km. The Giotto spacecraft flew past in March 1986 and gave the first detailed look at a comet nucleus. The two Vega spacecraft also flew past that month, coming within about 8,890 km and 8,030 km of the nucleus.\n\nRecords of the comet go back to at least 240 BC. Edmond Halley studied old reports in 1705 and predicted that the comet would return in 1758. It was seen again on 25 December 1758. The comet's orbit is long and narrow, with its farthest point about as far out as Pluto. The next visit is expected on 28 July 2061, when it should be easier to see than in 1986.",
       "facts": [
         "Halley's Comet comes back about every 75 years.",
-        "Its nucleus is only about 15 km long.",
+        "Its nucleus is only about 15 kilometers long.",
         "It will return in 2061."
       ],
       "at_a_glance": [
@@ -2786,7 +2786,7 @@
           "because": "Edmond Halley studied old reports and predicted its return."
         }
       ],
-      "size_it_up": "Halley's nucleus is only about 15 km long, yet its tail can stretch 100 million km.",
+      "size_it_up": "Halley's nucleus is only about 15 kilometers long, yet its tail can stretch 100 million kilometers.",
       "weird_but_true": "Halley's Comet is as dark as coal and reflects only 4% of the sunlight that hits it.",
       "guess": {
         "question": "What does the comet's ice turn into near the Sun?",
@@ -2842,12 +2842,12 @@
         "Sun bits hit air",
         "Colors and glow"
       ],
-      "body": "The northern lights are bright curtains of light in the night sky. They shine green, red and purple. People see them near the top of the world, in lands like Canada, Iceland and Alaska. Near the South Pole they are called the southern lights.\n\nThe Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.\n\nGreen is the most common color. Red glow shows higher up. The lights are about 100 km above the ground. You need a dark night to see them well.",
+      "body": "The northern lights are bright curtains of light in the night sky. They shine green, red and purple. People see them near the top of the world, in lands like Canada, Iceland and Alaska. Near the South Pole they are called the southern lights.\n\nThe Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.\n\nGreen is the most common color. Red glow shows higher up. The lights are about 100 kilometers above the ground. You need a dark night to see them well.",
       "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions. Then they give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide. The band is centered on 67 degrees north and south. Green light at 557.7 nanometers is the most common color. It comes from oxygen at lower altitudes. Red light at 630 nanometers appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high. None appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle. The best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A space weather forecast can give about 30 to 90 minutes of warning about the aurora. In 2016 citizen scientists named a strange ribbon of light STEVE. It turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
       "facts": [
         "The northern lights are made when particles from the Sun hit our air.",
         "Green is the most common color of aurora.",
-        "Most auroras glow about 100 km above the ground."
+        "Most auroras glow about 100 kilometers above the ground."
       ],
       "at_a_glance": [
         {
@@ -2876,8 +2876,8 @@
         {
           "prompt": "What makes the air glow in an aurora?",
           "choices": [
-            "The Moon",
-            "City lights",
+            "Light from the Moon",
+            "Light from big cities",
             "Particles from the Sun"
           ],
           "answer": 2,
@@ -2896,15 +2896,15 @@
         {
           "prompt": "Where do most auroras glow?",
           "choices": [
-            "About 100 km up",
-            "About 70 km up",
-            "About 150 km up"
+            "About 100 kilometers up",
+            "About 70 kilometers up",
+            "About 150 kilometers up"
           ],
           "answer": 0,
-          "because": "Most auroras glow around 100 km above the ground."
+          "because": "Most auroras glow around 100 kilometers above the ground."
         }
       ],
-      "size_it_up": "Most auroras glow about 100 km above the ground, near the edge of space.",
+      "size_it_up": "Most auroras glow about 100 kilometers above the ground, near the edge of space.",
       "weird_but_true": "The southern lights are almost the same as the northern lights, and they change at the same time.",
       "guess": {
         "question": "What are the lights near the South Pole called?",
@@ -2963,7 +2963,7 @@
         "How they form",
         "Seeing the unseen"
       ],
-      "body": "A black hole is a place in space where gravity pulls very hard. It pulls so hard that nothing can get out, not even light. That is why it looks black. The edge of a black hole is called the event horizon. Once something crosses it, it cannot come back out.\n\nBlack holes form when very big stars run out of fuel and fall in on themselves. The star squeezes into a tiny space. Black holes can be very heavy. Some are millions of times heavier than our Sun, and these huge ones sit at the middle of many galaxies, including our own.\n\nWe cannot see a black hole, but we can see what happens near it. Gas and dust spin around it in a hot, bright disk, like water going down a drain. In 2019, people showed the first picture of a black hole, in a galaxy called Messier 87. Scientists still have big questions about them.",
+      "body": "A black hole is a place in space where gravity pulls very hard. It pulls so hard that nothing can get out, not even light. That is why it looks black. The edge of a black hole is called the event horizon. Once something crosses it, it cannot come back out.\n\nBlack holes form when very big stars run out of fuel and fall in on themselves. The star squeezes into a tiny space. Black holes can be very heavy. Some are millions of times heavier than our Sun. These huge ones sit at the middle of many galaxies, including our own.\n\nWe cannot see a black hole, but we can see what happens near it. Gas and dust spin around it in a hot, bright disk, like water going down a drain. In 2019, people showed the first picture of a black hole, in a galaxy called Messier 87. Scientists still have big questions about them.",
       "scholarBody": "A black hole is a place in space where gravity is so strong that nothing can escape, not even light. Its outer edge is called the event horizon. Anything that crosses the event horizon cannot come back. Albert Einstein's general theory of relativity explains how mass bends space and time. It predicts that a very compact mass will form a black hole. Because no light can leave the event horizon, telescopes see only a dark shadow ringed by glowing gas.\n\nMost black holes form when a very massive star runs out of fuel and falls in on itself. A star must be at least three times as massive as the Sun to leave a black hole behind. Supermassive black holes are millions or billions of times heavier than the Sun. Almost every large galaxy has one at its center. Matter that falls toward a black hole forms a spinning accretion disk. Friction heats the disk until it glows. Sometimes this glow is a quasar, one of the brightest objects in the universe.\n\nBlack holes are invisible, so astronomers look for their effects. They watch stars swinging around an unseen partner. They also see gas glowing in X-rays. In 2019, the Event Horizon Telescope released the first direct image of a black hole, in the galaxy Messier 87. The team linked radio telescopes around the world so they worked like one telescope the size of Earth. Near a black hole, time itself slows down. This effect is called gravitational time dilation. Stephen Hawking also showed that black holes slowly leak a tiny amount of energy, called Hawking radiation.",
       "facts": [
         "A black hole pulls so hard that even light cannot get away.",
@@ -3080,7 +3080,7 @@
         "A grand tour",
         "A golden hello"
       ],
-      "body": "Voyager 1 is a space probe. People launched it in 1977 to look at the planets far from the Sun. It is still flying today. It is now the farthest thing that people have ever made. It is more than 24 billion km away from us.\n\nOn its way out, Voyager 1 flew past Jupiter and Saturn. It sent back the first close-up photos of their moons. Then it kept going. In 2012, it crossed into interstellar space. That is the space between the stars. No other spacecraft had done that before.\n\nVoyager 1 carries a gold record. The record holds pictures, music and greetings in 55 languages. It is a message for anyone out there who might find it. Its power is running low, but it still sends data home. Engineers hope it can send some data until 2036.",
+      "body": "Voyager 1 is a space probe. People launched it in 1977 to look at the planets far from the Sun. It is still flying today. It is now the farthest thing that people have ever made. It is more than 24 billion kilometers away from us.\n\nOn its way out, Voyager 1 flew past Jupiter and Saturn. It sent back the first close-up photos of their moons. Then it kept going. In 2012, it crossed into interstellar space. That is the space between the stars. No other spacecraft had done that before.\n\nVoyager 1 carries a gold record. The record holds pictures, music and greetings in 55 languages. It is a message for anyone out there who might find it. Its power is running low, but it still sends data home. Engineers hope it can send some data until 2036.",
       "scholarBody": "Voyager 1 is a robot space probe that NASA launched on September 5, 1977. Its twin, Voyager 2, left two weeks earlier. But Voyager 1 took a shorter path and reached the outer planets first. The probe flew past Jupiter in 1979 and Saturn in 1980. It sent back the first close-up images of their moons. It travels at about 17 kilometers per second. That is roughly 523 million kilometers each year.\n\nIn August 2012, Voyager 1 crossed the heliopause. This is the boundary where the Sun's wind meets interstellar space. It became the first spacecraft to leave the Sun's bubble of influence. The probe is now more than 24 billion kilometers from Earth. Its radio signals take about 24 hours to reach us. Its power comes from three radioisotope thermoelectric generators. They turn heat from plutonium into electricity, and that power drops a little every year.\n\nVoyager 1 carries a gold-plated record made by a team that included Carl Sagan. The record holds photos of Earth, scientific information, music and greetings in 55 languages. It is meant for anyone far away who might find it. Engineers hope its power will last long enough to send some engineering data until 2036. After that it will coast on through the galaxy. It will go silent, but it will still be the farthest human-made object.",
       "facts": [
         "Voyager 1 is the farthest human-made object from Earth.",
@@ -3142,7 +3142,7 @@
           "because": "In 2012, it crossed into interstellar space."
         }
       ],
-      "size_it_up": "Voyager 1 is more than 24 billion km away, farther than any other thing people made.",
+      "size_it_up": "Voyager 1 is more than 24 billion kilometers away, farther than any other thing people made.",
       "weird_but_true": "Engineers wrapped some of Voyager 1's cables in kitchen foil to protect them from radiation.",
       "guess": {
         "question": "What do we call the space between the stars?",
@@ -3197,10 +3197,10 @@
         "A day in space",
         "Built by many"
       ],
-      "body": "The International Space Station is a big home in space. It flies about 400 km above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their legs do not get weak.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. Crews use it to watch spacewalks and robots outside.",
+      "body": "The International Space Station is a big home in space. It flies about 400 kilometers above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their legs do not get weak.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. Crews use it to watch spacewalks and robots outside.",
       "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because their legs and muscles weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide. Astronauts use it to watch spacewalks and robotic arms outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. In total, 298 people from 26 countries have visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
       "facts": [
-        "The station flies about 400 km above Earth.",
+        "The station flies about 400 kilometers above Earth.",
         "People have lived on the station without a break since 2000.",
         "The Cupola has seven windows for looking at Earth."
       ],
@@ -3251,15 +3251,15 @@
         {
           "prompt": "How high does the station fly?",
           "choices": [
-            "About 90 km up",
-            "About 400 km up",
-            "About 500 km up"
+            "About 90 kilometers up",
+            "About 400 kilometers up",
+            "About 500 kilometers up"
           ],
           "answer": 1,
-          "because": "It flies about 400 km above Earth."
+          "because": "It flies about 400 kilometers above Earth."
         }
       ],
-      "size_it_up": "The station flies about 400 km up, high above the clouds and the air we breathe.",
+      "size_it_up": "The station flies about 400 kilometers up, high above the clouds and the air we breathe.",
       "weird_but_true": "Astronauts cannot put food on a plate, so they eat their meals out of pouches.",
       "guess": {
         "question": "What is the big window on the station called?",
@@ -3314,11 +3314,11 @@
         "Far from Earth",
         "Old light"
       ],
-      "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold-coated pieces, and the pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 km from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed young stars and faraway galaxies. Some of that light left those galaxies billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
+      "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold-coated pieces. The pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 kilometers from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed young stars and faraway galaxies. Some of that light left those galaxies billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
       "scholarBody": "The James Webb Space Telescope is the largest telescope in space. Its primary mirror is 6.5 meters across, which gives it about six times the collecting area of the Hubble Space Telescope. The mirror is built from 18 hexagonal pieces of gold-coated beryllium that folded up for launch and then opened in space. Gold reflects infrared light very well. A thin layer of glass protects the gold.\n\nWebb does not orbit Earth. It follows Earth around the Sun near a point called L2, about 1,500,000 km away, roughly four times farther than the Moon. A five-layer sunshield the size of a tennis court keeps the telescope cold and blocks heat from the Sun, Earth and Moon. Webb sees infrared light, which is why it can look through dust clouds and detect objects up to 100 times fainter than Hubble can.\n\nThe telescope launched on December 25, 2021, on an Ariane 5 rocket. Its first image was released on July 11, 2022. Astronomers use it to study the first stars and galaxies, the birth of new stars, and the air around planets that circle other stars. Its mirror segments can be moved in steps of 10 nanometers, so the huge eye can focus sharply on very faint, very distant light.",
       "facts": [
         "Webb has a gold-coated mirror made of 18 pieces.",
-        "It sits about 1,500,000 km from Earth.",
+        "It sits about 1,500,000 kilometers from Earth.",
         "Its first pictures came back in 2022."
       ],
       "at_a_glance": [
@@ -3368,12 +3368,12 @@
         {
           "prompt": "How far is Webb from Earth?",
           "choices": [
-            "About 1,500,000 km",
-            "About 400,000 km",
-            "About 550 km"
+            "About 1,500,000 kilometers",
+            "About 400,000 kilometers",
+            "About 550 kilometers"
           ],
           "answer": 0,
-          "because": "Webb sits about 1,500,000 km from Earth."
+          "because": "Webb sits about 1,500,000 kilometers from Earth."
         }
       ],
       "size_it_up": "Webb's sunshield is about as big as a tennis court, and it keeps the telescope cold.",
@@ -3431,7 +3431,7 @@
         "Water under ice",
         "Looking for life"
       ],
-      "body": "Europa is a moon that goes around Jupiter. It is about 3,000 km wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines, but almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 km thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
+      "body": "Europa is a moon that goes around Jupiter. It is about 3,000 kilometers wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines. It has almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 kilometers thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
       "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3,000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Reddish streaks along some cracks may be salts left when water from below reached the surface. The Hubble Space Telescope has also seen signs of water vapor plumes near the south pole.\n\nEuropa was discovered by Simon Marius and Galileo Galilei in 1609 and 1610. It is named after a princess in Greek myths. Because its hidden ocean may be able to support life, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
       "facts": [
         "Europa is a moon that goes around Jupiter.",
@@ -3493,8 +3493,8 @@
           "because": "The spacecraft will arrive at Europa in 2030."
         }
       ],
-      "size_it_up": "Europa's layer of water may be about 100 km thick, with a frozen crust above a salty ocean.",
-      "weird_but_true": "Tall water plumes may burst from Europa's south pole, shooting 200 km into space.",
+      "size_it_up": "Europa's layer of water may be about 100 kilometers thick, with a frozen crust above a salty ocean.",
+      "weird_but_true": "Tall water plumes may burst from Europa's south pole, shooting 200 kilometers into space.",
       "guess": {
         "question": "How many times will the spacecraft fly past Europa?",
         "choices": [
@@ -3550,10 +3550,10 @@
         "Built to protect",
         "Bricks and towers"
       ],
-      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is 21,196.18 km long, which makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC, and later Emperor Qin Shi Huang joined many old walls together. The Ming dynasty ruled from 1368 AD to 1644 AD. They built the most famous parts, between 4000 and 5,500 km of new wall.\n\nMing builders made their walls strong. The walls were 6.5 m wide at the base and 5.8 m wide at the top. They stood 7 to 8 m tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
+      "body": "The Great Wall is a huge set of walls in China. It runs across hills and deserts in the north. The whole wall is more than twenty thousand kilometers long. That makes it one of the largest building projects in the world.\n\nPeople began building walls in the 7th century BC. Later, Emperor Qin Shi Huang joined many old walls together. The Ming dynasty was a family of rulers. They led China from 1368 to 1644. They built the most famous parts, between 4,000 and 5,500 kilometers of new wall.\n\nMing builders made their walls strong. The walls were 6.5 meters wide at the base and 5.8 meters wide at the top. They stood 7 to 8 meters tall. Workers used bricks, stone, dirt, and mortar. They also built watchtowers so guards could signal with smoke or fire.",
       "scholarBody": "The Great Wall of China is not one single wall. It is a long series of fortifications built across the northern borders of ancient Chinese states and the later empire. The first walls date to the 7th century BC. In 221 BC, Qin Shi Huang united China and ordered new walls to connect the older defenses. Later dynasties, including the Han and Sui, repaired and extended the system. The best-known sections were built by the Ming dynasty, which ruled from 1368 to 1644.\n\nThe Ming walls stretched a long way across the north. A 2012 survey by China's National Cultural Heritage Administration measured the whole surviving system at 21,196.18 km, with the Ming Great Wall alone at 8,850 km. Builders tried to use local materials. In mountainous areas they used stone, while in flat plains they used rammed earth. During the Ming period, bricks became common because they were easier to shape and could carry more weight. Up to 25,000 watchtowers are thought to have been built along the wall. Between 1567 and 1570, about 1,200 watchtowers were added under general Qi Jiguang.\n\nWatchtowers were an important part of the defense system. Guards could watch the land and send signals from tower to tower using smoke or fire. The wall also helped control trade and travel along the Silk Road. In 2007, the Great Wall was named one of the New 7 Wonders of the World, and it is a UNESCO World Heritage Site. Today, parts of the wall are worn by weather and time. A 2012 report found that 22% of the Ming Great Wall, or 1,961 km, had disappeared. Careful repair and protection now help keep the remaining sections safe.",
       "facts": [
-        "The Great Wall is 21,196.18 km long in total.",
+        "The Great Wall is 21,196.18 kilometers long in total.",
         "Ming builders used bricks, stone, dirt, and mortar.",
         "Up to 25,000 watchtowers were built along the wall."
       ],
@@ -3575,21 +3575,27 @@
           "value": "7 to 8 m"
         }
       ],
-      "word_to_know": {
-        "word": "fortification",
-        "meaning": "A strong wall or tower built to protect a place."
-      },
+      "word_to_know": [
+        {
+          "word": "fortification",
+          "meaning": "A strong wall or tower built to protect a place."
+        },
+        {
+          "word": "Dynasty",
+          "meaning": "A dynasty is a family of rulers who pass power down to their children."
+        }
+      ],
       "mystery": "What should count as part of the Great Wall? Historians have not agreed on a single definition, so the full course of the wall is hard to describe.",
       "quiz": [
         {
           "prompt": "How long is the whole surviving Great Wall?",
           "choices": [
-            "21,196.18 km",
-            "8,850 km",
-            "4,000 km"
+            "21,196.18 kilometers",
+            "8,850 kilometers",
+            "4,000 kilometers"
           ],
           "answer": 0,
-          "because": "China measured the whole surviving wall system at 21,196.18 km."
+          "because": "China measured the whole surviving wall system at 21,196.18 kilometers."
         },
         {
           "prompt": "Which dynasty built the best-known parts of the wall?",
@@ -3612,16 +3618,16 @@
           "because": "Builders used mortar along with bricks, stone, and dirt."
         }
       ],
-      "size_it_up": "The Ming wall is 7 to 8 m tall, about one and a half giraffes tall.",
+      "size_it_up": "The Ming wall is 7 to 8 meters tall, about one and a half giraffes tall.",
       "weird_but_true": "Sticky rice soup mixed with lime was used as mortar to hold many Great Wall bricks together.",
       "guess": {
         "question": "About how tall were the best-known Ming walls?",
         "choices": [
-          "5 to 6 m",
-          "7 to 8 m",
-          "20 to 30 m"
+          "5 to 6 meters",
+          "7 to 8 meters",
+          "20 to 30 meters"
         ],
-        "answer": "7 to 8 m"
+        "answer": "7 to 8 meters"
       },
       "related_ids": [
         "terracotta-army",
@@ -3669,11 +3675,11 @@
         "Inside the pyramid",
         "Still a wonder"
       ],
-      "body": "The Great Pyramid of Giza is a huge stone building in Egypt. It stands 18.4 km from Cairo. When it was built, it was 146.5 m tall. Today it is about 138.8 m tall. It is the oldest of the Seven Wonders of the Ancient World.\n\nEgyptians built the pyramid for Pharaoh Khufu, a king who lived long ago. Workers cut over 2,300,000 blocks of stone. Some blocks came by boat on the Nile River. At first, the outside was a smooth white surface. Most of that stone is gone now.\n\nInside, there are three known chambers. The lowest room was cut into the rock and never finished. Higher up are the Queen's Chamber and the King's Chamber. Only one granite sarcophagus still sits in the King's Chamber. The Great Pyramid is one of the most famous places in the world.",
-      "scholarBody": "The Great Pyramid of Giza is the largest of Egypt's pyramids and the most famous part of the Giza pyramid complex. It was built as the tomb of Pharaoh Khufu during the Fourth Dynasty. Radiocarbon dating and historical records suggest it is about 4,600 years old. It was built between 2700 and 2500 BC. Some historians think Khufu's vizier Hemiunu was the architect.\n\nThe pyramid was built from an estimated 2.3 million blocks of limestone and granite, weighing about 6 million tonnes in total. Most of the limestone came from the Giza Plateau. White limestone for the outer casing was brought by boat on the Nile from Tura, while granite blocks from Aswan, some weighing up to 80 tonnes, were used in the King's Chamber. Each side of the base measures about 230.3 m. Inside are three known chambers: an unfinished room cut into bedrock, the Queen's Chamber, and the King's Chamber. The King's Chamber still holds a granite sarcophagus.\n\nThe pyramid was originally 146.5 m tall. Over time, most of its smooth white casing was removed, leaving the core structure at 138.8 m today. It is part of the UNESCO World Heritage Site called Memphis and its Necropolis. Scientists still study how the enormous blocks were moved and placed. In 2017, the ScanPyramids project used muon radiography to find a large hidden cavity above the Grand Gallery. Its purpose remains unknown.",
+      "body": "The Great Pyramid of Giza is a huge stone building in Egypt. It stands 18.4 kilometers from Cairo. When it was built, it was 146.5 meters tall. Today it is about 138.8 meters tall. It is the oldest of the Seven Wonders of the Ancient World.\n\nEgyptians built the pyramid for Pharaoh Khufu, a king who lived long ago. Workers cut over 2,300,000 blocks of stone. Some blocks came by boat on the Nile River. At first, the outside was a smooth white surface. Most of that stone is gone now.\n\nInside, there are three known chambers. The lowest room was cut into the rock and never finished. Higher up are the Queen's Chamber and the King's Chamber. Only one granite sarcophagus still sits in the King's Chamber. The Great Pyramid is one of the most famous places in the world.",
+      "scholarBody": "The Great Pyramid of Giza is the largest of Egypt's pyramids and the most famous part of the Giza pyramid complex. It was built as the tomb of Pharaoh Khufu during the Fourth Dynasty. Radiocarbon dating and historical records suggest it is about 4,600 years old. It was built between 2700 and 2500 BC. Some historians think Khufu's vizier Hemiunu was the architect.\n\nThe pyramid was built from an estimated 2.3 million blocks of limestone and granite, weighing about 6 million tonnes in total. Most of the limestone came from the Giza Plateau. White limestone for the outer casing was brought by boat on the Nile from Tura. Granite blocks from Aswan, some weighing up to 80 tonnes, were used in the King's Chamber. Each side of the base measures about 230.3 m. Inside are three known chambers: an unfinished room cut into bedrock, the Queen's Chamber, and the King's Chamber. The King's Chamber still holds a granite sarcophagus.\n\nThe pyramid was originally 146.5 m tall. Over time, most of its smooth white casing was removed, leaving the core structure at 138.8 m today. It is part of the UNESCO World Heritage Site called Memphis and its Necropolis. Scientists still study how the enormous blocks were moved and placed. In 2017, the ScanPyramids project used muon radiography to find a large hidden cavity above the Grand Gallery. Its purpose remains unknown.",
       "facts": [
         "The Great Pyramid is the oldest of the Seven Wonders of the Ancient World.",
-        "It is about 4,600 years old and stands 18.4 km from Cairo.",
+        "It is about 4,600 years old and stands 18.4 kilometers from Cairo.",
         "There are three known chambers inside the pyramid."
       ],
       "at_a_glance": [
@@ -3698,7 +3704,7 @@
         "word": "pharaoh",
         "meaning": "A king of ancient Egypt."
       },
-      "mystery": "What is the big hidden space above the Grand Gallery? In 2017, scientists found a cavity at least 30 m long, but nobody knows why it is there.",
+      "mystery": "What is the big hidden space above the Grand Gallery? In 2017, scientists found a cavity at least 30 meters long, but nobody knows why it is there.",
       "quiz": [
         {
           "prompt": "Who was the Great Pyramid built for?",
@@ -3731,16 +3737,16 @@
           "because": "The King's Chamber still holds a granite sarcophagus."
         }
       ],
-      "size_it_up": "The Great Pyramid was 146.5 m tall, about as far as twelve school buses parked in a row.",
+      "size_it_up": "The Great Pyramid was 146.5 meters tall, about as far as twelve school buses parked in a row.",
       "weird_but_true": "The Great Pyramid stayed the tallest building in the world for more than 3,700 years.",
       "guess": {
         "question": "How tall was the Great Pyramid when it was new?",
         "choices": [
-          "80 m",
-          "230.3 m",
-          "146.5 m"
+          "80 meters",
+          "230.3 meters",
+          "146.5 meters"
         ],
-        "answer": "146.5 m"
+        "answer": "146.5 meters"
       },
       "related_ids": [
         "black-holes",
@@ -3786,11 +3792,11 @@
         "Carved in pink",
         "Lost and found"
       ],
-      "body": "Petra is an ancient city in southern Jordan. The Nabataeans, a group of desert traders, made it their capital long ago. They carved houses, temples, and tombs out of rock. The stone is pink and red, so people call Petra the Rose City.\n\nThe most famous building is the Treasury. It is 24 m wide and 37 m tall. It sits at the end of the Siq, a narrow path between high rock walls. Carvers made it right into the sandstone cliff. Many visitors walk through the Siq to see it today.\n\nThe Nabataeans built channels and cisterns to save rainwater in the dry desert. In 106 AD, the Romans took control of Petra. Later, in 363, an earthquake broke many buildings. The city was mostly empty for hundreds of years. A Swiss traveler named Johann Ludwig Burckhardt found it again in 1812.",
+      "body": "Petra is an ancient city in southern Jordan. The Nabataeans, a group of desert traders, made it their capital long ago. They carved houses, temples, and tombs out of rock. The stone is pink and red. So people call Petra the Rose City.\n\nThe most famous building is the Treasury. It is 24 meters wide and 37 meters tall. It sits at the end of the Siq, a narrow path between high rock walls. Carvers made it right into the sandstone cliff. Many visitors walk through the Siq to see it today.\n\nThe Nabataeans built channels and cisterns to save rainwater in the dry desert. In 106 AD, the Romans took control of Petra. Later, in 363, an earthquake broke many buildings. The city was mostly empty for hundreds of years. A Swiss traveler named Johann Ludwig Burckhardt found it again in 1812.",
       "scholarBody": "Petra is an ancient city and archaeological site in southern Jordan. People lived in the area as early as 7000 BC, and the Nabataeans settled there in the 4th century BC. The city later became the capital of the Nabataean Kingdom in the second century BC. It grew rich by controlling trade routes that carried spices and other goods through the desert.\n\nPetra grew in the 1st century AD. Its population reached about 20,000 people. Its most famous building, Al-Khazneh or the Treasury, may have been the tomb of King Aretas IV. The Nabataeans were skilled water engineers. They built dams, cisterns, and channels. These controlled flash floods and stored water for dry seasons. This clever system let the city survive in the desert.\n\nIn 106 AD, Petra was absorbed into the Roman Empire. Sea trade routes grew, and the city became less important. An earthquake in 363 destroyed many buildings and damaged the water system. Christian churches were built later. By the early Islamic era, the city was mostly abandoned. In 1812, the Swiss traveler Johann Ludwig Burckhardt brought news of the ruins to the wider world. Petra became a UNESCO World Heritage Site in 1985 and was named one of the New 7 Wonders of the World in 2007.",
       "facts": [
         "Petra is called the Rose City because of its pink sandstone.",
-        "The Treasury is 24 m wide and 37 m tall.",
+        "The Treasury is 24 meters wide and 37 meters tall.",
         "Petra became a UNESCO World Heritage Site in 1985."
       ],
       "at_a_glance": [
@@ -3848,16 +3854,16 @@
           "because": "An earthquake in 363 destroyed many buildings in Petra."
         }
       ],
-      "size_it_up": "The Treasury is 24 m wide, about as wide as two school buses end to end.",
-      "weird_but_true": "Petra's largest monument is the Monastery, carved into rock and standing 45 m tall and 50 m wide.",
+      "size_it_up": "The Treasury is 24 meters wide, about as wide as two school buses end to end.",
+      "weird_but_true": "Petra's largest monument is the Monastery, carved into rock and standing 45 meters tall and 50 meters wide.",
       "guess": {
         "question": "How wide is the Treasury?",
         "choices": [
-          "24 m wide",
-          "45 m wide",
-          "37 m wide"
+          "24 meters wide",
+          "45 meters wide",
+          "37 meters wide"
         ],
-        "answer": "24 m wide"
+        "answer": "24 meters wide"
       },
       "related_ids": [
         "pyramids-of-giza",
@@ -3903,12 +3909,12 @@
         "Bridges and arches",
         "Still standing"
       ],
-      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity. No pumps pushed it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It stands 48.8 m above the river below. Some valleys were crossed with pipes instead of bridges. They used a tool called a chorobates. It was a wooden frame with a water level. It helped them check the slope.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired. They were kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
+      "body": "Roman aqueducts were long channels that carried water to cities. The Romans built them from about 312 BC onward. Most of the channel was hidden under the ground. Water flowed downhill by gravity. No pumps pushed it.\n\nWhen a valley got in the way, Romans built tall bridges with arches. These arches carried the water across open space. The Pont du Gard in France is a famous example. It stands 48.8 meters above the river below. Some valleys were crossed with pipes instead of bridges. They used a tool called a chorobates. It was a wooden frame with a water level. It helped them check the slope.\n\nAqueducts brought clean water to fountains, baths, and homes. They also helped farms and workshops. Some Roman aqueducts were repaired. They were kept in use for many years. The Aqueduct of Segovia in Spain is one of the best examples still standing today.",
       "scholarBody": "Roman aqueducts were clever channels that brought fresh water from springs and lakes into cities and towns. Rome's first aqueduct, the Aqua Appia, was built in 312 BC. By the 3rd century AD, the city had eleven aqueducts. Their combined length is estimated at 780 to 800 km. About 47 km of that ran above ground on stone supports.\n\nThe water moved by gravity alone. So builders had to keep a very gentle downward slope. Conduits were usually flat-bottomed channels about 0.7 m wide and 1.5 m high. They were buried 0.5 to 1 m below the ground. When a valley blocked the route, builders crossed it with arched bridges called arcades. They also used pipes in an inverted siphon. The Pont du Gard in southern France spans the Gardon valley 48.8 m above the river. Its slope is only 34 cm per km, dropping 17 m along its 50 km length.\n\nRoman surveyors used tools such as the chorobates, groma, and dioptra to keep their lines level. In 97 AD, Frontinus served as Rome's water commissioner. He wrote a detailed report on the system. Workers cleared debris and mineral buildup from inside the channels. They also guarded clear corridors around them. Some aqueducts stayed in service for centuries. The Aqueduct of Segovia in Spain still stands today. In the eastern empire, the longest single conduit, over 240 km, was linked to the Valens Aqueduct of Constantinople.",
       "facts": [
         "Roman aqueducts moved water using gravity alone.",
         "Rome's first aqueduct was built in 312 BC.",
-        "The Pont du Gard crosses 48.8 m above the river."
+        "The Pont du Gard crosses 48.8 meters above the river."
       ],
       "at_a_glance": [
         {
@@ -3971,16 +3977,16 @@
           "because": "The chorobates was a wooden frame with a water level for checking slopes."
         }
       ],
-      "size_it_up": "The Pont du Gard is 48.8 m above the river, as far as four school buses in a row.",
+      "size_it_up": "The Pont du Gard is 48.8 meters above the river, as far as four school buses in a row.",
       "weird_but_true": "Roman rules banned new buildings and trees along aqueduct channels to protect the water.",
       "guess": {
         "question": "How high does the Pont du Gard cross above the river?",
         "choices": [
-          "17 m",
-          "48.8 m",
-          "240 m"
+          "17 meters",
+          "48.8 meters",
+          "240 meters"
         ],
-        "answer": "48.8 m"
+        "answer": "48.8 meters"
       },
       "related_ids": [
         "pompeii",
@@ -4026,10 +4032,10 @@
         "Stone walls and terraces",
         "Lost and found"
       ],
-      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 m above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
+      "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 meters above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
       "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
       "facts": [
-        "Machu Picchu sits 2,430 m above sea level.",
+        "Machu Picchu sits 2,430 meters above sea level.",
         "The Inca walls were built from stone without mortar.",
         "Hiram Bingham brought the ruins to world attention in 1911."
       ],
@@ -4088,16 +4094,16 @@
           "because": "The terraces were used for farming corn and potatoes."
         }
       ],
-      "size_it_up": "Machu Picchu sits 2,430 m above sea level, as far as 200 school buses parked in a row.",
-      "weird_but_true": "Machu Picchu sits 2,430 m high, but it is more than 1,000 m lower than the city of Cusco.",
+      "size_it_up": "Machu Picchu sits 2,430 meters above sea level, as far as 200 school buses parked in a row.",
+      "weird_but_true": "Machu Picchu sits 2,430 meters high, but it is more than 1,000 meters lower than the city of Cusco.",
       "guess": {
         "question": "How high is Machu Picchu above sea level?",
         "choices": [
-          "1,420 m",
-          "1,800 m",
-          "2,430 m"
+          "1,420 meters",
+          "1,800 meters",
+          "2,430 meters"
         ],
-        "answer": "2,430 m"
+        "answer": "2,430 meters"
       },
       "related_ids": [
         "petra",
@@ -4143,7 +4149,7 @@
         "Made in workshops",
         "The big dig"
       ],
-      "body": "The Terracotta Army is a group of clay soldiers in China. They stand in long rows near the city of Xi'an. Farmers found them in 1974 while digging a well. The statues are more than 2,000 years old. At least 6,000 more may still wait in the ground.\n\nEach soldier is carefully made of clay. Most are between 1.75 and 2 m tall. No two faces look the same. Artists made the heads, arms, and legs in parts. Then they put the parts together. They added small details to make each face special.\n\nWhen the statues were new, they were painted in bright colors. Today, much of the paint falls off in just four minutes after it meets the dry air. Each soldier once held a real weapon. Today, only some weapons are left. Visitors can see the army in a huge museum over the main pit.",
+      "body": "The Terracotta Army is a group of clay soldiers in China. They stand in long rows near the city of Xi'an. Farmers found them in 1974 while digging a well. The statues are more than 2,000 years old. At least 6,000 more may still wait in the ground.\n\nEach soldier is carefully made of clay. Most are between 1.75 and 2 meters tall. No two faces look the same. Artists made the heads, arms, and legs in parts. Then they put the parts together. They added small details to make each face special.\n\nWhen the statues were new, they were painted in bright colors. Today, much of the paint falls off in just four minutes after it meets the dry air. Each soldier once held a real weapon. Today, only some weapons are left. Visitors can see the army in a huge museum over the main pit.",
       "scholarBody": "The Terracotta Army is a collection of life-sized clay statues near Xi'an in Shaanxi, China. They were made for Qin Shi Huang, the first emperor of China. The figures were placed in pits in a careful military formation. More than 8,000 soldiers, 130 chariots, and 520 horses are thought to wait in three main pits. Farmers discovered the site in March 1974 while digging a well about 1.5 km east of the tomb mound. Archaeologists have uncovered more than a thousand figures since then.\n\nEach figure is built from separate parts. Artisans shaped the heads, arms, legs, and torsos in workshops. Then they joined the pieces with clay. Scholars have identified at least ten base facial forms, and clay was added to give every soldier its own expression. The legs may have been made the same way as clay drainage pipes, which suggests an early assembly line. In those days, each workshop had to write its name on the items it made.\n\nThe statues were once painted in bright colors, including red, blue, green, purple, black, and pink. In Xi'an's dry air, the painted coating can curl in fifteen seconds and flake off in just four minutes after it leaves the ground. Many figures still carry traces of color. Over 40,000 bronze weapons have also been found, mostly arrowheads bundled in groups of 100. Scientists have studied the arrowheads to learn how the workshops organized their work. The site is now a UNESCO World Heritage Site and a museum with a roof over the largest pit.",
       "facts": [
         "Farmers found the Terracotta Army in 1974.",
@@ -4187,12 +4193,12 @@
         {
           "prompt": "About how tall is a terracotta soldier?",
           "choices": [
-            "About 2 m",
-            "About 3 m",
-            "About 4 m"
+            "About 2 meters",
+            "About 3 meters",
+            "About 4 meters"
           ],
           "answer": 0,
-          "because": "Most of the clay soldiers are about 2 m tall."
+          "because": "Most of the clay soldiers are about 2 meters tall."
         },
         {
           "prompt": "About how many base face shapes have scholars found?",
@@ -4205,7 +4211,7 @@
           "because": "Scholars have identified at least ten base facial forms."
         }
       ],
-      "size_it_up": "Each clay soldier is 1.75 to 2 m tall, about as tall as a doorway.",
+      "size_it_up": "Each clay soldier is 1.75 to 2 meters tall, about as tall as a doorway.",
       "weird_but_true": "More than 700,000 workers were needed to build the emperor's underground city.",
       "guess": {
         "question": "How many more clay soldiers might still be in the ground?",
@@ -4327,7 +4333,7 @@
           "because": "Thermopolia were snack bars that served hot food and drinks."
         }
       ],
-      "size_it_up": "Pompeii sits about 40 m above sea level, about as far as three school buses parked in a row.",
+      "size_it_up": "Pompeii sits about 40 meters above sea level, about as far as three school buses parked in a row.",
       "weird_but_true": "A fresco in Pompeii shows a dog on a leash, perhaps reminding shop customers to leash their pets.",
       "guess": {
         "question": "What did Mount Vesuvius cover the town with?",
@@ -4383,11 +4389,11 @@
         "Built of wood",
         "Sailing across oceans"
       ],
-      "body": "Viking longships were long, narrow boats made of wood. They were light and fast. Vikings could row them with oars or let the wind push them with a big cloth sail. They could sail on the open ocean and move up shallow rivers. This helped people travel, trade, and explore.\n\nBuilders made the hull from overlapping wooden planks. They fastened the planks with strong iron nails. The ship had a tall mast and a square wool sail. A long wooden rudder at the side helped the crew steer. The front and back often carried carved decorations, such as a dragon head.\n\nThe Gokstad ship is a famous example found in Norway. It is about 23 m long and could carry 32 people at the oars. In 1893, a copy of the Gokstad ship sailed across the Atlantic Ocean. It sailed through storms and heavy seas. In Denmark, archaeologists found Roskilde 6, the longest longship at 36 m.",
+      "body": "Viking longships were long, narrow boats made of wood. They were light and fast. Vikings could row them with oars or let the wind push them with a big cloth sail. They could sail on the open ocean and move up shallow rivers. This helped people travel, trade, and explore.\n\nBuilders made the hull from overlapping wooden planks. They fastened the planks with strong iron nails. The ship had a tall mast and a square wool sail. A long wooden rudder at the side helped the crew steer. The front and back often carried carved decorations, such as a dragon head.\n\nThe Gokstad ship is a famous example found in Norway. It is about 23 meters long and could carry 32 people at the oars. In 1893, a copy of the Gokstad ship sailed across the Atlantic Ocean. It sailed through storms and heavy seas. In Denmark, archaeologists found Roskilde 6, the longest longship at 36 meters.",
       "scholarBody": "Longships were light, fast wooden vessels built by the Norse people during the Viking Age. Their hulls were constructed with the clinker method, in which overlapping planks are fastened with iron rivets. Because the ships were long and narrow, they could cut through waves and travel quickly under oars or sail. Their shallow hulls also allowed them to enter shallow rivers and land directly on beaches.\n\nShipbuilders split oak and pine logs into thin planks using axes and adzes. They shaped curved ribs from timber that had grown in the right bend, then lashed the ribs to the planks. The mast could be removed whenever a crew needed to row. A square sail woven from wool cloth caught the wind, while steering relied on a long rudder mounted on the starboard side, the right side of the ship. The Gokstad ship, excavated in Norway in 1880, measures about 23 m long and has 16 rowing positions.\n\nLongships supported trade, exploration, and the transport of settlers across the sea. Cargo ships called knarrs carried fewer oars and depended mainly on wind power. In 1893, a crew of 11 sailors sailed a replica of the Gokstad ship, named Viking, from Norway across the Atlantic Ocean to New York. The crew reported speeds greater than 10 knots during storms and heavy seas. In Roskilde, Denmark, archaeologists discovered the remains of Roskilde 6. At 36 m long, it is the longest Viking ship ever discovered.",
       "facts": [
         "Longships could sail on the ocean and row up shallow rivers.",
-        "The Gokstad ship is about 23 m long.",
+        "The Gokstad ship is about 23 meters long.",
         "A copy of the Gokstad ship crossed the Atlantic in 1893."
       ],
       "at_a_glance": [
@@ -4437,24 +4443,24 @@
         {
           "prompt": "How long is the Gokstad ship?",
           "choices": [
-            "10 m",
-            "40 m",
-            "23 m"
+            "10 meters",
+            "40 meters",
+            "23 meters"
           ],
           "answer": 2,
-          "because": "The Gokstad ship is about 23 m long."
+          "because": "The Gokstad ship is about 23 meters long."
         }
       ],
-      "size_it_up": "The Gokstad ship is about 23 m long, about as long as two school buses end to end.",
-      "weird_but_true": "A big wool sail could need 100 km of strong yarn spun and woven into cloth.",
+      "size_it_up": "The Gokstad ship is about 23 meters long, about as long as two school buses end to end.",
+      "weird_but_true": "A big wool sail could need 100 kilometers of strong yarn spun and woven into cloth.",
       "guess": {
         "question": "How long was Roskilde 6, the longest Viking ship ever found?",
         "choices": [
-          "23 m",
-          "12 m",
-          "36 m"
+          "23 meters",
+          "12 meters",
+          "36 meters"
         ],
-        "answer": "36 m"
+        "answer": "36 meters"
       },
       "related_ids": [
         "knights-and-castles",
@@ -4557,8 +4563,8 @@
           "prompt": "Why did ancient Egyptians make mummies?",
           "choices": [
             "To keep a body for the next life",
-            "To decorate a museum",
-            "To build a pyramid"
+            "To show the body in a museum",
+            "To scare robbers from a tomb"
           ],
           "answer": 0,
           "because": "They believed a person needed a preserved body for the next life."
@@ -4751,7 +4757,7 @@
         "Moving the stones",
         "A giant calendar"
       ],
-      "body": "Stonehenge is a circle of huge stones in England. People built it a very long time ago. Work started around 3100 BC. It took many hundreds of years to finish. Some of the stones still stand today.\n\nThe biggest stones came from about 40 km away. Workers may have rolled them on logs and stood them up. The small blue stones came from Wales, about 260 km away. That is a very long trip with no trucks. Each big stone is about 4.1 m tall and weighs about 25 tons.\n\nThe stones line up with the sunrise on the longest day of the year. Some people think the circle was a giant calendar. Others think it was a healing place. No one wrote down the reason. Today, Stonehenge is a protected place that people visit from all over the world.",
+      "body": "Stonehenge is a circle of huge stones in England. People built it a very long time ago. Work started around 3100 BC. It took many hundreds of years to finish. Some of the stones still stand today.\n\nThe biggest stones came from about 40 kilometers away. Workers may have rolled them on logs and stood them up. The small blue stones came from Wales, about 260 kilometers away. That is a very long trip with no trucks. Each big stone is about 4.1 meters tall and weighs about 25 tons.\n\nThe stones line up with the sunrise on the longest day of the year. Some people think the circle was a giant calendar. Others think it was a healing place. No one wrote down the reason. Today, Stonehenge is a protected place that people visit from all over the world.",
       "scholarBody": "Stonehenge is a prehistoric monument on Salisbury Plain in Wiltshire, England, about 13 km north of Salisbury. It was built in several stages, beginning around 3100 BC and continuing until about 1550 BC. The first stage was a circular bank and ditch with a ring of 56 pits, called the Aubrey Holes. The famous circle of large sarsen stones was put up much later, between 2600 BC and 2400 BC.\n\nThe huge sarsen stones came from the Marlborough Downs, about 40 km north of the site. Builders shaped each block and cut mortise and tenon joints so the lintels would sit on top like woodwork. The uprights form a circle about 30 m across, and each one is roughly 4.1 m high and 25 tons. The smaller bluestones came from the Preseli Hills in Wales, about 260 km away. Scientists found an old stone quarry there, which supports the idea that people moved the stones themselves rather than ice.\n\nThe whole monument is aligned with the sunrise on the summer solstice and the sunset on the winter solstice. That has led many people to think it worked as a calendar, or as a place to mark the turning points of the year. Others suggest it was a burial ground or a place of healing. Stonehenge became a protected monument in 1882 and joined the UNESCO World Heritage list in 1986.",
       "facts": [
         "Work on Stonehenge started around 3100 BC.",
@@ -4790,7 +4796,7 @@
             "The flat lintel stones"
           ],
           "answer": 1,
-          "because": "The small bluestones came from the Preseli Hills in Wales, about 260 km away."
+          "because": "The small bluestones came from the Preseli Hills in Wales, about 260 kilometers away."
         },
         {
           "prompt": "What happens on the longest day of the year?",
@@ -4813,16 +4819,16 @@
           "because": "Each upright sarsen stone weighs about 25 tons."
         }
       ],
-      "size_it_up": "The stone circle is about 30 m wide, as wide as about three classrooms in a row.",
+      "size_it_up": "The stone circle is about 30 meters wide, as wide as about three classrooms in a row.",
       "weird_but_true": "When people strike some of the small blue stones, they ring out with a loud clanging sound.",
       "guess": {
         "question": "About how far did the small blue stones travel?",
         "choices": [
-          "60 km",
-          "260 km",
-          "600 km"
+          "60 kilometers",
+          "260 kilometers",
+          "600 kilometers"
         ],
-        "answer": "260 km"
+        "answer": "260 kilometers"
       },
       "related_ids": [
         "easter-island-moai",
@@ -4930,7 +4936,7 @@
           "because": "Some statues wore a red stone topknot called a pukao."
         }
       ],
-      "size_it_up": "The tallest statue ever put up is almost 10 m tall, about twice as tall as a giraffe.",
+      "size_it_up": "The tallest statue ever put up is almost 10 meters tall, about twice as tall as a giraffe.",
       "weird_but_true": "The statues' empty eye sockets once held white coral eyes, and scientists only worked that out in 1979.",
       "guess": {
         "question": "What do the statues face?",
@@ -4985,7 +4991,7 @@
         "Races and prizes",
         "The games end"
       ],
-      "body": "The first Olympic Games began in 776 BC in Greece. They were held in a place called Olympia. The games honored Zeus, the king of the Greek gods. People came from many cities all over Greece to watch and to race.\n\nAt first, there was only one race. Runners sprinted about 190 m down a track. Later, the games added wrestling, boxing, chariot races, and throwing events. Winners got a wreath of olive leaves, palm branches, and wool ribbons.\n\nThe games came every four years for hundreds of years. Then they stopped. Many people think the last games were in 393 AD. The modern Olympic Games started again in 1896 in Athens.",
+      "body": "The first Olympic Games began in 776 BC in Greece. They were held in a place called Olympia. The games honored Zeus, the king of the Greek gods. People came from many cities all over Greece to watch and to race.\n\nAt first, there was only one race. Runners sprinted about 190 meters down a track. Later, the games added wrestling, boxing, chariot races, and throwing events. Winners got a wreath of olive leaves, palm branches, and wool ribbons.\n\nThe games came every four years for hundreds of years. Then they stopped. Many people think the last games were in 393 AD. The modern Olympic Games started again in 1896 in Athens.",
       "scholarBody": "The ancient Olympic Games were athletic contests held at Olympia in Greece. They began in 776 BC and took place every four years. The four-year gap was called an Olympiad, and Greek historians used it to count years. Athletes came from city-states all over the Greek world, and the games were held in honor of Zeus. The games were always held at Olympia, not moved from city to city like the modern Olympics.\n\nAt first the only event was the stadion, a sprint of about 190 m. Over time the program grew to include wrestling, boxing, chariot racing, the long jump, the javelin and the discus. For many years only freeborn Greek men could take part. Winners received an olive wreath, palm branches and wool ribbons. The statue of Zeus at Olympia was so famous that it was counted as one of the Seven Wonders of the Ancient World.\n\nThe games continued even after Greece came under Roman rule. Their last recorded celebration was in 393 AD, when the emperor Theodosius I ruled. Some historians think the games went on a little longer, because archaeologists have found signs of activity after that date. The site was later buried by landslides. The modern games began in 1896 in Athens.",
       "facts": [
         "The first games were held in 776 BC.",
@@ -5029,9 +5035,9 @@
         {
           "prompt": "What did winners get at the ancient games?",
           "choices": [
-            "A gold medal",
+            "A round medal made of gold",
             "A wreath of olive leaves",
-            "A silver cup"
+            "A shiny cup made of silver"
           ],
           "answer": 1,
           "because": "Winners received a wreath of olive leaves."
@@ -5047,7 +5053,7 @@
           "because": "The games took place every four years."
         }
       ],
-      "size_it_up": "The first race was about 190 m long, about as long as 21 classrooms side by side.",
+      "size_it_up": "The first race was about 190 meters long, about as long as 21 classrooms side by side.",
       "weird_but_true": "One rich man brought seven chariots to a single race and took first, second, and either third or fourth place.",
       "guess": {
         "question": "In which year did the first Olympic Games begin?",
@@ -5102,7 +5108,7 @@
         "The first flight",
         "After the flight"
       ],
-      "body": "Two brothers named Orville and Wilbur Wright built the first airplane that flew with a motor. They lived in Ohio. Before planes, they built and fixed bicycles. They watched birds and read books about flight.\n\nOn December 17, 1903, their plane took off in North Carolina. Orville flew first. The flight lasted 12 seconds. The plane went about 3 m above the sand. They flew four times that day. The last flight lasted 59 seconds.\n\nThe brothers had made a light motor and two propellers. They also found a way to steer the plane by twisting its wings. After 1903, they kept making better planes. Their first plane is now in a museum in Washington, D.C.",
+      "body": "Two brothers named Orville and Wilbur Wright built the first airplane that flew with a motor. They lived in Ohio. Before planes, they built and fixed bicycles. They watched birds and read books about flight.\n\nOn December 17, 1903, their plane took off in North Carolina. Orville flew first. The flight lasted 12 seconds. The plane went about 3 meters above the sand. They flew four times that day. The last flight lasted 59 seconds.\n\nThe brothers had made a light motor and two propellers. They also found a way to steer the plane by twisting its wings. After 1903, they kept making better planes. Their first plane is now in a museum in Washington, D.C.",
       "scholarBody": "The Wright Flyer made the first controlled, powered flight of a heavier-than-air machine. Orville and Wilbur Wright built it in Dayton, Ohio, and tested it near Kitty Hawk, North Carolina. Before that, they spent years flying gliders and testing wing shapes in a wind tunnel they built themselves. From 1900 to 1902 they tested gliders on the sandy dunes near Kitty Hawk.\n\nThe plane was a biplane with two wings, a front elevator and a rear rudder. A 12 horsepower motor turned two propellers through a chain drive, much like a bicycle. The pilot lay flat on the lower wing and steered with a hip cradle that twisted the wings. The brothers launched the plane from a wooden rail. Their steering system, called wing warping, led other builders to invent ailerons.\n\nOn December 17, 1903, they made four flights. The first lasted 12 seconds and the last lasted 59 seconds. The plane flew about 3 m above the ground, and the flights were straight with no turns. After the final landing, a gust of wind flipped it over and damaged it. The Flyer never flew again, and today it is on display in the National Air and Space Museum. In 1908 the brothers showed their plane in France, and people finally believed them.",
       "facts": [
         "The first powered flight was on December 17, 1903.",
@@ -5282,7 +5288,7 @@
           "because": "Later builders used stone, which cost more but lasted longer."
         }
       ],
-      "size_it_up": "A typical castle wall could be 12 m tall, about as tall as a school bus is long.",
+      "size_it_up": "A typical castle wall could be 12 meters tall, about as tall as a school bus is long.",
       "weird_but_true": "One castle moat was so shallow that an army could drain it, so it was mostly there to look grand.",
       "guess": {
         "question": "What shape are the tops of many castle walls?",
@@ -5943,7 +5949,7 @@
       ],
       "word_to_know": {
         "word": "Sail",
-        "meaning": "A sail is the tall flap of skin that stood on Spinosaurus’s back."
+        "meaning": "A sail is the tall flap of skin that stood on Spinosaurus's back."
       },
       "quiz": [
         {
@@ -5978,7 +5984,7 @@
         }
       ],
       "guess": {
-        "question": "What was on Spinosaurus’s back?",
+        "question": "What was on Spinosaurus's back?",
         "choices": [
           "A tall sail",
           "A hard shell",
@@ -6005,8 +6011,8 @@
         "river"
       ],
       "hook": "Could a giant hunter bigger than T. rex have fished in rivers?",
-      "body": "Spinosaurus was a giant dinosaur that lived in North Africa about 100 to 94 million years ago. It was one of the longest meat eaters that ever walked on land. Scientists think it grew up to 14 meters long and weighed about 7.4 metric tons. It had a long, narrow head like a crocodile.\n\nA tall sail stood on Spinosaurus’s back. The sail was about two meters high. Scientists have made a few guesses about why it was there. Some think it helped Spinosaurus look big or show off. Others think it helped keep its body cool. The idea that it trapped warmth is not likely.\n\nSpinosaurus lived near rivers and muddy flats. Its nostrils sat on top of its head, so it could dip its snout in water. It ate fish and may have grabbed them like a giant heron. Its first bones were found in Egypt in 1912. Ernst Stromer described them in 1915.",
-      "scholarBody": "Spinosaurus was a huge, water-loving dinosaur that lived in North Africa during the Late Cretaceous, about 100 to 94 million years ago. Its fossils come from the Bahariya Formation in Egypt and the Kem Kem beds in Morocco. A 2022 study said Spinosaurus could reach 14 meters in length and 7.4 metric tons in body mass. Its skull was long, low, and narrow like a modern crocodile’s, with straight cone-shaped teeth that had few serrations.\n\nThe most striking part of Spinosaurus was its sail. The sail was made of very long neural spines that grew up from its back bones. These spines were at least 1.65 meters long, and skin probably linked them. Scientists have offered several ideas for the sail, such as display to attract mates or scare rivals. Another idea is that it helped control body heat, but many researchers now think display is more likely. Some scientists even compare the sail to the fins of sailfish.\n\nFossil evidence suggests that Spinosaurus spent much of its time in water and ate both fish and land animals. Its leg bones had a high bone density, which may have helped it float in water. Its short hind limbs and long tail have caused a lively debate about how it moved. The first well-known fossils were found in Egypt in 1912 by collector Richard Markgraf. Scientist Ernst Stromer described the genus in 1915. The original bones were kept in Munich and were destroyed in a bombing raid in 1944.",
+      "body": "Spinosaurus was a giant dinosaur that lived in North Africa about 100 to 94 million years ago. It was one of the longest meat eaters that ever walked on land. Scientists think it grew up to 14 meters long and weighed about 7.4 metric tons. It had a long, narrow head like a crocodile.\n\nA tall sail stood on Spinosaurus's back. The sail was about two meters high. Scientists have made a few guesses about why it was there. Some think it helped Spinosaurus look big or show off. Others think it helped keep its body cool. The idea that it trapped warmth is not likely.\n\nSpinosaurus lived near rivers and muddy flats. Its nostrils sat on top of its head, so it could dip its snout in water. It ate fish and may have grabbed them like a giant heron. Its first bones were found in Egypt in 1912. Ernst Stromer described them in 1915.",
+      "scholarBody": "Spinosaurus was a huge, water-loving dinosaur that lived in North Africa during the Late Cretaceous, about 100 to 94 million years ago. Its fossils come from the Bahariya Formation in Egypt and the Kem Kem beds in Morocco. A 2022 study said Spinosaurus could reach 14 meters in length and 7.4 metric tons in body mass. Its skull was long, low, and narrow like a modern crocodile's, with straight cone-shaped teeth that had few serrations.\n\nThe most striking part of Spinosaurus was its sail. The sail was made of very long neural spines that grew up from its back bones. These spines were at least 1.65 meters long, and skin probably linked them. Scientists have offered several ideas for the sail, such as display to attract mates or scare rivals. Another idea is that it helped control body heat, but many researchers now think display is more likely. Some scientists even compare the sail to the fins of sailfish.\n\nFossil evidence suggests that Spinosaurus spent much of its time in water and ate both fish and land animals. Its leg bones had a high bone density, which may have helped it float in water. Its short hind limbs and long tail have caused a lively debate about how it moved. The first well-known fossils were found in Egypt in 1912 by collector Richard Markgraf. Scientist Ernst Stromer described the genus in 1915. The original bones were kept in Munich and were destroyed in a bombing raid in 1944.",
       "mystery": "How well could Spinosaurus swim? Its bones show that it spent time in water, but scientists still argue about how much time it really lived in rivers.",
       "size_it_up": "Spinosaurus was about 14 meters long, a little longer than a school bus.",
       "weird_but_true": "Two fossil teeth were once thought to come from a fish called Saurocephalus.",
@@ -6084,7 +6090,7 @@
           "because": "Its fossils come from rocks in Liaoning, China."
         },
         {
-          "prompt": "What color were Microraptor’s feathers?",
+          "prompt": "What color were Microraptor's feathers?",
           "choices": [
             "Shiny black",
             "Bright pink",
@@ -6095,7 +6101,7 @@
         }
       ],
       "guess": {
-        "question": "Where did Microraptor’s long flight feathers grow?",
+        "question": "Where did Microraptor's long flight feathers grow?",
         "choices": [
           "Only on its tail",
           "Only on its head",
@@ -6122,7 +6128,7 @@
         "bird"
       ],
       "hook": "What surprising meals did a tiny dinosaur eat?",
-      "body": "Microraptor was one of the smallest dinosaurs that ever lived. It lived in China about 125 million years ago. Its body was only about 77 centimeters long, and its wings opened about 88 centimeters across. It could climb and glide.\n\nMicroraptor had four wings. Long flight feathers grew on its arms and legs, so it looked like it had two pairs of wings. It also had a fan of feathers on the end of its tail. The tail fan helped it stay steady in the air. Most scientists think it could glide from tree to tree. Some think it could even flap its wings for short bursts of flight.\n\nMicroraptor ate small animals. Fossils show it swallowed a bird, a fish, and a small mammal. It probably caught them in trees and near water. Over 300 specimens have been found. In 2012, scientists looked at a fossil and found that Microraptor was probably shiny black.",
+      "body": "Microraptor was one of the smallest dinosaurs that ever lived. It lived in China about 125 million years ago. Its body was only about 77 centimeters long, and its wings opened about 88 centimeters across. It could climb and glide.\n\nMicroraptor had four wings. Long flight feathers grew on its arms and legs. It looked like it had two pairs of wings. It also had a fan of feathers on the end of its tail. The tail fan helped it stay steady in the air. Most scientists think it could glide from tree to tree. Some think it could even flap its wings for short bursts of flight.\n\nMicroraptor ate small animals. Fossils show it swallowed a bird, a fish, and a small mammal. It probably caught them in trees and near water. Over 300 specimens have been found. In 2012, scientists looked at a fossil and found that Microraptor was probably shiny black.",
       "scholarBody": "Microraptor was a small, four-winged dinosaur from the Early Cretaceous of Liaoning, China. Its fossils come from the Jiufotang Formation and date to about 125 to 120 million years ago. Scientists have named three species, though many researchers now think they all belong to one species, Microraptor zhaoianus. Adults were only 42 to 83 centimeters long. That makes it one of the smallest known dinosaurs that was not a bird. One well-known specimen is about 77 centimeters long, with a wingspan of about 88 centimeters.\n\nUnlike most dinosaurs, Microraptor had long flight feathers on both its arms and its legs. Scientist Xu Xing called it a four-winged dinosaur in 2003. The feathers formed separate surfaces that could catch air. One study tested a biplane model, where the front and back wings sat at different levels. In that model, Microraptor leaped from a perch, swooped down in a deep curve, and lifted again to land on another tree. Later computer models suggested that it could also flap its wings for powered flight. Some scientists argue its shoulder joints would not allow a full wing stroke, so the question is still open.\n\nMicroraptor was a hunter that ate many kinds of food. One fossil held the bones of a small bird, and another held fish scales. A third specimen kept a small mammal inside its body. These finds show that Microraptor ate many kinds of prey, including fish, mammals, lizards, and birds. In 2012, researchers studied fossil pigment cells and found that Microraptor had glossy black feathers that shimmered in the light. In 2010, reports noted more than 300 undescribed specimens in museum collections. Its feathers may have been used for display or for gliding.",
       "mystery": "Could Microraptor really fly? Its four feathered wings give it lift, but scientists still debate whether it could flap them and stay in the air.",
       "size_it_up": "Microraptor was about 77 centimeters long, about as long as 4 pencils.",
@@ -6175,10 +6181,16 @@
           "value": "North America"
         }
       ],
-      "word_to_know": {
-        "word": "Osteoderm",
-        "meaning": "An osteoderm is a bony plate that grows inside an animal’s skin."
-      },
+      "word_to_know": [
+        {
+          "word": "Osteoderm",
+          "meaning": "An osteoderm is a bony plate that grows inside an animal's skin."
+        },
+        {
+          "word": "Keratin",
+          "meaning": "Keratin is the hard stuff that your fingernails and hair are made of."
+        }
+      ],
       "quiz": [
         {
           "prompt": "What kind of food did Ankylosaurus eat?",
@@ -6212,7 +6224,7 @@
         }
       ],
       "guess": {
-        "question": "What was at the end of Ankylosaurus’s tail?",
+        "question": "What was at the end of Ankylosaurus's tail?",
         "choices": [
           "A long fin",
           "A sharp spear",
@@ -6318,7 +6330,7 @@
           "because": "Douglas Lawson was a college student who found the fossil in 1971."
         },
         {
-          "prompt": "What was odd about Quetzalcoatlus’s beak?",
+          "prompt": "What was odd about Quetzalcoatlus's beak?",
           "choices": [
             "It had six rows of teeth",
             "It was very short",
@@ -6426,9 +6438,9 @@
         {
           "prompt": "What did Evgeny Maleev first think Therizinosaurus was?",
           "choices": [
-            "A giant bird",
+            "A giant flying bird",
             "A turtle-like reptile",
-            "A fish"
+            "A very big fish"
           ],
           "answer": 1,
           "because": "Maleev described the fossil in 1954 and thought it looked like a huge turtle-like reptile."
@@ -6445,7 +6457,7 @@
         }
       ],
       "guess": {
-        "question": "How long were the claws on Therizinosaurus’s hands?",
+        "question": "How long were the claws on Therizinosaurus's hands?",
         "choices": [
           "About 9 centimeters",
           "About 90 centimeters",
@@ -7202,7 +7214,7 @@
         "Built to jump",
         "Clean and clever"
       ],
-      "body": "Cats are small, quiet hunters that live with people in many homes. They have soft fur, sharp hearing, and eyes that see well at night. Cats can climb, jump, and squeeze through small gaps. Long ago, people kept cats near grain stores to catch mice and rats.\n\nA cat's body is built for quick moves. It has extra back bones that make it very flexible. Its front paws are not fixed like human arms, so it can slide through a gap as wide as its head. When a cat falls, it twists in the air and lands on its feet. This trick is called the righting reflex.\n\nCats use their tongues like tiny brushes to clean their fur. Their tongue has little bumps that point backward. Cats also talk with their tails and ears. A slow blink can mean a cat trusts you. Most cats cannot taste sweet food. Cats are clever, playful pets that love to pounce and hide.",
+      "body": "Cats are small, quiet hunters that live with people in many homes. They have soft fur, sharp hearing, and eyes that see well at night. Cats can climb, jump, and squeeze through small gaps. Long ago, people kept cats near grain stores to catch mice and rats.\n\nA cat's body is built for quick moves. It has extra back bones that make it very flexible. Its front paws are not fixed like human arms. So it can slide through a gap as wide as its head. When a cat falls, it twists in the air and lands on its feet. This trick is called the righting reflex.\n\nCats use their tongues like tiny brushes to clean their fur. Their tongue has little bumps that point backward. Cats also talk with their tails and ears. A slow blink can mean a cat trusts you. Most cats cannot taste sweet food. Cats are clever, playful pets that love to pounce and hide.",
       "scholarBody": "The domestic cat is a small meat-eating mammal in the family Felidae. Genetic evidence shows that cats were domesticated from African wildcats in the Near East about 7,500 years ago. Ancient Egyptians later kept them as honored pets. Farmers welcomed cats because they caught mice and rats around stored grain. Sailors also carried cats on ships to control rodents. Today cats live on every continent except Antarctica and are among the most popular pets in the world.\n\nA cat's skeleton is unusually flexible. It has 13 thoracic vertebrae and seven lumbar vertebrae. These extra bones help its spine bend and twist. Its collarbones float free of the shoulder instead of joining the breastbone. This lets the cat squeeze through any space as wide as its head. When falling, a cat twists its body to face the ground and lands on its paws. This righting reflex works in falls of at least 90 centimeters. Cats walk on their toes and have retractable claws that stay sharp and quiet.\n\nCats are crepuscular hunters, most active at dawn and dusk. Their large eyes gather light. Their hearing reaches frequencies beyond human range. Cats cannot taste sweetness because of a mutation in one taste receptor gene. They communicate with meows, purrs, trills, ear position, and tail movement. A slow blink often signals trust. Cats also groom with tongues covered in tiny backward spines called filiform papillae. Studies suggest that cats remember places and people for years. Their brains contain about 250 million neurons in the cerebral cortex.",
       "facts": [
         "Cats have extra back bones that make their bodies very flexible.",
@@ -7679,7 +7691,7 @@
         "A helpful thumb"
       ],
       "body": "Giant pandas are bears that live in the mountains of central China. They have black and white fur. The black fur is on their ears, around their eyes, on their legs, and on their shoulders. Pandas live in forests of tall trees. They eat the bamboo that grows under the trees. The weather there is rainy and misty.\n\nBamboo is almost all that a panda eats. It makes up 99 percent of their food. Pandas spend 10 to 16 hours every day looking for food and eating it. Bamboo is a grass.\n\nA panda's paw has a special helper for eating bamboo. It is a changed wrist bone that acts like a thumb. It is called a pseudo-thumb. It helps the panda hold bamboo stems. Giant panda cubs are very small at birth. They are pink, blind, and have no teeth. They stay with their mother for up to three years.",
-      "scholarBody": "The giant panda is a bear native to China. It lives in mountain forests at high elevations, mainly in Sichuan and also in Shaanxi and Gansu. Its white coat has black patches around the eyes, ears, legs, and shoulders. The coloring may help it hide in snow and shade. Males can weigh up to 160 kilograms, while females weigh between 70 and 125 kilograms.\n\nNearly 99 percent of a panda's diet is bamboo, though it still has the digestive system of a meat eater. Because bamboo provides little energy, a panda spends 10 to 16 hours a day eating and rests often to save energy. It eats many kinds of bamboo and must have at least two species in its range because all bamboo of one species may flower and then regrow at the same time.\n\nThe panda's paw has five fingers plus a thumb-like digit, a modified wrist bone called a pseudo-thumb. This extra grip helps it hold bamboo stems while eating. Giant pandas are mostly solitary. A mother raises her cub alone, and cubs stay with her for 18 to 24 months. Conservation has helped the wild population rise above 1,800, and in 2021 China announced that giant pandas are no longer endangered in the wild.",
+      "scholarBody": "The giant panda is a bear native to China. It lives in mountain forests at high elevations, mainly in Sichuan and also in Shaanxi and Gansu. Its white coat has black patches around the eyes, ears, legs, and shoulders. The coloring may help it hide in snow and shade. Males can weigh up to 160 kilograms, while females weigh between 70 and 125 kilograms.\n\nNearly 99 percent of a panda's diet is bamboo, though it still has the digestive system of a meat eater. Because bamboo provides little energy, a panda spends 10 to 16 hours a day eating and rests often to save energy. It eats many kinds of bamboo and must have at least two species in its range. That is because all bamboo of one species may flower and then regrow at the same time.\n\nThe panda's paw has five fingers plus a thumb-like digit, a modified wrist bone called a pseudo-thumb. This extra grip helps it hold bamboo stems while eating. Giant pandas are mostly solitary. A mother raises her cub alone, and cubs stay with her for 18 to 24 months. Conservation has helped the wild population rise above 1,800, and in 2021 China announced that giant pandas are no longer endangered in the wild.",
       "facts": [
         "Giant pandas are bears that live in China.",
         "Bamboo makes up 99 percent of a panda's food.",
@@ -7722,9 +7734,9 @@
         {
           "prompt": "What is a panda's pseudo-thumb?",
           "choices": [
-            "A sharp claw",
+            "A sharp claw for climbing trees",
             "A wrist bone that acts like a thumb",
-            "A long tail"
+            "A soft pad for walking on snow"
           ],
           "answer": 1,
           "because": "A panda's pseudo-thumb is a changed wrist bone that acts like a thumb."
@@ -7971,8 +7983,8 @@
         {
           "prompt": "What creates Earth's magnetic field?",
           "choices": [
-            "The Moon",
-            "The ozone layer",
+            "The pull of the Moon",
+            "The high ozone layer",
             "The hot liquid outer core"
           ],
           "answer": 2,
@@ -8070,9 +8082,9 @@
         {
           "prompt": "What did real pirates usually steal?",
           "choices": [
-            "Chests of gold",
+            "Big chests full of gold coins",
             "Useful cargo like food and rope",
-            "Buried treasure maps"
+            "Old maps to buried treasure"
           ],
           "answer": 1,
           "because": "Pirates took useful cargo such as food, water, rope, and clothing."

@@ -1,0 +1,7 @@
+{
+  "description": "hook uses a curly apostrophe instead of a straight quote",
+  "expected_error": "contains a curly quote",
+  "overrides": {
+    "hook": "Why is the blue whale’s heart so big?"
+  }
+}

@@ -60,8 +60,8 @@
       "prompt": "Why did ancient Egyptians make mummies?",
       "choices": [
         "To keep a body for the next life",
-        "To decorate a museum",
-        "To build a pyramid"
+        "To show the body in a museum",
+        "To scare robbers from a tomb"
       ],
       "answer": 0,
       "because": "They believed a person needed a preserved body for the next life."

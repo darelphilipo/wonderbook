@@ -5,10 +5,10 @@
     "A short chase",
     "Growing up"
   ],
-  "body": "The cheetah is the fastest land animal. It can run up to 104 km/h. It can go from 0 to 100 km/h in about 3 seconds. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time, so it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 or 4 cubs, and she teaches them to hunt for about 20 months before they leave her.",
+  "body": "The cheetah is the fastest land animal. It can run up to 104 kilometers per hour. It can go from 0 to 100 kilometers per hour in about 3 seconds. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time. So it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 or 4 cubs. She teaches them to hunt for about 20 months before they leave her.",
   "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs cannot pull their claws all the way back, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
   "facts": [
-    "A cheetah can go from 0 to 100 km/h in about 3 seconds.",
+    "A cheetah can go from 0 to 100 kilometers per hour in about 3 seconds.",
     "Cheetahs live in the savannas of Africa.",
     "A cheetah has black tear lines on its face."
   ],
@@ -39,12 +39,12 @@
     {
       "prompt": "How fast can a cheetah run?",
       "choices": [
-        "Up to 104 km/h",
-        "Up to 40 km/h",
-        "Up to 20 km/h"
+        "Up to 104 kilometers per hour",
+        "Up to 40 kilometers per hour",
+        "Up to 20 kilometers per hour"
       ],
       "answer": 0,
-      "because": "A cheetah can run up to 104 km/h."
+      "because": "A cheetah can run up to 104 kilometers per hour."
     },
     {
       "prompt": "What helps a cheetah steer when it runs?",

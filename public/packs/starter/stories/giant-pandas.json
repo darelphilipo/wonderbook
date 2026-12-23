@@ -6,7 +6,7 @@
     "A helpful thumb"
   ],
   "body": "Giant pandas are bears that live in the mountains of central China. They have black and white fur. The black fur is on their ears, around their eyes, on their legs, and on their shoulders. Pandas live in forests of tall trees. They eat the bamboo that grows under the trees. The weather there is rainy and misty.\n\nBamboo is almost all that a panda eats. It makes up 99 percent of their food. Pandas spend 10 to 16 hours every day looking for food and eating it. Bamboo is a grass.\n\nA panda's paw has a special helper for eating bamboo. It is a changed wrist bone that acts like a thumb. It is called a pseudo-thumb. It helps the panda hold bamboo stems. Giant panda cubs are very small at birth. They are pink, blind, and have no teeth. They stay with their mother for up to three years.",
-  "scholarBody": "The giant panda is a bear native to China. It lives in mountain forests at high elevations, mainly in Sichuan and also in Shaanxi and Gansu. Its white coat has black patches around the eyes, ears, legs, and shoulders. The coloring may help it hide in snow and shade. Males can weigh up to 160 kilograms, while females weigh between 70 and 125 kilograms.\n\nNearly 99 percent of a panda's diet is bamboo, though it still has the digestive system of a meat eater. Because bamboo provides little energy, a panda spends 10 to 16 hours a day eating and rests often to save energy. It eats many kinds of bamboo and must have at least two species in its range because all bamboo of one species may flower and then regrow at the same time.\n\nThe panda's paw has five fingers plus a thumb-like digit, a modified wrist bone called a pseudo-thumb. This extra grip helps it hold bamboo stems while eating. Giant pandas are mostly solitary. A mother raises her cub alone, and cubs stay with her for 18 to 24 months. Conservation has helped the wild population rise above 1,800, and in 2021 China announced that giant pandas are no longer endangered in the wild.",
+  "scholarBody": "The giant panda is a bear native to China. It lives in mountain forests at high elevations, mainly in Sichuan and also in Shaanxi and Gansu. Its white coat has black patches around the eyes, ears, legs, and shoulders. The coloring may help it hide in snow and shade. Males can weigh up to 160 kilograms, while females weigh between 70 and 125 kilograms.\n\nNearly 99 percent of a panda's diet is bamboo, though it still has the digestive system of a meat eater. Because bamboo provides little energy, a panda spends 10 to 16 hours a day eating and rests often to save energy. It eats many kinds of bamboo and must have at least two species in its range. That is because all bamboo of one species may flower and then regrow at the same time.\n\nThe panda's paw has five fingers plus a thumb-like digit, a modified wrist bone called a pseudo-thumb. This extra grip helps it hold bamboo stems while eating. Giant pandas are mostly solitary. A mother raises her cub alone, and cubs stay with her for 18 to 24 months. Conservation has helped the wild population rise above 1,800, and in 2021 China announced that giant pandas are no longer endangered in the wild.",
   "facts": [
     "Giant pandas are bears that live in China.",
     "Bamboo makes up 99 percent of a panda's food.",
@@ -49,9 +49,9 @@
     {
       "prompt": "What is a panda's pseudo-thumb?",
       "choices": [
-        "A sharp claw",
+        "A sharp claw for climbing trees",
         "A wrist bone that acts like a thumb",
-        "A long tail"
+        "A soft pad for walking on snow"
       ],
       "answer": 1,
       "because": "A panda's pseudo-thumb is a changed wrist bone that acts like a thumb."

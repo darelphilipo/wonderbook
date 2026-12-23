@@ -368,6 +368,30 @@ const KID_SAFETY_WORDS = [
 
 const KID_SAFETY_RE = new RegExp(`\\b(${KID_SAFETY_WORDS.join('|')})\\b`, 'i');
 const EM_DASH_RE = /\u2014/;
+const CURLY_QUOTE_RE = /[\u2018\u2019\u201C\u201D]/;
+// T-POLISH24: split body sentences on . ! ? before a capital or digit, so a
+// decimal like 6.5 and a name like T. rex never end a sentence.
+const STORY_SENTENCE_SPLIT_RE = /(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/;
+const STORY_WORD_RE = /\d[\d,]*(?:\.\d+)?|[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g;
+const EASY_NUMBER_UNIT_RE =
+  /(?:^|[^\d.,])(?:[\d][\d.,]*|million|billion)\s*(km\/h|sq\s+km|km|cm|mm|kg|m|g)(?![\w/²³])/i;
+const EASY_UNIT_NAMES = {
+  'km/h': 'kilometers per hour',
+  km: 'kilometers',
+  'sq km': 'square kilometers',
+  cm: 'centimeters',
+  mm: 'millimeters',
+  kg: 'kilograms',
+  m: 'meters',
+  g: 'grams',
+};
+// Right quiz answers that cannot be reworded or are place names (T-POLISH24).
+const QUIZ_ANSWER_LENGTH_EXCEPTIONS = new Set([
+  'platypus[0]',
+  'wright-flyer[0]',
+  'tyrannosaurus-rex[2]',
+  'amber-fossils[0]',
+]);
 const LINK_PATTERNS = [
   { re: /https?:\/\//i, label: 'URL' },
   { re: /\bwww\./i, label: 'URL' },
@@ -454,6 +478,95 @@ function checkSingleSentence(scope, field, text) {
   if (sentences.length !== 1) {
     error(scope, `${field} must be 1 sentence (found ${sentences.length})`);
   }
+}
+
+/** T-POLISH24: split body text into sentences without breaking decimals or T. rex. */
+export function splitStorySentences(text) {
+  if (typeof text !== 'string') return [];
+  return text
+    .replace(/\s+/g, ' ')
+    .split(STORY_SENTENCE_SPLIT_RE)
+    .map((part) => part.trim())
+    .filter((part) => /[A-Za-z0-9]/.test(part));
+}
+
+/** T-POLISH24: count words in one sentence, keeping 1,500,000 and 6.5 as one word. */
+export function countStoryWords(sentence) {
+  if (typeof sentence !== 'string') return 0;
+  return (sentence.match(STORY_WORD_RE) ?? []).length;
+}
+
+/** T-POLISH24: find a short unit after a number in easy Kid Mode text. */
+export function findEasyNumberUnit(text) {
+  if (typeof text !== 'string') return null;
+  const match = text.match(EASY_NUMBER_UNIT_RE);
+  if (!match) return null;
+  const unit = match[1].replace(/\s+/g, ' ');
+  return { unit, text: match[0].trim() };
+}
+
+function checkCopyRules(scope, article, body) {
+  if (isNonEmptyString(body)) {
+    for (const sentence of splitStorySentences(body)) {
+      const words = countStoryWords(sentence);
+      if (words > 18) {
+        error(
+          scope,
+          `body sentence has ${words} words (max 18); split it: "${sentence.slice(0, 60)}"`,
+        );
+      }
+    }
+  }
+
+  const allText = [];
+  addText(allText, 'article', article);
+  for (const [field, value] of allText) {
+    const match = value.match(CURLY_QUOTE_RE);
+    if (match) {
+      error(scope, `${field} contains a curly quote "${match[0]}"; use straight quotes`);
+    }
+  }
+
+  const easyText = [];
+  addText(easyText, 'hook', article.hook ?? '');
+  addText(easyText, 'body', body ?? '');
+  addText(easyText, 'facts', article.facts ?? []);
+  addText(easyText, 'size_it_up', article.size_it_up ?? '');
+  addText(easyText, 'weird_but_true', article.weird_but_true ?? '');
+  addText(easyText, 'mystery', article.mystery ?? '');
+  addText(easyText, 'quiz', article.quiz ?? []);
+  addText(easyText, 'guess', article.guess ?? {});
+  for (const [field, value] of easyText) {
+    const found = findEasyNumberUnit(value);
+    if (found) {
+      error(
+        scope,
+        `${field} has "${found.text}" after a number; spell it out (${EASY_UNIT_NAMES[found.unit]})`,
+      );
+    }
+  }
+}
+
+function validateQuizAnswerLengths(scope, article) {
+  const questions = quizQuestionList(article.quiz);
+  questions.forEach((question, index) => {
+    const slot = choiceIndex(question?.choices, question?.answer);
+    if (slot === null) return;
+    const answer =
+      typeof question.choices[slot] === 'string' ? question.choices[slot].trim() : '';
+    const wrong = question.choices
+      .filter((_, i) => i !== slot)
+      .map((choice) => (typeof choice === 'string' ? choice.trim() : ''));
+    if (!answer || wrong.length === 0) return;
+    const longestWrong = Math.max(...wrong.map((choice) => choice.length));
+    if (answer.length >= 1.5 * longestWrong && answer.length - longestWrong >= 8) {
+      if (QUIZ_ANSWER_LENGTH_EXCEPTIONS.has(`${article.id ?? ''}[${index}]`)) return;
+      error(
+        scope,
+        `quiz[${index}] right answer "${answer}" is ${answer.length} letters and much longer than the longest wrong choice (${longestWrong}); make choices about the same length`,
+      );
+    }
+  });
 }
 
 // ------------------------------------------------------------ Article checking
@@ -1036,6 +1149,8 @@ function validateArticle(article, index, context) {
   }
 
   validateQuiz(scope, article.quiz);
+  checkCopyRules(scope, article, body);
+  validateQuizAnswerLengths(scope, article);
   if (isStarterPack) validateAnswerSpots(scope, article);
 
   // New Story parts (T14a-3c): required for public/packs/starter/articles.json.

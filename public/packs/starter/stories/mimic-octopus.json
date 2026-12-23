@@ -5,10 +5,10 @@
     "Clever disguises",
     "Life on the sand"
   ],
-  "body": "The mimic octopus is a small octopus that lives in shallow water. It is light brown with white stripes or spots. It can grow about 60 cm long, including its arms. It was first found off the coast of Indonesia in 1998. Now people see it in many parts of the Indo-Pacific.\n\nThe mimic octopus is famous because it pretends to be other animals. It can look like a flatfish, a sea snake, a lionfish or even a jellyfish. To look like a sea snake, it hides six arms and holds the other two side by side. To look like a lionfish, it spreads its arms out wide.\n\nThe mimic octopus eats small fish, crabs and worms. It uses a jet of water to glide over the sand. It lives near river mouths and muddy places, not on coral reefs. It can switch its disguise when danger comes near.",
+  "body": "The mimic octopus is a small octopus that lives in shallow water. It is light brown with white stripes or spots. It can grow about 60 centimeters long, including its arms. It was first found off the coast of Indonesia in 1998. Now people see it in many parts of the Indo-Pacific.\n\nThe mimic octopus is famous because it pretends to be other animals. It can look like a flatfish, a sea snake, a lionfish or even a jellyfish. To look like a sea snake, it hides six arms. It holds the other two side by side. To look like a lionfish, it spreads its arms out wide.\n\nThe mimic octopus eats small fish, crabs and worms. It uses a jet of water to glide over the sand. It lives near river mouths and muddy places, not on coral reefs. It can switch its disguise when danger comes near.",
   "scholarBody": "The mimic octopus is a species of octopus from the Indo-Pacific region. It grows to about 60 cm long, including its arms. Its body is only about as wide as a pencil at its widest point. It was first found off the coast of Sulawesi, Indonesia, in 1998. People have since seen it from the Red Sea to New Caledonia. It lives in shallow water less than 15 meters deep.\n\nMost octopuses hide in reefs. The mimic octopus likes muddy river mouths and sandy estuaries instead. It pushes water through its funnel to glide above the sand. It looks for small fish, crabs, worms and other crustaceans. It can imitate many animals, such as flatfish, sea snakes, lionfish, jellyfish, sponges and tube worms. It changes its shape and the way it swims to copy each one. In a 2008 study, one octopus copied a flatfish nearly 500 times over five days.\n\nThe mimic octopus can control its skin in amazing ways. Its skin is quite reflective. Because it lives in shallow, murky water, its disguises may help it hide from predators and sneak up on prey. For example, one octopus was bothered by damselfish. It made itself look like a banded sea snake, which eats damselfish. Scientists think the octopus may pick a disguise to fit the situation. They are still studying this behavior. Octopuses have big brains for invertebrates. Their brains have about 300 million neurons, and their arms have 50 million.",
   "facts": [
-    "A mimic octopus can grow about 60 cm long.",
+    "A mimic octopus can grow about 60 centimeters long.",
     "It was first discovered off the coast of Indonesia in 1998.",
     "It can copy the shape of a flatfish, a sea snake or a jellyfish."
   ],
@@ -39,12 +39,12 @@
     {
       "prompt": "How long can a mimic octopus grow?",
       "choices": [
-        "About 6 cm",
-        "About 18 cm",
-        "About 60 cm"
+        "About 6 centimeters",
+        "About 18 centimeters",
+        "About 60 centimeters"
       ],
       "answer": 2,
-      "because": "The mimic octopus grows to about 60 cm long, including its arms."
+      "because": "The mimic octopus grows to about 60 centimeters long, including its arms."
     },
     {
       "prompt": "What does a mimic octopus like to eat?",
@@ -67,7 +67,7 @@
       "because": "It is light brown with white stripes or spots."
     }
   ],
-  "size_it_up": "A mimic octopus can be 60 cm long, about as long as 2 rulers laid end to end.",
+  "size_it_up": "A mimic octopus can be 60 centimeters long, about as long as 2 rulers laid end to end.",
   "weird_but_true": "The mimic octopus is colorblind, yet it can change color to look like up to 18 different animals.",
   "guess": {
     "question": "What does a mimic octopus do to stay safe?",

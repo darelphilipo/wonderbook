@@ -1,0 +1,20 @@
+{
+  "description": "right quiz answer is both 1.5 times longer and 8 or more letters longer than every wrong choice",
+  "expected_error": "right answer",
+  "overrides": {
+    "quiz": [
+      {
+        "prompt": "What do blue whales eat?",
+        "choices": ["Tiny krill in the cold ocean water", "Seaweed", "Small fish"],
+        "answer": 0,
+        "because": "The story says blue whales eat tiny animals called krill."
+      },
+      {
+        "prompt": "How long is a blue whale?",
+        "choices": ["About as long as a car", "Longer than three school buses", "About as long as a bike"],
+        "answer": 1,
+        "because": "The story says it is longer than three school buses in a row."
+      }
+    ]
+  }
+}

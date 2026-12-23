@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url';
 import {
   checkAnswerSpread,
   checkShippedIds,
+  countStoryWords,
   findMissingNumberComma,
+  splitStorySentences,
   validateArticleForTest,
 } from './validate-content.mjs';
 
@@ -38,6 +40,10 @@ const BAD_FIXTURES = [
   'bad-more-photos-missing-file.json',
   'bad-more-photos-missing-credit.json',
   'bad-more-photos-three.json',
+  'bad-long-sentence.json',
+  'bad-curly-quotes.json',
+  'bad-easy-unit.json',
+  'bad-quiz-answer-length.json',
 ];
 
 const base = JSON.parse(fs.readFileSync(BASE_PATH, 'utf8'));
@@ -283,6 +289,29 @@ for (const testCase of shippedIdCases) {
   }
 }
 console.log(`shipped id checks: ${shippedIdCases.length} cases checked.`);
+
+// T-POLISH24: decimals and T. rex do not end a body sentence, and numbers with
+// commas count as one word.
+const sentenceCases = [
+  { text: 'A T. rex was huge. It was 6.5 meters long.', sentences: 2 },
+  { text: 'It was 6.5 meters long in T. rex times.', sentences: 1 },
+  { text: 'It sat 1,500,000 kilometers away. A sunshield kept it cold.', sentences: 2 },
+];
+for (const testCase of sentenceCases) {
+  const sentences = splitStorySentences(testCase.text);
+  if (sentences.length !== testCase.sentences) {
+    console.error(
+      `sentence split: "${testCase.text}" expected ${testCase.sentences} sentence(s), got ${sentences.length}`,
+    );
+    failures += 1;
+  }
+}
+const wordCount = countStoryWords('It is about 1,500,000 km and 6.5 meters long.');
+if (wordCount !== 9) {
+  console.error(`story word count: expected 9 words, got ${wordCount}`);
+  failures += 1;
+}
+console.log(`sentence split checks: ${sentenceCases.length} cases checked.`);
 
 if (failures > 0) {
   process.exit(1);

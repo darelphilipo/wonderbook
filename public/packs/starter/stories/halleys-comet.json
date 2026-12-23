@@ -9,7 +9,7 @@
   "scholarBody": "Halley's Comet is the only known short-period comet that is consistently visible to the naked eye from Earth, returning every 74 to 79 years. Its nucleus is a lump of ice and dust only about 15 km long, 8 km wide and perhaps 8 km thick. Astronomers call such a body a dirty snowball, because it is a mix of ice and dark dust.\n\nAs the comet nears the Sun, its ices turn straight into gas. This makes a coma, a cloud of gas and dust that can reach 230,000 km from the nucleus, and a tail that may stretch more than 100 million km. The Giotto spacecraft flew past in March 1986 and gave the first detailed look at a comet nucleus. The two Vega spacecraft also flew past that month, coming within about 8,890 km and 8,030 km of the nucleus.\n\nRecords of the comet go back to at least 240 BC. Edmond Halley studied old reports in 1705 and predicted that the comet would return in 1758. It was seen again on 25 December 1758. The comet's orbit is long and narrow, with its farthest point about as far out as Pluto. The next visit is expected on 28 July 2061, when it should be easier to see than in 1986.",
   "facts": [
     "Halley's Comet comes back about every 75 years.",
-    "Its nucleus is only about 15 km long.",
+    "Its nucleus is only about 15 kilometers long.",
     "It will return in 2061."
   ],
   "at_a_glance": [
@@ -67,7 +67,7 @@
       "because": "Edmond Halley studied old reports and predicted its return."
     }
   ],
-  "size_it_up": "Halley's nucleus is only about 15 km long, yet its tail can stretch 100 million km.",
+  "size_it_up": "Halley's nucleus is only about 15 kilometers long, yet its tail can stretch 100 million kilometers.",
   "weird_but_true": "Halley's Comet is as dark as coal and reflects only 4% of the sunlight that hits it.",
   "guess": {
     "question": "What does the comet's ice turn into near the Sun?",

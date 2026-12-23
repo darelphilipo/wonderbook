@@ -9,7 +9,7 @@
   "scholarBody": "The platypus is a semiaquatic, egg-laying mammal found only in eastern Australia, including Tasmania. Together with four species of echidna, it is one of the five surviving monotremes. These are mammals that lay eggs rather than giving birth to live young. Adults have dense brown waterproof fur, a broad flat tail that stores fat, and a soft bill covered in skin. Males average about 50 cm in length and 1,700 g in weight. Females are smaller at about 43 cm and 900 g.\n\nWhen swimming, a platypus steers with its hind feet and tail while pushing forward with its front feet. Underwater its eyes, ears and nostrils close, so it relies on electrolocation instead. The skin of its bill holds about 40,000 electroreceptors. These detect tiny electric currents made by moving prey. This lets the animal find worms, insect larvae, shrimp and crayfish along muddy river bottoms, even in dark water. Platypuses also use their bill to dig prey from the bottom and store food in cheek pouches.\n\nFemales dig nesting burrows in river banks, sometimes up to 20 m long, and lay two small leathery eggs. After about ten days, the young hatch and feed on milk that comes from pores in the mother's skin, since platypuses have no nipples. The babies stay in the burrow for around four months. The species is classified as near threatened. Scientists warn that droughts, pollution and land clearing could make its situation worse.",
   "facts": [
     "A platypus is a mammal that lays eggs.",
-    "A male platypus is about 50 cm long.",
+    "A male platypus is about 50 centimeters long.",
     "A platypus can feel tiny electric signals with its bill."
   ],
   "at_a_glance": [
@@ -67,7 +67,7 @@
       "because": "Droughts, pollution and land clearing threaten their rivers."
     }
   ],
-  "size_it_up": "A male platypus about 50 cm long is about as long as a ruler and a pencil end to end.",
+  "size_it_up": "A male platypus about 50 centimeters long is about as long as a ruler and a pencil end to end.",
   "weird_but_true": "Scientists once thought the first platypus was a fake sewn from other animals.",
   "guess": {
     "question": "What does a platypus use to steer while swimming?",

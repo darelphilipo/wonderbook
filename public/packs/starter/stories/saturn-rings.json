@@ -5,11 +5,11 @@
     "Handles in the sky",
     "Thin and fading"
   ],
-  "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4,800 km wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 m thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
+  "body": "Saturn is a huge planet with many bright rings. The rings go all the way around it, like a flat hat. They are made of ice, rock, and dust. Some bits are as small as dust. The biggest bits are as big as a house. The rings are very wide and very thin.\n\nLong ago, people did not know what the rings were. Galileo looked at Saturn in 1610 with a small telescope. The rings looked like handles to him. In 1655, Christiaan Huygens said Saturn has a thin, flat ring. Later, Giovanni Cassini found gaps in the rings. The biggest gap is 4,800 kilometers wide. It is called the Cassini Division.\n\nMost of the rings are only about 10 meters thick. Tiny moons help keep the gaps open. The rings slowly lose bits of ice. In about 300 million years, they may be gone. For now, they are one of the most beautiful sights in our sky.",
   "scholarBody": "Saturn has the most complex ring system of any planet in the Solar System. The rings circle the planet in its equatorial plane and are made almost entirely of water ice, with a small amount of rocky material. The ring particles range from specks of dust to chunks as large as a house. From Earth, the rings are not visible to the naked eye, but a telescope shows them easily.\n\nGalileo Galilei first saw the rings in 1610, though he could not tell what they were and called them handles. Christiaan Huygens described a thin, flat ring in 1655. In 1675, Giovanni Domenico Cassini found that the ring was made of many smaller rings with gaps between them. The largest gap, the Cassini Division, is 4,800 km wide and separates the A Ring from the B Ring. James Clerk Maxwell showed in 1859 that the rings must be made of many small particles, each on its own orbit.\n\nThe rings lie between 6,630 km and 120,700 km above Saturn's equator, yet most are only about 10 m thick. Saturn's axial tilt is 26.7 degrees, so our view of the rings changes as the planet moves around the Sun. Data from the Cassini spacecraft suggest the rings formed within the last 100 million years. They are slowly losing material and may disappear in 300 million years.",
   "facts": [
     "The rings are made mostly of water ice.",
-    "The biggest gap in the rings is 4,800 km wide.",
+    "The biggest gap in the rings is 4,800 kilometers wide.",
     "Saturn has seven named rings."
   ],
   "at_a_glance": [
@@ -67,16 +67,16 @@
       "because": "The rings lose material and may be gone in 300 million years."
     }
   ],
-  "size_it_up": "The main rings are only about 10 m thick, about as thick as a school bus is long.",
+  "size_it_up": "The main rings are only about 10 meters thick, about as thick as a school bus is long.",
   "weird_but_true": "If all the air around the rings were squashed onto them, it would be about one atom thick.",
   "guess": {
     "question": "How thick are most of Saturn's rings?",
     "choices": [
-      "About 10 m thick",
-      "About 10 km thick",
-      "About 10 cm thick"
+      "About 10 meters thick",
+      "About 10 kilometers thick",
+      "About 10 centimeters thick"
     ],
-    "answer": "About 10 m thick"
+    "answer": "About 10 meters thick"
   },
   "more_photos": [
     {

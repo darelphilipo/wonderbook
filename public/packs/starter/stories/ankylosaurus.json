@@ -27,10 +27,16 @@
       "value": "North America"
     }
   ],
-  "word_to_know": {
-    "word": "Osteoderm",
-    "meaning": "An osteoderm is a bony plate that grows inside an animal’s skin."
-  },
+  "word_to_know": [
+    {
+      "word": "Osteoderm",
+      "meaning": "An osteoderm is a bony plate that grows inside an animal's skin."
+    },
+    {
+      "word": "Keratin",
+      "meaning": "Keratin is the hard stuff that your fingernails and hair are made of."
+    }
+  ],
   "quiz": [
     {
       "prompt": "What kind of food did Ankylosaurus eat?",
@@ -64,7 +70,7 @@
     }
   ],
   "guess": {
-    "question": "What was at the end of Ankylosaurus’s tail?",
+    "question": "What was at the end of Ankylosaurus's tail?",
     "choices": [
       "A long fin",
       "A sharp spear",

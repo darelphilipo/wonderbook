@@ -45,9 +45,9 @@
     {
       "prompt": "What did Evgeny Maleev first think Therizinosaurus was?",
       "choices": [
-        "A giant bird",
+        "A giant flying bird",
         "A turtle-like reptile",
-        "A fish"
+        "A very big fish"
       ],
       "answer": 1,
       "because": "Maleev described the fossil in 1954 and thought it looked like a huge turtle-like reptile."
@@ -64,7 +64,7 @@
     }
   ],
   "guess": {
-    "question": "How long were the claws on Therizinosaurus’s hands?",
+    "question": "How long were the claws on Therizinosaurus's hands?",
     "choices": [
       "About 9 centimeters",
       "About 90 centimeters",

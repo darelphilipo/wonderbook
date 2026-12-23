@@ -5,7 +5,7 @@
     "Moving the stones",
     "A giant calendar"
   ],
-  "body": "Stonehenge is a circle of huge stones in England. People built it a very long time ago. Work started around 3100 BC. It took many hundreds of years to finish. Some of the stones still stand today.\n\nThe biggest stones came from about 40 km away. Workers may have rolled them on logs and stood them up. The small blue stones came from Wales, about 260 km away. That is a very long trip with no trucks. Each big stone is about 4.1 m tall and weighs about 25 tons.\n\nThe stones line up with the sunrise on the longest day of the year. Some people think the circle was a giant calendar. Others think it was a healing place. No one wrote down the reason. Today, Stonehenge is a protected place that people visit from all over the world.",
+  "body": "Stonehenge is a circle of huge stones in England. People built it a very long time ago. Work started around 3100 BC. It took many hundreds of years to finish. Some of the stones still stand today.\n\nThe biggest stones came from about 40 kilometers away. Workers may have rolled them on logs and stood them up. The small blue stones came from Wales, about 260 kilometers away. That is a very long trip with no trucks. Each big stone is about 4.1 meters tall and weighs about 25 tons.\n\nThe stones line up with the sunrise on the longest day of the year. Some people think the circle was a giant calendar. Others think it was a healing place. No one wrote down the reason. Today, Stonehenge is a protected place that people visit from all over the world.",
   "scholarBody": "Stonehenge is a prehistoric monument on Salisbury Plain in Wiltshire, England, about 13 km north of Salisbury. It was built in several stages, beginning around 3100 BC and continuing until about 1550 BC. The first stage was a circular bank and ditch with a ring of 56 pits, called the Aubrey Holes. The famous circle of large sarsen stones was put up much later, between 2600 BC and 2400 BC.\n\nThe huge sarsen stones came from the Marlborough Downs, about 40 km north of the site. Builders shaped each block and cut mortise and tenon joints so the lintels would sit on top like woodwork. The uprights form a circle about 30 m across, and each one is roughly 4.1 m high and 25 tons. The smaller bluestones came from the Preseli Hills in Wales, about 260 km away. Scientists found an old stone quarry there, which supports the idea that people moved the stones themselves rather than ice.\n\nThe whole monument is aligned with the sunrise on the summer solstice and the sunset on the winter solstice. That has led many people to think it worked as a calendar, or as a place to mark the turning points of the year. Others suggest it was a burial ground or a place of healing. Stonehenge became a protected monument in 1882 and joined the UNESCO World Heritage list in 1986.",
   "facts": [
     "Work on Stonehenge started around 3100 BC.",
@@ -44,7 +44,7 @@
         "The flat lintel stones"
       ],
       "answer": 1,
-      "because": "The small bluestones came from the Preseli Hills in Wales, about 260 km away."
+      "because": "The small bluestones came from the Preseli Hills in Wales, about 260 kilometers away."
     },
     {
       "prompt": "What happens on the longest day of the year?",
@@ -67,16 +67,16 @@
       "because": "Each upright sarsen stone weighs about 25 tons."
     }
   ],
-  "size_it_up": "The stone circle is about 30 m wide, as wide as about three classrooms in a row.",
+  "size_it_up": "The stone circle is about 30 meters wide, as wide as about three classrooms in a row.",
   "weird_but_true": "When people strike some of the small blue stones, they ring out with a loud clanging sound.",
   "guess": {
     "question": "About how far did the small blue stones travel?",
     "choices": [
-      "60 km",
-      "260 km",
-      "600 km"
+      "60 kilometers",
+      "260 kilometers",
+      "600 kilometers"
     ],
-    "answer": "260 km"
+    "answer": "260 kilometers"
   },
   "more_photos": [
     {

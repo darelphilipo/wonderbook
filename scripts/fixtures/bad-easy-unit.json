@@ -1,0 +1,7 @@
+{
+  "description": "size_it_up uses the short unit m after a number in easy text",
+  "expected_error": "spell it out",
+  "overrides": {
+    "size_it_up": "A blue whale can grow to 30 m long from nose to tail."
+  }
+}

@@ -5,10 +5,10 @@
     "Telling the way",
     "Busy hive"
   ],
-  "body": "Honey bees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance and hear it. Bees use this dance to share news of food with the whole hive.",
-  "scholarBody": "Honey bees live in large colonies with one queen and many female workers. A worker that finds nectar or pollen returns to the hive and performs a dance that shares the direction and distance of the food. This is called the waggle dance, and it often follows a figure-eight pattern.\n\nThe dance changes with distance. When food is about 10 meters away, a bee may do a round dance. At 20 to 30 meters, the dance becomes a mix of round and waggle moves. Beyond about 40 meters, the bee uses the full waggle dance, running in a straight line while shaking her body. The more excited the bee is, the faster she waggles, which helps her get attention from the other workers.\n\nThe angle of the waggle run shows the direction of the food compared with the sun. The length of the waggle tells other bees how far away it is. Karl von Frisch was one of the first scientists to decode this dance language, and his work helped people understand how insects share information. Bees can also use the dance to point to water or a new place to build a nest. The dance can change from day to day as the sun moves.",
+  "body": "Honeybees live together in a hive with one queen. Most of the bees are workers. They fly out to find flowers, then come home with nectar and pollen.\n\nWhen a worker finds a good patch of flowers, she tells the others by dancing. She runs in a small figure eight and waggles her body. The dance shows which way to fly and how far the flowers are.\n\nOther bees watch the dance, then fly out to the same flowers. Karl von Frisch was one of the first scientists to work out what the dance means. The hive is dark inside, so the other bees feel the dance and hear it. Bees use this dance to share news of food with the whole hive.",
+  "scholarBody": "Honeybees live in large colonies with one queen and many female workers. A worker that finds nectar or pollen returns to the hive and performs a dance that shares the direction and distance of the food. This is called the waggle dance, and it often follows a figure-eight pattern.\n\nThe dance changes with distance. When food is about 10 meters away, a bee may do a round dance. At 20 to 30 meters, the dance becomes a mix of round and waggle moves. Beyond about 40 meters, the bee uses the full waggle dance, running in a straight line while shaking her body. The more excited the bee is, the faster she waggles, which helps her get attention from the other workers.\n\nThe angle of the waggle run shows the direction of the food compared with the sun. The length of the waggle tells other bees how far away it is. Karl von Frisch was one of the first scientists to decode this dance language, and his work helped people understand how insects share information. Bees can also use the dance to point to water or a new place to build a nest. The dance can change from day to day as the sun moves.",
   "facts": [
-    "Honey bees share news of flowers by dancing.",
+    "Honeybees share news of flowers by dancing.",
     "The waggle dance looks a bit like a figure eight.",
     "Karl von Frisch helped decode the bee dance."
   ],
@@ -37,7 +37,7 @@
   "mystery": "Why do many bees ignore the direction in a dance? In one experiment, most bees that watched a dance went back to feeding spots they already knew.",
   "quiz": [
     {
-      "prompt": "How does a honey bee share news of flowers?",
+      "prompt": "How does a honeybee share news of flowers?",
       "choices": [
         "By singing",
         "By dancing",
@@ -67,7 +67,7 @@
       "because": "Karl von Frisch was one of the first scientists to work out what the dance means."
     }
   ],
-  "size_it_up": "A honey bee is about as long as half a paper clip.",
+  "size_it_up": "A honeybee is about as long as half a paper clip.",
   "weird_but_true": "Dancing bees make tiny electric fields that other bees can feel.",
   "guess": {
     "question": "What does the dance tell the other bees?",

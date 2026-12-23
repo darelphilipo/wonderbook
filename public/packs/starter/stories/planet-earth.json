@@ -59,8 +59,8 @@
     {
       "prompt": "What creates Earth's magnetic field?",
       "choices": [
-        "The Moon",
-        "The ozone layer",
+        "The pull of the Moon",
+        "The high ozone layer",
         "The hot liquid outer core"
       ],
       "answer": 2,
