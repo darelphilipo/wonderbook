@@ -58,4 +58,4 @@
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; bad skipped; `--extra` views; strip after 2.
 - **Photo plates (`photo-render.mjs`):** animal/dino >1.6 whole; blur/plain fill; space black.
-- **Dino models:** 9 models, 3 skeletons kept; `<id>-2.webp`; alt/focus; open-jaw/glass out.
+- **Dino models:** 11 models, 2 skeletons; `<id>-2.webp`; category first; alt/focus.

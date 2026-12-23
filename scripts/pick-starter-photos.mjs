@@ -62,6 +62,8 @@ const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const NASA_API = 'https://images-api.nasa.gov/search';
 const MIN_REQUEST_GAP_MS = 1500;
 const BACKOFF_MS = [10_000, 20_000, 40_000];
+const MIN_CATEGORY_PASSING = 5;
+const MAX_CATEGORY_SUBCATEGORIES = 8;
 const PLATE_WIDTH = 800;
 const PLATE_HEIGHT = 533;
 const TARGET_BYTES = 120 * 1024;
@@ -968,6 +970,269 @@ async function commonsTitles(article, fileTitles) {
   return pages;
 }
 
+/** T-PHOTO4b: text search is a fallback only when category files are too few. */
+export function shouldSearchAfterCategory(passingCount) {
+  return passingCount < MIN_CATEGORY_PASSING;
+}
+
+const MISSING_CATEGORY_CODES = new Set([
+  'missingtitle',
+  'nosuchcategories',
+  'invalidtitle',
+  'badvalue',
+  'unknown_title',
+]);
+
+async function commonsCategoryMembers(article, categoryTitle, memberType, options = {}) {
+  const deps = options.deps || {};
+  const cacheDir = deps.cacheDir || SEARCH_CACHE_DIR;
+  const refresh = options.refresh ?? REFRESH;
+  const requestJson =
+    deps.requestJson ||
+    (async (url, label) => {
+      const response = await politeFetch(url, label);
+      return response.json();
+    });
+  const cachePath = path.join(
+    cacheDir,
+    `${article.id}-category-${memberType}-${shortHash(categoryTitle)}.json`,
+  );
+  if (!refresh) {
+    const cached = readJson(cachePath);
+    if (cached && Array.isArray(cached.pages)) {
+      return { pages: cached.pages, missing: Boolean(cached.missing) };
+    }
+  }
+  const url = new URL(COMMONS_API);
+  const params = {
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    maxlag: '5',
+    generator: 'categorymembers',
+    gcmtitle: categoryTitle,
+    gcmtype: memberType,
+    gcmlimit: '50',
+    gcmnamespace: memberType === 'subcat' ? '14' : '6',
+  };
+  if (memberType === 'file') {
+    params.prop = 'imageinfo';
+    params.iiprop = 'url|extmetadata|size|mime';
+    params.iiurlwidth = '1600';
+  } else {
+    params.prop = 'categoryinfo';
+  }
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, String(value));
+  }
+  const label = `Commons category ${memberType} for ${article.id} (${categoryTitle})`;
+  let data;
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
+    try {
+      data = await requestJson(url.toString(), label);
+      break;
+    } catch (error) {
+      if (attempt >= BACKOFF_MS.length) throw error;
+      const delay = BACKOFF_MS[attempt];
+      console.warn(`Category fetch failed for ${article.id}: ${error.message}; waiting ${delay / 1000}s`);
+      await sleep(delay);
+    }
+  }
+  if (data?.error) {
+    if (MISSING_CATEGORY_CODES.has(String(data.error.code || '').toLowerCase())) {
+      writeJson(cachePath, {
+        article: article.id,
+        category: categoryTitle,
+        memberType,
+        missing: true,
+        fetchedAt: new Date().toISOString(),
+        pages: [],
+      });
+      return { pages: [], missing: true };
+    }
+    throw new Error(
+      `Commons category error ${data.error.code || ''}: ${data.error.info || ''}`.trim(),
+    );
+  }
+  const pages = data?.query?.pages ?? [];
+  const missing = pages.length === 0;
+  writeJson(cachePath, {
+    article: article.id,
+    category: categoryTitle,
+    memberType,
+    missing,
+    fetchedAt: new Date().toISOString(),
+    pages,
+  });
+  return { pages, missing };
+}
+
+/**
+ * T-PHOTO4b: list files in `Category:<topic>` and up to 8 of its
+ * subcategories, then run every file through the same rights, size and safety
+ * gates as text search. A category that does not exist simply yields no files.
+ */
+export async function loadCategorySource(article, options = {}) {
+  const categoryName = String(
+    options.categoryName || article.en_wiki || article.title || '',
+  ).trim();
+  const result = {
+    categoryName,
+    categoriesChecked: [],
+    subcategories: [],
+    pages: [],
+    candidates: [],
+    passing: [],
+  };
+  if (!categoryName) return result;
+  const deps = options.deps || {};
+  const candidateOptions = {
+    ...(options.candidateOptions || {}),
+    sourceType: options.sourceType || 'commons-category',
+  };
+  const memberOptions = { deps, refresh: options.refresh };
+  const maxSubcategories = options.maxSubcategories ?? MAX_CATEGORY_SUBCATEGORIES;
+  const mainTitle = `Category:${categoryName}`;
+
+  const subcatResult = await commonsCategoryMembers(
+    article,
+    mainTitle,
+    'subcat',
+    memberOptions,
+  );
+  const subcategories = subcatResult.pages
+    .filter((page) => page && !page.missing && page.title)
+    .map((page) => page.title)
+    .filter((title) => title !== mainTitle)
+    .slice(0, maxSubcategories);
+  result.subcategories = subcategories;
+
+  const seenTitles = new Set();
+  for (const categoryTitle of [mainTitle, ...subcategories]) {
+    const fileResult = await commonsCategoryMembers(
+      article,
+      categoryTitle,
+      'file',
+      memberOptions,
+    );
+    result.categoriesChecked.push(categoryTitle);
+    for (let rank = 0; rank < fileResult.pages.length; rank += 1) {
+      const page = fileResult.pages[rank];
+      if (!page?.title) continue;
+      const key = normalizeFileKey(page.title);
+      if (seenTitles.has(key)) continue;
+      seenTitles.add(key);
+      result.pages.push(page);
+      const candidate = candidateFromSearchPage(page, article, candidateOptions);
+      if (!candidate) continue;
+      candidate.articleId = article.id;
+      candidate.categoryTitle = categoryTitle;
+      candidate.categoryRank = rank;
+      result.candidates.push(candidate);
+      if (candidate.outcome === 'pass') result.passing.push(candidate);
+    }
+  }
+  return result;
+}
+
+/**
+ * T-PHOTO4b: category files first, then text search only when the category
+ * step gave fewer than 5 passing files.
+ */
+export async function collectCommonsCandidates(article, options = {}) {
+  const deps = options.deps || {};
+  const candidateOptions = options.candidateOptions || {};
+  let categorySource = {
+    categoryName: '',
+    categoriesChecked: [],
+    subcategories: [],
+    pages: [],
+    candidates: [],
+    passing: [],
+  };
+  const logs = [];
+  try {
+    categorySource = await loadCategorySource(article, {
+      categoryName: options.categoryName,
+      candidateOptions,
+      deps,
+    });
+  } catch (error) {
+    console.warn(`Category source failed for ${article.id}: ${error.message}`);
+    logs.push({
+      sourceType: candidateOptions.sourceType || 'commons-category',
+      outcome: 'fail',
+      reason: `category lookup failed: ${error.message}`,
+    });
+  }
+  const candidates = categorySource.candidates.map((candidate) => ({ ...candidate }));
+  logs.push(
+    ...candidates.map((candidate) => ({
+      sourceType: candidate.sourceType,
+      fileTitle: cleanFileTitle(candidate.fileTitle),
+      author: candidate.author,
+      license: candidate.licenseInfo?.license || '',
+      outcome: candidate.outcome,
+      reason: candidate.reason,
+      category: candidate.categoryTitle,
+    })),
+  );
+  const categoryPassing = categorySource.passing.length;
+  const usedSearch = shouldSearchAfterCategory(categoryPassing);
+  const searchCandidates = [];
+  if (usedSearch) {
+    const queries = options.searchQueries || [];
+    const fetchSearchPages =
+      options.fetchSearchPages || ((query) => commonsSearchWithRetry(article, query));
+    for (const query of queries) {
+      let pages = [];
+      try {
+        pages = await fetchSearchPages(query);
+      } catch (error) {
+        console.warn(`Commons search failed for ${article.id}: ${error.message}`);
+        logs.push({
+          sourceType: candidateOptions.sourceType || 'commons-category',
+          searchQuery: query,
+          outcome: 'fail',
+          reason: `search failed: ${error.message}`,
+        });
+        continue;
+      }
+      const fromQuery = (pages || [])
+        .map((pageRecord) => candidateFromSearchPage(pageRecord, article, candidateOptions))
+        .filter(Boolean);
+      fromQuery.forEach((candidate, index) => {
+        candidate.articleId = article.id;
+        candidate.searchRank = index;
+        candidate.searchQuery = query;
+      });
+      searchCandidates.push(...fromQuery);
+      logs.push(
+        ...fromQuery.slice(0, 3).map((candidate) => ({
+          sourceType: candidate.sourceType,
+          fileTitle: cleanFileTitle(candidate.fileTitle),
+          author: candidate.author,
+          license: candidate.licenseInfo?.license || '',
+          outcome: candidate.outcome,
+          reason: candidate.reason,
+          searchQuery: query,
+        })),
+      );
+    }
+  }
+  return {
+    categoryName: categorySource.categoryName,
+    categoriesChecked: categorySource.categoriesChecked,
+    subcategories: categorySource.subcategories,
+    categoryPassing,
+    usedSearch,
+    searchedCategory: categorySource.pages.length > 0,
+    candidates: [...candidates, ...searchCandidates],
+    searchCandidates,
+    logs,
+  };
+}
+
 async function nasaSearch(article, query) {
   const cachePath = path.join(SEARCH_CACHE_DIR, `${article.id}-nasa-${shortHash(query)}.json`);
   if (!REFRESH) {
@@ -1813,7 +2078,54 @@ async function pickExtrasForArticle(
   }
 
   let searchedCommons = false;
+  let searchedCategory = false;
+  let categoryName = '';
+  let categoryPassing = 0;
   if (chosen.length < slots) {
+    try {
+      const categorySource = await loadCategorySource(article, {
+        candidateOptions: { extra: true, sourceType: 'commons-category' },
+      });
+      categoryName = categorySource.categoryName;
+      searchedCategory = categorySource.pages.length > 0;
+      categoryPassing = categorySource.passing.length;
+      for (const candidate of categorySource.candidates.slice(0, 3)) {
+        candidateLog.push({
+          sourceType: candidate.sourceType,
+          fileTitle: cleanFileTitle(candidate.fileTitle),
+          author: candidate.author,
+          license: candidate.licenseInfo?.license || '',
+          outcome: candidate.outcome,
+          reason: candidate.reason,
+        });
+      }
+      const usable = categorySource.candidates.filter(canUse);
+      const landscape = usable.filter((candidate) => preferLandscape(candidate));
+      const ranked = sortCandidates(
+        landscape.length > 0 ? landscape : usable,
+        shelfDominantKind,
+      );
+      for (const pick of ranked) {
+        if (chosen.length >= slots) break;
+        if (chosenKeys.has(pick.key)) continue;
+        if (usedStems.has(stemKey(pick.fileTitle))) continue;
+        const curated = EXTRA_COPY_BY_KEY.get(stemKey(pick.fileTitle));
+        pick.extraCopy = curated || fallbackExtraCopy(article, pick);
+        pick.extraFacet = `category-${pick.categoryRank ?? 0}`;
+        chosen.push(pick);
+        chosenKeys.add(pick.key);
+        chosenFacets.add(pick.extraFacet);
+      }
+    } catch (error) {
+      console.warn(`Extra category lookup failed for ${article.id}: ${error.message}`);
+      candidateLog.push({
+        sourceType: 'commons-category',
+        outcome: 'fail',
+        reason: `category lookup failed: ${error.message}`,
+      });
+    }
+  }
+  if (chosen.length < slots && shouldSearchAfterCategory(categoryPassing)) {
     const queries = extraQueriesFor(article);
     for (let queryIndex = 0; queryIndex < queries.length; queryIndex += 1) {
       if (chosen.length >= slots) break;
@@ -1936,7 +2248,10 @@ async function pickExtrasForArticle(
       fileTitle: entries[index]?.title || '',
     })),
     candidates: candidateLog.slice(0, 12),
-    searchedCommons,
+    searchedCategory,
+    category: categoryName,
+    categoryPassing,
+    searchedCommons: searchedCommons && shouldSearchAfterCategory(categoryPassing),
   };
   writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}-extra.json`), note);
   return { action: note.action, photos, entries, notes: note };
@@ -2024,44 +2339,17 @@ async function pickModelForArticle(
   const candidateLog = [];
   const seen = new Set();
   const candidates = [];
-  for (const query of queries) {
-    searchRequests += 1;
-    let pages = [];
-    try {
-      pages = await commonsSearchWithRetry(article, query);
-    } catch (error) {
-      console.warn(`Model search failed for ${article.id}: ${error.message}`);
-      candidateLog.push({
-        sourceType: 'commons-model',
-        searchQuery: query,
-        outcome: 'fail',
-        reason: `search failed: ${error.message}`,
-      });
-      continue;
-    }
-    for (let rank = 0; rank < pages.length; rank += 1) {
-      const candidate = candidateFromSearchPage(pages[rank], article, {
-        model: true,
-        sourceType: 'commons-model',
-      });
-      if (!candidate) continue;
-      candidate.articleId = article.id;
-      candidate.searchRank = rank;
-      candidate.searchQuery = query;
-      if (seen.has(candidate.key)) continue;
-      seen.add(candidate.key);
-      candidates.push(candidate);
-      candidateLog.push({
-        sourceType: candidate.sourceType,
-        fileTitle: cleanFileTitle(candidate.fileTitle),
-        author: candidate.author,
-        license: candidate.licenseInfo?.license || '',
-        outcome: candidate.outcome,
-        reason: candidate.reason,
-        searchQuery: query,
-      });
-    }
+  const collected = await collectCommonsCandidates(article, {
+    candidateOptions: { model: true, sourceType: 'commons-category' },
+    searchQueries: queries,
+  });
+  candidateLog.push(...collected.logs);
+  for (const candidate of collected.candidates) {
+    if (seen.has(candidate.key)) continue;
+    seen.add(candidate.key);
+    candidates.push(candidate);
   }
+  if (collected.usedSearch) searchRequests += queries.length;
 
   const passing = candidates.filter(
     (candidate) =>
@@ -2074,6 +2362,10 @@ async function pickModelForArticle(
     title: article.title,
     pickedAt: new Date().toISOString(),
     queries,
+    category: collected.categoryName,
+    categoryPassing: collected.categoryPassing,
+    searchedCategory: collected.searchedCategory,
+    searchedCommons: collected.usedSearch,
     candidates: candidateLog.slice(0, 30),
   };
   if (!pick) {
@@ -2657,8 +2949,13 @@ function photoCacheDir() {
   return PHOTO_CACHE_DIR;
 }
 
-main().catch((error) => {
-  if (browser) browser.close().catch(() => {});
-  console.error(`pick-starter-photos failed: ${error.message}`);
-  process.exitCode = 1;
-});
+const isDirectRun =
+  typeof process.argv[1] === 'string' &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  main().catch((error) => {
+    if (browser) browser.close().catch(() => {});
+    console.error(`pick-starter-photos failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

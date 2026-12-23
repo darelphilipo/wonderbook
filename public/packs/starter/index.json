@@ -1253,7 +1253,7 @@
       "title": "Stegosaurus",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A life-size Stegosaurus model with upright plates along its back",
+      "photoAlt": "A life-size Stegosaurus model with plates along its back and tail spikes under a blue sky",
       "related_ids": [
         "ankylosaurus",
         "triceratops",
@@ -1273,7 +1273,7 @@
         "plant eater"
       ],
       "hook": "Why did Stegosaurus have two rows of plates on its back?",
-      "photoFocus": "50% 42%"
+      "photoFocus": "50% 100%"
     },
     {
       "id": "brachiosaurus",
@@ -1387,7 +1387,7 @@
       "title": "Ankylosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "Armored Ankylosaurus fossil in a museum case",
+      "photoAlt": "A life-size Ankylosaurus model with armor plates and a tail club in a museum",
       "related_ids": [
         "stegosaurus",
         "pangolin",
@@ -1405,7 +1405,8 @@
         "dinosaur",
         "spikes"
       ],
-      "hook": "How did a slow dinosaur stay safe from hungry meat eaters?"
+      "hook": "How did a slow dinosaur stay safe from hungry meat eaters?",
+      "photoFocus": "50% 50%"
     },
     {
       "id": "quetzalcoatlus",

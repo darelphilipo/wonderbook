@@ -3696,13 +3696,18 @@ test.describe('WonderBook explore feature', () => {
     const ankylosaurus = FULL_STORIES.find(
       (article) => article.id === 'ankylosaurus',
     )!;
+    const stegosaurus = FULL_STORIES.find(
+      (article) => article.id === 'stegosaurus',
+    )!;
     const therizinosaurus = FULL_STORIES.find(
       (article) => article.id === 'therizinosaurus',
     )!;
     expect(brachiosaurus.photoFocus).toBe('40% 0%');
     expect(ankylosaurus.photoAlt).toBe(
-      'Armored Ankylosaurus fossil in a museum case',
+      'A life-size Ankylosaurus model with armor plates and a tail club in a museum',
     );
+    expect(ankylosaurus.photoFocus).toBe('50% 50%');
+    expect(stegosaurus.photoFocus).toBe('50% 100%');
     expect(therizinosaurus.photoAlt).toBe(
       'Therizinosaurus arm bones in a museum',
     );

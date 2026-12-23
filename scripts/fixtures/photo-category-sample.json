@@ -1,0 +1,181 @@
+{
+  "subcats": {
+    "Category:Ankylosaurus": [
+      "Category:Ankylosaurus models 1",
+      "Category:Ankylosaurus models 2",
+      "Category:Ankylosaurus models 3",
+      "Category:Ankylosaurus models 4",
+      "Category:Ankylosaurus models 5",
+      "Category:Ankylosaurus models 6",
+      "Category:Ankylosaurus models 7",
+      "Category:Ankylosaurus models 8",
+      "Category:Ankylosaurus models 9",
+      "Category:Ankylosaurus models 10"
+    ],
+    "Category:Stegosaurus": ["Category:Stegosaurus models"]
+  },
+  "files": {
+    "Category:Ankylosaurus": [
+      {
+        "title": "File:Ankylosaurus museum model one.jpg",
+        "author": "Test Author One",
+        "license": "CC BY-SA 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model one"
+      },
+      {
+        "title": "File:Ankylosaurus museum model bad license.jpg",
+        "author": "Test Author Bad",
+        "license": "CC BY-NC-SA 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model bad license"
+      }
+    ],
+    "Category:Ankylosaurus models 1": [
+      {
+        "title": "File:Ankylosaurus museum model 1.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 2": [
+      {
+        "title": "File:Ankylosaurus museum model 2.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 3": [
+      {
+        "title": "File:Ankylosaurus museum model 3.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 4": [
+      {
+        "title": "File:Ankylosaurus museum model 4.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 5": [
+      {
+        "title": "File:Ankylosaurus museum model 5.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 6": [
+      {
+        "title": "File:Ankylosaurus museum model 6.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 7": [
+      {
+        "title": "File:Ankylosaurus museum model 7.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 8": [
+      {
+        "title": "File:Ankylosaurus museum model 8.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 9": [
+      {
+        "title": "File:Ankylosaurus museum model 9.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Ankylosaurus models 10": [
+      {
+        "title": "File:Ankylosaurus museum model 10.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Ankylosaurus museum model"
+      }
+    ],
+    "Category:Stegosaurus": [
+      {
+        "title": "File:Stegosaurus museum model one.jpg",
+        "author": "Test Author One",
+        "license": "CC BY-SA 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Stegosaurus museum model one"
+      },
+      {
+        "title": "File:Stegosaurus museum model bad license.jpg",
+        "author": "Test Author Bad",
+        "license": "CC BY-NC-SA 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Stegosaurus museum model bad license"
+      }
+    ],
+    "Category:Stegosaurus models": [
+      {
+        "title": "File:Stegosaurus museum model two.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Stegosaurus museum model"
+      },
+      {
+        "title": "File:Stegosaurus museum model three.jpg",
+        "author": "Test Author",
+        "license": "CC BY 4.0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Stegosaurus museum model"
+      },
+      {
+        "title": "File:Stegosaurus museum model four.jpg",
+        "author": "Test Author",
+        "license": "CC0",
+        "width": 1600,
+        "height": 1067,
+        "description": "Stegosaurus museum model"
+      }
+    ]
+  }
+}

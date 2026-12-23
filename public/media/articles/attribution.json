@@ -541,13 +541,13 @@
   {
     "file": "public/media/articles/stegosaurus.webp",
     "article": "stegosaurus",
-    "title": "Stegosaurus reconstruction - MUJA.jpg",
-    "author": "PePeEfe",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Stegosaurus_reconstruction_-_MUJA.jpg",
+    "title": "Dinosaur model at Munilla.jpg",
+    "author": "peru, lili eta marije from Donostia, Basque Country",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dinosaur_model_at_Munilla.jpg",
     "shot": "model",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/stegosaurus-2.webp",
@@ -629,12 +629,12 @@
   {
     "file": "public/media/articles/ankylosaurus.webp",
     "article": "ankylosaurus",
-    "title": "PXL 20231218 111916909 Natural History Museum Exhibits 38 armored, dinosaur skeleton, such as an Ankylosaurus.jpg",
-    "author": "Sourabh.biswas003",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:PXL_20231218_111916909_Natural_History_Museum_Exhibits_38_armored,_dinosaur_skeleton,_such_as_an_Ankylosaurus.jpg",
-    "shot": "skeleton",
+    "title": "Natural History Museum of Slovenia 4.jpg",
+    "author": "Tiia Monto",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_of_Slovenia_4.jpg",
+    "shot": "model",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
