@@ -7530,6 +7530,18 @@
         "ocean",
         "whistle",
         "jump"
+      ],
+      "more_photos": [
+        {
+          "file": "dolphins-2.webp",
+          "alt": "A gray bottlenose dolphin swims at the surface of pale green water",
+          "caption": "A bottlenose dolphin at the surface"
+        },
+        {
+          "file": "dolphins-3.webp",
+          "alt": "A gray dolphin lifts its head from bright blue water with mouth open",
+          "caption": "A dolphin peeks out of blue water"
+        }
       ]
     },
     {
@@ -7638,6 +7650,18 @@
         "roar",
         "cat",
         "cub"
+      ],
+      "more_photos": [
+        {
+          "file": "lions-2.webp",
+          "alt": "A lioness sleeps stretched out on a wooden platform with paws over the edge",
+          "caption": "A sleeping lioness on a wooden platform"
+        },
+        {
+          "file": "lions-3.webp",
+          "alt": "Two male lions with thick manes rest side by side in green grass",
+          "caption": "Two male lions resting in green grass"
+        }
       ]
     },
     {
@@ -7746,6 +7770,18 @@
         "china",
         "cub",
         "thumb"
+      ],
+      "more_photos": [
+        {
+          "file": "giant-pandas-2.webp",
+          "alt": "A giant panda looks up at the camera beside green grass",
+          "caption": "A close look at a giant panda"
+        },
+        {
+          "file": "giant-pandas-3.webp",
+          "alt": "A giant panda walks across grass near bamboo poles and a wall",
+          "caption": "A giant panda walking on grass"
+        }
       ]
     },
     {
@@ -7853,6 +7889,18 @@
         "sunlight",
         "sunshine",
         "fusion"
+      ],
+      "more_photos": [
+        {
+          "file": "sun-2.webp",
+          "alt": "A fiery orange Sun shows bright swirling active regions on black space",
+          "caption": "The Sun glowing bright orange"
+        },
+        {
+          "file": "sun-3.webp",
+          "alt": "A bright red column of plasma rises from the Sun curved edge",
+          "caption": "An eruption on the Sun edge"
+        }
       ]
     },
     {
@@ -7960,6 +8008,18 @@
         "home",
         "globe",
         "water"
+      ],
+      "more_photos": [
+        {
+          "file": "planet-earth-2.webp",
+          "alt": "Earth rises as a blue and white marble above the gray Moon horizon",
+          "caption": "Earth rising over the Moon"
+        },
+        {
+          "file": "planet-earth-3.webp",
+          "alt": "Golden and blue city lights outline the island of Java at night from space",
+          "caption": "City lights across Java at night"
+        }
       ]
     },
     {
@@ -8067,6 +8127,18 @@
         "treasure",
         "jolly roger",
         "sail"
+      ],
+      "more_photos": [
+        {
+          "file": "pirates-2.webp",
+          "alt": "A wooden galleon with a red flag sails in a busy harbor",
+          "caption": "A wooden galleon in the harbor"
+        },
+        {
+          "file": "pirates-3.webp",
+          "alt": "A tall wooden sailing ship with masts sits beside a wooden pier",
+          "caption": "A wooden sailing ship at a pier"
+        }
       ]
     }
   ]

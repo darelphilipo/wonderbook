@@ -6006,6 +6006,21 @@ test.describe('WonderBook explore feature', () => {
     const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
     const extras = whale.more_photos!;
     expect(extras).toHaveLength(2);
+    // Every real story now has extra photos, so inject a story without any.
+    const noExtras = {
+      id: 'test-no-more-photos',
+      category: 'animals',
+      title: 'Test No More Photos',
+      hook: 'What does a story with no extra photos look like?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'The test story has no extra photos.\n\nIt still reads in three parts.\n\nThe last part is here.',
+      scholarBody:
+        'The test story has no extra photos for Scholar readers.\n\nIt still reads in three parts.\n\nThe last part is here.',
+      chunk_headings: ['First part', 'Second part', 'Third part'],
+      facts: ['No extra photos means no strip.'],
+    };
+    await injectStories(page, [noExtras]);
     await page.goto('/');
 
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -6158,11 +6173,7 @@ test.describe('WonderBook explore feature', () => {
     // A story without extra photos shows no strip.
     await page.goBack();
     await expect(reader).toBeHidden();
-    const noExtras = FULL_STORIES.find(
-      (article) => article.id === 'dogs',
-    )!;
-    expect(noExtras.more_photos ?? []).toHaveLength(0);
-    await page.locator('[data-article-open="dogs"]').click();
+    await page.locator('[data-article-open="test-no-more-photos"]').click();
     const otherReader = page.getByRole('dialog', { name: noExtras.title });
     await expect(otherReader).toBeVisible();
     await expect(otherReader.locator('[data-reader-more-photos]')).toHaveCount(

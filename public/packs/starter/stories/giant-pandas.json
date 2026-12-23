@@ -77,5 +77,17 @@
       "Brown"
     ],
     "answer": "Black"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "giant-pandas-2.webp",
+      "alt": "A giant panda looks up at the camera beside green grass",
+      "caption": "A close look at a giant panda"
+    },
+    {
+      "file": "giant-pandas-3.webp",
+      "alt": "A giant panda walks across grass near bamboo poles and a wall",
+      "caption": "A giant panda walking on grass"
+    }
+  ]
 }

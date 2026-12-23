@@ -2132,5 +2132,137 @@
     "source": "https://commons.wikimedia.org/wiki/File:Elephant_near_ndutu.jpg",
     "shot": "alive",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dolphins-2.webp",
+    "article": "dolphins",
+    "title": "Bottle-nose dolphin close up - DPLA - 2b26c5d03e30ed9fd6000d1fad487e73.jpg",
+    "author": "Garst, Warren, 1922-2016, photographer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bottle-nose_dolphin_close_up_-_DPLA_-_2b26c5d03e30ed9fd6000d1fad487e73.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dolphins-3.webp",
+    "article": "dolphins",
+    "title": "Florida Dolphin Up Close (8561335).jpeg",
+    "author": "Clyde Edson",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Florida_Dolphin_Up_Close_(8561335).jpeg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lions-2.webp",
+    "article": "lions",
+    "title": "Lioness-Merghani-Lionsrock-Big-Cat-Sanctuary-Bethlehem-South-Africa.jpg",
+    "author": "Clinton Naidoo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lioness-Merghani-Lionsrock-Big-Cat-Sanctuary-Bethlehem-South-Africa.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lions-3.webp",
+    "article": "lions",
+    "title": "Lions-Richard-Rici-Lionsrock-Big-Cat-Sanctuary-Bethlehem-South-Africa.jpg",
+    "author": "Clinton Naidoo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lions-Richard-Rici-Lionsrock-Big-Cat-Sanctuary-Bethlehem-South-Africa.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/giant-pandas-2.webp",
+    "article": "giant-pandas",
+    "title": "Panda Cub from Wolong, Sichuan, China.JPG",
+    "author": "Sheilalau at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Panda_Cub_from_Wolong,_Sichuan,_China.JPG",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/giant-pandas-3.webp",
+    "article": "giant-pandas",
+    "title": "Chengdu Sichuan China Panda-breeding-and-research-center-02.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chengdu_Sichuan_China_Panda-breeding-and-research-center-02.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sun-2.webp",
+    "article": "sun",
+    "title": "FilamentEruptSun.jpg",
+    "author": "NASA Official: Michael Kirk",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:FilamentEruptSun.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sun-3.webp",
+    "article": "sun",
+    "title": "Eruptive prominence.jpg",
+    "author": "Petrus Kurppa",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eruptive_prominence.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/planet-earth-2.webp",
+    "article": "planet-earth",
+    "title": "NASA-Apollo8-Dec24-Earthrise.jpg",
+    "author": "NASA/Bill Anders",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/planet-earth-3.webp",
+    "article": "planet-earth",
+    "title": "Lights of Java.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Lights_of_Java.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pirates-2.webp",
+    "article": "pirates",
+    "title": "Golden Hind S Marmaris 05-1993.jpg",
+    "author": "Wolfgang Fricke",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Hind_S_Marmaris_05-1993.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/pirates-3.webp",
+    "article": "pirates",
+    "title": "Ship Batavia 1.jpg",
+    "author": "Malis",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Ship_Batavia_1.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

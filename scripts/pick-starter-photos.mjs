@@ -662,6 +662,52 @@ const REJECT_FILE_KEYS = new Map([
     '101 african bush elephant face close-up in etosha national park photo by giles laurent.jpg',
     'extreme gray face close-up crops the elephant and hides its eyes',
   ],
+  ['water dolphin.jpg', 'water drop splash, not a dolphin'],
+  [
+    'spanish galleon replica mar ccsd 02 2018.jpg',
+    'dim gun deck with ropes and a lamp in front, not a clear ship view',
+  ],
+  [
+    'clearwater beach pirate ship excursion.jpg',
+    'dark ship silhouette at sunset, not a bright clear view',
+  ],
+  [
+    'golden hinde, galleon, southwark.jpg',
+    'narrow ship between blurred side bars with modern buildings',
+  ],
+  [
+    'fernandina original site, fl, us (07).jpg',
+    'historical marker sign full of text, not a pirate photo',
+  ],
+  [
+    '2026-10-03 10 35 49 pirate-themed portion of the kids castle playground within central park in doyletown township, bucks county, pennsylvania.jpg',
+    'modern playground structure, not a real pirate ship or history photo',
+  ],
+  [
+    'comparison between ogle-tr-122b, jupiter and the sun.jpg',
+    'labeled size comparison chart with text, not a photo',
+  ],
+  ['ahmed samir.jpg', 'dark harbor skyline at sunset, not a clear Sun view'],
+  [
+    'sts-134 eva4 view to the russian orbital segment.jpg',
+    'space station hardware fills the foreground, Earth is not the main thing',
+  ],
+  [
+    'acd20-0044-003.jpg',
+    'side-by-side Earth and Mars composite, includes Mars',
+  ],
+  [
+    'having a whale of a time.... oh wait.jpg',
+    'dolphin is tiny in the frame with blurred side bars',
+  ],
+  [
+    'chengdu sichuan china panda-breeding-and-research-center-01.jpg',
+    'stone panda statue with a text plaque, not a real panda',
+  ],
+  [
+    'giant panda (ailuropoda melanoleuca), giant panda habitat, ocean park hong kong - 20130808-02.jpg',
+    'dim indoor shot behind logs and glass, panda not clear',
+  ],
 ]);
 
 /**
@@ -1449,6 +1495,68 @@ const EXTRA_PICKS = {
       fileTitle: 'Elephant near ndutu.jpg',
       alt: 'A large elephant faces forward in tall green grass with wide ears',
       caption: 'An elephant standing in green grass',
+    },
+  ],
+  pirates: [
+    {
+      fileTitle: 'Golden Hind S Marmaris 05-1993.jpg',
+      alt: 'A wooden galleon with a red flag sails in a busy harbor',
+      caption: 'A wooden galleon in the harbor',
+    },
+    {
+      fileTitle: 'Ship Batavia 1.jpg',
+      alt: 'A tall wooden sailing ship with masts sits beside a wooden pier',
+      caption: 'A wooden sailing ship at a pier',
+    },
+  ],
+  'planet-earth': [
+    {
+      fileTitle: 'NASA-Apollo8-Dec24-Earthrise.jpg',
+      alt: 'Earth rises as a blue and white marble above the gray Moon horizon',
+      caption: 'Earth rising over the Moon',
+    },
+    {
+      fileTitle: 'Lights of Java.jpg',
+      alt: 'Bright orange city lights glow along the dark coast of Java at night',
+      caption: 'City lights on Earth at night',
+    },
+  ],
+  sun: [
+    {
+      fileTitle: 'FilamentEruptSun.jpg',
+      alt: 'A fiery orange Sun shows bright swirling active regions on black space',
+      caption: 'The Sun glowing bright orange',
+    },
+    {
+      fileTitle: 'Eruptive prominence.jpg',
+      alt: 'A bright red column of plasma rises from the Sun curved edge',
+      caption: 'An eruption on the Sun edge',
+    },
+  ],
+  'giant-pandas': [
+    {
+      fileTitle: 'Panda Cub from Wolong, Sichuan, China.JPG',
+      alt: 'A giant panda looks up at the camera beside green grass',
+      caption: 'A close look at a giant panda',
+    },
+    {
+      fileTitle:
+        'Chengdu Sichuan China Panda-breeding-and-research-center-02.jpg',
+      alt: 'A giant panda walks across grass near bamboo poles and a wall',
+      caption: 'A giant panda walking on grass',
+    },
+  ],
+  dolphins: [
+    {
+      fileTitle:
+        'Bottle-nose dolphin close up - DPLA - 2b26c5d03e30ed9fd6000d1fad487e73.jpg',
+      alt: 'A gray bottlenose dolphin swims at the surface of pale green water',
+      caption: 'A bottlenose dolphin at the surface',
+    },
+    {
+      fileTitle: 'Florida Dolphin Up Close (8561335).jpeg',
+      alt: 'A gray dolphin lifts its head from bright blue water with mouth open',
+      caption: 'A dolphin peeks out of blue water',
     },
   ],
 };

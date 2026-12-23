@@ -77,5 +77,17 @@
       "Paw"
     ],
     "answer": "Mane"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "lions-2.webp",
+      "alt": "A lioness sleeps stretched out on a wooden platform with paws over the edge",
+      "caption": "A sleeping lioness on a wooden platform"
+    },
+    {
+      "file": "lions-3.webp",
+      "alt": "Two male lions with thick manes rest side by side in green grass",
+      "caption": "Two male lions resting in green grass"
+    }
+  ]
 }
