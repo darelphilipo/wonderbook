@@ -7,7 +7,7 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Blue Whale",
-      "hook": "The biggest animal that has ever lived on Earth.",
+      "hook": "How big is the biggest animal that has ever lived?",
       "photoAlt": "A blue whale swimming near the ocean surface",
       "photoFocus": "65% 60%",
       "related_ids": [
@@ -37,7 +37,7 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Emperor Penguin",
-      "hook": "A dad stands still for two months to keep one egg warm.",
+      "hook": "Why does a penguin dad stand still for two months?",
       "photoAlt": "Two adult emperor penguins on snow and ice",
       "related_ids": [
         "blue-whale",
@@ -119,7 +119,7 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Great White Shark",
-      "hook": "A giant shark with hundreds of teeth.",
+      "hook": "What swims in the sea with hundreds of teeth?",
       "photoAlt": "A great white shark swimming in clear blue water",
       "related_ids": [
         "megalodon",
@@ -196,7 +196,7 @@
       "category": "animals",
       "tier": "weird",
       "title": "Mantis Shrimp",
-      "hook": "How can a tiny sea animal punch faster than a car?",
+      "hook": "How can a tiny sea animal punch faster than a car drives?",
       "photoAlt": "A bright red-orange mantis shrimp on pebbles against a dark background",
       "related_ids": [
         "mimic-octopus",
@@ -276,7 +276,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Giant Squid",
-      "hook": "This deep-sea giant stayed hidden from people until 2004.",
+      "hook": "How did this deep-sea giant stay hidden until 2004?",
       "photoAlt": "A giant squid model with long tentacles on display in a museum",
       "related_ids": [
         "blue-whale",
@@ -303,7 +303,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Mimic Octopus",
-      "hook": "This small octopus was not discovered by people until 1998.",
+      "hook": "How can an octopus pretend to be other animals?",
       "photoAlt": "A brown and white mimic octopus resting on the sandy ocean floor",
       "related_ids": [
         "giant-squid",
@@ -329,7 +329,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Narwhal",
-      "hook": "This Arctic whale has a long tusk that looks like a unicorn's horn.",
+      "hook": "Is there really a whale with a unicorn's horn?",
       "photoAlt": "Several narwhals swimming together in icy Arctic water",
       "related_ids": [
         "blue-whale",
@@ -385,7 +385,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Jumping Spider",
-      "hook": "This tiny hunter catches food by leaping through the air.",
+      "hook": "How does a tiny spider catch food with one big leap?",
       "photoAlt": "A tiny colorful peacock jumping spider with bright orange and blue markings on a leaf",
       "related_ids": [
         "mantis-shrimp",
@@ -411,7 +411,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Saturn's Rings",
-      "hook": "Saturn wears a giant ring made of ice and dust.",
+      "hook": "What are Saturn's giant rings really made of?",
       "photoAlt": "Saturn and its bright rings glowing against black space",
       "related_ids": [
         "jupiter-red-spot",
@@ -436,7 +436,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Footprints on the Moon",
-      "hook": "People walked on the Moon and left bootprints in the dust.",
+      "hook": "What did the first people on the Moon leave behind?",
       "photoAlt": "A deep bootprint in the soft gray dust of the Moon",
       "related_ids": [
         "international-space-station",
@@ -462,7 +462,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "The Tallest Volcano",
-      "hook": "This Mars volcano is the tallest mountain in the Solar System.",
+      "hook": "Which planet has a volcano taller than Mount Everest?",
       "photoAlt": "The huge shield volcano Olympus Mons rising from the red plains of Mars",
       "related_ids": [
         "mars-rovers",
@@ -487,7 +487,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Mars Rovers",
-      "hook": "A robot car drives on Mars and studies the rocks.",
+      "hook": "How does a robot car drive around on Mars?",
       "photoAlt": "The Perseverance rover taking a selfie on the rocky surface of Mars",
       "related_ids": [
         "olympus-mons",
@@ -514,7 +514,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Total Solar Eclipse",
-      "hook": "The Moon slides in front of the Sun and the sky goes dark.",
+      "hook": "Why does the sky go dark in the middle of the day?",
       "photoAlt": "A total solar eclipse with the Sun's glowing corona around the dark Moon",
       "related_ids": [
         "northern-lights",
@@ -539,7 +539,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Jupiter's Giant Storm",
-      "hook": "A giant storm on Jupiter has been spinning for hundreds of years.",
+      "hook": "Which giant storm has been spinning for hundreds of years?",
       "photoAlt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
       "related_ids": [
         "saturn-rings",
@@ -565,7 +565,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Diamond Rain on Neptune",
-      "hook": "Deep inside Neptune, tiny diamonds may fall like hailstones.",
+      "hook": "Could it really rain diamonds deep inside a planet?",
       "photoAlt": "The blue planet Neptune photographed by Voyager 2",
       "related_ids": [
         "saturn-rings",
@@ -591,7 +591,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Life as an Astronaut",
-      "hook": "Astronauts train, eat, sleep and work far above Earth.",
+      "hook": "How do astronauts eat and sleep while they float?",
       "photoAlt": "An astronaut getting a spacesuit ready inside a space station airlock",
       "related_ids": [
         "international-space-station",
@@ -617,7 +617,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Halley's Comet",
-      "hook": "Halley's Comet visits Earth's sky about every 75 years.",
+      "hook": "Which comet comes back about every 75 years?",
       "photoAlt": "Halley's Comet glowing in the dark sky, photographed in 1986",
       "related_ids": [
         "chicxulub-asteroid",
@@ -644,7 +644,7 @@
       "category": "space",
       "tier": "weird",
       "title": "The Northern Lights",
-      "hook": "Bright green curtains of light dance across the night sky.",
+      "hook": "What makes green lights dance across the night sky?",
       "photoAlt": "Green northern lights rippling over a snowy air base in Alaska",
       "related_ids": [
         "solar-eclipse",
@@ -674,7 +674,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Black Holes",
-      "hook": "Some space objects pull so hard that even light cannot get out.",
+      "hook": "What pulls so hard that even light cannot get out?",
       "photoAlt": "The first image of a black hole, a dark center ringed by orange light",
       "related_ids": [
         "halleys-comet",
@@ -700,7 +700,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Voyager 1 in Deep Space",
-      "hook": "This little spacecraft is the farthest thing people have ever made.",
+      "hook": "Which little spacecraft has gone farther than any other?",
       "photoAlt": "A Voyager spacecraft with a big dish antenna and long booms in space",
       "related_ids": [
         "saturn-rings",
@@ -726,7 +726,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Living on the Space Station",
-      "hook": "Six people can live and work in this big home in the sky.",
+      "hook": "How do people live in a big home in space?",
       "photoAlt": "The International Space Station orbiting above Earth",
       "related_ids": [
         "moon-footprints",
@@ -752,7 +752,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "James Webb Space Telescope",
-      "hook": "This giant space camera looks back to the first stars.",
+      "hook": "How can a giant space camera look back to the first stars?",
       "photoAlt": "The James Webb Space Telescope with its gold mirror and silver sunshield",
       "related_ids": [
         "black-holes",
@@ -778,7 +778,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Europa's Hidden Ocean",
-      "hook": "Under the ice of this moon, there may be a deep sea.",
+      "hook": "Could a deep sea be hiding under this moon's ice?",
       "photoAlt": "The cracked icy surface of Europa, a moon of Jupiter",
       "related_ids": [
         "jupiter-red-spot",
@@ -1773,7 +1773,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "The Sun",
-      "hook": "The Sun is a white star that makes life on Earth possible.",
+      "hook": "What color is the Sun really?",
       "photoAlt": "The white Sun with dark sunspots against black space",
       "photoFocus": "50% 50%",
       "related_ids": [
@@ -1801,7 +1801,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Planet Earth",
-      "hook": "Earth is an ocean world that is not quite a perfect ball.",
+      "hook": "Is our planet really a perfect ball?",
       "photoAlt": "Planet Earth showing blue oceans, white clouds, and brown land",
       "photoFocus": "50% 50%",
       "related_ids": [
@@ -1829,7 +1829,7 @@
       "category": "history",
       "tier": "iconic",
       "title": "Pirates",
-      "hook": "Pirates stole food, rope, and ships, not just gold and jewels.",
+      "hook": "What did pirates steal besides gold and jewels?",
       "photoAlt": "A black replica pirate ship with a skull flag on blue water",
       "photoFocus": "50% 50%",
       "related_ids": [

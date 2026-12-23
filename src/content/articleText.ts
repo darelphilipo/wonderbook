@@ -27,7 +27,7 @@ export function normalizedWords(text: string): string {
 
 /**
  * T-POLISH16a: Quick facts skips any bullet that repeats a number already
- * shown in the size_it_up ruler row, or repeats the whole ruler sentence,
+ * shown in the size_it_up row, or repeats the whole size_it_up sentence,
  * so neither block says the same thing twice.
  */
 export function factsWithoutSizeRepeats(article: StoryBody): string[] {

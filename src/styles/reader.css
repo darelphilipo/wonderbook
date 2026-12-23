@@ -404,27 +404,7 @@
   line-height: 1.3;
 }
 
-.reader__size-it-up {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.reader__size-it-up-icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-gold-ink);
-  line-height: 1.4;
-}
-
-.reader__size-it-up-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* ---------- Rex the field-guide mascot (T-MASCOT1a) ---------- */
+/* ---------- Reader: story chunks (T-READER3a) ---------- */
 
 /* One crisp pop-in, then Rex holds still: no looping while a kid reads. */
 .rex {

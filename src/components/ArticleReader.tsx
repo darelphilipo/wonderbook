@@ -16,7 +16,6 @@ import {
   Heart,
   MagnifyingGlassPlus,
   NotePencil,
-  Ruler,
 } from '@phosphor-icons/react';
 import {
   READER_FONT_SCALES,
@@ -421,17 +420,8 @@ export function ArticleReader({
             <p className="story__facts-label">{copy.explore.factsLabel}</p>
             <ul className="story__facts">
               {story.size_it_up?.trim() && (
-                <li
-                  className="story__fact reader__size-it-up"
-                  data-reader-size-it-up
-                >
-                  <span
-                    className="reader__size-it-up-icon"
-                    aria-hidden="true"
-                  >
-                    <Ruler weight="duotone" focusable="false" />
-                  </span>
-                  <span>{story.size_it_up.trim()}</span>
+                <li className="story__fact" data-reader-size-it-up>
+                  {story.size_it_up.trim()}
                 </li>
               )}
               {quickFacts.map((fact) => (

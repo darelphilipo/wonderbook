@@ -7,7 +7,7 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Blue Whale",
-      "hook": "The biggest animal that has ever lived on Earth.",
+      "hook": "How big is the biggest animal that has ever lived?",
       "habitat": "Open ocean",
       "photoAlt": "A blue whale swimming near the ocean surface",
       "photoFocus": "65% 60%",
@@ -128,7 +128,7 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Emperor Penguin",
-      "hook": "A dad stands still for two months to keep one egg warm.",
+      "hook": "Why does a penguin dad stand still for two months?",
       "habitat": "Antarctic ice",
       "photoAlt": "Two adult emperor penguins on snow and ice",
       "chunk_headings": [
@@ -198,7 +198,7 @@
           "because": "They eat fish, krill and squid."
         }
       ],
-      "size_it_up": "An emperor penguin is about as tall as a six year old kid.",
+      "size_it_up": "An emperor penguin is about as tall as a six-year-old kid.",
       "weird_but_true": "A father emperor penguin makes a special milky food for his new chick.",
       "guess": {
         "question": "Where does a father penguin keep the egg?",
@@ -483,7 +483,7 @@
       "category": "animals",
       "tier": "iconic",
       "title": "Great White Shark",
-      "hook": "A giant shark with hundreds of teeth.",
+      "hook": "What swims in the sea with hundreds of teeth?",
       "habitat": "Oceans",
       "photoAlt": "A great white shark swimming in clear blue water",
       "chunk_headings": [
@@ -833,7 +833,7 @@
       "category": "animals",
       "tier": "weird",
       "title": "Mantis Shrimp",
-      "hook": "How can a tiny sea animal punch faster than a car?",
+      "hook": "How can a tiny sea animal punch faster than a car drives?",
       "habitat": "Warm shallow seas",
       "photoAlt": "A bright red-orange mantis shrimp on pebbles against a dark background",
       "chunk_headings": [
@@ -1186,7 +1186,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Giant Squid",
-      "hook": "This deep-sea giant stayed hidden from people until 2004.",
+      "hook": "How did this deep-sea giant stay hidden until 2004?",
       "habitat": "Deep ocean",
       "photoAlt": "A giant squid model with long tentacles on display in a museum",
       "chunk_headings": [
@@ -1304,7 +1304,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Mimic Octopus",
-      "hook": "This small octopus was not discovered by people until 1998.",
+      "hook": "How can an octopus pretend to be other animals?",
       "habitat": "Indo-Pacific region",
       "photoAlt": "A brown and white mimic octopus resting on the sandy ocean floor",
       "chunk_headings": [
@@ -1421,7 +1421,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Narwhal",
-      "hook": "This Arctic whale has a long tusk that looks like a unicorn's horn.",
+      "hook": "Is there really a whale with a unicorn's horn?",
       "habitat": "Arctic Ocean",
       "photoAlt": "Several narwhals swimming together in icy Arctic water",
       "chunk_headings": [
@@ -1659,7 +1659,7 @@
       "category": "animals",
       "tier": "mystery",
       "title": "Jumping Spider",
-      "hook": "This tiny hunter catches food by leaping through the air.",
+      "hook": "How does a tiny spider catch food with one big leap?",
       "habitat": "Many habitats, except Antarctica",
       "photoAlt": "A tiny colorful peacock jumping spider with bright orange and blue markings on a leaf",
       "chunk_headings": [
@@ -1776,7 +1776,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Saturn's Rings",
-      "hook": "Saturn wears a giant ring made of ice and dust.",
+      "hook": "What are Saturn's giant rings really made of?",
       "habitat": "Around Saturn",
       "photoAlt": "Saturn and its bright rings glowing against black space",
       "chunk_headings": [
@@ -1892,7 +1892,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Footprints on the Moon",
-      "hook": "People walked on the Moon and left bootprints in the dust.",
+      "hook": "What did the first people on the Moon leave behind?",
       "habitat": "The Moon",
       "photoAlt": "A deep bootprint in the soft gray dust of the Moon",
       "chunk_headings": [
@@ -2009,7 +2009,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "The Tallest Volcano",
-      "hook": "This Mars volcano is the tallest mountain in the Solar System.",
+      "hook": "Which planet has a volcano taller than Mount Everest?",
       "habitat": "Mars",
       "photoAlt": "The huge shield volcano Olympus Mons rising from the red plains of Mars",
       "chunk_headings": [
@@ -2125,7 +2125,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Mars Rovers",
-      "hook": "A robot car drives on Mars and studies the rocks.",
+      "hook": "How does a robot car drive around on Mars?",
       "habitat": "Mars",
       "photoAlt": "The Perseverance rover taking a selfie on the rocky surface of Mars",
       "chunk_headings": [
@@ -2243,7 +2243,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Total Solar Eclipse",
-      "hook": "The Moon slides in front of the Sun and the sky goes dark.",
+      "hook": "Why does the sky go dark in the middle of the day?",
       "habitat": "The sky",
       "photoAlt": "A total solar eclipse with the Sun's glowing corona around the dark Moon",
       "chunk_headings": [
@@ -2365,7 +2365,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Jupiter's Giant Storm",
-      "hook": "A giant storm on Jupiter has been spinning for hundreds of years.",
+      "hook": "Which giant storm has been spinning for hundreds of years?",
       "habitat": "Jupiter",
       "photoAlt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
       "chunk_headings": [
@@ -2373,12 +2373,12 @@
         "Fast winds",
         "Getting smaller"
       ],
-      "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and two or three Earths could fit inside it.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
+      "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and it is wider than our whole Earth.\n\nThe storm spins and spins. Its winds blow at up to 496 km/h. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
       "scholarBody": "The Great Red Spot is a giant high-pressure storm in Jupiter's atmosphere and the largest of its kind in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins counterclockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around it. The red color may come from a sunburn effect, where sunlight hits chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the diameter of Earth, and scientists expect it to become round by 2040. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
       "facts": [
         "The Great Red Spot is a giant storm on Jupiter.",
         "Its winds blow at up to 496 km/h.",
-        "Two or three Earths could fit inside it."
+        "It is wider than our whole Earth."
       ],
       "at_a_glance": [
         {
@@ -2435,7 +2435,7 @@
           "because": "Scientists have seen the storm shrink over many years."
         }
       ],
-      "size_it_up": "The Great Red Spot is wider than Earth, and two or three Earths could fit inside it.",
+      "size_it_up": "The Great Red Spot is just one storm, but it is wider than our whole Earth.",
       "weird_but_true": "A smaller storm on Jupiter turned red too, so people call it the Little Red Spot.",
       "guess": {
         "question": "What color is the Great Red Spot?",
@@ -2482,7 +2482,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Diamond Rain on Neptune",
-      "hook": "Deep inside Neptune, tiny diamonds may fall like hailstones.",
+      "hook": "Could it really rain diamonds deep inside a planet?",
       "habitat": "Neptune",
       "photoAlt": "The blue planet Neptune photographed by Voyager 2",
       "chunk_headings": [
@@ -2599,7 +2599,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Life as an Astronaut",
-      "hook": "Astronauts train, eat, sleep and work far above Earth.",
+      "hook": "How do astronauts eat and sleep while they float?",
       "habitat": "Space",
       "photoAlt": "An astronaut getting a spacesuit ready inside a space station airlock",
       "chunk_headings": [
@@ -2716,7 +2716,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Halley's Comet",
-      "hook": "Halley's Comet visits Earth's sky about every 75 years.",
+      "hook": "Which comet comes back about every 75 years?",
       "habitat": "The sky",
       "photoAlt": "Halley's Comet glowing in the dark sky, photographed in 1986",
       "chunk_headings": [
@@ -2834,7 +2834,7 @@
       "category": "space",
       "tier": "weird",
       "title": "The Northern Lights",
-      "hook": "Bright green curtains of light dance across the night sky.",
+      "hook": "What makes green lights dance across the night sky?",
       "habitat": "The night sky",
       "photoAlt": "Green northern lights rippling over a snowy air base in Alaska",
       "chunk_headings": [
@@ -2955,7 +2955,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Black Holes",
-      "hook": "Some space objects pull so hard that even light cannot get out.",
+      "hook": "What pulls so hard that even light cannot get out?",
       "habitat": "Centers of galaxies",
       "photoAlt": "The first image of a black hole, a dark center ringed by orange light",
       "chunk_headings": [
@@ -3072,7 +3072,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Voyager 1 in Deep Space",
-      "hook": "This little spacecraft is the farthest thing people have ever made.",
+      "hook": "Which little spacecraft has gone farther than any other?",
       "habitat": "Interstellar space",
       "photoAlt": "A Voyager spacecraft with a big dish antenna and long booms in space",
       "chunk_headings": [
@@ -3189,7 +3189,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Living on the Space Station",
-      "hook": "Six people can live and work in this big home in the sky.",
+      "hook": "How do people live in a big home in space?",
       "habitat": "Low Earth orbit",
       "photoAlt": "The International Space Station orbiting above Earth",
       "chunk_headings": [
@@ -3306,7 +3306,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "James Webb Space Telescope",
-      "hook": "This giant space camera looks back to the first stars.",
+      "hook": "How can a giant space camera look back to the first stars?",
       "habitat": "Space, far beyond the Moon",
       "photoAlt": "The James Webb Space Telescope with its gold mirror and silver sunshield",
       "chunk_headings": [
@@ -3423,7 +3423,7 @@
       "category": "space",
       "tier": "mystery",
       "title": "Europa's Hidden Ocean",
-      "hook": "Under the ice of this moon, there may be a deep sea.",
+      "hook": "Could a deep sea be hiding under this moon's ice?",
       "habitat": "Around Jupiter",
       "photoAlt": "The cracked icy surface of Europa, a moon of Jupiter",
       "chunk_headings": [
@@ -3731,7 +3731,7 @@
           "because": "The King's Chamber still holds a granite sarcophagus."
         }
       ],
-      "size_it_up": "The Great Pyramid was 146.5 m tall, about as tall as twelve school buses stacked up.",
+      "size_it_up": "The Great Pyramid was 146.5 m tall, about as far as twelve school buses parked in a row.",
       "weird_but_true": "The Great Pyramid stayed the tallest building in the world for more than 3,700 years.",
       "guess": {
         "question": "How tall was the Great Pyramid when it was new?",
@@ -3971,7 +3971,7 @@
           "because": "The chorobates was a wooden frame with a water level for checking slopes."
         }
       ],
-      "size_it_up": "The Pont du Gard is 48.8 m above the river, about as tall as four school buses stacked.",
+      "size_it_up": "The Pont du Gard is 48.8 m above the river, as far as four school buses in a row.",
       "weird_but_true": "Roman rules banned new buildings and trees along aqueduct channels to protect the water.",
       "guess": {
         "question": "How high does the Pont du Gard cross above the river?",
@@ -4088,7 +4088,7 @@
           "because": "The terraces were used for farming corn and potatoes."
         }
       ],
-      "size_it_up": "Machu Picchu sits 2,430 m above sea level, about as high as 200 school buses stacked up.",
+      "size_it_up": "Machu Picchu sits 2,430 m above sea level, as far as 200 school buses parked in a row.",
       "weird_but_true": "Machu Picchu sits 2,430 m high, but it is more than 1,000 m lower than the city of Cusco.",
       "guess": {
         "question": "How high is Machu Picchu above sea level?",
@@ -4205,7 +4205,7 @@
           "because": "Scholars have identified at least ten base facial forms."
         }
       ],
-      "size_it_up": "Each clay soldier is 1.75 to 2 m tall, shorter than a giraffe.",
+      "size_it_up": "Each clay soldier is 1.75 to 2 m tall, about as tall as a doorway.",
       "weird_but_true": "More than 700,000 workers were needed to build the emperor's underground city.",
       "guess": {
         "question": "How many more clay soldiers might still be in the ground?",
@@ -4327,7 +4327,7 @@
           "because": "Thermopolia were snack bars that served hot food and drinks."
         }
       ],
-      "size_it_up": "Pompeii sits about 40 m above sea level, about as tall as three school buses stacked.",
+      "size_it_up": "Pompeii sits about 40 m above sea level, about as far as three school buses parked in a row.",
       "weird_but_true": "A fresco in Pompeii shows a dog on a leash, perhaps reminding shop customers to leash their pets.",
       "guess": {
         "question": "What did Mount Vesuvius cover the town with?",
@@ -4697,7 +4697,7 @@
           "because": "In peacetime, many samurai became teachers, officials, or artists."
         }
       ],
-      "size_it_up": "The peaceful Edo period lasted about 250 years, twenty-five times as long as a ten year old's life.",
+      "size_it_up": "The peaceful Edo period lasted about 250 years, twenty-five times as long as a ten-year-old's life.",
       "weird_but_true": "Some samurai kept private libraries, and one library held 20,000 volumes.",
       "guess": {
         "question": "How long did the peaceful Edo period last?",
@@ -6360,7 +6360,7 @@
       "scholarBody": "Quetzalcoatlus was a giant azhdarchid pterosaur from the Late Cretaceous of North America. It lived during the Maastrichtian age, about 68 to 66 million years ago, and its fossils come from the Javelina Formation in Big Bend National Park, Texas. It is often called the largest flying animal ever discovered. Estimates of its wingspan have changed over the years, and recent work suggests a span of about 10 to 12 meters. When it stood on the ground, it was about as tall as a giraffe.\n\nThe first fossils were found in 1971 by Douglas Lawson, a graduate student at the University of Texas. He spotted a hollow bone sticking out of a rock in Big Bend National Park. Its hollow structure suggested that it belonged to a flying reptile. Lawson named the genus in 1975. The name Quetzalcoatlus comes from Quetzalcoatl, the Aztec feathered serpent god, and the species name honors aircraft designer Jack Northrop. In 2021, scientists named a second species, Quetzalcoatlus lawsoni.\n\nScientists have debated what Quetzalcoatlus ate. One early idea was that it skimmed fish from the water like some modern birds. Later research suggested that its beak was not built for skimming. Instead, it may have hunted small prey on the ground, much like a stork. Its long neck and beak would have helped it grab animals from above. A smaller species, Q. lawsoni, may have lived near lakes and eaten small water animals. Its flight is also debated, though most researchers think such a large pterosaur could still fly.",
       "mystery": "What did Quetzalcoatlus eat? Its long toothless beak could have caught fish, but no one has found its last meal, so scientists still argue about its diet.",
       "size_it_up": "Quetzalcoatlus had wings about 10 to 12 meters wide, almost as wide as a school bus is long.",
-      "weird_but_true": "A science journal once put Quetzalcoatlus on its cover beside a large aircraft.",
+      "weird_but_true": "Quetzalcoatlus likely jumped into the air from all four legs, pushing off with its strong front limbs.",
       "more_photos": [
         {
           "file": "quetzalcoatlus-2.webp",
@@ -6708,7 +6708,7 @@
       "body": "Long ago, woolly mammoths walked across the cold north. They lived during the ice ages. They were large elephants with long, curved tusks. The woolly mammoth was not a dinosaur. It was a kind of elephant. Woolly mammoths are now extinct. Their closest living relatives are Asian elephants.\n\nWoolly mammoths had thick fur to keep warm. They had long outer hair and a short, woolly undercoat. Their ears were small and their tails were short. Male mammoths were about 2.67 to 3.49 meters tall at the shoulder. They weighed about 3.9 to 8.2 metric tons. A newborn calf weighed about 90 kilograms.\n\nWoolly mammoths ate grasses and other plants. They used their tusks and trunks to find food. People lived alongside them and hunted them for food. The last mammoths lived on a small island in the Arctic. They were gone about 4,000 years ago.",
       "scholarBody": "The woolly mammoth, Mammuthus primigenius, was an extinct species of mammoth that lived from the Middle Pleistocene until the Holocene. It was not a dinosaur. It was an extinct elephant relative. It began to separate from the steppe mammoth about 800,000 years ago in Siberia. Its closest living relative is the Asian elephant. Frozen carcasses, bones, teeth and cave paintings have made it one of the best-studied prehistoric animals.\n\nMales reached shoulder heights between 2.67 and 3.49 meters and weighed between 3.9 and 8.2 metric tons. Females were smaller, at 2.3 to 2.6 meters and 2.8 to 4 metric tons. A newborn calf weighed about 90 kilograms. Its thick coat had long guard hairs and a shorter undercoat, and its small ears and short tail helped it keep warm. It had long, curved tusks and four molars that were replaced six times in its life. Its diet was mainly grasses and other plants, and it could probably live to about 60 years.\n\nWoolly mammoths shared their world with early humans, who hunted them and used their bones and tusks for tools, art and shelters. Their range shrank near the end of the last ice age. Isolated groups survived on St. Paul Island until 5,600 years ago and on Wrangel Island until 4,000 years ago. Scientists still debate whether hunting or climate change was the main cause of their extinction. In 1796, Georges Cuvier identified the mammoth as an extinct elephant species.",
       "mystery": "What made the woolly mammoths disappear? Scientists still argue about whether hunting or climate change was the main cause of their extinction.",
-      "size_it_up": "A male woolly mammoth could stand about 3.49 meters tall, about as tall as three 6 year olds.",
+      "size_it_up": "A male woolly mammoth could stand about 3.5 meters tall, as tall as three six-year-olds put together.",
       "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow.",
       "photoFocus": "50% 40%",
       "more_photos": [
@@ -6826,7 +6826,7 @@
       "body": "Smilodon is the famous saber-toothed cat. It was not a dinosaur. It was a big cat. It was not closely related to modern tigers. It lived in the Americas during the ice age. It had very long, blade-like upper teeth. Its longest teeth could reach about 28 centimeters long.\n\nSmilodon was about the size of a lion. It was stronger and heavier, though. Its front legs were very strong. Its tail was short. Its mouth could open very wide. It was an ambush hunter. It probably hid in bushes and jumped out at prey. Its strong arms held prey still before it used its teeth.\n\nSmilodon hunted big plant eaters like bison and camels. Many Smilodon bones come from the La Brea Tar Pits in Los Angeles. Sticky tar trapped animals there long ago. Those bones help scientists learn how Smilodon lived. Smilodon is now extinct.",
       "scholarBody": "Smilodon was a genus of extinct saber-toothed cat. It was not a dinosaur. It was an extinct saber-toothed cat. It lived in the Americas from about 2.5 million to 8,200 years ago. Three species are recognized today: S. gracilis, S. fatalis and S. populator. It is often called the saber-toothed tiger. But it was not closely related to modern tigers or other living cats. It belonged to the extinct subfamily Machairodontinae. That group split from the ancestors of living cats about 20 million years ago.\n\nSmilodon was more heavily built than any modern cat. It had strong forelimbs and a short tail. Its upper canine teeth were exceptionally long. They reached about 28 centimeters in the largest species, S. populator. The teeth were slender and fragile. So scientists think Smilodon held its prey still with its forelegs. Then it used its teeth for a precise bite. The teeth of S. fatalis reached full size in 18 months. They grew about 7 millimeters each month. It was likely an ambush hunter that lived in forests and bushes. It probably could not run very fast.\n\nIn North America it hunted large plant eaters such as bison and camels. Hundreds of Smilodon fossils have come from the La Brea Tar Pits in Los Angeles. They form the largest collection of its kind. Scientists still debate whether Smilodon lived alone or in groups. It went extinct as part of the end-Pleistocene extinction event. Its reliance on large animals may have been one cause.",
       "mystery": "Did Smilodon live alone or in family groups? Scientists still debate whether this big cat was solitary or social, and the bones found so far support both ideas.",
-      "size_it_up": "Smilodon populator was about 2.1 meters long, about as long as 7 rulers.",
+      "size_it_up": "A saber-toothed cat was about 2.1 meters long, about as long as a bed.",
       "weird_but_true": "Smilodon could open its mouth almost 120 degrees, while a modern lion opens about 65 degrees.",
       "photoFocus": "45% 45%",
       "more_photos": [
@@ -7379,7 +7379,7 @@
           "because": "Elephants live in family groups led by the oldest female."
         }
       ],
-      "size_it_up": "A baby elephant weighs about 120 kilograms, as much as a small car.",
+      "size_it_up": "A baby elephant weighs about 120 kilograms, more than most grown-up people.",
       "weird_but_true": "An elephant's trunk can reach objects up to 7 meters high, about as tall as a two-story house.",
       "guess": {
         "question": "What part of an elephant works like a hand?",
@@ -7621,7 +7621,7 @@
         }
       ],
       "size_it_up": "A pride's territory can cover 260 square kilometers, about the size of a big city.",
-      "weird_but_true": "Lions rest for about 20 hours each day, spending much of their time napping in the shade.",
+      "weird_but_true": "Some lion roars you hear in movies were really made by tigers, not lions.",
       "guess": {
         "question": "Which part of a male lion looks like a thick collar of hair?",
         "choices": [
@@ -7789,7 +7789,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "The Sun",
-      "hook": "The Sun is a white star that makes life on Earth possible.",
+      "hook": "What color is the Sun really?",
       "habitat": "The center of the Solar System",
       "photoAlt": "The white Sun with dark sunspots against black space",
       "photoFocus": "50% 50%",
@@ -7861,7 +7861,7 @@
         }
       ],
       "size_it_up": "The Sun is about 109 times wider than Earth, and about 1.3 million Earths could fit inside it.",
-      "weird_but_true": "The Sun looks yellow from Earth, but its light is really white.",
+      "weird_but_true": "The Sun's outer air is called the corona, and it is much bigger than the rest of the Sun.",
       "guess": {
         "question": "What process turns hydrogen into helium inside the Sun?",
         "choices": [
@@ -7908,7 +7908,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Planet Earth",
-      "hook": "Earth is an ocean world that is not quite a perfect ball.",
+      "hook": "Is our planet really a perfect ball?",
       "habitat": "The Solar System",
       "photoAlt": "Planet Earth showing blue oceans, white clouds, and brown land",
       "photoFocus": "50% 50%",
@@ -8027,7 +8027,7 @@
       "category": "history",
       "tier": "iconic",
       "title": "Pirates",
-      "hook": "Pirates stole food, rope, and ships, not just gold and jewels.",
+      "hook": "What did pirates steal besides gold and jewels?",
       "habitat": "Oceans and sea routes",
       "photoAlt": "A black replica pirate ship with a skull flag on blue water",
       "photoFocus": "50% 50%",
@@ -8098,7 +8098,7 @@
           "because": "The book was published in London in 1724."
         }
       ],
-      "size_it_up": "The earliest written records of piracy date all the way back to the 14th century BC.",
+      "size_it_up": "People were already writing about pirates in ancient times, long before pirate ships sailed the Caribbean.",
       "weird_but_true": "Many pirate crews voted on their own rules and could share stolen goods fairly.",
       "guess": {
         "question": "What was the famous pirate flag with a skull and crossed bones called?",

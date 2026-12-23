@@ -36,7 +36,7 @@
 - **Photo Lightbox:** Hero/extra tap zooms (2.5x/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
 - **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; order held per start, unread-first; phone favorites last until a heart; plain `Read story`.
 - **Small phones (<360px):** hides name; icon-only Surprise me; 6px gap at 360+; compact Discovery.
-- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px aria-hidden photo caption; 18px chunk gap; photos 2 even, 1 ≤420px; flip/swap; read cards; stamp line.
+- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px photo caption; 18px chunk gap; photos 2 even, 1 ≤420px; flip/swap; read cards; plain size_it_up fact; stamp.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name only same-shelf/linked stories; related cards say goesWell.
@@ -53,7 +53,7 @@
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
 - **Progress/Trophies:** goal 10/all; earned newest first + jewel colors; rest closest first; lone last centered; unearned opens; confetti 48; StoryStamps.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `LevelCard` first.
-- **Content:** 69 texts; >=15/shelf; append-only ids; build: content, grounding, US spell, syllables, photos; no em dash in credit authors.
+- **Content:** 69 texts; >=15/shelf; append-only ids; question hooks; build: content, grounding, US spell, syllables, photos; zero em dashes.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; render gate reads title/desc; paleoart alt says drawing; reject list; all 69 tried (68x2, chicxulub 1).

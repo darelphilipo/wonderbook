@@ -2921,27 +2921,37 @@ test.describe('WonderBook explore feature', () => {
       const first = facts.first();
       await expect(first).toHaveAttribute('data-reader-size-it-up', 'true');
       await expect(first).toContainText(chunkStory.size_it_up);
-      await expect(first.locator('svg')).toHaveCount(1);
-      const metrics = await first.evaluate((node) => {
-        const style = getComputedStyle(node);
-        const iconBox = node.querySelector('svg')!.getBoundingClientRect();
-        const box = node.getBoundingClientRect();
-        return {
-          fontSize: parseFloat(style.fontSize),
-          iconWidth: iconBox.width,
-          iconVisible: iconBox.width > 0 && iconBox.height > 0,
-          right: box.right,
-          viewport: window.innerWidth,
-          pageOverflow:
-            document.documentElement.scrollWidth - window.innerWidth,
-        };
-      });
-      expect(metrics.fontSize).toBeGreaterThanOrEqual(16);
-      expect(metrics.iconVisible).toBe(true);
-      expect(metrics.iconWidth).toBeLessThanOrEqual(24);
-      expect(metrics.right).toBeLessThanOrEqual(metrics.viewport + 1);
-      expect(metrics.pageOverflow).toBeLessThanOrEqual(1);
       await expect(facts).toHaveCount(1 + chunkStory.facts.length);
+      await expect(
+        dialog.locator('[data-reader-facts] .story__fact svg'),
+      ).toHaveCount(0);
+      const metrics = await dialog
+        .locator('[data-reader-facts]')
+        .evaluate((node) => {
+          const items = Array.from(
+            node.querySelectorAll<HTMLElement>('.story__fact'),
+          );
+          const firstStyle = getComputedStyle(items[0]);
+          const boxes = items.map((item) => item.getBoundingClientRect());
+          return {
+            fontSize: parseFloat(firstStyle.fontSize),
+            lefts: boxes.map((box) => box.left),
+            rights: boxes.map((box) => box.right),
+            icons: node.querySelectorAll('.story__fact svg').length,
+            viewport: window.innerWidth,
+            pageOverflow:
+              document.documentElement.scrollWidth - window.innerWidth,
+          };
+        });
+      expect(metrics.fontSize).toBeGreaterThanOrEqual(16);
+      expect(metrics.icons).toBe(0);
+      for (const left of metrics.lefts) {
+        expect(Math.abs(left - metrics.lefts[0])).toBeLessThanOrEqual(1);
+      }
+      for (const right of metrics.rights) {
+        expect(right).toBeLessThanOrEqual(metrics.viewport + 1);
+      }
+      expect(metrics.pageOverflow).toBeLessThanOrEqual(1);
     };
 
     // Story with both parts, Explorer text.
@@ -5179,6 +5189,35 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Back steps out of the story instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('a Space story shows its question hook on a Keep exploring card', async ({
+    page,
+  }) => {
+    const spaceStory = FULL_STORIES.find(
+      (article) => article.id === 'sun',
+    )!;
+    const pick = relatedStories(spaceStory).find(
+      (candidate) =>
+        candidate.category === 'space' &&
+        candidate.hook.trim().endsWith('?'),
+    )!;
+    expect(pick).toBeTruthy();
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="sun"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog', { name: spaceStory.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator(`[data-reader-next-story="${pick.id}"]`);
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-reader-next-hook]')).toHaveText(
+      pick.hook.trim(),
+    );
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
