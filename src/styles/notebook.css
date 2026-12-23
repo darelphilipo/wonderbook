@@ -251,12 +251,19 @@
   outline-offset: 3px;
 }
 
+/* T-POLISH21: on phones the Saved line sits at the right end of the Color
+   label row, using that row's height instead of being pushed under the bar. */
 .notebook__status {
+  grid-area: tools;
+  align-self: start;
+  justify-self: end;
   margin: 0;
   color: var(--ink-faint);
   font-size: var(--text-sm);
   font-weight: 700;
-  text-align: center;
+  line-height: 1.1;
+  text-align: right;
+  pointer-events: none;
 }
 
 .notebook__confirm {
@@ -758,8 +765,11 @@
   .notebook__board {
     /* Room for four paper tiles in one row without a lone wrap. */
     grid-template-columns: 260px minmax(0, 1fr);
-    grid-template-areas: 'side stage';
-    gap: 16px;
+    grid-template-areas:
+      'side stage'
+      'side status';
+    column-gap: 16px;
+    row-gap: 8px;
     align-items: stretch;
   }
 
@@ -811,7 +821,11 @@
   /* T-POLISH18: center the Saved line under the drawing page, not the
      full board width with the 260px tool rail attached. */
   .notebook__status {
-    margin-left: calc(260px + 16px);
+    grid-area: status;
+    align-self: auto;
+    justify-self: stretch;
+    text-align: center;
+    pointer-events: auto;
   }
 
   .notebook__stage {

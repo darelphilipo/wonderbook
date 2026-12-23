@@ -302,8 +302,12 @@
 
 /* ---------- Reader: story chunks and Size it up (T-READER3a) ---------- */
 
-.reader__chunk + .reader__chunk {
-  margin-top: 18px;
+/* T-POLISH21: every part and extra block in the story shares one 18px gap,
+   even when the More photos strip sits between two parts. */
+.reader__chunks {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .reader__chunk-heading {
@@ -321,10 +325,6 @@
 /* T-PHOTO1b: extra photos sit inside the story after its second part, as a
    small row of tappable 3:2 thumbnails with their captions underneath. One
    extra fills the row; two split it evenly on phone and tablet. */
-.reader__more {
-  margin-top: 18px;
-}
-
 .reader__more-label {
   margin: 0 0 8px;
   color: var(--accent-gold-ink);
@@ -335,14 +335,19 @@
 }
 
 .reader__more-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 220px));
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
   gap: 12px;
 }
 
+/* T-POLISH21: two photos split the row evenly; one photo fills it up to 420px. */
 .reader__more-item {
+  flex: 1 1 0;
   min-width: 0;
+}
+
+.reader__more-item:only-child {
+  flex: 0 1 420px;
 }
 
 .reader__more-btn {

@@ -1120,6 +1120,78 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     }
   });
 
+  test('Search hint fits its box at 360 and 390 in every text size (T-POLISH21)', async ({
+    page,
+  }, testInfo) => {
+    const sizes =
+      testInfo.project.name === 'phone'
+        ? [
+            { width: 390, height: 844 },
+            { width: 360, height: 740 },
+          ]
+        : [{ width: 1024, height: 768 }];
+    for (const textSize of ['regular', 'large', 'xlarge'] as const) {
+      await page.evaluate((size) => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: size,
+            setupComplete: true,
+          }),
+        );
+      }, textSize);
+      await page.reload();
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-text-size',
+        textSize,
+      );
+      const search = page.getByRole('searchbox', {
+        name: copy.explore.searchLabel,
+      });
+      await expect(search).toHaveAttribute(
+        'placeholder',
+        copy.explore.searchPlaceholder,
+      );
+
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        await page.evaluate(() => document.fonts?.ready);
+        const measure = await page
+          .locator('#explore-search')
+          .evaluate((node) => {
+            const input = node as HTMLInputElement;
+            const style = getComputedStyle(input);
+            const probe = document.createElement('span');
+            probe.textContent = input.placeholder;
+            probe.style.position = 'absolute';
+            probe.style.visibility = 'hidden';
+            probe.style.whiteSpace = 'nowrap';
+            probe.style.fontFamily = style.fontFamily;
+            probe.style.fontSize = style.fontSize;
+            probe.style.fontWeight = style.fontWeight;
+            probe.style.letterSpacing = style.letterSpacing;
+            document.body.append(probe);
+            const needed = probe.getBoundingClientRect().width;
+            probe.remove();
+            const contentWidth =
+              input.getBoundingClientRect().width -
+              parseFloat(style.borderLeftWidth) -
+              parseFloat(style.borderRightWidth) -
+              parseFloat(style.paddingLeft) -
+              parseFloat(style.paddingRight);
+            return { needed, contentWidth, placeholder: input.placeholder };
+          });
+        const label = `${textSize} ${size.width}x${size.height}`;
+        expect(measure.placeholder, label).toBe(copy.explore.searchPlaceholder);
+        expect(measure.needed, label).toBeLessThanOrEqual(
+          measure.contentWidth + 0.5,
+        );
+      }
+    }
+  });
+
   test('Explore shelf and empty search follow the rules', async ({ page }) => {
     await checkExploreRules(page);
 

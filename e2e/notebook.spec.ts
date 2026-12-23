@@ -1552,7 +1552,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(c.x + c.width).toBeLessThanOrEqual(viewport!.width);
   });
 
-  test('action labels stay on one line, colors never sit alone and Saved is centered (T-POLISH18)', async ({
+  test('action labels stay on one line, colors never sit alone and Saved stays in view (T-POLISH18/T-POLISH21)', async ({
     page,
   }, testInfo) => {
     await openNotebook(page);
@@ -1595,21 +1595,59 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           (canvas!.x + canvas!.width / 2),
       );
     };
+    const savedInColorRow = () =>
+      page.evaluate(() => {
+        const box = (selector: string) =>
+          document.querySelector(selector)!.getBoundingClientRect();
+        const status = box('[data-notebook-status]');
+        const label = box('[data-notebook-tools] .notebook__label');
+        const swatch = box('[data-notebook-colors] button');
+        const tools = box('[data-notebook-tools]');
+        const tabbar = box('.tabbar');
+        return {
+          statusTop: status.top,
+          statusBottom: status.bottom,
+          statusRight: status.right,
+          labelTop: label.top,
+          swatchTop: swatch.top,
+          toolsRight: tools.right,
+          tabbarTop: tabbar.top,
+        };
+      });
+    const expectSavedInColorRow = async (labelText: string) => {
+      const placement = await savedInColorRow();
+      expect(
+        Math.abs(placement.statusTop - placement.labelTop),
+        labelText,
+      ).toBeLessThanOrEqual(2);
+      expect(placement.statusBottom, labelText).toBeLessThanOrEqual(
+        placement.swatchTop + 1,
+      );
+      expect(
+        Math.abs(placement.statusRight - placement.toolsRight),
+        labelText,
+      ).toBeLessThanOrEqual(1);
+      expect(placement.statusBottom, labelText).toBeLessThanOrEqual(
+        placement.tabbarTop + 0.5,
+      );
+    };
 
     expect((await actionLines()).every((count) => count === 1)).toBe(true);
-    expect(await savedCentered()).toBeLessThanOrEqual(2);
 
     if (testInfo.project.name === 'phone') {
-      // 390px keeps all six colors on one row.
+      // 390px keeps all six colors on one row and Saved at the Color row end.
       expect(await colorRows()).toEqual([6]);
+      await expectSavedInColorRow('390x844');
 
       // 360px wraps them 3 across, never leaving one color alone.
       await page.setViewportSize({ width: 360, height: 740 });
       expect(await colorRows()).toEqual([3, 3]);
       expect((await actionLines()).every((count) => count === 1)).toBe(true);
-      expect(await savedCentered()).toBeLessThanOrEqual(2);
+      await expectSavedInColorRow('360x740');
     } else {
-      // Tablet shows the six colors 3 across (two even rows).
+      // Tablet centers the Saved line under the canvas and shows the six
+      // colors 3 across (two even rows).
+      expect(await savedCentered()).toBeLessThanOrEqual(2);
       expect(await colorRows()).toEqual([3, 3]);
     }
 

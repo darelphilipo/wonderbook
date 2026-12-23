@@ -6041,6 +6041,95 @@ test.describe('WonderBook explore feature', () => {
     );
   });
 
+  test('More photos keeps equal 18px gaps and shares the row with one or two photos (T-POLISH21)', async ({
+    page,
+  }) => {
+    const cases = [
+      { id: 'blue-whale', count: 2 },
+      { id: 'brachiosaurus', count: 1 },
+    ];
+    for (const entry of cases) {
+      const article = FULL_STORIES.find((item) => item.id === entry.id)!;
+      await page.goto('/');
+      await page.locator(`[data-article-open="${entry.id}"]`).click();
+      const reader = page.getByRole('dialog', { name: article.title });
+      await expect(reader).toBeVisible();
+      const strip = reader.locator('[data-reader-more-photos]');
+      await expect(strip).toBeVisible();
+      await expect(strip.locator('[data-more-photo]')).toHaveCount(
+        entry.count,
+      );
+
+      const gaps = await reader.evaluate((node) => {
+        const more = node.querySelector('[data-reader-more-photos]')!;
+        const previous = more.previousElementSibling;
+        const next = more.nextElementSibling;
+        const moreBox = more.getBoundingClientRect();
+        return {
+          chunks: node.querySelectorAll('[data-reader-chunk]').length,
+          previousIsChunk:
+            previous?.matches('[data-reader-chunk]') ?? false,
+          nextIsChunk: next?.matches('[data-reader-chunk]') ?? false,
+          before: previous
+            ? moreBox.top - previous.getBoundingClientRect().bottom
+            : null,
+          after: next
+            ? next.getBoundingClientRect().top - moreBox.bottom
+            : null,
+        };
+      });
+      expect(gaps.chunks).toBeGreaterThanOrEqual(3);
+      expect(gaps.previousIsChunk).toBe(true);
+      expect(gaps.nextIsChunk).toBe(true);
+      expect(Math.abs(gaps.before! - 18)).toBeLessThanOrEqual(1);
+      expect(Math.abs(gaps.after! - 18)).toBeLessThanOrEqual(1);
+
+      const layout = await strip.evaluate((node) => {
+        const list = node.querySelector('.reader__more-list')!;
+        const listBox = list.getBoundingClientRect();
+        return {
+          listLeft: listBox.left,
+          listRight: listBox.right,
+          listWidth: listBox.width,
+          items: [...node.querySelectorAll('.reader__more-item')].map(
+            (item) => {
+              const box = item.getBoundingClientRect();
+              return { left: box.left, right: box.right, width: box.width };
+            },
+          ),
+        };
+      });
+      expect(layout.items).toHaveLength(entry.count);
+      if (entry.count === 2) {
+        // Two photos split the whole row evenly.
+        expect(
+          Math.abs(layout.items[0].width - layout.items[1].width),
+        ).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(layout.items[0].left - layout.listLeft),
+        ).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(layout.items[1].right - layout.listRight),
+        ).toBeLessThanOrEqual(1);
+      } else {
+        // One photo fills the row up to 420px.
+        expect(layout.items[0].width).toBeLessThanOrEqual(420.5);
+        if (layout.listWidth > 420) {
+          expect(Math.abs(layout.items[0].width - 420)).toBeLessThanOrEqual(
+            1,
+          );
+        } else {
+          expect(
+            Math.abs(layout.items[0].width - layout.listWidth),
+          ).toBeLessThanOrEqual(1);
+        }
+      }
+
+      await page.goBack();
+      await expect(reader).toBeHidden();
+    }
+  });
+
   test('a story with one bad extra photo still opens and shows the good photo', async ({
     page,
   }) => {
@@ -6085,6 +6174,13 @@ test.describe('WonderBook explore feature', () => {
       'data-more-photo',
       goodExtra.file,
     );
+    // T-POLISH21: the gap stays when the photos sit outside the chunked body.
+    const outsideGap = await reader.evaluate((node) => {
+      const body = node.querySelector('[data-reader-body]')!;
+      const more = node.querySelector('[data-reader-more-photos]')!;
+      return more.getBoundingClientRect().top - body.getBoundingClientRect().bottom;
+    });
+    expect(Math.abs(outsideGap - 18)).toBeLessThanOrEqual(1);
 
     await page.goBack();
     await expect(reader).toBeHidden();

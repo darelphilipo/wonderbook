@@ -397,7 +397,7 @@ export function ArticleReader({
                 ))}
               </div>
             ) : (
-              <>
+              <div className="reader__chunks">
                 <p className="overlay__body reader__body" data-reader-body>
                   {readerBody(story, readerTier)}
                 </p>
@@ -405,7 +405,7 @@ export function ArticleReader({
                   photos={morePhotos}
                   onOpenPhoto={(photo) => setPhotoIndex(photo + 1)}
                 />
-              </>
+              </div>
             )}
 
           <div className="reader__facts" data-reader-facts>

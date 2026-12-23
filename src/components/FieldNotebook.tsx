@@ -732,15 +732,14 @@ export function FieldNotebook({
           )}
           {savedNotice && <NotebookSavedNotice onOpen={openEntries} />}
         </div>
+        <p
+          className="notebook__status"
+          role="status"
+          data-notebook-status={saveState}
+        >
+          {statusText}
+        </p>
       </div>
-
-      <p
-        className="notebook__status"
-        role="status"
-        data-notebook-status={saveState}
-      >
-        {statusText}
-      </p>
 
       <FactCardForm
         variant="notebook"
