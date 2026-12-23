@@ -168,6 +168,10 @@ const REJECT_FILE_KEYS = new Map([
     'labeled caldera map with an inset globe, not a clear photo',
   ],
   [
+    'layers in a scarp on olympus mons on mars (43112638185).jpg',
+    'computer render (Rendered using Autodesk Maya), not a photo',
+  ],
+  [
     'close-up of jupiter’s great red spot (december 2023 to march 2024) (heic2412a).jpg',
     'labeled eight-panel montage with text',
   ],
@@ -876,9 +880,9 @@ const EXTRA_PICKS = {
   ],
   'olympus-mons': [
     {
-      fileTitle: 'Layers in a Scarp on Olympus Mons on Mars (43112638185).jpg',
-      alt: 'A dusty tan ridge of Olympus Mons rises under a pale sky',
-      caption: 'Dusty slopes of Olympus Mons',
+      fileTitle: 'Mars - Cloudy Olympus Mons - ESA Mars Express (54558998471).jpg',
+      alt: 'A round Mars volcano with pale clouds drifting over its slopes',
+      caption: 'Olympus Mons with clouds around it',
     },
     {
       fileTitle: 'Mariner 9 - Olympus Mons (26148888017).png',

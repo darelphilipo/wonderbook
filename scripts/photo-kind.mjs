@@ -118,6 +118,20 @@ export function titlePhotoKindHints(title) {
   return kinds;
 }
 
+/** True when a "restoration/reconstruction" title is drawn artwork, not a model or fossil. */
+export function isPaleoartTitle(title) {
+  return /\b(restorations?|reconstructions?)\b/i.test(
+    normalizeForMatch(cleanText(title)),
+  );
+}
+
+/** True when the alt text says the picture is a drawing or painting. */
+export function altSaysArtwork(alt) {
+  return /\b(drawings?|paintings?|illustrations?|artwork|artist['\u2019]?s?\s+drawing)\b/i.test(
+    normalizeForMatch(cleanText(alt)),
+  );
+}
+
 /** Returns true when an alt text says the same kind of thing as `kind`. */
 export function altMentionsPhotoKind(alt, kind) {
   const pattern = ALT_KIND_WORDS[kind];

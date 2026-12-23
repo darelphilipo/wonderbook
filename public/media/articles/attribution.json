@@ -1210,28 +1210,6 @@
     "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
   },
   {
-    "file": "public/media/articles/olympus-mons-2.webp",
-    "article": "olympus-mons",
-    "title": "Layers in a Scarp on Olympus Mons on Mars (43112638185).jpg",
-    "author": "Kevin Gill from Los Angeles, CA, United States",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Layers_in_a_Scarp_on_Olympus_Mons_on_Mars_(43112638185).jpg",
-    "shot": "space",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/olympus-mons-3.webp",
-    "article": "olympus-mons",
-    "title": "Mariner 9 - Olympus Mons (26148888017).png",
-    "author": "Justin Cowart",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Mariner_9_-_Olympus_Mons_(26148888017).png",
-    "shot": "space",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
-  },
-  {
     "file": "public/media/articles/jupiter-red-spot-2.webp",
     "article": "jupiter-red-spot",
     "title": "Great Red Spot of Jupiter.jpg",
@@ -1911,7 +1889,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Fred_Wierum_Velociraptor.png",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Artwork, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/spinosaurus-3.webp",
@@ -1922,6 +1900,28 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Spinosaurus_life_restoration_based_on_fossil_reconstruction.png",
     "shot": "fossil",
-    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+    "notes": "Artwork, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/olympus-mons-2.webp",
+    "article": "olympus-mons",
+    "title": "Mars - Cloudy Olympus Mons - ESA Mars Express (54558998471).jpg",
+    "author": "Andrea Luck",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mars_-_Cloudy_Olympus_Mons_-_ESA_Mars_Express_(54558998471).jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/olympus-mons-3.webp",
+    "article": "olympus-mons",
+    "title": "Mariner 9 - Olympus Mons (26148888017).png",
+    "author": "Justin Cowart",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Mariner_9_-_Olympus_Mons_(26148888017).png",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

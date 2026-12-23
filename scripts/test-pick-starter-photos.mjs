@@ -57,6 +57,14 @@ const rejectedCases = [
     'description says CGI',
     { description: 'This picture is a CGI image of a planet' },
   ],
+  [
+    'Layers in a Scarp on Olympus Mons on Mars (43112638185).jpg',
+    'Olympus Mons Autodesk Maya render',
+    {
+      description: 'Rendered using Autodesk Maya and Adobe Lightroom.',
+      categories: ['Digital renders of Mars'],
+    },
+  ],
 ];
 
 for (const [title, label, extra] of rejectedCases) {
@@ -82,6 +90,12 @@ for (const [title, label] of allowedCases) {
 }
 
 // Check every extra already shipped in the app against the new rule.
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'content', 'manifest.json'), 'utf8'),
+);
+const categoryById = new Map(
+  manifest.starter_articles.map((item) => [item.id, item.category]),
+);
 const attribution = JSON.parse(
   fs.readFileSync(
     path.join(ROOT, 'public', 'media', 'articles', 'attribution.json'),
@@ -95,7 +109,8 @@ for (const record of attribution) {
   if (stem === `${record.article}.webp`) continue;
   const reason = inspectRejectReason(
     metaFor(record.title || '', { description: '', categories: [] }),
-    { id: '__existing_extra__', category: '' },
+    { id: '__existing_extra__', category: categoryById.get(record.article) || '' },
+    { extra: true },
   );
   if (reason) attributionFlagged.push(`${record.file} (${reason})`);
 }

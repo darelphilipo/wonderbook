@@ -48,6 +48,8 @@ import {
 import {
   PHOTO_KINDS,
   altMentionsPhotoKind,
+  altSaysArtwork,
+  isPaleoartTitle,
   titlePhotoKindHints,
 } from './photo-kind.mjs';
 
@@ -291,9 +293,11 @@ function checkAttributionEntry(entry, index, knownArticleIds, usedPhotos) {
 export function checkPhotoAltMatchesTitle(title, alt) {
   if (!isNonEmptyString(title)) return [];
   const altText = isNonEmptyString(alt) ? alt : '';
-  return titlePhotoKindHints(title).filter(
-    (kind) => !altMentionsPhotoKind(altText, kind),
-  );
+  const paleoart = isPaleoartTitle(title) && altSaysArtwork(altText);
+  return titlePhotoKindHints(title).filter((kind) => {
+    if (paleoart && (kind === 'model' || kind === 'fossil')) return false;
+    return !altMentionsPhotoKind(altText, kind);
+  });
 }
 
 function validatePhotoAltKind(scope, articleId, field, title, alt) {

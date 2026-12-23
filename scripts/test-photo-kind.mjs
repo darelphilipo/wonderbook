@@ -88,6 +88,13 @@ assert(
   ),
   'fossil title with a plain alt fails the alt check',
 );
+assert(
+  checkPhotoAltMatchesTitle(
+    'Spinosaurus life restoration based on fossil reconstruction.png',
+    'A drawing of a black and white Spinosaurus with a sail on its back',
+  ).length === 0,
+  'paleoart restoration title with a drawing alt passes the alt check',
+);
 
 const base = JSON.parse(
   fs.readFileSync(
