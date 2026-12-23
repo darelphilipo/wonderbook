@@ -27,7 +27,7 @@ const EXIT_SELECTOR = [
   '[data-days-old-close]',
   '[data-trophies-back]',
   '[data-notebook-entries-back]',
-  '[data-notebook-stamps-back]',
+  '[data-story-stamps-back]',
   '[data-notebook-drawing-back]',
   '[data-parents-back]',
   '[data-error-action="app"]',
@@ -1706,16 +1706,14 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }) => {
     await seedSavedCard(page);
-    await page.locator('[data-tab="notebook"]').first().click();
-    await expect(page.locator('[data-notebook]')).toHaveAttribute(
-      'data-notebook-migrated',
-      'true',
-    );
-    await seedSavedDrawing(page);
 
-    // My stamps: one Back exit and every visible control is tappable.
-    await page.locator('[data-notebook-stamps]').click();
-    const stamps = page.locator('[data-notebook-stamps-panel]');
+    // My stamps now opens from My Trophies: one Back exit and every visible
+    // control is tappable. Back closes one layer at a time.
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await page.locator('[data-trophies-stamps-see-all]').click();
+    const stamps = page.locator('[data-story-stamps-panel]');
     await expect(stamps).toBeVisible();
     const stampsResult = await scan(
       page,
@@ -1728,7 +1726,23 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expectTapsClear(page, 'My stamps');
     await page.goBack();
     await expect(stamps).toBeHidden();
-    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(trophies).toBeVisible();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+
+    // Closing My Trophies runs the progress check, so the first Fact Card
+    // celebration shows now; close it before the Notebook checks.
+    const badge = page.locator('[data-badge-celebration="first-card"]');
+    await expect(badge).toBeVisible();
+    await badge.locator('[data-badge-dismiss]').click();
+    await expect(badge).toBeHidden();
+
+    await page.locator('[data-tab="notebook"]').first().click();
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+    await seedSavedDrawing(page);
 
     // My saves: saved card and drawing, one Back exit, every control tappable.
     await page.locator('[data-notebook-entries]').click();

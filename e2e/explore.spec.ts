@@ -3,6 +3,7 @@ import {
   DISCOVERY_ROTATION,
   EXPLORE_CATEGORIES,
   READER_RELATED_COUNT,
+  STARTER_ARTICLES,
   markStoryRead,
   relatedStories,
   todaysDiscovery,
@@ -10580,6 +10581,309 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('My stamps card sits under the level card and opens the full stamps page', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'cheetah']),
+      );
+    });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+
+    // The My stamps card sits right under the level card.
+    const card = trophies.locator('[data-trophies-stamps]');
+    await expect(card).toBeVisible();
+    const levelBox = (await trophies.locator('[data-level-card]').boundingBox())!;
+    const cardBox = (await card.boundingBox())!;
+    expect(cardBox.y).toBeGreaterThanOrEqual(levelBox.y + levelBox.height - 1);
+    await expect(card.locator('[data-trophies-stamps-count]')).toHaveText(
+      `2 of ${STARTER_ARTICLES.length} stamps`,
+    );
+    // Up to 4 newest earned stamps, newest read first.
+    const newest = card.locator('[data-trophies-stamp]');
+    await expect(newest).toHaveCount(2);
+    await expect(newest.nth(0)).toHaveAttribute('data-trophies-stamp', 'cheetah');
+    await expect(newest.nth(1)).toHaveAttribute('data-trophies-stamp', 'blue-whale');
+    for (const photo of await newest.locator('img').all()) {
+      expect(await photo.getAttribute('src')).toMatch(/-thumb\.webp$/);
+    }
+
+    // The 56px See all button opens the full My stamps page.
+    const seeAll = card.locator('[data-trophies-stamps-see-all]');
+    await expect(seeAll).toHaveText(copy.trophies.stampsSeeAll);
+    const seeAllBox = (await seeAll.boundingBox())!;
+    expect(seeAllBox.height).toBeGreaterThanOrEqual(56);
+    await seeAll.click();
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.trophies.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-story-stamps-count]')).toHaveText(
+      `2 of ${STARTER_ARTICLES.length} stamps`,
+    );
+
+    // One stamp for every Starter story, newest read or not.
+    const items = dialog.locator('.stamps__item');
+    await expect(items).toHaveCount(STARTER_ARTICLES.length);
+    await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(2);
+    await expect(
+      dialog.locator('[data-stamp-earned="false"]'),
+    ).toHaveCount(STARTER_ARTICLES.length - 2);
+
+    // Stamps are grouped by shelf in order, each with its own read count.
+    await expect(dialog.locator('.stamps__shelf-title')).toHaveText(
+      SHELVES.map((shelf) => copy.explore.categories[shelf.labelKey]),
+    );
+    for (const shelf of SHELVES) {
+      const group = dialog.locator(`[data-stamp-shelf="${shelf.id}"]`);
+      const shelfArticles = STARTER_ARTICLES.filter(
+        (article) => article.category === shelf.id,
+      );
+      const earnedHere = shelfArticles.filter((article) =>
+        ['blue-whale', 'cheetah'].includes(article.id),
+      ).length;
+      await expect(
+        group.getByRole('heading', {
+          level: 3,
+          name: copy.explore.categories[shelf.labelKey],
+        }),
+      ).toBeVisible();
+      await expect(group.locator('[data-stamp-shelf-count]')).toHaveText(
+        `${earnedHere} of ${shelfArticles.length}`,
+      );
+      await expect(group.locator('.stamps__item')).toHaveCount(
+        shelfArticles.length,
+      );
+    }
+
+    // Earned stamps show the round story photo, cut from the story plate.
+    const whale = dialog.locator('[data-stamp-id="blue-whale"]');
+    await expect(whale).toHaveAttribute('data-stamp-earned', 'true');
+    const photo = whale.locator('img');
+    await expect(photo).toHaveAttribute('src', /blue-whale-thumb\.webp$/);
+    for (const stampPhoto of await dialog
+      .locator('[data-stamp-earned="true"] img')
+      .all()) {
+      expect(await stampPhoto.getAttribute('src')).toMatch(/-thumb\.webp$/);
+    }
+    await expect(whale.locator('.stamps__ring')).toHaveCSS(
+      'border-radius',
+      '50%',
+    );
+    // Unearned stamps stay a soft outline with the plain hint, never a lock.
+    const axolotl = dialog.locator('[data-stamp-id="axolotl"]');
+    await expect(axolotl).toHaveAttribute('data-stamp-earned', 'false');
+    await expect(axolotl.locator('img')).toHaveCount(0);
+    await expect(axolotl).toContainText(copy.trophies.stampsLocked);
+    await expect(dialog).toContainText(copy.trophies.stampsHint);
+
+    // Each viewport keeps a tidy multi-column grid with zero sideways scroll.
+    const columns = await dialog
+      .locator('.stamps__list')
+      .first()
+      .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    expect(columns).toBeGreaterThanOrEqual(
+      testInfo.project.name === 'phone' ? 3 : 4,
+    );
+    const noSidewaysScroll = await dialog.evaluate((node) => {
+      const panel = node.querySelector('.overlay__panel') ?? node;
+      return panel.scrollWidth <= panel.clientWidth + 1;
+    });
+    expect(noSidewaysScroll).toBe(true);
+
+    // Back steps out one level at a time: stamps, then My Trophies.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(trophies).toBeVisible();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('every stamp opens its story, earned or not, and closes My Trophies', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const whale = STARTER_ARTICLES.find((article) => article.id === 'blue-whale')!;
+    const axolotl = STARTER_ARTICLES.find((article) => article.id === 'axolotl')!;
+
+    // A newest-stamp button on the Trophies card opens its story.
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await page.locator('[data-trophies-stamp="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(trophies).toBeHidden();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // An earned and a not-yet stamp on the full stamps page both open theirs.
+    for (const [id, title] of [
+      ['blue-whale', whale.title],
+      ['axolotl', axolotl.title],
+    ] as const) {
+      await page.locator('[data-trophies-trigger]').click();
+      await expect(trophies).toBeVisible();
+      await page.locator('[data-trophies-stamps-see-all]').click();
+      const stamps = page.getByRole('dialog', {
+        name: copy.trophies.stampsTitle,
+      });
+      await expect(stamps).toBeVisible();
+      const stamp = page.locator(`[data-stamp-open="${id}"]`);
+      await expect(stamp).toBeEnabled();
+      await stamp.click();
+      const story = page.getByRole('dialog', { name: title });
+      await expect(story).toBeVisible();
+      await expect(trophies).toBeHidden();
+      await expect(stamps).toBeHidden();
+      await page.goBack();
+      await expect(story).toBeHidden();
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    }
+  });
+
+  test('My stamps closes on Back one level at a time while a new badge waits (T-FIX38c)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, ['blue-whale']);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await page.locator('[data-trophies-stamps-see-all]').click();
+    const stamps = page.getByRole('dialog', {
+      name: copy.trophies.stampsTitle,
+    });
+    await expect(stamps).toBeVisible();
+
+    await page.goBack();
+    await expect(stamps).toBeHidden();
+    await expect(trophies).toBeVisible();
+
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('with no finished stories every stamp is a soft outline', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await expect(trophies.locator('[data-trophies-stamps-empty]')).toHaveText(
+      copy.trophies.stampsEmpty,
+    );
+    await expect(trophies.locator('[data-trophies-stamp]')).toHaveCount(0);
+    await page.locator('[data-trophies-stamps-see-all]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.trophies.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-story-stamps-count]')).toHaveText(
+      `0 of ${STARTER_ARTICLES.length} stamps`,
+    );
+    await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(0);
+    await expect(
+      dialog.locator('[data-stamp-earned="false"]'),
+    ).toHaveCount(STARTER_ARTICLES.length);
+    await expect(dialog.locator('.stamps__item img')).toHaveCount(0);
+    await expect(dialog).toContainText(copy.trophies.stampsHint);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(trophies).toBeVisible();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+  });
+
+  test('My stamps loads first-shelf photos at once and later shelves as they scroll', async ({
+    page,
+  }) => {
+    const onePerShelf = SHELVES.map((shelf) => {
+      const article = STARTER_ARTICLES.find(
+        (entry) => entry.category === shelf.id,
+      );
+      expect(article).toBeTruthy();
+      return article!.id;
+    });
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, onePerShelf);
+    await page.goto('/');
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.locator('[data-trophies-stamps-see-all]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.trophies.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+
+    // The first shelf loads at once, with no lazy photos in its group.
+    const firstShelf = SHELVES[0];
+    const firstGroup = dialog.locator(`[data-stamp-shelf="${firstShelf.id}"]`);
+    const firstGroupsLazy = await firstGroup.locator('img').evaluateAll(
+      (nodes) =>
+        nodes.filter((node) => node.getAttribute('loading') === 'lazy').length,
+    );
+    expect(firstGroupsLazy).toBe(0);
+    const firstPhoto = firstGroup.locator(
+      `[data-stamp-id="${onePerShelf[0]}"] img`,
+    );
+    await expect(firstPhoto).toBeVisible();
+    await expect(firstPhoto).toHaveAttribute('decoding', 'async');
+    await expect
+      .poll(() =>
+        firstPhoto.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+
+    // Later shelves wait until the kid scrolls to them.
+    for (let i = 1; i < SHELVES.length; i += 1) {
+      const laterPhoto = dialog.locator(
+        `[data-stamp-id="${onePerShelf[i]}"] img`,
+      );
+      await expect(laterPhoto).toHaveAttribute('loading', 'lazy');
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
   });
 
 });

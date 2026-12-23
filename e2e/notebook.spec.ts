@@ -1,6 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { STARTER_ARTICLES } from '../src/content/explore';
-import { SHELVES } from '../src/content/shelves';
 import { fillRegion, type FillImage } from '../src/components/floodFill';
 import { copy, reloadSettled, seedKidMode } from './helpers';
 
@@ -3054,144 +3052,6 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Stamps button opens My stamps with round photo stamps and Back closes it', async ({
-    page,
-  }, testInfo) => {
-    await seedNotebookKidMode(page);
-    await page.addInitScript(() => {
-      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
-      window.localStorage.setItem(
-        'wonderbook.read.v1',
-        JSON.stringify(['blue-whale', 'cheetah']),
-      );
-    });
-    await page.goto('/');
-    await page
-      .getByRole('navigation', { name: copy.tabs.label })
-      .getByRole('button', { name: copy.tabs.notebook.label })
-      .click();
-    const stampsButton = page.locator('[data-notebook-stamps]');
-    await expect(stampsButton).toHaveAttribute('aria-haspopup', 'dialog');
-    await stampsButton.click();
-
-    const dialog = page.getByRole('dialog', {
-      name: copy.notebook.stampsTitle,
-    });
-    await expect(dialog).toBeVisible();
-    await expect(page.locator('[data-notebook-stamps-count]')).toHaveText(
-      `2 of ${STARTER_ARTICLES.length} stamps`,
-    );
-
-    // One stamp for every Starter story, newest read or not.
-    const items = dialog.locator('.stamps__item');
-    await expect(items).toHaveCount(STARTER_ARTICLES.length);
-    await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(2);
-    await expect(
-      dialog.locator('[data-stamp-earned="false"]'),
-    ).toHaveCount(STARTER_ARTICLES.length - 2);
-
-    // Stamps are grouped by shelf in order, each with its own read count.
-    await expect(dialog.locator('.stamps__shelf-title')).toHaveText(
-      SHELVES.map((shelf) => copy.explore.categories[shelf.labelKey]),
-    );
-    for (const shelf of SHELVES) {
-      const group = dialog.locator(`[data-stamp-shelf="${shelf.id}"]`);
-      const shelfArticles = STARTER_ARTICLES.filter(
-        (article) => article.category === shelf.id,
-      );
-      const earnedHere = shelfArticles.filter((article) =>
-        ['blue-whale', 'cheetah'].includes(article.id),
-      ).length;
-      await expect(
-        group.getByRole('heading', {
-          level: 3,
-          name: copy.explore.categories[shelf.labelKey],
-        }),
-      ).toBeVisible();
-      await expect(group.locator('[data-stamp-shelf-count]')).toHaveText(
-        `${earnedHere} of ${shelfArticles.length}`,
-      );
-      await expect(group.locator('.stamps__item')).toHaveCount(
-        shelfArticles.length,
-      );
-    }
-
-    // Earned stamps show the round story photo, cut from the story plate.
-    const whale = dialog.locator('[data-stamp-id="blue-whale"]');
-    await expect(whale).toHaveAttribute('data-stamp-earned', 'true');
-    const photo = whale.locator('img');
-    await expect(photo).toHaveAttribute('src', /blue-whale-thumb\.webp$/);
-    for (const stampPhoto of await dialog
-      .locator('[data-stamp-earned="true"] img')
-      .all()) {
-      expect(await stampPhoto.getAttribute('src')).toMatch(/-thumb\.webp$/);
-    }
-    await expect(whale.locator('.stamps__ring')).toHaveCSS(
-      'border-radius',
-      '50%',
-    );
-    // Unearned stamps stay a soft outline with the plain hint, never a lock.
-    const axolotl = dialog.locator('[data-stamp-id="axolotl"]');
-    await expect(axolotl).toHaveAttribute('data-stamp-earned', 'false');
-    await expect(axolotl.locator('img')).toHaveCount(0);
-    await expect(axolotl).toContainText(copy.notebook.stampsLocked);
-    await expect(dialog).toContainText(copy.notebook.stampsHint);
-
-    // Each viewport keeps a tidy multi-column grid with zero sideways scroll.
-    const columns = await dialog
-      .locator('.stamps__list')
-      .first()
-      .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    expect(columns).toBeGreaterThanOrEqual(
-      testInfo.project.name === 'phone' ? 3 : 4,
-    );
-    const noSidewaysScroll = await dialog.evaluate((node) => {
-      const panel = node.querySelector('.overlay__panel') ?? node;
-      return panel.scrollWidth <= panel.clientWidth + 1;
-    });
-    expect(noSidewaysScroll).toBe(true);
-
-    // Back steps out one level to the drawing page.
-    await page.goBack();
-    await expect(dialog).toBeHidden();
-    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
-  });
-
-  test('Stamps closes on Back one level while a new badge waits (T-FIX38c)', async ({
-    page,
-  }) => {
-    await seedNotebookKidMode(page);
-    await page.addInitScript((ids) => {
-      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
-      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
-    }, ['blue-whale']);
-    await page.goto('/');
-
-    const badge = page.locator('[data-badge-celebration="first-story"]');
-    await expect(badge).toBeVisible();
-    await page
-      .getByRole('navigation', { name: copy.tabs.label })
-      .getByRole('button', { name: copy.tabs.notebook.label })
-      .click();
-    await expect(page.locator('[data-notebook]')).toBeVisible();
-    // The earned badge waits quietly while the Notebook is open.
-    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
-
-    await page.locator('[data-notebook-stamps]').click();
-    const stamps = page.getByRole('dialog', {
-      name: copy.notebook.stampsTitle,
-    });
-    await expect(stamps).toBeVisible();
-
-    await page.goBack();
-    await expect(stamps).toBeHidden();
-    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
-    await expect(page.locator('html')).not.toHaveAttribute(
-      'data-exit-requested',
-      'true',
-    );
-  });
-
   test('Make a fact card closes on Back one level while a new badge waits (T-FIX38c)', async ({
     page,
   }) => {
@@ -3229,28 +3089,6 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'data-exit-requested',
       'true',
     );
-  });
-
-  test('with no finished stories every stamp is a soft outline', async ({
-    page,
-  }) => {
-    await openNotebook(page);
-    await page.locator('[data-notebook-stamps]').click();
-    const dialog = page.getByRole('dialog', {
-      name: copy.notebook.stampsTitle,
-    });
-    await expect(dialog).toBeVisible();
-    await expect(page.locator('[data-notebook-stamps-count]')).toHaveText(
-      `0 of ${STARTER_ARTICLES.length} stamps`,
-    );
-    await expect(dialog.locator('[data-stamp-earned="true"]')).toHaveCount(0);
-    await expect(
-      dialog.locator('[data-stamp-earned="false"]'),
-    ).toHaveCount(STARTER_ARTICLES.length);
-    await expect(dialog.locator('.stamps__item img')).toHaveCount(0);
-    await expect(dialog).toContainText(copy.notebook.stampsHint);
-    await page.goBack();
-    await expect(dialog).toBeHidden();
   });
 
   test('Fact cards show their saved date beside the title', async ({
@@ -3351,63 +3189,6 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       await expect(viewer).toHaveCount(0);
       await expect(entriesDialog).toBeVisible();
     }
-  });
-
-  test('My stamps loads first-shelf photos at once and later shelves as they scroll', async ({
-    page,
-  }) => {
-    const onePerShelf = SHELVES.map((shelf) => {
-      const article = STARTER_ARTICLES.find(
-        (entry) => entry.category === shelf.id,
-      );
-      expect(article).toBeTruthy();
-      return article!.id;
-    });
-    await seedNotebookKidMode(page);
-    await page.addInitScript((ids) => {
-      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
-      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
-    }, onePerShelf);
-    await page.goto('/');
-    await page
-      .getByRole('navigation', { name: copy.tabs.label })
-      .getByRole('button', { name: copy.tabs.notebook.label })
-      .click();
-    await page.locator('[data-notebook-stamps]').click();
-    const dialog = page.getByRole('dialog', {
-      name: copy.notebook.stampsTitle,
-    });
-    await expect(dialog).toBeVisible();
-
-    // The first shelf loads at once, with no lazy photos in its group.
-    const firstShelf = SHELVES[0];
-    const firstGroup = dialog.locator(`[data-stamp-shelf="${firstShelf.id}"]`);
-    const firstGroupsLazy = await firstGroup.locator('img').evaluateAll(
-      (nodes) =>
-        nodes.filter((node) => node.getAttribute('loading') === 'lazy').length,
-    );
-    expect(firstGroupsLazy).toBe(0);
-    const firstPhoto = firstGroup.locator(
-      `[data-stamp-id="${onePerShelf[0]}"] img`,
-    );
-    await expect(firstPhoto).toBeVisible();
-    await expect(firstPhoto).toHaveAttribute('decoding', 'async');
-    await expect
-      .poll(() =>
-        firstPhoto.evaluate((node) => (node as HTMLImageElement).naturalWidth),
-      )
-      .toBeGreaterThan(0);
-
-    // Later shelves wait until the kid scrolls to them.
-    for (let i = 1; i < SHELVES.length; i += 1) {
-      const laterPhoto = dialog.locator(
-        `[data-stamp-id="${onePerShelf[i]}"] img`,
-      );
-      await expect(laterPhoto).toHaveAttribute('loading', 'lazy');
-    }
-
-    await page.goBack();
-    await expect(dialog).toBeHidden();
   });
 
   test('notebook copy stays kid-simple with zero em dashes', () => {

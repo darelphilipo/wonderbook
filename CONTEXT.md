@@ -42,7 +42,7 @@
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason open story.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex; keeps step/picks.
-- **Notebook:** autosave 200/300; phone Undo+New above 35vh page, tools clear bar; note 6s; saves check cards; stamps.
+- **Notebook:** autosave 200/300; phone Undo+New above 35vh page, tools clear bar; note 6s; saves check cards.
 - **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (rail), `NotebookActions.tsx`, `NotebookSavedNotice.tsx`; state.
 - **My saves:** dated cards, top-aligned, eager stamps, paper view; keeps canvas/card pages; full stop; linked delete warns.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
@@ -51,7 +51,7 @@
 - **Reading Log & Timer:** `forceTimeUp` only over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf link.
 - **Days Old (`DaysOld.tsx`):** calendar math, 56px hold steppers, birthday fact, Back-aware.
-- **Progress/Trophies:** goal 10/all; 1-count; unearned opens place; earned static; confetti 48; pickCelebration tab cards.
+- **Progress/Trophies:** goal 10/all; 1-count; unearned opens place; earned static; confetti 48; pickCelebration tab cards; stamps card + StoryStamps, every stamp opens story.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; `level:N` keys, sound once; header; `LevelCard` first.
 - **Content:** 69 texts; >=15/shelf; script/e2e count pack; shipped-ids append only; build: content+grounding, US spelling, syllable.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom full.

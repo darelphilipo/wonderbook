@@ -227,6 +227,29 @@ export default function App() {
     [changeTab],
   );
 
+  // T-STAMP1: a stamp closes My Trophies and asks Explore for its story, so
+  // the reading timer check matches Today's Discovery.
+  const openTrophyStory = useCallback(
+    (storyId: string) => {
+      closeTrophies();
+      if (readingOverLimit && forceTimeUp()) return;
+      if (activeTab !== 'explore') {
+        changeTab('explore');
+      } else {
+        playSound('tap');
+        void hapticTap();
+      }
+      setDiscoveryRequest(storyId);
+    },
+    [
+      activeTab,
+      changeTab,
+      closeTrophies,
+      forceTimeUp,
+      readingOverLimit,
+    ],
+  );
+
   const openDiscovery = useCallback(() => {
     if (readingOverLimit && forceTimeUp()) return;
     playSound('discovery-twinkle');
@@ -607,7 +630,11 @@ export default function App() {
       <TabBar activeTab={tabId} onChange={changeTab} repaint={barRepaint} />
 
       {trophiesOpen && (
-        <MyTrophies onClose={closeTrophies} onOpenTarget={openTrophyTarget} />
+        <MyTrophies
+          onClose={closeTrophies}
+          onOpenTarget={openTrophyTarget}
+          onOpenStory={openTrophyStory}
+        />
       )}
       {parentsOpen && (
         <ParentsGate

@@ -1,15 +1,14 @@
 /**
- * T-FIX60: the Field Notebook action buttons. On phones Undo and New page sit
- * in their own row right above the drawing page, while Fact card, Stamps and
- * My saves stay in the bottom row. On tablets both rows keep their place at
- * the bottom of the left tool rail.
+ * T-FIX60 / T-STAMP1: the Field Notebook action buttons. On phones Undo and
+ * New page sit in their own row right above the drawing page, while Fact card
+ * and My saves stay in the bottom row. On tablets both rows keep their place
+ * at the bottom of the left tool rail.
  */
 import {
   ArrowCounterClockwise,
   Books,
   NotePencil,
   Plus,
-  Stamp,
 } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 
@@ -18,7 +17,6 @@ type NotebookActionsProps = {
   onUndo: () => void;
   onNewPage: () => void;
   onOpenCard: () => void;
-  onOpenStamps: () => void;
   onOpenEntries: () => void;
 };
 
@@ -27,7 +25,6 @@ export function NotebookActions({
   onUndo,
   onNewPage,
   onOpenCard,
-  onOpenStamps,
   onOpenEntries,
 }: NotebookActionsProps) {
   return (
@@ -75,16 +72,6 @@ export function NotebookActions({
         >
           <NotePencil weight="bold" aria-hidden="true" focusable="false" />
           <span>{copy.notebook.factCard}</span>
-        </button>
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
-          data-notebook-stamps
-          aria-haspopup="dialog"
-          onClick={onOpenStamps}
-        >
-          <Stamp weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.notebook.stamps}</span>
         </button>
         <button
           type="button"

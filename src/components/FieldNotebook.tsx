@@ -29,7 +29,6 @@ import { FactCardForm } from './FactCardForm';
 import { MyEntries } from './MyEntries';
 import { NotebookActions } from './NotebookActions';
 import { NotebookSavedNotice } from './NotebookSavedNotice';
-import { NotebookStamps } from './NotebookStamps';
 import {
   BRUSHES,
   COLORS,
@@ -91,7 +90,6 @@ export function FieldNotebook({
   const [pagesMigrated, setPagesMigrated] = useState(hasMigratedCurrentPage);
   const [cardOpen, setCardOpen] = useState(false);
   const [entriesOpen, setEntriesOpen] = useState(false);
-  const [stampsOpen, setStampsOpen] = useState(false);
   const [cardSaved, setCardSaved] = useState(false);
   const [cardPreview, setCardPreview] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('saved');
@@ -200,8 +198,6 @@ export function FieldNotebook({
 
   const closeCard = useCallback(() => setCardOpen(false), []);
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
-
-  const closeStamps = useCallback(() => setStampsOpen(false), []);
 
   /** Drop a queued autosave so the next write starts from a clean slate. */
   const clearPendingSave = useCallback(() => {
@@ -640,13 +636,6 @@ export function FieldNotebook({
     setEntriesOpen(true);
   };
 
-  const openStamps = () => {
-    playSound('tap');
-    void hapticTap();
-    setCardSaved(false);
-    setStampsOpen(true);
-  };
-
   /** T9c-2: save the drawing as a notebook page for the card's picture. */
   const saveCardDrawing = async (): Promise<{
     pageId?: string;
@@ -717,7 +706,6 @@ export function FieldNotebook({
             onUndo={undo}
             onNewPage={startNewPage}
             onOpenCard={openCard}
-            onOpenStamps={openStamps}
             onOpenEntries={openEntries}
           />
         </div>
@@ -775,8 +763,6 @@ export function FieldNotebook({
       {entriesOpen && (
         <MyEntries onClose={closeEntries} onKeepDrawing={keepDrawing} />
       )}
-
-      {stampsOpen && <NotebookStamps onClose={closeStamps} />}
     </div>
   );
 }

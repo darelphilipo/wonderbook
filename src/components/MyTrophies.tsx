@@ -23,6 +23,7 @@ import {
   Sun,
   Trophy,
 } from '@phosphor-icons/react';
+import { articleThumbSrc, loadReadIds, STARTER_ARTICLES } from '../content/explore';
 import type { LevelProgress } from '../content/levels';
 import {
   ACTIVE_PROGRESS_SHELVES,
@@ -40,6 +41,7 @@ import { DaysOld } from './DaysOld';
 import type { CategoryFilter } from './ExploreSearch';
 import { LevelCard } from './LevelCard';
 import { Modal } from './Modal';
+import { newestStamps, StoryStamps } from './StoryStamps';
 
 /** T-LEVEL1d: where a not-yet badge takes the kid when tapped. */
 export type TrophyTarget =
@@ -114,14 +116,18 @@ function friendlyDate(dateKey: string | null): string {
 export function MyTrophies({
   onClose,
   onOpenTarget,
+  onOpenStory,
 }: {
   onClose: () => void;
   onOpenTarget: (target: TrophyTarget) => void;
+  onOpenStory: (storyId: string) => void;
 }) {
   const [report, setReport] = useState<ProgressReport | null>(null);
   const [level, setLevel] = useState<LevelProgress | null>(null);
   const [failed, setFailed] = useState(false);
   const [daysOldOpen, setDaysOldOpen] = useState(false);
+  const [stampsOpen, setStampsOpen] = useState(false);
+  const [readIds] = useState(() => loadReadIds());
 
   useEffect(() => {
     let active = true;
@@ -146,6 +152,13 @@ export function MyTrophies({
   };
 
   const closeDaysOld = useCallback(() => setDaysOldOpen(false), []);
+  const closeStamps = useCallback(() => setStampsOpen(false), []);
+
+  const readSet = new Set(readIds);
+  const earnedStampCount = STARTER_ARTICLES.filter((article) =>
+    readSet.has(article.id),
+  ).length;
+  const newestStampList = newestStamps(readIds, 4);
 
   // One shared helper keeps My Trophies and Parents' Corner in step (T-FIX23).
   const visible = visibleBadges(report ? report.badges : []);
@@ -184,7 +197,79 @@ export function MyTrophies({
           {copy.trophies.title}
         </h2>
 
-        {!failed && report && level && <LevelCard progress={level} />}
+        {!failed && report && level && (
+          <>
+            <LevelCard progress={level} />
+            <section
+              className="trophies__stamps"
+              data-trophies-stamps
+              aria-labelledby="trophies-stamps-title"
+            >
+              <div className="trophies__stamps-head">
+                <h3
+                  className="trophies__section-title"
+                  id="trophies-stamps-title"
+                >
+                  {copy.trophies.stampsTitle}
+                </h3>
+                <p className="trophies__count" data-trophies-stamps-count>
+                  {format(copy.trophies.stampsCount, {
+                    earned: earnedStampCount,
+                    total: STARTER_ARTICLES.length,
+                  })}
+                </p>
+              </div>
+              {newestStampList.length === 0 ? (
+                <p
+                  className="trophies__stamps-empty"
+                  data-trophies-stamps-empty
+                >
+                  {copy.trophies.stampsEmpty}
+                </p>
+              ) : (
+                <ul className="trophies__stamps-row">
+                  {newestStampList.map((article) => (
+                    <li key={article.id} className="trophies__stamp-cell">
+                      <button
+                        type="button"
+                        className="trophies__stamp"
+                        data-trophies-stamp={article.id}
+                        onClick={() => onOpenStory(article.id)}
+                      >
+                        <span className="stamps__ring" aria-hidden="true">
+                          <img
+                            className="stamps__photo"
+                            src={articleThumbSrc(article)}
+                            alt=""
+                            decoding="async"
+                            width={64}
+                            height={64}
+                          />
+                        </span>
+                        <span className="trophies__stamp-name">
+                          {article.title}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost trophies__stamps-all"
+                data-trophies-stamps-see-all
+                aria-haspopup="dialog"
+                onClick={() => {
+                  playSound('tap');
+                  void hapticTap();
+                  setStampsOpen(true);
+                }}
+              >
+                {copy.trophies.stampsSeeAll}
+              </button>
+            </section>
+          </>
+        )}
 
         <section
           className="trophies__about"
@@ -429,6 +514,9 @@ export function MyTrophies({
     </Modal>
 
     {daysOldOpen && <DaysOld onClose={closeDaysOld} />}
+    {stampsOpen && (
+      <StoryStamps onClose={closeStamps} onOpenStory={onOpenStory} />
+    )}
     </>
   );
 }
