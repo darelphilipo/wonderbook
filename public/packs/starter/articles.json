@@ -109,6 +109,18 @@
         "sea",
         "mammal",
         "song"
+      ],
+      "more_photos": [
+        {
+          "file": "blue-whale-2.webp",
+          "alt": "A blue whale lifts its wide tail fluke out of the ocean",
+          "caption": "A blue whale shows its tail"
+        },
+        {
+          "file": "blue-whale-3.webp",
+          "alt": "A blue whale blows a tall spray of water into the air",
+          "caption": "A blue whale blows air and water"
+        }
       ]
     },
     {
@@ -953,7 +965,19 @@
         "venom",
         "river"
       ],
-      "photoFocus": "70% 65%"
+      "photoFocus": "70% 65%",
+      "more_photos": [
+        {
+          "file": "platypus-2.webp",
+          "alt": "A brown platypus resting on dirt beside its burrow",
+          "caption": "A platypus rests by its burrow"
+        },
+        {
+          "file": "platypus-3.webp",
+          "alt": "A platypus swimming in shallow water shows its bill and tail",
+          "caption": "A close look at a platypus"
+        }
+      ]
     },
     {
       "id": "pangolin",

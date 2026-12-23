@@ -56,4 +56,4 @@
 - **Content:** 69 texts; rule >=15/shelf; script/e2e counts read pack data; shipped-ids append only; build: content+grounding, US spelling, syllable.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
-- **More photos:** `more_photos` 0-2 `{file,alt,caption}` (`<id>-2/3.webp`); validator checks names, files, credit, alt/caption.
+- **More photos:** 0-2 `{file,alt,caption}` (`<id>-2/3.webp`); `--extra` picker new views; blue-whale & platypus have 2 extras.

@@ -59,6 +59,7 @@ const context = {
   ]),
   manifestTags: new Set(['ocean', 'giants', 'animal-talk']),
   attributionByArticle: new Map([['blue-whale', { article: 'blue-whale' }]]),
+  fileExists: () => false,
 };
 
 let failures = 0;

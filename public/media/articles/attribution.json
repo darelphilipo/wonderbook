@@ -688,5 +688,45 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Pirate_Ship_(10257622805).jpg",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/blue-whale-2.webp",
+    "article": "blue-whale",
+    "title": "Blue whale tail fluke.JPG",
+    "author": "Shulman at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_whale_tail_fluke.JPG",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/blue-whale-3.webp",
+    "article": "blue-whale",
+    "title": "Blow of a blue whale in the Arctic sea.jpg",
+    "author": "AWeith",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blow_of_a_blue_whale_in_the_Arctic_sea.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/platypus-2.webp",
+    "article": "platypus",
+    "title": "Platypus sitting outside burrow - DPLA - b21b1010b82bc33fade766135725ecd2.jpg",
+    "author": "Garst, Warren, 1922-2016, photographer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Platypus_sitting_outside_burrow_-_DPLA_-_b21b1010b82bc33fade766135725ecd2.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/platypus-3.webp",
+    "article": "platypus",
+    "title": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale 4.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale_4.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

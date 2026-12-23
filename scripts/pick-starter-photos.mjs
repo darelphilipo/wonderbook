@@ -11,9 +11,13 @@
  * - writes 800x533 WebP plates (< 120 KB target, EXIF stripped) to
  *   public/media/articles/, updates attribution.json, saves candidate notes in
  *   .content-cache/photos/<id>.json and writes content/review/starter-photos.html
+ * - with `--extra`, picks up to 2 extra `more_photos` plates per story
+ *   (`<id>-2.webp`, `<id>-3.webp`), each different from the hero photo, and
+ *   adds their `more_photos` copy to public/packs/starter/articles.json
  *
  * Usage:
  *   node scripts/pick-starter-photos.mjs [--only <article-id>] [--refresh]
+ *   node scripts/pick-starter-photos.mjs --extra --only <article-id>
  */
 
 import crypto from 'node:crypto';
@@ -34,6 +38,7 @@ const SEARCH_CACHE_DIR = path.join(PHOTO_CACHE_DIR, 'search');
 const DOWNLOAD_CACHE_DIR = path.join(PHOTO_CACHE_DIR, 'downloads');
 const ARTICLES_DIR = path.join(ROOT, 'public', 'media', 'articles');
 const ATTRIBUTION_PATH = path.join(ARTICLES_DIR, 'attribution.json');
+const PACK_ARTICLES_PATH = path.join(ROOT, 'public', 'packs', 'starter', 'articles.json');
 const REVIEW_PATH = path.join(ROOT, 'content', 'review', 'starter-photos.html');
 
 const USER_AGENT =
@@ -94,6 +99,57 @@ const ROUND_SPACE_IDS = new Set([
 const ONLY_INDEX = process.argv.indexOf('--only');
 const ONLY_ID = ONLY_INDEX >= 0 ? process.argv[ONLY_INDEX + 1] : null;
 const REFRESH = process.argv.includes('--refresh');
+const EXTRA_MODE = process.argv.includes('--extra');
+
+/**
+ * T-PHOTO1a-2: owner-curated extra photo titles for the first stories with
+ * `more_photos`. Each file still goes through every rights, size and safety
+ * gate; the search fallback picks the next passing candidate when one fails.
+ */
+const EXTRA_PICKS = {
+  'blue-whale': [
+    {
+      fileTitle: 'Blue whale tail fluke.JPG',
+      alt: 'A blue whale lifts its wide tail fluke out of the ocean',
+      caption: 'A blue whale shows its tail',
+    },
+    {
+      fileTitle: 'Blow of a blue whale in the Arctic sea.jpg',
+      alt: 'A blue whale blows a tall spray of water into the air',
+      caption: 'A blue whale blows air and water',
+    },
+  ],
+  platypus: [
+    {
+      fileTitle:
+        'Platypus sitting outside burrow - DPLA - b21b1010b82bc33fade766135725ecd2.jpg',
+      alt: 'A brown platypus resting on dirt beside its burrow',
+      caption: 'A platypus rests by its burrow',
+    },
+    {
+      fileTitle:
+        'Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale 4.jpg',
+      alt: 'A platypus swimming in shallow water shows its bill and tail',
+      caption: 'A close look at a platypus',
+    },
+  ],
+};
+
+/** Extra searches for the first stories, each query aiming at a different view. */
+const EXTRA_MEDIA_QUERIES = {
+  'blue-whale': ['Blue whale tail fluke', 'Blue whale blow', 'Blue whale'],
+  platypus: ['Platypus burrow', 'Duck-billed platypus Scottsdale', 'Platypus swimming'],
+};
+
+const EXTRA_COPY_BY_KEY = new Map();
+for (const picks of Object.values(EXTRA_PICKS)) {
+  for (const pick of picks) {
+    EXTRA_COPY_BY_KEY.set(stemKey(pick.fileTitle), {
+      alt: pick.alt,
+      caption: pick.caption,
+    });
+  }
+}
 
 let nextRequestAt = 0;
 let apiRequests = 0;
@@ -134,6 +190,11 @@ function normalizeFileKey(fileTitle) {
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase();
+}
+
+/** File title without its extension, for finding the same photo across fields. */
+function stemKey(fileTitle) {
+  return normalizeFileKey(fileTitle).replace(/\.[a-z0-9]+$/i, '');
 }
 
 function slugify(value) {
@@ -308,13 +369,23 @@ const REJECT_TEXT_PATTERNS = [
   [/\b(museum label|scale bar|text-heavy|infographic|screenshot)\b/i, 'text-heavy image'],
 ];
 
-function inspectRejectReason(meta, article) {
+function inspectRejectReason(meta, article, options = {}) {
   const title = cleanFileTitle(meta.fileTitle);
   const key = normalizeFileKey(meta.fileTitle);
   if (REJECT_FILE_KEYS.has(key)) return REJECT_FILE_KEYS.get(key);
   const haystack = [title, meta.description || '', (meta.categories || []).join(' ')]
     .join(' ')
     .trim();
+  const dinosaurExtra =
+    options.extra && article.category === 'dinosaurs';
+  const dinosaurPaleoart =
+    dinosaurExtra &&
+    /\b(paleoart|paleo-art|paleo illustration|artist'?s impression|life restoration|restoration|reconstruction)\b/i.test(
+      haystack,
+    ) &&
+    !/\b(svg|diagram|map|maps|chart|graph|collage|watermark|logo|logos|coat of arms|flag|flags|stamp|currency|banknote|cartoon|drawing|drawings|poster|papyrus|scroll)\b/i.test(
+      haystack,
+    );
 
   if (AI_TERMS.test(haystack)) return 'AI-generated or synthetic media';
   if (meta.restrictions) return `restrictions: ${meta.restrictions}`;
@@ -328,11 +399,14 @@ function inspectRejectReason(meta, article) {
 
   for (const [pattern, reason] of REJECT_TEXT_PATTERNS) {
     const match = haystack.match(pattern);
-    if (match) return `${reason} ("${match[0]}")`;
+    if (!match) continue;
+    if (reason === 'illustration/diagram' && dinosaurPaleoart) continue;
+    return `${reason} ("${match[0]}")`;
   }
   if (
     /\blife restorations?\b/i.test(haystack) &&
-    !/\b(museum|models?)\b/i.test(haystack)
+    !/\b(museum|models?)\b/i.test(haystack) &&
+    !dinosaurPaleoart
   ) {
     return 'life restoration illustration';
   }
@@ -434,7 +508,7 @@ function candidateFromMediaRecord(record, sourceType, article) {
   return buildCandidate(meta, sourceType, article);
 }
 
-function candidateFromSearchPage(pageRecord, article) {
+function candidateFromSearchPage(pageRecord, article, options = {}) {
   const info = pageRecord.imageinfo?.[0] ?? null;
   if (!info) return null;
   const extmetadata = info.extmetadata || {};
@@ -461,10 +535,15 @@ function candidateFromSearchPage(pageRecord, article) {
     description: textField('ImageDescription'),
     categories,
   };
-  return buildCandidate(meta, 'commons-search', article);
+  return buildCandidate(
+    meta,
+    options.sourceType || 'commons-search',
+    article,
+    options,
+  );
 }
 
-function buildCandidate(meta, sourceType, article) {
+function buildCandidate(meta, sourceType, article, options = {}) {
   const key = normalizeFileKey(meta.fileTitle);
   const candidate = {
     sourceType,
@@ -531,6 +610,7 @@ function buildCandidate(meta, sourceType, article) {
       descriptionUrl: candidate.descriptionUrl,
     },
     article,
+    options,
   );
   if (rejectReason) {
     candidate.outcome = 'fail';
@@ -602,6 +682,51 @@ async function commonsSearch(article, query) {
   writeJson(cachePath, {
     article: article.id,
     query,
+    fetchedAt: new Date().toISOString(),
+    pages,
+  });
+  return pages;
+}
+
+async function commonsTitles(article, fileTitles) {
+  const canonical = fileTitles.map((title) => canonicalFileTitle(title));
+  const cacheKey = shortHash(canonical.join('|'));
+  const cachePath = path.join(
+    SEARCH_CACHE_DIR,
+    `${article.id}-extra-titles-${cacheKey}.json`,
+  );
+  if (!REFRESH) {
+    const cached = readJson(cachePath);
+    if (cached && Array.isArray(cached.pages)) return cached.pages;
+  }
+  const url = new URL(COMMONS_API);
+  const params = {
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    maxlag: '5',
+    titles: canonical.join('|'),
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata|size|mime',
+    iiurlwidth: '1600',
+  };
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, String(value));
+  }
+  const response = await politeFetch(
+    url.toString(),
+    `commons file metadata for ${article.id}`,
+  );
+  const data = await response.json();
+  if (data?.error) {
+    throw new Error(
+      `Commons title error ${data.error.code || ''}: ${data.error.info || ''}`.trim(),
+    );
+  }
+  const pages = data?.query?.pages ?? [];
+  writeJson(cachePath, {
+    article: article.id,
+    titles: canonical,
     fetchedAt: new Date().toISOString(),
     pages,
   });
@@ -805,13 +930,18 @@ function renderModeFor(article, candidate) {
   return { mode: 'cover', background: '#000000', anchorY };
 }
 
-function buildAttributionEntry(article, candidate, renderInfo) {
+function buildAttributionEntry(
+  article,
+  candidate,
+  renderInfo,
+  fileName = `${article.id}.webp`,
+) {
   const widthNote =
     renderInfo.mode === 'contain'
       ? 'center-padded whole photo, 800x533 WebP'
       : `cropped to 800x533 WebP (quality ${Math.round(renderInfo.quality * 100)})`;
   return {
-    file: `public/media/articles/${article.id}.webp`,
+    file: `public/media/articles/${fileName}`,
     article: article.id,
     title: cleanFileTitle(candidate.fileTitle),
     author: candidate.author,
@@ -1123,6 +1253,395 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
   return { action: note.action, entry, notes: note };
 }
 
+/** Main attribution record per story (never an extra photo record). */
+function mainAttributionByArticle(entries) {
+  const map = new Map();
+  for (const entry of entries) {
+    if (!entry?.article) continue;
+    const isMain = path.basename(entry.file || '') === `${entry.article}.webp`;
+    if (isMain || !map.has(entry.article)) map.set(entry.article, entry);
+  }
+  return map;
+}
+
+async function commonsTitlesWithRetry(article, fileTitles) {
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
+    try {
+      return await commonsTitles(article, fileTitles);
+    } catch (error) {
+      if (attempt >= BACKOFF_MS.length) throw error;
+      const delay = BACKOFF_MS[attempt];
+      console.warn(
+        `Commons metadata failed for ${article.id}: ${error.message}; waiting ${delay / 1000}s`,
+      );
+      await sleep(delay);
+    }
+  }
+  return [];
+}
+
+async function commonsSearchWithRetry(article, query) {
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
+    try {
+      return await commonsSearch(article, query);
+    } catch (error) {
+      if (attempt >= BACKOFF_MS.length) throw error;
+      const delay = BACKOFF_MS[attempt];
+      console.warn(
+        `Commons search failed for ${article.id}: ${error.message}; waiting ${delay / 1000}s`,
+      );
+      await sleep(delay);
+    }
+  }
+  return [];
+}
+
+function extraQueriesFor(article) {
+  if (Array.isArray(EXTRA_MEDIA_QUERIES[article.id])) {
+    return EXTRA_MEDIA_QUERIES[article.id];
+  }
+  const title = article.title;
+  const queries = [`${title} close up`, `${title} habitat`];
+  if (article.category === 'dinosaurs') {
+    queries.push(`${title} fossil`, `${title} skeleton`);
+  } else {
+    queries.push(title);
+  }
+  return [...new Set(queries)];
+}
+
+function clampWords(words, min, max, filler) {
+  const clean = words.map((word) => String(word || '').trim()).filter(Boolean);
+  const out = clean.slice(0, max);
+  for (const word of filler) {
+    if (out.length >= min) break;
+    if (word) out.push(String(word));
+  }
+  while (out.length < min) out.push('photo');
+  return out.slice(0, max).join(' ');
+}
+
+/** Fallback extra copy from the real Commons file title when no curated copy exists. */
+function fallbackExtraCopy(article, candidate) {
+  const stem = cleanFileTitle(candidate.fileTitle)
+    .replace(/\.[a-z0-9]+$/i, '')
+    .replace(/[^A-Za-z0-9' -]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const titleWords = stem
+    .split(' ')
+    .filter((word) => word && !/^\d+$/.test(word));
+  const subject = titleWords.length > 0 ? titleWords : [article.title];
+  return {
+    alt: clampWords(['A', 'photo', 'of', ...subject], 5, 20, ['in', 'the', 'wild']),
+    caption: clampWords(subject, 3, 12, [article.title, 'photo', 'view']),
+  };
+}
+
+/**
+ * T-PHOTO1a-2: pick up to 2 extra photos for one story, dropping any slot
+ * that cannot pass every rights and safety gate. Each extra comes from a
+ * different facet (preferred pick or search query) so it never repeats the
+ * hero photo or the other extra.
+ */
+async function pickExtrasForArticle(article, packArticle, attribution, usedStems) {
+  const existing = Array.isArray(packArticle.more_photos)
+    ? packArticle.more_photos
+    : [];
+  if (existing.length >= 2) {
+    return { action: 'kept', photos: [], entries: [], notes: null };
+  }
+  const slots = 2 - existing.length;
+
+  const mainEntry = attribution.find(
+    (entry) =>
+      entry?.article === article.id &&
+      path.basename(entry.file || '') === `${article.id}.webp`,
+  );
+  if (mainEntry?.title) usedStems.add(stemKey(mainEntry.title));
+
+  const candidateLog = [];
+  const chosen = [];
+  const chosenKeys = new Set();
+  const chosenFacets = new Set();
+
+  const canUse = (candidate) => {
+    if (!candidate || candidate.outcome !== 'pass') return false;
+    if (usedStems.has(stemKey(candidate.fileTitle))) return false;
+    if (chosenKeys.has(candidate.key)) return false;
+    return true;
+  };
+
+  const preferred = (EXTRA_PICKS[article.id] || []).filter(
+    (pick) => !usedStems.has(stemKey(pick.fileTitle)),
+  );
+  if (preferred.length > 0) {
+    let pages = [];
+    try {
+      pages = await commonsTitlesWithRetry(
+        article,
+        preferred.map((pick) => pick.fileTitle),
+      );
+    } catch (error) {
+      console.warn(`Could not fetch preferred extras for ${article.id}: ${error.message}`);
+    }
+    const pageByKey = new Map(
+      pages.map((pageRecord) => [normalizeFileKey(pageRecord.title), pageRecord]),
+    );
+    for (let index = 0; index < preferred.length; index += 1) {
+      if (chosen.length >= slots) break;
+      const pick = preferred[index];
+      const page =
+        pageByKey.get(normalizeFileKey(`File:${pick.fileTitle}`)) ||
+        pageByKey.get(normalizeFileKey(pick.fileTitle));
+      if (!page) {
+        candidateLog.push({
+          sourceType: 'commons-extra',
+          fileTitle: pick.fileTitle,
+          outcome: 'fail',
+          reason: 'preferred extra file not returned by Commons',
+        });
+        continue;
+      }
+      const candidate = candidateFromSearchPage(page, article, {
+        extra: true,
+        sourceType: 'commons-extra',
+      });
+      if (!candidate) continue;
+      candidate.articleId = article.id;
+      candidate.extraFacet = `preferred-${index}`;
+      if (!canUse(candidate)) {
+        candidateLog.push({
+          sourceType: candidate.sourceType,
+          fileTitle: cleanFileTitle(candidate.fileTitle),
+          author: candidate.author,
+          license: candidate.licenseInfo?.license || '',
+          outcome: candidate.outcome,
+          reason: candidate.reason || 'duplicate or failed gate',
+        });
+        continue;
+      }
+      const curated = EXTRA_COPY_BY_KEY.get(stemKey(candidate.fileTitle));
+      candidate.extraCopy = curated || { alt: pick.alt, caption: pick.caption };
+      chosen.push(candidate);
+      chosenKeys.add(candidate.key);
+      chosenFacets.add(candidate.extraFacet);
+    }
+  }
+
+  let searchedCommons = false;
+  if (chosen.length < slots) {
+    const queries = extraQueriesFor(article);
+    for (let queryIndex = 0; queryIndex < queries.length; queryIndex += 1) {
+      if (chosen.length >= slots) break;
+      const facet = `search-${queryIndex}`;
+      if (chosenFacets.has(facet)) continue;
+      searchedCommons = true;
+      searchRequests += 1;
+      let pages = [];
+      try {
+        pages = await commonsSearchWithRetry(article, queries[queryIndex]);
+      } catch (error) {
+        console.warn(
+          `Extra search failed for ${article.id}: ${error.message}`,
+        );
+        continue;
+      }
+      const fromQuery = pages
+        .map((pageRecord) =>
+          candidateFromSearchPage(pageRecord, article, {
+            extra: true,
+            sourceType: 'commons-extra',
+          }),
+        )
+        .filter(Boolean);
+      fromQuery.forEach((candidate, index) => {
+        candidate.articleId = article.id;
+        candidate.searchRank = index;
+        candidate.searchQuery = queries[queryIndex];
+        candidate.extraFacet = facet;
+      });
+      for (const candidate of fromQuery.slice(0, 3)) {
+        candidateLog.push({
+          sourceType: candidate.sourceType,
+          fileTitle: cleanFileTitle(candidate.fileTitle),
+          author: candidate.author,
+          license: candidate.licenseInfo?.license || '',
+          outcome: candidate.outcome,
+          reason: candidate.reason,
+        });
+      }
+      const passing = fromQuery.filter(canUse);
+      const landscape = passing.filter((candidate) => preferLandscape(candidate));
+      const ranked = sortCandidates(landscape.length > 0 ? landscape : passing);
+      const pick = ranked[0];
+      if (pick) {
+        const curated = EXTRA_COPY_BY_KEY.get(stemKey(pick.fileTitle));
+        pick.extraCopy = curated || fallbackExtraCopy(article, pick);
+        chosen.push(pick);
+        chosenKeys.add(pick.key);
+        chosenFacets.add(facet);
+      }
+    }
+  }
+
+  const photos = [];
+  const entries = [];
+  let fileIndex = existing.length + 2;
+  for (const candidate of chosen) {
+    if (photos.length >= slots) break;
+    try {
+      const imageBuffer = await downloadImage(candidate, article);
+      const renderMode = renderModeFor(article, candidate);
+      const encoded = await encodePlate(imageBuffer, candidate.mime, renderMode);
+      const fileName = `${article.id}-${fileIndex}.webp`;
+      const platePath = path.join(ARTICLES_DIR, fileName);
+      fs.writeFileSync(platePath, encoded.buffer);
+      await writeThumbForPhoto(platePath);
+      const entry = buildAttributionEntry(
+        article,
+        candidate,
+        { ...renderMode, quality: encoded.quality },
+        fileName,
+      );
+      if (encoded.bytes > MAX_BYTES) {
+        entry.notes += ' Over 150 KB after quality reduction.';
+      }
+      const copy = candidate.extraCopy || fallbackExtraCopy(article, candidate);
+      photos.push({ file: fileName, alt: copy.alt, caption: copy.caption });
+      entries.push(entry);
+      candidateLog.push({
+        sourceType: candidate.sourceType,
+        fileTitle: cleanFileTitle(candidate.fileTitle),
+        author: candidate.author,
+        license: candidate.licenseInfo.license,
+        width: candidate.width,
+        height: candidate.height,
+        outcome: 'pass',
+        chosen: true,
+        reason: `chosen as extra ${fileIndex - 1} (${renderMode.mode}, quality ${encoded.quality}, ${encoded.bytes} bytes)`,
+      });
+      fileIndex += 1;
+    } catch (error) {
+      candidateLog.push({
+        sourceType: candidate.sourceType,
+        fileTitle: cleanFileTitle(candidate.fileTitle),
+        outcome: 'fail',
+        reason: `extra download/encode failed: ${error.message}`,
+      });
+    }
+  }
+
+  const note = {
+    article: article.id,
+    title: article.title,
+    pickedAt: new Date().toISOString(),
+    action: photos.length > 0 ? 'picked-extras' : 'no-extra',
+    existingExtras: existing.length,
+    chosen: photos.map((photo, index) => ({
+      file: photo.file,
+      alt: photo.alt,
+      caption: photo.caption,
+      source: entries[index]?.source || '',
+      fileTitle: entries[index]?.title || '',
+    })),
+    candidates: candidateLog.slice(0, 12),
+    searchedCommons,
+  };
+  writeJson(path.join(PHOTO_CACHE_DIR, `${article.id}-extra.json`), note);
+  return { action: note.action, photos, entries, notes: note };
+}
+
+async function runExtraMode(manifest) {
+  const articles = manifest.starter_articles;
+  ensureDir(PHOTO_CACHE_DIR);
+  ensureDir(SEARCH_CACHE_DIR);
+  ensureDir(DOWNLOAD_CACHE_DIR);
+  ensureDir(ARTICLES_DIR);
+
+  const attribution = readJson(ATTRIBUTION_PATH);
+  if (!Array.isArray(attribution)) {
+    throw new Error(`Could not read ${ATTRIBUTION_PATH}`);
+  }
+  const pack = readJson(PACK_ARTICLES_PATH);
+  const packArticles = Array.isArray(pack) ? pack : pack?.articles;
+  if (!Array.isArray(packArticles)) {
+    throw new Error(`No pack articles found in ${PACK_ARTICLES_PATH}`);
+  }
+  const packById = new Map(
+    packArticles.filter((article) => article?.id).map((article) => [article.id, article]),
+  );
+  const usedStems = new Set(
+    attribution
+      .filter((entry) => entry?.title)
+      .map((entry) => stemKey(entry.title)),
+  );
+
+  let attributionChanged = false;
+  let packChanged = false;
+  let processed = 0;
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  try {
+    for (const article of articles) {
+      if (ONLY_ID && article.id !== ONLY_ID) continue;
+      const packArticle = packById.get(article.id);
+      if (!packArticle) {
+        console.warn(`No pack article found for ${article.id}`);
+        continue;
+      }
+      processed += 1;
+      const outcome = await pickExtrasForArticle(
+        article,
+        packArticle,
+        attribution,
+        usedStems,
+      );
+      if (outcome.entries?.length) {
+        for (const entry of outcome.entries) {
+          const existingIndex = attribution.findIndex(
+            (item) => item?.file === entry.file,
+          );
+          if (existingIndex >= 0) attribution[existingIndex] = entry;
+          else attribution.push(entry);
+          attributionChanged = true;
+          if (entry.title) usedStems.add(stemKey(entry.title));
+        }
+        packArticle.more_photos = [
+          ...(Array.isArray(packArticle.more_photos)
+            ? packArticle.more_photos
+            : []),
+          ...outcome.photos,
+        ];
+        packChanged = true;
+      }
+      const label = outcome.entries?.length
+        ? outcome.entries.map((entry) => entry.title).join('; ')
+        : outcome.action;
+      console.log(`[${outcome.action.toUpperCase()}] ${article.id}: ${label}`);
+    }
+  } finally {
+    await browser.close();
+    browser = null;
+  }
+
+  if (attributionChanged) writeJson(ATTRIBUTION_PATH, attribution);
+  if (packChanged) writeJson(PACK_ARTICLES_PATH, pack);
+
+  console.log('');
+  console.log('WonderBook extra photo picker');
+  console.log(
+    `Stories processed: ${processed}, attribution updated: ${attributionChanged ? 'yes' : 'no'}, story extras updated: ${packChanged ? 'yes' : 'no'}`,
+  );
+  console.log(
+    `Network this run: ${apiRequests} requests (${searchRequests} searches, ${downloads} image downloads)`,
+  );
+  if (ONLY_ID && processed === 0) {
+    console.warn(`No story found for --only ${ONLY_ID}`);
+    process.exitCode = 1;
+  }
+}
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -1205,10 +1724,13 @@ async function main() {
   ensureDir(SEARCH_CACHE_DIR);
   ensureDir(DOWNLOAD_CACHE_DIR);
 
+  if (EXTRA_MODE) {
+    await runExtraMode(manifest);
+    return;
+  }
+
   const existingAttribution = readJson(ATTRIBUTION_PATH) || [];
-  const attributionByArticle = new Map(
-    existingAttribution.filter((entry) => entry?.article).map((entry) => [entry.article, entry]),
-  );
+  const attributionByArticle = mainAttributionByArticle(existingAttribution);
 
   browser = await chromium.launch();
   page = await browser.newPage();
@@ -1242,10 +1764,20 @@ async function main() {
   browser = null;
 
   // Rebuild attribution in manifest order so the file stays easy to diff.
+  const extrasByArticle = new Map();
+  for (const entry of existingAttribution) {
+    if (!entry?.article) continue;
+    if (path.basename(entry.file || '') === `${entry.article}.webp`) continue;
+    if (!extrasByArticle.has(entry.article)) extrasByArticle.set(entry.article, []);
+    extrasByArticle.get(entry.article).push(entry);
+  }
   const orderedAttribution = [];
   for (const article of articles) {
     const entry = attributionByArticle.get(article.id);
     if (entry) orderedAttribution.push(entry);
+    for (const extra of extrasByArticle.get(article.id) || []) {
+      orderedAttribution.push(extra);
+    }
   }
   if (!ONLY_ID) {
     writeJson(ATTRIBUTION_PATH, orderedAttribution);
