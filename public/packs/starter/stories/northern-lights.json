@@ -77,5 +77,17 @@
       "The polar rain"
     ],
     "answer": "The southern lights"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "northern-lights-2.webp",
+      "alt": "Green northern lights glow above a calm lake and dark mountains",
+      "caption": "Green lights over a calm lake"
+    },
+    {
+      "file": "northern-lights-3.webp",
+      "alt": "Green northern lights glow above a small white church and snowy hills",
+      "caption": "Northern lights above a small church"
+    }
+  ]
 }

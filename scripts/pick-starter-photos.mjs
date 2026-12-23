@@ -185,6 +185,22 @@ const REJECT_FILE_KEYS = new Map([
     'maratus mungaich jean and fred hort 3.jpg',
     'legs are cut off at the left photo edge',
   ],
+  [
+    'jpegpia13576.jpg',
+    'labeled comet-size collage with scale arrows, not a clear photo',
+  ],
+  [
+    'comet halley arc-1986-ac86-0720-4~orig.jpg',
+    'second shot of the hero scene from the same night',
+  ],
+  [
+    'comet neowise (16 july 2020) 1 (50121426166).jpg',
+    "different comet (NEOWISE), not Halley's Comet",
+  ],
+  [
+    'comet halley by pioneer 12 118532main ac86-0107-5.jpg',
+    'pixelated false-color heat image, not clear for kids',
+  ],
 ]);
 
 /**
@@ -408,7 +424,7 @@ const EXTRA_PICKS = {
   axolotl: [
     {
       fileTitle: 'Lake Xochimilco in Southern Mexico.jpg',
-      alt: 'Lake Xochimilco in Southern Mexico with green trees and water',
+      alt: 'Lake Xochimilco in Mexico City with green trees and water',
       caption: 'Lake Xochimilco in Mexico',
     },
     {
@@ -616,6 +632,16 @@ const EXTRA_MEDIA_QUERIES = {
     'Emperor penguin jumping',
     'Emperor penguin chick',
     'Emperor penguin',
+  ],
+  'halleys-comet': [
+    'Giotto Halley nucleus',
+    'Halley comet 1986',
+    "Halley's Comet",
+  ],
+  'northern-lights': [
+    'Aurora borealis Iceland',
+    'Northern lights over lake',
+    'Aurora borealis',
   ],
 };
 
@@ -995,6 +1021,15 @@ function inspectRejectReason(meta, article, options = {}) {
     /black.and.white|monochrome/i.test(haystack)
   ) {
     return 'black and white photo';
+  }
+  if (article.id === 'halleys-comet' && /\bneowise\b/i.test(haystack)) {
+    return "different comet (NEOWISE), not Halley's Comet";
+  }
+  if (
+    article.id === 'northern-lights' &&
+    !/aurora|northern lights|polar light/i.test(haystack)
+  ) {
+    return 'does not show northern lights';
   }
   if (article.id === 'ancient-olympiad' && /nude|vase/i.test(haystack)) {
     return 'unsafe angle for ancient olympics';

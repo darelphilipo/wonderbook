@@ -130,7 +130,7 @@
       "title": "Emperor Penguin",
       "hook": "A dad stands still for two months to keep one egg warm.",
       "habitat": "Antarctic ice",
-      "photoAlt": "Two adult emperor penguins and a fluffy gray chick standing on snow",
+      "photoAlt": "Two adult emperor penguins on snow and ice",
       "chunk_headings": [
         "Coldest home",
         "Standing guard",
@@ -248,7 +248,7 @@
       "title": "Cheetah",
       "hook": "Why does a cheetah need a long tail?",
       "habitat": "African grasslands",
-      "photoAlt": "A cheetah standing in dry grass with dark spots and tear lines",
+      "photoAlt": "A cheetah resting in the grass with its head up",
       "chunk_headings": [
         "Built for speed",
         "A short chase",
@@ -701,7 +701,7 @@
       "more_photos": [
         {
           "file": "axolotl-2.webp",
-          "alt": "Lake Xochimilco in Southern Mexico with green trees and water",
+          "alt": "Lake Xochimilco in Mexico City with green trees and water",
           "caption": "Lake Xochimilco in Mexico"
         },
         {
@@ -2697,7 +2697,19 @@
         "space food",
         "gravity"
       ],
-      "photoFocus": "70% 50%"
+      "photoFocus": "70% 50%",
+      "more_photos": [
+        {
+          "file": "astronaut-life-2.webp",
+          "alt": "A gloved hand holds bags of small seeds in clear dishes",
+          "caption": "Small seed samples in clear dishes"
+        },
+        {
+          "file": "astronaut-life-3.webp",
+          "alt": "An astronaut leans inside a station module beside equipment",
+          "caption": "Astronaut works on station equipment"
+        }
+      ]
     },
     {
       "id": "halleys-comet",
@@ -2803,7 +2815,19 @@
         "ice",
         "space"
       ],
-      "photoFocus": "35% 45%"
+      "photoFocus": "35% 45%",
+      "more_photos": [
+        {
+          "file": "halleys-comet-2.webp",
+          "alt": "A bright comet glows with a long tail among stars",
+          "caption": "Bright comet with a long tail"
+        },
+        {
+          "file": "halleys-comet-3.webp",
+          "alt": "Comet Halley shines with a long tail across a purple star field",
+          "caption": "Comet Halley with a long tail"
+        }
+      ]
     },
     {
       "id": "northern-lights",
@@ -2912,7 +2936,19 @@
         "arctic",
         "sun storm"
       ],
-      "photoFocus": "50% 35%"
+      "photoFocus": "50% 35%",
+      "more_photos": [
+        {
+          "file": "northern-lights-2.webp",
+          "alt": "Green northern lights glow above a calm lake and dark mountains",
+          "caption": "Green lights over a calm lake"
+        },
+        {
+          "file": "northern-lights-3.webp",
+          "alt": "Green northern lights glow above a small white church and snowy hills",
+          "caption": "Northern lights above a small church"
+        }
+      ]
     },
     {
       "id": "black-holes",

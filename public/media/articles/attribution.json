@@ -1340,5 +1340,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Maratus_mungaich_by_Jean_Hort.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/astronaut-life-2.webp",
+    "article": "astronaut-life",
+    "title": "Plant Habitat-04 (PH-04) Pepper Seed Planting (KSC-20210408-PH-ILW01 0003).jpg",
+    "author": "NASA Kennedy Space Center / NASA/Isaac Watson",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Plant_Habitat-04_(PH-04)_Pepper_Seed_Planting_(KSC-20210408-PH-ILW01_0003).jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/astronaut-life-3.webp",
+    "article": "astronaut-life",
+    "title": "Astronaut Woody Hoburg replaces life support system components (iss069e009909).jpg",
+    "author": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Astronaut_Woody_Hoburg_replaces_life_support_system_components_(iss069e009909).jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/halleys-comet-2.webp",
+    "article": "halleys-comet",
+    "title": "Halleys Comet 01 10 1986.jpg",
+    "author": "Doug West",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Halleys_Comet_01_10_1986.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/halleys-comet-3.webp",
+    "article": "halleys-comet",
+    "title": "Lspn comet halley.jpg",
+    "author": "NASA/W. Liller",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Lspn_comet_halley.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 54), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/northern-lights-2.webp",
+    "article": "northern-lights",
+    "title": "039 Northern lights over Mývatn (Iceland) Photo by Giles Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:039_Northern_lights_over_M%C3%BDvatn_(Iceland)_Photo_by_Giles_Laurent.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/northern-lights-3.webp",
+    "article": "northern-lights",
+    "title": "Church of light.jpg",
+    "author": "AstroAnthony",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_of_light.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
