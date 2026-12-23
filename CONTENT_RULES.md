@@ -27,19 +27,20 @@ This document is the build-time contract for `T14a` (Starter Pack, at least 15 s
 | Field | Audience | Target Length | Readability Target | Style Rules |
 | :--- | :--- | :--- | :--- | :--- |
 | `hook` | Both | 6–14 words | Grade 2–4 | One vivid sentence that makes a kid tap. |
-| `body` (`explorer`) | Ages 6–8 | 110–160 words | Flesch-Kincaid Grade 2.0–4.5 | Short sentences (max ~14 words), one idea per sentence, concrete everyday words. |
+| `body` (`explorer`) | Ages 6–8 | 110–160 words | Flesch-Kincaid Grade 2.0–4.5 | Short sentences (aim for 14 words, never over 18), units spelled out (`8 meters`, not `8 m`), big numbers rounded in words a kid can say, one idea per sentence, concrete everyday words. |
 | `scholarBody` (`scholar`) | Ages 9–12 | 200–320 words | Flesch-Kincaid Grade 5.0–7.5 | Richer vocabulary, mechanisms ("how" and "why"), real measurements and dates. |
 | `at_a_glance` | Both | 3–4 key-value pairs | Scannable | Short labels (`Size`, `Speed`, `Habitat`, `Age`, `Distance`) + crisp values. |
 | `word_to_know` | Both | 1 to 3 terms, each with a 1-sentence definition | Grade 3–5 | Teach a cool science/history word used in the story. A special word is welcome when it is worth learning, but it is explained in plain words the first time it appears and listed in `word_to_know` (at most 3 per story); swap it for a plain word only when it teaches nothing. |
 | `mystery` | Both | 1–2 sentences (20–40 words) | Grade 3–6 | *"Still a mystery!"*, one real question scientists or historians still haven't solved. |
-| `quiz` | Both | 3 multiple-choice questions (2 only when the source is thin) | Grade 3–6 | 3 choices, 1 correct answer, plus a gentle 1-sentence explanation for wrong picks. |
+| `quiz` | Both | 3 multiple-choice questions (2 only when the source is thin) | Grade 3–6 | 3 choices of about the same length and style, 1 correct answer (never the longest one by far), plus a gentle 1-sentence explanation for wrong picks. |
 | `chunk_headings` | Both | 3 headings, 2–4 words each | Grade 2–4 | Exactly 3 short headings (for example `What is it?`, `How does it work?`, `Wow!`); `body` and `scholarBody` each split into 3 paragraphs by a blank line, one per heading. |
-| `size_it_up` | Both | 1 sentence (8–20 words) | Grade 2–5 | Compare a size, speed, weight or age with something a kid knows (a school bus, a classroom, a car). |
+| `size_it_up` | Both | 1 sentence (8–20 words) | Grade 2–5 | A true comparison with something a kid knows, or a fun loose fact about time or age. Check the math (a baby elephant is not as heavy as a small car). Say `parked in a row` for buses, never `stacked`. No Latin species names. |
 | `weird_but_true` | Both | 1 sentence (10–25 words) | Grade 3–6 | The most surprising true fact in the source. |
 | `guess` | Both | 1 question, 3 choices, 1 answer | Grade 3–6 | `{ question, choices: [3 strings], answer }`, asked before reading; the answer is in `body`. |
 
 **Story part notes:**
-- Write `hook` as a question when it fits (`Why does a shark never stop swimming?`).
+- Write every `hook` as a question (`Why does a shark never stop swimming?`), because Keep exploring cards only show questions. The answer is in `body`, and it is not the same question as `guess` or `quiz`.
+- `weird_but_true` must be new to the kid: never something already in `hook`, `body`, `scholarBody`, `facts` or `size_it_up`, and never grown-up trivia like a journal cover.
 - A quiz or guess may only use a hard word the story has already explained.
 - Every number in `chunk_headings`, `size_it_up`, `weird_but_true` and `guess` must be in the cached source.
 - These 4 parts are required for stories in `public/packs/starter/articles.json`; the 12 bundled Starter stories may skip them.
@@ -127,7 +128,7 @@ Try candidates in this order and take the first one that passes every rights and
 **Quality rules (relaxed, use judgment):**
 - **Any shape:** landscape is best. A portrait or square photo may be cropped to `800x533` when the whole subject stays in frame, or shown whole on a filled background: black for space, a blurred copy of the same photo for everything else, or the photo's own edge color when its edges are one plain color. Plain parchment bars are not allowed. An animal or dinosaur photo wider than 1.6 is always shown whole, never cut at the sides. Never stretch a photo or cut off part of the subject.
 - **Heads and Tops Stay In:** After cropping, an animal's head (and a person's face) and the top of a building or statue never touch or cross the photo edge. If a center crop cuts them, move the crop up; if that is not enough, pad the photo or pick another one. The contact sheet flags any plate that breaks this.
-- **Look Before You Keep:** Open the finished photo and answer all of these. A kid can tell what it is at thumbnail size. The whole subject is in, with a little space around the nose, tail and feet. Nothing crosses or hides it (bars, glass glare, signs, people). No other animal or model sits right behind its head. It is bright and sharp. The alt says only what you can see. One `no` means try the next photo; when none passes, keep the old one. Read the alt next to the picture and check the pose (standing or lying), how many animals, any baby, and the place; a file title can be wrong about a place, so check it against the story sources.
+- **Look Before You Keep:** Open the finished photo and answer all of these. A kid can tell what it is at thumbnail size. The whole subject is in, with a little space around the nose, tail and feet. Nothing crosses or hides it (bars, glass glare, signs, people). No other animal or model sits right behind its head. It is bright and sharp. The alt says only what you can see. One `no` means try the next photo; when none passes, keep the old one. Read the alt next to the picture and check the pose (standing or lying), how many animals, any baby, and the place; a file title can be wrong about a place, so check it against the story sources. Write each alt only after opening that photo, one at a time, never for a batch from file titles. The one main thing in the photo must be what the story is about, not a building, railing or fog in front of it. Pictures with words, arrows or several panels are never kept. A place on another world is only used when the source page names that same place.
 - **Round space objects:** planets, moons and stars are center-padded onto black, never cropped.
 - **Size:** hero source `>= 800px` wide preferred, `>= 640px` allowed; gallery photos `>= 640px`. Never upscale more than 1.25x.
 - **Black and white:** fine when the photo is clear (history photos, early flight, Apollo).

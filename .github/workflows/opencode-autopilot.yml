@@ -89,10 +89,15 @@ jobs:
             SUBJECT=$(git log -1 --format=%s FETCH_HEAD)
             if echo "$SUBJECT" | grep -q "checkpoint ${RUN_NO} (build=pass, e2e=pass)"; then
               git diff --binary FETCH_HEAD~1 FETCH_HEAD -- . ':!RUN_LOG.md' ':!.autopilot/state.json' ':!.autopilot/LAST_RUN_DIGEST.md' ':!.github/workflows' > /tmp/checkpoint.patch
+              TASKS_CHANGED=""
+              if ! git apply --check /tmp/checkpoint.patch 2>/dev/null; then
+                git diff --binary FETCH_HEAD~1 FETCH_HEAD -- . ':!RUN_LOG.md' ':!.autopilot/state.json' ':!.autopilot/LAST_RUN_DIGEST.md' ':!.github/workflows' ':!TASKS.md' > /tmp/checkpoint.patch
+                TASKS_CHANGED="TASKS.md changed on main since then, so its notes were not restored: read them with git show FETCH_HEAD:TASKS.md and update the Handoff line. "
+              fi
               if [ -s /tmp/checkpoint.patch ] && git apply --check /tmp/checkpoint.patch && git apply /tmp/checkpoint.patch; then
                 [ -f package-lock.json ] && npm ci --no-audit --no-fund > /dev/null 2>&1 || true
                 echo "Resumed checkpoint from run ${RUN_NO}:"; git status --short
-                NOTE="RESUME FIRST: run ${RUN_NO} timed out after build and smoke passed, and its unfinished work is already in your working tree (see git status and git diff). Do NOT start over or pick a new task. Check what that task still needs, finish it, run npm run build, npm run typecheck and only the touched spec(s), then update TASKS.md and CONTEXT.md as usual."
+                NOTE="${TASKS_CHANGED}RESUME FIRST: run ${RUN_NO} timed out after build and smoke passed, and its unfinished work is already in your working tree (see git status and git diff). Do NOT start over or pick a new task. Check what that task still needs, finish it, run npm run build, npm run typecheck and only the touched spec(s), then update TASKS.md and CONTEXT.md as usual."
               else
                 echo "Checkpoint from run ${RUN_NO} no longer applies cleanly; starting fresh."
               fi
