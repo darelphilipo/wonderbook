@@ -1521,6 +1521,18 @@
         "arctic",
         "ice",
         "horn"
+      ],
+      "more_photos": [
+        {
+          "file": "narwhal-2.webp",
+          "alt": "Two narwhals lift their speckled tails high beside floating sea ice",
+          "caption": "Narwhal tails beside the ice"
+        },
+        {
+          "file": "narwhal-3.webp",
+          "alt": "A narwhal swims below dark blue water seen from above",
+          "caption": "A narwhal seen from above"
+        }
       ]
     },
     {
@@ -1628,6 +1640,18 @@
         "beetle",
         "bug",
         "insect"
+      ],
+      "more_photos": [
+        {
+          "file": "firefly-glow-2.webp",
+          "alt": "A firefly rests on a green leaf with its tail glowing yellow",
+          "caption": "A firefly lights up its tail"
+        },
+        {
+          "file": "firefly-glow-3.webp",
+          "alt": "A firefly with orange wings spreads feathery antennae on a leaf",
+          "caption": "A firefly with feathery antennae"
+        }
       ]
     },
     {
@@ -1733,6 +1757,18 @@
         "eyes",
         "tiny",
         "hunter"
+      ],
+      "more_photos": [
+        {
+          "file": "jumping-spider-2.webp",
+          "alt": "A small gray jumping spider peers forward from the tip of a dry leaf",
+          "caption": "A jumping spider on a dry leaf"
+        },
+        {
+          "file": "jumping-spider-3.webp",
+          "alt": "A colorful peacock spider climbs a thin green stem",
+          "caption": "A peacock spider on a stem"
+        }
       ]
     },
     {
@@ -1837,6 +1873,18 @@
         "planet",
         "ice",
         "solar system"
+      ],
+      "more_photos": [
+        {
+          "file": "saturn-rings-2.webp",
+          "alt": "Saturn's bright rings circle the planet with a dark shadow across them",
+          "caption": "Saturn's rings seen from above"
+        },
+        {
+          "file": "saturn-rings-3.webp",
+          "alt": "The dark disk of Saturn backlights its thin glowing rings",
+          "caption": "Saturn blocks the Sun behind its rings"
+        }
       ]
     },
     {
@@ -1942,7 +1990,19 @@
         "armstrong",
         "footprint"
       ],
-      "photoFocus": "60% 65%"
+      "photoFocus": "60% 65%",
+      "more_photos": [
+        {
+          "file": "moon-footprints-2.webp",
+          "alt": "An astronaut walks on the gray Moon toward the lunar module and a flag",
+          "caption": "Walking on the Moon"
+        },
+        {
+          "file": "moon-footprints-3.webp",
+          "alt": "The Apollo 11 lunar module flies above the gray Moon with Earth in the black sky",
+          "caption": "The lunar module above the Moon"
+        }
+      ]
     },
     {
       "id": "olympus-mons",
@@ -2046,6 +2106,18 @@
         "mountain",
         "tallest",
         "red planet"
+      ],
+      "more_photos": [
+        {
+          "file": "olympus-mons-2.webp",
+          "alt": "A dusty tan ridge of Olympus Mons rises under a pale sky",
+          "caption": "Dusty slopes of Olympus Mons"
+        },
+        {
+          "file": "olympus-mons-3.webp",
+          "alt": "A black and white view of the huge volcano Olympus Mons from space",
+          "caption": "Olympus Mons seen by Mariner 9"
+        }
       ]
     },
     {
@@ -2152,7 +2224,19 @@
         "curiosity",
         "perseverance"
       ],
-      "photoFocus": "70% 60%"
+      "photoFocus": "70% 60%",
+      "more_photos": [
+        {
+          "file": "mars-rovers-2.webp",
+          "alt": "A small helicopter with two wide rotors rests on dusty red Mars rocks",
+          "caption": "Ingenuity helicopter on Mars"
+        },
+        {
+          "file": "mars-rovers-3.webp",
+          "alt": "A close-up shows the small helicopter with folded rotors and thin legs on red dirt",
+          "caption": "A closer look at Ingenuity"
+        }
+      ]
     },
     {
       "id": "solar-eclipse",
@@ -2262,6 +2346,18 @@
         "moon",
         "shadow",
         "dark sky"
+      ],
+      "more_photos": [
+        {
+          "file": "solar-eclipse-2.webp",
+          "alt": "A bright point of sunlight shines from behind the dark Moon during an eclipse",
+          "caption": "The diamond ring at totality"
+        },
+        {
+          "file": "solar-eclipse-3.webp",
+          "alt": "A dark round shadow from the Moon covers part of Earth seen from space",
+          "caption": "The Moon's shadow on Earth from space"
+        }
       ]
     },
     {
@@ -2367,6 +2463,18 @@
         "storm",
         "biggest planet",
         "planet"
+      ],
+      "more_photos": [
+        {
+          "file": "jupiter-red-spot-2.webp",
+          "alt": "Jupiter shows its swirling clouds and the Great Red Spot near the top",
+          "caption": "Jupiter and the Great Red Spot"
+        },
+        {
+          "file": "jupiter-red-spot-3.webp",
+          "alt": "Jupiter's tan and white cloud bands swirl around the Great Red Spot",
+          "caption": "Swirling clouds around the Great Red Spot"
+        }
       ]
     },
     {
@@ -2472,6 +2580,18 @@
         "planet",
         "ice giant",
         "blue planet"
+      ],
+      "more_photos": [
+        {
+          "file": "neptune-diamond-rain-2.webp",
+          "alt": "The blue curve of Neptune fills the corner below its moon Triton",
+          "caption": "Neptune and its moon Triton"
+        },
+        {
+          "file": "neptune-diamond-rain-3.webp",
+          "alt": "A pale storm swirls inside a dark blue patch on Neptune",
+          "caption": "A storm swirls on Neptune"
+        }
       ]
     },
     {

@@ -83,5 +83,17 @@
       "The corona"
     ],
     "answer": "The corona"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "solar-eclipse-2.webp",
+      "alt": "A bright point of sunlight shines from behind the dark Moon during an eclipse",
+      "caption": "The diamond ring at totality"
+    },
+    {
+      "file": "solar-eclipse-3.webp",
+      "alt": "A dark round shadow from the Moon covers part of Earth seen from space",
+      "caption": "The Moon's shadow on Earth from space"
+    }
+  ]
 }

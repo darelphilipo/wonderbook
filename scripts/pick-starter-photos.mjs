@@ -151,6 +151,40 @@ const REJECT_FILE_KEYS = new Map([
     'giant squid paper - animals exhibition, british library.jpg',
     'museum display with a text label, not a squid photo',
   ],
+  [
+    'narwhal tusk tubule.jpg',
+    'microscope close-up of a tusk opening, not clear for kids',
+  ],
+  [
+    'ice in the kane basin, greenland (modis 2019-06-03).jpg',
+    'satellite ice image, does not show a narwhal',
+  ],
+  [
+    'martian impact crater karzok based on day themis.png',
+    'labeled crater map with an inset globe, not a clear photo',
+  ],
+  [
+    'calderas of olympus mons based on themis day ir.png',
+    'labeled caldera map with an inset globe, not a clear photo',
+  ],
+  [
+    'close-up of jupiter’s great red spot (december 2023 to march 2024) (heic2412a).jpg',
+    'labeled eight-panel montage with text',
+  ],
+  ['aldrin apollo 11 original.jpg', 'helmet top touches the photo edge'],
+  [
+    'apollo 11 lunar module cropped and shaded.jpg',
+    'cropped and shaded edit with the module cut off at the bottom',
+  ],
+  [
+    "ingenuity on perseverance rover's belly.jpg",
+    'black frame edges and the folded helicopter is hard to see',
+  ],
+  ['neptune full.jpg', 'same full-disk view as the hero photo'],
+  [
+    'maratus mungaich jean and fred hort 3.jpg',
+    'legs are cut off at the left photo edge',
+  ],
 ]);
 
 /**
@@ -445,6 +479,131 @@ const EXTRA_PICKS = {
       fileTitle: 'Mimic Octopus3.jpg',
       alt: 'A brown mimic octopus rests its arms on the sandy sea floor',
       caption: 'Mimic octopus resting on the sand',
+    },
+  ],
+  narwhal: [
+    {
+      fileTitle: 'Narwhal tail above surface.jpg',
+      alt: 'Two narwhals lift their speckled tails high beside floating sea ice',
+      caption: 'Narwhal tails beside the ice',
+    },
+    {
+      fileTitle: 'Нарвал в Арктике.jpg',
+      alt: 'A narwhal swims below dark blue water seen from above',
+      caption: 'A narwhal seen from above',
+    },
+  ],
+  'firefly-glow': [
+    {
+      fileTitle: '202505 黑翅螢發光特寫 01.jpg',
+      alt: 'A firefly rests on a green leaf with its tail glowing yellow',
+      caption: 'A firefly lights up its tail',
+    },
+    {
+      fileTitle: 'Firefly, Cladodes sp., Lampyridae with fan like antenna.jpg',
+      alt: 'A firefly with orange wings spreads feathery antennae on a leaf',
+      caption: 'A firefly with feathery antennae',
+    },
+  ],
+  'jumping-spider': [
+    {
+      fileTitle: 'Maratus speculifer - Flickr - jeans Photos.jpg',
+      alt: 'A small gray jumping spider peers forward from the tip of a dry leaf',
+      caption: 'A jumping spider on a dry leaf',
+    },
+    {
+      fileTitle: 'Maratus mungaich by Jean Hort.jpg',
+      alt: 'A colorful peacock spider climbs a thin green stem',
+      caption: 'A peacock spider on a stem',
+    },
+  ],
+  'saturn-rings': [
+    {
+      fileTitle:
+        'Top view of the rings of Saturn by Cassini - October 10, 2013.jpg',
+      alt: "Saturn's bright rings circle the planet with a dark shadow across them",
+      caption: "Saturn's rings seen from above",
+    },
+    {
+      fileTitle: 'Saturn eclipse.jpg',
+      alt: 'The dark disk of Saturn backlights its thin glowing rings',
+      caption: 'Saturn blocks the Sun behind its rings',
+    },
+  ],
+  'moon-footprints': [
+    {
+      fileTitle: 'Aldrin Looks Back at Tranquility Base - GPN-2000-001102.jpg',
+      alt: 'An astronaut walks on the gray Moon toward the lunar module and a flag',
+      caption: 'Walking on the Moon',
+    },
+    {
+      fileTitle: 'Apollo 11 lunar module.jpg',
+      alt: 'The Apollo 11 lunar module flies above the gray Moon with Earth in the black sky',
+      caption: 'The lunar module above the Moon',
+    },
+  ],
+  'olympus-mons': [
+    {
+      fileTitle: 'Layers in a Scarp on Olympus Mons on Mars (43112638185).jpg',
+      alt: 'A dusty tan ridge of Olympus Mons rises under a pale sky',
+      caption: 'Dusty slopes of Olympus Mons',
+    },
+    {
+      fileTitle: 'Mariner 9 - Olympus Mons (26148888017).png',
+      alt: 'A black and white view of the huge volcano Olympus Mons from space',
+      caption: 'Olympus Mons seen by Mariner 9',
+    },
+  ],
+  'mars-rovers': [
+    {
+      fileTitle:
+        "NASA's Ingenuity helicopter on Mars by Perseverance Mastcam-Z, Sol 768 (53475637956).jpg",
+      alt: 'A small helicopter with two wide rotors rests on dusty red Mars rocks',
+      caption: 'Ingenuity helicopter on Mars',
+    },
+    {
+      fileTitle: 'Mastcam-Z Gives Ingenuity a Close-up.jpg',
+      alt: 'A close-up shows the small helicopter with folded rotors and thin legs on red dirt',
+      caption: 'A closer look at Ingenuity',
+    },
+  ],
+  'solar-eclipse': [
+    {
+      fileTitle: 'Diamond ring of a total solar eclipse.jpg',
+      alt: 'A bright point of sunlight shines from behind the dark Moon during an eclipse',
+      caption: 'The diamond ring at totality',
+    },
+    {
+      fileTitle: 'Solar eclipse from space 29 Mar 2006.jpg',
+      alt: "A dark round shadow from the Moon covers part of Earth seen from space",
+      caption: "The Moon's shadow on Earth from space",
+    },
+  ],
+  'jupiter-red-spot': [
+    {
+      fileTitle: 'Great Red Spot of Jupiter.jpg',
+      alt: 'Jupiter shows its swirling clouds and the Great Red Spot near the top',
+      caption: 'Jupiter and the Great Red Spot',
+    },
+    {
+      fileTitle:
+        'An Ancient Storm in the Jovian Atmosphere - GPN-2000-000910.jpg',
+      alt: "Jupiter's tan and white cloud bands swirl around the Great Red Spot",
+      caption: 'Swirling clouds around the Great Red Spot',
+    },
+  ],
+  'neptune-diamond-rain': [
+    {
+      fileTitle:
+        "Composite Image - Neptune and Triton - Nasa's Voyager 2 - 1989 (52381110506).png",
+      alt: 'The blue curve of Neptune fills the corner below its moon Triton',
+      caption: 'Neptune and its moon Triton',
+    },
+    {
+      fileTitle:
+        "Vortex on Neptune - Nasa's Voyager 2 - 1989 (52380678431).png",
+      alt: 'A pale storm swirls inside a dark blue patch on Neptune',
+      caption: 'A storm swirls on Neptune',
     },
   ],
 };

@@ -77,5 +77,17 @@
       "Green"
     ],
     "answer": "Red"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "jupiter-red-spot-2.webp",
+      "alt": "Jupiter shows its swirling clouds and the Great Red Spot near the top",
+      "caption": "Jupiter and the Great Red Spot"
+    },
+    {
+      "file": "jupiter-red-spot-3.webp",
+      "alt": "Jupiter's tan and white cloud bands swirl around the Great Red Spot",
+      "caption": "Swirling clouds around the Great Red Spot"
+    }
+  ]
 }

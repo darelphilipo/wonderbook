@@ -6158,11 +6158,12 @@ test.describe('WonderBook explore feature', () => {
     // A story without extra photos shows no strip.
     await page.goBack();
     await expect(reader).toBeHidden();
-    const narwhal = FULL_STORIES.find(
-      (article) => article.id === 'narwhal',
+    const noExtras = FULL_STORIES.find(
+      (article) => article.id === 'dogs',
     )!;
-    await page.locator('[data-article-open="narwhal"]').click();
-    const otherReader = page.getByRole('dialog', { name: narwhal.title });
+    expect(noExtras.more_photos ?? []).toHaveLength(0);
+    await page.locator('[data-article-open="dogs"]').click();
+    const otherReader = page.getByRole('dialog', { name: noExtras.title });
     await expect(otherReader).toBeVisible();
     await expect(otherReader.locator('[data-reader-more-photos]')).toHaveCount(
       0,

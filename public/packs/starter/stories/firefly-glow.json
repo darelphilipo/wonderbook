@@ -77,5 +77,17 @@
       "To help them see"
     ],
     "answer": "To find a mate"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "firefly-glow-2.webp",
+      "alt": "A firefly rests on a green leaf with its tail glowing yellow",
+      "caption": "A firefly lights up its tail"
+    },
+    {
+      "file": "firefly-glow-3.webp",
+      "alt": "A firefly with orange wings spreads feathery antennae on a leaf",
+      "caption": "A firefly with feathery antennae"
+    }
+  ]
 }

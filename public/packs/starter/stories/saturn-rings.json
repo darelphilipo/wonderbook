@@ -77,5 +77,17 @@
       "About 10 cm thick"
     ],
     "answer": "About 10 m thick"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "saturn-rings-2.webp",
+      "alt": "Saturn's bright rings circle the planet with a dark shadow across them",
+      "caption": "Saturn's rings seen from above"
+    },
+    {
+      "file": "saturn-rings-3.webp",
+      "alt": "The dark disk of Saturn backlights its thin glowing rings",
+      "caption": "Saturn blocks the Sun behind its rings"
+    }
+  ]
 }

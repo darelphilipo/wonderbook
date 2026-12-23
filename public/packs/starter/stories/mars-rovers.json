@@ -77,5 +77,17 @@
       "Olympus Mons"
     ],
     "answer": "Jezero Crater"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "mars-rovers-2.webp",
+      "alt": "A small helicopter with two wide rotors rests on dusty red Mars rocks",
+      "caption": "Ingenuity helicopter on Mars"
+    },
+    {
+      "file": "mars-rovers-3.webp",
+      "alt": "A close-up shows the small helicopter with folded rotors and thin legs on red dirt",
+      "caption": "A closer look at Ingenuity"
+    }
+  ]
 }
