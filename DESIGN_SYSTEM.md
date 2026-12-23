@@ -114,7 +114,7 @@
 - **Always Show the Next Step:** Every not-yet badge shows a small, reachable goal (`3 more stories to go`). Never show padlocks, prices or buy prompts on badges.
 - **No Pressure:** No countdowns, no daily goals that can be failed, no comparing with other kids or siblings, no leaderboards.
 - **Reminders Live Inside the App:** Encouragement appears when the kid opens the app or finishes something. No push notifications, no messages outside the app.
-- **Celebrate Once, Then Get Out of the Way:** A badge celebration plays once, closes with one tap and never blocks reading. One Rex per celebration (section 7).
+- **Celebrate Once, Then Get Out of the Way:** A badge celebration plays once, closes with one tap and never blocks reading. It shows right after the tap that earned it, over the same screen. It waits only while the kid is drawing or a pop-up is open. One Rex per celebration (section 7).
 - **Respect the Grown-Up's Limits:** Rewards never encourage going past the Screen-Time Timer. The Time's Up card shows today's wins, not a reason to keep going.
 
 ## 11. Fit & Alignment Rules (Every Size)
