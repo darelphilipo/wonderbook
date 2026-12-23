@@ -1507,9 +1507,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(c.width).toBeGreaterThanOrEqual(340);
       expect(c.height).toBeGreaterThanOrEqual(240);
       expect(t.y).toBeGreaterThanOrEqual(c.y + c.height);
-      // The paper takes more than 55% of the screen, and the tools stay compact
-      // with the two action rows required by T-POLISH18.
-      expect(c.height / v.height).toBeGreaterThan(0.55);
+      // T-FIX60: the page stays tall but is shorter than before so the action
+      // row above it, the colors and the sizes and tools clear the bottom bar.
+      expect(c.height).toBeGreaterThanOrEqual(260);
+      expect(c.height).toBeLessThanOrEqual(v.height * 0.55);
       expect(t.height).toBeLessThanOrEqual(380);
       // T-POLISH18: the five actions sit in two rows (Undo + New page,
       // then Fact card, Stamps and My saves).
@@ -1618,6 +1619,147 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const rows = await colorRows();
     expect(rows.reduce((sum, count) => sum + count, 0)).toBe(6);
     expect(rows.every((count) => count > 1)).toBe(true);
+  });
+
+  test('Undo + New page sit above the page and phone tools clear the bottom bar (T-FIX60)', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+
+    if (testInfo.project.name !== 'phone') {
+      // Tablet keeps the left tool rail with Undo and New page inside it.
+      const canvasBox = await page
+        .locator('[data-notebook-canvas]')
+        .boundingBox();
+      const undoBox = await page.locator('[data-notebook-undo]').boundingBox();
+      const toolsBox = await page.locator('[data-notebook-tools]').boundingBox();
+      expect(canvasBox).not.toBeNull();
+      expect(undoBox).not.toBeNull();
+      expect(toolsBox).not.toBeNull();
+      expect(undoBox!.x + undoBox!.width).toBeLessThanOrEqual(canvasBox!.x);
+      expect(toolsBox!.x + toolsBox!.width).toBeLessThanOrEqual(canvasBox!.x);
+      return;
+    }
+
+    const viewports = [
+      { width: 360, height: 740, showSizes: false },
+      { width: 390, height: 844, showSizes: true },
+      { width: 412, height: 915, showSizes: true },
+    ];
+
+    for (const viewport of viewports) {
+      await page.setViewportSize({
+        width: viewport.width,
+        height: viewport.height,
+      });
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, 0));
+
+      const box = (selector: string) =>
+        page.locator(selector).evaluate((node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            top: rect.top,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height,
+          };
+        });
+
+      const [scrollY, tabbar, topActions, undo, newPage, canvas, colors, sizes, tools] =
+        await Promise.all([
+          page.evaluate(() => window.scrollY),
+          box('.tabbar'),
+          box('[data-notebook-actions-top]'),
+          box('[data-notebook-undo]'),
+          box('[data-notebook-new]'),
+          box('[data-notebook-canvas]'),
+          box('[data-notebook-colors]'),
+          box('[data-notebook-brushes]'),
+          box('[data-notebook-tool-group]'),
+        ]);
+
+      // No scrolling was needed to see the required controls.
+      expect(scrollY).toBe(0);
+      const barTop = tabbar.top;
+
+      // Undo and New page share one row right above the page.
+      expect(undo.top).toBe(newPage.top);
+      expect(undo.height).toBeGreaterThanOrEqual(56);
+      expect(newPage.height).toBeGreaterThanOrEqual(56);
+      expect(topActions.top).toBeGreaterThanOrEqual(0);
+      expect(topActions.bottom).toBeLessThanOrEqual(barTop);
+      expect(canvas.top).toBeGreaterThanOrEqual(topActions.bottom);
+      expect(canvas.top - topActions.bottom).toBeLessThanOrEqual(16);
+
+      // The page, colors, and (on 390 and 412) sizes and tools clear the bar.
+      expect(canvas.height).toBeGreaterThanOrEqual(260);
+      expect(canvas.bottom).toBeLessThanOrEqual(barTop);
+      expect(colors.top).toBeGreaterThanOrEqual(canvas.bottom);
+      expect(colors.bottom).toBeLessThanOrEqual(barTop);
+      if (viewport.showSizes) {
+        expect(sizes.bottom).toBeLessThanOrEqual(barTop);
+        expect(tools.bottom).toBeLessThanOrEqual(barTop);
+      }
+    }
+  });
+
+  test('an old saved drawing still opens in its own shape (T-FIX60)', async ({
+    page,
+  }) => {
+    // Old phone pages were tall (600x800), unlike the shorter new page.
+    const tallThumb =
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800">' +
+          '<rect width="600" height="800" fill="#fffdf7"/>' +
+          '<path d="M60 60 L540 740" stroke="#c81d3a" stroke-width="18"/>' +
+          '</svg>',
+      );
+    await openEntriesWithPages(page, [
+      { id: 'page-old-shape', createdAt: 3000, thumbnail: tallThumb },
+    ]);
+
+    const thumb = page.locator(
+      '[data-entry-drawing-thumb="page-old-shape"]',
+    );
+    await expect(thumb).toBeVisible();
+    await expect(thumb).toHaveCSS('object-fit', 'contain');
+
+    await page.locator('[data-entry-drawing-open="page-old-shape"]').click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    const image = viewer.locator('[data-notebook-drawing-image]');
+    await expect(image).toBeVisible();
+    await expect(image).toHaveCSS('object-fit', 'contain');
+
+    const shape = await image.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      const rect = img.getBoundingClientRect();
+      return {
+        naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight,
+        width: rect.width,
+        height: rect.height,
+        aspectRatio: style.aspectRatio,
+      };
+    });
+    expect(shape.naturalWidth).toBe(600);
+    expect(shape.naturalHeight).toBe(800);
+    // The viewer never forces the new page shape or crops the old drawing.
+    expect(shape.aspectRatio).toBe('auto');
+    expect(shape.width).toBeGreaterThan(0);
+    expect(shape.height).toBeGreaterThan(0);
+
+    // Back closes only the drawing preview.
+    await page.goBack();
+    await expect(viewer).toHaveCount(0);
+    await expect(
+      page.getByRole('dialog', { name: copy.notebook.entriesTitle }),
+    ).toBeVisible();
   });
 
   test('tab uses a short one-line label with the full name, and action icons match', async ({

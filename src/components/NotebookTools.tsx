@@ -1,18 +1,11 @@
 /**
  * T-ARCH3a: the Field Notebook tool rail (colors, brush sizes, eraser, fill
- * bucket, paper tones and the action buttons). `FieldNotebook` owns the state;
- * this panel only draws it and reports taps back.
+ * bucket and paper tones). `FieldNotebook` owns the state; this panel only
+ * draws it and reports taps back. T-FIX60 keeps the action buttons in
+ * `NotebookActions`.
  */
 import type { CSSProperties } from 'react';
-import {
-  ArrowCounterClockwise,
-  Books,
-  Eraser,
-  NotePencil,
-  PaintBucket,
-  Plus,
-  Stamp,
-} from '@phosphor-icons/react';
+import { Eraser, PaintBucket } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 import { PAPERS, type PaperId } from '../storage/notebookDraft';
 import { SKETCH_INK } from './notebookCanvas';
@@ -52,30 +45,18 @@ type NotebookToolsProps = {
   tool: Tool;
   color: string;
   paper: string;
-  strokeCount: number;
   onPickColor: (value: string) => void;
   onPickTool: (tool: Tool) => void;
   onPickPaper: (value: string) => void;
-  onUndo: () => void;
-  onNewPage: () => void;
-  onOpenCard: () => void;
-  onOpenStamps: () => void;
-  onOpenEntries: () => void;
 };
 
 export function NotebookTools({
   tool,
   color,
   paper,
-  strokeCount,
   onPickColor,
   onPickTool,
   onPickPaper,
-  onUndo,
-  onNewPage,
-  onOpenCard,
-  onOpenStamps,
-  onOpenEntries,
 }: NotebookToolsProps) {
   return (
     <div
@@ -200,63 +181,6 @@ export function NotebookTools({
             </button>
           ))}
         </div>
-      </div>
-
-      <div className="notebook__group notebook__group--actions">
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
-          data-notebook-undo
-          disabled={strokeCount === 0}
-          onClick={onUndo}
-        >
-          <ArrowCounterClockwise
-            weight="bold"
-            aria-hidden="true"
-            focusable="false"
-          />
-          <span>{copy.notebook.undo}</span>
-        </button>
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
-          data-notebook-new
-          disabled={strokeCount === 0}
-          onClick={onNewPage}
-        >
-          <Plus weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.notebook.newPage}</span>
-        </button>
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
-          data-notebook-card-open
-          aria-haspopup="dialog"
-          onClick={onOpenCard}
-        >
-          <NotePencil weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.notebook.factCard}</span>
-        </button>
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
-          data-notebook-stamps
-          aria-haspopup="dialog"
-          onClick={onOpenStamps}
-        >
-          <Stamp weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.notebook.stamps}</span>
-        </button>
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
-          data-notebook-entries
-          aria-haspopup="dialog"
-          onClick={onOpenEntries}
-        >
-          <Books weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.notebook.entries}</span>
-        </button>
       </div>
     </div>
   );

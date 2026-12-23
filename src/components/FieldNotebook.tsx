@@ -27,6 +27,7 @@ import {
 } from '../storage/notebookDraft';
 import { FactCardForm } from './FactCardForm';
 import { MyEntries } from './MyEntries';
+import { NotebookActions } from './NotebookActions';
 import { NotebookSavedNotice } from './NotebookSavedNotice';
 import { NotebookStamps } from './NotebookStamps';
 import {
@@ -702,20 +703,24 @@ export function FieldNotebook({
         data-notebook-strokes={strokeCount}
         data-notebook-paper={currentPaperId}
       >
-        <NotebookTools
-          tool={tool}
-          color={color}
-          paper={page.paper}
-          strokeCount={strokeCount}
-          onPickColor={pickColor}
-          onPickTool={pickTool}
-          onPickPaper={pickPaper}
-          onUndo={undo}
-          onNewPage={startNewPage}
-          onOpenCard={openCard}
-          onOpenStamps={openStamps}
-          onOpenEntries={openEntries}
-        />
+        <div className="notebook__side">
+          <NotebookTools
+            tool={tool}
+            color={color}
+            paper={page.paper}
+            onPickColor={pickColor}
+            onPickTool={pickTool}
+            onPickPaper={pickPaper}
+          />
+          <NotebookActions
+            strokeCount={strokeCount}
+            onUndo={undo}
+            onNewPage={startNewPage}
+            onOpenCard={openCard}
+            onOpenStamps={openStamps}
+            onOpenEntries={openEntries}
+          />
+        </div>
 
         <div
           className="notebook__stage"

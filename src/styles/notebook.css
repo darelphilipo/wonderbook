@@ -7,14 +7,25 @@
 }
 
 .notebook__board {
-  display: flex;
-  /* Phone: paper on top, tool rows below so thumbs rest near the tools. */
-  flex-direction: column-reverse;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* T-FIX60: on phones Undo + New page sit right above the page, then the
+     tools, then Fact card + Stamps + My saves. */
+  grid-template-areas:
+    'top'
+    'stage'
+    'tools'
+    'bottom';
+  gap: 6px;
   min-width: 0;
 }
 
+.notebook__side {
+  display: contents;
+}
+
 .notebook__stage {
+  grid-area: stage;
   position: relative;
   min-width: 0;
   overflow: hidden;
@@ -27,8 +38,10 @@
 .notebook__canvas {
   display: block;
   width: 100%;
-  /* Phone: the paper takes more than 55% of the screen so kids have room. */
-  height: clamp(300px, 56vh, 560px);
+  /* T-FIX60: the phone page is shorter so the action row, page, colors and
+     sizes and tools all clear the bottom bar on a 390x844 screen, and the
+     paper row stays clear of the saved note pinned above the bar. */
+  height: clamp(260px, 35vh, 460px);
   cursor: crosshair;
   touch-action: none;
 }
@@ -102,6 +115,7 @@
 }
 
 .notebook__rail {
+  grid-area: tools;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -145,12 +159,20 @@
   }
 }
 
-.notebook__group--actions {
+.notebook__actions {
   display: grid;
-  flex: 1 1 100%;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: stretch;
   gap: 6px;
+  min-width: 0;
+}
+
+.notebook__actions--top {
+  grid-area: top;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.notebook__actions--bottom {
+  grid-area: bottom;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .notebook__swatch,
@@ -205,8 +227,9 @@
   border-radius: 50%;
 }
 
-/* T-POLISH18: phone actions sit in two rows (Undo + New page, then Fact
-   card, Stamps and My saves) with the icon over a one-line label. */
+/* T-POLISH18: phone actions sit in one row above the page (Undo + New page)
+   and one row below the tools (Fact card, Stamps, My saves), icon over a
+   one-line label. */
 .notebook__action {
   flex-direction: column;
   gap: 1px;
@@ -216,15 +239,6 @@
   font-size: var(--text-sm);
   line-height: 1.1;
   white-space: nowrap;
-}
-
-.notebook__action:nth-child(1),
-.notebook__action:nth-child(2) {
-  grid-column: span 3;
-}
-
-.notebook__action:nth-child(n + 3) {
-  grid-column: span 2;
 }
 
 .notebook__action svg {
@@ -881,11 +895,18 @@
 
 @media (min-width: 900px) {
   .notebook__board {
-    display: grid;
     /* Room for four paper tiles in one row without a lone wrap. */
     grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas: 'side stage';
     gap: 16px;
     align-items: stretch;
+  }
+
+  .notebook__side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
 
   .notebook__rail {
@@ -903,11 +924,19 @@
     gap: 6px;
   }
 
-  .notebook__group--actions {
+  .notebook__actions {
     display: flex;
     flex: 0 0 auto;
     flex-wrap: wrap;
-    margin-top: 0;
+    gap: 6px;
+  }
+
+  .notebook__actions--top {
+    margin-top: 12px;
+  }
+
+  .notebook__actions--bottom {
+    margin-top: 6px;
   }
 
   .notebook__action {
