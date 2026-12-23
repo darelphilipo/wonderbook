@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* T-FIX60: on phones Undo + New page sit right above the page, then the
-     tools, then Fact card + Stamps + My saves. */
+     tools, then Fact card + My saves. */
   grid-template-areas:
     'top'
     'stage'
@@ -228,8 +228,8 @@
 }
 
 /* T-POLISH18: phone actions sit in one row above the page (Undo + New page)
-   and one row below the tools (Fact card, Stamps, My saves), icon over a
-   one-line label. */
+   and one row below the tools (Fact card, My saves), icon over a one-line
+   label. */
 .notebook__action {
   flex-direction: column;
   gap: 1px;

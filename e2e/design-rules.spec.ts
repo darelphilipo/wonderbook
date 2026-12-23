@@ -377,6 +377,37 @@ async function seedSavedDrawing(page: Page): Promise<void> {
   }, PINNED_THUMB);
 }
 
+/** Mark notebook First Drawing / First Fact Card cards as already seen. */
+async function markBadgesSeen(page: Page, ids: string[]): Promise<void> {
+  await page.evaluate((badgeIds) => {
+    const key = 'wonderbook.badges.v1';
+    const raw = window.localStorage.getItem(key);
+    let state: { version: number; earned: Record<string, string>; celebrated: string[] } = {
+      version: 1,
+      earned: {},
+      celebrated: [],
+    };
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as Partial<typeof state>;
+        state = {
+          version: 1,
+          earned: parsed.earned ?? {},
+          celebrated: Array.isArray(parsed.celebrated)
+            ? parsed.celebrated
+            : [],
+        };
+      } catch {
+        // Ignore broken saved data and use a clean store.
+      }
+    }
+    for (const id of badgeIds) {
+      if (!state.celebrated.includes(id)) state.celebrated.push(id);
+    }
+    window.localStorage.setItem(key, JSON.stringify(state));
+  }, ids);
+}
+
 /**
  * Seeds one saved Fact Card so My saves has a real entry to check.
  */
@@ -656,6 +687,7 @@ async function visitMainScreens(
   size: { width: number; height: number },
   visit: (screen: string) => Promise<void>,
 ): Promise<void> {
+  await markBadgesSeen(page, ['first-drawing', 'first-card']);
   await page.setViewportSize(size);
   await page.goto('/');
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
@@ -1120,6 +1152,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   test('same slot keeps the same icon, button and label look (T-STYLE1a)', async ({
     page,
   }) => {
+    await markBadgesSeen(page, ['first-drawing', 'first-card']);
     const styles = (selector: string) =>
       page
         .locator(selector)
@@ -1475,6 +1508,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await markBadgesSeen(page, ['first-drawing', 'first-card']);
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
@@ -1742,6 +1776,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       'data-notebook-migrated',
       'true',
     );
+    await markBadgesSeen(page, ['first-drawing']);
     await seedSavedDrawing(page);
 
     // My saves: saved card and drawing, one Back exit, every control tappable.

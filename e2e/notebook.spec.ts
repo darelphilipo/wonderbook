@@ -1510,17 +1510,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(c.height).toBeGreaterThanOrEqual(260);
       expect(c.height).toBeLessThanOrEqual(v.height * 0.55);
       expect(t.height).toBeLessThanOrEqual(380);
-      // T-POLISH18: the five actions sit in two rows (Undo + New page,
-      // then Fact card, Stamps and My saves).
+      // T-STAMP1: the four actions sit in two rows (Undo + New page,
+      // then Fact card and My saves).
       const actionYs = await page
         .locator('.notebook__action')
         .evaluateAll((nodes) =>
           nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
         );
-      expect(actionYs).toHaveLength(5);
+      expect(actionYs).toHaveLength(4);
       expect(actionYs[0]).toBe(actionYs[1]);
       expect(actionYs[2]).toBe(actionYs[3]);
-      expect(actionYs[3]).toBe(actionYs[4]);
       expect(actionYs[2]).toBeGreaterThan(actionYs[0]);
     } else {
       // Tablet: tools sit in a left rail, canvas fills the rest.
@@ -1789,7 +1788,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await notebookTab.click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     const icons = page.locator('.notebook__action svg');
-    await expect(icons).toHaveCount(5);
+    await expect(icons).toHaveCount(4);
     for (const icon of await icons.all()) {
       const box = await icon.boundingBox();
       expect(box).not.toBeNull();
