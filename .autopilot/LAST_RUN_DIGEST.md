@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #335
-- **Timestamp (UTC):** 2026-12-23T11:23:12.884Z
-- **Outcome:** `main` | **Duration:** 314s | **Exit:** 0
+# WonderBook Last Run Digest — Run #336
+- **Timestamp (UTC):** 2026-12-23T11:42:09.401Z
+- **Outcome:** `main` | **Duration:** 543s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,12 +8,10 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
- M e2e/parents.spec.ts
- M src/components/ParentPinPanel.tsx
- M src/components/ParentSetup.tsx
- M src/i18n/en.json
- M src/styles/setup.css
-?? src/components/PinFields.tsx
+ M public/media/articles/attribution.json
+ M scripts/pick-starter-photos.mjs
+ M scripts/validate-content.mjs
+?? scripts/photo-kind.mjs
+?? scripts/test-photo-kind.mjs
 ```

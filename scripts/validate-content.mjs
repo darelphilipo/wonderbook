@@ -45,6 +45,11 @@ import {
   isThumbFileName,
   thumbFileName,
 } from './make-thumbs.mjs';
+import {
+  PHOTO_KINDS,
+  altMentionsPhotoKind,
+  titlePhotoKindHints,
+} from './photo-kind.mjs';
 
 function parseRoot() {
   const index = process.argv.indexOf('--root');
@@ -245,6 +250,9 @@ function checkAttributionEntry(entry, index, knownArticleIds, usedPhotos) {
   if (isNonEmptyString(entry.license) && !isAllowedLicense(entry.license)) {
     error(scope, `license "${entry.license}" is not allowlisted (CC0 / PD / CC BY / CC BY-SA only)`);
   }
+  if (!isNonEmptyString(entry.shot) || !PHOTO_KINDS.includes(entry.shot)) {
+    error(scope, `shot must be one of ${PHOTO_KINDS.join(', ')}`);
+  }
 
   const textForAi = [entry.title, entry.author, entry.source, entry.notes]
     .filter((value) => typeof value === 'string')
@@ -271,6 +279,30 @@ function checkAttributionEntry(entry, index, knownArticleIds, usedPhotos) {
 }
 
 // ------------------------------------------------------------- Text scan helpers
+
+/**
+ * T-PHOTO3: compare a photo alt text with its Commons file title. A title that
+ * says model/replica/reconstruction/statue/sculpture, skeleton/bones/skull or
+ * fossil must have alt text that says the same kind of thing.
+ */
+export function checkPhotoAltMatchesTitle(title, alt) {
+  if (!isNonEmptyString(title)) return [];
+  const altText = isNonEmptyString(alt) ? alt : '';
+  return titlePhotoKindHints(title).filter(
+    (kind) => !altMentionsPhotoKind(altText, kind),
+  );
+}
+
+function validatePhotoAltKind(scope, articleId, field, title, alt) {
+  const missingKinds = checkPhotoAltMatchesTitle(title, alt);
+  if (missingKinds.length === 0) return;
+  const altText = isNonEmptyString(alt) ? alt : '';
+  error(
+    scope,
+    `${field} kind mismatch for story "${articleId}": title "${title}" says ${missingKinds.join('/')} but alt "${altText}" does not say the same kind of thing`,
+  );
+}
+
 const KID_SAFETY_WORDS = [
   'death',
   'deaths',
@@ -876,6 +908,15 @@ function validateMorePhotos(scope, article, context) {
             `${field} attribution record points to article "${attribution.article}"`,
           );
         }
+        if (isNonEmptyString(attribution.title)) {
+          validatePhotoAltKind(
+            scope,
+            article.id,
+            `${field}.alt`,
+            attribution.title,
+            item.alt,
+          );
+        }
       }
     }
     if (!isNonEmptyString(item.alt)) {
@@ -1214,6 +1255,18 @@ function validateArticle(article, index, context) {
   }
   if (!context.attributionByArticle.has(article.id)) {
     error(scope, 'missing attribution record in public/media/articles/attribution.json');
+  }
+  const mainAttribution =
+    context.attributionByFile?.get(path.basename(photoFile)) ??
+    context.attributionByArticle?.get(article.id);
+  if (isNonEmptyString(mainAttribution?.title)) {
+    validatePhotoAltKind(
+      scope,
+      article.id,
+      'photoAlt',
+      mainAttribution.title,
+      article.photoAlt,
+    );
   }
 }
 

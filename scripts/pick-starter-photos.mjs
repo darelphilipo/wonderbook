@@ -32,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { writeThumbForPhoto } from './make-thumbs.mjs';
 import { isAllowedLicense } from './validate-content.mjs';
+import { detectPhotoKind, PHOTO_KINDS } from './photo-kind.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
@@ -790,6 +791,11 @@ function buildCandidate(meta, sourceType, article, options = {}) {
     licenseInfo: null,
     aspect: meta.width && meta.height ? meta.width / meta.height : null,
     model: Boolean(options.model),
+    photoKind: detectPhotoKind(
+      canonicalFileTitle(meta.fileTitle),
+      meta.categories,
+      meta.description,
+    ),
     outcome: 'pending',
     reason: '',
   };
@@ -1034,12 +1040,73 @@ function preferLandscape(candidate) {
   return candidate.aspect >= 1.25 && candidate.width >= 640 && candidate.height >= 350;
 }
 
-function sortCandidates(candidates) {
-  return [...candidates].sort((a, b) => {
+/**
+ * T-PHOTO3: when half or more of a shelf's main photos share one kind, move
+ * passing candidates of other kinds ahead of that kind. Only passing
+ * candidates are ever ranked, so a photo that fails a rule is never promoted.
+ */
+function preferDifferentKind(candidates, avoidKind = null) {
+  if (!avoidKind) return [...candidates];
+  const different = candidates.filter(
+    (candidate) => candidate.photoKind !== avoidKind,
+  );
+  const same = candidates.filter(
+    (candidate) => candidate.photoKind === avoidKind,
+  );
+  return [...different, ...same];
+}
+
+function sortCandidates(candidates, avoidKind = null) {
+  return preferDifferentKind(candidates, avoidKind).sort((a, b) => {
     const scoreDiff = searchScore(b) - searchScore(a);
     if (scoreDiff !== 0) return scoreDiff;
     return (b.width || 0) - (a.width || 0);
   });
+}
+
+/**
+ * Main-photo shot kinds already on each shelf (manifest category). Returns
+ * category -> the kind that appears half or more of the time, if any.
+ */
+function shelfDominantKinds(manifest, attribution) {
+  const categoryById = new Map(
+    (manifest?.starter_articles || [])
+      .filter((article) => article?.id && article?.category)
+      .map((article) => [article.id, article.category]),
+  );
+  const countsByCategory = new Map();
+  for (const entry of attribution || []) {
+    if (!entry?.article) continue;
+    const isMain =
+      path.basename(entry.file || '') === `${entry.article}.webp`;
+    if (!isMain) continue;
+    const category = categoryById.get(entry.article);
+    if (!category) continue;
+    const kind = PHOTO_KINDS.includes(entry.shot)
+      ? entry.shot
+      : detectPhotoKind(entry.title || '');
+    if (!countsByCategory.has(category)) {
+      countsByCategory.set(category, new Map());
+    }
+    const counts = countsByCategory.get(category);
+    counts.set(kind, (counts.get(kind) || 0) + 1);
+  }
+  const dominant = new Map();
+  for (const [category, counts] of countsByCategory) {
+    let total = 0;
+    let kind = null;
+    let best = 0;
+    for (const candidateKind of PHOTO_KINDS) {
+      const count = counts.get(candidateKind) || 0;
+      total += count;
+      if (count > best) {
+        best = count;
+        kind = candidateKind;
+      }
+    }
+    if (kind && best * 2 >= total) dominant.set(category, kind);
+  }
+  return dominant;
 }
 
 async function downloadImage(candidate, article) {
@@ -1190,11 +1257,21 @@ function buildAttributionEntry(
     license: candidate.licenseInfo.license,
     licenseUrl: candidate.licenseInfo.licenseUrl || '',
     source: candidate.descriptionUrl || '',
+    shot: detectPhotoKind(
+      candidate.fileTitle,
+      candidate.categories,
+      candidate.description,
+    ),
     notes: `Real photograph, ${widthNote}, EXIF stripped.`,
   };
 }
 
-async function pickForArticle(article, existingAttribution, existingNotes) {
+async function pickForArticle(
+  article,
+  existingAttribution,
+  existingNotes,
+  shelfDominantKind = null,
+) {
   const candidates = [];
   const notes = [];
 
@@ -1231,9 +1308,12 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
   candidates.push(...leadCandidates);
 
   const leadPassing =
-    leadCandidates.find(
-      (candidate) => candidate.outcome === 'pass' && preferLandscape(candidate),
-    ) || null;
+    preferDifferentKind(
+      leadCandidates.filter(
+        (candidate) => candidate.outcome === 'pass' && preferLandscape(candidate),
+      ),
+      shelfDominantKind,
+    )[0] || null;
   const preferredKey = PREFERRED_FILES[article.id]
     ? normalizeFileKey(PREFERRED_FILES[article.id])
     : null;
@@ -1291,7 +1371,7 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
   const landscapePassing = passing.filter((candidate) =>
     preferLandscape(candidate),
   );
-  const sortedLandscape = sortCandidates(landscapePassing);
+  const sortedLandscape = sortCandidates(landscapePassing, shelfDominantKind);
 
   let chosen = null;
   let renderMode = null;
@@ -1305,7 +1385,7 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
   } else if (sortedLandscape.length > 0) {
     chosen = sortedLandscape[0];
   } else if (passing.length > 0) {
-    chosen = sortCandidates(passing)[0];
+    chosen = sortCandidates(passing, shelfDominantKind)[0];
   }
 
   if (!chosen && article.category === 'space') {
@@ -1371,6 +1451,7 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
     // Retry with the next passing candidate if download fails.
     const rest = sortCandidates(
       passing.filter((candidate) => candidate !== chosen),
+      shelfDominantKind,
     );
     let rescued = false;
     for (const fallback of rest) {
@@ -1456,7 +1537,10 @@ async function pickForArticle(article, existingAttribution, existingNotes) {
       ]
     : []
   ).concat(
-    sortCandidates(unique.filter((c) => c !== chosen))
+    sortCandidates(
+      unique.filter((c) => c !== chosen),
+      shelfDominantKind,
+    )
       .slice(0, 3)
       .map((c) => ({
         sourceType: c.sourceType,
@@ -1586,7 +1670,13 @@ function fallbackExtraCopy(article, candidate) {
  * different facet (preferred pick or search query) so it never repeats the
  * hero photo or the other extra.
  */
-async function pickExtrasForArticle(article, packArticle, attribution, usedStems) {
+async function pickExtrasForArticle(
+  article,
+  packArticle,
+  attribution,
+  usedStems,
+  shelfDominantKind = null,
+) {
   const existing = Array.isArray(packArticle.more_photos)
     ? packArticle.more_photos
     : [];
@@ -1715,7 +1805,10 @@ async function pickExtrasForArticle(article, packArticle, attribution, usedStems
       }
       const passing = fromQuery.filter(canUse);
       const landscape = passing.filter((candidate) => preferLandscape(candidate));
-      const ranked = sortCandidates(landscape.length > 0 ? landscape : passing);
+      const ranked = sortCandidates(
+        landscape.length > 0 ? landscape : passing,
+        shelfDominantKind,
+      );
       const pick = ranked[0];
       if (pick) {
         const curated = EXTRA_COPY_BY_KEY.get(stemKey(pick.fileTitle));
@@ -1827,6 +1920,7 @@ async function pickModelForArticle(
   packArticle,
   attribution,
   usedStems,
+  shelfDominantKind = null,
 ) {
   const mainFile = `${article.id}.webp`;
   const skeletonFile = `${article.id}-2.webp`;
@@ -1919,7 +2013,7 @@ async function pickModelForArticle(
       candidate.outcome === 'pass' &&
       !usedStems.has(stemKey(candidate.fileTitle)),
   );
-  const pick = sortCandidates(passing)[0] || null;
+  const pick = sortCandidates(passing, shelfDominantKind)[0] || null;
   const baseNote = {
     article: article.id,
     title: article.title,
@@ -1970,6 +2064,10 @@ async function pickModelForArticle(
       ...mainEntry,
       article: article.id,
       file: `public/media/articles/${skeletonFile}`,
+      shot:
+        mainEntry.shot && mainEntry.shot !== 'model'
+          ? mainEntry.shot
+          : detectPhotoKind(mainEntry.title || ''),
     };
     attribution.splice(mainIndex, 1, entry, skeletonEntry);
     usedStems.add(stemKey(entry.title));
@@ -2057,6 +2155,7 @@ async function runModelMode(manifest) {
       .filter((entry) => entry?.title)
       .map((entry) => stemKey(entry.title)),
   );
+  const dominantKinds = shelfDominantKinds(manifest, attribution);
 
   let attributionChanged = false;
   let packChanged = false;
@@ -2078,6 +2177,7 @@ async function runModelMode(manifest) {
         packArticle,
         attribution,
         usedStems,
+        dominantKinds.get(article.category) || null,
       );
       if (outcome.action === 'picked-model') {
         attributionChanged = true;
@@ -2137,6 +2237,7 @@ async function runExtraMode(manifest) {
       .filter((entry) => entry?.title)
       .map((entry) => stemKey(entry.title)),
   );
+  const dominantKinds = shelfDominantKinds(manifest, attribution);
 
   let attributionChanged = false;
   let packChanged = false;
@@ -2157,6 +2258,7 @@ async function runExtraMode(manifest) {
         packArticle,
         attribution,
         usedStems,
+        dominantKinds.get(article.category) || null,
       );
       if (outcome.entries?.length) {
         for (const entry of outcome.entries) {
@@ -2297,6 +2399,7 @@ async function main() {
 
   const existingAttribution = readJson(ATTRIBUTION_PATH) || [];
   const attributionByArticle = mainAttributionByArticle(existingAttribution);
+  const dominantKinds = shelfDominantKinds(manifest, existingAttribution);
 
   browser = await chromium.launch();
   page = await browser.newPage();
@@ -2316,6 +2419,7 @@ async function main() {
       article,
       attributionByArticle.get(article.id),
       null,
+      dominantKinds.get(article.category) || null,
     );
     if (outcome.entry) attributionByArticle.set(article.id, outcome.entry);
     results.push({ article, ...outcome });
