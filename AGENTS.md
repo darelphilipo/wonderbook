@@ -46,7 +46,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 2. Check **`.autopilot/review-fixes.md`** next. If it exists, resolve those reviewer findings before picking a new task.
 3. Check **`PLAN_RESPONSE.md`**. If it exists, follow the human-approved plan inside it for the active task, and delete `PLAN_RESPONSE.md` once its tasks are queued/completed.
 4. Read `CONTEXT.md`, `TASKS.md`, and the last 5 rows of `RUN_LOG.md`, and inspect `git log -n 5 --stat`.
-5. Reconcile `TASKS.md`: move already-completed work to `Done` immediately. Never pick tasks from `## Manual Play Console Checklist (Owner Only)`.
+5. Reconcile `TASKS.md`: move already-completed work to `Done` immediately. When editing it, never leave a blank line between `## Queue` and the first task, because the run timer then sees an empty queue and stops starting runs. Never pick tasks from `## Manual Play Console Checklist (Owner Only)`.
 
 ### Step 1 — Right-Sized Chunk & Complexity Gate
 1. Resume any task in `In Progress` before picking from `## Queue`.
@@ -89,6 +89,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
+- **Run tests by name, never whole big files:** always add `-g "<words from the test names>"` for the tests you added or edited plus the ones that cover the code you changed. Never run all of `explore.spec.ts`, `notebook.spec.ts`, `levels.spec.ts`, `parents.spec.ts` or `design-rules.spec.ts`, not even as a last check (run #321 spent 14 of its 22 minutes on that and timed out). After a failure, rerun only the failed tests with `--last-failed`. If a test command would take over 2 minutes, narrow it. As soon as the named tests, build and typecheck pass, update `TASKS.md` and finish: CI runs the full files later.
 - **Do NOT run the full `npm run test:e2e` suite** inside the coding loop. CI runs `e2e/smoke.spec.ts` on every push and the full regression + APK build every 5th push.
 
 ### Step 4 — Graceful Time-Cap Handoff
