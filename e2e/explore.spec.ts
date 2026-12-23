@@ -10,7 +10,9 @@ import {
 } from '../src/content/explore';
 import { factsWithoutSizeRepeats } from '../src/content/articleText';
 import {
+  explainStory,
   leastExploredCategory,
+  nextReadReasonText,
   pickSurpriseRecommendation,
   recommendStories,
   scoreCandidates,
@@ -9432,6 +9434,92 @@ test.describe('Wonder Trail recommendation engine', () => {
     );
   });
 
+  test('T-FIX61: Easter Island suggests Stonehenge with a reason that makes sense', () => {
+    const easter = FULL_STORIES.find(
+      (item) => item.id === 'easter-island-moai',
+    )!;
+    const stonehenge = FULL_STORIES.find(
+      (item) => item.id === 'stonehenge',
+    )!;
+    const signals = {
+      readIds: [],
+      favoriteIds: ['giant-squid'],
+      starIds: [],
+    };
+
+    // Old bug: both stories shared `deep-mysteries`, so the pick named Giant
+    // Squid. The score stays the same, just the shelf reason is used instead.
+    const pick = scoreCandidates(signals).find(
+      (item) => item.article.id === 'stonehenge',
+    )!;
+    expect(pick.score).toBeCloseTo(1.5, 5);
+    expect(pick.reason).toEqual({ kind: 'moreShelf', category: 'history' });
+    expect(trailReasonText(pick.reason)).toBe('More history');
+
+    // At the end of Easter Island, Stonehenge is listed in related_ids, so
+    // the next card always says it goes well with this story.
+    expect(easter.related).toContain('stonehenge');
+    expect(nextReadReasonText(easter, stonehenge, signals)).toBe(
+      copy.explore.trail.reasons.goesWell,
+    );
+
+    // Every next card listed in the open story's related_ids says it goes well.
+    for (const open of FULL_STORIES) {
+      for (const next of relatedStories(open)) {
+        if (open.related?.includes(next.id)) {
+          expect(nextReadReasonText(open, next, signals)).toBe(
+            copy.explore.trail.reasons.goesWell,
+          );
+        }
+      }
+    }
+  });
+
+  test('T-FIX61: reasons only name another shelf when related_ids links them', () => {
+    const byTitle = new Map(FULL_STORIES.map((item) => [item.title, item]));
+    const linked = (
+      source: (typeof FULL_STORIES)[number],
+      candidate: (typeof FULL_STORIES)[number],
+    ) =>
+      Boolean(
+        source.related?.includes(candidate.id) ||
+          candidate.related?.includes(source.id),
+      );
+    // A kid who read one story from every shelf.
+    const readIds = EXPLORE_CATEGORIES.map(
+      (category) => FULL_STORIES.find((item) => item.category === category)!.id,
+    );
+
+    const check = (signals: {
+      readIds: string[];
+      favoriteIds: string[];
+      starIds: string[];
+    }) => {
+      for (const article of FULL_STORIES) {
+        const reason = explainStory(article, signals).reason;
+        if (
+          reason.kind === 'liked' ||
+          reason.kind === 'read' ||
+          reason.kind === 'likeStory'
+        ) {
+          const named = byTitle.get(reason.title);
+          if (!named) throw new Error(`Unknown reason title ${reason.title}`);
+          if (named.category !== article.category && !linked(named, article)) {
+            throw new Error(
+              `${article.id} names ${named.id} with no shelf or related link`,
+            );
+          }
+        }
+      }
+    };
+
+    check({ readIds, favoriteIds: [], starIds: [] });
+    // Every story as a liked source covers cross-shelf `likeStory` reasons.
+    for (const source of FULL_STORIES) {
+      check({ readIds, favoriteIds: [source.id], starIds: [] });
+    }
+  });
+
   test('cold start shows iconic stories from every shelf', () => {
     const picks = recommendStories({
       readIds: [],
@@ -10159,6 +10247,34 @@ test.describe('Wonder Trail in the app', () => {
     await expect(reasons.nth(1)).toHaveText(
       copy.explore.trail.reasons.goesWell,
     );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('Easter Island next cards never name Giant Squid and Back closes the story (T-FIX61)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['giant-squid']),
+      );
+    });
+    await page.goto('/');
+    await page.locator('[data-article-open="easter-island-moai"]').first().click();
+    const reader = page.getByRole('dialog', {
+      name: "Easter Island's Giant Statues",
+    });
+    await expect(reader).toBeVisible();
+    const stonehenge = reader.locator(
+      '[data-reader-next-story="stonehenge"]',
+    );
+    await expect(stonehenge).toBeVisible();
+    const reason = stonehenge.locator('[data-reader-next-reason]');
+    await expect(reason).toHaveText(copy.explore.trail.reasons.goesWell);
+    expect(await reason.innerText()).not.toContain('Giant Squid');
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();

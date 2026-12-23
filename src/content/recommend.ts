@@ -214,10 +214,14 @@ function scoreArticle(
     for (const id of context.likedIds) {
       const source = BY_ID.get(id);
       if (!source || source.id === article.id) continue;
-      if ((source.tags ?? []).some((tag) => articleTags.has(tag))) {
-        likedTagTitle = source.title;
-        break;
+      if (!(source.tags ?? []).some((tag) => articleTags.has(tag))) continue;
+      // T-FIX61: never name a story from another shelf just because they
+      // share a tag. Same-shelf or linked stories can still be named.
+      if (source.category !== article.category && !linked(source, article)) {
+        continue;
       }
+      likedTagTitle = source.title;
+      break;
     }
   }
 
@@ -246,10 +250,13 @@ function scoreArticle(
   } else if (likedTagTitle) {
     reason = { kind: 'likeStory', title: likedTagTitle };
   } else if (
+    sharedLikedTags.length > 0 ||
     heartsOnShelf > 0 ||
     readsOnShelf > 0 ||
     sharedReadTags.length > 0
   ) {
+    // T-FIX61: a shared tag from another shelf falls back to `More <shelf>`
+    // instead of naming a story that has no real link to this one.
     reason = { kind: 'moreShelf', category: article.category };
   } else {
     reason = { kind: 'newShelf', category: article.category };
@@ -625,6 +632,25 @@ export function explainStory(
  * Kid-simple reason line from `en.json` for any Trail pick. T-FIX52: when the
  * reason names the story that is open, say it goes well with this story.
  */
+/**
+ * T-FIX61: reason line for a Keep exploring card at the end of a story. A
+ * pick listed in the open story's `related_ids` always says it goes well with
+ * this story, even when the engine would otherwise name a different story.
+ */
+export function nextReadReasonText(
+  openArticle: Pick<StoryIndexEntry, 'id' | 'title' | 'related'>,
+  nextArticle: StoryIndexEntry,
+  signals: TrailSignals,
+): string {
+  if (openArticle.related?.includes(nextArticle.id)) {
+    return copy.explore.trail.reasons.goesWell;
+  }
+  return trailReasonText(
+    explainStory(nextArticle, signals).reason,
+    openArticle.title,
+  );
+}
+
 export function trailReasonText(
   reason: TrailReason,
   openTitle?: string,

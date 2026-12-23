@@ -5,9 +5,8 @@
 import { ArrowRight } from '@phosphor-icons/react';
 import type { StoryIndexEntry } from '../content/explore';
 import {
-  explainStory,
   loadTrailSignals,
-  trailReasonText,
+  nextReadReasonText,
 } from '../content/recommend';
 import { shelfColorStyle } from '../content/shelves';
 import { copy } from '../i18n';
@@ -26,10 +25,7 @@ export function ReaderNextReads({
   const trailSignals = loadTrailSignals();
   const nextPicks = related.map((next) => ({
     article: next,
-    reasonText: trailReasonText(
-      explainStory(next, trailSignals).reason,
-      article.title,
-    ),
+    reasonText: nextReadReasonText(article, next, trailSignals),
   }));
   if (nextPicks.length === 0) return null;
 

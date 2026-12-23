@@ -39,7 +39,7 @@
 - **Reader (`ArticleReader` 607):** 3:2 hero ≤45vh; chunks; extras after 2; size_it_up skips; flip/swap; read checks cards; stamp in read line; SizeControl/Extras/NextReads.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (first 10); restore waits.
-- **Wonder Trail:** Picked needs read/heart, skips Discovery; plain reasons; Surprise skips Discovery last; next reason open story.
+- **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name only same-shelf/linked stories; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex; keeps step/picks.
 - **Notebook:** autosave 200/300; phone Undo+New above 35vh page, tools clear bar; note 6s; saves check cards.
