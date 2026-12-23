@@ -92,7 +92,8 @@
       "related_ids": [
         "giant-squid",
         "narwhal",
-        "megalodon"
+        "megalodon",
+        "elephants"
       ],
       "tags": [
         "ocean",
@@ -303,7 +304,8 @@
       "related_ids": [
         "great-white-shark",
         "saber-toothed-cat",
-        "tyrannosaurus-rex"
+        "tyrannosaurus-rex",
+        "cats"
       ],
       "tags": [
         "speed",
@@ -2619,7 +2621,8 @@
       "related_ids": [
         "solar-eclipse",
         "international-space-station",
-        "firefly-glow"
+        "firefly-glow",
+        "dogs"
       ],
       "tags": [
         "glow-and-light",
@@ -4114,7 +4117,8 @@
       "related_ids": [
         "pyramids-of-giza",
         "terracotta-army",
-        "amber-fossils"
+        "amber-fossils",
+        "cats"
       ],
       "tags": [
         "ancient-wonders",
@@ -5991,7 +5995,8 @@
       "related_ids": [
         "saber-toothed-cat",
         "narwhal",
-        "brachiosaurus"
+        "brachiosaurus",
+        "elephants"
       ],
       "tags": [
         "ice-and-cold",
@@ -6326,6 +6331,320 @@
       "mystery": "Which trees made all the amber in the tropics? Scientists think an extinct tree called Hymenaea protera made Dominican amber, but they are not sure about every piece.",
       "size_it_up": "The oldest amber found so far is about 345 million years old.",
       "weird_but_true": "Long ago, the Norse people called amber the tears of Freya."
+    },
+    {
+      "id": "dogs",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Dogs",
+      "hook": "How does a dog read the world with its nose?",
+      "habitat": "Homes and farms",
+      "photoAlt": "A calm brown dog on a beach with her nursing puppies",
+      "photoFocus": "50% 40%",
+      "chunk_headings": [
+        "A nose expert",
+        "Better senses",
+        "Best friends"
+      ],
+      "body": "Dogs have lived with people for more than 14,000 years. They came from wolves long ago. People bred dogs for many jobs, like herding sheep, pulling sleds, and helping people who cannot see. Today there are about 450 breeds, from tiny Chihuahuas to huge Great Danes.\n\nA dog's nose is its best tool. Dogs have about 40 times more smell cells than people. They can sniff out food, animals, and even people. Their ears are sharp too. Dogs can hear sounds four times farther away than people can. Their eyes see mostly yellow, blue, and gray, but they see well in low light.\n\nDogs talk with their bodies too. A wagging tail can show a dog is happy. Small dogs often live longer than big dogs. A Chihuahua may live 20 years, but a Great Dane may live 6 to 8 years. Dogs are loyal friends and clever helpers.",
+      "scholarBody": "The dog is a domesticated member of the family Canidae and a close relative of the gray wolf. Genetic studies suggest that dogs and wolves split from a common ancestor between 27,000 and 40,000 years ago. Dogs were the first species people domesticated, at least 14,000 years ago, long before farming began. People bred dogs for particular jobs, such as herding, hunting, guarding, and pulling loads. Today there are about 450 official breeds, more than any other mammal.\n\nA dog experiences the world through powerful senses. Its nose has about 40 times more smell receptors than a human nose, and bloodhounds may have nearly 300 million. Dogs can also hear sounds from about 400 meters away, while people notice them at about 90 meters. Their eyes contain only two kinds of cone cells, so they see mainly yellows, blues, and grays. They have trouble telling red from green, and their eyesight is much less sharp than ours.\n\nDogs communicate with more than barking. They use eye contact, tail position, ear movement, and scent. A study found that dogs respond to human voices in brain areas similar to those used by people. Most dogs have 42 teeth and about 26 tail vertebrae, though some short-tailed dogs have only a few. Dogs also have whiskers that feel air movements and nearby objects in dim light. Over thousands of years, dogs have adapted closely to human life.",
+      "facts": [
+        "Dogs have about 40 times more smell cells than people.",
+        "Dogs came from wolves more than 14,000 years ago.",
+        "Small dogs often live longer than big dogs."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Size",
+          "value": "Chihuahua to Great Dane"
+        },
+        {
+          "label": "Smell",
+          "value": "40 times better than people"
+        },
+        {
+          "label": "Life span",
+          "value": "6 to 20 years"
+        },
+        {
+          "label": "Home",
+          "value": "With people"
+        }
+      ],
+      "word_to_know": {
+        "word": "Breed",
+        "meaning": "A breed is a type of dog that people have raised for the same look or job."
+      },
+      "mystery": "Scientists still wonder exactly when and where dogs first became tame. DNA shows dogs came from wolves, but the path from wild wolf to family pet is still being studied.",
+      "quiz": [
+        {
+          "prompt": "What is a dog's best sense?",
+          "choices": [
+            "Sight",
+            "Smell",
+            "Touch"
+          ],
+          "answer": 1,
+          "because": "A dog's nose is its best tool and smell is its strongest sense."
+        },
+        {
+          "prompt": "What animal did dogs come from?",
+          "choices": [
+            "Wolves",
+            "Cats",
+            "Bears"
+          ],
+          "answer": 0,
+          "because": "Dogs were bred by people from wolves long ago."
+        },
+        {
+          "prompt": "Which dog often lives longer?",
+          "choices": [
+            "A Great Dane",
+            "A Chihuahua",
+            "Both live the same"
+          ],
+          "answer": 1,
+          "because": "Small dogs often live longer than big dogs."
+        }
+      ],
+      "size_it_up": "A Chihuahua can weigh about 3 kilograms, as light as a small bag of apples.",
+      "weird_but_true": "Dogs see mostly yellow, blue, and gray, so a bright red ball may look dull to them.",
+      "guess": {
+        "question": "Which part of a dog wags to show it is happy?",
+        "choices": [
+          "Tail",
+          "Ear",
+          "Nose"
+        ],
+        "answer": "Tail"
+      },
+      "related_ids": [
+        "cats",
+        "elephants",
+        "northern-lights"
+      ],
+      "tags": [
+        "animal-talk",
+        "hunters",
+        "super-powers"
+      ],
+      "search_words": [
+        "dog",
+        "puppy",
+        "puppies",
+        "pup",
+        "pet",
+        "canine"
+      ]
+    },
+    {
+      "id": "cats",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Cats",
+      "hook": "How does a cat twist in the air to land on its feet?",
+      "habitat": "Homes and farms",
+      "photoAlt": "A pale Siamese cat with blue eyes sitting on a fluffy perch",
+      "photoFocus": "50% 45%",
+      "chunk_headings": [
+        "Quiet hunters",
+        "Built to jump",
+        "Clean and clever"
+      ],
+      "body": "Cats are small, quiet hunters that live with people in many homes. They have soft fur, sharp hearing, and eyes that see well at night. Cats can climb, jump, and squeeze through small gaps. Long ago, people kept cats near grain stores to catch mice and rats.\n\nA cat's body is built for quick moves. It has extra back bones that make it very flexible. Its front paws are not fixed like human arms, so it can slide through a gap as wide as its head. When a cat falls, it twists in the air and lands on its feet. This trick is called the righting reflex.\n\nCats use their tongues like tiny brushes to clean their fur. Their tongue has little bumps that point backward. Cats also talk with their tails and ears. A slow blink can mean a cat trusts you. Most cats cannot taste sweet food. Cats are clever, playful pets that love to pounce and hide.",
+      "scholarBody": "The domestic cat is a small meat-eating mammal in the family Felidae. Genetic evidence shows that cats were domesticated from African wildcats in the Near East about 7,500 years ago. Ancient Egyptians later kept them as honored pets. Farmers welcomed cats because they caught mice and rats around stored grain. Sailors also carried cats on ships to control rodents. Today cats live on every continent except Antarctica and are among the most popular pets in the world.\n\nA cat's skeleton is unusually flexible. It has 13 thoracic vertebrae and seven lumbar vertebrae. These extra bones help its spine bend and twist. Its collarbones float free of the shoulder instead of joining the breastbone. This lets the cat squeeze through any space as wide as its head. When falling, a cat twists its body to face the ground and lands on its paws. This righting reflex works in falls of at least 90 centimeters. Cats walk on their toes and have retractable claws that stay sharp and quiet.\n\nCats are crepuscular hunters, most active at dawn and dusk. Their large eyes gather light. Their hearing reaches frequencies beyond human range. Cats cannot taste sweetness because of a mutation in one taste receptor gene. They communicate with meows, purrs, trills, ear position, and tail movement. A slow blink often signals trust. Cats also groom with tongues covered in tiny backward spines called filiform papillae. Studies suggest that cats remember places and people for years. Their brains contain about 250 million neurons in the cerebral cortex.",
+      "facts": [
+        "Cats have extra back bones that make their bodies very flexible.",
+        "A falling cat can twist in the air and land on its feet.",
+        "Cats cannot taste sweet food."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Size",
+          "value": "About 46 centimeters long"
+        },
+        {
+          "label": "Tail",
+          "value": "About 30 centimeters long"
+        },
+        {
+          "label": "Home",
+          "value": "Homes and farms"
+        }
+      ],
+      "word_to_know": {
+        "word": "Righting reflex",
+        "meaning": "The righting reflex is a cat's natural ability to twist its body and land on its feet."
+      },
+      "mystery": "Scientists still study how cat purring works and why cats purr when they are relaxed or even when they are hurt. The soft rumble may help cats calm down.",
+      "quiz": [
+        {
+          "prompt": "What helps a cat land on its feet?",
+          "choices": [
+            "Its tail",
+            "Its righting reflex",
+            "Its whiskers"
+          ],
+          "answer": 1,
+          "because": "When a cat falls, it twists in the air and lands on its feet."
+        },
+        {
+          "prompt": "What do cats use to clean their fur?",
+          "choices": [
+            "Their tongues",
+            "Their tails",
+            "Their paws"
+          ],
+          "answer": 0,
+          "because": "Cats use their tongues like tiny brushes to clean their fur."
+        },
+        {
+          "prompt": "What can most cats not taste?",
+          "choices": [
+            "Sweet food",
+            "Fish",
+            "Water"
+          ],
+          "answer": 0,
+          "because": "Most cats cannot taste sweet food."
+        }
+      ],
+      "size_it_up": "A grown cat is about 46 centimeters long, roughly the size of a school backpack.",
+      "weird_but_true": "A cat can twist in a fall as short as 90 centimeters and land on its paws.",
+      "guess": {
+        "question": "Which part of a cat has tiny backward bumps for cleaning fur?",
+        "choices": [
+          "Tongue",
+          "Tail",
+          "Ear"
+        ],
+        "answer": "Tongue"
+      },
+      "related_ids": [
+        "dogs",
+        "cheetah",
+        "ancient-egyptian-mummies"
+      ],
+      "tags": [
+        "animal-talk",
+        "hunters",
+        "super-powers"
+      ],
+      "search_words": [
+        "cat",
+        "kitten",
+        "kitty",
+        "pet",
+        "purr",
+        "feline"
+      ]
+    },
+    {
+      "id": "elephants",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Elephants",
+      "hook": "How can a nose lift 350 kilograms and crack a peanut?",
+      "habitat": "Grasslands and forests",
+      "photoAlt": "An adult elephant and her calf walking on a dirt path",
+      "photoFocus": "50% 45%",
+      "chunk_headings": [
+        "Giants on land",
+        "The handy trunk",
+        "Family life"
+      ],
+      "body": "Elephants are the biggest animals that live on land today. There are African elephants and Asian elephants. African elephants have huge ears and low backs. Asian elephants have smaller ears and rounded backs. Elephants eat grass, leaves, and branches. They stay near water and use their trunks to drink and wash.\n\nAn elephant's trunk is a long nose. It is joined to the upper lip. It has no bones, only many muscles. That makes it strong and able to bend. A trunk can lift 350 kilograms or pick up a tiny seed. Elephants use their trunks to grab food, spray water, and hug each other.\n\nElephants live in family groups. The oldest female leads the group. They care for the calves together. A baby elephant is about 120 kilograms at birth. It can stand within half an hour. Elephants talk with low rumbles. People cannot hear most of them. The sounds travel far through the air and ground.",
+      "scholarBody": "Elephants are the largest living land animals. Three species survive today: the African bush elephant, the African forest elephant, and the Asian elephant. Their closest living relatives include manatees. Elephants live in sub-Saharan Africa, South Asia, and Southeast Asia in savannas, forests, deserts, and marshes. Females live in family groups led by the oldest female, called the matriarch. Males leave the family as they grow older and may live alone or with other males. Elephants eat plants and stay close to water whenever they can find it.\n\nThe trunk is made of the nose and upper lip, with no bone and little fat. It contains up to 150,000 separate muscle bundles. It can bend, twist, stretch, and shorten. An elephant can lift 350 kilograms with its trunk. It can crack a peanut shell without breaking the seed and reach objects 7 meters high. African elephants have two finger-like tips on the trunk, while Asian elephants have one. The trunk also works as a sense organ and can hold about 8.5 liters of water. Elephants use their trunks as snorkels when they swim.\n\nElephants communicate with rumbles that are often too low for people to hear. African elephant calls can travel more than 10 kilometers. Stomping can send vibrations through the ground. Their huge ears contain many tiny vessels that help release heat, especially in African elephants. An elephant's tusks are incisors that keep growing about 17 centimeters a year. Calves are born about 85 centimeters tall and weighing around 120 kilograms after a pregnancy of nearly 22 months. Elephants can live up to 70 years in the wild.",
+      "facts": [
+        "Elephants are the largest land animals alive today.",
+        "An elephant's trunk has no bones, only muscles.",
+        "A baby elephant can weigh about 120 kilograms at birth."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Home",
+          "value": "Africa and Asia"
+        },
+        {
+          "label": "Food",
+          "value": "Grass and leaves"
+        },
+        {
+          "label": "Life span",
+          "value": "Up to 70 years"
+        },
+        {
+          "label": "Trunk",
+          "value": "Up to 150,000 muscles"
+        }
+      ],
+      "word_to_know": {
+        "word": "Trunk",
+        "meaning": "A trunk is an elephant's long nose that can grab food, water, and objects."
+      },
+      "mystery": "Scientists still study how elephants use very low rumbles to talk across long distances. They also wonder how much elephants understand about the feelings of other elephants.",
+      "quiz": [
+        {
+          "prompt": "What is a trunk made of?",
+          "choices": [
+            "Bone and skin",
+            "Muscle and no bone",
+            "Just fur"
+          ],
+          "answer": 1,
+          "because": "An elephant's trunk has no bones, only many muscles."
+        },
+        {
+          "prompt": "How do elephants talk to each other?",
+          "choices": [
+            "With low rumbles",
+            "With loud barks",
+            "With songs"
+          ],
+          "answer": 0,
+          "because": "Elephants talk with low rumbles that people cannot hear."
+        },
+        {
+          "prompt": "Who leads a family group of elephants?",
+          "choices": [
+            "The biggest male",
+            "The oldest female",
+            "The youngest calf"
+          ],
+          "answer": 1,
+          "because": "Elephants live in family groups led by the oldest female."
+        }
+      ],
+      "size_it_up": "A baby elephant weighs about 120 kilograms, as much as a small car.",
+      "weird_but_true": "An elephant's trunk can reach objects up to 7 meters high, about as tall as a two-story house.",
+      "guess": {
+        "question": "What part of an elephant works like a hand?",
+        "choices": [
+          "Tail",
+          "Trunk",
+          "Ear"
+        ],
+        "answer": "Trunk"
+      },
+      "related_ids": [
+        "blue-whale",
+        "woolly-mammoth",
+        "dogs"
+      ],
+      "tags": [
+        "giants",
+        "animal-talk",
+        "survivors"
+      ],
+      "search_words": [
+        "elephant",
+        "trunk",
+        "tusks",
+        "tusk",
+        "memory",
+        "herd"
+      ]
     }
   ]
 }

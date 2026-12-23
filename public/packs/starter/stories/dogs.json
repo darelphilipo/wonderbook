@@ -1,0 +1,81 @@
+{
+  "habitat": "Homes and farms",
+  "chunk_headings": [
+    "A nose expert",
+    "Better senses",
+    "Best friends"
+  ],
+  "body": "Dogs have lived with people for more than 14,000 years. They came from wolves long ago. People bred dogs for many jobs, like herding sheep, pulling sleds, and helping people who cannot see. Today there are about 450 breeds, from tiny Chihuahuas to huge Great Danes.\n\nA dog's nose is its best tool. Dogs have about 40 times more smell cells than people. They can sniff out food, animals, and even people. Their ears are sharp too. Dogs can hear sounds four times farther away than people can. Their eyes see mostly yellow, blue, and gray, but they see well in low light.\n\nDogs talk with their bodies too. A wagging tail can show a dog is happy. Small dogs often live longer than big dogs. A Chihuahua may live 20 years, but a Great Dane may live 6 to 8 years. Dogs are loyal friends and clever helpers.",
+  "scholarBody": "The dog is a domesticated member of the family Canidae and a close relative of the gray wolf. Genetic studies suggest that dogs and wolves split from a common ancestor between 27,000 and 40,000 years ago. Dogs were the first species people domesticated, at least 14,000 years ago, long before farming began. People bred dogs for particular jobs, such as herding, hunting, guarding, and pulling loads. Today there are about 450 official breeds, more than any other mammal.\n\nA dog experiences the world through powerful senses. Its nose has about 40 times more smell receptors than a human nose, and bloodhounds may have nearly 300 million. Dogs can also hear sounds from about 400 meters away, while people notice them at about 90 meters. Their eyes contain only two kinds of cone cells, so they see mainly yellows, blues, and grays. They have trouble telling red from green, and their eyesight is much less sharp than ours.\n\nDogs communicate with more than barking. They use eye contact, tail position, ear movement, and scent. A study found that dogs respond to human voices in brain areas similar to those used by people. Most dogs have 42 teeth and about 26 tail vertebrae, though some short-tailed dogs have only a few. Dogs also have whiskers that feel air movements and nearby objects in dim light. Over thousands of years, dogs have adapted closely to human life.",
+  "facts": [
+    "Dogs have about 40 times more smell cells than people.",
+    "Dogs came from wolves more than 14,000 years ago.",
+    "Small dogs often live longer than big dogs."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Size",
+      "value": "Chihuahua to Great Dane"
+    },
+    {
+      "label": "Smell",
+      "value": "40 times better than people"
+    },
+    {
+      "label": "Life span",
+      "value": "6 to 20 years"
+    },
+    {
+      "label": "Home",
+      "value": "With people"
+    }
+  ],
+  "word_to_know": {
+    "word": "Breed",
+    "meaning": "A breed is a type of dog that people have raised for the same look or job."
+  },
+  "mystery": "Scientists still wonder exactly when and where dogs first became tame. DNA shows dogs came from wolves, but the path from wild wolf to family pet is still being studied.",
+  "quiz": [
+    {
+      "prompt": "What is a dog's best sense?",
+      "choices": [
+        "Sight",
+        "Smell",
+        "Touch"
+      ],
+      "answer": 1,
+      "because": "A dog's nose is its best tool and smell is its strongest sense."
+    },
+    {
+      "prompt": "What animal did dogs come from?",
+      "choices": [
+        "Wolves",
+        "Cats",
+        "Bears"
+      ],
+      "answer": 0,
+      "because": "Dogs were bred by people from wolves long ago."
+    },
+    {
+      "prompt": "Which dog often lives longer?",
+      "choices": [
+        "A Great Dane",
+        "A Chihuahua",
+        "Both live the same"
+      ],
+      "answer": 1,
+      "because": "Small dogs often live longer than big dogs."
+    }
+  ],
+  "size_it_up": "A Chihuahua can weigh about 3 kilograms, as light as a small bag of apples.",
+  "weird_but_true": "Dogs see mostly yellow, blue, and gray, so a bright red ball may look dull to them.",
+  "guess": {
+    "question": "Which part of a dog wags to show it is happy?",
+    "choices": [
+      "Tail",
+      "Ear",
+      "Nose"
+    ],
+    "answer": "Tail"
+  }
+}

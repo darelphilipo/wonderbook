@@ -598,5 +598,35 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Amber2.jpg",
     "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dogs.webp",
+    "article": "dogs",
+    "title": "Wilde huendin am stillen.jpg",
+    "author": "Stephan Gillmeier",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Wilde_huendin_am_stillen.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/cats.webp",
+    "article": "cats",
+    "title": "Siam lilacpoint.jpg",
+    "author": "Karin Langner-Bahmann , upload von Martin Bahmann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/elephants.webp",
+    "article": "elephants",
+    "title": "African bush elephants (Loxodonta africana) female with six-week-old baby.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:African_bush_elephants_(Loxodonta_africana)_female_with_six-week-old_baby.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

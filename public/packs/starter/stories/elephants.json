@@ -1,0 +1,81 @@
+{
+  "habitat": "Grasslands and forests",
+  "chunk_headings": [
+    "Giants on land",
+    "The handy trunk",
+    "Family life"
+  ],
+  "body": "Elephants are the biggest animals that live on land today. There are African elephants and Asian elephants. African elephants have huge ears and low backs. Asian elephants have smaller ears and rounded backs. Elephants eat grass, leaves, and branches. They stay near water and use their trunks to drink and wash.\n\nAn elephant's trunk is a long nose. It is joined to the upper lip. It has no bones, only many muscles. That makes it strong and able to bend. A trunk can lift 350 kilograms or pick up a tiny seed. Elephants use their trunks to grab food, spray water, and hug each other.\n\nElephants live in family groups. The oldest female leads the group. They care for the calves together. A baby elephant is about 120 kilograms at birth. It can stand within half an hour. Elephants talk with low rumbles. People cannot hear most of them. The sounds travel far through the air and ground.",
+  "scholarBody": "Elephants are the largest living land animals. Three species survive today: the African bush elephant, the African forest elephant, and the Asian elephant. Their closest living relatives include manatees. Elephants live in sub-Saharan Africa, South Asia, and Southeast Asia in savannas, forests, deserts, and marshes. Females live in family groups led by the oldest female, called the matriarch. Males leave the family as they grow older and may live alone or with other males. Elephants eat plants and stay close to water whenever they can find it.\n\nThe trunk is made of the nose and upper lip, with no bone and little fat. It contains up to 150,000 separate muscle bundles. It can bend, twist, stretch, and shorten. An elephant can lift 350 kilograms with its trunk. It can crack a peanut shell without breaking the seed and reach objects 7 meters high. African elephants have two finger-like tips on the trunk, while Asian elephants have one. The trunk also works as a sense organ and can hold about 8.5 liters of water. Elephants use their trunks as snorkels when they swim.\n\nElephants communicate with rumbles that are often too low for people to hear. African elephant calls can travel more than 10 kilometers. Stomping can send vibrations through the ground. Their huge ears contain many tiny vessels that help release heat, especially in African elephants. An elephant's tusks are incisors that keep growing about 17 centimeters a year. Calves are born about 85 centimeters tall and weighing around 120 kilograms after a pregnancy of nearly 22 months. Elephants can live up to 70 years in the wild.",
+  "facts": [
+    "Elephants are the largest land animals alive today.",
+    "An elephant's trunk has no bones, only muscles.",
+    "A baby elephant can weigh about 120 kilograms at birth."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Home",
+      "value": "Africa and Asia"
+    },
+    {
+      "label": "Food",
+      "value": "Grass and leaves"
+    },
+    {
+      "label": "Life span",
+      "value": "Up to 70 years"
+    },
+    {
+      "label": "Trunk",
+      "value": "Up to 150,000 muscles"
+    }
+  ],
+  "word_to_know": {
+    "word": "Trunk",
+    "meaning": "A trunk is an elephant's long nose that can grab food, water, and objects."
+  },
+  "mystery": "Scientists still study how elephants use very low rumbles to talk across long distances. They also wonder how much elephants understand about the feelings of other elephants.",
+  "quiz": [
+    {
+      "prompt": "What is a trunk made of?",
+      "choices": [
+        "Bone and skin",
+        "Muscle and no bone",
+        "Just fur"
+      ],
+      "answer": 1,
+      "because": "An elephant's trunk has no bones, only many muscles."
+    },
+    {
+      "prompt": "How do elephants talk to each other?",
+      "choices": [
+        "With low rumbles",
+        "With loud barks",
+        "With songs"
+      ],
+      "answer": 0,
+      "because": "Elephants talk with low rumbles that people cannot hear."
+    },
+    {
+      "prompt": "Who leads a family group of elephants?",
+      "choices": [
+        "The biggest male",
+        "The oldest female",
+        "The youngest calf"
+      ],
+      "answer": 1,
+      "because": "Elephants live in family groups led by the oldest female."
+    }
+  ],
+  "size_it_up": "A baby elephant weighs about 120 kilograms, as much as a small car.",
+  "weird_but_true": "An elephant's trunk can reach objects up to 7 meters high, about as tall as a two-story house.",
+  "guess": {
+    "question": "What part of an elephant works like a hand?",
+    "choices": [
+      "Tail",
+      "Trunk",
+      "Ear"
+    ],
+    "answer": "Trunk"
+  }
+}

@@ -13,7 +13,8 @@
       "related_ids": [
         "giant-squid",
         "narwhal",
-        "megalodon"
+        "megalodon",
+        "elephants"
       ],
       "tags": [
         "ocean",
@@ -66,7 +67,8 @@
       "related_ids": [
         "great-white-shark",
         "saber-toothed-cat",
-        "tyrannosaurus-rex"
+        "tyrannosaurus-rex",
+        "cats"
       ],
       "tags": [
         "speed",
@@ -638,7 +640,8 @@
       "related_ids": [
         "solar-eclipse",
         "international-space-station",
-        "firefly-glow"
+        "firefly-glow",
+        "dogs"
       ],
       "tags": [
         "glow-and-light",
@@ -1005,7 +1008,8 @@
       "related_ids": [
         "pyramids-of-giza",
         "terracotta-army",
-        "amber-fossils"
+        "amber-fossils",
+        "cats"
       ],
       "tags": [
         "ancient-wonders",
@@ -1471,7 +1475,8 @@
       "related_ids": [
         "saber-toothed-cat",
         "narwhal",
-        "brachiosaurus"
+        "brachiosaurus",
+        "elephants"
       ],
       "tags": [
         "ice-and-cold",
@@ -1567,6 +1572,87 @@
         "tree sap"
       ],
       "hook": "How did a tiny bug end up inside a stone?"
+    },
+    {
+      "id": "dogs",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Dogs",
+      "hook": "How does a dog read the world with its nose?",
+      "photoAlt": "A calm brown dog on a beach with her nursing puppies",
+      "photoFocus": "50% 40%",
+      "related_ids": [
+        "cats",
+        "elephants",
+        "northern-lights"
+      ],
+      "tags": [
+        "animal-talk",
+        "hunters",
+        "super-powers"
+      ],
+      "search_words": [
+        "dog",
+        "puppy",
+        "puppies",
+        "pup",
+        "pet",
+        "canine"
+      ]
+    },
+    {
+      "id": "cats",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Cats",
+      "hook": "How does a cat twist in the air to land on its feet?",
+      "photoAlt": "A pale Siamese cat with blue eyes sitting on a fluffy perch",
+      "photoFocus": "50% 45%",
+      "related_ids": [
+        "dogs",
+        "cheetah",
+        "ancient-egyptian-mummies"
+      ],
+      "tags": [
+        "animal-talk",
+        "hunters",
+        "super-powers"
+      ],
+      "search_words": [
+        "cat",
+        "kitten",
+        "kitty",
+        "pet",
+        "purr",
+        "feline"
+      ]
+    },
+    {
+      "id": "elephants",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Elephants",
+      "hook": "How can a nose lift 350 kilograms and crack a peanut?",
+      "photoAlt": "An adult elephant and her calf walking on a dirt path",
+      "photoFocus": "50% 45%",
+      "related_ids": [
+        "blue-whale",
+        "woolly-mammoth",
+        "dogs"
+      ],
+      "tags": [
+        "giants",
+        "animal-talk",
+        "survivors"
+      ],
+      "search_words": [
+        "elephant",
+        "trunk",
+        "tusks",
+        "tusk",
+        "memory",
+        "herd"
+      ]
     }
   ]
 }

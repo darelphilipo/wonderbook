@@ -62,6 +62,7 @@ const PREFERRED_FILES = {
   'voyager-1': 'Voyager.jpg',
   'pangolin': 'Philippine Pangolins by Gregg Yan.jpg',
   'jumping-spider': 'Maratus volans 152652557.jpg',
+  'cats': 'Siam lilacpoint.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
