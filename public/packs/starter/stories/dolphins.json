@@ -1,0 +1,81 @@
+{
+  "habitat": "Oceans and some rivers",
+  "chunk_headings": [
+    "Whale, not fish",
+    "Hearing the water",
+    "Half-awake sleep"
+  ],
+  "body": "Dolphins are small toothed whales, not fish, even though they live in the sea. They breathe air through a blowhole on the top of the head. Most dolphins live in the ocean, and some live in rivers. A dolphin's skin is smooth and gray, with no scales at all.\n\nDolphins hunt fish with sound instead of sight. They make clicks and listen for the echo that bounces back. This trick is called echolocation, and it helps a dolphin find food in dark water. Dolphins live and hunt in groups called pods. When fish crowd into a tight ball, the pod works together to catch them.\n\nDolphins must watch for danger while they rest. Half of the brain can sleep while the other half stays awake. The dolphin keeps one eye open and swims in slow circles. It comes up to breathe, and then the other half of the brain can rest.",
+  "scholarBody": "Dolphins are a group of 40 species of aquatic mammals in the toothed whale family. They range from Maui's dolphin, about 1.7 meters long and 50 kilograms, to the orca, which can reach 9.5 meters. Unlike fish, dolphins breathe air through a blowhole on top of the head. A thick layer of blubber keeps them warm in cold water. Their bodies are streamlined, with flippers for steering and a strong tail fluke for swimming.\n\nDolphins rely on sound more than sight. They produce clicks and whistles and use the returning echoes to locate prey, a process called echolocation. Echolocation also gives a dolphin information about an object's shape and size, though scientists do not fully understand how. Each bottlenose dolphin has a signature whistle that works like a name. Researchers have found that dolphins can remember these whistles for over 20 years. Some dolphins also learn to wear sponges on their snouts for protection while hunting. Calves often learn such skills from their mothers.\n\nDolphins are social animals that live in pods, usually up to a dozen individuals. Where food is plentiful, groups can merge into a superpod of more than 1,000 dolphins. They also show a remarkable way to rest. Only one brain hemisphere sleeps at a time. The other stays awake, watching for danger and keeping the blowhole above water. Some species even swim in circles while resting. The Indus river dolphin must swim constantly in strong currents, so it sleeps in short bursts of 4 to 60 seconds.",
+  "facts": [
+    "Dolphins are mammals that breathe air through a blowhole.",
+    "Dolphins use sound to find food underwater.",
+    "A dolphin sleeps with half of its brain awake."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Size",
+      "value": "1.5 to 4 meters long"
+    },
+    {
+      "label": "Home",
+      "value": "Oceans and some rivers"
+    },
+    {
+      "label": "Group",
+      "value": "A pod"
+    },
+    {
+      "label": "Sleep",
+      "value": "Half a brain at a time"
+    }
+  ],
+  "word_to_know": {
+    "word": "Echolocation",
+    "meaning": "Echolocation is the way a dolphin makes sound and listens for the echo to find things."
+  },
+  "mystery": "Scientists still wonder how a dolphin's clicks show the shape and size of an object. Dolphins also remember a friend's special whistle for over 20 years.",
+  "quiz": [
+    {
+      "prompt": "What do dolphins use to breathe?",
+      "choices": [
+        "Gills",
+        "A blowhole",
+        "Scales"
+      ],
+      "answer": 1,
+      "because": "Dolphins breathe air through a blowhole on top of the head."
+    },
+    {
+      "prompt": "What is a group of dolphins called?",
+      "choices": [
+        "A pod",
+        "A herd",
+        "A flock"
+      ],
+      "answer": 0,
+      "because": "Dolphins live and hunt in groups called pods."
+    },
+    {
+      "prompt": "What happens when a dolphin sleeps?",
+      "choices": [
+        "It stays awake all night",
+        "It stops breathing",
+        "Half of its brain stays awake"
+      ],
+      "answer": 2,
+      "because": "One half of the brain sleeps while the other half stays awake."
+    }
+  ],
+  "size_it_up": "A dolphin can leap about 9 meters, higher than a two-story building.",
+  "weird_but_true": "A sleeping dolphin keeps one eye open and swims in circles while half its brain rests.",
+  "guess": {
+    "question": "Which part on top of a dolphin's head lets it breathe?",
+    "choices": [
+      "Blowhole",
+      "Tail fin",
+      "Flipper"
+    ],
+    "answer": "Blowhole"
+  }
+}

@@ -93,7 +93,8 @@
         "giant-squid",
         "narwhal",
         "megalodon",
-        "elephants"
+        "elephants",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -305,7 +306,8 @@
         "great-white-shark",
         "saber-toothed-cat",
         "tyrannosaurus-rex",
-        "cats"
+        "cats",
+        "lions"
       ],
       "tags": [
         "speed",
@@ -1041,7 +1043,8 @@
       "related_ids": [
         "ankylosaurus",
         "platypus",
-        "honeybee-dance"
+        "honeybee-dance",
+        "giant-pandas"
       ],
       "tags": [
         "armor",
@@ -1146,7 +1149,8 @@
       "related_ids": [
         "blue-whale",
         "mimic-octopus",
-        "megalodon"
+        "megalodon",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -1357,7 +1361,8 @@
         "blue-whale",
         "emperor-penguin",
         "woolly-mammoth",
-        "viking-longships"
+        "viking-longships",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -3148,7 +3153,8 @@
       "related_ids": [
         "jupiter-red-spot",
         "tardigrade",
-        "mars-rovers"
+        "mars-rovers",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -3253,7 +3259,8 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "voyager-1"
+        "voyager-1",
+        "giant-pandas"
       ],
       "tags": [
         "builders",
@@ -6101,7 +6108,8 @@
       "related_ids": [
         "woolly-mammoth",
         "cheetah",
-        "tyrannosaurus-rex"
+        "tyrannosaurus-rex",
+        "lions"
       ],
       "tags": [
         "hunters",
@@ -6422,7 +6430,8 @@
       "related_ids": [
         "cats",
         "elephants",
-        "northern-lights"
+        "northern-lights",
+        "giant-pandas"
       ],
       "tags": [
         "animal-talk",
@@ -6524,7 +6533,8 @@
       "related_ids": [
         "dogs",
         "cheetah",
-        "ancient-egyptian-mummies"
+        "ancient-egyptian-mummies",
+        "lions"
       ],
       "tags": [
         "animal-talk",
@@ -6630,7 +6640,9 @@
       "related_ids": [
         "blue-whale",
         "woolly-mammoth",
-        "dogs"
+        "dogs",
+        "lions",
+        "giant-pandas"
       ],
       "tags": [
         "giants",
@@ -6644,6 +6656,330 @@
         "tusk",
         "memory",
         "herd"
+      ]
+    },
+    {
+      "id": "dolphins",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Dolphins",
+      "hook": "How can a dolphin sleep with one eye open?",
+      "habitat": "Oceans and some rivers",
+      "photoAlt": "A bottlenose dolphin leaps beside a boat wake in blue water",
+      "photoFocus": "45% 45%",
+      "chunk_headings": [
+        "Whale, not fish",
+        "Hearing the water",
+        "Half-awake sleep"
+      ],
+      "body": "Dolphins are small toothed whales, not fish, even though they live in the sea. They breathe air through a blowhole on the top of the head. Most dolphins live in the ocean, and some live in rivers. A dolphin's skin is smooth and gray, with no scales at all.\n\nDolphins hunt fish with sound instead of sight. They make clicks and listen for the echo that bounces back. This trick is called echolocation, and it helps a dolphin find food in dark water. Dolphins live and hunt in groups called pods. When fish crowd into a tight ball, the pod works together to catch them.\n\nDolphins must watch for danger while they rest. Half of the brain can sleep while the other half stays awake. The dolphin keeps one eye open and swims in slow circles. It comes up to breathe, and then the other half of the brain can rest.",
+      "scholarBody": "Dolphins are a group of 40 species of aquatic mammals in the toothed whale family. They range from Maui's dolphin, about 1.7 meters long and 50 kilograms, to the orca, which can reach 9.5 meters. Unlike fish, dolphins breathe air through a blowhole on top of the head. A thick layer of blubber keeps them warm in cold water. Their bodies are streamlined, with flippers for steering and a strong tail fluke for swimming.\n\nDolphins rely on sound more than sight. They produce clicks and whistles and use the returning echoes to locate prey, a process called echolocation. Echolocation also gives a dolphin information about an object's shape and size, though scientists do not fully understand how. Each bottlenose dolphin has a signature whistle that works like a name. Researchers have found that dolphins can remember these whistles for over 20 years. Some dolphins also learn to wear sponges on their snouts for protection while hunting. Calves often learn such skills from their mothers.\n\nDolphins are social animals that live in pods, usually up to a dozen individuals. Where food is plentiful, groups can merge into a superpod of more than 1,000 dolphins. They also show a remarkable way to rest. Only one brain hemisphere sleeps at a time. The other stays awake, watching for danger and keeping the blowhole above water. Some species even swim in circles while resting. The Indus river dolphin must swim constantly in strong currents, so it sleeps in short bursts of 4 to 60 seconds.",
+      "facts": [
+        "Dolphins are mammals that breathe air through a blowhole.",
+        "Dolphins use sound to find food underwater.",
+        "A dolphin sleeps with half of its brain awake."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Size",
+          "value": "1.5 to 4 meters long"
+        },
+        {
+          "label": "Home",
+          "value": "Oceans and some rivers"
+        },
+        {
+          "label": "Group",
+          "value": "A pod"
+        },
+        {
+          "label": "Sleep",
+          "value": "Half a brain at a time"
+        }
+      ],
+      "word_to_know": {
+        "word": "Echolocation",
+        "meaning": "Echolocation is the way a dolphin makes sound and listens for the echo to find things."
+      },
+      "mystery": "Scientists still wonder how a dolphin's clicks show the shape and size of an object. Dolphins also remember a friend's special whistle for over 20 years.",
+      "quiz": [
+        {
+          "prompt": "What do dolphins use to breathe?",
+          "choices": [
+            "Gills",
+            "A blowhole",
+            "Scales"
+          ],
+          "answer": 1,
+          "because": "Dolphins breathe air through a blowhole on top of the head."
+        },
+        {
+          "prompt": "What is a group of dolphins called?",
+          "choices": [
+            "A pod",
+            "A herd",
+            "A flock"
+          ],
+          "answer": 0,
+          "because": "Dolphins live and hunt in groups called pods."
+        },
+        {
+          "prompt": "What happens when a dolphin sleeps?",
+          "choices": [
+            "It stays awake all night",
+            "It stops breathing",
+            "Half of its brain stays awake"
+          ],
+          "answer": 2,
+          "because": "One half of the brain sleeps while the other half stays awake."
+        }
+      ],
+      "size_it_up": "A dolphin can leap about 9 meters, higher than a two-story building.",
+      "weird_but_true": "A sleeping dolphin keeps one eye open and swims in circles while half its brain rests.",
+      "guess": {
+        "question": "Which part on top of a dolphin's head lets it breathe?",
+        "choices": [
+          "Blowhole",
+          "Tail fin",
+          "Flipper"
+        ],
+        "answer": "Blowhole"
+      },
+      "related_ids": [
+        "blue-whale",
+        "narwhal",
+        "giant-squid",
+        "europa-ocean"
+      ],
+      "tags": [
+        "ocean",
+        "animal-talk",
+        "super-powers"
+      ],
+      "search_words": [
+        "dolphin",
+        "dolphins",
+        "flipper",
+        "pod",
+        "ocean",
+        "whistle",
+        "jump"
+      ]
+    },
+    {
+      "id": "lions",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Lions",
+      "hook": "How can a lion rest for 20 hours every day?",
+      "habitat": "Grasslands and open woodlands",
+      "photoAlt": "A male lion with a dark mane resting in dry golden grass",
+      "photoFocus": "45% 45%",
+      "chunk_headings": [
+        "Big cats together",
+        "The pride hunts",
+        "Born blind"
+      ],
+      "body": "Lions are big cats that live in Africa and India. A male lion has a thick mane of hair around his neck and head. Lions live in groups called prides. A pride can have 10 to 40 lions. Most are related females and their cubs. One or two adult males stay with them.\n\nFemale lions do most of the hunting. They work as a team to catch animals such as zebras and antelopes. Lions are fast for a short time. They cannot run far at top speed. Their roar is loud and deep. Each lion has its own roar. It helps warn other lions to stay away.\n\nA lion cub is born blind. Its eyes open after about a week. The mother hides her cubs in thick bushes. At about 6 weeks old, she brings them into the pride. Then the whole family helps keep them safe.",
+      "scholarBody": "Lions are large cats that live in grasslands and open woodlands of sub-Saharan Africa and one region of western India. Adult males can weigh more than 250 kilograms and are the only cats with a full mane. A male's mane extends from the head to the shoulders and chest. About 30,000 lions remain in the wild in Africa, while only about 350 Asiatic lions survive in India's Gir Forest.\n\nLions are unusual among cats because they live in stable social groups called prides. A typical pride includes related females, their cubs, and one or a few adult males. Females usually hunt together, while males defend the territory. Lions are not built for long chases. They run fast only in short bursts, reaching about 48 to 59 kilometers per hour, and rest for about 20 hours each day. Their roar can travel 8 kilometers. Roaring is used to advertise presence and warn intruders.\n\nLion cubs are born blind and spend their first weeks hidden in thick bush or rocky places. Their eyes open at about a week, and they join the pride around 6 weeks of age. Life in a pride helps cubs survive. Lionesses may give birth at about the same time and even nurse each other's young. Males usually leave their birth pride as they grow, while most females stay in the group where they were born.",
+      "facts": [
+        "Lions live in family groups called prides.",
+        "Female lions work together to hunt.",
+        "A lion cub is born blind and opens its eyes after about a week."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Home",
+          "value": "Grasslands in Africa and India"
+        },
+        {
+          "label": "Group",
+          "value": "A pride of 10 to 40 lions"
+        },
+        {
+          "label": "Roar",
+          "value": "Heard up to 8 km away"
+        },
+        {
+          "label": "Life span",
+          "value": "10 to 14 years in the wild"
+        }
+      ],
+      "word_to_know": {
+        "word": "Pride",
+        "meaning": "A pride is a family group of lions that lives and hunts together."
+      },
+      "mystery": "Why do lions live in prides when most other cats live alone? Scientists think group living helps them defend territory and raise cubs, but the full story is still studied.",
+      "quiz": [
+        {
+          "prompt": "Which lions do most of the hunting?",
+          "choices": [
+            "The adult males",
+            "The females",
+            "The cubs"
+          ],
+          "answer": 1,
+          "because": "Female lions do most of the hunting."
+        },
+        {
+          "prompt": "What is a group of lions called?",
+          "choices": [
+            "A pride",
+            "A pack",
+            "A herd"
+          ],
+          "answer": 0,
+          "because": "Lions live in groups called prides."
+        },
+        {
+          "prompt": "How far can a lion roar be heard?",
+          "choices": [
+            "About 1 kilometer",
+            "About 4 kilometers",
+            "About 8 kilometers"
+          ],
+          "answer": 2,
+          "because": "A lion roars at night and the sound can be heard from 8 kilometers away."
+        }
+      ],
+      "size_it_up": "A pride's territory can cover 260 square kilometers, about the size of a big city.",
+      "weird_but_true": "Lions rest for about 20 hours each day, spending much of their time napping in the shade.",
+      "guess": {
+        "question": "Which part of a male lion looks like a thick collar of hair?",
+        "choices": [
+          "Mane",
+          "Tail",
+          "Paw"
+        ],
+        "answer": "Mane"
+      },
+      "related_ids": [
+        "cheetah",
+        "elephants",
+        "saber-toothed-cat",
+        "cats"
+      ],
+      "tags": [
+        "hunters",
+        "animal-talk",
+        "record-breakers"
+      ],
+      "search_words": [
+        "lion",
+        "lions",
+        "pride",
+        "mane",
+        "roar",
+        "cat",
+        "cub"
+      ]
+    },
+    {
+      "id": "giant-pandas",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Giant Pandas",
+      "hook": "How does a bear eat bamboo without a real thumb?",
+      "habitat": "Bamboo forests in central China",
+      "photoAlt": "A giant panda with black and white fur sitting on a rock ledge",
+      "photoFocus": "45% 40%",
+      "chunk_headings": [
+        "Bear in the forest",
+        "Almost all bamboo",
+        "A helpful thumb"
+      ],
+      "body": "Giant pandas are bears that live in the mountains of central China. They have black and white fur. The black fur is on their ears, around their eyes, on their legs, and on their shoulders. Pandas live in forests of tall trees. They eat the bamboo that grows under the trees. The weather there is rainy and misty.\n\nBamboo is almost all that a panda eats. It makes up 99 percent of their food. Pandas spend 10 to 16 hours every day looking for food and eating it. Bamboo is a grass.\n\nA panda's paw has a special helper for eating bamboo. It is a changed wrist bone that acts like a thumb. It is called a pseudo-thumb. It helps the panda hold bamboo stems. Giant panda cubs are very small at birth. They are pink, blind, and have no teeth. They stay with their mother for up to three years.",
+      "scholarBody": "The giant panda is a bear native to China. It lives in mountain forests at high elevations, mainly in Sichuan and also in Shaanxi and Gansu. Its white coat has black patches around the eyes, ears, legs, and shoulders. The coloring may help it hide in snow and shade. Males can weigh up to 160 kilograms, while females weigh between 70 and 125 kilograms.\n\nNearly 99 percent of a panda's diet is bamboo, though it still has the digestive system of a meat eater. Because bamboo provides little energy, a panda spends 10 to 16 hours a day eating and rests often to save energy. It eats many kinds of bamboo and must have at least two species in its range because all bamboo of one species may flower and then regrow at the same time.\n\nThe panda's paw has five fingers plus a thumb-like digit, a modified wrist bone called a pseudo-thumb. This extra grip helps it hold bamboo stems while eating. Giant pandas are mostly solitary. A mother raises her cub alone, and cubs stay with her for 18 to 24 months. Conservation has helped the wild population rise above 1,800, and in 2021 China announced that giant pandas are no longer endangered in the wild.",
+      "facts": [
+        "Giant pandas are bears that live in China.",
+        "Bamboo makes up 99 percent of a panda's food.",
+        "A panda's pseudo-thumb is a wrist bone that works like a thumb."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Home",
+          "value": "Mountain forests in China"
+        },
+        {
+          "label": "Food",
+          "value": "Almost 99 percent bamboo"
+        },
+        {
+          "label": "Eating time",
+          "value": "10 to 16 hours a day"
+        },
+        {
+          "label": "Size",
+          "value": "About 91 centimeters at the shoulder"
+        }
+      ],
+      "word_to_know": {
+        "word": "Pseudo-thumb",
+        "meaning": "A pseudo-thumb is a wrist bone in a panda's paw that works like a thumb to hold bamboo."
+      },
+      "mystery": "Scientists still debate exactly how the panda's thumb-like bone evolved. They also study how bamboo flowering across a whole forest can threaten pandas that depend on it.",
+      "quiz": [
+        {
+          "prompt": "What food makes up almost all of a giant panda's diet?",
+          "choices": [
+            "Bamboo",
+            "Meat",
+            "Fish"
+          ],
+          "answer": 0,
+          "because": "Bamboo makes up 99 percent of a panda's food."
+        },
+        {
+          "prompt": "What is a panda's pseudo-thumb?",
+          "choices": [
+            "A sharp claw",
+            "A wrist bone that acts like a thumb",
+            "A long tail"
+          ],
+          "answer": 1,
+          "because": "A panda's pseudo-thumb is a changed wrist bone that acts like a thumb."
+        },
+        {
+          "prompt": "About how long does a giant panda spend eating each day?",
+          "choices": [
+            "1 to 2 hours",
+            "4 to 5 hours",
+            "10 to 16 hours"
+          ],
+          "answer": 2,
+          "because": "Pandas spend 10 to 16 hours every day looking for food and eating it."
+        }
+      ],
+      "size_it_up": "A giant panda stands about 91 centimeters at the shoulder, about as high as a kitchen counter.",
+      "weird_but_true": "A giant panda has an extra wrist bone that acts like a thumb, helping it grip bamboo.",
+      "guess": {
+        "question": "What color fur does a giant panda have around its eyes?",
+        "choices": [
+          "Black",
+          "White",
+          "Brown"
+        ],
+        "answer": "Black"
+      },
+      "related_ids": [
+        "elephants",
+        "pangolin",
+        "great-wall",
+        "dogs"
+      ],
+      "tags": [
+        "animal-talk",
+        "survivors",
+        "colors"
+      ],
+      "search_words": [
+        "panda",
+        "pandas",
+        "bamboo",
+        "bear",
+        "china",
+        "cub",
+        "thumb"
       ]
     }
   ]

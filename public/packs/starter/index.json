@@ -14,7 +14,8 @@
         "giant-squid",
         "narwhal",
         "megalodon",
-        "elephants"
+        "elephants",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -68,7 +69,8 @@
         "great-white-shark",
         "saber-toothed-cat",
         "tyrannosaurus-rex",
-        "cats"
+        "cats",
+        "lions"
       ],
       "tags": [
         "speed",
@@ -251,7 +253,8 @@
       "related_ids": [
         "ankylosaurus",
         "platypus",
-        "honeybee-dance"
+        "honeybee-dance",
+        "giant-pandas"
       ],
       "tags": [
         "armor",
@@ -277,7 +280,8 @@
       "related_ids": [
         "blue-whale",
         "mimic-octopus",
-        "megalodon"
+        "megalodon",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -330,7 +334,8 @@
         "blue-whale",
         "emperor-penguin",
         "woolly-mammoth",
-        "viking-longships"
+        "viking-longships",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -772,7 +777,8 @@
       "related_ids": [
         "jupiter-red-spot",
         "tardigrade",
-        "mars-rovers"
+        "mars-rovers",
+        "dolphins"
       ],
       "tags": [
         "ocean",
@@ -798,7 +804,8 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "voyager-1"
+        "voyager-1",
+        "giant-pandas"
       ],
       "tags": [
         "builders",
@@ -1503,7 +1510,8 @@
       "related_ids": [
         "woolly-mammoth",
         "cheetah",
-        "tyrannosaurus-rex"
+        "tyrannosaurus-rex",
+        "lions"
       ],
       "tags": [
         "hunters",
@@ -1584,7 +1592,8 @@
       "related_ids": [
         "cats",
         "elephants",
-        "northern-lights"
+        "northern-lights",
+        "giant-pandas"
       ],
       "tags": [
         "animal-talk",
@@ -1611,7 +1620,8 @@
       "related_ids": [
         "dogs",
         "cheetah",
-        "ancient-egyptian-mummies"
+        "ancient-egyptian-mummies",
+        "lions"
       ],
       "tags": [
         "animal-talk",
@@ -1638,7 +1648,9 @@
       "related_ids": [
         "blue-whale",
         "woolly-mammoth",
-        "dogs"
+        "dogs",
+        "lions",
+        "giant-pandas"
       ],
       "tags": [
         "giants",
@@ -1652,6 +1664,93 @@
         "tusk",
         "memory",
         "herd"
+      ]
+    },
+    {
+      "id": "dolphins",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Dolphins",
+      "hook": "How can a dolphin sleep with one eye open?",
+      "photoAlt": "A bottlenose dolphin leaps beside a boat wake in blue water",
+      "photoFocus": "45% 45%",
+      "related_ids": [
+        "blue-whale",
+        "narwhal",
+        "giant-squid",
+        "europa-ocean"
+      ],
+      "tags": [
+        "ocean",
+        "animal-talk",
+        "super-powers"
+      ],
+      "search_words": [
+        "dolphin",
+        "dolphins",
+        "flipper",
+        "pod",
+        "ocean",
+        "whistle",
+        "jump"
+      ]
+    },
+    {
+      "id": "lions",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Lions",
+      "hook": "How can a lion rest for 20 hours every day?",
+      "photoAlt": "A male lion with a dark mane resting in dry golden grass",
+      "photoFocus": "45% 45%",
+      "related_ids": [
+        "cheetah",
+        "elephants",
+        "saber-toothed-cat",
+        "cats"
+      ],
+      "tags": [
+        "hunters",
+        "animal-talk",
+        "record-breakers"
+      ],
+      "search_words": [
+        "lion",
+        "lions",
+        "pride",
+        "mane",
+        "roar",
+        "cat",
+        "cub"
+      ]
+    },
+    {
+      "id": "giant-pandas",
+      "category": "animals",
+      "tier": "iconic",
+      "title": "Giant Pandas",
+      "hook": "How does a bear eat bamboo without a real thumb?",
+      "photoAlt": "A giant panda with black and white fur sitting on a rock ledge",
+      "photoFocus": "45% 40%",
+      "related_ids": [
+        "elephants",
+        "pangolin",
+        "great-wall",
+        "dogs"
+      ],
+      "tags": [
+        "animal-talk",
+        "survivors",
+        "colors"
+      ],
+      "search_words": [
+        "panda",
+        "pandas",
+        "bamboo",
+        "bear",
+        "china",
+        "cub",
+        "thumb"
       ]
     }
   ]

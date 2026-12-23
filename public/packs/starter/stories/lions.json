@@ -1,0 +1,81 @@
+{
+  "habitat": "Grasslands and open woodlands",
+  "chunk_headings": [
+    "Big cats together",
+    "The pride hunts",
+    "Born blind"
+  ],
+  "body": "Lions are big cats that live in Africa and India. A male lion has a thick mane of hair around his neck and head. Lions live in groups called prides. A pride can have 10 to 40 lions. Most are related females and their cubs. One or two adult males stay with them.\n\nFemale lions do most of the hunting. They work as a team to catch animals such as zebras and antelopes. Lions are fast for a short time. They cannot run far at top speed. Their roar is loud and deep. Each lion has its own roar. It helps warn other lions to stay away.\n\nA lion cub is born blind. Its eyes open after about a week. The mother hides her cubs in thick bushes. At about 6 weeks old, she brings them into the pride. Then the whole family helps keep them safe.",
+  "scholarBody": "Lions are large cats that live in grasslands and open woodlands of sub-Saharan Africa and one region of western India. Adult males can weigh more than 250 kilograms and are the only cats with a full mane. A male's mane extends from the head to the shoulders and chest. About 30,000 lions remain in the wild in Africa, while only about 350 Asiatic lions survive in India's Gir Forest.\n\nLions are unusual among cats because they live in stable social groups called prides. A typical pride includes related females, their cubs, and one or a few adult males. Females usually hunt together, while males defend the territory. Lions are not built for long chases. They run fast only in short bursts, reaching about 48 to 59 kilometers per hour, and rest for about 20 hours each day. Their roar can travel 8 kilometers. Roaring is used to advertise presence and warn intruders.\n\nLion cubs are born blind and spend their first weeks hidden in thick bush or rocky places. Their eyes open at about a week, and they join the pride around 6 weeks of age. Life in a pride helps cubs survive. Lionesses may give birth at about the same time and even nurse each other's young. Males usually leave their birth pride as they grow, while most females stay in the group where they were born.",
+  "facts": [
+    "Lions live in family groups called prides.",
+    "Female lions work together to hunt.",
+    "A lion cub is born blind and opens its eyes after about a week."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Home",
+      "value": "Grasslands in Africa and India"
+    },
+    {
+      "label": "Group",
+      "value": "A pride of 10 to 40 lions"
+    },
+    {
+      "label": "Roar",
+      "value": "Heard up to 8 km away"
+    },
+    {
+      "label": "Life span",
+      "value": "10 to 14 years in the wild"
+    }
+  ],
+  "word_to_know": {
+    "word": "Pride",
+    "meaning": "A pride is a family group of lions that lives and hunts together."
+  },
+  "mystery": "Why do lions live in prides when most other cats live alone? Scientists think group living helps them defend territory and raise cubs, but the full story is still studied.",
+  "quiz": [
+    {
+      "prompt": "Which lions do most of the hunting?",
+      "choices": [
+        "The adult males",
+        "The females",
+        "The cubs"
+      ],
+      "answer": 1,
+      "because": "Female lions do most of the hunting."
+    },
+    {
+      "prompt": "What is a group of lions called?",
+      "choices": [
+        "A pride",
+        "A pack",
+        "A herd"
+      ],
+      "answer": 0,
+      "because": "Lions live in groups called prides."
+    },
+    {
+      "prompt": "How far can a lion roar be heard?",
+      "choices": [
+        "About 1 kilometer",
+        "About 4 kilometers",
+        "About 8 kilometers"
+      ],
+      "answer": 2,
+      "because": "A lion roars at night and the sound can be heard from 8 kilometers away."
+    }
+  ],
+  "size_it_up": "A pride's territory can cover 260 square kilometers, about the size of a big city.",
+  "weird_but_true": "Lions rest for about 20 hours each day, spending much of their time napping in the shade.",
+  "guess": {
+    "question": "Which part of a male lion looks like a thick collar of hair?",
+    "choices": [
+      "Mane",
+      "Tail",
+      "Paw"
+    ],
+    "answer": "Mane"
+  }
+}

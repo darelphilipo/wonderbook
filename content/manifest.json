@@ -27,7 +27,8 @@
         "giant-squid",
         "narwhal",
         "megalodon",
-        "elephants"
+        "elephants",
+        "dolphins"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -79,7 +80,8 @@
         "great-white-shark",
         "saber-toothed-cat",
         "tyrannosaurus-rex",
-        "cats"
+        "cats",
+        "lions"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -256,7 +258,8 @@
       "related_ids": [
         "ankylosaurus",
         "platypus",
-        "honeybee-dance"
+        "honeybee-dance",
+        "giant-pandas"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -282,7 +285,8 @@
       "related_ids": [
         "blue-whale",
         "mimic-octopus",
-        "megalodon"
+        "megalodon",
+        "dolphins"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -336,7 +340,8 @@
         "blue-whale",
         "emperor-penguin",
         "woolly-mammoth",
-        "viking-longships"
+        "viking-longships",
+        "dolphins"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -776,7 +781,8 @@
       "related_ids": [
         "jupiter-red-spot",
         "tardigrade",
-        "mars-rovers"
+        "mars-rovers",
+        "dolphins"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -801,7 +807,8 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "voyager-1"
+        "voyager-1",
+        "giant-pandas"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1496,7 +1503,8 @@
       "related_ids": [
         "woolly-mammoth",
         "cheetah",
-        "tyrannosaurus-rex"
+        "tyrannosaurus-rex",
+        "lions"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1574,7 +1582,8 @@
       "related_ids": [
         "cats",
         "elephants",
-        "northern-lights"
+        "northern-lights",
+        "giant-pandas"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1599,7 +1608,8 @@
       "related_ids": [
         "dogs",
         "cheetah",
-        "ancient-egyptian-mummies"
+        "ancient-egyptian-mummies",
+        "lions"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1624,13 +1634,93 @@
       "related_ids": [
         "blue-whale",
         "woolly-mammoth",
-        "dogs"
+        "dogs",
+        "lions",
+        "giant-pandas"
       ],
       "sound_lab_candidate": false,
       "tags": [
         "giants",
         "animal-talk",
         "survivors"
+      ]
+    },
+    {
+      "id": "dolphins",
+      "category": "animals",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Dolphins",
+      "en_wiki": "Dolphin",
+      "simple_wiki": "Dolphin",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Bottlenose dolphin ocean",
+      "has_existing_photo": false,
+      "related_ids": [
+        "blue-whale",
+        "narwhal",
+        "giant-squid",
+        "europa-ocean"
+      ],
+      "sound_lab_candidate": true,
+      "tags": [
+        "ocean",
+        "animal-talk",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "lions",
+      "category": "animals",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Lions",
+      "en_wiki": "Lion",
+      "simple_wiki": "Lion",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "African lion male savanna",
+      "has_existing_photo": false,
+      "related_ids": [
+        "cheetah",
+        "elephants",
+        "saber-toothed-cat",
+        "cats"
+      ],
+      "sound_lab_candidate": true,
+      "tags": [
+        "hunters",
+        "animal-talk",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "giant-pandas",
+      "category": "animals",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Giant Pandas",
+      "en_wiki": "Giant panda",
+      "simple_wiki": "Giant panda",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Giant panda eating bamboo",
+      "has_existing_photo": false,
+      "related_ids": [
+        "elephants",
+        "pangolin",
+        "great-wall",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "tags": [
+        "animal-talk",
+        "survivors",
+        "colors"
       ]
     }
   ],

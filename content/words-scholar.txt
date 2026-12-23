@@ -4,6 +4,7 @@ australis
 azhdarchid
 bioluminescence
 borealis
+bottlenose
 ceratopsid
 countershading
 dioptra
@@ -14,6 +15,7 @@ electrolocation
 electroreceptor
 elektron
 fatalis
+filiform
 gokenin
 gracilis
 groma
@@ -30,6 +32,7 @@ motte
 muon
 naginata
 neotenic
+orca
 osmolskae
 photophore
 polearm
@@ -39,6 +42,6 @@ scopulae
 semiaquatic
 spearer
 stadion
+superpod
 thermoelectric
 zhaoianus
-filiform
