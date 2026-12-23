@@ -1,0 +1,4 @@
+# Regression Failures (Priority #0)
+
+- **explore.spec.ts :: More photos keeps equal 18px gaps and shares the row with one or two photos (T-POLISH21)** (phone): Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed  Locator:  getByRole('dialog', { name: 'Brachiosaurus' }).locator('[data-reader-more-photos]').locator('[data-more-photo]') Expected: [32m1[39m Receiv
+- **explore.spec.ts :: More photos keeps equal 18px gaps and shares the row with one or two photos (T-POLISH21)** (tablet): Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed  Locator:  getByRole('dialog', { name: 'Brachiosaurus' }).locator('[data-reader-more-photos]').locator('[data-more-photo]') Expected: [32m1[39m Receiv
