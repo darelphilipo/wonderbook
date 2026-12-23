@@ -1923,5 +1923,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mariner_9_-_Olympus_Mons_(26148888017).png",
     "shot": "space",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/microraptor-2.webp",
+    "article": "microraptor",
+    "title": "Microraptor cast in Horniman Museum.jpg",
+    "author": "Tom Page",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Microraptor_cast_in_Horniman_Museum.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/microraptor-3.webp",
+    "article": "microraptor",
+    "title": "Cast of microraptor.jpg",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cast_of_microraptor.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ankylosaurus-2.webp",
+    "article": "ankylosaurus",
+    "title": "Ankylosaurus 73906.JPG",
+    "author": "Conty",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_73906.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ankylosaurus-3.webp",
+    "article": "ankylosaurus",
+    "title": "Ankylosaurus 2026.jpg",
+    "author": "Plegadis",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_2026.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/quetzalcoatlus-3.webp",
+    "article": "quetzalcoatlus",
+    "title": "Quetzalcoatlus by johnson mortimer-d9n2d3a.jpg",
+    "author": "Johnson Mortimer",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quetzalcoatlus_by_johnson_mortimer-d9n2d3a.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/therizinosaurus-2.webp",
+    "article": "therizinosaurus",
+    "title": "Therizinosaurus 6 by johnson mortimer-da8hjx0.jpg",
+    "author": "Johnson Mortimer",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_6_by_johnson_mortimer-da8hjx0.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/therizinosaurus-3.webp",
+    "article": "therizinosaurus",
+    "title": "Therizinosaurus clawcast aus.jpg",
+    "author": "Matt Martyniuk ( Dinoguy2 )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_clawcast_aus.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/megalodon-3.webp",
+    "article": "megalodon",
+    "title": "Megalodon tooth fossil, Florida, USA.jpg",
+    "author": "Adam Kelliher / Rubble Rock and Gem",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Megalodon_tooth_fossil,_Florida,_USA.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/woolly-mammoth-3.webp",
+    "article": "woolly-mammoth",
+    "title": "Female mammoth Vika from Serbia.jpg",
+    "author": "Ivan Radic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Female_mammoth_Vika_from_Serbia.jpg",
+    "shot": "fossil",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

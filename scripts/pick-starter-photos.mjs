@@ -183,6 +183,298 @@ const REJECT_FILE_KEYS = new Map([
   ['large adult t rex skull - custer rex - museum of the rockies.jpg', 'open-jaw skull close-up with teeth fills the frame, too scary for kids'],
   ['inferred tyrannosaurus rex footprint (laramie formation, upper cretaceous; parfet prehistoric preserve, golden, colorado, usa) 1.jpg', 'footprint shape is not clear at thumbnail size'],
   ['triceratops royal tyrrell (retouched).jpg', 'another white-background skeleton, too close to the skeleton extra'],
+  [
+    'wdc - ankylosaurus tail club.jpg',
+    'museum anatomy label with text and glass reflection beside the fossil',
+  ],
+  [
+    'hell creek dinosaurs and pterosaurs by durbed.jpg',
+    'digital painting collage of many species, not one clear Ankylosaurus view',
+  ],
+  [
+    'maastrichtian american dino size 01.jpg',
+    'labeled size comparison chart with a grid and many animals',
+  ],
+  [
+    'maastrichtian american dino size 02.jpg',
+    'labeled size comparison chart with a grid and many animals',
+  ],
+  [
+    'ankylosaurus estimated size 01.png',
+    'size comparison diagram with a human silhouette and text',
+  ],
+  [
+    'ankylosaurus size.jpg',
+    'size comparison chart with a human silhouette and text',
+  ],
+  [
+    'ankylosaurus scale.png',
+    'size comparison diagram with a human silhouette and text',
+  ],
+  [
+    'size comparsion between a saurophaganax and an ankylosaurus.jpg',
+    'size comparison chart with text labels',
+  ],
+  [
+    'upper cretaceous hell creek dinosaur census.png',
+    'pie chart diagram, not a dinosaur photo',
+  ],
+  [
+    'hell creek formation fauna.png',
+    'labeled diagram of many species, not a clear Ankylosaurus view',
+  ],
+  [
+    'hell creek formation fauna - bluetrike.png',
+    'labeled diagram of many species, not a clear Ankylosaurus view',
+  ],
+  [
+    'cladogram ankylosauridae.jpg',
+    'cladogram diagram, not a dinosaur photo',
+  ],
+  [
+    'akainacephalus cladogram1.jpg',
+    'cladogram diagram, not a dinosaur photo',
+  ],
+  [
+    'akainacephalus cladogram2.jpg',
+    'cladogram diagram, not a dinosaur photo',
+  ],
+  [
+    'zipelta sanjuanensis 0108804 g006.png',
+    'cladogram diagram, not a dinosaur photo',
+  ],
+  [
+    'ankylosaurus armor.png',
+    'osteoderm placement diagram, not a dinosaur photo',
+  ],
+  [
+    'ankylosaurus head 47.jpg',
+    'partial head drawing, not a full-body view',
+  ],
+  [
+    'ankylosaurus, brown 1908- fig. 18.png',
+    'old scientific figure of bones on a plain background, not a clear photo',
+  ],
+  [
+    'anodontosaurus and (b) ankylosaurus tail clubs.jpeg',
+    'two-panel labeled fossil diagram, not a clear photo',
+  ],
+  [
+    'ankylosaurus excavation.jpg',
+    'black-and-white excavation shot with annotations, not a clear fossil view',
+  ],
+  [
+    'ankylosaurus magniventris armor plate - museum of the rockies.jpg',
+    'close-up of a single fossil plate on black, hard to tell what it is at thumbnail size',
+  ],
+  [
+    'hatzegopteryx-witton-and-naish-2017.png',
+    'labeled multi-panel diagram of a different pterosaur, not Quetzalcoatlus',
+  ],
+  [
+    'arambourgiania, nyctosaurus and quetzalcoatlus scale.jpg',
+    'size comparison chart of several pterosaurs',
+  ],
+  [
+    'pterosauria infobox panoply.png',
+    'collage of six pterosaurs with labels, not one clear photo',
+  ],
+  [
+    'pterosauria journal.pbio.2001663.g020.png',
+    'scientific multi-panel figure with labels and graphs',
+  ],
+  [
+    'azhdarchwingshapewittonnaish2008.png',
+    'labeled wing-shape diagram, not a clear photo',
+  ],
+  [
+    'azhdarchwingshapewittonnaish2008-ar.png',
+    'labeled wing-shape diagram with text, not a clear photo',
+  ],
+  [
+    'quetzscale1.png',
+    'size comparison diagram with a human silhouette and text',
+  ],
+  [
+    'quetzscale1-ru.png',
+    'size comparison diagram with a human silhouette and text',
+  ],
+  [
+    'soaring styles.png',
+    'size comparison and soaring diagram, not a clear photo',
+  ],
+  [
+    'national fossil day 2018 artwork.png',
+    'poster logo artwork with text, not a clear photo',
+  ],
+  [
+    'hell creek dinosaurs.jpg',
+    'collage of many dinosaurs and pterosaurs, not one clear Quetzalcoatlus',
+  ],
+  [
+    'ttt cretaceous (2).png',
+    'group scene with many animals, not one clear Quetzalcoatlus',
+  ],
+  [
+    'aff quetzalcoatlus - longrich et al 2018.png',
+    'multi-panel labeled vertebra figure, not a clear animal view',
+  ],
+  [
+    'quetzalcoatlus northropi arm.jpg',
+    'partial wing bone fossil, not a clear whole animal view',
+  ],
+  [
+    'cast of quetzalcoatlus northropi humerus 01 - pterosaurs flight in the age of dinosaurs.jpg',
+    'close-up of a single fossil arm bone, not clear for kids',
+  ],
+  [
+    'cast of quetzalcoatlus northropi humerus 02 - pterosaurs flight in the age of dinosaurs (45709583652).jpg',
+    'close-up of a single fossil arm bone, not clear for kids',
+  ],
+  [
+    'cast of quetzalcoatlus northropi humerus 03 - pterosaurs flight in the age of dinosaurs (45759908831).jpg',
+    'close-up of a single fossil arm bone, not clear for kids',
+  ],
+  [
+    'placa de la réplica del quetzalcoatlus northropi en el museo del meteorito (progreso, yucatán).jpg',
+    'museum sign plaque, not a clear Quetzalcoatlus view',
+  ],
+  [
+    'life restoration of a group of giant azhdarchids, quetzalcoatlus northropi, foraging on a cretaceous fern prairie.png',
+    'scene shows a caught baby dinosaur, not calm for kids',
+  ],
+  [
+    'ankylosaurus; from offensive weapons and means of defense of fossil vertebrates (abel 1908).png',
+    'old black-and-white scientific drawing, not a clear view',
+  ],
+  [
+    'therizinosaurus size.png',
+    'numbered size comparison chart with a grid and labels',
+  ],
+  [
+    'therizinosaurus scale.png',
+    'size comparison chart with a human silhouette and grid',
+  ],
+  [
+    'therizinosauridae size comparison.png',
+    'size comparison chart of several species with a human silhouette',
+  ],
+  [
+    'largesttheropods - highlight tyrannosaur.png',
+    'size comparison chart with many dinosaurs and text',
+  ],
+  [
+    'therizinosaurus by johnson mortimer-da8hjr5.jpg',
+    'dark close-up of a head on a dark background, not a bright full view',
+  ],
+  [
+    'therizinosaurus, tylocephale & adasaurus.jpg',
+    'group scene with three different dinosaurs, not one clear Therizinosaurus',
+  ],
+  [
+    'therizinosaur skeletons.jpg',
+    'skeletons-to-scale diagram comparing several animals',
+  ],
+  [
+    'therizinosaurus ungual specimens.png',
+    'labeled scientific diagram of isolated bones, not a clear photo',
+  ],
+  [
+    'therizinosaurus igm 100 45 diagram.png',
+    'labeled skeletal diagram, not a clear photo',
+  ],
+  [
+    'therizinosaurus arm diagram.png',
+    'labeled scientific arm diagram, not a clear photo',
+  ],
+  [
+    'therizinosaurus ungual morphology.png',
+    'close-up bone diagram figure, not clear for kids',
+  ],
+  [
+    'therizinosauria unguals comparison.png',
+    'comparison figure with several bone photos and labels',
+  ],
+  [
+    'therizinosaurus ungual functional test.jpg',
+    'biomechanics test diagram, not a clear photo',
+  ],
+  [
+    'therizinosaurus-kralle.jpg',
+    'small label card with text and scale drawing below the claw',
+  ],
+  [
+    'therizinosaurus td.png',
+    'black background with the head near the top edge, not a bright full view',
+  ],
+  [
+    'therizinosaurus cheloniformis.jpg',
+    'fossil behind glass glare with a museum label card beside it',
+  ],
+  [
+    'therizinosaurus.png',
+    'transparent cutout on black with head and tail near the edges',
+  ],
+  [
+    'therizinosaurus claws lateral.jpg',
+    'dark museum shot of a mounted claw, not bright or clear',
+  ],
+  [
+    'therizinosaurus.jpg',
+    'washed-out museum arm fossil behind metal rods, same view as the hero',
+  ],
+  [
+    'therizinosaurus claw.jpg',
+    'glass display case with reflections and a museum text label',
+  ],
+  [
+    'grünau i almtal welserhütte karrenfeld unidentified megalodus unidentified lichens.jpg',
+    'rock with lichens and a bivalve shell, not a shark tooth',
+  ],
+  [
+    'megalodon shell.jpg',
+    'fossil bivalve shell, not the Megalodon shark',
+  ],
+  [
+    'phacops e megalodon.jpg',
+    'trilobite and bivalve fossils, not the Megalodon shark',
+  ],
+  [
+    'kuhtrittmuscheln dachstein.jpg',
+    'fossil bivalve shells in rock, not the Megalodon shark',
+  ],
+  [
+    'fossili delle dolomiti - muse.jpg',
+    'museum display of several small fossils, not a shark tooth',
+  ],
+  [
+    'megalodonten.jpg',
+    'bivalve shell fossils in stone, not the Megalodon shark',
+  ],
+  [
+    '20160829 megalodont, steinernes meer, nationalpark berchtesgaden (dsc06620).jpg',
+    'bivalve fossil in rock, not the Megalodon shark',
+  ],
+  [
+    '20160829 megalodont, steinernes meer, nationalpark berchtesgaden (dsc06621).jpg',
+    'bivalve fossil in rock, not the Megalodon shark',
+  ],
+  [
+    'megalodon marianii.jpg',
+    'bivalve fossil, not the Megalodon shark',
+  ],
+  [
+    'las grandes bestias marinas - museo de historia natural.jpg',
+    'museum sign with sea animal models, not a shark tooth fossil',
+  ],
+  [
+    'fossile di megalodon nella gola del torrente novella.jpg',
+    'bivalve fossil in rock, not the Megalodon shark',
+  ],
+  [
+    'megalodon sp - dolomia principale.jpg',
+    'bivalve fossil, not the Megalodon shark',
+  ],
   ['stegosaurus willow sculpture - coates english willow visitor centre 2025-07-26.jpg', 'outdoor willow art sculpture with a sign, not a museum model'],
   ['ultrasauros scapulocoracoid 1.jpg', 'fossil bone in a glass case with a label, not clear for kids'],
   [
@@ -1014,6 +1306,25 @@ const EXTRA_PICKS = {
       fileTitle: 'Temple of Hera in Olympia (2019).jpg',
       alt: 'Tall stone columns stand among the ruins of the Temple of Hera',
       caption: 'The Temple of Hera at Olympia',
+    },
+  ],
+  therizinosaurus: [
+    {
+      fileTitle: 'Therizinosaurus 6 by johnson mortimer-da8hjx0.jpg',
+      alt: 'A painting of a feathered Therizinosaurus with two small young on gray',
+      caption: 'A painting of Therizinosaurus and its young',
+    },
+    {
+      fileTitle: 'Therizinosaurus clawcast aus.jpg',
+      alt: 'A cast of a Therizinosaurus claw on a dark gray wall',
+      caption: 'A cast of a Therizinosaurus giant claw',
+    },
+  ],
+  megalodon: [
+    {
+      fileTitle: 'Megalodon tooth fossil, Florida, USA.jpg',
+      alt: 'A dark Megalodon tooth fossil with a pointed crown on white',
+      caption: 'A Megalodon tooth fossil from Florida',
     },
   ],
 };

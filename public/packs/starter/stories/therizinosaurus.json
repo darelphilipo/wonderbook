@@ -76,5 +76,17 @@
   "scholarBody": "Therizinosaurus was a very large dinosaur from the late part of the Cretaceous. Its fossils come from the Nemegt Formation in the Gobi Desert of southwestern Mongolia. It is known from only a few bones, including three huge hand claws. It was possibly over 5 metric tons in weight. It could grow up to 9 meters long and 4 meters tall. Some estimates place it among the largest known maniraptorans.\n\nTherizinosaurus had the longest known manual claws of any land animal. Some were more than 50 centimeters long. They were stiff and straight, with curves only at the tips. Its arms were robust and measured about 2.4 meters in total length. Its neck was long, about 2.2 meters. Its skull ended in a horny beak. Like other therizinosaurs, it had a wide torso and a small head. It probably walked slowly on two strong legs.\n\nTherizinosaurus was probably mainly a plant eater. It used its long neck to browse on leaves and branches. Its claws may have pulled leafy branches toward its mouth. They may also have been used for defense or display. The first fossils were found in 1948 by Mongolian expeditions. Evgeny Maleev named the genus in 1954. Maleev first thought the bones belonged to a giant turtle-like reptile. Later finds of relatives such as Alxasaurus in 1993 and Beipiaosaurus in 1996 helped scientists learn that Therizinosaurus was a theropod dinosaur.",
   "mystery": "What did Therizinosaurus use its giant claws for? Scientists have suggested pulling down branches, fighting rivals, or scaring predators, but nobody knows which job mattered most.",
   "size_it_up": "Therizinosaurus was up to 9 meters long, about as long as two cars.",
-  "weird_but_true": "Like other therizinosaurs, Therizinosaurus probably had sparse feathers on its body."
+  "weird_but_true": "Like other therizinosaurs, Therizinosaurus probably had sparse feathers on its body.",
+  "more_photos": [
+    {
+      "file": "therizinosaurus-2.webp",
+      "alt": "A painting of a feathered Therizinosaurus with two small young on gray",
+      "caption": "A painting of Therizinosaurus and its young"
+    },
+    {
+      "file": "therizinosaurus-3.webp",
+      "alt": "A cast of a Therizinosaurus claw on a dark gray wall",
+      "caption": "A cast of a Therizinosaurus giant claw"
+    }
+  ]
 }

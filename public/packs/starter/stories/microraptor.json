@@ -76,5 +76,17 @@
   "scholarBody": "Microraptor was a small, four-winged dinosaur from the Early Cretaceous of Liaoning, China. Its fossils come from the Jiufotang Formation and date to about 125 to 120 million years ago. Scientists have named three species, though many researchers now think they all belong to one species, Microraptor zhaoianus. Adults were only 42 to 83 centimeters long. That makes it one of the smallest known dinosaurs that was not a bird. One well-known specimen is about 77 centimeters long, with a wingspan of about 88 centimeters.\n\nUnlike most dinosaurs, Microraptor had long flight feathers on both its arms and its legs. Scientist Xu Xing called it a four-winged dinosaur in 2003. The feathers formed separate surfaces that could catch air. One study tested a biplane model, where the front and back wings sat at different levels. In that model, Microraptor leaped from a perch, swooped down in a deep curve, and lifted again to land on another tree. Later computer models suggested that it could also flap its wings for powered flight. Some scientists argue its shoulder joints would not allow a full wing stroke, so the question is still open.\n\nMicroraptor was a hunter that ate many kinds of food. One fossil held the bones of a small bird, and another held fish scales. A third specimen kept a small mammal inside its body. These finds show that Microraptor ate many kinds of prey, including fish, mammals, lizards, and birds. In 2012, researchers studied fossil pigment cells and found that Microraptor had glossy black feathers that shimmered in the light. In 2010, reports noted more than 300 undescribed specimens in museum collections. Its feathers may have been used for display or for gliding.",
   "mystery": "Could Microraptor really fly? Its four feathered wings give it lift, but scientists still debate whether it could flap them and stay in the air.",
   "size_it_up": "Microraptor was about 77 centimeters long, about as long as 4 pencils.",
-  "weird_but_true": "One Microraptor fossil was put together from several different animals to make a fake."
+  "weird_but_true": "One Microraptor fossil was put together from several different animals to make a fake.",
+  "more_photos": [
+    {
+      "file": "microraptor-2.webp",
+      "alt": "A Microraptor cast with a long tail on a stone slab",
+      "caption": "Microraptor cast in Horniman Museum"
+    },
+    {
+      "file": "microraptor-3.webp",
+      "alt": "A full Microraptor skeleton cast with four wing limbs",
+      "caption": "A full Microraptor skeleton cast"
+    }
+  ]
 }
