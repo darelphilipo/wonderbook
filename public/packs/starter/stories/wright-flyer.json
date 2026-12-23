@@ -77,5 +77,17 @@
       "Ten times"
     ],
     "answer": "Four times"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "wright-flyer-2.webp",
+      "alt": "A full-size model of the Wright Flyer hangs high in a museum",
+      "caption": "A full-size model of the Wright Flyer"
+    },
+    {
+      "file": "wright-flyer-3.webp",
+      "alt": "A close look at the engine and chain drive of the Wright Flyer",
+      "caption": "The engine that powered the first flight"
+    }
+  ]
 }

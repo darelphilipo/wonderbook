@@ -172,6 +172,15 @@ const REJECT_FILE_KEYS = new Map([
     'labeled eight-panel montage with text',
   ],
   ['aldrin apollo 11 original.jpg', 'helmet top touches the photo edge'],
+  ['first flight3.jpg', 'same first-flight scene as the hero photo'],
+  ['firstflight 2 cropped.jpg', 'second shot of the same first-flight scene as the hero'],
+  ['roman space telescope to scale with tyrannosaurus rex (svs14856 - new color t-rex for scale).jpg', 'digital space visualization with a 3D T. rex model, not a photo'],
+  ['thomas tyrannosaurus skull.jpg', 'open-jaw teeth close-up fills the frame, too scary for kids'],
+  ['large adult t rex skull - custer rex - museum of the rockies.jpg', 'open-jaw skull close-up with teeth fills the frame, too scary for kids'],
+  ['inferred tyrannosaurus rex footprint (laramie formation, upper cretaceous; parfet prehistoric preserve, golden, colorado, usa) 1.jpg', 'footprint shape is not clear at thumbnail size'],
+  ['triceratops royal tyrrell (retouched).jpg', 'another white-background skeleton, too close to the skeleton extra'],
+  ['stegosaurus willow sculpture - coates english willow visitor centre 2025-07-26.jpg', 'outdoor willow art sculpture with a sign, not a museum model'],
+  ['ultrasauros scapulocoracoid 1.jpg', 'fossil bone in a glass case with a label, not clear for kids'],
   [
     'apollo 11 lunar module cropped and shaded.jpg',
     'cropped and shaded edit with the module cut off at the bottom',
@@ -412,6 +421,58 @@ const RERENDER_MODE = process.argv.includes('--rerender');
  * gate; the search fallback picks the next passing candidate when one fails.
  */
 const EXTRA_PICKS = {
+  'wright-flyer': [
+    {
+      fileTitle: '1903 Wright Flyer (Full size Mock-up) (48128313278).jpg',
+      alt: 'A full-size model of the Wright Flyer hangs high in a museum',
+      caption: 'A full-size model of the Wright Flyer',
+    },
+    {
+      fileTitle: '1903 Wright Flyer engine section.jpg',
+      alt: 'A close look at the engine and chain drive of the Wright Flyer',
+      caption: 'The engine that powered the first flight',
+    },
+  ],
+  'knights-and-castles': [
+    {
+      fileTitle: '2023 Turaida castle 2.jpg',
+      alt: 'Two tall red brick towers of Turaida Castle under clouds',
+      caption: 'The red brick towers of Turaida Castle',
+    },
+    {
+      fileTitle: 'GreatHall TretowerCourt.jpg',
+      alt: 'Tables with bowls and benches inside an old castle hall',
+      caption: 'A table set in a castle hall',
+    },
+  ],
+  'tyrannosaurus-rex': [
+    {
+      fileTitle: 'AMNH Trex.jpg',
+      alt: 'A full Tyrannosaurus rex skeleton shown on a plain white background',
+      caption: 'The whole Tyrannosaurus skeleton',
+    },
+  ],
+  'triceratops': [
+    {
+      fileTitle: 'Triceratops horridus skull, Tellus Science Museum 1.jpg',
+      alt: 'A Triceratops skull with three horns seen from the front',
+      caption: 'A Triceratops skull from the front',
+    },
+  ],
+  'stegosaurus': [
+    {
+      fileTitle: 'Stegosaurus stenops skull cast - Natural History Museum of Utah - DSC07228.JPG',
+      alt: 'A Stegosaurus skull cast with a small beak and tiny teeth',
+      caption: 'The small skull of a Stegosaurus',
+    },
+  ],
+  'brachiosaurus': [
+    {
+      fileTitle: 'Brachiosaurus skull cast Denver 1.jpg',
+      alt: 'A Brachiosaurus skull cast with a high arch and spoon teeth',
+      caption: 'The skull of a Brachiosaurus',
+    },
+  ],
   'pompeii': [
     {
       fileTitle: 'Forum (Pompeii) and the Vesuvio.jpg',
@@ -1351,6 +1412,13 @@ export function inspectRejectReason(meta, article, options = {}) {
   }
   if (article.id === 'wright-flyer' && /portrait|orville wright alone|wilbur wright alone/i.test(haystack)) {
     return 'use the first-flight photo, not a portrait';
+  }
+  if (
+    article.id === 'wright-flyer' &&
+    options.extra &&
+    /first flight|firstflight|wrightflyer|wright first flight|first flight3/i.test(haystack)
+  ) {
+    return 'same first-flight scene as the hero photo';
   }
   if (article.id === 'honeybee-dance' && /beehive|apiary|honey jar|beekeeper/i.test(haystack)) {
     return 'not a clear bee photo';

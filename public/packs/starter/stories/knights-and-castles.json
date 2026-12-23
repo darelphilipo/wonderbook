@@ -77,5 +77,17 @@
       "Tooth-shaped"
     ],
     "answer": "Tooth-shaped"
-  }
+  },
+  "more_photos": [
+    {
+      "file": "knights-and-castles-2.webp",
+      "alt": "Two tall red brick towers of Turaida Castle under clouds",
+      "caption": "The red brick towers of Turaida Castle"
+    },
+    {
+      "file": "knights-and-castles-3.webp",
+      "alt": "Tables with bowls and benches inside an old castle hall",
+      "caption": "A table set in a castle hall"
+    }
+  ]
 }

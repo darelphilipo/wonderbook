@@ -1802,5 +1802,93 @@
     "source": "https://commons.wikimedia.org/wiki/File:Armor_in_Do-Maru_style,_Japan,_19th_century,_view_2_(helmet_in_Kamakura_style)_-_Glenbow_Museum_-_DSC00785.JPG",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/wright-flyer-2.webp",
+    "article": "wright-flyer",
+    "title": "1903 Wright Flyer (Full size Mock-up) (48128313278).jpg",
+    "author": "Alan Wilson from Peterborough, Cambs, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1903_Wright_Flyer_(Full_size_Mock-up)_(48128313278).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/wright-flyer-3.webp",
+    "article": "wright-flyer",
+    "title": "1903 Wright Flyer engine section.jpg",
+    "author": "Attributed to Orville Wright (1871–1948).",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:1903_Wright_Flyer_engine_section.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/knights-and-castles-2.webp",
+    "article": "knights-and-castles",
+    "title": "2023 Turaida castle 2.jpg",
+    "author": "Qasinka",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Turaida_castle_2.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/knights-and-castles-3.webp",
+    "article": "knights-and-castles",
+    "title": "GreatHall TretowerCourt.jpg",
+    "author": "Martinvl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:GreatHall_TretowerCourt.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tyrannosaurus-rex-3.webp",
+    "article": "tyrannosaurus-rex",
+    "title": "AMNH Trex.jpg",
+    "author": "Evolutionnumber9",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AMNH_Trex.jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/triceratops-3.webp",
+    "article": "triceratops",
+    "title": "Triceratops horridus skull, Tellus Science Museum 1.jpg",
+    "author": "JJonahJackalope",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus_skull,_Tellus_Science_Museum_1.jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/stegosaurus-3.webp",
+    "article": "stegosaurus",
+    "title": "Stegosaurus stenops skull cast - Natural History Museum of Utah - DSC07228.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_skull_cast_-_Natural_History_Museum_of_Utah_-_DSC07228.JPG",
+    "shot": "skeleton",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/brachiosaurus-3.webp",
+    "article": "brachiosaurus",
+    "title": "Brachiosaurus skull cast Denver 1.jpg",
+    "author": "Etemenanki3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_skull_cast_Denver_1.jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

@@ -5193,7 +5193,19 @@
         "flight",
         "first flight"
       ],
-      "photoFocus": "45% 40%"
+      "photoFocus": "45% 40%",
+      "more_photos": [
+        {
+          "file": "wright-flyer-2.webp",
+          "alt": "A full-size model of the Wright Flyer hangs high in a museum",
+          "caption": "A full-size model of the Wright Flyer"
+        },
+        {
+          "file": "wright-flyer-3.webp",
+          "alt": "A close look at the engine and chain drive of the Wright Flyer",
+          "caption": "The engine that powered the first flight"
+        }
+      ]
     },
     {
       "id": "knights-and-castles",
@@ -5298,6 +5310,18 @@
         "sword",
         "middle ages",
         "horse"
+      ],
+      "more_photos": [
+        {
+          "file": "knights-and-castles-2.webp",
+          "alt": "Two tall red brick towers of Turaida Castle under clouds",
+          "caption": "The red brick towers of Turaida Castle"
+        },
+        {
+          "file": "knights-and-castles-3.webp",
+          "alt": "Tables with bowls and benches inside an old castle hall",
+          "caption": "A table set in a castle hall"
+        }
       ]
     },
     {
@@ -5409,6 +5433,11 @@
           "file": "tyrannosaurus-rex-2.webp",
           "alt": "A Tyrannosaurus rex skeleton standing in a museum hall",
           "caption": "Its real bones in a museum"
+        },
+        {
+          "file": "tyrannosaurus-rex-3.webp",
+          "alt": "A full Tyrannosaurus rex skeleton shown on a plain white background",
+          "caption": "The whole Tyrannosaurus skeleton"
         }
       ]
     },
@@ -5520,6 +5549,11 @@
           "file": "triceratops-2.webp",
           "alt": "A Triceratops skeleton with its three horns and big frill",
           "caption": "Its real bones in a museum"
+        },
+        {
+          "file": "triceratops-3.webp",
+          "alt": "A Triceratops skull with three horns seen from the front",
+          "caption": "A Triceratops skull from the front"
         }
       ]
     },
@@ -5631,6 +5665,11 @@
           "file": "stegosaurus-2.webp",
           "alt": "A Stegosaurus skeleton with plates along its back",
           "caption": "Its real bones in a museum"
+        },
+        {
+          "file": "stegosaurus-3.webp",
+          "alt": "A Stegosaurus skull cast with a small beak and tiny teeth",
+          "caption": "The small skull of a Stegosaurus"
         }
       ],
       "photoFocus": "50% 100%"
@@ -5744,6 +5783,11 @@
           "file": "brachiosaurus-2.webp",
           "alt": "A tall Brachiosaurus skeleton reaching up in a museum",
           "caption": "Its real bones in a museum"
+        },
+        {
+          "file": "brachiosaurus-3.webp",
+          "alt": "A Brachiosaurus skull cast with a high arch and spoon teeth",
+          "caption": "The skull of a Brachiosaurus"
         }
       ]
     },

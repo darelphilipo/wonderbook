@@ -56,6 +56,6 @@
 - **Content:** 69 texts; >=15/shelf; append-only ids; build: content, grounding, US spell, syllables, photos; no em dash in credit authors.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
-- **More photos:** 0-2 `{file,alt,caption}`; no render/CGI; `--extra` views; strip after 2; 43/69.
+- **More photos:** 0-2 `{file,alt,caption}`; no render/CGI; `--extra` views; strip after 2; 49/69.
 - **Photo plates (`photo-render.mjs`):** animal/dino >1.6 whole; blur/plain fill; space black.
 - **Dino models:** 11 models, 2 skeletons; `<id>-2.webp`; category first; alt/focus.
