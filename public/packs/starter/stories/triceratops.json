@@ -76,5 +76,12 @@
   "scholarBody": "Triceratops was a large plant-eating ceratopsid dinosaur from the late Cretaceous of North America. Adults grew up to about 9 meters long and 3 meters tall, and they probably weighed around 12 tonnes. Its name means three horned face. It had a single short horn on its snout and a pair of horns about 1 meter long above its eyes, plus a large bony frill behind its head.\n\nThe skull of Triceratops was among the largest of any land animal. The largest known skull is estimated at 2.5 meters long, almost a third of the length of the whole animal. Its jaws were tipped with a deep, narrow beak, and its teeth were packed into groups called batteries. Each side of each jaw had 36 to 40 tooth columns, giving a total of 432 to 800 teeth. New teeth grew in as old ones wore down, so Triceratops could grind large amounts of tough plants.\n\nMost scientists think the frill and horns were mainly for display, though they may also have helped the animal stay cool. Fossils show healed tooth marks from Tyrannosaurus on some horns and frills, which means some Triceratops survived bites. The genus was named in 1889. Triceratops fossils are very common in the Hell Creek Formation, where 47 complete or partial skulls were found between 2000 and 2010. It was one of the last dinosaurs before the extinction.",
   "mystery": "Why did Triceratops have such a big frill? It may have been for show, or for keeping cool, but scientists still do not agree.",
   "size_it_up": "Triceratops was about 9 meters long, about as long as two cars.",
-  "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous."
+  "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous.",
+  "more_photos": [
+    {
+      "file": "triceratops-2.webp",
+      "alt": "A Triceratops skeleton with its three horns and big frill",
+      "caption": "Its real bones in a museum"
+    }
+  ]
 }

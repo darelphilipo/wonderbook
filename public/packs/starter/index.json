@@ -1227,7 +1227,7 @@
       "title": "Triceratops",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A Triceratops skeleton with its three horns and big frill",
+      "photoAlt": "A life-size Triceratops model with three horns and a big frill in a museum display",
       "related_ids": [
         "tyrannosaurus-rex",
         "ankylosaurus",
@@ -1246,14 +1246,14 @@
         "plant eater"
       ],
       "hook": "Which dinosaur had a giant bony shield on its head?",
-      "photoFocus": "70% 45%"
+      "photoFocus": "40% 45%"
     },
     {
       "id": "stegosaurus",
       "title": "Stegosaurus",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A Stegosaurus skeleton with plates along its back",
+      "photoAlt": "A life-size Stegosaurus model with upright plates along its back",
       "related_ids": [
         "ankylosaurus",
         "triceratops",
@@ -1272,14 +1272,15 @@
         "dinosaur",
         "plant eater"
       ],
-      "hook": "Why did Stegosaurus have two rows of plates on its back?"
+      "hook": "Why did Stegosaurus have two rows of plates on its back?",
+      "photoFocus": "50% 42%"
     },
     {
       "id": "brachiosaurus",
       "title": "Brachiosaurus",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A tall Brachiosaurus skeleton reaching up in a museum",
+      "photoAlt": "Life-size Brachiosaurus models standing outdoors under a blue sky",
       "related_ids": [
         "blue-whale",
         "stegosaurus",
@@ -1299,7 +1300,7 @@
         "giant"
       ],
       "hook": "How high could Brachiosaurus reach when it stretched up its neck?",
-      "photoFocus": "55% 30%"
+      "photoFocus": "40% 45%"
     },
     {
       "id": "velociraptor",
@@ -1332,7 +1333,7 @@
       "title": "Spinosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A Spinosaurus skeleton with a tall sail on its back",
+      "photoAlt": "A life-size Spinosaurus model with a tall sail on its back in front of a museum",
       "related_ids": [
         "tyrannosaurus-rex",
         "megalodon",
@@ -1351,7 +1352,8 @@
         "fish eater",
         "river"
       ],
-      "hook": "Could a giant hunter bigger than T. rex have fished in rivers?"
+      "hook": "Could a giant hunter bigger than T. rex have fished in rivers?",
+      "photoFocus": "50% 45%"
     },
     {
       "id": "microraptor",

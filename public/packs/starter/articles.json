@@ -4925,7 +4925,7 @@
       "title": "Triceratops",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A Triceratops skeleton with its three horns and big frill",
+      "photoAlt": "A life-size Triceratops model with three horns and a big frill in a museum display",
       "chunk_headings": [
         "Three horns",
         "Beak and teeth",
@@ -5022,14 +5022,21 @@
       "mystery": "Why did Triceratops have such a big frill? It may have been for show, or for keeping cool, but scientists still do not agree.",
       "size_it_up": "Triceratops was about 9 meters long, about as long as two cars.",
       "weird_but_true": "Triceratops may have made up five sixths of all the big dinosaurs at the end of the Cretaceous.",
-      "photoFocus": "70% 45%"
+      "photoFocus": "40% 45%",
+      "more_photos": [
+        {
+          "file": "triceratops-2.webp",
+          "alt": "A Triceratops skeleton with its three horns and big frill",
+          "caption": "Its real bones in a museum"
+        }
+      ]
     },
     {
       "id": "stegosaurus",
       "title": "Stegosaurus",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A Stegosaurus skeleton with plates along its back",
+      "photoAlt": "A life-size Stegosaurus model with upright plates along its back",
       "chunk_headings": [
         "Plates and spikes",
         "A small head",
@@ -5126,14 +5133,22 @@
       "scholarBody": "Stegosaurus was a large, four-legged plant eater from the Late Jurassic, approximately 155 to 145 million years ago. Its fossils come from the western United States and Portugal. Most adults measured approximately 7 to 9 meters in length and weighed up to about 6.9 tonnes. Its most famous features are the double row of upright, kite-shaped plates along its back and the long spikes near the end of its tail.\n\nThe plates were not attached to the skeleton. They grew from the skin. Scientists have found between 17 and 22 plates on one animal. Stegosaurus had a small head, a beak, and no front teeth. Its back legs were longer than its front legs, so it fed on low bushes and shrubs. Its brain was small compared with its body, but the old story that it was the size of a walnut is not true.\n\nScientists have argued about what the plates were for. Most now think they were mainly for display, and perhaps also helped the animal control its heat. The tail spikes were probably used for defense. Stegosaurus was named in 1877 by Othniel Charles Marsh. More than 80 individual animals have been found. The name Stegosaurus means roofed lizard, because Marsh first thought the plates lay flat like roof tiles.",
       "mystery": "What were the plates on Stegosaurus for? They may have helped it show off or stay cool, but no one knows for sure.",
       "size_it_up": "A Stegosaurus was about 9 meters long, about as long as two cars.",
-      "weird_but_true": "Stegosaurus had a bundle of nerves near its tail that was bigger than its brain."
+      "weird_but_true": "Stegosaurus had a bundle of nerves near its tail that was bigger than its brain.",
+      "more_photos": [
+        {
+          "file": "stegosaurus-2.webp",
+          "alt": "A Stegosaurus skeleton with plates along its back",
+          "caption": "Its real bones in a museum"
+        }
+      ],
+      "photoFocus": "50% 42%"
     },
     {
       "id": "brachiosaurus",
       "title": "Brachiosaurus",
       "category": "dinosaurs",
       "tier": "iconic",
-      "photoAlt": "A tall Brachiosaurus skeleton reaching up in a museum",
+      "photoAlt": "Life-size Brachiosaurus models standing outdoors under a blue sky",
       "chunk_headings": [
         "Long front legs",
         "Reaching high",
@@ -5231,7 +5246,14 @@
       "mystery": "How did Brachiosaurus hold its long neck? Scientists still argue about whether it stood up tall or reached out more flat.",
       "size_it_up": "Brachiosaurus could reach 16 meters high, about as tall as three giraffes.",
       "weird_but_true": "Scientists think Brachiosaurus may have had a heart that weighed 400 kilograms.",
-      "photoFocus": "55% 30%"
+      "photoFocus": "40% 45%",
+      "more_photos": [
+        {
+          "file": "brachiosaurus-2.webp",
+          "alt": "A tall Brachiosaurus skeleton reaching up in a museum",
+          "caption": "Its real bones in a museum"
+        }
+      ]
     },
     {
       "id": "velociraptor",
@@ -5342,7 +5364,7 @@
       "title": "Spinosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A Spinosaurus skeleton with a tall sail on its back",
+      "photoAlt": "A life-size Spinosaurus model with a tall sail on its back in front of a museum",
       "chunk_headings": [
         "Sail on its back",
         "River hunter",
@@ -5439,7 +5461,15 @@
       "scholarBody": "Spinosaurus was a huge, water-loving dinosaur that lived in North Africa during the Late Cretaceous, about 100 to 94 million years ago. Its fossils come from the Bahariya Formation in Egypt and the Kem Kem beds in Morocco. A 2022 study said Spinosaurus could reach 14 meters in length and 7.4 metric tons in body mass. Its skull was long, low, and narrow like a modern crocodile’s, with straight cone-shaped teeth that had few serrations.\n\nThe most striking part of Spinosaurus was its sail. The sail was made of very long neural spines that grew up from its back bones. These spines were at least 1.65 meters long, and skin probably linked them. Scientists have offered several ideas for the sail, such as display to attract mates or scare rivals. Another idea is that it helped control body heat, but many researchers now think display is more likely. Some scientists even compare the sail to the fins of sailfish.\n\nFossil evidence suggests that Spinosaurus spent much of its time in water and ate both fish and land animals. Its leg bones had a high bone density, which may have helped it float in water. Its short hind limbs and long tail have caused a lively debate about how it moved. The first well-known fossils were found in Egypt in 1912 by collector Richard Markgraf. Scientist Ernst Stromer described the genus in 1915. The original bones were kept in Munich and were destroyed in a bombing raid in 1944.",
       "mystery": "How well could Spinosaurus swim? Its bones show that it spent time in water, but scientists still argue about how much time it really lived in rivers.",
       "size_it_up": "Spinosaurus was about 14 meters long, a little longer than a school bus.",
-      "weird_but_true": "Two fossil teeth were once thought to come from a fish called Saurocephalus."
+      "weird_but_true": "Two fossil teeth were once thought to come from a fish called Saurocephalus.",
+      "more_photos": [
+        {
+          "file": "spinosaurus-2.webp",
+          "alt": "A Spinosaurus skeleton with a tall sail on its back",
+          "caption": "Its real bones in a museum"
+        }
+      ],
+      "photoFocus": "50% 45%"
     },
     {
       "id": "microraptor",

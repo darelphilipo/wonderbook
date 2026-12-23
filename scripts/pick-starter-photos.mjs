@@ -163,6 +163,30 @@ const MODEL_REJECT_FILE_KEYS = new Map([
     'tyrannosaurus rex juvenil a74002620250204.jpg',
     'barrier and sign in front of the model',
   ],
+  [
+    'mowlam metalcraft stegosaurus dinosaur sculpture.jpg',
+    'scrap metal yard sculpture with a car in front, not a museum model',
+  ],
+  [
+    'brachiosaurus model at valdecevillo enciso.jpg',
+    'outdoor model with a child, people and fences in front',
+  ],
+  [
+    'brachiosaurus sp. sauropod dinosaur (morrison formation, upper jurassic; felch quarry 1, near garden park, central colorado, usa) (15212180048).jpg',
+    'skull replica close-up, not a full-body dinosaur model',
+  ],
+  [
+    'brachiosaurus at jurassic research center.jpg',
+    'outdoor exhibits with a crane and buildings and bodies cut off',
+  ],
+  [
+    'ankylosaurus, expo dinosaurios 2023 - a741023.jpg',
+    'expo display with rope barriers, a sign and dark lighting',
+  ],
+  [
+    'ankylosaurus, expo dinosaurios 2023 - a740940.jpg',
+    'expo display with rope barriers, a sign and dark lighting',
+  ],
 ]);
 
 /** Round space objects are center-padded onto black, never cropped (CONTENT_RULES section 8). */
@@ -446,7 +470,7 @@ const REJECT_TEXT_PATTERNS = [
   [/\b(gore|gory|blood|bloody|bleeding|wound|wounded|corpse|corpses|carcass|decapitat|dismember)\b/i, 'graphic content'],
   [/\b(mummy|mummies|unwrapped|human remains|dead body|dead bodies|grave|graves|tomb|tombs|burial|burials)\b/i, 'human remains or burial'],
   [/\b(slaughter|massacre|genocide|torture|execution|victims|casualties|death toll)\b/i, 'violence'],
-  [/\b(kill|kills|killed|killing|prey|feeding|feeding on|eating|eating a|devouring|attack scene|battle|battles|war|warfare|siege)\b/i, 'violence or predator kill'],
+  [/\b(kill|kills|killed|killing|prey|feeding|feeding on|eating|eating a|devouring|attack|attacks|attacking|attack scene|battle|battles|war|warfare|siege)\b/i, 'violence or predator kill'],
   [/(?<!-)\bportrait\b|\bliving people\b|\bpersonality rights\b|\bpeople posing\b|\bman in\b|\bwoman in\b|\bgirl in\b|\bboy in\b|\bcrowd of people\b|\bmission manager\b|\btakes a selfie\b|\bcelebrating employees\b/i, 'living people or portrait'],
   [/\b(museum label|scale bar|text-heavy|infographic|screenshot)\b/i, 'text-heavy image'],
 ];
@@ -469,12 +493,19 @@ function inspectModelRejectReason(meta, key) {
     .toLowerCase();
 
   if (
-    /\b(toy|toys|toy[- ]?like|lego|legos|plush|stuffed|action figures?|figurines?|dolls?|playmobil|funko|papier[- ]?mache|inflatable|balloons?|mascot|costume|puppet|mini[- ]?golf|adventure golf|amusement|theme park|carnival|funfair)\b/.test(
+    /\b(toy|toys|toy[- ]?like|lego|legos|plush|stuffed|action figures?|figurines?|dolls?|playmobil|funko|papier[- ]?mache|inflatable|balloons?|mascot|costume|puppet|mini[- ]?golf|adventure golf|amusement|theme park|carnival|funfair|dinopark|dino park|prehistoric park|jurassic park|jurassic forest|zoo)\b/.test(
       haystack,
     ) ||
     /\binaccurate dinosaur(?: models?| restorations?)?\b/.test(haystack)
   ) {
     return 'toy-like, inaccurate or theme-park model';
+  }
+  if (
+    /\b(scrap|scrapyard|junkyard|metalcraft|junk art|roadside|car park|parking lot)\b/.test(
+      haystack,
+    )
+  ) {
+    return 'scrap yard or roadside sculpture, not a museum-quality model';
   }
   if (
     /\b(cartoon|cartoony|comic|toon|chibi|kawaii|drawn|drawing|drawings|sketch|sketches|illustration|illustrations|painting|paintings|paleoart|paleo-art|artist'?s impression|life reconstruction|life restoration|life restorations?|3d|3-d|render|rendered|cgi|computer[- ]generated|digital art|digital reconstruction|vector|pixel art|animation|animated|film still|movie|video game|game asset)\b/.test(

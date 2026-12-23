@@ -501,6 +501,56 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
     await expect(dinoChip).toBeVisible();
 
+    // T-PHOTO2b: every dinosaur story that gained a model photo shows it as
+    // the hero and keeps its old skeleton first in More photos.
+    for (const modelId of [
+      'triceratops',
+      'stegosaurus',
+      'brachiosaurus',
+      'spinosaurus',
+    ]) {
+      const modelStory = FULL_STORIES.find(
+        (article) => article.id === modelId,
+      )!;
+      const skeletonExtra = modelStory.more_photos?.[0];
+      expect(skeletonExtra?.file).toBe(`${modelId}-2.webp`);
+      await shelf
+        .locator(`[data-article-card="${modelId}"] [data-article-open]`)
+        .click();
+      const modelDialog = page.getByRole('dialog', {
+        name: modelStory.title,
+      });
+      await expect(modelDialog).toBeVisible();
+      const modelHero = modelDialog.locator(
+        `[data-reader-photo="${modelId}"]`,
+      );
+      await expect(modelHero).toHaveAttribute('alt', modelStory.photoAlt ?? '');
+      expect(
+        await modelHero.evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      const skeletonThumb = modelDialog.locator(
+        `[data-more-photo="${skeletonExtra!.file}"]`,
+      );
+      await expect(skeletonThumb.locator('img')).toHaveAttribute(
+        'alt',
+        skeletonExtra!.alt,
+      );
+      expect(
+        await skeletonThumb.locator('img').evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(
+        modelDialog.locator('[data-more-photo-caption]').first(),
+      ).toHaveText(skeletonExtra!.caption);
+      await page.goBack();
+      await expect(modelDialog).toBeHidden();
+    }
+
     // Search knows the shelf name too, so typing `dinosaur` shows the shelf.
     const search = shelf.getByRole('searchbox');
     await shelf.locator('.shelf-cat[data-category="all"]').click();

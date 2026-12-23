@@ -472,6 +472,16 @@
   {
     "file": "public/media/articles/triceratops.webp",
     "article": "triceratops",
+    "title": "Life-size Model of a Triceratops - Flickr - JFGryphon.jpg",
+    "author": "Jim Griffin",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Life-size_Model_of_a_Triceratops_-_Flickr_-_JFGryphon.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/triceratops-2.webp",
+    "article": "triceratops",
     "title": "LA-Triceratops mount-2.jpg",
     "author": "Source: Allie_Caulfield Derivative: User:MathKnight",
     "license": "CC BY-SA 3.0",
@@ -482,6 +492,16 @@
   {
     "file": "public/media/articles/stegosaurus.webp",
     "article": "stegosaurus",
+    "title": "Stegosaurus reconstruction - MUJA.jpg",
+    "author": "PePeEfe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stegosaurus_reconstruction_-_MUJA.jpg",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/stegosaurus-2.webp",
+    "article": "stegosaurus",
     "title": "Stegosaurus vernal 2.jpg",
     "author": "Jens Lallensack",
     "license": "CC BY-SA 4.0",
@@ -491,6 +511,16 @@
   },
   {
     "file": "public/media/articles/brachiosaurus.webp",
+    "article": "brachiosaurus",
+    "title": "Brachiozaur Brachiosaurus Mpro.jpg",
+    "author": "Mproart",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brachiozaur_Brachiosaurus_Mpro.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/brachiosaurus-2.webp",
     "article": "brachiosaurus",
     "title": "FMNH Brachiosaurus.JPG",
     "author": "AStrangerintheAlps",
@@ -511,6 +541,16 @@
   },
   {
     "file": "public/media/articles/spinosaurus.webp",
+    "article": "spinosaurus",
+    "title": "Spinosaurus - Museu Blau - 2016 - 01.jpg",
+    "author": "Jordiferrer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinosaurus_-_Museu_Blau_-_2016_-_01.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/spinosaurus-2.webp",
     "article": "spinosaurus",
     "title": "FSAC-KK-11888.jpg",
     "author": "3blindMies",
