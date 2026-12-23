@@ -243,6 +243,9 @@ function checkAttributionEntry(entry, index, knownArticleIds, usedPhotos) {
   if (!isNonEmptyString(entry.author)) error(scope, 'missing author');
   if (!isNonEmptyString(entry.license)) error(scope, 'missing license');
   if (!isNonEmptyString(entry.source)) error(scope, 'missing source');
+  if (isNonEmptyString(entry.author) && EM_DASH_RE.test(entry.author)) {
+    error(scope, 'author contains an em dash (U+2014)');
+  }
 
   if (isNonEmptyString(entry.article) && !knownArticleIds.has(entry.article)) {
     error(scope, `unknown article id "${entry.article}"`);

@@ -1294,7 +1294,12 @@ export function inspectRejectReason(meta, article, options = {}) {
 function authorText(meta) {
   const author = htmlToText(meta.artist || meta.credit || '');
   if (!author) return '';
-  return author.replace(/\s+/g, ' ').trim().slice(0, 200);
+  return author
+    .replace(/\s*\u2014>\s*/g, ', ')
+    .replace(/\u2014/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 200);
 }
 
 function normalizeLicense(meta) {

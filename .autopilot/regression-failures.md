@@ -1,5 +1,0 @@
-# Regression Failures (Priority #0)
-
-- **explore.spec.ts :: Dinosaurs shelf opens all its stories and a dinosaur story on phone and tablet** (tablet) [flaky: passed on retry, check only if it repeats]: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m  Expected: [32mtrue[39m Received: [31mfalse[39m
-- **parents.spec.ts :: parents corner lists bundled photo credits as plain text** (phone): Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: locator('[data-parents-credits]') Expected substring: not [32m"—"[39m Received string: [31m"Photo & Media Credits152 photosPhotos in 
-- **parents.spec.ts :: parents corner lists bundled photo credits as plain text** (tablet): Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: locator('[data-parents-credits]') Expected substring: not [32m"—"[39m Received string: [31m"Photo & Media Credits152 photosPhotos in 

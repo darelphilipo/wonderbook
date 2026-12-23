@@ -53,7 +53,7 @@
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
 - **Progress/Trophies:** goal 10/all; earned newest first + jewel colors; rest closest first; lone last centered; unearned opens; confetti 48; StoryStamps.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `LevelCard` first.
-- **Content:** 69 texts; >=15/shelf; append-only ids; build: content, grounding, US spell, syllables, photos.
+- **Content:** 69 texts; >=15/shelf; append-only ids; build: content, grounding, US spell, syllables, photos; no em dash in credit authors.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; no render/CGI; `--extra` views; strip after 2; 37/69.
