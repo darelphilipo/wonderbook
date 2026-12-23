@@ -57,4 +57,4 @@
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; `--extra` picks views; strip after part 2; blue-whale/platypus 2; T. rex 1 old skeleton.
-- **Dino models (`--model`):** 9/12 tried; model hero, old skeleton `<id>-2.webp`; alt/focus set; scrap/park rejected.
+- **Dino models (`--model`):** 12/12 tried; 9 model heroes, 3 kept skeletons; old skeleton `<id>-2.webp`; alt/focus set; open-jaw/glass rejected.

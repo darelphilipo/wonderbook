@@ -509,6 +509,9 @@ test.describe('WonderBook explore feature', () => {
       'brachiosaurus',
       'spinosaurus',
       'quetzalcoatlus',
+      'megalodon',
+      'woolly-mammoth',
+      'saber-toothed-cat',
     ]) {
       const modelStory = FULL_STORIES.find(
         (article) => article.id === modelId,

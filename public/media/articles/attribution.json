@@ -612,6 +612,16 @@
   {
     "file": "public/media/articles/megalodon.webp",
     "article": "megalodon",
+    "title": "Megalodon model at the NMNH.jpg",
+    "author": "Ryan Schwark",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Megalodon_model_at_the_NMNH.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/megalodon-2.webp",
+    "article": "megalodon",
     "title": "Megalodon jaw, Tellus Science Museum.jpg",
     "author": "JJonahJackalope",
     "license": "CC BY-SA 4.0",
@@ -622,6 +632,16 @@
   {
     "file": "public/media/articles/woolly-mammoth.webp",
     "article": "woolly-mammoth",
+    "title": "Mammoth model 01.JPG",
+    "author": "HTO",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Mammoth_model_01.JPG",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/woolly-mammoth-2.webp",
+    "article": "woolly-mammoth",
     "title": "Siegsdorfer Mammut.jpg",
     "author": "Lou.gruber",
     "license": "Public domain",
@@ -631,6 +651,16 @@
   },
   {
     "file": "public/media/articles/saber-toothed-cat.webp",
+    "article": "saber-toothed-cat",
+    "title": "Smilodon model at Heureka.jpg",
+    "author": "Hunsvotti",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Smilodon_model_at_Heureka.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/saber-toothed-cat-2.webp",
     "article": "saber-toothed-cat",
     "title": "Smilodon californicus.jpg",
     "author": "Postdlf",

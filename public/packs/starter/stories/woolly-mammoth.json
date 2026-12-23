@@ -76,5 +76,12 @@
   "scholarBody": "The woolly mammoth, Mammuthus primigenius, was an extinct species of mammoth that lived from the Middle Pleistocene until the Holocene. It was not a dinosaur. It was an extinct elephant relative. It began to separate from the steppe mammoth about 800,000 years ago in Siberia. Its closest living relative is the Asian elephant. Frozen carcasses, bones, teeth and cave paintings have made it one of the best-studied prehistoric animals.\n\nMales reached shoulder heights between 2.67 and 3.49 meters and weighed between 3.9 and 8.2 metric tons. Females were smaller, at 2.3 to 2.6 meters and 2.8 to 4 metric tons. A newborn calf weighed about 90 kilograms. Its thick coat had long guard hairs and a shorter undercoat, and its small ears and short tail helped it keep warm. It had long, curved tusks and four molars that were replaced six times in its life. Its diet was mainly grasses and other plants, and it could probably live to about 60 years.\n\nWoolly mammoths shared their world with early humans, who hunted them and used their bones and tusks for tools, art and shelters. Their range shrank near the end of the last ice age. Isolated groups survived on St. Paul Island until 5,600 years ago and on Wrangel Island until 4,000 years ago. Scientists still debate whether hunting or climate change was the main cause of their extinction. In 1796, Georges Cuvier identified the mammoth as an extinct elephant species.",
   "mystery": "What made the woolly mammoths disappear? Scientists still argue about whether hunting or climate change was the main cause of their extinction.",
   "size_it_up": "A male woolly mammoth could stand about 3.49 meters tall, about as tall as three 6 year olds.",
-  "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow."
+  "weird_but_true": "Woolly mammoth tusks may have been used like shovels to clear snow.",
+  "more_photos": [
+    {
+      "file": "woolly-mammoth-2.webp",
+      "alt": "A woolly mammoth skeleton with long curved tusks in a museum",
+      "caption": "Its real bones in a museum"
+    }
+  ]
 }

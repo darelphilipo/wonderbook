@@ -187,6 +187,34 @@ const MODEL_REJECT_FILE_KEYS = new Map([
     'ankylosaurus, expo dinosaurios 2023 - a740940.jpg',
     'expo display with rope barriers, a sign and dark lighting',
   ],
+  [
+    'megalodon reconstruction.jpg',
+    'dark exhibit with open-jaw close-up and a label in front',
+  ],
+  [
+    'rekonstruktion carcharocles megalodon w. kraus.jpg',
+    'close-up head with a person in red standing beside it',
+  ],
+  [
+    '2022 megalodon.jpg',
+    'wide open-jaw close-up, not a calm full-body view',
+  ],
+  [
+    'hellevoetsluis; historyland; oeroceaan; megalodon poort.jpg',
+    'partial view with open mouth and signs in the room',
+  ],
+  [
+    'carcharodon megalodon reconstruction.jpg',
+    'jaw reconstruction in a glass case, not a full-body model',
+  ],
+  [
+    'smilodon fatalis 3.jpg',
+    'skeleton behind glass with people beside it',
+  ],
+  [
+    'smilodon fatalis 4.jpg',
+    'skeleton behind glass with people beside it',
+  ],
 ]);
 
 /** Round space objects are center-padded onto black, never cropped (CONTENT_RULES section 8). */

@@ -1464,7 +1464,7 @@
       "title": "Megalodon",
       "category": "dinosaurs",
       "tier": "mystery",
-      "photoAlt": "A Megalodon shark jaw fossil with rows of big teeth in a museum",
+      "photoAlt": "A life-size Megalodon model hanging in a museum hall",
       "related_ids": [
         "blue-whale",
         "giant-squid",
@@ -1483,14 +1483,15 @@
         "prehistoric",
         "fossil"
       ],
-      "hook": "How big was the biggest shark that ever swam?"
+      "hook": "How big was the biggest shark that ever swam?",
+      "photoFocus": "50% 45%"
     },
     {
       "id": "woolly-mammoth",
       "title": "Woolly Mammoth",
       "category": "dinosaurs",
       "tier": "mystery",
-      "photoAlt": "A woolly mammoth skeleton with long curved tusks in a museum",
+      "photoAlt": "A life-size woolly mammoth model with long curved tusks in a museum",
       "related_ids": [
         "saber-toothed-cat",
         "narwhal",
@@ -1511,14 +1512,14 @@
         "prehistoric"
       ],
       "hook": "What kind of giant elephant lived in the ice ages?",
-      "photoFocus": "35% 45%"
+      "photoFocus": "50% 40%"
     },
     {
       "id": "saber-toothed-cat",
       "title": "Saber-Toothed Cat",
       "category": "dinosaurs",
       "tier": "mystery",
-      "photoAlt": "A Smilodon saber-toothed cat skeleton with long upper teeth in a museum",
+      "photoAlt": "A life-size Smilodon saber-toothed cat model in a museum display",
       "related_ids": [
         "woolly-mammoth",
         "cheetah",
@@ -1539,7 +1540,7 @@
         "fangs"
       ],
       "hook": "What cat had giant teeth like blades?",
-      "photoFocus": "30% 50%"
+      "photoFocus": "45% 45%"
     },
     {
       "id": "chicxulub-asteroid",

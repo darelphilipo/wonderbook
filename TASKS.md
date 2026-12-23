@@ -3,8 +3,6 @@
 > Tasks tagged with `[research]` trigger Pre-Flight Reddit/Web UX research (`.autopilot/research/<id>.md`) automatically before coding.
 
 ## In Progress
-- [ ] **T-PHOTO2b (Dinosaur Model Photos: 6 Stories per Run):** Do after T-PHOTO2a. Run `node scripts/pick-starter-photos.mjs --model --only <id>` for the other skeleton stories, up to 6 per run, and set `photoAlt` and `photoFocus` to match each new photo. When no model passes, keep the skeleton; never lower the rules. Keep this task in In Progress with a Handoff line `Dino photos done: <count>/12. Next: <id>. No model: <ids>` until all 12 are tried (tyrannosaurus-rex counts as 1), then move it to Done. `npm run build` passes after every run.
-  - **Handoff:** Dino photos done: 9/12. Next: megalodon. No model: velociraptor, ankylosaurus, therizinosaurus.
 
 ## Queue
 - [ ] **T-PHOTO3 (Photo Kind & Alt Checks):** Do after T-PHOTO2b. (1) In `scripts/pick-starter-photos.mjs`, give every chosen photo a `shot` kind (`alive`, `model`, `skeleton`, `fossil`, `place`, `object`, `space`) from its Commons title, categories and description, and save it in its `public/media/articles/attribution.json` entry; fill it in for every existing photo. (2) When ranking candidates that pass every rule, prefer a different kind when half or more of that shelf's main photos already share one kind (never a photo that fails a rule). (3) In `scripts/validate-content.mjs`, fail when a photo's file title says model, replica, reconstruction, statue, sculpture, skeleton, bones, skull or fossil and its `photoAlt` (or `more_photos` alt) does not say the same kind of thing, with the story id and both texts in the message. Today only microraptor would fail, and T-PHOTO2a fixes it. Tests: a small unit test for the kind detector and the alt check (model title with fossil alt fails, model title with model alt passes); `npm run build` passes.
@@ -46,6 +44,7 @@
 
 - [x] **T-FIX56:** Fixed Priority #0: compact narrow Discovery card so first story title clears the bar at 360, updated stale search/pick expectations and quiz scroll tolerance; tests pass.
 - [x] **T-PHOTO2a:** Added `--model` dinosaur model picker with photo gates; T. rex uses an NHM model with its skeleton first in `More photos`; microraptor alt says model.
+- [x] **T-PHOTO2b:** Finished all 12 skeleton stories: megalodon, woolly mammoth and saber-toothed cat got calm museum model heroes (skeletons in More photos); 3 kept skeletons; test passes.
 - [x] **T-PHOTO1b:** Added `More photos` strip after part 2 plus lightbox arrows, 1x swipe, count and per-photo credit; credits list extras by file; tests pass.
 - [x] **T-PHOTO1a-2:** Added `--extra` picker with different-view picks, rights/safety gates and cache; blue-whale and platypus now have 2 extra plates, credits and `more_photos`; build passes.
 - [x] **T-MORE1b:** Finished 9 Everyday Favorites stories (Dogs, Cats, Elephants, Dolphins, Lions, Giant Pandas, The Sun, Planet Earth, Pirates) with grounded text, photos, both levels and passing search tests.
