@@ -1412,7 +1412,8 @@
       "title": "Quetzalcoatlus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A Quetzalcoatlus skeleton with a long neck and huge wings",
+      "photoAlt": "A life-size Quetzalcoatlus model hanging with its wings spread in a museum",
+      "photoFocus": "35% 40%",
       "related_ids": [
         "brachiosaurus",
         "wright-flyer",

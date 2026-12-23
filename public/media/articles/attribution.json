@@ -582,6 +582,16 @@
   {
     "file": "public/media/articles/quetzalcoatlus.webp",
     "article": "quetzalcoatlus",
+    "title": "Quetzalcoatlus northropi 02.jpg",
+    "author": "Model created by René Kastner , Staatliches Museum für Naturkunde Karlsruhe, Germany. Foto: H. Zell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quetzalcoatlus_northropi_02.jpg",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/quetzalcoatlus-2.webp",
+    "article": "quetzalcoatlus",
     "title": "QuetzalcoatlusROM.JPG",
     "author": "Eduard Solà",
     "license": "CC BY-SA 3.0",

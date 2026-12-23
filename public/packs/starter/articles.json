@@ -5684,7 +5684,8 @@
       "title": "Quetzalcoatlus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "A Quetzalcoatlus skeleton with a long neck and huge wings",
+      "photoAlt": "A life-size Quetzalcoatlus model hanging with its wings spread in a museum",
+      "photoFocus": "35% 40%",
       "chunk_headings": [
         "Giant flying reptile",
         "Texas discovery",
@@ -5781,7 +5782,14 @@
       "scholarBody": "Quetzalcoatlus was a giant azhdarchid pterosaur from the Late Cretaceous of North America. It lived during the Maastrichtian age, about 68 to 66 million years ago, and its fossils come from the Javelina Formation in Big Bend National Park, Texas. It is often called the largest flying animal ever discovered. Estimates of its wingspan have changed over the years, and recent work suggests a span of about 10 to 12 meters. When it stood on the ground, it was about as tall as a giraffe.\n\nThe first fossils were found in 1971 by Douglas Lawson, a graduate student at the University of Texas. He spotted a hollow bone sticking out of a rock in Big Bend National Park. Its hollow structure suggested that it belonged to a flying reptile. Lawson named the genus in 1975. The name Quetzalcoatlus comes from Quetzalcoatl, the Aztec feathered serpent god, and the species name honors aircraft designer Jack Northrop. In 2021, scientists named a second species, Quetzalcoatlus lawsoni.\n\nScientists have debated what Quetzalcoatlus ate. One early idea was that it skimmed fish from the water like some modern birds. Later research suggested that its beak was not built for skimming. Instead, it may have hunted small prey on the ground, much like a stork. Its long neck and beak would have helped it grab animals from above. A smaller species, Q. lawsoni, may have lived near lakes and eaten small water animals. Its flight is also debated, though most researchers think such a large pterosaur could still fly.",
       "mystery": "What did Quetzalcoatlus eat? Its long toothless beak could have caught fish, but no one has found its last meal, so scientists still argue about its diet.",
       "size_it_up": "Quetzalcoatlus had wings about 10 to 12 meters wide, almost as wide as a school bus is long.",
-      "weird_but_true": "A science journal once put Quetzalcoatlus on its cover beside a large aircraft."
+      "weird_but_true": "A science journal once put Quetzalcoatlus on its cover beside a large aircraft.",
+      "more_photos": [
+        {
+          "file": "quetzalcoatlus-2.webp",
+          "alt": "A Quetzalcoatlus skeleton with a long neck and huge wings",
+          "caption": "Its real bones in a museum"
+        }
+      ]
     },
     {
       "id": "therizinosaurus",
