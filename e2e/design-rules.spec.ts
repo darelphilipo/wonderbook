@@ -868,6 +868,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           allChip: rect('.shelf__cats [data-category="all"]'),
           favChip: rect('.shelf__cats .shelf__fav-filter'),
           animalsChip: rect('.shelf__cats [data-category="animals"]'),
+          dinosaursChip: rect('.shelf__cats [data-category="dinosaurs"]'),
           placeholderWidth,
           inputContentWidth,
           nameText: name.textContent?.trim() ?? '',
@@ -917,8 +918,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(regular.photoRatio).toBeGreaterThan(1.7);
     expect(regular.photoRatio).toBeLessThan(1.86);
 
-    // Phone controls: Surprise me sits beside search; My favorites is the chip
-    // right after All.
+    // Phone controls: Surprise me sits beside search; with no saved heart yet,
+    // My favorites is the last chip after the topic shelves (T-KID1).
     expect(regular.search).not.toBeNull();
     expect(regular.surprise).not.toBeNull();
     expect(Math.abs(regular.surprise!.top - regular.search!.top)).toBeLessThan(1);
@@ -927,10 +928,11 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(regular.allChip).not.toBeNull();
     expect(regular.favChip).not.toBeNull();
     expect(regular.animalsChip).not.toBeNull();
+    expect(regular.dinosaursChip).not.toBeNull();
     expect(regular.favChip!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
     expect(Math.abs(regular.favChip!.top - regular.allChip!.top)).toBeLessThan(1);
-    expect(regular.favChip!.left).toBeGreaterThanOrEqual(regular.allChip!.right);
-    expect(regular.favChip!.right).toBeLessThan(regular.animalsChip!.left);
+    expect(regular.animalsChip!.left).toBeGreaterThanOrEqual(regular.allChip!.right);
+    expect(regular.favChip!.left).toBeGreaterThanOrEqual(regular.dinosaursChip!.right);
 
     // Fade only at an edge that still has chips past it.
     expect(regular.fadeLeft).toBe('false');

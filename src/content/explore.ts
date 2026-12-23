@@ -379,6 +379,18 @@ export function saveFavorites(ids: string[]): void {
   saveIdList(FAVORITES_KEY, next);
 }
 
+/**
+ * T-KID1: whether this app start already had a saved heart. Phones keep the
+ * My favorites chip last in the shelf row until the next start after a first
+ * heart is saved, so the topic shelves show sooner for a brand-new kid.
+ */
+const STARTUP_HAS_FAVORITES = loadFavorites().length > 0;
+
+/** True when the app started with at least one saved favorite. */
+export function startedWithFavorites(): boolean {
+  return STARTUP_HAS_FAVORITES;
+}
+
 const READ_KEY = 'wonderbook.read.v1';
 
 /** Reads finished story ids, dropping anything the current pack no longer ships. */
@@ -402,6 +414,57 @@ export function markStoryRead(readIds: string[], id: string): string[] {
   if (!ARTICLE_IDS.has(id) || readIds.includes(id)) return readIds;
   return [...readIds, id];
 }
+
+/** Takes one story from each shelf in turn, keeping pack order inside a shelf. */
+function interleaveShelves(
+  articles: readonly StoryIndexEntry[],
+): StoryIndexEntry[] {
+  const byShelf = new Map<ExploreCategory, StoryIndexEntry[]>();
+  for (const id of SHELF_IDS) byShelf.set(id, []);
+  const extra: StoryIndexEntry[] = [];
+  for (const article of articles) {
+    const queue = byShelf.get(article.category);
+    if (queue) queue.push(article);
+    else extra.push(article);
+  }
+  const ordered: StoryIndexEntry[] = [];
+  const longest = Math.max(
+    0,
+    ...[...byShelf.values()].map((queue) => queue.length),
+  );
+  for (let round = 0; round < longest; round += 1) {
+    for (const id of SHELF_IDS) {
+      const item = byShelf.get(id)?.[round];
+      if (item) ordered.push(item);
+    }
+  }
+  return [...ordered, ...extra];
+}
+
+/**
+ * T-KID1: plain Explore order. All stories take one from each shelf in turn,
+ * unread stories first and read ones after, and one shelf keeps unread first
+ * too. Search and My favorites keep their own order.
+ */
+export function orderExploreArticles(
+  articles: readonly StoryIndexEntry[],
+  readIds: readonly string[],
+): StoryIndexEntry[] {
+  const read = new Set(readIds);
+  const unread = articles.filter((article) => !read.has(article.id));
+  const finished = articles.filter((article) => read.has(article.id));
+  return [...interleaveShelves(unread), ...interleaveShelves(finished)];
+}
+
+/**
+ * T-KID1: the Explore order is worked out once when the app starts and kept
+ * for the whole session, so no card moves while the kid is reading, switching
+ * tabs or coming back from a story.
+ */
+const STARTUP_ORDERED_ARTICLES = orderExploreArticles(
+  STARTER_ARTICLES,
+  loadReadIds(),
+);
 
 const SCHOLAR_READ_KEY = 'wonderbook.scholar.v1';
 
@@ -525,11 +588,15 @@ export function filterArticleMatches({
 }: ShelfFilter): MatchedArticle[] {
   const needle = query.trim().toLowerCase();
   if (!needle) {
-    return STARTER_ARTICLES.filter((article) => {
-      if (category !== 'all' && article.category !== category) return false;
-      if (favoritesOnly && !favorites.includes(article.id)) return false;
-      return true;
-    }).map((article) => ({ article, matchedFields: [] }));
+    // T-KID1: All and one shelf use the startup order; My favorites keeps pack order.
+    const source = favoritesOnly ? STARTER_ARTICLES : STARTUP_ORDERED_ARTICLES;
+    return source
+      .filter((article) => {
+        if (category !== 'all' && article.category !== category) return false;
+        if (favoritesOnly && !favorites.includes(article.id)) return false;
+        return true;
+      })
+      .map((article) => ({ article, matchedFields: [] }));
   }
 
   const hits: StorySearchHit[] = searchIndex

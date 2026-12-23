@@ -13,6 +13,7 @@ import {
   STARTER_ARTICLES,
   countByCategory,
   countReadByCategory,
+  startedWithFavorites,
 } from '../content/explore';
 import {
   SHELVES,
@@ -87,6 +88,9 @@ export function ExploreControls({
   onSurprise,
 }: ExploreControlsProps) {
   const anyRead = readIds.length > 0;
+  // T-KID1: phones keep My favorites last in the shelf row until a start that
+  // already has a saved heart, so topic shelves show sooner for a new kid.
+  const favoritesAfterAll = startedWithFavorites();
   const { wrapRef: catsWrapRef, rowRef: catsRef } = useScrollFade<HTMLDivElement>(
     isPhone,
     [readIds, favoritesCount, category, favoritesOnly],
@@ -166,6 +170,31 @@ export function ExploreControls({
     </button>
   );
 
+  const favoritesChip = isPhone ? (
+    <button
+      type="button"
+      className="shelf-fav-chip shelf__fav-filter"
+      data-active={favoritesOnly}
+      aria-pressed={favoritesOnly}
+      onClick={onToggleFavorites}
+    >
+      <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
+        <Heart
+          weight={favoritesOnly ? 'fill' : 'duotone'}
+          focusable="false"
+        />
+      </span>
+      <span className="shelf-cat__body">
+        <span className="shelf-cat__label">{copy.explore.favorites}</span>
+        {favoritesCount > 0 && (
+          <span className="shelf-cat__count shelf__fav-count">
+            {favoritesCount}
+          </span>
+        )}
+      </span>
+    </button>
+  ) : null;
+
   return (
     <>
       {isPhone ? (
@@ -215,32 +244,7 @@ export function ExploreControls({
             </span>
           </button>
 
-          {isPhone && (
-            <button
-              type="button"
-              className="shelf-fav-chip shelf__fav-filter"
-              data-active={favoritesOnly}
-              aria-pressed={favoritesOnly}
-              onClick={onToggleFavorites}
-            >
-              <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
-                <Heart
-                  weight={favoritesOnly ? 'fill' : 'duotone'}
-                  focusable="false"
-                />
-              </span>
-              <span className="shelf-cat__body">
-                <span className="shelf-cat__label">
-                  {copy.explore.favorites}
-                </span>
-                {favoritesCount > 0 && (
-                  <span className="shelf-cat__count shelf__fav-count">
-                    {favoritesCount}
-                  </span>
-                )}
-              </span>
-            </button>
-          )}
+          {favoritesAfterAll && favoritesChip}
 
           {SHELVES.map((shelf) => {
             const id = shelf.id;
@@ -278,6 +282,8 @@ export function ExploreControls({
               </button>
             );
           })}
+
+          {!favoritesAfterAll && favoritesChip}
         </div>
       </div>
 

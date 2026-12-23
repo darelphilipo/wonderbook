@@ -5,6 +5,7 @@ import {
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
   markStoryRead,
+  orderExploreArticles,
   relatedStories,
   todaysDiscovery,
 } from '../src/content/explore';
@@ -1122,6 +1123,183 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       reloadedShelf.locator('[data-article-card="saturn-rings"]'),
     ).toBeVisible();
+  });
+
+  test('Explore starts with Blue Whale, round-robins shelves and holds order after a read (T-KID1)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const cardIds = () =>
+      shelf
+        .locator('[data-article-card]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-article-card') ?? ''),
+        );
+
+    const before = await cardIds();
+    expect(before).toHaveLength(FULL_STORIES.length);
+    expect(new Set(before).size).toBe(FULL_STORIES.length);
+    expect(before).toEqual(
+      orderExploreArticles(FULL_STORIES, []).map((article) => article.id),
+    );
+    expect(before[0]).toBe('blue-whale');
+    const firstCategories = await shelf
+      .locator('[data-article-card]')
+      .evaluateAll(
+        (nodes, count) =>
+          nodes
+            .slice(0, count)
+            .map((node) => node.getAttribute('data-category')),
+        EXPLORE_CATEGORIES.length,
+      );
+    expect(firstCategories).toEqual([...EXPLORE_CATEGORIES]);
+
+    // Reading Blue Whale and coming back keeps every card where it was.
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    const firstStory = page.locator('[data-badge-celebration="first-story"]');
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    expect(await cardIds()).toEqual(before);
+  });
+
+  test('Explore puts unread stories first in round-robin order with 10 reads (T-KID1)', async ({
+    page,
+  }) => {
+    const readIds = [
+      ...FULL_STORIES.filter((article) => article.category === 'animals').slice(0, 3),
+      ...FULL_STORIES.filter((article) => article.category === 'space').slice(0, 3),
+      ...FULL_STORIES.filter((article) => article.category === 'history').slice(0, 2),
+      ...FULL_STORIES.filter((article) => article.category === 'dinosaurs').slice(0, 2),
+    ].map((article) => article.id);
+    expect(readIds).toHaveLength(10);
+    await page.addInitScript((ids) => {
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, readIds);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const cardIds = () =>
+      shelf
+        .locator('[data-article-card]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-article-card') ?? ''),
+        );
+    const expected = orderExploreArticles(FULL_STORIES, readIds).map(
+      (article) => article.id,
+    );
+    const shown = await cardIds();
+    expect(shown).toEqual(expected);
+    expect(new Set(shown).size).toBe(FULL_STORIES.length);
+
+    // Every unread story leads, then every read story follows.
+    const readSet = new Set(readIds);
+    const firstReadIndex = shown.findIndex((id) => readSet.has(id));
+    expect(firstReadIndex).toBeGreaterThan(0);
+    expect(shown.slice(0, firstReadIndex).some((id) => readSet.has(id))).toBe(
+      false,
+    );
+    expect(shown.slice(firstReadIndex).every((id) => readSet.has(id))).toBe(
+      true,
+    );
+    const firstCategories = await shelf
+      .locator('[data-article-card]')
+      .evaluateAll(
+        (nodes, count) =>
+          nodes
+            .slice(0, count)
+            .map((node) => node.getAttribute('data-category')),
+        EXPLORE_CATEGORIES.length,
+      );
+    expect(firstCategories).toEqual([...EXPLORE_CATEGORIES]);
+
+    // One shelf also keeps all unread stories before the read ones.
+    await shelf.locator('.shelf-cat[data-category="animals"]').click();
+    const animalShown = await cardIds();
+    const animalExpected = orderExploreArticles(FULL_STORIES, readIds)
+      .filter((article) => article.category === 'animals')
+      .map((article) => article.id);
+    expect(animalShown).toEqual(animalExpected);
+    const animalFirstRead = animalShown.findIndex((id) => readSet.has(id));
+    expect(animalFirstRead).toBeGreaterThan(0);
+    expect(
+      animalShown.slice(0, animalFirstRead).some((id) => readSet.has(id)),
+    ).toBe(false);
+    expect(
+      animalShown.slice(animalFirstRead).every((id) => readSet.has(id)),
+    ).toBe(true);
+  });
+
+  test('My favorites chip stays last on phones until a start with a saved heart (T-KID1)', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+    const rowIds = (scope: Locator) =>
+      scope
+        .locator('.shelf__cats .shelf-cat, .shelf__cats .shelf__fav-filter')
+        .evaluateAll((nodes) =>
+          nodes.map(
+            (node) => node.getAttribute('data-category') ?? 'favorites',
+          ),
+        );
+
+    const shelf = page.locator('[data-explore-shelf]');
+    if (testInfo.project.name === 'phone') {
+      expect(await rowIds(shelf)).toEqual([
+        'all',
+        ...EXPLORE_CATEGORIES,
+        'favorites',
+      ]);
+      // Saving a first heart keeps the same row for this app start.
+      await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
+      expect(await rowIds(shelf)).toEqual([
+        'all',
+        ...EXPLORE_CATEGORIES,
+        'favorites',
+      ]);
+      // The next app start puts My favorites right after All.
+      await reloadSettled(page);
+      const reloaded = page.locator('[data-explore-shelf]');
+      expect(await rowIds(reloaded)).toEqual([
+        'all',
+        'favorites',
+        ...EXPLORE_CATEGORIES,
+      ]);
+      const allBox = (await reloaded
+        .locator('.shelf__cats [data-category="all"]')
+        .boundingBox())!;
+      const favBox = (await reloaded
+        .locator('.shelf__cats .shelf__fav-filter')
+        .boundingBox())!;
+      const animalsBox = (await reloaded
+        .locator('.shelf__cats [data-category="animals"]')
+        .boundingBox())!;
+      expect(Math.abs(favBox.y - allBox.y)).toBeLessThanOrEqual(1);
+      expect(favBox.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
+      expect(favBox.x + favBox.width).toBeLessThanOrEqual(animalsBox.x);
+    } else {
+      // Tablets keep My favorites in the action row, not the shelf row.
+      expect(await rowIds(shelf)).toEqual(['all', ...EXPLORE_CATEGORIES]);
+      await expect(
+        shelf.locator('.shelf__bar .shelf__fav-filter'),
+      ).toHaveCount(1);
+      await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
+      await reloadSettled(page);
+      const reloaded = page.locator('[data-explore-shelf]');
+      await expect(
+        reloaded.locator('.shelf__bar .shelf__fav-filter'),
+      ).toHaveCount(1);
+      await expect(
+        reloaded.locator('.shelf__bar .shelf__fav-count'),
+      ).toHaveText('1');
+    }
   });
 
   test('cards, Picked for you and search picks use small thumbnails while the reader keeps the full photo', async ({
@@ -4589,7 +4767,8 @@ test.describe('WonderBook explore feature', () => {
       expect(gap).toBeGreaterThanOrEqual(9);
       expect(gap).toBeLessThanOrEqual(11);
     } else {
-      // Phone: Surprise Me sits beside search; favorites follows All.
+      // Phone: Surprise Me sits beside search; with no saved heart yet,
+      // favorites sits last after the topic shelves (T-KID1).
       const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
       const surpriseBox = (await shelf
         .locator('[data-surprise-me]')
@@ -4598,12 +4777,12 @@ test.describe('WonderBook explore feature', () => {
       const searchGap = surpriseBox.x - (searchBox.x + searchBox.width);
       expect(searchGap).toBeGreaterThanOrEqual(7);
       expect(searchGap).toBeLessThanOrEqual(9);
-      const allBox = (await shelf
-        .locator('.shelf__cats [data-category="all"]')
+      const lastShelfBox = (await shelf
+        .locator('.shelf__cats [data-category="dinosaurs"]')
         .boundingBox())!;
       const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
-      expect(Math.abs(favBox.y - allBox.y)).toBeLessThanOrEqual(1);
-      const favGap = favBox.x - (allBox.x + allBox.width);
+      expect(Math.abs(favBox.y - lastShelfBox.y)).toBeLessThanOrEqual(1);
+      const favGap = favBox.x - (lastShelfBox.x + lastShelfBox.width);
       expect(favGap).toBeGreaterThanOrEqual(7);
       expect(favGap).toBeLessThanOrEqual(9);
     }
