@@ -6173,15 +6173,49 @@ test.describe('WonderBook explore feature', () => {
   test('More photos keeps equal 18px gaps and shares the row with one or two photos (T-POLISH21)', async ({
     page,
   }) => {
+    const baseStory = {
+      category: 'animals',
+      hook: 'What do extra photos look like in a story?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'The test story has extra photos.\n\nThey sit between two text parts.\n\nThe last part comes after them.',
+      scholarBody:
+        'The test story has extra photos for Scholar readers.\n\nThey sit between two text parts.\n\nThe last part comes after them.',
+      chunk_headings: ['First part', 'Second part', 'Third part'],
+      facts: ['Extra photos sit between story parts.'],
+    };
+    const twoPhotoStory = {
+      ...baseStory,
+      id: 'test-two-more-photos',
+      title: 'Test Two More Photos',
+      more_photos: [
+        {
+          file: 'blue-whale-2.webp',
+          alt: 'A blue whale lifts its tail out of the ocean',
+          caption: 'A blue whale shows its tail',
+        },
+        {
+          file: 'blue-whale-3.webp',
+          alt: 'A blue whale blows a spray of water',
+          caption: 'A blue whale blows air and water',
+        },
+      ],
+    };
+    const onePhotoStory = {
+      ...baseStory,
+      id: 'test-one-more-photo',
+      title: 'Test One More Photo',
+      more_photos: [twoPhotoStory.more_photos[0]],
+    };
     const cases = [
-      { id: 'blue-whale', count: 2 },
-      { id: 'brachiosaurus', count: 1 },
+      { id: twoPhotoStory.id, title: twoPhotoStory.title, count: 2 },
+      { id: onePhotoStory.id, title: onePhotoStory.title, count: 1 },
     ];
+    await injectStories(page, [twoPhotoStory, onePhotoStory]);
     for (const entry of cases) {
-      const article = FULL_STORIES.find((item) => item.id === entry.id)!;
       await page.goto('/');
       await page.locator(`[data-article-open="${entry.id}"]`).click();
-      const reader = page.getByRole('dialog', { name: article.title });
+      const reader = page.getByRole('dialog', { name: entry.title });
       await expect(reader).toBeVisible();
       const strip = reader.locator('[data-reader-more-photos]');
       await expect(strip).toBeVisible();
