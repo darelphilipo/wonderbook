@@ -10815,26 +10815,31 @@ test.describe('My Trophies (T-PROG2)', () => {
     expect(copy.progress.badges['deep-diver'].unitOne).toBe('long story');
     expect(copy.progress.badges['deep-diver'].unitMany).toBe('long stories');
 
-    // A lone badge on the last row fills that row on phone (2 across) and
-    // tablet (4 across). Check the current count, one fewer (even rows), and
-    // one more (two badges on the last row) with temporary DOM clones.
+    // T-KID2: a lone last badge keeps the normal width and centers in its
+    // row on phone (2 across) and tablet (4 across). Check the current count,
+    // one fewer (even rows), and one more (two badges on the last row).
     const badgeRow = await dialog
       .locator('.trophies__grid')
       .evaluate((node) => {
         const grid = node as HTMLElement;
         const columns = getComputedStyle(grid)
           .gridTemplateColumns.split(' ').length;
-        const gridWidth = grid.getBoundingClientRect().width;
         const measure = () => {
           const items = Array.from(grid.children) as HTMLElement[];
+          const first = items[0];
           const last = items[items.length - 1];
+          const gridBox = grid.getBoundingClientRect();
+          const lastBox = last.getBoundingClientRect();
           const ys = items.map((item) =>
             Math.round(item.getBoundingClientRect().y),
           );
           const maxY = Math.max(...ys);
           return {
             rowCount: ys.filter((y) => y === maxY).length,
-            lastWidth: last.getBoundingClientRect().width,
+            firstWidth: first.getBoundingClientRect().width,
+            lastWidth: lastBox.width,
+            leftGap: lastBox.left - gridBox.left,
+            rightGap: gridBox.right - lastBox.right,
           };
         };
         const current = measure();
@@ -10845,18 +10850,142 @@ test.describe('My Trophies (T-PROG2)', () => {
         grid.append(original, clone);
         const more = measure();
         clone.remove();
-        return { columns, gridWidth, current, even, more };
+        return { columns, current, even, more };
       });
     expect(badgeRow.columns).toBe(
       testInfo.project.name === 'phone' ? 2 : 4,
     );
     expect(badgeRow.current.rowCount).toBe(1);
     expect(
-      Math.abs(badgeRow.current.lastWidth - badgeRow.gridWidth),
+      Math.abs(badgeRow.current.lastWidth - badgeRow.current.firstWidth),
+    ).toBeLessThanOrEqual(1);
+    expect(
+      Math.abs(badgeRow.current.leftGap - badgeRow.current.rightGap),
     ).toBeLessThanOrEqual(2);
-    expect(badgeRow.even.lastWidth).toBeLessThan(badgeRow.gridWidth - 20);
+    expect(badgeRow.even.rowCount).toBeGreaterThan(1);
+    expect(
+      Math.abs(badgeRow.even.lastWidth - badgeRow.even.firstWidth),
+    ).toBeLessThanOrEqual(1);
     expect(badgeRow.more.rowCount).toBeGreaterThan(1);
-    expect(badgeRow.more.lastWidth).toBeLessThan(badgeRow.gridWidth - 20);
+    expect(
+      Math.abs(badgeRow.more.lastWidth - badgeRow.more.firstWidth),
+    ).toBeLessThanOrEqual(1);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('earned badges show first with jewel colors and equal widths (T-KID2)', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      if (!window.localStorage.getItem('wonderbook.read.v1')) {
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(ids),
+        );
+      }
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale'] }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.days.v1',
+        JSON.stringify({
+          version: 1,
+          days: ['2026-12-18', '2026-12-19', '2026-12-20'],
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {
+            'first-story': '2026-12-01',
+            'stories-5': '2026-12-20',
+            'first-star': '2026-12-10',
+            'days-3': '2026-12-15',
+          },
+          celebrated: [
+            'first-story',
+            'stories-5',
+            'first-star',
+            'days-3',
+          ],
+        }),
+      );
+    }, seededRead);
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    const badges = await dialog.locator('[data-trophy-badge]').evaluateAll(
+      (nodes) =>
+        nodes.map((node) => {
+          const cell = node as HTMLElement;
+          const left = cell.querySelector('[data-trophy-left]');
+          return {
+            id: cell.getAttribute('data-trophy-badge'),
+            earned: cell.getAttribute('data-earned') === 'true',
+            group: cell.getAttribute('data-badge-group'),
+            remaining: left
+              ? Number((left.textContent ?? '').match(/^(\d+)/)?.[1] ?? 0)
+              : 0,
+            width: cell.getBoundingClientRect().width,
+          };
+        }),
+    );
+    const earnedIds = badges.filter((b) => b.earned).map((b) => b.id);
+    expect(earnedIds).toEqual([
+      'stories-5',
+      'days-3',
+      'first-star',
+      'first-story',
+    ]);
+    const firstNotEarned = badges.findIndex((b) => !b.earned);
+    expect(firstNotEarned).toBe(earnedIds.length);
+    expect(badges.slice(firstNotEarned).every((b) => !b.earned)).toBe(true);
+    for (let index = firstNotEarned + 1; index < badges.length; index += 1) {
+      expect(badges[index].remaining).toBeGreaterThanOrEqual(
+        badges[index - 1].remaining,
+      );
+    }
+
+    const groups = Object.fromEntries(
+      badges.map((badge) => [badge.id, badge.group]),
+    );
+    expect(groups['stories-5']).toBe('reading');
+    expect(groups['first-star']).toBe('quiz');
+    expect(groups['days-3']).toBe('day');
+    const colorOf = (id: string) =>
+      dialog
+        .locator(`[data-trophy-badge="${id}"] .trophies__medallion`)
+        .evaluate((node) => {
+          const style = getComputedStyle(node);
+          return `${style.backgroundImage}|${style.backgroundColor}`;
+        });
+    const reading = await colorOf('stories-5');
+    const quiz = await colorOf('first-star');
+    const day = await colorOf('days-3');
+    const grey = await colorOf('first-drawing');
+    expect(new Set([reading, quiz, day]).size).toBe(3);
+    expect(grey).not.toBe(reading);
+    expect(grey).not.toBe(quiz);
+    expect(grey).not.toBe(day);
+
+    // Every badge cell keeps the same width on arbitrary row counts.
+    const widths = badges.map((badge) => badge.width);
+    expect(widths.length).toBeGreaterThan(4);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+    const columns = await dialog
+      .locator('.trophies__grid')
+      .evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(' ').length,
+      );
+    expect(columns).toBe(testInfo.project.name === 'phone' ? 2 : 4);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -10888,6 +11017,10 @@ test.describe('My Trophies (T-PROG2)', () => {
     await daysButton.click();
     const days = page.getByRole('dialog', { name: copy.daysOld.title });
     await expect(days).toBeVisible();
+    await expect(days.locator('[data-days-old-hold-hint]')).toHaveText(
+      copy.daysOld.holdHint,
+    );
+    expect(copy.daysOld.holdHint).toBe('Hold a button to go faster.');
 
     // One Back closes Days Old only and leaves My Trophies open.
     await page.goBack();
@@ -11092,24 +11225,32 @@ test.describe('My Trophies (T-PROG2)', () => {
       return bad;
     });
     expect(cutOff).toEqual([]);
-    // T-POLISH18: at 360px a lone last badge fills the row.
+    // T-KID2: at 360px a lone last badge keeps its normal width and centers.
     const badgeRow = await panel.locator('.trophies__grid').evaluate((node) => {
       const grid = node as HTMLElement;
       const items = Array.from(grid.children) as HTMLElement[];
+      const first = items[0];
       const last = items[items.length - 1];
+      const gridBox = grid.getBoundingClientRect();
+      const lastBox = last.getBoundingClientRect();
       const ys = items.map((item) =>
         Math.round(item.getBoundingClientRect().y),
       );
       const maxY = Math.max(...ys);
       return {
         rowCount: ys.filter((y) => y === maxY).length,
-        lastWidth: last.getBoundingClientRect().width,
-        gridWidth: grid.getBoundingClientRect().width,
+        firstWidth: first.getBoundingClientRect().width,
+        lastWidth: lastBox.width,
+        leftGap: lastBox.left - gridBox.left,
+        rightGap: gridBox.right - lastBox.right,
       };
     });
     expect(badgeRow.rowCount).toBe(1);
     expect(
-      Math.abs(badgeRow.lastWidth - badgeRow.gridWidth),
+      Math.abs(badgeRow.lastWidth - badgeRow.firstWidth),
+    ).toBeLessThanOrEqual(1);
+    expect(
+      Math.abs(badgeRow.leftGap - badgeRow.rightGap),
     ).toBeLessThanOrEqual(2);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -11507,6 +11648,7 @@ test.describe('WonderBook Days Old activity', () => {
     await page.goto('/');
 
     expect(copy.daysOld.subtitle).toBe('Pick your birthday.');
+    expect(copy.daysOld.holdHint).toBe('Hold a button to go faster.');
     expect(copy.daysOld.future).toBe('That day has not come yet.');
     expect(copy.daysOld.close).toBe('Back');
 
@@ -11519,6 +11661,9 @@ test.describe('WonderBook Days Old activity', () => {
     await expect(dialog.locator('.days-old__subtitle')).toHaveText(
       copy.daysOld.subtitle,
     );
+    await expect(dialog.locator('[data-days-old-hold-hint]')).toHaveText(
+      copy.daysOld.holdHint,
+    );
     await expect(dialog.locator('[data-days-old-result-line]')).toHaveText(
       /^You are .+ days old!$/,
     );
@@ -11527,7 +11672,7 @@ test.describe('WonderBook Days Old activity', () => {
       const viewport = window.innerWidth;
       const bad: string[] = [];
       for (const el of root.querySelectorAll(
-        '.days-old__title, .days-old__subtitle, .days-old__days, .days-old__next, .days-old__fact-label, .days-old__fact-text, .days-old__unit-label, .days-old__value',
+        '.days-old__title, .days-old__subtitle, .days-old__hold-hint, .days-old__days, .days-old__next, .days-old__fact-label, .days-old__fact-text, .days-old__unit-label, .days-old__value',
       )) {
         const box = el.getBoundingClientRect();
         if (box.width <= 0 || box.height <= 0) continue;

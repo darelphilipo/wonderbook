@@ -3228,6 +3228,36 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     }
   });
 
+  test('empty My saves has a 56px Start drawing button that closes only My saves (T-KID2)', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const notebook = page.locator('[data-notebook]');
+    await expect(notebook).toBeVisible();
+
+    await page.locator('[data-notebook-entries]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-notebook-entries-empty]')).toHaveText(
+      copy.notebook.entriesEmpty,
+    );
+
+    expect(copy.notebook.entriesStart).toBe('Start drawing');
+    const start = dialog.locator('[data-notebook-entries-start]');
+    await expect(start).toHaveText(copy.notebook.entriesStart);
+    const box = (await start.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(56);
+    expect(box.width).toBeGreaterThanOrEqual(56);
+
+    // One tap returns to the drawing page and leaves the notebook open.
+    await start.click();
+    await expect(dialog).toBeHidden();
+    await expect(notebook).toBeVisible();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+  });
+
   test('notebook copy stays kid-simple with zero em dashes', () => {
     const strings: string[] = [];
     const walk = (value: unknown, path: string) => {

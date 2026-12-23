@@ -506,8 +506,8 @@ const BALANCED_GRID_SELECTORS = [
 ];
 
 /**
- * T-QA4: a grid may stretch a lone last item across the row, but it never
- * leaves one narrow item alone on its last row.
+ * T-QA4 / T-KID2: a tabular grid's lone last item may keep its normal width
+ * only when it is centered in its row; left-aligned alone still fails.
  */
 async function expectBalancedGrids(page: Page, screen: string): Promise<void> {
   const issues = await page.evaluate((selectors) => {
@@ -540,13 +540,15 @@ async function expectBalancedGrids(page: Page, screen: string): Promise<void> {
           .filter((item) => Math.abs(item.top - maxTop) <= 2)
           .map((item) => item.el);
         if (lastRow.length !== 1) continue;
-        const gridWidth = grid.getBoundingClientRect().width;
-        const itemWidth = lastRow[0].getBoundingClientRect().width;
-        if (itemWidth < gridWidth - 4) {
+        const gridBox = grid.getBoundingClientRect();
+        const itemBox = lastRow[0].getBoundingClientRect();
+        const leftGap = itemBox.left - gridBox.left;
+        const rightGap = gridBox.right - itemBox.right;
+        if (Math.abs(leftGap - rightGap) > 4) {
           found.add(
-            `${selector} leaves "${label(lastRow[0])}" alone at ${Math.round(
-              itemWidth,
-            )}px of ${Math.round(gridWidth)}px`,
+            `${selector} leaves "${label(lastRow[0])}" alone off-center (${Math.round(
+              leftGap,
+            )}px left, ${Math.round(rightGap)}px right)`,
           );
         }
       }

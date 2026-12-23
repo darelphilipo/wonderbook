@@ -20,6 +20,14 @@
   line-height: 1.4;
 }
 
+/* T-KID2: tell the kid a held stepper speeds up. */
+.days-old__hold-hint {
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .days-old__picker {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -615,12 +623,42 @@
   height: 56px;
 }
 
-/* Earned badges are glossy brass medallions; not-yet badges are soft,
-   dashed outlines with a plain hint line and never a padlock. */
+/* T-KID2: earned badges use their group jewel medallion color; not-yet
+   badges stay soft grey dashed outlines with a plain hint line. */
+.trophies__badge-cell[data-badge-group='reading'] {
+  --badge-light: var(--jewel-explore-light);
+  --badge-dark: var(--jewel-explore-dark);
+  --badge-lip: var(--jewel-explore-lip);
+}
+
+.trophies__badge-cell[data-badge-group='quiz'] {
+  --badge-light: var(--jewel-top10-light);
+  --badge-dark: var(--jewel-top10-dark);
+  --badge-lip: var(--jewel-top10-lip);
+}
+
+.trophies__badge-cell[data-badge-group='notebook'] {
+  --badge-light: var(--jewel-notebook-light);
+  --badge-dark: var(--jewel-notebook-dark);
+  --badge-lip: var(--jewel-notebook-lip);
+}
+
+.trophies__badge-cell[data-badge-group='day'] {
+  --badge-light: var(--jewel-wonders-light);
+  --badge-dark: var(--jewel-wonders-dark);
+  --badge-lip: var(--jewel-wonders-lip);
+}
+
+.trophies__badge-cell[data-badge-group='shelf'] {
+  --badge-light: var(--cat-light);
+  --badge-dark: var(--cat-dark);
+  --badge-lip: var(--cat-lip);
+}
+
 .trophies__badge-cell[data-earned='true'] .trophies__medallion {
-  --medallion-light: var(--jewel-brass-light);
-  --medallion-dark: var(--jewel-brass-dark);
-  --medallion-lip: var(--jewel-brass-lip);
+  --medallion-light: var(--badge-light);
+  --medallion-dark: var(--badge-dark);
+  --medallion-lip: var(--badge-lip);
 }
 
 .trophies__badge-cell[data-earned='false'] .trophies__medallion {
@@ -652,11 +690,13 @@
   font-weight: 700;
 }
 
-/* T-POLISH18: when one badge sits alone on the last row, let it fill that
-   row on phone, for any number of badges. */
+/* T-KID2: a lone last badge keeps the same width as the others and centers
+   in its row instead of stretching across the grid. */
 @media (max-width: 899px) {
   .trophies__badge-cell:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 10px) / 2);
   }
 }
 
@@ -813,9 +853,12 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  /* T-POLISH18: on tablet a lone badge on the last row fills all 4 columns. */
+  /* T-KID2: on tablet a lone badge on the last row keeps its size and
+     centers across the four columns. */
   .trophies__badge-cell:last-child:nth-child(4n + 1) {
     grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 30px) / 4);
   }
 }
 

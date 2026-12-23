@@ -33,6 +33,7 @@ import {
   type BadgeId,
   type ProgressReport,
 } from '../content/progress';
+import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -83,6 +84,50 @@ const BADGE_ICONS = {
   'days-7': CalendarDots,
   'days-14': CalendarCheck,
 } as const satisfies Record<BadgeId, unknown>;
+
+type BadgeKind = 'shelf' | 'reading' | 'quiz' | 'notebook' | 'day';
+
+/** Which jewel color an earned badge gets (T-KID2). */
+function badgeKind(id: BadgeId): BadgeKind {
+  const rule = BADGE_RULES.find((item) => item.id === id);
+  if (!rule) return 'reading';
+  if (rule.metric === 'shelf') return 'shelf';
+  if (rule.metric === 'stars') return 'quiz';
+  if (rule.metric === 'drawings' || rule.metric === 'cards') return 'notebook';
+  if (rule.metric === 'days') return 'day';
+  return 'reading';
+}
+
+/** Shelf Expert badges borrow their shelf jewel color. */
+function badgeShelf(id: BadgeId): string | null {
+  const rule = BADGE_RULES.find((item) => item.id === id);
+  return rule?.metric === 'shelf' && rule.shelf ? rule.shelf : null;
+}
+
+const BADGE_ORDER = new Map<string, number>(
+  BADGE_RULES.map((rule, index) => [rule.id, index]),
+);
+
+/**
+ * T-KID2: earned badges first, newest first. The rest show the closest to
+ * done first so a kid sees the easiest next win at the top and on the left.
+ */
+function sortBadgesForDisplay(badges: ProgressReport['badges']) {
+  return [...badges].sort((a, b) => {
+    if (a.earned !== b.earned) return a.earned ? -1 : 1;
+    if (a.earned && b.earned) {
+      const dateA = a.earnedDate ?? '';
+      const dateB = b.earnedDate ?? '';
+      if (dateA !== dateB) return dateB.localeCompare(dateA);
+    } else if (a.remaining !== b.remaining) {
+      return a.remaining - b.remaining;
+    }
+    return (
+      (BADGE_ORDER.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
+      (BADGE_ORDER.get(b.id) ?? Number.MAX_SAFE_INTEGER)
+    );
+  });
+}
 
 /** Turn a stored `YYYY-MM-DD` badge date into a short kid-readable date. */
 function friendlyDate(dateKey: string | null): string {
@@ -162,7 +207,7 @@ export function MyTrophies({
 
   // One shared helper keeps My Trophies and Parents' Corner in step (T-FIX23).
   const visible = visibleBadges(report ? report.badges : []);
-  const badges = visible.badges;
+  const badges = sortBadgesForDisplay(visible.badges);
   const earnedCount = visible.earned;
   const shelves = report
     ? ACTIVE_PROGRESS_SHELVES.filter(
@@ -435,6 +480,8 @@ export function MyTrophies({
               <ul className="trophies__grid">
                 {badges.map((badge) => {
                   const Icon = BADGE_ICONS[badge.id];
+                  const kind = badgeKind(badge.id);
+                  const shelf = badgeShelf(badge.id);
                   const earnedDate = friendlyDate(badge.earnedDate);
                   const unitCopy = copy.progress.badges[badge.id];
                   const unit =
@@ -482,6 +529,8 @@ export function MyTrophies({
                       className="trophies__badge-cell"
                       data-trophy-badge={badge.id}
                       data-earned={badge.earned}
+                      data-badge-group={kind}
+                      style={shelf ? shelfColorStyle(shelf) : undefined}
                     >
                       {target ? (
                         <button

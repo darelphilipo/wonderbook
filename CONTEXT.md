@@ -29,32 +29,32 @@
   - `notebook.v1` flag; drawings IndexedDB (600px, max 200); `cards.v1` Fact Cards (max 300); full refuses, no trim.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's.
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
-- **Storage boundary:** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs/sizes/fetch.
+- **Storage boundary:** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs/sizes.
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge waits on dialog.
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back).
 - **Photo Lightbox:** Hero/extra tap zooms (2.5x/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
-- **Explore (`shelves.ts`):** `DiscoveryHero`, `ExploreShelf`, `ExploreControls`, `ExploreSearch`, `WelcomeCard`, `ExploreTrail`; order held per start, unread-first; phone My favorites last until a heart.
+- **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; order held per start, unread-first; phone My favorites last until a heart.
 - **Small phones (<360px):** hides name; 56px icon-only Surprise me; 6px gap at 360+; compact Discovery.
-- **Reader (`ArticleReader` 607):** 3:2 hero ≤45vh; chunks share 18px gap; photos: 2 even, 1 ≤420px; size_it_up skips; flip/swap; read checks cards; stamp line.
+- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 18px chunk gap; photos 2 even, 1 ≤420px; flip/swap; read checks cards; stamp line.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (first 10); restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name only same-shelf/linked stories; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex; keeps step/picks.
-- **Notebook:** autosave 200/300; phone Undo+New above 35vh page, tools clear bar; Saved at Color row end on phone, centered on tablet; saves check cards.
-- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools.tsx` (rail), `NotebookActions.tsx`, `NotebookSavedNotice.tsx`; state.
-- **My saves:** dated cards, top-aligned, eager stamps, paper view; keeps canvas/card pages; full stop; linked delete warns.
+- **Notebook:** autosave 200/300; phone Undo+New above 35vh page; Saved in Color row on phone, centered on tablet; saves check cards.
+- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools/Actions/SavedNotice.tsx`; state.
+- **My saves:** dated cards, top-aligned, paper view; empty shows 56px Start drawing; keeps canvas/card pages; full stop; linked delete warns.
 - **Fill & Redraw:** `fillRegion` marks visited; one stroke draws on top, full replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens prefs/log/timer/credits/privacy/reset (drawings first).
+- **Parents' Corner:** `ParentSetup` -> *Hand to Kid*; math gate (30s) opens prefs/log/timer/credits/privacy/reset.
 - **Parents' panels:** `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; credits cached by file.
 - **Reading Log & Timer:** `forceTimeUp` only over limit (first tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards; each hop adds a Back step (skips last); needs 1 cross-shelf link.
-- **Days Old (`DaysOld.tsx`):** calendar math, 56px hold steppers, birthday fact, Back-aware.
-- **Progress/Trophies:** goal 10/all; 1-count; unearned opens place; earned static; confetti 48; pickCelebration tab cards; stamps card + StoryStamps, every stamp opens story.
-- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; `level:N` keys, sound once; header; `LevelCard` first.
-- **Content:** 69 texts; >=15/shelf; script/e2e count pack; shipped-ids append only; build: content+grounding, US spelling, syllable.
-- **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader/zoom full.
+- **Days Old (`DaysOld.tsx`):** calendar math, 56px hold steppers with `Hold a button to go faster.` hint, birthday fact, Back-aware.
+- **Progress/Trophies:** goal 10/all; earned newest first + jewel colors; rest closest first; lone last centered; unearned opens; confetti 48; StoryStamps.
+- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100, 10 titles; `level.v1` v2 floor+card; header; `LevelCard` first.
+- **Content:** 69 texts; >=15/shelf; e2e counts pack; shipped-ids append only; build: content+grounding, US spelling, syllable.
+- **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader full.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; bad skipped; `--extra` views; strip after 2; blue-whale/platypus 2; T. rex 1 skeleton.
 - **Dino models:** 9 models, 3 skeletons kept; old `<id>-2.webp`; alt/focus set; open-jaw/glass out.

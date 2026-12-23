@@ -262,9 +262,19 @@ export function MyEntries({
               {copy.notebook.entriesLoading}
             </p>
           ) : entries.length === 0 ? (
-            <p className="entries__empty" data-notebook-entries-empty>
-              {copy.notebook.entriesEmpty}
-            </p>
+            <div className="entries__blank">
+              <p className="entries__empty" data-notebook-entries-empty>
+                {copy.notebook.entriesEmpty}
+              </p>
+              <button
+                type="button"
+                className="wb-btn entries__start"
+                data-notebook-entries-start
+                onClick={close}
+              >
+                {copy.notebook.entriesStart}
+              </button>
+            </div>
           ) : (
             <ul className="entries__list" ref={entriesRef}>
               {entries.map((entry) => {

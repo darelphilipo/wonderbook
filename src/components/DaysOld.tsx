@@ -221,6 +221,9 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
           {copy.daysOld.title}
         </h2>
         <p className="days-old__subtitle">{copy.daysOld.subtitle}</p>
+        <p className="days-old__hold-hint" data-days-old-hold-hint>
+          {copy.daysOld.holdHint}
+        </p>
 
         <div
           className="days-old__picker"
