@@ -19,6 +19,7 @@ import { DiscoveryHero } from './components/DiscoveryHero';
 import {
   celebrationKey,
   mergeCelebrations,
+  pickCelebration,
   removeCelebration,
   type Celebration,
 } from './content/celebrations';
@@ -93,6 +94,7 @@ export default function App() {
   const [exploreSearching, setExploreSearching] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
+  const [notebookDrawing, setNotebookDrawing] = useState(false);
   // T-LEVEL1d: remount Explore on a fresh shelf when a badge sends the kid there.
   const [exploreResetKey, setExploreResetKey] = useState(0);
   const [levelNumber, setLevelNumber] = useState(() => (preferences.setupComplete ? loadLevelProgress().level : 1));
@@ -318,9 +320,10 @@ export default function App() {
     if (preferences.setupComplete) refreshCelebrations();
   }, [preferences.setupComplete, refreshCelebrations]);
 
-  // T-FIX26b: saving in the Field Notebook still checks badges on the spot,
-  // but the fixed card waits until the kid leaves the Notebook tab so it never
-  // covers the drawing tools. Explore and My Trophies show it as before.
+  // T-FIX59: in the Field Notebook only First Drawing and First Fact Card
+  // show right after the save that earned them. Other badge and level cards
+  // wait until the kid leaves the Notebook, and no card shows while the kid is
+  // drawing.
   // T-FIX38c: a badge waiting while a blocking pop-up is open also waits, so a
   // hidden card can never take the Back step meant for the pop-up. A card that
   // was already on screen stays put under the pop-up and keeps its place.
@@ -328,10 +331,12 @@ export default function App() {
     subscribeOverlayChange,
     hasBlockingOverlay,
   );
-  const celebrationCandidate =
-    preferences.setupComplete && (activeTab !== 'notebook' || trophiesOpen)
-      ? celebrationQueue[0]
-      : undefined;
+  const celebrationCandidate = preferences.setupComplete
+    ? pickCelebration(celebrationQueue, {
+        tab: activeTab,
+        drawing: notebookDrawing,
+      })
+    : undefined;
   const shownCelebrationRef = useRef<string | undefined>(undefined);
   const currentCelebrationKey = celebrationCandidate
     ? celebrationKey(celebrationCandidate)
@@ -580,7 +585,11 @@ export default function App() {
               onSearchActiveChange={setExploreSearching}
             />
           ) : tabId === 'notebook' ? (
-            <FieldNotebook onProgressChange={refreshCelebrations} />
+            <FieldNotebook
+              onProgressChange={refreshCelebrations}
+              celebrationOpen={Boolean(currentCelebration)}
+              onDrawingChange={setNotebookDrawing}
+            />
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">

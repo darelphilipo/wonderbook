@@ -4,8 +4,37 @@ import { SHELVES } from '../src/content/shelves';
 import { fillRegion, type FillImage } from '../src/components/floodFill';
 import { copy, reloadSettled, seedKidMode } from './helpers';
 
-async function openNotebook(page: Page): Promise<void> {
+/**
+ * Seed Kid Mode for the existing Notebook mechanics tests. First Drawing and
+ * First Fact Card are marked as already seen so those tests keep testing the
+ * tools instead of the T-FIX59 celebration cards. The T-FIX59 tests pass
+ * `freshFirstBadges` to see the cards exactly as a new kid does.
+ */
+async function seedNotebookKidMode(
+  page: Page,
+  options: { freshFirstBadges?: boolean } = {},
+): Promise<void> {
   await seedKidMode(page);
+  if (options.freshFirstBadges) return;
+  await page.addInitScript(() => {
+    const key = 'wonderbook.badges.v1';
+    if (window.localStorage.getItem(key) !== null) return;
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({
+        version: 1,
+        earned: {},
+        celebrated: ['first-drawing', 'first-card'],
+      }),
+    );
+  });
+}
+
+async function openNotebook(
+  page: Page,
+  options: { freshFirstBadges?: boolean } = {},
+): Promise<void> {
+  await seedNotebookKidMode(page, options);
   await page.goto('/');
   await page
     .getByRole('navigation', { name: copy.tabs.label })
@@ -45,7 +74,7 @@ const savedEntries = [
 
 /** Seed two saved Fact Cards, open the notebook and open My Entries. */
 async function openSavedEntries(page: Page): Promise<void> {
-  await seedKidMode(page);
+  await seedNotebookKidMode(page);
   await page.addInitScript((cards) => {
     if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
     window.localStorage.setItem(
@@ -128,7 +157,7 @@ async function openEntriesWithPages(
   page: Page,
   rows: SeededPage[],
 ): Promise<void> {
-  await seedKidMode(page);
+  await seedNotebookKidMode(page);
   await page.addInitScript((cards) => {
     if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
     window.localStorage.setItem(
@@ -684,6 +713,120 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(notice).toHaveCount(0, { timeout: 7000 });
   });
 
+  test('First Drawing shows right after New page, Back closes the card and the saved note waits (T-FIX59)', async ({
+    page,
+  }) => {
+    await openNotebook(page, { freshFirstBadges: true });
+    const board = page.locator('[data-notebook-board]');
+    const notice = page.locator('[data-notebook-saved-notice]');
+    const drawingCard = page.locator(
+      '[data-badge-celebration="first-drawing"]',
+    );
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').scrollIntoViewIfNeeded();
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    // T-FIX59: First Drawing shows in the Notebook right after the save.
+    await expect(drawingCard).toBeVisible();
+    await expect(drawingCard.locator('[data-badge-praise]')).toHaveText(
+      copy.progress.badges['first-drawing'].praise,
+    );
+    // The saved note waits in the same phone spot while the card is open.
+    await expect(notice).toHaveCount(0);
+
+    // Back closes only the card, then the note shows with a working Open.
+    await page.goBack();
+    await expect(drawingCard).toHaveCount(0);
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText(copy.notebook.savedToSaves);
+    await page.locator('[data-notebook-saved-open]').click();
+    const saves = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(saves).toBeVisible();
+    await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
+    await page.goBack();
+    await expect(saves).toBeHidden();
+
+    // A second drawing shows no First Drawing card again.
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await expect(notice).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+  });
+
+  test('a waiting Level 2 card stays hidden on the Notebook and shows on Explore (T-FIX59)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') === null) {
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(['blue-whale', 'axolotl']),
+        );
+      }
+      if (window.localStorage.getItem('wonderbook.level.v1') === null) {
+        window.localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
+        );
+      }
+      if (window.localStorage.getItem('wonderbook.badges.v1') === null) {
+        window.localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: {},
+            celebrated: ['first-story'],
+          }),
+        );
+      }
+    });
+    await page.goto('/');
+
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    const drawingCard = page.locator(
+      '[data-badge-celebration="first-drawing"]',
+    );
+    const tabbar = page.getByRole('navigation', { name: copy.tabs.label });
+    await expect(levelCard).toBeVisible();
+
+    // The waiting Level 2 card hides in the Notebook.
+    await tabbar
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(levelCard).toHaveCount(0);
+
+    // First Drawing still gets its turn even though Level 2 is first in line.
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(drawingCard).toBeVisible();
+    await page.goBack();
+    await expect(drawingCard).toHaveCount(0);
+    await expect(levelCard).toHaveCount(0);
+
+    // Leaving the Notebook lets the waiting Level 2 card show again.
+    await tabbar
+      .getByRole('button', { name: copy.tabs.explore.label })
+      .click();
+    await expect(levelCard).toBeVisible();
+    await levelCard.locator('[data-badge-dismiss]').click();
+    await expect(levelCard).toHaveCount(0);
+  });
+
   test('a saved drawing opens big, Back steps one level and Keep drawing loads it back', async ({
     page,
   }) => {
@@ -826,7 +969,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   });
 
   test('a card keeps its picture after Keep drawing', async ({ page }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((card) => {
       if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
       window.localStorage.setItem(
@@ -1067,7 +1210,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('My saves lists drawings and fact cards together, newest first', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((cards) => {
       if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
       window.localStorage.setItem(
@@ -1140,7 +1283,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('first run migrates the current page into saved drawings once', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.notebook.v1') !== null) return;
       window.localStorage.setItem(
@@ -1480,7 +1623,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('tab uses a short one-line label with the full name, and action icons match', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.goto('/');
 
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
@@ -2377,7 +2520,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('saving page 61 keeps the picture of a card made from a drawing', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((card) => {
       if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
       window.localStorage.setItem(
@@ -2453,7 +2596,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   });
 
   test('card 61 keeps card 1', async ({ page }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((cards) => {
       if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
       window.localStorage.setItem(
@@ -2499,7 +2642,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('at the limit the message shows and nothing is deleted', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((cards) => {
       if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
       window.localStorage.setItem(
@@ -2640,7 +2783,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('deleting a drawing a card uses warns first and leaves the card plain', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((card) => {
       if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
       window.localStorage.setItem(
@@ -2772,7 +2915,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('Stamps button opens My stamps with round photo stamps and Back closes it', async ({
     page,
   }, testInfo) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
       window.localStorage.setItem(
@@ -2875,7 +3018,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('Stamps closes on Back one level while a new badge waits (T-FIX38c)', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
@@ -2910,7 +3053,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('Make a fact card closes on Back one level while a new badge waits (T-FIX38c)', async ({
     page,
   }) => {
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
@@ -3078,7 +3221,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(article).toBeTruthy();
       return article!.id;
     });
-    await seedKidMode(page);
+    await seedNotebookKidMode(page);
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));

@@ -7714,7 +7714,7 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
-  test('badge card stays fixed in view and waits until the kid leaves the Notebook', async ({
+  test('badge card stays fixed in view and First Drawing and First Card show in the Notebook (T-FIX26b/T-FIX59)', async ({
     page,
   }, testInfo) => {
     const seededRead = FULL_STORIES.slice(0, 4).map(
@@ -7793,8 +7793,7 @@ test.describe('WonderBook progress model', () => {
     await expect(dialog).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
-    // A first drawing saved on the Notebook tab waits until the kid leaves
-    // the Notebook, so the badge card never covers the drawing tools.
+    // T-FIX59: First Drawing shows right after New page in the Notebook tab.
     await tabbar
       .getByRole('button', { name: copy.tabs.notebook.label })
       .click();
@@ -7829,13 +7828,7 @@ test.describe('WonderBook progress model', () => {
       'data-notebook-strokes',
       '0',
     );
-    // No card while the Notebook is still open.
-    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
 
-    // Switching back to Explore shows First Drawing right away.
-    await tabbar
-      .getByRole('button', { name: copy.tabs.explore.label })
-      .click();
     const drawingCard = page.locator(
       '[data-badge-celebration="first-drawing"]',
     );
@@ -7854,20 +7847,16 @@ test.describe('WonderBook progress model', () => {
       viewport.height + 0.5,
     );
 
-    // Back closes only the card; Explore stays open with no exit request.
+    // Back closes only the card; the Notebook stays open with no exit request.
     await page.goBack();
     await expect(drawingCard).toHaveCount(0);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute(
       'data-exit-requested',
       'true',
     );
 
-    // Saving a first fact card also waits until leaving the Notebook.
-    await tabbar
-      .getByRole('button', { name: copy.tabs.notebook.label })
-      .click();
-    await expect(page.locator('[data-notebook]')).toBeVisible();
+    // Saving a first fact card also shows First Card right in the Notebook.
     await page.locator('[data-notebook-card-open]').click();
     const cardForm = page.getByRole('dialog', {
       name: copy.notebook.cardTitle,
@@ -7877,18 +7866,20 @@ test.describe('WonderBook progress model', () => {
     await page.locator('[data-notebook-card-fact]').fill('It leaps on rocks.');
     await page.locator('[data-notebook-card-save]').click();
     await expect(cardForm).toBeHidden();
-    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
-
-    await tabbar
-      .getByRole('button', { name: copy.tabs.explore.label })
-      .click();
     const factCardBadge = page.locator(
       '[data-badge-celebration="first-card"]',
     );
     await expect(factCardBadge).toBeVisible();
     await page.goBack();
     await expect(factCardBadge).toHaveCount(0);
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+
+    // Explore has no extra card waiting once both were closed.
+    await tabbar
+      .getByRole('button', { name: copy.tabs.explore.label })
+      .click();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
   test('First Star card shows over the story right after the quiz and Back keeps the story open', async ({

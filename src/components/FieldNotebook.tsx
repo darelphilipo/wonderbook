@@ -73,9 +73,17 @@ type Size = { width: number; height: number };
 type FieldNotebookProps = {
   /** T-FIX26: called right after a drawing or fact card is saved. */
   onProgressChange?: () => void;
+  /** T-FIX59: true while a celebration card is on screen, so the saved note waits. */
+  celebrationOpen?: boolean;
+  /** T-FIX59: tells App when the kid is touching the drawing canvas. */
+  onDrawingChange?: (drawing: boolean) => void;
 };
 
-export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
+export function FieldNotebook({
+  onProgressChange,
+  celebrationOpen = false,
+  onDrawingChange,
+}: FieldNotebookProps) {
   const [page, setPage] = useState<Page>(readPage);
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
@@ -100,6 +108,8 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const migratingRef = useRef(false);
   const savingPageRef = useRef(false);
   const savedNoticeTimerRef = useRef<number | null>(null);
+  const savedNoticePendingRef = useRef(false);
+  const celebrationOpenRef = useRef(celebrationOpen);
   /** T-FIX42: what the canvas shows now, so one added stroke draws on top. */
   const paintedRef = useRef<{
     width: number;
@@ -114,6 +124,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
 
   /** Hide the "Saved to My saves" note and drop its timer. */
   const clearSavedNotice = useCallback(() => {
+    savedNoticePendingRef.current = false;
     if (savedNoticeTimerRef.current !== null) {
       window.clearTimeout(savedNoticeTimerRef.current);
       savedNoticeTimerRef.current = null;
@@ -121,17 +132,52 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
     setSavedNotice(false);
   }, []);
 
-  /** T-POLISH13: tell the kid where the drawing went, then let it fade away. */
-  const showSavedNotice = useCallback(() => {
+  /** Start the full 6 seconds again for the saved note. */
+  const armSavedNoticeTimer = useCallback(() => {
     if (savedNoticeTimerRef.current !== null) {
       window.clearTimeout(savedNoticeTimerRef.current);
     }
-    setSavedNotice(true);
     savedNoticeTimerRef.current = window.setTimeout(() => {
       savedNoticeTimerRef.current = null;
+      savedNoticePendingRef.current = false;
       setSavedNotice(false);
     }, SAVED_NOTICE_MS);
   }, []);
+
+  /** T-POLISH13: tell the kid where the drawing went, then let it fade away. */
+  const showSavedNotice = useCallback(() => {
+    savedNoticePendingRef.current = true;
+    // T-FIX59: the First Drawing card takes the same phone spot, so the saved
+    // note waits and then gets its full 6 seconds after the card closes.
+    if (celebrationOpenRef.current) {
+      if (savedNoticeTimerRef.current !== null) {
+        window.clearTimeout(savedNoticeTimerRef.current);
+        savedNoticeTimerRef.current = null;
+      }
+      setSavedNotice(false);
+      return;
+    }
+    setSavedNotice(true);
+    armSavedNoticeTimer();
+  }, [armSavedNoticeTimer]);
+
+  // T-FIX59: pause the saved note while a celebration card is open and start
+  // its full time again once the card closes.
+  useEffect(() => {
+    celebrationOpenRef.current = celebrationOpen;
+    if (celebrationOpen) {
+      if (savedNoticeTimerRef.current !== null) {
+        window.clearTimeout(savedNoticeTimerRef.current);
+        savedNoticeTimerRef.current = null;
+      }
+      setSavedNotice(false);
+      return;
+    }
+    if (savedNoticePendingRef.current) {
+      setSavedNotice(true);
+      armSavedNoticeTimer();
+    }
+  }, [celebrationOpen, armSavedNoticeTimer]);
 
   useEffect(
     () => () => {
@@ -141,6 +187,14 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
       }
     },
     [],
+  );
+
+  // T-FIX59: leaving the Notebook always clears the active drawing flag.
+  useEffect(
+    () => () => {
+      onDrawingChange?.(false);
+    },
+    [onDrawingChange],
   );
 
   const closeCard = useCallback(() => setCardOpen(false), []);
@@ -383,6 +437,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
       points: [point],
     };
     draftRef.current = stroke;
+    onDrawingChange?.(true);
 
     // Show the first dot right away so a tap leaves a mark.
     drawLive((ctx) => {
@@ -430,6 +485,7 @@ export function FieldNotebook({ onProgressChange }: FieldNotebookProps) {
   const finishStroke = (
     event: ReactPointerEvent<HTMLCanvasElement>,
   ) => {
+    onDrawingChange?.(false);
     const draft = draftRef.current;
     if (!draft) return;
     draftRef.current = null;

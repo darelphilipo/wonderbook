@@ -53,6 +53,38 @@ export function mergeCelebrations(
   return changed ? next : current;
 }
 
+/** First Drawing and First Fact Card are the two cards allowed on the Notebook tab. */
+const NOTEBOOK_CELEBRATIONS: ReadonlySet<BadgeId> = new Set([
+  'first-drawing',
+  'first-card',
+]);
+
+/** Which cards may show while the kid is on a given tab (T-FIX59). */
+export function celebrationAllowedOnTab(
+  celebration: Celebration,
+  tab: string,
+): boolean {
+  if (tab !== 'notebook') return true;
+  return (
+    celebration.kind === 'badge' &&
+    NOTEBOOK_CELEBRATIONS.has(celebration.badgeId)
+  );
+}
+
+/**
+ * Pick the next card that may show on the current tab. On the Notebook tab
+ * First Drawing and First Fact Card still get their turn even when another
+ * waiting card is first in the queue. No card shows while the kid is drawing.
+ */
+export function pickCelebration(
+  queue: readonly Celebration[],
+  context: { tab: string; drawing?: boolean },
+): Celebration | undefined {
+  if (context.drawing || queue.length === 0) return undefined;
+  if (context.tab !== 'notebook') return queue[0];
+  return queue.find((item) => celebrationAllowedOnTab(item, context.tab));
+}
+
 /** Remove the dismissed card and swap in any waiting card in one update. */
 export function removeCelebration(
   current: Celebration[],
