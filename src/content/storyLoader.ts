@@ -91,21 +91,19 @@ function validateStory(id: string, value: unknown): StoryBodySource {
     if (!Array.isArray(raw.more_photos)) {
       throw new Error(`Story "${id}" has a bad more_photos list.`);
     }
-    for (const item of raw.more_photos) {
+    // T-FIX57: a broken extra photo is skipped so the story still opens;
+    // `scripts/validate-content.mjs` still fails the build for it.
+    raw.more_photos = raw.more_photos.filter((item) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) {
-        throw new Error(`Story "${id}" has a bad more_photos item.`);
+        return false;
       }
       const photo = item as Partial<MorePhoto>;
-      if (
-        typeof photo.file !== 'string' ||
-        typeof photo.alt !== 'string' ||
-        typeof photo.caption !== 'string'
-      ) {
-        throw new Error(
-          `Story "${id}" has a more_photos item missing file, alt or caption.`,
-        );
-      }
-    }
+      return (
+        typeof photo.file === 'string' &&
+        typeof photo.alt === 'string' &&
+        typeof photo.caption === 'string'
+      );
+    });
   }
   if (raw.quiz !== undefined) {
     if (!Array.isArray(raw.quiz)) {

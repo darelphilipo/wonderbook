@@ -5841,6 +5841,55 @@ test.describe('WonderBook explore feature', () => {
     );
   });
 
+  test('a story with one bad extra photo still opens and shows the good photo', async ({
+    page,
+  }) => {
+    const goodExtra = {
+      file: 'blue-whale-2.webp',
+      alt: 'A blue whale swimming seen from above',
+      caption: 'A good extra photo.',
+    };
+    const story = {
+      id: 'test-bad-extra-photo',
+      category: 'animals',
+      title: 'Test Bad Extra Photo',
+      hook: 'What happens to one bad extra photo?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'This test story has one good extra photo and one bad extra photo. Kids can still read it.',
+      scholarBody:
+        'This longer test story has one good extra photo and one bad extra photo, and kids can still read every part of it.',
+      facts: ['A bad extra photo is skipped.'],
+      more_photos: [
+        goodExtra,
+        { file: 'broken.webp', alt: 'Broken photo' },
+      ],
+    };
+    await injectStories(page, [story]);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const card = shelf.locator('[data-article-card="test-bad-extra-photo"]');
+    await expect(card).toBeVisible();
+    await card.locator('[data-article-open]').click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      'one good extra photo',
+    );
+
+    const strip = reader.locator('[data-reader-more-photos]');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('[data-more-photo]')).toHaveCount(1);
+    await expect(strip.locator('[data-more-photo]')).toHaveAttribute(
+      'data-more-photo',
+      goodExtra.file,
+    );
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('a story makes a fact card filled in from the story and stays Back-aware', async ({
     page,
   }) => {
@@ -7414,6 +7463,103 @@ test.describe('WonderBook progress model', () => {
       'data-exit-requested',
       'true',
     );
+  });
+
+  test('Got it and a tab tap in the same step still removes the closed card', async ({
+    page,
+  }) => {
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [animals[0].id]);
+    await seedKidMode(page);
+    await page.goto('/');
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+
+    // Tap Got it and the Notebook tab in one step, so the tab's badge check
+    // starts while the close is still checking for the next card.
+    await page.evaluate(() => {
+      document
+        .querySelector<HTMLButtonElement>('[data-badge-dismiss]')
+        ?.click();
+      document
+        .querySelector<HTMLButtonElement>('.tabbar [data-tab="notebook"]')
+        ?.click();
+    });
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.waitForTimeout(150);
+
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    await expect(card).toHaveCount(0);
+  });
+
+  test('two level-up cards in one session each play the celebration sound once', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as { __celebrationPlays: string[] };
+      probe.__celebrationPlays = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__celebrationPlays.push(this.src);
+        return originalPlay.call(this);
+      };
+    });
+    await seedKidMode(page);
+    await page.addInitScript((badgesKey) => {
+      if (window.localStorage.getItem(badgesKey)) return;
+      window.localStorage.setItem(
+        badgesKey,
+        JSON.stringify({
+          version: 1,
+          earned: {},
+          celebrated: ['first-story'],
+        }),
+      );
+    }, BADGES_KEY);
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+
+    const celebrationPlays = () =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as { __celebrationPlays: string[] }
+          ).__celebrationPlays.filter((src) =>
+            src.includes('/media/sfx/celebration.mp3'),
+          ).length,
+      );
+    const setReads = async (ids: string[]) => {
+      await page.evaluate((readIds) => {
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(readIds),
+        );
+      }, ids);
+      // A tab tap runs the same badge and level check as a new story.
+      await page.locator('.tabbar [data-tab="notebook"]').click();
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      await page.locator('.tabbar [data-tab="explore"]').click();
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    };
+
+    // Two reads = 20 XP reaches Level 2.
+    await setReads(FULL_STORIES.slice(0, 2).map((story) => story.id));
+    const level2 = page.locator('[data-level-celebration="2"]');
+    await expect(level2).toBeVisible();
+    await expect.poll(celebrationPlays).toBe(1);
+    await level2.locator('[data-badge-dismiss]').click();
+    await expect(level2).toHaveCount(0);
+
+    // Four reads = 40 XP reaches Level 3 in the same session.
+    await setReads(FULL_STORIES.slice(0, 4).map((story) => story.id));
+    const level3 = page.locator('[data-level-celebration="3"]');
+    await expect(level3).toBeVisible();
+    await expect.poll(celebrationPlays).toBe(2);
   });
 
   test('a badge card the kid never closed comes back after a restart', async ({

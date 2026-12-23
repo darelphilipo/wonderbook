@@ -142,9 +142,14 @@ export default function App() {
     const { progress, pendingCelebration } = loadLevelState();
     setLevelNumber(progress.level);
     const applyNext = (pendingIds: BadgeId[]) => {
-      if (ticket !== celebrationCheckRef.current) return;
+      const fresh = ticket === celebrationCheckRef.current;
       setCelebrationQueue((current) =>
-        removeCelebration(current, key, pendingIds, pendingCelebration),
+        removeCelebration(
+          current,
+          key,
+          fresh ? pendingIds : [],
+          fresh ? pendingCelebration : null,
+        ),
       );
     };
     // T-FIX35: check for the next card before removing the last one so cards

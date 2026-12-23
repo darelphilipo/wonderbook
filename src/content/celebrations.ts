@@ -11,7 +11,7 @@ export type Celebration =
 
 export function celebrationKey(celebration: Celebration): string {
   return celebration.kind === 'level'
-    ? 'level'
+    ? `level:${celebration.level}`
     : `badge:${celebration.badgeId}`;
 }
 
