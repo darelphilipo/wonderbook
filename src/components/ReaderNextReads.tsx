@@ -3,7 +3,8 @@
  * without changing copy, markup or behavior.
  */
 import { ArrowRight } from '@phosphor-icons/react';
-import type { StoryIndexEntry } from '../content/explore';
+import { photoFocusStyle } from '../content/articleText';
+import { articleThumbSrc, type StoryIndexEntry } from '../content/explore';
 import {
   loadTrailSignals,
   nextReadReasonText,
@@ -51,29 +52,44 @@ export function ReaderNextReads({
               data-reader-next-story={next.id}
               onClick={() => onOpenArticle(next.id)}
             >
-              <span
-                className="reader__next-badge"
-                style={shelfColorStyle(next.category)}
-                data-category={next.category}
-              >
-                {copy.explore.categories[next.category]}
-              </span>
-              <span className="reader__next-title">{next.title}</span>
-              {next.hook.trim().endsWith('?') && (
-                <span className="reader__next-hook" data-reader-next-hook>
-                  {next.hook.trim()}
-                </span>
-              )}
-              <span className="reader__next-reason" data-reader-next-reason>
-                {reasonText}
-              </span>
-              <span className="reader__next-more" data-reader-next-more>
-                {copy.explore.openStory}
-                <ArrowRight
-                  weight="bold"
-                  aria-hidden="true"
-                  focusable="false"
+              {/* T-READER5: small story photo beside the title, like a shelf card. */}
+              <span className="reader__next-media">
+                <img
+                  className="reader__next-photo"
+                  src={articleThumbSrc(next)}
+                  alt=""
+                  width="400"
+                  height="267"
+                  decoding="async"
+                  style={photoFocusStyle(next)}
+                  data-reader-next-photo={next.id}
                 />
+              </span>
+              <span className="reader__next-body">
+                <span
+                  className="reader__next-badge"
+                  style={shelfColorStyle(next.category)}
+                  data-category={next.category}
+                >
+                  {copy.explore.categories[next.category]}
+                </span>
+                <span className="reader__next-title">{next.title}</span>
+                {next.hook.trim().endsWith('?') && (
+                  <span className="reader__next-hook" data-reader-next-hook>
+                    {next.hook.trim()}
+                  </span>
+                )}
+                <span className="reader__next-reason" data-reader-next-reason>
+                  {reasonText}
+                </span>
+                <span className="reader__next-more" data-reader-next-more>
+                  {copy.explore.openStory}
+                  <ArrowRight
+                    weight="bold"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                </span>
               </span>
             </button>
           </li>

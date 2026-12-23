@@ -68,6 +68,17 @@
   height: 20px;
 }
 
+/* T-READER5: quiet photo note under the hero, same width as the photo. */
+.reader__photo-caption {
+  max-width: calc(45vh * 1.5);
+  margin: 6px auto 0;
+  padding: 0 2px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  text-align: center;
+}
+
 /* Flat uppercase category eyebrow above the title. No pill, no bevel: it is a
    read-only label, so only tappable controls keep the 3D press look. */
 .reader .reader__eyebrow {
@@ -941,13 +952,13 @@
 .reader__next-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: stretch;
+  gap: 0;
   width: 100%;
   height: 100%;
   flex: 1;
   min-height: var(--tap);
-  padding: 12px 14px;
+  padding: 0 0 12px;
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
@@ -959,6 +970,34 @@
   transition:
     transform 120ms ease,
     box-shadow 120ms ease;
+}
+
+/* T-READER5: the next card leads with the story's small plate, matching the
+   shelf card photo shape and framing. */
+.reader__next-media {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+  background: var(--surface-sunk);
+}
+
+.reader__next-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.reader__next-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px 0;
 }
 
 .reader__next-card:active {

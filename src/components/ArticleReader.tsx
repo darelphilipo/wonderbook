@@ -323,6 +323,15 @@ export function ArticleReader({
             <MagnifyingGlassPlus weight="bold" focusable="false" />
           </span>
         </button>
+        {/* T-READER5: one quiet line under the photo; screen readers already
+            hear the same words from the photo's alt text. */}
+        <p
+          className="reader__photo-caption"
+          data-reader-photo-caption
+          aria-hidden="true"
+        >
+          {articlePhotoAlt(article)}
+        </p>
         <div className="story-column">
           <p
             className="overlay__eyebrow reader__eyebrow"

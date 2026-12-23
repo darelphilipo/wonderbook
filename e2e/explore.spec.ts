@@ -4,6 +4,7 @@ import {
   EXPLORE_CATEGORIES,
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
+  articlePhotoAlt,
   markStoryRead,
   orderExploreArticles,
   relatedStories,
@@ -5327,6 +5328,100 @@ test.describe('WonderBook explore feature', () => {
       whale.title,
     );
     await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('T-READER5: Keep exploring cards show loaded thumbnails and the reader photo has a quiet caption line', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    const next = relatedStories(whale);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    // The quiet line sits directly under the hero photo, matches the photo's
+    // checked alt text, and stays hidden from screen readers so it is not
+    // spoken twice. It is 14px at the default reading size.
+    const heroButton = dialog.locator('[data-reader-photo-open]');
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    const expectedAlt = articlePhotoAlt(whale);
+    await expect(hero).toHaveAttribute('alt', expectedAlt);
+    const caption = dialog.locator('[data-reader-photo-caption]');
+    await expect(caption).toHaveText(expectedAlt);
+    await expect(caption).toHaveAttribute('aria-hidden', 'true');
+    const heroBox = await heroButton.boundingBox();
+    const captionBox = await caption.boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(captionBox).not.toBeNull();
+    expect(captionBox!.y).toBeGreaterThanOrEqual(
+      heroBox!.y + heroBox!.height - 1,
+    );
+    const captionFontSize = await caption.evaluate(
+      (node) => getComputedStyle(node).fontSize,
+    );
+    expect(captionFontSize).toBe('14px');
+
+    // Both next-read cards carry their story's small thumbnail, with empty
+    // alt text because the title sits beside it, using the shelf photo shape
+    // and crop.
+    const section = dialog.locator('[data-reader-next]');
+    await expect(section).toBeVisible();
+    const cards = section.locator('[data-reader-next-story]');
+    await expect(cards).toHaveCount(next.length);
+    expect(next).toHaveLength(READER_RELATED_COUNT);
+    for (const pick of next) {
+      const card = section.locator(`[data-reader-next-story="${pick.id}"]`);
+      const photo = card.locator(`[data-reader-next-photo="${pick.id}"]`);
+      await expect(photo).toBeVisible();
+      await expect(photo).toHaveAttribute('alt', '');
+      await expect
+        .poll(() =>
+          photo.evaluate((node) => {
+            const img = node as HTMLImageElement;
+            return img.complete && img.naturalWidth > 0;
+          }),
+        )
+        .toBe(true);
+      const photoInfo = await photo.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        const style = getComputedStyle(img);
+        const box = img.getBoundingClientRect();
+        return {
+          src: img.currentSrc || img.src,
+          objectFit: style.objectFit,
+          ratio: box.width / box.height,
+          width: box.width,
+        };
+      });
+      expect(photoInfo.src).toContain(`${pick.id}-thumb.webp`);
+      expect(photoInfo.objectFit).toBe('cover');
+      expect(
+        Math.abs(photoInfo.ratio - 3 / 2),
+        `${pick.id} thumbnail shape`,
+      ).toBeLessThanOrEqual(0.03);
+      expect(photoInfo.width).toBeGreaterThan(0);
+      const photoBox = await photo.boundingBox();
+      const titleBox = await card
+        .locator('.reader__next-title')
+        .boundingBox();
+      expect(photoBox).not.toBeNull();
+      expect(titleBox).not.toBeNull();
+      expect(photoBox!.y + photoBox!.height).toBeLessThanOrEqual(
+        titleBox!.y + 1,
+      );
+      const cardBox = await card.boundingBox();
+      expect(cardBox!.height).toBeGreaterThanOrEqual(56);
+      expect(cardBox!.width).toBeLessThanOrEqual(photoBox!.width + 34);
+    }
+
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(shelf).toBeVisible();
