@@ -11,7 +11,8 @@
   "error": {
     "appMessage": "Oops, something went wrong.",
     "appAction": "Back to Explore",
-    "storyMessage": "This story could not open."
+    "storyMessage": "This story could not open.",
+    "partMessage": "This part did not open. Close and open the app again."
   },
   "setup": {
     "eyebrow": "Grown-ups' setup",
@@ -584,6 +585,7 @@
     "pinSetButton": "Set a PIN",
     "pinChangeButton": "Change PIN",
     "pinRemoveButton": "Remove PIN",
+    "pinRemoveConfirm": "Tap again to remove",
     "pinNewLabel": "New 4-digit PIN",
     "pinConfirmLabel": "Type the PIN again",
     "pinSaveButton": "Save PIN",

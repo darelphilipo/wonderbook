@@ -15,11 +15,15 @@ export function ParentPinPanel() {
   const [confirm, setConfirm] = useState('');
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<PinStatus>(null);
+  const [removeArmed, setRemoveArmed] = useState(false);
 
   const pairStatus = pinPairStatus(pin, confirm);
-  const mismatch =
-    pairStatus === 'mismatch' ||
-    (pairStatus === 'partial' && confirm.length > 0);
+  const pinMessage =
+    pairStatus === 'partial'
+      ? copy.setup.pinIncomplete
+      : pairStatus === 'mismatch'
+        ? copy.parents.pinMismatch
+        : null;
   const saveOff = saving || pairStatus !== 'ready';
 
   const startEditing = () => {
@@ -28,6 +32,7 @@ export function ParentPinPanel() {
     setPin('');
     setConfirm('');
     setStatus(null);
+    setRemoveArmed(false);
     setEditing(true);
   };
 
@@ -53,6 +58,7 @@ export function ParentPinPanel() {
     setPin('');
     setConfirm('');
     setEditing(false);
+    setRemoveArmed(false);
     setStatus('saved');
     playSound('gate-unlock');
     void hapticSuccess();
@@ -61,12 +67,23 @@ export function ParentPinPanel() {
   const handleRemove = () => {
     playSound('tap');
     void hapticTap();
+    if (!removeArmed) {
+      setRemoveArmed(true);
+      return;
+    }
     clearPin();
     setPinIsSet(false);
     setPin('');
     setConfirm('');
     setEditing(false);
+    setRemoveArmed(false);
     setStatus('removed');
+  };
+
+  const cancelRemove = () => {
+    playSound('tap');
+    void hapticTap();
+    setRemoveArmed(false);
   };
 
   return (
@@ -100,17 +117,17 @@ export function ParentPinPanel() {
             idPrefix="parents-pin"
             pin={pin}
             confirm={confirm}
-            describedBy={mismatch ? 'parents-pin-mismatch' : undefined}
+            describedBy={pinMessage ? 'parents-pin-message' : undefined}
             onPinChange={setPin}
             onConfirmChange={setConfirm}
           />
-          {mismatch && (
+          {pinMessage && (
             <p
               className="parents-pin__hint"
-              id="parents-pin-mismatch"
+              id="parents-pin-message"
               role="status"
             >
-              {copy.parents.pinMismatch}
+              {pinMessage}
             </p>
           )}
           <div className="parents-pin__actions">
@@ -134,22 +151,37 @@ export function ParentPinPanel() {
         </form>
       ) : pinIsSet ? (
         <div className="parents-pin__actions">
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost parents-pin__button"
-            data-parents-pin-change
-            onClick={startEditing}
-          >
-            {copy.parents.pinChangeButton}
-          </button>
+          {!removeArmed && (
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost parents-pin__button"
+              data-parents-pin-change
+              onClick={startEditing}
+            >
+              {copy.parents.pinChangeButton}
+            </button>
+          )}
           <button
             type="button"
             className="wb-btn wb-btn--ghost parents-pin__button"
             data-parents-pin-remove
+            data-armed={removeArmed ? 'true' : 'false'}
             onClick={handleRemove}
           >
-            {copy.parents.pinRemoveButton}
+            {removeArmed
+              ? copy.parents.pinRemoveConfirm
+              : copy.parents.pinRemoveButton}
           </button>
+          {removeArmed && (
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost parents-pin__button"
+              data-parents-pin-remove-cancel
+              onClick={cancelRemove}
+            >
+              {copy.parents.pinCancelButton}
+            </button>
+          )}
         </div>
       ) : (
         <button

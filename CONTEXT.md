@@ -30,9 +30,9 @@
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, last Explore, today's.
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
 - **Storage boundary:** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs/sizes.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; titles clear pinned X; badge waits.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** Back/layer; trap/Escape/inert; titles clear pinned X; badge waits; stale PIN cut.
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on bars after tab switch/visibility; 1% tint; no remount.
-- **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back).
+- **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** Hero/extra tap zooms (2.5/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
 - **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; unread-first order; favorites last until a heart; `Read story`; chips no snap.
 - **Small phones (<360px):** hides name; icon-only Surprise me; 6px gap at 360+; Discovery compact; logo 19px <390.
@@ -46,7 +46,7 @@
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet (even one); empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (optional PIN opens from 56px button; closed saves none) -> *Hand to Kid*; gate PIN/sum, 30s rest, prefs/log/timer/credits/privacy/reset; 1 pinned X.
-- **Parents' panels:** `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; cached; phone stats center lone last.
+- **Parents' panels:** `ParentPinPanel` (2-tap remove), `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; cached; lone last.
 - **Reading Log & Timer:** `forceTimeUp` only over limit (tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with small story thumbs; each hop adds a Back step; needs 1 cross-shelf link.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.

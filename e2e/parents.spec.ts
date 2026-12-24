@@ -1296,6 +1296,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Save stays off until both fields have the same 4 digits.
     await newPin.fill('4826');
     await expect(save).toBeDisabled();
+    await confirmPin.fill('4');
+    await expect(save).toBeDisabled();
+    await expect(panel).toContainText(copy.setup.pinIncomplete);
+    await expect(panel).not.toContainText(copy.parents.pinMismatch);
     await confirmPin.fill('4827');
     await expect(save).toBeDisabled();
     await expect(panel).toContainText(copy.parents.pinMismatch);
@@ -1467,17 +1471,28 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
     await expect(page.locator('[data-parents-prefs]')).toBeVisible();
 
-    // Remove PIN brings the math gate back.
-    await panel.locator('[data-parents-pin-remove]').click();
+    // Remove PIN needs two taps; Cancel backs out and one tap keeps it.
+    const remove = panel.locator('[data-parents-pin-remove]');
+    const readPin = () =>
+      page.evaluate(() => window.localStorage.getItem('wonderbook.pin.v1'));
+    await remove.click();
+    await expect(remove).toHaveText(copy.parents.pinRemoveConfirm);
+    await expect(
+      panel.locator('[data-parents-pin-remove-cancel]'),
+    ).toHaveText(copy.parents.pinCancelButton);
+    expect(await readPin()).not.toBeNull();
+    await panel.locator('[data-parents-pin-remove-cancel]').click();
+    await expect(remove).toHaveText(copy.parents.pinRemoveButton);
+    expect(await readPin()).not.toBeNull();
+    await remove.click();
+    await expect(remove).toHaveText(copy.parents.pinRemoveConfirm);
+    expect(await readPin()).not.toBeNull();
+    await remove.click();
     await expect(panel.locator('[data-parents-pin-status="removed"]')).toHaveText(
       copy.parents.pinRemoved,
     );
     await expect(panel.locator('[data-parents-pin-set]')).toBeVisible();
-    expect(
-      await page.evaluate(() =>
-        window.localStorage.getItem('wonderbook.pin.v1'),
-      ),
-    ).toBeNull();
+    expect(await readPin()).toBeNull();
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -1510,6 +1525,117 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         window.localStorage.getItem('wonderbook.pin.v1'),
       ),
     ).toBeNull();
+  });
+
+  test('Forgot PIN during a slow PIN check opens a clean sum (T-FIX62)', async ({
+    page,
+  }) => {
+    const record = await pinRecord('4826');
+    await page.addInitScript((value) => {
+      window.localStorage.setItem('wonderbook.pin.v1', value);
+    }, record);
+    await page.goto('/');
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    await expect(dialog).toBeVisible();
+
+    await page.evaluate(() => {
+      const testWindow = window as unknown as { __wbDigestPending?: boolean };
+      const original = crypto.subtle.digest.bind(crypto.subtle);
+      Object.defineProperty(crypto.subtle, 'digest', {
+        configurable: true,
+        value: (algorithm: AlgorithmIdentifier, data: BufferSource) => {
+          testWindow.__wbDigestPending = true;
+          return new Promise<ArrayBuffer>((resolve, reject) => {
+            window.setTimeout(() => {
+              original(algorithm, data).then(
+                (result) => {
+                  testWindow.__wbDigestPending = false;
+                  resolve(result);
+                },
+                (error) => {
+                  testWindow.__wbDigestPending = false;
+                  reject(error);
+                },
+              );
+            }, 400);
+          });
+        },
+      });
+    });
+
+    const input = dialog.locator('#parents-answer');
+    await input.fill('1111');
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            Boolean(
+              (window as unknown as { __wbDigestPending?: boolean })
+                .__wbDigestPending,
+            ),
+        ),
+      )
+      .toBe(true);
+
+    await dialog.locator('[data-gate-forgot-pin]').click();
+    await expect(dialog.locator('.gate__label')).toContainText('×');
+    await expect(input).toHaveAttribute('type', 'text');
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            Boolean(
+              (window as unknown as { __wbDigestPending?: boolean })
+                .__wbDigestPending,
+            ),
+        ),
+      )
+      .toBe(false);
+    await expect(dialog.getByRole('alert')).toHaveCount(0);
+    await expect(dialog.locator('.gate__label')).toContainText('×');
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.gate.v1'),
+      ),
+    ).toBeNull();
+
+    // The new sum still opens Parents' Corner right away.
+    const question = await dialog.locator('.gate__label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+    await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
+    await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+  });
+
+  test('a Credits file that cannot load keeps Parents Corner and Back working (T-FIX62)', async ({
+    page,
+  }) => {
+    await page.route('**/src/components/CreditsPanel.tsx*', (route) =>
+      route.abort(),
+    );
+    await page.goto('/');
+    const dialog = await unlockParents(page);
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(dialog.locator('[data-error-part]')).toHaveText(
+      copy.error.partMessage,
+    );
+
+    // The rest of Parents' Corner still works.
+    await page.locator('.setup__size[data-size="large"]').click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'large',
+    );
+    await expect(page.locator('[data-parents-reset-button]')).toBeVisible();
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: copy.parents.open }),
+    ).toBeVisible();
   });
 
   test('broken saved PIN data shows the math gate instead of locking out', async ({

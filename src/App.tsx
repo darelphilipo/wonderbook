@@ -17,7 +17,7 @@ import {
   Star,
 } from '@phosphor-icons/react';
 import { BadgeCelebration } from './components/BadgeCelebration';
-import { crashIfRequested } from './components/ErrorBoundary';
+import { crashIfRequested, ErrorBoundary } from './components/ErrorBoundary';
 import { DiscoveryHero } from './components/DiscoveryHero';
 import {
   celebrationKey,
@@ -355,7 +355,9 @@ export default function App() {
     let timer: number | null = null;
     let idleId: number | null = null;
     const warm = () => {
-      void loadFieldNotebook();
+      void loadFieldNotebook().catch(() => {
+        // T-FIX62: a missing part shows its own calm line when opened.
+      });
     };
     if (typeof window.requestIdleCallback === 'function') {
       idleId = window.requestIdleCallback(warm, { timeout: 2000 });
@@ -646,13 +648,15 @@ export default function App() {
               onSearchActiveChange={setExploreSearching}
             />
           ) : tabId === 'notebook' ? (
-            <Suspense fallback={null}>
-              <FieldNotebook
-                onProgressChange={refreshCelebrations}
-                celebrationOpen={Boolean(currentCelebration)}
-                onDrawingChange={setNotebookDrawing}
-              />
-            </Suspense>
+            <ErrorBoundary variant="part">
+              <Suspense fallback={null}>
+                <FieldNotebook
+                  onProgressChange={refreshCelebrations}
+                  celebrationOpen={Boolean(currentCelebration)}
+                  onDrawingChange={setNotebookDrawing}
+                />
+              </Suspense>
+            </ErrorBoundary>
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">

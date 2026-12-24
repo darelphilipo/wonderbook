@@ -10,6 +10,7 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { ErrorBoundary } from './ErrorBoundary';
 import { Modal } from './Modal';
 import {
   ParentGateForm,
@@ -115,6 +116,18 @@ export function ParentsGate({
   const inputRef = useRef<HTMLInputElement>(null);
   const keepDataRef = useRef<HTMLButtonElement>(null);
   const verifyingRef = useRef(false);
+  const modeRef = useRef<GateMode>(mode);
+  const openRef = useRef(true);
+
+  // T-FIX62: an old PIN check that finishes after Forgot PIN or closing the
+  // gate must stop, and its verifying lock must always clear.
+  useEffect(() => {
+    openRef.current = true;
+    return () => {
+      openRef.current = false;
+      verifyingRef.current = false;
+    };
+  }, []);
 
   const locked = lockedUntil !== null;
 
@@ -198,8 +211,12 @@ export function ParentsGate({
     if (mode === 'pin') {
       if (!/^\d{4}$/.test(answer)) return;
       verifyingRef.current = true;
-      correct = await verifyPin(answer);
-      verifyingRef.current = false;
+      try {
+        correct = await verifyPin(answer);
+      } finally {
+        verifyingRef.current = false;
+      }
+      if (!openRef.current || modeRef.current !== 'pin') return;
     } else {
       correct = Number(answer) === challenge.answer;
     }
@@ -236,6 +253,8 @@ export function ParentsGate({
     if (locked) return;
     playSound('tap');
     void hapticTap();
+    modeRef.current = 'sum';
+    verifyingRef.current = false;
     setMode('sum');
     setValue('');
     setWrongAttempt(false);
@@ -370,9 +389,11 @@ export function ParentsGate({
               onScreenLimitChange={onScreenLimitChange}
             />
 
-            <Suspense fallback={null}>
-              <CreditsPanel />
-            </Suspense>
+            <ErrorBoundary variant="part">
+              <Suspense fallback={null}>
+                <CreditsPanel />
+              </Suspense>
+            </ErrorBoundary>
 
             <section
               className="parents-attribution"
