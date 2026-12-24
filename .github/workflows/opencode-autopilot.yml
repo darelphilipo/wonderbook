@@ -132,6 +132,7 @@ jobs:
 
           PROMPT="Follow AGENTS.md strictly. Step 0: Check .autopilot/regression-failures.md (Priority #0), .autopilot/review-fixes.md, PLAN_RESPONSE.md, CONTEXT.md, TASKS.md, and git log -n 5. Step 1: Resume In Progress or pick ONE small completable chunk (hint: '${TASK_HINT}'). Apply .autopilot/research/<id>.md if present. Respect the Complexity Gate: if schema/native-plugin/multi-file/2x-failure, run scripts/bundle-plan-context.mjs to create PLAN_REQUEST.md and stop. Step 2: Implement cleanly for BOTH Android Phone (390x844) and Tablet (1024x768) with useOverlayHistory Back support and dual-viewport Playwright tests. Step 3: Run npm run build, npm run typecheck, and ONLY your touched Playwright spec(s). Step 4-6: Update CONTEXT.md (<=3 bullets), README.md if user-facing, and TASKS.md. Never run git commit/push."
           if [ -n "$RESUME_NOTE" ]; then PROMPT="$RESUME_NOTE $PROMPT"; fi
+          if tail -n 1 RUN_LOG.md | grep -Eq 's [|] yes [|].*[|] no-op [|]'; then PROMPT="The last run used all its time reading and saved nothing. Read only the files this task names, and make your first file edit within 5 minutes. If the task is too big, do one small part and split the rest in TASKS.md. $PROMPT"; fi
 
           set +e
           timeout --signal=INT --kill-after=60s 22m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT"             2>&1 | tee /tmp/opencode-run.log
@@ -148,7 +149,7 @@ jobs:
           RATE_LIMITED="no"
           CHANGED_NOW=$(git status --porcelain | wc -l | tr -d ' ')
           if [ "$EXIT_CODE" -ne 0 ] || [ "$CHANGED_NOW" -eq 0 ]; then
-            if grep -Eiq 'free usage limit|HTTP[[:space:]]*429|status[[:space:]]*429|rate_limit_exceeded|too many requests|limit.?exhausted' /tmp/opencode-run.log; then
+            if tail -n 15 /tmp/opencode-run.log | grep -Eiq 'free usage limit|HTTP[[:space:]]*429|status[[:space:]]*429|rate_limit_exceeded|too many requests|limit.?exhausted'; then
               RATE_LIMITED="yes"
             fi
           fi
@@ -253,7 +254,7 @@ jobs:
             if ('${OUTCOME}' === 'main') {
               s.consecutive_failures=0;
               s.commits_since_regression=(s.commits_since_regression||0)+1;
-            } else if ('${OUTCOME}' === 'checkpoint') {
+            } else if ('${OUTCOME}' === 'checkpoint' || ('${RUN_TIMED_OUT}' === 'yes' && '${RUN_RATE_LIMITED}' !== 'yes')) {
               s.consecutive_failures=(s.consecutive_failures||0)+1;
             }
             fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');

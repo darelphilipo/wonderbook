@@ -1,0 +1,84 @@
+{
+  "lists": [
+    {
+      "id": "fastest",
+      "title": "10 Fast Things",
+      "records": [
+        {"story": "sun", "what": "The Sun around our galaxy", "value": "828,000 km/h", "amount": 828000, "from": "828,000 km/h"},
+        {"story": "halleys-comet", "what": "Halley's Comet passing Earth in 1910", "value": "About 254,000 km/h", "amount": 254016, "from": "70.56 km/s"},
+        {"story": "planet-earth", "what": "Earth around the Sun", "value": "About 107,000 km/h", "amount": 107218, "from": "29.7827 km/s"},
+        {"story": "voyager-1", "what": "Voyager 1 leaving the Sun", "value": "About 61,200 km/h", "amount": 61197, "from": "61,197 kilometers per h"},
+        {"story": "international-space-station", "what": "The space station around Earth", "value": "About 28,000 km/h", "amount": 28164, "from": "17,500 mph"},
+        {"story": "neptune-diamond-rain", "what": "Winds on Neptune", "value": "Up to 2,100 km/h", "amount": 2100, "from": "Up to 2,100 km/h"},
+        {"story": "jupiter-red-spot", "what": "Winds in the Great Red Spot", "value": "Up to 496 km/h", "amount": 496, "from": "Up to 496 km/h"},
+        {"story": "mantis-shrimp", "what": "A mantis shrimp's punch", "value": "Up to 110 km/h", "amount": 110, "from": "Up to 110 km/h"},
+        {"story": "cheetah", "what": "A cheetah running", "value": "Up to 104 km/h", "amount": 104, "from": "Up to 104 km/h"},
+        {"story": "great-white-shark", "what": "A great white shark swimming", "value": "Over 56 km/h", "amount": 56, "from": "Over 56 km/h"}
+      ]
+    },
+    {
+      "id": "tallest",
+      "title": "10 Tall Things",
+      "records": [
+        {"story": "olympus-mons", "what": "Olympus Mons, a volcano on Mars", "value": "27 km", "amount": 27000, "from": "27 km"},
+        {"story": "pyramids-of-giza", "what": "The Great Pyramid when it was new", "value": "146.5 m", "amount": 146.5, "from": "146.5 m"},
+        {"story": "roman-aqueducts", "what": "The Pont du Gard, a Roman bridge", "value": "48.8 m", "amount": 48.8, "from": "48.8 m"},
+        {"story": "petra", "what": "The Treasury in Petra", "value": "37 m", "amount": 37, "from": "37 m tall"},
+        {"story": "brachiosaurus", "what": "Brachiosaurus", "value": "Up to 16 m", "amount": 16, "from": "Up to 16 meters"},
+        {"story": "easter-island-moai", "what": "The tallest moai put up", "value": "Almost 10 m", "amount": 9.9, "from": "Almost 10 m"},
+        {"story": "great-wall", "what": "The Great Wall", "value": "7 to 8 m", "amount": 8, "from": "7 to 8 m"},
+        {"story": "tyrannosaurus-rex", "what": "Tyrannosaurus rex", "value": "About 4 m", "amount": 4, "from": "About 4 meters"},
+        {"story": "woolly-mammoth", "what": "A woolly mammoth", "value": "Up to 3.5 m", "amount": 3.49, "from": "3.49 meters"},
+        {"story": "emperor-penguin", "what": "An emperor penguin", "value": "About 1.1 m", "amount": 1.1, "from": "About 1.1 meters"}
+      ]
+    },
+    {
+      "id": "heaviest",
+      "title": "10 Heavy Things",
+      "records": [
+        {"story": "blue-whale", "what": "A blue whale", "value": "Up to 190 tonnes", "amount": 190, "from": "Up to 190 tonnes"},
+        {"story": "megalodon", "what": "Megalodon", "value": "Up to 103 tonnes", "amount": 103, "from": "103 metric tons"},
+        {"story": "stonehenge", "what": "A big stone at Stonehenge", "value": "About 25 tons", "amount": 25, "from": "About 25 tons"},
+        {"story": "triceratops", "what": "Triceratops", "value": "About 12 tonnes", "amount": 12, "from": "About 12 tonnes"},
+        {"story": "tyrannosaurus-rex", "what": "Tyrannosaurus rex", "value": "About 8.8 tonnes", "amount": 8.8, "from": "About 8.8 tonnes"},
+        {"story": "woolly-mammoth", "what": "A woolly mammoth", "value": "Up to 8.2 tonnes", "amount": 8.2, "from": "8.2 metric tons"},
+        {"story": "spinosaurus", "what": "Spinosaurus", "value": "About 7.4 tonnes", "amount": 7.4, "from": "About 7.4 metric tons"},
+        {"story": "stegosaurus", "what": "Stegosaurus", "value": "Up to 6.9 tonnes", "amount": 6.9, "from": "6.9 tonnes"},
+        {"story": "great-white-shark", "what": "A great white shark", "value": "Up to 3.3 tonnes", "amount": 3.324, "from": "3,324 kg"},
+        {"story": "mars-rovers", "what": "The Mars rover Perseverance", "value": "About 1 tonne", "amount": 1.025, "from": "1,025 kg"}
+      ]
+    },
+    {
+      "id": "longest",
+      "title": "10 Long Things",
+      "records": [
+        {"story": "great-wall", "what": "The Great Wall", "value": "21,196 km", "amount": 21196180, "from": "21,196.18 km"},
+        {"story": "roman-aqueducts", "what": "Rome's water channels put together", "value": "Up to 800 km", "amount": 800000, "from": "780 to 800 km"},
+        {"story": "halleys-comet", "what": "The middle of Halley's Comet", "value": "About 15 km", "amount": 15000, "from": "About 15 km long"},
+        {"story": "terracotta-army", "what": "The main pit of clay soldiers", "value": "230 m", "amount": 230, "from": "230 m"},
+        {"story": "viking-longships", "what": "The longest Viking ship found", "value": "36 m", "amount": 36, "from": "36 m"},
+        {"story": "blue-whale", "what": "A blue whale", "value": "Up to 30 m", "amount": 30, "from": "Up to 30 meters"},
+        {"story": "brachiosaurus", "what": "Brachiosaurus", "value": "About 25 m", "amount": 25, "from": "About 25 meters"},
+        {"story": "megalodon", "what": "Megalodon", "value": "Up to 20 m", "amount": 20, "from": "Up to about 20 meters"},
+        {"story": "spinosaurus", "what": "Spinosaurus", "value": "About 14 m", "amount": 14, "from": "About 14 meters"},
+        {"story": "giant-squid", "what": "A giant squid", "value": "Up to 13 m", "amount": 13, "from": "Up to 13 meters"}
+      ]
+    },
+    {
+      "id": "oldest",
+      "title": "10 Very Old Things",
+      "records": [
+        {"story": "sun", "what": "The Sun", "value": "About 4.6 billion years", "amount": 4600000000, "from": "About 4.6 billion years"},
+        {"story": "planet-earth", "what": "Earth", "value": "About 4.5 billion years", "amount": 4500000000, "from": "4.5 billion years"},
+        {"story": "amber-fossils", "what": "The oldest amber", "value": "About 345 million years", "amount": 345000000, "from": "About 345 million years"},
+        {"story": "stegosaurus", "what": "Stegosaurus", "value": "Up to 155 million years", "amount": 155000000, "from": "155 to 145 million years ago"},
+        {"story": "microraptor", "what": "Microraptor", "value": "Up to 125 million years", "amount": 125000000, "from": "125 to 120 million years ago"},
+        {"story": "spinosaurus", "what": "Spinosaurus", "value": "Up to 100 million years", "amount": 100000000, "from": "100 to 94 million years ago"},
+        {"story": "velociraptor", "what": "Velociraptor", "value": "Up to 75 million years", "amount": 75000000, "from": "75 to 71 million years ago"},
+        {"story": "ankylosaurus", "what": "Ankylosaurus", "value": "Up to 70 million years", "amount": 70000000, "from": "70 to 66 million years ago"},
+        {"story": "chicxulub-asteroid", "what": "The giant asteroid crater", "value": "About 66 million years", "amount": 66000000, "from": "About 66 million years"},
+        {"story": "megalodon", "what": "Megalodon", "value": "Up to 23 million years", "amount": 23000000, "from": "23 to 3.6 million years ago"}
+      ]
+    }
+  ]
+}
