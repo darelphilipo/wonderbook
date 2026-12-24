@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import {
   checkAnswerSpread,
   checkShippedIds,
+  checkTop10Data,
   countStoryWords,
   findMissingNumberComma,
   splitStorySentences,
@@ -289,6 +290,56 @@ for (const testCase of shippedIdCases) {
   }
 }
 console.log(`shipped id checks: ${shippedIdCases.length} cases checked.`);
+
+// Top 10 records (T8a): the shipped file passes, and one broken copy fails
+// every rule (count, duplicate, order, missing story, proof text, em dash).
+const recordsPath = path.join(ROOT, 'src', 'content', 'records.json');
+const recordsData = JSON.parse(fs.readFileSync(recordsPath, 'utf8'));
+const starterIndex = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'public', 'packs', 'starter', 'index.json'), 'utf8'),
+);
+const recordStoryIds = new Set(starterIndex.articles.map((article) => article.id));
+const recordsOptions = {
+  knownStoryIds: recordStoryIds,
+  storyJsonFor: (id) => {
+    const file = path.join(ROOT, 'public', 'packs', 'starter', 'stories', `${id}.json`);
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  },
+  storyTextFor: (id) => {
+    const file = path.join(ROOT, 'content', 'sources', `${id}.txt`);
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  },
+};
+const validRecordsErrors = checkTop10Data(recordsData, recordsOptions);
+if (validRecordsErrors.length > 0) {
+  console.error('top 10 records: shipped file should pass, got:');
+  for (const message of validRecordsErrors) console.error(`  - ${message}`);
+  failures += 1;
+}
+const brokenRecords = structuredClone(recordsData);
+brokenRecords.lists[0].records[0].story = 'not-a-real-story';
+brokenRecords.lists[0].records[1].amount = 99999999;
+brokenRecords.lists[1].records[2].story = brokenRecords.lists[1].records[1].story;
+brokenRecords.lists[2].records[0].from = 'not in any story';
+brokenRecords.lists[3].title = '10 Long Things \u2014 wow';
+brokenRecords.lists[4].records.pop();
+const brokenRecordsErrors = checkTop10Data(brokenRecords, recordsOptions);
+const expectedRecordErrors = [
+  'story "not-a-real-story" does not exist',
+  'amount goes from biggest to smallest',
+  'appears twice in this list',
+  'from text "not in any story" was not found in story',
+  'title contains an em dash',
+  'expected 10 records, found 9',
+];
+for (const needle of expectedRecordErrors) {
+  if (!brokenRecordsErrors.some((message) => message.includes(needle))) {
+    console.error(`top 10 broken copy: expected "${needle}", got:`);
+    for (const message of brokenRecordsErrors) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
+console.log(`top 10 records: shipped file passes, broken copy caught (${expectedRecordErrors.length} rules).`);
 
 // T-POLISH24: decimals and T. rex do not end a body sentence, and numbers with
 // commas count as one word.

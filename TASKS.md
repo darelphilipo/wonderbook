@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T8a (Top 10 Data Check):** The 50 records are already picked and checked in `src/content/records.json`. Do not research, change or add records, and do not read `content/sources/`. (1) Add `src/content/records.ts`: types and a loader that skips a broken record or one whose story does not exist. (2) In `scripts/validate-content.mjs` fail the build unless there are 5 lists of exactly 10, no story twice in one list, `amount` goes from biggest to smallest, every `story` exists, every `from` text is found in that story's JSON or in `content/sources/<story>.txt`, and there are no em dashes. Test the check with one broken copy. No screen in this task and the tab stays hidden.
 - [ ] **T8b (Top 10 Tab):** Do after T8a. Read `.autopilot/research/T8.md` first; it is the approved plan, so do not write a PLAN_REQUEST. Build the tab as one `React.lazy` component with its own CSS file, following how `SoundLab` is loaded in `App.tsx`: a row of 5 list buttons, then the 10 ranked cards of the picked list (rank number, story photo, `what`, `value`), one under another on phones and in two columns on tablets. Tapping a card opens its full story the way My Trophies does. Closing that story comes back to Top 10 on the same list and scroll place. Turn `top10` on in `src/tabs.ts` in this same run, remove the old coming-soon text, update tests that count 3 tabs, and check that 4 tabs fit at 360x740 with Extra large text. Go 3 levels deep with Back.
 - [ ] **T8c (Top 10 on Tablets):** Do after T8b. On tablets show the picked list as one sideways row of large cards, reusing the shared row fade (`useScrollFade`), with every card reachable by swipe and by keyboard, and at least 3 whole cards in view at 1024x768. Phones do not change.
 - [ ] **T4:** Move kid progress from `localStorage` to `@capacitor-community/sqlite` on Android (IndexedDB on web): read stories, favorites, stars, quiz results, badges and their dates, the reading log, and Notebook pages, cards and stamps. Story text stays in the bundled pack JSON and search stays in MiniSearch (T-SEARCH1b), so no article tables and no FTS5. On first launch, copy the old `localStorage` data in one bulk transaction and keep the old keys until the copy is checked, so no kid ever loses progress. Schema-safe migrations that never wipe data. This changes the SQLite schema, so it goes through the Complexity Gate (`/plan`) first.
@@ -42,6 +41,7 @@
 
 ## Done
 
+- [x] **T8a:** Added `records.ts` loader that skips broken or missing-story rows and a validator gate for 5x10 lists, order, proof text and no em dashes; tests pass.
 - [x] **T-FIX65:** Notebook colors and swipe shelves keep rings/lips inside their row; 375-389px Size and Tools stay in one row; tests pass.
 - [x] **T-FIX64:** Phone top bar is now fixed with shell top padding; both bars repaint again when lazy tabs appear and overlays close; tests pass.
 - [x] **T7c:** Added the `Guess the Sound` game to Sound Lab (play a call, pick from 3 photo tiles, calm timer, forgiving wrong picks, no early repeats); tests pass.

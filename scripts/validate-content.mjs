@@ -64,6 +64,7 @@ function parseRoot() {
 const ROOT = parseRoot();
 const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
 const SHIPPED_IDS_PATH = path.join(ROOT, 'content', 'shipped-ids.json');
+const RECORDS_PATH = path.join(ROOT, 'src', 'content', 'records.json');
 const ARTICLES_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'articles');
 const ATTRIBUTION_PATH = path.join(ARTICLES_MEDIA_DIR, 'attribution.json');
 const SOUNDS_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'sounds');
@@ -1204,6 +1205,141 @@ export function checkShippedIds(shippedIds, packIds, scope = 'shipped-ids') {
   return messages;
 }
 
+const TOP10_LIST_COUNT = 5;
+const TOP10_RECORDS_PER_LIST = 10;
+
+/**
+ * Top 10 records gate (T8a): 5 lists of 10, no story twice in one list,
+ * amounts go from biggest to smallest, every story exists, every `from` proof
+ * text is found in that story's JSON or its source text, and no em dashes.
+ * Exported so scripts/test-validate-content.mjs can try a broken copy.
+ */
+export function checkTop10Data(data, options = {}) {
+  const messages = [];
+  const scope = 'records';
+  const known =
+    options.knownStoryIds instanceof Set
+      ? options.knownStoryIds
+      : new Set(options.knownStoryIds ?? []);
+  const storyTextFor =
+    typeof options.storyTextFor === 'function' ? options.storyTextFor : () => '';
+  const storyJsonFor =
+    typeof options.storyJsonFor === 'function' ? options.storyJsonFor : () => '';
+
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    messages.push(`[${scope}] src/content/records.json must be an object with a lists array`);
+    return messages;
+  }
+  if (!Array.isArray(data.lists)) {
+    messages.push(`[${scope}] missing lists array`);
+    return messages;
+  }
+  if (data.lists.length !== TOP10_LIST_COUNT) {
+    messages.push(
+      `[${scope}] expected ${TOP10_LIST_COUNT} lists, found ${data.lists.length}`,
+    );
+  }
+
+  const seenListIds = new Set();
+  data.lists.forEach((list, listIndex) => {
+    if (!list || typeof list !== 'object' || Array.isArray(list)) {
+      messages.push(`[${scope}] list ${listIndex + 1} must be an object`);
+      return;
+    }
+    const label = isNonEmptyString(list.id) ? list.id : String(listIndex + 1);
+    const listScope = `${scope}:${label}`;
+    if (!isNonEmptyString(list.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(list.id)) {
+      messages.push(`[${listScope}] id must be a lowercase slug`);
+    } else if (seenListIds.has(list.id)) {
+      messages.push(`[${listScope}] duplicate list id "${list.id}"`);
+    } else {
+      seenListIds.add(list.id);
+    }
+    if (!isNonEmptyString(list.title)) {
+      messages.push(`[${listScope}] missing title`);
+    } else if (EM_DASH_RE.test(list.title)) {
+      messages.push(`[${listScope}] title contains an em dash (U+2014)`);
+    }
+    if (!Array.isArray(list.records)) {
+      messages.push(`[${listScope}] records must be an array`);
+      return;
+    }
+    if (list.records.length !== TOP10_RECORDS_PER_LIST) {
+      messages.push(
+        `[${listScope}] expected ${TOP10_RECORDS_PER_LIST} records, found ${list.records.length}`,
+      );
+    }
+
+    const seenStories = new Set();
+    let previousAmount = null;
+    list.records.forEach((record, recordIndex) => {
+      const rank = recordIndex + 1;
+      const recordScope = `${listScope}#${rank}`;
+      if (!record || typeof record !== 'object' || Array.isArray(record)) {
+        messages.push(`[${recordScope}] record must be an object`);
+        return;
+      }
+      const { story, what, value, amount, from } = record;
+      if (!isNonEmptyString(story) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story)) {
+        messages.push(`[${recordScope}] story must be a story id`);
+      } else {
+        if (!known.has(story)) {
+          messages.push(`[${recordScope}] story "${story}" does not exist`);
+        }
+        if (seenStories.has(story)) {
+          messages.push(`[${recordScope}] story "${story}" appears twice in this list`);
+        }
+        seenStories.add(story);
+      }
+
+      for (const [field, text] of [
+        ['what', what],
+        ['value', value],
+        ['from', from],
+      ]) {
+        if (!isNonEmptyString(text)) {
+          messages.push(`[${recordScope}] missing ${field}`);
+          continue;
+        }
+        if (EM_DASH_RE.test(text)) {
+          messages.push(`[${recordScope}] ${field} contains an em dash (U+2014)`);
+        }
+      }
+
+      if (typeof amount !== 'number' || !Number.isFinite(amount)) {
+        messages.push(`[${recordScope}] amount must be a number`);
+      } else {
+        if (previousAmount !== null && amount >= previousAmount) {
+          messages.push(
+            `[${recordScope}] amount goes from biggest to smallest (rank ${rank - 1} is ${previousAmount}, rank ${rank} is ${amount})`,
+          );
+        }
+        previousAmount = amount;
+      }
+
+      if (isNonEmptyString(story) && isNonEmptyString(from)) {
+        const storyJson = storyJsonFor(story);
+        const sourceText = storyTextFor(story);
+        if (!isNonEmptyString(storyJson) && !isNonEmptyString(sourceText)) {
+          if (known.has(story)) {
+            messages.push(
+              `[${recordScope}] could not read story "${story}" JSON or content/sources/${story}.txt for the from proof`,
+            );
+          }
+        } else if (
+          !storyJson.includes(from) &&
+          !sourceText.includes(from)
+        ) {
+          messages.push(
+            `[${recordScope}] from text "${from}" was not found in story "${story}" JSON or content/sources/${story}.txt`,
+          );
+        }
+      }
+    });
+  });
+  return messages;
+}
+
 function checkStoryWords(scope, article, body, glance, taught) {
   const explorerText = [];
   addText(explorerText, 'hook', article.hook ?? '');
@@ -1907,6 +2043,48 @@ function main() {
       }
     }
     errors.push(...checkShippedIds(shippedIds, packIds, 'shipped-ids'));
+  }
+
+  // 2c. Top 10 records (T8a): data proof check before any tab ships.
+  if (!fs.existsSync(RECORDS_PATH)) {
+    error('records', 'src/content/records.json is missing');
+  } else {
+    const recordsData = readJson(RECORDS_PATH, 'records');
+    const storyJsonCache = new Map();
+    const storySourceCache = new Map();
+    const storyJsonFor = (id) => {
+      if (storyJsonCache.has(id)) return storyJsonCache.get(id);
+      if (!isNonEmptyString(id) || /[\\/]|\.\./.test(id)) return '';
+      const parts = [];
+      for (const { pack, articles } of loadedPacks) {
+        const article = articles.find((item) => item?.id === id);
+        if (article) parts.push(JSON.stringify(article));
+        const storyFile = path.join(PACKS_DIR, pack, 'stories', `${id}.json`);
+        if (fs.existsSync(storyFile)) {
+          parts.push(fs.readFileSync(storyFile, 'utf8'));
+        }
+      }
+      const text = parts.join('\n');
+      storyJsonCache.set(id, text);
+      return text;
+    };
+    const storyTextFor = (id) => {
+      if (storySourceCache.has(id)) return storySourceCache.get(id);
+      if (!isNonEmptyString(id) || /[\\/]|\.\./.test(id)) return '';
+      const sourceFile = path.join(ROOT, 'content', 'sources', `${id}.txt`);
+      const text = fs.existsSync(sourceFile)
+        ? fs.readFileSync(sourceFile, 'utf8')
+        : '';
+      storySourceCache.set(id, text);
+      return text;
+    };
+    errors.push(
+      ...checkTop10Data(recordsData, {
+        knownStoryIds: knownIds,
+        storyJsonFor,
+        storyTextFor,
+      }),
+    );
   }
 
   // 3. Attribution + existing photo plates
