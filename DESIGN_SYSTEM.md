@@ -70,7 +70,7 @@
 - **One Case Style:** Names of places and features are Title Case (`Today's Discovery`, `My Trophies`, `Field Notebook`). Buttons, labels and headings are sentence case (`Surprise me`, `Quick quiz`, `My favorites`).
 - **Back Says Back:** A button that leaves a screen says `Back`, not `Back to stories` or `Back to Explore`, so it is never wrong when a screen opens from a new place.
 - **Zero Em Dashes:** Never use `—` anywhere in UI copy.
-- **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount; never `.focus()` a bottom button.
+- **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount; never `.focus()` a bottom button. Full screens do too: when one screen replaces another (Setup to Explore, reset to Setup), the page starts at the top. A title beside a pinned X keeps the X width plus 12px free, at every text size.
 - **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
 
 ## 6. Type Scale & Reading Comfort
@@ -121,11 +121,11 @@
 ## 11. Fit & Alignment Rules (Every Size)
 - **Nothing Overlaps:** Text never runs under a button, badge, photo or Rex. If it does not fit, the layout changes; the text never gets covered.
 - **Stack Before You Squeeze:** Below 400px wide, a row with text and a button stacks (text on top, full-width button below). Never shrink text or crush a photo to keep things side by side.
-- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. The WonderBook name shows in full at 360px and wider, by tightening the header gaps, and hides below that. It is never clipped with dots and never runs under a button. `Find a story` also shows in full at 360px by tightening the search padding. A row that scrolls sideways gets a soft parchment fade only on an edge that has more chips past it, and none at the end.
+- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. The WonderBook name shows in full at 360px and wider, by tightening the header gaps, and hides below that. It is never clipped with dots and never runs under a button. `Find a story` also shows in full at 360px by tightening the search padding. A row that scrolls sideways gets a soft parchment fade only on an edge that has more chips past it, and none at the end. A word never splits in the middle: give it more room, or leave the label out of a small preview.
 - **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column.
 - **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the `:active` 3D press is the feedback.
 - **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar. When a tap makes a next step appear (such as the quiz Next button), scroll it into view above the bottom bar.
-- **The Picked One Is in View:** In a row that scrolls sideways, the picked chip or tab is always fully on screen, also after coming back from another tab. Moving it into view never moves the page.
+- **The Picked One Is in View:** In a row that scrolls sideways, the picked chip or tab is always fully on screen, also after coming back from another tab. Moving it into view never moves the page. Rows with chips never use scroll snap, since it pulls the picked chip back under the edge. Check every chip, not only the first and last.
 - **Slim Chrome:** The header stays at most 64px tall plus the status bar, so the content gets the space.
 - **One Home for Each Tool:** The Explore home holds only Discovery, search, shelves and stories. Small tools (like `Days Old`) live on their own page, never as a lone card on the home screen.
 - **Tools Get the Room:** On a drawing or tool page, the tool fills the space left on screen. No 3-line page heading above a canvas.
