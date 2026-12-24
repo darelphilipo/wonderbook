@@ -177,12 +177,15 @@
     margin: 0 -16px;
   }
 
+  /* T-FIX65: leave room inside the swipe row for the picked ring (3px),
+     button lip (4px) and focus outline on every side. Margins cancel the
+     padding so the row keeps the same place and height on screen. */
   [data-notebook-colors] {
     display: flex;
     flex-wrap: nowrap;
     gap: 2px;
-    margin-left: 16px;
-    padding: 0;
+    margin: -7px 0 -7px calc(16px - 7px);
+    padding: 7px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -191,6 +194,19 @@
 
   [data-notebook-colors]::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* T-FIX65: 375 to 389px phones have 343px for tools. Tighten only the gaps
+   (1px each) so all 6 Size + Tools buttons stay in one row at 56px; 360px
+   keeps its old spacing and may wrap to two rows. */
+@media (min-width: 375px) and (max-width: 389px) {
+  .notebook__rail {
+    gap: 1px;
+  }
+
+  .notebook__group {
+    gap: 1px;
   }
 }
 

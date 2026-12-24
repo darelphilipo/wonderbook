@@ -2070,19 +2070,17 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(fontSize).toBe('14px');
 
       const labelBox = await label.boundingBox();
-      const groupBox = await page.locator(group.target).boundingBox();
       const firstButton = await page
         .locator(`${group.target} button`)
         .first()
         .boundingBox();
       expect(labelBox).not.toBeNull();
-      expect(groupBox).not.toBeNull();
       expect(firstButton).not.toBeNull();
       // The label sits right above its own buttons, flush with their left edge.
       expect(labelBox!.y + labelBox!.height).toBeLessThanOrEqual(
         firstButton!.y,
       );
-      expect(Math.abs(labelBox!.x - groupBox!.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(labelBox!.x - firstButton!.x)).toBeLessThanOrEqual(1);
       labelYs.push(labelBox!.y);
     }
 
@@ -2385,6 +2383,140 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         expect(bottomActions.bottom).toBeLessThanOrEqual(barTop);
         expect(cardAction.bottom).toBeLessThanOrEqual(barTop);
         expect(entriesAction.bottom).toBeLessThanOrEqual(barTop);
+      }
+    }
+  });
+
+  test('phone colors and 375px tools fit without clipping or overflow (T-FIX65)', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+
+    if (testInfo.project.name !== 'phone') {
+      const tablet = await page.evaluate(() => {
+        const row = document.querySelector('[data-notebook-colors]')!;
+        const style = getComputedStyle(row);
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          overflowX: style.overflowX,
+          columns: style.gridTemplateColumns.split(' ').filter(Boolean).length,
+        };
+      });
+      expect(tablet.overflow).toBeLessThanOrEqual(1);
+      expect(tablet.overflowX).toBe('visible');
+      expect(tablet.columns).toBe(4);
+      return;
+    }
+
+    const waitFrames = () =>
+      page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+
+    for (const viewport of [
+      { width: 375, height: 700 },
+      { width: 383, height: 716 },
+      { width: 390, height: 844 },
+      { width: 412, height: 780 },
+    ]) {
+      const label = `${viewport.width}x${viewport.height}`;
+      await page.setViewportSize(viewport);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await waitFrames();
+
+      const layout = await page.evaluate(() => {
+        const rect = (selector: string) => {
+          const box = document.querySelector(selector)!.getBoundingClientRect();
+          return {
+            left: box.left,
+            right: box.right,
+            top: box.top,
+            bottom: box.bottom,
+            width: box.width,
+          };
+        };
+        const brushButtons = [
+          ...document.querySelectorAll(
+            '[data-notebook-brushes] button, [data-notebook-tool-group] button',
+          ),
+        ].map((node) => node.getBoundingClientRect());
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          brushes: rect('[data-notebook-brushes]'),
+          tools: rect('[data-notebook-tool-group]'),
+          buttonRows: new Set(
+            brushButtons.map((box) => Math.round(box.top)),
+          ).size,
+          buttonWidths: brushButtons.map((box) => box.width),
+          buttonCount: brushButtons.length,
+          card: rect('[data-notebook-card-open]'),
+          entries: rect('[data-notebook-entries]'),
+          tabbar: rect('.tabbar'),
+        };
+      });
+
+      // Nothing spills sideways and all six Size + Tools buttons share one row.
+      expect(layout.overflow, label).toBeLessThanOrEqual(1);
+      expect(layout.buttonCount, label).toBe(6);
+      expect(layout.buttonRows, label).toBe(1);
+      expect(
+        Math.abs(layout.brushes.top - layout.tools.top),
+        label,
+      ).toBeLessThanOrEqual(1);
+      expect(layout.brushes.right, label).toBeLessThanOrEqual(
+        viewport.width,
+      );
+      expect(layout.tools.right, label).toBeLessThanOrEqual(viewport.width);
+      for (const width of layout.buttonWidths) {
+        expect(width, label).toBeGreaterThanOrEqual(56);
+      }
+      if (viewport.height === 844) {
+        expect(layout.card.bottom, label).toBeLessThanOrEqual(
+          layout.tabbar.top,
+        );
+        expect(layout.entries.bottom, label).toBeLessThanOrEqual(
+          layout.tabbar.top,
+        );
+      }
+
+      // Every swatch, picked one by one, keeps its 3px ring and 4px lip
+      // fully inside the row box even after the row scrolls.
+      await page
+        .locator('[data-notebook-colors]')
+        .evaluate((row) => {
+          row.scrollLeft = 0;
+        });
+      const colorIds = await page
+        .locator('[data-notebook-color]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-notebook-color')!),
+        );
+      for (const id of colorIds) {
+        const swatch = page.locator(`[data-notebook-color="${id}"]`);
+        await swatch.evaluate((node) => (node as HTMLElement).click());
+        await expect(swatch).toHaveAttribute('aria-pressed', 'true');
+        await waitFrames();
+        const room = await page.evaluate((colorId) => {
+          const row = document
+            .querySelector('[data-notebook-colors]')!
+            .getBoundingClientRect();
+          const button = document
+            .querySelector(`[data-notebook-color="${colorId}"]`)!
+            .getBoundingClientRect();
+          return {
+            left: button.left - row.left,
+            right: row.right - button.right,
+            top: button.top - row.top,
+            bottom: row.bottom - button.bottom,
+          };
+        }, id);
+        expect(room.left, `${label} ${id}`).toBeGreaterThanOrEqual(3);
+        expect(room.right, `${label} ${id}`).toBeGreaterThanOrEqual(3);
+        expect(room.top, `${label} ${id}`).toBeGreaterThanOrEqual(3);
+        expect(room.bottom, `${label} ${id}`).toBeGreaterThanOrEqual(4);
       }
     }
   });

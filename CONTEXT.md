@@ -34,14 +34,14 @@
 - **Bar Repaint (`useBarRepaint.ts`):** phone topbar fixed + shell top padding; flips both bars after tab/visibility, lazy ready, overlay close; 1% tint; no remount.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** Hero/extra tap zooms (2.5/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
-- **Explore (`shelves.ts`):** shelf/controls/welcome/trail; unread-first; favorites last until heart, active chip in view; chips no snap.
+- **Explore (`shelves.ts`):** shelf/controls/welcome/trail; 7px swipe pad; unread-first; favorites last until heart, active chip in view; chips no snap.
 - **Small phones (<360px):** hides name; icon-only Surprise me; 6px gap at 360+; Discovery compact; logo 19px <390.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; longer tap; read color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); glossary; restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name same-shelf/linked only; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; quiz end `I read it!` above `Play again`, hidden if read; star + Rex.
-- **Notebook:** autosave 200/300; 8 colors (phone swipe, tablet 2x4, yellow outline); Undo+Redo+New; Saved row; Keep rollback; stamps preload/clamp/color; card labels.
+- **Notebook:** autosave 200/300; 8 colors (phone 7px pad, tablet 2x4, yellow ring); 375-389 1px gaps keep Size+Tools row; Undo/Redo/New; Saved; stamps.
 - **Notebook parts:** `notebookCanvas.ts`, `NotebookBoard/Tools/StampPicker/Actions/SavedNotice`, `useNotebookCanvas/Card/SavedNotice`; lazy.
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.

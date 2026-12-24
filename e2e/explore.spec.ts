@@ -5903,6 +5903,70 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollPlace);
   });
 
+  test('shelf chip row and Picked for you keep lips and rings inside their box (T-FIX65)', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.favorites.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
+
+    const look = await page.evaluate(() => {
+      const read = (selector: string) => {
+        const node = document.querySelector(selector)!;
+        const box = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return {
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+          paddingTop: parseFloat(style.paddingTop),
+          paddingRight: parseFloat(style.paddingRight),
+          paddingBottom: parseFloat(style.paddingBottom),
+          paddingLeft: parseFloat(style.paddingLeft),
+          overflowX: style.overflowX,
+        };
+      };
+      return {
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        cats: read('.shelf__cats'),
+        chip: read('.shelf-cat'),
+        trail: read('.shelf-trail__list'),
+        trailCard: read('.shelf-trail-card'),
+      };
+    });
+
+    expect(look.overflow).toBeLessThanOrEqual(1);
+    if (testInfo.project.name === 'phone') {
+      for (const row of [look.cats, look.trail]) {
+        expect(row.paddingTop).toBeGreaterThanOrEqual(7);
+        expect(row.paddingRight).toBeGreaterThanOrEqual(7);
+        expect(row.paddingBottom).toBeGreaterThanOrEqual(7);
+        expect(row.paddingLeft).toBeGreaterThanOrEqual(7);
+      }
+      expect(look.chip.left - look.cats.left).toBeGreaterThanOrEqual(7);
+      expect(look.chip.top - look.cats.top).toBeGreaterThanOrEqual(7);
+      expect(look.cats.bottom - look.chip.bottom).toBeGreaterThanOrEqual(4);
+      expect(look.trailCard.left - look.trail.left).toBeGreaterThanOrEqual(7);
+      expect(look.trailCard.top - look.trail.top).toBeGreaterThanOrEqual(7);
+      expect(look.trail.bottom - look.trailCard.bottom).toBeGreaterThanOrEqual(
+        4,
+      );
+    } else {
+      expect(look.cats.overflowX).toBe('visible');
+      expect(look.trail.overflowX).toBe('visible');
+      expect(look.cats.paddingLeft).toBe(0);
+      expect(look.trail.paddingLeft).toBe(0);
+    }
+  });
+
   test('every shelf chip scrolls fully into view on a tap and on a Space Expert jump at 390 and 360 (T-POLISH25)', async ({
     page,
   }, testInfo) => {

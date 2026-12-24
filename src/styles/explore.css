@@ -198,11 +198,13 @@
   opacity: 1;
 }
 
+/* T-FIX65: room inside the clipped swipe row for the chip lip, focus ring
+   and medallion shadow; negative margins keep the same layout footprint. */
 .shelf__cats {
   display: flex;
   gap: 8px;
-  margin: 0 -2px;
-  padding: 0 2px 4px;
+  margin: -7px -7px -3px;
+  padding: 7px;
   overflow-x: auto;
   /* T-POLISH25: no snap on the chip row, so bringing the picked chip into
      view is never pulled back past the row edge. Picked for you keeps its
@@ -423,13 +425,15 @@
 }
 
 /* Phone: one horizontal, snap-scrolling row of 3 picks. */
+/* T-FIX65: same swipe-row room for card lips and shadows on phones. */
 .shelf-trail__list {
   display: flex;
   gap: 12px;
-  margin: 0;
-  padding: 0 2px 4px;
+  margin: -7px -7px -3px;
+  padding: 7px;
   overflow-x: auto;
   list-style: none;
+  scroll-padding-left: 7px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
 }
@@ -578,7 +582,7 @@
 
   .shelf-trail__list {
     gap: 10px;
-    padding-bottom: 3px;
+    margin-bottom: -4px;
   }
 
   .shelf-trail-card {
@@ -1010,6 +1014,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+    margin: 0;
     overflow: visible;
     padding: 0;
   }
