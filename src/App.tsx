@@ -8,7 +8,6 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import { Sparkle } from '@phosphor-icons/react';
 import { AppHeader } from './components/AppHeader';
 import { BadgeCelebration } from './components/BadgeCelebration';
 import { crashIfRequested, ErrorBoundary } from './components/ErrorBoundary';
@@ -33,6 +32,10 @@ import {
   rememberExploreFilters,
   rememberExploreScroll,
 } from './components/explorePlace';
+import {
+  forgetTop10Place,
+  rememberTop10Scroll,
+} from './components/top10Place';
 import {
   hasBlockingOverlay,
   subscribeOverlayChange,
@@ -89,6 +92,13 @@ const loadSoundLab = () =>
     default: module.SoundLab,
   }));
 const SoundLab = lazy(loadSoundLab);
+
+// T8b: the Top 10 tab loads on its own so it stays out of the main JS file.
+const loadTop10 = () =>
+  import('./components/Top10').then((module) => ({
+    default: module.Top10,
+  }));
+const Top10 = lazy(loadTop10);
 
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
@@ -230,6 +240,9 @@ export default function App() {
     // T-FIX38b: remember where the kid was on Explore before leaving the tab.
     if (activeTab === 'explore' && next !== 'explore') {
       rememberExploreScroll();
+    }
+    if (activeTab === 'top10' && next !== 'top10') {
+      rememberTop10Scroll();
     }
     // A tab tap closes an open story through the overlay history first, so a
     // hidden story never reopens on Back (T-FIX20).
@@ -494,6 +507,7 @@ export default function App() {
   // so the app returns to first-launch setup without keeping stale preferences.
   const resetLocalData = useCallback(() => {
     forgetExplorePlace();
+    forgetTop10Place();
     setDiscoveryRequest(null);
     setShelfReading(false);
     setTrophiesOpen(false);
@@ -581,19 +595,6 @@ export default function App() {
             </div>
           )}
 
-          {/* Sound Lab has real habitat cards and its own tagline. The feature
-              chips and placeholder card stay only for rooms still waiting on
-              their content (T8). */}
-          {tabId === 'top10' && (
-            <ul className="panel__chips">
-              {tab.chips.map((chip) => (
-                <li key={chip} className="chip">
-                  {chip}
-                </li>
-              ))}
-            </ul>
-          )}
-
           {tabId === 'explore' ? (
             <ExploreShelf
               key={exploreResetKey}
@@ -627,15 +628,20 @@ export default function App() {
               </Suspense>
             </ErrorBoundary>
           ) : (
-            <div className="panel__card">
-              <span className="wb-medallion panel__card-mark" aria-hidden="true">
-                <Sparkle weight="duotone" focusable="false" />
-              </span>
-              <div className="panel__card-text">
-                <p className="panel__card-badge">{tab.card.badge}</p>
-                <p className="panel__card-note">{tab.card.note}</p>
-              </div>
-            </div>
+            <ErrorBoundary variant="part">
+              <Suspense fallback={null}>
+                <Top10
+                  readingLevel={preferences.readingLevel}
+                  readingBlocked={readingOverLimit}
+                  onReadingChange={handleShelfReading}
+                  onReadingBlocked={forceTimeUp}
+                  onStarEarned={syncLevelNumber}
+                  onProgressChange={refreshCelebrations}
+                  storyCloseRequest={storyCloseRequest}
+                  onReady={requestRepaint}
+                />
+              </Suspense>
+            </ErrorBoundary>
           )}
         </section>
       </main>

@@ -113,13 +113,8 @@
       "label": "Top 10",
       "shortLabel": "Top 10",
       "title": "Top 10",
-      "kicker": "Big Records",
-      "blurb": "The fastest, biggest and strangest things in the world.",
-      "chips": ["Fastest", "Biggest", "Deepest"],
-      "card": {
-        "badge": "New records coming",
-        "note": "Big lists with real photos are on the way."
-      }
+      "kicker": "Top Lists",
+      "blurb": "Pick a list and see 10 things from our stories."
     },
     "notebook": {
       "label": "Field Notebook",
@@ -133,6 +128,13 @@
         "note": "Colors, fact cards and stamps are on the way."
       }
     }
+  },
+  "top10": {
+    "listsLabel": "Pick a list",
+    "loading": "Loading the Top 10...",
+    "error": "The Top 10 could not open right now.",
+    "empty": "No lists to show yet.",
+    "retry": "Try again"
   },
   "explore": {
     "searchLabel": "Search stories",

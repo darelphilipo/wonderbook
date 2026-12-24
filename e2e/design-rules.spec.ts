@@ -503,6 +503,7 @@ async function checkMySavesRules(page: Page): Promise<Locator> {
 /** Grids from DESIGN_SYSTEM section 8: badges, notebook colors and paper. */
 const BALANCED_GRID_SELECTORS = [
   '.trophies__grid',
+  '.top10__grid',
   '[data-notebook-colors]',
   '[data-notebook-papers]',
 ];
@@ -715,6 +716,10 @@ async function visitMainScreens(
   await visit(`story ${tag}`);
   await page.goBack();
   await expect(dialog).toBeHidden();
+
+  await page.locator('[data-tab="top10"]').first().click();
+  await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+  await visit(`Top 10 ${tag}`);
 
   await page.locator('[data-tab="notebook"]').first().click();
   await expect(page.locator('[data-notebook]')).toBeVisible();
@@ -1464,6 +1469,59 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('Top 10 follows the rules with one row of lists, two card columns on tablets and one exit in its story', async ({
+    page,
+  }, testInfo) => {
+    await page.locator('[data-tab="top10"]').first().click();
+    await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+
+    const listResult = await scan(page, '.app-shell');
+    expectCleanScreen(listResult);
+    await expectTapsClear(page, 'Top 10');
+    const layout = await page.evaluate(() => {
+      const picks = [...document.querySelectorAll<HTMLElement>('[data-top10-pick]')];
+      const cards = [...document.querySelectorAll<HTMLElement>('[data-top10-card]')];
+      return {
+        pickTops: picks.map((node) => node.getBoundingClientRect().top),
+        firstCard: cards[0].getBoundingClientRect().toJSON(),
+        secondCard: cards[1].getBoundingClientRect().toJSON(),
+      };
+    });
+    for (const top of layout.pickTops) {
+      expect(Math.abs(top - layout.pickTops[0])).toBeLessThanOrEqual(2);
+    }
+    if (testInfo.project.name === 'phone') {
+      expect(layout.secondCard.top).toBeGreaterThan(layout.firstCard.top + 20);
+      expect(Math.abs(layout.secondCard.left - layout.firstCard.left)).toBeLessThan(2);
+    } else {
+      expect(Math.abs(layout.secondCard.top - layout.firstCard.top)).toBeLessThan(2);
+      expect(layout.secondCard.left).toBeGreaterThan(layout.firstCard.left + 40);
+    }
+
+    await page
+      .locator('[data-top10-card] [data-top10-open]')
+      .first()
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const readerResult = await scan(page, '[role="dialog"]');
+    expectCleanScreen(readerResult);
+    expect
+      .soft(readerResult.exits, 'Exactly one exit in the Top 10 story')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'Top 10 story');
+    await expectExitClear(
+      page,
+      'Top 10 story',
+      '[data-reader-back]',
+      '[role="dialog"] .modal__body',
+    );
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-top10]')).toBeVisible();
   });
 
   test('Days Old activity follows the rules with one exit', async ({ page }) => {

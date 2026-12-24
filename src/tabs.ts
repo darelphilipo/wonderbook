@@ -12,7 +12,7 @@ export type TabId = (typeof TAB_IDS)[number];
 export const TAB_READY: Record<TabId, boolean> = {
   explore: true,
   sounds: true,
-  top10: false,
+  top10: true,
   notebook: true,
 };
 

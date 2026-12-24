@@ -1,0 +1,266 @@
+/* Top 10 (T8b): list buttons and ranked record cards, loaded with the tab. */
+
+.top10 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top10__hint {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  line-height: 1.4;
+}
+
+.top10__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 2px dashed var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunk);
+}
+
+.top10__error-text {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  line-height: 1.4;
+}
+
+.top10__retry {
+  min-height: var(--tap);
+  padding: 10px 18px;
+  font-size: var(--text-base);
+}
+
+/* One sideways row of list buttons on phones; every button is a 56px target. */
+.top10__lists {
+  display: flex;
+  gap: 8px;
+  margin: -7px -7px -3px;
+  padding: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.top10__lists::-webkit-scrollbar {
+  display: none;
+}
+
+.top10__list-btn {
+  flex: 0 0 auto;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  box-shadow: 0 3px 0 var(--lip-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.top10__list-btn:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.top10__list-btn:active {
+  transform: translateY(2px);
+}
+
+.top10__list-btn[aria-pressed='true'] {
+  border-color: var(--tab-dark);
+  background: color-mix(in srgb, var(--tab-light) 14%, var(--surface-card));
+  box-shadow: 0 3px 0 var(--tab-lip);
+}
+
+.top10__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top10-card {
+  min-width: 0;
+}
+
+.top10-card__open {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 160ms ease;
+}
+
+.top10-card__open:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.top10-card__open:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.top10-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+}
+
+.top10-card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.top10-card__rank {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 2px solid var(--jewel-brass-lip);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--gold-btn-light), var(--gold-btn-dark));
+  box-shadow: 0 2px 0 var(--jewel-brass-lip);
+  color: var(--ink-on-gold);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.top10-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.top10-card__what {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.top10-card__value {
+  color: var(--accent-gold-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.top10-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--accent-gold-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.top10-card__more svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  .top10 {
+    gap: 16px;
+  }
+
+  .top10__lists {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .top10__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* A lone last card keeps its normal half width and centers in its row. */
+  .top10-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
+  }
+
+  .top10-card__open {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .top10-card__rank {
+    min-width: 36px;
+    height: 36px;
+    font-size: var(--text-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top10__list-btn,
+  .top10-card__open {
+    transition: none;
+  }
+
+  .top10__list-btn:active,
+  .top10-card__open:active {
+    transform: none;
+  }
+}

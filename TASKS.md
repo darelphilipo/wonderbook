@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T8b (Top 10 Tab):** Do after T8a. Read `.autopilot/research/T8.md` first; it is the approved plan, so do not write a PLAN_REQUEST. Build the tab as one `React.lazy` component with its own CSS file, following how `SoundLab` is loaded in `App.tsx`: a row of 5 list buttons, then the 10 ranked cards of the picked list (rank number, story photo, `what`, `value`), one under another on phones and in two columns on tablets. Tapping a card opens its full story the way My Trophies does. Closing that story comes back to Top 10 on the same list and scroll place. Turn `top10` on in `src/tabs.ts` in this same run, remove the old coming-soon text, update tests that count 3 tabs, and check that 4 tabs fit at 360x740 with Extra large text. Go 3 levels deep with Back.
 - [ ] **T8c (Top 10 on Tablets):** Do after T8b. On tablets show the picked list as one sideways row of large cards, reusing the shared row fade (`useScrollFade`), with every card reachable by swipe and by keyboard, and at least 3 whole cards in view at 1024x768. Phones do not change.
 - [ ] **T4:** Move kid progress from `localStorage` to `@capacitor-community/sqlite` on Android (IndexedDB on web): read stories, favorites, stars, quiz results, badges and their dates, the reading log, and Notebook pages, cards and stamps. Story text stays in the bundled pack JSON and search stays in MiniSearch (T-SEARCH1b), so no article tables and no FTS5. On first launch, copy the old `localStorage` data in one bulk transaction and keep the old keys until the copy is checked, so no kid ever loses progress. Schema-safe migrations that never wipe data. This changes the SQLite schema, so it goes through the Complexity Gate (`/plan`) first.
 - [ ] **T5b-3a (Read Aloud Button):** Read `.autopilot/research/T5b-3.md` first. Add opt-in Android text to speech (`0.85x / 1.0x`) through a Capacitor speech plugin, with one 56px Read Aloud button in the reader bar that reads the whole story at the kid's reading level. The same button pauses it. Hide the button when no offline voice is installed. Back or closing the story stops the voice. Copy in `src/i18n/en.json`. **Complexity Gate:** the native plugin install needs `bundle-plan-context.mjs`. Playwright on phone and tablet with a fake voice: the button plays and pauses, Back stops the voice, no voice means no button. In Sound Lab (T7b), also say the animal's name before its call when a voice is there.
@@ -41,6 +40,7 @@
 
 ## Done
 
+- [x] **T8b:** Built lazy Top 10 tab (5 list buttons, 10 ranked photo cards, 1 col phone/2 tablet), same list + scroll on story close, 3-level Back, 4 tabs fit at 360 xlarge; tests pass.
 - [x] **T8a:** Added `records.ts` loader that skips broken or missing-story rows and a validator gate for 5x10 lists, order, proof text and no em dashes; tests pass.
 - [x] **T-FIX65:** Notebook colors and swipe shelves keep rings/lips inside their row; 375-389px Size and Tools stay in one row; tests pass.
 - [x] **T-FIX64:** Phone top bar is now fixed with shell top padding; both bars repaint again when lazy tabs appear and overlays close; tests pass.

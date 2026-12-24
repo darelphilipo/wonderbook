@@ -36,14 +36,20 @@ test.describe('WonderBook app shell', () => {
       ).toBeVisible();
     }
 
-    // No Empty Rooms gate: Sound Lab, Top 10 and Field Notebook only say "on
-    // the way", so a kid never gets a button into an empty room.
+    // No Empty Rooms gate: a room stays hidden until its tab flag flips.
     for (const tabId of TAB_IDS.filter((id) => !isTabReady(id))) {
+      const placeholder = copy.tabs[tabId] as {
+        card?: { badge?: string; note?: string };
+      };
       await expect(
         nav.getByRole('button', { name: copy.tabs[tabId].label }),
       ).toHaveCount(0);
-      await expect(page.getByText(copy.tabs[tabId].card.badge)).toHaveCount(0);
-      await expect(page.getByText(copy.tabs[tabId].card.note)).toHaveCount(0);
+      if (placeholder.card?.badge) {
+        await expect(page.getByText(placeholder.card.badge)).toHaveCount(0);
+      }
+      if (placeholder.card?.note) {
+        await expect(page.getByText(placeholder.card.note)).toHaveCount(0);
+      }
     }
 
     await expect(
