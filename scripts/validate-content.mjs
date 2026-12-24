@@ -66,6 +66,9 @@ const MANIFEST_PATH = path.join(ROOT, 'content', 'manifest.json');
 const SHIPPED_IDS_PATH = path.join(ROOT, 'content', 'shipped-ids.json');
 const ARTICLES_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'articles');
 const ATTRIBUTION_PATH = path.join(ARTICLES_MEDIA_DIR, 'attribution.json');
+const SOUNDS_MEDIA_DIR = path.join(ROOT, 'public', 'media', 'sounds');
+const SOUNDS_DATA_PATH = path.join(SOUNDS_MEDIA_DIR, 'sounds.json');
+const SOUNDS_ATTRIBUTION_PATH = path.join(SOUNDS_MEDIA_DIR, 'attribution.json');
 const PACKS_DIR = path.join(ROOT, 'public', 'packs');
 const I18N_PATH = path.join(ROOT, 'src', 'i18n', 'en.json');
 const WORDS_OK_PATH = path.join(ROOT, 'content', 'words-ok.txt');
@@ -75,6 +78,8 @@ const errors = [];
 const stats = {
   manifestEntries: 0,
   attributionEntries: 0,
+  soundsEntries: 0,
+  soundsAttributionEntries: 0,
   packArticles: 0,
   packsFound: 0,
 };
@@ -279,6 +284,301 @@ function checkAttributionEntry(entry, index, knownArticleIds, usedPhotos) {
     if (isNonEmptyString(entry.article)) {
       const key = `${entry.article}::${path.basename(entry.file)}`;
       usedPhotos.add(key);
+    }
+  }
+}
+
+// ------------------------------------------------------------ Sound Lab gate
+const SOUND_AUDIO_MAX_BYTES = 90 * 1024;
+const SOUND_AUDIO_OGG_MAGIC = Buffer.from('OggS');
+const SOUND_AUDIO_OPUS_MAGIC = Buffer.from('OpusHead');
+
+function normalizeMediaPath(value) {
+  return value.replace(/\\/g, '/').replace(/^\.?\//, '');
+}
+
+function checkSoundAttributionEntry(entry, index) {
+  const scope = `sounds-attribution[${index}]`;
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+    error(scope, 'entry must be an object');
+    return;
+  }
+  if (!isNonEmptyString(entry.id)) error(scope, 'missing id');
+  if (!isNonEmptyString(entry.kind) || !['audio', 'photo'].includes(entry.kind)) {
+    error(scope, 'kind must be "audio" or "photo"');
+  }
+  if (!isNonEmptyString(entry.file)) error(scope, 'missing file path');
+  if (!isNonEmptyString(entry.title)) error(scope, 'missing original title');
+  if (!isNonEmptyString(entry.author)) error(scope, 'missing author');
+  if (!isNonEmptyString(entry.license)) error(scope, 'missing license');
+  if (!isNonEmptyString(entry.source)) error(scope, 'missing source');
+  if (!isNonEmptyString(entry.sourceUrl)) error(scope, 'missing source URL');
+
+  if (
+    isNonEmptyString(entry.author) &&
+    EM_DASH_RE.test(entry.author)
+  ) {
+    error(scope, 'author contains an em dash (U+2014)');
+  }
+  if (isNonEmptyString(entry.title) && EM_DASH_RE.test(entry.title)) {
+    error(scope, 'title contains an em dash (U+2014)');
+  }
+  if (isNonEmptyString(entry.license) && !isAllowedLicense(entry.license)) {
+    error(
+      scope,
+      `license "${entry.license}" is not allowlisted (CC0 / PD / CC BY / CC BY-SA only)`,
+    );
+  }
+  if (isNonEmptyString(entry.sourceUrl) && !/^https?:\/\//i.test(entry.sourceUrl)) {
+    error(scope, 'sourceUrl must start with http:// or https://');
+  }
+  if (entry.shot !== undefined && !PHOTO_KINDS.includes(entry.shot)) {
+    error(scope, `shot must be one of ${PHOTO_KINDS.join(', ')}`);
+  }
+  const textForAi = [entry.title, entry.author, entry.source, entry.notes]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  if (AI_MEDIA_TERMS.test(textForAi)) {
+    error(scope, 'AI-generated or synthetic media is not allowed');
+  }
+
+  if (!isNonEmptyString(entry.file)) return;
+  const rel = normalizeMediaPath(entry.file);
+  const abs = path.resolve(ROOT, rel);
+  if (!rel.startsWith('public/media/sounds/') || !abs.startsWith(SOUNDS_MEDIA_DIR + path.sep)) {
+    error(scope, `file "${entry.file}" must live in public/media/sounds/`);
+    return;
+  }
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
+    error(scope, `missing media file "${entry.file}"`);
+  }
+  if (entry.kind === 'audio' && !/\.ogg$/i.test(rel)) {
+    error(scope, `audio "${entry.file}" must be a .ogg Opus file`);
+  }
+  if (entry.kind === 'photo' && !/\.webp$/i.test(rel)) {
+    error(scope, `photo "${entry.file}" must be a .webp plate`);
+  }
+}
+
+function checkSoundCredit(scope, credit) {
+  if (!credit || typeof credit !== 'object' || Array.isArray(credit)) {
+    error(scope, 'missing credit');
+    return;
+  }
+  for (const field of ['title', 'author', 'license', 'source', 'sourceUrl']) {
+    if (!isNonEmptyString(credit[field])) error(scope, `credit is missing ${field}`);
+  }
+  if (isNonEmptyString(credit.license) && !isAllowedLicense(credit.license)) {
+    error(
+      scope,
+      `credit license "${credit.license}" is not allowlisted (CC0 / PD / CC BY / CC BY-SA only)`,
+    );
+  }
+  if (isNonEmptyString(credit.sourceUrl) && !/^https?:\/\//i.test(credit.sourceUrl)) {
+    error(scope, 'credit sourceUrl must start with http:// or https://');
+  }
+  const textForAi = [credit.title, credit.author, credit.source]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  if (AI_MEDIA_TERMS.test(textForAi)) {
+    error(scope, 'credit names AI-generated or synthetic media');
+  }
+}
+
+function validateSoundLibrary(articleAttributionByFile) {
+  const soundsData = readJson(SOUNDS_DATA_PATH, 'sounds');
+  const soundAttribution = readJson(SOUNDS_ATTRIBUTION_PATH, 'sounds-attribution');
+  const soundAttributionByFile = new Map();
+  const soundAttributionFiles = new Set();
+
+  if (!Array.isArray(soundAttribution)) {
+    error('sounds-attribution', 'public/media/sounds/attribution.json must be an array');
+  } else {
+    stats.soundsAttributionEntries = soundAttribution.length;
+    soundAttribution.forEach((entry, index) => {
+      checkSoundAttributionEntry(entry, index);
+      if (!entry || !isNonEmptyString(entry.file)) return;
+      const rel = normalizeMediaPath(entry.file);
+      if (soundAttributionFiles.has(rel)) {
+        error(`sounds-attribution[${index}]`, `duplicate file "${entry.file}"`);
+      } else {
+        soundAttributionFiles.add(rel);
+        soundAttributionByFile.set(rel, entry);
+      }
+    });
+  }
+
+  if (!soundsData || typeof soundsData !== 'object' || Array.isArray(soundsData)) {
+    error('sounds', 'public/media/sounds/sounds.json must be an object');
+    return;
+  }
+  if (!Array.isArray(soundsData.sounds)) {
+    error('sounds', 'public/media/sounds/sounds.json must have a sounds array');
+    return;
+  }
+  stats.soundsEntries = soundsData.sounds.length;
+  if (soundsData.sounds.length === 0) {
+    error('sounds', 'sounds array is empty');
+  }
+
+  const seenIds = new Set();
+  soundsData.sounds.forEach((entry, index) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      error(`sounds[${index}]`, 'entry must be an object');
+      return;
+    }
+    const label = isNonEmptyString(entry.id) ? entry.id : String(index);
+    const scope = `sounds:${label}`;
+
+    if (!isNonEmptyString(entry.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id)) {
+      error(scope, 'id must be a lowercase slug');
+    } else if (seenIds.has(entry.id)) {
+      error(scope, `duplicate id "${entry.id}"`);
+    } else {
+      seenIds.add(entry.id);
+    }
+    for (const field of [
+      'animal',
+      'habitat',
+      'photo',
+      'photoAlt',
+      'audio',
+      'fact',
+      'factSource',
+    ]) {
+      if (!isNonEmptyString(entry[field])) error(scope, `missing ${field}`);
+    }
+    for (const field of ['animal', 'habitat', 'photoAlt', 'fact']) {
+      if (!isNonEmptyString(entry[field])) continue;
+      if (EM_DASH_RE.test(entry[field])) {
+        error(scope, `${field} contains an em dash (U+2014)`);
+      }
+      if (/https?:\/\/|<\/?[a-z][^>]*>/i.test(entry[field])) {
+        error(scope, `${field} must not contain links or HTML`);
+      }
+    }
+    if (
+      isNonEmptyString(entry.factSource) &&
+      !/^https?:\/\//i.test(entry.factSource)
+    ) {
+      error(scope, 'factSource must start with http:// or https://');
+    }
+    if (
+      entry.durationSec !== undefined &&
+      (typeof entry.durationSec !== 'number' ||
+        !Number.isFinite(entry.durationSec) ||
+        entry.durationSec <= 0)
+    ) {
+      error(scope, 'durationSec must be a positive number');
+    }
+
+    checkSoundCredit(scope, entry.credit);
+
+    // Audio file + its attribution record.
+    let audioRecord = null;
+    if (isNonEmptyString(entry.audio)) {
+      const rel = normalizeMediaPath(entry.audio);
+      const abs = path.resolve(ROOT, 'public', rel);
+      if (
+        !rel.startsWith('media/sounds/') ||
+        rel.includes('..') ||
+        !abs.startsWith(SOUNDS_MEDIA_DIR + path.sep)
+      ) {
+        error(scope, `audio "${entry.audio}" must live in public/media/sounds/`);
+      } else if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
+        error(scope, `missing audio file "${entry.audio}"`);
+      } else {
+        if (!/\.ogg$/i.test(rel)) {
+          error(scope, `audio "${entry.audio}" must be a .ogg Opus file`);
+        }
+        const audioBytes = fs.statSync(abs).size;
+        if (audioBytes >= SOUND_AUDIO_MAX_BYTES) {
+          error(
+            scope,
+            `audio "${entry.audio}" is ${audioBytes} bytes (must be under 90 KB)`,
+          );
+        }
+        const head = fs.readFileSync(abs).subarray(0, 256);
+        if (
+          !head.includes(SOUND_AUDIO_OGG_MAGIC) ||
+          !head.includes(SOUND_AUDIO_OPUS_MAGIC)
+        ) {
+          error(scope, `audio "${entry.audio}" must be Ogg Opus`);
+        }
+      }
+      const repoAudio = `public/${rel}`;
+      audioRecord = soundAttributionByFile.get(repoAudio) ?? null;
+      if (!audioRecord) {
+        error(scope, `missing attribution record for audio "${entry.audio}"`);
+      }
+    }
+    if (
+      entry.credit &&
+      typeof entry.credit === 'object' &&
+      !Array.isArray(entry.credit) &&
+      audioRecord
+    ) {
+      for (const field of ['title', 'author', 'license', 'source', 'sourceUrl']) {
+        if (
+          isNonEmptyString(entry.credit[field]) &&
+          isNonEmptyString(audioRecord[field]) &&
+          entry.credit[field].trim() !== audioRecord[field].trim()
+        ) {
+          error(scope, `credit ${field} does not match attribution record for audio`);
+        }
+      }
+    }
+
+    // Photo file + an attribution record in either credit list.
+    if (isNonEmptyString(entry.photo)) {
+      const rel = normalizeMediaPath(entry.photo);
+      const abs = path.resolve(ROOT, 'public', rel);
+      const allowedPhotoDir =
+        rel.startsWith('media/sounds/') || rel.startsWith('media/articles/');
+      if (
+        !allowedPhotoDir ||
+        rel.includes('..') ||
+        !abs.startsWith(path.join(ROOT, 'public', 'media') + path.sep)
+      ) {
+        error(
+          scope,
+          `photo "${entry.photo}" must live in public/media/sounds/ or public/media/articles/`,
+        );
+      } else {
+        if (!/\.webp$/i.test(rel)) {
+          error(scope, `photo "${entry.photo}" must be a .webp plate`);
+        }
+        if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
+          error(scope, `missing photo file "${entry.photo}"`);
+        } else {
+          const soundPhotoRecord = soundAttributionByFile.get(`public/${rel}`);
+          const articlePhotoRecord =
+            articleAttributionByFile.get(path.basename(rel)) ?? null;
+          const photoRecord = soundPhotoRecord ?? articlePhotoRecord;
+          if (!photoRecord) {
+            error(scope, `missing attribution record for photo "${entry.photo}"`);
+          } else if (
+            !isNonEmptyString(photoRecord.license) ||
+            !isAllowedLicense(photoRecord.license)
+          ) {
+            error(
+              scope,
+              `photo "${entry.photo}" attribution license is not allowlisted`,
+            );
+          }
+        }
+      }
+    }
+  });
+
+  // Every bundled audio/photo file in the folder must be credited.
+  if (fs.existsSync(SOUNDS_MEDIA_DIR)) {
+    for (const file of fs.readdirSync(SOUNDS_MEDIA_DIR)) {
+      if (!/\.(ogg|webp)$/i.test(file)) continue;
+      const repoFile = `public/media/sounds/${file}`;
+      if (!soundAttributionByFile.has(repoFile)) {
+        error('sounds-attribution', `media file "${repoFile}" has no attribution record`);
+      }
     }
   }
 }
@@ -1657,6 +1957,9 @@ function main() {
     }
   }
 
+  // 3b. Sound Lab clips, data and credits (T7a)
+  validateSoundLibrary(attributionByFile);
+
   // 4. Pack article field checks (public/packs/<pack>/articles.json)
   const categoryById = new Map();
   for (const [id, entry] of manifestById) {
@@ -1717,6 +2020,7 @@ function main() {
   console.log(
     `validate-content: OK (${stats.manifestEntries} manifest entries, ` +
       `${stats.attributionEntries} attribution records, ` +
+      `${stats.soundsEntries} sound clips with ${stats.soundsAttributionEntries} sound credits, ` +
       `${stats.packArticles} pack articles across ${stats.packsFound} pack(s))`,
   );
 }

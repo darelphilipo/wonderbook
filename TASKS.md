@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T7a (Sound Lab: Recordings):** Read `.autopilot/research/T7.md` and the sound rules in `CONTENT_RULES.md` first. Bundle real recordings for Blue Whale, Orca, Tiger, Cheetah, Howler Monkey, Cicada, Kookaburra and Owl (no toddler farm animals): 4 to 10 seconds each, same loudness, `.ogg` Opus, with a data file holding animal, habitat, photo, one sourced sound fact and the credit. Skip an animal when no recording passes the license rules, and never lower them. `scripts/validate-content.mjs` fails on a missing file, credit or allowed license. `npm run build` passes.
 - [ ] **T7b (Sound Lab: Tab):** Do after T7a. Build the Sound Lab tab: tiles grouped by habitat with photo, name and fact. Tap plays the sound with an animated soundwave ring (still with reduced motion), tap again stops, one sound at a time, and leaving the tab stops all sound. Load the tab with `React.lazy` so it stays out of the main JS file. Sound credits show in Parents' Corner. Copy in `src/i18n/en.json`. Dual-viewport tests.
 - [ ] **T7c (Sound Lab: Guess the Sound):** Do after T7b. A `Guess the Sound` game: play a sound, pick from 3 photo tiles, with a calm timer and no penalty for a wrong pick. Random picks follow the AGENTS random rule (no early repeats). Back closes the game first, then the tab as usual. Copy in `src/i18n/en.json`. Dual-viewport tests with a `page.goBack()` check.
 - [ ] **T8 [research]:** Build **Top 10** Record-Breakers tab: 5 curated lists (*Fastest*, *Biggest*, *Deepest*, *Hottest*, *Strangest*) where every ranked card opens its full offline article (vertical stack on Phone, horizontal record carousel on Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
@@ -43,6 +42,7 @@
 
 ## Done
 
+- [x] **T7a:** Bundled 8 real licensed animal recordings (4-10s Ogg Opus, same loudness, under 90 KB) with photos, facts, credits and a validator gate; build passes.
 - [x] **T-INK4:** Added yellow/brown colors (phone swipe row with fade, tablet 2x4, dark yellow outline) and memory-only Redo beside Undo; dual-viewport tests pass.
 - [x] **T-POLISH27c:** Fact Card Speed and Size bars now label their ends Slow/Fast and Small/Huge (14px floor), fitting at 360x740 with Extra large text on phone and tablet; tests pass.
 - [x] **T-POLISH27b:** Header level button now uses Medal (number/size/label kept), Star Collector badge has unique ShootingStar icon, header split to `AppHeader`; dual-viewport tests pass.

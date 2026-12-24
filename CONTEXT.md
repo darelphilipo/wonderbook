@@ -52,7 +52,7 @@
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
 - **Progress/Trophies:** 10/all; newest first + jewels; rest closest; lone last; unique badge icons; confetti 48; 4-in-row stamps, sr-only names, See all in head.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `AppHeader.tsx` Medal button; `LevelCard` first; honest next goal/full bar done.
-- **Content:** 69 texts; checks spelling, grounding, 18-word body, quotes, units, quizzes, photos; no em dashes.
+- **Content:** 69 texts; checks spelling, grounding, 18-word body, quotes, units, quizzes, photos, sounds; no em dashes.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt says drawing; rejects cousins; 69 tried (68x2, chicxulub 1).

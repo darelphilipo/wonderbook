@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "sounds": [
+    {
+      "id": "blue-whale",
+      "animal": "Blue Whale",
+      "habitat": "Ocean",
+      "photo": "media/articles/blue-whale.webp",
+      "photoAlt": "A long blue whale swims near the sunlit ocean surface.",
+      "audio": "media/sounds/blue-whale.ogg",
+      "durationSec": 5.61,
+      "fact": "Blue whales make some of the loudest and lowest calls in the animal kingdom.",
+      "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
+      "credit": {
+        "title": "Blue whale atlantic1.ogg",
+        "author": "NOAA",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_whale_atlantic1.ogg"
+      }
+    },
+    {
+      "id": "orca",
+      "animal": "Orca",
+      "habitat": "Ocean",
+      "photo": "media/sounds/orca.webp",
+      "photoAlt": "Two black and white orcas leap out of the blue sea.",
+      "audio": "media/sounds/orca.ogg",
+      "durationSec": 5.01,
+      "fact": "Orcas make clicks, whistles and pulsed calls to talk with each other.",
+      "factSource": "https://en.wikipedia.org/wiki/Orca",
+      "credit": {
+        "title": "Killer whale.ogg",
+        "author": "National Park Service",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Killer_whale.ogg"
+      }
+    },
+    {
+      "id": "tiger",
+      "animal": "Tiger",
+      "habitat": "Jungle",
+      "photo": "media/sounds/tiger.webp",
+      "photoAlt": "A striped orange tiger walks through tall green grass.",
+      "audio": "media/sounds/tiger.ogg",
+      "durationSec": 7.01,
+      "fact": "A tiger's roar can be heard up to 3 km away.",
+      "factSource": "https://en.wikipedia.org/wiki/Tiger",
+      "credit": {
+        "title": "439280 schots angry-tiger.wav",
+        "author": "schots",
+        "license": "CC0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav"
+      }
+    },
+    {
+      "id": "howler-monkey",
+      "animal": "Howler Monkey",
+      "habitat": "Jungle",
+      "photo": "media/sounds/howler-monkey.webp",
+      "photoAlt": "A dark howler monkey climbs across a tree branch in green leaves.",
+      "audio": "media/sounds/howler-monkey.ogg",
+      "durationSec": 5.51,
+      "fact": "Howler monkeys are among the loudest monkeys, and their howls can travel 4.8 km.",
+      "factSource": "https://en.wikipedia.org/wiki/Howler_monkey",
+      "credit": {
+        "title": "Howler monkey.ogg",
+        "author": "David O'Hara",
+        "license": "CC BY 3.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Howler_monkey.ogg"
+      }
+    },
+    {
+      "id": "cheetah",
+      "animal": "Cheetah",
+      "habitat": "Savanna",
+      "photo": "media/articles/cheetah.webp",
+      "photoAlt": "A spotted cheetah lies in tall grass with its tongue out.",
+      "audio": "media/sounds/cheetah.ogg",
+      "durationSec": 4.51,
+      "fact": "Cheetahs make chirps like birds, and some calls can be heard 2 km away.",
+      "factSource": "https://en.wikipedia.org/wiki/Cheetah",
+      "credit": {
+        "title": "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+        "author": "Smirnova D, Volodin I, Demina T, Volodina E",
+        "license": "CC BY 4.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga"
+      }
+    },
+    {
+      "id": "cicada",
+      "animal": "Cicada",
+      "habitat": "Woodland",
+      "photo": "media/sounds/cicada.webp",
+      "photoAlt": "A green and black cicada rests on a rough wooden log.",
+      "audio": "media/sounds/cicada.ogg",
+      "durationSec": 8.01,
+      "fact": "Cicadas make their loud song by clicking drum-like parts called tymbals.",
+      "factSource": "https://en.wikipedia.org/wiki/Cicada",
+      "credit": {
+        "title": "Cicadas in Greece.ogg",
+        "author": "Channel R",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cicadas_in_Greece.ogg"
+      }
+    },
+    {
+      "id": "kookaburra",
+      "animal": "Kookaburra",
+      "habitat": "Woodland",
+      "photo": "media/sounds/kookaburra.webp",
+      "photoAlt": "A cream and brown kookaburra with a big beak stands on the ground.",
+      "audio": "media/sounds/kookaburra.ogg",
+      "durationSec": 8.51,
+      "fact": "A kookaburra's laugh is a call it uses to establish its territory.",
+      "factSource": "https://en.wikipedia.org/wiki/Laughing_kookaburra",
+      "credit": {
+        "title": "LaughingKookaburra.ogg",
+        "author": "Kuco",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg"
+      }
+    },
+    {
+      "id": "owl",
+      "animal": "Owl",
+      "habitat": "Woodland",
+      "photo": "media/sounds/owl.webp",
+      "photoAlt": "A small brown and white owlet perches on a curved tree branch.",
+      "audio": "media/sounds/owl.ogg",
+      "durationSec": 4.81,
+      "fact": "Spotted owlets call mostly at dawn or just after sunset.",
+      "factSource": "https://en.wikipedia.org/wiki/Spotted_owlet",
+      "credit": {
+        "title": "Spotted owlet.ogg",
+        "author": "Shajiarikkad",
+        "license": "CC BY-SA 3.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spotted_owlet.ogg"
+      }
+    }
+  ]
+}
