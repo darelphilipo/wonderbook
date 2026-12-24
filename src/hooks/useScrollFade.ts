@@ -55,3 +55,27 @@ export function useScrollFade<T extends HTMLElement>(
 
   return { wrapRef, rowRef };
 }
+
+/**
+ * T-INK4: scroll just one item inside a sideways row fully into view. Only
+ * the row moves; the page scroll place never changes.
+ */
+export function scrollRowItemIntoView(
+  row: HTMLElement,
+  item: HTMLElement,
+  pad = 4,
+): void {
+  const rowBox = row.getBoundingClientRect();
+  const itemBox = item.getBoundingClientRect();
+  let next = row.scrollLeft;
+  if (itemBox.left < rowBox.left + pad) {
+    next -= rowBox.left + pad - itemBox.left;
+  } else if (itemBox.right > rowBox.right - pad) {
+    next += itemBox.right - (rowBox.right - pad);
+  }
+  next = Math.min(
+    Math.max(0, next),
+    Math.max(0, row.scrollWidth - row.clientWidth),
+  );
+  if (Math.abs(next - row.scrollLeft) >= 1) row.scrollLeft = next;
+}

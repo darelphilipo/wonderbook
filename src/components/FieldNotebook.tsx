@@ -13,6 +13,7 @@ import {
   markCurrentPageMigrated,
   removeNotebookPage,
   saveNotebookPage,
+  type NotebookItem,
   type NotebookStamp,
   type SavedNotebookPage,
   type SaveNotebookPageResult,
@@ -52,9 +53,9 @@ function saveStateForWrite(result: WriteResult): SaveState {
 }
 
 /**
- * T9c-1: The Field Notebook drawing page. One autosaved current page with six
- * colors, a light sketch pencil, three brush sizes, an eraser and four paper
- * tones. "New page" saves the drawing to the local IndexedDB page list and
+ * T9c-1: The Field Notebook drawing page. One autosaved current page with
+ * eight colors, a light sketch pencil, three brush sizes, an eraser and four
+ * paper tones. "New page" saves the drawing to the local IndexedDB page list and
  * hands over a blank page, so nothing is ever erased by accident.
  */
 type FieldNotebookProps = {
@@ -74,6 +75,7 @@ export function FieldNotebook({
   const [page, setPage] = useState<Page>(readPage);
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
+  const [redoStack, setRedoStack] = useState<NotebookItem[]>([]);
   const [pagesMigrated, setPagesMigrated] = useState(hasMigratedCurrentPage);
   const [entriesOpen, setEntriesOpen] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('saved');
@@ -252,6 +254,7 @@ export function FieldNotebook({
         fill: true,
         points: [point],
       };
+      setRedoStack([]);
       setPage((prev) => ({
         ...prev,
         strokes: [...prev.strokes, fillStroke],
@@ -270,6 +273,7 @@ export function FieldNotebook({
         size.width,
         size.height,
       );
+      setRedoStack([]);
       setPage((prev) => ({
         ...prev,
         strokes: [...prev.strokes, stamp],
@@ -346,6 +350,7 @@ export function FieldNotebook({
     } catch {
       // Capture was never taken; nothing to release.
     }
+    setRedoStack([]);
     setPage((prev) => ({
       ...prev,
       strokes: [...prev.strokes, draft],
@@ -374,6 +379,7 @@ export function FieldNotebook({
   const pickPaper = (value: string) => {
     playSound('tap');
     void hapticTap();
+    if (page.paper !== value) setRedoStack([]);
     setPage((prev) => (prev.paper === value ? prev : { ...prev, paper: value }));
   };
 
@@ -401,7 +407,19 @@ export function FieldNotebook({
     if (page.strokes.length === 0) return;
     playSound('tap');
     void hapticTap();
+    const removed = page.strokes[page.strokes.length - 1];
+    setRedoStack((prev) => [...prev, removed]);
     setPage((prev) => ({ ...prev, strokes: prev.strokes.slice(0, -1) }));
+  };
+
+  /** T-INK4: bring back the last undone stroke; memory only, never saved. */
+  const redo = () => {
+    if (redoStack.length === 0) return;
+    playSound('tap');
+    void hapticTap();
+    const restored = redoStack[redoStack.length - 1];
+    setRedoStack((prev) => prev.slice(0, -1));
+    setPage((prev) => ({ ...prev, strokes: [...prev.strokes, restored] }));
   };
 
   /** Save what is on the canvas as its own page; New page and Keep drawing share this. */
@@ -434,6 +452,7 @@ export function FieldNotebook({
         return;
       }
       clearPendingSave();
+      setRedoStack([]);
       setPage((prev) => ({ paper: prev.paper, strokes: [] }));
       setSaveState('saved');
       showSavedNotice();
@@ -485,6 +504,7 @@ export function FieldNotebook({
         );
         if (!usedByCard) await removeNotebookPage(saved.id);
 
+        setRedoStack([]);
         setPage({ paper: saved.paper, strokes: saved.strokes });
         setSaveState('saved');
         setEntriesOpen(false);
@@ -526,6 +546,8 @@ export function FieldNotebook({
         onPickPaper={pickPaper}
         onOpenStamps={openStamps}
         onUndo={undo}
+        onRedo={redo}
+        redoCount={redoStack.length}
         onNewPage={startNewPage}
         onOpenCard={openCard}
         onOpenEntries={openEntries}

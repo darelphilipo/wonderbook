@@ -145,17 +145,52 @@
   gap: 4px;
 }
 
-/* T-POLISH18: six color swatches fit one row at 390px; narrow phones and
-   the tablet rail show them 3 across so no swatch sits alone. */
+/* T-INK4: eight colors. Tablets show two even rows of four in the rail;
+   phones swipe one row sideways with the shared edge fade. */
 [data-notebook-colors] {
   display: grid;
-  grid-template-columns: repeat(6, var(--tap));
-  gap: 4px;
+  grid-template-columns: repeat(4, var(--tap));
+  gap: 6px;
 }
 
-@media (max-width: 379px) {
+/* Keep the shared row fade inside the wrapper so it never widens the page. */
+.shelf-scroll-wrap.notebook__colors-wrap::before,
+.shelf-scroll-wrap.notebook__colors-wrap::after {
+  top: 0;
+  bottom: 0;
+}
+
+.shelf-scroll-wrap.notebook__colors-wrap::before {
+  left: 0;
+}
+
+.shelf-scroll-wrap.notebook__colors-wrap::after {
+  right: 0;
+}
+
+@media (max-width: 899px) {
+  .notebook__field--colors {
+    flex: 1 1 100%;
+  }
+
+  .notebook__colors-wrap {
+    margin: 0 -16px;
+  }
+
   [data-notebook-colors] {
-    grid-template-columns: repeat(3, var(--tap));
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin-left: 16px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [data-notebook-colors]::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -167,7 +202,7 @@
 
 .notebook__actions--top {
   grid-area: top;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .notebook__actions--bottom {
@@ -196,6 +231,10 @@
   border-radius: 50%;
   background: var(--swatch);
   box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4);
+}
+
+.notebook__swatch[data-notebook-color='yellow'] .notebook__swatch-dot {
+  border-color: var(--ink-primary);
 }
 
 .notebook__swatch--paper .notebook__swatch-dot {
@@ -820,11 +859,6 @@
     gap: 6px;
   }
 
-  [data-notebook-colors] {
-    grid-template-columns: repeat(3, var(--tap));
-    gap: 6px;
-  }
-
   .notebook__actions {
     display: flex;
     flex: 0 0 auto;
@@ -841,11 +875,7 @@
   }
 
   .notebook__action {
-    flex: 1 1 calc(50% - 3px);
-    flex-direction: row;
-    gap: 8px;
-    padding: 10px 8px;
-    font-size: var(--text-sm);
+    flex: 1 1 0;
   }
 
   /* T-POLISH18: center the Saved line under the drawing page, not the

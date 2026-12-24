@@ -22,7 +22,7 @@ import {
   type ShelfId,
 } from '../content/shelves';
 import { copy, format } from '../i18n';
-import { useScrollFade } from '../hooks/useScrollFade';
+import { scrollRowItemIntoView, useScrollFade } from '../hooks/useScrollFade';
 import { ExploreSearch, type CategoryFilter } from './ExploreSearch';
 
 const SHELF_ICONS = {
@@ -104,20 +104,7 @@ export function ExploreControls({
     if (!isPhone || !row) return;
     const active = row.querySelector<HTMLElement>('[data-active="true"]');
     if (!active) return;
-    const rowBox = row.getBoundingClientRect();
-    const chipBox = active.getBoundingClientRect();
-    const pad = 4;
-    let next = row.scrollLeft;
-    if (chipBox.left < rowBox.left + pad) {
-      next -= rowBox.left + pad - chipBox.left;
-    } else if (chipBox.right > rowBox.right - pad) {
-      next += chipBox.right - (rowBox.right - pad);
-    }
-    next = Math.min(
-      Math.max(0, next),
-      Math.max(0, row.scrollWidth - row.clientWidth),
-    );
-    if (Math.abs(next - row.scrollLeft) >= 1) row.scrollLeft = next;
+    scrollRowItemIntoView(row, active);
   }, [
     isPhone,
     catsRef,

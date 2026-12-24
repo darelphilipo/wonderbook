@@ -26,6 +26,8 @@ type NotebookBoardProps = {
   onPickPaper: (value: string) => void;
   onOpenStamps: () => void;
   onUndo: () => void;
+  onRedo: () => void;
+  redoCount: number;
   onNewPage: () => void;
   onOpenCard: () => void;
   onOpenEntries: () => void;
@@ -48,6 +50,8 @@ export function NotebookBoard({
   onPickPaper,
   onOpenStamps,
   onUndo,
+  onRedo,
+  redoCount,
   onNewPage,
   onOpenCard,
   onOpenEntries,
@@ -91,7 +95,9 @@ export function NotebookBoard({
         />
         <NotebookActions
           strokeCount={strokeCount}
+          redoCount={redoCount}
           onUndo={onUndo}
+          onRedo={onRedo}
           onNewPage={onNewPage}
           onOpenCard={onOpenCard}
           onOpenEntries={onOpenEntries}

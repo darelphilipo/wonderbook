@@ -5,6 +5,7 @@
  * at the bottom of the left tool rail.
  */
 import {
+  ArrowClockwise,
   ArrowCounterClockwise,
   Books,
   NotePencil,
@@ -14,7 +15,9 @@ import { copy } from '../i18n';
 
 type NotebookActionsProps = {
   strokeCount: number;
+  redoCount: number;
   onUndo: () => void;
+  onRedo: () => void;
   onNewPage: () => void;
   onOpenCard: () => void;
   onOpenEntries: () => void;
@@ -22,7 +25,9 @@ type NotebookActionsProps = {
 
 export function NotebookActions({
   strokeCount,
+  redoCount,
   onUndo,
+  onRedo,
   onNewPage,
   onOpenCard,
   onOpenEntries,
@@ -46,6 +51,20 @@ export function NotebookActions({
             focusable="false"
           />
           <span>{copy.notebook.undo}</span>
+        </button>
+        <button
+          type="button"
+          className="wb-btn wb-btn--ghost notebook__action"
+          data-notebook-redo
+          disabled={redoCount === 0}
+          onClick={onRedo}
+        >
+          <ArrowClockwise
+            weight="bold"
+            aria-hidden="true"
+            focusable="false"
+          />
+          <span>{copy.notebook.redo}</span>
         </button>
         <button
           type="button"

@@ -345,6 +345,24 @@ function isCharcoalInk(pixel: number[]): boolean {
   );
 }
 
+function isYellowInk(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 232) <= 8 &&
+    Math.abs(pixel[1] - 181) <= 8 &&
+    pixel[2] <= 10
+  );
+}
+
+function isBrownInk(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 122) <= 8 &&
+    Math.abs(pixel[1] - 75) <= 8 &&
+    Math.abs(pixel[2] - 36) <= 8
+  );
+}
+
 function isCreamPaper(pixel: number[]): boolean {
   return (
     pixel.length === 4 &&
@@ -1270,11 +1288,13 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const board = page.locator('[data-notebook-board]');
     const newPage = page.locator('[data-notebook-new]');
     const undo = page.locator('[data-notebook-undo]');
+    const redo = page.locator('[data-notebook-redo]');
 
     await expect(newPage).toBeDisabled();
     await expect(undo).toBeDisabled();
+    await expect(redo).toBeDisabled();
     const looks = await Promise.all(
-      [newPage, undo].map((button) =>
+      [newPage, undo, redo].map((button) =>
         button.evaluate((node) => {
           const style = getComputedStyle(node);
           return { opacity: Number(style.opacity), shadow: style.boxShadow };
@@ -1284,6 +1304,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(looks[0].opacity).toBeLessThanOrEqual(0.6);
     expect(looks[0].shadow).toBe('none');
     expect(looks[0]).toEqual(looks[1]);
+    expect(looks[1]).toEqual(looks[2]);
 
     await drawStroke(page);
     await expect(newPage).toBeEnabled();
@@ -1291,6 +1312,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await newPage.click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '0');
     await expect(newPage).toBeDisabled();
+    await expect(redo).toBeDisabled();
   });
 
   test('blocked storage says the page was not saved', async ({ page }) => {
@@ -1524,6 +1546,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ...(await page.locator('[data-notebook-brush]').all()),
       ...(await page.locator('[data-notebook-paper-swatch]').all()),
       ...(await page.locator('[data-notebook-undo]').all()),
+      ...(await page.locator('[data-notebook-redo]').all()),
       ...(await page.locator('[data-notebook-new]').all()),
       ...(await page.locator('[data-notebook-card-open]').all()),
       ...(await page.locator('[data-notebook-entries]').all()),
@@ -1602,6 +1625,416 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .click();
     await expect(board).toHaveAttribute('data-notebook-paper', 'sky');
     await expect(sky).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('T-INK4: eight colors work in order, yellow has a dark outline and yellow and brown ink save', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+    const colorIds = [
+      'charcoal',
+      'red',
+      'orange',
+      'yellow',
+      'green',
+      'blue',
+      'purple',
+      'brown',
+    ];
+    await expect
+      .poll(() =>
+        page.locator('[data-notebook-color]').evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-notebook-color')),
+        ),
+      )
+      .toEqual(colorIds);
+    await expect(page.locator('[data-notebook-color="yellow"]')).toHaveAttribute(
+      'aria-label',
+      copy.notebook.colors.yellow,
+    );
+    await expect(page.locator('[data-notebook-color="brown"]')).toHaveAttribute(
+      'aria-label',
+      copy.notebook.colors.brown,
+    );
+
+    // The yellow dot keeps its dark outline on every paper color.
+    const yellowDot = page.locator(
+      '[data-notebook-color="yellow"] .notebook__swatch-dot',
+    );
+    const outline = () =>
+      yellowDot.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          color: style.borderTopColor,
+          width: parseFloat(style.borderTopWidth),
+        };
+      });
+    const darkOutline = await outline();
+    expect(darkOutline.width).toBeGreaterThanOrEqual(2);
+    expect(darkOutline.color).toBe('rgb(31, 26, 23)');
+    for (const paper of ['sand', 'sky', 'mint', 'cream']) {
+      await page.locator(`[data-notebook-paper-swatch="${paper}"]`).click();
+      expect(await outline(), paper).toEqual(darkOutline);
+    }
+
+    // Yellow and brown strokes save with their own colors and survive reload.
+    const board = page.locator('[data-notebook-board]');
+    await page.locator('[data-notebook-color="yellow"]').click();
+    await tapNotebookAt(page, 0.25, 0.68);
+    await page.locator('[data-notebook-color="brown"]').click();
+    await tapNotebookAt(page, 0.75, 0.68);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await waitForSaved(page);
+    const stored = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null',
+      ),
+    );
+    expect(stored.strokes.map((stroke: { color: string }) => stroke.color)).toEqual([
+      '#e8b500',
+      '#7a4b24',
+    ]);
+    await expect
+      .poll(async () => isYellowInk(await pixelAt(page, 0.25, 0.68)))
+      .toBe(true);
+    await expect
+      .poll(async () => isBrownInk(await pixelAt(page, 0.75, 0.68)))
+      .toBe(true);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect
+      .poll(async () => isYellowInk(await pixelAt(page, 0.25, 0.68)))
+      .toBe(true);
+    await expect
+      .poll(async () => isBrownInk(await pixelAt(page, 0.75, 0.68)))
+      .toBe(true);
+
+    const row = page.locator('[data-notebook-colors]');
+    if (testInfo.project.name === 'phone') {
+      // Phone: one swipeable row with no snap and the edge fade; every color
+      // is reachable at 390 and 360 and the picked color stays in view.
+      const wrap = page.locator('.notebook__colors-wrap');
+      for (const width of [390, 360]) {
+        await page.setViewportSize({
+          width,
+          height: width === 390 ? 844 : 740,
+        });
+        await expect(page.locator('[data-notebook]')).toBeVisible();
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+          ),
+        ).toBeLessThanOrEqual(1);
+        const rowStyle = await row.evaluate((node) => {
+          const style = getComputedStyle(node);
+          node.scrollLeft = 0;
+          node.dispatchEvent(new Event('scroll'));
+          return {
+            overflowX: style.overflowX,
+            snap: style.scrollSnapType,
+            scrollWidth: node.scrollWidth,
+            clientWidth: node.clientWidth,
+          };
+        });
+        expect(rowStyle.overflowX).toBe('auto');
+        expect(rowStyle.snap).toBe('none');
+        expect(rowStyle.scrollWidth).toBeGreaterThan(rowStyle.clientWidth);
+        await expect(wrap).toHaveAttribute('data-fade-right', 'true');
+        await expect(wrap).toHaveAttribute('data-fade-left', 'false');
+
+        if (width === 390) {
+          // The seventh color peeks in from the right edge.
+          const peek = await row.evaluate((node) => {
+            const rowBox = node.getBoundingClientRect();
+            const seventh = node
+              .querySelector('[data-notebook-color="purple"]')!
+              .getBoundingClientRect();
+            return {
+              left: seventh.left,
+              right: seventh.right,
+              rowLeft: rowBox.left,
+              rowRight: rowBox.right,
+            };
+          });
+          expect(peek.left).toBeGreaterThanOrEqual(peek.rowLeft);
+          expect(peek.left).toBeLessThan(peek.rowRight);
+          expect(peek.right).toBeGreaterThan(peek.rowRight);
+        }
+
+        const swatchFits = (id: string) =>
+          page.locator(`[data-notebook-color="${id}"]`).evaluate((node) => {
+            const rowNode = node.parentElement!;
+            const rowBox = rowNode.getBoundingClientRect();
+            const box = node.getBoundingClientRect();
+            return (
+              box.left >= rowBox.left - 0.5 &&
+              box.right <= rowBox.right + 0.5
+            );
+          });
+
+        for (const id of colorIds) {
+          const swatch = page.locator(`[data-notebook-color="${id}"]`);
+          await swatch.evaluate((node) => {
+            const rowNode = node.parentElement!;
+            const rowBox = rowNode.getBoundingClientRect();
+            const box = node.getBoundingClientRect();
+            if (box.left < rowBox.left) {
+              rowNode.scrollLeft -= rowBox.left - box.left + 4;
+            } else if (box.right > rowBox.right) {
+              rowNode.scrollLeft += box.right - rowBox.right + 4;
+            }
+          });
+          await expect.poll(() => swatchFits(id)).toBe(true);
+          await swatch.click();
+          await expect(swatch).toHaveAttribute('aria-pressed', 'true');
+          expect(await swatchFits(id), `${id} picked at ${width}`).toBe(true);
+        }
+        await expect(wrap).toHaveAttribute('data-fade-left', 'true');
+        await expect(wrap).toHaveAttribute('data-fade-right', 'false');
+
+        // Picking a partly hidden color from the start scrolls it fully in.
+        await row.evaluate((node) => {
+          node.scrollLeft = 0;
+          node.dispatchEvent(new Event('scroll'));
+        });
+        await page
+          .locator('[data-notebook-color="purple"]')
+          .evaluate((node) => (node as HTMLButtonElement).click());
+        await expect(
+          page.locator('[data-notebook-color="purple"]'),
+        ).toHaveAttribute('aria-pressed', 'true');
+        await expect.poll(() => swatchFits('purple')).toBe(true);
+        expect(
+          await row.evaluate((node) => node.scrollLeft),
+          `picked purple shown at ${width}`,
+        ).toBeGreaterThan(0);
+      }
+    } else {
+      // Tablet: two even rows of four, all visible without sideways scroll.
+      const colorRows = await page
+        .locator('[data-notebook-color]')
+        .evaluateAll((nodes) => {
+          const rows: number[] = [];
+          let lastY: number | null = null;
+          for (const node of nodes) {
+            const y = Math.round(node.getBoundingClientRect().y);
+            if (y !== lastY) {
+              rows.push(1);
+              lastY = y;
+            } else {
+              rows[rows.length - 1] += 1;
+            }
+          }
+          return rows;
+        });
+      expect(colorRows).toEqual([4, 4]);
+      const overflow = await row.evaluate(
+        (node) => node.scrollWidth - node.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('T-INK4: Undo 3 and Redo 3 restores the same picture and a new stroke turns Redo off', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const undo = page.locator('[data-notebook-undo]');
+    const redo = page.locator('[data-notebook-redo]');
+    const reopenNotebook = async () => {
+      await reloadSettled(page);
+      await page
+        .getByRole('navigation', { name: copy.tabs.label })
+        .getByRole('button', { name: copy.tabs.notebook.label })
+        .click();
+    };
+
+    await expect(redo).toBeDisabled();
+    await drawStroke(page);
+    await drawStroke(page);
+    await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await waitForSaved(page);
+    // Reload so the first picture is a full paint of the three strokes.
+    await reopenNotebook();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    const picture = await canvasSignature(page);
+
+    for (let index = 0; index < 3; index += 1) await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await expect(undo).toBeDisabled();
+    await expect(redo).toBeEnabled();
+
+    for (let index = 0; index < 3; index += 1) await redo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await expect(redo).toBeDisabled();
+    await waitForSaved(page);
+    // Reload again so the redone picture is a full paint too, then compare.
+    await reopenNotebook();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    expect(await canvasSignature(page)).toBe(picture);
+
+    // A new stroke clears the redo steps.
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect(redo).toBeEnabled();
+    await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await expect(redo).toBeDisabled();
+
+    // Redo steps live in memory only, so a reload clears them.
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect(redo).toBeEnabled();
+    await waitForSaved(page);
+    await reopenNotebook();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect(redo).toBeDisabled();
+    await expect(undo).toBeEnabled();
+  });
+
+  test('T-INK4: filling, changing paper, New page and Keep drawing clear Redo', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const undo = page.locator('[data-notebook-undo]');
+    const redo = page.locator('[data-notebook-redo]');
+
+    // Filling clears redo too.
+    await drawStroke(page);
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await expect(redo).toBeEnabled();
+    await page.locator('[data-notebook-fill]').click();
+    await tapNotebookAt(page, 0.5, 0.5);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(redo).toBeDisabled();
+
+    // Changing paper clears redo.
+    await drawStroke(page);
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(redo).toBeEnabled();
+    await page.locator('[data-notebook-paper-swatch="sky"]').click();
+    await expect(redo).toBeDisabled();
+
+    // New page clears redo.
+    await drawStroke(page);
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(redo).toBeEnabled();
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    await expect(redo).toBeDisabled();
+
+    // Keep drawing clears redo.
+    await drawStroke(page);
+    await drawStroke(page);
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(redo).toBeEnabled();
+    await page.locator('[data-notebook-entries]').click();
+    const entries = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entries).toBeVisible();
+    await page.locator('[data-entry-drawing-open]').first().click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+    await expect(viewer).toHaveCount(0);
+    await expect(entries).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(redo).toBeDisabled();
+  });
+
+  test('T-INK4: Undo, Redo and New page fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone text size check');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.preferences.v1') !== null) {
+        return;
+      }
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {},
+          celebrated: ['first-story', 'first-drawing', 'first-card'],
+        }),
+      );
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+
+    const fit = await page
+      .locator('[data-notebook-actions-top] .notebook__action')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          const label = node.querySelector('span')!;
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          return {
+            text: label.textContent?.trim() ?? '',
+            top: box.top,
+            left: box.left,
+            right: box.right,
+            width: box.width,
+            height: box.height,
+            lines: range.getClientRects().length,
+            clipped: label.scrollWidth > label.clientWidth + 1,
+          };
+        }),
+      );
+    expect(fit.map((button) => button.text)).toEqual([
+      copy.notebook.undo,
+      copy.notebook.redo,
+      copy.notebook.newPage,
+    ]);
+    for (const button of fit) {
+      expect(button.lines, button.text).toBe(1);
+      expect(button.clipped, button.text).toBe(false);
+      expect(button.width, button.text).toBeGreaterThanOrEqual(56);
+      expect(button.height, button.text).toBeGreaterThanOrEqual(56);
+      expect(button.left, button.text).toBeGreaterThanOrEqual(0);
+      expect(button.right, button.text).toBeLessThanOrEqual(360.5);
+    }
+    expect(fit[0].top).toBe(fit[1].top);
+    expect(fit[1].top).toBe(fit[2].top);
   });
 
   test('tool groups show short 14px labels above their buttons', async ({
@@ -1689,17 +2122,18 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(c.height).toBeGreaterThanOrEqual(260);
       expect(c.height).toBeLessThanOrEqual(v.height * 0.55);
       expect(t.height).toBeLessThanOrEqual(380);
-      // T-STAMP1: the four actions sit in two rows (Undo + New page,
+      // T-INK4: the five actions sit in two rows (Undo + Redo + New page,
       // then Fact card and My saves).
       const actionYs = await page
         .locator('.notebook__action')
         .evaluateAll((nodes) =>
           nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
         );
-      expect(actionYs).toHaveLength(4);
+      expect(actionYs).toHaveLength(5);
       expect(actionYs[0]).toBe(actionYs[1]);
-      expect(actionYs[2]).toBe(actionYs[3]);
-      expect(actionYs[2]).toBeGreaterThan(actionYs[0]);
+      expect(actionYs[1]).toBe(actionYs[2]);
+      expect(actionYs[3]).toBe(actionYs[4]);
+      expect(actionYs[3]).toBeGreaterThan(actionYs[0]);
     } else {
       // Tablet: tools sit in a left rail, canvas fills the rest.
       expect(t.x + t.width).toBeLessThanOrEqual(c.x + 1);
@@ -1814,34 +2248,35 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect((await actionLines()).every((count) => count === 1)).toBe(true);
 
     if (testInfo.project.name === 'phone') {
-      // 390px keeps all six colors on one row and Saved at the Color row end.
-      expect(await colorRows()).toEqual([6]);
+      // T-INK4: 390px shows all eight colors in one swipeable row and Saved
+      // at the Color row end.
+      expect(await colorRows()).toEqual([8]);
       await expectSavedInColorRow('390x844');
 
-      // 360px wraps them 3 across, never leaving one color alone.
+      // 360px keeps the same one-row swipeable strip.
       await page.setViewportSize({ width: 360, height: 740 });
-      expect(await colorRows()).toEqual([3, 3]);
+      expect(await colorRows()).toEqual([8]);
       expect((await actionLines()).every((count) => count === 1)).toBe(true);
       await expectSavedInColorRow('360x740');
     } else {
-      // Tablet centers the Saved line under the canvas and shows the six
-      // colors 3 across (two even rows).
+      // Tablet centers the Saved line under the canvas and shows the eight
+      // colors as two even rows of four.
       expect(await savedCentered()).toBeLessThanOrEqual(2);
-      expect(await colorRows()).toEqual([3, 3]);
+      expect(await colorRows()).toEqual([4, 4]);
     }
 
     const rows = await colorRows();
-    expect(rows.reduce((sum, count) => sum + count, 0)).toBe(6);
+    expect(rows.reduce((sum, count) => sum + count, 0)).toBe(8);
     expect(rows.every((count) => count > 1)).toBe(true);
   });
 
-  test('Undo + New page sit above the page and phone tools clear the bottom bar (T-FIX60)', async ({
+  test('Undo + Redo + New page sit above the page and phone tools clear the bottom bar (T-FIX60)', async ({
     page,
   }, testInfo) => {
     await openNotebook(page);
 
     if (testInfo.project.name !== 'phone') {
-      // Tablet keeps the left tool rail with Undo and New page inside it.
+      // Tablet keeps the left tool rail with Undo, Redo and New page inside it.
       const canvasBox = await page
         .locator('[data-notebook-canvas]')
         .boundingBox();
@@ -1885,6 +2320,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         tabbar,
         topActions,
         undo,
+        redo,
         newPage,
         canvas,
         colors,
@@ -1900,6 +2336,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           box('.tabbar'),
           box('[data-notebook-actions-top]'),
           box('[data-notebook-undo]'),
+          box('[data-notebook-redo]'),
           box('[data-notebook-new]'),
           box('[data-notebook-canvas]'),
           box('[data-notebook-colors]'),
@@ -1916,9 +2353,14 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(scrollY).toBe(0);
       const barTop = tabbar.top;
 
-      // Undo and New page share one row right above the page.
+      // Undo, Redo and New page share one row right above the page.
       expect(undo.top).toBe(newPage.top);
+      expect(redo.top).toBe(newPage.top);
+      expect(undo.width).toBeGreaterThanOrEqual(56);
+      expect(redo.width).toBeGreaterThanOrEqual(56);
+      expect(newPage.width).toBeGreaterThanOrEqual(56);
       expect(undo.height).toBeGreaterThanOrEqual(56);
+      expect(redo.height).toBeGreaterThanOrEqual(56);
       expect(newPage.height).toBeGreaterThanOrEqual(56);
       expect(topActions.top).toBeGreaterThanOrEqual(0);
       expect(topActions.bottom).toBeLessThanOrEqual(barTop);
@@ -2034,7 +2476,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await notebookTab.click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     const icons = page.locator('.notebook__action svg');
-    await expect(icons).toHaveCount(4);
+    await expect(icons).toHaveCount(5);
     for (const icon of await icons.all()) {
       const box = await icon.boundingBox();
       expect(box).not.toBeNull();

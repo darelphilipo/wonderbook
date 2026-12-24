@@ -4,12 +4,17 @@
  * draws it and reports taps back. T-FIX60 keeps the action buttons in
  * `NotebookActions`.
  */
-import type { CSSProperties } from 'react';
+import { useLayoutEffect, type CSSProperties } from 'react';
 import { Eraser, PaintBucket, Stamp } from '@phosphor-icons/react';
 import {
   articleThumbSrc,
   STARTER_ARTICLES,
 } from '../content/explore';
+import { usePhoneLayout } from '../hooks/usePhoneLayout';
+import {
+  scrollRowItemIntoView,
+  useScrollFade,
+} from '../hooks/useScrollFade';
 import { copy } from '../i18n';
 import { PAPERS, type PaperId } from '../storage/notebookDraft';
 import { SKETCH_INK } from './notebookCanvas';
@@ -26,10 +31,12 @@ export type Tool =
 export const COLORS = [
   { id: 'charcoal', value: '#2b2118' },
   { id: 'red', value: '#c81d3a' },
-  { id: 'blue', value: '#1d4ed8' },
-  { id: 'green', value: '#15803d' },
   { id: 'orange', value: '#d9531e' },
+  { id: 'yellow', value: '#e8b500' },
+  { id: 'green', value: '#15803d' },
+  { id: 'blue', value: '#1d4ed8' },
   { id: 'purple', value: '#6d28d9' },
+  { id: 'brown', value: '#7a4b24' },
 ] as const;
 
 export type ColorId = (typeof COLORS)[number]['id'];
@@ -78,6 +85,24 @@ export function NotebookTools({
       ? STARTER_ARTICLES.find((article) => article.id === pickedStamp) ?? null
       : null;
 
+  // T-INK4: on phones the eight colors share one sideways row with the shared
+  // edge fade; the picked swatch scrolls fully into view.
+  const isPhone = usePhoneLayout();
+  const { wrapRef: colorsWrapRef, rowRef: colorsRowRef } =
+    useScrollFade<HTMLDivElement>(isPhone, [color]);
+
+  useLayoutEffect(() => {
+    const row = colorsRowRef.current;
+    if (!isPhone || !row) return;
+    const activeId = COLORS.find((entry) => entry.value === color)?.id;
+    if (!activeId) return;
+    const active = row.querySelector<HTMLElement>(
+      `[data-notebook-color="${activeId}"]`,
+    );
+    if (!active) return;
+    scrollRowItemIntoView(row, active);
+  }, [isPhone, color, colorsRowRef]);
+
   return (
     <div
       className="notebook__rail"
@@ -85,35 +110,43 @@ export function NotebookTools({
       aria-label={copy.notebook.toolsLabel}
       data-notebook-tools
     >
-      <div className="notebook__field">
+      <div className="notebook__field notebook__field--colors">
         <span className="notebook__label">{copy.notebook.groupColor}</span>
         <div
-          className="notebook__group"
-          role="group"
-          aria-label={copy.notebook.colorsLabel}
-          data-notebook-colors
+          className="shelf-scroll-wrap notebook__colors-wrap"
+          ref={colorsWrapRef}
+          data-fade-left="false"
+          data-fade-right="false"
         >
-          {COLORS.map((entry) => {
-            const isActive =
-              tool !== 'eraser' &&
-              tool !== 'sketch' &&
-              tool !== 'stamp' &&
-              color === entry.value;
-            return (
-              <button
-                key={entry.id}
-                type="button"
-                className="notebook__swatch wb-btn wb-btn--ghost"
-                style={{ '--swatch': entry.value } as CSSProperties}
-                data-notebook-color={entry.id}
-                aria-pressed={isActive}
-                aria-label={copy.notebook.colors[entry.id as ColorId]}
-                onClick={() => onPickColor(entry.value)}
-              >
-                <span className="notebook__swatch-dot" aria-hidden="true" />
-              </button>
-            );
-          })}
+          <div
+            className="notebook__group"
+            role="group"
+            aria-label={copy.notebook.colorsLabel}
+            data-notebook-colors
+            ref={colorsRowRef}
+          >
+            {COLORS.map((entry) => {
+              const isActive =
+                tool !== 'eraser' &&
+                tool !== 'sketch' &&
+                tool !== 'stamp' &&
+                color === entry.value;
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className="notebook__swatch wb-btn wb-btn--ghost"
+                  style={{ '--swatch': entry.value } as CSSProperties}
+                  data-notebook-color={entry.id}
+                  aria-pressed={isActive}
+                  aria-label={copy.notebook.colors[entry.id as ColorId]}
+                  onClick={() => onPickColor(entry.value)}
+                >
+                  <span className="notebook__swatch-dot" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

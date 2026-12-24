@@ -495,6 +495,7 @@
     "paperSky": "Sky",
     "paperMint": "Mint",
     "undo": "Undo",
+    "redo": "Redo",
     "newPage": "New page",
     "savedToSaves": "Saved to My saves",
     "savedOpen": "Open",
@@ -555,10 +556,12 @@
     "colors": {
       "charcoal": "Charcoal",
       "red": "Red",
-      "blue": "Blue",
-      "green": "Green",
       "orange": "Orange",
-      "purple": "Purple"
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "purple": "Purple",
+      "brown": "Brown"
     }
   },
   "discovery": {
