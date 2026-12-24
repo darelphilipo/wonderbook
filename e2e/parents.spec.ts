@@ -121,6 +121,56 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
   });
 
+  test('Hand to Kid and a local data reset both land at the top of the page (T-POLISH25)', async ({
+    page,
+  }, testInfo) => {
+    const sizes =
+      testInfo.project.name === 'phone'
+        ? [
+            { width: 390, height: 844 },
+            { width: 360, height: 740 },
+          ]
+        : [{ width: 1024, height: 768 }];
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      await page.goto('/');
+      await page.evaluate(() => window.localStorage.clear());
+      await page.goto('/?setup=1');
+      await expect(page.locator('[data-parent-setup]')).toBeVisible();
+
+      // The tall setup screen must scroll down to reach Hand to Kid.
+      const cta = page.getByRole('button', { name: copy.setup.cta });
+      await cta.scrollIntoViewIfNeeded();
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      await cta.click();
+      await expect(
+        page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+      ).toBeVisible();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+      // Reset from a scrolled Explore page returns to Setup at scroll 0.
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            window.scrollTo(
+              0,
+              Math.min(
+                320,
+                document.documentElement.scrollHeight - window.innerHeight,
+              ),
+            );
+            return window.scrollY;
+          }),
+        )
+        .toBeGreaterThan(0);
+      await unlockParents(page);
+      await page.locator('[data-parents-reset-button]').click();
+      await page.locator('[data-parents-reset-confirm-button]').click();
+      await expect(page.locator('[data-parent-setup]')).toBeVisible();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    }
+  });
+
   test('grown-ups can pick a bigger text size that scales kid mode', async ({
     page,
   }) => {

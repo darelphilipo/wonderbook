@@ -409,6 +409,53 @@ test.describe('WonderBook explore feature', () => {
     await expect(trigger).toHaveAttribute('data-level', '1');
   });
 
+  test('WonderBook name stays whole in the header at 360px with every text size (T-POLISH25)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone header width only');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    for (const textSize of ['regular', 'large', 'xlarge'] as const) {
+      await page.evaluate((size) => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: size,
+            setupComplete: true,
+          }),
+        );
+      }, textSize);
+      await page.reload();
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-text-size',
+        textSize,
+      );
+      const name = page.locator('.wordmark__name');
+      await expect(name).toHaveText(copy.app.name);
+      const measured = await name.evaluate((node) => {
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        const star = document
+          .querySelector('[data-trophies-trigger]')!
+          .getBoundingClientRect();
+        return {
+          fontSize: style.fontSize,
+          scrollWidth: node.scrollWidth,
+          clientWidth: node.clientWidth,
+          gap: star.left - box.right,
+        };
+      });
+      // Below 390px the app name keeps its Regular 19px logo size.
+      expect(measured.fontSize).toBe('19px');
+      expect(measured.scrollWidth).toBeLessThanOrEqual(
+        measured.clientWidth + 1,
+      );
+      expect(measured.gap).toBeGreaterThanOrEqual(5.5);
+    }
+  });
+
   test('Dinosaurs shelf opens all its stories and a dinosaur story on phone and tablet', async ({
     page,
   }) => {
@@ -5853,6 +5900,75 @@ test.describe('WonderBook explore feature', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollPlace);
   });
 
+  test('every shelf chip scrolls fully into view on a tap and on a Space Expert jump at 390 and 360 (T-POLISH25)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone chip row only');
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.favorites.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 360, height: 740 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto('/');
+      const shelf = page.locator('[data-explore-shelf]');
+      const row = shelf.locator('.shelf__cats');
+      await expect(row).toBeVisible();
+
+      // The chip row no longer snaps, while Picked for you keeps its snap.
+      await expect
+        .poll(() =>
+          row.evaluate((node) => getComputedStyle(node).scrollSnapType),
+        )
+        .toBe('none');
+      await expect
+        .poll(() =>
+          shelf
+            .locator('.shelf-trail__list')
+            .evaluate((node) => getComputedStyle(node).scrollSnapType),
+        )
+        .toBe('x mandatory');
+
+      const chipFits = (category: string) =>
+        row.evaluate((node, id) => {
+          const chip = node.querySelector<HTMLElement>(
+            `.shelf-cat[data-category="${id}"]`,
+          );
+          if (!chip) return false;
+          const rowBox = node.getBoundingClientRect();
+          const chipBox = chip.getBoundingClientRect();
+          return (
+            chip.getAttribute('data-active') === 'true' &&
+            chipBox.left >= rowBox.left - 0.5 &&
+            chipBox.right <= rowBox.right + 0.5
+          );
+        }, category);
+
+      for (const category of ['all', ...EXPLORE_CATEGORIES]) {
+        // Trigger the chip handler directly so Playwright never scrolls the
+        // row for us; the picked chip must be brought fully into view.
+        await row
+          .locator(`[data-category="${category}"]`)
+          .evaluate((node) => (node as HTMLElement).click());
+        await expect.poll(() => chipFits(category)).toBe(true);
+      }
+
+      // Space Expert in My Trophies reopens Explore on the Space shelf.
+      await page.locator('[data-trophies-trigger]').click();
+      const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+      await expect(trophies).toBeVisible();
+      await trophies.locator('[data-trophy-open="space-expert"]').click();
+      await expect(shelf).toBeVisible();
+      await expect.poll(() => chipFits('space')).toBe(true);
+    }
+  });
+
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
     page,
   }, testInfo) => {
@@ -9508,6 +9624,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       quizFrame!.x + quizFrame!.width + 1,
     );
     const retry = quiz.locator('[data-quiz-retry]');
+    await expect(retry).toContainText(copy.explore.quizTryAgain);
     const retryBox = await retry.boundingBox();
     expect(retryBox).not.toBeNull();
     expect(retryBox!.height).toBeGreaterThanOrEqual(56);
@@ -9756,7 +9873,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(reader).toBeHidden();
   });
 
-  test('Try again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
+  test('Play again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
     page,
   }, testInfo) => {
     const whale = FULL_STORIES.find(

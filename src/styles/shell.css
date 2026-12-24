@@ -93,6 +93,15 @@
   text-overflow: ellipsis;
 }
 
+/* T-POLISH25: the app name is a logo, so below 390px it keeps its Regular
+   19px size whatever root text setting is chosen and never clips its last
+   letter beside the three header buttons. */
+@media (max-width: 389px) {
+  .wordmark__name {
+    font-size: 19px; /* token-ok: logo keeps Regular size below 390px */
+  }
+}
+
 /* Kid sound switch + low-contrast grown-up lock, both 56px targets. */
 .topbar__actions {
   display: flex;

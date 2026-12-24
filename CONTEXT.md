@@ -34,16 +34,16 @@
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back).
 - **Photo Lightbox:** Hero/extra tap zooms (2.5x/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
-- **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; order held per start, unread-first; phone favorites last until a heart; plain `Read story`.
-- **Small phones (<360px):** hides name; icon-only Surprise me; 6px gap at 360+; compact Discovery.
-- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px photo caption; 18px chunk gap; photos 2 even, 1 ≤420px; flip/swap; read cards; plain size_it_up fact; stamp.
+- **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; unread-first order; favorites last until a heart; `Read story`; chips no snap.
+- **Small phones (<360px):** hides name; icon-only Surprise me; 6px gap at 360+; Discovery compact; logo 19px <390; setup/reset top.
+- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px chunk gap; photos 2 even, 1 ≤420px; flip/swap; read cards; size_it_up fact; stamp.
 - **Read Stamp:** `Read` check keeps card color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name only same-shelf/linked stories; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
-- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex.
+- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; `Play again`; star on 3 + Rex.
 - **Notebook:** autosave 200/300; phone Undo+New above 35vh page; Saved row placement per viewport; saves check cards.
-- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools/Actions/SavedNotice.tsx`, `useNotebookCanvas`/`useSavedNotice`; FieldNotebook lazy.
+- **Notebook parts:** `notebookCanvas.ts`, `NotebookTools/Actions/SavedNotice.tsx`, `useNotebookCanvas`/`useSavedNotice`; FieldNotebook lazy.
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet (even one); empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (+ optional PIN) -> *Hand to Kid*; gate PIN/sum, 30s rest, prefs/log/timer/credits/privacy/reset; policy popups 1 pinned X.

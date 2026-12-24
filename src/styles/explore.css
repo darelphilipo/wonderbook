@@ -204,7 +204,9 @@
   margin: 0 -2px;
   padding: 0 2px 4px;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
+  /* T-POLISH25: no snap on the chip row, so bringing the picked chip into
+     view is never pulled back past the row edge. Picked for you keeps its
+     own scroll snap. */
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -231,7 +233,6 @@
   gap: 8px;
   min-height: var(--tap);
   padding: 8px 10px;
-  scroll-snap-align: start;
   /* Quiet 1.5px edge so only the chosen subject reads as the raised tile. */
   border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);

@@ -3,6 +3,7 @@ import {
   lazy,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -114,6 +115,15 @@ export default function App() {
   const [celebrationQueue, setCelebrationQueue] = useState<Celebration[]>([]);
   const celebrationCheckRef = useRef(0);
   const announcedCelebrationsRef = useRef<Set<string>>(new Set());
+  const wasSetupCompleteRef = useRef(preferences.setupComplete);
+
+  // T-POLISH25: swapping between the tall grown-up setup and Kid Mode keeps
+  // the old window scroll place, so each new screen always starts at the top.
+  useLayoutEffect(() => {
+    if (wasSetupCompleteRef.current === preferences.setupComplete) return;
+    wasSetupCompleteRef.current = preferences.setupComplete;
+    window.scrollTo(0, 0);
+  }, [preferences.setupComplete]);
 
   // Check local progress for uncelebrated earned badges and levels without
   // blocking the current screen or saving badge dates yet. A newer check
