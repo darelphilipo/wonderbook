@@ -43,7 +43,7 @@
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; retry; star on 3 + Rex.
 - **Notebook:** autosave 200/300; phone Undo+New above 35vh page; Saved row placement per viewport; saves check cards.
-- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools/Actions/SavedNotice.tsx`; state.
+- **Notebook parts:** `notebookCanvas.ts` (draw/fill/thumb), `NotebookTools/Actions/SavedNotice.tsx`, `useNotebookCanvas`/`useSavedNotice`; FieldNotebook lazy.
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet (even one); empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (+ optional PIN) -> *Hand to Kid*; gate PIN/sum, 30s rest, prefs/log/timer/credits/privacy/reset; policy popups 1 pinned X.

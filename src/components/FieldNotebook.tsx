@@ -35,11 +35,11 @@ import {
   NotebookTools,
   type Tool,
 } from './NotebookTools';
+import { useNotebookCanvas } from '../hooks/useNotebookCanvas';
+import { useSavedNotice } from '../hooks/useSavedNotice';
 import {
   drawStroke,
   makeThumbnail,
-  paintPage,
-  pixelRatio,
   SKETCH_INK,
   toPixels,
   type Page,
@@ -50,9 +50,6 @@ import {
 /** Wait until the finger lifts and pauses before writing the page. */
 const SAVE_DELAY_MS = 350;
 
-/** T-POLISH13: how long the "Saved to My saves" note stays near the canvas. */
-const SAVED_NOTICE_MS = 6000;
-
 const ERASER_WIDTH = 26;
 
 type SaveState = 'saved' | 'saving' | 'error' | 'full';
@@ -61,8 +58,6 @@ type SaveState = 'saved' | 'saving' | 'error' | 'full';
 function saveStateForWrite(result: WriteResult): SaveState {
   return result === 'ok' ? 'saved' : 'error';
 }
-
-type Size = { width: number; height: number };
 
 /**
  * T9c-1: The Field Notebook drawing page. One autosaved current page with six
@@ -93,10 +88,11 @@ export function FieldNotebook({
   const [cardSaved, setCardSaved] = useState(false);
   const [cardPreview, setCardPreview] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('saved');
-  const [savedNotice, setSavedNotice] = useState(false);
-  const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { savedNotice, showSavedNotice, clearSavedNotice } =
+    useSavedNotice(celebrationOpen);
+  const { canvasRef, size, drawLive } = useNotebookCanvas(page);
+
   const lastBrushRef = useRef<'thin' | 'medium' | 'thick'>('medium');
   const draftRef = useRef<Stroke | null>(null);
   const firstSaveRef = useRef(true);
@@ -106,87 +102,6 @@ export function FieldNotebook({
   const saveTimerRef = useRef<number | null>(null);
   const migratingRef = useRef(false);
   const savingPageRef = useRef(false);
-  const savedNoticeTimerRef = useRef<number | null>(null);
-  const savedNoticePendingRef = useRef(false);
-  const celebrationOpenRef = useRef(celebrationOpen);
-  /** T-FIX42: what the canvas shows now, so one added stroke draws on top. */
-  const paintedRef = useRef<{
-    width: number;
-    height: number;
-    pixelWidth: number;
-    pixelHeight: number;
-    paper: string;
-    strokes: Stroke[];
-  } | null>(null);
-  const fullPaintCountRef = useRef(0);
-  const fillRunCountRef = useRef(0);
-
-  /** Hide the "Saved to My saves" note and drop its timer. */
-  const clearSavedNotice = useCallback(() => {
-    savedNoticePendingRef.current = false;
-    if (savedNoticeTimerRef.current !== null) {
-      window.clearTimeout(savedNoticeTimerRef.current);
-      savedNoticeTimerRef.current = null;
-    }
-    setSavedNotice(false);
-  }, []);
-
-  /** Start the full 6 seconds again for the saved note. */
-  const armSavedNoticeTimer = useCallback(() => {
-    if (savedNoticeTimerRef.current !== null) {
-      window.clearTimeout(savedNoticeTimerRef.current);
-    }
-    savedNoticeTimerRef.current = window.setTimeout(() => {
-      savedNoticeTimerRef.current = null;
-      savedNoticePendingRef.current = false;
-      setSavedNotice(false);
-    }, SAVED_NOTICE_MS);
-  }, []);
-
-  /** T-POLISH13: tell the kid where the drawing went, then let it fade away. */
-  const showSavedNotice = useCallback(() => {
-    savedNoticePendingRef.current = true;
-    // T-FIX59: the First Drawing card takes the same phone spot, so the saved
-    // note waits and then gets its full 6 seconds after the card closes.
-    if (celebrationOpenRef.current) {
-      if (savedNoticeTimerRef.current !== null) {
-        window.clearTimeout(savedNoticeTimerRef.current);
-        savedNoticeTimerRef.current = null;
-      }
-      setSavedNotice(false);
-      return;
-    }
-    setSavedNotice(true);
-    armSavedNoticeTimer();
-  }, [armSavedNoticeTimer]);
-
-  // T-FIX59: pause the saved note while a celebration card is open and start
-  // its full time again once the card closes.
-  useEffect(() => {
-    celebrationOpenRef.current = celebrationOpen;
-    if (celebrationOpen) {
-      if (savedNoticeTimerRef.current !== null) {
-        window.clearTimeout(savedNoticeTimerRef.current);
-        savedNoticeTimerRef.current = null;
-      }
-      setSavedNotice(false);
-      return;
-    }
-    if (savedNoticePendingRef.current) {
-      setSavedNotice(true);
-      armSavedNoticeTimer();
-    }
-  }, [celebrationOpen, armSavedNoticeTimer]);
-
-  useEffect(
-    () => () => {
-      if (savedNoticeTimerRef.current !== null) {
-        window.clearTimeout(savedNoticeTimerRef.current);
-        savedNoticeTimerRef.current = null;
-      }
-    },
-    [],
-  );
 
   // T-FIX59: leaving the Notebook always clears the active drawing flag.
   useEffect(
@@ -254,88 +169,6 @@ export function FieldNotebook({
     };
   }, [flushPendingSave]);
 
-  // Track the CSS box so the bitmap stays sharp on every screen size.
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const measure = () => {
-      const rect = canvas.getBoundingClientRect();
-      setSize((prev) =>
-        Math.abs(prev.width - rect.width) < 1 &&
-        Math.abs(prev.height - rect.height) < 1
-          ? prev
-          : { width: rect.width, height: rect.height },
-      );
-    };
-
-    measure();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(canvas);
-    return () => observer.disconnect();
-  }, []);
-
-  // Repaint the whole page when the paper or canvas size changes, Undo or a
-  // saved page loads; when one stroke was added at the end, draw just that
-  // stroke on top so earlier fills do not run again (T-FIX42).
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || size.width === 0 || size.height === 0) return;
-
-    const ratio = pixelRatio();
-    const pixelWidth = Math.round(size.width * ratio);
-    const pixelHeight = Math.round(size.height * ratio);
-    const resized = canvas.width !== pixelWidth || canvas.height !== pixelHeight;
-    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
-    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const previous = paintedRef.current;
-    const onlyAddedOne =
-      !resized &&
-      previous !== null &&
-      previous.width === size.width &&
-      previous.height === size.height &&
-      previous.pixelWidth === pixelWidth &&
-      previous.pixelHeight === pixelHeight &&
-      previous.paper === page.paper &&
-      page.strokes.length === previous.strokes.length + 1 &&
-      previous.strokes.every((stroke, index) => page.strokes[index] === stroke);
-
-    const countFill = () => {
-      fillRunCountRef.current += 1;
-    };
-
-    if (onlyAddedOne) {
-      drawStroke(
-        ctx,
-        size.width,
-        size.height,
-        page.strokes[page.strokes.length - 1],
-        page.paper,
-        countFill,
-      );
-    } else {
-      fullPaintCountRef.current += 1;
-      paintPage(ctx, size.width, size.height, page, countFill);
-    }
-
-    paintedRef.current = {
-      width: size.width,
-      height: size.height,
-      pixelWidth,
-      pixelHeight,
-      paper: page.paper,
-      strokes: page.strokes,
-    };
-    canvas.dataset.notebookPaints = String(fullPaintCountRef.current);
-    canvas.dataset.notebookFills = String(fillRunCountRef.current);
-  }, [page, size]);
-
   // First run copies the old autosaved page into the saved pages list once.
   useEffect(() => {
     if (pagesMigrated || migratingRef.current) return;
@@ -362,16 +195,6 @@ export function FieldNotebook({
       }
     });
   }, [pagesMigrated, size.height, size.width]);
-
-  const drawLive = useCallback((draw: (ctx: CanvasRenderingContext2D) => void) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const ratio = pixelRatio();
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw(ctx);
-  }, []);
 
   const activeStroke = (): Pick<Stroke, 'color' | 'width' | 'erase'> => {
     if (tool === 'eraser') {

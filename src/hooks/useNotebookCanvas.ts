@@ -1,0 +1,125 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  drawStroke,
+  paintPage,
+  pixelRatio,
+  type Page,
+  type Stroke,
+} from '../components/notebookCanvas';
+
+type Size = { width: number; height: number };
+
+/**
+ * T9c-4b-1: the Field Notebook canvas bitmap, its size tracking and the paint
+ * pass. When one stroke was added at the end, draw just that stroke on top so
+ * earlier fills do not run again (T-FIX42).
+ */
+export function useNotebookCanvas(page: Page) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [size, setSize] = useState<Size>({ width: 0, height: 0 });
+  /** T-FIX42: what the canvas shows now, so one added stroke draws on top. */
+  const paintedRef = useRef<{
+    width: number;
+    height: number;
+    pixelWidth: number;
+    pixelHeight: number;
+    paper: string;
+    strokes: Stroke[];
+  } | null>(null);
+  const fullPaintCountRef = useRef(0);
+  const fillRunCountRef = useRef(0);
+
+  // Track the CSS box so the bitmap stays sharp on every screen size.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const measure = () => {
+      const rect = canvas.getBoundingClientRect();
+      setSize((prev) =>
+        Math.abs(prev.width - rect.width) < 1 &&
+        Math.abs(prev.height - rect.height) < 1
+          ? prev
+          : { width: rect.width, height: rect.height },
+      );
+    };
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
+  // Repaint the whole page when the paper or canvas size changes, Undo or a
+  // saved page loads; when one stroke was added at the end, draw just that
+  // stroke on top so earlier fills do not run again (T-FIX42).
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || size.width === 0 || size.height === 0) return;
+
+    const ratio = pixelRatio();
+    const pixelWidth = Math.round(size.width * ratio);
+    const pixelHeight = Math.round(size.height * ratio);
+    const resized = canvas.width !== pixelWidth || canvas.height !== pixelHeight;
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const previous = paintedRef.current;
+    const onlyAddedOne =
+      !resized &&
+      previous !== null &&
+      previous.width === size.width &&
+      previous.height === size.height &&
+      previous.pixelWidth === pixelWidth &&
+      previous.pixelHeight === pixelHeight &&
+      previous.paper === page.paper &&
+      page.strokes.length === previous.strokes.length + 1 &&
+      previous.strokes.every((stroke, index) => page.strokes[index] === stroke);
+
+    const countFill = () => {
+      fillRunCountRef.current += 1;
+    };
+
+    if (onlyAddedOne) {
+      drawStroke(
+        ctx,
+        size.width,
+        size.height,
+        page.strokes[page.strokes.length - 1],
+        page.paper,
+        countFill,
+      );
+    } else {
+      fullPaintCountRef.current += 1;
+      paintPage(ctx, size.width, size.height, page, countFill);
+    }
+
+    paintedRef.current = {
+      width: size.width,
+      height: size.height,
+      pixelWidth,
+      pixelHeight,
+      paper: page.paper,
+      strokes: page.strokes,
+    };
+    canvas.dataset.notebookPaints = String(fullPaintCountRef.current);
+    canvas.dataset.notebookFills = String(fillRunCountRef.current);
+  }, [page, size]);
+
+  const drawLive = useCallback((draw: (ctx: CanvasRenderingContext2D) => void) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const ratio = pixelRatio();
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw(ctx);
+  }, []);
+
+  return { canvasRef, size, drawLive };
+}

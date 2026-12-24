@@ -349,3 +349,4 @@
 | 2026-12-23 21:35 | #357 | 158s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-23 21:49 | #358 | 122s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-23 22:02 | #359 | 2s | no | yes | n/a | OFF | skip | skip | no-op |
+| 2026-12-24 04:21 | #361 | 209s | no | no | 83 tokens | OFF | pass | pass | main |

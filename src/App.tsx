@@ -1,4 +1,6 @@
 import {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useRef,
@@ -36,7 +38,6 @@ import {
   rememberExploreFilters,
   rememberExploreScroll,
 } from './components/explorePlace';
-import { FieldNotebook } from './components/FieldNotebook';
 import {
   hasBlockingOverlay,
   subscribeOverlayChange,
@@ -77,6 +78,14 @@ import {
 } from './storage/sound';
 import { storageMode } from './storage/sqliteBridge';
 import { isTabReady, type TabId } from './tabs';
+
+const loadFieldNotebook = () =>
+  import('./components/FieldNotebook').then((module) => ({
+    default: module.FieldNotebook,
+  }));
+
+// T9c-4b-1: the Notebook stays out of the main JS file and loads when idle.
+const FieldNotebook = lazy(loadFieldNotebook);
 
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
@@ -329,6 +338,25 @@ export default function App() {
   useEffect(() => {
     preloadSounds();
   }, []);
+
+  // T9c-4b-1: warm the Notebook chunk once the app is idle so the tab opens at once.
+  useEffect(() => {
+    if (!preferences.setupComplete) return;
+    let timer: number | null = null;
+    let idleId: number | null = null;
+    const warm = () => {
+      void loadFieldNotebook();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(warm, { timeout: 2000 });
+    } else {
+      timer = window.setTimeout(warm, 1200);
+    }
+    return () => {
+      if (idleId !== null) window.cancelIdleCallback(idleId);
+      if (timer !== null) window.clearTimeout(timer);
+    };
+  }, [preferences.setupComplete]);
 
   // T-FIX38b: Explore puts itself back in place when a story closes, so stop
   // the browser's default history scroll restoration from racing that move.
@@ -608,11 +636,13 @@ export default function App() {
               onSearchActiveChange={setExploreSearching}
             />
           ) : tabId === 'notebook' ? (
-            <FieldNotebook
-              onProgressChange={refreshCelebrations}
-              celebrationOpen={Boolean(currentCelebration)}
-              onDrawingChange={setNotebookDrawing}
-            />
+            <Suspense fallback={null}>
+              <FieldNotebook
+                onProgressChange={refreshCelebrations}
+                celebrationOpen={Boolean(currentCelebration)}
+                onDrawingChange={setNotebookDrawing}
+              />
+            </Suspense>
           ) : (
             <div className="panel__card">
               <span className="wb-medallion panel__card-mark" aria-hidden="true">
