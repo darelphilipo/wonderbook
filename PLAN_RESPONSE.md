@@ -6,7 +6,7 @@ Split into 3 parts, one part per run. This plan is approved for all 3 parts, so 
 
 ## First, in this run
 1. Copy this whole plan into `.autopilot/research/T9c-4b.md`.
-2. In `TASKS.md`, replace the T9c-4b task with the 3 tasks below, in this order, at the top of `## Queue` with no blank line under the heading. Each one starts with "Read `.autopilot/research/T9c-4b.md` first."
+2. In `TASKS.md`, replace the T9c-4b task with the 3 tasks below, in this order, in the place where T9c-4b is now. Never leave a blank line under `## Queue`. Each one starts with "Read `.autopilot/research/T9c-4b.md` first."
    - **T9c-4b-1 (Notebook Split):** Part 1.
    - **T9c-4b-2 (Stamps in Saved Pages):** Part 2. Do after T9c-4b-1.
    - **T9c-4b-3 (Stamps Tool & Picker):** Part 3. Do after T9c-4b-2.
@@ -41,7 +41,7 @@ Tests (put a saved page with stamps in storage): the stamp shows after a reload;
 
 ## Part 3: T9c-4b-3 (tool and picker)
 Files: `src/components/NotebookTools.tsx`, new `src/components/NotebookStampPicker.tsx`, `src/components/FieldNotebook.tsx`, `src/i18n/en.json`, `src/styles/notebook.css`.
-1. Add a 56px `Stamps` button to the Tools group beside Fill, with the same `Stamp` icon as My Trophies. With a stamp picked it looks selected and shows that stamp's small photo.
+1. Add a 56px `Stamps` button with the same `Stamp` icon as My Trophies, in its own group with the label `Stamps`, right after Paper. Do not put it in the Tools group: on a phone, Size and Tools already fill all 6 spots of their row, and a third tool would push Paper, Fact card and My saves down. Paper uses 4 of its 6 spots, so Stamps shares that row and nothing moves at 390x844. On the tablet rail it is one more group. With a stamp picked it looks selected and shows that stamp's small photo.
 2. It opens a full screen picker built like `StoryStamps`: the shared `Modal`, one Back on the left and no X, and the `.stamps__*` classes. It shows only earned stamps, newest first with `newestStamps`, and reads the list each time it opens. The first 12 photos load at once and the rest are lazy.
 3. Above the stamps, 3 size buttons with words: `Small`, `Medium`, `Big`. Medium is picked at first, and the last size and last stamp are remembered while the Notebook is open.
 4. Picking a stamp closes the picker and turns the tool on. Each tap on the page puts one down. Move it in from the edge so the whole stamp stays on the page. Same tap sound and haptic as Fill. The tool stays on until the kid picks another one.
@@ -50,7 +50,7 @@ Files: `src/components/NotebookTools.tsx`, new `src/components/NotebookStampPick
 7. With no stamps yet, the picker shows Rex and `Read a story to get a stamp.` The size buttons are hidden.
 8. Copy goes in `src/i18n/en.json`, no em dashes. Stamps placed on a page give no points and no badge.
 9. Add the picker to the screen list in `e2e/design-rules.spec.ts`. Search `e2e/` for `data-notebook-tool-group` and `data-notebook-brush` and fix any counts.
-Tests on phone and tablet: only earned stamps show; put one down in each size; a tap in the corner keeps the whole stamp on the page; Undo removes only the stamp; reload keeps it; color goes back to the brush; no stamps shows the message; Back closes only the picker, also with a NEW BADGE card waiting; the button and label fit at 360x740 with Extra large text.
+Tests on phone and tablet: only earned stamps show; put one down in each size; a tap in the corner keeps the whole stamp on the page; Undo removes only the stamp; reload keeps it; color goes back to the brush; no stamps shows the message; Back closes only the picker, also with a NEW BADGE card waiting; at 390x844 Paper, Stamps, Fact card and My saves are all above the bottom bar without scrolling; the button and label fit at 360x740 with Extra large text.
 
 ## Out of scope
 Moving, turning or resizing a stamp after it is placed, two-finger resize, sticker packs, and any change to My Trophies.
