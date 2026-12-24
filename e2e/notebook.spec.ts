@@ -2969,6 +2969,101 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(picker).toBeHidden();
   });
 
+  test('fact card Speed and Size labels show the ends and fit at 360 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+    }
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.preferences.v1') !== null) {
+        return;
+      }
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await openNotebook(page);
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await page.locator('[data-notebook-card-open]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await expect(dialog).toBeVisible();
+
+    const expected = [
+      copy.notebook.cardSpeedSlow,
+      copy.notebook.cardSpeedFast,
+      copy.notebook.cardSizeSmall,
+      copy.notebook.cardSizeHuge,
+    ];
+    const scale = dialog.locator('[data-stat-scale]');
+    await expect(scale).toHaveCount(2);
+    await expect(scale.first()).toContainText(copy.notebook.cardSpeedSlow);
+    await expect(scale.first()).toContainText(copy.notebook.cardSpeedFast);
+    await expect(scale.nth(1)).toContainText(copy.notebook.cardSizeSmall);
+    await expect(scale.nth(1)).toContainText(copy.notebook.cardSizeHuge);
+
+    const fit = await scale.evaluateAll((rows, labels) => {
+      const viewport = window.innerWidth;
+      return rows.map((row, index) => {
+        const spans = [...row.querySelectorAll('span')];
+        const bar = row.previousElementSibling!;
+        const rowBox = row.getBoundingClientRect();
+        const barBox = bar.getBoundingClientRect();
+        const first = spans[0]!.getBoundingClientRect();
+        const last = spans[1]!.getBoundingClientRect();
+        return {
+          text: spans.map((span) => span.textContent?.trim() ?? ''),
+          expected: [labels[index * 2], labels[index * 2 + 1]],
+          fontSizes: spans.map((span) =>
+            parseFloat(getComputedStyle(span).fontSize),
+          ),
+          clipped: spans.some(
+            (span) => span.scrollWidth > span.clientWidth + 1,
+          ),
+          left: first.left,
+          right: last.right,
+          top: rowBox.top,
+          bottom: rowBox.bottom,
+          barLeft: barBox.left,
+          barRight: barBox.right,
+          barBottom: barBox.bottom,
+          viewport,
+        };
+      });
+    }, expected);
+
+    for (const row of fit) {
+      expect(row.text).toEqual(row.expected);
+      for (const size of row.fontSizes) expect(size).toBeGreaterThanOrEqual(14);
+      expect(row.clipped).toBe(false);
+      expect(row.left).toBeGreaterThanOrEqual(0);
+      expect(row.right).toBeLessThanOrEqual(row.viewport + 1);
+      expect(row.left).toBeGreaterThanOrEqual(row.barLeft - 1);
+      expect(row.right).toBeLessThanOrEqual(row.barRight + 1);
+      expect(row.top).toBeGreaterThanOrEqual(row.barBottom - 1);
+    }
+
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
   test('fact card closes on Back and saves safely on device', async ({
     page,
   }) => {

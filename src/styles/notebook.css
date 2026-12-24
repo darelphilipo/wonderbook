@@ -439,6 +439,18 @@
   margin-top: 6px;
 }
 
+/* T-POLISH27c: Slow/Small at the left end, Fast/Huge at the right end. */
+.notebook__stat-scale {
+  display: flex;
+  justify-content: space-between;
+  max-width: calc(var(--tap) * 5 + 16px);
+  margin-top: 4px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
 .notebook__stat-pip {
   display: grid;
   flex: 0 0 var(--tap);

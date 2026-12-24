@@ -30,12 +30,16 @@ function StatBar({
   value,
   dataAttr,
   fieldAttr,
+  minLabel,
+  maxLabel,
   onChange,
 }: {
   label: string;
   value: number;
   dataAttr: string;
   fieldAttr?: string;
+  minLabel?: string;
+  maxLabel?: string;
   onChange: (level: number) => void;
 }) {
   return (
@@ -67,6 +71,12 @@ function StatBar({
           </button>
         ))}
       </div>
+      {(minLabel || maxLabel) && (
+        <div className="notebook__stat-scale" data-stat-scale>
+          <span>{minLabel}</span>
+          <span>{maxLabel}</span>
+        </div>
+      )}
     </fieldset>
   );
 }
@@ -385,6 +395,8 @@ export function FactCardForm({
                   value={speed}
                   dataAttr={attrs.speed}
                   fieldAttr={attrs.speedField}
+                  minLabel={copy.notebook.cardSpeedSlow}
+                  maxLabel={copy.notebook.cardSpeedFast}
                   onChange={setSpeed}
                 />
               )}
@@ -393,6 +405,8 @@ export function FactCardForm({
                 label={copy.notebook.cardSize}
                 value={size}
                 dataAttr={attrs.size}
+                minLabel={copy.notebook.cardSizeSmall}
+                maxLabel={copy.notebook.cardSizeHuge}
                 onChange={setSize}
               />
 

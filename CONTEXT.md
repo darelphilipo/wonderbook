@@ -41,7 +41,7 @@
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name same-shelf/linked only; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; quiz end `I read it!` above `Play again`, hidden if read; star + Rex.
-- **Notebook:** autosave 200/300; phone Undo+New; Saved row; Keep rollback; stamps preload; picker sizes, edge clamp, color to brush.
+- **Notebook:** autosave 200/300; phone Undo+New; Saved row; Keep rollback; stamps preload; picker sizes, edge clamp, color brush; card Speed/Size Slow-Fast Small-Huge labels.
 - **Notebook parts:** `notebookCanvas.ts`, `NotebookBoard/Tools/StampPicker/Actions/SavedNotice`, `useNotebookCanvas/Card/SavedNotice`; lazy.
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.
