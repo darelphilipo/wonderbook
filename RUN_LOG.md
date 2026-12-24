@@ -364,3 +364,4 @@
 | 2026-12-24 09:08 | #373 | 350s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-24 09:19 | #374 | 125s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-24 09:52 | #375 | 1152s | no | no | 83 tokens | OFF | pass | pass | main |
+| 2026-12-24 10:24 | #376 | 1320s | yes | yes | 83 tokens | OFF | pass | pass | checkpoint |
