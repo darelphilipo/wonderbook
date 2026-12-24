@@ -1,5 +1,5 @@
-# WonderBook Last Run Digest — Run #385
-- **Timestamp (UTC):** 2026-12-24T17:38:39.731Z
+# WonderBook Last Run Digest — Run #386
+- **Timestamp (UTC):** 2026-12-24T18:38:44.157Z
 - **Outcome:** `no-op` | **Duration:** 1320s | **Exit:** 137
 - **Timeout:** yes | **Rate Limited:** yes | **Tokens:** 16 tokens
 - **Review:** OFF | **Build:** skip | **Smoke E2E:** skip
@@ -17,33 +17,33 @@ M .autopilot/state.json
         error(scope, 'manifest marks has_existing_photo but no attribution record exists');
     errors.push(...checkAnswerSpread(articles, `pack:${pack}`));
           error('i18n', `${keyPath} contains an em dash (U+2014)`);
-    error('i18n', 'src/i18n/en.json is missing or invalid');
-  if (errors.length > 0) {
-    console.error(`validate-content: ${errors.length} problem(s) found:`);
-    for (const message of errors) console.error(`  - ${message}`);
-The Sun does not look like a calm ball of light up close. Its magnetic field creates dark sunspots, bright flares, and huge arches of hot gas called prominences. The number of sunspots rises and falls in a cycle of about 11 years. The Sun looks yellow from Earth because our atmosphere scatters blue 
-### planet-earth
-Earth is our home planet. It is the third planet from the Sun. Earth is the only place we know where life exists. It is also an ocean world. About 71% of Earth's surface is covered by water. The rest is dry land.
-Earth is not a perfect ball. It spins, so it bulges a little at the equator. The equator is about 43 kilometers wider than the distance from pole to pole. Earth has a rocky outer shell called the crust. Deep inside, hot liquid metal makes a magnetic field. This field shields Earth from most harmful 
-Earth's air is mostly nitrogen and oxygen. A layer of ozone high above blocks harmful rays from the Sun. Earth's axis is tilted. That tilt gives us seasons as Earth orbits the Sun. The Moon also helps keep the tilt steady. One day on Earth takes about 24 hours.
-Earth is the third planet from the Sun and the only known world with life. It is a rocky planet and an ocean world. Water covers about 71% of its surface, while the rest is dry land. Earth's outer layer, the crust, is broken into large tectonic plates. These plates move slowly and shape mountains, v
-Earth is not a perfect sphere. Its spin makes it bulge slightly at the equator, so the distance around the equator is about 43 kilometers wider than pole to pole. The planet's average diameter is about 12,742 kilometers. Its atmosphere is mostly nitrogen and oxygen, with clouds of water vapor. The a
-Earth's axis is tilted. As Earth travels around the Sun, the tilt changes how much sunlight each half of the planet receives, creating the seasons. The Moon orbits Earth at about 384,400 kilometers and helps keep this tilt stable. Its gravity also raises ocean tides and slowly lengthens our day. Ear
-### solar-eclipse
-A solar eclipse happens when the Moon moves between Earth and the Sun. The Moon blocks the Sun's light. The sky can turn dark in the middle of the day. This only happens when the Sun, the Moon, and Earth line up. Then the Moon's shadow falls on Earth.
-The Sun is about 400 times wider than the Moon. It is also about 400 times farther away. That is why the Sun and the Moon look about the same size in our sky. When they line up just right, the Moon covers the whole Sun. This is called a total eclipse.
-A total eclipse does not last long. The sky goes dark for a few minutes. Then the Sun comes back. You can see the Sun's glowing crown, called the corona. The Sun's bright surface is called the photosphere. Never look at the Sun without special eclipse glasses. Your eyes can be hurt even when the Sun
-A solar eclipse happens when the Moon passes between Earth and the Sun and hides the Sun from part of Earth. The Moon's orbit is tilted about 5 degrees to Earth's orbit, so its shadow usually misses our planet. Eclipses therefore happen only during eclipse seasons, about every six months. There are 
-The Sun is about 400 times wider than the Moon and about 400 times farther away, so both look about the same size from Earth. When the Moon is near its closest point to Earth, it can cover the whole Sun. This makes a total eclipse, and the Sun's faint corona becomes visible. When the Moon is farther
-A total eclipse can last up to about 7 minutes at any one place, and the Moon's shadow races east at more than 1,700 km/h. Total eclipses happen somewhere on Earth about every 18 months, but the same spot may wait 360 to 410 years for another one. Never look at the Sun without a proper solar filter.
-### northern-lights
-The Sun sends tiny charged particles toward Earth. Our planet has a magnetic field that acts like a shield. Near the poles, some particles slip past it. They hit the air high above us, and the air glows.
-An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions. Then they give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the
-Most auroras appear in a band about 6 degrees wide. The band is centered on 67 degrees north and south. Green light at 557.7 nanometers is the most common color. It comes from oxygen at lower altitudes. Red light at 630 nanometers appears higher up, where oxygen is thinner. Blue and purple edges com
-Auroras grow stronger during the 11-year sunspot cycle. The best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A space weather forecast can give about 30 to 90 minutes of warning about the aurora. In 2016 citizen scientists nam
-### amber-fossils
-Amber is fossilized tree resin. It forms from the sticky liquid that comes out of certain trees. Most amber in the world is 30 to 90 million years old. The oldest known amber is about 345 million years old. It comes from Northumberland in the United States. To turn into amber, resin must fight off d
-### tardigrade
-Tardigrades can handle many extreme places. Some live on high mountains and in the sea. Scientists found that some can survive in outer space during a test. Others can stay alive at very high or very low temperatures. They are among the toughest animals on Earth.
-When water disappears, many tardigrades enter cryptobiosis. They pull their legs in and lose most of their water. This forms a shriveled tun with almost no metabolic activity. In that state they can go for years without food or water. They can resist temperatures from near absolute zero to above boi
+12:Voyager 1's launch almost failed because the second stage of the Titan rocket shut down too early, leaving fuel unburned. The Centaur stage's computers recognized this problem and burned for longer than planned to give Voyager 1 the needed speed. The Centau
+SyntaxError: Invalid regular expression flags
+69: In the 1930s, Fritz Zwicky and Walter Baade studied stellar novae, focusing on exceptionally bright ones they called supernovae. Zwicky promoted the idea that supernovae produced stars with the density of atomic nuclei—neutron stars—but this idea was largely ignored at the time. In 1939, based on Chandrasekhar's reasoning, but working within general relativity rather than Newtonian gravity, J. Rob
+12:Voyager 1's launch almost failed because the second stage of the Titan rocket shut down too early, leaving fuel unburned. The Centaur stage's computers recognized this problem and burned for longer than planned to giv
+136:The playwright John Yarbrough's tragicomedy, Petra, debuted at the Manhattan Repertory Theatre in 2014 and was followed by award-winning performances at the Hudson Guild in New York in 2015. It was selected for the Best American Short P
+### roman-aqueducts
+85:Some aqueducts supplied water to industrial sites, usually via an open channel cut into the ground, clay-lined or wood-shuttered to reduce water loss. Most such leats were designed to operate at the steep gradients that could deliver the
+### machu-picchu
+85:Machu Picchu lies in the Southern Hemisphere, 13.111 degrees south of the equator. It is 80 km northwest of Cusco, on the crest of the mountain Machu Picchu, located about 2430 m above mean sea level, over 1000 m lower than Cusco, which 
+91:Between the valley floor and the altitudinal zone of the Inca citadel, ranging from 2200 m to 2500 m meters above sea level, Machu Picchu features a subtropical highland climate, with an average annual precipitation of 2010 mm and an ann
+101:Located on a terraced hill within the urban sector, the Intihuatana is a ritual stone which the Incas used. The stone is designed to point directly at the Sun during the winter solstice. The name of the stone, likely attributed by Bingh
+### viking-longships
+35:The archaeologists Julie Lund and Søren M. Sindbæk cite a dataset generated by a reconstruction of annual summer temperatures over the past 2,000 years that indicates a distinct warming trend in the 8th and 9th centuries, reviving earlie
+89:According to the Old Norse philologist and runologist Tristan Mueller-Vollmer writing with Kirsten Wolf, a specialist in Old Norse and Scandinavian linguistics, it is nearly certain that the Vikings could set their latitude on a voyage, 
+97:According to the archaeologist and researcher Colleen Batey, although some scholars have proposed that the Vikings sailed by latitude on their Atlantic voyages, it is unknown whether they could estimate the altitude of the Pole Star by e
+143:The archaeologist Dagfinn Skre writes that Viking warriors, who used their ships to reach Northern European coasts where they raided settlements and monasteries, had inherited a long tradition of expertise in naval warfare that evolved 
+### ancient-egyptian-mummies
+4:Mummification can happen naturally or be done intentionally. Ancient Egyptians mummified many humans and animals (like cats, dogs, and birds). Natural mummification is rare, but occasionally happens in areas that are acidic, very cold and
+17:Bodies can also be naturally mummified. A 2023 paper stated: Many factors could affect the mummification process, but the most important ones are dry air, good ventilation [air flow], solar radiation [sunlight], and high temperature. For
+18:Mummies can also form in conditions that are cold and dry. Ötzi the Iceman, a man who lived about 5,300 years ago, was "freeze-dried by the cold air in the mountains" and became a natural mummy. Ötzi was found in 1991 in the Schnalstal g
+140:In the New Kingdom, the Coffin Texts became the Book of the Dead, or the Funeral Papyri, and they were used through the Late Kingdom. The text in these books was divided according to chapters and spells, which were almost two-hundred in
+### samurai-armor
+57:Taxation during the 8th century was high but temples, monasteries, shrines, and certain aristocrats obtained tax exemptions through their connections to the imperial court. To evade taxes, many landowners in the countryside donated their
+### ancient-olympics
+86:Uninhabited throughout the year, when the games were held the site became over congested. There were no permanent living structures for spectators, who, rich or poor, made do with tents. Ancient visitors recall being plagued by summer he
+### knights-and-castles
+39:Fireplaces kept rooms warm, and candles were used for light at night or in dark rooms. Glass was used later in the Middle Ages, but windows had shutters to keep out the cold and the weather. Religion was an important of the Middle Ages, 
+213:Revival or mock castles became popular as a manifestation of a Romantic interest in the Middle Ages and chivalry, and as part of the broader Gothic Revival in architecture. Examples of these castles include Chapultepec in Mexico, Neusch
+> build · deepseek-v4.1-flash-free
 ```
