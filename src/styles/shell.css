@@ -26,6 +26,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  /* The fixed phone header still takes its own row in the layout. */
+  padding-top: var(--topbar-height);
   /* 64px slim header + 71px bottom bar + breathing room; safe-area is extra. */
   padding-bottom: calc(95px + var(--wb-safe-bottom));
 }
@@ -33,8 +35,11 @@
 /* ---------- Rich walnut & brass library header ---------- */
 
 .topbar {
-  position: sticky;
+  /* T-FIX64: a fixed phone header keeps painting after long pages. */
+  position: fixed;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -948,11 +953,15 @@
     display: grid;
     grid-template-columns: 148px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 0;
     padding-bottom: 0;
   }
 
   /* The walnut header runs the full width above the left rail. */
   .topbar {
+    position: sticky;
+    right: auto;
+    left: auto;
     grid-column: 1 / -1;
     grid-row: 1;
     padding-right: calc(32px + var(--wb-safe-right));

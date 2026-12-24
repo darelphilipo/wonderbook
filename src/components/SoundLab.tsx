@@ -22,6 +22,8 @@ import { GuessSound } from './GuessSound';
 type SoundLabProps = {
   /** The global mute switch from the header and Parents' Corner. */
   soundMuted: boolean;
+  /** T-FIX64: tells App the lazy Sound Lab has really appeared. */
+  onReady?: () => void;
 };
 
 /**
@@ -29,7 +31,10 @@ type SoundLabProps = {
  * real photo, name and fact. One clip plays at a time, a second tap stops it,
  * and leaving the tab stops all audio.
  */
-export function SoundLab({ soundMuted }: SoundLabProps) {
+export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
   const [sounds, setSounds] = useState<SoundCard[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);

@@ -31,7 +31,7 @@
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
 - **Storage boundary:** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs/sizes.
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** Back/layer; trap/Escape/inert; badge inert; title X; stale PIN cut.
-- **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on bars after tab switch/visibility; 1% tint; no remount.
+- **Bar Repaint (`useBarRepaint.ts`):** phone topbar fixed + shell top padding; flips both bars after tab/visibility, lazy ready, overlay close; 1% tint; no remount.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** Hero/extra tap zooms (2.5/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
 - **Explore (`shelves.ts`):** shelf/controls/welcome/trail; unread-first; favorites last until heart, active chip in view; chips no snap.

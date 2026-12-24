@@ -208,12 +208,15 @@ test.describe('WonderBook app shell', () => {
       await expect
         .poll(async () => {
           const record = await readRecord();
-          return {
-            topbar: record?.topbar ?? [],
-            tabbar: record?.tabbar ?? [],
-          };
+          const top = record?.topbar ?? [];
+          const tab = record?.tabbar ?? [];
+          const isPair = (seq: string[]) =>
+            seq.length >= 2 &&
+            seq.length % 2 === 0 &&
+            seq.every((value, index) => value === (index % 2 === 0 ? 'b' : 'a'));
+          return isPair(top) && isPair(tab) && top.length === tab.length;
         })
-        .toEqual({ topbar: ['b', 'a'], tabbar: ['b', 'a'] });
+        .toBe(true);
     };
 
     // Explore -> Notebook: both bars repaint, focus stays on the tapped tab.
@@ -257,6 +260,195 @@ test.describe('WonderBook app shell', () => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
     await expectRepaintFlip();
+  });
+
+  test('repaints both bars after a slow lazy Notebook appears and a story closes', async ({
+    page,
+  }) => {
+    await page.route('**/src/components/FieldNotebook.tsx*', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      await route.continue();
+    });
+    await page.goto('/');
+
+    const tabbar = page.locator('.tabbar');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    await page.evaluate(() => {
+      type LazyRecord = { seen: boolean; initial: string; after: string[] };
+      const record: LazyRecord = { seen: false, initial: '', after: [] };
+      (window as unknown as { __afterNotebook?: LazyRecord }).__afterNotebook =
+        record;
+      const top = document.querySelector('.topbar');
+      const tab = document.querySelector('.tabbar');
+      const read = () => {
+        if (!top || !tab) return;
+        if (!record.seen) {
+          if (!document.querySelector('[data-notebook]')) return;
+          record.seen = true;
+          record.initial = `${top.getAttribute('data-repaint') ?? ''}:${
+            tab.getAttribute('data-repaint') ?? ''
+          }`;
+          return;
+        }
+        const value = `${top.getAttribute('data-repaint') ?? ''}:${
+          tab.getAttribute('data-repaint') ?? ''
+        }`;
+        if (record.after[record.after.length - 1] !== value) {
+          record.after.push(value);
+        }
+      };
+      const observer = new MutationObserver(read);
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-repaint'],
+      });
+    });
+
+    await tabbar.locator('[data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect
+      .poll(async () => {
+        const state = await page.evaluate(
+          () =>
+            (
+              window as unknown as {
+                __afterNotebook?: {
+                  seen: boolean;
+                  initial: string;
+                  after: string[];
+                };
+              }
+            ).__afterNotebook,
+        );
+        if (!state?.seen || state.after.length < 2) return false;
+        const last = state.after[state.after.length - 1];
+        return last === state.initial && state.after[0] !== state.initial;
+      })
+      .toBe(true);
+
+    // Closing a full-page story repaints both bars as well.
+    await tabbar.locator('[data-tab="explore"]').click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    const dialog = page.getByRole('dialog', {
+      name: todaysDiscovery().title,
+    });
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    await expect(dialog).toBeVisible();
+    await page.evaluate(() => {
+      type StoryRecord = { values: string[] };
+      const record: StoryRecord = { values: [] };
+      (window as unknown as { __afterStory?: StoryRecord }).__afterStory = record;
+      const top = document.querySelector('.topbar');
+      const tab = document.querySelector('.tabbar');
+      if (!top || !tab) return;
+      const read = () => {
+        const value = `${top.getAttribute('data-repaint') ?? ''}:${
+          tab.getAttribute('data-repaint') ?? ''
+        }`;
+        if (record.values[record.values.length - 1] !== value) {
+          record.values.push(value);
+        }
+      };
+      const observer = new MutationObserver(read);
+      observer.observe(top, {
+        attributes: true,
+        attributeFilter: ['data-repaint'],
+      });
+      observer.observe(tab, {
+        attributes: true,
+        attributeFilter: ['data-repaint'],
+      });
+    });
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect
+      .poll(async () => {
+        const record = await page.evaluate(
+          () =>
+            (window as unknown as { __afterStory?: { values: string[] } })
+              .__afterStory,
+        );
+        const values = record?.values ?? [];
+        return values.includes('a:a') && values.includes('b:b');
+      })
+      .toBe(true);
+  });
+
+  test('fixed phone header keeps its place and content starts at 390, 383 and 360 widths', async ({
+    page,
+  }) => {
+    const viewports = [
+      { width: 390, height: 844 },
+      { width: 383, height: 716 },
+      { width: 360, height: 740 },
+    ];
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+      const topbar = page.locator('.topbar');
+      const tabbar = page.locator('.tabbar');
+      const firstCard = page.locator('[data-article-card]').first();
+      await expect(firstCard).toBeVisible();
+
+      const topbarBox = await topbar.boundingBox();
+      expect(topbarBox).not.toBeNull();
+      expect(Math.abs(topbarBox!.y)).toBeLessThanOrEqual(0.5);
+      expect(
+        await topbar.evaluate((node) => getComputedStyle(node).position),
+      ).toBe('fixed');
+      const firstCardTop = await firstCard.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        return rect.top + window.scrollY;
+      });
+      expect(firstCardTop).toBeGreaterThanOrEqual(topbarBox!.height - 1);
+
+      const scrolled = await page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        return window.scrollY;
+      });
+      expect(scrolled).toBeGreaterThan(100);
+      const scrolledTopbarBox = await topbar.boundingBox();
+      expect(Math.abs(scrolledTopbarBox!.y)).toBeLessThanOrEqual(0.5);
+
+      await tabbar.locator('[data-tab="notebook"]').click();
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      const notebookTopbarBox = await topbar.boundingBox();
+      expect(Math.abs(notebookTopbarBox!.y)).toBeLessThanOrEqual(0.5);
+      const undoRow = page.locator('[data-notebook-undo]');
+      const undoTop = await undoRow.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        return rect.top + window.scrollY;
+      });
+      expect(undoTop).toBeGreaterThanOrEqual(topbarBox!.height - 1);
+
+      // Switching back keeps the Explore scroll place and both starting rows.
+      await tabbar.locator('[data-tab="explore"]').click();
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+      const exploreBackBox = await topbar.boundingBox();
+      expect(Math.abs(exploreBackBox!.y)).toBeLessThanOrEqual(0.5);
+      await expect
+        .poll(() => page.evaluate(() => window.scrollY))
+        .toBe(scrolled);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      expect(
+        await firstCard.evaluate((node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.top + window.scrollY;
+        }),
+      ).toBeCloseTo(firstCardTop, 0);
+
+      await tabbar.locator('[data-tab="notebook"]').click();
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      expect(
+        await undoRow.evaluate((node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.top + window.scrollY;
+        }),
+      ).toBeCloseTo(undoTop, 0);
+    }
   });
 
   test('sound-on button uses a dark speaker icon on calmer brass', async ({

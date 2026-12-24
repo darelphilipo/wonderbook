@@ -59,6 +59,8 @@ function saveStateForWrite(result: WriteResult): SaveState {
  * hands over a blank page, so nothing is ever erased by accident.
  */
 type FieldNotebookProps = {
+  /** T-FIX64: tells App the lazy Notebook has really appeared. */
+  onReady?: () => void;
   /** T-FIX26: called right after a drawing or fact card is saved. */
   onProgressChange?: () => void;
   /** T-FIX59: true while a celebration card is on screen, so the saved note waits. */
@@ -68,10 +70,14 @@ type FieldNotebookProps = {
 };
 
 export function FieldNotebook({
+  onReady,
   onProgressChange,
   celebrationOpen = false,
   onDrawingChange,
 }: FieldNotebookProps) {
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
   const [page, setPage] = useState<Page>(readPage);
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);

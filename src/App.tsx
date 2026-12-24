@@ -98,7 +98,7 @@ export default function App() {
   const [preferences, setPreferences] =
     useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
-  const barRepaint = useBarRepaint(activeTab);
+  const { repaint: barRepaint, requestRepaint } = useBarRepaint(activeTab);
   const [parentsOpen, setParentsOpen] = useState(false);
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
@@ -613,6 +613,7 @@ export default function App() {
             <ErrorBoundary variant="part">
               <Suspense fallback={null}>
                 <FieldNotebook
+                  onReady={requestRepaint}
                   onProgressChange={refreshCelebrations}
                   celebrationOpen={Boolean(currentCelebration)}
                   onDrawingChange={setNotebookDrawing}
@@ -622,7 +623,7 @@ export default function App() {
           ) : tabId === 'sounds' ? (
             <ErrorBoundary variant="part">
               <Suspense fallback={null}>
-                <SoundLab soundMuted={soundMuted} />
+                <SoundLab soundMuted={soundMuted} onReady={requestRepaint} />
               </Suspense>
             </ErrorBoundary>
           ) : (

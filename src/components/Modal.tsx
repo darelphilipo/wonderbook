@@ -51,6 +51,11 @@ export function hasBlockingOverlay(): boolean {
   return openModalStack.some((modal) => !modal.isPage);
 }
 
+/** How many overlays are open right now (story, lightbox, dialog or sheet). */
+export function openOverlayCount(): number {
+  return openModalStack.length;
+}
+
 /** Subscribe to dialog stack changes (for delaying badge cards calmly). */
 export function subscribeOverlayChange(listener: () => void): () => void {
   overlayListeners.add(listener);
