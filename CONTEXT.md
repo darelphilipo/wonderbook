@@ -31,7 +31,7 @@
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
 - **Storage boundary:** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs/sizes.
 - **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** one Back/layer; trap/Escape/inert; badge waits on dialog.
-- **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on both bars after tab switch + visibility; 1% tint CSS; no remount.
+- **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on bars after tab switch + visibility; 1% tint CSS; no remount.
 - **Error screens:** `ErrorBoundary` wraps `App` and reader (`resetKey`, Back).
 - **Photo Lightbox:** Hero/extra tap zooms (2.5x/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
 - **Explore (`shelves.ts`):** shelf/controls/search/welcome/trail; unread-first order; favorites last until a heart; `Read story`; chips no snap.
@@ -51,7 +51,7 @@
 - **Reading Log & Timer:** `forceTimeUp` only over limit (tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with small story thumbs; each hop adds a Back step; needs 1 cross-shelf link.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
-- **Progress/Trophies:** goal 10/all; earned newest first + jewel colors; rest closest first; lone last centered; unearned opens; confetti 48; StoryStamps.
+- **Progress/Trophies:** 10/all; earned newest first + jewels; rest closest; lone last; confetti 48; stamps 4-in-row, sr-only names, See all in head.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `LevelCard` first.
 - **Content:** 69 texts; build checks spelling, grounding, 18-word body, straight quotes, spelled units, fair quiz lengths, photos; no em dashes.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`; reader full.

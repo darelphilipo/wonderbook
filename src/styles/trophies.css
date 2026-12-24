@@ -1036,10 +1036,16 @@
 
 .trophies__stamps-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: 12px;
+}
+
+.trophies__stamps-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .trophies__stamps-empty {
@@ -1051,8 +1057,8 @@
 
 .trophies__stamps-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1067,6 +1073,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   min-width: var(--tap);
   min-height: var(--tap);
@@ -1093,29 +1100,20 @@
   outline-offset: 3px;
 }
 
-.trophies__stamp-name {
-  max-width: 88px;
-  color: var(--ink-primary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-
 .trophies__stamps-all {
-  align-self: flex-start;
+  flex: none;
+  align-self: center;
   font-family: inherit;
   font-size: var(--text-sm);
 }
 
 @media (min-width: 900px) {
+  .trophies__stamps-row {
+    gap: 12px;
+  }
+
   .trophies__stamp .stamps__ring {
     width: 72px;
     height: 72px;
-  }
-
-  .trophies__stamp-name {
-    max-width: 104px;
   }
 }

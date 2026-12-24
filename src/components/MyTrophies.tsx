@@ -251,18 +251,33 @@ export function MyTrophies({
               aria-labelledby="trophies-stamps-title"
             >
               <div className="trophies__stamps-head">
-                <h3
-                  className="trophies__section-title"
-                  id="trophies-stamps-title"
+                <div className="trophies__stamps-heading">
+                  <h3
+                    className="trophies__section-title"
+                    id="trophies-stamps-title"
+                  >
+                    {copy.trophies.stampsTitle}
+                  </h3>
+                  <p className="trophies__count" data-trophies-stamps-count>
+                    {format(copy.trophies.stampsCount, {
+                      earned: earnedStampCount,
+                      total: STARTER_ARTICLES.length,
+                    })}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--ghost trophies__stamps-all"
+                  data-trophies-stamps-see-all
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    playSound('tap');
+                    void hapticTap();
+                    setStampsOpen(true);
+                  }}
                 >
-                  {copy.trophies.stampsTitle}
-                </h3>
-                <p className="trophies__count" data-trophies-stamps-count>
-                  {format(copy.trophies.stampsCount, {
-                    earned: earnedStampCount,
-                    total: STARTER_ARTICLES.length,
-                  })}
-                </p>
+                  {copy.trophies.stampsSeeAll}
+                </button>
               </div>
               {newestStampList.length === 0 ? (
                 <p
@@ -291,27 +306,12 @@ export function MyTrophies({
                             height={64}
                           />
                         </span>
-                        <span className="trophies__stamp-name">
-                          {article.title}
-                        </span>
+                        <span className="sr-only">{article.title}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost trophies__stamps-all"
-                data-trophies-stamps-see-all
-                aria-haspopup="dialog"
-                onClick={() => {
-                  playSound('tap');
-                  void hapticTap();
-                  setStampsOpen(true);
-                }}
-              >
-                {copy.trophies.stampsSeeAll}
-              </button>
             </section>
           </>
         )}

@@ -11719,6 +11719,96 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
+  test('My stamps card shows four newest stamps in one row with See all at the heading (T-POLISH25b)', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    const readIds = [
+      'blue-whale',
+      'cheetah',
+      'axolotl',
+      'tyrannosaurus-rex',
+    ];
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, readIds);
+    await page.goto('/');
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    const card = trophies.locator('[data-trophies-stamps]');
+    const stamps = card.locator('[data-trophies-stamp]');
+    await expect(stamps).toHaveCount(4);
+    const seeAll = card.locator('[data-trophies-stamps-see-all]');
+    const title = card.locator('#trophies-stamps-title');
+    const count = card.locator('[data-trophies-stamps-count]');
+
+    // Each stamp keeps its whole name for screen readers, never under it.
+    await expect(card.locator('.trophies__stamp-name')).toHaveCount(0);
+    for (const id of [...readIds].reverse()) {
+      const article = STARTER_ARTICLES.find((entry) => entry.id === id)!;
+      const button = card.locator(`[data-trophies-stamp="${id}"]`);
+      await expect(button).toHaveAccessibleName(article.title);
+      const nameBox = (await button.locator('.sr-only').boundingBox())!;
+      expect(nameBox.width).toBeLessThanOrEqual(2);
+      expect(nameBox.height).toBeLessThanOrEqual(2);
+    }
+
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 360, height: 740 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await expect(trophies).toBeVisible();
+      const boxes = await Promise.all(
+        [0, 1, 2, 3].map(async (index) => (await stamps.nth(index).boundingBox())!),
+      );
+      for (const box of boxes) {
+        expect(Math.abs(box.y - boxes[0].y)).toBeLessThanOrEqual(1);
+        expect(Math.abs(box.height - boxes[0].height)).toBeLessThanOrEqual(1);
+      }
+      const cardBox = (await card.boundingBox())!;
+      for (const box of boxes) {
+        expect(box.x).toBeGreaterThanOrEqual(cardBox.x);
+        expect(box.x + box.width).toBeLessThanOrEqual(cardBox.x + cardBox.width);
+      }
+      const noSidewaysScroll = await card.evaluate(
+        (node) => node.scrollWidth <= node.clientWidth + 1,
+      );
+      expect(noSidewaysScroll).toBe(true);
+
+      // See all sits at the right of the heading, with the count under it.
+      const titleBox = (await title.boundingBox())!;
+      const countBox = (await count.boundingBox())!;
+      const seeAllBox = (await seeAll.boundingBox())!;
+      expect(countBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height - 1);
+      expect(Math.abs(countBox.x - titleBox.x)).toBeLessThanOrEqual(1);
+      expect(seeAllBox.height).toBeGreaterThanOrEqual(56);
+      expect(seeAllBox.x).toBeGreaterThanOrEqual(titleBox.x + titleBox.width);
+      expect(seeAllBox.x + seeAllBox.width).toBeLessThanOrEqual(
+        cardBox.x + cardBox.width,
+      );
+      expect(seeAllBox.x + seeAllBox.width).toBeGreaterThan(
+        cardBox.x + cardBox.width - 24,
+      );
+    }
+
+    // The full My stamps page keeps its names under every stamp.
+    await seeAll.click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.trophies.stampsTitle,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.locator('[data-stamp-id="tyrannosaurus-rex"] .stamps__name'),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+  });
+
   test('every stamp opens its story, earned or not, and closes My Trophies', async ({
     page,
   }) => {
