@@ -52,6 +52,7 @@ import {
 } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
 import { playSound, preloadSounds } from './platform/sound';
+import { stopSoundLab } from './platform/soundLab';
 import {
   loadLevelProgress,
   loadLevelState,
@@ -81,6 +82,13 @@ const loadFieldNotebook = () =>
 
 // T9c-4b-1: the Notebook stays out of the main JS file and loads when idle.
 const FieldNotebook = lazy(loadFieldNotebook);
+
+// T7b: the Sound Lab tab loads on its own so it stays out of the main JS file.
+const loadSoundLab = () =>
+  import('./components/SoundLab').then((module) => ({
+    default: module.SoundLab,
+  }));
+const SoundLab = lazy(loadSoundLab);
 
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
@@ -200,6 +208,8 @@ export default function App() {
       saveSoundMuted(next);
       applySoundMuted(next);
       setSoundMuted(next);
+      // Turning sound off also silences the Sound Lab right away.
+      if (next) stopSoundLab();
       // Turning sound back on plays a small confirmation tap.
       if (!next) playSound('tap');
       void hapticTap();
@@ -224,6 +234,10 @@ export default function App() {
     // A tab tap closes an open story through the overlay history first, so a
     // hidden story never reopens on Back (T-FIX20).
     setStoryCloseRequest((request) => request + 1);
+    // T7b: leaving Sound Lab stops any animal call that is still playing.
+    if (activeTab === 'sounds' && next !== 'sounds') {
+      stopSoundLab();
+    }
     setActiveTab(next);
     refreshCelebrations();
   }, [activeTab, refreshCelebrations]);
@@ -567,9 +581,10 @@ export default function App() {
             </div>
           )}
 
-          {/* Explore has real shelves now, so the feature chips only pad the
-              tabs still waiting on their own content (T7/T8). */}
-          {tabId !== 'explore' && tabId !== 'notebook' && (
+          {/* Sound Lab has real habitat cards and its own tagline. The feature
+              chips and placeholder card stay only for rooms still waiting on
+              their content (T8). */}
+          {tabId === 'top10' && (
             <ul className="panel__chips">
               {tab.chips.map((chip) => (
                 <li key={chip} className="chip">
@@ -602,6 +617,12 @@ export default function App() {
                   celebrationOpen={Boolean(currentCelebration)}
                   onDrawingChange={setNotebookDrawing}
                 />
+              </Suspense>
+            </ErrorBoundary>
+          ) : tabId === 'sounds' ? (
+            <ErrorBoundary variant="part">
+              <Suspense fallback={null}>
+                <SoundLab soundMuted={soundMuted} />
               </Suspense>
             </ErrorBoundary>
           ) : (

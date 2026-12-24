@@ -684,7 +684,7 @@ const CUT_CHECK_SIZES = [
   { width: 360, height: 740 },
 ];
 
-/** Visit Explore, a story, Notebook, My Trophies and My saves for T-QA4. */
+/** Visit Explore, Sound Lab, a story, Notebook, My Trophies and My saves for T-QA4. */
 async function visitMainScreens(
   page: Page,
   size: { width: number; height: number },
@@ -696,6 +696,12 @@ async function visitMainScreens(
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   const tag = `${size.width}x${size.height}`;
   await visit(`Explore ${tag}`);
+
+  await page.locator('[data-tab="sounds"]').first().click();
+  await expect(page.locator('[data-sound-lab]')).toBeVisible();
+  await visit(`Sound Lab ${tag}`);
+  await page.locator('[data-tab="explore"]').first().click();
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
   const dialog = page.getByRole('dialog');
   await page.locator('[data-article-open]').first().click();

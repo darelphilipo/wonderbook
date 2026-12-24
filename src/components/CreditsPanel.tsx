@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { copy, format } from '../i18n';
 import { loadAttribution } from '../content/attribution';
 import { STARTER_ARTICLES } from '../content/explore';
+import {
+  loadSoundCredits,
+  loadSounds,
+  type SoundCard,
+} from '../content/sounds';
 import { STORY_TEXT_CREDITS } from '../content/storyCredits';
 
 type PhotoCredit = {
@@ -11,6 +16,22 @@ type PhotoCredit = {
   author: string;
   license: string;
 };
+
+type SoundCreditRow = {
+  key: string;
+  kind: 'audio' | 'photo';
+  name: string;
+  author: string;
+  license: string;
+};
+
+function soundCreditName(id: string): string {
+  return id
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
 
 /** Story titles keep the credit list quiet; raw Wikimedia file names stay out. */
 const STORY_TITLES = new Map(
@@ -53,6 +74,10 @@ function toPhotoCredit(raw: unknown): PhotoCredit | null {
 export function CreditsPanel() {
   const [credits, setCredits] = useState<PhotoCredit[] | null>(null);
   const [creditsError, setCreditsError] = useState(false);
+  const [soundCredits, setSoundCredits] = useState<SoundCreditRow[] | null>(
+    null,
+  );
+  const [soundCreditsError, setSoundCreditsError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,6 +99,38 @@ export function CreditsPanel() {
     };
 
     void loadCredits();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadSoundCreditList = async () => {
+      try {
+        const [rawCredits, sounds] = await Promise.all([
+          loadSoundCredits(),
+          loadSounds().catch((): SoundCard[] => []),
+        ]);
+        const names = new Map(
+          sounds.map((sound) => [sound.id, sound.animal]),
+        );
+        const parsed = rawCredits.map((credit) => ({
+          key: credit.key,
+          kind: credit.kind,
+          name: names.get(credit.id) ?? soundCreditName(credit.id),
+          author: credit.author,
+          license: credit.license,
+        }));
+        if (cancelled) return;
+        setSoundCredits(parsed);
+      } catch {
+        if (!cancelled) setSoundCreditsError(true);
+      }
+    };
+
+    void loadSoundCreditList();
     return () => {
       cancelled = true;
     };
@@ -155,6 +212,55 @@ export function CreditsPanel() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section
+          className="parents-credits__story"
+          data-parents-sound-credits
+          aria-labelledby="parents-sound-credits-heading"
+        >
+          <h3
+            className="parents-credits__story-title"
+            id="parents-sound-credits-heading"
+          >
+            {copy.parents.soundCreditsTitle}
+          </h3>
+          <p className="parents-credits__body">
+            {copy.parents.soundCreditsBody}
+          </p>
+          {soundCredits ? (
+            <ul className="parents-credits__list">
+              {soundCredits.map((credit) => (
+                <li
+                  key={credit.key}
+                  className="parents-credits__item"
+                  data-sound-credit={credit.key}
+                  data-sound-credit-kind={credit.kind}
+                >
+                  <span className="parents-credits__photo">
+                    {format(
+                      credit.kind === 'audio'
+                        ? copy.parents.soundCreditsAudio
+                        : copy.parents.soundCreditsPhoto,
+                      { animal: credit.name },
+                    )}
+                  </span>
+                  <span className="parents-credits__meta">
+                    {format(copy.parents.creditMeta, {
+                      author: credit.author,
+                      license: credit.license,
+                    })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="parents-credits__body" role="status">
+              {soundCreditsError
+                ? copy.parents.soundCreditsError
+                : copy.parents.soundCreditsLoading}
+            </p>
+          )}
         </section>
       </div>
     </details>

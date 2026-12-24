@@ -9,6 +9,8 @@ import {
 } from '../src/content/progress';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
+import soundAttribution from '../public/media/sounds/attribution.json' with { type: 'json' };
+import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' };
 import manifest from '../content/manifest.json' with { type: 'json' };
 import savedData from './fixtures/saved-data.json' with { type: 'json' };
 import {
@@ -862,10 +864,15 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const summary = credits.locator('[data-parents-credits-summary]');
     await expect(summary).toContainText(copy.parents.creditsTitle);
     expect(copy.parents.creditsTitle).toBe('Photo & Media Credits');
-    expect(creditRequests).toHaveLength(1);
-    expect(creditRequests.some((url) => url.includes('/media/articles/'))).toBe(
-      true,
-    );
+    await expect
+      .poll(() => creditRequests.length)
+      .toBe(2);
+    expect(
+      creditRequests.some((url) => url.includes('/media/articles/attribution.json')),
+    ).toBe(true);
+    expect(
+      creditRequests.some((url) => url.includes('/media/sounds/attribution.json')),
+    ).toBe(true);
 
     // Credits stay collapsed in one quiet accordion until a grown-up opens it.
     const items = credits.locator('[data-photo-credit]');
@@ -913,6 +920,43 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'Pont du Gard BLS',
     ]) {
       await expect(credits).not.toContainText(rawName);
+    }
+
+    // Sound Lab calls and photos have their own plain group with animal names
+    // and licenses, never raw audio filenames or links.
+    const soundGroup = credits.locator('[data-parents-sound-credits]');
+    await expect(soundGroup).toHaveCount(1);
+    await expect(soundGroup).toContainText(copy.parents.soundCreditsTitle);
+    await expect(soundGroup).toContainText(copy.parents.soundCreditsBody);
+    const soundRows = soundGroup.locator('[data-sound-credit]');
+    await expect(soundRows).toHaveCount(soundAttribution.length);
+    const soundNames = new Map<string, string>(
+      soundsData.sounds.map((sound): [string, string] => [
+        sound.id,
+        sound.animal,
+      ]),
+    );
+    for (const credit of soundAttribution) {
+      const row = soundGroup.locator(
+        `[data-sound-credit="${credit.id}-${credit.kind}"]`,
+      );
+      await expect(row).toContainText(soundNames.get(credit.id) ?? credit.id);
+      await expect(row).toContainText(
+        credit.kind === 'audio'
+          ? copy.parents.soundCreditsAudio.split('{')[0].trim()
+          : copy.parents.soundCreditsPhoto.split('{')[0].trim(),
+      );
+      await expect(row).toContainText(credit.author);
+      await expect(row).toContainText(credit.license);
+    }
+    for (const rawName of [
+      'Blue whale atlantic1.ogg',
+      'LaughingKookaburra.ogg',
+      'Spotted owlet.ogg',
+      '439280 schots angry-tiger.wav',
+      'Chorus cicada.jpg',
+    ]) {
+      await expect(soundGroup).not.toContainText(rawName);
     }
 
     // Attribution is plain, non-clickable text so Kid Mode stays link-free.

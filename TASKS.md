@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T7b (Sound Lab: Tab):** Do after T7a. Build the Sound Lab tab: tiles grouped by habitat with photo, name and fact. Tap plays the sound with an animated soundwave ring (still with reduced motion), tap again stops, one sound at a time, and leaving the tab stops all sound. Load the tab with `React.lazy` so it stays out of the main JS file. Sound credits show in Parents' Corner. Copy in `src/i18n/en.json`. Dual-viewport tests.
 - [ ] **T7c (Sound Lab: Guess the Sound):** Do after T7b. A `Guess the Sound` game: play a sound, pick from 3 photo tiles, with a calm timer and no penalty for a wrong pick. Random picks follow the AGENTS random rule (no early repeats). Back closes the game first, then the tab as usual. Copy in `src/i18n/en.json`. Dual-viewport tests with a `page.goBack()` check.
 - [ ] **T8 [research]:** Build **Top 10** Record-Breakers tab: 5 curated lists (*Fastest*, *Biggest*, *Deepest*, *Hottest*, *Strangest*) where every ranked card opens its full offline article (vertical stack on Phone, horizontal record carousel on Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
 - [ ] **T4:** Move kid progress from `localStorage` to `@capacitor-community/sqlite` on Android (IndexedDB on web): read stories, favorites, stars, quiz results, badges and their dates, the reading log, and Notebook pages, cards and stamps. Story text stays in the bundled pack JSON and search stays in MiniSearch (T-SEARCH1b), so no article tables and no FTS5. On first launch, copy the old `localStorage` data in one bulk transaction and keep the old keys until the copy is checked, so no kid ever loses progress. Schema-safe migrations that never wipe data. This changes the SQLite schema, so it goes through the Complexity Gate (`/plan`) first.
@@ -42,6 +41,7 @@
 
 ## Done
 
+- [x] **T7b:** Built the lazy Sound Lab tab with 4 habitat groups of animal-call cards, one-clip audio, stop on mute/leave, wave ring, Parents' sound credits; tests pass.
 - [x] **T7a:** Bundled 8 real licensed animal recordings (4-10s Ogg Opus, same loudness, under 90 KB) with photos, facts, credits and a validator gate; build passes.
 - [x] **T-INK4:** Added yellow/brown colors (phone swipe row with fade, tablet 2x4, dark yellow outline) and memory-only Redo beside Undo; dual-viewport tests pass.
 - [x] **T-POLISH27c:** Fact Card Speed and Size bars now label their ends Slow/Fast and Small/Huge (14px floor), fitting at 360x740 with Extra large text on phone and tablet; tests pass.

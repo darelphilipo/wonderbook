@@ -8,6 +8,22 @@
   "sound": {
     "label": "Sound"
   },
+  "soundsLab": {
+    "play": "Play",
+    "stop": "Stop",
+    "playLabel": "Play {animal} sound",
+    "stopLabel": "Stop {animal} sound",
+    "loading": "Loading animal sounds...",
+    "error": "The animal sounds could not be loaded right now.",
+    "retry": "Try again",
+    "muted": "Sound is off. Tap the Sound button at the top to hear animal calls.",
+    "habitats": {
+      "Ocean": "Ocean",
+      "Jungle": "Jungle",
+      "Savanna": "Savanna",
+      "Woodland": "Woodland"
+    }
+  },
   "error": {
     "appMessage": "Oops, something went wrong.",
     "appAction": "Back to Explore",
@@ -70,11 +86,11 @@
       "shortLabel": "Sound Lab",
       "title": "Wild Sound Lab",
       "kicker": "Sound Room",
-      "blurb": "Hear wild animal calls. Then guess who made them.",
-      "chips": ["Animal calls", "Guess it", "Fun facts"],
+      "blurb": "Tap a card to hear a real animal call. Tap it again to stop.",
+      "chips": ["Ocean", "Jungle", "Savanna", "Woodland"],
       "card": {
-        "badge": "New sounds coming",
-        "note": "More animal sounds and a guessing game are on the way."
+        "badge": "Animal calls",
+        "note": "Tap a card to hear a real animal call."
       }
     },
     "top10": {
@@ -655,8 +671,14 @@
     "storyCreditsTitle": "Story text",
     "storyCreditsBody": "Text adapted from Simple English Wikipedia articles by Wikipedia contributors, CC BY-SA 4.0. Shortened and rewritten for kids.",
     "storyCreditsMeta": "from {article}",
+    "soundCreditsTitle": "Sound Lab media",
+    "soundCreditsBody": "Animal calls and photos from Wikimedia Commons, used under CC0, Public Domain, CC BY or CC BY-SA.",
+    "soundCreditsAudio": "{animal} call",
+    "soundCreditsPhoto": "{animal} photo",
+    "soundCreditsLoading": "Loading sound credits...",
+    "soundCreditsError": "Sound Lab credits could not be loaded right now.",
     "attributionTitle": "Attribution & Licenses",
-    "attributionBody": "See how story text, photos and app artwork are sourced and licensed.",
+    "attributionBody": "See how story text, photos, sounds and app artwork are sourced and licensed.",
     "attributionButton": "Read full attribution",
     "attributionIntro": "WonderBook uses open content and open tools. Here is the full credit list.",
     "attributionGroups": [
@@ -671,9 +693,9 @@
       {
         "title": "Photos and media",
         "points": [
-          "Photos come from Wikimedia Commons, NASA, NOAA and Smithsonian Open Access.",
-          "Every photo uses CC0, Public Domain, CC BY or CC BY-SA. Photos with NC or ND licenses are never used.",
-          "All photos are real photographs, not AI images. Each photo license is listed in Photo & Media Credits above."
+          "Photos and animal sounds come from Wikimedia Commons, NASA, NOAA and Smithsonian Open Access.",
+          "Every photo and animal sound uses CC0, Public Domain, CC BY or CC BY-SA. Media with NC or ND licenses is never used.",
+          "All photos are real photographs and all sounds are real recordings, never AI. Each license is listed in Photo & Media Credits above."
         ]
       },
       {
