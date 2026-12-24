@@ -17,9 +17,19 @@ export type NotebookStroke = {
   points: NotebookPoint[];
 };
 
+/** T9c-4b-2: one round story photo stamp placed on the page. */
+export type NotebookStamp = {
+  stamp: string;
+  x: number;
+  y: number;
+  size: 'small' | 'medium' | 'large';
+};
+
+export type NotebookItem = NotebookStroke | NotebookStamp;
+
 export type NotebookPageData = {
   paper: string;
-  strokes: NotebookStroke[];
+  strokes: NotebookItem[];
 };
 
 export type SavedNotebookPage = NotebookPageData & {
@@ -43,37 +53,56 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
-function isPoint(value: unknown): value is NotebookPoint {
-  if (!isRecord(value)) return false;
+function isUnitNumber(value: unknown): value is number {
   return (
-    typeof value.x === 'number' &&
-    Number.isFinite(value.x) &&
-    value.x >= 0 &&
-    value.x <= 1 &&
-    typeof value.y === 'number' &&
-    Number.isFinite(value.y) &&
-    value.y >= 0 &&
-    value.y <= 1
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= 1
   );
 }
 
-function isStroke(value: unknown): value is NotebookStroke {
+/** One shared point check used by the draft and saved page readers. */
+export function isPoint(value: unknown): value is NotebookPoint {
   if (!isRecord(value)) return false;
-  if (
-    typeof value.color !== 'string' ||
-    typeof value.width !== 'number' ||
-    !Number.isFinite(value.width) ||
-    value.width <= 0 ||
-    value.width > 64 ||
-    typeof value.erase !== 'boolean' ||
-    (typeof value.fill !== 'undefined' && typeof value.fill !== 'boolean') ||
-    !Array.isArray(value.points) ||
-    value.points.length === 0 ||
-    !value.points.every(isPoint)
-  ) {
-    return false;
-  }
-  return true;
+  return isUnitNumber(value.x) && isUnitNumber(value.y);
+}
+
+/** One shared stroke check used by the draft and saved page readers. */
+export function isStroke(value: unknown): value is NotebookStroke {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.color === 'string' &&
+    typeof value.width === 'number' &&
+    Number.isFinite(value.width) &&
+    value.width > 0 &&
+    value.width <= 64 &&
+    typeof value.erase === 'boolean' &&
+    (typeof value.fill === 'undefined' || typeof value.fill === 'boolean') &&
+    Array.isArray(value.points) &&
+    value.points.length > 0 &&
+    value.points.every(isPoint)
+  );
+}
+
+const STAMP_SIZES = new Set(['small', 'medium', 'large']);
+
+/** Rejects a stamp with a bad story id, spot or size. */
+export function isStamp(value: unknown): value is NotebookStamp {
+  if (!isRecord(value)) return false;
+  const stamp = value.stamp;
+  return (
+    typeof stamp === 'string' &&
+    /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/i.test(stamp) &&
+    isUnitNumber(value.x) &&
+    isUnitNumber(value.y) &&
+    typeof value.size === 'string' &&
+    STAMP_SIZES.has(value.size)
+  );
+}
+
+export function isNotebookItem(value: unknown): value is NotebookItem {
+  return isStamp(value) || isStroke(value);
 }
 
 function normalizePage(value: unknown): SavedNotebookPage | null {
@@ -91,7 +120,7 @@ function normalizePage(value: unknown): SavedNotebookPage | null {
       ? value.paper.slice(0, 32)
       : '#fffdf7';
   const strokes = Array.isArray(value.strokes)
-    ? value.strokes.filter(isStroke)
+    ? value.strokes.filter(isNotebookItem)
     : [];
   const thumbnail =
     typeof value.thumbnail === 'string' ? value.thumbnail : '';
@@ -180,7 +209,7 @@ export type SaveNotebookPageResult = {
  */
 export async function saveNotebookPage(input: {
   paper: string;
-  strokes: NotebookStroke[];
+  strokes: NotebookItem[];
   thumbnail: string;
   createdAt?: number;
 }): Promise<SaveNotebookPageResult> {

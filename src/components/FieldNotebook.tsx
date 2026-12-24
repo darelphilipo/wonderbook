@@ -40,6 +40,8 @@ import { useSavedNotice } from '../hooks/useSavedNotice';
 import {
   drawStroke,
   makeThumbnail,
+  pagePicturesReady,
+  preloadPagePictures,
   SKETCH_INK,
   toPixels,
   type Page,
@@ -180,20 +182,26 @@ export function FieldNotebook({
       setPagesMigrated(true);
       return;
     }
-    const thumbnail = makeThumbnail(current, size.width, size.height);
-    const snapshot = compactPage(current);
-    void saveNotebookPage({
-      paper: snapshot.paper,
-      strokes: snapshot.strokes,
-      thumbnail,
-    }).then(({ page: saved }) => {
-      if (saved) {
-        markCurrentPageMigrated();
-        setPagesMigrated(true);
-      } else {
-        migratingRef.current = false;
-      }
-    });
+    const width = size.width;
+    const height = size.height;
+    void preloadPagePictures(current)
+      .then(() => {
+        const thumbnail = makeThumbnail(current, width, height);
+        const snapshot = compactPage(current);
+        return saveNotebookPage({
+          paper: snapshot.paper,
+          strokes: snapshot.strokes,
+          thumbnail,
+        });
+      })
+      .then(({ page: saved }) => {
+        if (saved) {
+          markCurrentPageMigrated();
+          setPagesMigrated(true);
+        } else {
+          migratingRef.current = false;
+        }
+      });
   }, [pagesMigrated, size.height, size.width]);
 
   const activeStroke = (): Pick<Stroke, 'color' | 'width' | 'erase'> => {
@@ -355,6 +363,7 @@ export function FieldNotebook({
     const current = pageRef.current;
     if (current.strokes.length === 0) return { page: null, full: false };
     if (size.width <= 0 || size.height <= 0) return { page: null, full: false };
+    await preloadPagePictures(current);
     const thumbnail = makeThumbnail(current, size.width, size.height);
     const snapshot = compactPage(current);
     return saveNotebookPage({
@@ -447,13 +456,25 @@ export function FieldNotebook({
     void hapticTap();
     const current = pageRef.current;
     const hasDrawing = current.strokes.length > 0;
-    const preview =
-      hasDrawing && size.width > 0 && size.height > 0
-        ? makeThumbnail(current, size.width, size.height)
-        : '';
-    setCardPreview(preview);
-    setCardSaved(false);
-    setCardOpen(true);
+    const width = size.width;
+    const height = size.height;
+    const show = (preview: string) => {
+      setCardPreview(preview);
+      setCardSaved(false);
+      setCardOpen(true);
+    };
+    if (!hasDrawing || width <= 0 || height <= 0) {
+      show('');
+      return;
+    }
+    // T9c-4b-2: stamp pictures load before the card picture is made.
+    if (pagePicturesReady(current)) {
+      show(makeThumbnail(current, width, height));
+      return;
+    }
+    void preloadPagePictures(current).then(() => {
+      show(makeThumbnail(current, width, height));
+    });
   };
 
   const openEntries = () => {

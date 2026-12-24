@@ -6,7 +6,12 @@
  * this draft into the page list. Keeping the read, compact and write helpers
  * here means only `src/storage/` touches browser storage.
  */
-import type { NotebookPageData, NotebookPoint } from './notebookPages';
+import {
+  isNotebookItem,
+  isStamp,
+  type NotebookPageData,
+  type NotebookPoint,
+} from './notebookPages';
 
 /** Local page key. T4 will move this into SQLite without wiping saved art. */
 export const NOTEBOOK_KEY = 'wonderbook.notebook.v1';
@@ -26,40 +31,6 @@ export type PaperId = (typeof PAPERS)[number]['id'];
 
 type Point = NotebookPoint;
 
-type Stroke = NotebookPageData['strokes'][number];
-
-function isPoint(value: unknown): value is Point {
-  if (!value || typeof value !== 'object') return false;
-  const point = value as Record<string, unknown>;
-  return (
-    typeof point.x === 'number' &&
-    Number.isFinite(point.x) &&
-    point.x >= 0 &&
-    point.x <= 1 &&
-    typeof point.y === 'number' &&
-    Number.isFinite(point.y) &&
-    point.y >= 0 &&
-    point.y <= 1
-  );
-}
-
-function isStroke(value: unknown): value is Stroke {
-  if (!value || typeof value !== 'object') return false;
-  const stroke = value as Record<string, unknown>;
-  return (
-    typeof stroke.color === 'string' &&
-    typeof stroke.width === 'number' &&
-    Number.isFinite(stroke.width) &&
-    stroke.width > 0 &&
-    stroke.width <= 64 &&
-    typeof stroke.erase === 'boolean' &&
-    (typeof stroke.fill === 'undefined' || typeof stroke.fill === 'boolean') &&
-    Array.isArray(stroke.points) &&
-    stroke.points.length > 0 &&
-    stroke.points.every(isPoint)
-  );
-}
-
 /** Read the saved page defensively; a corrupt value falls back to a blank page. */
 export function readPage(): NotebookPageData {
   const blank: NotebookPageData = { paper: PAPERS[0].value, strokes: [] };
@@ -71,7 +42,7 @@ export function readPage(): NotebookPageData {
       ? (parsed!.paper as string)
       : blank.paper;
     const strokes = Array.isArray(parsed?.strokes)
-      ? parsed!.strokes.filter(isStroke)
+      ? parsed!.strokes.filter(isNotebookItem)
       : [];
     return { paper, strokes };
   } catch {
@@ -88,9 +59,16 @@ function roundPoint(value: number): number {
 export function compactPage(page: NotebookPageData): NotebookPageData {
   return {
     paper: page.paper,
-    strokes: page.strokes.map((stroke) => {
+    strokes: page.strokes.map((item) => {
+      if (isStamp(item)) {
+        return {
+          ...item,
+          x: roundPoint(item.x),
+          y: roundPoint(item.y),
+        };
+      }
       const points: Point[] = [];
-      for (const point of stroke.points) {
+      for (const point of item.points) {
         const rounded = { x: roundPoint(point.x), y: roundPoint(point.y) };
         const last = points[points.length - 1];
         if (
@@ -102,7 +80,7 @@ export function compactPage(page: NotebookPageData): NotebookPageData {
         }
         points.push(rounded);
       }
-      return { ...stroke, points };
+      return { ...item, points };
     }),
   };
 }

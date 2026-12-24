@@ -3,10 +3,14 @@
  * React so it can be reasoned about (and tested) on its own. `FieldNotebook`
  * keeps the state, the pointer handlers and the wiring.
  */
-import type {
-  NotebookPageData,
-  NotebookPoint,
-  NotebookStroke,
+import { STARTER_ARTICLES, articleThumbSrc } from '../content/explore';
+import {
+  isStamp,
+  type NotebookItem,
+  type NotebookPageData,
+  type NotebookPoint,
+  type NotebookStamp,
+  type NotebookStroke,
 } from '../storage/notebookPages';
 import { fillRegion } from './floodFill';
 
@@ -15,6 +19,79 @@ export type Point = NotebookPoint;
 export type Stroke = NotebookStroke;
 
 export type Page = NotebookPageData;
+
+/** T9c-4b-2: a stamp's width as a share of the page width. */
+export const STAMP_WIDTH_RATIO: Record<NotebookStamp['size'], number> = {
+  small: 0.16,
+  medium: 0.24,
+  large: 0.34,
+};
+
+const STORY_BY_ID = new Map(
+  STARTER_ARTICLES.map((article) => [article.id, article]),
+);
+
+/** One shared picture cache: loaded images, or null for a missing/broken one. */
+const stampPictures = new Map<string, Promise<HTMLImageElement | null>>();
+const loadedStampPictures = new Map<string, HTMLImageElement | null>();
+
+function loadStampPicture(stampId: string): Promise<HTMLImageElement | null> {
+  const cached = stampPictures.get(stampId);
+  if (cached) return cached;
+  const article = STORY_BY_ID.get(stampId);
+  if (!article) {
+    const missing = Promise.resolve(null);
+    stampPictures.set(stampId, missing);
+    loadedStampPictures.set(stampId, null);
+    return missing;
+  }
+  const promise = new Promise<HTMLImageElement | null>((resolve) => {
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => {
+      loadedStampPictures.set(stampId, image);
+      resolve(image);
+    };
+    image.onerror = () => {
+      loadedStampPictures.set(stampId, null);
+      resolve(null);
+    };
+    image.src = articleThumbSrc(article);
+  });
+  stampPictures.set(stampId, promise);
+  return promise;
+}
+
+function stampIdsFor(page: Page): string[] {
+  const ids = new Set<string>();
+  for (const item of page.strokes) {
+    if (isStamp(item)) ids.add(item.stamp);
+  }
+  return [...ids];
+}
+
+/** Every picture on the page is loaded, failed or gone, so paint may run. */
+export function pagePicturesReady(page: Page): boolean {
+  return stampIdsFor(page).every((id) => loadedStampPictures.has(id));
+}
+
+/**
+ * T9c-4b-2: load every stamp picture before painting, so Fill sees the final
+ * pixels and a late photo never makes the bucket spill.
+ */
+export function preloadPagePictures(page: Page): Promise<void> {
+  const ids = stampIdsFor(page);
+  if (ids.length === 0) return Promise.resolve();
+  return Promise.all(ids.map(loadStampPicture)).then(() => undefined);
+}
+
+function tokenColor(name: string, fallback: string): string {
+  if (typeof document === 'undefined') return fallback;
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+  return value || fallback;
+}
 
 /** The light gray pencil for a first sketch before final lines. */
 export const SKETCH_INK = '#a99f91';
@@ -91,6 +168,83 @@ export function drawStroke(
   ctx.stroke();
 }
 
+function drawStamp(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  stamp: NotebookStamp,
+  image: HTMLImageElement | null,
+): void {
+  if (!image) return;
+  const diameter = width * STAMP_WIDTH_RATIO[stamp.size];
+  if (diameter <= 0) return;
+  const radius = diameter / 2;
+  const goldWidth = Math.max(1.5, diameter * 0.028);
+  const lightWidth = Math.max(2, diameter * 0.04);
+  const photoRadius = Math.max(1, radius - goldWidth - lightWidth);
+  const cx = stamp.x * width;
+  const cy = stamp.y * height;
+  const sourceWidth = image.naturalWidth || image.width;
+  const sourceHeight = image.naturalHeight || image.height;
+  if (sourceWidth <= 0 || sourceHeight <= 0) return;
+  const side = Math.min(sourceWidth, sourceHeight);
+  const sx = (sourceWidth - side) / 2;
+  const sy = (sourceHeight - side) / 2;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, photoRadius, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(
+    image,
+    sx,
+    sy,
+    side,
+    side,
+    cx - photoRadius,
+    cy - photoRadius,
+    photoRadius * 2,
+    photoRadius * 2,
+  );
+  ctx.restore();
+
+  // A light inner ring and a gold line like `.stamps__ring`.
+  ctx.save();
+  ctx.lineWidth = lightWidth;
+  ctx.strokeStyle = tokenColor('--surface-card', '#fffdf7');
+  ctx.beginPath();
+  ctx.arc(cx, cy, photoRadius + lightWidth / 2, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = goldWidth;
+  ctx.strokeStyle = tokenColor('--accent-gold', '#d99b26');
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius - goldWidth / 2, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+export function drawItem(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  item: NotebookItem,
+  paper: string,
+  onFill?: () => void,
+): void {
+  if (isStamp(item)) {
+    drawStamp(
+      ctx,
+      width,
+      height,
+      item,
+      loadedStampPictures.get(item.stamp) ?? null,
+    );
+    return;
+  }
+  drawStroke(ctx, width, height, item, paper, onFill);
+}
+
 export function paintPage(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -101,8 +255,8 @@ export function paintPage(
   ctx.save();
   ctx.fillStyle = page.paper;
   ctx.fillRect(0, 0, width, height);
-  for (const stroke of page.strokes) {
-    drawStroke(ctx, width, height, stroke, page.paper, onFill);
+  for (const item of page.strokes) {
+    drawItem(ctx, width, height, item, page.paper, onFill);
   }
   ctx.restore();
 }

@@ -118,6 +118,7 @@ type SeededPage = {
   createdAt: number;
   thumbnail: string;
   paper?: string;
+  strokes?: unknown[];
 };
 
 /** Seed saved drawing pages directly in IndexedDB before opening My saves. */
@@ -141,7 +142,11 @@ async function seedSavedPages(
         const tx = db.transaction('pages', 'readwrite');
         const store = tx.objectStore('pages');
         for (const row of pages) {
-          store.put({ ...row, paper: row.paper ?? '#fffdf7', strokes: [] });
+          store.put({
+            ...row,
+            paper: row.paper ?? '#fffdf7',
+            strokes: row.strokes ?? [],
+          });
         }
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
@@ -174,6 +179,44 @@ async function openEntriesWithPages(
   );
   await seedSavedPages(page, rows);
   await page.locator('[data-notebook-entries]').click();
+}
+
+/** Seed the current Notebook draft before the app starts. */
+async function seedNotebookDraft(
+  page: Page,
+  draft: { paper?: string; strokes: unknown[] },
+  options: { migrated?: boolean } = {},
+): Promise<void> {
+  await page.addInitScript(
+    ({ data, migrated }) => {
+      if (window.localStorage.getItem('wonderbook.notebook.v1') === null) {
+        window.localStorage.setItem(
+          'wonderbook.notebook.v1',
+          JSON.stringify(data),
+        );
+      }
+      if (
+        migrated &&
+        window.localStorage.getItem('wonderbook.notebook.migrated.v1') === null
+      ) {
+        window.localStorage.setItem('wonderbook.notebook.migrated.v1', '1');
+      }
+    },
+    {
+      data: { paper: draft.paper ?? '#fffdf7', strokes: draft.strokes },
+      migrated: options.migrated ?? true,
+    },
+  );
+}
+
+/** Open the Notebook with a prepared page draft. */
+async function openNotebookWithDraft(
+  page: Page,
+  draft: { paper?: string; strokes: unknown[] },
+  options: { migrated?: boolean } = {},
+): Promise<void> {
+  await seedNotebookDraft(page, draft, options);
+  await openNotebook(page);
 }
 
 async function readSavedPages(
@@ -276,6 +319,96 @@ function isCreamPaper(pixel: number[]): boolean {
     Math.abs(pixel[0] - 255) <= 6 &&
     Math.abs(pixel[1] - 253) <= 6 &&
     Math.abs(pixel[2] - 247) <= 6
+  );
+}
+
+const CHEETAH_STAMP = {
+  stamp: 'cheetah',
+  x: 0.5,
+  y: 0.5,
+  size: 'large',
+};
+
+function isStampPhoto(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 127) <= 35 &&
+    Math.abs(pixel[1] - 108) <= 35 &&
+    Math.abs(pixel[2] - 69) <= 35
+  );
+}
+
+function isBlueInk(pixel: number[]): boolean {
+  return (
+    pixel.length === 4 &&
+    Math.abs(pixel[0] - 29) <= 8 &&
+    Math.abs(pixel[1] - 78) <= 8 &&
+    Math.abs(pixel[2] - 216) <= 8
+  );
+}
+
+async function waitForStampAt(
+  page: Page,
+  nx: number,
+  ny: number,
+): Promise<void> {
+  await expect
+    .poll(async () => isStampPhoto(await pixelAt(page, nx, ny)))
+    .toBe(true);
+}
+
+/** Exact canvas bitmap fingerprint so two paints can be compared. */
+async function canvasSignature(page: Page): Promise<string> {
+  return page.locator('[data-notebook-canvas]').evaluate((node) => {
+    const canvas = node as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let hash = 2166136261;
+    for (let i = 0; i < data.length; i += 1) {
+      hash ^= data[i];
+      hash = Math.imul(hash, 16777619);
+    }
+    return `${canvas.width}x${canvas.height}:${hash >>> 0}`;
+  });
+}
+
+/** Sample one pixel from an image data URL thumbnail in the page. */
+async function imageDataUrlPixel(
+  page: Page,
+  src: string,
+  nx: number,
+  ny: number,
+): Promise<number[]> {
+  return page.evaluate(
+    ({ source, x, y }) =>
+      new Promise<number[]>((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve([]);
+            return;
+          }
+          ctx.drawImage(image, 0, 0);
+          resolve(
+            Array.from(
+              ctx.getImageData(
+                Math.round((image.naturalWidth - 1) * x),
+                Math.round((image.naturalHeight - 1) * y),
+                1,
+                1,
+              ).data,
+            ),
+          );
+        };
+        image.onerror = () => reject(new Error('picture failed to load'));
+        image.src = source;
+      }),
+    { source: src, x: nx, y: ny },
   );
 }
 
@@ -2064,6 +2197,274 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect
       .poll(async () => isCharcoalInk(await pixelAt(page, 0.3, 0.5)))
       .toBe(true);
+  });
+
+  test('a stamp on the saved page shows after reload', async ({ page }) => {
+    await openNotebookWithDraft(page, { strokes: [CHEETAH_STAMP] });
+    const board = page.locator('[data-notebook-board]');
+
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await waitForStampAt(page, 0.5, 0.5);
+    const before = await canvasSignature(page);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await waitForStampAt(page, 0.5, 0.5);
+    expect(await canvasSignature(page)).toBe(before);
+  });
+
+  test('an old page without stamps opens the same', async ({ page }) => {
+    await openNotebookWithDraft(page, {
+      strokes: [
+        {
+          color: '#2b2118',
+          width: 11,
+          erase: false,
+          points: [
+            { x: 0.3, y: 0.3 },
+            { x: 0.6, y: 0.55 },
+          ],
+        },
+      ],
+    });
+    const board = page.locator('[data-notebook-board]');
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect.poll(() => strokePixel(page)).not.toEqual([255, 253, 247, 255]);
+    const before = await canvasSignature(page);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect.poll(() => canvasSignature(page)).toBe(before);
+  });
+
+  test('a bad stamp item is skipped and an unknown story stamp stays harmless', async ({
+    page,
+  }) => {
+    await openNotebookWithDraft(page, {
+      strokes: [
+        {
+          color: '#c81d3a',
+          width: 9,
+          erase: false,
+          points: [
+            { x: 0.15, y: 0.2 },
+            { x: 0.85, y: 0.2 },
+          ],
+        },
+        { stamp: 'cheetah', x: 1.5, y: 0.5, size: 'large' },
+        { stamp: 'not-a-real-story', x: 0.5, y: 0.5, size: 'large' },
+        {
+          color: '#1d4ed8',
+          width: 9,
+          erase: false,
+          points: [
+            { x: 0.15, y: 0.8 },
+            { x: 0.85, y: 0.8 },
+          ],
+        },
+      ],
+    });
+    const board = page.locator('[data-notebook-board]');
+
+    // The bad stamp is dropped, while the two lines and the unknown story stay.
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await expect.poll(async () => isRedInk(await pixelAt(page, 0.5, 0.2))).toBe(
+      true,
+    );
+    await expect.poll(async () => isBlueInk(await pixelAt(page, 0.5, 0.8))).toBe(
+      true,
+    );
+    await expect.poll(async () => isCreamPaper(await pixelAt(page, 0.5, 0.5))).toBe(
+      true,
+    );
+
+    // Saving another change writes only the clean items and keeps the unknown stamp.
+    await page.locator('[data-notebook-paper-swatch="sand"]').click();
+    await waitForSaved(page);
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored.strokes).toHaveLength(3);
+    expect(stored.strokes.filter((item: object) => 'stamp' in item)).toEqual([
+      { stamp: 'not-a-real-story', x: 0.5, y: 0.5, size: 'large' },
+    ]);
+  });
+
+  test('ink, stamp and fill give the same picture after reload', async ({
+    page,
+  }) => {
+    await openNotebookWithDraft(page, {
+      strokes: [
+        {
+          color: '#2b2118',
+          width: 9,
+          erase: false,
+          points: [
+            { x: 0.12, y: 0.12 },
+            { x: 0.88, y: 0.12 },
+          ],
+        },
+        CHEETAH_STAMP,
+      ],
+    });
+    const board = page.locator('[data-notebook-board]');
+    const canvas = page.locator('[data-notebook-canvas]');
+    await waitForStampAt(page, 0.5, 0.5);
+
+    await page.locator('[data-notebook-fill]').click();
+    await page.locator('[data-notebook-color="orange"]').click();
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click(
+      box!.x + box!.width * 0.5,
+      box!.y + box!.height * 0.88,
+    );
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.1, 0.88)))
+      .toBe(true);
+    await expect
+      .poll(async () => isStampPhoto(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    await waitForSaved(page);
+    const before = await canvasSignature(page);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await expect
+      .poll(async () => isStampPhoto(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    expect(await canvasSignature(page)).toBe(before);
+  });
+
+  test('New page keeps a stamp in the My saves preview', async ({ page }) => {
+    await openNotebookWithDraft(page, { strokes: [CHEETAH_STAMP] });
+    const board = page.locator('[data-notebook-board]');
+    await waitForStampAt(page, 0.5, 0.5);
+
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    await page.locator('[data-notebook-entries]').click();
+    const thumb = page.locator('[data-entry-drawing-thumb]');
+    await expect(thumb).toHaveCount(1);
+    await expect(thumb).toBeVisible();
+    const src = (await thumb.getAttribute('src')) ?? '';
+    expect(
+      src.startsWith('data:image/webp') || src.startsWith('data:image/jpeg'),
+    ).toBe(true);
+    expect(isStampPhoto(await imageDataUrlPixel(page, src, 0.5, 0.5))).toBe(
+      true,
+    );
+  });
+
+  test('first run copy waits for a stamp before saving its preview', async ({
+    page,
+  }) => {
+    await openNotebookWithDraft(
+      page,
+      { strokes: [CHEETAH_STAMP] },
+      { migrated: false },
+    );
+    await expect(page.locator('[data-notebook]')).toHaveAttribute(
+      'data-notebook-migrated',
+      'true',
+    );
+
+    await page.locator('[data-notebook-entries]').click();
+    const thumb = page.locator('[data-entry-drawing-thumb]');
+    await expect(thumb).toHaveCount(1);
+    const src = (await thumb.getAttribute('src')) ?? '';
+    expect(isStampPhoto(await imageDataUrlPixel(page, src, 0.5, 0.5))).toBe(
+      true,
+    );
+  });
+
+  test('Keep drawing brings a stamp page back on the canvas', async ({
+    page,
+  }) => {
+    await openEntriesWithPages(page, [
+      {
+        id: 'page-stamp',
+        createdAt: 9000,
+        thumbnail: PINNED_THUMB,
+        strokes: [CHEETAH_STAMP],
+      },
+    ]);
+    const entriesDialog = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(entriesDialog).toBeVisible();
+    await page.locator('[data-entry-drawing-open="page-stamp"]').click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+    await expect(viewer).toHaveCount(0);
+    await expect(entriesDialog).toHaveCount(0);
+
+    const board = page.locator('[data-notebook-board]');
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await waitForStampAt(page, 0.5, 0.5);
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored.strokes).toHaveLength(1);
+    expect(stored.strokes[0]).toMatchObject(CHEETAH_STAMP);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await waitForStampAt(page, 0.5, 0.5);
+  });
+
+  test('the fact card picture shows a stamp on the page', async ({ page }) => {
+    await openNotebookWithDraft(page, { strokes: [CHEETAH_STAMP] });
+    await waitForStampAt(page, 0.5, 0.5);
+
+    const dialog = page.getByRole('dialog', {
+      name: copy.notebook.cardTitle,
+    });
+    await page.locator('[data-notebook-card-open]').click();
+    await expect(dialog).toBeVisible();
+    const preview = page.locator('[data-notebook-card-preview]');
+    await expect(preview).toBeVisible();
+    const previewSrc = (await preview.getAttribute('src')) ?? '';
+    expect(
+      isStampPhoto(await imageDataUrlPixel(page, previewSrc, 0.5, 0.5)),
+    ).toBe(true);
+
+    await page.locator('[data-notebook-card-name]').fill('Stamp Cheetah');
+    await page.locator('[data-notebook-card-fact]').fill('It runs very fast.');
+    await page.locator('[data-notebook-card-save]').click();
+    await expect(dialog).toBeHidden();
+
+    await page.locator('[data-notebook-entries]').click();
+    const cardEntry = page.locator('[data-entry-card]').filter({
+      hasText: 'Stamp Cheetah',
+    });
+    const picture = cardEntry.locator('[data-entry-card-picture]');
+    await expect(picture).toHaveAttribute('src', previewSrc);
+    expect(
+      isStampPhoto(await imageDataUrlPixel(page, previewSrc, 0.5, 0.5)),
+    ).toBe(true);
   });
 
   test('fact card closes on Back and saves safely on device', async ({

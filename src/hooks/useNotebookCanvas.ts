@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  drawStroke,
+  drawItem,
+  pagePicturesReady,
   paintPage,
   pixelRatio,
+  preloadPagePictures,
   type Page,
-  type Stroke,
 } from '../components/notebookCanvas';
+import type { NotebookItem } from '../storage/notebookPages';
 
 type Size = { width: number; height: number };
 
@@ -24,7 +26,7 @@ export function useNotebookCanvas(page: Page) {
     pixelWidth: number;
     pixelHeight: number;
     paper: string;
-    strokes: Stroke[];
+    strokes: NotebookItem[];
   } | null>(null);
   const fullPaintCountRef = useRef(0);
   const fillRunCountRef = useRef(0);
@@ -57,58 +59,73 @@ export function useNotebookCanvas(page: Page) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || size.width === 0 || size.height === 0) return;
+    let cancelled = false;
 
-    const ratio = pixelRatio();
-    const pixelWidth = Math.round(size.width * ratio);
-    const pixelHeight = Math.round(size.height * ratio);
-    const resized = canvas.width !== pixelWidth || canvas.height !== pixelHeight;
-    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
-    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    const paint = () => {
+      if (cancelled) return;
+      const ratio = pixelRatio();
+      const pixelWidth = Math.round(size.width * ratio);
+      const pixelHeight = Math.round(size.height * ratio);
+      const resized = canvas.width !== pixelWidth || canvas.height !== pixelHeight;
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const previous = paintedRef.current;
-    const onlyAddedOne =
-      !resized &&
-      previous !== null &&
-      previous.width === size.width &&
-      previous.height === size.height &&
-      previous.pixelWidth === pixelWidth &&
-      previous.pixelHeight === pixelHeight &&
-      previous.paper === page.paper &&
-      page.strokes.length === previous.strokes.length + 1 &&
-      previous.strokes.every((stroke, index) => page.strokes[index] === stroke);
+      const previous = paintedRef.current;
+      const onlyAddedOne =
+        !resized &&
+        previous !== null &&
+        previous.width === size.width &&
+        previous.height === size.height &&
+        previous.pixelWidth === pixelWidth &&
+        previous.pixelHeight === pixelHeight &&
+        previous.paper === page.paper &&
+        page.strokes.length === previous.strokes.length + 1 &&
+        previous.strokes.every((stroke, index) => page.strokes[index] === stroke);
 
-    const countFill = () => {
-      fillRunCountRef.current += 1;
+      const countFill = () => {
+        fillRunCountRef.current += 1;
+      };
+
+      if (onlyAddedOne) {
+        drawItem(
+          ctx,
+          size.width,
+          size.height,
+          page.strokes[page.strokes.length - 1],
+          page.paper,
+          countFill,
+        );
+      } else {
+        fullPaintCountRef.current += 1;
+        paintPage(ctx, size.width, size.height, page, countFill);
+      }
+
+      paintedRef.current = {
+        width: size.width,
+        height: size.height,
+        pixelWidth,
+        pixelHeight,
+        paper: page.paper,
+        strokes: page.strokes,
+      };
+      canvas.dataset.notebookPaints = String(fullPaintCountRef.current);
+      canvas.dataset.notebookFills = String(fillRunCountRef.current);
     };
 
-    if (onlyAddedOne) {
-      drawStroke(
-        ctx,
-        size.width,
-        size.height,
-        page.strokes[page.strokes.length - 1],
-        page.paper,
-        countFill,
-      );
-    } else {
-      fullPaintCountRef.current += 1;
-      paintPage(ctx, size.width, size.height, page, countFill);
+    // T9c-4b-2: load every stamp photo before one paint pass, and drop an
+    // old paint if the page or size changed while pictures were loading.
+    if (pagePicturesReady(page)) {
+      paint();
+      return;
     }
-
-    paintedRef.current = {
-      width: size.width,
-      height: size.height,
-      pixelWidth,
-      pixelHeight,
-      paper: page.paper,
-      strokes: page.strokes,
+    void preloadPagePictures(page).then(paint);
+    return () => {
+      cancelled = true;
     };
-    canvas.dataset.notebookPaints = String(fullPaintCountRef.current);
-    canvas.dataset.notebookFills = String(fillRunCountRef.current);
   }, [page, size]);
 
   const drawLive = useCallback((draw: (ctx: CanvasRenderingContext2D) => void) => {
