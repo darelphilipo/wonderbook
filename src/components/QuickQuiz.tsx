@@ -44,11 +44,17 @@ export function shuffleChoices(previous: number[]): number[] {
 export function QuickQuiz({
   articleId,
   questions,
+  readDone = false,
+  onReadIt,
   onStarEarned,
   onQuizFinished,
 }: {
   articleId: string;
   questions: QuizQuestion[];
+  /** T-POLISH27a: hide the read button once the story already has its stamp. */
+  readDone?: boolean;
+  /** Same mark-read handler as the story's main I read it! button. */
+  onReadIt?: () => void;
   onStarEarned?: () => void;
   /** T-FIX54a: check for earned badges right after the last answer. */
   onQuizFinished?: () => void;
@@ -61,6 +67,7 @@ export function QuickQuiz({
   const [earnedNow, setEarnedNow] = useState(false);
   const [starSaved, setStarSaved] = useState(() => hasEarnedStar(articleId));
   const nextRef = useRef<HTMLButtonElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
 
   const total = questions.length;
   const question = questions[questionIndex];
@@ -98,13 +105,16 @@ export function QuickQuiz({
   // T-POLISH19: after an answer, the note and Next button can land behind the
   // phone tab bar. Keep Next above that bar, scrolling calmly unless the kid
   // asked for reduced motion.
+  // T-POLISH27a: on the last answer keep the quiz end panel (with I read it!)
+  // clear of the phone tab bar too.
   useEffect(() => {
-    if (!answered || isLast) return;
+    if (!answered) return;
     const frame = window.requestAnimationFrame(() => {
       const reduced = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
       ).matches;
-      nextRef.current?.scrollIntoView({
+      const target = isLast ? doneRef.current : nextRef.current;
+      target?.scrollIntoView({
         block: 'nearest',
         inline: 'nearest',
         behavior: reduced ? 'auto' : 'smooth',
@@ -248,7 +258,7 @@ export function QuickQuiz({
       )}
 
       {answered && isLast && (
-        <div className="reader__quiz-done" data-quiz-done>
+        <div className="reader__quiz-done" data-quiz-done ref={doneRef}>
           <div className="reader__quiz-celebrate" data-quiz-celebrate>
             <div className="reader__quiz-celebrate-body">
               <p className="reader__quiz-earned" data-quiz-earned>
@@ -261,6 +271,24 @@ export function QuickQuiz({
               <RexMascot pose="celebrating" className="rex--quiz" />
             )}
           </div>
+          {/* T-POLISH27a: stamp the story right where the quiz ends, using the
+              same gold button and handler as the one below the quiz. */}
+          {!readDone && onReadIt && (
+            <button
+              type="button"
+              className="wb-btn wb-btn--gold reader__read-it-btn reader__quiz-read-it"
+              data-quiz-read-it
+              onClick={onReadIt}
+            >
+              <CheckCircle
+                className="reader__read-it-check"
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+              <span>{copy.explore.readItButton}</span>
+            </button>
+          )}
           <button
             type="button"
             className="wb-btn wb-btn--ghost reader__quiz-retry"

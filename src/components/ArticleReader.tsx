@@ -459,6 +459,8 @@ export function ArticleReader({
             key={quizKey}
             articleId={article.id}
             questions={quizQuestions}
+            readDone={scholarPreview ? scholarRead : storyRead}
+            onReadIt={scholarPreview ? markScholarReadNow : markReadNow}
             onStarEarned={onStarEarned}
             onQuizFinished={onProgressChange}
           />

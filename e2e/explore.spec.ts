@@ -9708,6 +9708,134 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
   });
 
+  test('quiz end shows I read it! in view, stamps the story, and hides it when already read', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const quiz = reader.locator('[data-reader-quiz]');
+    await expect(quiz).toBeVisible();
+    const answerAll = async () => {
+      const questions = whale.quiz!;
+      for (let index = 0; index < questions.length; index += 1) {
+        const question = questions[index];
+        await quiz
+          .getByRole('button', {
+            name: question.choices[question.answer],
+            exact: true,
+          })
+          .click();
+        if (index < questions.length - 1) {
+          await quiz.locator('[data-quiz-next]').click();
+        }
+      }
+    };
+
+    await answerAll();
+    const done = quiz.locator('[data-quiz-done]');
+    await expect(done).toBeVisible();
+
+    // A finished quiz never marks the story read by itself.
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+      ),
+    ).toEqual([]);
+
+    // The First Star card may open on the last answer; dismiss it to tap.
+    const firstStar = page.locator('[data-badge-celebration="first-star"]');
+    await expect(firstStar).toBeVisible();
+    await firstStar.locator('[data-badge-dismiss]').click();
+    await expect(firstStar).toHaveCount(0);
+
+    const quizRead = quiz.locator('[data-quiz-read-it]');
+    await expect(quizRead).toBeVisible();
+    await expect(quizRead).toHaveText(copy.explore.readItButton);
+    const retry = quiz.locator('[data-quiz-retry]');
+    const quizReadBox = await quizRead.boundingBox();
+    const retryBox = await retry.boundingBox();
+    expect(quizReadBox).not.toBeNull();
+    expect(retryBox).not.toBeNull();
+    expect(quizReadBox!.height).toBeGreaterThanOrEqual(56);
+    expect(quizReadBox!.y + quizReadBox!.height).toBeLessThanOrEqual(
+      retryBox!.y + 1,
+    );
+
+    // It sits fully in view without scrolling, clear of the phone bottom bar.
+    const viewport = page.viewportSize()!;
+    const phone = viewport.width < 900;
+    const tabbarBox = phone
+      ? await page.locator('.tabbar').boundingBox()
+      : null;
+    const limit = phone && tabbarBox ? tabbarBox.y : viewport.height;
+    expect(quizReadBox!.y).toBeGreaterThanOrEqual(0);
+    expect(quizReadBox!.y + quizReadBox!.height).toBeLessThanOrEqual(
+      limit + 1,
+    );
+
+    // Tapping it stamps the story in both places and updates the saved read.
+    await quizRead.click();
+    await expect(quiz.locator('[data-quiz-read-it]')).toHaveCount(0);
+    const readIt = reader.locator('[data-reader-read-it]');
+    await expect(readIt).toHaveAttribute('data-story-read', 'true');
+    await expect(readIt.locator('[data-read-it]')).toHaveCount(0);
+    const stamp = readIt.locator('[data-read-it-done]');
+    await expect(stamp).toBeVisible();
+    await expect(
+      stamp.locator(`[data-read-it-stamp="${whale.id}"]`),
+    ).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+        ),
+      )
+      .toEqual([whale.id]);
+
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    await expect(levelCard).toBeVisible();
+    await page.goBack();
+    await expect(levelCard).toHaveCount(0);
+    await expect(reader).toBeVisible();
+
+    // Once the story is already read, the quiz end has no read button.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await reloadSettled(page);
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const again = page.getByRole('dialog', { name: whale.title });
+    await expect(again).toBeVisible();
+    const againQuiz = again.locator('[data-reader-quiz]');
+    const questions = whale.quiz!;
+    for (let index = 0; index < questions.length; index += 1) {
+      const question = questions[index];
+      await againQuiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      if (index < questions.length - 1) {
+        await againQuiz.locator('[data-quiz-next]').click();
+      }
+    }
+    await expect(againQuiz.locator('[data-quiz-done]')).toBeVisible();
+    await expect(againQuiz.locator('[data-quiz-read-it]')).toHaveCount(0);
+    await expect(again.locator('[data-read-it]')).toHaveCount(0);
+    await expect(again.locator('[data-read-it-done]')).toBeVisible();
+  });
+
   test('header level updates while the story is open', async ({ page }) => {
     await seedKidMode(page);
     await page.addInitScript(() => {
