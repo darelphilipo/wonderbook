@@ -50,8 +50,8 @@
 - **Reading Log & Timer:** `forceTimeUp` only over limit (tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with small story thumbs; each hop adds a Back step; needs 1 cross-shelf link.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
-- **Progress/Trophies:** 10/all; newest first + jewels; rest closest; lone last; confetti 48; 4-in-row stamps, sr-only names, See all in head.
-- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `LevelCard` first; honest next goal/full bar done.
+- **Progress/Trophies:** 10/all; newest first + jewels; rest closest; lone last; unique badge icons; confetti 48; 4-in-row stamps, sr-only names, See all in head.
+- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `AppHeader.tsx` Medal button; `LevelCard` first; honest next goal/full bar done.
 - **Content:** 69 texts; checks spelling, grounding, 18-word body, quotes, units, quizzes, photos; no em dashes.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.

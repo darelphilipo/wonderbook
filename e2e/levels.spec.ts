@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Medal } from '@phosphor-icons/react';
 import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
 import {
@@ -851,6 +854,56 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(trigger).toHaveAttribute('data-level', '3');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+  });
+
+  test('header shows a Medal icon and Star Collector has its own unique badge icon', async ({
+    page,
+  }) => {
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    await page.goto('/');
+
+    // The header level button uses a Medal icon, not a quiz Star.
+    const trigger = page.locator('[data-trophies-trigger]');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('3');
+    const headerIcon = trigger.locator('svg');
+    await expect(headerIcon).toHaveAttribute('data-icon', 'medal');
+    const headerIconBox = (await headerIcon.boundingBox())!;
+    expect(Math.round(headerIconBox.width)).toBe(26);
+    expect(Math.round(headerIconBox.height)).toBe(26);
+
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    // Star Collector has a star icon no other badge shares.
+    const starCollector = dialog.locator(
+      '[data-trophy-medallion="stars-10"]',
+    );
+    await expect(starCollector).toBeVisible();
+    const icons = await dialog
+      .locator('[data-trophy-medallion]')
+      .evaluateAll((nodes) => nodes.map((node) => node.innerHTML));
+    expect(new Set(icons).size).toBe(icons.length);
+    const starCollectorIcon = await starCollector.evaluate(
+      (node) => node.innerHTML,
+    );
+    const firstStarIcon = await dialog
+      .locator('[data-trophy-medallion="first-star"]')
+      .evaluate((node) => node.innerHTML);
+    expect(starCollectorIcon).not.toBe(firstStarIcon);
+    const medalPaths = (markup: string) =>
+      [...markup.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
+    const medalMarkup = renderToStaticMarkup(
+      createElement(Medal, { weight: 'duotone', focusable: 'false' }),
+    );
+    expect(medalPaths(starCollectorIcon)).not.toEqual(medalPaths(medalMarkup));
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 
   test('a level up and a new badge show one after the other, and Back closes only the level card', async ({

@@ -8,14 +8,8 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import {
-  BookOpen,
-  LockKey,
-  Sparkle,
-  SpeakerHigh,
-  SpeakerSlash,
-  Star,
-} from '@phosphor-icons/react';
+import { Sparkle } from '@phosphor-icons/react';
+import { AppHeader } from './components/AppHeader';
 import { BadgeCelebration } from './components/BadgeCelebration';
 import { crashIfRequested, ErrorBoundary } from './components/ErrorBoundary';
 import { DiscoveryHero } from './components/DiscoveryHero';
@@ -51,7 +45,7 @@ import { TimeUp } from './components/TimeUp';
 import { useBarRepaint } from './hooks/useBarRepaint';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { useReadingTime } from './hooks/useReadingTime';
-import { copy, format } from './i18n';
+import { copy } from './i18n';
 import {
   installNativeBackButton,
   requestAppExit,
@@ -530,69 +524,14 @@ export default function App() {
         {copy.app.skipToContent}
       </a>
 
-      <header className="topbar" data-repaint={barRepaint}>
-        <div className="wordmark">
-          <span
-            className="wordmark__mark wb-medallion wb-medallion--brass"
-            aria-hidden="true"
-          >
-            <BookOpen weight="duotone" focusable="false" />
-          </span>
-          <span className="wordmark__text">
-            <span className="wordmark__name">{copy.app.name}</span>
-          </span>
-        </div>
-
-        <div className="topbar__actions">
-          <button
-            type="button"
-            className="trophies-trigger wb-btn"
-            data-trophies-trigger
-            data-level={levelNumber}
-            aria-haspopup="dialog"
-            aria-label={format(copy.levels.card.levelLabel, {
-              level: levelNumber,
-            })}
-            onClick={openTrophies}
-          >
-            <Star weight="fill" aria-hidden="true" focusable="false" />
-            <span
-              className="trophies-trigger__count"
-              aria-hidden="true"
-              data-header-level
-            >
-              {levelNumber}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="sound-toggle wb-btn wb-btn--ghost"
-            data-sound-toggle
-            data-sound-state={soundMuted ? 'muted' : 'on'}
-            aria-pressed={!soundMuted}
-            aria-label={copy.sound.label}
-            onClick={toggleSound}
-          >
-            {soundMuted ? (
-              <SpeakerSlash weight="duotone" aria-hidden="true" focusable="false" />
-            ) : (
-              <SpeakerHigh weight="duotone" aria-hidden="true" focusable="false" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            className="parents-trigger wb-btn wb-btn--ghost"
-            data-parents-trigger
-            aria-haspopup="dialog"
-            aria-label={copy.parents.open}
-            onClick={openParents}
-          >
-            <LockKey weight="duotone" aria-hidden="true" focusable="false" />
-          </button>
-        </div>
-      </header>
+      <AppHeader
+        levelNumber={levelNumber}
+        soundMuted={soundMuted}
+        barRepaint={barRepaint}
+        onOpenTrophies={openTrophies}
+        onToggleSound={toggleSound}
+        onOpenParents={openParents}
+      />
 
       <main id="main" className="content" tabIndex={-1}>
         {currentCelebration && (
