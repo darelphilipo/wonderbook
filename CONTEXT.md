@@ -55,6 +55,6 @@
 - **Content:** 69 texts; checks spelling, grounding, 18-word body, quotes, units, quizzes, photos; no em dashes.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
-- **More photos:** 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt says drawing; reject list; 69 tried (68x2, chicxulub 1).
+- **More photos:** 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt says drawing; rejects cousins; 69 tried (68x2, chicxulub 1).
 - **Photo plates (`photo-render.mjs`):** animal/dino >1.6 whole; blur/plain fill; space black.
 - **Dino models:** 11 models, 2 skeletons; `<id>-2.webp`; category first; alt/focus.

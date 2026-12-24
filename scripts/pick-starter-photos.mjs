@@ -98,6 +98,10 @@ const EXTRA_QUERIES = {
 /** Files that look like photos at a glance but are hand-drawn or off-topic. */
 const REJECT_FILE_KEYS = new Map([
   ['viking longship.png', 'hand-drawn illustration, not a photo'],
+  [
+    'reconstrucción del felino dientes de cimitarra.jpg',
+    'scimitar-toothed cat, not a Smilodon, so its long teeth are missing',
+  ],
   ['asteroid mining (7680749368).jpg', 'off-topic equipment photo'],
   [
     'robin williams (6451555147).jpg',
@@ -1435,8 +1439,8 @@ const EXTRA_PICKS = {
   ],
   'saber-toothed-cat': [
     {
-      fileTitle: 'Reconstrucción del felino dientes de cimitarra.jpg',
-      alt: 'A painting of a brown spotted saber-toothed cat walking on white',
+      fileTitle: 'Smilodon fatalis.jpg',
+      alt: 'A painting of a brown spotted saber-toothed cat walking with long teeth on white',
       caption: "An artist's painting of a saber-toothed cat",
     },
   ],
@@ -1461,10 +1465,9 @@ const EXTRA_PICKS = {
   ],
   dogs: [
     {
-      fileTitle:
-        'Four dogs running at golden hour in the countryside of Don Det Laos.jpg',
-      alt: 'Four dogs run across a green field near village houses at sunset',
-      caption: 'Four dogs run through a village field',
+      fileTitle: 'Dalmatian fetching a stick.jpg',
+      alt: 'A black and white Dalmatian dog leaps with a stick in its mouth',
+      caption: 'A Dalmatian dog leaps across dry grass',
     },
     {
       fileTitle: 'Close-up two sled dogs.jpg',

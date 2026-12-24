@@ -1955,7 +1955,7 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_73906.JPG",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Artwork, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/ankylosaurus-3.webp",
@@ -1966,7 +1966,7 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_2026.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+    "notes": "Artwork, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/quetzalcoatlus-3.webp",
@@ -1977,7 +1977,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Quetzalcoatlus_by_johnson_mortimer-d9n2d3a.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Artwork, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/therizinosaurus-2.webp",
@@ -1988,7 +1988,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_6_by_johnson_mortimer-da8hjx0.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+    "notes": "Artwork, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/therizinosaurus-3.webp",
@@ -2024,17 +2024,6 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
-    "file": "public/media/articles/saber-toothed-cat-3.webp",
-    "article": "saber-toothed-cat",
-    "title": "Reconstrucción del felino dientes de cimitarra.jpg",
-    "author": "Disfrasaurio",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Reconstrucci%C3%B3n_del_felino_dientes_de_cimitarra.jpg",
-    "shot": "fossil",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
     "file": "public/media/articles/chicxulub-asteroid-2.webp",
     "article": "chicxulub-asteroid",
     "title": "Chicxulub impact - artist impression.jpg",
@@ -2043,7 +2032,7 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Chicxulub_impact_-_artist_impression.jpg",
     "shot": "space",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Artwork, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/amber-fossils-2.webp",
@@ -2065,28 +2054,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:AmberLeavesMusSanCris.JPG",
     "shot": "fossil",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/dogs-2.webp",
-    "article": "dogs",
-    "title": "Four dogs running at golden hour in the countryside of Don Det Laos.jpg",
-    "author": "Basile Morin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Four_dogs_running_at_golden_hour_in_the_countryside_of_Don_Det_Laos.jpg",
-    "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/dogs-3.webp",
-    "article": "dogs",
-    "title": "Close-up two sled dogs.jpg",
-    "author": "Markus Trienke",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Close-up_two_sled_dogs.jpg",
-    "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -2263,6 +2230,39 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Ship_Batavia_1.jpg",
     "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/saber-toothed-cat-3.webp",
+    "article": "saber-toothed-cat",
+    "title": "Smilodon fatalis.jpg",
+    "author": "Dantheman9758 at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Smilodon_fatalis.jpg",
+    "shot": "object",
+    "notes": "Artwork, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dogs-2.webp",
+    "article": "dogs",
+    "title": "Dalmatian fetching a stick.jpg",
+    "author": "Lucasbosch",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dalmatian_fetching_a_stick.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dogs-3.webp",
+    "article": "dogs",
+    "title": "Close-up two sled dogs.jpg",
+    "author": "Markus Trienke",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_two_sled_dogs.jpg",
+    "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
