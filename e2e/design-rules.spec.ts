@@ -30,6 +30,7 @@ const EXIT_SELECTOR = [
   '[data-story-stamps-back]',
   '[data-notebook-stamps-back]',
   '[data-notebook-drawing-back]',
+  '[data-guess-back]',
   '[data-parents-back]',
   '[data-error-action="app"]',
 ].join(', ');
@@ -700,6 +701,11 @@ async function visitMainScreens(
   await page.locator('[data-tab="sounds"]').first().click();
   await expect(page.locator('[data-sound-lab]')).toBeVisible();
   await visit(`Sound Lab ${tag}`);
+  await page.locator('[data-sound-game-open]').click();
+  await expect(page.locator('[data-guess-sound]')).toBeVisible();
+  await visit(`Guess the Sound ${tag}`);
+  await page.goBack();
+  await expect(page.locator('[data-guess-sound]')).toBeHidden();
   await page.locator('[data-tab="explore"]').first().click();
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
@@ -1474,6 +1480,33 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.goBack();
     await expect(page.locator('[data-days-old]')).toBeHidden();
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  });
+
+  test('Guess the Sound game follows the rules with one exit', async ({
+    page,
+  }) => {
+    await page.locator('[data-tab="sounds"]').first().click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+    await page.locator('[data-sound-game-open]').click();
+    const game = page.locator('[data-guess-sound]');
+    await expect(game).toBeVisible();
+
+    const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(result);
+    expect
+      .soft(result.exits, 'Exactly one exit in Guess the Sound')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'Guess the Sound');
+    await expectExitClear(
+      page,
+      'Guess the Sound',
+      '[data-guess-back]',
+      '[role="dialog"] .modal__body',
+    );
+
+    await page.goBack();
+    await expect(game).toBeHidden();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
   });
 
   test('app crash shows a calm card and Back to Explore keeps saved progress', async ({

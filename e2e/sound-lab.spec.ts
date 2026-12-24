@@ -2,6 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' };
 import { copy, seedKidMode } from './helpers';
 import { format } from '../src/i18n';
+import {
+  createGuessPicker,
+  nextGuessRound,
+} from '../src/content/soundGame';
 
 type LabProbe = {
   __labPlays: string[];
@@ -37,6 +41,16 @@ async function labAudio(
       pauses: probe.__labPauses.filter(isClip),
     };
   });
+}
+
+function soundIdFromSrc(src: string): string | null {
+  const match = src.match(/\/media\/sounds\/([a-z0-9-]+)\.ogg$/);
+  return match ? match[1] : null;
+}
+
+function secondsFromTime(text: string): number {
+  const [minutes, seconds] = text.split(':').map(Number);
+  return (minutes || 0) * 60 + (seconds || 0);
 }
 
 test.describe('WonderBook Sound Lab tab (T7b)', () => {
@@ -504,5 +518,498 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     await retry.click();
     await expect(page.locator('[data-sound-tile]')).toHaveCount(SOUNDS.length);
     await expect(error).toHaveCount(0);
+  });
+});
+
+test.describe('Guess the Sound game (T7c)', () => {
+  test('plays every sound once per cycle and never repeats early', () => {
+    const ids = SOUNDS.map((sound) => sound.id);
+    const seeded = (seed: number) => {
+      let value = seed >>> 0;
+      return () => {
+        value = (value * 1664525 + 1013904223) >>> 0;
+        return value / 0x100000000;
+      };
+    };
+
+    for (const seed of [1, 7, 42, 2026]) {
+      const random = seeded(seed);
+      let picker = createGuessPicker();
+      const answers: string[] = [];
+      const seenChoices = new Set<string>();
+      const picks = ids.length * 3 + 5;
+
+      for (let index = 0; index < picks; index += 1) {
+        const draw = nextGuessRound(ids, picker, random);
+        expect(draw).not.toBeNull();
+        const { round, next } = draw!;
+        expect(round.choiceIds).toHaveLength(3);
+        expect(new Set(round.choiceIds).size).toBe(3);
+        expect(round.choiceIds).toContain(round.answerId);
+        for (const id of round.choiceIds) seenChoices.add(id);
+        answers.push(round.answerId);
+        picker = next;
+      }
+
+      // Each full cycle uses every sound exactly once, going past the cap.
+      for (let start = 0; start + ids.length <= answers.length; start += ids.length) {
+        const cycle = answers.slice(start, start + ids.length);
+        expect(new Set(cycle).size).toBe(cycle.length);
+        expect([...cycle].sort()).toEqual([...ids].sort());
+      }
+      // No sound plays twice in a row, even when a fresh cycle starts.
+      for (let index = 1; index < answers.length; index += 1) {
+        expect(answers[index]).not.toBe(answers[index - 1]);
+      }
+      expect(seenChoices.size).toBe(ids.length);
+    }
+
+    expect(nextGuessRound(['a', 'b'], createGuessPicker())).toBeNull();
+    expect(nextGuessRound([], createGuessPicker())).toBeNull();
+  });
+
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('plays a call, picks from 3 photo tiles, forgives wrong picks, and Back closes the game first', async ({
+    page,
+  }) => {
+    await installAudioProbe(page);
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    const soundsTab = nav.getByRole('button', {
+      name: copy.tabs.sounds.label,
+    });
+    await soundsTab.click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+
+    // The game card sits on Sound Lab with one 56px play button.
+    const gameCard = page.locator('[data-sound-game-card]');
+    await expect(gameCard).toBeVisible();
+    await expect(
+      gameCard.getByRole('heading', { level: 2, name: copy.soundsGame.title }),
+    ).toBeVisible();
+    await expect(gameCard).toContainText(copy.soundsGame.blurb);
+    const openGame = page.locator('[data-sound-game-open]');
+    await expect(openGame).toHaveText(copy.soundsGame.start);
+    const openBox = (await openGame.boundingBox())!;
+    expect(openBox.width).toBeGreaterThanOrEqual(56);
+    expect(openBox.height).toBeGreaterThanOrEqual(56);
+
+    await openGame.click();
+    const game = page.locator('[data-guess-sound]');
+    await expect(game).toBeVisible();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(
+      game.getByRole('heading', { level: 2, name: copy.soundsGame.title }),
+    ).toBeVisible();
+    await expect(game).toContainText(copy.soundsGame.intro);
+    await expect(page.locator('[data-guess-back]')).toHaveText(
+      copy.soundsGame.back,
+    );
+
+    // Three distinct photo tiles, each at least 56px with a loaded photo.
+    const choices = page.locator('[data-guess-choice]');
+    await expect(choices).toHaveCount(3);
+    const choiceIds = await choices.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('data-guess-choice') ?? ''),
+    );
+    expect(new Set(choiceIds).size).toBe(3);
+    for (const choiceId of choiceIds) {
+      const sound = SOUNDS.find((item) => item.id === choiceId)!;
+      const tile = page.locator(`[data-guess-choice="${choiceId}"]`);
+      await expect(tile).toHaveAccessibleName(
+        format(copy.soundsGame.pickLabel, { animal: sound.animal }),
+      );
+      const image = tile.locator('img');
+      await expect(image).toHaveAttribute('alt', sound.photoAlt);
+      await expect(image).toHaveAttribute(
+        'src',
+        new RegExp(`${sound.photo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`),
+      );
+      const box = (await tile.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+    }
+    await expect
+      .poll(() =>
+        choices.locator('img').evaluateAll((images) =>
+          images.every(
+            (image) =>
+              (image as HTMLImageElement).complete &&
+              (image as HTMLImageElement).naturalWidth > 0,
+          ),
+        ),
+      )
+      .toBe(true);
+    const overflow = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      width: window.innerWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
+
+    // Opening a round auto-plays the mystery call and shows the calm timer.
+    await expect
+      .poll(async () => (await labAudio(page)).plays.length)
+      .toBeGreaterThanOrEqual(1);
+    const firstAudio = await labAudio(page);
+    const answerId = soundIdFromSrc(
+      firstAudio.plays[firstAudio.plays.length - 1],
+    );
+    expect(answerId).not.toBeNull();
+    expect(choiceIds).toContain(answerId);
+    const listen = page.locator('[data-guess-listen]');
+    await expect(listen).toHaveAttribute('data-guess-playing', 'true');
+    await expect(listen).toContainText(copy.soundsGame.listen);
+    await expect(page.locator('[data-guess-wave]')).toBeVisible();
+    await expect(page.locator('[data-guess-timer]')).toContainText(
+      copy.soundsGame.timeLabel,
+    );
+    const time = page.locator('[data-guess-time]');
+    await expect(time).toHaveText(/^\d+:\d{2}$/);
+
+    // The calm timer counts up and never ends the round.
+    await expect
+      .poll(async () => secondsFromTime((await time.textContent()) ?? '0:00'))
+      .toBeGreaterThan(0);
+    await expect(game).toHaveAttribute('data-guess-solved', 'false');
+
+    // Listen again restarts the same call and never stacks clips.
+    const beforeListen = await labAudio(page);
+    const pausesBeforeListen = beforeListen.pauses.filter((src) =>
+      src.includes(`/${answerId}.ogg`),
+    ).length;
+    await listen.click();
+    await expect
+      .poll(async () => (await labAudio(page)).plays.length)
+      .toBe(beforeListen.plays.length + 1);
+    const afterListen = await labAudio(page);
+    expect(afterListen.plays[afterListen.plays.length - 1]).toContain(
+      `/media/sounds/${answerId}.ogg`,
+    );
+    expect(
+      afterListen.pauses.filter((src) => src.includes(`/${answerId}.ogg`))
+        .length,
+    ).toBeGreaterThan(pausesBeforeListen);
+
+    // A wrong pick gets a calm note and no penalty: the round stays open and
+    // the other two tiles can still be tapped.
+    const [wrongA, wrongB] = choiceIds.filter((id) => id !== answerId);
+    const tileA = page.locator(`[data-guess-choice="${wrongA}"]`);
+    const tileB = page.locator(`[data-guess-choice="${wrongB}"]`);
+    const answerTile = page.locator(`[data-guess-choice="${answerId}"]`);
+    await tileA.click();
+    const feedback = page.locator('[data-guess-feedback]');
+    await expect(feedback).toBeVisible();
+    await expect(page.locator('[data-guess-wrong]')).toHaveText(
+      copy.soundsGame.wrong,
+    );
+    await expect(game).toHaveAttribute('data-guess-solved', 'false');
+    await expect(tileA).toBeDisabled();
+    await expect(tileA).toHaveAttribute('data-guess-choice-state', 'wrong');
+    await expect(tileB).toBeEnabled();
+    await expect(answerTile).toBeEnabled();
+    await expect(page.locator('[data-guess-correct]')).toHaveCount(0);
+
+    await tileB.click();
+    await expect(tileB).toBeDisabled();
+    await expect(tileB).toHaveAttribute('data-guess-choice-state', 'wrong');
+    await expect(game).toHaveAttribute('data-guess-solved', 'false');
+    await expect(answerTile).toBeEnabled();
+
+    // The right pick reveals the name, fact and one gold Next sound button.
+    await answerTile.click();
+    await expect(game).toHaveAttribute('data-guess-solved', 'true');
+    await expect(answerTile).toHaveAttribute('data-guess-choice-state', 'correct');
+    await expect(answerTile).toBeDisabled();
+    const answerSound = SOUNDS.find((sound) => sound.id === answerId)!;
+    await expect(page.locator('[data-guess-correct]')).toHaveText(
+      format(copy.soundsGame.correct, { animal: answerSound.animal }),
+    );
+    await expect(feedback).toContainText(answerSound.fact);
+    await expect(page.locator('[data-guess-wrong]')).toHaveCount(0);
+    await expect(page.locator('[data-guess-choice]:disabled')).toHaveCount(3);
+    await expect(listen).toHaveAttribute('data-guess-playing', 'false');
+    await expect(page.locator('[data-guess-wave]')).toHaveCount(0);
+
+    const next = page.locator('[data-guess-next]');
+    await expect(next).toHaveText(copy.soundsGame.next);
+    await expect(next).toBeInViewport();
+    const nextBox = (await next.boundingBox())!;
+    expect(nextBox.width).toBeGreaterThanOrEqual(56);
+    expect(nextBox.height).toBeGreaterThanOrEqual(56);
+
+    // The calm timer stops once the round is solved.
+    const solvedTime = (await time.textContent()) ?? '0:00';
+    await page.waitForTimeout(1150);
+    await expect(time).toHaveText(solvedTime);
+
+    // Next sound starts a fresh round with a new call, never the same one.
+    const playsBeforeNext = (await labAudio(page)).plays.length;
+    await next.click();
+    await expect(game).toHaveAttribute('data-guess-round', '1');
+    await expect(game).toHaveAttribute('data-guess-solved', 'false');
+    await expect(page.locator('[data-guess-correct]')).toHaveCount(0);
+    await expect(page.locator('[data-guess-choice]')).toHaveCount(3);
+    await expect(page.locator('[data-guess-choice]:disabled')).toHaveCount(0);
+    await expect(time).toHaveText(/^\d+:\d{2}$/);
+    await expect
+      .poll(async () => (await labAudio(page)).plays.length)
+      .toBeGreaterThan(playsBeforeNext);
+    const afterNext = await labAudio(page);
+    const nextAnswerId = soundIdFromSrc(
+      afterNext.plays[afterNext.plays.length - 1],
+    );
+    expect(nextAnswerId).not.toBeNull();
+    expect(nextAnswerId).not.toBe(answerId);
+    const nextChoiceIds = await page
+      .locator('[data-guess-choice]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-guess-choice') ?? ''),
+      );
+    expect(new Set(nextChoiceIds).size).toBe(3);
+    expect(nextChoiceIds).toContain(nextAnswerId);
+
+    // Back closes only the game first and stops the call; the next Back does
+    // the usual tab-level hint instead of leaving the app.
+    const pausesBeforeBack = (await labAudio(page)).pauses.length;
+    await page.goBack();
+    await expect(game).toBeHidden();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+    await expect(page.locator('[data-sound-lab]')).toHaveAttribute(
+      'data-sound-active',
+      '',
+    );
+    await expect
+      .poll(async () => (await labAudio(page)).pauses.length)
+      .toBeGreaterThan(pausesBeforeBack);
+
+    await page.goBack();
+    await expect(page.locator('[data-back-hint]')).toBeVisible();
+    await expect(page.locator('[data-back-hint]')).toHaveText(
+      copy.app.backHint,
+    );
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+
+    // Muted Sound Lab blocks opening the game with the calm mute hint.
+    const soundToggle = page.locator('[data-sound-toggle]');
+    await soundToggle.click();
+    await expect(page.locator('[data-sound-muted]')).toHaveText(
+      copy.soundsLab.muted,
+    );
+    await expect(openGame).toBeDisabled();
+    await expect(openGame).toHaveAttribute(
+      'aria-describedby',
+      'sound-muted-note',
+    );
+    await page.evaluate(() => {
+      (
+        document.querySelector('[data-sound-game-open]') as HTMLButtonElement
+      ).click();
+    });
+    await expect(page.locator('[data-guess-sound]')).toHaveCount(0);
+    await soundToggle.click();
+    await expect(openGame).toBeEnabled();
+
+    // The on-screen Back button also closes the game in one step.
+    await openGame.click();
+    await expect(page.locator('[data-guess-sound]')).toBeVisible();
+    await page.locator('[data-guess-back]').click();
+    await expect(page.locator('[data-guess-sound]')).toHaveCount(0);
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+  });
+
+  test('game, photo tiles and feedback fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'small phone check only');
+    await installAudioProbe(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-game-open]')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const cardIssues = await page.evaluate(() => {
+      const found: string[] = [];
+      const card = document.querySelector<HTMLElement>('[data-sound-game-card]')!;
+      const cardBox = card.getBoundingClientRect();
+      if (cardBox.left < -1 || cardBox.right > window.innerWidth + 1) {
+        found.push('game card sits past the screen edge');
+      }
+      for (const selector of [
+        '.sound-lab__game-title',
+        '.sound-lab__game-blurb',
+        '[data-sound-game-open]',
+      ]) {
+        const node = card.querySelector<HTMLElement>(selector)!;
+        const box = node.getBoundingClientRect();
+        if (box.left < cardBox.left - 1 || box.right > cardBox.right + 1) {
+          found.push(`${selector} crosses the card edge`);
+        }
+        if (node.scrollWidth > node.clientWidth + 1) {
+          found.push(`${selector} clips sideways`);
+        }
+        if (parseFloat(getComputedStyle(node).fontSize) < 14) {
+          found.push(`${selector} text is below 14px`);
+        }
+      }
+      const open = card.querySelector<HTMLElement>('[data-sound-game-open]')!;
+      const openBox = open.getBoundingClientRect();
+      if (openBox.height < 56 || openBox.width < 56) {
+        found.push('game start button is under 56px');
+      }
+      if (openBox.width < cardBox.width - 40) {
+        found.push('game start button is not full width on a phone');
+      }
+      return found;
+    });
+    expect(cardIssues).toEqual([]);
+
+    await page.locator('[data-sound-game-open]').click();
+    const game = page.locator('[data-guess-sound]');
+    await expect(game).toBeVisible();
+
+    const gameIssues = await page.evaluate(() => {
+      const found: string[] = [];
+      for (const selector of [
+        '.guess-sound__title',
+        '.guess-sound__intro',
+        '.guess-sound__timer',
+        '.guess-sound__listen',
+        '[data-guess-back]',
+      ]) {
+        for (const node of document.querySelectorAll<HTMLElement>(selector)) {
+          const box = node.getBoundingClientRect();
+          if (box.left < -1 || box.right > window.innerWidth + 1) {
+            found.push(`${selector} sits past the screen edge`);
+          }
+          if (node.scrollWidth > node.clientWidth + 1) {
+            found.push(`${selector} clips sideways`);
+          }
+          if (parseFloat(getComputedStyle(node).fontSize) < 14) {
+            found.push(`${selector} text is below 14px`);
+          }
+        }
+      }
+      const tiles = [...document.querySelectorAll<HTMLElement>('.guess-choice')];
+      if (tiles.length !== 3) found.push('not 3 choice tiles');
+      for (const tile of tiles) {
+        const box = tile.getBoundingClientRect();
+        if (box.width < 56 || box.height < 56) {
+          found.push('choice tile is under 56px');
+        }
+        if (box.left < -1 || box.right > window.innerWidth + 1) {
+          found.push('choice tile sits past the screen edge');
+        }
+      }
+      if (tiles.length === 3) {
+        const boxes = tiles.map((tile) => tile.getBoundingClientRect());
+        if (Math.abs(boxes[0].top - boxes[2].top) > 2) {
+          found.push('choice tiles are not in one row');
+        }
+        for (let index = 1; index < boxes.length; index += 1) {
+          if (boxes[index].left < boxes[index - 1].right - 1) {
+            found.push('choice tiles overlap');
+          }
+        }
+      }
+      return found;
+    });
+    expect(gameIssues).toEqual([]);
+    const overflow = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      width: window.innerWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
+
+    const plays = await labAudio(page);
+    const answerId = soundIdFromSrc(plays.plays[plays.plays.length - 1])!;
+    const choiceIds = await page
+      .locator('[data-guess-choice]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-guess-choice') ?? ''),
+      );
+    const wrongId = choiceIds.find((id) => id !== answerId)!;
+    await page.locator(`[data-guess-choice="${wrongId}"]`).click();
+    await expect(page.locator('[data-guess-wrong]')).toBeVisible();
+    await expect(page.locator('[data-guess-wrong]')).toBeInViewport();
+    const wrongFit = await page
+      .locator('[data-guess-feedback]')
+      .evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const text = node.querySelector<HTMLElement>('.guess-sound__wrong')!;
+        return {
+          left: box.left,
+          right: box.right,
+          width: window.innerWidth,
+          overflow: node.scrollWidth - node.clientWidth,
+          font: parseFloat(getComputedStyle(text).fontSize),
+        };
+      });
+    expect(wrongFit.left).toBeGreaterThanOrEqual(-1);
+    expect(wrongFit.right).toBeLessThanOrEqual(wrongFit.width + 1);
+    expect(wrongFit.overflow).toBeLessThanOrEqual(1);
+    expect(wrongFit.font).toBeGreaterThanOrEqual(14);
+
+    await page.locator(`[data-guess-choice="${answerId}"]`).click();
+    await expect(page.locator('[data-guess-next]')).toBeVisible();
+    await expect(page.locator('[data-guess-next]')).toBeInViewport();
+    const solvedIssues = await page.evaluate(() => {
+      const found: string[] = [];
+      for (const selector of [
+        '.guess-sound__correct',
+        '.guess-sound__fact',
+        '[data-guess-next]',
+      ]) {
+        const node = document.querySelector<HTMLElement>(selector)!;
+        const box = node.getBoundingClientRect();
+        if (box.left < -1 || box.right > window.innerWidth + 1) {
+          found.push(`${selector} sits past the screen edge`);
+        }
+        if (node.scrollWidth > node.clientWidth + 1) {
+          found.push(`${selector} clips sideways`);
+        }
+        if (parseFloat(getComputedStyle(node).fontSize) < 14) {
+          found.push(`${selector} text is below 14px`);
+        }
+        if (node.matches('button') && (box.height < 56 || box.width < 56)) {
+          found.push(`${selector} is under 56px`);
+        }
+      }
+      return found;
+    });
+    expect(solvedIssues).toEqual([]);
+    const solvedFit = await page
+      .locator('[data-guess-feedback]')
+      .evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          left: box.left,
+          right: box.right,
+          width: window.innerWidth,
+          overflow: node.scrollWidth - node.clientWidth,
+        };
+      });
+    expect(solvedFit.left).toBeGreaterThanOrEqual(-1);
+    expect(solvedFit.right).toBeLessThanOrEqual(solvedFit.width + 1);
+    expect(solvedFit.overflow).toBeLessThanOrEqual(1);
   });
 });

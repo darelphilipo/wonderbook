@@ -24,6 +24,22 @@
       "Woodland": "Woodland"
     }
   },
+  "soundsGame": {
+    "title": "Guess the Sound",
+    "start": "Play",
+    "blurb": "Listen to a call. Pick the animal.",
+    "intro": "Listen to the call. Then pick the animal.",
+    "choicesLabel": "Pick the animal",
+    "pickLabel": "Pick {animal}",
+    "listen": "Listen",
+    "listenLabel": "Listen to the sound",
+    "timeLabel": "Time",
+    "wrong": "Not that one. Listen again and try.",
+    "correct": "Yes! It is the {animal}.",
+    "next": "Next sound",
+    "back": "Back",
+    "muted": "Sound is off."
+  },
   "error": {
     "appMessage": "Oops, something went wrong.",
     "appAction": "Back to Explore",

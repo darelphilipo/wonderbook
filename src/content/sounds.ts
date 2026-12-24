@@ -185,3 +185,4 @@ export function loadSoundCredits(): Promise<SoundCredit[]> {
 export function soundMediaSrc(path: string): string {
   return `${import.meta.env.BASE_URL || './'}${path.replace(/^\/+/, '')}`;
 }
+

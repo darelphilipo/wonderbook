@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T7c (Sound Lab: Guess the Sound):** Do after T7b. A `Guess the Sound` game: play a sound, pick from 3 photo tiles, with a calm timer and no penalty for a wrong pick. Random picks follow the AGENTS random rule (no early repeats). Back closes the game first, then the tab as usual. Copy in `src/i18n/en.json`. Dual-viewport tests with a `page.goBack()` check.
 - [ ] **T8 [research]:** Build **Top 10** Record-Breakers tab: 5 curated lists (*Fastest*, *Biggest*, *Deepest*, *Hottest*, *Strangest*) where every ranked card opens its full offline article (vertical stack on Phone, horizontal record carousel on Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
 - [ ] **T4:** Move kid progress from `localStorage` to `@capacitor-community/sqlite` on Android (IndexedDB on web): read stories, favorites, stars, quiz results, badges and their dates, the reading log, and Notebook pages, cards and stamps. Story text stays in the bundled pack JSON and search stays in MiniSearch (T-SEARCH1b), so no article tables and no FTS5. On first launch, copy the old `localStorage` data in one bulk transaction and keep the old keys until the copy is checked, so no kid ever loses progress. Schema-safe migrations that never wipe data. This changes the SQLite schema, so it goes through the Complexity Gate (`/plan`) first.
 - [ ] **T5b-3a (Read Aloud Button):** Read `.autopilot/research/T5b-3.md` first. Add opt-in Android text to speech (`0.85x / 1.0x`) through a Capacitor speech plugin, with one 56px Read Aloud button in the reader bar that reads the whole story at the kid's reading level. The same button pauses it. Hide the button when no offline voice is installed. Back or closing the story stops the voice. Copy in `src/i18n/en.json`. **Complexity Gate:** the native plugin install needs `bundle-plan-context.mjs`. Playwright on phone and tablet with a fake voice: the button plays and pauses, Back stops the voice, no voice means no button. In Sound Lab (T7b), also say the animal's name before its call when a voice is there.
@@ -41,6 +40,7 @@
 
 ## Done
 
+- [x] **T7c:** Added the `Guess the Sound` game to Sound Lab (play a call, pick from 3 photo tiles, calm timer, forgiving wrong picks, no early repeats); tests pass.
 - [x] **T7b:** Built the lazy Sound Lab tab with 4 habitat groups of animal-call cards, one-clip audio, stop on mute/leave, wave ring, Parents' sound credits; tests pass.
 - [x] **T7a:** Bundled 8 real licensed animal recordings (4-10s Ogg Opus, same loudness, under 90 KB) with photos, facts, credits and a validator gate; build passes.
 - [x] **T-INK4:** Added yellow/brown colors (phone swipe row with fade, tablet 2x4, dark yellow outline) and memory-only Redo beside Undo; dual-viewport tests pass.

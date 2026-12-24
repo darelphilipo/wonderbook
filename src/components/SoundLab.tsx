@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { Play, Stop } from '@phosphor-icons/react';
+import { Ear, Play, Stop } from '@phosphor-icons/react';
 import '../styles/sounds.css';
 import { copy, format } from '../i18n';
 import {
@@ -8,12 +8,16 @@ import {
   soundMediaSrc,
   type SoundCard,
 } from '../content/sounds';
+import { GUESS_CHOICE_COUNT } from '../content/soundGame';
+import { hapticTap } from '../platform/haptics';
+import { playSound } from '../platform/sound';
 import {
   getActiveSoundLabId,
   stopSoundLab,
   subscribeSoundLab,
   toggleSoundLab,
 } from '../platform/soundLab';
+import { GuessSound } from './GuessSound';
 
 type SoundLabProps = {
   /** The global mute switch from the header and Parents' Corner. */
@@ -29,12 +33,14 @@ export function SoundLab({ soundMuted }: SoundLabProps) {
   const [sounds, setSounds] = useState<SoundCard[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const [gameOpen, setGameOpen] = useState(false);
   const activeId = useSyncExternalStore(
     subscribeSoundLab,
     getActiveSoundLabId,
     getActiveSoundLabId,
   );
   const playingId = soundMuted ? null : activeId;
+  const canGuess = Boolean(sounds && sounds.length >= GUESS_CHOICE_COUNT);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,10 +68,28 @@ export function SoundLab({ soundMuted }: SoundLabProps) {
   // Leaving the tab or unmounting always stops the last call.
   useEffect(() => () => stopSoundLab(), []);
 
+  const openGame = () => {
+    if (soundMuted) return;
+    playSound('tap');
+    void hapticTap();
+    stopSoundLab();
+    setGameOpen(true);
+  };
+
+  const closeGame = () => {
+    stopSoundLab();
+    setGameOpen(false);
+  };
+
   return (
     <div className="sound-lab" data-sound-lab data-sound-active={playingId ?? ''}>
       {soundMuted && (
-        <p className="sound-lab__hint" data-sound-muted role="status">
+        <p
+          className="sound-lab__hint"
+          id="sound-muted-note"
+          data-sound-muted
+          role="status"
+        >
           {copy.soundsLab.muted}
         </p>
       )}
@@ -88,6 +112,32 @@ export function SoundLab({ soundMuted }: SoundLabProps) {
             {copy.soundsLab.retry}
           </button>
         </div>
+      )}
+
+      {canGuess && sounds && (
+        <section
+          className="sound-lab__game"
+          data-sound-game-card
+          aria-labelledby="sound-game-title"
+        >
+          <div className="sound-lab__game-text">
+            <h2 className="sound-lab__game-title" id="sound-game-title">
+              {copy.soundsGame.title}
+            </h2>
+            <p className="sound-lab__game-blurb">{copy.soundsGame.blurb}</p>
+          </div>
+          <button
+            type="button"
+            className="wb-btn wb-btn--gold sound-lab__game-start"
+            data-sound-game-open
+            disabled={soundMuted}
+            aria-describedby={soundMuted ? 'sound-muted-note' : undefined}
+            onClick={openGame}
+          >
+            <Ear weight="bold" aria-hidden="true" focusable="false" />
+            {copy.soundsGame.start}
+          </button>
+        </section>
       )}
 
       {sounds &&
@@ -193,6 +243,14 @@ export function SoundLab({ soundMuted }: SoundLabProps) {
             </section>
           );
         })}
+
+      {gameOpen && sounds && (
+        <GuessSound
+          sounds={sounds}
+          soundMuted={soundMuted}
+          onClose={closeGame}
+        />
+      )}
     </div>
   );
 }
