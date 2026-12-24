@@ -726,6 +726,23 @@
   letter-spacing: -0.01em;
 }
 
+/* Every dialog with the pinned round X leaves the X width plus a 12px gap
+   clear on the right so long titles never run under the exit button. */
+.overlay__panel:not(.overlay__panel--fullscreen):not(.overlay__panel--sheet)
+  .overlay__eyebrow,
+.overlay__panel:not(.overlay__panel--fullscreen):not(.overlay__panel--sheet)
+  .overlay__title {
+  padding-right: calc(56px + 12px);
+}
+
+/* The centered Time's Up heading pads both sides so it stays centered. */
+.overlay__panel:not(.overlay__panel--fullscreen):not(.overlay__panel--sheet)
+  .timeup .overlay__eyebrow,
+.overlay__panel:not(.overlay__panel--fullscreen):not(.overlay__panel--sheet)
+  .timeup .overlay__title {
+  padding-left: calc(56px + 12px);
+}
+
 .overlay__subtitle {
   margin-top: 8px;
   color: var(--ink-secondary);

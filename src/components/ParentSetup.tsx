@@ -60,19 +60,28 @@ export function ParentSetup({
     initialSoundMuted ? 'off' : 'on',
   );
   const soundMuted = soundState === 'off';
+  const [pinOpen, setPinOpen] = useState(false);
   const [pin, setPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
   const [savingPin, setSavingPin] = useState(false);
   const [pinSaveError, setPinSaveError] = useState(false);
-  const pinStatus = pinPairStatus(pin, confirmPin);
-  const pinMessage =
-    pinStatus === 'partial'
+  const pinStatus = pinOpen ? pinPairStatus(pin, confirmPin) : 'empty';
+  const pinMessage = !pinOpen
+    ? null
+    : pinStatus === 'partial'
       ? copy.setup.pinIncomplete
       : pinStatus === 'mismatch'
         ? copy.parents.pinMismatch
         : null;
   const pinBlocked = pinMessage !== null;
   const pinBaseId = 'setup-pin';
+
+  const closePinFields = () => {
+    setPinOpen(false);
+    setPin('');
+    setConfirmPin('');
+    setPinSaveError(false);
+  };
 
   // Live preview: picking a size scales this card before it is handed over.
   useEffect(() => {
@@ -86,7 +95,7 @@ export function ParentSetup({
 
   const handleComplete = async () => {
     if (pinBlocked || savingPin) return;
-    if (pinStatus === 'ready') {
+    if (pinOpen && pinStatus === 'ready') {
       setSavingPin(true);
       setPinSaveError(false);
       const saved = await savePin(pin);
@@ -223,49 +232,73 @@ export function ParentSetup({
           </div>
         </fieldset>
 
-        <fieldset className="setup__pin" data-setup-pin>
-          <legend className="setup__legend">{copy.setup.pinLabel}</legend>
-          <p
-            className="setup__pin-hint"
-            id={`${pinBaseId}-hint`}
-          >
-            {copy.setup.pinHint}
-          </p>
-          <div className="setup__pin-fields">
-            <PinFields
-              idPrefix={pinBaseId}
-              pin={pin}
-              confirm={confirmPin}
-              newLabel={copy.setup.pinNewLabel}
-              confirmLabel={copy.parents.pinConfirmLabel}
-              describedBy={
-                pinMessage
-                  ? `${pinBaseId}-message`
-                  : `${pinBaseId}-hint`
-              }
-              onPinChange={(next) => {
-                setPin(next);
-                setPinSaveError(false);
-              }}
-              onConfirmChange={(next) => {
-                setConfirmPin(next);
-                setPinSaveError(false);
-              }}
-            />
-          </div>
-          {pinMessage && (
-            <p
-              className="setup__pin-message"
-              id={`${pinBaseId}-message`}
-              role="status"
+        <fieldset
+          className="setup__pin"
+          data-setup-pin
+          data-pin-open={pinOpen}
+        >
+          {pinOpen ? (
+            <>
+              <legend className="setup__legend">{copy.setup.pinLabel}</legend>
+              <p className="setup__pin-hint" id={`${pinBaseId}-hint`}>
+                {copy.setup.pinHint}
+              </p>
+              <div className="setup__pin-fields">
+                <PinFields
+                  idPrefix={pinBaseId}
+                  pin={pin}
+                  confirm={confirmPin}
+                  newLabel={copy.setup.pinNewLabel}
+                  confirmLabel={copy.parents.pinConfirmLabel}
+                  describedBy={
+                    pinMessage
+                      ? `${pinBaseId}-message`
+                      : `${pinBaseId}-hint`
+                  }
+                  onPinChange={(next) => {
+                    setPin(next);
+                    setPinSaveError(false);
+                  }}
+                  onConfirmChange={(next) => {
+                    setConfirmPin(next);
+                    setPinSaveError(false);
+                  }}
+                />
+              </div>
+              {pinMessage && (
+                <p
+                  className="setup__pin-message"
+                  id={`${pinBaseId}-message`}
+                  role="status"
+                >
+                  {pinMessage}
+                </p>
+              )}
+              {pinSaveError && (
+                <p className="setup__pin-message" role="alert">
+                  {copy.parents.pinError}
+                </p>
+              )}
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost setup__pin-toggle"
+                data-setup-pin-toggle
+                aria-expanded="true"
+                onClick={closePinFields}
+              >
+                {copy.setup.pinClose}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost setup__pin-toggle"
+              data-setup-pin-toggle
+              aria-expanded="false"
+              onClick={() => setPinOpen(true)}
             >
-              {pinMessage}
-            </p>
-          )}
-          {pinSaveError && (
-            <p className="setup__pin-message" role="alert">
-              {copy.parents.pinError}
-            </p>
+              {copy.setup.pinAdd}
+            </button>
           )}
         </fieldset>
 

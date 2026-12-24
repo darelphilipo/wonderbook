@@ -220,6 +220,21 @@
   min-width: 0;
 }
 
+.setup__pin[data-pin-open='false'] {
+  margin-top: 8px;
+}
+
+.wb-btn.setup__pin-toggle {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.setup__pin[data-pin-open='true'] .setup__pin-toggle {
+  margin-top: 10px;
+}
+
 .setup__pin-hint {
   margin: 0 0 10px;
   color: var(--ink-secondary);

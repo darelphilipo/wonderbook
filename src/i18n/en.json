@@ -22,6 +22,8 @@
     "soundLabel": "Sound effects",
     "pinLabel": "Parent PIN",
     "pinHint": "Keeps kids out of Parents' Corner. You can skip this.",
+    "pinAdd": "Add a parent PIN (you can skip this)",
+    "pinClose": "Close PIN fields",
     "pinNewLabel": "4-digit PIN",
     "pinIncomplete": "Type 4 digits in both boxes.",
     "sounds": {

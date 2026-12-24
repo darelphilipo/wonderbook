@@ -244,6 +244,16 @@
     0 3px 0 var(--lip-card);
 }
 
+@media (max-width: 699px) {
+  /* 5 stats in 2 columns leave the last card alone: keep its normal width
+     and center it instead of leaving a hole on the right (DESIGN_SYSTEM). */
+  .parents-log__stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 8px) / 2);
+  }
+}
+
 @media (min-width: 700px) {
   .parents-log__stats {
     grid-template-columns: repeat(5, minmax(0, 1fr));

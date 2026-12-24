@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { todaysDiscovery } from '../src/content/explore';
 import { calculateLevel, xpFromRecords } from '../src/content/levels';
 import {
@@ -39,6 +39,41 @@ async function pinRecord(pin: string): Promise<string> {
     byte.toString(16).padStart(2, '0'),
   ).join('');
   return JSON.stringify({ salt, hash });
+}
+
+/** Checks the rendered heading text clears the pinned round close X by 12px. */
+async function expectTitleClearsClose(
+  dialog: Locator,
+  label: string,
+): Promise<void> {
+  const geometry = await dialog.evaluate((node) => {
+    const close = node.querySelector('[data-overlay-close]');
+    const title = node.querySelector('.overlay__title');
+    const eyebrow = node.querySelector('.overlay__eyebrow');
+    if (!close || !title) return null;
+    const textRect = (el: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rect = range.getBoundingClientRect();
+      return { right: rect.right, left: rect.left };
+    };
+    const closeBox = close.getBoundingClientRect();
+    return {
+      closeLeft: closeBox.left,
+      title: textRect(title),
+      eyebrow: eyebrow ? textRect(eyebrow) : null,
+    };
+  });
+  expect(geometry, label).not.toBeNull();
+  expect(geometry!.title.right, `${label} title right`).toBeLessThanOrEqual(
+    geometry!.closeLeft - 12 + 0.5,
+  );
+  if (geometry!.eyebrow) {
+    expect(
+      geometry!.eyebrow.right,
+      `${label} eyebrow right`,
+    ).toBeLessThanOrEqual(geometry!.closeLeft - 12 + 0.5);
+  }
 }
 
 test.describe('WonderBook grown-up setup and Parents Corner', () => {
@@ -138,10 +173,17 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await page.goto('/?setup=1');
       await expect(page.locator('[data-parent-setup]')).toBeVisible();
 
-      // The tall setup screen must scroll down to reach Hand to Kid.
+      // The tall phone setup screen must scroll to reach Hand to Kid; on a
+      // 1024x768 tablet the closed PIN block keeps it in view without scrolling.
       const cta = page.getByRole('button', { name: copy.setup.cta });
       await cta.scrollIntoViewIfNeeded();
-      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      if (testInfo.project.name === 'tablet') {
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+        const ctaBox = (await cta.boundingBox())!;
+        expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(size.height + 0.5);
+      } else {
+        expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      }
       await cta.click();
       await expect(
         page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
@@ -314,6 +356,17 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const setup = page.locator('[data-parent-setup]');
     const pinSection = setup.locator('[data-setup-pin]');
     await expect(pinSection).toBeVisible();
+    const pinToggle = pinSection.locator('[data-setup-pin-toggle]');
+    await expect(pinToggle).toHaveText('Add a parent PIN (you can skip this)');
+    await expect(pinToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(setup.locator('#setup-pin-new')).toHaveCount(0);
+    const toggleBox = await pinToggle.boundingBox();
+    expect(toggleBox).not.toBeNull();
+    expect(toggleBox!.height).toBeGreaterThanOrEqual(56);
+
+    // Opening the button shows the same fields and hint.
+    await pinToggle.click();
+    await expect(pinToggle).toHaveAttribute('aria-expanded', 'true');
     await expect(pinSection.locator('legend')).toHaveText(
       copy.setup.pinLabel,
     );
@@ -382,6 +435,66 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-prefs]')).toBeVisible();
   });
 
+  test('setup PIN starts as one button, closes without saving and clears digits (T-POLISH26)', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/?setup=1');
+
+    const setup = page.locator('[data-parent-setup]');
+    const pinSection = setup.locator('[data-setup-pin]');
+    const toggle = pinSection.locator('[data-setup-pin-toggle]');
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+
+    expect(copy.setup.pinAdd).toBe(
+      'Add a parent PIN (you can skip this)',
+    );
+    await expect(toggle).toHaveText(copy.setup.pinAdd);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(setup.locator('#setup-pin-new')).toHaveCount(0);
+    await expect(setup.locator('#setup-pin-confirm')).toHaveCount(0);
+    const toggleBox = (await toggle.boundingBox())!;
+    expect(toggleBox.height).toBeGreaterThanOrEqual(56);
+    expect(toggleBox.height).toBeLessThan(60);
+
+    // With the fields closed, Hand to Kid shows at 1024x768 without scrolling.
+    if (testInfo.project.name === 'tablet') {
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      const ctaBox = (await cta.boundingBox())!;
+      expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(768.5);
+    }
+
+    // A partial PIN opens with the shared messages, then closing clears it.
+    await toggle.click();
+    await expect(toggle).toContainText(copy.setup.pinClose);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await setup.locator('#setup-pin-new').fill('4826');
+    await expect(pinSection).toContainText(copy.setup.pinIncomplete);
+    await expect(cta).toBeDisabled();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(setup.locator('#setup-pin-new')).toHaveCount(0);
+    await expect(pinSection).not.toContainText(copy.setup.pinIncomplete);
+    await expect(cta).toBeEnabled();
+
+    // Matching digits typed before closing still save nothing.
+    await toggle.click();
+    await setup.locator('#setup-pin-new').fill('4826');
+    await setup.locator('#setup-pin-confirm').fill('4826');
+    await expect(cta).toBeEnabled();
+    await toggle.click();
+    await expect(setup.locator('#setup-pin-confirm')).toHaveCount(0);
+    await expect(cta).toBeEnabled();
+    await cta.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.pin.v1'),
+      ),
+    ).toBeNull();
+  });
+
   test('setup without a PIN keeps the math gate (T-PIN1b)', async ({
     page,
   }) => {
@@ -435,6 +548,23 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
           document.querySelector('.setup__card')!.scrollWidth -
           document.querySelector('.setup__card')!.clientWidth,
       }));
+    expect(await overflow()).toEqual({ page: 0, card: 0 });
+
+    // The closed PIN button's new label stays 56px tall and fits at XL text.
+    const toggle = page.locator('[data-setup-pin-toggle]');
+    await expect(toggle).toHaveText(copy.setup.pinAdd);
+    const toggleBox = (await toggle.boundingBox())!;
+    expect(toggleBox.height).toBeGreaterThanOrEqual(56);
+    expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(360);
+    expect(
+      await toggle.evaluate((node) => node.scrollWidth <= node.clientWidth),
+    ).toBe(true);
+
+    await toggle.click();
+    await expect(toggle).toContainText(copy.setup.pinClose);
+    const openToggleBox = (await toggle.boundingBox())!;
+    expect(openToggleBox.height).toBeGreaterThanOrEqual(56);
+    expect(openToggleBox.x + openToggleBox.width).toBeLessThanOrEqual(360);
     expect(await overflow()).toEqual({ page: 0, card: 0 });
 
     const newPin = page.locator('#setup-pin-new');
@@ -1690,23 +1820,35 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await expect(stat.locator('dd')).toHaveText(value);
     }
 
-    // Phone wraps stats into two columns; tablet keeps one calm row of five.
+    // Phone wraps stats into two columns and centers the lone last card at its
+    // normal width; tablet keeps one calm row of five.
     const stats = summary.locator('.parents-log__stat');
     await expect(stats).toHaveCount(5);
     const boxes = await stats.evaluateAll((nodes) =>
       nodes.map((node) => {
         const rect = node.getBoundingClientRect();
-        return { x: rect.x, y: rect.y };
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          center: rect.x + rect.width / 2,
+        };
       }),
     );
     if (testInfo.project.name === 'phone') {
       expect(Math.abs(boxes[1].y - boxes[0].y)).toBeLessThan(4);
       expect(boxes[1].x).toBeGreaterThan(boxes[0].x + 10);
       expect(boxes[2].y).toBeGreaterThan(boxes[0].y + 10);
+      expect(boxes[4].y).toBeGreaterThan(boxes[2].y + 10);
+      expect(Math.abs(boxes[4].width - boxes[0].width)).toBeLessThan(1);
+      const statsBox = (await summary.locator('.parents-log__stats').boundingBox())!;
+      const statsCenter = statsBox.x + statsBox.width / 2;
+      expect(Math.abs(boxes[4].center - statsCenter)).toBeLessThan(1);
     } else {
       for (let i = 1; i < boxes.length; i += 1) {
         expect(Math.abs(boxes[i].y - boxes[0].y)).toBeLessThan(4);
         expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x);
+        expect(Math.abs(boxes[i].width - boxes[0].width)).toBeLessThan(1);
       }
     }
     const fit = await summary.evaluate((node) => ({
@@ -2250,6 +2392,86 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(timeUp).toBeHidden();
     await page.goBack();
     await expect(readerText).toBeHidden();
+  });
+
+  test('every dialog title clears the pinned close X at 390 and 360 with all text sizes (T-POLISH26)', async ({
+    page,
+  }, testInfo) => {
+    const sizes =
+      testInfo.project.name === 'phone'
+        ? [
+            { width: 390, height: 844 },
+            { width: 360, height: 740 },
+          ]
+        : [{ width: 1024, height: 768 }];
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.screentime.v1')) return;
+      const now = new Date();
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const dateKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      window.localStorage.setItem(
+        'wonderbook.screentime.v1',
+        JSON.stringify({
+          version: 1,
+          limitMinutes: 15,
+          dateKey,
+          usedSeconds: 16 * 60,
+        }),
+      );
+    });
+    await page.goto('/');
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      for (const textSize of TEXT_SIZES) {
+        await page.evaluate((next) => {
+          document.documentElement.dataset.textSize = next;
+        }, textSize);
+
+        await page.getByRole('button', { name: copy.parents.open }).click();
+        const gate = page.getByRole('dialog', { name: copy.parents.title });
+        await expect(gate).toBeVisible();
+        await expectTitleClearsClose(gate, `${size.width} ${textSize} gate`);
+
+        await unlockParents(page, { gateOpen: true });
+        await page.locator('[data-parents-attribution-button]').click();
+        const attribution = page.getByRole('dialog', {
+          name: copy.parents.attributionTitle,
+        });
+        await expect(attribution).toBeVisible();
+        await expectTitleClearsClose(
+          attribution,
+          `${size.width} ${textSize} attribution`,
+        );
+        await page.goBack();
+        await expect(attribution).toHaveCount(0);
+
+        await page.locator('[data-parents-privacy-button]').click();
+        const privacy = page.getByRole('dialog', {
+          name: copy.parents.privacyTitle,
+        });
+        await expect(privacy).toBeVisible();
+        await expectTitleClearsClose(
+          privacy,
+          `${size.width} ${textSize} privacy`,
+        );
+        await page.goBack();
+        await expect(privacy).toHaveCount(0);
+
+        await page.goBack();
+        await expect(gate).toBeHidden();
+
+        // The Time's Up dialog uses the same pinned X and centered heading.
+        await page.locator('[data-article-open="blue-whale"]').first().click();
+        const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+        await expect(timeUp).toBeVisible();
+        await expectTitleClearsClose(
+          timeUp,
+          `${size.width} ${textSize} time up`,
+        );
+        await page.goBack();
+        await expect(timeUp).toBeHidden();
+      }
+    }
   });
 
   test('full attribution modal explains CC BY-SA text and media licenses behind the gate', async ({
