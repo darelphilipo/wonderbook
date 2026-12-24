@@ -109,6 +109,7 @@ The build fails if:
 - Batch MediaWiki API calls: up to 50 titles per `action=query` request (`prop=extracts|pageimages|pageprops|info`), never one request per page.
 - Send a descriptive `User-Agent` with a contact address (Wikimedia policy), add `maxlag=5`, wait at least 1 second between requests, and back off (10s, 20s, 40s) on `429` or `maxlag` errors.
 - Cache every response in `.content-cache/` and never re-fetch a cached page in the same build. A second run must work fully offline from the cache.
+- **One Download at a Time:** Never download from Wikimedia in parallel, and never pretend to be a web browser. Use the shared download script when it exists, not new code in each run. For several files, start one slow download in the background and write the text, credits or checks meanwhile. When Wikimedia says slow down, wait as long as it asks.
 
 ## 7. Source Text Rules
 - **Explorer body** is grounded in the Simple English Wikipedia page (`simple_wiki`) plus the English lead section.

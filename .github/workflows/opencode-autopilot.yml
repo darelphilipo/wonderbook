@@ -109,6 +109,15 @@ jobs:
             echo "RESUME_EOF"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Download Story Sources Early (Content Runs Only)
+        continue-on-error: true
+        run: |
+          if [ -f scripts/prefetch-content.mjs ] && [ ! -f .autopilot/regression-failures.md ]; then
+            timeout --kill-after=10s 5m node scripts/prefetch-content.mjs || echo "Early download stopped; the run goes on without it."
+          else
+            echo "Nothing to download early."
+          fi
+
       - name: Run OpenCode Autonomous Chunk (Soft-Capped at 22m)
         id: opencode
         env:
