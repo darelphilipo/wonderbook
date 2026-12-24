@@ -71,13 +71,6 @@ function notifyOverlayChange(): void {
 function syncAppShellInert(): void {
   const hasBlocking = openModalStack.some((modal) => !modal.isPage);
   const hasPage = openModalStack.some((modal) => modal.isPage);
-  const badgeCard = document.querySelector<HTMLElement>('.badge-card');
-  if (badgeCard) {
-    badgeCard.toggleAttribute('inert', hasBlocking);
-    if (hasBlocking) badgeCard.setAttribute('aria-hidden', 'true');
-    else badgeCard.removeAttribute('aria-hidden');
-  }
-
   const shell = document.querySelector<HTMLElement>('.app-shell');
   if (!shell) return;
   const content = shell.querySelector<HTMLElement>('main.content');

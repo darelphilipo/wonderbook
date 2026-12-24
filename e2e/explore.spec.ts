@@ -50,6 +50,7 @@ import {
 } from '../src/content/storySearch';
 import {
   isStoryTextOnlyMatch,
+  matchingStorySentence,
   sentenceWithMatch,
 } from '../src/content/searchMatch';
 import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
@@ -4066,7 +4067,9 @@ test.describe('WonderBook explore feature', () => {
     await favorites.click();
     await expect(favorites).toHaveAttribute('aria-pressed', 'true');
     await expect(blueWhale).toBeVisible();
-    await expect(allChip).toHaveAttribute('aria-pressed', 'true');
+    // T-FIX63: only My favorites is active and pressed, not All.
+    await expect(allChip).toHaveAttribute('aria-pressed', 'false');
+    await expect(allChip).toHaveAttribute('data-active', 'false');
     await expect(historyChip).toHaveAttribute('aria-pressed', 'false');
     await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-results]')).toHaveText(
@@ -5966,6 +5969,59 @@ test.describe('WonderBook explore feature', () => {
       await trophies.locator('[data-trophy-open="space-expert"]').click();
       await expect(shelf).toBeVisible();
       await expect.poll(() => chipFits('space')).toBe(true);
+    }
+  });
+
+  test('My favorites is the only active chip and scrolls into view by tap and after a tab switch at 390 and 360 (T-FIX63)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone chip row only');
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 360, height: 740 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto('/');
+      const shelf = page.locator('[data-explore-shelf]');
+      const row = shelf.locator('.shelf__cats');
+      const allChip = row.locator('.shelf-cat[data-category="all"]');
+      const favorites = row.locator('.shelf__fav-filter');
+      await expect(favorites).toBeVisible();
+
+      const favoritesInView = () =>
+        row.evaluate((node) => {
+          const chip = node.querySelector<HTMLElement>('.shelf__fav-filter');
+          if (!chip) return false;
+          const rowBox = node.getBoundingClientRect();
+          const chipBox = chip.getBoundingClientRect();
+          return (
+            node.scrollLeft > 0 &&
+            chip.getAttribute('data-active') === 'true' &&
+            chip.getAttribute('aria-pressed') === 'true' &&
+            chipBox.left >= rowBox.left - 0.5 &&
+            chipBox.right <= rowBox.right + 0.5
+          );
+        });
+
+      // Trigger the chip directly so Playwright never scrolls the row for us.
+      await favorites.evaluate((node) => (node as HTMLElement).click());
+      await expect(favorites).toHaveAttribute('aria-pressed', 'true');
+      await expect(favorites).toHaveAttribute('data-active', 'true');
+      await expect(allChip).toHaveAttribute('aria-pressed', 'false');
+      await expect(allChip).toHaveAttribute('data-active', 'false');
+      await expect(row.locator('[data-active="true"]')).toHaveCount(1);
+      await expect.poll(favoritesInView).toBe(true);
+
+      // Coming back from another tab restores My favorites and its place.
+      await page.locator('.tabbar [data-tab="notebook"]').click();
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      await page.locator('.tabbar [data-tab="explore"]').click();
+      await expect(shelf).toBeVisible();
+      await expect(favorites).toHaveAttribute('aria-pressed', 'true');
+      await expect(favorites).toHaveAttribute('data-active', 'true');
+      await expect(allChip).toHaveAttribute('aria-pressed', 'false');
+      await expect(row.locator('[data-active="true"]')).toHaveCount(1);
+      await expect.poll(favoritesInView).toBe(true);
     }
   });
 
@@ -13233,6 +13289,60 @@ test.describe('Search says why', () => {
     expect(isStoryTextOnlyMatch(['facts', 'body'])).toBe(true);
     expect(isStoryTextOnlyMatch(['title', 'body'])).toBe(false);
     expect(isStoryTextOnlyMatch([])).toBe(false);
+  });
+
+  test('every Word to know gives a matching snippet on both reading levels (T-FIX63)', () => {
+    let checked = 0;
+    for (const story of FULL_STORIES) {
+      const glossary = story.glossary ?? [];
+      expect(glossary.length, story.id).toBeGreaterThan(0);
+      for (const entry of glossary) {
+        for (const level of ['explorer', 'scholar'] as const) {
+          const line = matchingStorySentence(
+            story,
+            entry.word,
+            level,
+            ['glossary'],
+          );
+          expect(line, `${story.id} ${entry.word} ${level}`).not.toBeNull();
+          const text = line!.before + line!.match + line!.after;
+          expect(text.trim(), `${story.id} ${entry.word} ${level}`).not.toBe(
+            '',
+          );
+          expect(line!.match.trim().length).toBeGreaterThan(0);
+          if (!/\s/.test(entry.word.trim())) {
+            expect(
+              text.toLowerCase(),
+              `${story.id} ${entry.word} ${level}`,
+            ).toContain(entry.word.toLowerCase());
+          }
+          checked += 1;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
+  test('Word to know words show a matching line with the word and meaning (T-FIX63)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+    const words: Array<[string, string]> = [
+      ['sarsen', 'stonehenge'],
+      ['moat', 'knights-and-castles'],
+      ['fortification', 'great-wall'],
+    ];
+    for (const [word, id] of words) {
+      await search.fill(word);
+      const card = shelf.locator(`[data-article-card="${id}"]`);
+      await expect(card, `${word} card`).toBeVisible();
+      const line = card.locator(`[data-search-match="${id}"]`);
+      await expect(line, `${word} snippet`).toBeVisible();
+      await expect(line.locator('strong')).toHaveText(word);
+      await expect(line).toContainText(`${word}:`);
+    }
   });
 });
 }

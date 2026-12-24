@@ -129,6 +129,7 @@ export function ArticleReader({
     }
     // T-STAMP2: one soft tap as the story stamp lands.
     playSound('tap');
+    void hapticTap();
     onMarkRead(article.id);
   }, [article.id, onMarkRead, onMarkScholarRead, readerTier, story]);
 
@@ -184,6 +185,9 @@ export function ArticleReader({
     // T-STAMP2: the story and its stamp were earned on the shorter read, so
     // the longer read shows the same stamp quietly.
     setJustRead(false);
+    // T-FIX63: the longer read gives the same tap feedback as I read it!.
+    playSound('tap');
+    void hapticTap();
     onMarkScholarRead(article.id);
   }, [article.id, onMarkScholarRead, scholarPreview, scholarRead, story]);
 

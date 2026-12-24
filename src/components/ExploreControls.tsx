@@ -223,8 +223,8 @@ export function ExploreControls({
             className="shelf-cat"
             style={shelfColorStyle('all')}
             data-category="all"
-            data-active={category === 'all'}
-            aria-pressed={category === 'all'}
+            data-active={!favoritesOnly && category === 'all'}
+            aria-pressed={!favoritesOnly && category === 'all'}
             onClick={onPickAll}
           >
             <span className="shelf-cat__mark wb-medallion" aria-hidden="true">

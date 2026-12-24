@@ -152,9 +152,17 @@ export function matchingStorySentence(
 ): SentenceMatch | null {
   const bodyText =
     readingLevel === 'scholar' ? story.scholarBody : story.body;
+  const glossary = story.glossary ?? [];
   const fieldTexts: Array<[string, string[]]> = [
     ['facts', story.facts],
-    ['glossary', (story.glossary ?? []).map((entry) => entry.meaning)],
+    [
+      'glossary',
+      [
+        ...glossary.map((entry) => entry.meaning),
+        // T-FIX63: when the word itself matched, show it with its meaning.
+        ...glossary.map((entry) => `${entry.word}: ${entry.meaning}`),
+      ],
+    ],
     ['body', [bodyText]],
   ];
   const ordered = matchedFields.length

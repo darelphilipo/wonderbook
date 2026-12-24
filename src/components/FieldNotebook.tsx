@@ -399,12 +399,14 @@ export function FieldNotebook({
       setSaveState('saving');
       try {
         let savedCurrent = false;
+        let copyOfCurrentId: string | null = null;
         if (pageRef.current.strokes.length > 0) {
           const copyOfCurrent = await saveCurrentPage();
           if (!copyOfCurrent.page) {
             setSaveState(copyOfCurrent.full ? 'full' : 'error');
             return false;
           }
+          copyOfCurrentId = copyOfCurrent.page.id;
           savedCurrent = true;
         }
 
@@ -413,6 +415,9 @@ export function FieldNotebook({
           strokes: saved.strokes,
         });
         if (result !== 'ok') {
+          // T-FIX63: a failed save removes the copy just made so retries leave
+          // no extra drawings behind.
+          if (copyOfCurrentId) await removeNotebookPage(copyOfCurrentId);
           setSaveState('error');
           return false;
         }

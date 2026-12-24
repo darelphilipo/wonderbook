@@ -1059,23 +1059,30 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       };
     });
 
+    // T-FIX63: repeated failed Keep drawing taps leave no extra saved pages.
+    const pagesBeforeFailed = await readSavedPageIds(page);
+    expect(pagesBeforeFailed).toEqual([savedId]);
+
     await page.locator('[data-notebook-entries]').click();
     await page.locator(`[data-entry-drawing-open="${savedId}"]`).click();
     const viewer = page.getByRole('dialog', {
       name: copy.notebook.drawingViewerTitle,
     });
     await expect(viewer).toBeVisible();
-    await viewer.locator('[data-notebook-keep-drawing]').click();
+    const error = viewer.locator('[data-notebook-drawing-error]');
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await viewer.locator('[data-notebook-keep-drawing]').click();
+      await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
+        'data-notebook-status',
+        'error',
+      );
+      await expect(error).toBeVisible();
+      await expect(error).toContainText(copy.notebook.keepDrawingFailed);
+      expect(await readSavedPageIds(page)).toEqual(pagesBeforeFailed);
+    }
 
     // The viewer stays open with a short error and the canvas is untouched.
     await expect(viewer).toBeVisible();
-    const error = viewer.locator('[data-notebook-drawing-error]');
-    await expect(error).toBeVisible();
-    await expect(error).toContainText(copy.notebook.keepDrawingFailed);
-    await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
-      'data-notebook-status',
-      'error',
-    );
     await expect(board).toHaveAttribute('data-notebook-strokes', '3');
     expect(await readSavedPageIds(page)).toContain(savedId);
     const stored = await page.evaluate(() =>
