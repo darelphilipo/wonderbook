@@ -28,6 +28,7 @@ const EXIT_SELECTOR = [
   '[data-trophies-back]',
   '[data-notebook-entries-back]',
   '[data-story-stamps-back]',
+  '[data-notebook-stamps-back]',
   '[data-notebook-drawing-back]',
   '[data-parents-back]',
   '[data-error-action="app"]',
@@ -711,6 +712,12 @@ async function visitMainScreens(
   );
   await visit(`Notebook ${tag}`);
 
+  await page.locator('[data-notebook-stamps]').click();
+  await expect(page.locator('[data-notebook-stamps-panel]')).toBeVisible();
+  await visit(`Notebook stamps ${tag}`);
+  await page.goBack();
+  await expect(page.locator('[data-notebook-stamps-panel]')).toBeHidden();
+
   await page.locator('[data-trophies-trigger]').click();
   await expect(page.locator('[data-trophies-panel]')).toBeVisible();
   await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
@@ -1344,7 +1351,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         return { color: style.color, transform: style.textTransform };
       }),
     );
-    expect(labels).toHaveLength(4);
+    expect(labels).toHaveLength(5);
     for (const label of labels) {
       expect(label.color).toBe('rgb(135, 101, 37)');
       expect(label.transform).toBe('uppercase');
@@ -1578,6 +1585,44 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
   test('Field Notebook follows the rules', async ({ page }) => {
     await checkNotebookRules(page);
+  });
+
+  test('Notebook stamp picker follows the rules with one exit', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['cheetah', 'blue-whale']),
+      );
+    });
+    await markBadgesSeen(page, ['first-story', 'first-drawing', 'first-card']);
+    await reloadSettled(page);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    await checkNotebookRules(page);
+    await page.locator('[data-notebook-stamps]').click();
+    const panel = page.locator('[data-notebook-stamps-panel]');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-notebook-stamp-pick]').first()).toBeVisible();
+
+    const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(result);
+    expect
+      .soft(result.exits, 'Exactly one exit in the Notebook stamp picker')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'Notebook stamp picker');
+    await expectExitClear(
+      page,
+      'Notebook stamp picker',
+      '[data-notebook-stamps-back]',
+      '[role="dialog"][aria-modal="true"] .modal__body',
+    );
+
+    await page.goBack();
+    await expect(panel).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
   });
 
   test('main screens keep the rules on a small phone at 360x740 (T-QA4)', async ({

@@ -30,20 +30,20 @@
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: 30-day log, explored days, screen limit/used, Explore, today's.
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON helpers.
 - **Storage boundary:** `notebookDraft.ts`; `reset.ts` clears keys + awaits drawings; smoke guards APIs/sizes.
-- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** Back/layer; trap/Escape/inert; badge self-inert; title X; stale PIN cut.
+- **Overlays & Back (`useOverlayHistory.ts`, `appExit.ts`, `Modal.tsx`):** Back/layer; trap/Escape/inert; badge inert; title X; stale PIN cut.
 - **Bar Repaint (`useBarRepaint.ts`):** flips `data-repaint` on bars after tab switch/visibility; 1% tint; no remount.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** Hero/extra tap zooms (2.5/4x pan); 1x swipe + 56px arrows, count, own credit; one Back closes.
-- **Explore (`shelves.ts`):** shelf/controls/welcome/trail; unread-first; favorites last until heart, sole active chip in view; chips no snap.
+- **Explore (`shelves.ts`):** shelf/controls/welcome/trail; unread-first; favorites last until heart, active chip in view; chips no snap.
 - **Small phones (<360px):** hides name; icon-only Surprise me; 6px gap at 360+; Discovery compact; logo 19px <390.
-- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; longer-read tap; read color; sr-only `, read`.
+- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; longer tap; read color; sr-only `, read`.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); glossary word+meaning; restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name same-shelf/linked only; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; `Play again`; star on 3 + Rex.
-- **Notebook:** autosave 200/300; phone Undo+New; Saved row; Keep rollback; stamps preload before paint/previews.
-- **Notebook parts:** `notebookCanvas.ts`, `NotebookTools/Actions/SavedNotice.tsx`, `useNotebookCanvas`/`useSavedNotice`; lazy; shared checks.
-- **My saves:** dated cards, paper; 1 col phone / 2 equal tablet (even one); empty 56px Start; keeps pages; linked delete warns.
+- **Notebook:** autosave 200/300; phone Undo+New; Saved row; Keep rollback; stamps preload; picker Small/Medium/Big, edge clamp, color to brush.
+- **Notebook parts:** `notebookCanvas.ts`, `NotebookTools/StampPicker/Actions/SavedNotice.tsx`, `useNotebookCanvas`/`useSavedNotice`; lazy.
+- **My saves:** dated cards, paper; 1 col phone / 2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (optional PIN button; closed saves none) -> *Hand to Kid*; PIN/sum gate, 30s rest, prefs/log/timer/credits/reset.
 - **Parents' panels:** `ParentPinPanel` (2-tap remove), `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; cached; lone last.

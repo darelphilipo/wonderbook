@@ -14,6 +14,7 @@ import {
   markCurrentPageMigrated,
   removeNotebookPage,
   saveNotebookPage,
+  type NotebookStamp,
   type SavedNotebookPage,
   type SaveNotebookPageResult,
 } from '../storage/notebookPages';
@@ -29,6 +30,7 @@ import { FactCardForm } from './FactCardForm';
 import { MyEntries } from './MyEntries';
 import { NotebookActions } from './NotebookActions';
 import { NotebookSavedNotice } from './NotebookSavedNotice';
+import { NotebookStampPicker } from './NotebookStampPicker';
 import {
   BRUSHES,
   COLORS,
@@ -43,6 +45,7 @@ import {
   pagePicturesReady,
   preloadPagePictures,
   SKETCH_INK,
+  STAMP_WIDTH_RATIO,
   toPixels,
   type Page,
   type Point,
@@ -90,6 +93,9 @@ export function FieldNotebook({
   const [cardSaved, setCardSaved] = useState(false);
   const [cardPreview, setCardPreview] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('saved');
+  const [stampsOpen, setStampsOpen] = useState(false);
+  const [stampSize, setStampSize] = useState<NotebookStamp['size']>('medium');
+  const [pickedStamp, setPickedStamp] = useState<string | null>(null);
 
   const { savedNotice, showSavedNotice, clearSavedNotice } =
     useSavedNotice(celebrationOpen);
@@ -115,6 +121,7 @@ export function FieldNotebook({
 
   const closeCard = useCallback(() => setCardOpen(false), []);
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
+  const closeStamps = useCallback(() => setStampsOpen(false), []);
 
   /** Drop a queued autosave so the next write starts from a clean slate. */
   const clearPendingSave = useCallback(() => {
@@ -253,6 +260,30 @@ export function FieldNotebook({
       return;
     }
 
+    if (tool === 'stamp') {
+      if (!pickedStamp) return;
+      playSound('tap');
+      void hapticTap();
+      const ratio = STAMP_WIDTH_RATIO[stampSize];
+      const halfX = ratio / 2;
+      const halfY = (size.width * ratio) / (2 * size.height);
+      const x =
+        halfX >= 0.5 ? 0.5 : Math.min(1 - halfX, Math.max(halfX, point.x));
+      const y =
+        halfY >= 0.5 ? 0.5 : Math.min(1 - halfY, Math.max(halfY, point.y));
+      const stamp: NotebookStamp = {
+        stamp: pickedStamp,
+        x,
+        y,
+        size: stampSize,
+      };
+      setPage((prev) => ({
+        ...prev,
+        strokes: [...prev.strokes, stamp],
+      }));
+      return;
+    }
+
     const canvas = event.currentTarget;
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -332,8 +363,10 @@ export function FieldNotebook({
     playSound('tap');
     void hapticTap();
     setColor(value);
-    // A color pick while erasing or sketching goes back to the last brush size.
-    if (tool === 'eraser' || tool === 'sketch') setTool(lastBrushRef.current);
+    // A color pick while erasing, sketching or stamping goes back to the last brush.
+    if (tool === 'eraser' || tool === 'sketch' || tool === 'stamp') {
+      setTool(lastBrushRef.current);
+    }
   };
 
   const pickTool = (next: Tool) => {
@@ -349,6 +382,26 @@ export function FieldNotebook({
     playSound('tap');
     void hapticTap();
     setPage((prev) => (prev.paper === value ? prev : { ...prev, paper: value }));
+  };
+
+  const openStamps = () => {
+    playSound('tap');
+    void hapticTap();
+    setStampsOpen(true);
+  };
+
+  const pickStampSize = (next: NotebookStamp['size']) => {
+    playSound('tap');
+    void hapticTap();
+    setStampSize(next);
+  };
+
+  const pickStamp = (stampId: string) => {
+    playSound('tap');
+    void hapticTap();
+    setPickedStamp(stampId);
+    setStampsOpen(false);
+    setTool('stamp');
   };
 
   const undo = () => {
@@ -523,7 +576,9 @@ export function FieldNotebook({
         ? copy.notebook.savesFull
         : saveState === 'saving'
           ? copy.notebook.saving
-          : copy.notebook.saved;
+          : tool === 'stamp'
+            ? copy.notebook.stampHint
+            : copy.notebook.saved;
 
   const strokeCount = page.strokes.length;
   const currentPaperId =
@@ -546,9 +601,11 @@ export function FieldNotebook({
             tool={tool}
             color={color}
             paper={page.paper}
+            pickedStamp={pickedStamp}
             onPickColor={pickColor}
             onPickTool={pickTool}
             onPickPaper={pickPaper}
+            onOpenStamps={openStamps}
           />
           <NotebookActions
             strokeCount={strokeCount}
@@ -610,6 +667,16 @@ export function FieldNotebook({
 
       {entriesOpen && (
         <MyEntries onClose={closeEntries} onKeepDrawing={keepDrawing} />
+      )}
+
+      {stampsOpen && (
+        <NotebookStampPicker
+          size={stampSize}
+          pickedStamp={pickedStamp}
+          onPickSize={pickStampSize}
+          onPickStamp={pickStamp}
+          onClose={closeStamps}
+        />
       )}
     </div>
   );

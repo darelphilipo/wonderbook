@@ -867,3 +867,84 @@
   }
 }
 
+
+/* ---------- Field Notebook stamps tool and picker (T9c-4b-3) ---------- */
+
+.notebook__stamp-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border: 2px solid var(--surface-card);
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  box-shadow: 0 0 0 2px var(--accent-gold);
+}
+
+.notebook__stamp-photo .stamps__photo {
+  width: 100%;
+  height: 100%;
+}
+
+.notebook__stamp-picker {
+  gap: 12px;
+}
+
+.notebook__stamp-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.notebook__stamp-size {
+  min-height: var(--tap);
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-base);
+}
+
+.notebook__stamp-size[aria-pressed='true'] {
+  border-color: var(--accent-gold-ink);
+  background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-card));
+  color: var(--accent-gold-ink);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    0 0 0 3px color-mix(in srgb, var(--accent-gold) 50%, transparent);
+}
+
+.notebook__stamp-picker .stamps__list {
+  margin-top: 4px;
+}
+
+.notebook__stamp-picker .stamps__open[aria-pressed='true'] .stamps__ring {
+  border-color: var(--brand);
+  box-shadow:
+    0 0 0 3px var(--brand),
+    0 4px 8px rgba(31, 26, 23, 0.18);
+}
+
+.notebook__stamp-picker .stamps__open[aria-pressed='true'] .stamps__name {
+  color: var(--brand-deep);
+}
+
+.notebook__stamps-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.notebook__stamps-empty .rex {
+  width: 148px;
+  max-width: 55%;
+}
+
+.notebook__stamps-empty .stamps__hint {
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+}

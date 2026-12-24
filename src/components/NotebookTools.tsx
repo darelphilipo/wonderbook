@@ -5,12 +5,23 @@
  * `NotebookActions`.
  */
 import type { CSSProperties } from 'react';
-import { Eraser, PaintBucket } from '@phosphor-icons/react';
+import { Eraser, PaintBucket, Stamp } from '@phosphor-icons/react';
+import {
+  articleThumbSrc,
+  STARTER_ARTICLES,
+} from '../content/explore';
 import { copy } from '../i18n';
 import { PAPERS, type PaperId } from '../storage/notebookDraft';
 import { SKETCH_INK } from './notebookCanvas';
 
-export type Tool = 'sketch' | 'thin' | 'medium' | 'thick' | 'eraser' | 'fill';
+export type Tool =
+  | 'sketch'
+  | 'thin'
+  | 'medium'
+  | 'thick'
+  | 'eraser'
+  | 'fill'
+  | 'stamp';
 
 export const COLORS = [
   { id: 'charcoal', value: '#2b2118' },
@@ -24,7 +35,7 @@ export const COLORS = [
 export type ColorId = (typeof COLORS)[number]['id'];
 
 export const BRUSHES: ReadonlyArray<{
-  id: Exclude<Tool, 'eraser' | 'fill'>;
+  id: Exclude<Tool, 'eraser' | 'fill' | 'stamp'>;
   width: number;
   label: string;
 }> = [
@@ -45,19 +56,28 @@ type NotebookToolsProps = {
   tool: Tool;
   color: string;
   paper: string;
+  pickedStamp: string | null;
   onPickColor: (value: string) => void;
   onPickTool: (tool: Tool) => void;
   onPickPaper: (value: string) => void;
+  onOpenStamps: () => void;
 };
 
 export function NotebookTools({
   tool,
   color,
   paper,
+  pickedStamp,
   onPickColor,
   onPickTool,
   onPickPaper,
+  onOpenStamps,
 }: NotebookToolsProps) {
+  const activeStamp =
+    tool === 'stamp' && pickedStamp
+      ? STARTER_ARTICLES.find((article) => article.id === pickedStamp) ?? null
+      : null;
+
   return (
     <div
       className="notebook__rail"
@@ -75,7 +95,10 @@ export function NotebookTools({
         >
           {COLORS.map((entry) => {
             const isActive =
-              tool !== 'eraser' && tool !== 'sketch' && color === entry.value;
+              tool !== 'eraser' &&
+              tool !== 'sketch' &&
+              tool !== 'stamp' &&
+              color === entry.value;
             return (
               <button
                 key={entry.id}
@@ -180,6 +203,41 @@ export function NotebookTools({
               <span className="notebook__swatch-dot" aria-hidden="true" />
             </button>
           ))}
+        </div>
+      </div>
+
+      <div className="notebook__field">
+        <span className="notebook__label">{copy.notebook.groupStamps}</span>
+        <div
+          className="notebook__group"
+          role="group"
+          aria-label={copy.notebook.groupStamps}
+          data-notebook-stamps-group
+        >
+          <button
+            type="button"
+            className="notebook__tool wb-btn wb-btn--ghost"
+            data-notebook-stamps
+            aria-pressed={tool === 'stamp'}
+            aria-label={copy.notebook.groupStamps}
+            aria-haspopup="dialog"
+            onClick={onOpenStamps}
+          >
+            {activeStamp ? (
+              <span className="notebook__stamp-photo" aria-hidden="true">
+                <img
+                  className="stamps__photo"
+                  src={articleThumbSrc(activeStamp)}
+                  alt=""
+                  width={40}
+                  height={40}
+                  decoding="async"
+                />
+              </span>
+            ) : (
+              <Stamp weight="duotone" aria-hidden="true" focusable="false" />
+            )}
+          </button>
         </div>
       </div>
     </div>

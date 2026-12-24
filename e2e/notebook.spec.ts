@@ -109,6 +109,38 @@ async function waitForSaved(page: Page): Promise<void> {
   await expect(status).toHaveAttribute('data-notebook-status', 'saved');
 }
 
+async function seedReadStories(page: Page, ids: string[]): Promise<void> {
+  await page.addInitScript((readIds) => {
+    if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+    window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(readIds));
+  }, ids);
+}
+
+async function tapNotebookAt(
+  page: Page,
+  nx: number,
+  ny: number,
+): Promise<void> {
+  const canvas = page.locator('[data-notebook-canvas]');
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.click(box!.x + box!.width * nx, box!.y + box!.height * ny);
+}
+
+async function pickStampInPicker(
+  page: Page,
+  size: 'small' | 'medium' | 'large',
+  stampId: string,
+): Promise<void> {
+  await page.locator('[data-notebook-stamps]').click();
+  const picker = page.locator('[data-notebook-stamps-panel]');
+  await expect(picker).toBeVisible();
+  await page.locator(`[data-notebook-stamp-size="${size}"]`).click();
+  await page.locator(`[data-notebook-stamp-pick="${stampId}"]`).click();
+  await expect(picker).toBeHidden();
+}
+
 /** Tiny valid PNG data URL used as a saved drawing thumbnail in seed data. */
 const PINNED_THUMB =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
@@ -1495,6 +1527,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ...(await page.locator('[data-notebook-new]').all()),
       ...(await page.locator('[data-notebook-card-open]').all()),
       ...(await page.locator('[data-notebook-entries]').all()),
+      ...(await page.locator('[data-notebook-stamps]').all()),
     ];
     expect(controls.length).toBeGreaterThanOrEqual(16);
     for (const control of controls) {
@@ -1584,6 +1617,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         target: '[data-notebook-tool-group]',
       },
       { label: copy.notebook.groupPaper, target: '[data-notebook-papers]' },
+      {
+        label: copy.notebook.groupStamps,
+        target: '[data-notebook-stamps-group]',
+      },
     ];
     const labels = page
       .locator('[data-notebook-tools]')
@@ -1616,11 +1653,13 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       labelYs.push(labelBox!.y);
     }
 
-    // Labels read Color, Size, Tools, Paper from top to bottom.
+    // Labels read Color, Size, Tools, Paper, Stamps from top to bottom.
     expect(labelYs).toEqual([...labelYs].sort((a, b) => a - b));
     if (testInfo.project.name === 'phone') {
       // Size and Tools share one row on phone to keep the rail compact.
       expect(labelYs[2]).toBe(labelYs[1]);
+      // Paper uses 4 of the 6 spots, so Stamps shares that row.
+      expect(labelYs[4]).toBe(labelYs[3]);
     }
   });
 
@@ -1841,8 +1880,22 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           };
         });
 
-      const [scrollY, tabbar, topActions, undo, newPage, canvas, colors, sizes, tools] =
-        await Promise.all([
+      const [
+        scrollY,
+        tabbar,
+        topActions,
+        undo,
+        newPage,
+        canvas,
+        colors,
+        sizes,
+        tools,
+        papers,
+        stamps,
+        bottomActions,
+        cardAction,
+        entriesAction,
+      ] = await Promise.all([
           page.evaluate(() => window.scrollY),
           box('.tabbar'),
           box('[data-notebook-actions-top]'),
@@ -1852,6 +1905,11 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           box('[data-notebook-colors]'),
           box('[data-notebook-brushes]'),
           box('[data-notebook-tool-group]'),
+          box('[data-notebook-papers]'),
+          box('[data-notebook-stamps-group]'),
+          box('[data-notebook-actions-bottom]'),
+          box('[data-notebook-card-open]'),
+          box('[data-notebook-entries]'),
         ]);
 
       // No scrolling was needed to see the required controls.
@@ -1875,6 +1933,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       if (viewport.showSizes) {
         expect(sizes.bottom).toBeLessThanOrEqual(barTop);
         expect(tools.bottom).toBeLessThanOrEqual(barTop);
+        // Paper and Stamps share the next row; Fact card and My saves stay
+        // fully above the bottom bar without scrolling at 390x844.
+        expect(papers.top).toBeGreaterThanOrEqual(tools.bottom);
+        expect(stamps.top).toBe(papers.top);
+        expect(papers.bottom).toBeLessThanOrEqual(barTop);
+        expect(stamps.bottom).toBeLessThanOrEqual(barTop);
+        expect(bottomActions.top).toBeGreaterThanOrEqual(papers.bottom);
+        expect(bottomActions.bottom).toBeLessThanOrEqual(barTop);
+        expect(cardAction.bottom).toBeLessThanOrEqual(barTop);
+        expect(entriesAction.bottom).toBeLessThanOrEqual(barTop);
       }
     }
   });
@@ -2465,6 +2533,440 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(
       isStampPhoto(await imageDataUrlPixel(page, previewSrc, 0.5, 0.5)),
     ).toBe(true);
+  });
+
+  test('Stamps picker lists only earned stamps newest first and remembers size and stamp', async ({
+    page,
+  }) => {
+    await seedReadStories(page, ['cheetah', 'blue-whale']);
+    await openNotebook(page);
+
+    const stamps = page.locator('[data-notebook-stamps]');
+    const stampBox = await stamps.boundingBox();
+    expect(stampBox).not.toBeNull();
+    expect(stampBox!.width).toBeGreaterThanOrEqual(56);
+    expect(stampBox!.height).toBeGreaterThanOrEqual(56);
+    await expect(stamps).toHaveAttribute('aria-pressed', 'false');
+    await expect(
+      page.getByRole('group', { name: copy.notebook.groupStamps }),
+    ).toBeVisible();
+
+    await stamps.click();
+    const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    await expect(
+      picker.getByRole('heading', { name: copy.notebook.stampsTitle }),
+    ).toBeVisible();
+    await expect(page.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-stamps-back]')).toBeVisible();
+
+    const pickOrder = () =>
+      page
+        .locator('[data-notebook-stamp-pick]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-notebook-stamp-pick')),
+        );
+    expect(await pickOrder()).toEqual(['blue-whale', 'cheetah']);
+    await expect(
+      page.locator('[data-notebook-stamp-pick="saturn-rings"]'),
+    ).toHaveCount(0);
+    await expect(page.locator('[data-stamp-earned="false"]')).toHaveCount(0);
+
+    const small = page.locator('[data-notebook-stamp-size="small"]');
+    const medium = page.locator('[data-notebook-stamp-size="medium"]');
+    const large = page.locator('[data-notebook-stamp-size="large"]');
+    await expect(small).toHaveText(copy.notebook.stampSizeSmall);
+    await expect(medium).toHaveText(copy.notebook.stampSizeMedium);
+    await expect(large).toHaveText(copy.notebook.stampSizeBig);
+    await expect(medium).toHaveAttribute('aria-pressed', 'true');
+    await expect(small).toHaveAttribute('aria-pressed', 'false');
+    await expect(large).toHaveAttribute('aria-pressed', 'false');
+
+    await large.click();
+    await expect(large).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-notebook-stamp-pick="cheetah"]').click();
+    await expect(picker).toBeHidden();
+
+    await expect(stamps).toHaveAttribute('aria-pressed', 'true');
+    await expect(stamps.locator('.notebook__stamp-photo img')).toBeVisible();
+    await expect(page.locator('[data-notebook-status]')).toContainText(
+      copy.notebook.stampHint,
+    );
+    for (const swatch of await page.locator('[data-notebook-color]').all()) {
+      await expect(swatch).toHaveAttribute('aria-pressed', 'false');
+    }
+
+    // The last size and last stamp stay picked while the Notebook is open.
+    await stamps.click();
+    await expect(picker).toBeVisible();
+    await expect(large).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('[data-notebook-stamp-pick="cheetah"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('[data-notebook-stamp-pick="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('[data-notebook-stamps-back]').click();
+    await expect(picker).toBeHidden();
+    await expect(stamps).toHaveAttribute('aria-pressed', 'true');
+
+    // A story finished while the Notebook is open shows the next time.
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['cheetah', 'blue-whale', 'saturn-rings']),
+      );
+    });
+    await stamps.click();
+    await expect(picker).toBeVisible();
+    expect(await pickOrder()).toEqual([
+      'saturn-rings',
+      'blue-whale',
+      'cheetah',
+    ]);
+  });
+
+  test('Stamps place in three sizes, clamp at the edge, undo and survive reload', async ({
+    page,
+  }) => {
+    await seedReadStories(page, ['cheetah']);
+    await openNotebook(page);
+
+    const board = page.locator('[data-notebook-board]');
+    const stamps = page.locator('[data-notebook-stamps]');
+    await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await waitForSaved(page);
+
+    await pickStampInPicker(page, 'small', 'cheetah');
+    await tapNotebookAt(page, 0.25, 0.5);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await waitForStampAt(page, 0.25, 0.5);
+    await waitForSaved(page);
+
+    await pickStampInPicker(page, 'medium', 'cheetah');
+    await tapNotebookAt(page, 0.5, 0.5);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await waitForStampAt(page, 0.5, 0.5);
+    await waitForSaved(page);
+
+    await pickStampInPicker(page, 'large', 'cheetah');
+    await tapNotebookAt(page, 0.75, 0.5);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '4');
+    await waitForStampAt(page, 0.75, 0.5);
+    await waitForSaved(page);
+
+    // A tap in the corner moves in so the whole stamp stays on the page.
+    await tapNotebookAt(page, 0.01, 0.01);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '5');
+    await waitForSaved(page);
+    await expect(stamps).toHaveAttribute('aria-pressed', 'true');
+
+    const readStored = () =>
+      page.evaluate(() =>
+        JSON.parse(
+          window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null',
+        ),
+      ) as Promise<{ strokes: Array<Record<string, unknown>> }>;
+    const isStampItem = (item: Record<string, unknown>) =>
+      typeof item === 'object' && item !== null && 'stamp' in item;
+    const stored = await readStored();
+    expect(stored.strokes).toHaveLength(5);
+    expect(Array.isArray(stored.strokes[0].points)).toBe(true);
+    const placed = stored.strokes.filter(isStampItem);
+    expect(placed).toHaveLength(4);
+    expect(placed.map((item) => item.size)).toEqual([
+      'small',
+      'medium',
+      'large',
+      'large',
+    ]);
+    expect(placed[0].x).toBeCloseTo(0.25, 4);
+    expect(placed[1].x).toBeCloseTo(0.5, 4);
+    expect(placed[2].x).toBeCloseTo(0.75, 4);
+
+    const canvasBox = await page
+      .locator('[data-notebook-canvas]')
+      .boundingBox();
+    expect(canvasBox).not.toBeNull();
+    const bigRatio = 0.34;
+    const halfX = bigRatio / 2;
+    const halfY = (canvasBox!.width * bigRatio) / (2 * canvasBox!.height);
+    expect(placed[3].x).toBeCloseTo(halfX, 4);
+    expect(placed[3].y).toBeCloseTo(halfY, 4);
+    expect((placed[3].x as number) - halfX).toBeGreaterThanOrEqual(-0.0001);
+    expect((placed[3].x as number) + halfX).toBeLessThanOrEqual(1.0001);
+    expect((placed[3].y as number) - halfY).toBeGreaterThanOrEqual(-0.0001);
+    expect((placed[3].y as number) + halfY).toBeLessThanOrEqual(1.0001);
+
+    // Undo removes only the corner stamp, keeping the line and older stamps.
+    await page.locator('[data-notebook-undo]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '4');
+    await waitForSaved(page);
+    const afterUndo = await readStored();
+    expect(afterUndo.strokes).toHaveLength(4);
+    expect(Array.isArray(afterUndo.strokes[0].points)).toBe(true);
+    const keptStamps = afterUndo.strokes.filter(isStampItem);
+    expect(keptStamps).toHaveLength(3);
+    expect(keptStamps[2].x).toBeCloseTo(0.75, 4);
+    await expect
+      .poll(async () => isCreamPaper(await pixelAt(page, halfX, halfY)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCharcoalInk(await pixelAt(page, 0.3, 0.3)))
+      .toBe(true);
+
+    // Another tool turns Stamps off; reload keeps the saved stamps.
+    await page.locator('[data-notebook-brush="eraser"]').click();
+    await expect(stamps).toHaveAttribute('aria-pressed', 'false');
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '4');
+    await waitForStampAt(page, 0.5, 0.5);
+    await expect
+      .poll(async () => isCharcoalInk(await pixelAt(page, 0.3, 0.3)))
+      .toBe(true);
+  });
+
+  test('a color tap leaves Stamps and goes back to the last brush', async ({
+    page,
+  }) => {
+    await seedReadStories(page, ['cheetah']);
+    await openNotebook(page);
+
+    const thick = page.locator('[data-notebook-brush="thick"]');
+    const stamps = page.locator('[data-notebook-stamps]');
+    await thick.click();
+    await expect(thick).toHaveAttribute('aria-pressed', 'true');
+
+    await pickStampInPicker(page, 'medium', 'cheetah');
+    await expect(stamps).toHaveAttribute('aria-pressed', 'true');
+    await expect(thick).toHaveAttribute('aria-pressed', 'false');
+    for (const swatch of await page.locator('[data-notebook-color]').all()) {
+      await expect(swatch).toHaveAttribute('aria-pressed', 'false');
+    }
+    await expect(page.locator('[data-notebook-status]')).toContainText(
+      copy.notebook.stampHint,
+    );
+
+    const blue = page.locator('[data-notebook-color="blue"]');
+    await blue.click();
+    await expect(blue).toHaveAttribute('aria-pressed', 'true');
+    await expect(thick).toHaveAttribute('aria-pressed', 'true');
+    await expect(stamps).toHaveAttribute('aria-pressed', 'false');
+    await expect(stamps.locator('.notebook__stamp-photo')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-status]')).toContainText(
+      copy.notebook.saved,
+    );
+  });
+
+  test('empty stamp picker shows Rex and the read hint with no sizes', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    await page.locator('[data-notebook-stamps]').click();
+    const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    const empty = picker.locator('[data-notebook-stamps-empty]');
+    await expect(empty).toBeVisible();
+    await expect(empty.locator('.rex')).toBeVisible();
+    await expect(empty).toContainText(copy.notebook.stampEmpty);
+    await expect(picker.locator('[data-notebook-stamp-sizes]')).toHaveCount(0);
+    await expect(picker.locator('[data-notebook-stamp-list]')).toHaveCount(0);
+    await expect(picker.locator('[data-notebook-stamp-pick]')).toHaveCount(0);
+
+    await page.locator('[data-notebook-stamps-back]').click();
+    await expect(picker).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+  });
+
+  test('Back closes only the stamp picker while a new badge card waits', async ({
+    page,
+  }) => {
+    await seedNotebookKidMode(page);
+    await seedReadStories(page, ['blue-whale']);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+
+    await page.locator('[data-notebook-stamps]').click();
+    const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    await page.goBack();
+    await expect(picker).toBeHidden();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('Stamps group and picker fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone text size check');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.preferences.v1') !== null) {
+        return;
+      }
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {},
+          celebrated: ['first-story', 'first-drawing', 'first-card'],
+        }),
+      );
+    });
+    await seedReadStories(page, ['cheetah', 'blue-whale']);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+
+    const tools = await page
+      .locator('[data-notebook-tools]')
+      .evaluate((rail) => {
+        const box = (node: Element) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            left: rect.left,
+            right: rect.right,
+            width: rect.width,
+            height: rect.height,
+            clipped: node.scrollWidth > node.clientWidth + 1,
+          };
+        };
+        const labels = [...rail.querySelectorAll('.notebook__label')].map(
+          (node) => ({
+            text: node.textContent?.trim() ?? '',
+            ...box(node),
+          }),
+        );
+        const stampsButton = rail.querySelector('[data-notebook-stamps]')!;
+        return { labels, stamps: box(stampsButton) };
+      });
+    expect(tools.labels.map((label) => label.text)).toEqual([
+      copy.notebook.groupColor,
+      copy.notebook.groupSize,
+      copy.notebook.groupTools,
+      copy.notebook.groupPaper,
+      copy.notebook.groupStamps,
+    ]);
+    for (const label of tools.labels) {
+      expect(label.clipped, label.text).toBe(false);
+      expect(label.left, label.text).toBeGreaterThanOrEqual(0);
+      expect(label.right, label.text).toBeLessThanOrEqual(360.5);
+    }
+    expect(tools.stamps.width).toBeGreaterThanOrEqual(56);
+    expect(tools.stamps.height).toBeGreaterThanOrEqual(56);
+    expect(tools.stamps.left).toBeGreaterThanOrEqual(0);
+    expect(tools.stamps.right).toBeLessThanOrEqual(360.5);
+    expect(tools.stamps.clipped).toBe(false);
+
+    await page.locator('[data-notebook-stamps]').click();
+    const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    const pickerFit = await picker.evaluate((panel) => {
+      const box = (node: Element) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+          clipped: node.scrollWidth > node.clientWidth + 1,
+        };
+      };
+      const textLines = (node: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getClientRects().length;
+      };
+      const sizes = [...panel.querySelectorAll('[data-notebook-stamp-size]')].map(
+        (node) => ({
+          text: node.textContent?.trim() ?? '',
+          lines: textLines(node),
+          ...box(node),
+        }),
+      );
+      const back = panel.ownerDocument.querySelector(
+        '[data-notebook-stamps-back]',
+      )!;
+      const body = panel.closest('.modal__body')!;
+      const titles = [
+        ...panel.querySelectorAll('.overlay__title, .stamps__name'),
+      ].map((node) => ({
+        text: node.textContent?.trim() ?? '',
+        ...box(node),
+      }));
+      return {
+        pageOverflow:
+          document.documentElement.scrollWidth - window.innerWidth,
+        bodyOverflow: body.scrollWidth - body.clientWidth,
+        sizes,
+        back: box(back),
+        titles,
+      };
+    });
+    expect(pickerFit.pageOverflow).toBeLessThanOrEqual(1);
+    expect(pickerFit.bodyOverflow).toBeLessThanOrEqual(1);
+    expect(pickerFit.sizes.map((size) => size.text)).toEqual([
+      copy.notebook.stampSizeSmall,
+      copy.notebook.stampSizeMedium,
+      copy.notebook.stampSizeBig,
+    ]);
+    for (const size of pickerFit.sizes) {
+      expect(size.lines, size.text).toBe(1);
+      expect(size.clipped, size.text).toBe(false);
+      expect(size.left, size.text).toBeGreaterThanOrEqual(0);
+      expect(size.right, size.text).toBeLessThanOrEqual(360.5);
+      expect(size.width, size.text).toBeGreaterThanOrEqual(56);
+      expect(size.height, size.text).toBeGreaterThanOrEqual(56);
+    }
+    expect(pickerFit.back.width).toBeGreaterThanOrEqual(56);
+    expect(pickerFit.back.height).toBeGreaterThanOrEqual(56);
+    expect(pickerFit.back.left).toBeGreaterThanOrEqual(0);
+    expect(pickerFit.back.right).toBeLessThanOrEqual(360.5);
+    for (const title of pickerFit.titles) {
+      expect(title.clipped, title.text).toBe(false);
+      expect(title.left, title.text).toBeGreaterThanOrEqual(0);
+      expect(title.right, title.text).toBeLessThanOrEqual(360.5);
+    }
+    await page.locator('[data-notebook-stamps-back]').click();
+    await expect(picker).toBeHidden();
   });
 
   test('fact card closes on Back and saves safely on device', async ({
