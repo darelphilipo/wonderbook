@@ -88,17 +88,18 @@ export function saveSavedLevel(state: SavedLevel): boolean {
 export function loadLevelProgress(): LevelProgress {
   const raw = loadStoredJson(LEVEL_KEY);
   const tracked = readTrackedLevel(raw);
-  const xp = xpFromRecords({
+  const records = {
     readIds: loadReadIds(),
     starIds: loadStarIds(),
     scholarReadIds: loadScholarReadIds(),
-  });
+  };
+  const xp = xpFromRecords(records);
   if (!tracked) {
-    const progress = calculateLevel(xp, readLegacyHighest(raw));
+    const progress = calculateLevel(xp, readLegacyHighest(raw), records);
     saveSavedLevel({ highest: progress.level, celebrated: progress.level });
     return progress;
   }
-  const progress = calculateLevel(xp, tracked.highest);
+  const progress = calculateLevel(xp, tracked.highest, records);
   if (progress.level > tracked.highest) {
     saveSavedLevel({
       highest: progress.level,

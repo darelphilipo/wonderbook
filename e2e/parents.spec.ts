@@ -294,6 +294,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     page,
   }) => {
     await page.goto('/?setup=1');
+    await expect(
+      page.getByText(/set a daily time limit there/),
+    ).toBeVisible();
 
     const soundOptions = page.locator('.setup__sound');
     await expect(soundOptions).toHaveCount(2);
@@ -346,6 +349,69 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+  });
+
+  test('sound can be changed in Parents Corner and matches the header switch (T-LEVEL2)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const mute = page.locator('[data-sound-toggle]');
+    await expect(mute).toHaveAttribute('data-sound-state', 'on');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+
+    const parents = await unlockParents(page);
+    const soundGroup = parents.locator('[data-parents-sounds]');
+    await expect(soundGroup).toBeVisible();
+    await expect(
+      soundGroup.getByRole('radio', { name: copy.setup.sounds.on, exact: true }),
+    ).toBeChecked();
+    const on = soundGroup.locator('.setup__sound[data-sound-option="on"]');
+    const off = soundGroup.locator('.setup__sound[data-sound-option="off"]');
+    const onBox = await on.boundingBox();
+    const offBox = await off.boundingBox();
+    expect(onBox).not.toBeNull();
+    expect(offBox).not.toBeNull();
+    expect(onBox!.height).toBeGreaterThanOrEqual(56);
+    expect(offBox!.height).toBeGreaterThanOrEqual(56);
+    expect(Math.abs(offBox!.y - onBox!.y)).toBeLessThan(4);
+    expect(offBox!.x).toBeGreaterThanOrEqual(onBox!.x + onBox!.width);
+
+    // Turning sound Off in Parents' Corner updates the header switch too.
+    await off.click();
+    await expect(
+      soundGroup.getByRole('radio', { name: copy.setup.sounds.off, exact: true }),
+    ).toBeChecked();
+    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.sound.v1'),
+      ),
+    ).toBe('off');
+
+    // Back closes Parents' Corner cleanly, then the header turns sound On.
+    await page.goBack();
+    await expect(parents).toBeHidden();
+    await expect(page.locator('.app-shell')).toBeVisible();
+    await mute.click();
+    await expect(mute).toHaveAttribute('data-sound-state', 'on');
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.sound.v1'),
+      ),
+    ).toBe('on');
+
+    // Reopening Parents' Corner shows the same On choice the header has.
+    const reopened = await unlockParents(page);
+    await expect(
+      reopened
+        .locator('[data-parents-sounds]')
+        .getByRole('radio', { name: copy.setup.sounds.on, exact: true }),
+    ).toBeChecked();
+    await page.goBack();
+    await expect(reopened).toBeHidden();
   });
 
   test('setup with a parent PIN asks for it at the gate (T-PIN1b)', async ({

@@ -23,23 +23,29 @@ function prefersReducedMotion(): boolean {
 export function LevelCard({ progress }: { progress: LevelProgress }) {
   const [animate] = useState(() => !prefersReducedMotion());
   const maxed = progress.level >= MAX_LEVEL;
+  const finished = progress.nextGoal === 'finished';
+  const full = maxed || finished;
   const levelStartXp = xpForLevel(progress.level);
-  const levelSpan = maxed
+  const levelSpan = full
     ? 1
     : Math.max(1, progress.xpForNextLevel - levelStartXp);
-  const percent = maxed
+  const percent = full
     ? 100
     : Math.max(0, Math.min(100, Math.round((progress.xpIntoLevel / levelSpan) * 100)));
   const nextText = maxed
     ? format(copy.levels.card.maxLevel, { level: progress.level })
-    : progress.storiesToNext === 1
-      ? format(copy.levels.card.storiesToNextOne, {
-          level: progress.level + 1,
-        })
-      : format(copy.levels.card.storiesToNext, {
-          count: progress.storiesToNext,
-          level: progress.level + 1,
-        });
+    : finished
+      ? copy.levels.card.finished
+      : progress.nextGoal === 'more'
+        ? copy.levels.card.moreWays
+        : progress.storiesToNext === 1
+          ? format(copy.levels.card.storiesToNextOne, {
+              level: progress.level + 1,
+            })
+          : format(copy.levels.card.storiesToNext, {
+              count: progress.storiesToNext,
+              level: progress.level + 1,
+            });
 
   return (
     <section
@@ -72,8 +78,8 @@ export function LevelCard({ progress }: { progress: LevelProgress }) {
             level: progress.level,
           })}
           aria-valuemin={0}
-          aria-valuemax={maxed ? 100 : levelSpan}
-          aria-valuenow={maxed ? 100 : progress.xpIntoLevel}
+          aria-valuemax={full ? 100 : levelSpan}
+          aria-valuenow={full ? 100 : progress.xpIntoLevel}
         >
           <span
             className="level-card__bar-fill"
@@ -82,7 +88,11 @@ export function LevelCard({ progress }: { progress: LevelProgress }) {
             style={{ width: `${percent}%` }}
           />
         </div>
-        <p className="level-card__next" data-level-next>
+        <p
+          className="level-card__next"
+          data-level-next
+          data-level-next-kind={maxed ? 'max' : progress.nextGoal}
+        >
           {nextText}
         </p>
       </div>

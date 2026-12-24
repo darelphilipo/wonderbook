@@ -25,6 +25,19 @@ export type LevelRecords = {
   scholarReadIds?: readonly unknown[];
 };
 
+export type LevelGoal = 'stories' | 'more' | 'finished';
+
+export type RemainingLearning = {
+  /** Bundled stories with no finished read yet. */
+  unreadStories: number;
+  /** Bundled stories whose quiz star is not earned yet. */
+  unearnedStars: number;
+  /** Bundled stories with no longer read yet. */
+  unreadLongerStories: number;
+  /** XP still available from all three kinds of learning. */
+  remainingXp: number;
+};
+
 export type LevelProgress = {
   level: number;
   title: string;
@@ -36,6 +49,17 @@ export type LevelProgress = {
   xpToNextLevel: number;
   /** Remaining XP divided by 10, rounded up (0 at Level 100). */
   storiesToNext: number;
+  /** What is really left to learn from the bundled stories right now. */
+  remainingXp: number;
+  unreadStories: number;
+  unearnedStars: number;
+  unreadLongerStories: number;
+  /**
+   * `stories` when the child can reach the next level by reading unread
+   * stories alone, `more` when quiz stars or longer reads are also needed,
+   * and `finished` when nothing bundled is left to do.
+   */
+  nextGoal: LevelGoal;
 };
 
 /** A whole number of XP; bad or negative input counts as 0. */
@@ -95,6 +119,45 @@ function countUniqueExisting(
   return count;
 }
 
+function existingSet(existingIds: Iterable<string>): ReadonlySet<string> {
+  return existingIds instanceof Set
+    ? (existingIds as ReadonlySet<string>)
+    : new Set(existingIds);
+}
+
+/**
+ * Counts what is still left to learn from the bundled stories: 10 XP per
+ * unread story, 5 per unearned quiz star and 5 per unread longer story.
+ */
+export function remainingFromRecords(
+  records: LevelRecords,
+  existingIds: Iterable<string> = STARTER_IDS,
+): RemainingLearning {
+  const existing = existingSet(existingIds);
+  const total = existing.size;
+  const unreadStories = Math.max(
+    0,
+    total - countUniqueExisting(records.readIds, existing),
+  );
+  const unearnedStars = Math.max(
+    0,
+    total - countUniqueExisting(records.starIds, existing),
+  );
+  const unreadLongerStories = Math.max(
+    0,
+    total - countUniqueExisting(records.scholarReadIds, existing),
+  );
+  return {
+    unreadStories,
+    unearnedStars,
+    unreadLongerStories,
+    remainingXp:
+      unreadStories * XP_PER_STORY +
+      unearnedStars * XP_PER_STAR +
+      unreadLongerStories * XP_PER_LONGER_STORY,
+  };
+}
+
 /**
  * Total learning XP from the saved story id lists. Each kind counts once per
  * story that still exists: 10 for a read, 5 for a quiz star and 5 for a longer
@@ -104,10 +167,7 @@ export function xpFromRecords(
   records: LevelRecords,
   existingIds: Iterable<string> = STARTER_IDS,
 ): number {
-  const existing =
-    existingIds instanceof Set
-      ? (existingIds as ReadonlySet<string>)
-      : new Set(existingIds);
+  const existing = existingSet(existingIds);
   const read = countUniqueExisting(records.readIds, existing);
   const stars = countUniqueExisting(records.starIds, existing);
   const longer = countUniqueExisting(records.scholarReadIds, existing);
@@ -126,6 +186,8 @@ export function xpFromRecords(
 export function calculateLevel(
   xp: number,
   savedHighest: number = 1,
+  records: LevelRecords = {},
+  existingIds: Iterable<string> = STARTER_IDS,
 ): LevelProgress {
   const total = cleanXp(xp);
   const computed = levelForXp(total);
@@ -137,6 +199,13 @@ export function calculateLevel(
     level >= MAX_LEVEL
       ? 0
       : Math.max(0, xpForNextLevel - Math.max(total, levelStartXp));
+  const left = remainingFromRecords(records, existingIds);
+  const nextGoal: LevelGoal =
+    level >= MAX_LEVEL || left.remainingXp === 0
+      ? 'finished'
+      : left.unreadStories * XP_PER_STORY >= remaining
+        ? 'stories'
+        : 'more';
   return {
     level,
     title: levelTitle(level),
@@ -145,5 +214,10 @@ export function calculateLevel(
     xpForNextLevel,
     xpToNextLevel: remaining,
     storiesToNext: Math.ceil(remaining / XP_PER_STORY),
+    remainingXp: left.remainingXp,
+    unreadStories: left.unreadStories,
+    unearnedStars: left.unearnedStars,
+    unreadLongerStories: left.unreadLongerStories,
+    nextGoal,
   };
 }

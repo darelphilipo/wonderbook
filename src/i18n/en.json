@@ -17,7 +17,7 @@
   "setup": {
     "eyebrow": "Grown-ups' setup",
     "title": "Welcome to WonderBook",
-    "subtitle": "Choose a starting reading level, text size and sound. You can change them any time in Parents' Corner.",
+    "subtitle": "Choose a starting reading level, text size and sound. You can change them any time in Parents' Corner, and set a daily time limit there.",
     "levelsLabel": "Reading level",
     "textSizeLabel": "Text size",
     "soundLabel": "Sound effects",
@@ -232,6 +232,8 @@
       "progressLabel": "Level {level} progress",
       "storiesToNext": "{count} more stories to Level {level}",
       "storiesToNextOne": "1 more story to Level {level}",
+      "moreWays": "Win quiz stars and read longer stories to level up.",
+      "finished": "You finished every story, quiz and longer read!",
       "maxLevel": "You reached Level {level}!"
     },
     "celebration": {
@@ -603,9 +605,10 @@
     "pinRemoved": "PIN removed. The math check is back.",
     "pinError": "Could not save the PIN right now.",
     "welcomeTitle": "You're in the grown-ups' area",
-    "settingsBody": "Pick a reading level or text size and Kid Mode updates straight away. The daily reading log, screen-time timer, photo credits and reset tools live here too.",
+    "settingsBody": "Pick a reading level, text size or sound and Kid Mode updates straight away. The daily reading log, screen-time timer, photo credits and reset tools live here too.",
     "readingLevelLabel": "Reading level",
     "textSizeLabel": "Text size",
+    "soundLabel": "Sound effects",
     "saved": "Saved on this device only. No accounts, no cloud, no tracking.",
     "readingLogTitle": "Daily Reading Log",
     "readingLogBody": "Minutes read while a story is open, for the last 7 days on this device.",

@@ -5,8 +5,11 @@ import {
   calculateLevel,
   levelForXp,
   levelTitle,
+  remainingFromRecords,
   xpForLevel,
   xpFromRecords,
+  XP_PER_LONGER_STORY,
+  XP_PER_STAR,
 } from '../src/content/levels';
 import { BADGE_IDS } from '../src/content/progress';
 import { FULL_STORIES, copy, reloadSettled, seedKidMode } from './helpers';
@@ -136,6 +139,63 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
     expect(maxed.xpForNextLevel).toBe(9332);
     expect(maxed.xpToNextLevel).toBe(0);
     expect(maxed.storiesToNext).toBe(0);
+  });
+
+  test('works out what is really left in the bundled stories (T-LEVEL2)', () => {
+    const allReadRecords = { readIds: STORY_IDS };
+    const allReadLeft = remainingFromRecords(allReadRecords);
+    expect(allReadLeft).toEqual({
+      unreadStories: 0,
+      unearnedStars: STORY_IDS.length,
+      unreadLongerStories: STORY_IDS.length,
+      remainingXp: STORY_IDS.length * (XP_PER_STAR + XP_PER_LONGER_STORY),
+    });
+    const allRead = calculateLevel(
+      xpFromRecords(allReadRecords),
+      1,
+      allReadRecords,
+    );
+    expect(allRead.unreadStories).toBe(0);
+    expect(allRead.unearnedStars).toBe(STORY_IDS.length);
+    expect(allRead.unreadLongerStories).toBe(STORY_IDS.length);
+    expect(allRead.remainingXp).toBe(allReadLeft.remainingXp);
+    expect(allRead.nextGoal).toBe('more');
+
+    const allDoneRecords = {
+      readIds: STORY_IDS,
+      starIds: STORY_IDS,
+      scholarReadIds: STORY_IDS,
+    };
+    const allDone = calculateLevel(
+      xpFromRecords(allDoneRecords),
+      1,
+      allDoneRecords,
+    );
+    expect(allDone.remainingXp).toBe(0);
+    expect(allDone.nextGoal).toBe('finished');
+
+    const normalRecords = { readIds: STORY_IDS.slice(0, 5) };
+    const normal = calculateLevel(
+      xpFromRecords(normalRecords),
+      1,
+      normalRecords,
+    );
+    expect(normal.unreadStories).toBe(STORY_IDS.length - 5);
+    expect(normal.nextGoal).toBe('stories');
+
+    // New bundled stories bring the normal line back by themselves.
+    const newIds = new Set([
+      ...STORY_IDS,
+      ...Array.from({ length: 10 }, (_, index) => `new-story-${index}`),
+    ]);
+    const withNewStories = calculateLevel(
+      xpFromRecords(allDoneRecords),
+      1,
+      allDoneRecords,
+      newIds,
+    );
+    expect(withNewStories.unreadStories).toBe(10);
+    expect(withNewStories.nextGoal).toBe('stories');
   });
 
   test('a seeded 200-step run only grows XP and never drops the level', () => {
@@ -346,11 +406,15 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
 
 async function seedLevelPage(
   page: Page,
-  seed: { readIds: string[]; starIds?: string[] },
+  seed: {
+    readIds: string[];
+    starIds?: string[];
+    scholarReadIds?: string[];
+  },
 ): Promise<void> {
   await seedKidMode(page);
   await page.addInitScript(
-    ({ readIds, starIds, badgeIds }) => {
+    ({ readIds, starIds, scholarReadIds, badgeIds }) => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
       window.localStorage.setItem(
         'wonderbook.read.v1',
@@ -359,6 +423,10 @@ async function seedLevelPage(
       window.localStorage.setItem(
         'wonderbook.stars.v1',
         JSON.stringify({ version: 1, stars: starIds }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.scholar.v1',
+        JSON.stringify(scholarReadIds),
       );
       const earned: Record<string, string> = {};
       for (const id of badgeIds) earned[id] = '2026-12-20';
@@ -374,6 +442,7 @@ async function seedLevelPage(
     {
       readIds: seed.readIds,
       starIds: seed.starIds ?? [],
+      scholarReadIds: seed.scholarReadIds ?? [],
       badgeIds: [...BADGE_IDS],
     },
   );
@@ -652,6 +721,95 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     });
     expect(motion.name).toBe('none');
     expect(motion.running).toBe(0);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('read-all with no stars asks for quiz stars and longer reads', async ({
+    page,
+  }) => {
+    await seedLevelPage(page, { readIds: STORY_IDS });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator('[data-level-card]');
+    await expect(card.locator('[data-level-next]')).toHaveText(
+      copy.levels.card.moreWays,
+    );
+    await expect(card.locator('[data-level-next]')).toHaveAttribute(
+      'data-level-next-kind',
+      'more',
+    );
+    await expect(card.locator('[data-level-next]')).not.toContainText(
+      'more stories to Level',
+    );
+    const barWidth = await card
+      .locator('[data-level-bar]')
+      .getAttribute('style');
+    expect(barWidth).toMatch(/width:\s*\d+%/);
+    expect(barWidth).not.toMatch(/width:\s*100%/);
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('everything done fills the bar and says all learning is finished', async ({
+    page,
+  }) => {
+    await seedLevelPage(page, {
+      readIds: STORY_IDS,
+      starIds: STORY_IDS,
+      scholarReadIds: STORY_IDS,
+    });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator('[data-level-card]');
+    await expect(card.locator('[data-level-number]')).toHaveText(
+      String(ALL_STORY_LEVEL),
+    );
+    await expect(card.locator('[data-level-next]')).toHaveText(
+      copy.levels.card.finished,
+    );
+    await expect(card.locator('[data-level-next]')).toHaveAttribute(
+      'data-level-next-kind',
+      'finished',
+    );
+    const bar = card.getByRole('progressbar');
+    await expect(bar).toHaveAttribute('aria-valuenow', '100');
+    await expect(bar).toHaveAttribute('aria-valuemax', '100');
+    await expect(card.locator('[data-level-bar]')).toHaveAttribute(
+      'style',
+      /width:\s*100%/,
+    );
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('a normal kid keeps the stories to next line', async ({ page }) => {
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    await page.goto('/');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator('[data-level-card]');
+    await expect(card.locator('[data-level-next]')).toHaveText(
+      '1 more story to Level 4',
+    );
+    await expect(card.locator('[data-level-next]')).toHaveAttribute(
+      'data-level-next-kind',
+      'stories',
+    );
 
     await page.goBack();
     await expect(dialog).toBeHidden();

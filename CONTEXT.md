@@ -41,18 +41,18 @@
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons name same-shelf/linked only; related cards say goesWell.
 - **Surprise Me:** shelf/favorites pool; unread unseen first; every 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears tab bar; `Play again`; star on 3 + Rex.
-- **Notebook:** autosave 200/300; phone Undo+New; Saved row; Keep rollback; stamps preload; picker Small/Medium/Big, edge clamp, color to brush.
+- **Notebook:** autosave 200/300; phone Undo+New; Saved row; Keep rollback; stamps preload; picker sizes, edge clamp, color to brush.
 - **Notebook parts:** `notebookCanvas.ts`, `NotebookBoard/Tools/StampPicker/Actions/SavedNotice`, `useNotebookCanvas/Card/SavedNotice`; lazy.
 - **My saves:** dated cards, paper; 1 col phone / 2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke draws on top, replay only on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` (optional PIN button; closed saves none) -> *Hand to Kid*; PIN/sum gate, 30s rest, prefs/log/timer/credits/reset.
-- **Parents' panels:** `ParentPinPanel` (2-tap remove), `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; cached; lone last.
+- **Parents' Corner:** `ParentSetup` (optional PIN; closed none) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset.
+- **Parents' panels:** `ParentPinPanel` (2-tap), `ReadingLogPanel`, `ScreenTimePanel`, `CreditsPanel`; cached; lone last.
 - **Reading Log & Timer:** `forceTimeUp` only over limit (tap opens next day); `useReadingTime` re-reads day; Back-aware `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with small story thumbs; each hop adds a Back step; needs 1 cross-shelf link.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, birthday fact, Back-aware.
 - **Progress/Trophies:** 10/all; newest first + jewels; rest closest; lone last; confetti 48; 4-in-row stamps, sr-only names, See all in head.
-- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `LevelCard` first.
-- **Content:** 69 texts; checks spelling, grounding, 18-word body, straight quotes, units, quiz lengths, photos; no em dashes.
+- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `LevelCard` first; honest next goal/full bar done.
+- **Content:** 69 texts; checks spelling, grounding, 18-word body, quotes, units, quizzes, photos; no em dashes.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; cards/Picked/search/stamps use `articleThumbSrc`.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; e2e `FULL_STORIES`; no `articles.json` in `src/`.
 - **More photos:** 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt says drawing; reject list; 69 tried (68x2, chicxulub 1).

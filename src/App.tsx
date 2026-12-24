@@ -198,16 +198,24 @@ export default function App() {
     resetReadingTime,
   } = readingTime;
 
-  // One obvious sound switch for the whole app, remembered on device.
+  // One obvious sound switch for the whole app, remembered on device. The
+  // header button and Parents' Corner both use this same saved state.
+  const changeSoundMuted = useCallback(
+    (next: boolean) => {
+      if (next === soundMuted) return;
+      saveSoundMuted(next);
+      applySoundMuted(next);
+      setSoundMuted(next);
+      // Turning sound back on plays a small confirmation tap.
+      if (!next) playSound('tap');
+      void hapticTap();
+    },
+    [soundMuted],
+  );
+
   const toggleSound = useCallback(() => {
-    const next = !soundMuted;
-    saveSoundMuted(next);
-    applySoundMuted(next);
-    setSoundMuted(next);
-    // Turning sound back on plays a small confirmation tap.
-    if (!next) playSound('tap');
-    void hapticTap();
-  }, [soundMuted]);
+    changeSoundMuted(!soundMuted);
+  }, [changeSoundMuted, soundMuted]);
 
   const changeTab = useCallback((next: TabId) => {
     // Tabs still on placeholder copy stay shut, so a kid never opens an
@@ -685,9 +693,11 @@ export default function App() {
           onClose={closeParents}
           readingLevel={preferences.readingLevel}
           textSize={preferences.textSize}
+          soundMuted={soundMuted}
           screenLimit={readingTime.limitMinutes}
           usedSeconds={readingTime.usedSeconds}
           onPreferencesChange={updatePreferences}
+          onSoundMutedChange={changeSoundMuted}
           onScreenLimitChange={readingTime.setLimitMinutes}
           onLocalReset={resetLocalData}
         />

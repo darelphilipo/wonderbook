@@ -6,7 +6,7 @@ import {
   useState,
   type FormEvent,
 } from 'react';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft, SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -64,12 +64,21 @@ type ParentsGateProps = {
   onClose: () => void;
   readingLevel: ReadingLevel;
   textSize: TextSize;
+  soundMuted: boolean;
   screenLimit: ScreenTimeLimit;
   usedSeconds: number;
   onPreferencesChange: (patch: PreferencePatch) => void;
+  onSoundMutedChange: (muted: boolean) => void;
   onScreenLimitChange: (limit: ScreenTimeLimit) => void;
   onLocalReset: () => void;
 };
+
+const SOUND_STATES = ['on', 'off'] as const;
+
+const SOUND_ICONS = {
+  on: SpeakerHigh,
+  off: SpeakerSlash,
+} as const;
 
 /**
  * Parental gate (never press-and-hold): a birth-year style math check keeps
@@ -82,9 +91,11 @@ export function ParentsGate({
   onClose,
   readingLevel,
   textSize,
+  soundMuted,
   screenLimit,
   usedSeconds,
   onPreferencesChange,
+  onSoundMutedChange,
   onScreenLimitChange,
   onLocalReset,
 }: ParentsGateProps) {
@@ -369,6 +380,44 @@ export function ParentsGate({
                         </span>
                         <span className="setup__size-name">
                           {copy.setup.textSizes[size]}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="setup__sounds" data-parents-sounds>
+                <legend className="setup__legend">
+                  {copy.parents.soundLabel}
+                </legend>
+                <div className="setup__sound-options">
+                  {SOUND_STATES.map((state) => {
+                    const Icon = SOUND_ICONS[state];
+                    const isSelected = (state === 'off') === soundMuted;
+
+                    return (
+                      <label
+                        key={state}
+                        className="setup__sound"
+                        data-sound-option={state}
+                        data-selected={isSelected}
+                      >
+                        <input
+                          className="setup__radio"
+                          type="radio"
+                          name="parents-sound-effects"
+                          value={state}
+                          checked={isSelected}
+                          onChange={() =>
+                            onSoundMutedChange(state === 'off')
+                          }
+                        />
+                        <span className="setup__sound-mark" aria-hidden="true">
+                          <Icon weight="duotone" focusable="false" />
+                        </span>
+                        <span className="setup__sound-name">
+                          {copy.setup.sounds[state]}
                         </span>
                       </label>
                     );
