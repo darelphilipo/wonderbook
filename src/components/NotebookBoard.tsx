@@ -1,0 +1,132 @@
+/**
+ * T-ARCH10: the Field Notebook board (tool rail, action buttons, drawing
+ * stage and save status). `FieldNotebook` owns the state and passes it in;
+ * this view keeps the same markup and data hooks as before.
+ */
+import type { CSSProperties, PointerEvent as ReactPointerEvent, RefObject } from 'react';
+import { copy } from '../i18n';
+import { PAPERS } from '../storage/notebookDraft';
+import { NotebookActions } from './NotebookActions';
+import { NotebookSavedNotice } from './NotebookSavedNotice';
+import { NotebookTools, type Tool } from './NotebookTools';
+import type { Page } from './notebookCanvas';
+
+export type NotebookSaveState = 'saved' | 'saving' | 'error' | 'full';
+
+type NotebookBoardProps = {
+  page: Page;
+  tool: Tool;
+  color: string;
+  pickedStamp: string | null;
+  saveState: NotebookSaveState;
+  savedNotice: boolean;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
+  onPickColor: (value: string) => void;
+  onPickTool: (tool: Tool) => void;
+  onPickPaper: (value: string) => void;
+  onOpenStamps: () => void;
+  onUndo: () => void;
+  onNewPage: () => void;
+  onOpenCard: () => void;
+  onOpenEntries: () => void;
+  onOpenSaved: () => void;
+  onPointerDown: (event: ReactPointerEvent<HTMLCanvasElement>) => void;
+  onPointerMove: (event: ReactPointerEvent<HTMLCanvasElement>) => void;
+  onPointerFinish: (event: ReactPointerEvent<HTMLCanvasElement>) => void;
+};
+
+export function NotebookBoard({
+  page,
+  tool,
+  color,
+  pickedStamp,
+  saveState,
+  savedNotice,
+  canvasRef,
+  onPickColor,
+  onPickTool,
+  onPickPaper,
+  onOpenStamps,
+  onUndo,
+  onNewPage,
+  onOpenCard,
+  onOpenEntries,
+  onOpenSaved,
+  onPointerDown,
+  onPointerMove,
+  onPointerFinish,
+}: NotebookBoardProps) {
+  const statusText =
+    saveState === 'error'
+      ? copy.notebook.saveFailed
+      : saveState === 'full'
+        ? copy.notebook.savesFull
+        : saveState === 'saving'
+          ? copy.notebook.saving
+          : tool === 'stamp'
+            ? copy.notebook.stampHint
+            : copy.notebook.saved;
+
+  const strokeCount = page.strokes.length;
+  const currentPaperId =
+    PAPERS.find((entry) => entry.value === page.paper)?.id ?? 'cream';
+
+  return (
+    <div
+      className="notebook__board"
+      data-notebook-board
+      data-notebook-strokes={strokeCount}
+      data-notebook-paper={currentPaperId}
+    >
+      <div className="notebook__side">
+        <NotebookTools
+          tool={tool}
+          color={color}
+          paper={page.paper}
+          pickedStamp={pickedStamp}
+          onPickColor={onPickColor}
+          onPickTool={onPickTool}
+          onPickPaper={onPickPaper}
+          onOpenStamps={onOpenStamps}
+        />
+        <NotebookActions
+          strokeCount={strokeCount}
+          onUndo={onUndo}
+          onNewPage={onNewPage}
+          onOpenCard={onOpenCard}
+          onOpenEntries={onOpenEntries}
+        />
+      </div>
+
+      <div
+        className="notebook__stage"
+        style={{ '--paper': page.paper } as CSSProperties}
+      >
+        <canvas
+          ref={canvasRef}
+          className="notebook__canvas"
+          data-notebook-canvas
+          role="img"
+          aria-label={copy.notebook.canvasLabel}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerFinish}
+          onPointerCancel={onPointerFinish}
+        />
+        {strokeCount === 0 && (
+          <p className="notebook__hint" data-notebook-hint>
+            {copy.notebook.emptyHint}
+          </p>
+        )}
+        {savedNotice && <NotebookSavedNotice onOpen={onOpenSaved} />}
+      </div>
+      <p
+        className="notebook__status"
+        role="status"
+        data-notebook-status={saveState}
+      >
+        {statusText}
+      </p>
+    </div>
+  );
+}

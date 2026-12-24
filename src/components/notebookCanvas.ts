@@ -27,6 +27,22 @@ export const STAMP_WIDTH_RATIO: Record<NotebookStamp['size'], number> = {
   large: 0.34,
 };
 
+/** T-ARCH10: place a stamp at a tap point, kept fully inside the page. */
+export function stampAtPoint(
+  stampId: string,
+  kind: NotebookStamp['size'],
+  point: Point,
+  pageWidth: number,
+  pageHeight: number,
+): NotebookStamp {
+  const ratio = STAMP_WIDTH_RATIO[kind];
+  const halfX = ratio / 2;
+  const halfY = (pageWidth * ratio) / (2 * pageHeight);
+  const x = halfX >= 0.5 ? 0.5 : Math.min(1 - halfX, Math.max(halfX, point.x));
+  const y = halfY >= 0.5 ? 0.5 : Math.min(1 - halfY, Math.max(halfY, point.y));
+  return { stamp: stampId, x, y, size: kind };
+}
+
 const STORY_BY_ID = new Map(
   STARTER_ARTICLES.map((article) => [article.id, article]),
 );

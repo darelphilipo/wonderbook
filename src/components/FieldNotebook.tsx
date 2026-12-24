@@ -3,7 +3,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { copy } from '../i18n';
@@ -19,33 +18,21 @@ import {
   type SaveNotebookPageResult,
 } from '../storage/notebookPages';
 import { loadNotebookCards } from '../storage/cards';
-import {
-  compactPage,
-  PAPERS,
-  readPage,
-  writePage,
-  type WriteResult,
-} from '../storage/notebookDraft';
+import { compactPage, readPage, writePage, type WriteResult } from '../storage/notebookDraft';
 import { FactCardForm } from './FactCardForm';
 import { MyEntries } from './MyEntries';
-import { NotebookActions } from './NotebookActions';
-import { NotebookSavedNotice } from './NotebookSavedNotice';
+import { NotebookBoard, type NotebookSaveState } from './NotebookBoard';
 import { NotebookStampPicker } from './NotebookStampPicker';
-import {
-  BRUSHES,
-  COLORS,
-  NotebookTools,
-  type Tool,
-} from './NotebookTools';
+import { BRUSHES, COLORS, type Tool } from './NotebookTools';
 import { useNotebookCanvas } from '../hooks/useNotebookCanvas';
+import { useNotebookCard } from '../hooks/useNotebookCard';
 import { useSavedNotice } from '../hooks/useSavedNotice';
 import {
   drawStroke,
   makeThumbnail,
-  pagePicturesReady,
   preloadPagePictures,
   SKETCH_INK,
-  STAMP_WIDTH_RATIO,
+  stampAtPoint,
   toPixels,
   type Page,
   type Point,
@@ -57,7 +44,7 @@ const SAVE_DELAY_MS = 350;
 
 const ERASER_WIDTH = 26;
 
-type SaveState = 'saved' | 'saving' | 'error' | 'full';
+type SaveState = NotebookSaveState;
 
 /** T-FIX47: a blocked or full storage is never shown as saved. */
 function saveStateForWrite(result: WriteResult): SaveState {
@@ -88,10 +75,7 @@ export function FieldNotebook({
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
   const [pagesMigrated, setPagesMigrated] = useState(hasMigratedCurrentPage);
-  const [cardOpen, setCardOpen] = useState(false);
   const [entriesOpen, setEntriesOpen] = useState(false);
-  const [cardSaved, setCardSaved] = useState(false);
-  const [cardPreview, setCardPreview] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [stampsOpen, setStampsOpen] = useState(false);
   const [stampSize, setStampSize] = useState<NotebookStamp['size']>('medium');
@@ -111,6 +95,22 @@ export function FieldNotebook({
   const migratingRef = useRef(false);
   const savingPageRef = useRef(false);
 
+  const {
+    cardOpen,
+    cardSaved,
+    cardPreview,
+    closeCard,
+    resetCard,
+    openCard,
+    saveCardDrawing,
+    handleCardSaved,
+  } = useNotebookCard({
+    pageRef,
+    width: size.width,
+    height: size.height,
+    onProgressChange,
+  });
+
   // T-FIX59: leaving the Notebook always clears the active drawing flag.
   useEffect(
     () => () => {
@@ -119,7 +119,6 @@ export function FieldNotebook({
     [onDrawingChange],
   );
 
-  const closeCard = useCallback(() => setCardOpen(false), []);
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
   const closeStamps = useCallback(() => setStampsOpen(false), []);
 
@@ -264,19 +263,13 @@ export function FieldNotebook({
       if (!pickedStamp) return;
       playSound('tap');
       void hapticTap();
-      const ratio = STAMP_WIDTH_RATIO[stampSize];
-      const halfX = ratio / 2;
-      const halfY = (size.width * ratio) / (2 * size.height);
-      const x =
-        halfX >= 0.5 ? 0.5 : Math.min(1 - halfX, Math.max(halfX, point.x));
-      const y =
-        halfY >= 0.5 ? 0.5 : Math.min(1 - halfY, Math.max(halfY, point.y));
-      const stamp: NotebookStamp = {
-        stamp: pickedStamp,
-        x,
-        y,
-        size: stampSize,
-      };
+      const stamp = stampAtPoint(
+        pickedStamp,
+        stampSize,
+        point,
+        size.width,
+        size.height,
+      );
       setPage((prev) => ({
         ...prev,
         strokes: [...prev.strokes, stamp],
@@ -504,85 +497,15 @@ export function FieldNotebook({
     [clearPendingSave, onProgressChange, saveCurrentPage],
   );
 
-  const openCard = () => {
-    playSound('tap');
-    void hapticTap();
-    const current = pageRef.current;
-    const hasDrawing = current.strokes.length > 0;
-    const width = size.width;
-    const height = size.height;
-    const show = (preview: string) => {
-      setCardPreview(preview);
-      setCardSaved(false);
-      setCardOpen(true);
-    };
-    if (!hasDrawing || width <= 0 || height <= 0) {
-      show('');
-      return;
-    }
-    // T9c-4b-2: stamp pictures load before the card picture is made.
-    if (pagePicturesReady(current)) {
-      show(makeThumbnail(current, width, height));
-      return;
-    }
-    void preloadPagePictures(current).then(() => {
-      show(makeThumbnail(current, width, height));
-    });
-  };
-
   const openEntries = () => {
     playSound('tap');
     void hapticTap();
     clearSavedNotice();
-    setCardSaved(false);
+    resetCard();
     setEntriesOpen(true);
   };
 
-  /** T9c-2: save the drawing as a notebook page for the card's picture. */
-  const saveCardDrawing = async (): Promise<{
-    pageId?: string;
-    full?: boolean;
-    failed?: boolean;
-  }> => {
-    const current = pageRef.current;
-    if (
-      !cardPreview ||
-      current.strokes.length === 0 ||
-      size.width <= 0 ||
-      size.height <= 0
-    ) {
-      return {};
-    }
-    const snapshot = compactPage(current);
-    const result = await saveNotebookPage({
-      paper: snapshot.paper,
-      strokes: snapshot.strokes,
-      thumbnail: cardPreview,
-    });
-    if (result.page) return { pageId: result.page.id };
-    return result.full ? { full: true } : { failed: true };
-  };
-
-  const handleCardSaved = () => {
-    setCardSaved(true);
-    setCardPreview('');
-    onProgressChange?.();
-  };
-
-  const statusText =
-    saveState === 'error'
-      ? copy.notebook.saveFailed
-      : saveState === 'full'
-        ? copy.notebook.savesFull
-        : saveState === 'saving'
-          ? copy.notebook.saving
-          : tool === 'stamp'
-            ? copy.notebook.stampHint
-            : copy.notebook.saved;
-
   const strokeCount = page.strokes.length;
-  const currentPaperId =
-    PAPERS.find((entry) => entry.value === page.paper)?.id ?? 'cream';
 
   return (
     <div
@@ -590,62 +513,27 @@ export function FieldNotebook({
       data-notebook
       data-notebook-migrated={pagesMigrated ? 'true' : 'false'}
     >
-      <div
-        className="notebook__board"
-        data-notebook-board
-        data-notebook-strokes={strokeCount}
-        data-notebook-paper={currentPaperId}
-      >
-        <div className="notebook__side">
-          <NotebookTools
-            tool={tool}
-            color={color}
-            paper={page.paper}
-            pickedStamp={pickedStamp}
-            onPickColor={pickColor}
-            onPickTool={pickTool}
-            onPickPaper={pickPaper}
-            onOpenStamps={openStamps}
-          />
-          <NotebookActions
-            strokeCount={strokeCount}
-            onUndo={undo}
-            onNewPage={startNewPage}
-            onOpenCard={openCard}
-            onOpenEntries={openEntries}
-          />
-        </div>
-
-        <div
-          className="notebook__stage"
-          style={{ '--paper': page.paper } as CSSProperties}
-        >
-          <canvas
-            ref={canvasRef}
-            className="notebook__canvas"
-            data-notebook-canvas
-            role="img"
-            aria-label={copy.notebook.canvasLabel}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={finishStroke}
-            onPointerCancel={finishStroke}
-          />
-          {strokeCount === 0 && (
-            <p className="notebook__hint" data-notebook-hint>
-              {copy.notebook.emptyHint}
-            </p>
-          )}
-          {savedNotice && <NotebookSavedNotice onOpen={openEntries} />}
-        </div>
-        <p
-          className="notebook__status"
-          role="status"
-          data-notebook-status={saveState}
-        >
-          {statusText}
-        </p>
-      </div>
+      <NotebookBoard
+        page={page}
+        tool={tool}
+        color={color}
+        pickedStamp={pickedStamp}
+        saveState={saveState}
+        savedNotice={savedNotice}
+        canvasRef={canvasRef}
+        onPickColor={pickColor}
+        onPickTool={pickTool}
+        onPickPaper={pickPaper}
+        onOpenStamps={openStamps}
+        onUndo={undo}
+        onNewPage={startNewPage}
+        onOpenCard={openCard}
+        onOpenEntries={openEntries}
+        onOpenSaved={openEntries}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerFinish={finishStroke}
+      />
 
       <FactCardForm
         variant="notebook"
