@@ -15,6 +15,11 @@ import {
   saveScholarReadIds,
 } from '../content/explore';
 import { loadTop10Lists, type Top10List } from '../content/records';
+import { usePhoneLayout } from '../hooks/usePhoneLayout';
+import {
+  scrollRowItemIntoView,
+  useScrollFade,
+} from '../hooks/useScrollFade';
 import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -99,11 +104,24 @@ export function Top10({
       ? lists.find((list) => list.id === selectedListId) ?? lists[0]
       : null;
 
+  // T8c: on tablets the picked list is one sideways row of large cards with
+  // the shared edge fade. Phones keep their vertical stack.
+  const isPhone = usePhoneLayout();
+  const { wrapRef: rowWrapRef, rowRef: rowRef } =
+    useScrollFade<HTMLUListElement>(!isPhone, [activeList?.id]);
+
   useEffect(() => {
     if (!activeList) return;
     if (activeList.id !== selectedListId) setSelectedListId(activeList.id);
     rememberTop10List(activeList.id);
   }, [activeList, selectedListId]);
+
+  // A newly picked list starts at rank 1 instead of keeping the last row place.
+  useLayoutEffect(() => {
+    if (isPhone) return;
+    const row = rowRef.current;
+    if (row) row.scrollLeft = 0;
+  }, [activeList?.id, isPhone, rowRef]);
 
   // Keep the scroll place in memory while the list is open.
   useEffect(() => {
@@ -288,71 +306,88 @@ export function Top10({
             })}
           </div>
 
-          <ul
-            className="top10__grid"
-            data-top10-grid
-            aria-label={activeList.title}
+          <div
+            className="shelf-scroll-wrap top10__row-wrap"
+            ref={rowWrapRef}
+            data-top10-row-wrap
+            data-fade-left="false"
+            data-fade-right="false"
           >
-            {activeList.records.map((record, index) => {
-              const article = STORY_BY_ID.get(record.story);
-              if (!article) return null;
-              const rank = index + 1;
-              return (
-                <li
-                  key={`${activeList.id}-${record.story}`}
-                  className="top10-card"
-                  data-top10-card={record.story}
-                  data-top10-rank={rank}
-                >
-                  <button
-                    type="button"
-                    className="top10-card__open"
-                    data-top10-open={record.story}
-                    aria-haspopup="dialog"
-                    onClick={(event) =>
-                      showArticle(record.story, false, event.currentTarget)
-                    }
+            <ul
+              className="top10__grid"
+              ref={rowRef}
+              data-top10-grid
+              aria-label={activeList.title}
+            >
+              {activeList.records.map((record, index) => {
+                const article = STORY_BY_ID.get(record.story);
+                if (!article) return null;
+                const rank = index + 1;
+                return (
+                  <li
+                    key={`${activeList.id}-${record.story}`}
+                    className="top10-card"
+                    data-top10-card={record.story}
+                    data-top10-rank={rank}
                   >
-                    <span className="top10-card__media">
-                      <img
-                        className="top10-card__photo"
-                        src={articleThumbSrc(article)}
-                        alt=""
-                        width="400"
-                        height="267"
-                        loading="eager"
-                        decoding="async"
-                        style={photoFocusStyle(article)}
-                        data-top10-photo={record.story}
-                      />
-                      <span
-                        className="top10-card__rank"
-                        data-top10-rank-number={rank}
-                      >
-                        {rank}
-                      </span>
-                    </span>
-                    <span className="top10-card__body">
-                      <span className="top10-card__what" data-top10-what>
-                        {record.what}
-                      </span>
-                      <span className="top10-card__value" data-top10-value>
-                        {record.value}
-                      </span>
-                      <span className="top10-card__more" aria-hidden="true">
-                        {copy.explore.openStory}
-                        <ArrowRight
-                          weight="bold"
-                          aria-hidden="true"
-                          focusable="false"
+                    <button
+                      type="button"
+                      className="top10-card__open"
+                      data-top10-open={record.story}
+                      aria-haspopup="dialog"
+                      onClick={(event) =>
+                        showArticle(record.story, false, event.currentTarget)
+                      }
+                      onFocus={(event) => {
+                        if (isPhone || !rowRef.current) return;
+                        const card = event.currentTarget.closest<HTMLElement>(
+                          '[data-top10-card]',
+                        );
+                        if (!card) return;
+                        scrollRowItemIntoView(rowRef.current, card, 12);
+                      }}
+                    >
+                      <span className="top10-card__media">
+                        <img
+                          className="top10-card__photo"
+                          src={articleThumbSrc(article)}
+                          alt=""
+                          width="400"
+                          height="267"
+                          loading="eager"
+                          decoding="async"
+                          style={photoFocusStyle(article)}
+                          data-top10-photo={record.story}
                         />
+                        <span
+                          className="top10-card__rank"
+                          data-top10-rank-number={rank}
+                        >
+                          {rank}
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                      <span className="top10-card__body">
+                        <span className="top10-card__what" data-top10-what>
+                          {record.what}
+                        </span>
+                        <span className="top10-card__value" data-top10-value>
+                          {record.value}
+                        </span>
+                        <span className="top10-card__more" aria-hidden="true">
+                          {copy.explore.openStory}
+                          <ArrowRight
+                            weight="bold"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </>
       )}
 

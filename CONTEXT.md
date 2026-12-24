@@ -54,7 +54,7 @@
 - **Progress/Trophies:** 10/all; newest first + jewels; rest closest; lone last; unique icons; confetti 48; 4-row stamps, sr-only names, See all in head.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `AppHeader` Medal; `LevelCard` first; honest goal/done bar.
 - **Content:** 69 texts; checks spelling, grounding, 18w body, quotes, units, quizzes, photos, sounds, Top 10 rows (5x10); no em dashes.
-- **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 ranked photo cards (1 col phone/2 tablet), list+scroll back on story close, 3-level Back.
+- **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 cards (phone stack; tablet row+fade, 3+ whole); scroll back, 3-level Back.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; `FULL_STORIES`.
 - **Photos:** extra 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt drawing; wide plates whole/blur/plain; space black.

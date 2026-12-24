@@ -1471,7 +1471,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Top 10 follows the rules with one row of lists, two card columns on tablets and one exit in its story', async ({
+  test('Top 10 follows the rules with one row of lists, a sideways card row on tablets and one exit in its story', async ({
     page,
   }, testInfo) => {
     await page.locator('[data-tab="top10"]').first().click();

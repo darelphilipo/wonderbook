@@ -229,21 +229,34 @@
   }
 
   .top10__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
     gap: 16px;
+    /* T8c: one sideways row of large cards with room inside the clipped row
+       for the card lip, shadow and focus ring. */
+    margin: -7px -7px -3px;
+    padding: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 
-  /* A lone last card keeps its normal half width and centers in its row. */
-  .top10-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 8px);
+  .top10__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top10-card {
+    display: flex;
+    flex: 0 0 clamp(200px, 29%, 272px);
   }
 
   .top10-card__open {
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: 14px;
-    padding: 12px;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 10px;
   }
 
   .top10-card__rank {
