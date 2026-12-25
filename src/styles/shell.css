@@ -718,6 +718,10 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.modal__bar[data-repaint='b'] {
+  background: color-mix(in srgb, var(--bg-surface) 99%, var(--ink-primary));
+}
+
 .modal__bar .overlay__close {
   position: static;
   flex: none;

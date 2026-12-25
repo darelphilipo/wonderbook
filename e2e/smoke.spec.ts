@@ -13,6 +13,7 @@ import {
   copy,
   relativeLuminance,
   seedKidMode,
+  barsAreQuiet,
 } from './helpers';
 
 test.describe('WonderBook app shell', () => {
@@ -179,8 +180,9 @@ test.describe('WonderBook app shell', () => {
       }
     });
 
-    const resetRecord = () =>
-      page.evaluate(() => {
+    const resetRecord = async () => {
+      await barsAreQuiet(page);
+      await page.evaluate(() => {
         const record = (
           window as unknown as {
             __repaintRecord?: {
@@ -195,6 +197,7 @@ test.describe('WonderBook app shell', () => {
         record.tabbar = [];
         record.backgrounds = [];
       });
+    };
 
     const readRecord = () =>
       page.evaluate(

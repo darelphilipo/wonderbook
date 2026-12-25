@@ -2030,7 +2030,8 @@ test.describe('WonderBook explore feature', () => {
         borderBottomStyle: style.borderBottomStyle,
       };
     });
-    expect(barChrome.background).toBe('rgb(255, 253, 247)');
+    // Polls, because a bar redraw tints it for a moment.
+    await expect(modalBar).toHaveCSS('background-color', 'rgb(255, 253, 247)');
     expect(barChrome.borderBottomWidth).toBe('1px');
     expect(barChrome.borderBottomStyle).toBe('solid');
     const modalBarBox = await modalBar.boundingBox();

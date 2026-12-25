@@ -2223,7 +2223,16 @@ function loadCachedLeadCandidates(article) {
   return candidates;
 }
 
+/** Photo lists saved once by scripts/download-pack-content.mjs. */
+function savedPhotoList(article, query) {
+  const saved = readJson(path.join(ROOT, 'content', 'photo-lists', `${article.id}.json`));
+  const pages = saved?.searches?.[query];
+  return Array.isArray(pages) && pages.length > 0 ? pages : null;
+}
+
 async function commonsSearch(article, query) {
+  const saved = REFRESH ? null : savedPhotoList(article, query);
+  if (saved) return saved;
   const cachePath = path.join(SEARCH_CACHE_DIR, `${article.id}-${shortHash(query)}.json`);
   if (!REFRESH) {
     const cached = readJson(cachePath);

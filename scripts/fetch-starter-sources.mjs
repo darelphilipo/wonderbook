@@ -42,7 +42,7 @@ const API_ENDPOINTS = {
 /** MediaWiki allows up to 50 titles per query; TextExtracts caps exlimit at 20. */
 const PAGE_BATCH_SIZE = 50;
 const EXTRACT_BATCH_SIZE = 20;
-const MIN_REQUEST_GAP_MS = 1000;
+const MIN_REQUEST_GAP_MS = Number(process.env.WONDERBOOK_FETCH_GAP_MS ?? 1000);
 const BACKOFF_MS = [10_000, 20_000, 40_000];
 const MAX_RETRIES = 3;
 
@@ -983,7 +983,20 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(`fetch-starter-sources failed: ${error.message}`);
-  process.exitCode = 1;
-});
+export {
+  apiGet,
+  chunk,
+  cleanWikitext,
+  htmlToText,
+  parseSections,
+  plainTextFromRecord,
+  resolvePage,
+  truncateUtf8,
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(`fetch-starter-sources failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

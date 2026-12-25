@@ -5,7 +5,7 @@ import {
   SpeakerHigh,
   SpeakerSlash,
 } from '@phosphor-icons/react';
-import type { BarRepaint } from '../hooks/useBarRepaint';
+import { useBarTint } from '../hooks/barTint';
 import type { Profile } from '../storage/profiles';
 import {
   readerName,
@@ -22,7 +22,6 @@ import { ReaderPictureMark } from './ReaderSwitcher';
 export function AppHeader({
   levelNumber,
   soundMuted,
-  barRepaint,
   profiles,
   activeReaderId,
   onOpenReaders,
@@ -32,7 +31,6 @@ export function AppHeader({
 }: {
   levelNumber: number;
   soundMuted: boolean;
-  barRepaint: BarRepaint;
   profiles: Profile[];
   activeReaderId: string;
   onOpenReaders: () => void;
@@ -40,6 +38,7 @@ export function AppHeader({
   onToggleSound: () => void;
   onOpenParents: () => void;
 }) {
+  const tint = useBarTint();
   const readerIndex = profiles.findIndex((kid) => kid.id === activeReaderId);
   const showReaders = profiles.length >= 2 && readerIndex >= 0;
   const reader =
@@ -51,7 +50,7 @@ export function AppHeader({
       : null;
 
   return (
-    <header className="topbar" data-repaint={barRepaint}>
+    <header className="topbar" data-repaint={tint}>
       <div className="wordmark">
         {reader ? (
           <button

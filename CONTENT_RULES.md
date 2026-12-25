@@ -59,6 +59,7 @@ These rules apply to every story in the four planned packs (My Body, Wild Earth,
 
 - **Human Body:** Never write about reproduction or puberty, and never give medical advice. Skip illness close-ups and surgery. Gross-but-fun body topics are fine, such as sneezes, burps and germs. Human Body photos must be models, skeletons, diagrams or microscope images, never injuries.
 - **Kids Around the World:** Describe today's real daily life from the cached sources. Never use stereotypes, never rank countries, and describe religions only as what people celebrate. Use photos of places, food, crafts and festivals with no identifiable people.
+- **Saved downloads:** Page text and photo choices for the new packs were downloaded once by `scripts/download-pack-content.mjs`. Never write new download code during a run. If a topic needs another page, add its name to `content/expansion-topics.json`, delete that topic's files in `content/sources/` and `content/photo-lists/`, and run the script again.
 - **Invention myths:** When an invention's origin story is a legend rather than a fact, say so plainly, as in `People say...`. Never present a legend as proven history.
 
 ---

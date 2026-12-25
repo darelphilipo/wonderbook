@@ -121,7 +121,7 @@ export default function App() {
   const [preferences, setPreferences] =
     useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
-  const { repaint: barRepaint, requestRepaint } = useBarRepaint(activeTab);
+  const { requestRepaint } = useBarRepaint(activeTab);
   const [parentsOpen, setParentsOpen] = useState(false);
   const [readerList, setReaderList] = useState<ProfileState>(() =>
     loadProfiles(),
@@ -598,7 +598,6 @@ export default function App() {
       <AppHeader
         levelNumber={levelNumber}
         soundMuted={soundMuted}
-        barRepaint={barRepaint}
         profiles={readerList.profiles}
         activeReaderId={readerList.active}
         onOpenReaders={openReaders}
@@ -692,7 +691,7 @@ export default function App() {
         </section>
       </main>
 
-      <TabBar activeTab={tabId} onChange={changeTab} repaint={barRepaint} />
+      <TabBar activeTab={tabId} onChange={changeTab} />
 
       {trophiesOpen && (
         <ErrorBoundary variant="part">

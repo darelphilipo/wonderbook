@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useBarTint } from '../hooks/barTint';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import {
   OverlayCloseButton,
@@ -143,6 +144,7 @@ export function Modal({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
+  const tint = useBarTint();
   useOverlayHistory(true, onClose);
 
   useEffect(() => {
@@ -283,7 +285,7 @@ export function Modal({
       >
         {isFullscreen ? (
           <>
-            <div className={barClass} data-modal-bar>
+            <div className={barClass} data-modal-bar data-repaint={tint}>
               {topBar}
               {topBar ? null : <OverlayCloseButton onClose={onClose} />}
             </div>

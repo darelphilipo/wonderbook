@@ -33,6 +33,14 @@ async function centerDistance(
   }, stageSelector);
 }
 
+async function expectStillSun(page: Page): Promise<void> {
+  for (const part of ['[data-orrery-planet="sun"]', '.orrery__orbits']) {
+    expect(
+      await centerDistance(page, '[data-orrery-stage]', part),
+    ).toBeLessThan(1.5);
+  }
+}
+
 test.describe('Solar System Orrery', () => {
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
@@ -352,7 +360,7 @@ test.describe('Solar System Orrery', () => {
     expect(sun).toBeLessThan(3);
   });
 
-  test('every planet centers and opens its photo, three stats and story; UI Back closes the card then the orrery', async ({
+  test('every planet opens its photo, three stats and story; UI Back closes the card then the orrery', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -410,37 +418,8 @@ test.describe('Solar System Orrery', () => {
       await expect(card).toHaveCount(0);
       await expect(page.locator('[data-orrery]')).toBeVisible();
       await expect(stage).toHaveAttribute('data-orrery-focused', planet.id);
-      await expect
-        .poll(() =>
-          centerDistance(
-            page,
-            '[data-orrery-stage]',
-            `[data-orrery-planet="${planet.id}"]`,
-          ),
-        )
-        .toBeLessThan(3);
-
-      if (planet.id === 'sun') {
-        await expect(page.locator('[data-orrery-center]')).toHaveCount(0);
-      } else {
-        const center = page.locator('[data-orrery-center]');
-        await expect(center).toBeVisible();
-        const box = (await center.boundingBox())!;
-        expect(box.width).toBeGreaterThanOrEqual(56);
-        expect(box.height).toBeGreaterThanOrEqual(56);
-        await center.click();
-        await expect(stage).toHaveAttribute('data-orrery-focused', 'sun');
-        await expect(center).toHaveCount(0);
-        await expect
-          .poll(() =>
-            centerDistance(
-              page,
-              '[data-orrery-stage]',
-              '[data-orrery-planet="sun"]',
-            ),
-          )
-          .toBeLessThan(3);
-      }
+      // The Sun and its rings stay put; only the planets ever move.
+      await expectStillSun(page);
     }
 
     await page.locator('[data-orrery-back]').click();
@@ -481,7 +460,6 @@ test.describe('Solar System Orrery', () => {
       await expect(page.locator(`[data-orrery-card="${id}"]`)).toBeVisible();
       await page.goBack();
       await expect(page.locator('[data-orrery-card]')).toHaveCount(0);
-      await page.locator('[data-orrery-center]').click();
     }
   });
 
@@ -512,6 +490,25 @@ test.describe('Solar System Orrery', () => {
     const play = await page.locator('[data-orrery-play]').boundingBox();
     if (!play) throw new Error('Play has no box');
     expect(play.y + play.height).toBeLessThanOrEqual(680);
+  });
+
+  test('the Sun and rings stay still while planets move after a planet was opened', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    await openOrrery(page);
+    await page.locator('[data-orrery-name="saturn"]').click();
+    await page.locator('[data-orrery-card-back]').click();
+    await page.locator('[data-speed-step="3"]').click();
+    const saturn = page.locator('[data-orrery-planet="saturn"]');
+    const start = (await saturn.boundingBox())!;
+    for (let look = 0; look < 5; look += 1) {
+      await expectStillSun(page);
+      await page.waitForTimeout(150);
+    }
+    const end = (await saturn.boundingBox())!;
+    expect(Math.hypot(end.x - start.x, end.y - start.y)).toBeGreaterThan(8);
   });
 
   test('browser Back closes the planet card, then leaves the orrery', async ({

@@ -8,7 +8,6 @@ import {
 } from 'react';
 import {
   ArrowLeft,
-  Crosshair,
   Pause,
   Play,
 } from '@phosphor-icons/react';
@@ -55,7 +54,7 @@ function kindLabel(kind: OrreryKind): string {
 /**
  * T15: the Solar System Orrery, loaded lazily from Explore so its planet
  * stories and photos stay out of the main bundle. Planets orbit the Sun on a
- * square stage; tapping a planet centers the view on it and opens its card
+ * square stage; the Sun and the orbit rings never move. Tapping a planet marks it and opens its card
  * with a NASA photo, three stats and a story. Play/Pause and 1x/2x/3x speeds
  * are 56px targets, motion pauses when the tab is hidden, and the reader
  * follows reduced-motion by starting paused. Back closes the card first, then
@@ -69,7 +68,6 @@ export function Orrery({ onClose }: OrreryProps) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [cardId, setCardId] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const systemRef = useRef<HTMLDivElement>(null);
   const planetRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const elapsedRef = useRef(0);
 
@@ -77,22 +75,10 @@ export function Orrery({ onClose }: OrreryProps) {
 
   const paint = useCallback(() => {
     const stage = stageRef.current;
-    const system = systemRef.current;
-    if (!stage || !system) return;
+    if (!stage) return;
     const size = Math.min(stage.clientWidth, stage.clientHeight);
     if (size <= 0) return;
 
-    let camX = 0;
-    let camY = 0;
-    if (focusedId) {
-      const focused = planetById(focusedId);
-      if (focused && focused.orbit > 0) {
-        const point = orbitPosition(focused, elapsedRef.current, size);
-        camX = point.x;
-        camY = point.y;
-      }
-    }
-    system.style.transform = `translate(${-Math.round(camX)}px, ${-Math.round(camY)}px)`;
     for (const planet of ORRERY_PLANETS) {
       const node = planetRefs.current[planet.id];
       if (!node) continue;
@@ -100,10 +86,9 @@ export function Orrery({ onClose }: OrreryProps) {
       node.style.transform = `translate(${Math.round(point.x)}px, ${Math.round(point.y)}px)`;
     }
     stage.dataset.orreryElapsed = elapsedRef.current.toFixed(3);
-  }, [focusedId]);
+  }, []);
 
-  // Put every planet in place before the first paint and whenever the
-  // centered planet changes, so a tap never jumps after the card opens.
+  // Put every planet in place before the first paint.
   useLayoutEffect(() => {
     paint();
   }, [paint]);
@@ -191,12 +176,6 @@ export function Orrery({ onClose }: OrreryProps) {
     setSpeed(step);
   };
 
-  const centerSun = () => {
-    playSound('tap');
-    void hapticTap();
-    setFocusedId(null);
-  };
-
   const leaveOrrery = () => {
     playSound('tap');
     void hapticTap();
@@ -248,7 +227,7 @@ export function Orrery({ onClose }: OrreryProps) {
             role="group"
             aria-label={copy.orrery.stageLabel}
           >
-            <div className="orrery__system" ref={systemRef}>
+            <div className="orrery__system">
               <svg
                 className="orrery__orbits"
                 viewBox="-200 -200 400 400"
@@ -332,21 +311,6 @@ export function Orrery({ onClose }: OrreryProps) {
                 </button>
               ))}
             </div>
-            {focusedId && focusedId !== 'sun' && (
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost orrery__btn orrery__center"
-                data-orrery-center
-                onClick={centerSun}
-              >
-                <Crosshair
-                  weight="bold"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-                <span>{copy.orrery.center}</span>
-              </button>
-            )}
           </div>
 
           <div className="orrery__names" role="group" aria-labelledby="orrery-names">

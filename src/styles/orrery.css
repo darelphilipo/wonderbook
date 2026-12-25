@@ -16,6 +16,8 @@
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   overflow: hidden;
+  /* hidden can still scroll when an edge planet gets focus; clip never does. */
+  overflow: clip;
   border: 2px solid rgb(53, 80, 127);
   border-radius: var(--radius-lg);
   background: radial-gradient(circle at 50% 50%, rgb(28, 52, 98), rgb(8, 16, 36) 76%);

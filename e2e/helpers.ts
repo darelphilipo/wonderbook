@@ -178,3 +178,27 @@ export async function unlockParents(
   await expect(page.locator('[data-parents-prefs]')).toBeVisible();
   return dialog;
 }
+
+/** Waits until no bar redraw has happened for half a second. */
+export async function barsAreQuiet(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let timer = 0;
+        const observer = new MutationObserver(() => wait());
+        const wait = () => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            observer.disconnect();
+            resolve();
+          }, 500);
+        };
+        observer.observe(document.body, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['data-repaint'],
+        });
+        wait();
+      }),
+  );
+}

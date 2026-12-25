@@ -1,4 +1,4 @@
-import type { BarRepaint } from '../hooks/useBarRepaint';
+import { useBarTint } from '../hooks/barTint';
 import { copy } from '../i18n';
 import { VISIBLE_TAB_IDS, type TabId } from '../tabs';
 import { TabIcon } from './TabIcon';
@@ -6,16 +6,16 @@ import { TabIcon } from './TabIcon';
 type TabBarProps = {
   activeTab: TabId;
   onChange: (tab: TabId) => void;
-  repaint: BarRepaint;
 };
 
-export function TabBar({ activeTab, onChange, repaint }: TabBarProps) {
+export function TabBar({ activeTab, onChange }: TabBarProps) {
+  const tint = useBarTint();
   return (
     <nav
       className="tabbar"
       aria-label={copy.tabs.label}
       data-tab-count={VISIBLE_TAB_IDS.length}
-      data-repaint={repaint}
+      data-repaint={tint}
     >
       {VISIBLE_TAB_IDS.map((tabId) => {
         const tab = copy.tabs[tabId];
