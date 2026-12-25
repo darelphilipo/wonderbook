@@ -94,7 +94,8 @@ Hard-reject or strip any source section containing:
 - **Existing Starter Plates:** Preserve the 12 existing `.webp` plates in `public/media/articles/` (`has_existing_photo: true` in `manifest.json`) unless manually replaced.
 
 ### Audio Technical Bar (`Wild Sound Lab`)
-- **Sources:** NASA Audio Collection (Public Domain) and Wikimedia Commons animal/nature field recordings (`CC0`, `PD`, `CC BY`, `CC BY-SA`).
+- **Sources:** NASA Audio Collection (Public Domain) and Wikimedia Commons recordings of animals, nature, machines and the body (`CC0`, `PD`, `CC BY`, `CC BY-SA`). Real recordings only, never made on a computer or by AI.
+- **Kid-safe sounds:** no talking, names, music, sirens, alarms or crying, no toilet or illness sounds, and no sudden loud bang at the start. A thunder or rocket clip fades in. The file title and Commons page must name the thing we say it is.
 - **Format:** Mono `.opus` or `.mp3`, trimmed to `4–10 seconds`, normalized to `-16 LUFS`, `< 90 KB` per clip.
 
 ---
