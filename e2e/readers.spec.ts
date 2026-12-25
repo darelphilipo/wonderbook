@@ -870,12 +870,15 @@ test('readers panel and add form fit at 360 with Extra large text', async ({
   }
 });
 
-test('picture names never break in the middle of a word', async ({ page }) => {
-  for (const [width, textSize] of [
-    [360, 'xlarge'],
-    [390, 'regular'],
-    [750, 'large'],
-  ] as const) {
+// One test per size: three sizes in one test ran out of time on slow machines.
+for (const [width, textSize] of [
+  [360, 'xlarge'],
+  [390, 'regular'],
+  [750, 'large'],
+] as const) {
+  test(`picture names never break in the middle of a word (${width} ${textSize})`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
     await page.evaluate((size) => {
@@ -904,5 +907,5 @@ test('picture names never break in the middle of a word', async ({ page }) => {
           .map((name) => name.textContent),
       );
     expect(broken, `${width} ${textSize}`).toEqual([]);
-  }
-});
+  });
+}

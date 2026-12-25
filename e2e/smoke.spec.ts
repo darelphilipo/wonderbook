@@ -549,7 +549,9 @@ test.describe('WonderBook app shell', () => {
       (article) => article.id === todaysDiscovery().id,
     )!;
     await expect(
-      dialog.getByText(factsWithoutSizeRepeats(discoveryArticle)[0]),
+      dialog.getByText(factsWithoutSizeRepeats(discoveryArticle)[0], {
+        exact: true,
+      }),
     ).toBeVisible();
 
     await page.goBack();

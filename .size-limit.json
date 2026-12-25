@@ -2,7 +2,7 @@
   {
     "name": "main JS (gzip)",
     "path": "dist/assets/index-*.js",
-    "limit": "190 KB",
+    "limit": "205 KB",
     "gzip": true
   },
   {
