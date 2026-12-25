@@ -23,6 +23,7 @@ export type Preferences = {
   textSize: TextSize;
   setupComplete: boolean;
   theme: ThemeId;
+  readMyselfOnly: boolean;
 };
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -30,6 +31,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   textSize: 'regular',
   setupComplete: false,
   theme: DEFAULT_THEME,
+  readMyselfOnly: false,
 };
 
 function isReadingLevel(value: unknown): value is ReadingLevel {
@@ -71,6 +73,7 @@ function readPreferences(): Preferences {
         : DEFAULT_PREFERENCES.textSize,
       setupComplete: parsed.setupComplete === true,
       theme: isThemeId(parsed.theme) ? parsed.theme : DEFAULT_THEME,
+      readMyselfOnly: parsed.readMyselfOnly === true,
     };
   } catch {
     return { ...DEFAULT_PREFERENCES };

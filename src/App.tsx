@@ -719,6 +719,7 @@ export default function App() {
           readingLevel={preferences.readingLevel}
           textSize={preferences.textSize}
           soundMuted={soundMuted}
+          readMyselfOnly={preferences.readMyselfOnly}
           screenLimit={readingTime.limitMinutes}
           usedSeconds={readingTime.usedSeconds}
           profiles={readerList.profiles}

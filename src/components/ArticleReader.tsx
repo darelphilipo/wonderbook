@@ -48,7 +48,7 @@ import {
 } from '../platform/readAloud';
 import { playSound } from '../platform/sound';
 import { onSavedChange } from '../storage/localStore';
-import type { ReadingLevel } from '../storage/preferences';
+import { loadPreferences, type ReadingLevel } from '../storage/preferences';
 import { loadSoundMuted } from '../storage/sound';
 import { factsWithoutSizeRepeats, photoFocusStyle } from '../content/articleText';
 import { crashIfRequested } from './ErrorBoundary';
@@ -128,6 +128,10 @@ export function ArticleReader({
   const [soundMuted, setSoundMuted] = useState<boolean>(() =>
     loadSoundMuted(),
   );
+  // T11: the grown-up can hide Read Aloud for this reader.
+  const [readMyselfOnly, setReadMyselfOnly] = useState<boolean>(
+    () => loadPreferences().readMyselfOnly,
+  );
   const [soundNotice, setSoundNotice] = useState(false);
   const [endDismissed, setEndDismissed] = useState(false);
   const readRef = useRef(isRead);
@@ -162,6 +166,7 @@ export function ArticleReader({
   const titleActive = wrapping && activeSpeechItem?.kind === 'title';
   const speechFailed = speechActive && readAloudState.failed;
   const showSpeechEnd =
+    !readMyselfOnly &&
     speechActive &&
     readAloudState.finished &&
     !endDismissed &&
@@ -228,6 +233,19 @@ export function ArticleReader({
     if (!factCardOpen) return;
     if (getReadAloudState().status !== 'idle') stop();
   }, [factCardOpen]);
+
+  // T11: Read Myself Only hides the voice controls and stops any voice.
+  useEffect(() => {
+    return onSavedChange((key) => {
+      if (!key.endsWith('.preferences.v1')) return;
+      setReadMyselfOnly(loadPreferences().readMyselfOnly);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!readMyselfOnly) return;
+    if (getReadAloudState().status !== 'idle') stop();
+  }, [readMyselfOnly]);
 
   // Turning sound off stops the voice right away, matching the header switch.
   useEffect(() => {
@@ -384,11 +402,12 @@ export function ArticleReader({
   // T5b-3a-2 / T5b-3b: one tap plays, pauses or keeps going from the same
   // sentence. The bar button pauses any playback; a section button toggles
   // only its own part and stops anything else that was playing.
+  const canReadAloud = voiceAvailable && !readMyselfOnly;
   const toggleReadAloud = (
     startAt = 0,
     sectionIndex: number | null = null,
   ) => {
-    if (!story || !parts || !speechItems.length) return;
+    if (readMyselfOnly || !story || !parts || !speechItems.length) return;
     if (loadSoundMuted()) {
       setSoundMuted(true);
       setSoundNotice(true);
@@ -478,7 +497,7 @@ export function ArticleReader({
           </button>
 
           <div className="reader__bar-tools">
-            {voiceAvailable && (
+            {canReadAloud && (
               <ReadAloudButton
                 status={speechStatus}
                 muted={soundMuted}
@@ -619,14 +638,14 @@ export function ArticleReader({
                 speechItems={speechItems}
                 activeSentenceIndex={activeSentenceIndex}
                 speechSection={readAloudState.section}
-                speechStatus={voiceAvailable ? speechStatus : null}
+                speechStatus={canReadAloud ? speechStatus : null}
                 soundMuted={soundMuted}
                 onReadSection={toggleReadAloud}
                 onOpenPhoto={setPhotoIndex}
               />
             )}
 
-            {soundNotice && (
+            {!readMyselfOnly && soundNotice && (
               <p
                 className="reader__voice-note"
                 role="status"
@@ -635,7 +654,7 @@ export function ArticleReader({
                 {copy.explore.readAloudSoundOff}
               </p>
             )}
-            {speechFailed && !soundNotice && (
+            {!readMyselfOnly && speechFailed && !soundNotice && (
               <p
                 className="reader__voice-note"
                 role="status"

@@ -1206,6 +1206,192 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
   });
 });
 
+test.describe('Read Myself Only (T11)', () => {
+  test('hides Read Aloud in stories, saves the choice and turns back on', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const shelf = page.locator('[data-explore-shelf]');
+    const { reader } = await openWhale(page);
+    await expect(reader.locator('[data-read-aloud]')).toBeVisible();
+    await expect(
+      reader.locator('.reader__chunk-head .reader__read-aloud').first(),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    const parents = await unlockParents(page);
+    const group = parents.locator('[data-parents-read-aloud]');
+    await expect(group).toBeVisible();
+    const on = group.locator('[data-read-aloud-option="on"]');
+    const myself = group.locator('[data-read-aloud-option="myself"]');
+    await expect(on).toHaveAttribute('data-selected', 'true');
+    await expect(
+      group.getByRole('radio', { name: copy.parents.readAloudOn, exact: true }),
+    ).toBeChecked();
+    for (const option of [on, myself]) {
+      const box = await option.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    await myself.click();
+    await expect(myself).toHaveAttribute('data-selected', 'true');
+    await expect(on).toHaveAttribute('data-selected', 'false');
+    await expect(
+      group.getByRole('radio', {
+        name: copy.parents.readMyselfOnly,
+        exact: true,
+      }),
+    ).toBeChecked();
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      'wonderbook.preferences.v1',
+    );
+    expect(JSON.parse(stored ?? '{}')).toMatchObject({
+      readMyselfOnly: true,
+    });
+
+    // Back closes Parents' Corner, then the story has no Read Aloud controls.
+    await page.goBack();
+    await expect(parents).toBeHidden();
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const readerAgain = page.getByRole('dialog', { name: whale.title });
+    await expect(readerAgain.locator('[data-reader-body]')).toBeVisible();
+    await expect(readerAgain.locator('[data-read-aloud]')).toHaveCount(0);
+    await expect(readerAgain.locator('.reader__read-aloud')).toHaveCount(0);
+    await expect(
+      readerAgain.locator('[data-reader-chunk-heading]'),
+    ).toHaveCount((whale.chunk_headings ?? []).length);
+    await expect(readerAgain.locator('[data-reader-favorite]')).toBeVisible();
+    await page.goBack();
+    await expect(readerAgain).toBeHidden();
+
+    // The choice survives a cold start.
+    await reloadSettled(page);
+    await page.locator('[data-explore-shelf] [data-article-open="blue-whale"]').click();
+    const readerReload = page.getByRole('dialog', { name: whale.title });
+    await expect(readerReload.locator('[data-reader-body]')).toBeVisible();
+    await expect(readerReload.locator('.reader__read-aloud')).toHaveCount(0);
+    await page.goBack();
+    await expect(readerReload).toBeHidden();
+
+    // Turning it back to Read to me brings the buttons back.
+    const parentsAgain = await unlockParents(page);
+    await parentsAgain.locator('[data-read-aloud-option="on"]').click();
+    await expect(
+      parentsAgain.locator('[data-read-aloud-option="on"]'),
+    ).toHaveAttribute('data-selected', 'true');
+    await page.goBack();
+    await expect(parentsAgain).toBeHidden();
+    await page.locator('[data-explore-shelf] [data-article-open="blue-whale"]').click();
+    const readerBack = page.getByRole('dialog', { name: whale.title });
+    await expect(readerBack.locator('[data-reader-body]')).toBeVisible();
+    await expect(readerBack.locator('[data-read-aloud]')).toBeVisible();
+    await expect(
+      readerBack.locator('.reader__chunk-head .reader__read-aloud').first(),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(readerBack).toBeHidden();
+  });
+
+  test('Read Myself Only labels fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    await seedPreferences(page, {
+      readingLevel: 'explorer',
+      textSize: 'xlarge',
+    });
+    await page.setViewportSize(
+      testInfo.project.name === 'phone'
+        ? { width: 360, height: 740 }
+        : { width: 1024, height: 768 },
+    );
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const parents = await unlockParents(page);
+    const prefs = parents.locator('[data-parents-prefs]');
+    const group = prefs.locator('[data-parents-read-aloud]');
+    await expect(group).toBeVisible();
+    await expect(group.locator('.setup__sound')).toHaveCount(2);
+
+    const layout = await prefs.evaluate((node) => {
+      const read = node.querySelector(
+        '[data-parents-read-aloud]',
+      ) as HTMLElement | null;
+      const sounds = node.querySelector(
+        '[data-parents-sounds]',
+      ) as HTMLElement | null;
+      const sizes = node.querySelector('.setup__sizes') as HTMLElement | null;
+      const saved = node.querySelector(
+        '.parents-prefs__saved',
+      ) as HTMLElement | null;
+      const options = [...node.querySelectorAll('[data-read-aloud-option]')].map(
+        (element) => {
+          const box = element.getBoundingClientRect();
+          const name = element.querySelector(
+            '.setup__sound-name',
+          ) as HTMLElement | null;
+          return {
+            width: box.width,
+            height: box.height,
+            left: box.left,
+            right: box.right,
+            text: name?.textContent ?? '',
+            clipped: name ? name.scrollWidth > name.clientWidth + 1 : true,
+          };
+        },
+      );
+      if (!read || !sounds || !sizes || !saved) {
+        return {
+          missing: true,
+          options,
+          gaps: [0, 0, 0],
+          pageOverflow: 0,
+          viewportWidth: window.innerWidth,
+        };
+      }
+      const readBox = read.getBoundingClientRect();
+      const soundsBox = sounds.getBoundingClientRect();
+      const sizesBox = sizes.getBoundingClientRect();
+      const savedBox = saved.getBoundingClientRect();
+      return {
+        missing: false,
+        options,
+        gaps: [
+          soundsBox.top - sizesBox.bottom,
+          readBox.top - soundsBox.bottom,
+          savedBox.top - readBox.bottom,
+        ],
+        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+        viewportWidth: window.innerWidth,
+      };
+    });
+
+    expect(layout.missing).toBe(false);
+    expect(layout.options.map((option) => option.text)).toEqual([
+      copy.parents.readAloudOn,
+      copy.parents.readMyselfOnly,
+    ]);
+    for (const option of layout.options) {
+      expect(option.width).toBeGreaterThanOrEqual(56);
+      expect(option.height).toBeGreaterThanOrEqual(56);
+      expect(option.left).toBeGreaterThanOrEqual(-1);
+      expect(option.right).toBeLessThanOrEqual(layout.viewportWidth + 1);
+      expect(option.clipped).toBe(false);
+    }
+    const [neighborGap, gapAbove, gapBelow] = layout.gaps;
+    expect(Math.abs(gapAbove - neighborGap)).toBeLessThanOrEqual(2);
+    expect(Math.abs(gapBelow - neighborGap)).toBeLessThanOrEqual(2);
+    expect(layout.pageOverflow).toBeLessThanOrEqual(1);
+  });
+});
+
 test.describe('Read One Section (T5b-3b)', () => {
   test('each section button reads only its own part and never shows Now you read it!', async ({
     page,

@@ -6,7 +6,12 @@ import {
   useState,
   type FormEvent,
 } from 'react';
-import { ArrowLeft, SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
+import {
+  ArrowLeft,
+  BookOpenText,
+  SpeakerHigh,
+  SpeakerSlash,
+} from '@phosphor-icons/react';
 import { readerName } from '../content/readers';
 import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
@@ -65,6 +70,7 @@ const ReadersPanel = lazy(() =>
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
   textSize?: TextSize;
+  readMyselfOnly?: boolean;
 };
 
 /** Wrong answers allowed before the gate rests, and how long it stays shut. */
@@ -81,6 +87,7 @@ type ParentsGateProps = {
   readingLevel: ReadingLevel;
   textSize: TextSize;
   soundMuted: boolean;
+  readMyselfOnly: boolean;
   screenLimit: ScreenTimeLimit;
   usedSeconds: number;
   profiles: Profile[];
@@ -99,6 +106,13 @@ const SOUND_ICONS = {
   off: SpeakerSlash,
 } as const;
 
+const READ_ALOUD_STATES = ['on', 'myself'] as const;
+
+const READ_ALOUD_ICONS = {
+  on: SpeakerHigh,
+  myself: BookOpenText,
+} as const;
+
 /**
  * Parental gate (never press-and-hold): a birth-year style math check keeps
  * kids out of Parents' Corner. Only after the sum is solved does the grown-ups
@@ -111,6 +125,7 @@ export function ParentsGate({
   readingLevel,
   textSize,
   soundMuted,
+  readMyselfOnly,
   screenLimit,
   usedSeconds,
   profiles,
@@ -460,6 +475,49 @@ export function ParentsGate({
                         </span>
                         <span className="setup__sound-name">
                           {copy.setup.sounds[state]}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="setup__sounds" data-parents-read-aloud>
+                <legend className="setup__legend">
+                  {copy.parents.readAloudLabel}
+                </legend>
+                <div className="setup__sound-options">
+                  {READ_ALOUD_STATES.map((state) => {
+                    const Icon = READ_ALOUD_ICONS[state];
+                    const isSelected =
+                      (state === 'myself') === readMyselfOnly;
+
+                    return (
+                      <label
+                        key={state}
+                        className="setup__sound"
+                        data-read-aloud-option={state}
+                        data-selected={isSelected}
+                      >
+                        <input
+                          className="setup__radio"
+                          type="radio"
+                          name="parents-read-aloud"
+                          value={state}
+                          checked={isSelected}
+                          onChange={() =>
+                            onPreferencesChange({
+                              readMyselfOnly: state === 'myself',
+                            })
+                          }
+                        />
+                        <span className="setup__sound-mark" aria-hidden="true">
+                          <Icon weight="duotone" focusable="false" />
+                        </span>
+                        <span className="setup__sound-name">
+                          {state === 'on'
+                            ? copy.parents.readAloudOn
+                            : copy.parents.readMyselfOnly}
                         </span>
                       </label>
                     );
