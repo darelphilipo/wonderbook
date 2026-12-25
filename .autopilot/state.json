@@ -1,10 +1,10 @@
 {
-  "paused": true,
-  "pause_reason": "Regression failed twice consecutively",
-  "cooldown_until": "2026-12-25T19:46:10.512Z",
+  "paused": false,
+  "pause_reason": "",
+  "cooldown_until": "1970-01-01T00:00:00Z",
   "last_run_at": "2026-12-25T19:41:10.512Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
   "commits_since_regression": 6,
-  "regression_fix_attempts": 2
+  "regression_fix_attempts": 0
 }
