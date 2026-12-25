@@ -1070,7 +1070,16 @@
 
   .shelf-cat {
     min-width: 0;
-    padding: 8px 12px;
+    padding: 8px 10px;
+  }
+
+  /* T-CU1b: longer shelf names like `Kids Around the World` wrap to a second
+     line instead of being cut with `...`. Grid rows stretch every tile on the
+     row to the same height. */
+  .shelf-cat__label {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   .shelf__fav-filter,
@@ -1106,5 +1115,26 @@
 
   .shelf__empty .rex--empty {
     width: 120px;
+  }
+}
+
+/* T-CU1b: at narrow tablet widths 5 columns leave too little room for a
+   two-line shelf name, so use 4 columns. Bigger text needs the wider tiles
+   until the screen reaches 1100px. */
+@media (min-width: 900px) and (max-width: 981px) {
+  .shelf__cats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :root[data-text-size='large'] .shelf__cats,
+  :root[data-text-size='xlarge'] .shelf__cats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 982px) and (max-width: 1099px) {
+  :root[data-text-size='large'] .shelf__cats,
+  :root[data-text-size='xlarge'] .shelf__cats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

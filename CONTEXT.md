@@ -34,7 +34,7 @@
 - **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
-- **Explore:** 24 cards + Show more; 8 shelf defs, hides shelves under 10 stories everywhere; favorites last.
+- **Explore:** 24 cards + Show more; 8 shelves (hide <10); tablet labels wrap 2 lines; Discovery turns shelves; per-shelf reasons.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr-only `, read`.
 - **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.
@@ -46,7 +46,7 @@
 - **Notebook parts:** `notebookCanvas.ts`, board/tools/stamps/actions/saved-notice, canvas hooks; lazy.
 - **My saves:** dated cards; 1 col phone/2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke on top, replays on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset.
+- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset; photo line matches privacy.
 - **Parents' panels:** lazy `ReadersPanel`, `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `VoicePanel`, `CreditsPanel`; notices.
 - **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; needs cross-shelf link.

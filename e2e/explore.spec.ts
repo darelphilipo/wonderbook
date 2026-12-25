@@ -914,6 +914,138 @@ test.describe('WonderBook explore feature', () => {
     }
   });
 
+  const makeShelfLabelStories = () => {
+    const stories = [];
+    for (const shelfId of ['body', 'earth', 'machines', 'world']) {
+      for (let index = 0; index < MIN_SHELF_STORIES; index += 1) {
+        stories.push({
+          id: `label-${shelfId}-${index}`,
+          category: shelfId,
+          title: `Label test ${shelfId} ${index}`,
+          hook: `A short hook for the ${shelfId} label test.`,
+          photo: 'blue-whale.webp',
+          photoAlt: 'A blue whale swimming in the ocean',
+          body: `This is a seeded ${shelfId} story for the shelf label test.`,
+          scholarBody: `This is a seeded ${shelfId} story for the shelf label layout test.`,
+          facts: [`The ${shelfId} shelf has a seeded story.`],
+        });
+      }
+    }
+    return stories;
+  };
+
+  for (const width of [750, 1024, 1200]) {
+    for (const textSize of ['regular', 'xlarge'] as const) {
+      test(`shelf names fit at ${width}px with ${textSize} text (T-CU1b)`, async ({
+        page,
+      }) => {
+        await injectStories(page, makeShelfLabelStories());
+        await page.addInitScript((size) => {
+          window.localStorage.setItem(
+            'wonderbook.preferences.v1',
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize: size,
+              setupComplete: true,
+            }),
+          );
+        }, textSize);
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('/');
+
+        const shelf = page.locator('[data-explore-shelf]');
+        const chips = shelf.locator('.shelf-cat');
+        await expect(chips).toHaveCount(SHELVES.length + 1);
+        await page.evaluate(() => document.fonts?.ready);
+
+        const expected = new Map<string, string>([
+          ['all', copy.explore.allSubjects],
+          ...SHELVES.map(
+            (item) => [item.id, copy.explore.categories[item.labelKey]] as const,
+          ),
+        ]);
+        const measured = await chips.evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const label = node.querySelector<HTMLElement>(
+              '.shelf-cat__label',
+            )!;
+            const count = node.querySelector<HTMLElement>(
+              '.shelf-cat__count',
+            )!;
+            const box = node.getBoundingClientRect();
+            const labelBox = label.getBoundingClientRect();
+            const countBox = count.getBoundingClientRect();
+            const lineHeight =
+              parseFloat(getComputedStyle(label).lineHeight) ||
+              parseFloat(getComputedStyle(label).fontSize) * 1.2;
+            return {
+              category: node.getAttribute('data-category') ?? '',
+              text: (label.textContent ?? '').trim(),
+              x: box.x,
+              y: box.y,
+              width: box.width,
+              height: box.height,
+              lines: Math.round(labelBox.height / lineHeight),
+              labelClipped: label.scrollWidth > label.clientWidth + 1,
+              labelInside:
+                labelBox.left >= box.left - 0.5 &&
+                labelBox.right <= box.right + 0.5 &&
+                countBox.left >= box.left - 0.5 &&
+                countBox.right <= box.right + 0.5 &&
+                countBox.bottom <= box.bottom + 0.5,
+            };
+          }),
+        );
+
+        for (const chip of measured) {
+          expect(chip.text, chip.category).toBe(expected.get(chip.category));
+          expect(chip.width, chip.category).toBeGreaterThanOrEqual(56);
+          expect(chip.height, chip.category).toBeGreaterThanOrEqual(56);
+          expect(chip.labelClipped, chip.category).toBe(false);
+          expect(chip.labelInside, chip.category).toBe(true);
+          if (width >= 900) {
+            expect(chip.lines, chip.category).toBeGreaterThanOrEqual(1);
+            expect(chip.lines, chip.category).toBeLessThanOrEqual(2);
+          } else {
+            expect(chip.lines, chip.category).toBe(1);
+          }
+        }
+
+        // Every tile on one grid row shares the same height.
+        const rows = new Map<number, typeof measured>();
+        for (const chip of measured) {
+          const top = Math.round(chip.y);
+          rows.set(top, [...(rows.get(top) ?? []), chip]);
+        }
+        for (const row of rows.values()) {
+          const heights = row.map((chip) => chip.height);
+          expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(
+            1,
+          );
+        }
+
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+          ),
+        ).toBeLessThanOrEqual(1);
+
+        if (width >= 900) {
+          expect(rows.size).toBeGreaterThanOrEqual(1);
+          expect(measured.some((chip) => chip.lines === 2)).toBe(true);
+          const rowOverflow = await shelf
+            .locator('.shelf__cats')
+            .evaluate(
+              (node) => node.scrollWidth - node.clientWidth,
+            );
+          expect(rowOverflow).toBeLessThanOrEqual(1);
+        } else {
+          expect(rows.size).toBe(1);
+        }
+      });
+    }
+  }
+
   test('a shelf stays hidden below 10 stories and opens with chip, color and badge at 10 (T-CU1)', async ({
     page,
   }) => {
@@ -1061,7 +1193,15 @@ test.describe('WonderBook explore feature', () => {
       expect(badge?.praise.length).toBeGreaterThan(0);
       expect(badge?.unitOne.length).toBeGreaterThan(0);
       expect(badge?.unitMany.length).toBeGreaterThan(0);
+      const shelfReason =
+        copy.explore.trail.reasons.shelfReason[shelf.id];
+      expect(shelfReason.length).toBeGreaterThan(0);
+      expect(shelfReason).not.toContain('—');
     }
+    expect(copy.explore.trail.reasons.shelfReason.animals).toBe('More animals');
+    expect(copy.explore.trail.reasons.shelfReason.body).toBe(
+      'More about your body',
+    );
     expect(new Set(SHELVES.map((shelf) => shelf.icon)).size).toBe(
       SHELVES.length,
     );
@@ -1212,6 +1352,27 @@ test.describe('WonderBook explore feature', () => {
       seen.add(pick.id);
     }
     expect(seen.size).toBe(DISCOVERY_ROTATION.length);
+
+    // T-CU1b: one shelf at a time in turn, never the same shelf on two days
+    // in a row while more than one shelf still has stories in that round.
+    const categoryOf = new Map(
+      FULL_STORIES.map((article) => [article.id, article.category]),
+    );
+    const rotationShelves = DISCOVERY_ROTATION.map(
+      (pick) => categoryOf.get(pick.id)!,
+    );
+    expect(new Set(rotationShelves.slice(0, 4)).size).toBe(4);
+    for (let index = 0; index < rotationShelves.length; index += 1) {
+      const remaining =
+        index === rotationShelves.length - 1
+          ? new Set(rotationShelves)
+          : new Set(rotationShelves.slice(index + 1));
+      if (remaining.size <= 1) continue;
+      const next = rotationShelves[(index + 1) % rotationShelves.length];
+      expect(next, `day ${index + 1} after ${rotationShelves[index]}`).not.toBe(
+        rotationShelves[index],
+      );
+    }
 
     // The banner and the overlay both show today's pick, and Back closes it.
     const discovery = todaysDiscovery();
@@ -10966,9 +11127,7 @@ test.describe('Wonder Trail recommendation engine', () => {
       });
       const text = trailReasonText(pick.reason);
       expect(text).toBe(
-        format(copy.explore.trail.reasons.moreShelf, {
-          shelf: copy.explore.categories[pick.article.category].toLowerCase(),
-        }),
+        copy.explore.trail.reasons.shelfReason[pick.article.category],
       );
       expect(text).toMatch(/^More (animals|space|history|dinosaurs)$/);
       expect(text).not.toContain('—');

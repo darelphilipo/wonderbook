@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Locator } from '@playwright/test';
 import { todaysDiscovery } from '../src/content/explore';
 import { calculateLevel, xpFromRecords } from '../src/content/levels';
@@ -2776,6 +2777,22 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await expect(node).toContainText(point);
       }
     }
+    const photoLine =
+      'Photos are real, and a few stories use drawings made by people, never AI.';
+    const mediaPoints = copy.parents.attributionGroups.find(
+      (group) => group.title === 'Photos and media',
+    )?.points;
+    expect(mediaPoints).toContain(photoLine);
+    await expect(attribution).toContainText(photoLine);
+    await expect(attribution).not.toContainText('All photos are real photographs');
+    for (const group of copy.parents.attributionGroups) {
+      expect(group.points.join(' ')).not.toContain('—');
+    }
+    const privacyHtml = readFileSync(
+      new URL('../public/privacy.html', import.meta.url),
+      'utf8',
+    );
+    expect(privacyHtml).toContain(photoLine);
     await expect(attribution).toContainText('CC BY-SA 4.0');
     await expect(attribution).toContainText('Wikipedia');
     await expect(attribution).toContainText('SIL Open Font License');

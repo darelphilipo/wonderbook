@@ -356,8 +356,18 @@ export type DiscoveryPick = {
   photoAlt: string;
 };
 
-/** Every bundled Discovery pick: all Starter stories. */
-export const DISCOVERY_ROTATION: DiscoveryPick[] = STARTER_ARTICLES.map(
+/** Every bundled Discovery pick: one story from each shelf in turn. */
+const DISCOVERY_ORDER = interleaveShelves(STARTER_ARTICLES);
+if (
+  DISCOVERY_ORDER.length > 1 &&
+  DISCOVERY_ORDER[0].category ===
+    DISCOVERY_ORDER[DISCOVERY_ORDER.length - 1].category
+) {
+  // Keep the cycle's last and first days on different shelves too.
+  DISCOVERY_ORDER.push(DISCOVERY_ORDER.shift()!);
+}
+
+export const DISCOVERY_ROTATION: DiscoveryPick[] = DISCOVERY_ORDER.map(
   (article) => ({
     id: article.id,
     title: article.title,

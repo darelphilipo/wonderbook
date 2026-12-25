@@ -211,7 +211,16 @@
         "liked": "Because you liked {title}",
         "read": "Because you read {title}",
         "likeStory": "More like {title}",
-        "moreShelf": "More {shelf}",
+        "shelfReason": {
+          "animals": "More animals",
+          "space": "More space",
+          "history": "More history",
+          "dinosaurs": "More dinosaurs",
+          "body": "More about your body",
+          "earth": "More about the Earth",
+          "machines": "More about how it works",
+          "world": "More about kids around the world"
+        },
         "goesWell": "Goes well with this story"
       }
     },
@@ -861,7 +870,8 @@
         "points": [
           "Photos and animal sounds come from Wikimedia Commons, NASA, NOAA and Smithsonian Open Access.",
           "Every photo and animal sound uses CC0, Public Domain, CC BY or CC BY-SA. Media with NC or ND licenses is never used.",
-          "All photos are real photographs and all sounds are real recordings, never AI. Each license is listed in Photo & Media Credits above."
+          "Photos are real, and a few stories use drawings made by people, never AI.",
+          "All sounds are real recordings. Each license is listed in Photo & Media Credits above."
         ]
       },
       {

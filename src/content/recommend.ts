@@ -775,8 +775,6 @@ export function trailReasonText(
       });
     case 'moreShelf':
     case 'newShelf':
-      return format(copy.explore.trail.reasons.moreShelf, {
-        shelf: copy.explore.categories[reason.category].toLowerCase(),
-      });
+      return copy.explore.trail.reasons.shelfReason[reason.category];
   }
 }
