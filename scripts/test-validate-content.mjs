@@ -223,6 +223,86 @@ for (const testCase of morePhotoCases) {
 }
 console.log(`more photo checks: ${morePhotoCases.length} cases checked.`);
 
+// T-CU0: new pack stories need a Why/How question hook, and Kids Around the
+// World plus new History stories need an "If you were a kid in ..." part.
+const newPackContext = { ...context, pack: 'human-body-brain' };
+const worldPackContext = { ...context, pack: 'world-wonders-countries' };
+const historyContext = {
+  ...context,
+  pack: 'mega-machines',
+  categories: new Set(['animals', 'history']),
+  manifestById: new Map([['blue-whale', { category: 'history' }]]),
+  categoryById: new Map([
+    ['blue-whale', 'history'],
+    ['giant-squid', 'animals'],
+    ['narwhal', 'animals'],
+    ['petra', 'history'],
+  ]),
+};
+const newPackCases = [
+  {
+    name: 'new pack: Why/How question hook passes',
+    article: base,
+    packContext: newPackContext,
+    expected: [],
+  },
+  {
+    name: 'new pack: hook must start with Why or How',
+    article: { ...base, hook: 'What is the biggest animal in the sea?' },
+    packContext: newPackContext,
+    expected: ['hook must start with Why or How'],
+  },
+  {
+    name: 'new pack: hook must end with a question mark',
+    article: { ...base, hook: 'Why is the blue whale so huge' },
+    packContext: newPackContext,
+    expected: ['hook must be a question ending with ?'],
+  },
+  {
+    name: 'world pack: missing kid life part fails',
+    article: base,
+    packContext: worldPackContext,
+    expected: ['missing "If you were a kid in <place>"'],
+  },
+  {
+    name: 'world pack: kid life heading passes',
+    article: {
+      ...base,
+      chunk_headings: ['What is it?', 'How does it eat?', 'If you were a kid in Japan'],
+    },
+    packContext: worldPackContext,
+    expected: [],
+  },
+  {
+    name: 'new History story: missing kid life part fails',
+    article: { ...base, category: 'history' },
+    packContext: historyContext,
+    expected: ['missing "If you were a kid in <place>"'],
+  },
+  {
+    name: 'starter pack: other question hooks still pass',
+    article: { ...base, hook: 'What is the biggest animal in the sea?' },
+    packContext: context,
+    expected: [],
+  },
+];
+for (const testCase of newPackCases) {
+  const errors = validateArticleForTest(testCase.article, testCase.packContext);
+  for (const needle of testCase.expected) {
+    if (!errors.some((message) => message.includes(needle))) {
+      console.error(`${testCase.name}: expected "${needle}", got:`);
+      for (const message of errors) console.error(`  - ${message}`);
+      failures += 1;
+    }
+  }
+  if (testCase.expected.length === 0 && errors.length > 0) {
+    console.error(`${testCase.name}: expected no errors, got:`);
+    for (const message of errors) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
+console.log(`new pack checks: ${newPackCases.length} cases checked.`);
+
 // Number commas (T-FIX31): 5+ digits always need commas, 4 digits only before
 // a unit, and years stay as they are.
 const numberCommaCases = [

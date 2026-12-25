@@ -670,6 +670,12 @@ const KID_SAFETY_WORDS = [
 const KID_SAFETY_RE = new RegExp(`\\b(${KID_SAFETY_WORDS.join('|')})\\b`, 'i');
 const EM_DASH_RE = /\u2014/;
 const CURLY_QUOTE_RE = /[\u2018\u2019\u201C\u201D]/;
+// T-CU0: new pack stories need a Why/How question hook and, for Kids Around
+// the World and new History stories, an "If you were a kid in ..." part.
+const NEW_PACK_HOOK_RE = /^(why|how)\b/i;
+const KID_LIFE_HEADING_RE = /^if you were a kid in\s+\S/i;
+const KID_LIFE_HEADING_LABEL = 'If you were a kid in <place>';
+const KID_LIFE_PACKS = new Set(['world-wonders-countries']);
 // T-POLISH24: split body sentences on . ! ? before a capital or digit, so a
 // decimal like 6.5 and a name like T. rex never end a sentence.
 const STORY_SENTENCE_SPLIT_RE = /(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/;
@@ -1521,6 +1527,7 @@ function validateArticle(article, index, context) {
     error(scope, 'missing scholarBody');
   }
   const isStarterPack = context.pack === 'starter';
+  const isNewPack = !isStarterPack;
 
   if (!isNonEmptyString(article.category)) {
     error(scope, 'missing category');
@@ -1604,11 +1611,24 @@ function validateArticle(article, index, context) {
           error(scope, `chunk_headings[${i}] must be a non-empty string`);
         } else {
           const words = countWords(heading);
-          if (words < 2 || words > 4) {
+          const isKidLifeHeading = KID_LIFE_HEADING_RE.test(heading.trim());
+          if (!isKidLifeHeading && (words < 2 || words > 4)) {
             error(scope, `chunk_headings[${i}] has ${words} words (expected 2-4)`);
           }
         }
       });
+    }
+  }
+  if (
+    isNewPack &&
+    (KID_LIFE_PACKS.has(context.pack) || article.category === 'history')
+  ) {
+    const headings = Array.isArray(article.chunk_headings) ? article.chunk_headings : [];
+    const hasKidLifePart = headings.some(
+      (heading) => typeof heading === 'string' && KID_LIFE_HEADING_RE.test(heading.trim()),
+    );
+    if (!hasKidLifePart) {
+      error(scope, `missing "${KID_LIFE_HEADING_LABEL}" chunk_heading part`);
     }
   }
   const needsChunkParagraphs = isStarterPack || hasChunkHeadings;
@@ -1733,6 +1753,15 @@ function validateArticle(article, index, context) {
   // Section 2 word-count and readability bounds.
   if (isNonEmptyString(article.hook)) {
     checkWordRange(scope, 'hook', article.hook, 6, 14);
+    if (isNewPack) {
+      const hook = article.hook.trim();
+      if (!NEW_PACK_HOOK_RE.test(hook)) {
+        error(scope, 'hook must start with Why or How for new pack stories');
+      }
+      if (!hook.endsWith('?')) {
+        error(scope, 'hook must be a question ending with ? for new pack stories');
+      }
+    }
   }
   if (isNonEmptyString(body)) {
     checkWordRange(scope, 'body', body, 110, 160);

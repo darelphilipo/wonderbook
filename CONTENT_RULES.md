@@ -46,6 +46,21 @@ This document is the build-time contract for `T14a` (Starter Pack, at least 15 s
 - These 4 parts are required for stories in `public/packs/starter/articles.json`; the 12 bundled Starter stories may skip them.
 - Every new story gets 4 to 8 `search_words` (nicknames, common names, topic words a kid might type, such as `t rex`, `trex`, `jaws` or `lightning bug`): lowercase, no digits, unique, no em dashes, and never words that point to the wrong thing. They are search only and never shown to the kid.
 
+### New Pack Requirements (T-CU0)
+
+These rules apply to every story in the four planned packs (My Body, Wild Earth, How It Works and Kids Around the World):
+
+- **Question hook:** Every `hook` must start with `Why` or `How` (for example `Why do we yawn?` or `How do planes fly?`), stay 6 to 14 words, and end with `?`.
+- **`size_it_up`:** Use the same rule as above: one true comparison with something a kid knows, or a fun loose fact about time or age. Check the math and keep every number in the cached source.
+- **`Still a mystery!`:** Write `mystery` only when the cached sources name an open question. Never invent a mystery for a story the sources say is settled.
+- **Kid life part:** Every Kids Around the World story and every new History story must have one story part headed `If you were a kid in <place>` (for example `If you were a kid in Japan` or `If you were a kid in Rome`). That heading is one of the 3 `chunk_headings` and may be longer than 4 words. Its paragraph uses only facts from the cached sources about daily life, such as home, school, food, games or getting around.
+
+### New Pack Safety and Respect Rules
+
+- **Human Body:** Never write about reproduction or puberty, and never give medical advice. Skip illness close-ups and surgery. Gross-but-fun body topics are fine, such as sneezes, burps and germs. Human Body photos must be models, skeletons, diagrams or microscope images, never injuries.
+- **Kids Around the World:** Describe today's real daily life from the cached sources. Never use stereotypes, never rank countries, and describe religions only as what people celebrate. Use photos of places, food, crafts and festivals with no identifiable people.
+- **Invention myths:** When an invention's origin story is a legend rather than a fact, say so plainly, as in `People say...`. Never present a legend as proven history.
+
 ---
 
 ## 3. Kid-Safety & Google Play Families Policy Filter
