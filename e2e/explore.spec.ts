@@ -63,6 +63,7 @@ import {
   contrastRatio,
   copy,
   injectStories,
+  normalizeCssColor,
   reloadSettled,
   seedKidMode,
   unlockParents,
@@ -4378,10 +4379,12 @@ test.describe('WonderBook explore feature', () => {
       return { ...raw, ratio: contrastRatio(raw.color, raw.background) };
     };
 
-    const gold = 'rgb(135, 101, 37)';
+    const gold = await computedToken(page, '--accent-gold-ink');
     for (const selector of ['.hero-card__eyebrow', '.shelf-card__more']) {
       const result = await measure(selector);
-      expect(result.color, selector).toBe(gold);
+      expect(normalizeCssColor(result.color), selector).toBe(
+        normalizeCssColor(gold),
+      );
       expect(result.ratio, selector).toBeGreaterThanOrEqual(4.5);
     }
 
@@ -4406,7 +4409,7 @@ test.describe('WonderBook explore feature', () => {
     const factsLabel = await reader.locator('.story__facts-label').evaluate(
       (node) => getComputedStyle(node).color,
     );
-    expect(factsLabel).toBe(gold);
+    expect(normalizeCssColor(factsLabel)).toBe(normalizeCssColor(gold));
     await page.goBack();
     await expect(reader).toBeHidden();
 
@@ -9634,8 +9637,10 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       'true',
     );
     expect(
-      await wrongButton.evaluate((node) => getComputedStyle(node).color),
-    ).toBe(await computedToken(page, '--jewel-wonders-lip'));
+      normalizeCssColor(
+        await wrongButton.evaluate((node) => getComputedStyle(node).color),
+      ),
+    ).toBe(normalizeCssColor(await computedToken(page, '--jewel-wonders-lip')));
     for (const button of await choices.all()) {
       await expect(button).toBeDisabled();
     }
@@ -13239,7 +13244,9 @@ test.describe('Shelf colors come from the shelf list', () => {
         return { count: count.color, medallion: mark.backgroundImage };
       });
       const expected = SHELF_COLORS[category];
-      expect(colors.count, `${category} chip count`).toBe(expected.lip);
+      expect(normalizeCssColor(colors.count), `${category} chip count`).toBe(
+        normalizeCssColor(expected.lip),
+      );
       expect(colors.medallion, `${category} chip medallion`).toContain(
         expected.light,
       );
@@ -13256,8 +13263,8 @@ test.describe('Shelf colors come from the shelf list', () => {
       const color = await card
         .locator('.shelf-card__badge')
         .evaluate((node) => getComputedStyle(node).color);
-      expect(color, `${category} card badge`).toBe(
-        SHELF_COLORS[category].lip,
+      expect(normalizeCssColor(color), `${category} card badge`).toBe(
+        normalizeCssColor(SHELF_COLORS[category].lip),
       );
     }
 
@@ -13275,8 +13282,8 @@ test.describe('Shelf colors come from the shelf list', () => {
     const trailColor = await trailCard
       .locator('.shelf-trail-card__badge')
       .evaluate((node) => getComputedStyle(node).color);
-    expect(trailColor, 'trail card badge').toBe(
-      SHELF_COLORS[trailCategory].lip,
+    expect(normalizeCssColor(trailColor), 'trail card badge').toBe(
+      normalizeCssColor(SHELF_COLORS[trailCategory].lip),
     );
 
     // Reader eyebrow and Keep exploring badges keep their shelf colors.
@@ -13286,16 +13293,20 @@ test.describe('Shelf colors come from the shelf list', () => {
     const eyebrow = reader.locator('[data-reader-eyebrow]');
     expect(await eyebrow.getAttribute('data-category')).toBe('animals');
     expect(
-      await eyebrow.evaluate((node) => getComputedStyle(node).color),
+      normalizeCssColor(
+        await eyebrow.evaluate((node) => getComputedStyle(node).color),
+      ),
       'reader eyebrow',
-    ).toBe(SHELF_COLORS.animals.dark);
+    ).toBe(normalizeCssColor(SHELF_COLORS.animals.dark));
     const nextBadge = reader.locator('.reader__next-badge').first();
     await expect(nextBadge).toBeVisible();
     const nextCategory = (await nextBadge.getAttribute('data-category'))!;
     expect(
-      await nextBadge.evaluate((node) => getComputedStyle(node).color),
+      normalizeCssColor(
+        await nextBadge.evaluate((node) => getComputedStyle(node).color),
+      ),
       'next story badge',
-    ).toBe(SHELF_COLORS[nextCategory].dark);
+    ).toBe(normalizeCssColor(SHELF_COLORS[nextCategory].dark));
 
     await page.goBack();
     await expect(reader).toBeHidden();

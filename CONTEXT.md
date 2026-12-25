@@ -12,7 +12,7 @@
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics 8.0.2, app 8.1.2, tts 8.0.2.
 - **Audio:** 9 earcons; 56px mute; lazy `SoundLab` (4 habitats, 1 clip, wave, Guess game, credits); Rex pop.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android`.
-- **Tests:** Playwright phone/tablet/wide; `reloadSettled`; saved-data fixture; theme contrast; smoke push, full+APK 5th; WCAG AA.
+- **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data fixture; theme contrast; color-mix colors normalized; smoke push, full+APK 5th; WCAG AA.
 - **Gates:** `.so` 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%.
 - **Budget:** JS <=190 KB, CSS <=21 KB gzip; build rejects story body in JS.
 

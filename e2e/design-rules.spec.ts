@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { copy, reloadSettled, seedKidMode, unlockParents } from './helpers';
+import {
+  computedToken,
+  copy,
+  normalizeCssColor,
+  reloadSettled,
+  seedKidMode,
+  unlockParents,
+} from './helpers';
 
 /**
  * Design rules from DESIGN_SYSTEM.md sections 5 to 8, checked on the main Kid
@@ -1369,8 +1376,11 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       }),
     );
     expect(labels).toHaveLength(5);
+    const goldInk = await computedToken(page, '--accent-gold-ink');
     for (const label of labels) {
-      expect(label.color).toBe('rgb(135, 101, 37)');
+      expect(normalizeCssColor(label.color)).toBe(
+        normalizeCssColor(goldInk),
+      );
       expect(label.transform).toBe('uppercase');
     }
 

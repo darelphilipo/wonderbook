@@ -251,7 +251,19 @@ async function collectTextTargets(page: Page): Promise<Collected> {
 }
 
 function parseColor(value: string): [number, number, number, number] | null {
-  const match = value.match(/rgba?\(([^)]+)\)/i);
+  const raw = value.trim();
+  const srgb = raw.match(
+    /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\)$/i,
+  );
+  if (srgb) {
+    return [
+      Number(srgb[1]) * 255,
+      Number(srgb[2]) * 255,
+      Number(srgb[3]) * 255,
+      srgb[4] ? Number(srgb[4]) : 1,
+    ];
+  }
+  const match = raw.match(/rgba?\(([^)]+)\)/i);
   if (!match) return null;
   const parts = match[1]
     .split(/[,\s/]+/)

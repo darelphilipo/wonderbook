@@ -75,7 +75,8 @@ export async function computedToken(page: Page, token: string): Promise<string> 
 }
 
 export function parseCssColor(value: string): number[] {
-  const hex = value.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
+  const raw = value.trim();
+  const hex = raw.match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
   if (hex) {
     const full =
       hex.length === 3
@@ -88,7 +89,21 @@ export function parseCssColor(value: string): number[] {
       parseInt(full.slice(index, index + 2), 16),
     );
   }
-  return value.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
+  const srgb = raw.match(
+    /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*[\d.]+)?\)$/i,
+  );
+  if (srgb) {
+    return srgb.slice(1, 4).map((part) => Number(part) * 255);
+  }
+  return raw.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
+}
+
+/** Canonical rgb() string so color-mix() color(srgb ...) values compare equal. */
+export function normalizeCssColor(value: string): string {
+  const channels = parseCssColor(value)
+    .slice(0, 3)
+    .map((channel) => Math.round(channel));
+  return `rgb(${channels.join(', ')})`;
 }
 
 export function relativeLuminance(value: string): number {
