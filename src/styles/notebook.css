@@ -52,7 +52,7 @@
   bottom: 14px;
   left: 16px;
   margin: 0;
-  color: var(--ink-faint);
+  color: var(--ink-on-paper-faint);
   font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
@@ -277,6 +277,13 @@
   height: 24px;
 }
 
+/* T10b: brush dots and paint colors sit on light paper in the Space theme,
+   picked or not, so dark ink never sinks into the navy. */
+:root[data-theme='space'] .notebook__swatch,
+:root[data-theme='space'] [data-notebook-brushes] .notebook__tool:has(.notebook__brush-dot) {
+  background: var(--paper-well);
+}
+
 .notebook__brush-dot {
   display: inline-block;
   border-radius: 50%;
@@ -333,7 +340,7 @@
 
 .notebook__card-saved {
   margin: 0;
-  color: var(--brand-deep);
+  color: var(--brand-ink);
   font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
@@ -985,7 +992,7 @@
 }
 
 .notebook__stamp-picker .stamps__open[aria-pressed='true'] .stamps__name {
-  color: var(--brand-deep);
+  color: var(--brand-ink);
 }
 
 .notebook__stamps-empty {

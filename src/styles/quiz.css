@@ -116,14 +116,14 @@
   border-color: var(--jewel-explore-dark);
   background: var(--surface-card);
   box-shadow: 0 2px 0 var(--jewel-explore-lip);
-  color: var(--jewel-explore-lip);
+  color: color-mix(in srgb, var(--jewel-explore-lip), var(--ink-on-jewel) var(--ink-lift));
 }
 
 .reader__quiz-choice[data-choice-state='wrong'] {
   border-color: var(--jewel-wonders-dark);
   background: var(--surface-card);
   box-shadow: 0 2px 0 var(--jewel-wonders-lip);
-  color: var(--jewel-wonders-lip);
+  color: color-mix(in srgb, var(--jewel-wonders-lip), var(--ink-on-jewel) var(--ink-lift));
 }
 
 /* T-POLISH16a: options the kid did not pick fade a little, while the picked

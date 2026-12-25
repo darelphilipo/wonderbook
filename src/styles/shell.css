@@ -434,7 +434,7 @@
   border: 1.5px solid color-mix(in srgb, var(--tab-dark) 28%, var(--border-card));
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--tab-light) 10%, var(--surface-card));
-  color: var(--tab-dark);
+  color: color-mix(in srgb, var(--tab-dark), var(--ink-on-jewel) var(--ink-lift));
   font-size: var(--text-sm);
   font-weight: 700;
   /* Read-only preview pill: flat tint, never a tappable 3D bevel. */
@@ -481,7 +481,7 @@
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--tab-light) 14%, var(--surface-raised));
-  color: var(--tab-dark);
+  color: color-mix(in srgb, var(--tab-dark), var(--ink-on-jewel) var(--ink-lift));
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -602,7 +602,7 @@
 }
 
 .tabbar__button.is-active .tabbar__label {
-  color: var(--medallion-lip);
+  color: color-mix(in srgb, var(--medallion-lip), var(--ink-on-jewel) var(--ink-lift));
 }
 
 .tabbar__label {

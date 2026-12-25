@@ -20,7 +20,7 @@
   --ink-secondary: #5a4e42;
   --ink-faint: #766d60;
   --accent-gold: #d99b26;
-  --accent-gold-ink: #876525;
+  --accent-gold-ink: #7f5e20;
   --accent-brass: #f4b942;
   --accent-brass-deep: #b8860b;
   /* Dark ink for delete and error text (5.7:1 on sunk parchment). */
@@ -32,6 +32,13 @@
   --brand: #1f6f5c;
   --brand-deep: #155045;
   --brand-lip: #0c3a31;
+  --brand-ink: var(--brand-deep);
+  --brand-ink-strong: var(--brand-lip);
+  --ink-on-jewel: #fffdf7;
+  --ink-lift: 0%;
+  --ink-on-paper-faint: #766d60;
+  --paper-well: #fffdf7;
+  --stamp-ring: #d99b26;
 
   /* Keep older aliases pointing at the same palette */
   --parchment: var(--surface-card);
@@ -124,17 +131,21 @@
 :root[data-theme='space'] {
   color-scheme: dark;
   --bg-canvas: #0d1b38;
-  --surface-card: rgba(19, 36, 72, 0.88);
-  --surface-raised: rgba(19, 36, 72, 0.94);
-  --surface-sunk: rgba(11, 23, 48, 0.9);
-  --border-card: rgba(147, 197, 253, 0.28);
-  --lip-card: rgba(59, 130, 246, 0.35);
+  --bg-header: #081124;
+  --bg-header-raised: #0f1f42;
+  --surface-card: #132448;
+  --surface-raised: #182b55;
+  --surface-sunk: #0f1d3d;
+  --border-card: #35507f;
+  --lip-card: #0a1530;
   --ink-primary: #f8fafc;
   --ink-secondary: #cbd5e1;
-  --ink-faint: #94a3b8;
+  --ink-faint: #a3b1c6;
   --accent-gold: #fbbf24;
   --accent-gold-ink: #fbbf24;
-  --accent-brass: #fbbf24;
   --accent-brass-deep: #d97706;
   --danger-ink: #fca5a5;
+  --brand-ink: #7fd6c0;
+  --brand-ink-strong: #a5e6d5;
+  --ink-lift: 60%;
 }

@@ -302,7 +302,7 @@
   padding: 0 6px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: var(--cat-lip);
+  color: color-mix(in srgb, var(--cat-lip), var(--ink-on-jewel) var(--ink-lift));
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -370,7 +370,7 @@
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-raised));
-  color: var(--accent-brass-deep);
+  color: var(--accent-gold-ink);
   font-size: var(--text-sm);
 }
 
@@ -393,7 +393,7 @@
 }
 
 .shelf-fav-chip.shelf__fav-filter .shelf-cat__mark svg {
-  color: var(--surface-card);
+  color: var(--ink-on-jewel);
 }
 
 .shelf-fav-chip.shelf__fav-filter[data-active='true'] {
@@ -402,7 +402,7 @@
 }
 
 .shelf-fav-chip.shelf__fav-filter[data-active='true'] .shelf-cat__mark svg {
-  color: var(--surface-card);
+  color: var(--ink-on-jewel);
 }
 
 /* ---------- Wonder Trail: Picked for you (T-RECO2) ---------- */
@@ -497,7 +497,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: var(--cat-lip);
+  color: color-mix(in srgb, var(--cat-lip), var(--ink-on-jewel) var(--ink-lift));
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -828,7 +828,7 @@
   padding: 3px 9px 3px 7px;
   border-radius: var(--radius-pill);
   background: var(--brand);
-  color: var(--surface-card);
+  color: var(--ink-on-jewel);
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.2;
@@ -860,7 +860,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: var(--cat-lip);
+  color: color-mix(in srgb, var(--cat-lip), var(--ink-on-jewel) var(--ink-lift));
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.05em;

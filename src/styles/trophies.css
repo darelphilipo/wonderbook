@@ -110,7 +110,7 @@
 }
 
 .days-old__days {
-  color: var(--brand-deep);
+  color: var(--brand-ink);
   font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -728,7 +728,7 @@
 .level-card__number {
   position: relative;
   z-index: 1;
-  color: var(--surface-card);
+  color: var(--ink-on-jewel);
   font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 700;

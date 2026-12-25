@@ -296,7 +296,7 @@
 }
 
 .parents-voice__voice[data-selected='true'] .parents-voice__country {
-  color: var(--brand-deep);
+  color: var(--brand-ink);
 }
 
 .parents-voice__try {
@@ -551,7 +551,7 @@
 
 .parents-reset__warning,
 .parents-reset__error {
-  color: var(--jewel-sounds-lip);
+  color: color-mix(in srgb, var(--jewel-sounds-lip), var(--ink-on-jewel) var(--ink-lift));
   font-weight: 700;
 }
 

@@ -228,12 +228,12 @@ function drawStamp(
   // A light inner ring and a gold line like `.stamps__ring`.
   ctx.save();
   ctx.lineWidth = lightWidth;
-  ctx.strokeStyle = tokenColor('--surface-card', '#fffdf7');
+  ctx.strokeStyle = tokenColor('--paper-well', '#fffdf7');
   ctx.beginPath();
   ctx.arc(cx, cy, photoRadius + lightWidth / 2, 0, Math.PI * 2);
   ctx.stroke();
   ctx.lineWidth = goldWidth;
-  ctx.strokeStyle = tokenColor('--accent-gold', '#d99b26');
+  ctx.strokeStyle = tokenColor('--stamp-ring', '#d99b26');
   ctx.beginPath();
   ctx.arc(cx, cy, radius - goldWidth / 2, 0, Math.PI * 2);
   ctx.stroke();

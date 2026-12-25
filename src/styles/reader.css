@@ -86,7 +86,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--cat-dark);
+  color: color-mix(in srgb, var(--cat-dark), var(--ink-on-jewel) var(--ink-lift));
 }
 
 .reader .reader__title {
@@ -635,6 +635,10 @@
 }
 
 .reader__read-it-check {
+  color: var(--brand-ink-strong);
+}
+
+.reader__read-it-btn .reader__read-it-check {
   color: var(--brand-lip);
 }
 
@@ -757,7 +761,7 @@
   width: 20px;
   height: 20px;
   flex: none;
-  color: var(--brand-lip);
+  color: var(--brand-ink-strong);
 }
 
 /* Story facts are stacked 56px taps; the chosen one keeps a solid ring. */
@@ -1069,7 +1073,7 @@
 
 /* Read-only subject tag: flat ink, no bevel, so only the card presses. */
 .reader__next-badge {
-  color: var(--cat-dark);
+  color: color-mix(in srgb, var(--cat-dark), var(--ink-on-jewel) var(--ink-lift));
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.08em;
