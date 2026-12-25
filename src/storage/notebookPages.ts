@@ -7,6 +7,7 @@
  * notebook, and older data in `wonderbook.notebook.v1` is migrated in (never
  * deleted) on first open.
  */
+import { getItem, setItem } from './localStore';
 export type NotebookPoint = { x: number; y: number };
 
 export type NotebookStroke = {
@@ -287,7 +288,7 @@ export async function clearNotebookPages(): Promise<boolean> {
 
 export function hasMigratedCurrentPage(): boolean {
   try {
-    return window.localStorage.getItem(NOTEBOOK_MIGRATED_KEY) === '1';
+    return getItem(NOTEBOOK_MIGRATED_KEY) === '1';
   } catch {
     return false;
   }
@@ -295,7 +296,7 @@ export function hasMigratedCurrentPage(): boolean {
 
 export function markCurrentPageMigrated(): void {
   try {
-    window.localStorage.setItem(NOTEBOOK_MIGRATED_KEY, '1');
+    setItem(NOTEBOOK_MIGRATED_KEY, '1');
   } catch {
     // Storage blocked: migration simply retries on the next cold start.
   }

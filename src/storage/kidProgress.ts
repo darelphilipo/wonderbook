@@ -7,10 +7,11 @@
  * so T4 can move these records into SQLite without touching content code.
  */
 
+import { getItem, setItem } from './localStore';
 /** Private-mode safe JSON read; returns null when missing or malformed. */
 export function loadStoredJson(key: string): unknown {
   try {
-    const raw = window.localStorage.getItem(key);
+    const raw = getItem(key);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch {
@@ -21,7 +22,7 @@ export function loadStoredJson(key: string): unknown {
 /** Private-mode safe JSON write; returns false when storage is unavailable. */
 export function saveStoredJson(key: string, value: unknown): boolean {
   try {
-    window.localStorage.setItem(key, JSON.stringify(value));
+    setItem(key, JSON.stringify(value));
     return true;
   } catch {
     return false;

@@ -6,6 +6,7 @@
  * this draft into the page list. Keeping the read, compact and write helpers
  * here means only `src/storage/` touches browser storage.
  */
+import { getItem, setItem } from './localStore';
 import {
   isNotebookItem,
   isStamp,
@@ -35,7 +36,7 @@ type Point = NotebookPoint;
 export function readPage(): NotebookPageData {
   const blank: NotebookPageData = { paper: PAPERS[0].value, strokes: [] };
   try {
-    const raw = window.localStorage.getItem(NOTEBOOK_KEY);
+    const raw = getItem(NOTEBOOK_KEY);
     if (!raw) return blank;
     const parsed = JSON.parse(raw) as Partial<NotebookPageData> | null;
     const paper = PAPERS.some((entry) => entry.value === parsed?.paper)
@@ -101,7 +102,7 @@ export function isQuotaError(error: unknown): boolean {
 /** Only a full storage quota should show the save-failed message. */
 export function writePage(page: NotebookPageData): WriteResult {
   try {
-    window.localStorage.setItem(NOTEBOOK_KEY, JSON.stringify(compactPage(page)));
+    setItem(NOTEBOOK_KEY, JSON.stringify(compactPage(page)));
     return 'ok';
   } catch (error) {
     return isQuotaError(error) ? 'full' : 'unavailable';

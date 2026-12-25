@@ -5,6 +5,7 @@
  * wiping a family's chosen reading level or text size. Every access is guarded
  * because private-mode WebViews can throw on localStorage.
  */
+import { getItem, setItem } from './localStore';
 const STORAGE_KEY = 'wonderbook.preferences.v1';
 
 export const READING_LEVELS = ['explorer', 'scholar'] as const;
@@ -46,7 +47,7 @@ export function applyTextSize(textSize: TextSize): void {
 
 export function loadPreferences(): Preferences {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_PREFERENCES };
 
     const parsed = JSON.parse(raw) as Partial<Preferences> | null;
@@ -68,7 +69,7 @@ export function loadPreferences(): Preferences {
 
 export function savePreferences(preferences: Preferences): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+    setItem(STORAGE_KEY, JSON.stringify(preferences));
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }

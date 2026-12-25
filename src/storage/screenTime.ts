@@ -8,6 +8,7 @@
  * (clock set ahead, then fixed) falls back to a fresh today so the timer can
  * never stay stuck.
  */
+import { getItem, setItem } from './localStore';
 import { localDateKey } from './readingLog';
 
 const STORAGE_KEY = 'wonderbook.screentime.v1';
@@ -52,7 +53,7 @@ export function loadScreenTime(now: Date = new Date()): ScreenTimeState {
   };
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = getItem(STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<ScreenTimeState> | null;
     if (!parsed || typeof parsed !== 'object') return fallback;
@@ -100,7 +101,7 @@ export function loadScreenTime(now: Date = new Date()): ScreenTimeState {
 
 export function saveScreenTime(state: ScreenTimeState): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }

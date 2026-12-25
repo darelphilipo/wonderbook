@@ -5,6 +5,7 @@
  * Versioned key so T4 can migrate it into SQLite later. Every access is guarded
  * because private-mode WebViews can throw on localStorage.
  */
+import { getItem, removeItem, setItem } from './localStore';
 const STORAGE_KEY = 'wonderbook.gate.v1';
 
 /** How long the gate rests after too many wrong answers. */
@@ -26,7 +27,7 @@ function isNonNegativeNumber(value: unknown): value is number {
 
 export function loadGateState(): GateState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = getItem(STORAGE_KEY);
     if (!raw) return { ...EMPTY_GATE_STATE };
 
     const parsed = JSON.parse(raw) as Partial<GateState> | null;
@@ -49,7 +50,7 @@ export function loadGateState(): GateState {
 
 export function saveGateState(state: GateState): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }
@@ -57,7 +58,7 @@ export function saveGateState(state: GateState): void {
 
 export function clearGateState(): void {
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    removeItem(STORAGE_KEY);
   } catch {
     // Storage unavailable: nothing to clear.
   }
@@ -110,7 +111,7 @@ function isValidPinRecord(value: unknown): value is PinRecord {
 
 export function loadPinState(): PinRecord | null {
   try {
-    const raw = window.localStorage.getItem(PIN_STORAGE_KEY);
+    const raw = getItem(PIN_STORAGE_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     return isValidPinRecord(parsed) ? parsed : null;
@@ -134,7 +135,7 @@ export async function savePin(pin: string): Promise<boolean> {
     const hash = await hashPin(salt, pin);
     if (!hash) return false;
     const record: PinRecord = { salt, hash };
-    window.localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(record));
+    setItem(PIN_STORAGE_KEY, JSON.stringify(record));
     return true;
   } catch {
     return false;
@@ -160,7 +161,7 @@ export async function verifyPin(pin: string): Promise<boolean> {
 
 export function clearPin(): void {
   try {
-    window.localStorage.removeItem(PIN_STORAGE_KEY);
+    removeItem(PIN_STORAGE_KEY);
   } catch {
     // Storage unavailable: nothing to clear.
   }

@@ -6,6 +6,7 @@
  * `default` profile today while keeping the shape ready for sibling profiles.
  * Versioned localStorage key so T4 can migrate it into SQLite later.
  */
+import { getItem, setItem } from './localStore';
 const STORAGE_KEY = 'wonderbook.readinglog.v1';
 
 /**
@@ -65,7 +66,7 @@ function emptyLog(): ReadingLog {
 
 export function loadReadingLog(): ReadingLog {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = getItem(STORAGE_KEY);
     if (!raw) return emptyLog();
     const parsed = JSON.parse(raw) as Partial<ReadingLog> | null;
     if (!parsed || typeof parsed !== 'object') return emptyLog();
@@ -96,7 +97,7 @@ export function loadReadingLog(): ReadingLog {
 
 function saveReadingLog(log: ReadingLog): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(log));
+    setItem(STORAGE_KEY, JSON.stringify(log));
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }
@@ -128,7 +129,7 @@ function cleanDayKeys(values: unknown[]): string[] {
 function saveExploreDays(days: string[]): void {
   try {
     const store: DaysStore = { version: 1, days };
-    window.localStorage.setItem(DAYS_KEY, JSON.stringify(store));
+    setItem(DAYS_KEY, JSON.stringify(store));
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }
@@ -150,7 +151,7 @@ function readingLogDayKeys(): string[] {
  */
 export function loadExploreDays(): string[] {
   try {
-    const raw = window.localStorage.getItem(DAYS_KEY);
+    const raw = getItem(DAYS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<DaysStore> | null;
       if (parsed && typeof parsed === 'object' && Array.isArray(parsed.days)) {
@@ -223,7 +224,7 @@ function readTodayStore(now: Date): TodayWins {
   const today = localDateKey(now);
   const empty: TodayWins = { day: today, storyIds: [], starIds: [] };
   try {
-    const raw = window.localStorage.getItem(TODAY_KEY);
+    const raw = getItem(TODAY_KEY);
     if (!raw) return empty;
     const parsed = JSON.parse(raw) as Partial<TodayStore> | null;
     if (!parsed || typeof parsed !== 'object' || parsed.day !== today) {
@@ -262,7 +263,7 @@ function recordTodayId(
   };
   try {
     const store: TodayStore = { version: 1, ...next };
-    window.localStorage.setItem(TODAY_KEY, JSON.stringify(store));
+    setItem(TODAY_KEY, JSON.stringify(store));
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }

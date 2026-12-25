@@ -6,6 +6,7 @@
  * (T5b-3) can read it later without touching the setup preferences record.
  * Every access is guarded because private-mode WebViews can throw.
  */
+import { getItem, setItem } from './localStore';
 const STORAGE_KEY = 'wonderbook.sound.v1';
 
 export type SoundState = 'on' | 'off';
@@ -23,7 +24,7 @@ let cachedMuted: boolean | null = null;
 
 function readStoredMuted(): boolean {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'off';
+    return getItem(STORAGE_KEY) === 'off';
   } catch {
     return false;
   }
@@ -38,7 +39,7 @@ export function loadSoundMuted(): boolean {
 export function saveSoundMuted(muted: boolean): void {
   cachedMuted = muted;
   try {
-    window.localStorage.setItem(STORAGE_KEY, muted ? 'off' : 'on');
+    setItem(STORAGE_KEY, muted ? 'off' : 'on');
   } catch {
     // Storage unavailable: keep this session usable, just don't persist.
   }

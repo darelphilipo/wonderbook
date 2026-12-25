@@ -5,6 +5,7 @@
  * WebView storage keeps every valid card and never blocks a fresh start.
  * T4 will migrate this same record into SQLite without wiping saved cards.
  */
+import { getItem, setItem } from './localStore';
 export const NOTEBOOK_CARDS_KEY = 'wonderbook.cards.v1';
 
 /** T-FIX48: a kid's whole card collection stays; new cards wait at the cap. */
@@ -107,7 +108,7 @@ function normalizeCard(value: unknown): NotebookCard | null {
 /** Read valid locally saved cards; a corrupt value falls back to an empty list. */
 export function loadNotebookCards(): NotebookCard[] {
   try {
-    const raw = window.localStorage.getItem(NOTEBOOK_CARDS_KEY);
+    const raw = getItem(NOTEBOOK_CARDS_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     // Accept both the current `{ version, cards }` shape and a bare list so
@@ -132,7 +133,7 @@ export function saveNotebookCards(cards: NotebookCard[]): boolean {
     .filter((card): card is NotebookCard => card !== null);
   const store: CardStore = { version: 1, cards: clean };
   try {
-    window.localStorage.setItem(NOTEBOOK_CARDS_KEY, JSON.stringify(store));
+    setItem(NOTEBOOK_CARDS_KEY, JSON.stringify(store));
     return true;
   } catch {
     return false;

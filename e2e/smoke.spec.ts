@@ -1009,12 +1009,26 @@ test.describe('WonderBook app shell', () => {
     const offenders: string[] = [];
     for (const file of files) {
       const relative = file.slice(srcDir.length + 1).replaceAll('\\', '/');
-      if (relative.startsWith('storage/')) continue;
       const source = readFileSync(file, 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/(^|[^:])\/\/.*$/gm, '$1');
-      if (/\b(localStorage|indexedDB)\b/.test(source)) {
+      if (
+        !relative.startsWith('storage/') &&
+        /\b(localStorage|indexedDB)\b/.test(source)
+      ) {
         offenders.push(relative);
+      }
+      if (
+        relative !== 'storage/localStore.ts' &&
+        /window\.localStorage\b/.test(source)
+      ) {
+        offenders.push(`${relative}: window.localStorage`);
+      }
+      if (
+        relative !== 'storage/notebookPages.ts' &&
+        /\bindexedDB\b/.test(source)
+      ) {
+        offenders.push(`${relative}: indexedDB`);
       }
     }
     expect(offenders).toEqual([]);

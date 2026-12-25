@@ -6,9 +6,7 @@
  * Unrelated keys stay untouched.
  */
 import { clearNotebookPages } from './notebookPages';
-
-/** Every saved WonderBook key uses this prefix; unrelated keys stay untouched. */
-const LOCAL_DATA_PREFIX = 'wonderbook.';
+import { removeItem, savedKeys } from './localStore';
 
 /**
  * Removes every locally saved WonderBook record. Clears saved drawings first
@@ -20,12 +18,7 @@ const LOCAL_DATA_PREFIX = 'wonderbook.';
 export async function clearAllWonderBookData(): Promise<boolean> {
   if (!(await clearNotebookPages())) return false;
   try {
-    const keys: string[] = [];
-    for (let i = 0; i < window.localStorage.length; i += 1) {
-      const key = window.localStorage.key(i);
-      if (key !== null && key.startsWith(LOCAL_DATA_PREFIX)) keys.push(key);
-    }
-    for (const key of keys) window.localStorage.removeItem(key);
+    for (const key of savedKeys()) removeItem(key);
   } catch {
     return false;
   }
