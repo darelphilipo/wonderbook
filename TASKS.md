@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-ARCH11:** Split `ParentsGate.tsx` (756 lines) by moving the attribution and privacy modal sections into a small shared component file; copy, data attributes and Back behavior unchanged.
 - [ ] **T15 [research]:** Build **Interactive Solar System Orrery** (Space Pack centerpiece, 100% offline SVG/Canvas): animated orbiting planets with Play/Pause and speed toggle; tapping any planet opens its NASA photo, structured stats (e.g. Earths-inside scale), and full WonderBook story (Phone + Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
 
 ## Waiting for P1 (Do Not Pick)
@@ -33,6 +32,7 @@
 
 ## Done
 
+- [x] **T-ARCH11:** Moved attribution and privacy sections and dialogs into shared `ParentsNotices.tsx`; copy, data attributes and Back unchanged; build and dual-viewport tests pass.
 - [x] **T13b:** Parents' Corner on Android now shows a Rate WonderBook section whose Open Google Play button opens the Play Store page, with no in-app review pop-up and no Kid Mode prompt; dual-viewport tests pass.
 - [x] **T11:** Parents' Corner Read Myself Only toggle hides story Read Aloud controls for that reader and saves the choice; dual-viewport tests pass.
 - [x] **T10a-3:** Parents' Corner Readers panel adds, edits and deletes up to 4 readers with two-tap delete, active-reader guard and reader-named settings/log; phone/tablet tests pass.

@@ -29,7 +29,7 @@
   - `notebook.v1` flag; drawings IndexedDB (600px, max 200); `cards.v1` Fact Cards (max 300); full refuses, no trim.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: log, days, timer, Explore, today's.
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON.
-- **Storage & readers:** `localStore.ts` door, per reader (`profiles.ts`, `p2~`); `savedCopy.ts` SQLite copy; 2+ readers: picture switch popup, gated `ReadersPanel` adds/edits/deletes (2 taps) up to 4, active locked.
+- **Storage & readers:** `localStore.ts` door, per reader (`profiles.ts`, `p2~`); SQLite copy; 2+ readers switch; gated `ReadersPanel` (max 4, 2-tap delete).
 - **Overlays & Back (`useOverlayHistory`, `Modal`):** Back/layer; trap/Escape/inert; title X; stale PIN cut.
 - **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close; no remount.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
@@ -47,7 +47,7 @@
 - **My saves:** dated cards; 1 col phone/2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke on top, replays on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset.
-- **Parents' panels:** lazy `ReadersPanel`, `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, lazy `VoicePanel`, `CreditsPanel`.
+- **Parents' panels:** lazy `ReadersPanel`, `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `VoicePanel`, `CreditsPanel`; `ParentsNotices` dialogs.
 - **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; needs cross-shelf link.
 - **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no early repeats, Back first.

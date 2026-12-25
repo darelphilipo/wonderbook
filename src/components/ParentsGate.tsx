@@ -26,6 +26,7 @@ import {
   type GateMode,
 } from './ParentGateForm';
 import { ParentPinPanel } from './ParentPinPanel';
+import { ParentsNotices } from './ParentsNotices';
 import { RatePanel } from './RatePanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ScreenTimePanel } from './ScreenTimePanel';
@@ -161,8 +162,6 @@ export function ParentsGate({
   const [unlocked, setUnlocked] = useState(false);
   const [resetArmed, setResetArmed] = useState(false);
   const [resetError, setResetError] = useState(false);
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [attributionOpen, setAttributionOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const keepDataRef = useRef<HTMLButtonElement>(null);
   const verifyingRef = useRef(false);
@@ -219,26 +218,6 @@ export function ParentsGate({
     playSound('tap');
     void hapticTap();
     setResetArmed(false);
-  };
-
-  const openPrivacy = () => {
-    playSound('tap');
-    void hapticTap();
-    setPrivacyOpen(true);
-  };
-
-  const closePrivacy = () => {
-    setPrivacyOpen(false);
-  };
-
-  const openAttribution = () => {
-    playSound('tap');
-    void hapticTap();
-    setAttributionOpen(true);
-  };
-
-  const closeAttribution = () => {
-    setAttributionOpen(false);
   };
 
   const confirmReset = async () => {
@@ -554,119 +533,7 @@ export function ParentsGate({
               </Suspense>
             </ErrorBoundary>
 
-            <section
-              className="parents-attribution"
-              data-parents-attribution
-              aria-labelledby="parents-attribution-heading"
-            >
-              <h3
-                className="parents-attribution__title"
-                id="parents-attribution-heading"
-              >
-                {copy.parents.attributionTitle}
-              </h3>
-              <p className="parents-attribution__body">
-                {copy.parents.attributionBody}
-              </p>
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost parents-attribution__button"
-                data-parents-attribution-button
-                aria-haspopup="dialog"
-                onClick={openAttribution}
-              >
-                {copy.parents.attributionButton}
-              </button>
-            </section>
-
-            {attributionOpen && (
-              <Modal
-                variant="dialog"
-                labelledBy="parents-attribution-title"
-                describedBy="parents-attribution-subtitle"
-                onClose={closeAttribution}
-                panelClassName="parents-attribution__panel"
-              >
-                <p className="overlay__eyebrow">{copy.parents.eyebrow}</p>
-                <h2 className="overlay__title" id="parents-attribution-title">
-                  {copy.parents.attributionTitle}
-                </h2>
-                <p
-                  className="overlay__subtitle"
-                  id="parents-attribution-subtitle"
-                >
-                  {copy.parents.attributionIntro}
-                </p>
-                <div
-                  className="parents-attribution__groups"
-                  data-parents-attribution-groups
-                >
-                  {copy.parents.attributionGroups.map((group) => (
-                    <section
-                      key={group.title}
-                      className="parents-attribution__group"
-                      data-attribution-group={group.title}
-                    >
-                      <h3 className="parents-attribution__group-title">
-                        {group.title}
-                      </h3>
-                      <ul className="parents-attribution__points">
-                        {group.points.map((point) => (
-                          <li key={point} className="parents-attribution__point">
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </Modal>
-            )}
-
-            <section
-              className="parents-privacy"
-              data-parents-privacy
-              aria-labelledby="parents-privacy-heading"
-            >
-              <h3 className="parents-privacy__title" id="parents-privacy-heading">
-                {copy.parents.privacyTitle}
-              </h3>
-              <p className="parents-privacy__body">{copy.parents.privacyBody}</p>
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost parents-privacy__button"
-                data-parents-privacy-button
-                aria-haspopup="dialog"
-                onClick={openPrivacy}
-              >
-                {copy.parents.privacyButton}
-              </button>
-            </section>
-
-            {privacyOpen && (
-              <Modal
-                variant="dialog"
-                labelledBy="parents-privacy-title"
-                describedBy="parents-privacy-subtitle"
-                onClose={closePrivacy}
-                panelClassName="parents-privacy__panel"
-              >
-                <p className="overlay__eyebrow">{copy.parents.eyebrow}</p>
-                <h2 className="overlay__title" id="parents-privacy-title">
-                  {copy.parents.privacyTitle}
-                </h2>
-                <p className="overlay__subtitle" id="parents-privacy-subtitle">
-                  {copy.parents.privacyIntro}
-                </p>
-                <ul className="parents-privacy__points" data-parents-privacy-points>
-                  {copy.parents.privacyPoints.map((point) => (
-                    <li key={point} className="parents-privacy__point">
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </Modal>
-            )}
+            <ParentsNotices />
 
             {canRateApp() && <RatePanel />}
 
