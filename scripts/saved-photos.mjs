@@ -38,6 +38,8 @@ export function topicStems(topic) {
 }
 
 export function isOnTopic(page, stems) {
+  // From a Commons category chosen by hand for this topic.
+  if (page.fits) return true;
   const meta = page.imageinfo?.[0]?.extmetadata ?? {};
   const words = wordsOf(
     `${page.title} ${meta.ImageDescription?.value ?? ''} ${meta.Categories?.value ?? ''}`,

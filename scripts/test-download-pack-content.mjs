@@ -32,6 +32,8 @@ const topics = [
   topic('gone', 'Missing page'),
   topic('list', 'Meanings'),
 ];
+// Page 6 has two categories, and one of them does not exist.
+topics[6].commons = ['Wrong name', 'Real'];
 fs.mkdirSync(path.join(root, 'content'));
 fs.writeFileSync(
   path.join(root, 'content', 'expansion-topics.json'),
@@ -68,7 +70,12 @@ globalThis.fetch = async (url) => {
   if (calls === failAt) return { ok: false, status: 404, headers: new Headers() };
   const params = url.searchParams;
   let pages;
-  if (params.get('generator') === 'search') {
+  if (params.get('generator') === 'categorymembers') {
+    pages =
+      params.get('gcmtitle') === 'Category:Real'
+        ? Array.from({ length: 9 }, (_, n) => photo(`File:Real ${n}.jpg`, 'CC0'))
+        : undefined;
+  } else if (params.get('generator') === 'search') {
     searches += 1;
     if (searchBusy) {
       return {
@@ -127,7 +134,8 @@ assert.ok(kept >= 10, `kept ${kept}`);
 failAt = 0;
 // A busy search costs only the topics that need it, and is asked just once.
 const busy = await downloadPack(quiet);
-assert.equal(busy.ready, 11);
+assert.equal(busy.ready, 12);
+assert.ok(busy.problems.some((line) => line.includes('Category:Wrong name')));
 assert.equal(searches, 1);
 assert.ok(busy.problems.some((line) => line.startsWith('t5: only 0 fitting photos')));
 searchBusy = false;
@@ -155,6 +163,9 @@ assert.ok(!fs.readdirSync(file('sources')).some((name) => name.endsWith('.part')
 // Finished topics are never asked for again.
 const before = calls;
 await downloadPack(quiet);
+const six = JSON.parse(fs.readFileSync(file('photo-lists', 't6.json'), 'utf8'));
+assert.equal(six.searches['t6 photo'][0].title, 'File:Real 0.jpg');
+assert.equal(six.searches['t6 photo'].filter((page) => page.fits).length, 9);
 assert.ok(calls - before <= 8, `asked ${calls - before} times`);
 
 // Every page gets a fair share, and short pages leave their room to long ones.

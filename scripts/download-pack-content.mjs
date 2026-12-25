@@ -6,7 +6,8 @@
  *   node scripts/download-pack-content.mjs
  *
  * Needs only Node, so it also runs in Termux on a phone, with no npm install.
- * Photos come from the topic's own Wikipedia pages first, and from the photo
+ * Photos come from hand-picked Commons categories and the topic's own
+ * Wikipedia pages first, and from the photo
  * search only when those have too few, because that search is often too busy.
  * It asks for many pages in one request, sends one request at a time, saves
  * each topic as soon as it is ready and skips what is already saved, so after
@@ -205,6 +206,31 @@ async function pagePhotos(titles) {
   return slimPhotos(pages).map((page, index) => ({ ...page, index: index + 1 }));
 }
 
+/** Photos from Commons categories named in expansion-topics.json. No search. */
+async function categoryPhotos(names, problems) {
+  const pages = [];
+  for (const name of names) {
+    const data = await apiGet(
+      'commons',
+      {
+        action: 'query',
+        generator: 'categorymembers',
+        gcmtitle: `Category:${name}`,
+        gcmtype: 'file',
+        gcmlimit: String(FILES_PER_REQUEST),
+        prop: 'imageinfo',
+        iiprop: 'url|extmetadata|size|mime',
+        iiurlwidth: PHOTO_WIDTH,
+      },
+      'pack-category',
+    );
+    const found = slimPhotos(data?.query?.pages ?? []);
+    if (found.length === 0) problems.push(`no usable photos in "Category:${name}"`);
+    pages.push(...found);
+  }
+  return pages.map((page) => ({ ...page, fits: true }));
+}
+
 async function searchPhotos(query) {
   const data = await apiGet(
     'commons',
@@ -270,7 +296,9 @@ export async function downloadPack({ root = ROOT, log = console.log } = {}) {
   const isThin = (topic) => {
     const saved = JSON.parse(fs.readFileSync(photoFile(topic.id), 'utf8'));
     const photos = Object.values(saved.searches).flat();
-    return !saved.searched && fitting(topic, photos) < FEW_PHOTOS;
+    if (saved.searched) return false;
+    if (topic.commons && !saved.categories) return true;
+    return fitting(topic, photos) < FEW_PHOTOS;
   };
   const needPhotos = topics.filter(
     (topic) => !fs.existsSync(photoFile(topic.id)) || isThin(topic),
@@ -278,14 +306,17 @@ export async function downloadPack({ root = ROOT, log = console.log } = {}) {
   log(`Photo lists: ${topics.length - needPhotos.length} saved, ${needPhotos.length} to go.`);
   let searchIsBusy = false;
   for (const [index, topic] of needPhotos.entries()) {
-    const photos = await pagePhotos(topic.en_wiki);
+    const seen = new Set();
+    const photos = [
+      ...(await categoryPhotos(topic.commons ?? [], problems)),
+      ...(await pagePhotos(topic.en_wiki)),
+    ].filter((page) => !seen.has(page.title) && seen.add(page.title));
     const few = fitting(topic, photos) < FEW_PHOTOS;
     let searched = false;
     if (few && !searchIsBusy) {
       try {
-        const have = new Set(photos.map((page) => page.title));
         const found = await searchPhotos(topic.media_query);
-        photos.push(...found.filter((page) => !have.has(page.title)));
+        photos.push(...found.filter((page) => !seen.has(page.title)));
         searched = true;
       } catch (error) {
         if (!/too-busy/.test(error.message)) throw error;
@@ -293,12 +324,13 @@ export async function downloadPack({ root = ROOT, log = console.log } = {}) {
         log('Photo search is busy, so it is skipped for now.');
       }
     }
-    if (photos.length === 0 || (few && !searched)) {
+    if (few && !searched) {
       problems.push(`${topic.id}: only ${fitting(topic, photos)} fitting photos, needs the search`);
-    } else {
+    }
+    if (photos.length > 0) {
       write(
         photoFile(topic.id),
-        `${JSON.stringify({ id: topic.id, searched, searches: { [topic.media_query]: photos } })}\n`,
+        `${JSON.stringify({ id: topic.id, categories: Boolean(topic.commons), searched, searches: { [topic.media_query]: photos } })}\n`,
       );
     }
     if ((index + 1) % 10 === 0 || index + 1 === needPhotos.length) {
