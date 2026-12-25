@@ -105,8 +105,14 @@ export function NotebookBoard({
       </div>
 
       <div
-        className="notebook__stage"
-        style={{ '--paper': page.paper } as CSSProperties}
+        className={
+          strokeCount > 0 && page.shape
+            ? 'notebook__stage notebook__stage--shaped'
+            : 'notebook__stage'
+        }
+        style={
+          { '--paper': page.paper, '--page-shape': page.shape } as CSSProperties
+        }
       >
         <canvas
           ref={canvasRef}

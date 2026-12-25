@@ -10,6 +10,7 @@ import { getItem, setItem } from './localStore';
 import {
   isNotebookItem,
   isStamp,
+  pageShape,
   type NotebookPageData,
   type NotebookPoint,
 } from './notebookPages';
@@ -45,7 +46,7 @@ export function readPage(): NotebookPageData {
     const strokes = Array.isArray(parsed?.strokes)
       ? parsed!.strokes.filter(isNotebookItem)
       : [];
-    return { paper, strokes };
+    return { paper, strokes, ...pageShape(parsed?.shape) };
   } catch {
     return blank;
   }
@@ -59,6 +60,7 @@ function roundPoint(value: number): number {
 /** Round saved points and drop near-duplicate ones without capping strokes. */
 export function compactPage(page: NotebookPageData): NotebookPageData {
   return {
+    ...pageShape(page.shape),
     paper: page.paper,
     strokes: page.strokes.map((item) => {
       if (isStamp(item)) {

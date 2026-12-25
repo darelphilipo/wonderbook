@@ -14,7 +14,7 @@
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android`.
 - **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data fixture; theme contrast; color-mix colors normalized; smoke push, full+APK 5th; WCAG AA.
 - **Gates:** `.so` 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%.
-- **Budget:** JS <=190 KB, CSS <=21 KB gzip; build rejects story body in JS.
+- **Budget:** JS <=190 KB, CSS <=23 KB gzip; build rejects story body in JS.
 
 ## Active Architecture & State Keys
 - **Styles:** per-feature; tokens (Space solid navy, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.

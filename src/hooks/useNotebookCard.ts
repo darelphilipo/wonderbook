@@ -78,6 +78,7 @@ export function useNotebookCard({
     const result = await saveNotebookPage({
       paper: snapshot.paper,
       strokes: snapshot.strokes,
+      shape: snapshot.shape,
       thumbnail: cardPreview,
     });
     if (result.page) return { pageId: result.page.id };

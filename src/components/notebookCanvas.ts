@@ -43,6 +43,24 @@ export function stampAtPoint(
   return { stamp: stampId, x, y, size: kind };
 }
 
+/**
+ * T-FIX66: add one item. The first one fixes the page shape, and later ones
+ * keep it, so the drawing looks the same after the screen turns.
+ */
+export function addToPage(
+  page: Page,
+  item: NotebookItem,
+  width: number,
+  height: number,
+): Page {
+  const kept = page.strokes.length > 0 ? page.shape : undefined;
+  return {
+    ...page,
+    shape: kept ?? Math.round((width / height) * 10000) / 10000,
+    strokes: [...page.strokes, item],
+  };
+}
+
 const STORY_BY_ID = new Map(
   STARTER_ARTICLES.map((article) => [article.id, article]),
 );
@@ -198,8 +216,13 @@ function drawStamp(
   const goldWidth = Math.max(1.5, diameter * 0.028);
   const lightWidth = Math.max(2, diameter * 0.04);
   const photoRadius = Math.max(1, radius - goldWidth - lightWidth);
-  const cx = stamp.x * width;
-  const cy = stamp.y * height;
+  // T-FIX66: an older page may open in a flatter shape; keep the whole stamp in.
+  const inside = (at: number, length: number) =>
+    diameter >= length
+      ? length / 2
+      : Math.min(length - radius, Math.max(radius, at));
+  const cx = inside(stamp.x * width, width);
+  const cy = inside(stamp.y * height, height);
   const sourceWidth = image.naturalWidth || image.width;
   const sourceHeight = image.naturalHeight || image.height;
   if (sourceWidth <= 0 || sourceHeight <= 0) return;

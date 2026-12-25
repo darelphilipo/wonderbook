@@ -38,11 +38,14 @@ export function useNotebookCanvas(page: Page) {
 
     const measure = () => {
       const rect = canvas.getBoundingClientRect();
+      // T-FIX66: whole pixels, so a page that keeps its shape paints the same
+      // picture before and after a reload.
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
       setSize((prev) =>
-        Math.abs(prev.width - rect.width) < 1 &&
-        Math.abs(prev.height - rect.height) < 1
+        Math.abs(prev.width - width) < 1 && Math.abs(prev.height - height) < 1
           ? prev
-          : { width: rect.width, height: rect.height },
+          : { width, height },
       );
     };
 

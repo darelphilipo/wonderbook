@@ -30,6 +30,7 @@ import { useNotebookCard } from '../hooks/useNotebookCard';
 import { useSavedNotice } from '../hooks/useSavedNotice';
 import {
   drawStroke,
+  addToPage,
   makeThumbnail,
   preloadPagePictures,
   SKETCH_INK,
@@ -205,6 +206,7 @@ export function FieldNotebook({
         return saveNotebookPage({
           paper: snapshot.paper,
           strokes: snapshot.strokes,
+          shape: snapshot.shape,
           thumbnail,
         });
       })
@@ -261,10 +263,7 @@ export function FieldNotebook({
         points: [point],
       };
       setRedoStack([]);
-      setPage((prev) => ({
-        ...prev,
-        strokes: [...prev.strokes, fillStroke],
-      }));
+      setPage((prev) => addToPage(prev, fillStroke, size.width, size.height));
       return;
     }
 
@@ -280,10 +279,7 @@ export function FieldNotebook({
         size.height,
       );
       setRedoStack([]);
-      setPage((prev) => ({
-        ...prev,
-        strokes: [...prev.strokes, stamp],
-      }));
+      setPage((prev) => addToPage(prev, stamp, size.width, size.height));
       return;
     }
 
@@ -357,10 +353,7 @@ export function FieldNotebook({
       // Capture was never taken; nothing to release.
     }
     setRedoStack([]);
-    setPage((prev) => ({
-      ...prev,
-      strokes: [...prev.strokes, draft],
-    }));
+    setPage((prev) => addToPage(prev, draft, size.width, size.height));
   };
 
   const pickColor = (value: string) => {
@@ -425,7 +418,7 @@ export function FieldNotebook({
     void hapticTap();
     const restored = redoStack[redoStack.length - 1];
     setRedoStack((prev) => prev.slice(0, -1));
-    setPage((prev) => ({ ...prev, strokes: [...prev.strokes, restored] }));
+    setPage((prev) => addToPage(prev, restored, size.width, size.height));
   };
 
   /** Save what is on the canvas as its own page; New page and Keep drawing share this. */
@@ -439,6 +432,7 @@ export function FieldNotebook({
     return saveNotebookPage({
       paper: snapshot.paper,
       strokes: snapshot.strokes,
+      shape: snapshot.shape,
       thumbnail,
     });
   }, [size.height, size.width]);
@@ -493,6 +487,7 @@ export function FieldNotebook({
         const result = writePage({
           paper: saved.paper,
           strokes: saved.strokes,
+          shape: saved.shape,
         });
         if (result !== 'ok') {
           // T-FIX63: a failed save removes the copy just made so retries leave
@@ -511,7 +506,11 @@ export function FieldNotebook({
         if (!usedByCard) await removeNotebookPage(saved.id);
 
         setRedoStack([]);
-        setPage({ paper: saved.paper, strokes: saved.strokes });
+        setPage({
+          paper: saved.paper,
+          strokes: saved.strokes,
+          shape: saved.shape,
+        });
         setSaveState('saved');
         setEntriesOpen(false);
         if (savedCurrent) onProgressChange?.();

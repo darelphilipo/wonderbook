@@ -202,6 +202,26 @@
   height: var(--icon-lg);
 }
 
+/* T-FIX66: header buttons end above the brass line. Their lip is 2px and
+   there is no soft shadow, so nothing hangs over the page below. */
+.topbar .topbar__actions > button {
+  box-shadow: 0 2px 0 var(--header-lip, var(--jewel-brass-lip));
+}
+
+.topbar .topbar__actions > .sound-toggle {
+  --header-lip: var(--sound-brass-lip);
+}
+
+.topbar .topbar__actions > .sound-toggle[data-sound-state='muted'],
+.topbar .topbar__actions > .parents-trigger {
+  --header-lip: rgba(0, 0, 0, 0.28);
+}
+
+.topbar .topbar__actions > button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
 /* ---------- Content & panels ---------- */
 
 .content {

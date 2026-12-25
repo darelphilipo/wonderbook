@@ -2084,8 +2084,13 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       labelYs.push(labelBox!.y);
     }
 
-    // Labels read Color, Size, Tools, Paper, Stamps from top to bottom.
-    expect(labelYs).toEqual([...labelYs].sort((a, b) => a - b));
+    // Labels read Color, Size, Tools, Paper from top to bottom.
+    const mainYs = labelYs.slice(0, 4);
+    expect(mainYs).toEqual([...mainYs].sort((a, b) => a - b));
+    if (testInfo.project.name === 'tablet') {
+      // T-FIX66: Stamps sits beside Tools, so the rail fits short tablets.
+      expect(labelYs[4]).toBe(labelYs[2]);
+    }
     if (testInfo.project.name === 'phone') {
       // Size and Tools share one row on phone to keep the rail compact.
       expect(labelYs[2]).toBe(labelYs[1]);

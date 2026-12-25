@@ -31,7 +31,20 @@ export type NotebookItem = NotebookStroke | NotebookStamp;
 export type NotebookPageData = {
   paper: string;
   strokes: NotebookItem[];
+  /**
+   * T-FIX66: page width divided by height when the drawing started. A drawing
+   * keeps this shape on every screen, so turning a tablet never stretches or
+   * cuts it. Missing on older pages, which use the shape of the screen.
+   */
+  shape?: number;
 };
+
+/** A saved page shape, or nothing when it is missing or makes no sense. */
+export function pageShape(value: unknown): { shape?: number } {
+  return typeof value === 'number' && value >= 0.3 && value <= 4
+    ? { shape: value }
+    : {};
+}
 
 export type SavedNotebookPage = NotebookPageData & {
   id: string;
@@ -125,7 +138,14 @@ export function normalizePage(value: unknown): SavedNotebookPage | null {
     : [];
   const thumbnail =
     typeof value.thumbnail === 'string' ? value.thumbnail : '';
-  return { id, createdAt, paper, strokes, thumbnail };
+  return {
+    id,
+    createdAt,
+    paper,
+    strokes,
+    thumbnail,
+    ...pageShape(value.shape),
+  };
 }
 
 export type NotebookPageChange = {
@@ -258,6 +278,7 @@ export async function saveNotebookPage(input: {
   paper: string;
   strokes: NotebookItem[];
   thumbnail: string;
+  shape?: number;
   createdAt?: number;
 }): Promise<SaveNotebookPageResult> {
   try {
@@ -273,6 +294,7 @@ export async function saveNotebookPage(input: {
       paper: input.paper,
       strokes: input.strokes,
       thumbnail: input.thumbnail,
+      ...pageShape(input.shape),
     };
 
     let full = false;

@@ -7,6 +7,8 @@
 }
 
 .notebook__board {
+  --page-height: clamp(260px, 35vh, 460px);
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* T-FIX60: on phones Undo + New page sit right above the page, then the
@@ -41,9 +43,28 @@
   /* T-FIX60: the phone page is shorter so the action row, page, colors and
      sizes and tools all clear the bottom bar on a 390x844 screen, and the
      paper row stays clear of the saved note pinned above the bar. */
-  height: clamp(260px, 35vh, 460px);
+  height: var(--page-height);
   cursor: crosshair;
   touch-action: none;
+}
+
+/* T-FIX66: a drawing keeps the shape it was started in. The page shrinks to
+   fit the space and sits in the middle, so nothing is stretched or cut. */
+.notebook__stage--shaped {
+  justify-self: center;
+  width: min(100%, calc(var(--page-height) * var(--page-shape) + 4px));
+}
+
+.notebook__stage--shaped .notebook__canvas {
+  height: auto;
+  aspect-ratio: var(--page-shape);
+}
+
+/* An upright tablet has spare room under the tools, so the page is taller. */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 900px) {
+  .notebook__board {
+    --page-height: 42vh;
+  }
 }
 
 .notebook__hint {
@@ -855,6 +876,16 @@
 
 @media (min-width: 900px) {
   .notebook__board {
+    /* Fill the rest of the tablet screen under the topbar, leaving room for
+       the status line, board gap/border and content padding. */
+    --page-height: max(
+      420px,
+      calc(
+        100dvh - var(--topbar-height) - 30px - 24px - 21px - 8px - 4px -
+          var(--wb-safe-bottom)
+      )
+    );
+
     /* Room for four paper tiles in one row without a lone wrap. */
     grid-template-columns: 260px minmax(0, 1fr);
     grid-template-areas:
@@ -872,10 +903,26 @@
     min-width: 0;
   }
 
+  /* T-FIX66: Stamps sits beside the two Tools, so the whole rail fits on a
+     700px tall tablet screen without scrolling. */
   .notebook__rail {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px 6px;
+  }
+
+  .notebook__rail > .notebook__field {
+    grid-column: 1 / -1;
+  }
+
+  .notebook__rail > .notebook__field:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .notebook__rail > .notebook__field:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
   }
 
   .notebook__group {
@@ -913,19 +960,9 @@
 
   .notebook__stage {
     display: flex;
+    align-self: start;
   }
 
-  .notebook__canvas {
-    /* Fill the rest of the tablet screen under the topbar, leaving room for
-       the status line, board gap/border and content padding. */
-    height: max(
-      420px,
-      calc(
-        100dvh - var(--topbar-height) - 30px - 24px - 21px - 8px - 4px -
-          var(--wb-safe-bottom)
-      )
-    );
-  }
 
   .drawing-viewer__actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1012,4 +1049,20 @@
 .notebook__stamps-empty .stamps__hint {
   color: var(--ink-secondary);
   font-size: var(--text-base);
+}
+
+/* T-FIX66: short tablets (about 680px tall) trim the page edges so the last
+   row of buttons is on screen without scrolling. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .content:has(.notebook) {
+    padding-top: 14px;
+    padding-bottom: calc(10px + var(--wb-safe-bottom));
+  }
+
+  .notebook__board {
+    --page-height: max(
+      420px,
+      calc(100dvh - var(--topbar-height) - 57px - var(--wb-safe-bottom))
+    );
+  }
 }
