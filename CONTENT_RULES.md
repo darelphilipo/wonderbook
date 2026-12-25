@@ -36,7 +36,7 @@ This document is the build-time contract for `T14a` (Starter Pack, at least 15 s
 | `chunk_headings` | Both | 3 headings, 2–4 words each | Grade 2–4 | Exactly 3 short headings (for example `What is it?`, `How does it work?`, `Wow!`); `body` and `scholarBody` each split into 3 paragraphs by a blank line, one per heading. |
 | `size_it_up` | Both | 1 sentence (8–20 words) | Grade 2–5 | A true comparison with something a kid knows, or a fun loose fact about time or age. Check the math (a baby elephant is not as heavy as a small car). Say `parked in a row` for buses, never `stacked`. No Latin species names. |
 | `weird_but_true` | Both | 1 sentence (10–25 words) | Grade 3–6 | The most surprising true fact in the source. |
-| `guess` | Both | 1 question, 3 choices, 1 answer | Grade 3–6 | `{ question, choices: [3 strings], answer }`, asked before reading; the answer is in `body`. |
+| `guess` | Both | 1 question, 3 choices, 1 answer | Grade 3–6 | `{ question, choices: [3 strings], answer }`, the answer is in `body`. **Do not write one for new stories**: the app does not show it. Older stories keep theirs, and it is still checked when present. |
 
 **Story part notes:**
 - Write every `hook` as a question (`Why does a shark never stop swimming?`), because Keep exploring cards only show questions. The answer is in `body`, and it is not the same question as `guess` or `quiz`.

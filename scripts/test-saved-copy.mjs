@@ -49,6 +49,7 @@ function createDb(initialRows = []) {
     failQuery: false,
     failSet: false,
     failSetOnce: false,
+    failId: '',
     delayQueryMs: 0,
     delaySetMs: 0,
     query: async (statement, values = []) => {
@@ -91,6 +92,9 @@ function createDb(initialRows = []) {
     executeSet: async (set, transaction) => {
       db.calls.push({ type: 'executeSet', set, transaction });
       if (db.delaySetMs > 0) await sleep(db.delaySetMs);
+      if (db.failId && set.some((op) => op.values?.[1] === db.failId)) {
+        throw new Error('this item cannot be saved');
+      }
       if (db.failSet) throw new Error('write failed');
       if (db.failSetOnce) {
         db.failSetOnce = false;
@@ -674,6 +678,33 @@ async function main() {
     );
     check(keyRows(db).length === 0, 'reset during compare leaves key rows empty');
     stopSavedCopy();
+  }
+
+  // One item that cannot be saved never holds back the others.
+  {
+    const storage = createStorage({
+      'wonderbook.bad.v1': 'bad',
+      'wonderbook.read.v1': '["cats"]',
+    });
+    const db = createDb();
+    db.failId = 'wonderbook.bad.v1';
+    const engine = createCopyEngine(db, storage, { flushDelayMs: 5 });
+    engine.queue('wonderbook.bad.v1');
+    engine.queue('wonderbook.read.v1');
+    await engine.flush();
+    const saved = () => keyRows(db).map((row) => row.id);
+    check(
+      saved().includes('wonderbook.read.v1') &&
+        !saved().includes('wonderbook.bad.v1'),
+      'a good key is saved past a failing one',
+    );
+    db.failId = '';
+    await engine.flush();
+    check(
+      saved().includes('wonderbook.bad.v1'),
+      'the failed key is tried again on the next flush',
+    );
+    engine.stop?.();
   }
 
   if (failures > 0) {

@@ -257,10 +257,20 @@ export function createCopyEngine(
     return run;
   }
 
+  /** The first waiting item that has not already failed in this pass. */
+  function nextOf(ids: Iterable<string>, failed: Set<string>): string | null {
+    for (const id of ids) if (!failed.has(id)) return id;
+    return null;
+  }
+
   async function drain(): Promise<void> {
+    // One item that cannot be saved must not hold back the others. It stays
+    // in the queue and is tried again on the next flush.
+    const failedKeys = new Set<string>();
+    const failedPages = new Set<string>();
     while (!stopped) {
-      if (pending.size > 0) {
-        const key = pending.values().next().value as string;
+      const key = nextOf(pending, failedKeys);
+      if (key !== null) {
         let value: string | null;
         try {
           value = storage.getItem(key);
@@ -272,13 +282,12 @@ export function createCopyEngine(
           else await writeItem(db, 'key', key, value);
           pending.delete(key);
         } catch {
-          // Keep the failed key (and the rest) for the next try.
-          return;
+          failedKeys.add(key);
         }
         continue;
       }
-      if (pendingPages.size > 0 && pages) {
-        const id = pendingPages.keys().next().value as string;
+      const id = nextOf(pendingPages.keys(), failedPages);
+      if (id !== null && pages) {
         const action = pendingPages.get(id);
         try {
           if (action === 'delete') {
@@ -296,8 +305,7 @@ export function createCopyEngine(
           }
           pendingPages.delete(id);
         } catch {
-          // Keep the failed drawing for the next try.
-          return;
+          failedPages.add(id);
         }
         continue;
       }
@@ -381,7 +389,7 @@ export function createCopyEngine(
       try {
         await writeItem(db, 'page', id, JSON.stringify(normalized));
       } catch {
-        return;
+        continue; // One bad drawing never blocks the rest.
       }
     }
 

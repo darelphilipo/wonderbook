@@ -14,7 +14,7 @@
  * full voice list, so a chosen `voiceURI` is looked up again right before
  * every sentence. Nothing ever speaks before `play` is called.
  */
-import { Capacitor } from '@capacitor/core';
+import { onAppHidden } from './appHidden';
 import type { SpeechItem } from '../content/speechText';
 import { loadVoiceSettings } from '../storage/voice';
 
@@ -175,14 +175,6 @@ function toReadAloudVoice(voice: PluginVoice): ReadAloudVoice {
     localService: !!voice.localService,
     default: !!voice.default,
   };
-}
-
-function isNativePlatform(): boolean {
-  try {
-    return Capacitor.isNativePlatform();
-  } catch {
-    return false;
-  }
 }
 
 async function loadVoicesWithRetries(): Promise<ReadAloudVoice[]> {
@@ -360,25 +352,7 @@ function releaseWakeLock(): void {
 function installBackgroundListeners(): void {
   if (backgroundListenersInstalled) return;
   backgroundListenersInstalled = true;
-  try {
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') pauseIfPlaying();
-      });
-    }
-  } catch {
-    // Visibility events are best-effort.
-  }
-
-  if (isNativePlatform()) {
-    void import('@capacitor/app')
-      .then(({ App }) =>
-        App.addListener('appStateChange', ({ isActive }) => {
-          if (!isActive) pauseIfPlaying();
-        }),
-      )
-      .catch(() => undefined);
-  }
+  onAppHidden(pauseIfPlaying);
 }
 
 function pauseIfPlaying(): void {

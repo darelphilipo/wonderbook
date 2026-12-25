@@ -1182,6 +1182,73 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
       );
   });
 
+  test('Sound Lab goes quiet when the app leaves the screen', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await installAudioProbe(page);
+    await seedKidMode(page);
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.goto('/');
+    await page.locator('[data-tab="sounds"]').click();
+    const leave = (value: 'hidden' | 'visible') =>
+      page.evaluate((state) => {
+        Object.defineProperty(document, 'visibilityState', {
+          value: state,
+          configurable: true,
+        });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, value);
+
+    // Home while the name is being said: the call never starts later.
+    const orca = page.locator('[data-sound-tile="orca"]');
+    await orca.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    await leave('hidden');
+    await expect(orca).toHaveAttribute('aria-pressed', 'false');
+    await page.clock.runFor(4000);
+    expect(await soundPlays(page)).toEqual([]);
+
+    // Home while the call itself plays: it stops.
+    await leave('visible');
+    await orca.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    await fake(page).finish();
+    await expect.poll(() => soundPlays(page)).not.toEqual([]);
+    await expect(orca).toHaveAttribute('aria-pressed', 'true');
+    await leave('hidden');
+    await expect(orca).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('the first Sound Lab tap is quick on a device with no voice', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [] });
+    await installAudioProbe(page);
+    await seedKidMode(page);
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.goto('/');
+    await page.locator('[data-tab="sounds"]').click();
+    await page.locator('[data-sound-tile="orca"]').click();
+    await page.clock.runFor(700);
+    await expect.poll(() => soundPlays(page)).not.toEqual([]);
+
+    // The voice search is still running, but the next tap does not wait again.
+    await page.locator('[data-sound-tile="tiger"]').click();
+    await page.clock.runFor(50);
+    await expect
+      .poll(() => soundPlays(page))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringContaining('/media/sounds/tiger.ogg'),
+        ]),
+      );
+  });
+
   test('Guess the Sound never says an animal name out loud', async ({
     page,
   }) => {

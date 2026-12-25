@@ -20,6 +20,7 @@ import {
   subscribeSoundLab,
   toggleSoundLab,
 } from './soundLab';
+import { onAppHidden } from './appHidden';
 import type { SpeechItem } from '../content/speechText';
 import { loadSoundMuted } from '../storage/sound';
 
@@ -27,6 +28,12 @@ export const SOUND_LAB_SPEECH_ID = 'sound-lab-name';
 
 /** How long to wait for the spoken name before just playing the call. */
 const NAME_FALLBACK_MS = 3000;
+
+/** How long a tap may wait to learn whether this device has a voice at all. */
+const VOICE_WAIT_MS = 500;
+
+/** True once a tap has waited in vain, so later taps do not wait again. */
+let voiceIsSlow = false;
 
 type PendingName = {
   id: string;
@@ -87,6 +94,10 @@ export function stopSoundLabWithName(): void {
   if (hadPending) emit();
 }
 
+// Also drops a name that is still being said, or its 3 second timer would
+// start the call while the app is off screen.
+onAppHidden(stopSoundLabWithName);
+
 /**
  * Tap a Sound Lab tile: say the animal's name, then play its call. A second
  * tap stops both. With no offline voice, or after 3 seconds with no answer,
@@ -146,8 +157,20 @@ export function toggleSoundLabWithName(
   pendingName = pending;
   emit();
 
+  // The first voice search can take 3 seconds on a device with no voice. A kid
+  // hears the call instead of silence, and only the first tap waits at all.
+  // A finished search always answers before a 0 ms timer, so a voice that
+  // arrives late is still used from the next tap on.
+  const voiceTimer = setTimeout(
+    () => {
+      voiceIsSlow = true;
+      finish(false);
+    },
+    voiceIsSlow ? 0 : VOICE_WAIT_MS,
+  );
   void loadOfflineVoices()
     .then((voices) => {
+      clearTimeout(voiceTimer);
       if (pendingName !== pending || pending.done) return;
       if (voices.length === 0) {
         finish(false);

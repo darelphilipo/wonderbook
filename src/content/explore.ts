@@ -81,7 +81,7 @@ export type MorePhoto = {
   caption: string;
 };
 
-/** One "Guess first!" question from a bundled story pack (T-READER4). */
+/** One "Guess first!" question from an older story. Not shown in the app. */
 export type StoryGuess = {
   question: string;
   choices: string[];
@@ -160,7 +160,7 @@ export type StoryBody = {
    * stories without one show no card.
    */
   weird_but_true?: string;
-  /** Optional "Guess first!" card data (T-READER4). */
+  /** Optional "Guess first!" data in older stories. Not shown in the app. */
   guess?: StoryGuess;
   /** Optional structured quick facts from a story pack. */
   at_a_glance?: AtAGlanceEntry[];

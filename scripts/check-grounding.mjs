@@ -422,8 +422,8 @@ function checkArticle(article) {
     } else {
       error(id, 'guess.answer: missing answer');
     }
-  } else {
-    error(id, 'guess: missing guess object');
+  } else if (guess !== undefined) {
+    error(id, 'guess: must be an object');
   }
 
   // (3) Quiz structure, 2-3 questions, one right answer, answer grounded.

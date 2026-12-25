@@ -8,6 +8,7 @@
  * right before every play. `sound.ts` earcons stay separate.
  */
 import { loadSoundMuted } from '../storage/sound';
+import { onAppHidden } from './appHidden';
 
 type ActiveSound = {
   id: string;
@@ -61,6 +62,9 @@ export function stopSoundLab(): void {
   active = null;
   emit();
 }
+
+// A call never keeps playing after Home or a screen lock.
+onAppHidden(stopSoundLab);
 
 /**
  * Tap a tile: play its clip, switch from another clip, or stop it if the same

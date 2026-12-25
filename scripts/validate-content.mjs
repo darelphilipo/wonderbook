@@ -16,7 +16,7 @@
  *      valid quiz/at_a_glance/word_to_know shapes, valid `related_ids`
  *      (including at least one story on another shelf), `tags` and
  *      `search_words`, the 4 story parts (`chunk_headings` + 3 paragraphs,
- *      `size_it_up`, `weird_but_true`, `guess`) required for starter pack
+ *      `size_it_up`, `weird_but_true`; `guess` is optional) required for starter pack
  *      stories, and a kid-safety word scan across every kid text field.
  *   4. `src/i18n/en.json`: zero em dashes in Kid Mode UI copy.
  *   5. Quiz answer spots (T-FIX29): one story never puts every right answer in
@@ -1654,8 +1654,6 @@ function validateArticle(article, index, context) {
 
   if (article.guess !== undefined) {
     validateGuess(scope, article.guess, body);
-  } else if (isStarterPack) {
-    error(scope, 'missing guess');
   }
 
   // related_ids: every id exists in the manifest or loaded packs, never self,

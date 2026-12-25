@@ -11,6 +11,7 @@ import {
 import { GUESS_CHOICE_COUNT } from '../content/soundGame';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { loadOfflineVoices } from '../platform/readAloud';
 import {
   getActiveSoundLabWithNameId,
   stopSoundLabWithName,
@@ -69,6 +70,11 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
   useEffect(() => {
     if (soundMuted) stopSoundLabWithName();
   }, [soundMuted]);
+
+  // Look for a voice early, so the first tap rarely has to wait for it.
+  useEffect(() => {
+    void loadOfflineVoices();
+  }, []);
 
   // Leaving the tab or unmounting always stops the last call.
   useEffect(() => () => stopSoundLabWithName(), []);
