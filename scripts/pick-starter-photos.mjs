@@ -66,8 +66,17 @@ const USER_AGENT =
   'WonderBookContentFetcher/1.0 (https://github.com/darelphilipo/wonderbook; contact: content@wonderbook.example)';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const NASA_API = 'https://images-api.nasa.gov/search';
-const MIN_REQUEST_GAP_MS = 1500;
-const BACKOFF_MS = [10_000, 20_000, 40_000];
+const MIN_REQUEST_GAP_MS = Number(process.env.WONDERBOOK_FETCH_GAP_MS ?? 1500);
+const BACKOFF_MS = (() => {
+  const raw = process.env.WONDERBOOK_FETCH_BACKOFF_MS;
+  if (raw === undefined) return [10_000, 20_000, 40_000];
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0
+    ? [value, value, value]
+    : [10_000, 20_000, 40_000];
+})();
+/** Wikimedia only renders standard thumbnail widths; 1920 matches the saved lists. */
+const PHOTO_WIDTH = 1920;
 const MIN_CATEGORY_PASSING = 5;
 const MAX_CATEGORY_SUBCATEGORIES = 8;
 const PLATE_WIDTH = 800;
@@ -1610,8 +1619,22 @@ let searchRequests = 0;
 let browser = null;
 let page = null;
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new Error('Stopped'));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new Error('Stopped'));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 function ensureDir(dir) {
@@ -1733,49 +1756,79 @@ function slugFromMime(mime, url) {
   return match ? `.${match[1].toLowerCase()}` : '.img';
 }
 
-function commonsFilePathUrl(fileTitle, host = 'commons.wikimedia.org', width = 1600) {
+function commonsFilePathUrl(fileTitle, host = 'commons.wikimedia.org', width = PHOTO_WIDTH) {
   return `https://${host}/wiki/Special:FilePath/${encodeURIComponent(
     cleanFileTitle(fileTitle),
   )}?width=${width}`;
 }
 
-async function politeFetch(url, label) {
+function parseRetryAfter(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds) && seconds >= 0) return seconds * 1000;
+  const date = Date.parse(value);
+  if (Number.isFinite(date)) return Math.max(0, date - Date.now());
+  return null;
+}
+
+function wikimediaApiError(label, data) {
+  const code = String(data?.error?.code || '');
+  const info = String(data?.error?.info || '');
+  if (/maxlag|too[- ]?busy|rate.?limit|too many/i.test(`${code} ${info}`)) {
+    return new Error('Wikimedia asked us to wait');
+  }
+  return new Error(`${label} ${code}: ${info}`.trim());
+}
+
+async function politeFetchNow(url, label, options = {}) {
+  const { signal } = options;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
+    if (signal?.aborted) throw new Error('Stopped');
     const wait = nextRequestAt - Date.now();
-    if (wait > 0) await sleep(wait);
+    if (wait > 0) await sleep(wait, signal);
     nextRequestAt = Date.now() + MIN_REQUEST_GAP_MS;
+    let response;
     try {
       apiRequests += 1;
-      const response = await fetch(url, {
+      response = await fetch(url, {
         headers: {
           'User-Agent': USER_AGENT,
           Accept: 'application/json,image/*,*/*',
         },
         redirect: 'follow',
+        signal,
       });
-      if (response.status === 429 || response.status >= 500) {
-        if (attempt < BACKOFF_MS.length) {
-          const retryAfter = Number(response.headers.get('retry-after'));
-          let delay = BACKOFF_MS[attempt];
-          if (Number.isFinite(retryAfter) && retryAfter > 0) {
-            delay = Math.max(delay, retryAfter * 1000);
-          }
-          console.warn(`HTTP ${response.status} for ${label}; waiting ${delay / 1000}s`);
-          await sleep(delay);
-          continue;
-        }
-        throw new Error(`HTTP ${response.status}`);
-      }
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response;
     } catch (error) {
+      if (signal?.aborted) throw new Error('Stopped');
       if (attempt >= BACKOFF_MS.length) throw error;
       const delay = BACKOFF_MS[attempt];
       console.warn(`Network error for ${label}: ${error.message}; waiting ${delay / 1000}s`);
-      await sleep(delay);
+      await sleep(delay, signal);
+      continue;
     }
+    if (response.status === 429 || response.status >= 500) {
+      if (attempt < BACKOFF_MS.length) {
+        const retryAfter = parseRetryAfter(response.headers?.get?.('retry-after'));
+        const delay = retryAfter !== null ? retryAfter : BACKOFF_MS[attempt];
+        console.warn('Wikimedia asked us to wait');
+        await sleep(delay, signal);
+        continue;
+      }
+      throw new Error('Wikimedia asked us to wait');
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response;
   }
   throw new Error(`Failed to fetch ${label}`);
+}
+
+let requestQueue = Promise.resolve();
+
+/** One request at a time, waiting between requests and honoring Retry-After. */
+function politeFetch(url, label, options = {}) {
+  const run = requestQueue.then(() => politeFetchNow(url, label, options));
+  requestQueue = run.catch(() => {});
+  return run;
 }
 
 const AI_TERMS = /(ai[- ]?generated|midjourney|dall[- ]?e|stable diffusion|synthetic)/i;
@@ -2319,7 +2372,7 @@ async function searchCommons(article, query) {
     gsrlimit: '15',
     prop: 'imageinfo',
     iiprop: 'url|extmetadata|size|mime',
-    iiurlwidth: '1600',
+    iiurlwidth: String(PHOTO_WIDTH),
   };
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, String(value));
@@ -2327,9 +2380,7 @@ async function searchCommons(article, query) {
   const response = await politeFetch(url.toString(), `commons search for ${article.id}`);
   const data = await response.json();
   if (data?.error) {
-    throw new Error(
-      `Commons search error ${data.error.code || ''}: ${data.error.info || ''}`.trim(),
-    );
+    throw wikimediaApiError('Commons search error', data);
   }
   const pages = data?.query?.pages ?? [];
   writeJson(cachePath, {
@@ -2361,7 +2412,7 @@ async function commonsTitles(article, fileTitles) {
     titles: canonical.join('|'),
     prop: 'imageinfo',
     iiprop: 'url|extmetadata|size|mime',
-    iiurlwidth: '1600',
+    iiurlwidth: String(PHOTO_WIDTH),
   };
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, String(value));
@@ -2372,9 +2423,7 @@ async function commonsTitles(article, fileTitles) {
   );
   const data = await response.json();
   if (data?.error) {
-    throw new Error(
-      `Commons title error ${data.error.code || ''}: ${data.error.info || ''}`.trim(),
-    );
+    throw wikimediaApiError('Commons title error', data);
   }
   const pages = data?.query?.pages ?? [];
   writeJson(cachePath, {
@@ -2434,7 +2483,7 @@ async function commonsCategoryMembers(article, categoryTitle, memberType, option
   if (memberType === 'file') {
     params.prop = 'imageinfo';
     params.iiprop = 'url|extmetadata|size|mime';
-    params.iiurlwidth = '1600';
+    params.iiurlwidth = String(PHOTO_WIDTH);
   } else {
     params.prop = 'categoryinfo';
   }
@@ -2466,9 +2515,7 @@ async function commonsCategoryMembers(article, categoryTitle, memberType, option
       });
       return { pages: [], missing: true };
     }
-    throw new Error(
-      `Commons category error ${data.error.code || ''}: ${data.error.info || ''}`.trim(),
-    );
+    throw wikimediaApiError('Commons category error', data);
   }
   const pages = data?.query?.pages ?? [];
   const missing = pages.length === 0;
@@ -2788,25 +2835,30 @@ function shelfDominantKinds(manifest, attribution) {
   return dominant;
 }
 
-async function downloadImage(candidate, article) {
-  ensureDir(DOWNLOAD_CACHE_DIR);
+export async function downloadImage(candidate, article, options = {}) {
+  const root = options.root ?? ROOT;
+  const refresh = options.refresh ?? REFRESH;
+  const signal = options.signal;
+  const downloadDir = path.join(root, '.content-cache', 'photos', 'downloads');
+  ensureDir(downloadDir);
+  const key = candidate.key || normalizeFileKey(candidate.fileTitle);
   const ext = slugFromMime(candidate.mime, candidate.downloadUrl);
-  const cacheFile = path.join(DOWNLOAD_CACHE_DIR, `${candidate.key}-${shortHash(candidate.key)}${ext}`);
+  const cacheFile = path.join(downloadDir, `${key}-${shortHash(key)}${ext}`);
 
   let buffer = null;
-  if (!REFRESH && fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 2000) {
+  if (!refresh && fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 2000) {
     buffer = fs.readFileSync(cacheFile);
   }
   if (!buffer) {
     let url = candidate.downloadUrl;
-    if (!url || candidate.sourceType.startsWith('lead-')) {
+    if (!url || String(candidate.sourceType || '').startsWith('lead-')) {
       const host = candidate.descriptionUrl
         ? new URL(candidate.descriptionUrl).host
         : 'commons.wikimedia.org';
-      url = commonsFilePathUrl(candidate.fileTitle, host, 1600);
+      url = commonsFilePathUrl(candidate.fileTitle, host, PHOTO_WIDTH);
     }
     downloads += 1;
-    const response = await politeFetch(url, `photo ${article.id}`);
+    const response = await politeFetch(url, `photo ${article.id}`, { signal });
     buffer = Buffer.from(await response.arrayBuffer());
     if (buffer.length < 2000) throw new Error(`downloaded image too small (${buffer.length} bytes)`);
     fs.writeFileSync(cacheFile, buffer);
