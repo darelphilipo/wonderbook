@@ -6,7 +6,7 @@
  * because private-mode WebViews can throw on localStorage.
  */
 import { DEFAULT_THEME, isThemeId, type ThemeId } from '../content/themes';
-import { getItem, setItem } from './localStore';
+import { FIRST_KID, getActiveKid, getItem, setItem } from './localStore';
 const STORAGE_KEY = 'wonderbook.preferences.v1';
 
 export const READING_LEVELS = ['explorer', 'scholar'] as const;
@@ -49,6 +49,12 @@ export function applyTextSize(textSize: TextSize): void {
 }
 
 export function loadPreferences(): Preferences {
+  const saved = readPreferences();
+  // T10a: only the first kid ever sees the grown-up setup screen.
+  return getActiveKid() === FIRST_KID ? saved : { ...saved, setupComplete: true };
+}
+
+function readPreferences(): Preferences {
   try {
     const raw = getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_PREFERENCES };

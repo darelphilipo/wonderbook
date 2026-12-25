@@ -7,7 +7,7 @@
  * notebook, and older data in `wonderbook.notebook.v1` is migrated in (never
  * deleted) on first open.
  */
-import { getItem, setItem } from './localStore';
+import { FIRST_KID, getActiveKid, getItem, setItem } from './localStore';
 export type NotebookPoint = { x: number; y: number };
 
 export type NotebookStroke = {
@@ -56,6 +56,14 @@ export const NOTEBOOK_DB_NAME = 'wonderbook-notebook';
 export const NOTEBOOK_PAGES_STORE = 'pages';
 /** T-FIX48: a kid's whole drawing collection stays; new pages wait at the cap. */
 export const MAX_NOTEBOOK_PAGES = 200;
+
+/** Room for four kids with a full collection each (T10a). */
+const MAX_ALL_PAGES = MAX_NOTEBOOK_PAGES * 4;
+
+/** A drawing id starts with its kid, as in `p2~page-...`. No mark means p1. */
+export function kidOfPage(id: string): string {
+  return /^(p[1-9]\d*)~/.exec(id)?.[1] ?? FIRST_KID;
+}
 
 /** Marks that the old single current page has been copied into the page list. */
 export const NOTEBOOK_MIGRATED_KEY = 'wonderbook.notebook.migrated.v1';
@@ -257,8 +265,12 @@ export async function loadNotebookPages(): Promise<{
 }> {
   try {
     const db = await openNotebookDb();
+    const kid = getActiveKid();
     const pages = await readAllPages(db);
-    return { ok: true, pages: newestFirst(pages) };
+    return {
+      ok: true,
+      pages: newestFirst(pages.filter((page) => kidOfPage(page.id) === kid)),
+    };
   } catch {
     return { ok: false, pages: [] };
   }
@@ -282,10 +294,12 @@ export async function saveNotebookPage(input: {
   createdAt?: number;
 }): Promise<SaveNotebookPageResult> {
   try {
+    const kid = getActiveKid();
     const db = await openNotebookDb();
     const createdAt = input.createdAt ?? Date.now();
     pageSequence += 1;
-    const id = `page-${createdAt.toString(36)}-${pageSequence.toString(36)}-${Math.random()
+    const mark = kid === FIRST_KID ? '' : `${kid}~`;
+    const id = `${mark}page-${createdAt.toString(36)}-${pageSequence.toString(36)}-${Math.random()
       .toString(36)
       .slice(2, 6)}`;
     const record: SavedNotebookPage = {
@@ -301,9 +315,12 @@ export async function saveNotebookPage(input: {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(NOTEBOOK_PAGES_STORE, 'readwrite');
       const store = tx.objectStore(NOTEBOOK_PAGES_STORE);
-      const countRequest = store.count();
+      const countRequest = store.getAllKeys();
       countRequest.onsuccess = () => {
-        if (countRequest.result >= MAX_NOTEBOOK_PAGES) {
+        const mine = countRequest.result.filter(
+          (key) => kidOfPage(String(key)) === kid,
+        );
+        if (mine.length >= MAX_NOTEBOOK_PAGES) {
           full = true;
           return;
         }
@@ -337,6 +354,16 @@ export async function removeNotebookPage(id: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** Removes every drawing of one kid when a grown-up deletes that profile. */
+export async function removeKidPages(kid: string): Promise<boolean> {
+  const ids = await listNotebookPageIds();
+  if (ids === null) return false;
+  for (const id of ids) {
+    if (kidOfPage(id) === kid && !(await removeNotebookPage(id))) return false;
+  }
+  return true;
 }
 
 /** Read drawing ids only so the safe copy never loads every page at once (T4c). */
@@ -394,7 +421,7 @@ export async function restoreNotebookPage(value: unknown): Promise<boolean> {
 
 /** Adapter handed to the Android safe copy (T4c); no runtime import there. */
 export const notebookCopyPages = {
-  maxPages: MAX_NOTEBOOK_PAGES,
+  maxPages: MAX_ALL_PAGES,
   ids: listNotebookPageIds,
   get: getNotebookPageForCopy,
   put: restoreNotebookPage,

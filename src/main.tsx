@@ -17,6 +17,7 @@ import './styles/notebook.css';
 import './styles/trophies.css';
 import './styles/parents.css';
 import { onSavedChange, savedCopyStorage } from './storage/localStore';
+import { startActiveProfile } from './storage/profiles';
 import { loadPreferences } from './storage/preferences';
 import { applyTheme } from './content/themes';
 import {
@@ -46,6 +47,8 @@ type CopyEngineLike = {
 function renderApp(): void {
   if (rendered) return;
   rendered = true;
+  // T10a: pick the kid after a restore and before anything saved is read.
+  startActiveProfile();
   // T10b-2: paint the saved theme before the first React render, so Kid Mode
   // never flashes parchment before Space has a chance to load.
   applyTheme(loadPreferences().theme);

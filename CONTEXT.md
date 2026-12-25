@@ -29,7 +29,7 @@
   - `notebook.v1` flag; drawings IndexedDB (600px, max 200); `cards.v1` Fact Cards (max 300); full refuses, no trim.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: log, days, timer, Explore, today's.
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON.
-- **Storage boundary:** `localStore.ts` door (`onSavedChange`); `savedCopy.ts` lazy SQLite copies keys/pages (500ms, reset flag).
+- **Storage boundary:** `localStore.ts` door, per reader (`profiles.ts`, `wonderbook.p2.*`, pages `p2~`); `savedCopy.ts` SQLite copy.
 - **Overlays & Back (`useOverlayHistory`, `Modal`):** Back/layer; trap/Escape/inert; title X; stale PIN cut.
 - **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close; no remount.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.

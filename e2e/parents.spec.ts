@@ -155,6 +155,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       readingLevel: 'scholar',
       textSize: 'regular',
       setupComplete: true,
+      theme: 'storybook',
     });
   });
 

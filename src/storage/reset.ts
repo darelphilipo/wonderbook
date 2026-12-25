@@ -7,7 +7,8 @@
  * comes back (T4b). Unrelated keys stay untouched.
  */
 import { clearNotebookPages } from './notebookPages';
-import { removeItem, savedCopyStorage, savedKeys } from './localStore';
+import { removeSavedKey, savedCopyStorage, savedKeys } from './localStore';
+import { startActiveProfile } from './profiles';
 import { isNativeSqliteAvailable, openNativeDb } from './sqliteBridge';
 
 /**
@@ -41,10 +42,11 @@ export async function clearAllWonderBookData(): Promise<boolean> {
   }
 
   try {
-    for (const key of savedKeys()) removeItem(key);
+    for (const key of savedKeys()) removeSavedKey(key);
   } catch {
     return false;
   }
+  startActiveProfile();
 
   if (copyModule) {
     try {

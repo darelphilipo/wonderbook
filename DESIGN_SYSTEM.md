@@ -23,6 +23,7 @@
 - `--ink-primary`: `#F8FAFC` | `--ink-secondary`: `#CBD5E1` | `--accent-gold`: `#FBBF24`
 
 ### Theme Rules (Every Theme)
+- **Readers:** With one reader the header shows the brass book. With 2 to 4, that spot is this reader's picture and opens "Who is reading?". Every reader has a different picture, and the one reading now is marked with a check and words. Kids only switch. Add, Edit and Delete are in Parents' Corner.
 - **Two Themes:** Storybook (default) and Space. Both are free and picked by the kid in My Trophies, never locked or earned. No other theme is named or hinted at in the app.
 - **Only Colors Change:** A theme never moves, resizes or hides anything. Gold stays the main button color.
 - **Drawings Never Change:** The drawing page, paints, papers and stamp rings keep the same colors in every theme. Brush dots and paints sit on light paper (`--paper-well`), picked or not.
