@@ -37,6 +37,7 @@ import { chromium } from 'playwright';
 import { writeThumbForPhoto } from './make-thumbs.mjs';
 import { isAllowedLicense } from './validate-content.mjs';
 import { detectPhotoKind, PHOTO_KINDS } from './photo-kind.mjs';
+import { isOnTopic, topicStems, withoutOwnWords } from './saved-photos.mjs';
 import {
   ROUND_SPACE_IDS,
   photoNotesFor,
@@ -1940,8 +1941,9 @@ export function inspectRejectReason(meta, article, options = {}) {
     if (modelReason) return modelReason;
   }
 
+  const checked = withoutOwnWords(haystack, article.id);
   for (const [pattern, reason] of REJECT_TEXT_PATTERNS) {
-    const match = haystack.match(pattern);
+    const match = checked.match(pattern);
     if (!match) continue;
     if (reason === 'illustration/diagram' && dinosaurPaleoart) continue;
     return `${reason} ("${match[0]}")`;
@@ -2223,16 +2225,36 @@ function loadCachedLeadCandidates(article) {
   return candidates;
 }
 
-/** Photo lists saved once by scripts/download-pack-content.mjs. */
-function savedPhotoList(article, query) {
-  const saved = readJson(path.join(ROOT, 'content', 'photo-lists', `${article.id}.json`));
-  const pages = saved?.searches?.[query];
-  return Array.isArray(pages) && pages.length > 0 ? pages : null;
+const ENOUGH_SAVED_PHOTOS = 3;
+
+/** Photos saved once by scripts/download-pack-content.mjs that fit the topic. */
+export function savedPhotoList(article, query, root = ROOT) {
+  const saved = readJson(path.join(root, 'content', 'photo-lists', `${article.id}.json`));
+  const stems = topicStems(article);
+  const pages = (saved?.searches?.[query] ?? []).filter((page) => isOnTopic(page, stems));
+  const passing = pages.filter((page) => {
+    const candidate = candidateFromSearchPage(page, article);
+    return (
+      candidate?.outcome === 'pass' &&
+      preferLandscape({ ...candidate, articleId: article.id })
+    );
+  }).length;
+  return { pages, passing };
 }
 
 async function commonsSearch(article, query) {
-  const saved = REFRESH ? null : savedPhotoList(article, query);
-  if (saved) return saved;
+  const saved = REFRESH ? { pages: [], passing: 0 } : savedPhotoList(article, query);
+  if (saved.passing >= ENOUGH_SAVED_PHOTOS) return saved.pages;
+  try {
+    return [...saved.pages, ...(await searchCommons(article, query))];
+  } catch (error) {
+    // The search is often too busy. One good saved photo is better than none.
+    if (saved.passing > 0) return saved.pages;
+    throw error;
+  }
+}
+
+async function searchCommons(article, query) {
   const cachePath = path.join(SEARCH_CACHE_DIR, `${article.id}-${shortHash(query)}.json`);
   if (!REFRESH) {
     const cached = readJson(cachePath);

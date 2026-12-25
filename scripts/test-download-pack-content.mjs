@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 process.env.WONDERBOOK_FETCH_GAP_MS = '0';
+const { isOnTopic, topicStems, withoutOwnWords } = await import('./saved-photos.mjs');
 const { downloadPack, joinPages, slimPhotos } = await import(
   './download-pack-content.mjs'
 );
@@ -128,7 +129,7 @@ failAt = 0;
 const busy = await downloadPack(quiet);
 assert.equal(busy.ready, 11);
 assert.equal(searches, 1);
-assert.ok(busy.problems.some((line) => line.startsWith('t5: only 1 photos')));
+assert.ok(busy.problems.some((line) => line.startsWith('t5: only 0 fitting photos')));
 searchBusy = false;
 const result = await downloadPack(quiet);
 assert.equal(result.ready, 12);
@@ -163,4 +164,19 @@ assert.ok(joined.startsWith('short') && joined.includes('a a') && joined.include
 assert.equal(slimPhotos([photo('File:S.jpg', 'CC0', { width: 500 })]).length, 0);
 
 fs.rmSync(root, { recursive: true, force: true });
+// Only photos that name the topic count, and own words are per topic.
+const named = (title) => ({ title, imageinfo: [{ extmetadata: {} }] });
+const digestion = topicStems({
+  title: 'How Food Is Digested',
+  en_wiki: ['Human digestive system'],
+  media_query: 'digestive system anatomical model',
+});
+assert.ok(isOnTopic(named('File:Digestion in the stomach.jpg'), digestion));
+assert.ok(!isOnTopic(named('File:Catalina Macaw.jpg'), digestion));
+assert.ok(!isOnTopic(named('File:Human food model.jpg'), digestion));
+assert.ok(!/blood/i.test(withoutOwnWords('Red blood cells, bleeding', 'blood')));
+assert.match(withoutOwnWords('Red blood cells, bleeding', 'blood'), /bleeding/);
+assert.match(withoutOwnWords('blood', 'cheetah'), /blood/);
+assert.equal(withoutOwnWords('blood', 'constructor'), 'blood');
+
 console.log('download-pack-content tests: all passed.');

@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isOnTopic, topicStems } from './saved-photos.mjs';
 import {
   apiGet,
   chunk,
@@ -261,28 +262,43 @@ export async function downloadPack({ root = ROOT, log = console.log } = {}) {
     log(`Text ${done} of ${needText.length}`);
   }
 
-  const needPhotos = topics.filter((topic) => !fs.existsSync(photoFile(topic.id)));
+  const fitting = (topic, photos) => {
+    const stems = topicStems(topic);
+    return photos.filter((page) => isOnTopic(page, stems)).length;
+  };
+  /** Few fitting photos, and the search has not been tried yet. */
+  const isThin = (topic) => {
+    const saved = JSON.parse(fs.readFileSync(photoFile(topic.id), 'utf8'));
+    const photos = Object.values(saved.searches).flat();
+    return !saved.searched && fitting(topic, photos) < FEW_PHOTOS;
+  };
+  const needPhotos = topics.filter(
+    (topic) => !fs.existsSync(photoFile(topic.id)) || isThin(topic),
+  );
   log(`Photo lists: ${topics.length - needPhotos.length} saved, ${needPhotos.length} to go.`);
   let searchIsBusy = false;
   for (const [index, topic] of needPhotos.entries()) {
     const photos = await pagePhotos(topic.en_wiki);
-    if (photos.length < FEW_PHOTOS && !searchIsBusy) {
+    const few = fitting(topic, photos) < FEW_PHOTOS;
+    let searched = false;
+    if (few && !searchIsBusy) {
       try {
         const have = new Set(photos.map((page) => page.title));
         const found = await searchPhotos(topic.media_query);
         photos.push(...found.filter((page) => !have.has(page.title)));
+        searched = true;
       } catch (error) {
         if (!/too-busy/.test(error.message)) throw error;
         searchIsBusy = true;
         log('Photo search is busy, so it is skipped for now.');
       }
     }
-    if (photos.length === 0 || (photos.length < FEW_PHOTOS && searchIsBusy)) {
-      problems.push(`${topic.id}: only ${photos.length} photos, not saved`);
+    if (photos.length === 0 || (few && !searched)) {
+      problems.push(`${topic.id}: only ${fitting(topic, photos)} fitting photos, needs the search`);
     } else {
       write(
         photoFile(topic.id),
-        `${JSON.stringify({ id: topic.id, searches: { [topic.media_query]: photos } })}\n`,
+        `${JSON.stringify({ id: topic.id, searched, searches: { [topic.media_query]: photos } })}\n`,
       );
     }
     if ((index + 1) % 10 === 0 || index + 1 === needPhotos.length) {
