@@ -43,10 +43,22 @@ export type CopyDb = {
   executeSet(set: SqlOp[], transaction?: boolean): Promise<void>;
 };
 
+/** Drawing store adapter (T4c); kept outside this module so tests can fake it. */
+export type CopyPageStore = {
+  maxPages: number;
+  ids(): Promise<string[] | null>;
+  get(id: string): Promise<unknown | null>;
+  put(page: unknown): Promise<boolean>;
+  normalize(value: unknown): unknown | null;
+};
+
 export type SavedCopyEngine = {
   queue(key: string): void;
+  queuePage(id: string, action: 'put' | 'delete'): void;
   flush(): Promise<void>;
   reconcile(): Promise<void>;
+  syncPages(): Promise<void>;
+  cancelPageSync(): void;
   clearPending(): void;
   waitIdle(): Promise<void>;
   stop(): void;
@@ -182,22 +194,58 @@ function listSavedKeys(storage: CopyStorage): string[] {
   return keys;
 }
 
+function joinPageRows(rows: Array<Record<string, unknown>>): string | null {
+  const parts = new Map<number, string>();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (!row || typeof row !== 'object') return null;
+    const part = Number(row.part);
+    const value = row.value;
+    if (
+      !Number.isFinite(part) ||
+      part < 0 ||
+      typeof value !== 'string'
+    ) {
+      return null;
+    }
+    parts.set(Math.floor(part), value);
+  }
+  if (parts.size === 0) return null;
+  let text = '';
+  for (let i = 0; i < parts.size; i += 1) {
+    const value = parts.get(i);
+    if (value === undefined) return null;
+    text += value;
+  }
+  return text;
+}
+
 export function createCopyEngine(
   db: CopyDb,
   storage: CopyStorage,
-  options: { flushDelayMs?: number } = {},
+  options: { flushDelayMs?: number; pages?: CopyPageStore } = {},
 ): SavedCopyEngine {
   const delay = options.flushDelayMs ?? FLUSH_DELAY_MS;
+  const pages = options.pages ?? null;
   const pending = new Set<string>();
+  const pendingPages = new Map<string, 'put' | 'delete'>();
   let timer: ReturnType<typeof setTimeout> | null = null;
   let stopped = false;
   let chain: Promise<void> = Promise.resolve();
+  let pageSyncToken = 0;
 
   function clearTimer(): void {
     if (timer !== null) {
       clearTimeout(timer);
       timer = null;
     }
+  }
+
+  function scheduleFlush(): void {
+    if (timer !== null) return;
+    timer = setTimeout(() => {
+      timer = null;
+      void flush().catch(() => undefined);
+    }, delay);
   }
 
   function serialized(job: () => Promise<void>): Promise<void> {
@@ -210,22 +258,50 @@ export function createCopyEngine(
   }
 
   async function drain(): Promise<void> {
-    while (!stopped && pending.size > 0) {
-      const key = pending.values().next().value as string;
-      let value: string | null;
-      try {
-        value = storage.getItem(key);
-      } catch {
-        return;
+    while (!stopped) {
+      if (pending.size > 0) {
+        const key = pending.values().next().value as string;
+        let value: string | null;
+        try {
+          value = storage.getItem(key);
+        } catch {
+          return;
+        }
+        try {
+          if (value === null) await deleteItem(db, 'key', key);
+          else await writeItem(db, 'key', key, value);
+          pending.delete(key);
+        } catch {
+          // Keep the failed key (and the rest) for the next try.
+          return;
+        }
+        continue;
       }
-      try {
-        if (value === null) await deleteItem(db, 'key', key);
-        else await writeItem(db, 'key', key, value);
-        pending.delete(key);
-      } catch {
-        // Keep the failed key (and the rest) for the next try.
-        return;
+      if (pendingPages.size > 0 && pages) {
+        const id = pendingPages.keys().next().value as string;
+        const action = pendingPages.get(id);
+        try {
+          if (action === 'delete') {
+            await deleteItem(db, 'page', id);
+          } else {
+            const raw = await pages.get(id);
+            if (raw === null || raw === undefined) {
+              await deleteItem(db, 'page', id);
+            } else {
+              const normalized = pages.normalize(raw);
+              if (normalized) {
+                await writeItem(db, 'page', id, JSON.stringify(normalized));
+              }
+            }
+          }
+          pendingPages.delete(id);
+        } catch {
+          // Keep the failed drawing for the next try.
+          return;
+        }
+        continue;
       }
+      break;
     }
   }
 
@@ -256,6 +332,98 @@ export function createCopyEngine(
     await db.executeSet(ops, true);
   }
 
+  async function doSyncPages(token: number): Promise<void> {
+    if (!pages) return;
+    const live = (): boolean => !stopped && pageSyncToken === token;
+
+    // Read the ids first, then one drawing at a time.
+    let rawIds: string[] | null;
+    try {
+      rawIds = await pages.ids();
+    } catch {
+      return; // IndexedDB could not be read: touch nothing.
+    }
+    if (!live() || rawIds === null) return;
+    const inIdb = new Set<string>();
+    for (const id of rawIds) {
+      if (typeof id === 'string' && id) inIdb.add(id);
+    }
+
+    let idRows: Array<Record<string, unknown>>;
+    try {
+      idRows = await db.query(
+        'SELECT DISTINCT id FROM saved WHERE kind = ?',
+        ['page'],
+      );
+    } catch {
+      return;
+    }
+    if (!live()) return;
+    const inDb = new Set<string>();
+    for (const row of Array.isArray(idRows) ? idRows : []) {
+      if (row && typeof row.id === 'string' && row.id) inDb.add(row.id);
+    }
+
+    // In IndexedDB but not SQLite: copy each new drawing to SQLite.
+    for (const id of inIdb) {
+      if (!live()) return;
+      if (inDb.has(id)) continue;
+      let raw: unknown;
+      try {
+        raw = await pages.get(id);
+      } catch {
+        continue;
+      }
+      if (!live()) return;
+      if (raw === null || raw === undefined) continue;
+      const normalized = pages.normalize(raw);
+      if (!normalized) continue;
+      try {
+        await writeItem(db, 'page', id, JSON.stringify(normalized));
+      } catch {
+        return;
+      }
+    }
+
+    // In SQLite but not IndexedDB: put each lost drawing back with its old id,
+    // stopping at the page cap. A deleted drawing coming back once is safer
+    // than a kept one being lost, because Fact Cards point to it.
+    let count = inIdb.size;
+    for (const id of inDb) {
+      if (!live()) return;
+      if (inIdb.has(id)) continue;
+      if (count >= pages.maxPages) break;
+      let rows: Array<Record<string, unknown>>;
+      try {
+        rows = await db.query(
+          'SELECT part, value FROM saved WHERE kind = ? AND id = ? ORDER BY part',
+          ['page', id],
+        );
+      } catch {
+        return;
+      }
+      if (!live()) return;
+      const text = joinPageRows(rows);
+      if (text === null) continue;
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        continue;
+      }
+      const normalized = pages.normalize(parsed);
+      if (!normalized) continue;
+      let restored = false;
+      try {
+        restored = await pages.put(normalized);
+      } catch {
+        restored = false;
+      }
+      if (!live()) return;
+      if (restored) count += 1;
+    }
+  }
+
   function flush(): Promise<void> {
     clearTimer();
     return serialized(drain);
@@ -271,20 +439,32 @@ export function createCopyEngine(
       return;
     }
     pending.add(key);
-    if (timer === null) {
-      timer = setTimeout(() => {
-        timer = null;
-        void flush().catch(() => undefined);
-      }, delay);
-    }
+    scheduleFlush();
+  }
+
+  function queuePage(id: string, action: 'put' | 'delete'): void {
+    if (stopped || !pages) return;
+    if (typeof id !== 'string' || !id) return;
+    if (action !== 'put' && action !== 'delete') return;
+    pendingPages.set(id, action);
+    scheduleFlush();
   }
 
   return {
     queue,
+    queuePage,
     flush,
     reconcile: () => serialized(doReconcile),
+    syncPages(): Promise<void> {
+      const token = pageSyncToken;
+      return serialized(() => doSyncPages(token));
+    },
+    cancelPageSync(): void {
+      pageSyncToken += 1;
+    },
     clearPending(): void {
       pending.clear();
+      pendingPages.clear();
       clearTimer();
     },
     waitIdle(): Promise<void> {
@@ -292,7 +472,9 @@ export function createCopyEngine(
     },
     stop(): void {
       stopped = true;
+      pageSyncToken += 1;
       pending.clear();
+      pendingPages.clear();
       clearTimer();
     },
   };
@@ -305,11 +487,13 @@ export function createCopyEngine(
 export async function startSavedCopy(
   db: CopyDb,
   storage: CopyStorage,
-  options: { timeoutMs?: number } = {},
+  options: { timeoutMs?: number; pages?: CopyPageStore } = {},
 ): Promise<StartResult> {
   if (!db || !storage) return { status: 'disabled' };
   const timeoutMs = options.timeoutMs ?? START_TIMEOUT_MS;
-  const engine = createCopyEngine(db, storage);
+  const engine = createCopyEngine(db, storage, {
+    ...(options.pages ? { pages: options.pages } : {}),
+  });
 
   let marker: string | null;
   try {
@@ -426,13 +610,20 @@ export type ResetCopyOptions = {
 
 /** Mark that a Parent Reset is in progress (kept outside `wonderbook.`). */
 export function markCopyClearing(storage: CopyStorage): void {
+  if (activeRuntime) activeRuntime.engine.cancelPageSync();
   storage.setItem(CLEAR_FLAG_KEY, '1');
 }
 
+/** Stop a drawing compare before Reset clears IndexedDB (T4c). */
+export function cancelCopyWork(): void {
+  if (activeRuntime) activeRuntime.engine.cancelPageSync();
+}
+
 /**
- * Finish a Parent Reset on the copy: empty waiting keys, wait for a running
- * write, delete all rows, set the marker again and remove the clear flag. A
- * timeout still counts as a finished reset; the flag stays for the next start.
+ * Finish a Parent Reset on the copy: stop any drawing compare, empty waiting
+ * keys, wait for a running write, delete all rows, set the marker again and
+ * remove the clear flag. A timeout still counts as a finished reset; the flag
+ * stays for the next start.
  */
 export async function clearCopyAfterReset(
   options: ResetCopyOptions = {},
@@ -443,6 +634,7 @@ export async function clearCopyAfterReset(
     const runtime = activeRuntime;
     const storage = runtime?.storage ?? options.storage ?? null;
     if (runtime) {
+      runtime.engine.cancelPageSync();
       runtime.engine.clearPending();
       await runtime.engine.waitIdle();
     }

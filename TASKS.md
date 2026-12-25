@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T4c (Safe Copy of Drawings):** Do after T4b. Read `.autopilot/research/T4.md` first. Part 3: copy Notebook drawings to and from SQLite one at a time, restore lost pages and extend `scripts/test-saved-copy.mjs`.
 - [ ] **T5b-3a (Read Aloud Button):** Read `.autopilot/research/T5b-3.md` first. Add opt-in Android text to speech (`0.85x / 1.0x`) through a Capacitor speech plugin, with one 56px Read Aloud button in the reader bar that reads the whole story at the kid's reading level. The same button pauses it. Hide the button when no offline voice is installed. Back or closing the story stops the voice. Copy in `src/i18n/en.json`. **Complexity Gate:** the native plugin install needs `bundle-plan-context.mjs`. Playwright on phone and tablet with a fake voice: the button plays and pauses, Back stops the voice, no voice means no button. In Sound Lab (T7b), also say the animal's name before its call when a voice is there.
 - [ ] **T5b-3b (Read One Section):** Do after T5b-3a. When a story has `chunk_headings`, put a 56px play button beside each section heading that reads only that section, so a 6 year old can listen in short parts. Only one thing plays at a time: starting a section stops anything already playing, and the same button pauses it. The section being read gets a soft highlight. Stories without `chunk_headings` show only the bar button. Copy in `src/i18n/en.json`. Playwright on phone and tablet: each section button reads its own section, Back or closing the story stops the voice.
 - [ ] **T10a (Sibling Profiles):** Do after T4c. Read `.autopilot/research/T10.md` first. Add local sibling profiles, 4 at most: kids switch on home, and Add, Edit and Delete stay locked in Parents' Corner. Each profile keeps its own reading level, progress and Notebook. The progress already saved becomes the first profile, with nothing lost, and T-QA3 still passes. **Complexity Gate:** this changes saved data tables, so ask for a plan and split it there.
@@ -39,6 +38,7 @@
 
 ## Done
 
+- [x] **T4c:** Notebook drawings now copy to SQLite one at a time (`kind = 'page'`), lost pages come back with the same id, My saves reloads, and compare stops before reset; tests pass.
 - [x] **T4b:** Added lazy SQLite `saved` table safe copy with 500ms batched writes, start restore, reset flag clearing and `scripts/test-saved-copy.mjs`; tests pass.
 - [x] **T4a:** Routed every saved key through `storage/localStore.ts` with `savedKeys`/`onSavedChange` and tightened the smoke guard; tests pass.
 - [x] **T8c:** Tablets now show Top 10 as one sideways row of large cards with the shared edge fade, swipe, full keyboard reach and 3+ whole cards at 1024x768; phones stay stacked and tests pass.

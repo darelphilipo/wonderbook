@@ -18,19 +18,25 @@ import { isNativeSqliteAvailable, openNativeDb } from './sqliteBridge';
  * when the WebView blocks storage.
  */
 export async function clearAllWonderBookData(): Promise<boolean> {
-  if (!(await clearNotebookPages())) return false;
-
   let copyModule: typeof import('./savedCopy') | null = null;
   if (isNativeSqliteAvailable()) {
     try {
       copyModule = await import('./savedCopy');
-      try {
-        copyModule.markCopyClearing(savedCopyStorage);
-      } catch {
-        // Still try to clear the copy even if the flag could not be written.
-      }
+      // T4c: stop a drawing compare before drawings are cleared, so nothing
+      // can be put back while the reset is running.
+      copyModule.cancelCopyWork();
     } catch {
       copyModule = null;
+    }
+  }
+
+  if (!(await clearNotebookPages())) return false;
+
+  if (copyModule) {
+    try {
+      copyModule.markCopyClearing(savedCopyStorage);
+    } catch {
+      // Still try to clear the copy even if the flag could not be written.
     }
   }
 

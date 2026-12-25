@@ -55,6 +55,28 @@ function createDb(initialRows = []) {
       db.calls.push({ type: 'query', statement, values });
       if (db.delayQueryMs > 0) await sleep(db.delayQueryMs);
       if (db.failQuery) throw new Error('query failed');
+      const statementOneLine = statement.replace(/\s+/g, ' ').trim();
+      if (
+        statementOneLine ===
+        'SELECT DISTINCT id FROM saved WHERE kind = ?'
+      ) {
+        const kind = values[0];
+        const ids = new Set();
+        for (const row of rows.values()) {
+          if (row.kind === kind) ids.add(row.id);
+        }
+        return [...ids].sort().map((id) => ({ id }));
+      }
+      if (
+        statementOneLine ===
+        'SELECT part, value FROM saved WHERE kind = ? AND id = ? ORDER BY part'
+      ) {
+        const [kind, id] = values;
+        return [...rows.values()]
+          .filter((row) => row.kind === kind && row.id === id)
+          .sort((a, b) => a.part - b.part)
+          .map((row) => ({ part: row.part, value: row.value }));
+      }
       if (!/SELECT\s+kind,\s*id,\s*part,\s*value\s+FROM\s+saved/i.test(statement)) {
         throw new Error(`unexpected query: ${statement}`);
       }
@@ -137,6 +159,76 @@ function keyMapFromDb(db, kind = 'key') {
     );
   }
   return out;
+}
+
+function cloneJson(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function createPages(initial = []) {
+  const map = new Map();
+  for (const page of initial) map.set(page.id, cloneJson(page));
+  const store = {
+    map,
+    maxPages: 200,
+    unreadable: false,
+    failIds: false,
+    failGet: false,
+    delayGetMs: 0,
+    ids: async () => {
+      if (store.failIds) throw new Error('ids failed');
+      if (store.unreadable) return null;
+      return [...map.keys()];
+    },
+    get: async (id) => {
+      if (store.delayGetMs > 0) await sleep(store.delayGetMs);
+      if (store.failGet) throw new Error('get failed');
+      return map.has(id) ? cloneJson(map.get(id)) : null;
+    },
+    put: async (page) => {
+      map.set(page.id, cloneJson(page));
+      return true;
+    },
+    normalize: (value) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        return null;
+      }
+      if (typeof value.id !== 'string' || !value.id) return null;
+      return {
+        id: value.id,
+        createdAt:
+          typeof value.createdAt === 'number' && value.createdAt > 0
+            ? value.createdAt
+            : Date.now(),
+        paper:
+          typeof value.paper === 'string' && value.paper
+            ? value.paper
+            : '#fffdf7',
+        strokes: Array.isArray(value.strokes) ? value.strokes : [],
+        thumbnail:
+          typeof value.thumbnail === 'string' ? value.thumbnail : '',
+      };
+    },
+  };
+  return store;
+}
+
+function pageRows(db) {
+  return [...db.rows.values()].filter((row) => row.kind === 'page');
+}
+
+function pageMapFromDb(db) {
+  return keyMapFromDb(db, 'page');
+}
+
+function pageSample(id, createdAt = 1700000000000) {
+  return {
+    id,
+    createdAt,
+    paper: '#fffdf7',
+    strokes: [{ color: '#1f6f78', width: 0.02, erase: false, points: [{ x: 0.1, y: 0.2 }] }],
+    thumbnail: 'data:image/webp;base64,AAAA',
+  };
 }
 
 const SEED = {
@@ -430,6 +522,158 @@ async function main() {
     await engine.flush();
     check(keyRows(db).length === 0, 'engine deletes removed key');
     engine.stop();
+  }
+
+  // 11. A new drawing is copied as kind = 'page' with the whole record as JSON.
+  {
+    const storage = createStorage(SEED);
+    const db = createDb();
+    const pages = createPages();
+    const page = pageSample('page-new-1');
+    pages.map.set(page.id, cloneJson(page));
+    const started = await startSavedCopy(db, storage, {
+      timeoutMs: 50,
+      pages,
+    });
+    if (started.status !== 'active') throw new Error('no engine for page copy');
+    started.engine.queuePage(page.id, 'put');
+    await started.engine.flush();
+    check(
+      pageMapFromDb(db).get(page.id) === JSON.stringify(page),
+      'new drawing is copied whole as JSON with kind page',
+    );
+    check(
+      pageRows(db).every((row) => row.kind === 'page' && row.part === 0),
+      'new drawing uses the page kind',
+    );
+    stopSavedCopy();
+  }
+
+  // 12. A deleted drawing is gone from both the copy and the working store.
+  {
+    const storage = createStorage(SEED);
+    const db = createDb();
+    const pages = createPages();
+    const page = pageSample('page-delete-1');
+    pages.map.set(page.id, cloneJson(page));
+    const started = await startSavedCopy(db, storage, {
+      timeoutMs: 50,
+      pages,
+    });
+    if (started.status !== 'active') throw new Error('no engine for page delete');
+    started.engine.queuePage(page.id, 'put');
+    await started.engine.flush();
+    check(pageMapFromDb(db).has(page.id), 'drawing copied before delete');
+    pages.map.delete(page.id);
+    started.engine.queuePage(page.id, 'delete');
+    await started.engine.flush();
+    check(!pageMapFromDb(db).has(page.id), 'deleted drawing is gone from copy');
+    check(!pages.map.has(page.id), 'deleted drawing is gone from IndexedDB');
+    stopSavedCopy();
+  }
+
+  // 13. Lost drawings come back with the same id and their Fact Card opens them.
+  {
+    const storage = createStorage(SEED);
+    const lost = pageSample('page-lost-1', 1700000001000);
+    const fresh = pageSample('page-fresh-1', 1700000002000);
+    const db = createDb([
+      { kind: 'page', id: lost.id, part: 0, value: JSON.stringify(lost) },
+    ]);
+    const pages = createPages([fresh]);
+    const started = await startSavedCopy(db, storage, {
+      timeoutMs: 50,
+      pages,
+    });
+    if (started.status !== 'active') throw new Error('no engine for page sync');
+    await started.engine.syncPages();
+    check(
+      JSON.stringify(pages.map.get(lost.id)) === JSON.stringify(lost),
+      'lost drawing comes back with the same id and record',
+    );
+    const factCard = { id: 'card-1', pageId: lost.id, title: 'My drawing' };
+    const opened = pages.map.get(factCard.pageId);
+    check(
+      Boolean(opened) &&
+        opened.id === factCard.pageId &&
+        opened.thumbnail === lost.thumbnail &&
+        opened.strokes.length === 1,
+      'Fact Card still opens the restored drawing',
+    );
+    check(
+      pageMapFromDb(db).get(fresh.id) === JSON.stringify(fresh),
+      'new IndexedDB drawing is copied to SQLite on compare',
+    );
+    stopSavedCopy();
+  }
+
+  // 14. An unreadable IndexedDB changes and deletes nothing on either side.
+  {
+    for (const mode of ['null', 'throw']) {
+      const storage = createStorage();
+      const kept = pageSample(`page-keep-${mode}`);
+      const db = createDb([
+        { kind: 'page', id: kept.id, part: 0, value: JSON.stringify(kept) },
+      ]);
+      const pages = createPages();
+      if (mode === 'null') pages.unreadable = true;
+      else pages.failIds = true;
+      const started = await startSavedCopy(db, storage, {
+        timeoutMs: 50,
+        pages,
+      });
+      if (started.status !== 'active') throw new Error('no engine for unreadable');
+      await started.engine.syncPages();
+      check(
+        pageMapFromDb(db).get(kept.id) === JSON.stringify(kept),
+        `unreadable IndexedDB (${mode}) deletes no SQLite drawing`,
+      );
+      check(pages.map.size === 0, `unreadable IndexedDB (${mode}) puts nothing back`);
+      check(
+        db.calls.filter((call) => call.type === 'executeSet').length === 0,
+        `unreadable IndexedDB (${mode}) writes nothing`,
+      );
+      stopSavedCopy();
+    }
+  }
+
+  // 15. A reset during the compare stops the compare first and leaves both empty.
+  {
+    const storage = createStorage(SEED);
+    const lost = pageSample('page-lost-reset', 1700000003000);
+    const fresh = pageSample('page-new-reset', 1700000004000);
+    const db = createDb([
+      { kind: 'page', id: lost.id, part: 0, value: JSON.stringify(lost) },
+    ]);
+    const pages = createPages([fresh]);
+    const started = await startSavedCopy(db, storage, {
+      timeoutMs: 50,
+      pages,
+    });
+    if (started.status !== 'active') throw new Error('no engine for reset compare');
+    db.delayQueryMs = 15;
+    const sync = started.engine.syncPages();
+    await sleep(2);
+    pages.map.clear();
+    markCopyClearing(storage);
+    for (const key of [...storage.keys()]) {
+      if (!key.startsWith('wonderbook.')) continue;
+      storage.removeItem(key);
+      started.engine.queue(key);
+    }
+    await clearCopyAfterReset({
+      openDb: async () => db,
+      storage,
+      timeoutMs: 200,
+    });
+    await sync;
+    check(pages.map.size === 0, 'reset during compare leaves IndexedDB empty');
+    check(
+      pageRows(db).length === 0,
+      'reset during compare leaves SQLite drawings empty',
+    );
+    check(keyRows(db).length === 0, 'reset during compare leaves key rows empty');
+    stopSavedCopy();
   }
 
   if (failures > 0) {

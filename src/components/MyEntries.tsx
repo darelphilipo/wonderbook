@@ -13,6 +13,7 @@ import {
 } from '../storage/cards';
 import {
   loadNotebookPages,
+  onNotebookPagesRestored,
   removeNotebookPage,
   type SavedNotebookPage,
 } from '../storage/notebookPages';
@@ -102,13 +103,18 @@ export function MyEntries({
 
   useEffect(() => {
     let active = true;
-    void loadNotebookPages().then((result) => {
-      if (!active) return;
-      setPages(result.pages);
-      setPagesStatus(result.ok ? 'ready' : 'error');
-    });
+    const load = () => {
+      void loadNotebookPages().then((result) => {
+        if (!active) return;
+        setPages(result.pages);
+        setPagesStatus(result.ok ? 'ready' : 'error');
+      });
+    };
+    load();
+    const unsubscribe = onNotebookPagesRestored(load);
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
 

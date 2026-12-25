@@ -17,6 +17,10 @@ import './styles/notebook.css';
 import './styles/trophies.css';
 import './styles/parents.css';
 import { onSavedChange, savedCopyStorage } from './storage/localStore';
+import {
+  notebookCopyPages,
+  onNotebookPageChange,
+} from './storage/notebookPages';
 import { isNativeSqliteAvailable, openNativeDb } from './storage/sqliteBridge';
 
 const container = document.getElementById('root');
@@ -30,6 +34,13 @@ const COPY_START_TIMEOUT_MS = 4000;
 
 let rendered = false;
 
+type CopyEngineLike = {
+  queue: (key: string) => void;
+  queuePage: (id: string, action: 'put' | 'delete') => void;
+  flush: () => Promise<void>;
+  syncPages: () => Promise<void>;
+};
+
 function renderApp(): void {
   if (rendered) return;
   rendered = true;
@@ -38,22 +49,37 @@ function renderApp(): void {
       <App />
     </ErrorBoundary>,
   );
+  schedulePageSync();
 }
 
 let copyAttached = false;
+let copyEngine: CopyEngineLike | null = null;
+let pageSyncStarted = false;
 
-function attachCopy(engine: {
-  queue: (key: string) => void;
-  flush: () => Promise<void>;
-}): void {
+function schedulePageSync(): void {
+  if (pageSyncStarted || !rendered || !copyEngine) return;
+  pageSyncStarted = true;
+  const engine = copyEngine;
+  // T4c: compare drawings after the first render, in the background.
+  window.setTimeout(() => {
+    void engine.syncPages().catch(() => undefined);
+  }, 0);
+}
+
+function attachCopy(engine: CopyEngineLike): void {
   if (copyAttached) return;
   copyAttached = true;
+  copyEngine = engine;
   onSavedChange((key) => engine.queue(key));
+  onNotebookPageChange((change) =>
+    engine.queuePage(change.id, change.type),
+  );
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       void engine.flush().catch(() => undefined);
     }
   });
+  schedulePageSync();
 }
 
 async function startCopyNative(deadline?: number): Promise<boolean> {
@@ -67,7 +93,9 @@ async function startCopyNative(deadline?: number): Promise<boolean> {
   const result = await startSavedCopy(
     db,
     savedCopyStorage,
-    timeoutMs === undefined ? {} : { timeoutMs },
+    timeoutMs === undefined
+      ? { pages: notebookCopyPages }
+      : { timeoutMs, pages: notebookCopyPages },
   );
   if (result.status !== 'active') return false;
   attachCopy(result.engine);

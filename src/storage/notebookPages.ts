@@ -106,7 +106,7 @@ export function isNotebookItem(value: unknown): value is NotebookItem {
   return isStamp(value) || isStroke(value);
 }
 
-function normalizePage(value: unknown): SavedNotebookPage | null {
+export function normalizePage(value: unknown): SavedNotebookPage | null {
   if (!isRecord(value)) return null;
   const id = typeof value.id === 'string' ? value.id.trim().slice(0, 80) : '';
   if (!id) return null;
@@ -126,6 +126,52 @@ function normalizePage(value: unknown): SavedNotebookPage | null {
   const thumbnail =
     typeof value.thumbnail === 'string' ? value.thumbnail : '';
   return { id, createdAt, paper, strokes, thumbnail };
+}
+
+export type NotebookPageChange = {
+  type: 'put' | 'delete';
+  id: string;
+};
+
+const pageChangeListeners = new Set<(change: NotebookPageChange) => void>();
+const pagesRestoredListeners = new Set<() => void>();
+
+/** Tells the Android safe copy (T4c) when a drawing is saved or removed. */
+export function onNotebookPageChange(
+  listener: (change: NotebookPageChange) => void,
+): () => void {
+  pageChangeListeners.add(listener);
+  return () => {
+    pageChangeListeners.delete(listener);
+  };
+}
+
+/** Lets an open My saves reload when lost drawings come back from SQLite. */
+export function onNotebookPagesRestored(listener: () => void): () => void {
+  pagesRestoredListeners.add(listener);
+  return () => {
+    pagesRestoredListeners.delete(listener);
+  };
+}
+
+function notifyPageChange(change: NotebookPageChange): void {
+  for (const listener of pageChangeListeners) {
+    try {
+      listener(change);
+    } catch {
+      // A listener must never break a save or delete.
+    }
+  }
+}
+
+function notifyPagesRestored(): void {
+  for (const listener of pagesRestoredListeners) {
+    try {
+      listener();
+    } catch {
+      // A listener must never break a restore.
+    }
+  }
 }
 
 function openNotebookDb(): Promise<IDBDatabase> {
@@ -246,6 +292,7 @@ export async function saveNotebookPage(input: {
       tx.onabort = () => reject(tx.error);
     });
 
+    if (!full) notifyPageChange({ type: 'put', id: record.id });
     return { page: full ? null : record, full };
   } catch {
     return { page: null, full: false };
@@ -263,11 +310,74 @@ export async function removeNotebookPage(id: string): Promise<boolean> {
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error);
     });
+    notifyPageChange({ type: 'delete', id });
     return true;
   } catch {
     return false;
   }
 }
+
+/** Read drawing ids only so the safe copy never loads every page at once (T4c). */
+export async function listNotebookPageIds(): Promise<string[] | null> {
+  try {
+    const db = await openNotebookDb();
+    return await new Promise<string[]>((resolve, reject) => {
+      const tx = db.transaction(NOTEBOOK_PAGES_STORE, 'readonly');
+      const request = tx.objectStore(NOTEBOOK_PAGES_STORE).getAllKeys();
+      request.onsuccess = () => {
+        const keys = Array.isArray(request.result) ? request.result : [];
+        resolve(
+          keys.filter((key): key is string => typeof key === 'string'),
+        );
+      };
+      request.onerror = () => reject(request.error);
+    });
+  } catch {
+    return null;
+  }
+}
+
+/** Read one drawing for the safe copy. Throws on storage failure. */
+export async function getNotebookPageForCopy(
+  id: string,
+): Promise<unknown | null> {
+  const db = await openNotebookDb();
+  return await new Promise<unknown | null>((resolve, reject) => {
+    const tx = db.transaction(NOTEBOOK_PAGES_STORE, 'readonly');
+    const request = tx.objectStore(NOTEBOOK_PAGES_STORE).get(id);
+    request.onsuccess = () => resolve(request.result ?? null);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/** Put one lost drawing back with its old id (T4c). */
+export async function restoreNotebookPage(value: unknown): Promise<boolean> {
+  const page = normalizePage(value);
+  if (!page) return false;
+  try {
+    const db = await openNotebookDb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(NOTEBOOK_PAGES_STORE, 'readwrite');
+      tx.objectStore(NOTEBOOK_PAGES_STORE).put(page);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+    notifyPagesRestored();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Adapter handed to the Android safe copy (T4c); no runtime import there. */
+export const notebookCopyPages = {
+  maxPages: MAX_NOTEBOOK_PAGES,
+  ids: listNotebookPageIds,
+  get: getNotebookPageForCopy,
+  put: restoreNotebookPage,
+  normalize: normalizePage,
+};
 
 /** Used by Parents' Corner local data reset so saved drawings are cleared too. */
 export async function clearNotebookPages(): Promise<boolean> {

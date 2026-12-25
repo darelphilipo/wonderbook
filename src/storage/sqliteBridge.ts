@@ -37,7 +37,10 @@ export type NativeDb = {
   ) => Promise<void>;
 };
 
-/** Safe-copy table (T4b), created every time the database opens. */
+/**
+ * Safe-copy table (T4b/T4c), created every time the database opens.
+ * `kind` is `key` for localStorage keys and `page` for Notebook drawings.
+ */
 export const SAVED_TABLE_SQL =
   'CREATE TABLE IF NOT EXISTS saved (kind TEXT NOT NULL, id TEXT NOT NULL, part INTEGER NOT NULL, value TEXT NOT NULL, PRIMARY KEY (kind, id, part));';
 
