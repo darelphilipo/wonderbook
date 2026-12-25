@@ -9,9 +9,16 @@ permissions:
   issues: write
 
 jobs:
-  regression:
+  # The full suite runs as two halves side by side. Each half only saves its
+  # results; the regression job below puts them together and decides.
+  half:
+    name: tests, half ${{ matrix.half }} of 2
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        half: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,9 +36,9 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      - name: Install & Run Full Dual-Viewport Playwright Suite
-        id: e2e
+      - name: Install & Run Half of the Dual-Viewport Playwright Suite
         run: |
+          mkdir -p /tmp/results
           npm ci || npm install
           if [ -f playwright.config.ts ] || [ -f playwright.config.js ]; then
             if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
@@ -40,13 +47,58 @@ jobs:
               npx playwright install-deps chromium
             fi
             set +e
-            npx playwright test --reporter=json > /tmp/pw-results.json 2> /tmp/pw-stderr.txt
+            npx playwright test --shard=${{ matrix.half }}/2 --reporter=json > /tmp/results/results.json 2> /tmp/results/stderr.txt
             PW_EXIT=$?
             set -e
-            echo "pw_exit=$PW_EXIT" >> "$GITHUB_OUTPUT"
+            echo "$PW_EXIT" > /tmp/results/exit.txt
           else
-            echo "pw_exit=0" >> "$GITHUB_OUTPUT"
+            echo "0" > /tmp/results/exit.txt
           fi
+
+      - name: Save This Half's Results
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-check-half-${{ matrix.half }}
+          path: /tmp/results
+          retention-days: 3
+
+  regression:
+    needs: half
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect Both Halves
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: full-check-half-*
+          path: /tmp/halves
+
+      - name: Put Both Halves Together
+        id: e2e
+        run: |
+          PW_EXIT=0
+          for HALF in 1 2; do
+            FILE="/tmp/halves/full-check-half-$HALF/exit.txt"
+            if [ ! -s "$FILE" ]; then
+              echo "::error::Half $HALF did not finish, so this full check does not count. It runs again after the next successful run."
+              exit 1
+            fi
+            CODE=$(cat "$FILE")
+            echo "Half $HALF finished with exit code $CODE"
+            if [ "$CODE" != "0" ]; then PW_EXIT="$CODE"; fi
+          done
+          echo "pw_exit=$PW_EXIT" >> "$GITHUB_OUTPUT"
 
       - name: Feed Regressions Back to Autopilot (with 2-Strike Escalation)
         env:
@@ -76,8 +128,11 @@ jobs:
             node -e "
               const fs=require('fs');
               let lines=['# Regression Failures (Priority #0)\n'];
+              for (const half of [1, 2]) {
+              const dir='/tmp/halves/full-check-half-' + half + '/';
+              if (fs.readFileSync(dir + 'exit.txt','utf8').trim()==='0') continue;
               try {
-                const r=JSON.parse(fs.readFileSync('/tmp/pw-results.json','utf8'));
+                const r=JSON.parse(fs.readFileSync(dir + 'results.json','utf8'));
                 const walk=(suite)=>{
                   for(const spec of suite.specs||[]){
                     for(const t of spec.tests||[]){
@@ -92,7 +147,8 @@ jobs:
                 };
                 for(const s of r.suites||[]) walk(s);
               } catch {
-                lines.push('- Playwright failed; see stderr:\n```\n' + fs.readFileSync('/tmp/pw-stderr.txt','utf8').slice(-1500) + '\n```');
+                lines.push('- Playwright failed; see stderr:\n\`\`\`\n' + fs.readFileSync(dir + 'stderr.txt','utf8').slice(-1500) + '\n\`\`\`');
+              }
               }
               fs.mkdirSync('.autopilot',{recursive:true});
               fs.writeFileSync('.autopilot/regression-failures.md', lines.join('\n')+'\n');
@@ -121,7 +177,7 @@ jobs:
 
       - name: Build dist/ for Lighthouse Audit
         if: always()
-        run: npm run build || true
+        run: (npm ci || npm install) && npm run build || true
 
       - name: Lighthouse CI Audit (Performance, Accessibility, Best Practices)
         if: hashFiles('dist/index.html') != ''
