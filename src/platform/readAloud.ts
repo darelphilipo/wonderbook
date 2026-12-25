@@ -30,6 +30,8 @@ export type ReadAloudState = {
   storyId: string | null;
   /** Index in the speech list, or `-1` when nothing is active. */
   itemIndex: number;
+  /** Section being read alone, or `null` for the whole story. */
+  section: number | null;
   /** True after the voice failed or timed out, until the next play/stop. */
   failed: boolean;
   /** True after the list finished on its own (not after a stop). */
@@ -46,6 +48,8 @@ export type ReadAloudVoice = {
 
 export type PlayOptions = {
   storyId?: string | null;
+  /** Read only this section, then stop without marking the story finished. */
+  section?: number | null;
   /** Speaking rate; defaults to 1.0. */
   rate?: number;
   /** Saved offline voiceURI; falls back to the first offline English voice. */
@@ -62,6 +66,7 @@ const IDLE_STATE: ReadAloudState = {
   status: 'idle',
   storyId: null,
   itemIndex: -1,
+  section: null,
   failed: false,
   finished: false,
 };
@@ -90,6 +95,7 @@ function setState(patch: Partial<ReadAloudState>): void {
     next.status === state.status &&
     next.storyId === state.storyId &&
     next.itemIndex === state.itemIndex &&
+    next.section === state.section &&
     next.failed === state.failed &&
     next.finished === state.finished
   ) {
@@ -157,20 +163,17 @@ function wait(ms: number): Promise<void> {
 
 function isOfflineEnglish(voice: PluginVoice): boolean {
   return Boolean(
-    voice &&
-      typeof voice.lang === 'string' &&
-      voice.lang.toLowerCase().startsWith('en') &&
-      voice.localService === true,
+    voice?.localService && voice.lang?.toLowerCase().startsWith('en'),
   );
 }
 
 function toReadAloudVoice(voice: PluginVoice): ReadAloudVoice {
   return {
-    voiceURI: typeof voice.voiceURI === 'string' ? voice.voiceURI : '',
-    name: typeof voice.name === 'string' ? voice.name : '',
-    lang: typeof voice.lang === 'string' ? voice.lang : '',
-    localService: voice.localService === true,
-    default: voice.default === true,
+    voiceURI: voice.voiceURI ?? '',
+    name: voice.name ?? '',
+    lang: voice.lang ?? '',
+    localService: !!voice.localService,
+    default: !!voice.default,
   };
 }
 
@@ -232,10 +235,9 @@ function resolveVoice(voiceURI?: string): ResolvedVoice | null {
   const offline = offlineVoices ?? [];
   if (offline.length === 0) return null;
 
-  const wanted = typeof voiceURI === 'string' ? voiceURI.trim() : '';
+  const wanted = voiceURI?.trim() ?? '';
   const chosen =
-    (wanted ? offline.find((voice) => voice.voiceURI === wanted) : undefined) ??
-    offline[0];
+    offline.find((voice) => wanted && voice.voiceURI === wanted) ?? offline[0];
   if (!chosen) return null;
 
   let index = allVoices.findIndex(
@@ -253,10 +255,10 @@ function resolveVoice(voiceURI?: string): ResolvedVoice | null {
 }
 
 function normalizeRate(rate?: number): number {
-  if (typeof rate !== 'number' || !Number.isFinite(rate) || rate <= 0) {
-    return 1;
-  }
-  return Math.min(10, Math.max(0.1, rate));
+  const value = Number(rate);
+  return Number.isFinite(value) && value > 0
+    ? Math.min(10, Math.max(0.1, value))
+    : 1;
 }
 
 function clearPlaybackTimers(): void {
@@ -386,47 +388,44 @@ function pauseIfPlaying(): void {
 
 // ---------------------------------------------------------------- playback
 
-function failPlayback(seq: number): void {
-  if (seq !== speakSeq) return;
+function resetPlayback(): void {
   speakSeq += 1;
   clearPlaybackTimers();
   cancelPluginSpeech();
   releaseWakeLock();
   items = [];
   playbackOptions = {};
-  setState({
-    status: 'idle',
-    itemIndex: -1,
-    failed: true,
-    finished: false,
-  });
+}
+
+function failPlayback(seq: number): void {
+  if (seq !== speakSeq) return;
+  resetPlayback();
+  setState({ ...IDLE_STATE, storyId: state.storyId, failed: true });
 }
 
 function finishNaturally(): void {
-  speakSeq += 1;
-  clearPlaybackTimers();
-  hasActiveSpeech = false;
-  releaseWakeLock();
-  items = [];
-  playbackOptions = {};
+  resetPlayback();
   setState({
     status: 'idle',
     itemIndex: -1,
     failed: false,
-    finished: true,
+    finished: state.section == null,
   });
 }
 
 function advanceAfter(item: SpeechItem): void {
   if (state.status !== 'playing') return;
   const next = state.itemIndex + 1;
-  if (next >= items.length) {
+  if (
+    next >= items.length ||
+    (state.section != null && items[next].section !== state.section)
+  ) {
     finishNaturally();
     return;
   }
 
   // A small calm breath after the title and each section heading.
-  if (item.kind === 'title' || item.kind === 'heading') {
+  if (item.kind !== 'body') {
     pendingAdvanceIndex = next;
     advanceTimer = setTimeout(() => {
       advanceTimer = null;
@@ -545,20 +544,19 @@ function startPlayback(
     stop();
     return;
   }
-  const safeStart =
-    typeof startAt === 'number' && Number.isFinite(startAt)
-      ? Math.min(Math.max(Math.floor(startAt), 0), safeList.length - 1)
-      : 0;
+  const safeStart = Math.min(
+    Math.max(Math.floor(startAt) || 0, 0),
+    safeList.length - 1,
+  );
 
   items = safeList;
   const saved =
-    options?.rate === undefined || options?.voiceURI === undefined
+    options.rate == null || options.voiceURI == null
       ? loadVoiceSettings()
       : null;
   playbackOptions = {
-    storyId: options?.storyId ?? null,
-    rate: options?.rate ?? saved?.speed,
-    voiceURI: options?.voiceURI ?? saved?.voiceURI,
+    rate: options.rate ?? saved?.speed,
+    voiceURI: options.voiceURI ?? saved?.voiceURI,
   };
   speakTimeout = null;
   advanceTimer = null;
@@ -567,8 +565,9 @@ function startPlayback(
 
   setState({
     status: 'playing',
-    storyId: playbackOptions.storyId ?? null,
+    storyId: options.storyId ?? null,
     itemIndex: safeStart,
+    section: options.section ?? null,
     failed: false,
     finished: false,
   });
@@ -582,10 +581,7 @@ export function play(
   startAt = 0,
   options: PlayOptions = {},
 ): void {
-  cancelPluginSpeech();
-  speakSeq += 1;
-  clearPlaybackTimers();
-  releaseWakeLock();
+  resetPlayback();
   startPlayback(list, startAt, options);
 }
 
@@ -629,11 +625,6 @@ export function resume(): void {
 
 /** Stop everything and clear the current story/sentence. */
 export function stop(): void {
-  speakSeq += 1;
-  clearPlaybackTimers();
-  cancelPluginSpeech();
-  releaseWakeLock();
-  items = [];
-  playbackOptions = {};
+  resetPlayback();
   setState({ ...IDLE_STATE });
 }

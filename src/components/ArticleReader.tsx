@@ -381,9 +381,14 @@ export function ArticleReader({
     onMarkScholarRead(article.id);
   }, [article.id, onMarkScholarRead, scholarPreview, scholarRead, story]);
 
-  // T5b-3a-2: one tap plays, pauses or keeps going from the same sentence.
-  const pressReadAloud = () => {
-    if (!story || !parts || speechItems.length === 0) return;
+  // T5b-3a-2 / T5b-3b: one tap plays, pauses or keeps going from the same
+  // sentence. The bar button pauses any playback; a section button toggles
+  // only its own part and stops anything else that was playing.
+  const toggleReadAloud = (
+    startAt = 0,
+    sectionIndex: number | null = null,
+  ) => {
+    if (!story || !parts || !speechItems.length) return;
     if (loadSoundMuted()) {
       setSoundMuted(true);
       setSoundNotice(true);
@@ -391,13 +396,18 @@ export function ArticleReader({
     }
     setSoundNotice(false);
     const current = getReadAloudState();
-    if (current.storyId === article.id && current.status === 'playing') {
-      pause();
-    } else if (current.storyId === article.id && current.status === 'paused') {
-      resume();
+    const active =
+      current.storyId === article.id &&
+      (sectionIndex == null || current.section === sectionIndex);
+    if (active && current.status !== 'idle') {
+      if (current.status === 'playing') pause();
+      else resume();
     } else {
       setEndDismissed(false);
-      play(speechItems, 0, { storyId: article.id });
+      play(speechItems, startAt, {
+        storyId: article.id,
+        section: sectionIndex,
+      });
     }
     playSound('tap');
     void hapticTap();
@@ -472,7 +482,7 @@ export function ArticleReader({
               <ReadAloudButton
                 status={speechStatus}
                 muted={soundMuted}
-                onPress={pressReadAloud}
+                onPress={toggleReadAloud}
               />
             )}
             <button
@@ -608,6 +618,10 @@ export function ArticleReader({
                 parts={parts}
                 speechItems={speechItems}
                 activeSentenceIndex={activeSentenceIndex}
+                speechSection={readAloudState.section}
+                speechStatus={voiceAvailable ? speechStatus : null}
+                soundMuted={soundMuted}
+                onReadSection={toggleReadAloud}
                 onOpenPhoto={setPhotoIndex}
               />
             )}

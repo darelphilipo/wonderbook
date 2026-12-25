@@ -14,7 +14,10 @@ import {
   type SpeechItem,
   type SpeechSection,
 } from '../content/speechText';
+import { copy } from '../i18n';
+import type { ReadAloudStatus } from '../platform/readAloud';
 import type { ReadingLevel } from '../storage/preferences';
+import { ReadAloudButton } from './ReadAloudButton';
 import { ReaderMorePhotos } from './ReaderExtras';
 
 export type StoryBodyParts = {
@@ -136,6 +139,12 @@ type ReaderBodyProps = {
   parts: StoryBodyParts;
   speechItems: SpeechItem[];
   activeSentenceIndex: number | null;
+  /** Section owned by the shared player, or null when nothing is sectioned. */
+  speechSection: number | null;
+  /** Null when no offline voice is available, so section buttons stay hidden. */
+  speechStatus: ReadAloudStatus | null;
+  soundMuted: boolean;
+  onReadSection: (startAt: number, sectionIndex: number) => void;
   /** Opens an extra photo; the hero photo is index 0 in the lightbox. */
   onOpenPhoto: (photoIndex: number) => void;
 };
@@ -145,12 +154,13 @@ export function ReaderBody({
   parts,
   speechItems,
   activeSentenceIndex,
+  speechSection,
+  speechStatus,
+  soundMuted,
+  onReadSection,
   onOpenPhoto,
 }: ReaderBodyProps) {
-  const mapped =
-    activeSentenceIndex === null
-      ? null
-      : mapSections(parts.sections, speechItems);
+  const mapped = mapSections(parts.sections, speechItems);
   const openExtraPhoto = (photo: number) => onOpenPhoto(photo + 1);
 
   if (parts.chunked) {
@@ -160,40 +170,45 @@ export function ReaderBody({
         data-reader-body
       >
         {parts.sections.map((section, index) => {
-          const sectionMap = mapped?.[index];
-          const headingActive =
-            activeSentenceIndex !== null &&
-            sectionMap?.headingIndex === activeSentenceIndex;
+          const sectionMap = mapped[index]!;
+          const headingIndex = sectionMap.headingIndex;
+          const headingActive = activeSentenceIndex === headingIndex;
           return (
             <Fragment key={`${articleId}-chunk-${index}`}>
               <div className="reader__chunk" data-reader-chunk>
                 {section.heading && (
-                  <h3
-                    className="reader__chunk-heading"
-                    data-reader-chunk-heading
-                  >
-                    {activeSentenceIndex !== null && sectionMap ? (
-                      <span
-                        className={
-                          headingActive
-                            ? 'reader__sentence reader__sentence--active'
-                            : 'reader__sentence'
-                        }
-                        data-reader-sentence={
-                          sectionMap.headingIndex >= 0
-                            ? sectionMap.headingIndex
-                            : undefined
-                        }
-                        data-reader-sentence-active={
-                          headingActive ? 'true' : undefined
-                        }
-                      >
-                        {section.heading}
-                      </span>
-                    ) : (
-                      section.heading
+                  <div className="reader__chunk-head">
+                    <h3
+                      className="reader__chunk-heading"
+                      data-reader-chunk-heading
+                    >
+                      {activeSentenceIndex !== null ? (
+                        <span
+                          className={
+                            headingActive
+                              ? 'reader__sentence reader__sentence--active'
+                              : 'reader__sentence'
+                          }
+                          data-reader-sentence={headingIndex}
+                          data-reader-sentence-active={
+                            headingActive ? 'true' : undefined
+                          }
+                        >
+                          {section.heading}
+                        </span>
+                      ) : (
+                        section.heading
+                      )}
+                    </h3>
+                    {speechStatus && headingIndex >= 0 && (
+                      <ReadAloudButton
+                        status={speechSection === index ? speechStatus : 'idle'}
+                        muted={soundMuted}
+                        idleLabel={copy.explore.readPart + ' ' + section.heading}
+                        onPress={() => onReadSection(headingIndex, index)}
+                      />
                     )}
-                  </h3>
+                  </div>
                 )}
                 <p className="reader__chunk-text">
                   <ParagraphText

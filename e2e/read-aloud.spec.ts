@@ -1178,3 +1178,351 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     expect(await fake(page).log()).toEqual([]);
   });
 });
+
+test.describe('Read One Section (T5b-3b)', () => {
+  test('each section button reads only its own part and never shows Now you read it!', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [OFFLINE_ENGLISH],
+      autoMs: 20,
+    });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const headings = (whale.chunk_headings ?? [])
+      .map((heading) => heading.trim())
+      .filter(Boolean);
+    const items = expectedSpeech(whale, 'explorer');
+    const buttons = reader.locator('.reader__chunk-head .reader__read-aloud');
+    await expect(buttons).toHaveCount(headings.length);
+
+    for (let index = 0; index < headings.length; index += 1) {
+      const button = buttons.nth(index);
+      await expect(button).toBeVisible();
+      await expect(button).toHaveAttribute(
+        'aria-label',
+        `${copy.explore.readPart} ${headings[index]}`,
+      );
+      const box = await button.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    const sectionZero = items.filter((item) => item.section === 0);
+    const sectionOne = items.filter((item) => item.section === 1);
+    expect(sectionZero.length).toBeGreaterThan(1);
+    expect(sectionOne.length).toBeGreaterThan(1);
+
+    const bar = reader.locator('[data-read-aloud]');
+    await buttons.nth(0).click();
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'playing',
+    );
+    await expect(bar).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(bar).toHaveAttribute('data-read-aloud-state', 'idle', {
+      timeout: 15_000,
+    });
+
+    const log = await fake(page).log();
+    expect(log.map((entry) => entry.text)).toEqual(
+      sectionZero.map((item) => item.spoken),
+    );
+    expect(
+      log.some((entry) => entry.text === sectionOne[0].spoken),
+    ).toBe(false);
+    expect(log[0].text).not.toBe(items[0].spoken);
+    await expect(reader.locator('[data-read-aloud-end]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-sentence]')).toHaveCount(0);
+    await expect(
+      reader.locator('.reader__chunk-head .reader__read-aloud[data-read-aloud-state="idle"]'),
+    ).toHaveCount(headings.length);
+    const readIds = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+    );
+    expect(readIds).not.toContain('blue-whale');
+  });
+
+  test('the same section button pauses and goes on, the bar pauses it too, and another section stops the first', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const items = expectedSpeech(whale, 'explorer');
+    const sectionZero = items.filter((item) => item.section === 0);
+    const sectionOne = items.filter((item) => item.section === 1);
+    const buttons = reader.locator('.reader__chunk-head .reader__read-aloud');
+    const bar = reader.locator('[data-read-aloud]');
+
+    await buttons.nth(0).click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    let log = await fake(page).log();
+    expect(log[0].text).toBe(sectionZero[0].spoken);
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'playing',
+    );
+    await expect(bar).toHaveAttribute('data-read-aloud-state', 'playing');
+
+    await fake(page).finish();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    log = await fake(page).log();
+    expect(log[1].text).toBe(sectionZero[1].spoken);
+    await expect(
+      reader.locator('[data-reader-sentence-active="true"]'),
+    ).toHaveText(sectionZero[1].sentence);
+
+    // Same section button pauses, then goes on from the same sentence.
+    await buttons.nth(0).click();
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'paused',
+    );
+    await expect(bar).toHaveAttribute('data-read-aloud-state', 'paused');
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(2);
+
+    await buttons.nth(0).click();
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'playing',
+    );
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(3);
+    log = await fake(page).log();
+    expect(log[2].text).toBe(sectionZero[1].spoken);
+
+    // The bar button pauses and resumes the section too.
+    await bar.click();
+    await expect(bar).toHaveAttribute('data-read-aloud-state', 'paused');
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'paused',
+    );
+    await bar.click();
+    await expect(bar).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'playing',
+    );
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(4);
+    log = await fake(page).log();
+    expect(log[3].text).toBe(sectionZero[1].spoken);
+
+    // Starting another section stops the first and reads its own heading.
+    const cancelBefore = await fake(page).cancelCount();
+    await buttons.nth(1).click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(5);
+    log = await fake(page).log();
+    expect(log[4].text).toBe(sectionOne[0].spoken);
+    await expect(buttons.nth(1)).toHaveAttribute(
+      'data-read-aloud-state',
+      'playing',
+    );
+    await expect(buttons.nth(1)).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPause,
+    );
+    await expect(buttons.nth(0)).toHaveAttribute(
+      'data-read-aloud-state',
+      'idle',
+    );
+    await expect(
+      reader.locator('[data-reader-sentence-active="true"]'),
+    ).toHaveText(sectionOne[0].sentence);
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
+  });
+
+  test('Back stops a section voice and closes only one level', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { shelf, story } = await openWhale(page);
+    const nextCard = story.locator('[data-reader-next-story]').first();
+    const nextTitle = await nextCard.locator('.reader__next-title').innerText();
+    await nextCard.click();
+    await expect(story.locator('#article-reader-title')).toHaveText(nextTitle);
+    await expect(story.locator('[data-reader-body]')).toBeVisible();
+
+    const sectionButton = story.locator('.reader__chunk-head .reader__read-aloud').first();
+    await sectionButton.click();
+    await expect(sectionButton).toHaveAttribute(
+      'data-read-aloud-state',
+      'playing',
+    );
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    const cancelBefore = await fake(page).cancelCount();
+
+    await page.goBack();
+    await expect(story).toBeVisible();
+    await expect(story.locator('#article-reader-title')).toHaveText(whale.title);
+    await expect(story.locator('[data-read-aloud]')).toHaveAttribute(
+      'data-read-aloud-state',
+      'idle',
+    );
+    await expect(
+      story.locator('.reader__chunk-head .reader__read-aloud[data-read-aloud-state="playing"]'),
+    ).toHaveCount(0);
+    await expect(story.locator('[data-reader-sentence]')).toHaveCount(0);
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(1);
+
+    await page.goBack();
+    await expect(story).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('section buttons hide when there is no offline English voice', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [ONLINE_ENGLISH, LOCAL_FRENCH],
+    });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    await expect(reader.locator('[data-reader-favorite]')).toBeVisible();
+    await expect(reader.locator('[data-read-aloud]')).toHaveCount(0);
+    await expect(reader.locator('.reader__chunk-head .reader__read-aloud')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-chunk-heading]')).toHaveCount(
+      (whale.chunk_headings ?? []).length,
+    );
+  });
+
+  test('sound off fades section buttons and tapping one shows the sound line', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const soundToggle = page.locator('[data-sound-toggle]');
+    await soundToggle.click();
+    await expect(soundToggle).toHaveAttribute('data-sound-state', 'muted');
+
+    const first = reader.locator('.reader__chunk-head .reader__read-aloud').first();
+    await expect(first).toHaveAttribute('data-muted', 'true');
+    const opacity = await first.evaluate((node) =>
+      Number(getComputedStyle(node).opacity),
+    );
+    expect(opacity).toBeLessThan(1);
+    expect(opacity).toBeGreaterThanOrEqual(0.35);
+
+    await first.click();
+    await expect(
+      reader.locator('[data-read-aloud-notice="sound-off"]'),
+    ).toHaveText(copy.explore.readAloudSoundOff);
+    await expect(first).toHaveAttribute('data-read-aloud-state', 'idle');
+    expect(await fake(page).log()).toEqual([]);
+  });
+
+  test('section headings keep their place and fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedPreferences(page, {
+      readingLevel: 'explorer',
+      textSize: 'xlarge',
+    });
+    await page.setViewportSize(
+      testInfo.project.name === 'phone'
+        ? { width: 360, height: 740 }
+        : { width: 1024, height: 768 },
+    );
+    const { reader } = await openWhale(page);
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const headings = (whale.chunk_headings ?? [])
+      .map((heading) => heading.trim())
+      .filter(Boolean);
+    await expect(reader.locator('.reader__chunk-head .reader__read-aloud')).toHaveCount(
+      headings.length,
+    );
+
+    const layout = await reader.evaluate((node) => {
+      const found: string[] = [];
+      const gaps: number[] = [];
+      const viewportWidth = window.innerWidth;
+      const body = node.querySelector('[data-reader-body]')!;
+      const bodyBox = body.getBoundingClientRect();
+      const chunks = [...node.querySelectorAll('[data-reader-chunk]')];
+      chunks.forEach((chunk, index) => {
+        const head = chunk.querySelector('.reader__chunk-head') as HTMLElement | null;
+        const heading = chunk.querySelector(
+          '[data-reader-chunk-heading]',
+        ) as HTMLElement | null;
+        const button = chunk.querySelector('.reader__read-aloud') as HTMLElement | null;
+        const text = chunk.querySelector(
+          '.reader__chunk-text',
+        ) as HTMLElement | null;
+        if (!head || !heading || !button || !text) {
+          found.push(`chunk ${index} is missing its heading row`);
+          return;
+        }
+        const headBox = head.getBoundingClientRect();
+        const headingBox = heading.getBoundingClientRect();
+        const buttonBox = button.getBoundingClientRect();
+        const textBox = text.getBoundingClientRect();
+        if (buttonBox.width < 56 || buttonBox.height < 56) {
+          found.push(`chunk ${index} button is smaller than 56px`);
+        }
+        if (buttonBox.left < headingBox.right - 1) {
+          found.push(`chunk ${index} button overlaps the heading`);
+        }
+        if (
+          buttonBox.right > bodyBox.right + 1 ||
+          buttonBox.right > viewportWidth + 1 ||
+          buttonBox.left < bodyBox.left - 1
+        ) {
+          found.push(`chunk ${index} button spills outside the column`);
+        }
+        if (headingBox.left < bodyBox.left - 1) {
+          found.push(`chunk ${index} heading spills left`);
+        }
+        if (heading.scrollWidth > heading.clientWidth + 1) {
+          found.push(`chunk ${index} heading clips sideways`);
+        }
+        if (headingBox.bottom > textBox.top + 1) {
+          found.push(`chunk ${index} heading is not above its text`);
+        }
+        if (Math.abs(headingBox.left - textBox.left) > 1) {
+          found.push(`chunk ${index} heading no longer lines up with text`);
+        }
+        if (textBox.top < headBox.bottom - 1) {
+          found.push(`chunk ${index} text overlaps the heading row`);
+        }
+        gaps.push(textBox.top - headBox.bottom);
+      });
+      return {
+        found,
+        gaps,
+        chunkCount: chunks.length,
+        pageOverflow: document.documentElement.scrollWidth - viewportWidth,
+        chunkOverflow: chunks.map(
+          (chunk) => chunk.scrollWidth - chunk.clientWidth,
+        ),
+      };
+    });
+    expect(layout.found).toEqual([]);
+    expect(layout.chunkCount).toBe(headings.length);
+    expect(layout.pageOverflow).toBeLessThanOrEqual(1);
+    expect(layout.chunkOverflow.every((n) => n <= 1)).toBe(true);
+    expect(layout.gaps.length).toBe(headings.length);
+    expect(layout.gaps.every((gap) => Math.abs(gap - 6) <= 2)).toBe(true);
+  });
+});

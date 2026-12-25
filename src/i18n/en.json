@@ -237,6 +237,7 @@
     "readAloudFailed": "The voice is not working right now.",
     "readAloudFinished": "Now you read it!",
     "readAloudGoTop": "Go to the top",
+    "readPart": "Read this part:",
     "quizTitle": "Quick quiz",
     "quizProgress": "{current} of {total}",
     "quizCorrect": "Right!",

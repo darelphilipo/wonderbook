@@ -57,32 +57,32 @@ export function useOfflineVoiceAvailable(): boolean {
 type ReadAloudButtonProps = {
   status: ReadAloudStatus;
   muted: boolean;
-  disabled?: boolean;
   onPress: () => void;
+  /** Idle label for a section button; playing/paused reuse shared labels. */
+  idleLabel?: string;
 };
 
 export function ReadAloudButton({
   status,
   muted,
-  disabled = false,
   onPress,
+  idleLabel,
 }: ReadAloudButtonProps) {
   const label =
     status === 'playing'
       ? copy.explore.readAloudPause
       : status === 'paused'
         ? copy.explore.readAloudResume
-        : copy.explore.readAloudPlay;
+        : idleLabel || copy.explore.readAloudPlay;
 
   return (
     <button
       type="button"
       className="reader__tool reader__read-aloud"
-      data-read-aloud
+      data-read-aloud={idleLabel ? undefined : ''}
       data-read-aloud-state={status}
-      data-muted={muted ? 'true' : undefined}
+      data-muted={muted || undefined}
       aria-label={label}
-      disabled={disabled}
       onClick={onPress}
     >
       {status === 'playing' ? (

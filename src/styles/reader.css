@@ -206,9 +206,9 @@
   color: var(--accent-gold-ink);
 }
 
-/* T5b-3a-2: the Read Aloud button shares the reader tool size and fades when
-   sound is off; tapping it still shows the calm sound-off line. */
-.reader__read-aloud[data-muted='true'] {
+/* T5b-3a-2: the Read Aloud buttons share the reader tool size and fade when
+   sound is off; tapping them still shows the calm sound-off line. */
+.reader__tool[data-muted='true'] {
   opacity: 0.45;
   background: var(--surface-sunk);
   box-shadow: 0 1px 0 var(--lip-card);
@@ -381,12 +381,29 @@
   gap: 18px;
 }
 
-.reader__chunk-heading {
+/* T5b-3b: each section heading keeps its own row, with a 56px Read this part
+   button beside it when an offline voice is available. */
+.reader__chunk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin: 0 0 6px;
+}
+
+.reader__chunk-heading {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   color: var(--ink-primary);
   font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.reader__chunk-head .reader__read-aloud {
+  flex: none;
 }
 
 .reader__chunk-text {

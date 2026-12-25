@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T5b-3b (Read One Section):** Read `.autopilot/research/T5b-3.md` first. Part 4. Do after T5b-3a-3. Add a 56px button beside each section heading that reads only that heading and section (no `Now you read it!`); only one thing plays at a time and the bar button pauses it; Back stops the voice. Tests on phone and tablet.
 - [ ] **T10b-1 (Space Colors):** Read `.autopilot/research/T10b.md` first. Part 1, plan already approved, do not ask for a plan. Do after T5b-3b. Apply the tested patch `.autopilot/research/T10b.patch` (solid navy cards and header, readable colored text, light paper behind brush dots), fix any newer colored text the same way, and add the real-pixel contrast test for Space on phone and tablet. No picker yet.
 - [ ] **T10b-2 (Pick a Look):** Read `.autopilot/research/T10b.md` first. Part 2, plan already approved, do not ask for a plan. Do after T10b-1. One theme list in `src/content/themes.ts`, `theme` saved in preferences through `localStore.ts`, applied before the first paint, and a `Pick a look` row in My Trophies with Storybook (default) and Space, both free. Do not build, name or hint at any other theme. Tests on phone and tablet, with old saves and Extra large text.
 - [ ] **T10a (Sibling Profiles):** Do after T10b-2. Read `.autopilot/research/T10.md` first. Add local sibling profiles, 4 at most: kids switch on home, and Add, Edit and Delete stay locked in Parents' Corner. Each profile keeps its own reading level, theme, progress and Notebook. The progress already saved becomes the first profile, with nothing lost, and T-QA3 still passes. **Complexity Gate:** this changes saved data tables, so ask for a plan and split it there.
@@ -38,6 +37,7 @@
 
 ## Done
 
+- [x] **T5b-3b:** Added 56px Read this part buttons beside each section heading with pause/resume, single-player coordination, quiet finish and Back stop; tests pass.
 - [x] **T5b-3a-3:** Saved Read Aloud speed/voice settings and Parents' Corner panel; Sound Lab says animal names first, never in Guess; tests pass.
 - [x] **T5b-3a-2:** Split story body into `ReaderBody.tsx`; added offline-voice Read Aloud button, sentence highlight/follow, end/fail/sound-off lines and fake-voice tests.
 - [x] **T5b-3a-1:** Added text-to-speech 8.0.2, Android sync, `speechText.ts` rules with a 69-story Node test and shared `readAloud.ts` player; build and Android checks pass.
