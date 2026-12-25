@@ -3,8 +3,8 @@
  * WonderBook content QA gate (T14a-3).
  *
  * Enforces CONTENT_RULES.md at build time:
- *   1. Manifest structure: unique slugs, valid categories, 2-3 tags from the
- *      shared tag list (each tag used by at least 3 articles), valid
+ *   1. Manifest structure: unique slugs, valid categories, 3-6 tags from the
+ *      shared `tags` list (each used tag appears on at least 3 articles), valid
  *      `related_ids`, and existing plates + attribution for the 12 Starter
  *      photos that ship today.
  *   2. Attribution allowlist: only Public Domain, CC0, CC BY and CC BY-SA,
@@ -1710,9 +1710,9 @@ function validateArticle(article, index, context) {
     }
   }
 
-  // tags: 2-3 unique tags from the shared manifest tag list.
-  if (!Array.isArray(article.tags) || article.tags.length < 2 || article.tags.length > 3) {
-    error(scope, 'tags must contain 2-3 tags');
+  // tags: 3-6 unique tags from the shared manifest tag list.
+  if (!Array.isArray(article.tags) || article.tags.length < 3 || article.tags.length > 6) {
+    error(scope, 'tags must contain 3-6 tags');
   } else if (new Set(article.tags).size !== article.tags.length) {
     error(scope, 'tags must be unique');
   } else {
@@ -1864,6 +1864,7 @@ function main() {
   const manifestTagCounts = new Map();
   const knownIds = new Set();
   const categories = new Set();
+  let sharedTagList = null;
 
   if (!manifest || typeof manifest !== 'object') {
     error('manifest', 'content/manifest.json is missing or invalid');
@@ -1872,6 +1873,22 @@ function main() {
       error('manifest', 'missing categories array');
     } else {
       manifest.categories.forEach((category) => categories.add(category));
+    }
+    if (manifest.tags !== undefined) {
+      if (!Array.isArray(manifest.tags) || manifest.tags.length === 0) {
+        error('manifest', 'tags must be a non-empty array when present');
+      } else {
+        sharedTagList = manifest.tags;
+        for (const tag of manifest.tags) {
+          if (typeof tag !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag)) {
+            error('manifest', `tag "${String(tag)}" must be a lowercase hyphenated slug`);
+          } else if (manifestTags.has(tag)) {
+            error('manifest', `duplicate shared tag "${tag}"`);
+          } else {
+            manifestTags.add(tag);
+          }
+        }
+      }
     }
     if (!Array.isArray(manifest.starter_articles) || manifest.starter_articles.length === 0) {
       error('manifest', 'missing starter_articles array');
@@ -1899,15 +1916,19 @@ function main() {
         if (!categories.has(entry.category)) {
           error(scope, `category "${entry.category}" is not in manifest categories`);
         }
-        if (!Array.isArray(entry.tags) || entry.tags.length < 2 || entry.tags.length > 3) {
-          error(scope, 'tags must contain 2-3 tags');
+        if (!Array.isArray(entry.tags) || entry.tags.length < 3 || entry.tags.length > 6) {
+          error(scope, 'tags must contain 3-6 tags');
         } else {
           for (const tag of entry.tags) {
             if (!isNonEmptyString(tag)) {
               error(scope, 'tag must be a non-empty string');
               continue;
             }
-            manifestTags.add(tag);
+            if (sharedTagList !== null && !manifestTags.has(tag)) {
+              error(scope, `tag "${tag}" is not in the manifest shared tag list`);
+            } else if (sharedTagList === null) {
+              manifestTags.add(tag);
+            }
             manifestTagCounts.set(tag, (manifestTagCounts.get(tag) ?? 0) + 1);
           }
           if (new Set(entry.tags).size !== entry.tags.length) {
@@ -1955,7 +1976,7 @@ function main() {
         }
       }
 
-      // tag_rule: every shared tag appears on at least 3 articles.
+      // tag_rule: every tag used by a story appears on at least 3 articles.
       for (const [tag, count] of manifestTagCounts) {
         if (count < 3) {
           error('manifest', `tag "${tag}" is used by ${count} articles (minimum 3)`);

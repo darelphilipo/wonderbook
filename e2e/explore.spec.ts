@@ -12,7 +12,9 @@ import {
 } from '../src/content/explore';
 import { factsWithoutSizeRepeats } from '../src/content/articleText';
 import {
+  createSeededRandom,
   explainStory,
+  explorePicks,
   leastExploredCategory,
   nextReadReasonText,
   pickSurpriseRecommendation,
@@ -10265,7 +10267,7 @@ test.describe('Wonder Trail recommendation engine', () => {
       starIds: ['saturn-rings'],
     });
     const olympus = starred.find((pick) => pick.article.id === 'olympus-mons')!;
-    expect(olympus.score).toBeCloseTo(1.5, 5);
+    expect(olympus.score).toBeCloseTo(1.5 * 2, 5);
     expect(olympus.reason).toEqual({
       kind: 'likeStory',
       title: "Saturn's Rings",
@@ -10290,6 +10292,116 @@ test.describe('Wonder Trail recommendation engine', () => {
         title: 'The Great Wall of China',
       }),
     );
+  });
+
+  test('seeded ties vary the top three and keep picks on read and liked topics', () => {
+    const readOnly = ['great-wall', 'pyramids-of-giza', 'petra'];
+    const scenarios = [
+      {
+        signals: {
+          readIds: readOnly,
+          favoriteIds: ['blue-whale'],
+          starIds: ['cheetah'],
+        },
+        varies: true,
+      },
+      {
+        signals: { readIds: readOnly, favoriteIds: [], starIds: [] },
+        varies: true,
+      },
+      {
+        signals: { readIds: [], favoriteIds: ['blue-whale'], starIds: [] },
+        varies: true,
+      },
+      {
+        signals: { readIds: [], favoriteIds: [], starIds: ['cheetah'] },
+        varies: true,
+      },
+    ];
+    const byTitle = new Map(
+      FULL_STORIES.map((article) => [article.title, article]),
+    );
+
+    for (const { signals, varies } of scenarios) {
+      const readIds = new Set(signals.readIds);
+      const likedIds = new Set([...signals.favoriteIds, ...signals.starIds]);
+      const topThree = new Set<string>();
+
+      for (let seed = 1; seed <= 50; seed += 1) {
+        const picks = recommendStories(signals, 3, createSeededRandom(seed));
+        expect(picks).toHaveLength(3);
+        expect(new Set(picks.map((pick) => pick.article.id)).size).toBe(3);
+        topThree.add(picks.map((pick) => pick.article.id).join(','));
+
+        for (const pick of picks) {
+          expect(readIds.has(pick.article.id)).toBe(false);
+          if (pick.reason.kind === 'newShelf') {
+            throw new Error(`${pick.article.id} fell back to a new shelf`);
+          }
+          if (pick.reason.kind === 'moreShelf') {
+            expect(pick.article.category).toBe(pick.reason.category);
+            continue;
+          }
+          const source = byTitle.get(pick.reason.title)!;
+          expect(source).toBeTruthy();
+          if (pick.reason.kind === 'liked' || pick.reason.kind === 'likeStory') {
+            expect(likedIds.has(source.id)).toBe(true);
+          } else {
+            expect(readIds.has(source.id)).toBe(true);
+          }
+          if (pick.reason.kind === 'liked' || pick.reason.kind === 'read') {
+            expect(
+              source.related?.includes(pick.article.id) ||
+                pick.article.related?.includes(source.id),
+            ).toBe(true);
+          } else {
+            expect(
+              source.tags?.some((tag) => pick.article.tags?.includes(tag)),
+            ).toBe(true);
+          }
+        }
+      }
+
+      if (varies) expect(topThree.size).toBeGreaterThan(1);
+    }
+
+    const signals = scenarios[0].signals;
+    const seeded = recommendStories(signals, 3, createSeededRandom(7));
+    expect(
+      recommendStories(signals, 3, createSeededRandom(7)).map(
+        (pick) => pick.article.id,
+      ),
+    ).toEqual(seeded.map((pick) => pick.article.id));
+  });
+
+  test('top three picks keep at least two shelves when scores allow', () => {
+    const signals = { readIds: [], favoriteIds: ['blue-whale'], starIds: [] };
+    const raw = scoreCandidates(signals, createSeededRandom(1)).slice(0, 3);
+    expect(raw.map((pick) => pick.article.category)).toEqual([
+      'animals',
+      'animals',
+      'animals',
+    ]);
+
+    const picks = recommendStories(signals, 3, createSeededRandom(1));
+    expect(picks).toHaveLength(3);
+    expect(picks.slice(0, 2).map((pick) => pick.article.id)).toEqual(
+      raw.slice(0, 2).map((pick) => pick.article.id),
+    );
+    expect(
+      new Set(picks.map((pick) => pick.article.category)).size,
+    ).toBeGreaterThanOrEqual(2);
+    for (const pick of picks) expect(pick.reason.kind).not.toBe('newShelf');
+
+    const explore = explorePicks({
+      signals,
+      limit: 3,
+      random: createSeededRandom(1),
+    });
+    expect(explore).toHaveLength(3);
+    expect(
+      new Set(explore.map((pick) => pick.article.category)).size,
+    ).toBeGreaterThanOrEqual(2);
   });
 
   test('T-FIX61: Easter Island suggests Stonehenge with a reason that makes sense', () => {
@@ -10641,7 +10753,7 @@ test.describe('Wonder Trail recommendation engine', () => {
     const picks: Array<{ id: string; score: number; reasonText: string }> =
       await page.evaluate(async (modulePath) => {
         const mod = await import(modulePath);
-        return mod.recommendFromStorage(3).map((pick: {
+        return mod.recommendFromStorage(3, mod.createSeededRandom(1)).map((pick: {
           article: { id: string };
           reason: unknown;
           score: number;
@@ -10655,8 +10767,8 @@ test.describe('Wonder Trail recommendation engine', () => {
     expect(picks).toHaveLength(3);
     expect(picks.map((pick) => pick.id)).toEqual([
       'great-white-shark',
+      'megalodon',
       'ancient-olympics',
-      'lions',
     ]);
     expect(picks[0].reasonText).toBe('Because you liked Blue Whale');
     for (const pick of picks) {
@@ -10782,10 +10894,9 @@ test.describe('Wonder Trail in the app', () => {
     await expect(cards).toHaveCount(3);
     // A seeded heart steers the first pick and its reason line from en.json.
     const firstCard = cards.nth(0);
-    await expect(firstCard).toHaveAttribute(
-      'data-trail-card',
-      'giant-squid',
-    );
+    const firstCardId = await firstCard.getAttribute('data-trail-card');
+    expect(firstCardId).not.toBeNull();
+    expect(firstCardId).not.toBe('blue-whale');
     await expect(firstCard.locator('[data-trail-reason]')).toHaveText(
       format(copy.explore.trail.reasons.liked, { title: 'Blue Whale' }),
     );
@@ -10844,7 +10955,7 @@ test.describe('Wonder Trail in the app', () => {
     }
 
     // The heart on a picked card saves to the same local favorites list.
-    const heart = trail.locator('[data-trail-favorite="giant-squid"]');
+    const heart = trail.locator(`[data-trail-favorite="${firstCardId}"]`);
     await expect(heart).toHaveAttribute('aria-pressed', 'false');
     await heart.click();
     await expect(heart).toHaveAttribute('aria-pressed', 'true');
@@ -10856,7 +10967,7 @@ test.describe('Wonder Trail in the app', () => {
           ),
         ),
       )
-      .toContain('giant-squid');
+      .toContain(firstCardId);
 
     // Opening a picked story shows its reason and Back returns to Explore.
     const picked = trail.locator('[data-trail-card]').first();

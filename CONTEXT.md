@@ -11,8 +11,8 @@
 - **Web:** Vite 7 + React 19 + TS (`base: './'`, no StrictMode); Atkinson Hyperlegible + Phosphor.
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics 8.0.2, app 8.1.2, tts 8.0.2.
 - **Audio:** 9 earcons; 56px mute; lazy `SoundLab` (4 habitats, 1 clip, wave, Guess game, credits); Rex pop.
-- **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off; `verify:android`.
-- **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data fixture; theme contrast; color-mix colors normalized; smoke push, full+APK 5th; WCAG AA.
+- **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off.
+- **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data fixture; theme contrast; smoke/full/APK; WCAG AA.
 - **Gates:** `.so` 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%.
 - **Budget:** JS <=190 KB, CSS <=23 KB gzip; build rejects story body in JS.
 
@@ -29,34 +29,34 @@
   - `notebook.v1` flag; drawings IndexedDB (600px, max 200); `cards.v1` Fact Cards (max 300); full refuses, no trim.
   - `wonderbook.{readinglog,days,screentime,welcome,today}.v1`: log, days, timer, Explore, today's.
 - **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON.
-- **Storage & readers:** `localStore.ts` door, per reader (`profiles.ts`, `p2~`); SQLite copy; 2+ readers switch; gated `ReadersPanel` (max 4, 2-tap delete).
+- **Storage & readers:** `localStore.ts` door, per reader (`profiles.ts`, `p2~`); SQLite copy; switch reloads; gated `ReadersPanel` (4 max).
 - **Overlays & Back (`useOverlayHistory`, `Modal`):** Back/layer; trap/Escape/inert; title X; stale PIN cut.
-- **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close; no remount.
+- **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
-- **Explore (`shelves.ts`):** shelf/controls/welcome/trail; 7px swipe; unread-first; favorites last; active chip in view; no snap.
+- **Explore (`shelves.ts`):** shelf/controls/welcome/trail; 7px swipe; unread-first; favorites last; active chip in view.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr-only `, read`.
-- **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it per reader.
+- **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); glossary; restore waits.
-- **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons same-shelf/linked; related say goesWell.
+- **Wonder Trail:** Picked needs read/heart, skips Discovery; seeded ties; top 3 span 2+ shelves; same-shelf/linked reasons; related goesWell.
 - **Surprise Me:** shelf/favorite pool; unread unseen first; 4th least-explored; keeps other-shelf ids.
-- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears bar; end `I read it!` over `Play again`, hidden if read; star+Rex.
+- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears bar; end `I read it!` above `Play again` (read hides); star+Rex.
 - **Notebook:** autosave 200/300; 8 colors (phone 7px, tablet 2x4, yellow ring); 375-389 Size+Tools; Undo/Redo/New; Saved; stamps.
 - **Notebook parts:** `notebookCanvas.ts`, board/tools/stamps/actions/saved-notice, canvas hooks; lazy.
 - **My saves:** dated cards; 1 col phone/2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke on top, replays on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset.
-- **Parents' panels:** lazy `ReadersPanel`, `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `VoicePanel`, `CreditsPanel`; `ParentsNotices` dialogs.
+- **Parents' panels:** lazy `ReadersPanel`, `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `VoicePanel`, `CreditsPanel`; notices.
 - **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; needs cross-shelf link.
-- **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no early repeats, Back first.
+- **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no repeats, Back first.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, Back.
 - **Progress/Trophies:** 10/all; jewels; closest; lone last; confetti 48; stamps; Pick a look: Storybook/Space free.
-- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `AppHeader` Medal; `LevelCard` first; goal/done bar.
-- **Content:** 69 texts + lazy Orrery; checks spelling, grounding, 18w body, units, quizzes, photos, sounds, Top 10, new-pack Why/How hook + kid part; 130 planned topics; no em dashes.
+- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` floor+card; header Medal; `LevelCard` first; goal/done bar.
+- **Content:** 69 stories + Orrery; spelling/grounding/18w/units/quiz/photo/sound/Top 10 checks; 82 tags (3-6/story); 130 planned.
 - **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 cards (phone stack; tablet row); scroll back, Back.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; `FULL_STORIES`.
-- **Photos:** extra 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt; wide plates whole/blur/plain; space black.
+- **Photos:** extra 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt; wide plates whole/blur; space black.
 - **Dino models:** 11 models, 2 skeletons; `<id>-2.webp`; category first; alt/focus.

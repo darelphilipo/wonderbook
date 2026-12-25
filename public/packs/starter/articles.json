@@ -100,7 +100,10 @@
       "tags": [
         "ocean",
         "giants",
-        "animal-talk"
+        "animal-talk",
+        "underwater",
+        "breathing",
+        "hearing"
       ],
       "search_words": [
         "whale",
@@ -217,7 +220,10 @@
       "tags": [
         "ice-and-cold",
         "ocean",
-        "survivors"
+        "survivors",
+        "eggs",
+        "birds",
+        "weather"
       ],
       "search_words": [
         "penguin",
@@ -337,7 +343,10 @@
       "tags": [
         "speed",
         "hunters",
-        "record-breakers"
+        "record-breakers",
+        "meat-eaters",
+        "senses",
+        "muscles"
       ],
       "search_words": [
         "big cat",
@@ -454,7 +463,10 @@
       "tags": [
         "tiny-wonders",
         "animal-talk",
-        "builders"
+        "builders",
+        "senses",
+        "smell",
+        "food"
       ],
       "search_words": [
         "bee",
@@ -572,7 +584,10 @@
       "tags": [
         "ocean",
         "hunters",
-        "speed"
+        "speed",
+        "teeth",
+        "underwater",
+        "meat-eaters"
       ],
       "search_words": [
         "shark",
@@ -688,7 +703,11 @@
       ],
       "tags": [
         "super-powers",
-        "water-life"
+        "water-life",
+        "underwater",
+        "breathing",
+        "rivers",
+        "skin"
       ],
       "search_words": [
         "salamander",
@@ -805,7 +824,9 @@
       "tags": [
         "tiny-wonders",
         "super-powers",
-        "survivors"
+        "survivors",
+        "underwater",
+        "weather"
       ],
       "search_words": [
         "water bear",
@@ -922,7 +943,10 @@
       "tags": [
         "ocean",
         "super-powers",
-        "colors"
+        "colors",
+        "brain",
+        "eyes",
+        "underwater"
       ],
       "search_words": [
         "shrimp",
@@ -1039,7 +1063,11 @@
       ],
       "tags": [
         "strange-bodies",
-        "water-life"
+        "water-life",
+        "underwater",
+        "senses",
+        "eggs",
+        "nocturnal"
       ],
       "search_words": [
         "duck bill",
@@ -1157,7 +1185,11 @@
       ],
       "tags": [
         "armor",
-        "strange-bodies"
+        "strange-bodies",
+        "forests",
+        "nocturnal",
+        "smell",
+        "skin"
       ],
       "search_words": [
         "scales",
@@ -1276,7 +1308,10 @@
       "tags": [
         "ocean",
         "giants",
-        "deep-mysteries"
+        "deep-mysteries",
+        "underwater",
+        "eyes",
+        "cameras"
       ],
       "search_words": [
         "squid",
@@ -1393,7 +1428,10 @@
       "tags": [
         "ocean",
         "colors",
-        "super-powers"
+        "super-powers",
+        "underwater",
+        "brain",
+        "skin"
       ],
       "search_words": [
         "octopus",
@@ -1512,7 +1550,10 @@
       "tags": [
         "ocean",
         "ice-and-cold",
-        "animal-talk"
+        "animal-talk",
+        "underwater",
+        "breathing",
+        "teeth"
       ],
       "search_words": [
         "unicorn",
@@ -1630,7 +1671,10 @@
       "tags": [
         "glow-and-light",
         "animal-talk",
-        "tiny-wonders"
+        "tiny-wonders",
+        "wings",
+        "nocturnal",
+        "forests"
       ],
       "search_words": [
         "firefly",
@@ -1748,7 +1792,10 @@
       "tags": [
         "tiny-wonders",
         "hunters",
-        "colors"
+        "colors",
+        "eyes",
+        "senses",
+        "brain"
       ],
       "search_words": [
         "spider",
@@ -1865,7 +1912,10 @@
       "tags": [
         "planets",
         "ice-and-cold",
-        "record-breakers"
+        "record-breakers",
+        "moon",
+        "rocks",
+        "telescopes"
       ],
       "search_words": [
         "saturn",
@@ -1980,7 +2030,10 @@
       ],
       "tags": [
         "explorers",
-        "moon"
+        "moon",
+        "rocks",
+        "spacecraft",
+        "rockets"
       ],
       "search_words": [
         "moon",
@@ -2098,7 +2151,10 @@
       "tags": [
         "volcanoes-and-mountains",
         "planets",
-        "giants"
+        "giants",
+        "rocks",
+        "gravity",
+        "spacecraft"
       ],
       "search_words": [
         "volcano",
@@ -2214,7 +2270,10 @@
       "tags": [
         "robots",
         "explorers",
-        "planets"
+        "planets",
+        "rocks",
+        "cameras",
+        "rockets"
       ],
       "search_words": [
         "mars",
@@ -2338,7 +2397,9 @@
       ],
       "tags": [
         "moon",
-        "glow-and-light"
+        "glow-and-light",
+        "eyes",
+        "telescopes"
       ],
       "search_words": [
         "eclipse",
@@ -2455,7 +2516,10 @@
       "tags": [
         "planets",
         "storms",
-        "giants"
+        "giants",
+        "weather",
+        "telescopes",
+        "spacecraft"
       ],
       "search_words": [
         "jupiter",
@@ -2571,7 +2635,10 @@
       "tags": [
         "planets",
         "storms",
-        "ice-and-cold"
+        "ice-and-cold",
+        "gems",
+        "weather",
+        "gravity"
       ],
       "search_words": [
         "neptune",
@@ -2687,7 +2754,11 @@
       ],
       "tags": [
         "explorers",
-        "inventions"
+        "inventions",
+        "sleep",
+        "spacecraft",
+        "gravity",
+        "muscles"
       ],
       "search_words": [
         "astronaut",
@@ -2805,7 +2876,10 @@
       "tags": [
         "stars",
         "ice-and-cold",
-        "explorers"
+        "explorers",
+        "telescopes",
+        "rocks",
+        "gravity"
       ],
       "search_words": [
         "comet",
@@ -2926,7 +3000,9 @@
       "tags": [
         "glow-and-light",
         "storms",
-        "ice-and-cold"
+        "ice-and-cold",
+        "weather",
+        "colors"
       ],
       "search_words": [
         "aurora",
@@ -3044,7 +3120,9 @@
       "tags": [
         "stars",
         "deep-mysteries",
-        "giants"
+        "giants",
+        "gravity",
+        "telescopes"
       ],
       "search_words": [
         "black hole",
@@ -3161,7 +3239,10 @@
       "tags": [
         "robots",
         "explorers",
-        "record-breakers"
+        "record-breakers",
+        "spacecraft",
+        "cameras",
+        "gravity"
       ],
       "search_words": [
         "voyager",
@@ -3278,7 +3359,10 @@
       "tags": [
         "explorers",
         "builders",
-        "robots"
+        "robots",
+        "homes",
+        "muscles",
+        "spacecraft"
       ],
       "search_words": [
         "space station",
@@ -3395,7 +3479,10 @@
       "tags": [
         "robots",
         "stars",
-        "inventions"
+        "inventions",
+        "telescopes",
+        "spacecraft",
+        "rockets"
       ],
       "search_words": [
         "telescope",
@@ -3514,7 +3601,9 @@
       "tags": [
         "ocean",
         "ice-and-cold",
-        "moon"
+        "moon",
+        "underwater",
+        "spacecraft"
       ],
       "search_words": [
         "europa",
@@ -3638,7 +3727,10 @@
       "tags": [
         "builders",
         "record-breakers",
-        "ancient-wonders"
+        "ancient-wonders",
+        "warriors",
+        "castles",
+        "trade"
       ],
       "search_words": [
         "wall",
@@ -3756,7 +3848,10 @@
       "tags": [
         "builders",
         "ancient-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "tombs",
+        "deserts",
+        "gems"
       ],
       "search_words": [
         "pyramid",
@@ -3873,7 +3968,10 @@
       "tags": [
         "builders",
         "ancient-wonders",
-        "colors"
+        "deserts",
+        "cities",
+        "trade",
+        "temples"
       ],
       "search_words": [
         "petra",
@@ -3996,7 +4094,10 @@
       "tags": [
         "builders",
         "water-life",
-        "ancient-wonders"
+        "ancient-wonders",
+        "rivers",
+        "gravity",
+        "farming"
       ],
       "search_words": [
         "aqueduct",
@@ -4113,7 +4214,10 @@
       "tags": [
         "builders",
         "ancient-wonders",
-        "volcanoes-and-mountains"
+        "volcanoes-and-mountains",
+        "homes",
+        "temples",
+        "farming"
       ],
       "search_words": [
         "inca",
@@ -4229,7 +4333,11 @@
       ],
       "tags": [
         "ancient-wonders",
-        "builders"
+        "builders",
+        "tombs",
+        "statues",
+        "warriors",
+        "treasure"
       ],
       "search_words": [
         "soldiers",
@@ -4352,7 +4460,10 @@
       "tags": [
         "volcanoes-and-mountains",
         "ancient-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "cities",
+        "earthquakes",
+        "farming"
       ],
       "search_words": [
         "volcano",
@@ -4471,7 +4582,10 @@
       "tags": [
         "explorers",
         "ocean",
-        "builders"
+        "builders",
+        "sailing",
+        "trade",
+        "islands"
       ],
       "search_words": [
         "vikings",
@@ -4599,7 +4713,11 @@
       ],
       "tags": [
         "ancient-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "tombs",
+        "clothes",
+        "treasure",
+        "writing"
       ],
       "search_words": [
         "mummy",
@@ -4721,7 +4839,11 @@
       ],
       "tags": [
         "armor",
-        "colors"
+        "colors",
+        "warriors",
+        "clothes",
+        "castles",
+        "writing"
       ],
       "search_words": [
         "samurai",
@@ -4838,7 +4960,8 @@
       "tags": [
         "ancient-wonders",
         "deep-mysteries",
-        "builders"
+        "builders",
+        "rocks"
       ],
       "search_words": [
         "stones",
@@ -4955,7 +5078,10 @@
       "tags": [
         "ancient-wonders",
         "deep-mysteries",
-        "ocean"
+        "ocean",
+        "statues",
+        "islands",
+        "sailing"
       ],
       "search_words": [
         "moai",
@@ -5072,7 +5198,10 @@
       "tags": [
         "ancient-wonders",
         "speed",
-        "record-breakers"
+        "record-breakers",
+        "cities",
+        "temples",
+        "statues"
       ],
       "search_words": [
         "olympics",
@@ -5189,7 +5318,9 @@
       "tags": [
         "flight",
         "inventions",
-        "explorers"
+        "explorers",
+        "wings",
+        "weather"
       ],
       "search_words": [
         "airplane",
@@ -5307,7 +5438,11 @@
       ],
       "tags": [
         "builders",
-        "armor"
+        "armor",
+        "castles",
+        "warriors",
+        "clothes",
+        "homes"
       ],
       "search_words": [
         "knight",
@@ -5417,7 +5552,10 @@
       "tags": [
         "hunters",
         "giants",
-        "fossils"
+        "fossils",
+        "meat-eaters",
+        "teeth",
+        "bones"
       ],
       "search_words": [
         "t rex",
@@ -5533,7 +5671,10 @@
       ],
       "tags": [
         "armor",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ],
       "search_words": [
         "three horns",
@@ -5650,7 +5791,10 @@
       "tags": [
         "armor",
         "strange-bodies",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ],
       "search_words": [
         "plates",
@@ -5767,7 +5911,10 @@
       "tags": [
         "giants",
         "record-breakers",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ],
       "search_words": [
         "long neck",
@@ -5884,7 +6031,10 @@
       "tags": [
         "hunters",
         "speed",
-        "fossils"
+        "fossils",
+        "meat-eaters",
+        "feathers",
+        "birds"
       ],
       "search_words": [
         "raptor",
@@ -6000,7 +6150,10 @@
       "tags": [
         "hunters",
         "water-life",
-        "giants"
+        "giants",
+        "meat-eaters",
+        "rivers",
+        "teeth"
       ],
       "search_words": [
         "sail",
@@ -6117,7 +6270,10 @@
       "tags": [
         "flight",
         "tiny-wonders",
-        "fossils"
+        "fossils",
+        "feathers",
+        "wings",
+        "birds"
       ],
       "search_words": [
         "four wings",
@@ -6239,7 +6395,10 @@
       ],
       "tags": [
         "armor",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ],
       "search_words": [
         "club tail",
@@ -6357,7 +6516,10 @@
       "tags": [
         "flight",
         "giants",
-        "record-breakers"
+        "record-breakers",
+        "wings",
+        "feathers",
+        "birds"
       ],
       "search_words": [
         "pterosaur",
@@ -6472,7 +6634,11 @@
       ],
       "tags": [
         "strange-bodies",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "feathers",
+        "bones",
+        "deserts"
       ],
       "search_words": [
         "claws",
@@ -6588,7 +6754,10 @@
       "tags": [
         "ocean",
         "giants",
-        "hunters"
+        "hunters",
+        "meat-eaters",
+        "teeth",
+        "underwater"
       ],
       "search_words": [
         "shark",
@@ -6706,7 +6875,10 @@
       "tags": [
         "ice-and-cold",
         "giants",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "islands"
       ],
       "search_words": [
         "mammoth",
@@ -6824,7 +6996,10 @@
       "tags": [
         "hunters",
         "ice-and-cold",
-        "fossils"
+        "fossils",
+        "meat-eaters",
+        "teeth",
+        "bones"
       ],
       "search_words": [
         "sabertooth",
@@ -6941,7 +7116,10 @@
       "tags": [
         "deep-mysteries",
         "stars",
-        "survivors"
+        "survivors",
+        "rocks",
+        "earthquakes",
+        "weather"
       ],
       "search_words": [
         "asteroid",
@@ -7052,7 +7230,9 @@
       "tags": [
         "fossils",
         "tiny-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "forests",
+        "gems"
       ],
       "search_words": [
         "amber",
@@ -7177,7 +7357,10 @@
       "tags": [
         "animal-talk",
         "hunters",
-        "super-powers"
+        "super-powers",
+        "smell",
+        "senses",
+        "food"
       ],
       "search_words": [
         "dog",
@@ -7292,7 +7475,10 @@
       "tags": [
         "animal-talk",
         "hunters",
-        "super-powers"
+        "super-powers",
+        "senses",
+        "eyes",
+        "sleep"
       ],
       "search_words": [
         "cat",
@@ -7412,7 +7598,10 @@
       "tags": [
         "giants",
         "animal-talk",
-        "survivors"
+        "survivors",
+        "hearing",
+        "skin",
+        "muscles"
       ],
       "search_words": [
         "elephant",
@@ -7532,7 +7721,10 @@
       "tags": [
         "ocean",
         "animal-talk",
-        "super-powers"
+        "super-powers",
+        "hearing",
+        "sleep",
+        "breathing"
       ],
       "search_words": [
         "dolphin",
@@ -7652,7 +7844,10 @@
       "tags": [
         "hunters",
         "animal-talk",
-        "record-breakers"
+        "record-breakers",
+        "sleep",
+        "meat-eaters",
+        "nocturnal"
       ],
       "search_words": [
         "lion",
@@ -7772,7 +7967,10 @@
       "tags": [
         "animal-talk",
         "survivors",
-        "colors"
+        "colors",
+        "plant-eaters",
+        "forests",
+        "food"
       ],
       "search_words": [
         "panda",
@@ -7892,7 +8090,10 @@
       "tags": [
         "stars",
         "glow-and-light",
-        "record-breakers"
+        "record-breakers",
+        "gravity",
+        "weather",
+        "telescopes"
       ],
       "search_words": [
         "sun",
@@ -8011,7 +8212,10 @@
       "tags": [
         "planets",
         "ocean",
-        "survivors"
+        "survivors",
+        "weather",
+        "rocks",
+        "earthquakes"
       ],
       "search_words": [
         "earth",
@@ -8129,7 +8333,10 @@
       "tags": [
         "explorers",
         "ocean",
-        "builders"
+        "builders",
+        "sailing",
+        "treasure",
+        "writing"
       ],
       "search_words": [
         "pirate",

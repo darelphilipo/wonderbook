@@ -92,6 +92,37 @@ for (const name of BAD_FIXTURES) {
   }
 }
 
+// T-SCALE6: 3-6 unique tags drawn from the manifest shared tag list.
+const tagCases = [
+  {
+    name: 'tags: two tags fail',
+    tags: ['ocean', 'giants'],
+    expected: 'tags must contain 3-6 tags',
+  },
+  {
+    name: 'tags: seven tags fail',
+    tags: ['ocean', 'giants', 'animal-talk', 'underwater', 'breathing', 'hearing', 'teeth'],
+    expected: 'tags must contain 3-6 tags',
+  },
+  {
+    name: 'tags: tag outside the shared list fails',
+    tags: ['ocean', 'giants', 'unknown-tag'],
+    expected: 'tag "unknown-tag" is not in the manifest shared tag list',
+  },
+];
+for (const testCase of tagCases) {
+  const errors = validateArticleForTest(
+    { ...base, tags: testCase.tags },
+    context,
+  );
+  if (!errors.some((message) => message.includes(testCase.expected))) {
+    console.error(`${testCase.name}: expected "${testCase.expected}", got:`);
+    for (const message of errors) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
+console.log(`tag rule checks: ${tagCases.length} cases checked.`);
+
 // Pack-wide spread rule (T-FIX29): needs 10+ stories, no slot over half.
 function makePack(quizSlots, guessSlots) {
   return quizSlots.map((slots, i) => ({

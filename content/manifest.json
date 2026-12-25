@@ -8,6 +8,91 @@
     "history",
     "dinosaurs"
   ],
+  "tags": [
+    "ocean",
+    "giants",
+    "animal-talk",
+    "underwater",
+    "breathing",
+    "hearing",
+    "ice-and-cold",
+    "survivors",
+    "eggs",
+    "birds",
+    "weather",
+    "speed",
+    "hunters",
+    "record-breakers",
+    "meat-eaters",
+    "senses",
+    "muscles",
+    "tiny-wonders",
+    "builders",
+    "smell",
+    "food",
+    "teeth",
+    "super-powers",
+    "water-life",
+    "rivers",
+    "skin",
+    "colors",
+    "brain",
+    "eyes",
+    "strange-bodies",
+    "nocturnal",
+    "armor",
+    "forests",
+    "deep-mysteries",
+    "cameras",
+    "glow-and-light",
+    "wings",
+    "planets",
+    "rocks",
+    "telescopes",
+    "explorers",
+    "moon",
+    "spacecraft",
+    "rockets",
+    "volcanoes-and-mountains",
+    "gravity",
+    "robots",
+    "storms",
+    "gems",
+    "inventions",
+    "sleep",
+    "stars",
+    "homes",
+    "ancient-wonders",
+    "warriors",
+    "castles",
+    "trade",
+    "tombs",
+    "deserts",
+    "cities",
+    "temples",
+    "farming",
+    "statues",
+    "treasure",
+    "earthquakes",
+    "sailing",
+    "islands",
+    "clothes",
+    "writing",
+    "flight",
+    "fossils",
+    "bones",
+    "plant-eaters",
+    "feathers",
+    "kid-inventors",
+    "school-lunches",
+    "breakfasts",
+    "languages",
+    "festivals-of-light",
+    "kids-games",
+    "money",
+    "clocks"
+  ],
+  "tag_rule": "Every article has 3-6 tags from this shared list. Tags link sub-topics across shelves for the Wonder Trail recommender. Every tag used by a story appears on at least 3 articles in its pack.",
   "starter_articles": [
     {
       "id": "blue-whale",
@@ -35,7 +120,10 @@
       "tags": [
         "ocean",
         "giants",
-        "animal-talk"
+        "animal-talk",
+        "underwater",
+        "breathing",
+        "hearing"
       ]
     },
     {
@@ -61,7 +149,10 @@
       "tags": [
         "ice-and-cold",
         "ocean",
-        "survivors"
+        "survivors",
+        "eggs",
+        "birds",
+        "weather"
       ]
     },
     {
@@ -88,7 +179,10 @@
       "tags": [
         "speed",
         "hunters",
-        "record-breakers"
+        "record-breakers",
+        "meat-eaters",
+        "senses",
+        "muscles"
       ]
     },
     {
@@ -113,7 +207,10 @@
       "tags": [
         "tiny-wonders",
         "animal-talk",
-        "builders"
+        "builders",
+        "senses",
+        "smell",
+        "food"
       ]
     },
     {
@@ -139,7 +236,10 @@
       "tags": [
         "ocean",
         "hunters",
-        "speed"
+        "speed",
+        "teeth",
+        "underwater",
+        "meat-eaters"
       ],
       "safe_angle": "Use a calm swimming photo. No open jaws with blood, bait or prey. Say attacks on people are very rare and skip attack stories."
     },
@@ -164,7 +264,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "super-powers",
-        "water-life"
+        "water-life",
+        "underwater",
+        "breathing",
+        "rivers",
+        "skin"
       ]
     },
     {
@@ -190,7 +294,9 @@
       "tags": [
         "tiny-wonders",
         "super-powers",
-        "survivors"
+        "survivors",
+        "underwater",
+        "weather"
       ]
     },
     {
@@ -216,7 +322,10 @@
       "tags": [
         "ocean",
         "super-powers",
-        "colors"
+        "colors",
+        "brain",
+        "eyes",
+        "underwater"
       ]
     },
     {
@@ -240,7 +349,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "strange-bodies",
-        "water-life"
+        "water-life",
+        "underwater",
+        "senses",
+        "eggs",
+        "nocturnal"
       ]
     },
     {
@@ -265,7 +378,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "armor",
-        "strange-bodies"
+        "strange-bodies",
+        "forests",
+        "nocturnal",
+        "smell",
+        "skin"
       ]
     },
     {
@@ -293,7 +410,10 @@
       "tags": [
         "ocean",
         "giants",
-        "deep-mysteries"
+        "deep-mysteries",
+        "underwater",
+        "eyes",
+        "cameras"
       ],
       "safe_angle": "Use a museum or calm photo. No dead or rotting specimens."
     },
@@ -320,7 +440,10 @@
       "tags": [
         "ocean",
         "colors",
-        "super-powers"
+        "super-powers",
+        "underwater",
+        "brain",
+        "skin"
       ]
     },
     {
@@ -348,7 +471,10 @@
       "tags": [
         "ocean",
         "ice-and-cold",
-        "animal-talk"
+        "animal-talk",
+        "underwater",
+        "breathing",
+        "teeth"
       ]
     },
     {
@@ -374,7 +500,10 @@
       "tags": [
         "glow-and-light",
         "animal-talk",
-        "tiny-wonders"
+        "tiny-wonders",
+        "wings",
+        "nocturnal",
+        "forests"
       ]
     },
     {
@@ -399,7 +528,10 @@
       "tags": [
         "tiny-wonders",
         "hunters",
-        "colors"
+        "colors",
+        "eyes",
+        "senses",
+        "brain"
       ],
       "safe_angle": "Use a bright, colorful, well-lit photo (peacock or regal jumping spider). No fang close-ups."
     },
@@ -426,7 +558,10 @@
       "tags": [
         "planets",
         "ice-and-cold",
-        "record-breakers"
+        "record-breakers",
+        "moon",
+        "rocks",
+        "telescopes"
       ]
     },
     {
@@ -451,7 +586,10 @@
       "sound_lab_candidate": true,
       "tags": [
         "explorers",
-        "moon"
+        "moon",
+        "rocks",
+        "spacecraft",
+        "rockets"
       ]
     },
     {
@@ -477,7 +615,10 @@
       "tags": [
         "volcanoes-and-mountains",
         "planets",
-        "giants"
+        "giants",
+        "rocks",
+        "gravity",
+        "spacecraft"
       ]
     },
     {
@@ -503,7 +644,10 @@
       "tags": [
         "robots",
         "explorers",
-        "planets"
+        "planets",
+        "rocks",
+        "cameras",
+        "rockets"
       ]
     },
     {
@@ -529,7 +673,9 @@
       "sound_lab_candidate": false,
       "tags": [
         "moon",
-        "glow-and-light"
+        "glow-and-light",
+        "eyes",
+        "telescopes"
       ]
     },
     {
@@ -556,7 +702,10 @@
       "tags": [
         "planets",
         "storms",
-        "giants"
+        "giants",
+        "weather",
+        "telescopes",
+        "spacecraft"
       ]
     },
     {
@@ -582,7 +731,10 @@
       "tags": [
         "planets",
         "storms",
-        "ice-and-cold"
+        "ice-and-cold",
+        "gems",
+        "weather",
+        "gravity"
       ]
     },
     {
@@ -607,7 +759,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "explorers",
-        "inventions"
+        "inventions",
+        "sleep",
+        "spacecraft",
+        "gravity",
+        "muscles"
       ],
       "safe_angle": "Focus on eating, sleeping, exercise and keeping clean in space, told in a fun, plain way. No accidents or astronaut deaths."
     },
@@ -634,7 +790,10 @@
       "tags": [
         "stars",
         "ice-and-cold",
-        "explorers"
+        "explorers",
+        "telescopes",
+        "rocks",
+        "gravity"
       ]
     },
     {
@@ -663,7 +822,9 @@
       "tags": [
         "glow-and-light",
         "storms",
-        "ice-and-cold"
+        "ice-and-cold",
+        "weather",
+        "colors"
       ]
     },
     {
@@ -689,7 +850,9 @@
       "tags": [
         "stars",
         "deep-mysteries",
-        "giants"
+        "giants",
+        "gravity",
+        "telescopes"
       ]
     },
     {
@@ -715,7 +878,10 @@
       "tags": [
         "robots",
         "explorers",
-        "record-breakers"
+        "record-breakers",
+        "spacecraft",
+        "cameras",
+        "gravity"
       ]
     },
     {
@@ -741,7 +907,10 @@
       "tags": [
         "explorers",
         "builders",
-        "robots"
+        "robots",
+        "homes",
+        "muscles",
+        "spacecraft"
       ]
     },
     {
@@ -767,7 +936,10 @@
       "tags": [
         "robots",
         "stars",
-        "inventions"
+        "inventions",
+        "telescopes",
+        "spacecraft",
+        "rockets"
       ]
     },
     {
@@ -795,7 +967,9 @@
       "tags": [
         "ocean",
         "ice-and-cold",
-        "moon"
+        "moon",
+        "underwater",
+        "spacecraft"
       ]
     },
     {
@@ -821,7 +995,10 @@
       "tags": [
         "builders",
         "record-breakers",
-        "ancient-wonders"
+        "ancient-wonders",
+        "warriors",
+        "castles",
+        "trade"
       ],
       "safe_angle": "Focus on building and length. Skip worker deaths."
     },
@@ -847,7 +1024,10 @@
       "tags": [
         "builders",
         "ancient-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "tombs",
+        "deserts",
+        "gems"
       ]
     },
     {
@@ -872,7 +1052,10 @@
       "tags": [
         "builders",
         "ancient-wonders",
-        "colors"
+        "deserts",
+        "cities",
+        "trade",
+        "temples"
       ]
     },
     {
@@ -897,7 +1080,10 @@
       "tags": [
         "builders",
         "water-life",
-        "ancient-wonders"
+        "ancient-wonders",
+        "rivers",
+        "gravity",
+        "farming"
       ]
     },
     {
@@ -922,7 +1108,10 @@
       "tags": [
         "builders",
         "ancient-wonders",
-        "volcanoes-and-mountains"
+        "volcanoes-and-mountains",
+        "homes",
+        "temples",
+        "farming"
       ]
     },
     {
@@ -946,7 +1135,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "ancient-wonders",
-        "builders"
+        "builders",
+        "tombs",
+        "statues",
+        "warriors",
+        "treasure"
       ],
       "safe_angle": "Focus on the statues, artists and the dig. No burials or forced labor details."
     },
@@ -972,7 +1165,10 @@
       "tags": [
         "volcanoes-and-mountains",
         "ancient-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "cities",
+        "earthquakes",
+        "farming"
       ],
       "safe_angle": "Focus on the town, daily life, Vesuvius and how archaeologists dig. No body casts, no deaths in text or photos."
     },
@@ -999,7 +1195,10 @@
       "tags": [
         "explorers",
         "ocean",
-        "builders"
+        "builders",
+        "sailing",
+        "trade",
+        "islands"
       ],
       "safe_angle": "Focus on ships, sailing, trade and navigation. No raids or battles."
     },
@@ -1026,7 +1225,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "ancient-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "tombs",
+        "clothes",
+        "treasure",
+        "writing"
       ],
       "safe_angle": "Focus on coffins, masks, tools and how scientists study mummies with scans. No unwrapped bodies or remains in photos."
     },
@@ -1052,7 +1255,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "armor",
-        "colors"
+        "colors",
+        "warriors",
+        "clothes",
+        "castles",
+        "writing"
       ],
       "safe_angle": "Focus on the armor, helmets, training and daily life. No battles, weapons in use, blood or ritual suicide. Use a museum photo of armor."
     },
@@ -1078,7 +1285,8 @@
       "tags": [
         "ancient-wonders",
         "deep-mysteries",
-        "builders"
+        "builders",
+        "rocks"
       ]
     },
     {
@@ -1103,7 +1311,10 @@
       "tags": [
         "ancient-wonders",
         "deep-mysteries",
-        "ocean"
+        "ocean",
+        "statues",
+        "islands",
+        "sailing"
       ]
     },
     {
@@ -1128,7 +1339,10 @@
       "tags": [
         "ancient-wonders",
         "speed",
-        "record-breakers"
+        "record-breakers",
+        "cities",
+        "temples",
+        "statues"
       ],
       "safe_angle": "Skip that athletes competed without clothes. Use a photo of the stadium or ruins at Olympia, never vases or statues with nude figures."
     },
@@ -1156,7 +1370,9 @@
       "tags": [
         "flight",
         "inventions",
-        "explorers"
+        "explorers",
+        "wings",
+        "weather"
       ],
       "safe_angle": "Use the first-flight photo, not a portrait."
     },
@@ -1182,7 +1398,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "builders",
-        "armor"
+        "armor",
+        "castles",
+        "warriors",
+        "clothes",
+        "homes"
       ],
       "safe_angle": "Focus on how castles were built and daily life inside. No battles, sieges, dungeons, torture or executions."
     },
@@ -1209,7 +1429,10 @@
       "tags": [
         "hunters",
         "giants",
-        "fossils"
+        "fossils",
+        "meat-eaters",
+        "teeth",
+        "bones"
       ],
       "safe_angle": "Use a museum skeleton or calm reconstruction. No prey or blood."
     },
@@ -1235,7 +1458,10 @@
       "sound_lab_candidate": false,
       "tags": [
         "armor",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ]
     },
     {
@@ -1261,7 +1487,10 @@
       "tags": [
         "armor",
         "strange-bodies",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ]
     },
     {
@@ -1287,7 +1516,10 @@
       "tags": [
         "giants",
         "record-breakers",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ]
     },
     {
@@ -1313,7 +1545,10 @@
       "tags": [
         "hunters",
         "speed",
-        "fossils"
+        "fossils",
+        "meat-eaters",
+        "feathers",
+        "birds"
       ]
     },
     {
@@ -1338,7 +1573,10 @@
       "tags": [
         "hunters",
         "water-life",
-        "giants"
+        "giants",
+        "meat-eaters",
+        "rivers",
+        "teeth"
       ]
     },
     {
@@ -1363,7 +1601,10 @@
       "tags": [
         "flight",
         "tiny-wonders",
-        "fossils"
+        "fossils",
+        "feathers",
+        "wings",
+        "birds"
       ]
     },
     {
@@ -1388,7 +1629,10 @@
       "sound_lab_candidate": false,
       "tags": [
         "armor",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "eggs"
       ]
     },
     {
@@ -1414,7 +1658,10 @@
       "tags": [
         "flight",
         "giants",
-        "record-breakers"
+        "record-breakers",
+        "wings",
+        "feathers",
+        "birds"
       ]
     },
     {
@@ -1438,7 +1685,11 @@
       "sound_lab_candidate": false,
       "tags": [
         "strange-bodies",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "feathers",
+        "bones",
+        "deserts"
       ]
     },
     {
@@ -1464,7 +1715,10 @@
       "tags": [
         "ocean",
         "giants",
-        "hunters"
+        "hunters",
+        "meat-eaters",
+        "teeth",
+        "underwater"
       ],
       "safe_angle": "Focus on teeth, size and fossils. Use a tooth or jaw fossil photo, never an attack scene."
     },
@@ -1492,7 +1746,10 @@
       "tags": [
         "ice-and-cold",
         "giants",
-        "fossils"
+        "fossils",
+        "plant-eaters",
+        "bones",
+        "islands"
       ]
     },
     {
@@ -1519,7 +1776,10 @@
       "tags": [
         "hunters",
         "ice-and-cold",
-        "fossils"
+        "fossils",
+        "meat-eaters",
+        "teeth",
+        "bones"
       ]
     },
     {
@@ -1545,7 +1805,10 @@
       "tags": [
         "deep-mysteries",
         "stars",
-        "survivors"
+        "survivors",
+        "rocks",
+        "earthquakes",
+        "weather"
       ],
       "safe_angle": "Focus on the crater, rocks and how scientists found it. Say dinosaurs died out calmly, no destruction scenes."
     },
@@ -1572,7 +1835,9 @@
       "tags": [
         "fossils",
         "tiny-wonders",
-        "deep-mysteries"
+        "deep-mysteries",
+        "forests",
+        "gems"
       ]
     },
     {
@@ -1598,7 +1863,10 @@
       "tags": [
         "animal-talk",
         "hunters",
-        "super-powers"
+        "super-powers",
+        "smell",
+        "senses",
+        "food"
       ]
     },
     {
@@ -1624,7 +1892,10 @@
       "tags": [
         "animal-talk",
         "hunters",
-        "super-powers"
+        "super-powers",
+        "senses",
+        "eyes",
+        "sleep"
       ]
     },
     {
@@ -1651,7 +1922,10 @@
       "tags": [
         "giants",
         "animal-talk",
-        "survivors"
+        "survivors",
+        "hearing",
+        "skin",
+        "muscles"
       ]
     },
     {
@@ -1678,7 +1952,10 @@
       "tags": [
         "ocean",
         "animal-talk",
-        "super-powers"
+        "super-powers",
+        "hearing",
+        "sleep",
+        "breathing"
       ]
     },
     {
@@ -1704,7 +1981,10 @@
       "tags": [
         "hunters",
         "animal-talk",
-        "record-breakers"
+        "record-breakers",
+        "sleep",
+        "meat-eaters",
+        "nocturnal"
       ]
     },
     {
@@ -1730,7 +2010,10 @@
       "tags": [
         "animal-talk",
         "survivors",
-        "colors"
+        "colors",
+        "plant-eaters",
+        "forests",
+        "food"
       ]
     },
     {
@@ -1757,7 +2040,10 @@
       "tags": [
         "stars",
         "glow-and-light",
-        "record-breakers"
+        "record-breakers",
+        "gravity",
+        "weather",
+        "telescopes"
       ]
     },
     {
@@ -1784,7 +2070,10 @@
       "tags": [
         "planets",
         "ocean",
-        "survivors"
+        "survivors",
+        "weather",
+        "rocks",
+        "earthquakes"
       ]
     },
     {
@@ -1810,7 +2099,10 @@
       "tags": [
         "explorers",
         "ocean",
-        "builders"
+        "builders",
+        "sailing",
+        "treasure",
+        "writing"
       ]
     }
   ],
@@ -1973,6 +2265,5 @@
         "Kids' Day Celebrations"
       ]
     }
-  ],
-  "tag_rule": "Every article has 2-3 tags from a shared list. Tags link topics across categories for the Wonder Trail recommender. A tag must be used by at least 3 articles."
+  ]
 }

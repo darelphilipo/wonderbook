@@ -265,19 +265,101 @@ function scoreArticle(
   return { article, reason, score };
 }
 
-/** Rank every unread story (all stories when everything is read). */
-export function scoreCandidates(signals: TrailSignals): TrailPick[] {
+/**
+ * Small deterministic PRNG (mulberry32) so tests and tools can seed tie
+ * breaks without any network, storage or global state.
+ */
+export function createSeededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function safeRandomUnit(random: () => number): number {
+  const raw = random();
+  return Number.isFinite(raw) ? Math.min(Math.max(raw, 0), 0.999999) : 0;
+}
+
+/**
+ * Seed a trail from the kid's saved signals so the same trail keeps the same
+ * fair tie order while different trails get different tie breaks.
+ */
+function signalsSeed(signals: TrailSignals): number {
+  const key = [
+    ...uniqueKnown(signals.readIds),
+    '|',
+    ...uniqueKnown(signals.favoriteIds),
+    '|',
+    ...uniqueKnown(signals.starIds),
+  ].join('\u0001');
+  let hash = 2166136261;
+  for (let index = 0; index < key.length; index += 1) {
+    hash ^= key.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function defaultRandom(signals: TrailSignals): () => number {
+  return createSeededRandom(signalsSeed(signals));
+}
+
+/**
+ * Break equal-score ties with a seeded random source instead of always
+ * picking whichever story happens to be first in the bundled list. With no
+ * explicit seed the trail itself seeds the order, so the same saved records
+ * stay in the same order when Explore opens again.
+ */
+export function scoreCandidates(
+  signals: TrailSignals,
+  random: () => number = defaultRandom(signals),
+): TrailPick[] {
   const read = new Set(uniqueKnown(signals.readIds));
   const unread = STARTER_ARTICLES.filter((article) => !read.has(article.id));
   const pool = unread.length > 0 ? unread : STARTER_ARTICLES;
   const context = buildContext(signals);
   return pool
-    .map((article) => scoreArticle(article, context))
+    .map((article) => ({
+      pick: scoreArticle(article, context),
+      tie: safeRandomUnit(random),
+    }))
     .sort(
       (a, b) =>
-        b.score - a.score ||
-        (ORDER.get(a.article.id) ?? 0) - (ORDER.get(b.article.id) ?? 0),
-    );
+        b.pick.score - a.pick.score ||
+        a.tie - b.tie ||
+        (ORDER.get(a.pick.article.id) ?? 0) -
+          (ORDER.get(b.pick.article.id) ?? 0),
+    )
+    .map((item) => item.pick);
+}
+
+/**
+ * Keep at least two shelves in a short row when another grounded pick is
+ * available. Only the lowest-ranked pick in the row is swapped, so the
+ * strongest matches stay on top.
+ */
+function selectDiversePicks(
+  ranked: TrailPick[],
+  limit: number,
+  eligible: TrailPick[] = ranked,
+): TrailPick[] {
+  const top = ranked.slice(0, limit);
+  if (top.length < 2) return top;
+  const firstShelf = top[0].article.category;
+  if (top.some((pick) => pick.article.category !== firstShelf)) return top;
+  const topIds = new Set(top.map((pick) => pick.article.id));
+  const other = eligible.find(
+    (pick) =>
+      pick.article.category !== firstShelf &&
+      !topIds.has(pick.article.id),
+  );
+  if (!other) return top;
+  return [...top.slice(0, top.length - 1), other];
 }
 
 /** One iconic story from every shelf a fresh kid can see. */
@@ -302,10 +384,21 @@ export function coldStartPicks(): TrailPick[] {
 export function recommendStories(
   signals: TrailSignals,
   limit: number = TRAIL_PICK_LIMIT,
+  random: () => number = defaultRandom(signals),
 ): TrailPick[] {
   if (limit <= 0) return [];
   if (isColdStart(signals)) return coldStartPicks().slice(0, limit);
-  return scoreCandidates(signals).slice(0, limit);
+  const ranked = scoreCandidates(signals, random);
+  const grounded = ranked.filter((pick) => pick.reason.kind !== 'newShelf');
+  const primary = selectDiversePicks(grounded, limit, grounded);
+  if (primary.length >= limit) return primary;
+  const chosen = new Set(primary.map((pick) => pick.article.id));
+  return [
+    ...primary,
+    ...ranked
+      .filter((pick) => !chosen.has(pick.article.id))
+      .slice(0, limit - primary.length),
+  ];
 }
 
 /**
@@ -317,9 +410,10 @@ export function tryAgainStories(
   signals: TrailSignals,
   category: ExploreCategory | 'all' = 'all',
   limit: number = TRAIL_PICK_LIMIT,
+  random: () => number = defaultRandom(signals),
 ): TrailPick[] {
   if (limit <= 0) return [];
-  if (category === 'all') return recommendStories(signals, limit);
+  if (category === 'all') return recommendStories(signals, limit, random);
 
   const picks: TrailPick[] = [];
   const seen = new Set<string>();
@@ -329,7 +423,7 @@ export function tryAgainStories(
     picks.push(pick);
   };
 
-  recommendStories(signals, limit * 4)
+  recommendStories(signals, limit * 4, random)
     .filter((pick) => pick.article.category === category)
     .forEach(add);
   for (const article of STARTER_ARTICLES) {
@@ -362,6 +456,7 @@ export type ExplorePicksOptions = {
   signals: TrailSignals;
   excludeIds?: readonly string[];
   limit?: number;
+  random?: () => number;
 };
 
 /**
@@ -376,6 +471,7 @@ export function explorePicks({
   signals,
   excludeIds = [],
   limit = TRAIL_PICK_LIMIT,
+  random,
 }: ExplorePicksOptions): TrailPick[] {
   if (limit <= 0) return [];
   const readIds = uniqueKnown(signals.readIds);
@@ -383,11 +479,14 @@ export function explorePicks({
   if (readIds.length === 0 && favoriteIds.length === 0) return [];
 
   const excluded = new Set(excludeIds);
-  const ranked = scoreCandidates(signals).filter(
-    (pick) => !excluded.has(pick.article.id),
-  );
+  const ranked = scoreCandidates(
+    signals,
+    random ?? defaultRandom(signals),
+  ).filter((pick) => !excluded.has(pick.article.id));
   const grounded = ranked.filter((pick) => pick.reason.kind !== 'newShelf');
-  if (grounded.length >= limit) return grounded.slice(0, limit);
+  if (grounded.length >= limit) {
+    return selectDiversePicks(grounded, limit, grounded);
+  }
 
   const groundedIds = new Set(grounded.map((pick) => pick.article.id));
   const lastTitle = (ids: string[]): string | null => {
@@ -546,8 +645,9 @@ export function loadTrailSignals(): TrailSignals {
 /** Trail picks straight from the on-device records (T-RECO2 renders them). */
 export function recommendFromStorage(
   limit: number = TRAIL_PICK_LIMIT,
+  random?: () => number,
 ): TrailPick[] {
-  return recommendStories(loadTrailSignals(), limit);
+  return recommendStories(loadTrailSignals(), limit, random);
 }
 
 export type SurpriseState = {
