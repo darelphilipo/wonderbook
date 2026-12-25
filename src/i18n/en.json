@@ -270,6 +270,26 @@
         "name": "Stegosaurus",
         "habitat": "Old forests",
         "fact": "It had big bony plates on its back."
+      },
+      "body": {
+        "name": "Human heart",
+        "habitat": "Inside your chest",
+        "fact": "It pumps blood all around your body."
+      },
+      "earth": {
+        "name": "Mount Everest",
+        "habitat": "High mountains",
+        "fact": "It is the tallest mountain above sea level."
+      },
+      "machines": {
+        "name": "Wind turbine",
+        "habitat": "Open fields",
+        "fact": "Wind spins its blades to make power."
+      },
+      "world": {
+        "name": "Kids in Japan",
+        "habitat": "Japan",
+        "fact": "Many kids eat lunch with their class."
       }
     },
     "tryScholar": "Read the longer story",
@@ -311,7 +331,11 @@
       "animals": "Animals",
       "space": "Space",
       "history": "History",
-      "dinosaurs": "Dinosaurs"
+      "dinosaurs": "Dinosaurs",
+      "body": "My Body",
+      "earth": "Wild Earth",
+      "machines": "How It Works",
+      "world": "Kids Around the World"
     }
   },
   "orrery": {
@@ -457,6 +481,34 @@
         "unitOne": "story",
         "unitMany": "stories"
       },
+      "body-expert": {
+        "title": "Body Expert",
+        "hint": "Read 10 body stories",
+        "praise": "You read 10 body stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "earth-expert": {
+        "title": "Earth Expert",
+        "hint": "Read 10 nature stories",
+        "praise": "You read 10 nature stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "machines-expert": {
+        "title": "Machine Expert",
+        "hint": "Read 10 machine stories",
+        "praise": "You read 10 machine stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "world-expert": {
+        "title": "World Expert",
+        "hint": "Read 10 world stories",
+        "praise": "You read 10 world stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
       "first-star": {
         "title": "First Star",
         "hint": "Earn your first quiz star",
@@ -536,7 +588,11 @@
       "animals": "Animals",
       "space": "Space",
       "history": "History",
-      "dinosaurs": "Dinosaurs"
+      "dinosaurs": "Dinosaurs",
+      "body": "My Body",
+      "earth": "Wild Earth",
+      "machines": "How It Works",
+      "world": "Kids Around the World"
     },
     "badgesTitle": "Badges",
     "earnedCount": "{earned} of {total}",

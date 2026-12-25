@@ -3,24 +3,24 @@ import type { RefObject } from 'react';
 import {
   Bank,
   Footprints,
+  Gear,
+  Globe,
   Heart,
+  Heartbeat,
+  Leaf,
   PawPrint,
   Planet,
   Shuffle,
   SquaresFour,
 } from '@phosphor-icons/react';
 import {
+  EXPLORE_SHELVES,
   STARTER_ARTICLES,
   countByCategory,
   countReadByCategory,
   startedWithFavorites,
 } from '../content/explore';
-import {
-  SHELVES,
-  shelfColorStyle,
-  type ShelfIcon,
-  type ShelfId,
-} from '../content/shelves';
+import { shelfColorStyle, type ShelfIcon, type ShelfId } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { scrollRowItemIntoView, useScrollFade } from '../hooks/useScrollFade';
 import { ExploreSearch, type CategoryFilter } from './ExploreSearch';
@@ -30,6 +30,10 @@ const SHELF_ICONS = {
   Planet,
   Bank,
   Footprints,
+  Heartbeat,
+  Leaf,
+  Gear,
+  Globe,
 } as const satisfies Record<ShelfIcon, unknown>;
 
 /** T-POLISH17: every chip uses one format. Until the kid reads a story the
@@ -234,7 +238,7 @@ export function ExploreControls({
 
           {favoritesAfterAll && favoritesChip}
 
-          {SHELVES.map((shelf) => {
+          {EXPLORE_SHELVES.map((shelf) => {
             const id = shelf.id;
             const Icon = SHELF_ICONS[shelf.icon];
 

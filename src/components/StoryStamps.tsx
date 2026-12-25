@@ -3,12 +3,12 @@ import { ArrowLeft, Stamp } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import { playSound } from '../platform/sound';
 import {
+  EXPLORE_SHELVES,
   articleThumbSrc,
   loadReadIds,
   STARTER_ARTICLES,
   type StoryIndexEntry,
 } from '../content/explore';
-import { SHELVES } from '../content/shelves';
 import { Modal } from './Modal';
 
 /** T-STAMP1: up to `limit` newest earned stamps, from the read list order. */
@@ -49,7 +49,7 @@ export function StoryStamps({
   const earnedCount = STARTER_ARTICLES.filter((article) =>
     readIds.has(article.id),
   ).length;
-  const shelfGroups = SHELVES.map((shelf, index) => {
+  const shelfGroups = EXPLORE_SHELVES.map((shelf, index) => {
     const articles = STARTER_ARTICLES.filter(
       (article) => article.category === shelf.id,
     );

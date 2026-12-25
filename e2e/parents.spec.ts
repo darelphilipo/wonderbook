@@ -2,6 +2,7 @@ import { expect, test, type Locator } from '@playwright/test';
 import { todaysDiscovery } from '../src/content/explore';
 import { calculateLevel, xpFromRecords } from '../src/content/levels';
 import {
+  ACTIVE_PROGRESS_SHELVES,
   BADGE_RULES,
   calculateProgress,
   evaluateBadges,
@@ -26,11 +27,17 @@ import {
   unlockParents,
 } from './helpers';
 
-/** Story tiers above the bundled 60 wait until enough stories ship (T-SCALE4a). */
-const visibleBadgeTotal = BADGE_RULES.filter(
-  (rule) =>
-    rule.metric !== 'stories' || (rule.goal ?? 0) <= FULL_STORIES.length,
-).length;
+/** Story tiers above the bundled 60 wait until enough stories ship, and hidden shelves wait for 10 stories (T-SCALE4a, T-CU1). */
+const visibleBadgeTotal = BADGE_RULES.filter((rule) => {
+  if (rule.metric === 'shelf') {
+    return Boolean(
+      rule.shelf && ACTIVE_PROGRESS_SHELVES.includes(rule.shelf),
+    );
+  }
+  return (
+    rule.metric !== 'stories' || (rule.goal ?? 0) <= FULL_STORIES.length
+  );
+}).length;
 
 /** Builds the same salted SHA-256 PIN record the app stores (T-PIN1a). */
 async function pinRecord(pin: string): Promise<string> {

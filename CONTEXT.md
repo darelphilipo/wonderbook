@@ -13,7 +13,7 @@
 - **Audio:** 9 earcons; 56px mute; lazy `SoundLab` (4 habitats, 1 clip, wave, Guess game, credits); Rex pop.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off.
 - **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data fixture; theme contrast; smoke/full/APK; WCAG AA.
-- **Gates:** `.so` 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%.
+- **Gates:** .so 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%; dist <=150 MB.
 - **Budget:** JS <=190 KB, CSS <=24 KB gzip; build rejects story body in JS.
 
 ## Active Architecture & State Keys
@@ -34,7 +34,7 @@
 - **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
-- **Explore:** 24 cards + Show more; 8-shelf chips; unread-first puts read cards later (`showAllCards` test helper); favorites last.
+- **Explore:** 24 cards + Show more; 8 shelf defs, hides shelves under 10 stories everywhere; favorites last.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr-only `, read`.
 - **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.

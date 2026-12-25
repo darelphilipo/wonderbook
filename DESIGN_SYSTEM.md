@@ -38,6 +38,10 @@
 4. **Space & Earth / Field Notebook:** `#1D4ED8` -> `#3B82F6` (lip `#1E3A8A`)
 5. **Dinosaurs & Prehistoric:** `#0F766E` -> `#14B8A6` (lip `#115E59`)
 6. **World Wonders & Inventions:** `#BE123C` -> `#F43F5E` (lip `#881337`)
+7. **My Body:** `#6D28D9` -> `#8B5CF6` (lip `#4C1D95`, at least 6.9:1 for dark text on cream)
+8. **Wild Earth:** `#4D7C0F` -> `#84CC16` (lip `#365314`, dark text at least 4.9:1 on cream)
+9. **How It Works:** `#475569` -> `#94A3B8` (lip `#1E293B`, dark text at least 7.4:1 on cream)
+10. **Kids Around the World:** `#A21CAF` -> `#D946EF` (lip `#701A75`, dark text at least 6.2:1 on cream)
 
 ## 3. Medallion & Framed Photo CSS Pattern
 

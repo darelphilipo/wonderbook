@@ -17,14 +17,17 @@ import {
 } from '../storage/notebookPages';
 import { loadExploreDays, localDateKey } from '../storage/readingLog';
 import {
+  EXPLORE_CATEGORIES,
   STARTER_ARTICLES,
   loadReadIds,
   loadScholarReadIds,
   loadStarIds,
 } from './explore';
 import {
+  MIN_SHELF_STORIES,
   SHELF_IDS,
   SHELVES,
+  shelfIsOpen,
   type ShelfDefinition,
   type ShelfId,
 } from './shelves';
@@ -125,7 +128,7 @@ type BadgeRule = {
 };
 
 /** T-SCALE4a: shelf badges stay reachable when a shelf grows past 10 stories. */
-export const SHELF_BADGE_GOAL = 10;
+export const SHELF_BADGE_GOAL = MIN_SHELF_STORIES;
 
 export const BADGE_IDS = [
   'first-story',
@@ -139,6 +142,10 @@ export const BADGE_IDS = [
   'space-expert',
   'history-expert',
   'dinosaurs-expert',
+  'body-expert',
+  'earth-expert',
+  'machines-expert',
+  'world-expert',
   'first-star',
   'stars-10',
   'deep-diver',
@@ -242,7 +249,7 @@ function shelfLabel(shelf: ShelfDefinition): string {
 /**
  * Badge words for any shelf list. Saved shelves use their `en.json` copy; a
  * new test shelf gets calm words built from its label with no en.json edit.
- * A shelf with fewer than 10 stories asks the kid to read all of them.
+ * Shelves below the 10-story visibility rule stay hidden through goal 0.
  */
 function badgeCopyFor(
   id: string,
@@ -311,12 +318,12 @@ function cleanIds(ids: unknown[]): string[] {
 }
 
 /**
- * Shelf badge target: 10 stories, or every story while a shelf has fewer
- * than 10. An empty shelf asks for 0, so its badge stays hidden and unearned.
+ * Shelf badge target: 10 stories. T-CU1: a shelf with fewer than 10 stories
+ * is hidden, so its badge asks for 0 and can never be earned.
  */
 export function shelfBadgeGoal(storyTotal: number): number {
   const total = cleanCount(storyTotal);
-  return total > 0 ? Math.min(total, SHELF_BADGE_GOAL) : 0;
+  return shelfIsOpen(total) ? SHELF_BADGE_GOAL : 0;
 }
 
 /** Count every shelf total from the bundled stories, so a shelf badge is fair. */
@@ -692,6 +699,6 @@ export async function loadProgress(
   return syncEarnedBadges(calculateProgress(await loadProgressSnapshot()), now);
 }
 
-/** Shelves that ship today; used by future UI to avoid an empty shelf badge. */
+/** Shelves that ship open today; hidden shelves below 10 stories stay out. */
 export const ACTIVE_PROGRESS_SHELVES: readonly ProgressShelf[] =
-  PROGRESS_SHELVES;
+  EXPLORE_CATEGORIES;

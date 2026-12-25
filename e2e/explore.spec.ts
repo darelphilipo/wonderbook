@@ -37,7 +37,7 @@ import {
   type ProgressReport,
   type ProgressSnapshot,
 } from '../src/content/progress';
-import { SHELVES, type ShelfDefinition } from '../src/content/shelves';
+import { MIN_SHELF_STORIES, SHELVES, type ShelfDefinition } from '../src/content/shelves';
 import {
   birthdayInfo,
   daysBetween,
@@ -77,37 +77,6 @@ import {
 /** Escapes visible copy so it can be matched inside an accessible-name RegExp. */
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/**
- * T-SCALE7: adds extra shelves to the dev Explore module so tests can check
- * the 8-shelf layout before the new shelves ship. Labels reuse existing
- * jewel tokens and icons, and the test addresses chips by data-category.
- */
-async function injectShelves(
-  page: Page,
-  shelfIds: readonly string[],
-): Promise<void> {
-  const entries = shelfIds
-    .map(
-      (id) => `  {
-    id: '${id}',
-    labelKey: '${id}',
-    colorToken: 'jewel-explore',
-    icon: 'PawPrint',
-    speed: true,
-    searchAliases: ['${id}'],
-  },`,
-    )
-    .join('\n');
-  await page.route('**/src/content/shelves.ts*', async (route) => {
-    const response = await route.fetch();
-    const body = (await response.text()).replace(
-      'const SHELVES = [',
-      `const SHELVES = [\n${entries}`,
-    );
-    await route.fulfill({ response, body });
-  });
 }
 
 /** Checks a reader body against story text, with or without chunk headings. */
@@ -722,9 +691,9 @@ test.describe('WonderBook explore feature', () => {
   test('Explore shows 24 cards, adds 24 with Show more, and fits 8 shelves (T-SCALE7)', async ({
     page,
   }, testInfo) => {
-    // Seed 8 shelves and enough animal stories for a picked shelf to need
-    // Show more too (21 Starter animals plus 30 seeded = 51).
-    await injectShelves(page, ['body', 'earth', 'machines', 'world']);
+    // Seed enough animal stories for a picked shelf to need Show more too
+    // (21 Starter animals plus 30 seeded = 51), and 10 stories on each new
+    // shelf so all 8 shelves show under the T-CU1 visibility rule.
     const seededStories = [];
     for (let index = 0; index < 30; index += 1) {
       seededStories.push({
@@ -740,17 +709,20 @@ test.describe('WonderBook explore feature', () => {
       });
     }
     for (const shelfId of ['body', 'earth', 'machines', 'world']) {
-      seededStories.push({
-        id: `scale7-${shelfId}-0`,
-        category: shelfId,
-        title: `Seeded ${shelfId} story`,
-        hook: `A short hook for the seeded ${shelfId} shelf.`,
-        photo: 'blue-whale.webp',
-        photoAlt: 'A blue whale swimming in the ocean',
-        body: `This is a seeded ${shelfId} story for the shelf test.`,
-        scholarBody: `This is a seeded ${shelfId} story for the shelf layout test.`,
-        facts: [`The ${shelfId} shelf has a seeded story.`],
-      });
+      // T-CU1: every new shelf needs 10 stories before it shows up.
+      for (let index = 0; index < MIN_SHELF_STORIES; index += 1) {
+        seededStories.push({
+          id: `scale7-${shelfId}-${index}`,
+          category: shelfId,
+          title: `Seeded ${shelfId} story ${index}`,
+          hook: `A short hook for the seeded ${shelfId} shelf.`,
+          photo: 'blue-whale.webp',
+          photoAlt: 'A blue whale swimming in the ocean',
+          body: `This is a seeded ${shelfId} story for the shelf test.`,
+          scholarBody: `This is a seeded ${shelfId} story for the shelf layout test.`,
+          facts: [`The ${shelfId} shelf has a seeded story.`],
+        });
+      }
     }
     await injectStories(page, seededStories);
     await page.goto('/');
@@ -780,6 +752,12 @@ test.describe('WonderBook explore feature', () => {
       expect(box.height).toBeGreaterThanOrEqual(56);
       expect(box.width).toBeGreaterThanOrEqual(56);
     }
+    // T-CU1: every shelf chip has its own medallion icon, never shared.
+    const chipIcons = await chips.evaluateAll((nodes) =>
+      nodes.map((node) => node.querySelector('.shelf-cat__mark')?.innerHTML ?? ''),
+    );
+    expect(chipIcons.every((icon) => icon.length > 0)).toBe(true);
+    expect(new Set(chipIcons).size).toBe(chipIcons.length);
     if (testInfo.project.name === 'phone') {
       expect(new Set(chipBoxes.map((box) => Math.round(box.y))).size).toBe(1);
       const measure = await row.evaluate((node) => ({
@@ -807,13 +785,11 @@ test.describe('WonderBook explore feature', () => {
       await expect(page.locator('[data-notebook]')).toBeVisible();
       await page.locator('.tabbar [data-tab="explore"]').click();
       await expect(shelf).toBeVisible();
-      const returnedDino = shelf.locator(
-        '.shelf__cats [data-category="dinosaurs"]',
-      );
-      await expect(returnedDino).toHaveAttribute('aria-pressed', 'true');
+      const returnedShelf = shelf.locator('.shelf__cats .shelf-cat').last();
+      await expect(returnedShelf).toHaveAttribute('aria-pressed', 'true');
       await expect
         .poll(() =>
-          returnedDino.evaluate((node) => {
+          returnedShelf.evaluate((node) => {
             const rowBox = node.parentElement!.getBoundingClientRect();
             const box = node.getBoundingClientRect();
             return (
@@ -936,6 +912,184 @@ test.describe('WonderBook explore feature', () => {
         ),
       ).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('a shelf stays hidden below 10 stories and opens with chip, color and badge at 10 (T-CU1)', async ({
+    page,
+  }) => {
+    const earthStory = (index: number) => ({
+      id: `earth-${index}`,
+      category: 'earth',
+      title: `Earth story ${index}`,
+      hook: `A short hook for earth story ${index}.`,
+      photoAlt: 'A green forest in the morning',
+      body: `Earth story ${index} has a small fact about nature.`,
+      scholarBody: `Earth story ${index} has a small fact about nature and the world around us.`,
+      facts: [`Earth story ${index} is a nature test story.`],
+    });
+    const stories = Array.from(
+      { length: MIN_SHELF_STORIES - 1 },
+      (_, index) => earthStory(index),
+    );
+    await page.route('**/src/content/explore.ts*', async (route) => {
+      const response = await route.fetch();
+      const injected = stories.map((story) => JSON.stringify(story)).join(',\n');
+      const body = (await response.text()).replace(
+        'const STARTER_ARTICLES_BASE = [',
+        `const STARTER_ARTICLES_BASE = [\n${injected},`,
+      );
+      await route.fulfill({ response, body });
+    });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'earth-0']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale', 'earth-0'] }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {
+            'first-story': '2026-12-20',
+            'first-star': '2026-12-20',
+          },
+          celebrated: ['first-story', 'first-star'],
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 5, celebrated: 5 }),
+      );
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    // 9 stories: still hidden from Explore, stamps and My Trophies.
+    await expect(shelf.locator('.shelf-cat[data-category="earth"]')).toHaveCount(0);
+    await expect(shelf.locator('[data-article-card^="earth-"]')).toHaveCount(0);
+    const savedBefore = await page.evaluate(() =>
+      ['wonderbook.read.v1', 'wonderbook.stars.v1', 'wonderbook.badges.v1', 'wonderbook.level.v1'].map(
+        (key) => window.localStorage.getItem(key),
+      ),
+    );
+
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    await expect(trophies.locator('[data-trophy-stat="stories"]')).toContainText('1');
+    await expect(trophies.locator('[data-trophy-stat="stars"]')).toContainText('1');
+    await expect(trophies.locator('[data-trophy-shelf="earth"]')).toHaveCount(0);
+    await expect(trophies.locator('[data-trophy-badge="earth-expert"]')).toHaveCount(0);
+    await expect(trophies.locator('[data-trophies-stamps-count]')).toContainText(
+      `1 of ${STARTER_ARTICLES.length} stamps`,
+    );
+    await trophies.locator('[data-trophies-stamps-see-all]').click();
+    const stamps = page.getByRole('dialog', { name: copy.trophies.stampsTitle });
+    await expect(stamps).toBeVisible();
+    await expect(stamps.locator('[data-stamp-shelf="earth"]')).toHaveCount(0);
+    await page.goBack();
+    await expect(stamps).toBeHidden();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+
+    // Opening the shelf at 10 stories never wipes saved reads, stars, badges or levels.
+    stories.push(earthStory(MIN_SHELF_STORIES - 1));
+    await reloadSettled(page);
+    const shelfOpen = page.locator('[data-explore-shelf]');
+    const earthChip = shelfOpen.locator('.shelf-cat[data-category="earth"]');
+    await expect(earthChip).toBeVisible();
+    await expect(earthChip).toContainText(copy.explore.categories.earth);
+    await expect(earthChip.locator('[data-shelf-read-progress="earth"]')).toHaveText(
+      `1 of ${MIN_SHELF_STORIES}`,
+    );
+    const earthCard = shelfOpen.locator('[data-article-card="earth-1"]');
+    await expect(earthCard).toBeVisible();
+    await expect(earthCard.locator('.shelf-card__badge')).toHaveText(
+      copy.explore.categories.earth,
+    );
+    const cardDark = await earthCard.evaluate((node) =>
+      getComputedStyle(node).getPropertyValue('--cat-dark').trim(),
+    );
+    expect(normalizeCssColor(cardDark)).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-earth-dark')),
+    );
+    const savedAfter = await page.evaluate(() =>
+      ['wonderbook.read.v1', 'wonderbook.stars.v1', 'wonderbook.badges.v1', 'wonderbook.level.v1'].map(
+        (key) => window.localStorage.getItem(key),
+      ),
+    );
+    expect(savedAfter).toEqual(savedBefore);
+
+    await page.locator('[data-trophies-trigger]').click();
+    const openTrophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(openTrophies).toBeVisible();
+    await expect(openTrophies.locator('[data-trophy-stat="stories"]')).toContainText('2');
+    await expect(openTrophies.locator('[data-trophy-stat="stars"]')).toContainText('2');
+    const earthRow = openTrophies.locator('[data-trophy-shelf="earth"]');
+    await expect(earthRow.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.earth,
+    );
+    await expect(earthRow.locator('.trophies__shelf-count')).toHaveText(
+      `1 of ${MIN_SHELF_STORIES}`,
+    );
+    const earthBadge = openTrophies.locator('[data-trophy-badge="earth-expert"]');
+    await expect(earthBadge).toBeVisible();
+    await expect(
+      earthBadge.locator('[data-trophy-left="earth-expert"]'),
+    ).toContainText('9 more stories to go');
+  });
+
+  test('every shelf in shelves.ts has its words, examples and its own Expert badge icon (T-CU1)', async ({
+    page,
+  }) => {
+    for (const shelf of SHELVES) {
+      expect(shelf.icon.length).toBeGreaterThan(0);
+      expect(copy.explore.categories[shelf.labelKey]).toBeTruthy();
+      expect(copy.trophies.shelves[shelf.id]).toBeTruthy();
+      const example = copy.explore.factCardPlaceholders[shelf.id];
+      expect(example?.name.trim().length).toBeGreaterThan(0);
+      expect(example?.habitat.trim().length).toBeGreaterThan(0);
+      expect(example?.fact.trim().length).toBeGreaterThan(0);
+      const badge = copy.progress.badges[`${shelf.id}-expert`];
+      expect(badge?.title.length).toBeGreaterThan(0);
+      expect(badge?.hint.length).toBeGreaterThan(0);
+      expect(badge?.praise.length).toBeGreaterThan(0);
+      expect(badge?.unitOne.length).toBeGreaterThan(0);
+      expect(badge?.unitMany.length).toBeGreaterThan(0);
+    }
+    expect(new Set(SHELVES.map((shelf) => shelf.icon)).size).toBe(
+      SHELVES.length,
+    );
+
+    // Every shelf Expert badge has its own icon, never shared with another badge.
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.badges.v1')) return;
+      const earned = Object.fromEntries(
+        ids.map((id) => [id, '2026-12-20']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({ version: 1, earned, celebrated: ids }),
+      );
+    }, SHELVES.map((shelf) => `${shelf.id}-expert`));
+    await page.goto('/');
+    await page.locator('[data-trophies-trigger]').click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const icons: string[] = [];
+    for (const shelf of SHELVES) {
+      const medallion = dialog.locator(
+        `[data-trophy-medallion="${shelf.id}-expert"]`,
+      );
+      await expect(medallion).toBeVisible();
+      icons.push(await medallion.evaluate((node) => node.innerHTML));
+    }
+    expect(new Set(icons).size).toBe(icons.length);
   });
 
   test('phone keeps shelf chips and actions in single rows so stories show sooner', async ({
@@ -7509,6 +7663,14 @@ test.describe('WonderBook progress model', () => {
     const hiddenStoryRules = storyRules.filter(
       (rule) => (rule.goal ?? 0) > bundledCount,
     );
+    // T-CU1: shelves below 10 bundled stories also hide their Expert badge.
+    const hiddenShelfRules = BADGE_RULES.filter((rule) => {
+      if (rule.metric !== 'shelf' || !rule.shelf) return false;
+      const count = FULL_STORIES.filter(
+        (article) => article.category === rule.shelf,
+      ).length;
+      return count < MIN_SHELF_STORIES;
+    });
     const bundled = visibleBadges(report);
     for (const rule of storyRules) {
       expect(
@@ -7516,7 +7678,11 @@ test.describe('WonderBook progress model', () => {
         rule.id,
       ).toBe((rule.goal ?? 0) <= bundledCount);
     }
-    expect(bundled.total).toBe(BADGE_RULES.length - hiddenStoryRules.length);
+    expect(bundled.total).toBe(
+      BADGE_RULES.length -
+        hiddenStoryRules.length -
+        hiddenShelfRules.length,
+    );
     expect(nextBadge(report)?.id).not.toBe('stories-50');
 
     // A 45-story pack hides only the 50 story badge, with no code change.
@@ -7568,8 +7734,9 @@ test.describe('WonderBook progress model', () => {
     ).toBe(true);
   });
 
-  test('shelf badges ask for 10 stories, or every story on a smaller shelf (T-SCALE4a)', () => {
+  test('shelf badges ask for 10 stories and stay hidden below 10 (T-SCALE4a, T-CU1)', () => {
     for (const shelf of SHELVES) {
+      if (!EXPLORE_CATEGORIES.includes(shelf.id)) continue;
       const ids = FULL_STORIES.filter(
         (article) => article.category === shelf.id,
       ).map((article) => article.id);
@@ -7592,10 +7759,12 @@ test.describe('WonderBook progress model', () => {
       expect(ten?.earned).toBe(true);
     }
     expect(shelfBadgeGoal(0)).toBe(0);
-    expect(shelfBadgeGoal(6)).toBe(6);
+    expect(shelfBadgeGoal(6)).toBe(0);
+    expect(shelfBadgeGoal(9)).toBe(0);
+    expect(shelfBadgeGoal(10)).toBe(SHELF_BADGE_GOAL);
     expect(shelfBadgeGoal(15)).toBe(SHELF_BADGE_GOAL);
 
-    // A shelf with 6 stories asks for all 6, not 10.
+    // A shelf with 6 stories stays hidden and can never earn its badge.
     const smallShelf: ShelfDefinition = {
       id: 'small-shelf',
       labelKey: 'small-shelf',
@@ -7620,17 +7789,19 @@ test.describe('WonderBook progress model', () => {
     const five = evaluateBadges(statsWith(5), {}, shelves).find(
       (badge) => String(badge.id) === 'small-shelf-expert',
     );
-    expect(five?.goal).toBe(6);
+    expect(five?.goal).toBe(0);
     expect(five?.current).toBe(5);
-    expect(five?.remaining).toBe(1);
     expect(five?.earned).toBe(false);
-    expect(five?.hint).toBe('Read every small-shelf story');
     const six = evaluateBadges(statsWith(6), {}, shelves).find(
       (badge) => String(badge.id) === 'small-shelf-expert',
     );
-    expect(six?.goal).toBe(6);
-    expect(six?.remaining).toBe(0);
-    expect(six?.earned).toBe(true);
+    expect(six?.goal).toBe(0);
+    expect(six?.earned).toBe(false);
+    expect(
+      visibleBadges(evaluateBadges(statsWith(6), {}, shelves)).badges.some(
+        (badge) => String(badge.id) === 'small-shelf-expert',
+      ),
+    ).toBe(false);
   });
 
   test('earned badges keep their dates after the shelf goal change (T-SCALE4a)', () => {
@@ -7665,6 +7836,8 @@ test.describe('WonderBook progress model', () => {
     for (const rule of BADGE_RULES) {
       const target = badges.find((badge) => badge.id === rule.id);
       expect(target, rule.id).toBeDefined();
+      // Hidden shelves below 10 stories have goal 0 and stay out of next up.
+      if (!target || target.goal <= 0) continue;
       const onlyTargetLeft = badges.map((badge) => ({
         ...badge,
         earned: badge.id === rule.id ? false : true,
@@ -12297,11 +12470,14 @@ test.describe('My Trophies (T-PROG2)', () => {
       dialog.locator('[data-stamp-earned="false"]'),
     ).toHaveCount(STARTER_ARTICLES.length - 2);
 
-    // Stamps are grouped by shelf in order, each with its own read count.
-    await expect(dialog.locator('.stamps__shelf-title')).toHaveText(
-      SHELVES.map((shelf) => copy.explore.categories[shelf.labelKey]),
+    // Stamps are grouped by active shelf in order, each with its own read count.
+    const openShelves = SHELVES.filter((shelf) =>
+      EXPLORE_CATEGORIES.includes(shelf.id),
     );
-    for (const shelf of SHELVES) {
+    await expect(dialog.locator('.stamps__shelf-title')).toHaveText(
+      openShelves.map((shelf) => copy.explore.categories[shelf.labelKey]),
+    );
+    for (const shelf of openShelves) {
       const group = dialog.locator(`[data-stamp-shelf="${shelf.id}"]`);
       const shelfArticles = STARTER_ARTICLES.filter(
         (article) => article.category === shelf.id,
@@ -12579,7 +12755,10 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('My stamps loads first-shelf photos at once and later shelves as they scroll', async ({
     page,
   }) => {
-    const onePerShelf = SHELVES.map((shelf) => {
+    const openShelves = SHELVES.filter((shelf) =>
+      EXPLORE_CATEGORIES.includes(shelf.id),
+    );
+    const onePerShelf = openShelves.map((shelf) => {
       const article = STARTER_ARTICLES.find(
         (entry) => entry.category === shelf.id,
       );
@@ -12601,7 +12780,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(dialog).toBeVisible();
 
     // The first shelf loads at once, with no lazy photos in its group.
-    const firstShelf = SHELVES[0];
+    const firstShelf = openShelves[0];
     const firstGroup = dialog.locator(`[data-stamp-shelf="${firstShelf.id}"]`);
     const firstGroupsLazy = await firstGroup.locator('img').evaluateAll(
       (nodes) =>
@@ -12620,7 +12799,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       .toBeGreaterThan(0);
 
     // Later shelves wait until the kid scrolls to them.
-    for (let i = 1; i < SHELVES.length; i += 1) {
+    for (let i = 1; i < openShelves.length; i += 1) {
       const laterPhoto = dialog.locator(
         `[data-stamp-id="${onePerShelf[i]}"] img`,
       );

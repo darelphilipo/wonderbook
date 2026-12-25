@@ -7,7 +7,35 @@
  */
 import type { CSSProperties } from 'react';
 
-export type ShelfIcon = 'PawPrint' | 'Planet' | 'Bank' | 'Footprints';
+export type ShelfIcon =
+  | 'PawPrint'
+  | 'Planet'
+  | 'Bank'
+  | 'Footprints'
+  | 'Heartbeat'
+  | 'Leaf'
+  | 'Gear'
+  | 'Globe';
+
+/**
+ * T-CU1: a shelf stays hidden everywhere until it has at least this many
+ * bundled stories. One shared rule prevents empty or half-stocked shelves
+ * from showing a chip, a progress row, stamps or an Expert badge.
+ */
+export const MIN_SHELF_STORIES = 10;
+
+/** True when a shelf has enough bundled stories to show up in the app. */
+export function shelfIsOpen(storyCount: number): boolean {
+  return Number.isFinite(storyCount) && storyCount >= MIN_SHELF_STORIES;
+}
+
+/** Filter a shelf list to the shelves that meet the shared 10-story rule. */
+export function openShelves<T extends Pick<ShelfDefinition, 'id'>>(
+  shelves: readonly T[],
+  countFor: (id: string) => number,
+): T[] {
+  return shelves.filter((shelf) => shelfIsOpen(countFor(shelf.id)));
+}
 
 export type ShelfDefinition = {
   id: string;
@@ -56,6 +84,38 @@ export const SHELVES = [
     speed: true,
     searchAliases: ['dinosaur', 'dinosaurs', 'dino', 'dinos'],
   },
+  {
+    id: 'body',
+    labelKey: 'body',
+    colorToken: 'jewel-body',
+    icon: 'Heartbeat',
+    speed: false,
+    searchAliases: ['body', 'bodies'],
+  },
+  {
+    id: 'earth',
+    labelKey: 'earth',
+    colorToken: 'jewel-earth',
+    icon: 'Leaf',
+    speed: false,
+    searchAliases: ['earth', 'nature'],
+  },
+  {
+    id: 'machines',
+    labelKey: 'machines',
+    colorToken: 'jewel-machines',
+    icon: 'Gear',
+    speed: false,
+    searchAliases: ['machine', 'machines', 'invention', 'inventions'],
+  },
+  {
+    id: 'world',
+    labelKey: 'world',
+    colorToken: 'jewel-world',
+    icon: 'Globe',
+    speed: false,
+    searchAliases: ['world', 'countries', 'country'],
+  },
 ] as const satisfies readonly ShelfDefinition[];
 
 export type ShelfId = (typeof SHELVES)[number]['id'];
@@ -95,9 +155,14 @@ export function shelfColorStyle(category: string): ShelfColorStyle {
 }
 
 /** Search alias to shelf id map built from the one shelf list. */
-export function shelfSearchAliases(): Record<string, ShelfId> {
+export function shelfSearchAliases(
+  shelves: readonly {
+    id: ShelfId;
+    searchAliases: readonly string[];
+  }[] = SHELVES,
+): Record<string, ShelfId> {
   const aliases: Record<string, ShelfId> = {};
-  for (const shelf of SHELVES) {
+  for (const shelf of shelves) {
     for (const alias of shelf.searchAliases) {
       aliases[alias] = shelf.id;
     }

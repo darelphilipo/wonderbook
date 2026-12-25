@@ -25,13 +25,12 @@ import {
 } from './storySearch';
 import starterPack from '../../public/packs/starter/index.json' with { type: 'json' };
 import {
-  SHELF_IDS,
+  SHELVES,
+  openShelves,
   shelfById,
   shelfSearchAliases,
   type ShelfId,
 } from './shelves';
-
-export const EXPLORE_CATEGORIES = SHELF_IDS;
 
 export type ExploreCategory = ShelfId;
 
@@ -279,8 +278,39 @@ const STARTER_ARTICLES_BASE = [
   ...STARTER_PACK_ARTICLES.map(mapStarterPackArticle),
 ];
 
-/** Bundled Starter story index entries. */
-export const STARTER_ARTICLES: StoryIndexEntry[] = STARTER_ARTICLES_BASE;
+/** Raw bundled story counts per shelf before the 10-story visibility rule. */
+function countBaseByShelf(
+  articles: readonly StoryIndexEntry[],
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const article of articles) {
+    counts[article.category] = (counts[article.category] ?? 0) + 1;
+  }
+  return counts;
+}
+
+const BASE_SHELF_COUNTS = countBaseByShelf(STARTER_ARTICLES_BASE);
+
+/**
+ * T-CU1: shelves with at least 10 bundled stories, in shelf order. Chips,
+ * search, picks, Today's Discovery, stamps and totals all read this list or
+ * the filtered story list below, so a hidden shelf never leaks anywhere.
+ */
+export const EXPLORE_SHELVES = openShelves(
+  SHELVES,
+  (id) => BASE_SHELF_COUNTS[id] ?? 0,
+);
+
+export const EXPLORE_CATEGORIES: readonly ExploreCategory[] =
+  EXPLORE_SHELVES.map((shelf) => shelf.id);
+
+const OPEN_SHELF_IDS = new Set<string>(EXPLORE_CATEGORIES);
+
+/** Bundled Starter story index entries on shelves that ship open today. */
+export const STARTER_ARTICLES: StoryIndexEntry[] =
+  STARTER_ARTICLES_BASE.filter((article) =>
+    OPEN_SHELF_IDS.has(article.category),
+  );
 
 const ARTICLE_BY_ID = new Map(
   STARTER_ARTICLES.map((article) => [article.id, article]),
@@ -420,7 +450,7 @@ function interleaveShelves(
   articles: readonly StoryIndexEntry[],
 ): StoryIndexEntry[] {
   const byShelf = new Map<ExploreCategory, StoryIndexEntry[]>();
-  for (const id of SHELF_IDS) byShelf.set(id, []);
+  for (const id of EXPLORE_CATEGORIES) byShelf.set(id, []);
   const extra: StoryIndexEntry[] = [];
   for (const article of articles) {
     const queue = byShelf.get(article.category);
@@ -433,7 +463,7 @@ function interleaveShelves(
     ...[...byShelf.values()].map((queue) => queue.length),
   );
   for (let round = 0; round < longest; round += 1) {
-    for (const id of SHELF_IDS) {
+    for (const id of EXPLORE_CATEGORIES) {
       const item = byShelf.get(id)?.[round];
       if (item) ordered.push(item);
     }
@@ -548,7 +578,7 @@ export type ShelfFilter = {
  * that shelf (T-SEARCH1b adds `dino` and `dinos`), read from the shelf list.
  */
 const SHELF_SEARCH_NAMES: Record<string, ExploreCategory> =
-  shelfSearchAliases();
+  shelfSearchAliases(EXPLORE_SHELVES);
 
 /**
  * The shelf a query asks for by name or by its start: a word of 4 or more
