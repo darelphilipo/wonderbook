@@ -96,7 +96,8 @@
 /* ---------- Parents' Corner: daily reading log + screen-time timer ---------- */
 
 .parents-log,
-.parents-timer {
+.parents-timer,
+.parents-voice {
   margin-top: 22px;
   padding: 14px;
   border: 1.5px solid var(--border-card);
@@ -105,7 +106,8 @@
 }
 
 .parents-log__title,
-.parents-timer__title {
+.parents-timer__title,
+.parents-voice__title {
   margin: 0;
   color: var(--ink-primary);
   font-size: var(--text-sm);
@@ -114,7 +116,9 @@
 
 .parents-log__body,
 .parents-timer__body,
-.parents-timer__status {
+.parents-timer__status,
+.parents-voice__body,
+.parents-voice__note {
   margin-top: 6px;
   color: var(--ink-secondary);
   font-size: var(--text-sm);
@@ -243,6 +247,64 @@
   box-shadow:
     inset 0 0 0 2px rgba(31, 111, 92, 0.25),
     0 3px 0 var(--lip-card);
+}
+
+/* ---------- Parents' Corner: Read Aloud settings ---------- */
+
+.parents-voice__group {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.parents-voice__options,
+.parents-voice__voices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.parents-voice__option {
+  padding: 10px 8px;
+}
+
+.parents-voice__voices {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.parents-voice__voice {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.parents-voice__voice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.parents-voice__country {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.parents-voice__voice[data-selected='true'] .parents-voice__country {
+  color: var(--brand-deep);
+}
+
+.parents-voice__try {
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 12px;
+  padding: 10px 14px;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 699px) {

@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T5b-3a-3 (Voice Settings):** Read `.autopilot/research/T5b-3.md` first. Part 3. Do after T5b-3a-2. Save `wonderbook.voice.v1` speed/voice through `localStore.ts`, add a Read Aloud panel in Parents' Corner (speed, `Voice 1`/`Voice 2` list, `Try it`, no-voice note) and Sound Lab says the animal's name before its call (never in Guess the Sound). Tests on phone and tablet.
 - [ ] **T5b-3b (Read One Section):** Read `.autopilot/research/T5b-3.md` first. Part 4. Do after T5b-3a-3. Add a 56px button beside each section heading that reads only that heading and section (no `Now you read it!`); only one thing plays at a time and the bar button pauses it; Back stops the voice. Tests on phone and tablet.
 - [ ] **T10b-1 (Space Colors):** Read `.autopilot/research/T10b.md` first. Part 1, plan already approved, do not ask for a plan. Do after T5b-3b. Apply the tested patch `.autopilot/research/T10b.patch` (solid navy cards and header, readable colored text, light paper behind brush dots), fix any newer colored text the same way, and add the real-pixel contrast test for Space on phone and tablet. No picker yet.
 - [ ] **T10b-2 (Pick a Look):** Read `.autopilot/research/T10b.md` first. Part 2, plan already approved, do not ask for a plan. Do after T10b-1. One theme list in `src/content/themes.ts`, `theme` saved in preferences through `localStore.ts`, applied before the first paint, and a `Pick a look` row in My Trophies with Storybook (default) and Space, both free. Do not build, name or hint at any other theme. Tests on phone and tablet, with old saves and Extra large text.
@@ -39,6 +38,7 @@
 
 ## Done
 
+- [x] **T5b-3a-3:** Saved Read Aloud speed/voice settings and Parents' Corner panel; Sound Lab says animal names first, never in Guess; tests pass.
 - [x] **T5b-3a-2:** Split story body into `ReaderBody.tsx`; added offline-voice Read Aloud button, sentence highlight/follow, end/fail/sound-off lines and fake-voice tests.
 - [x] **T5b-3a-1:** Added text-to-speech 8.0.2, Android sync, `speechText.ts` rules with a 69-story Node test and shared `readAloud.ts` player; build and Android checks pass.
 - [x] **T4c:** Notebook drawings now copy to SQLite one at a time (`kind = 'page'`), lost pages come back with the same id, My saves reloads, and compare stops before reset; tests pass.

@@ -12,11 +12,11 @@ import { GUESS_CHOICE_COUNT } from '../content/soundGame';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import {
-  getActiveSoundLabId,
-  stopSoundLab,
-  subscribeSoundLab,
-  toggleSoundLab,
-} from '../platform/soundLab';
+  getActiveSoundLabWithNameId,
+  stopSoundLabWithName,
+  subscribeSoundLabWithName,
+  toggleSoundLabWithName,
+} from '../platform/soundLabName';
 import { GuessSound } from './GuessSound';
 
 type SoundLabProps = {
@@ -40,9 +40,9 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
   const [retryKey, setRetryKey] = useState(0);
   const [gameOpen, setGameOpen] = useState(false);
   const activeId = useSyncExternalStore(
-    subscribeSoundLab,
-    getActiveSoundLabId,
-    getActiveSoundLabId,
+    subscribeSoundLabWithName,
+    getActiveSoundLabWithNameId,
+    getActiveSoundLabWithNameId,
   );
   const playingId = soundMuted ? null : activeId;
   const canGuess = Boolean(sounds && sounds.length >= GUESS_CHOICE_COUNT);
@@ -67,22 +67,22 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
 
   // Turning the global mute switch on silences Sound Lab right away.
   useEffect(() => {
-    if (soundMuted) stopSoundLab();
+    if (soundMuted) stopSoundLabWithName();
   }, [soundMuted]);
 
   // Leaving the tab or unmounting always stops the last call.
-  useEffect(() => () => stopSoundLab(), []);
+  useEffect(() => () => stopSoundLabWithName(), []);
 
   const openGame = () => {
     if (soundMuted) return;
     playSound('tap');
     void hapticTap();
-    stopSoundLab();
+    stopSoundLabWithName();
     setGameOpen(true);
   };
 
   const closeGame = () => {
-    stopSoundLab();
+    stopSoundLabWithName();
     setGameOpen(false);
   };
 
@@ -185,9 +185,10 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
                         aria-describedby={`sound-fact-${sound.id}`}
                         disabled={soundMuted}
                         onClick={() =>
-                          toggleSoundLab(
+                          toggleSoundLabWithName(
                             sound.id,
                             soundMediaSrc(sound.audio),
+                            sound.animal,
                           )
                         }
                       >

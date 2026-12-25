@@ -16,6 +16,7 @@
  */
 import { Capacitor } from '@capacitor/core';
 import type { SpeechItem } from '../content/speechText';
+import { loadVoiceSettings } from '../storage/voice';
 
 type TextToSpeechModule = typeof import('@capacitor-community/text-to-speech');
 type PluginVoice =
@@ -173,10 +174,21 @@ function toReadAloudVoice(voice: PluginVoice): ReadAloudVoice {
   };
 }
 
+function isNativePlatform(): boolean {
+  try {
+    return Capacitor.isNativePlatform();
+  } catch {
+    return false;
+  }
+}
+
 async function loadVoicesWithRetries(): Promise<ReadAloudVoice[]> {
   let raw: PluginVoice[] = [];
+  // Android may report an empty list right after startup; the web shell has
+  // its voice list ready at once, so an empty answer there is final.
+  const maxAttempt = isNativePlatform() ? VOICE_RETRY_AT_MS.length : 0;
   let elapsed = 0;
-  for (let attempt = 0; attempt <= VOICE_RETRY_AT_MS.length; attempt += 1) {
+  for (let attempt = 0; attempt <= maxAttempt; attempt += 1) {
     if (attempt > 0) {
       const retryAt = VOICE_RETRY_AT_MS[attempt - 1];
       await wait(Math.max(0, retryAt - elapsed));
@@ -357,13 +369,7 @@ function installBackgroundListeners(): void {
     // Visibility events are best-effort.
   }
 
-  let nativePlatform = false;
-  try {
-    nativePlatform = Capacitor.isNativePlatform();
-  } catch {
-    nativePlatform = false;
-  }
-  if (nativePlatform) {
+  if (isNativePlatform()) {
     void import('@capacitor/app')
       .then(({ App }) =>
         App.addListener('appStateChange', ({ isActive }) => {
@@ -545,10 +551,14 @@ function startPlayback(
       : 0;
 
   items = safeList;
+  const saved =
+    options?.rate === undefined || options?.voiceURI === undefined
+      ? loadVoiceSettings()
+      : null;
   playbackOptions = {
     storyId: options?.storyId ?? null,
-    rate: options?.rate,
-    voiceURI: options?.voiceURI,
+    rate: options?.rate ?? saved?.speed,
+    voiceURI: options?.voiceURI ?? saved?.voiceURI,
   };
   speakTimeout = null;
   advanceTimer = null;

@@ -1,7 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readerBody } from '../src/content/explore';
 import { buildSpeech, type SpeechItem } from '../src/content/speechText';
-import { FULL_STORIES, computedToken, copy, seedKidMode } from './helpers';
+import {
+  FULL_STORIES,
+  computedToken,
+  copy,
+  reloadSettled,
+  seedKidMode,
+  unlockParents,
+} from './helpers';
 
 type FakeVoice = {
   voiceURI: string;
@@ -39,6 +46,58 @@ const OFFLINE_ENGLISH: FakeVoice = {
   localService: true,
   default: true,
 };
+
+const OFFLINE_UK: FakeVoice = {
+  voiceURI: 'fake-gb',
+  name: 'Fake UK',
+  lang: 'en-GB',
+  localService: true,
+  default: false,
+};
+
+const ONLINE_ENGLISH: FakeVoice = {
+  voiceURI: 'online-en',
+  name: 'Online English',
+  lang: 'en-US',
+  localService: false,
+  default: false,
+};
+
+const LOCAL_FRENCH: FakeVoice = {
+  voiceURI: 'local-fr',
+  name: 'Local French',
+  lang: 'fr-FR',
+  localService: true,
+  default: false,
+};
+
+type AudioProbe = {
+  __labPlays: string[];
+  __labPauses: string[];
+};
+
+async function installAudioProbe(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const probe = window as unknown as AudioProbe;
+    probe.__labPlays = [];
+    probe.__labPauses = [];
+    HTMLMediaElement.prototype.play = function () {
+      probe.__labPlays.push(this.src);
+      return Promise.resolve();
+    };
+    HTMLMediaElement.prototype.pause = function () {
+      probe.__labPauses.push(this.src);
+    };
+  });
+}
+
+async function soundPlays(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    (window as unknown as AudioProbe).__labPlays.filter(
+      (src) => src.includes('/media/sounds/') && src.endsWith('.ogg'),
+    ),
+  );
+}
 
 const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
 
@@ -257,6 +316,7 @@ test.describe('Read Aloud button', () => {
     let log = await fake(page).log();
     expect(log[0].text).toBe(items[0].spoken);
     expect(log[0].voice).toBe('fake-en');
+    expect(log[0].rate).toBe(0.85);
 
     const active = reader.locator('[data-reader-sentence-active="true"]');
     await expect(active).toHaveText(whale.title);
@@ -349,6 +409,7 @@ test.describe('Read Aloud button', () => {
       .toBe(3);
     const log = await fake(page).log();
     expect(log[0].text).toBe(items[0].spoken);
+    expect(log[0].rate).toBe(1);
     expect(log[1].text).toBe(items[1].spoken);
     expect(log[2].text).toBe(items[2].spoken);
     await expect(
@@ -733,5 +794,387 @@ test.describe('Read Aloud button', () => {
     );
     await expect(story.locator('[data-reader-sentence]')).toHaveCount(0);
     expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
+  });
+});
+
+test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => {
+  test('saves speed and voice, keeps defaults out of storage, survives reload and stops Try it on Back', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [OFFLINE_ENGLISH, OFFLINE_UK],
+    });
+    await seedPreferences(page, { readingLevel: 'explorer' });
+    await page.goto('/');
+    const parents = await unlockParents(page);
+    const panel = parents.locator('[data-parents-voice]');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-voice-option]')).toHaveCount(2);
+
+    // Nothing saved yet: Explorer defaults to 0.85 and Voice 1, without a write.
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.voice.v1'),
+      ),
+    ).toBeNull();
+    await expect(panel.locator('[data-voice-speed="0.85"]')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+    await expect(panel.locator('[data-voice-speed="1"]')).toHaveAttribute(
+      'data-selected',
+      'false',
+    );
+    const firstVoice = panel.locator('[data-voice-option="fake-en"]');
+    const secondVoice = panel.locator('[data-voice-option="fake-gb"]');
+    await expect(firstVoice).toHaveAttribute('data-selected', 'true');
+    await expect(firstVoice).toContainText('Voice 1');
+    await expect(firstVoice).toContainText('United States');
+    await expect(secondVoice).toContainText('Voice 2');
+    await expect(secondVoice).toContainText('United Kingdom');
+
+    // Save a new speed and voice from the panel.
+    await panel.locator('[data-voice-speed="1"]').click();
+    await secondVoice.click();
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(
+          window.localStorage.getItem('wonderbook.voice.v1') ?? 'null',
+        ),
+      ),
+    ).toEqual({ speed: 1, voiceURI: 'fake-gb' });
+
+    // Try it reads the short line with the saved voice and speed.
+    await panel.locator('[data-parents-voice-try]').click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    const tryLog = await fake(page).log();
+    expect(tryLog[0]).toMatchObject({
+      text: copy.parents.voiceTryText,
+      rate: 1,
+      voice: 'fake-gb',
+    });
+
+    // Back closes Parents' Corner and stops the preview sentence.
+    const cancelBefore = await fake(page).cancelCount();
+    await page.goBack();
+    await expect(parents).toBeHidden();
+    await expect
+      .poll(() => fake(page).cancelCount())
+      .toBeGreaterThan(cancelBefore);
+
+    // Reload: the saved choices are still selected.
+    await reloadSettled(page);
+    const reopened = await unlockParents(page);
+    const again = reopened.locator('[data-parents-voice]');
+    await expect(again.locator('[data-voice-option]')).toHaveCount(2);
+    await expect(again.locator('[data-voice-speed="1"]')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+    await expect(again.locator('[data-voice-option="fake-gb"]')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+
+    // A story uses the saved speed and voice after the reload.
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toBeVisible();
+    await reader.locator('[data-read-aloud]').click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    const readerLog = await fake(page).log();
+    expect(readerLog[0]).toMatchObject({
+      text: expectedSpeech(whale, 'explorer')[0].spoken,
+      rate: 1,
+      voice: 'fake-gb',
+    });
+  });
+
+  test('a saved voice that is gone falls back to the first offline voice', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [OFFLINE_ENGLISH, OFFLINE_UK],
+    });
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.voice.v1',
+        JSON.stringify({ speed: 0.85, voiceURI: 'gone-voice' }),
+      );
+    });
+    await page.goto('/');
+    const parents = await unlockParents(page);
+    const panel = parents.locator('[data-parents-voice]');
+    await expect(panel.locator('[data-voice-option]')).toHaveCount(2);
+    await expect(
+      panel.locator('[data-voice-option="fake-en"]'),
+    ).toHaveAttribute('data-selected', 'true');
+    await panel.locator('[data-parents-voice-try]').click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    const log = await fake(page).log();
+    expect(log[0]).toMatchObject({ rate: 0.85, voice: 'fake-en' });
+  });
+
+  test('shows only the no-voice note when there is no offline English voice', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [ONLINE_ENGLISH, LOCAL_FRENCH],
+    });
+    await seedKidMode(page);
+    await page.goto('/');
+    const parents = await unlockParents(page);
+    const panel = parents.locator('[data-parents-voice]');
+    await expect(panel).toBeVisible();
+    const note = panel.locator('[data-parents-voice-note]');
+    await expect(note).toBeVisible();
+    await expect(note).toHaveText(copy.parents.voiceNoVoice);
+    await expect(panel.locator('[data-voice-speed]')).toHaveCount(0);
+    await expect(panel.locator('[data-voice-option]')).toHaveCount(0);
+    await expect(panel.locator('[data-parents-voice-try]')).toHaveCount(0);
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.voice.v1'),
+      ),
+    ).toBeNull();
+  });
+
+  test('Read Aloud panel fits at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    await installFakeSpeech(page, {
+      voices: [OFFLINE_ENGLISH, OFFLINE_UK],
+    });
+    await seedPreferences(page, {
+      readingLevel: 'explorer',
+      textSize: 'xlarge',
+    });
+    await page.setViewportSize(
+      testInfo.project.name === 'phone'
+        ? { width: 360, height: 740 }
+        : { width: 1024, height: 768 },
+    );
+    await page.goto('/');
+    const parents = await unlockParents(page);
+    const panel = parents.locator('[data-parents-voice]');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-voice-option]')).toHaveCount(2);
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const fit = await panel.evaluate((node) => {
+      const found: string[] = [];
+      const panelBox = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      const padLeft = parseFloat(style.paddingLeft);
+      const padRight = parseFloat(style.paddingRight);
+      const selectors = [
+        '.parents-voice__title',
+        '.parents-voice__body',
+        '.setup__legend',
+        '.setup__sound-name',
+        '.parents-voice__country',
+        '.parents-voice__try',
+      ];
+      for (const selector of selectors) {
+        for (const el of node.querySelectorAll<HTMLElement>(selector)) {
+          const box = el.getBoundingClientRect();
+          const elStyle = getComputedStyle(el);
+          if (parseFloat(elStyle.fontSize) < 14) {
+            found.push(`${selector} text is below 14px`);
+          }
+          if (
+            box.left < panelBox.left + padLeft - 1 ||
+            box.right > panelBox.right - padRight + 1
+          ) {
+            found.push(`${selector} spills outside the panel`);
+          }
+          if (el.scrollWidth > el.clientWidth + 1) {
+            found.push(`${selector} clips sideways`);
+          }
+        }
+      }
+      for (const el of node.querySelectorAll<HTMLElement>(
+        '.parents-voice__option, .parents-voice__try',
+      )) {
+        const box = el.getBoundingClientRect();
+        if (box.width < 56 || box.height < 56) {
+          found.push('a control is smaller than 56px');
+        }
+      }
+      return {
+        found,
+        panelOverflow: node.scrollWidth - node.clientWidth,
+        pageOverflow:
+          document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(fit.found).toEqual([]);
+    expect(fit.panelOverflow).toBeLessThanOrEqual(1);
+    expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+  });
+
+  test('no-voice note fits at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    await installFakeSpeech(page, { voices: [] });
+    await seedPreferences(page, {
+      readingLevel: 'explorer',
+      textSize: 'xlarge',
+    });
+    await page.setViewportSize(
+      testInfo.project.name === 'phone'
+        ? { width: 360, height: 740 }
+        : { width: 1024, height: 768 },
+    );
+    await page.goto('/');
+    const parents = await unlockParents(page);
+    const panel = parents.locator('[data-parents-voice]');
+    const note = panel.locator('[data-parents-voice-note]');
+    await expect(note).toBeVisible();
+    const fit = await note.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const panelBox = node.parentElement!.getBoundingClientRect();
+      return {
+        fontSize: parseFloat(getComputedStyle(node).fontSize),
+        leftClear: box.left >= panelBox.left - 1,
+        rightClear: box.right <= panelBox.right + 1,
+        overflow: node.scrollWidth - node.clientWidth,
+        pageOverflow:
+          document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(fit.fontSize).toBeGreaterThanOrEqual(14);
+    expect(fit.leftClear).toBe(true);
+    expect(fit.rightClear).toBe(true);
+    expect(fit.overflow).toBeLessThanOrEqual(1);
+    expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+  });
+
+  test('Sound Lab says the animal name before the call and a second tap stops both', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await installAudioProbe(page);
+    await seedKidMode(page);
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+
+    const blueTile = page.locator('[data-sound-tile="blue-whale"]');
+    await blueTile.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    let speech = await fake(page).log();
+    expect(speech[0]).toMatchObject({
+      text: 'Blue Whale',
+      rate: 0.85,
+      voice: 'fake-en',
+    });
+    expect(await soundPlays(page)).toEqual([]);
+
+    // Finishing the name starts the real call.
+    await fake(page).finish();
+    await expect
+      .poll(() => soundPlays(page))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringContaining('/media/sounds/blue-whale.ogg'),
+        ]),
+      );
+    const playsAfterCall = (await soundPlays(page)).length;
+
+    // A second tap stops the call.
+    await blueTile.click();
+    await expect(blueTile).toHaveAttribute('aria-pressed', 'false');
+    await page.waitForTimeout(60);
+    expect((await soundPlays(page)).length).toBe(playsAfterCall);
+    expect((await fake(page).log()).length).toBe(1);
+
+    // A second tap while the name is still being said stops the voice too.
+    const orcaTile = page.locator('[data-sound-tile="orca"]');
+    await orcaTile.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    speech = await fake(page).log();
+    expect(speech[1].text).toBe('Orca');
+    expect((await soundPlays(page)).length).toBe(playsAfterCall);
+    await orcaTile.click();
+    await expect(orcaTile).toHaveAttribute('aria-pressed', 'false');
+    await page.waitForTimeout(120);
+    expect((await soundPlays(page)).length).toBe(playsAfterCall);
+  });
+
+  test('Sound Lab plays the call after 3 seconds when the name does not answer', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await installAudioProbe(page);
+    await seedKidMode(page);
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+
+    const orcaTile = page.locator('[data-sound-tile="orca"]');
+    await orcaTile.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    expect(await soundPlays(page)).toEqual([]);
+
+    await page.clock.runFor(3100);
+    await expect
+      .poll(() => soundPlays(page))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringContaining('/media/sounds/orca.ogg'),
+        ]),
+      );
+  });
+
+  test('Guess the Sound never says an animal name out loud', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await installAudioProbe(page);
+    await seedKidMode(page);
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+    await page.locator('[data-sound-game-open]').click();
+    const game = page.locator('[data-guess-sound]');
+    await expect(game).toBeVisible();
+    await expect
+      .poll(() => soundPlays(page))
+      .not.toEqual([]);
+    await page.locator('[data-guess-listen]').click();
+    await page.waitForTimeout(120);
+    expect(await fake(page).log()).toEqual([]);
   });
 });

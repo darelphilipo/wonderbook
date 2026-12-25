@@ -750,6 +750,16 @@
     "resetConfirmButton": "Yes, delete all",
     "resetCancelButton": "Keep my data",
     "resetError": "Could not reset saved data right now.",
+    "voiceTitle": "Read Aloud",
+    "voiceSpeedLabel": "Speed",
+    "voiceSpeedSlower": "Slower",
+    "voiceSpeedNormal": "Normal",
+    "voicePickLabel": "Voice",
+    "voiceName": "Voice {number}",
+    "voiceCountryOther": "English",
+    "voiceTry": "Try it",
+    "voiceTryText": "This is how your stories will sound.",
+    "voiceNoVoice": "This device has no offline English voice. You can add one in Android settings, under Text-to-speech.",
     "close": "Back to stories"
   }
 }

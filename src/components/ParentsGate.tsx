@@ -46,6 +46,13 @@ const CreditsPanel = lazy(() =>
   })),
 );
 
+// T5b-3a-3: Read Aloud voice settings stay out of the main JS bundle.
+const VoicePanel = lazy(() =>
+  import('./VoicePanel').then((module) => ({
+    default: module.VoicePanel,
+  })),
+);
+
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
   textSize?: TextSize;
@@ -427,6 +434,12 @@ export function ParentsGate({
 
               <p className="parents-prefs__saved">{copy.parents.saved}</p>
             </div>
+
+            <ErrorBoundary variant="part">
+              <Suspense fallback={null}>
+                <VoicePanel readingLevel={readingLevel} />
+              </Suspense>
+            </ErrorBoundary>
 
             <ParentPinPanel />
 
