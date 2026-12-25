@@ -1808,7 +1808,7 @@ const REJECT_TEXT_PATTERNS = [
   [/\b(watermark|stock photo|shutterstock|getty images|alamy|dreamstime|123rf)\b/i, 'watermarked stock photo'],
   [/\bjwstart\b|\bart\.science\.gallery\b/i, 'art exhibit photo, not the telescope'],
   [/\bunboxing\b/i, 'crate unboxing photo, not the subject'],
-  [/\b(nude|naked|nudity|sex|sexual|erotic|genital|genitalia|lingerie)\b/i, 'adult content'],
+  [/\b(nude|naked|nudity|sex|sexual|erotic|genital|genitalia|lingerie|topless|camwhor\w*|whores?|fuck\w*|shit\w*|bitch\w*)\b/i, 'adult content'],
   [/\b(gore|gory|blood|bloody|bleeding|wound|wounded|corpse|corpses|carcass|decapitat|dismember)\b/i, 'graphic content'],
   [/\b(mummy|mummies|unwrapped|human remains|dead body|dead bodies|grave|graves|tomb|tombs|burial|burials)\b/i, 'human remains or burial'],
   [/\b(slaughter|massacre|genocide|torture|execution|victims|casualties|death toll)\b/i, 'violence'],
@@ -2240,6 +2240,35 @@ export function savedPhotoList(article, query, root = ROOT) {
     );
   }).length;
   return { pages, passing };
+}
+
+/** Extra photo choices from the saved list, best first, no two alike. */
+export function savedExtraChoices(article, { root = ROOT, canUse, avoidKind = null } = {}) {
+  const candidates = savedPhotoList(article, article.media_query, root)
+    .pages.map((page) =>
+      candidateFromSearchPage(page, article, { extra: true, sourceType: 'saved-list' }),
+    )
+    .filter(Boolean)
+    .map((candidate, index) =>
+      Object.assign(candidate, {
+        articleId: article.id,
+        searchRank: index,
+        searchQuery: article.media_query,
+      }),
+    )
+    .filter((candidate) => canUse(candidate) && preferLandscape(candidate));
+  const names = new Set();
+  return sortCandidates(candidates, avoidKind).filter((candidate) => {
+    // "Geyser 1", "Geyser 2" and "Geyser (Flickr 0bd4)" are the same scene.
+    const name = cleanFileTitle(candidate.fileTitle)
+      .replace(/\([^)]*\)|\.\w{3,4}$|\d+/g, ' ')
+      .replace(/\W+/g, ' ')
+      .trim()
+      .toLowerCase();
+    if (names.has(name)) return false;
+    names.add(name);
+    return true;
+  });
 }
 
 async function commonsSearch(article, query) {
@@ -3393,12 +3422,24 @@ async function pickExtrasForArticle(
     (pick) => !usedStems.has(stemKey(pick.fileTitle)),
   );
   if (preferred.length > 0) {
-    let pages = [];
+    // A pick from the saved list (Commons, NASA or Flickr) needs no request.
+    const savedPages = savedPhotoList(article, article.media_query).pages;
+    const pages = savedPages.filter((page) =>
+      preferred.some((pick) => normalizeFileKey(page.title) === normalizeFileKey(pick.fileTitle)),
+    );
+    const missing = preferred.filter(
+      (pick) =>
+        !pages.some((page) => normalizeFileKey(page.title) === normalizeFileKey(pick.fileTitle)),
+    );
     try {
-      pages = await commonsTitlesWithRetry(
-        article,
-        preferred.map((pick) => pick.fileTitle),
-      );
+      if (missing.length > 0) {
+        pages.push(
+          ...(await commonsTitlesWithRetry(
+            article,
+            missing.map((pick) => pick.fileTitle),
+          )),
+        );
+      }
     } catch (error) {
       console.warn(`Could not fetch preferred extras for ${article.id}: ${error.message}`);
     }
@@ -3444,6 +3485,16 @@ async function pickExtrasForArticle(
       chosenKeys.add(candidate.key);
       chosenFacets.add(candidate.extraFacet);
     }
+  }
+
+  for (const pick of savedExtraChoices(article, { canUse, avoidKind: shelfDominantKind })) {
+    if (chosen.length >= slots) break;
+    pick.extraCopy =
+      EXTRA_COPY_BY_KEY.get(stemKey(pick.fileTitle)) || fallbackExtraCopy(article, pick);
+    pick.extraFacet = `saved-${chosen.length}`;
+    chosen.push(pick);
+    chosenKeys.add(pick.key);
+    chosenFacets.add(pick.extraFacet);
   }
 
   let searchedCommons = false;

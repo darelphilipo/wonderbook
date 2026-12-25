@@ -149,7 +149,7 @@ Try candidates in this order and take the first one that passes every rights and
 - **Round space objects:** planets, moons and stars are center-padded onto black, never cropped.
 - **Size:** hero source `>= 800px` wide preferred, `>= 640px` allowed; gallery photos `>= 640px`. Never upscale more than 1.25x.
 - **Black and white:** fine when the photo is clear (history photos, early flight, Apollo).
-- **More photos:** each article may add up to 2 extra photos in `more_photos` that show something the hero photo does not (rules below).
+- **More photos:** each article may add up to 2 extra photos in `more_photos` that show something the hero photo does not (rules below). Every new story aims for 2. When only one good and different photo exists, add one, and never add a weak or near-copy photo just to reach 2.
 
 **Rights rules (never relaxed):**
 - **Accept only** Public Domain, CC0, CC BY and CC BY-SA, including ported versions such as `CC BY-SA 3.0 de` or `CC BY 2.0 fr`.
