@@ -187,11 +187,10 @@ function isNativePlatform(): boolean {
 
 async function loadVoicesWithRetries(): Promise<ReadAloudVoice[]> {
   let raw: PluginVoice[] = [];
-  // Android may report an empty list right after startup; the web shell has
-  // its voice list ready at once, so an empty answer there is final.
-  const maxAttempt = isNativePlatform() ? VOICE_RETRY_AT_MS.length : 0;
+  // Android and browsers such as Chrome may both report an empty list right
+  // after startup, so an empty answer is never final on the first try.
   let elapsed = 0;
-  for (let attempt = 0; attempt <= maxAttempt; attempt += 1) {
+  for (let attempt = 0; attempt <= VOICE_RETRY_AT_MS.length; attempt += 1) {
     if (attempt > 0) {
       const retryAt = VOICE_RETRY_AT_MS[attempt - 1];
       await wait(Math.max(0, retryAt - elapsed));

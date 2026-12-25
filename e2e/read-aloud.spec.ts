@@ -427,6 +427,33 @@ test.describe('Read Aloud button', () => {
     await expect(reader.locator('[data-read-aloud]')).toHaveCount(0);
   });
 
+  test('shows the button when the voice list arrives late', async ({ page }) => {
+    await installFakeSpeech(page, {
+      voices: [
+        {
+          voiceURI: 'late-en',
+          name: 'Late English',
+          lang: 'en-US',
+          localService: true,
+          default: true,
+        },
+      ],
+    });
+    // Chrome gives an empty list first and fills it a moment later.
+    await page.addInitScript(() => {
+      const synth = window.speechSynthesis;
+      const voices = synth.getVoices();
+      let firstAsk: number | null = null;
+      synth.getVoices = () => {
+        firstAsk ??= performance.now();
+        return performance.now() - firstAsk > 700 ? voices : [];
+      };
+    });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    await expect(reader.locator('[data-read-aloud]')).toBeVisible();
+  });
+
   test('shows no button when voices are not offline English', async ({
     page,
   }) => {
