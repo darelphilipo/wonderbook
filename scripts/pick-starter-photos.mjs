@@ -19,6 +19,7 @@
  *   hero to `<id>-2.webp` as the first `more_photos` item, keeps its credit
  *   with the new path, and updates both thumbnails
  * - with `--rerender --only <id-or-file-stem>`, re-renders the same source
+ * - with `--review-only`, refreshes the review sheet from saved credits (no network)
  *   from `attribution.json` with the current render rules, updating the plate,
  *   its thumbnail and its `notes` line without picking a new photo
  *
@@ -101,6 +102,9 @@ const PREFERRED_FILES = {
   'jumping-spider': 'Maratus volans 152652557.jpg',
   'cats': 'Siam lilacpoint.jpg',
   'pirates': 'Pirate Ship (10257622805).jpg',
+  'sneezes': 'Detalle de escamas de ala de polilla con polen de girasol.jpg',
+  'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
+  'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -863,6 +867,7 @@ const REFRESH = process.argv.includes('--refresh');
 const EXTRA_MODE = process.argv.includes('--extra');
 const MODEL_MODE = process.argv.includes('--model');
 const RERENDER_MODE = process.argv.includes('--rerender');
+const REVIEW_ONLY = process.argv.includes('--review-only');
 
 /**
  * T-PHOTO1a-2: owner-curated extra photo titles for the first stories with
@@ -1577,6 +1582,43 @@ const EXTRA_PICKS = {
       fileTitle: 'Florida Dolphin Up Close (8561335).jpeg',
       alt: 'A gray dolphin lifts its head from bright blue water with mouth open',
       caption: 'A dolphin peeks out of blue water',
+    },
+  ],
+  'your-brain': [
+    {
+      fileTitle: 'Model of a human brain, France, 1801-1850 Wellcome L0057743.jpg',
+      alt: 'A model of a human brain cut open on a black stand',
+      caption: 'A brain model with its inside showing',
+    },
+    {
+      fileTitle: 'Anatomical model of human brain, Wellcome L0010009.jpg',
+      alt: 'A black and white photo of a brain model from below',
+      caption: 'A brain model seen from underneath',
+    },
+  ],
+  'beating-heart': [
+    {
+      fileTitle: 'Health Health - Stethoscope - 50191694581.jpg',
+      alt: 'A stethoscope lies beside a small wooden heart on a dark table',
+      caption: 'A stethoscope and a wooden heart',
+    },
+    {
+      fileTitle: 'Human Heart (NIH BioArt 228 - 630867).png',
+      alt: 'A gray drawing of a human heart with its main vessels',
+      caption: 'A drawing of the heart and vessels',
+      drawing: true,
+    },
+  ],
+  sneezes: [
+    {
+      fileTitle: 'Escamas de ala de polilla con polen.jpg',
+      alt: 'A close-up of many yellow pollen grains on red moth wing scales',
+      caption: 'Many pollen grains on red moth wing scales',
+    },
+    {
+      fileTitle: 'Hibiscus Pollen 05.jpg',
+      alt: 'A pale pink hibiscus flower with yellow pollen in its center',
+      caption: 'Yellow pollen in a pink hibiscus flower',
     },
   ],
 };
@@ -4316,7 +4358,7 @@ function writeReviewHtml(manifest, attributionByArticle, notesById) {
 </head>
 <body>
   <h1>WonderBook Starter Photos</h1>
-  <p class="intro">Owner check sheet for the 60 Starter Pack photos (see P-CONTENT). Every plate is a real 800x533 WebP photo. Email/URLs here are for owner review only. Check that each photo is clear, friendly and right for ages 6 to 12, and that heads, faces and building tops stay fully in frame.</p>
+  <p class="intro">Owner check sheet for the ${manifest.starter_articles.length} Starter Pack photos (see P-CONTENT). Every plate is a real 800x533 WebP photo. Email/URLs here are for owner review only. Check that each photo is clear, friendly and right for ages 6 to 12, and that heads, faces and building tops stay fully in frame.</p>
   <main class="grid">
 ${cards.join('\n')}
   </main>
@@ -4335,6 +4377,22 @@ async function main() {
   ensureDir(photoCacheDir());
   ensureDir(SEARCH_CACHE_DIR);
   ensureDir(DOWNLOAD_CACHE_DIR);
+
+  if (REVIEW_ONLY) {
+    const existingAttribution = readJson(ATTRIBUTION_PATH) || [];
+    const notesById = new Map();
+    for (const article of manifest.starter_articles) {
+      const note = readJson(path.join(PHOTO_CACHE_DIR, `${article.id}.json`));
+      if (note) notesById.set(article.id, note);
+    }
+    writeReviewHtml(
+      manifest,
+      mainAttributionByArticle(existingAttribution),
+      notesById,
+    );
+    console.log('WonderBook photo review sheet updated (no network).');
+    return;
+  }
 
   if (RERENDER_MODE) {
     await runRerenderMode(manifest);

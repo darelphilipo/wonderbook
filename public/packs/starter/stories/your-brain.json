@@ -1,0 +1,84 @@
+{
+  "habitat": "Inside the skull",
+  "chunk_headings": [
+    "A body boss",
+    "Three main parts",
+    "Busy nerve cells"
+  ],
+  "body": "The brain is the control center of your body. It sits safely inside the bones of your skull. It tells your muscles how to move. It helps you think, learn, remember, and feel. Your brain also runs jobs you do not think about, like breathing and your heartbeat.\n\nThe brain has three main parts. The largest part helps you think, learn, and remember. A smaller part at the back helps you keep your balance. The lowest part joins the brain to the spinal cord. It helps control breathing, swallowing, and eye blinking.\n\nThe brain is made of billions of tiny nerve cells called neurons. They send messages back and forth all the time. The brain uses about 20% of your body's energy. It is only about 2% of your body's weight. That is a big share of energy for a small organ.",
+  "scholarBody": "The human brain is the main control organ of the nervous system. It works with the spinal cord to receive information from the senses. It also sends orders to the rest of the body. The brain sits inside the skull, which forms a strong helmet around it. A layer of special fluid cushions the brain and helps carry away waste. Every thought, movement, and feeling depends on signals moving through networks of nerve cells.\n\nThe cerebrum is the largest part of the brain. It is split into left and right halves called hemispheres. Its wrinkled outer layer is called the cerebral cortex. It has many ridges and grooves. This folding packs a large surface area into a small space. The cerebellum coordinates movements and helps keep the body balanced. Below it, the brainstem links the brain to the spinal cord. It controls automatic actions such as breathing, swallowing, and a steady heartbeat.\n\nBillions of neurons carry messages through the brain and body. Each neuron can connect with many neighbors. These links form networks that change as we learn. The brain makes up only about 2% of an adult's body weight. Yet it uses about 20% of the body's energy. It stays active during sleep, sorting information and clearing waste. Scientists study its activity with brain scans. Much about how the brain produces thoughts and memories is still being discovered.",
+  "facts": [
+    "Your brain sits safely inside the bones of your skull.",
+    "The brain uses about 20% of your body's energy.",
+    "The brain is made of billions of nerve cells called neurons."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Place",
+      "value": "Inside the skull"
+    },
+    {
+      "label": "Energy",
+      "value": "About 20% of body energy"
+    },
+    {
+      "label": "Weight",
+      "value": "About 2% of body weight"
+    },
+    {
+      "label": "Cells",
+      "value": "Billions of neurons"
+    }
+  ],
+  "word_to_know": {
+    "word": "Neuron",
+    "meaning": "A neuron is a nerve cell that sends messages through the brain and body."
+  },
+  "mystery": "Why is the outside of the brain folded into wrinkles? Scientists have several ideas, but they still do not fully understand how folding happens.",
+  "quiz": [
+    {
+      "prompt": "What protects your brain?",
+      "choices": [
+        "Your ribs",
+        "Your jaw",
+        "Your skull"
+      ],
+      "answer": 2,
+      "because": "The story says the bones of your skull keep your brain safe."
+    },
+    {
+      "prompt": "Which part of the brain helps you keep your balance?",
+      "choices": [
+        "The part at the back",
+        "The largest part",
+        "The lowest part"
+      ],
+      "answer": 0,
+      "because": "A smaller part at the back helps you keep your balance."
+    },
+    {
+      "prompt": "What are nerve cells called?",
+      "choices": [
+        "Muscles",
+        "Neurons",
+        "Valves"
+      ],
+      "answer": 1,
+      "because": "The story says the brain is made of nerve cells called neurons."
+    }
+  ],
+  "size_it_up": "Your brain uses about 20% of your body's energy, even though it is only about 2% of your weight.",
+  "weird_but_true": "If you flattened the wrinkles on the brain's outer layer, it would cover about a square meter.",
+  "more_photos": [
+    {
+      "file": "your-brain-2.webp",
+      "alt": "A model of a human brain cut open on a black stand",
+      "caption": "A brain model with its inside showing"
+    },
+    {
+      "file": "your-brain-3.webp",
+      "alt": "A black and white photo of a brain model from below",
+      "caption": "A brain model seen from underneath"
+    }
+  ]
+}

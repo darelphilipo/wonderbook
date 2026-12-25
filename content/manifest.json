@@ -6,7 +6,8 @@
     "animals",
     "space",
     "history",
-    "dinosaurs"
+    "dinosaurs",
+    "body"
   ],
   "tags": [
     "ocean",
@@ -2103,6 +2104,87 @@
         "sailing",
         "treasure",
         "writing"
+      ]
+    },
+    {
+      "id": "your-brain",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Your Brain",
+      "en_wiki": "Human brain",
+      "simple_wiki": "Human brain",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human brain model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "dogs",
+        "mimic-octopus",
+        "dolphins",
+        "honeybee-dance"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on basic brain parts, protection by the skull, energy use and nerve cells. No medical advice or scary illness details.",
+      "tags": [
+        "brain",
+        "senses",
+        "sleep"
+      ]
+    },
+    {
+      "id": "beating-heart",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Your Beating Heart",
+      "en_wiki": "Heart",
+      "simple_wiki": "Heart",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human heart anatomical model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "blue-whale",
+        "astronaut-life",
+        "your-brain"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the heart as a muscle, four chambers, valves, the electrical signal and resting rate. No medical advice or illness close-ups.",
+      "tags": [
+        "muscles",
+        "breathing",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "sneezes",
+      "category": "body",
+      "pack": "starter",
+      "tier": "weird",
+      "title": "Sneezes",
+      "en_wiki": "Sneeze",
+      "simple_wiki": "Sneeze",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "pollen grains electron microscope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "cats",
+        "dogs",
+        "your-brain",
+        "beating-heart"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on sneezing as a body reflex, the speed of the burst, droplets and covering up. No illness close-ups, medical advice or adult content.",
+      "tags": [
+        "senses",
+        "muscles",
+        "breathing",
+        "strange-bodies"
       ]
     }
   ],

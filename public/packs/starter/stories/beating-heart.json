@@ -1,0 +1,84 @@
+{
+  "habitat": "In the chest",
+  "chunk_headings": [
+    "A strong muscle",
+    "Four rooms inside",
+    "Its own spark"
+  ],
+  "body": "Your heart is a strong muscle inside your chest. It sits between your two lungs. Every beat pushes liquid with oxygen and food through tubes to the rest of your body. These tubes are called vessels. The heart and vessels work together to move liquid all around your body.\n\nThe heart has four rooms called chambers. Two upper chambers collect the liquid. Two lower chambers pump it out again. Special flaps called valves open and close with each beat. They work like tiny one-way doors. They keep the liquid moving in one direction.\n\nThe heart makes its own electrical signal. A tiny group of cells starts the signal. It makes the heart squeeze, and then relax. When you rest, your heart beats about 72 times a minute. That keeps oxygen moving all through your body.",
+  "scholarBody": "The heart is a muscular pump about the size of a closed fist. It sits in the chest between the lungs. Each beat pushes liquid with oxygen and nutrients out through arteries. Veins bring the liquid back to the heart. The heart and vessels form the circulatory system. This network delivers fuel to tissues and carries carbon dioxide to the lungs. A tough sac called the pericardium surrounds the heart. It holds a little fluid so the muscle can move smoothly.\n\nThe heart has four chambers: two upper atria and two lower ventricles. The right chambers receive returning liquid and send it to the lungs. The left chambers receive oxygen-rich liquid from the lungs. They pump it to the rest of the body through the aorta. Four valves sit at the chamber exits and prevent backflow. The left ventricle has a thicker muscular wall. It must push liquid through the whole body.\n\nEach heartbeat begins with an electrical impulse from the sinoatrial node. This is a small group of pacemaker cells in the right atrium. The signal spreads through the atria and reaches the atrioventricular node. It then travels along pathways that tell the ventricles to squeeze. During systole the muscle contracts and pushes liquid out. During diastole it relaxes and the chambers refill. An adult heart beats close to 72 times per minute at rest. It weighs about 250 to 350 grams.",
+  "facts": [
+    "Your heart has four chambers.",
+    "Valves keep liquid moving in one direction.",
+    "A resting heart beats about 72 times a minute."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Size",
+      "value": "About a closed fist"
+    },
+    {
+      "label": "Chambers",
+      "value": "Four"
+    },
+    {
+      "label": "Resting beat",
+      "value": "About 72 times a minute"
+    },
+    {
+      "label": "Place",
+      "value": "Between the lungs"
+    }
+  ],
+  "word_to_know": {
+    "word": "Valve",
+    "meaning": "A valve is a flap that opens and closes to keep liquid moving one way."
+  },
+  "mystery": "Is your heart really the size of your fist? That common picture is still debated, because the heart is likely a little larger.",
+  "quiz": [
+    {
+      "prompt": "How many chambers does a human heart have?",
+      "choices": [
+        "Two chambers",
+        "Three chambers",
+        "Four chambers"
+      ],
+      "answer": 2,
+      "because": "A human heart has four chambers."
+    },
+    {
+      "prompt": "What keeps liquid moving one way through the heart?",
+      "choices": [
+        "Valves",
+        "Lungs",
+        "Ribs"
+      ],
+      "answer": 0,
+      "because": "Valves work like tiny one-way doors inside the heart."
+    },
+    {
+      "prompt": "About how many times does a resting heart beat in a minute?",
+      "choices": [
+        "About 12 times",
+        "About 72 times",
+        "About 200 times"
+      ],
+      "answer": 1,
+      "because": "A resting adult heart beats close to 72 times a minute."
+    }
+  ],
+  "size_it_up": "Your heart is about the size of a closed fist.",
+  "weird_but_true": "The left lower chamber of your heart works six times harder than the right one.",
+  "more_photos": [
+    {
+      "file": "beating-heart-2.webp",
+      "alt": "A stethoscope lies beside a small wooden heart on a dark table",
+      "caption": "A stethoscope and a wooden heart"
+    },
+    {
+      "file": "beating-heart-3.webp",
+      "alt": "A gray drawing of a human heart with its main vessels",
+      "caption": "A drawing of the heart and vessels"
+    }
+  ]
+}

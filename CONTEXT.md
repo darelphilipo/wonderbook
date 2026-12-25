@@ -12,7 +12,7 @@
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics 8.0.2, app 8.1.2, tts 8.0.2.
 - **Audio:** 9 earcons; 56px mute; lazy `SoundLab` (4 habitats, 1 clip, wave, Guess game, credits); Rex pop.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off.
-- **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data fixture; theme contrast; smoke/full/APK; WCAG AA.
+- **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data; contrast; smoke/full/APK; WCAG AA.
 - **Gates:** .so 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%; dist <=150 MB.
 - **Budget:** JS <=190 KB, CSS <=24 KB gzip; build rejects story body in JS.
 
@@ -47,14 +47,14 @@
 - **My saves:** dated cards; 1 col phone/2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke on top, replays on Undo/paper/resize/load.
 - **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset; photo line matches privacy.
-- **Parents' panels:** lazy `ReadersPanel`, `ParentPinPanel`, `ReadingLogPanel`, `ScreenTimePanel`, `VoicePanel`, `CreditsPanel`; notices.
+- **Parents' panels:** lazy readers/PIN/log/timer/voice/credits panels; notices.
 - **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; needs cross-shelf link.
 - **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no repeats, Back first.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, Back.
 - **Progress/Trophies:** 10/all; jewels; closest; lone last; confetti 48; stamps; Pick a look: Storybook/Space free.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` floor+card; header Medal; `LevelCard` first; goal/done bar.
-- **Content:** 69 stories + Orrery; spelling/grounding/18w/units/quiz/photo/sound/Top 10 checks; 82 tags; 130 planned.
+- **Content:** 72 stories + Orrery; 3 My Body stories (hidden <10); grounding/18w/quiz/photo/sound/Top 10 checks; 82 tags; 130 planned.
 - **Prefetch:** 4m T-CU2 photos (5 topics, 8 choices, exit 0); picker 1 req, Retry-After, 1920w, safe wait.
 - **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 cards (phone stack; tablet row); scroll back, Back.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.

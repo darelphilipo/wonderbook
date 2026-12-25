@@ -1,0 +1,90 @@
+{
+  "habitat": "Nose and mouth",
+  "chunk_headings": [
+    "A sudden burst",
+    "Cleaning your nose",
+    "Catch the drops"
+  ],
+  "body": "A sneeze is a sudden burst of air. It starts when dust or tiny specks tickle your nose. Your body wants to clear them out. You take a deep breath, and your chest muscles squeeze. The air rushes out at about 150 kilometers per hour. You do not plan to sneeze. It is an automatic action called a reflex.\n\nSneezing helps clean your nose. It pushes out mucus and the tiny bits that bother you. Your eyes also squeeze shut when you sneeze. You do not tell them to. Some people sneeze when bright light hits their eyes. The whole sneeze may last only a moment.\n\nOne sneeze can send out many tiny drops of mucus and saliva. These drops can carry germs to other people. Cover your mouth and nose with a tissue or your elbow. That helps stop the drops from flying into the air. This simple step helps keep others safe.",
+  "scholarBody": "A sneeze is a sudden reflex that forces air, mucus, and saliva out through the nose and mouth. It usually begins when dust or other tiny irritants touch the lining of the nose. Nerves send signals to the brainstem. There, a control center starts a rapid response. First the diaphragm and chest muscles pull in a deep breath. Then the muscles of the chest and belly squeeze hard. The soft palate shifts so the burst rushes out.\n\nSneezing helps clear the nose of mucus and trapped particles. During the burst, the eyelids usually close at the same time. The common idea that people cannot sneeze with their eyes open is not completely true. Some people also sneeze after stepping into bright light. This response is called the photic sneeze reflex. It affects roughly 18 to 35% of people. A full stomach after a large meal is a much rarer trigger.\n\nA single sneeze can produce about 40,000 droplets. These droplets may carry viruses or bacteria. Health experts advise covering the mouth and nose with the inside of an elbow, a tissue, or a handkerchief. One measurement gives a sneeze speed of about 150 kilometers per hour or more. Other studies report a wide range. In 2020, researchers recorded sneeze plumes reaching as far as 8 meters.",
+  "facts": [
+    "A sneeze helps clean dust and mucus from your nose.",
+    "One sneeze can send out about 40,000 tiny drops.",
+    "Your eyes squeeze shut when you sneeze."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Speed",
+      "value": "Up to about 150 km/h"
+    },
+    {
+      "label": "Drops",
+      "value": "About 40,000 in one sneeze"
+    },
+    {
+      "label": "Cause",
+      "value": "Dust and bright light"
+    },
+    {
+      "label": "Cover",
+      "value": "Tissue or elbow"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Reflex",
+      "meaning": "A reflex is an automatic action your body makes without you thinking about it."
+    },
+    {
+      "word": "Mucus",
+      "meaning": "Mucus is the sticky liquid inside your nose and mouth that traps dust and germs."
+    }
+  ],
+  "mystery": "Why does bright light make some people sneeze? Scientists know this light reflex is real, but they still do not fully understand how it works.",
+  "quiz": [
+    {
+      "prompt": "What often starts a sneeze?",
+      "choices": [
+        "Dust in the nose",
+        "A full stomach",
+        "Loud music"
+      ],
+      "answer": 0,
+      "because": "The story says dust or tiny specks tickling your nose can start a sneeze."
+    },
+    {
+      "prompt": "What happens to your eyes when you sneeze?",
+      "choices": [
+        "They stay wide open",
+        "They turn red",
+        "They squeeze shut"
+      ],
+      "answer": 2,
+      "because": "Most people's eyes squeeze shut during a sneeze."
+    },
+    {
+      "prompt": "How fast can air rush out of a sneeze?",
+      "choices": [
+        "About 15 kilometers per hour",
+        "About 150 kilometers per hour",
+        "About 35 kilometers per hour"
+      ],
+      "answer": 1,
+      "because": "The story says sneeze air can rush out at about 150 kilometers per hour."
+    }
+  ],
+  "size_it_up": "A sneeze can blow air at about 150 kilometers per hour, faster than a car in town.",
+  "weird_but_true": "You cannot sneeze during sleep because your brain does not pass on the reflex.",
+  "more_photos": [
+    {
+      "file": "sneezes-2.webp",
+      "alt": "A close-up of many yellow pollen grains on red moth wing scales",
+      "caption": "Many pollen grains on red moth wing scales"
+    },
+    {
+      "file": "sneezes-3.webp",
+      "alt": "A pale pink hibiscus flower with yellow pollen in its center",
+      "caption": "Yellow pollen in a pink hibiscus flower"
+    }
+  ]
+}

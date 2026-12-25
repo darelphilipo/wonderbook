@@ -2314,5 +2314,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Eris_and_Dysnomia.jpg",
     "shot": "space",
     "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/your-brain.webp",
+    "article": "your-brain",
+    "title": "Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg",
+    "author": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Model_of_a_human_brain,_Europe,_1801-1850_Wellcome_L0057095.jpg",
+    "shot": "model",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/beating-heart.webp",
+    "article": "beating-heart",
+    "title": "Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg",
+    "author": "Dguendel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dresden,_Deutsches_Hygiene-Museum,_anatomisches_Modell,_Herz.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sneezes.webp",
+    "article": "sneezes",
+    "title": "Detalle de escamas de ala de polilla con polen de girasol.jpg",
+    "author": "Brandon Antonio Segura Torres & Priscilla Vieto Bonilla",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_escamas_de_ala_de_polilla_con_polen_de_girasol.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/your-brain-2.webp",
+    "article": "your-brain",
+    "title": "Model of a human brain, France, 1801-1850 Wellcome L0057743.jpg",
+    "author": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Model_of_a_human_brain,_France,_1801-1850_Wellcome_L0057743.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/your-brain-3.webp",
+    "article": "your-brain",
+    "title": "Anatomical model of human brain, Wellcome L0010009.jpg",
+    "author": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anatomical_model_of_human_brain,_Wellcome_L0010009.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/beating-heart-2.webp",
+    "article": "beating-heart",
+    "title": "Health Health - Stethoscope - 50191694581.jpg",
+    "author": "formulatehealth",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Health_Health_-_Stethoscope_-_50191694581.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/beating-heart-3.webp",
+    "article": "beating-heart",
+    "title": "Human Heart (NIH BioArt 228 - 630867).png",
+    "author": "Courtesy of NIAID Ryan Kissinger",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_Heart_(NIH_BioArt_228_-_630867).png",
+    "shot": "drawing",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sneezes-2.webp",
+    "article": "sneezes",
+    "title": "Escamas de ala de polilla con polen.jpg",
+    "author": "Brandon Antonio Segura Torres & Priscilla Vieto Bonilla",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Escamas_de_ala_de_polilla_con_polen.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sneezes-3.webp",
+    "article": "sneezes",
+    "title": "Hibiscus Pollen 05.jpg",
+    "author": "Craig Franklin",
+    "license": "CC BY-SA 3.0 au",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_Pollen_05.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
