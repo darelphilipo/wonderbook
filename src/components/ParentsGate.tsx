@@ -15,6 +15,7 @@ import {
 import { readerName } from '../content/readers';
 import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
+import { canRateApp } from '../platform/rateApp';
 import { playSound } from '../platform/sound';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Modal } from './Modal';
@@ -25,6 +26,7 @@ import {
   type GateMode,
 } from './ParentGateForm';
 import { ParentPinPanel } from './ParentPinPanel';
+import { RatePanel } from './RatePanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ScreenTimePanel } from './ScreenTimePanel';
 import {
@@ -665,6 +667,8 @@ export function ParentsGate({
                 </ul>
               </Modal>
             )}
+
+            {canRateApp() && <RatePanel />}
 
             <section
               className="parents-reset"

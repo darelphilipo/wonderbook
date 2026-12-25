@@ -806,6 +806,9 @@
       "Reset local data in this area deletes every saved WonderBook record on this device.",
       "Story text is written for WonderBook. Photos are CC0, Public Domain, CC BY or CC BY-SA. Photo credits are listed above."
     ],
+    "rateTitle": "Rate WonderBook",
+    "rateBody": "Opens the WonderBook page on Google Play. You can leave a rating or a review there.",
+    "rateButton": "Open Google Play",
     "resetTitle": "Reset local data",
     "resetBody": "Delete all saved stories, favorites, drawings, fact cards and grown-up settings from this device.",
     "resetButton": "Reset local data",

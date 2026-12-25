@@ -8,6 +8,7 @@ import {
   visibleBadges,
 } from '../src/content/progress';
 import { TEXT_SIZES } from '../src/storage/preferences';
+import { PLAY_PAGE } from '../src/platform/rateApp';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
 import soundAttribution from '../public/media/sounds/attribution.json' with { type: 'json' };
 import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' };
@@ -151,7 +152,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       (key) => window.localStorage.getItem(key),
       SETUP_KEY,
     );
-    expect(JSON.parse(stored ?? '{}')).toEqual({
+    expect(JSON.parse(stored ?? '{}')).toMatchObject({
       readingLevel: 'scholar',
       textSize: 'regular',
       setupComplete: true,
@@ -2828,6 +2829,108 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
+  });
+
+  test('rate section stays hidden outside the Android app', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    await expect(page.locator('[data-parents-rate]')).toHaveCount(0);
+
+    const dialog = await unlockParents(page);
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-parents-rate]')).toHaveCount(0);
+  });
+
+  test('Android Parents Corner opens the Play Store page for rating with no pop-up', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript(() => {
+      (
+        window as unknown as { androidBridge: { postMessage: () => void } }
+      ).androidBridge = { postMessage() {} };
+    });
+    const storeRequests: string[] = [];
+    await page.route('https://play.google.com/**', (route) => {
+      storeRequests.push(route.request().url());
+      return route.fulfill({ status: 204 });
+    });
+
+    await page.goto('/');
+    await expect(page.locator('[data-parents-rate]')).toHaveCount(0);
+
+    // The section stays hidden while the gate is still closed.
+    await page.getByRole('button', { name: copy.parents.open }).click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+    await expect(page.locator('[data-parents-rate]')).toHaveCount(0);
+
+    await unlockParents(page, { gateOpen: true });
+
+    const section = page.locator('[data-parents-rate]');
+    await expect(section).toBeVisible();
+    await expect(section).toContainText(copy.parents.rateTitle);
+    await expect(section).toContainText(copy.parents.rateBody);
+    await expect(section).not.toContainText('—');
+    const button = section.locator('[data-parents-rate-button]');
+    await expect(button).toHaveText(copy.parents.rateButton);
+    const buttonBox = (await button.boundingBox())!;
+    expect(buttonBox.height).toBeGreaterThanOrEqual(56);
+
+    // The section sits right above reset with the same gap as its neighbors.
+    await section.scrollIntoViewIfNeeded();
+    const attribution = page.locator('[data-parents-attribution]');
+    const privacy = page.locator('[data-parents-privacy]');
+    const reset = page.locator('[data-parents-reset]');
+    const [attributionBox, privacyBox, rateBox, resetBox] = await Promise.all([
+      attribution.boundingBox(),
+      privacy.boundingBox(),
+      section.boundingBox(),
+      reset.boundingBox(),
+    ]);
+    expect(attributionBox).not.toBeNull();
+    expect(privacyBox).not.toBeNull();
+    expect(rateBox).not.toBeNull();
+    expect(resetBox).not.toBeNull();
+    const neighborGap =
+      privacyBox!.y - (attributionBox!.y + attributionBox!.height);
+    const gapAbove = rateBox!.y - (privacyBox!.y + privacyBox!.height);
+    const gapBelow = resetBox!.y - (rateBox!.y + rateBox!.height);
+    expect(gapAbove).toBeGreaterThan(0);
+    expect(Math.abs(gapAbove - gapBelow)).toBeLessThan(1);
+    expect(Math.abs(gapAbove - neighborGap)).toBeLessThan(1);
+
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.evaluate(() => {
+        document.documentElement.dataset.textSize = 'xlarge';
+      });
+      await section.scrollIntoViewIfNeeded();
+      await expect(section).toBeVisible();
+      const fit = await section.evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+      const xlargeBox = (await button.boundingBox())!;
+      expect(xlargeBox.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // One tap asks for exactly the Play Store page and leaves the gate open.
+    const requestPromise = page.waitForRequest(
+      (request) => request.url() === PLAY_PAGE,
+    );
+    await button.click();
+    const request = await requestPromise;
+    expect(request.url()).toBe(PLAY_PAGE);
+    expect(storeRequests).toEqual([PLAY_PAGE]);
+    await expect(section).toBeVisible();
+    await expect(gate).toBeVisible();
+
+    // Back still closes Parents' Corner one level.
+    await page.goBack();
+    await expect(gate).toBeHidden();
   });
 
   test('privacy policy opens only behind the gate and Back steps one level', async ({

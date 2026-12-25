@@ -5,9 +5,8 @@
 ## In Progress
 
 ## Queue
-- [ ] **T13b:** Wire native Google Play In-App Review prompt (**strictly triggered inside Parents' Corner behind the parental gate**, never in Kid Mode). **Complexity Gate:** native plugin install needs `bundle-plan-context.mjs`.
-- [ ] **T15 [research]:** Build **Interactive Solar System Orrery** (Space Pack centerpiece, 100% offline SVG/Canvas): animated orbiting planets with Play/Pause and speed toggle; tapping any planet opens its NASA photo, structured stats (e.g. Earths-inside scale), and full WonderBook story (Phone + Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
 - [ ] **T-ARCH11:** Split `ParentsGate.tsx` (756 lines) by moving the attribution and privacy modal sections into a small shared component file; copy, data attributes and Back behavior unchanged.
+- [ ] **T15 [research]:** Build **Interactive Solar System Orrery** (Space Pack centerpiece, 100% offline SVG/Canvas): animated orbiting planets with Play/Pause and speed toggle; tapping any planet opens its NASA photo, structured stats (e.g. Earths-inside scale), and full WonderBook story (Phone + Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
 
 ## Waiting for P1 (Do Not Pick)
 > When P1 is Done, move these to `## Queue` in this order, with no blank line under that heading.
@@ -34,6 +33,7 @@
 
 ## Done
 
+- [x] **T13b:** Parents' Corner on Android now shows a Rate WonderBook section whose Open Google Play button opens the Play Store page, with no in-app review pop-up and no Kid Mode prompt; dual-viewport tests pass.
 - [x] **T11:** Parents' Corner Read Myself Only toggle hides story Read Aloud controls for that reader and saves the choice; dual-viewport tests pass.
 - [x] **T10a-3:** Parents' Corner Readers panel adds, edits and deletes up to 4 readers with two-tap delete, active-reader guard and reader-named settings/log; phone/tablet tests pass.
 - [x] **T10a-2:** With 2+ readers the header book becomes the reader's picture and opens a Back-aware "Who is reading?" pop-up that reloads onto their own look, text size and saved work; tests pass.

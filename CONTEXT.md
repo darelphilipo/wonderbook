@@ -4,7 +4,7 @@
 - **Target:** Ages 6–12 (Play Families). Museum / NatGeo (`#FFFDF7`).
 - **Store:** `Ad-Free Offline Kids Encyclopedia`
 - **4 Tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook + Parents' Corner lock; live tabs only.
-- **Monetization:** Free Starter + bundled Packs + Pass (Billing `>= 8.0`); buy/restore/review gated.
+- **Monetization:** Free Starter + bundled Packs + Pass (Billing `>= 8.0`); buy/restore/rate (Play page) gated.
 - **Copy & Media:** US kid English, zero em dashes in Kid; media CC0/PD/CC BY/CC BY-SA; no NC/ND/AI.
 
 ## Tech Stack & 2026 Android Baseline
@@ -17,7 +17,7 @@
 - **Budget:** JS <=190 KB, CSS <=23 KB gzip; build rejects story body in JS.
 
 ## Active Architecture & State Keys
-- **Styles:** per-feature; tokens (Space solid navy, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
+- **Styles:** per-feature; tokens (Space navy, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
 - **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`; theme applied pre-render.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
