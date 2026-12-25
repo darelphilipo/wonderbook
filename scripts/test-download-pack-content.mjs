@@ -56,6 +56,8 @@ const photo = (title, license, extra = {}) => ({
 let open = 0;
 let calls = 0;
 let failAt = 0;
+let searches = 0;
+let searchBusy = true;
 globalThis.fetch = async (url) => {
   open += 1;
   calls += 1;
@@ -66,7 +68,33 @@ globalThis.fetch = async (url) => {
   const params = url.searchParams;
   let pages;
   if (params.get('generator') === 'search') {
+    searches += 1;
+    if (searchBusy) {
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        json: async () => ({ error: { code: 'cirrussearch-too-busy-error', info: 'busy' } }),
+      };
+    }
     pages = [photo('File:Good.jpg', 'CC BY 4.0'), photo('File:Bad.jpg', 'CC BY-NC 4.0')];
+  } else if (params.get('prop') === 'images') {
+    // Page 5 has too few photos of its own, so it needs the search.
+    pages = params.get('titles').split('|').map((title) => ({
+      title,
+      images:
+        title === 'Page 5'
+          ? [{ title: 'File:Only.jpg' }]
+          : Array.from({ length: 60 }, (_, n) => ({ title: `File:${title} ${n}.jpg` })).concat({
+              title: 'File:Icon.svg',
+            }),
+    }));
+  } else if (params.get('prop') === 'imageinfo') {
+    const titles = params.get('titles').split('|');
+    assert.ok(titles.length <= 50 && !titles.includes('File:Icon.svg'));
+    pages = titles.map((title) =>
+      title.endsWith(' 1.jpg') ? { title, missing: true } : photo(title, 'CC BY 4.0'),
+    );
   } else {
     const titles = params.get('titles').split('|');
     assert.ok(titles.length <= 10);
@@ -96,6 +124,12 @@ await assert.rejects(downloadPack(quiet));
 const kept = fs.readdirSync(file('sources')).length;
 assert.ok(kept >= 10, `kept ${kept}`);
 failAt = 0;
+// A busy search costs only the topics that need it, and is asked just once.
+const busy = await downloadPack(quiet);
+assert.equal(busy.ready, 11);
+assert.equal(searches, 1);
+assert.ok(busy.problems.some((line) => line.startsWith('t5: only 1 photos')));
+searchBusy = false;
 const result = await downloadPack(quiet);
 assert.equal(result.ready, 12);
 assert.ok(result.problems.some((line) => line.includes('Missing page')));
@@ -105,9 +139,11 @@ assert.ok(!fs.existsSync(file('sources', 'gone.txt')));
 const text = fs.readFileSync(file('sources', 't3.txt'), 'utf8');
 assert.match(text, /^## Simple\nPage 3 is real\.[\s\S]*\n\n## English\nPage 3 is real\./);
 const list = JSON.parse(fs.readFileSync(file('photo-lists', 't3.json'), 'utf8'));
+assert.equal(list.searches['t3 photo'].length, 59);
+const mixed = JSON.parse(fs.readFileSync(file('photo-lists', 't5.json'), 'utf8'));
 assert.deepEqual(
-  list.searches['t3 photo'].map((page) => page.title),
-  ['File:Good.jpg'],
+  mixed.searches['t5 photo'].map((page) => page.title),
+  ['File:Only.jpg', 'File:Good.jpg'],
 );
 assert.equal(
   list.searches['t3 photo'][0].imageinfo[0].extmetadata.Artist.value,
@@ -118,7 +154,7 @@ assert.ok(!fs.readdirSync(file('sources')).some((name) => name.endsWith('.part')
 // Finished topics are never asked for again.
 const before = calls;
 await downloadPack(quiet);
-assert.ok(calls - before <= 4, `asked ${calls - before} times`);
+assert.ok(calls - before <= 8, `asked ${calls - before} times`);
 
 // Every page gets a fair share, and short pages leave their room to long ones.
 const joined = joinPages(['short', 'a '.repeat(5000), 'b '.repeat(5000)], 4000);

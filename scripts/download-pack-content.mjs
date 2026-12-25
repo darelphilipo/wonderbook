@@ -6,6 +6,8 @@
  *   node scripts/download-pack-content.mjs
  *
  * Needs only Node, so it also runs in Termux on a phone, with no npm install.
+ * Photos come from the topic's own Wikipedia pages first, and from the photo
+ * search only when those have too few, because that search is often too busy.
  * It asks for many pages in one request, sends one request at a time, saves
  * each topic as soon as it is ready and skips what is already saved, so after
  * a lost connection the same command carries on where it stopped.
@@ -36,6 +38,8 @@ const MIN_WORDS = 300;
 const PHOTOS_PER_SEARCH = 40;
 const MIN_PHOTO_WIDTH = 1000;
 const FEW_PHOTOS = 8;
+const FILES_PER_REQUEST = 50;
+const MAX_FILES_PER_TOPIC = 100;
 /** One of Wikimedia's standard sizes, so the picture is ready to send. */
 const PHOTO_WIDTH = '1920';
 const META_FIELDS = [
@@ -149,6 +153,57 @@ export function slimPhotos(pages) {
   });
 }
 
+/** The photos editors already chose for these pages. Needs no search. */
+async function pagePhotos(titles) {
+  const names = new Map(titles.map((title) => [title, []]));
+  let more = {};
+  for (let turn = 0; turn < 10 && more; turn += 1) {
+    const data = await apiGet(
+      'en',
+      {
+        action: 'query',
+        redirects: '1',
+        prop: 'images',
+        imlimit: '500',
+        titles: titles.join('|'),
+        ...more,
+      },
+      'pack-page-files',
+    );
+    for (const title of titles) {
+      for (const image of resolvePage(title, data.query)?.images ?? []) {
+        if (/\.(jpe?g|png|webp)$/i.test(image.title)) {
+          names.get(title).push(image.title);
+        }
+      }
+    }
+    more = data.continue ?? null;
+  }
+  // Take turns between pages, so the first page cannot fill the whole list.
+  const lists = [...names.values()];
+  const longest = Math.max(...lists.map((list) => list.length));
+  const files = new Set();
+  for (let n = 0; n < longest; n += 1) {
+    for (const list of lists) if (list[n]) files.add(list[n]);
+  }
+  const pages = [];
+  for (const batch of chunk([...files].slice(0, MAX_FILES_PER_TOPIC), FILES_PER_REQUEST)) {
+    const data = await apiGet(
+      'commons',
+      {
+        action: 'query',
+        prop: 'imageinfo',
+        iiprop: 'url|extmetadata|size|mime',
+        iiurlwidth: PHOTO_WIDTH,
+        titles: batch.join('|'),
+      },
+      'pack-photos',
+    );
+    pages.push(...(data?.query?.pages ?? []).filter((page) => !page.missing));
+  }
+  return slimPhotos(pages).map((page, index) => ({ ...page, index: index + 1 }));
+}
+
 async function searchPhotos(query) {
   const data = await apiGet(
     'commons',
@@ -208,19 +263,28 @@ export async function downloadPack({ root = ROOT, log = console.log } = {}) {
 
   const needPhotos = topics.filter((topic) => !fs.existsSync(photoFile(topic.id)));
   log(`Photo lists: ${topics.length - needPhotos.length} saved, ${needPhotos.length} to go.`);
+  let searchIsBusy = false;
   for (const [index, topic] of needPhotos.entries()) {
-    const searches = {};
-    let count = 0;
-    for (const query of new Set([topic.media_query, topic.en_wiki[0]])) {
-      if (count >= FEW_PHOTOS) break;
-      searches[query] = await searchPhotos(query);
-      count += searches[query].length;
+    const photos = await pagePhotos(topic.en_wiki);
+    if (photos.length < FEW_PHOTOS && !searchIsBusy) {
+      try {
+        const have = new Set(photos.map((page) => page.title));
+        const found = await searchPhotos(topic.media_query);
+        photos.push(...found.filter((page) => !have.has(page.title)));
+      } catch (error) {
+        if (!/too-busy/.test(error.message)) throw error;
+        searchIsBusy = true;
+        log('Photo search is busy, so it is skipped for now.');
+      }
     }
-    if (count === 0) {
-      problems.push(`${topic.id}: no usable photos for "${topic.media_query}"`);
-      continue;
+    if (photos.length === 0 || (photos.length < FEW_PHOTOS && searchIsBusy)) {
+      problems.push(`${topic.id}: only ${photos.length} photos, not saved`);
+    } else {
+      write(
+        photoFile(topic.id),
+        `${JSON.stringify({ id: topic.id, searches: { [topic.media_query]: photos } })}\n`,
+      );
     }
-    write(photoFile(topic.id), `${JSON.stringify({ id: topic.id, searches })}\n`);
     if ((index + 1) % 10 === 0 || index + 1 === needPhotos.length) {
       log(`Photo lists ${index + 1} of ${needPhotos.length}`);
     }
