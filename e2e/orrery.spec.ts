@@ -1,0 +1,596 @@
+import { expect, test, type Page } from '@playwright/test';
+import { ORRERY_PLANETS } from '../src/content/orrery';
+import { copy, seedKidMode } from './helpers';
+
+const ORRERY_REQUEST_RE = /Orrery|orrery\.ts/;
+
+async function openOrrery(page: Page): Promise<void> {
+  await page.locator('.shelf-cat[data-category="space"]').click();
+  const entry = page.locator('[data-orrery-entry]');
+  await expect(entry).toBeVisible();
+  await page.locator('[data-orrery-open]').click();
+  await expect(page.locator('[data-orrery]')).toBeVisible();
+}
+
+async function centerDistance(
+  page: Page,
+  stageSelector: string,
+  itemSelector: string,
+): Promise<number> {
+  return page.locator(itemSelector).evaluate((node, stageSel) => {
+    const stage = document.querySelector(stageSel);
+    if (!stage) return 9999;
+    const s = stage.getBoundingClientRect();
+    const b = node.getBoundingClientRect();
+    return Math.max(
+      Math.abs(s.x + s.width / 2 - (b.x + b.width / 2)),
+      Math.abs(s.y + s.height / 2 - (b.y + b.height / 2)),
+    );
+  }, stageSelector);
+}
+
+test.describe('Solar System Orrery', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('Space shelf opens the lazy orrery with moving planets, speeds, pause and hidden-tab pause', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const requested: string[] = [];
+    page.on('request', (request) => requested.push(request.url()));
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+    await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
+    expect(requested.filter((url) => ORRERY_REQUEST_RE.test(url))).toEqual([]);
+
+    await page.locator('.shelf-cat[data-category="space"]').click();
+    const entry = page.locator('[data-orrery-entry]');
+    await expect(entry).toBeVisible();
+    await expect(entry.locator('.orrery-entry__title')).toHaveText(
+      copy.orrery.title,
+    );
+    await expect(entry.locator('.orrery-entry__line')).toHaveText(
+      copy.orrery.entryLine,
+    );
+
+    // The count still sits directly above the story grid, with the doorway
+    // above the count.
+    const order = await page.evaluate(() => {
+      const results = document.querySelector('[data-shelf-results]');
+      const grid = document.querySelector('.shelf__grid');
+      const doorway = document.querySelector('[data-orrery-entry]');
+      return {
+        nextIsGrid: results?.nextElementSibling === grid,
+        doorwayBeforeCount:
+          !!doorway &&
+          !!results &&
+          Boolean(
+            doorway.compareDocumentPosition(results) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+          ),
+      };
+    });
+    expect(order).toEqual({ nextIsGrid: true, doorwayBeforeCount: true });
+
+    const openButton = page.locator('[data-orrery-open]');
+    const openBox = (await openButton.boundingBox())!;
+    expect(openBox.width).toBeGreaterThanOrEqual(56);
+    expect(openBox.height).toBeGreaterThanOrEqual(56);
+
+    // Only the Space shelf shows the doorway.
+    await page.locator('.shelf-cat[data-category="animals"]').click();
+    await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
+    await page.locator('.shelf-cat[data-category="space"]').click();
+    await expect(entry).toBeVisible();
+    await page.getByRole('searchbox').fill('saturn');
+    await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
+    await page.getByRole('searchbox').fill('');
+    await expect(entry).toBeVisible();
+
+    // The lazy chunk is not requested until the kid opens the orrery.
+    expect(requested.filter((url) => ORRERY_REQUEST_RE.test(url))).toEqual([]);
+    await openButton.click();
+    await expect(page.locator('[data-orrery]')).toBeVisible();
+    await expect
+      .poll(
+        () => requested.filter((url) => ORRERY_REQUEST_RE.test(url)).length,
+      )
+      .toBeGreaterThan(0);
+
+    const stage = page.locator('[data-orrery-stage]');
+    const stageBox = (await stage.boundingBox())!;
+    expect(stageBox.width).toBeGreaterThan(280);
+    expect(Math.abs(stageBox.width - stageBox.height)).toBeLessThan(2);
+
+    const planets = page.locator('[data-orrery-planet]');
+    await expect(planets).toHaveCount(ORRERY_PLANETS.length);
+    for (const planet of ORRERY_PLANETS) {
+      const button = page.locator(`[data-orrery-planet="${planet.id}"]`);
+      await expect(button).toBeVisible();
+      await expect(button).toHaveAttribute(
+        'aria-label',
+        copy.orrery.planetAria.replace('{name}', planet.name),
+      );
+      const box = (await button.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      const cx = box.x + box.width / 2;
+      const cy = box.y + box.height / 2;
+      expect(cx).toBeGreaterThan(stageBox.x);
+      expect(cx).toBeLessThan(stageBox.x + stageBox.width);
+      expect(cy).toBeGreaterThan(stageBox.y);
+      expect(cy).toBeLessThan(stageBox.y + stageBox.height);
+    }
+
+    // Dwarf planets are small dots past Neptune, still with 56px tap circles.
+    const dwarfInfo = await page.evaluate(() => {
+      const stageEl = document.querySelector<HTMLElement>(
+        '[data-orrery-stage]',
+      )!;
+      const s = stageEl.getBoundingClientRect();
+      const info = (id: string) => {
+        const button = document.querySelector<HTMLElement>(
+          `[data-orrery-planet="${id}"]`,
+        )!;
+        const b = button.getBoundingClientRect();
+        const body = button.querySelector<HTMLElement>('.orrery__body')!;
+        return {
+          radius: Math.hypot(
+            b.x + b.width / 2 - (s.x + s.width / 2),
+            b.y + b.height / 2 - (s.y + s.height / 2),
+          ),
+          bodySize: body.getBoundingClientRect().width,
+          kind: button.dataset.kind,
+        };
+      };
+      return {
+        neptune: info('neptune'),
+        pluto: info('pluto'),
+        eris: info('eris'),
+      };
+    });
+    expect(dwarfInfo.pluto.kind).toBe('dwarf');
+    expect(dwarfInfo.eris.kind).toBe('dwarf');
+    expect(dwarfInfo.pluto.radius).toBeGreaterThan(dwarfInfo.neptune.radius);
+    expect(dwarfInfo.eris.radius).toBeGreaterThan(dwarfInfo.pluto.radius);
+    expect(dwarfInfo.pluto.bodySize).toBeLessThan(22);
+    expect(dwarfInfo.eris.bodySize).toBeLessThan(22);
+
+    const playButton = page.locator('[data-orrery-play]');
+    const playBox = (await playButton.boundingBox())!;
+    expect(playBox.width).toBeGreaterThanOrEqual(56);
+    expect(playBox.height).toBeGreaterThanOrEqual(56);
+    await expect(playButton).toContainText(copy.orrery.pause);
+    await expect(stage).toHaveAttribute('data-orrery-playing', 'true');
+
+    const speeds = page.locator('[data-speed-step]');
+    await expect(speeds).toHaveCount(3);
+    for (const step of [1, 2, 3]) {
+      const button = page.locator(`[data-speed-step="${step}"]`);
+      const box = (await button.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      await expect(button).toHaveAttribute(
+        'aria-label',
+        copy.orrery.speedAria.replace('{step}', String(step)),
+      );
+      await expect(button).toHaveAttribute(
+        'aria-pressed',
+        step === 1 ? 'true' : 'false',
+      );
+    }
+    const activeLook = await page
+      .locator('[data-speed-step="1"]')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return [style.backgroundColor, style.borderTopColor];
+      });
+    const idleLook = await page
+      .locator('[data-speed-step="2"]')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return [style.backgroundColor, style.borderTopColor];
+      });
+    expect(activeLook).not.toEqual(idleLook);
+
+    // Orbits move on their own.
+    const earth = page.locator('[data-orrery-planet="earth"]');
+    const earthStart = (await earth.boundingBox())!;
+    await expect
+      .poll(async () => {
+        const box = (await earth.boundingBox())!;
+        return Math.hypot(box.x - earthStart.x, box.y - earthStart.y);
+      })
+      .toBeGreaterThan(4);
+
+    const measureRate = async (step: number): Promise<number> => {
+      await page.locator(`[data-speed-step="${step}"]`).click();
+      await expect(
+        page.locator(`[data-speed-step="${step}"]`),
+      ).toHaveAttribute('aria-pressed', 'true');
+      await expect(stage).toHaveAttribute('data-orrery-speed', String(step));
+      return page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            const el = document.querySelector<HTMLElement>(
+              '[data-orrery-stage]',
+            )!;
+            const started = performance.now();
+            const startElapsed = Number(el.dataset.orreryElapsed ?? '0');
+            const tick = () => {
+              const now = performance.now();
+              if (now - started >= 320) {
+                const endElapsed = Number(el.dataset.orreryElapsed ?? '0');
+                resolve((endElapsed - startElapsed) / ((now - started) / 1000));
+              } else {
+                requestAnimationFrame(tick);
+              }
+            };
+            requestAnimationFrame(tick);
+          }),
+      );
+    };
+    const rateOne = await measureRate(1);
+    const rateThree = await measureRate(3);
+    expect(rateOne).toBeGreaterThan(0.55);
+    expect(rateOne).toBeLessThan(1.6);
+    expect(rateThree / rateOne).toBeGreaterThan(2.1);
+
+    // Pause stops the orbits and shows the Play label.
+    await playButton.click();
+    await expect(playButton).toContainText(copy.orrery.play);
+    await expect(playButton).toHaveAttribute('aria-pressed', 'false');
+    await expect(stage).toHaveAttribute('data-orrery-playing', 'false');
+    const pausedAt = Number(await stage.getAttribute('data-orrery-elapsed'));
+    await page.waitForTimeout(260);
+    expect(
+      Math.abs(
+        Number(await stage.getAttribute('data-orrery-elapsed')) - pausedAt,
+      ),
+    ).toBeLessThan(0.001);
+
+    // Play starts the orbits again.
+    await playButton.click();
+    await expect(playButton).toContainText(copy.orrery.pause);
+    await expect
+      .poll(
+        async () =>
+          Number(await stage.getAttribute('data-orrery-elapsed')) - pausedAt,
+      )
+      .toBeGreaterThan(0.1);
+
+    // A hidden tab pauses the orrery.
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', {
+        configurable: true,
+        get: () => true,
+      });
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expect(stage).toHaveAttribute('data-orrery-playing', 'false');
+    await expect(playButton).toContainText(copy.orrery.play);
+    const hiddenAt = Number(await stage.getAttribute('data-orrery-elapsed'));
+    await page.waitForTimeout(260);
+    expect(
+      Math.abs(
+        Number(await stage.getAttribute('data-orrery-elapsed')) - hiddenAt,
+      ),
+    ).toBeLessThan(0.001);
+
+    // Coming back stays paused until the kid taps Play.
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', {
+        configurable: true,
+        get: () => false,
+      });
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'visible',
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.waitForTimeout(180);
+    expect(
+      Math.abs(
+        Number(await stage.getAttribute('data-orrery-elapsed')) - hiddenAt,
+      ),
+    ).toBeLessThan(0.001);
+    await playButton.click();
+    await expect(stage).toHaveAttribute('data-orrery-playing', 'true');
+    await expect
+      .poll(
+        async () =>
+          Number(await stage.getAttribute('data-orrery-elapsed')) - hiddenAt,
+      )
+      .toBeGreaterThan(0.08);
+
+    await page.locator('[data-orrery-back]').click();
+    await expect(page.locator('[data-orrery]')).toHaveCount(0);
+    await expect(entry).toBeVisible();
+  });
+
+  test('reduced motion starts paused and keeps the orrery still until Play', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await openOrrery(page);
+    const stage = page.locator('[data-orrery-stage]');
+    const playButton = page.locator('[data-orrery-play]');
+    await expect(stage).toHaveAttribute('data-orrery-playing', 'false');
+    await expect(playButton).toContainText(copy.orrery.play);
+    await expect(stage).toHaveAttribute('data-orrery-elapsed', '0.000');
+    await page.waitForTimeout(220);
+    await expect(stage).toHaveAttribute('data-orrery-elapsed', '0.000');
+
+    await playButton.click();
+    await expect(stage).toHaveAttribute('data-orrery-playing', 'true');
+    await expect(playButton).toContainText(copy.orrery.pause);
+    await expect
+      .poll(async () =>
+        Number(await stage.getAttribute('data-orrery-elapsed')),
+      )
+      .toBeGreaterThan(0.12);
+
+    const sun = await centerDistance(
+      page,
+      '[data-orrery-stage]',
+      '[data-orrery-planet="sun"]',
+    );
+    expect(sun).toBeLessThan(3);
+  });
+
+  test('every planet centers and opens its photo, three stats and story; UI Back closes the card then the orrery', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await openOrrery(page);
+    const stage = page.locator('[data-orrery-stage]');
+
+    for (const planet of ORRERY_PLANETS) {
+      const button = page.locator(`[data-orrery-planet="${planet.id}"]`);
+      await button.click();
+      const card = page.locator(`[data-orrery-card="${planet.id}"]`);
+      await expect(card).toBeVisible();
+      await expect(card.locator('#orrery-planet-title')).toHaveText(
+        planet.name,
+      );
+      await expect(card.locator(`[data-orrery-kind]`)).toContainText(
+        planet.kind === 'star'
+          ? copy.orrery.star
+          : planet.kind === 'dwarf'
+            ? copy.orrery.dwarf
+            : copy.orrery.planet,
+      );
+
+      const photo = card.locator(`[data-orrery-photo="${planet.id}"]`);
+      await expect(photo).toBeVisible();
+      await expect(photo).toHaveAttribute('alt', planet.photoAlt);
+      expect(await photo.getAttribute('src')).toContain(planet.photo);
+      await expect
+        .poll(() =>
+          photo.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+
+      await expect(card.locator('[data-orrery-stat]')).toHaveCount(3);
+      await expect(card.locator('[data-orrery-stat="size"]')).toContainText(
+        planet.stats.size,
+      );
+      await expect(card.locator('[data-orrery-stat="day"]')).toContainText(
+        planet.stats.day,
+      );
+      await expect(card.locator('[data-orrery-stat="year"]')).toContainText(
+        planet.stats.year,
+      );
+
+      const paragraphs = card.locator('[data-orrery-story] p');
+      await expect(paragraphs).toHaveCount(planet.story.length);
+      for (let index = 0; index < planet.story.length; index += 1) {
+        await expect(paragraphs.nth(index)).toHaveText(planet.story[index]);
+      }
+      const credit = card.locator('[data-orrery-credit]');
+      await expect(credit).toContainText(planet.photoAuthor);
+      await expect(credit).toContainText(planet.photoLicense);
+
+      await page.locator('[data-orrery-card-back]').click();
+      await expect(card).toHaveCount(0);
+      await expect(page.locator('[data-orrery]')).toBeVisible();
+      await expect(stage).toHaveAttribute('data-orrery-focused', planet.id);
+      await expect
+        .poll(() =>
+          centerDistance(
+            page,
+            '[data-orrery-stage]',
+            `[data-orrery-planet="${planet.id}"]`,
+          ),
+        )
+        .toBeLessThan(3);
+
+      if (planet.id === 'sun') {
+        await expect(page.locator('[data-orrery-center]')).toHaveCount(0);
+      } else {
+        const center = page.locator('[data-orrery-center]');
+        await expect(center).toBeVisible();
+        const box = (await center.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(56);
+        expect(box.height).toBeGreaterThanOrEqual(56);
+        await center.click();
+        await expect(stage).toHaveAttribute('data-orrery-focused', 'sun');
+        await expect(center).toHaveCount(0);
+        await expect
+          .poll(() =>
+            centerDistance(
+              page,
+              '[data-orrery-stage]',
+              '[data-orrery-planet="sun"]',
+            ),
+          )
+          .toBeLessThan(3);
+      }
+    }
+
+    await page.locator('[data-orrery-back]').click();
+    await expect(page.locator('[data-orrery]')).toHaveCount(0);
+    await expect(page.locator('[data-orrery-entry]')).toBeVisible();
+  });
+
+  test('browser Back closes the planet card, then leaves the orrery', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await openOrrery(page);
+    await page.locator('[data-orrery-planet="saturn"]').click();
+    const card = page.locator('[data-orrery-card="saturn"]');
+    await expect(card).toBeVisible();
+
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-orrery]')).toBeVisible();
+    await expect(page.locator('[data-orrery-stage]')).toHaveAttribute(
+      'data-orrery-focused',
+      'saturn',
+    );
+
+    await page.goBack();
+    await expect(page.locator('[data-orrery]')).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('[data-orrery-entry]')).toBeVisible();
+  });
+
+  test('doorway, orrery controls and planet card fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone text size check');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await page.locator('.shelf-cat[data-category="space"]').click();
+    const entry = page.locator('[data-orrery-entry]');
+    await expect(entry).toBeVisible();
+
+    const noSideways = () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+    expect(await noSideways()).toBeLessThanOrEqual(1);
+
+    const banner = await entry.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const inside = (selector: string) => {
+        const el = node.querySelector<HTMLElement>(selector)!;
+        const r = el.getBoundingClientRect();
+        return (
+          r.left >= box.left - 1 &&
+          r.right <= box.right + 1 &&
+          el.scrollWidth <= el.clientWidth + 1
+        );
+      };
+      const open = node.querySelector<HTMLElement>('[data-orrery-open]')!;
+      return {
+        title: inside('.orrery-entry__title'),
+        line: inside('.orrery-entry__line'),
+        openHeight: open.getBoundingClientRect().height,
+        openInside: inside('[data-orrery-open]'),
+      };
+    });
+    expect(banner).toEqual({
+      title: true,
+      line: true,
+      openHeight: expect.any(Number),
+      openInside: true,
+    });
+    expect(banner.openHeight).toBeGreaterThanOrEqual(56);
+
+    await page.locator('[data-orrery-open]').click();
+    await expect(page.locator('[data-orrery]')).toBeVisible();
+    expect(await noSideways()).toBeLessThanOrEqual(1);
+
+    const layout = await page.evaluate(() => {
+      const body = document.querySelector<HTMLElement>(
+        '[data-orrery]',
+      )!.closest<HTMLElement>('.modal__body')!;
+      const stage = document.querySelector<HTMLElement>(
+        '[data-orrery-stage]',
+      )!;
+      const intro = document.querySelector<HTMLElement>('[data-orrery] .overlay__body')!;
+      const controls = [
+        ...document.querySelectorAll<HTMLElement>(
+          '[data-orrery] button',
+        ),
+      ];
+      return {
+        bodyOverflow: body.scrollWidth - body.clientWidth,
+        introFits: intro.scrollWidth <= intro.clientWidth + 1,
+        stageWidth: stage.getBoundingClientRect().width,
+        stageHeight: stage.getBoundingClientRect().height,
+        controls: controls.map((button) => {
+          const box = button.getBoundingClientRect();
+          const text = button.querySelector<HTMLElement>('span');
+          return {
+            width: box.width,
+            height: box.height,
+            textFits: text ? text.scrollWidth <= text.clientWidth + 1 : true,
+          };
+        }),
+      };
+    });
+    expect(layout.bodyOverflow).toBeLessThanOrEqual(1);
+    expect(layout.introFits).toBe(true);
+    expect(Math.abs(layout.stageWidth - layout.stageHeight)).toBeLessThan(2);
+    expect(layout.stageWidth).toBeGreaterThan(280);
+    for (const control of layout.controls) {
+      expect(control.width).toBeGreaterThanOrEqual(56);
+      expect(control.height).toBeGreaterThanOrEqual(56);
+      expect(control.textFits).toBe(true);
+    }
+
+    await page.locator('[data-orrery-planet="eris"]').click();
+    const card = page.locator('[data-orrery-card="eris"]');
+    await expect(card).toBeVisible();
+    expect(await noSideways()).toBeLessThanOrEqual(1);
+    const cardLayout = await card.evaluate((node) => {
+      const body = node.closest<HTMLElement>('.modal__body')!;
+      const texts = [
+        ...node.querySelectorAll<HTMLElement>(
+          '.reader__hook, .story__fact, .orrery-card__story p, .orrery-card__credit',
+        ),
+      ];
+      return {
+        bodyOverflow: body.scrollWidth - body.clientWidth,
+        textsFit: texts.every(
+          (el) => el.scrollWidth <= el.clientWidth + 1,
+        ),
+        minFont: Math.min(
+          ...texts.map((el) => parseFloat(getComputedStyle(el).fontSize)),
+        ),
+      };
+    });
+    expect(cardLayout.bodyOverflow).toBeLessThanOrEqual(1);
+    expect(cardLayout.textsFit).toBe(true);
+    expect(cardLayout.minFont).toBeGreaterThanOrEqual(14);
+  });
+});

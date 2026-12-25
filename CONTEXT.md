@@ -54,7 +54,7 @@
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, Back.
 - **Progress/Trophies:** 10/all; jewels; closest; lone last; confetti 48; stamps; Pick a look: Storybook/Space free.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` v2 floor+card; `AppHeader` Medal; `LevelCard` first; goal/done bar.
-- **Content:** 69 texts; checks spelling, grounding, 18w body, quotes, units, quizzes, photos, sounds, Top 10; no em dashes.
+- **Content:** 69 texts + lazy Orrery (11 bodies, photo/stats); checks spelling, grounding, 18w body, quotes, units, quizzes, photos, sounds, Top 10; no em dashes.
 - **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 cards (phone stack; tablet row); scroll back, Back.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; `FULL_STORIES`.

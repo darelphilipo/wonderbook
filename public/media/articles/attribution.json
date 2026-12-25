@@ -2264,5 +2264,55 @@
     "source": "https://commons.wikimedia.org/wiki/File:Close-up_two_sled_dogs.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/orrery-mercury.webp",
+    "article": "sun",
+    "title": "Mercury in true color.jpg",
+    "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+    "shot": "space",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/orrery-venus.webp",
+    "article": "planet-earth",
+    "title": "Venus globe.jpg",
+    "author": "NASA/JPL",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Venus_globe.jpg",
+    "shot": "space",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/orrery-uranus.webp",
+    "article": "neptune-diamond-rain",
+    "title": "Uranus2.jpg",
+    "author": "NASA/JPL-Caltech",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg",
+    "shot": "space",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/orrery-pluto.webp",
+    "article": "halleys-comet",
+    "title": "Pluto in True Color - High-Res.jpg",
+    "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg",
+    "shot": "space",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/orrery-eris.webp",
+    "article": "halleys-comet",
+    "title": "Eris and Dysnomia.jpg",
+    "author": "Michael Brown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Eris_and_Dysnomia.jpg",
+    "shot": "space",
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
   }
 ]

@@ -313,6 +313,28 @@
       "dinosaurs": "Dinosaurs"
     }
   },
+  "orrery": {
+    "title": "Solar System Orrery",
+    "entryLine": "Watch the planets orbit the Sun. Tap one to see its photo and story.",
+    "open": "Open Orrery",
+    "intro": "Tap a planet to see its photo and story. Use Play and speed to watch them move.",
+    "stageLabel": "Planets moving around the Sun",
+    "controlsLabel": "Orrery controls",
+    "play": "Play",
+    "pause": "Pause",
+    "speedLabel": "Speed",
+    "speedAria": "Speed {step}",
+    "speedText": "{step}x",
+    "center": "Center Sun",
+    "planetAria": "See {name}",
+    "star": "Star",
+    "planet": "Planet",
+    "dwarf": "Dwarf planet",
+    "statsLabel": "Quick facts",
+    "statSize": "Size",
+    "statDay": "One day",
+    "statYear": "One year"
+  },
   "levels": {
     "titles": [
       "Curious Cub",

@@ -661,6 +661,76 @@
   }
 }
 
+/* T15: Solar System Orrery doorway on the Space shelf. Calm parchment card
+   with a jewel medallion, one short line and a 56px tactile button. */
+.orrery-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    var(--shadow-card);
+}
+
+.orrery-entry__mark {
+  --medallion-light: var(--cat-light);
+  --medallion-dark: var(--cat-dark);
+  --medallion-lip: var(--cat-lip);
+  width: 48px;
+  height: 48px;
+}
+
+.orrery-entry__mark svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.orrery-entry__body {
+  min-width: 0;
+}
+
+.orrery-entry__title {
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.orrery-entry__line {
+  margin-top: 2px;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  line-height: 1.35;
+}
+
+.orrery-entry__open {
+  grid-column: 1 / -1;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.orrery-entry__open svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+@media (min-width: 600px) {
+  .orrery-entry {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px 14px;
+    padding: 14px 16px;
+  }
+
+  .orrery-entry__open {
+    grid-column: auto;
+  }
+}
+
 .shelf__results {
   margin: -4px 0 0;
   color: var(--ink-secondary);

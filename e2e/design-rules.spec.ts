@@ -39,6 +39,8 @@ const EXIT_SELECTOR = [
   '[data-notebook-drawing-back]',
   '[data-guess-back]',
   '[data-parents-back]',
+  '[data-orrery-back]',
+  '[data-orrery-card-back]',
   '[data-error-action="app"]',
 ].join(', ');
 
@@ -1427,6 +1429,68 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     }
     await page.goBack();
     await expect(entries).toBeHidden();
+  });
+
+  test('Solar System Orrery follows the rules with one exit and a centered planet card', async ({
+    page,
+  }) => {
+    await page.locator('.shelf-cat[data-category="space"]').click();
+    const entry = page.locator('[data-orrery-entry]');
+    await expect(entry).toBeVisible();
+    const entryScan = await scan(page, '.app-shell');
+    expectCleanScreen(entryScan);
+    await expectTapsClear(page, 'Space shelf doorway');
+
+    await page.locator('[data-orrery-open]').click();
+    const orrery = page.locator('[data-orrery]');
+    await expect(orrery).toBeVisible();
+    await expect(page.locator('[data-orrery-planet]')).toHaveCount(11);
+    const orreryScan = await scan(
+      page,
+      '[role="dialog"][aria-labelledby="orrery-title"]',
+    );
+    expectCleanScreen(orreryScan);
+    expect
+      .soft(orreryScan.exits, 'Exactly one exit in the orrery')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'Solar System Orrery');
+    await expectExitClear(
+      page,
+      'Solar System Orrery',
+      '[data-orrery-back]',
+      '[role="dialog"][aria-labelledby="orrery-title"] .modal__body',
+    );
+
+    // Open Eris, a dwarf planet past Neptune, and check its card.
+    await page.locator('[data-orrery-planet="eris"]').click();
+    const card = page.locator('[data-orrery-card="eris"]');
+    await expect(card).toBeVisible();
+    const cardScan = await scan(
+      page,
+      '[role="dialog"][aria-labelledby="orrery-planet-title"]',
+    );
+    expectCleanScreen(cardScan);
+    expect
+      .soft(cardScan.exits, 'Exactly one exit in the planet card')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'planet card');
+    await expectExitClear(
+      page,
+      'planet card',
+      '[data-orrery-card-back]',
+      '[role="dialog"][aria-labelledby="orrery-planet-title"] .modal__body',
+    );
+    const proseWidth = await card
+      .locator('.reader__text')
+      .evaluate((node) => node.getBoundingClientRect().width);
+    expect(proseWidth).toBeLessThanOrEqual(MAX_PROSE_PX);
+
+    await page.goBack();
+    await expect(card).toHaveCount(0);
+    await expect(orrery).toBeVisible();
+    await page.goBack();
+    await expect(orrery).toHaveCount(0);
+    await expect(entry).toBeVisible();
   });
 
   test('story reader follows the rules, with one exit and a short line length', async ({

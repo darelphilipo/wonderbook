@@ -1,0 +1,134 @@
+/* Solar System Orrery (T15). Loaded only with the lazy Orrery chunk. */
+
+.orrery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.orrery__stage {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--tap) * 7);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 2px solid rgb(53, 80, 127);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 50%, rgb(28, 52, 98), rgb(8, 16, 36) 76%);
+  box-shadow: 0 4px 0 rgb(10, 21, 48);
+}
+
+.orrery__orbits {
+  position: absolute;
+  inset: 0;
+}
+
+.orrery__system {
+  position: absolute;
+  inset: 0;
+}
+
+.orrery__orbits {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.orrery__orbit {
+  fill: none;
+  stroke: rgba(191, 219, 254, 0.28);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.orrery__planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: calc(var(--tap) / -2) 0 0 calc(var(--tap) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.orrery :focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.orrery__body {
+  display: block;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  border-radius: 50%;
+  background: var(--planet-color);
+}
+
+.orrery__planet[data-orrery-planet='sun'] .orrery__body {
+  box-shadow: 0 0 18px rgba(255, 214, 102, 0.9);
+}
+
+.orrery__planet[data-focused='true'] .orrery__body {
+  box-shadow:
+    0 0 0 3px rgb(255, 253, 247),
+    0 0 0 5px rgb(244, 185, 66),
+    0 0 14px rgba(244, 185, 66, 0.8);
+}
+
+.orrery__ring {
+  position: absolute;
+  width: calc(var(--planet-size) * 1.9);
+  height: calc(var(--planet-size) * 0.62);
+  border: 2px solid rgba(255, 236, 179, 0.85);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.orrery__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.orrery__btn {
+  gap: 6px;
+  padding: 0 14px;
+}
+
+.orrery__btn svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.orrery__speeds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orrery__speed[data-active='true'] {
+  border-color: var(--accent-gold-ink);
+  background: var(--surface-sunk);
+  box-shadow: 0 4px 0 var(--accent-gold-ink);
+  color: var(--accent-gold-ink);
+}
+
+.orrery-card__credit {
+  margin-top: 14px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}

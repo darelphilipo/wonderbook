@@ -1,5 +1,7 @@
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -11,6 +13,7 @@ import {
   ArrowRight,
   CheckCircle,
   Heart,
+  Planet,
 } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import {
@@ -61,6 +64,10 @@ import {
 } from './explorePlace';
 import { WelcomeCard } from './WelcomeCard';
 import type { ReadingLevel } from '../storage/preferences';
+
+const LazyOrrery = lazy(() =>
+  import('./Orrery').then((module) => ({ default: module.Orrery })),
+);
 
 /**
  * Explore shelf: search, jewel category grid, story cards and a local Favorites
@@ -132,6 +139,7 @@ export function ExploreShelf({
     articleId: string;
     text: string;
   } | null>(null);
+  const [orreryOpen, setOrreryOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const [welcomeRefreshKey, setWelcomeRefreshKey] = useState(0);
 
@@ -579,6 +587,50 @@ export function ExploreShelf({
         />
       )}
 
+      {/* T15: the Space shelf leads with the lazy Solar System Orrery. It sits
+          above the count so the result count joins directly to the grid. */}
+      {category === 'space' &&
+        !favoritesOnly &&
+        !searching &&
+        results.length > 0 && (
+          <section
+            className="orrery-entry"
+            data-orrery-entry
+            style={shelfColorStyle('space')}
+            aria-labelledby="orrery-entry-title"
+          >
+            <span
+              className="wb-medallion orrery-entry__mark"
+              aria-hidden="true"
+            >
+              <Planet weight="duotone" focusable="false" />
+            </span>
+            <div className="orrery-entry__body">
+              <h2 className="orrery-entry__title" id="orrery-entry-title">
+                {copy.orrery.title}
+              </h2>
+              <p className="orrery-entry__line">{copy.orrery.entryLine}</p>
+            </div>
+            <button
+              type="button"
+              className="wb-btn orrery-entry__open"
+              data-orrery-open
+              onClick={() => {
+                playSound('tap');
+                void hapticTap();
+                setOrreryOpen(true);
+              }}
+            >
+              <span>{copy.orrery.open}</span>
+              <ArrowRight
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
+          </section>
+        )}
+
       {results.length > 0 && (
         <p
           className="shelf__results"
@@ -744,6 +796,14 @@ export function ExploreShelf({
         storyPath.slice(1).map((id, index) => (
           <StoryHistoryStep key={`${index}-${id}`} onBack={stepBackArticle} />
         ))}
+
+      {orreryOpen && (
+        <ErrorBoundary variant="part" resetKey="orrery">
+          <Suspense fallback={null}>
+            <LazyOrrery onClose={() => setOrreryOpen(false)} />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </div>
   );
 }
