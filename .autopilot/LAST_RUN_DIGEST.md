@@ -1,23 +1,19 @@
-# WonderBook Last Run Digest — Run #400
-- **Timestamp (UTC):** 2026-12-25T05:57:04.795Z
-- **Outcome:** `main` | **Duration:** 540s | **Exit:** 0
+# WonderBook Last Run Digest — Run #401
+- **Timestamp (UTC):** 2026-12-25T06:37:41.073Z
+- **Outcome:** `main` | **Duration:** 1181s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-M .autopilot/research/T5b-3.md
- M .autopilot/state.json
- M AGENTS.md
+M .autopilot/state.json
  M CONTEXT.md
- M DESIGN_SYSTEM.md
- D PLAN_RESPONSE.md
+ M README.md
  M TASKS.md
- M android/app/capacitor.build.gradle
- M android/capacitor.settings.gradle
- M package-lock.json
- M package.json
-?? scripts/test-speech-text.mjs
-?? src/content/speechText.ts
-?? src/platform/readAloud.ts
+ M src/components/ArticleReader.tsx
+ M src/i18n/en.json
+ M src/styles/reader.css
+?? e2e/read-aloud.spec.ts
+?? src/components/ReadAloudButton.tsx
+?? src/components/ReaderBody.tsx
 ```

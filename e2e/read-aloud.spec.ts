@@ -1,0 +1,737 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readerBody } from '../src/content/explore';
+import { buildSpeech, type SpeechItem } from '../src/content/speechText';
+import { FULL_STORIES, computedToken, copy, seedKidMode } from './helpers';
+
+type FakeVoice = {
+  voiceURI: string;
+  name: string;
+  lang: string;
+  localService: boolean;
+  default: boolean;
+};
+
+type FakeSpeechEntry = {
+  text: string;
+  lang: string;
+  rate: number;
+  voice: string | null;
+};
+
+type FakeSpeechApi = {
+  log: FakeSpeechEntry[];
+  cancelCount: number;
+  autoMs: number;
+  fail: boolean;
+  finish: () => void;
+};
+
+type FakeSpeechOptions = {
+  voices: FakeVoice[];
+  autoMs?: number;
+  fail?: boolean;
+};
+
+const OFFLINE_ENGLISH: FakeVoice = {
+  voiceURI: 'fake-en',
+  name: 'Fake English',
+  lang: 'en-US',
+  localService: true,
+  default: true,
+};
+
+const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+
+async function installFakeSpeech(
+  page: Page,
+  options: FakeSpeechOptions,
+): Promise<void> {
+  await page.addInitScript((opts: FakeSpeechOptions) => {
+    type Api = {
+      log: FakeSpeechEntry[];
+      cancelCount: number;
+      autoMs: number;
+      fail: boolean;
+      finish: () => void;
+    };
+    class FakeUtterance {
+      text = '';
+      lang = '';
+      rate = 1;
+      pitch = 1;
+      volume = 1;
+      voice: FakeVoice | null = null;
+      onend: (() => void) | null = null;
+      onerror: ((event: unknown) => void) | null = null;
+    }
+    let current: FakeUtterance | null = null;
+    let timer: number | null = null;
+    const api: Api = {
+      log: [],
+      cancelCount: 0,
+      autoMs: opts.autoMs ?? 0,
+      fail: opts.fail === true,
+      finish: () => {
+        const utterance = current;
+        if (!utterance) return;
+        current = null;
+        if (timer !== null) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+        utterance.onend?.();
+      },
+    };
+    const synth = {
+      getVoices: () => opts.voices,
+      speak: (utterance: FakeUtterance) => {
+        api.log.push({
+          text: utterance.text,
+          lang: utterance.lang,
+          rate: utterance.rate,
+          voice: utterance.voice?.voiceURI ?? null,
+        });
+        current = utterance;
+        if (api.fail) {
+          timer = window.setTimeout(() => {
+            if (current !== utterance) return;
+            current = null;
+            timer = null;
+            utterance.onerror?.({ error: 'synthesis-failed' });
+          }, 5);
+          return;
+        }
+        if (api.autoMs > 0) {
+          timer = window.setTimeout(() => {
+            if (current !== utterance) return;
+            current = null;
+            timer = null;
+            utterance.onend?.();
+          }, api.autoMs);
+        }
+      },
+      cancel: () => {
+        api.cancelCount += 1;
+        if (timer !== null) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+        current = null;
+      },
+      pause: () => undefined,
+      resume: () => undefined,
+      onvoiceschanged: null,
+    };
+    api.finish = () => {
+      const utterance = current;
+      if (!utterance) return;
+      current = null;
+      if (timer !== null) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+      utterance.onend?.();
+    };
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      configurable: true,
+      value: FakeUtterance,
+    });
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: synth,
+    });
+    Object.defineProperty(window, '__fakeSpeech', {
+      configurable: true,
+      value: api,
+    });
+  }, options);
+}
+
+function fake(page: Page) {
+  return {
+    log: () =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __fakeSpeech: FakeSpeechApi }).__fakeSpeech
+            .log,
+      ),
+    cancelCount: () =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __fakeSpeech: FakeSpeechApi }).__fakeSpeech
+            .cancelCount,
+      ),
+    finish: () =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __fakeSpeech: FakeSpeechApi }).__fakeSpeech.finish(),
+      ),
+  };
+}
+
+function expectedSpeech(
+  article: typeof whale,
+  level: 'explorer' | 'scholar',
+): SpeechItem[] {
+  const headings = (article.chunk_headings ?? [])
+    .map((heading) => heading.trim())
+    .filter(Boolean);
+  const body = readerBody(article, level);
+  const paragraphs = body
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  const sections =
+    headings.length > 0 && paragraphs.length > 0
+      ? paragraphs.map((text, index) => ({
+          heading: headings[index] ?? '',
+          text,
+        }))
+      : [{ text: body }];
+  return buildSpeech(article.title, sections);
+}
+
+async function seedPreferences(
+  page: Page,
+  preferences: { readingLevel: 'explorer' | 'scholar'; textSize?: string },
+): Promise<void> {
+  await page.addInitScript((next) => {
+    window.localStorage.setItem(
+      'wonderbook.preferences.v1',
+      JSON.stringify({ ...next, setupComplete: true }),
+    );
+  }, preferences);
+}
+
+async function openWhale(page: Page) {
+  await page.goto('/');
+  const shelf = page.locator('[data-explore-shelf]');
+  await expect(shelf).toBeVisible();
+  await shelf.locator('[data-article-open="blue-whale"]').click();
+  const reader = page.getByRole('dialog', { name: whale.title });
+  await expect(reader).toBeVisible();
+  await expect(reader.locator('[data-reader-body]')).toBeVisible();
+  return { shelf, reader, story: page.locator('.overlay--page') };
+}
+
+test.describe('Read Aloud button', () => {
+  test('plays, pauses and resumes from the same sentence with the right highlight', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const button = reader.locator('[data-read-aloud]');
+    const heart = reader.locator('[data-reader-favorite]');
+    const items = expectedSpeech(whale, 'explorer');
+
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    const box = await button.boundingBox();
+    const heartBox = await heart.boundingBox();
+    expect(box).not.toBeNull();
+    expect(heartBox).not.toBeNull();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(heartBox!.x + 1);
+
+    // No sentence spans exist while the voice is idle.
+    await expect(reader.locator('[data-reader-sentence]')).toHaveCount(0);
+    const firstChunk = reader.locator('.reader__chunk-text').first();
+    const originalChunk = await firstChunk.evaluate((node) => node.textContent);
+
+    await button.click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPause,
+    );
+    await expect(reader.locator('[data-reader-sentence]').first()).toBeVisible();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    let log = await fake(page).log();
+    expect(log[0].text).toBe(items[0].spoken);
+    expect(log[0].voice).toBe('fake-en');
+
+    const active = reader.locator('[data-reader-sentence-active="true"]');
+    await expect(active).toHaveText(whale.title);
+    expect(await firstChunk.evaluate((node) => node.textContent)).toBe(
+      originalChunk,
+    );
+    const activeStyle = await active.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { color: style.color, background: style.backgroundColor };
+    });
+    expect(activeStyle.color).toBe(
+      await computedToken(page, '--ink-primary'),
+    );
+    expect(activeStyle.background).not.toBe('rgba(0, 0, 0, 0)');
+
+    // Finish the title and the first heading, then stop on the first sentence.
+    await fake(page).finish();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    log = await fake(page).log();
+    expect(log[1].text).toBe(items[1].spoken);
+    await expect(active).toHaveText(items[1].sentence);
+
+    await fake(page).finish();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(3);
+    log = await fake(page).log();
+    expect(log[2].text).toBe(items[2].spoken);
+    await expect(active).toHaveText(items[2].sentence);
+
+    await button.click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'paused');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudResume,
+    );
+    await expect(active).toHaveText(items[2].sentence);
+    const pausedCount = (await fake(page).log()).length;
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(pausedCount);
+
+    await button.click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPause,
+    );
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(pausedCount + 1);
+    log = await fake(page).log();
+    expect(log[pausedCount].text).toBe(items[2].spoken);
+    await expect(active).toHaveText(items[2].sentence);
+
+    // The bar keeps the same layout while playing and paused.
+    const afterBox = await button.boundingBox();
+    const afterHeart = await heart.boundingBox();
+    expect(Math.abs(afterBox!.x - box!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(afterHeart!.x - heartBox!.x)).toBeLessThanOrEqual(1);
+  });
+
+  test('reads the title, headings and text at the level on screen', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedPreferences(page, { readingLevel: 'scholar' });
+    const { reader } = await openWhale(page);
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    const items = expectedSpeech(whale, 'scholar');
+    const explorerItems = expectedSpeech(whale, 'explorer');
+    expect(items[2].spoken).not.toBe(explorerItems[2].spoken);
+
+    const button = reader.locator('[data-read-aloud]');
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    await fake(page).finish();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    await fake(page).finish();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(3);
+    const log = await fake(page).log();
+    expect(log[0].text).toBe(items[0].spoken);
+    expect(log[1].text).toBe(items[1].spoken);
+    expect(log[2].text).toBe(items[2].spoken);
+    await expect(
+      reader.locator('[data-reader-sentence-active="true"]'),
+    ).toHaveText(items[2].sentence);
+  });
+
+  test('shows no button when there is no offline English voice', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [] });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    await expect(reader.locator('[data-reader-favorite]')).toBeVisible();
+    await expect(reader.locator('[data-read-aloud]')).toHaveCount(0);
+  });
+
+  test('shows no button when voices are not offline English', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [
+        {
+          voiceURI: 'online-en',
+          name: 'Online English',
+          lang: 'en-US',
+          localService: false,
+          default: false,
+        },
+        {
+          voiceURI: 'local-fr',
+          name: 'Local French',
+          lang: 'fr-FR',
+          localService: true,
+          default: false,
+        },
+      ],
+    });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    await expect(reader.locator('[data-reader-favorite]')).toBeVisible();
+    await expect(reader.locator('[data-read-aloud]')).toHaveCount(0);
+  });
+
+  test('stops on another story, and Back stops the voice and closes only one level', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { shelf, story } = await openWhale(page);
+    const button = story.locator('[data-read-aloud]');
+
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    const cancelBeforeHop = await fake(page).cancelCount();
+    const nextCard = story.locator('[data-reader-next-story]').first();
+    const nextTitle = await nextCard.locator('.reader__next-title').innerText();
+    await nextCard.click();
+    await expect(story.locator('#article-reader-title')).toHaveText(nextTitle);
+    await expect(story.locator('[data-reader-body]')).toBeVisible();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(story.locator('[data-reader-sentence]')).toHaveCount(0);
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBeforeHop);
+    expect((await fake(page).log()).length).toBe(1);
+
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    const cancelBeforeBack = await fake(page).cancelCount();
+    await page.goBack();
+    await expect(story).toBeVisible();
+    await expect(story.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(story.locator('[data-reader-sentence]')).toHaveCount(0);
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBeforeBack);
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(2);
+
+    await page.goBack();
+    await expect(story).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('a tab tap closes the story and stops the voice', async ({ page }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { shelf, story } = await openWhale(page);
+    const button = story.locator('[data-read-aloud]');
+
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    const cancelBefore = await fake(page).cancelCount();
+
+    // Tapping the active Explore tab closes the open story.
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(story).toBeHidden();
+    await expect(shelf).toBeVisible();
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(1);
+
+    // Reopening the same story starts from a quiet speaker, never mid-voice.
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    await expect(story).toBeVisible();
+    const reopened = story.locator('[data-read-aloud]');
+    await expect(reopened).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(reopened).toHaveAttribute('aria-label', copy.explore.readAloudPlay);
+    await expect(story.locator('[data-reader-sentence]')).toHaveCount(0);
+    await reopened.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(2);
+    await expect(reopened).toHaveAttribute('data-read-aloud-state', 'playing');
+  });
+
+  test('stops when the reading level changes', async ({ page }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const button = reader.locator('[data-read-aloud]');
+
+    await reader.locator('[data-read-it]').click();
+    const firstStory = page.locator('[data-badge-celebration="first-story"]');
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+    await expect(reader.locator('[data-try-scholar]')).toBeVisible();
+
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    const cancelBefore = await fake(page).cancelCount();
+    await reader.locator('[data-try-scholar]').click();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(reader.locator('[data-reader-sentence]')).toHaveCount(0);
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(1);
+  });
+
+  test('sound off looks faded, shows the sound line and stops the voice', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const button = reader.locator('[data-read-aloud]');
+    const soundToggle = page.locator('[data-sound-toggle]');
+
+    await button.click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    await soundToggle.click();
+    await expect(soundToggle).toHaveAttribute('data-sound-state', 'muted');
+    await expect(button).toHaveAttribute('data-muted', 'true');
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(reader.locator('[data-reader-sentence]')).toHaveCount(0);
+    const opacity = await button.evaluate((node) =>
+      Number(getComputedStyle(node).opacity),
+    );
+    expect(opacity).toBeLessThan(1);
+    expect(opacity).toBeGreaterThanOrEqual(0.35);
+
+    const stoppedLog = (await fake(page).log()).length;
+    await button.click();
+    const notice = reader.locator('[data-read-aloud-notice="sound-off"]');
+    await expect(notice).toHaveText(copy.explore.readAloudSoundOff);
+    await page.waitForTimeout(60);
+    expect((await fake(page).log()).length).toBe(stoppedLog);
+
+    await soundToggle.click();
+    await expect(soundToggle).toHaveAttribute('data-sound-state', 'on');
+    await expect(notice).toHaveCount(0);
+    await expect(button).not.toHaveAttribute('data-muted', 'true');
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(stoppedLog + 1);
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+  });
+
+  test('reader bar fits at 360x740 with Extra large text', async ({ page }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedPreferences(page, {
+      readingLevel: 'explorer',
+      textSize: 'xlarge',
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    const { reader } = await openWhale(page);
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const button = reader.locator('[data-read-aloud]');
+    await expect(button).toBeVisible();
+    const bar = reader.locator('.reader__bar');
+    const items = [
+      reader.locator('[data-reader-back]'),
+      button,
+      reader.locator('[data-reader-favorite]'),
+      reader.locator('[data-reader-size-toggle]'),
+    ];
+    const boxes = await Promise.all(items.map((item) => item.boundingBox()));
+    const barBox = await bar.boundingBox();
+    expect(barBox).not.toBeNull();
+    for (const box of boxes) {
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        barBox!.x + barBox!.width + 1,
+      );
+      expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+    }
+    for (let index = 1; index < boxes.length; index += 1) {
+      expect(boxes[index - 1]!.x + boxes[index - 1]!.width).toBeLessThanOrEqual(
+        boxes[index]!.x + 1,
+      );
+    }
+    const overflow = await bar.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  });
+
+  test('finishing the voice shows Now you read it! once and never marks the story read', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, {
+      voices: [OFFLINE_ENGLISH],
+      autoMs: 20,
+    });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const button = reader.locator('[data-read-aloud]');
+    const end = reader.locator('[data-read-aloud-end]');
+    const items = expectedSpeech(whale, 'explorer');
+
+    await button.click();
+    await expect(end).toBeVisible({ timeout: 15_000 });
+    await expect(end).toHaveText(
+      new RegExp(
+        `${copy.explore.readAloudFinished}.*${copy.explore.readAloudGoTop}`,
+      ),
+    );
+    await expect(reader.locator('[data-read-aloud-top]')).toHaveText(
+      copy.explore.readAloudGoTop,
+    );
+    await expect(end).toHaveCount(1);
+    expect((await fake(page).log()).length).toBe(items.length);
+    const readIds = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+    );
+    expect(readIds).not.toContain('blue-whale');
+    await expect(reader.locator('[data-read-it]')).toBeVisible();
+    await expect(reader.locator('[data-read-it-done]')).toHaveCount(0);
+
+    const bodyBox = await reader.locator('[data-reader-body]').boundingBox();
+    const endBox = await end.boundingBox();
+    const factsBox = await reader.locator('[data-reader-facts]').boundingBox();
+    expect(bodyBox).not.toBeNull();
+    expect(endBox).not.toBeNull();
+    expect(factsBox).not.toBeNull();
+    expect(endBox!.y).toBeGreaterThanOrEqual(
+      bodyBox!.y + bodyBox!.height - 1,
+    );
+    expect(factsBox!.y).toBeGreaterThanOrEqual(
+      endBox!.y + endBox!.height - 1,
+    );
+
+    // Starting the voice again hides the end card at once.
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await button.click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(end).toHaveCount(0);
+
+    // Finish again, then Go to the top hides the card and jumps up.
+    await expect(end).toBeVisible({ timeout: 15_000 });
+    const bodyScroll = reader.locator('[data-modal-body]');
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await reader.locator('[data-read-aloud-top]').click();
+    await expect(end).toHaveCount(0);
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+  });
+
+  test('shows the failure line and returns to the speaker icon', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH], fail: true });
+    await seedKidMode(page);
+    const { reader } = await openWhale(page);
+    const button = reader.locator('[data-read-aloud]');
+    await button.click();
+    const notice = reader.locator('[data-read-aloud-notice="failed"]');
+    await expect(notice).toHaveText(copy.explore.readAloudFailed);
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(reader.locator('[data-reader-sentence]')).toHaveCount(0);
+    await expect(reader.locator('[data-read-aloud-end]')).toHaveCount(0);
+  });
+
+  test('photos and quiz keep the voice playing, while a fact card stops it', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await seedKidMode(page);
+    const { story } = await openWhale(page);
+    const button = story.locator('[data-read-aloud]');
+
+    await button.click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBe(1);
+    await story.locator('[data-reader-photo-open]').click();
+    const lightbox = page.locator('[data-photo-lightbox]');
+    await expect(lightbox).toBeVisible();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await page.goBack();
+    await expect(lightbox).toHaveCount(0);
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+
+    await story.locator('[data-quiz-choice]').first().click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(
+      story.locator('[data-reader-sentence-active="true"]'),
+    ).toHaveCount(1);
+
+    const cancelBefore = await fake(page).cancelCount();
+    await story.locator('[data-make-fact-card]').click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
+    await expect(button).toHaveAttribute(
+      'aria-label',
+      copy.explore.readAloudPlay,
+    );
+    await expect(story.locator('[data-reader-sentence]')).toHaveCount(0);
+    expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
+  });
+});

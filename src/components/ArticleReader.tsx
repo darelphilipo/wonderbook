@@ -3,11 +3,12 @@
  * ExploreShelf without changing copy, markup or behavior.
  */
 import {
-  Fragment,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from 'react';
 import {
@@ -26,28 +27,42 @@ import {
   loadReaderSettings,
   loadScholarReadIds,
   quizForTier,
-  readerBody,
   relatedStories,
   saveReaderSettings,
   type StoryIndexEntry,
 } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
 import { preloadStory } from '../content/storyLoader';
+import { buildSpeech } from '../content/speechText';
 import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { useStory } from '../hooks/useStory';
 import { hapticTap } from '../platform/haptics';
+import {
+  getReadAloudState,
+  pause,
+  play,
+  resume,
+  stop,
+  subscribe,
+} from '../platform/readAloud';
 import { playSound } from '../platform/sound';
+import { onSavedChange } from '../storage/localStore';
 import type { ReadingLevel } from '../storage/preferences';
+import { loadSoundMuted } from '../storage/sound';
 import { factsWithoutSizeRepeats, photoFocusStyle } from '../content/articleText';
 import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { QuickQuiz } from './QuickQuiz';
-import { ReaderExtras, ReaderMorePhotos } from './ReaderExtras';
+import { ReadAloudButton, useOfflineVoiceAvailable } from './ReadAloudButton';
+import { ReaderBody, storyBodyParts } from './ReaderBody';
+import { ReaderExtras } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
 import { ReaderSizeControl } from './ReaderSizeControl';
 import { StoryFactCard } from './StoryFactCard';
+
+const SOUND_STORAGE_KEY = 'wonderbook.sound.v1';
 
 /**
  * T-FIX24: one Back step per Keep exploring hop. The reader Modal owns the
@@ -108,11 +123,57 @@ export function ArticleReader({
   );
   const [factCardOpen, setFactCardOpen] = useState(false);
   const [factCardSaved, setFactCardSaved] = useState(false);
+  const readAloudState = useSyncExternalStore(subscribe, getReadAloudState);
+  const voiceAvailable = useOfflineVoiceAvailable();
+  const [soundMuted, setSoundMuted] = useState<boolean>(() =>
+    loadSoundMuted(),
+  );
+  const [soundNotice, setSoundNotice] = useState(false);
+  const [endDismissed, setEndDismissed] = useState(false);
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
+  const lastSpeechSectionRef = useRef<number | null>(null);
+  const manualSpeechSectionRef = useRef<number | null>(null);
+  const programmaticScrollUntilRef = useRef(0);
   const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
   const showScholarOffer =
     readingLevel === 'explorer' && storyRead && !scholarPreview;
+  const parts = useMemo(
+    () => (story ? storyBodyParts(story, readerTier) : null),
+    [story, readerTier],
+  );
+  const speechSections = useMemo(
+    () => parts?.sections ?? [],
+    [parts],
+  );
+  const speechItems = useMemo(
+    () => buildSpeech(article.title, speechSections),
+    [article.title, speechSections],
+  );
+  const speechActive = readAloudState.storyId === article.id;
+  const speechStatus = speechActive ? readAloudState.status : 'idle';
+  const wrapping =
+    speechActive &&
+    (readAloudState.status === 'playing' || readAloudState.status === 'paused');
+  const activeSentenceIndex = wrapping ? readAloudState.itemIndex : null;
+  const activeSpeechItem = wrapping
+    ? speechItems[readAloudState.itemIndex]
+    : undefined;
+  const titleActive = wrapping && activeSpeechItem?.kind === 'title';
+  const speechFailed = speechActive && readAloudState.failed;
+  const showSpeechEnd =
+    speechActive &&
+    readAloudState.finished &&
+    !endDismissed &&
+    Boolean(story && parts);
+  const playingSpeechIndex =
+    speechActive && readAloudState.status === 'playing'
+      ? readAloudState.itemIndex
+      : null;
+  const playingSpeechSection =
+    playingSpeechIndex === null
+      ? null
+      : (speechItems[playingSpeechIndex]?.section ?? null);
 
   // T-FIX13: the kid's own tap on "I read it!" marks the story read. The list
   // only grows, so a finished story never goes back to unread.
@@ -144,6 +205,135 @@ export function ArticleReader({
     setFactCardOpen(false);
     setFactCardSaved(false);
   }, [article.id]);
+
+  // T5b-3a-2: a new story or reading level stops the voice and clears notes.
+  useEffect(() => {
+    stop();
+    lastSpeechSectionRef.current = null;
+    manualSpeechSectionRef.current = null;
+    setEndDismissed(false);
+    setSoundNotice(false);
+  }, [article.id, readerTier]);
+
+  // Leaving the reader (Back, tab tap, Time's Up) stops the voice.
+  useEffect(
+    () => () => {
+      stop();
+    },
+    [],
+  );
+
+  // Opening Make a fact card stops the voice; photos and quiz leave it alone.
+  useEffect(() => {
+    if (!factCardOpen) return;
+    if (getReadAloudState().status !== 'idle') stop();
+  }, [factCardOpen]);
+
+  // Turning sound off stops the voice right away, matching the header switch.
+  useEffect(() => {
+    const syncSound = () => {
+      const muted = loadSoundMuted();
+      setSoundMuted(muted);
+      if (muted) {
+        if (getReadAloudState().status !== 'idle') stop();
+      } else {
+        setSoundNotice(false);
+      }
+    };
+    return onSavedChange((key) => {
+      if (key === SOUND_STORAGE_KEY) syncSound();
+    });
+  }, []);
+
+  // Follow the sentence being read only when it leaves the visible area.
+  useEffect(() => {
+    if (playingSpeechIndex === null || playingSpeechSection === null) return;
+    if (lastSpeechSectionRef.current !== playingSpeechSection) {
+      lastSpeechSectionRef.current = playingSpeechSection;
+      manualSpeechSectionRef.current = null;
+    }
+    if (manualSpeechSectionRef.current === playingSpeechSection) return;
+    const reader = readerRef.current;
+    const body = reader?.closest<HTMLElement>('[data-modal-body]');
+    if (!reader || !body) return;
+    const sentence = reader.querySelector<HTMLElement>(
+      '[data-reader-sentence-active="true"]',
+    );
+    if (!sentence) return;
+    const bodyRect = body.getBoundingClientRect();
+    const rect = sentence.getBoundingClientRect();
+    const edge = 16;
+    if (
+      rect.top >= bodyRect.top + edge &&
+      rect.bottom <= bodyRect.bottom - edge
+    ) {
+      return;
+    }
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const target =
+      body.scrollTop +
+      (rect.top - bodyRect.top) -
+      Math.max(edge, (body.clientHeight - rect.height) / 2);
+    programmaticScrollUntilRef.current =
+      performance.now() + (reduced ? 100 : 900);
+    body.scrollTo({
+      top: Math.max(0, target),
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  }, [
+    playingSpeechIndex,
+    playingSpeechSection,
+    speechItems,
+    article.id,
+    readerTier,
+  ]);
+
+  // A kid scrolling away by hand is not pulled back until the next section.
+  useEffect(() => {
+    const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
+    if (!body) return;
+    const markManual = () => {
+      if (getReadAloudState().status === 'idle') return;
+      manualSpeechSectionRef.current = lastSpeechSectionRef.current;
+    };
+    const onScroll = () => {
+      if (performance.now() < programmaticScrollUntilRef.current) return;
+      markManual();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.key === 'ArrowUp' ||
+        event.key === 'ArrowDown' ||
+        event.key === 'PageUp' ||
+        event.key === 'PageDown' ||
+        event.key === 'Home' ||
+        event.key === 'End' ||
+        event.key === ' '
+      ) {
+        markManual();
+      }
+    };
+    body.addEventListener('scroll', onScroll, { passive: true });
+    body.addEventListener('wheel', markManual, { passive: true });
+    body.addEventListener('touchmove', markManual, { passive: true });
+    body.addEventListener('keydown', onKey);
+    return () => {
+      body.removeEventListener('scroll', onScroll);
+      body.removeEventListener('wheel', markManual);
+      body.removeEventListener('touchmove', markManual);
+      body.removeEventListener('keydown', onKey);
+    };
+  }, [article.id]);
+
+  // Reset follow bookkeeping when playback goes idle or finishes.
+  useEffect(() => {
+    if (readAloudState.status === 'idle') {
+      lastSpeechSectionRef.current = null;
+      manualSpeechSectionRef.current = null;
+    }
+  }, [readAloudState.status, article.id, readerTier]);
 
   const changeScale = (next: number) => {
     setScaleIndex(next);
@@ -191,6 +381,35 @@ export function ArticleReader({
     onMarkScholarRead(article.id);
   }, [article.id, onMarkScholarRead, scholarPreview, scholarRead, story]);
 
+  // T5b-3a-2: one tap plays, pauses or keeps going from the same sentence.
+  const pressReadAloud = () => {
+    if (!story || !parts || speechItems.length === 0) return;
+    if (loadSoundMuted()) {
+      setSoundMuted(true);
+      setSoundNotice(true);
+      return;
+    }
+    setSoundNotice(false);
+    const current = getReadAloudState();
+    if (current.storyId === article.id && current.status === 'playing') {
+      pause();
+    } else if (current.storyId === article.id && current.status === 'paused') {
+      resume();
+    } else {
+      setEndDismissed(false);
+      play(speechItems, 0, { storyId: article.id });
+    }
+    playSound('tap');
+    void hapticTap();
+  };
+
+  const goToStoryTop = () => {
+    setEndDismissed(true);
+    playSound('tap');
+    void hapticTap();
+    scrollReaderToTop();
+  };
+
   const favoriteLabel = isFavorite
     ? format(copy.explore.removeFavorite, { title: article.title })
     : format(copy.explore.saveFavorite, { title: article.title });
@@ -223,26 +442,7 @@ export function ArticleReader({
     )
     .join('|')}`;
   const quickFacts = story ? factsWithoutSizeRepeats(story) : [];
-  // T-READER3a: a story with chunk_headings shows each short heading right
-  // above its paragraph; a story without them keeps the single body paragraph.
-  const chunkHeadings = (story?.chunk_headings ?? [])
-    .map((heading) => heading.trim())
-    .filter(Boolean);
-  const chunkParagraphs = (story ? readerBody(story, readerTier) : '')
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-  const chunkedBody =
-    chunkHeadings.length > 0 && chunkParagraphs.length > 0
-      ? chunkParagraphs.map((text, index) => ({
-          heading: chunkHeadings[index] ?? '',
-          text,
-        }))
-      : null;
-  const morePhotos = story?.more_photos ?? [];
-  const morePhotosAfter = chunkedBody
-    ? Math.min(1, chunkedBody.length - 1)
-    : -1;
+  const morePhotos = parts?.morePhotos ?? [];
 
   return (
     <>
@@ -268,6 +468,13 @@ export function ArticleReader({
           </button>
 
           <div className="reader__bar-tools">
+            {voiceAvailable && (
+              <ReadAloudButton
+                status={speechStatus}
+                muted={soundMuted}
+                onPress={pressReadAloud}
+              />
+            )}
             <button
               type="button"
               className="reader__tool"
@@ -348,7 +555,21 @@ export function ArticleReader({
             className="overlay__title reader__title"
             id="article-reader-title"
           >
-            {article.title}
+            {wrapping ? (
+              <span
+                className={
+                  titleActive
+                    ? 'reader__sentence reader__sentence--active'
+                    : 'reader__sentence'
+                }
+                data-reader-sentence={0}
+                data-reader-sentence-active={titleActive ? 'true' : undefined}
+              >
+                {article.title}
+              </span>
+            ) : (
+              article.title
+            )}
           </h2>
           <p className="reader__hook">{article.hook}</p>
           {trailReason && (
@@ -381,42 +602,51 @@ export function ArticleReader({
                 </button>
               </div>
             )}
-            {chunkedBody ? (
-              <div
-                className="overlay__body reader__body reader__chunks"
-                data-reader-body
+            {parts && (
+              <ReaderBody
+                articleId={article.id}
+                parts={parts}
+                speechItems={speechItems}
+                activeSentenceIndex={activeSentenceIndex}
+                onOpenPhoto={setPhotoIndex}
+              />
+            )}
+
+            {soundNotice && (
+              <p
+                className="reader__voice-note"
+                role="status"
+                data-read-aloud-notice="sound-off"
               >
-                {chunkedBody.map((section, index) => (
-                  <Fragment key={`${article.id}-chunk-${index}`}>
-                    <div className="reader__chunk" data-reader-chunk>
-                      {section.heading && (
-                        <h3
-                          className="reader__chunk-heading"
-                          data-reader-chunk-heading
-                        >
-                          {section.heading}
-                        </h3>
-                      )}
-                      <p className="reader__chunk-text">{section.text}</p>
-                    </div>
-                    {index === morePhotosAfter && (
-                      <ReaderMorePhotos
-                        photos={morePhotos}
-                        onOpenPhoto={(photo) => setPhotoIndex(photo + 1)}
-                      />
-                    )}
-                  </Fragment>
-                ))}
-              </div>
-            ) : (
-              <div className="reader__chunks">
-                <p className="overlay__body reader__body" data-reader-body>
-                  {readerBody(story, readerTier)}
+                {copy.explore.readAloudSoundOff}
+              </p>
+            )}
+            {speechFailed && !soundNotice && (
+              <p
+                className="reader__voice-note"
+                role="status"
+                data-read-aloud-notice="failed"
+              >
+                {copy.explore.readAloudFailed}
+              </p>
+            )}
+            {showSpeechEnd && (
+              <div
+                className="reader__voice-end"
+                role="status"
+                data-read-aloud-end
+              >
+                <p className="reader__voice-end-title">
+                  {copy.explore.readAloudFinished}
                 </p>
-                <ReaderMorePhotos
-                  photos={morePhotos}
-                  onOpenPhoto={(photo) => setPhotoIndex(photo + 1)}
-                />
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--gold reader__voice-top"
+                  data-read-aloud-top
+                  onClick={goToStoryTop}
+                >
+                  {copy.explore.readAloudGoTop}
+                </button>
               </div>
             )}
 

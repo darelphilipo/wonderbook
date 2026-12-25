@@ -37,7 +37,7 @@
 - **Explore (`shelves.ts`):** shelf/controls/welcome/trail; 7px swipe; unread-first; favorites last; active chip in view; no snap.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; read color; sr-only `, read`.
-- **Read Aloud (`speechText.ts`, `readAloud.ts`):** sentence/unit/name rules; one offline-English player, numbered sends, 300ms gap, app pause, wake lock.
+- **Read Aloud:** offline-English player; `ReaderBody` spans/highlight/follow; bar play/pause stops on close/level/Fact Card; sound-off, end and fail lines.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); glossary; restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; reasons same-shelf/linked; related say goesWell.
 - **Surprise Me:** shelf/favorite pool; unread unseen first; 4th least-explored; keeps other-shelf ids.

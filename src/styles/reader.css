@@ -206,6 +206,66 @@
   color: var(--accent-gold-ink);
 }
 
+/* T5b-3a-2: the Read Aloud button shares the reader tool size and fades when
+   sound is off; tapping it still shows the calm sound-off line. */
+.reader__read-aloud[data-muted='true'] {
+  opacity: 0.45;
+  background: var(--surface-sunk);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+/* T5b-3a-2: sentence wraps only appear while Read Aloud is playing or paused,
+   so the story text keeps its exact layout and joins back to the same words. */
+.reader__sentence {
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.reader__sentence--active,
+.reader__sentence[data-reader-sentence-active='true'] {
+  background: color-mix(in srgb, var(--accent-gold) 26%, var(--surface-card));
+  color: var(--ink-primary);
+}
+
+.reader__voice-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.reader__voice-end {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.reader__voice-end-title {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.reader__voice-top {
+  width: 100%;
+  min-height: 56px;
+  font-size: var(--text-base);
+}
+
 .reader__size {
   position: relative;
   flex: none;
