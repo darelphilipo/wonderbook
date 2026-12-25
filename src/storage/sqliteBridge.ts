@@ -27,7 +27,19 @@ export type NativeDb = {
   database: string;
   version: number;
   close: () => Promise<void>;
+  query: (
+    statement: string,
+    values?: unknown[],
+  ) => Promise<Array<Record<string, unknown>>>;
+  executeSet: (
+    set: Array<{ statement: string; values: unknown[] }>,
+    transaction?: boolean,
+  ) => Promise<void>;
 };
+
+/** Safe-copy table (T4b), created every time the database opens. */
+export const SAVED_TABLE_SQL =
+  'CREATE TABLE IF NOT EXISTS saved (kind TEXT NOT NULL, id TEXT NOT NULL, part INTEGER NOT NULL, value TEXT NOT NULL, PRIMARY KEY (kind, id, part));';
 
 /**
  * True only inside the Capacitor Android (or iOS) shell where the plugin is
@@ -90,6 +102,12 @@ export async function openNativeDb(
     });
   }
 
+  await CapacitorSQLite.execute({
+    database: dbName,
+    statements: SAVED_TABLE_SQL,
+    transaction: true,
+  });
+
   return {
     database: dbName,
     version: NATIVE_DB_VERSION,
@@ -98,15 +116,24 @@ export async function openNativeDb(
         database: dbName,
         readonly: false,
       }),
+    query: async (statement, values = []) => {
+      const result = await CapacitorSQLite.query({
+        database: dbName,
+        statement,
+        values,
+      });
+      return (result.values ?? []) as Array<Record<string, unknown>>;
+    },
+    executeSet: async (set, transaction = true) => {
+      if (set.length === 0) return;
+      await CapacitorSQLite.executeSet({
+        database: dbName,
+        set: set.map((entry) => ({
+          statement: entry.statement,
+          values: entry.values,
+        })),
+        transaction,
+      });
+    },
   };
-}
-
-/**
- * Migration hook for T4. Intentionally does nothing yet: the first schema
- * lands with the article/profile tables, and it must run inside a single bulk
- * transaction so cold start never freezes a low-end phone.
- */
-export async function runPendingMigrations(): Promise<{ applied: string[] }> {
-  if (!isNativeSqliteAvailable()) return { applied: [] };
-  return { applied: [] };
 }

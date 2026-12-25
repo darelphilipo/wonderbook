@@ -3,10 +3,12 @@
  *
  * Removes every `wonderbook.*` localStorage key and awaits the saved Notebook
  * drawing pages so no leftover page can re-award First Drawing after a reset.
- * Unrelated keys stay untouched.
+ * On Android it also clears the safe copy in SQLite so old progress never
+ * comes back (T4b). Unrelated keys stay untouched.
  */
 import { clearNotebookPages } from './notebookPages';
-import { removeItem, savedKeys } from './localStore';
+import { removeItem, savedCopyStorage, savedKeys } from './localStore';
+import { isNativeSqliteAvailable, openNativeDb } from './sqliteBridge';
 
 /**
  * Removes every locally saved WonderBook record. Clears saved drawings first
@@ -17,10 +19,38 @@ import { removeItem, savedKeys } from './localStore';
  */
 export async function clearAllWonderBookData(): Promise<boolean> {
   if (!(await clearNotebookPages())) return false;
+
+  let copyModule: typeof import('./savedCopy') | null = null;
+  if (isNativeSqliteAvailable()) {
+    try {
+      copyModule = await import('./savedCopy');
+      try {
+        copyModule.markCopyClearing(savedCopyStorage);
+      } catch {
+        // Still try to clear the copy even if the flag could not be written.
+      }
+    } catch {
+      copyModule = null;
+    }
+  }
+
   try {
     for (const key of savedKeys()) removeItem(key);
   } catch {
     return false;
   }
+
+  if (copyModule) {
+    try {
+      await copyModule.clearCopyAfterReset({
+        openDb: openNativeDb,
+        storage: savedCopyStorage,
+        timeoutMs: 3000,
+      });
+    } catch {
+      // SQLite problems never fail or block the reset; the flag stays for next start.
+    }
+  }
+
   return true;
 }

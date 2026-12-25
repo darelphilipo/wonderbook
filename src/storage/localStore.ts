@@ -59,3 +59,14 @@ export function onSavedChange(listener: SavedChangeListener): () => void {
     listeners.delete(listener);
   };
 }
+
+/**
+ * Adapter handed to the Android safe copy (T4b). Uses the same door and only
+ * lists `wonderbook.` keys, so the copy never misses or invents saved data.
+ */
+export const savedCopyStorage = {
+  getItem,
+  setItem,
+  removeItem,
+  keys: savedKeys,
+};
