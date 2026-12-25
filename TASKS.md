@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T10b-2 (Pick a Look):** Read `.autopilot/research/T10b.md` first. Part 2, plan already approved, do not ask for a plan. Do after T10b-1. One theme list in `src/content/themes.ts`, `theme` saved in preferences through `localStore.ts`, applied before the first paint, and a `Pick a look` row in My Trophies with Storybook (default) and Space, both free. Do not build, name or hint at any other theme. Tests on phone and tablet, with old saves and Extra large text.
 - [ ] **T10a (Sibling Profiles):** Do after T10b-2. Read `.autopilot/research/T10.md` first. Add local sibling profiles, 4 at most: kids switch on home, and Add, Edit and Delete stay locked in Parents' Corner. Each profile keeps its own reading level, theme, progress and Notebook. The progress already saved becomes the first profile, with nothing lost, and T-QA3 still passes. **Complexity Gate:** this changes saved data tables, so ask for a plan and split it there.
 - [ ] **T11 [research]:** Remaining Parents' Corner extras after T11a/T11b/T11c: **"Read Myself Only"** toggle (hides Read Aloud now that T5b-3a-2 has shipped), Profile Manager (after T10a). (The text credits moved to T11d.)
 - [ ] **T13b:** Wire native Google Play In-App Review prompt (**strictly triggered inside Parents' Corner behind the parental gate**, never in Kid Mode). **Complexity Gate:** native plugin install needs `bundle-plan-context.mjs`.
@@ -36,6 +35,7 @@
 
 ## Done
 
+- [x] **T10b-2:** Added Storybook/Space theme list, saved preferences theme with pre-paint apply and Pick a look row; phone/tablet tests pass.
 - [x] **T10b-1:** Applied Space theme tokens/patch, lifted colored text, fixed fav count and voice contrast, and added real-pixel Space tests on phone/tablet; checks pass.
 - [x] **T5b-3b:** Added 56px Read this part buttons beside each section heading with pause/resume, single-player coordination, quiet finish and Back stop; tests pass.
 - [x] **T5b-3a-3:** Saved Read Aloud speed/voice settings and Parents' Corner panel; Sound Lab says animal names first, never in Guess; tests pass.

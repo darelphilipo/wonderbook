@@ -5,6 +5,11 @@
     "backHint": "Press Back again to leave",
     "closeOverlay": "Close"
   },
+  "themes": {
+    "pick": "Pick a look",
+    "storybook": "Storybook",
+    "space": "Space"
+  },
   "sound": {
     "label": "Sound"
   },

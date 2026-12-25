@@ -5,6 +5,7 @@
  * wiping a family's chosen reading level or text size. Every access is guarded
  * because private-mode WebViews can throw on localStorage.
  */
+import { DEFAULT_THEME, isThemeId, type ThemeId } from '../content/themes';
 import { getItem, setItem } from './localStore';
 const STORAGE_KEY = 'wonderbook.preferences.v1';
 
@@ -21,12 +22,14 @@ export type Preferences = {
   readingLevel: ReadingLevel;
   textSize: TextSize;
   setupComplete: boolean;
+  theme: ThemeId;
 };
 
 export const DEFAULT_PREFERENCES: Preferences = {
   readingLevel: 'explorer',
   textSize: 'regular',
   setupComplete: false,
+  theme: DEFAULT_THEME,
 };
 
 function isReadingLevel(value: unknown): value is ReadingLevel {
@@ -61,6 +64,7 @@ export function loadPreferences(): Preferences {
         ? parsed.textSize
         : DEFAULT_PREFERENCES.textSize,
       setupComplete: parsed.setupComplete === true,
+      theme: isThemeId(parsed.theme) ? parsed.theme : DEFAULT_THEME,
     };
   } catch {
     return { ...DEFAULT_PREFERENCES };

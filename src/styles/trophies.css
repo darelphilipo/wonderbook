@@ -374,14 +374,20 @@
 /* T-POLISH6: Days Old now lives at the top of My Trophies. */
 .trophies__about {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 10px;
-  padding: 7px 8px 7px 14px;
+  padding: 10px 12px 12px 14px;
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
   box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.trophies__about-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .trophies__about-label {
@@ -413,6 +419,122 @@
 .trophies__days-old:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 2px;
+}
+
+/* T10b-2: Pick a look sits inside All about me, two free themes, no pop-up. */
+.trophies__look {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-card);
+}
+
+.trophies__look-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 10px;
+}
+
+.trophies__look-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 10px 8px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: 0 4px 0 var(--lip-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 160ms ease;
+}
+
+.trophies__look-option:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.trophies__look-option:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.trophies__look-option[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  box-shadow:
+    0 4px 0 var(--lip-card),
+    0 0 0 3px var(--accent-gold);
+}
+
+.trophies__look-option[aria-pressed='true']:active {
+  box-shadow:
+    0 1px 0 var(--lip-card),
+    0 0 0 3px var(--accent-gold);
+}
+
+.trophies__look-preview {
+  display: block;
+  width: 100%;
+  max-width: 96px;
+  height: 48px;
+  border: 2px solid var(--look-header);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--look-header), var(--look-header)) top / 100% 12px
+      no-repeat,
+    radial-gradient(circle, var(--look-gold) 0 7px, transparent 7.5px) 88% 80% /
+      14px 14px no-repeat,
+    linear-gradient(var(--look-card), var(--look-card)) 14% 55% / 58% 40%
+      no-repeat,
+    var(--look-canvas);
+}
+
+.trophies__look-preview[data-theme-preview='storybook'] {
+  --look-canvas: var(--look-storybook-canvas);
+  --look-card: var(--look-storybook-card);
+  --look-header: var(--look-storybook-header);
+  --look-gold: var(--look-storybook-gold);
+}
+
+.trophies__look-preview[data-theme-preview='space'] {
+  --look-canvas: var(--look-space-canvas);
+  --look-card: var(--look-space-card);
+  --look-header: var(--look-space-header);
+  --look-gold: var(--look-space-gold);
+}
+
+.trophies__look-name {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.trophies__look-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+}
+
+.trophies__look-check svg {
+  width: 24px;
+  height: 24px;
 }
 
 .trophies__layout {
@@ -728,12 +850,11 @@
 .level-card__number {
   position: relative;
   z-index: 1;
-  color: var(--ink-on-jewel);
+  color: var(--ink-on-gold);
   font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .level-card__body {

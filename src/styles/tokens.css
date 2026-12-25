@@ -40,6 +40,16 @@
   --paper-well: #fffdf7;
   --stamp-ring: #d99b26;
 
+  /* T10b-2: My Trophies theme previews always show each look's own colors. */
+  --look-storybook-canvas: #faf3e0;
+  --look-storybook-card: #fffdf7;
+  --look-storybook-header: #2c221e;
+  --look-storybook-gold: #d99b26;
+  --look-space-canvas: #0d1b38;
+  --look-space-card: #132448;
+  --look-space-header: #081124;
+  --look-space-gold: #fbbf24;
+
   /* Keep older aliases pointing at the same palette */
   --parchment: var(--surface-card);
   --parchment-raised: var(--surface-raised);

@@ -40,7 +40,7 @@ import {
   hasBlockingOverlay,
   subscribeOverlayChange,
 } from './components/Modal';
-import { MyTrophies, type TrophyTarget } from './components/MyTrophies';
+import type { TrophyTarget } from './components/MyTrophies';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { TabBar } from './components/TabBar';
@@ -61,6 +61,7 @@ import {
   loadLevelState,
   markLevelCelebrated,
 } from './storage/levels';
+import { applyTheme, type ThemeId } from './content/themes';
 import {
   DEFAULT_PREFERENCES,
   applyTextSize,
@@ -99,6 +100,13 @@ const loadTop10 = () =>
     default: module.Top10,
   }));
 const Top10 = lazy(loadTop10);
+
+// T10b-2: My Trophies (with the theme picker) loads when the kid opens it.
+const loadMyTrophies = () =>
+  import('./components/MyTrophies').then((module) => ({
+    default: module.MyTrophies,
+  }));
+const MyTrophies = lazy(loadMyTrophies);
 
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
@@ -527,6 +535,21 @@ export default function App() {
     applyTextSize(preferences.textSize);
   }, [preferences.textSize]);
 
+  // T10b-2: a theme picked in My Trophies repaints the whole app at once.
+  useEffect(() => {
+    applyTheme(preferences.theme);
+  }, [preferences.theme]);
+
+  const changeTheme = useCallback(
+    (theme: ThemeId) => {
+      if (theme === preferences.theme) return;
+      const next: Preferences = { ...preferences, theme };
+      savePreferences(next);
+      setPreferences(next);
+    },
+    [preferences],
+  );
+
   // Same for the global mute switch: <html data-sound="on|off">.
   useEffect(() => {
     applySoundMuted(soundMuted);
@@ -649,11 +672,17 @@ export default function App() {
       <TabBar activeTab={tabId} onChange={changeTab} repaint={barRepaint} />
 
       {trophiesOpen && (
-        <MyTrophies
-          onClose={closeTrophies}
-          onOpenTarget={openTrophyTarget}
-          onOpenStory={openTrophyStory}
-        />
+        <ErrorBoundary variant="part">
+          <Suspense fallback={null}>
+            <MyTrophies
+              onClose={closeTrophies}
+              onOpenTarget={openTrophyTarget}
+              onOpenStory={openTrophyStory}
+              theme={preferences.theme}
+              onThemeChange={changeTheme}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {parentsOpen && (
         <ParentsGate

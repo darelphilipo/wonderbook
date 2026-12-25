@@ -10,6 +10,7 @@ import {
   CalendarCheck,
   CalendarDots,
   CastleTurret,
+  CheckCircle,
   Compass,
   Crown,
   Footprints,
@@ -34,6 +35,7 @@ import {
   type ProgressReport,
 } from '../content/progress';
 import { shelfColorStyle } from '../content/shelves';
+import { THEMES, type ThemeId } from '../content/themes';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -162,10 +164,14 @@ export function MyTrophies({
   onClose,
   onOpenTarget,
   onOpenStory,
+  theme,
+  onThemeChange,
 }: {
   onClose: () => void;
   onOpenTarget: (target: TrophyTarget) => void;
   onOpenStory: (storyId: string) => void;
+  theme: ThemeId;
+  onThemeChange: (theme: ThemeId) => void;
 }) {
   const [report, setReport] = useState<ProgressReport | null>(null);
   const [level, setLevel] = useState<LevelProgress | null>(null);
@@ -321,23 +327,72 @@ export function MyTrophies({
           data-trophies-about
           aria-labelledby="trophies-about-label"
         >
-          <p className="trophies__about-label" id="trophies-about-label">
-            {copy.trophies.allAboutMe}
-          </p>
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost trophies__days-old"
-            data-days-old-open
-            aria-haspopup="dialog"
-            onClick={() => {
-              playSound('tap');
-              void hapticTap();
-              setDaysOldOpen(true);
-            }}
+          <div className="trophies__about-head">
+            <p className="trophies__about-label" id="trophies-about-label">
+              {copy.trophies.allAboutMe}
+            </p>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost trophies__days-old"
+              data-days-old-open
+              aria-haspopup="dialog"
+              onClick={() => {
+                playSound('tap');
+                void hapticTap();
+                setDaysOldOpen(true);
+              }}
+            >
+              <Cake weight="duotone" aria-hidden="true" focusable="false" />
+              <span>{copy.daysOld.open}</span>
+            </button>
+          </div>
+          <div
+            className="trophies__look"
+            data-theme-picker
+            role="group"
+            aria-labelledby="trophies-look-label"
           >
-            <Cake weight="duotone" aria-hidden="true" focusable="false" />
-            <span>{copy.daysOld.open}</span>
-          </button>
+            <p className="trophies__about-label" id="trophies-look-label">
+              {copy.themes.pick}
+            </p>
+            <div className="trophies__look-options">
+              {THEMES.map((entry) => {
+                const picked = theme === entry.id;
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    className="trophies__look-option"
+                    data-theme-option={entry.id}
+                    aria-pressed={picked}
+                    onClick={() => {
+                      playSound('tap');
+                      void hapticTap();
+                      onThemeChange(entry.id);
+                    }}
+                  >
+                    <span
+                      className="trophies__look-preview"
+                      data-theme-preview={entry.id}
+                      aria-hidden="true"
+                    />
+                    <span className="trophies__look-name">
+                      {copy.themes[entry.nameKey]}
+                    </span>
+                    {picked && (
+                      <span
+                        className="trophies__look-check"
+                        data-theme-check={entry.id}
+                        aria-hidden="true"
+                      >
+                        <CheckCircle weight="fill" focusable="false" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
         {failed ? (

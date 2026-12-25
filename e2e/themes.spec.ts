@@ -1,6 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
-import { copy, seedKidMode } from './helpers';
+import {
+  copy,
+  reloadSettled,
+  seedKidMode,
+  SETUP_KEY,
+  unlockParents,
+} from './helpers';
 
 /**
  * T10b-1: real-pixel contrast check for the Space theme.
@@ -410,6 +416,48 @@ async function expectSpaceContrast(page: Page, screen: string): Promise<void> {
   ).toEqual([]);
 }
 
+/** Exact canvas bitmap fingerprint so two paints can be compared. */
+async function canvasSignature(page: Page): Promise<string> {
+  return page.locator('[data-notebook-canvas]').evaluate((node) => {
+    const canvas = node as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let hash = 2166136261;
+    for (let i = 0; i < data.length; i += 1) {
+      hash ^= data[i];
+      hash = Math.imul(hash, 16777619);
+    }
+    return `${canvas.width}x${canvas.height}:${hash >>> 0}`;
+  });
+}
+
+/** How far the stamp at the center differs from the paper corner. */
+async function stampDifference(page: Page): Promise<number> {
+  return page.locator('[data-notebook-canvas]').evaluate((node) => {
+    const canvas = node as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return 0;
+    const pixel = (nx: number, ny: number) =>
+      ctx.getImageData(
+        Math.round((canvas.width - 1) * nx),
+        Math.round((canvas.height - 1) * ny),
+        1,
+        1,
+      ).data;
+    const paper = pixel(0.02, 0.02);
+    const stamp = pixel(0.5, 0.5);
+    return (
+      Math.abs(paper[0] - stamp[0]) +
+      Math.abs(paper[1] - stamp[1]) +
+      Math.abs(paper[2] - stamp[2])
+    );
+  });
+}
+
+const themeColorMeta = (page: Page) =>
+  page.locator('meta[name="theme-color"]').getAttribute('content');
+
 test.describe('WonderBook themes (T10b)', () => {
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
@@ -494,5 +542,334 @@ test.describe('WonderBook themes (T10b)', () => {
     await topCards.first().scrollIntoViewIfNeeded();
     await expect(topCards.first()).toBeVisible();
     await expectSpaceContrast(page, 'Top 10 cards');
+  });
+
+  test('Pick a look switches the app at once, saves, and keeps Space after reload and text size change', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
+    expect(await themeColorMeta(page)).toBe('#FAF3E0');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible();
+    const about = panel.locator('[data-trophies-about]');
+    const picker = about.locator('[data-theme-picker]');
+    await expect(picker).toBeVisible();
+    await expect(picker).toContainText(copy.themes.pick);
+    const storybook = picker.locator('[data-theme-option="storybook"]');
+    const space = picker.locator('[data-theme-option="space"]');
+    await expect(storybook).toContainText(copy.themes.storybook);
+    await expect(space).toContainText(copy.themes.space);
+    for (const option of [storybook, space]) {
+      const box = await option.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      await expect(option.locator('[data-theme-preview]')).toBeVisible();
+    }
+    await expect(storybook).toHaveAttribute('aria-pressed', 'true');
+    await expect(space).toHaveAttribute('aria-pressed', 'false');
+    await expect(storybook.locator('[data-theme-check]')).toBeVisible();
+    await expect(space.locator('[data-theme-check]')).toHaveCount(0);
+
+    // Each preview shows its own colors, never the active theme's.
+    const previewColors = () =>
+      picker
+        .locator('[data-theme-preview]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => getComputedStyle(node).backgroundColor),
+        );
+    expect(await previewColors()).toEqual([
+      'rgb(250, 243, 224)',
+      'rgb(13, 27, 56)',
+    ]);
+    await expectSpaceContrast(page, 'My Trophies Storybook');
+
+    await space.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await expect(space).toHaveAttribute('aria-pressed', 'true');
+    await expect(storybook).toHaveAttribute('aria-pressed', 'false');
+    await expect(space.locator('[data-theme-check]')).toBeVisible();
+    await expect(storybook.locator('[data-theme-check]')).toHaveCount(0);
+    expect(await themeColorMeta(page)).toBe('#0D1B38');
+    await expect(page.locator('body')).toHaveCSS(
+      'background-color',
+      'rgb(13, 27, 56)',
+    );
+    expect(await previewColors()).toEqual([
+      'rgb(250, 243, 224)',
+      'rgb(13, 27, 56)',
+    ]);
+    await expectSpaceContrast(page, 'My Trophies Space');
+
+    const savedAfterPick = await page.evaluate(
+      (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}'),
+      SETUP_KEY,
+    );
+    expect(savedAfterPick).toMatchObject({
+      readingLevel: 'explorer',
+      setupComplete: true,
+      theme: 'space',
+    });
+
+    // Back closes My Trophies without undoing the picked look.
+    await page.goBack();
+    await expect(panel).toBeHidden();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+
+    // A cold start keeps Space with no flash of the default theme.
+    await reloadSettled(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    expect(await themeColorMeta(page)).toBe('#0D1B38');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Changing text size in Parents' Corner keeps Space.
+    const dialog = await unlockParents(page);
+    await dialog
+      .locator('[data-parents-prefs]')
+      .locator('.setup__size[data-size="large"]')
+      .click();
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await dialog.locator('[data-parents-back]').click();
+    await expect(dialog).toBeHidden();
+    const savedAfterText = await page.evaluate(
+      (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}'),
+      SETUP_KEY,
+    );
+    expect(savedAfterText).toMatchObject({
+      textSize: 'large',
+      theme: 'space',
+    });
+    await reloadSettled(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
+  });
+
+  test('old preferences without a theme open as Storybook with nothing lost', async ({
+    page,
+  }) => {
+    const oldPreferences = JSON.stringify({
+      readingLevel: 'scholar',
+      textSize: 'large',
+      setupComplete: true,
+    });
+    await page.addInitScript(
+      ({ key, prefs }) => {
+        window.localStorage.setItem(key, prefs);
+        window.localStorage.setItem(
+          'wonderbook.favorites.v1',
+          JSON.stringify(['blue-whale']),
+        );
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(['blue-whale']),
+        );
+      },
+      { key: SETUP_KEY, prefs: oldPreferences },
+    );
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
+    expect(await themeColorMeta(page)).toBe('#FAF3E0');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
+    await expect(page.locator('.shelf__fav-count').first()).toHaveText('1');
+
+    await page.locator('[data-trophies-trigger]').click();
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-trophies-stamps-count]')).toHaveText(
+      /^1 of \d+ stamps$/,
+    );
+    const picker = panel.locator('[data-theme-picker]');
+    await expect(
+      picker.locator('[data-theme-option="storybook"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      picker.locator('[data-theme-option="space"]'),
+    ).toHaveAttribute('aria-pressed', 'false');
+    await page.goBack();
+    await expect(panel).toBeHidden();
+
+    // Saved choices and progress are still there, and opening the app did
+    // not rewrite the old preferences record.
+    const dialog = await unlockParents(page);
+    const prefs = dialog.locator('[data-parents-prefs]');
+    await expect(
+      prefs.locator('.setup__level[data-level="scholar"]'),
+    ).toHaveAttribute('data-selected', 'true');
+    await expect(prefs.locator('.setup__size[data-size="large"]')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+    await dialog.locator('[data-parents-back]').click();
+    await expect(dialog).toBeHidden();
+    const stored = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(JSON.parse(stored ?? '{}')).toEqual({
+      readingLevel: 'scholar',
+      textSize: 'large',
+      setupComplete: true,
+    });
+  });
+
+  test('Pick a look row fits at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript((key) => {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    }, SETUP_KEY);
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+    }
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge');
+    await page.locator('[data-trophies-trigger]').click();
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible();
+    const picker = panel.locator('[data-theme-picker]');
+    await expect(picker).toBeVisible();
+    await picker.scrollIntoViewIfNeeded();
+    const metrics = await picker.evaluate((node) => {
+      const panelEl = node.closest('[data-trophies-panel]');
+      const rectOf = (el: Element | null) =>
+        el ? el.getBoundingClientRect() : null;
+      const pickerRect = node.getBoundingClientRect();
+      const label = node.querySelector('.trophies__about-label');
+      const labelRect = rectOf(label);
+      return {
+        pickerLeft: pickerRect.left,
+        pickerRight: pickerRect.right,
+        pickerScrollWidth: node.scrollWidth,
+        pickerClientWidth: node.clientWidth,
+        panelScrollWidth: panelEl?.scrollWidth ?? 0,
+        panelClientWidth: panelEl?.clientWidth ?? 0,
+        labelScrollWidth: label?.scrollWidth ?? 0,
+        labelClientWidth: label?.clientWidth ?? 0,
+        labelLeft: labelRect?.left ?? 0,
+        labelRight: labelRect?.right ?? 0,
+        options: Array.from(
+          node.querySelectorAll('[data-theme-option]'),
+        ).map((option) => {
+          const rect = option.getBoundingClientRect();
+          const name = option.querySelector('.trophies__look-name');
+          const preview = option.querySelector('[data-theme-preview]');
+          const previewRect = rectOf(preview);
+          return {
+            left: rect.left,
+            right: rect.right,
+            width: rect.width,
+            height: rect.height,
+            nameScrollWidth: name?.scrollWidth ?? 0,
+            nameClientWidth: name?.clientWidth ?? 0,
+            previewWidth: previewRect?.width ?? 0,
+            previewInside:
+              Boolean(previewRect) &&
+              previewRect!.left >= rect.left - 1 &&
+              previewRect!.right <= rect.right + 1,
+          };
+        }),
+      };
+    });
+    expect(metrics.pickerScrollWidth).toBeLessThanOrEqual(
+      metrics.pickerClientWidth + 1,
+    );
+    expect(metrics.panelScrollWidth).toBeLessThanOrEqual(
+      metrics.panelClientWidth + 1,
+    );
+    expect(metrics.labelScrollWidth).toBeLessThanOrEqual(
+      metrics.labelClientWidth + 1,
+    );
+    expect(metrics.labelLeft).toBeGreaterThanOrEqual(metrics.pickerLeft - 1);
+    expect(metrics.labelRight).toBeLessThanOrEqual(metrics.pickerRight + 1);
+    expect(metrics.options).toHaveLength(2);
+    for (const option of metrics.options) {
+      expect(option.width).toBeGreaterThanOrEqual(56);
+      expect(option.height).toBeGreaterThanOrEqual(56);
+      expect(option.left).toBeGreaterThanOrEqual(metrics.pickerLeft - 1);
+      expect(option.right).toBeLessThanOrEqual(metrics.pickerRight + 1);
+      expect(option.nameScrollWidth).toBeLessThanOrEqual(
+        option.nameClientWidth + 1,
+      );
+      expect(option.previewWidth).toBeGreaterThan(0);
+      expect(option.previewInside).toBe(true);
+    }
+    expect(metrics.options[1].left).toBeGreaterThanOrEqual(
+      metrics.options[0].right - 1,
+    );
+  });
+
+  test('a stamp drawn in Space keeps the same ring colors as in Storybook', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {},
+          celebrated: ['first-drawing', 'first-card'],
+        }),
+      );
+    });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    await page.locator('[data-notebook-stamps]').click();
+    const stampPicker = page.locator('[data-notebook-stamps-panel]');
+    await expect(stampPicker).toBeVisible();
+    await page.locator('[data-notebook-stamp-pick="blue-whale"]').click();
+    await expect(stampPicker).toBeHidden();
+    const canvas = page.locator('[data-notebook-canvas]');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click(
+      box!.x + box!.width * 0.5,
+      box!.y + box!.height * 0.5,
+    );
+    await expect(page.locator('[data-notebook-status]')).toHaveAttribute(
+      'data-notebook-status',
+      'saved',
+    );
+    await expect.poll(() => stampDifference(page)).toBeGreaterThan(12);
+    const storybookPaint = await canvasSignature(page);
+
+    // Switch to Space, leave My Trophies with Back, then reload and redraw.
+    await page.locator('[data-trophies-trigger]').click();
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await trophies.locator('[data-theme-option="space"]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await reloadSettled(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+
+    await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '1',
+    );
+    await expect.poll(() => stampDifference(page)).toBeGreaterThan(12);
+    expect(await canvasSignature(page)).toBe(storybookPaint);
   });
 });

@@ -17,6 +17,8 @@ import './styles/notebook.css';
 import './styles/trophies.css';
 import './styles/parents.css';
 import { onSavedChange, savedCopyStorage } from './storage/localStore';
+import { loadPreferences } from './storage/preferences';
+import { applyTheme } from './content/themes';
 import {
   notebookCopyPages,
   onNotebookPageChange,
@@ -44,6 +46,9 @@ type CopyEngineLike = {
 function renderApp(): void {
   if (rendered) return;
   rendered = true;
+  // T10b-2: paint the saved theme before the first React render, so Kid Mode
+  // never flashes parchment before Space has a chance to load.
+  applyTheme(loadPreferences().theme);
   createRoot(rootElement).render(
     <ErrorBoundary variant="app">
       <App />
