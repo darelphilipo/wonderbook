@@ -336,6 +336,7 @@ export default function App() {
     setReadersOpen(true);
   }, []);
   const closeReaders = useCallback(() => setReadersOpen(false), []);
+  const refreshReaders = useCallback(() => setReaderList(loadProfiles()), []);
 
   const openTrophies = useCallback(() => {
     playSound('tap');
@@ -720,10 +721,13 @@ export default function App() {
           soundMuted={soundMuted}
           screenLimit={readingTime.limitMinutes}
           usedSeconds={readingTime.usedSeconds}
+          profiles={readerList.profiles}
+          activeId={readerList.active}
           onPreferencesChange={updatePreferences}
           onSoundMutedChange={changeSoundMuted}
           onScreenLimitChange={readingTime.setLimitMinutes}
           onLocalReset={resetLocalData}
+          onProfilesChange={refreshReaders}
         />
       )}
 

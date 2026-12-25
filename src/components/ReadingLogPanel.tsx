@@ -20,7 +20,7 @@ type ParentsSummary = {
 };
 
 /** Seven-day reading log with the read-only progress summary (T-ARCH3c). */
-export function ReadingLogPanel() {
+export function ReadingLogPanel({ readerName }: { readerName?: string }) {
   const [summary, setSummary] = useState<ParentsSummary | null>(null);
 
   const logDays = useMemo(() => readingLogLastDays(7), []);
@@ -60,7 +60,9 @@ export function ReadingLogPanel() {
       aria-labelledby="parents-log-title"
     >
       <h3 className="parents-log__title" id="parents-log-title">
-        {copy.parents.readingLogTitle}
+        {readerName
+          ? format(copy.readers.logTitle, { name: readerName })
+          : copy.parents.readingLogTitle}
       </h3>
       <p className="parents-log__body">{copy.parents.readingLogBody}</p>
       <p className="parents-log__today" data-parents-log-today>

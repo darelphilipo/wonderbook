@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T10a-3 (Readers in Parents' Corner):** Do after T10a-2. Read `.autopilot/research/T10.md` first and build Part 3 only: Add, Edit and Delete readers behind the gate, 4 at most. The plan is approved, also above 5 files.
 - [ ] **T11 [research]:** Remaining Parents' Corner extras after T11a/T11b/T11c: **"Read Myself Only"** toggle (hides Read Aloud now that T5b-3a-2 has shipped). (The Profile Manager is T10a-3.) (The text credits moved to T11d.)
 - [ ] **T13b:** Wire native Google Play In-App Review prompt (**strictly triggered inside Parents' Corner behind the parental gate**, never in Kid Mode). **Complexity Gate:** native plugin install needs `bundle-plan-context.mjs`.
 - [ ] **T15 [research]:** Build **Interactive Solar System Orrery** (Space Pack centerpiece, 100% offline SVG/Canvas): animated orbiting planets with Play/Pause and speed toggle; tapping any planet opens its NASA photo, structured stats (e.g. Earths-inside scale), and full WonderBook story (Phone + Tablet). Load this screen with `React.lazy` so it stays out of the main JS file.
@@ -35,6 +34,7 @@
 
 ## Done
 
+- [x] **T10a-3:** Parents' Corner Readers panel adds, edits and deletes up to 4 readers with two-tap delete, active-reader guard and reader-named settings/log; phone/tablet tests pass.
 - [x] **T10a-2:** With 2+ readers the header book becomes the reader's picture and opens a Back-aware "Who is reading?" pop-up that reloads onto their own look, text size and saved work; tests pass.
 - [x] **T10a-1:** Each reader has separate progress, settings and drawings; the first one keeps all old data. Storage only, no screen yet.
 - [x] **T10b-2:** Added Storybook/Space theme list, saved preferences theme with pre-paint apply and Pick a look row; phone/tablet tests pass.

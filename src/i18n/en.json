@@ -15,7 +15,53 @@
     "change": "Reader: {name}. Change reader",
     "title": "Who is reading?",
     "readingNow": "Reading now",
-    "switchFailed": "That did not work. Try again."
+    "switchFailed": "That did not work. Try again.",
+    "sectionTitle": "Readers",
+    "sectionBody": "Add up to four readers. Each one keeps their own reading level, progress and drawings.",
+    "addButton": "Add reader",
+    "maxReached": "4 readers is the most.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "editNamed": "Edit {name}",
+    "deleteNamed": "Delete {name}",
+    "addTitle": "Add reader",
+    "editTitle": "Edit reader",
+    "nameLabel": "Nickname",
+    "nameHint": "A nickname is best. It stays on this device.",
+    "pictureLabel": "Picture",
+    "pictures": {
+      "paw": "Paw",
+      "rocket": "Rocket",
+      "fish": "Fish",
+      "butterfly": "Butterfly",
+      "leaf": "Leaf",
+      "planet": "Planet",
+      "bird": "Bird",
+      "bug": "Bug"
+    },
+    "taken": "Taken",
+    "saveButton": "Save reader",
+    "cancelButton": "Cancel",
+    "saveError": "Could not save the reader right now.",
+    "deletePrompt": "Delete {name}?",
+    "deleteIntro": "This deletes all of this reader's saved work:",
+    "deleteItems": [
+      "Finished stories",
+      "Stars",
+      "Badges",
+      "Hearts",
+      "Drawings",
+      "Fact cards",
+      "Reading log"
+    ],
+    "deleteWarning": "This cannot be undone.",
+    "deleteConfirm": "Yes, delete reader",
+    "deleteError": "Could not delete the reader right now.",
+    "deleteBlocked": "Reading now. Change reader first to delete.",
+    "settingsFor": "These settings are for {name}.",
+    "logTitle": "Daily Reading Log: {name}",
+    "resetBodyMany": "Delete all readers and all saved stories, favorites, drawings, fact cards and grown-up settings from this device.",
+    "resetConfirmMany": "Delete all readers and all saved data on this device? This cannot be undone."
   },
   "sound": {
     "label": "Sound"
@@ -752,6 +798,7 @@
     "privacyPoints": [
       "WonderBook collects no personal data. There are no accounts, no ads and no tracking.",
       "Reading level, text size, favorites, drawings, fact cards, the reading log and the screen-time timer stay on this device only.",
+      "Reader nicknames stay on this device only.",
       "Kid Mode has no sign in, no buy buttons and no links to other sites.",
       "Reset local data in this area deletes every saved WonderBook record on this device.",
       "Story text is written for WonderBook. Photos are CC0, Public Domain, CC BY or CC BY-SA. Photo credits are listed above."

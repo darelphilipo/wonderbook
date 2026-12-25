@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { format } from '../src/i18n';
-import { copy, reloadSettled, seedKidMode } from './helpers';
+import { copy, reloadSettled, seedKidMode, unlockParents } from './helpers';
 
 /**
  * T10a-2: a device with 2 or more readers switches with one tap from the
@@ -526,5 +526,346 @@ test('the reader button keeps WonderBook in place at 345 and 360', async ({
       expect(Math.abs(after.name.left - before.name.left)).toBeLessThan(0.5);
       expect(after.name.right).toBeLessThanOrEqual(after.actions.left);
     }
+  }
+});
+
+test("readers stay out of Kid Mode and open first behind the gate", async ({
+  page,
+}) => {
+  await expect(page.locator('[data-parents-readers]')).toHaveCount(0);
+  await expect(page.locator('[data-readers-add]')).toHaveCount(0);
+
+  const dialog = await unlockParents(page);
+  const panel = page.locator('[data-parents-readers]');
+  await expect(panel).toBeVisible();
+  const beforePrefs = await panel.evaluate((node) => {
+    const prefs = document.querySelector('[data-parents-prefs]');
+    if (!prefs) return false;
+    return Boolean(
+      node.compareDocumentPosition(prefs) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+  expect(beforePrefs).toBe(true);
+
+  const row = panel.locator('[data-reader-row="p1"]');
+  await expect(panel.locator('[data-reader-row]')).toHaveCount(1);
+  await expect(row).toContainText('Reader 1');
+  await expect(row).toHaveAttribute('data-reader-picture', 'paw');
+  await expect(panel.locator('[data-reader-edit="p1"]')).toBeVisible();
+  await expect(panel.locator('[data-reader-delete="p1"]')).toHaveCount(0);
+  await expect(panel.locator('[data-reader-delete-blocked]')).toHaveText(
+    copy.readers.deleteBlocked,
+  );
+  await expect(panel.locator('[data-readers-add]')).toBeVisible();
+  await expect(page.locator('[data-parents-settings-for]')).toHaveCount(0);
+
+  await page.goBack();
+  await expect(dialog).toBeHidden();
+});
+
+test('add, edit and delete readers updates the header at once', async ({
+  page,
+}) => {
+  await expect(page.locator('[data-reader-switch]')).toHaveCount(0);
+  const dialog = await unlockParents(page);
+  const panel = page.locator('[data-parents-readers]');
+  await expect(panel).toBeVisible();
+
+  // Add with a nickname, picture and reading level.
+  await panel.locator('[data-readers-add]').click();
+  const addForm = panel.locator('[data-reader-form="add"]');
+  await expect(addForm).toBeVisible();
+  const saveButton = addForm.locator('[data-reader-form-save]');
+  await expect(saveButton).toBeEnabled();
+  await addForm.locator('[data-reader-name-input]').fill('Mia');
+  await addForm.locator('[data-reader-picture-option="fish"]').click();
+  await addForm.locator('.setup__level[data-level="scholar"]').click();
+  await saveButton.click();
+  await expect(addForm).toHaveCount(0);
+
+  const row = panel.locator('[data-reader-row="p2"]');
+  await expect(row).toBeVisible();
+  await expect(row).toContainText('Mia');
+  await expect(row).toHaveAttribute('data-reader-picture', 'fish');
+  const added = await profiles(page, (api) => api.loadProfiles());
+  expect(added.profiles.find((reader) => reader.id === 'p2')).toEqual({
+    id: 'p2',
+    name: 'Mia',
+    avatar: 'fish',
+  });
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(
+          window.localStorage.getItem('wonderbook.p2.preferences.v1') ?? 'null',
+        )?.readingLevel,
+    ),
+  ).toBe('scholar');
+
+  // The header switch shows at once, and two-reader copy appears.
+  const trigger = page.locator('[data-reader-switch]');
+  await expect(trigger).toBeVisible();
+  await expect(trigger).toHaveAttribute('data-reader-picture', 'paw');
+  await expect(page.locator('[data-parents-settings-for]')).toHaveText(
+    format(copy.readers.settingsFor, { name: 'Reader 1' }),
+  );
+  await expect(page.locator('#parents-log-title')).toHaveText(
+    format(copy.readers.logTitle, { name: 'Reader 1' }),
+  );
+
+  // Edit changes nickname and picture only. Leaving without saving changes nothing.
+  await panel.locator('[data-reader-edit="p2"]').click();
+  const editForm = panel.locator('[data-reader-form="edit"]');
+  await expect(editForm).toBeVisible();
+  await expect(editForm.locator('input[type="radio"]')).toHaveCount(0);
+  await expect(
+    editForm.locator('[data-reader-picture-option="fish"]'),
+  ).toHaveAttribute('data-selected', 'true');
+  const taken = editForm.locator('[data-reader-picture-option="paw"]');
+  await expect(taken).toBeDisabled();
+  await expect(taken).toContainText(copy.readers.taken);
+  await expect(
+    editForm.locator('[data-reader-picture-option="fish"]'),
+  ).toBeEnabled();
+  await editForm.locator('[data-reader-name-input]').fill('Zoe');
+  await editForm.locator('[data-reader-form-cancel]').click();
+  await expect(editForm).toHaveCount(0);
+  await expect(row).toContainText('Mia');
+  await expect(row).toHaveAttribute('data-reader-picture', 'fish');
+
+  await panel.locator('[data-reader-edit="p2"]').click();
+  await editForm.locator('[data-reader-name-input]').fill('Leo');
+  await editForm.locator('[data-reader-picture-option="rocket"]').click();
+  await editForm.locator('[data-reader-form-save]').click();
+  await expect(editForm).toHaveCount(0);
+  await expect(row).toContainText('Leo');
+  await expect(row).toHaveAttribute('data-reader-picture', 'rocket');
+  expect(
+    (await profiles(page, (api) => api.loadProfiles())).profiles[1],
+  ).toEqual({ id: 'p2', name: 'Leo', avatar: 'rocket' });
+
+  // Delete takes two taps and lists what goes.
+  await panel.locator('[data-reader-delete="p2"]').click();
+  const confirm = panel.locator('[data-reader-delete-confirm="p2"]');
+  await expect(confirm).toBeVisible();
+  await expect(confirm).toContainText(
+    format(copy.readers.deletePrompt, { name: 'Leo' }),
+  );
+  await expect(confirm).toContainText(copy.readers.deleteIntro);
+  for (const item of copy.readers.deleteItems) {
+    await expect(confirm).toContainText(item);
+  }
+  await expect(confirm).toContainText(copy.readers.deleteWarning);
+  expect(
+    (await profiles(page, (api) => api.loadProfiles())).profiles,
+  ).toHaveLength(2);
+  await confirm.locator('[data-reader-delete-cancel]').click();
+  await expect(confirm).toHaveCount(0);
+  await expect(row).toBeVisible();
+
+  await panel.locator('[data-reader-delete="p2"]').click();
+  await confirm.locator('[data-reader-delete-confirm-button]').click();
+  await expect(panel.locator('[data-reader-row="p2"]')).toHaveCount(0);
+  await expect(page.locator('[data-reader-switch]')).toHaveCount(0);
+  expect(
+    (await profiles(page, (api) => api.loadProfiles())).profiles.map(
+      (reader) => reader.id,
+    ),
+  ).toEqual(['p1']);
+  await expect(page.locator('[data-parents-settings-for]')).toHaveCount(0);
+  await expect(page.locator('#parents-log-title')).toHaveText(
+    copy.parents.readingLogTitle,
+  );
+
+  await page.goBack();
+  await expect(dialog).toBeHidden();
+});
+
+test('four readers is the most and rows stay editable', async ({ page }) => {
+  await profiles(page, (api) => {
+    api.addProfile('Leo', 'rocket', 'explorer');
+    api.addProfile('Sam', 'fish', 'scholar');
+    api.addProfile('Ann', 'leaf', 'explorer');
+  });
+  await reloadSettled(page);
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await unlockParents(page);
+
+  const panel = page.locator('[data-parents-readers]');
+  await expect(panel.locator('[data-reader-row]')).toHaveCount(4);
+  await expect(panel.locator('[data-readers-add]')).toHaveCount(0);
+  await expect(panel.locator('[data-readers-max]')).toHaveText(
+    copy.readers.maxReached,
+  );
+  for (const id of ['p1', 'p2', 'p3', 'p4']) {
+    await expect(panel.locator(`[data-reader-edit="${id}"]`)).toBeVisible();
+  }
+  await expect(panel.locator('[data-reader-delete="p1"]')).toHaveCount(0);
+  await expect(panel.locator('[data-reader-delete-blocked]')).toHaveText(
+    copy.readers.deleteBlocked,
+  );
+  for (const id of ['p2', 'p3', 'p4']) {
+    await expect(panel.locator(`[data-reader-delete="${id}"]`)).toBeVisible();
+  }
+});
+
+test('the reader who is reading now cannot be deleted, and two-reader copy names them', async ({
+  page,
+}) => {
+  await addReader(page, 'Mia', 'fish');
+  await profiles(page, (api) => api.chooseProfile('p2'));
+  await reloadSettled(page);
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  const dialog = await unlockParents(page);
+  const panel = page.locator('[data-parents-readers]');
+
+  await expect(panel.locator('[data-reader-delete="p2"]')).toHaveCount(0);
+  await expect(
+    panel.locator('[data-reader-row="p2"] [data-reader-delete-blocked]'),
+  ).toHaveText(copy.readers.deleteBlocked);
+  await expect(panel.locator('[data-reader-delete="p1"]')).toBeVisible();
+  await expect(panel.locator('[data-reader-edit="p2"]')).toBeVisible();
+  await expect(page.locator('[data-parents-settings-for]')).toHaveText(
+    format(copy.readers.settingsFor, { name: 'Mia' }),
+  );
+  await expect(page.locator('#parents-log-title')).toHaveText(
+    format(copy.readers.logTitle, { name: 'Mia' }),
+  );
+
+  const reset = page.locator('[data-parents-reset]');
+  await expect(reset).toContainText(copy.readers.resetBodyMany);
+  await reset.locator('[data-parents-reset-button]').click();
+  await expect(
+    reset.locator('[data-parents-reset-confirm]'),
+  ).toContainText(copy.readers.resetConfirmMany);
+  await reset.locator('[data-parents-reset-cancel]').click();
+
+  await page.locator('[data-parents-privacy-button]').click();
+  const privacy = page.getByRole('dialog', {
+    name: copy.parents.privacyTitle,
+  });
+  await expect(privacy).toContainText(
+    'Reader nicknames stay on this device only.',
+  );
+  await page.goBack();
+  await expect(privacy).toHaveCount(0);
+  await page.goBack();
+  await expect(dialog).toBeHidden();
+});
+
+test('a failed reader delete shows an error line and keeps the reader', async ({
+  page,
+}) => {
+  await addReader(page, 'Mia', 'fish');
+  await unlockParents(page);
+  const panel = page.locator('[data-parents-readers]');
+  const row = panel.locator('[data-reader-row="p2"]');
+  await expect(row).toBeVisible();
+  await panel.locator('[data-reader-delete="p2"]').click();
+  const confirm = panel.locator('[data-reader-delete-confirm="p2"]');
+  await expect(confirm).toBeVisible();
+
+  await page.evaluate(() => {
+    const storage = window as unknown as {
+      __originalSetItem?: typeof Storage.prototype.setItem;
+    };
+    storage.__originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (this: Storage, key: string, value: string) {
+      if (key === 'wonderbook.profiles.v1') throw new Error('blocked');
+      return storage.__originalSetItem!.call(this, key, value);
+    };
+  });
+  await confirm.locator('[data-reader-delete-confirm-button]').click();
+  const alert = confirm.locator('[data-reader-error="delete"]');
+  await expect(alert).toBeVisible();
+  await expect(alert).toHaveText(copy.readers.deleteError);
+  await expect(row).toBeVisible();
+  expect(
+    (await profiles(page, (api) => api.loadProfiles())).profiles,
+  ).toHaveLength(2);
+
+  await page.evaluate(() => {
+    const storage = window as unknown as {
+      __originalSetItem?: typeof Storage.prototype.setItem;
+    };
+    Storage.prototype.setItem = storage.__originalSetItem!;
+  });
+  await expect(
+    confirm.locator('[data-reader-delete-confirm-button]'),
+  ).toBeEnabled();
+  await confirm.locator('[data-reader-delete-confirm-button]').click();
+  await expect(panel.locator('[data-reader-row="p2"]')).toHaveCount(0);
+});
+
+test('readers panel and add form fit at 360 with Extra large text', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'phone text size check');
+  await page.setViewportSize({ width: 360, height: 740 });
+  await seedKidMode(page);
+  await page.addInitScript(() => {
+    const key = 'wonderbook.preferences.v1';
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return;
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({ ...JSON.parse(raw), textSize: 'xlarge' }),
+    );
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-text-size',
+    'xlarge',
+  );
+  await unlockParents(page);
+  const panel = page.locator('[data-parents-readers]');
+  await expect(panel).toBeVisible();
+
+  await panel.locator('[data-readers-add]').click();
+  const form = panel.locator('[data-reader-form="add"]');
+  await expect(form).toBeVisible();
+  await form.locator('[data-reader-name-input]').fill('Alexandria');
+
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+  const boxes = await page.evaluate(() => {
+    const dialog = document.querySelector('[role="dialog"]');
+    if (!dialog) return null;
+    const panelEl = dialog.querySelector('[data-parents-readers]');
+    const buttons = [...dialog.querySelectorAll('button')].filter((node) => {
+      const r = node.getBoundingClientRect();
+      return r.width > 2 && r.height > 2 && node.checkVisibility();
+    });
+    const small = buttons
+      .filter((node) => node.getBoundingClientRect().height < 56)
+      .map((node) => (node.textContent ?? '').trim());
+    const overflow = [
+      ...(panelEl?.querySelectorAll('button, input') ?? []),
+    ]
+      .filter((node) => {
+        const r = node.getBoundingClientRect();
+        const parent = panelEl!.getBoundingClientRect();
+        return r.left < parent.left - 1 || r.right > parent.right + 1;
+      })
+      .map((node) => (node.textContent ?? '').trim());
+    const dialogOverflow =
+      dialog.scrollWidth - dialog.clientWidth;
+    return { small, overflow, dialogOverflow };
+  });
+  expect(boxes).not.toBeNull();
+  expect(boxes!.small).toEqual([]);
+  expect(boxes!.overflow).toEqual([]);
+  expect(boxes!.dialogOverflow).toBeLessThanOrEqual(1);
+  const pictureButtons = form.locator('[data-reader-picture-option]');
+  await expect(pictureButtons).toHaveCount(8);
+  for (const button of await pictureButtons.all()) {
+    await expect(button).toBeVisible();
+    const box = await button.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.height).toBeGreaterThanOrEqual(56);
   }
 });

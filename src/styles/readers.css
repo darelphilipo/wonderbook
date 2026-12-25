@@ -175,3 +175,328 @@
   font-weight: 700;
   line-height: 1.35;
 }
+
+/* ---------- T10a-3: Readers in Parents' Corner ---------- */
+
+.parents-readers {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+}
+
+.parents-readers__title {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.parents-readers__body {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.parents-readers__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.parents-readers__add,
+.parents-readers__max {
+  width: 100%;
+  margin-top: 12px;
+  font-size: var(--text-sm);
+}
+
+.parents-readers__max {
+  padding: 10px 14px;
+  border: 1.5px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.reader-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+}
+
+.reader-row__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.reader-row__picture.wb-medallion {
+  width: 44px;
+  height: 44px;
+}
+
+.reader-row__picture.wb-medallion svg {
+  width: 24px;
+  height: 24px;
+}
+
+.reader-row__name {
+  min-width: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.reader-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reader-row__button {
+  flex: 1 1 100px;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+}
+
+.reader-row__blocked {
+  flex: 1 1 100%;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.reader-delete {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+}
+
+.reader-delete__title {
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.reader-delete__body,
+.reader-delete__list {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.reader-delete__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.reader-delete__warning {
+  color: var(--danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reader-delete__actions,
+.reader-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reader-delete__buttons,
+.reader-form__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.reader-action-button {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  font-size: var(--text-sm);
+}
+
+.reader-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+}
+
+.reader-form__title {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.reader-form__label {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.reader-form__input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-input);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+}
+
+.reader-form__input:focus {
+  border-color: var(--brand);
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.reader-form__hint {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.reader-form__group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.reader-form__picture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reader-form__picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 8px 4px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lip-card);
+}
+
+.reader-form__picture[data-selected='true'] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface-card));
+  box-shadow: 0 3px 0 var(--brand-lip);
+}
+
+.reader-form__picture:disabled,
+.reader-form__picture[data-taken='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.reader-form__picture-mark.wb-medallion {
+  width: 40px;
+  height: 40px;
+}
+
+.reader-form__picture-mark.wb-medallion svg {
+  width: 22px;
+  height: 22px;
+}
+
+.reader-form__picture-name {
+  max-width: 100%;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.reader-form__picture-taken {
+  color: var(--danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.reader-form__picture[data-selected='true'] .reader-form__picture-name {
+  color: var(--brand-ink);
+}
+
+.parents-prefs__reader {
+  color: var(--brand-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (min-width: 700px) {
+  .reader-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .reader-row__actions {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  .reader-row__button {
+    flex: none;
+    padding: 8px 16px;
+  }
+
+  .reader-row__blocked {
+    flex: 0 1 auto;
+    max-width: min(320px, 40vw);
+  }
+
+  .reader-delete {
+    grid-column: 1 / -1;
+  }
+
+  .reader-form__picture-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}

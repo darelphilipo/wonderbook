@@ -7,7 +7,8 @@ import {
   type FormEvent,
 } from 'react';
 import { ArrowLeft, SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
-import { copy } from '../i18n';
+import { readerName } from '../content/readers';
+import { copy, format } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -37,6 +38,7 @@ import {
 } from '../storage/gate';
 import { clearAllWonderBookData } from '../storage/reset';
 import type { ScreenTimeLimit } from '../storage/screenTime';
+import type { Profile } from '../storage/profiles';
 
 // T-FIX50: the story source list stays out of the main JS file until a
 // grown-up unlocks Parents' Corner.
@@ -50,6 +52,13 @@ const CreditsPanel = lazy(() =>
 const VoicePanel = lazy(() =>
   import('./VoicePanel').then((module) => ({
     default: module.VoicePanel,
+  })),
+);
+
+// T10a-3: sibling readers live behind the gate in their own small chunk.
+const ReadersPanel = lazy(() =>
+  import('./ReadersPanel').then((module) => ({
+    default: module.ReadersPanel,
   })),
 );
 
@@ -74,10 +83,13 @@ type ParentsGateProps = {
   soundMuted: boolean;
   screenLimit: ScreenTimeLimit;
   usedSeconds: number;
+  profiles: Profile[];
+  activeId: string;
   onPreferencesChange: (patch: PreferencePatch) => void;
   onSoundMutedChange: (muted: boolean) => void;
   onScreenLimitChange: (limit: ScreenTimeLimit) => void;
   onLocalReset: () => void;
+  onProfilesChange: () => void;
 };
 
 const SOUND_STATES = ['on', 'off'] as const;
@@ -101,10 +113,13 @@ export function ParentsGate({
   soundMuted,
   screenLimit,
   usedSeconds,
+  profiles,
+  activeId,
   onPreferencesChange,
   onSoundMutedChange,
   onScreenLimitChange,
   onLocalReset,
+  onProfilesChange,
 }: ParentsGateProps) {
   const [mode, setMode] = useState<GateMode>(() =>
     hasPin() ? 'pin' : 'sum',
@@ -148,6 +163,10 @@ export function ParentsGate({
   }, []);
 
   const locked = lockedUntil !== null;
+  const activeIndex = profiles.findIndex((reader) => reader.id === activeId);
+  const activeReader =
+    activeIndex >= 0 ? readerName(profiles[activeIndex], activeIndex) : '';
+  const manyReaders = profiles.length >= 2 && activeIndex >= 0;
 
   // Count down the short rest after repeated wrong answers, then let the
   // grown-up try a fresh sum.
@@ -316,7 +335,23 @@ export function ParentsGate({
             </p>
             <p className="overlay__body">{copy.parents.settingsBody}</p>
 
+            <ErrorBoundary variant="part">
+              <Suspense fallback={null}>
+                <ReadersPanel
+                  profiles={profiles}
+                  activeId={activeId}
+                  readingLevel={readingLevel}
+                  onProfilesChange={onProfilesChange}
+                />
+              </Suspense>
+            </ErrorBoundary>
+
             <div className="parents-prefs" data-parents-prefs>
+              {manyReaders && (
+                <p className="parents-prefs__reader" data-parents-settings-for>
+                  {format(copy.readers.settingsFor, { name: activeReader })}
+                </p>
+              )}
               <fieldset className="setup__levels">
                 <legend className="setup__legend">
                   {copy.parents.readingLevelLabel}
@@ -443,7 +478,9 @@ export function ParentsGate({
 
             <ParentPinPanel />
 
-            <ReadingLogPanel />
+            <ReadingLogPanel
+              readerName={manyReaders ? activeReader : undefined}
+            />
 
             <ScreenTimePanel
               screenLimit={screenLimit}
@@ -579,7 +616,11 @@ export function ParentsGate({
               <h3 className="parents-reset__title" id="parents-reset-title">
                 {copy.parents.resetTitle}
               </h3>
-              <p className="parents-reset__body">{copy.parents.resetBody}</p>
+              <p className="parents-reset__body">
+                {manyReaders
+                  ? copy.readers.resetBodyMany
+                  : copy.parents.resetBody}
+              </p>
 
               {resetError && (
                 <p
@@ -597,7 +638,9 @@ export function ParentsGate({
                   data-parents-reset-confirm
                 >
                   <p className="parents-reset__warning" role="alert">
-                    {copy.parents.resetConfirm}
+                    {manyReaders
+                      ? copy.readers.resetConfirmMany
+                      : copy.parents.resetConfirm}
                   </p>
                   <div className="parents-reset__actions">
                     <button
