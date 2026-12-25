@@ -50,6 +50,7 @@ This document is the build-time contract for `T14a` (Starter Pack, at least 15 s
 
 These rules apply to every story in the four planned packs (My Body, Wild Earth, How It Works and Kids Around the World):
 
+- **Where the stories go:** in `public/packs/starter/articles.json` with the `category` of their shelf (`body`, `earth`, `machines` or `world`), and in `starter_articles` in `content/manifest.json`, like every Starter story. The app and the photo picker read only that file, so never make a new folder in `public/packs/`. All Starter story parts and checks apply, plus the rules below.
 - **Question hook:** Every `hook` must start with `Why` or `How` (for example `Why do we yawn?` or `How do planes fly?`), stay 6 to 14 words, and end with `?`.
 - **`size_it_up`:** Use the same rule as above: one true comparison with something a kid knows, or a fun loose fact about time or age. Check the math and keep every number in the cached source.
 - **`Still a mystery!`:** Write `mystery` only when the cached sources name an open question. Never invent a mystery for a story the sources say is settled.

@@ -270,7 +270,26 @@ const historyContext = {
     ['petra', 'history'],
   ]),
 };
+const onShelf = (category) => ({
+  ...context,
+  pack: 'starter',
+  categories: new Set([...context.categories, category]),
+  manifestById: new Map([...context.manifestById, ['blue-whale', { category }]]),
+  categoryById: new Map([...context.categoryById, ['blue-whale', category]]),
+});
 const newPackCases = [
+  {
+    name: 'new shelf in the Starter file: the Why/How hook rule still applies',
+    article: { ...base, category: 'body', hook: 'What is the biggest animal in the sea?' },
+    packContext: onShelf('body'),
+    expected: ['hook must start with Why or How'],
+  },
+  {
+    name: 'Kids Around the World in the Starter file: kid life part is required',
+    article: { ...base, category: 'world' },
+    packContext: onShelf('world'),
+    expected: ['chunk_heading part'],
+  },
   {
     name: 'new pack: Why/How question hook passes',
     article: base,

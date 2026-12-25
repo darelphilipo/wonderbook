@@ -2,7 +2,7 @@
 /**
  * WonderBook fact & word grounding gate (T14a-3b).
  *
- * Checks every story in public/packs/starter/articles.json against its plain
+ * Checks every story in every public/packs/<pack>/articles.json against its plain
  * Wikipedia snapshot in content/sources/<id>.txt (falling back to
  * .content-cache/sources/ only when a plain file is missing), so it works
  * with no network and in CI (CONTENT_RULES.md sections 2 and 7):
@@ -35,7 +35,7 @@ function parseRoot() {
 }
 
 const ROOT = parseRoot();
-const STARTER_ARTICLES = path.join(ROOT, 'public', 'packs', 'starter', 'articles.json');
+const PACKS_DIR = path.join(ROOT, 'public', 'packs');
 const CACHE_DIR = path.join(ROOT, '.content-cache');
 const SOURCE_DIR = path.join(CACHE_DIR, 'sources');
 const PLAIN_SOURCE_DIR = path.join(ROOT, 'content', 'sources');
@@ -517,29 +517,35 @@ function main() {
     process.exit(1);
   }
 
-  if (!fs.existsSync(STARTER_ARTICLES)) {
-    console.log('check-grounding: no public/packs/starter/articles.json yet.');
+  const packs = fs.existsSync(PACKS_DIR)
+    ? fs
+        .readdirSync(PACKS_DIR)
+        .sort()
+        .filter((pack) => fs.existsSync(path.join(PACKS_DIR, pack, 'articles.json')))
+    : [];
+  if (packs.length === 0) {
+    console.log('check-grounding: no public/packs/<pack>/articles.json yet.');
     process.exit(0);
   }
 
-  let data;
-  try {
-    data = JSON.parse(fs.readFileSync(STARTER_ARTICLES, 'utf8'));
-  } catch (err) {
-    console.error(`check-grounding: could not parse articles.json: ${err.message}`);
-    process.exit(1);
+  let count = 0;
+  for (const pack of packs) {
+    const label = `${pack}/articles.json`;
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(path.join(PACKS_DIR, pack, 'articles.json'), 'utf8'));
+    } catch (err) {
+      console.error(`check-grounding: could not parse ${label}: ${err.message}`);
+      process.exit(1);
+    }
+    const articles = Array.isArray(data) ? data : data?.articles;
+    if (!Array.isArray(articles)) {
+      console.error(`check-grounding: ${label} must be an array or { articles: [...] }`);
+      process.exit(1);
+    }
+    for (const article of articles) checkArticle(article);
+    count += articles.length;
   }
-  const articles = Array.isArray(data)
-    ? data
-    : Array.isArray(data?.articles)
-      ? data.articles
-      : null;
-  if (!articles) {
-    console.error('check-grounding: articles.json must be an array or { articles: [...] }');
-    process.exit(1);
-  }
-
-  for (const article of articles) checkArticle(article);
 
   if (errors.length > 0) {
     console.error(`check-grounding: ${errors.length} problem(s) found:`);
@@ -548,7 +554,7 @@ function main() {
   }
 
   console.log(
-    `check-grounding: OK (${articles.length} starter story(ies) grounded in content/sources/)`,
+    `check-grounding: OK (${count} stories in ${packs.length} pack(s) grounded in content/sources/)`,
   );
 }
 

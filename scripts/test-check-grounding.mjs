@@ -86,6 +86,41 @@ let failures = 0;
   }
 }
 
+// 1a. Every pack is checked, not only Starter: a wrong number in a new pack,
+// or a new story with no saved source, fails the build.
+{
+  const { dir, articlesPath } = makeWorkspace({ withCache: false, withPlainSources: true });
+  try {
+    const bad = JSON.parse(
+      fs.readFileSync(path.join(FIXTURES_DIR, 'bad-grounding-number.json'), 'utf8'),
+    );
+    const newPack = path.join(dir, 'public', 'packs', 'human-body-brain');
+    fs.mkdirSync(newPack, { recursive: true });
+    fs.writeFileSync(articlesPath, JSON.stringify({ articles: [BASE.article] }), 'utf8');
+    const cases = [
+      ['good story', BASE.article, 0],
+      ['wrong number', { ...BASE.article, ...bad.overrides }, 1],
+      ['no saved source', { ...BASE.article, id: 'no-source-here' }, 1],
+    ];
+    for (const [name, article, expected] of cases) {
+      fs.writeFileSync(
+        path.join(newPack, 'articles.json'),
+        JSON.stringify({ articles: [article] }),
+        'utf8',
+      );
+      const { status, output } = runCheck(dir);
+      if (status !== expected) {
+        console.error(`new pack, ${name}: expected exit ${expected}, got ${status}:\n${output}`);
+        failures += 1;
+      } else {
+        console.log(`new pack, ${name}: OK`);
+      }
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // 1b. Base fixture passes with plain content/sources/ only (no cache dir).
 {
   const { dir, articlesPath } = makeWorkspace({ withCache: false, withPlainSources: true });

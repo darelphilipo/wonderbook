@@ -697,6 +697,9 @@ const NEW_PACK_HOOK_RE = /^(why|how)\b/i;
 const KID_LIFE_HEADING_RE = /^if you were a kid in\s+\S/i;
 const KID_LIFE_HEADING_LABEL = 'If you were a kid in <place>';
 const KID_LIFE_PACKS = new Set(['world-wonders-countries']);
+// The four newer shelves. Their stories live in the Starter file, because that
+// is the one the app loads, so the shelf decides which extra rules apply.
+const NEW_SHELVES = new Set(['body', 'earth', 'machines', 'world']);
 // T-POLISH24: split body sentences on . ! ? before a capital or digit, so a
 // decimal like 6.5 and a name like T. rex never end a sentence.
 const STORY_SENTENCE_SPLIT_RE = /(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/;
@@ -1559,7 +1562,7 @@ function validateArticle(article, index, context) {
     error(scope, 'missing scholarBody');
   }
   const isStarterPack = context.pack === 'starter';
-  const isNewPack = !isStarterPack;
+  const isNewPack = !isStarterPack || NEW_SHELVES.has(article.category);
 
   if (!isNonEmptyString(article.category)) {
     error(scope, 'missing category');
@@ -1653,7 +1656,7 @@ function validateArticle(article, index, context) {
   }
   if (
     isNewPack &&
-    (KID_LIFE_PACKS.has(context.pack) || article.category === 'history')
+    (KID_LIFE_PACKS.has(context.pack) || ['history', 'world'].includes(article.category))
   ) {
     const headings = Array.isArray(article.chunk_headings) ? article.chunk_headings : [];
     const hasKidLifePart = headings.some(
