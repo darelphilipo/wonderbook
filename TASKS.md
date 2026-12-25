@@ -21,6 +21,7 @@
 
 ## Done
 
+- [x] **T-FIX66:** Explore regression tests now reveal Show more cards before checking seeded read/heart progress; dual-viewport tests and build pass.
 - [x] **T-SCALE7:** Explore shows 24 cards plus a 56px Show more (24 more, keeps scroll and Back count); 8-shelf chips fit phone swipe and tablet two rows; tests pass.
 - [x] **T-SCALE6:** Expanded shared tags to 82 (3-6 per story, used tags on 3+ stories), added seeded tie breaks and top-three shelf variety; build and tests pass.
 - [x] **T-CU0:** Refreshed four planned packs with 130 topics, added new-pack safety/respect/myth rules, and added hook + kid-part validator checks; build passes.

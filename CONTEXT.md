@@ -34,7 +34,7 @@
 - **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
-- **Explore:** 24 cards + Show more; 8-shelf chips (phone swipe, tablet <=2 rows); unread-first; favorites last; chip in view.
+- **Explore:** 24 cards + Show more; 8-shelf chips; unread-first puts read cards later (`showAllCards` test helper); favorites last.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
 - **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr-only `, read`.
 - **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.

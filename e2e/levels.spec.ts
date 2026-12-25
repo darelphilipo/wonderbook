@@ -15,7 +15,7 @@ import {
   XP_PER_STAR,
 } from '../src/content/levels';
 import { BADGE_IDS } from '../src/content/progress';
-import { FULL_STORIES, copy, reloadSettled, seedKidMode } from './helpers';
+import { FULL_STORIES, copy, reloadSettled, seedKidMode, showAllCards } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
 const ALL_STORY_XP = STORY_IDS.length * 20;
@@ -588,6 +588,7 @@ test.describe('Badges show the way (T-LEVEL1d)', () => {
     await expect(
       page.locator('button[data-category="all"][aria-pressed="true"]'),
     ).toBeVisible();
+    await showAllCards(page.locator('[data-explore-shelf]'));
     await expect(
       page.locator(`[data-article-open="${animal.id}"]`),
     ).toBeVisible();

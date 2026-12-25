@@ -22,6 +22,7 @@ import {
   copy,
   reloadSettled,
   seedKidMode,
+  showAllCards,
   unlockParents,
 } from './helpers';
 
@@ -3083,6 +3084,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back on Explore the kid's read stamp and heart are still there.
     await page.goBack();
     await expect(dialog).toBeHidden();
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+    await showAllCards(shelf);
     await expect(page.locator('[data-read-stamp="blue-whale"]')).toHaveCount(1);
     await expect(
       page.locator('[data-favorite-toggle="blue-whale"]'),
@@ -3414,6 +3418,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         .replace('{total}', String(total));
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf).toBeVisible();
+    await showAllCards(shelf);
 
     for (const id of readIds) {
       await expect(

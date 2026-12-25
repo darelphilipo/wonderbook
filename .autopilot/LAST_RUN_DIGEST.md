@@ -1,18 +1,19 @@
-# WonderBook Last Run Digest — Run #418
-- **Timestamp (UTC):** 2026-12-25T19:00:46.993Z
-- **Outcome:** `main` | **Duration:** 768s | **Exit:** 0
+# WonderBook Last Run Digest — Run #419
+- **Timestamp (UTC):** 2026-12-25T19:41:10.561Z
+- **Outcome:** `main` | **Duration:** 467s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-M .autopilot/state.json
+D .autopilot/regression-failures.md
+ M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
+ M e2e/design-rules.spec.ts
  M e2e/explore.spec.ts
- M src/components/ExploreShelf.tsx
- M src/components/explorePlace.ts
- M src/i18n/en.json
- M src/styles/explore.css
+ M e2e/helpers.ts
+ M e2e/levels.spec.ts
+ M e2e/parents.spec.ts
+ M e2e/profiles.spec.ts
 ```

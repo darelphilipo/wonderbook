@@ -179,6 +179,22 @@ export async function unlockParents(
   return dialog;
 }
 
+/** Clicks Show more until no more story cards can be added. */
+export async function showAllCards(shelf: Locator): Promise<void> {
+  const dismissals = shelf.page().locator('[data-badge-dismiss]');
+  while (await dismissals.first().isVisible().catch(() => false)) {
+    await dismissals.first().click();
+  }
+  const more = shelf.locator('[data-show-more]');
+  const cards = shelf.locator('[data-article-card]');
+  for (let step = 0; step < 30 && (await more.count()) > 0; step += 1) {
+    const before = await cards.count();
+    await more.click();
+    await expect(cards).not.toHaveCount(before);
+  }
+  await expect(more).toHaveCount(0);
+}
+
 /** Waits until no bar redraw has happened for half a second. */
 export async function barsAreQuiet(page: Page): Promise<void> {
   await page.evaluate(

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import savedData from './fixtures/saved-data.json' with { type: 'json' };
-import { reloadSettled } from './helpers';
+import { reloadSettled, showAllCards } from './helpers';
 
 /** T10a: siblings share one device and never see or change each other's things. */
 const OLD = savedData.localStorage as Record<string, string>;
@@ -93,6 +93,7 @@ test.beforeEach(async ({ page }) => {
 test('two kids never see or change what the other one saved', async ({ page }) => {
   const readId = (JSON.parse(OLD['wonderbook.read.v1']) as string[])[0];
   const stamp = page.locator(`[data-read-stamp="${readId}"]`);
+  await showAllCards(page.locator('[data-explore-shelf]'));
   await expect(stamp).toHaveCount(1);
   const before = await storage(page);
 
@@ -123,6 +124,7 @@ test('two kids never see or change what the other one saved', async ({ page }) =
 
   await profiles(page, (api) => api.chooseProfile('p1'));
   await reloadSettled(page);
+  await showAllCards(page.locator('[data-explore-shelf]'));
   await expect(stamp).toHaveCount(1);
   expect(await drawingCount(page)).toBe(savedData.notebookPages.length);
 });

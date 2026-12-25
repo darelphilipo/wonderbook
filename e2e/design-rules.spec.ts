@@ -6,6 +6,7 @@ import {
   normalizeCssColor,
   reloadSettled,
   seedKidMode,
+  showAllCards,
   unlockParents,
 } from './helpers';
 
@@ -1686,6 +1687,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     });
     await page.reload();
 
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf).toBeVisible();
+    await showAllCards(shelf);
     const card = page.locator('[data-article-card="blue-whale"]');
     await expect(card.locator('[data-favorite-toggle]')).toHaveAttribute(
       'aria-pressed',
@@ -1720,6 +1724,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     await button.click();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await showAllCards(page.locator('[data-explore-shelf]'));
     await expect(
       page.locator('[data-article-card="blue-whale"] [data-favorite-toggle]'),
     ).toHaveAttribute('aria-pressed', 'true');

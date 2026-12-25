@@ -68,20 +68,9 @@ import {
   normalizeCssColor,
   reloadSettled,
   seedKidMode,
+  showAllCards,
   unlockParents,
 } from './helpers';
-
-/** Clicks Show more until every story card on the shelf is on screen. */
-async function showAllCards(shelf: Locator): Promise<void> {
-  const more = shelf.locator('[data-show-more]');
-  const cards = shelf.locator('[data-article-card]');
-  for (let step = 0; step < 30 && (await more.count()) > 0; step += 1) {
-    const before = await cards.count();
-    await more.click();
-    await expect(cards).not.toHaveCount(before);
-  }
-  await expect(more).toHaveCount(0);
-}
 
 // ---- Explore, reader and overlays (merged from e2e/explore.spec.ts) ----
 {
@@ -2847,6 +2836,7 @@ test.describe('WonderBook explore feature', () => {
     );
     await reloadSettled(page);
     await expect(shelf).toBeVisible();
+    await showAllCards(shelf);
     dialog = await openStory(whale.id, whale.title);
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
@@ -2938,6 +2928,7 @@ test.describe('WonderBook explore feature', () => {
     // kid sees the done line instead of another counting button.
     await reloadSettled(page);
     expect(await storedScholar()).toEqual(['blue-whale']);
+    await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator('[data-article-open="blue-whale"]').click();
     const third = page.getByRole('dialog', { name: whale.title });
     await third.locator('[data-try-scholar]').click();
@@ -8112,6 +8103,7 @@ test.describe('WonderBook progress model', () => {
 
     // The badge stays done after a reload and there is no button to undo it.
     await reloadSettled(page);
+    await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
     await expect(again).toBeVisible();
@@ -8421,6 +8413,7 @@ test.describe('WonderBook progress model', () => {
 
     // The badge stays done for that story after a reload.
     await reloadSettled(page);
+    await showAllCards(shelf);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
     await expect(again).toBeVisible();
@@ -10173,6 +10166,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
     await reloadSettled(page);
+    await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator('[data-article-open="blue-whale"]').click();
     const again = page.getByRole('dialog', { name: whale.title });
     await expect(again).toBeVisible();
