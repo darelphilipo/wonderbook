@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-INK1 (Smooth Notebook Ink):** Do after T-CU2a-1. Strokes are drawn as straight lines between touch points (`drawStroke` in `src/components/notebookCanvas.ts`, and the live line near `ctx.lineTo` in `src/components/FieldNotebook.tsx`), so fast curves look jagged. Draw them as smooth curves with the canvas's own `quadraticCurveTo`: each touch point is the control point and the curve runs to the middle of the next two points. Start on the exact first point and end on the exact last point, with the same pen width and round ends all along. Do not add `perfect-freehand` or any other package: its thinner lines and shorter ends can open a closed shape, and then Fill spills over the page. Pages are painted again from the saved strokes each time, Fill included, so old drawings must not change at all: new strokes save one extra optional field, `smooth: true`, and a stroke without it is drawn with straight lines as today. Check that loading, saving, Keep drawing, Undo, Redo and the safe copy all keep the field. Put the curve in one shared function used by the live line and the saved page, so the line does not jump when the finger lifts. A single tap still makes a dot, and the eraser uses the same curve. The owner has approved up to 6 code files, so do not write a PLAN_REQUEST.md. Tests on phone and tablet: a page saved before this change gives the same pixels as before; a closed circle drawn with few points and then filled stays filled only inside, also after a reload; the new field is still there after save, reload and Keep drawing; Undo removes only the last stroke.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -24,6 +23,7 @@
 
 ## Done
 
+- [x] **T-INK1:** Notebook ink draws smooth shared curves with `smooth: true` on new strokes; old pages stay straight; dual-viewport tests pass.
 - [x] **T-CU2a-1:** Added first 3 My Body Starter stories (`your-brain`, `beating-heart`, `sneezes`) with verified photos, credits and review sheet; build and typecheck pass.
 - [x] **T-FETCH1a:** Added 4m prefetch of next T-CU2 pack photos and picker serial Retry-After/1920px requests with safe wait text; script tests pass.
 - [x] **T-CU1b:** Tablet shelf names wrap to 2 lines with equal row height; Discovery turns shelves; per-shelf trail reasons; photo/drawing line matched in privacy; README lists new shelves.

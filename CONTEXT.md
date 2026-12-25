@@ -14,7 +14,7 @@
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off.
 - **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data; contrast; smoke/full/APK; WCAG AA.
 - **Gates:** .so 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%; dist <=150 MB.
-- **Budget:** JS <=190 KB, CSS <=24 KB gzip; build rejects story body in JS.
+- **Budget:** JS <=190 KB, CSS <=24 KB gzip; build rejects story body in JS
 
 ## Active Architecture & State Keys
 - **Styles:** per-feature; tokens (Space navy, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
@@ -34,25 +34,24 @@
 - **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close.
 - **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
 - **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
-- **Explore:** 24 cards + Show more; 8 shelves (hide <10); tablet labels wrap 2 lines; Discovery turns shelves; per-shelf reasons.
+- **Explore:** 24 cards + Show more; 8 shelves (hide <10); tablet labels wrap 2; Discovery turns shelves; per-shelf reasons.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
-- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr-only `, read`.
+- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr `, read`.
 - **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); glossary; restore waits.
-- **Wonder Trail:** Picked needs read/heart, skips Discovery; seeded ties; top 3 span 2+ shelves; same-shelf/linked reasons; related goesWell.
+- **Wonder Trail:** Picked needs read/heart, skips Discovery; seeded ties; top 3 span 2+ shelves; same/linked reasons; related goesWell.
 - **Surprise Me:** shelf/favorite pool; unread unseen first; 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears bar; end `I read it!` above `Play again` (read hides); star+Rex.
-- **Notebook:** autosave 200/300; 8 colors (phone 7px, tablet 2x4, yellow ring); 375-389 Size+Tools; Undo/Redo/New; Saved; stamps.
-- **Notebook parts:** `notebookCanvas.ts`, board/tools/stamps/actions/saved-notice, canvas hooks; lazy.
-- **My saves:** dated cards; 1 col phone/2 equal tablet; empty 56px Start; keeps pages; linked delete warns.
-- **Fill:** `fillRegion` marks visited; one stroke on top, replays on Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset; photo line matches privacy.
-- **Parents' panels:** lazy readers/PIN/log/timer/voice/credits panels; notices.
+- **Notebook:** autosave 200/300; 8 colors (phone 7px, tablet 2x4, yellow ring); 375-389 Size+Tools; Undo/Redo/New; stamps; smooth (`smooth: true`; old straight).
+- **Notebook parts:** `notebookCanvas.ts`, board/tools/stamps/actions/saved-notice, hooks; lazy; layout paint.
+- **My saves:** dated cards; 1/2 equal cols; empty 56px Start; keeps pages; linked delete warns.
+- **Fill:** `fillRegion` marks visited; one stroke on top, replays Undo/paper/resize/load.
+- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset; lazy panels; privacy matched.
 - **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
-- **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; needs cross-shelf link.
+- **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; cross-shelf link.
 - **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no repeats, Back first.
 - **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, Back.
-- **Progress/Trophies:** 10/all; jewels; closest; lone last; confetti 48; stamps; Pick a look: Storybook/Space free.
+- **Progress/Trophies:** 10/all; jewels; closest; lone last; confetti 48; stamps; looks: Storybook/Space free.
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` floor+card; header Medal; `LevelCard` first; goal/done bar.
 - **Content:** 72 stories + Orrery; 3 My Body stories (hidden <10); grounding/18w/quiz/photo/sound/Top 10 checks; 82 tags; 130 planned.
 - **Prefetch:** 4m T-CU2 photos (5 topics, 8 choices, exit 0); picker 1 req, Retry-After, 1920w, safe wait.

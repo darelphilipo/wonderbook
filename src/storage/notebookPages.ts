@@ -15,6 +15,8 @@ export type NotebookStroke = {
   width: number;
   erase: boolean;
   fill?: boolean;
+  /** T-INK1: new strokes curve through midpoints; old strokes stay straight. */
+  smooth?: boolean;
   points: NotebookPoint[];
 };
 
@@ -101,6 +103,7 @@ export function isStroke(value: unknown): value is NotebookStroke {
     value.width <= 64 &&
     typeof value.erase === 'boolean' &&
     (typeof value.fill === 'undefined' || typeof value.fill === 'boolean') &&
+    (typeof value.smooth === 'undefined' || typeof value.smooth === 'boolean') &&
     Array.isArray(value.points) &&
     value.points.length > 0 &&
     value.points.every(isPoint)

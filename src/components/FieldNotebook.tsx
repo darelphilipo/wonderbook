@@ -32,10 +32,10 @@ import {
   drawStroke,
   addToPage,
   makeThumbnail,
+  pixelRatio,
   preloadPagePictures,
   SKETCH_INK,
   stampAtPoint,
-  toPixels,
   type Page,
   type Point,
   type Stroke,
@@ -47,6 +47,51 @@ const SAVE_DELAY_MS = 350;
 const ERASER_WIDTH = 26;
 
 type SaveState = NotebookSaveState;
+
+type LiveBase = {
+  canvas: HTMLCanvasElement;
+  image: ImageData;
+};
+
+/** T-INK1: put the page pixels back under a live draft stroke. */
+function restoreLiveBase(
+  ctx: CanvasRenderingContext2D,
+  base: LiveBase | null,
+  draft: Stroke,
+  width: number,
+  height: number,
+): void {
+  const canvas = ctx.canvas;
+  if (
+    !base ||
+    base.canvas !== canvas ||
+    base.image.width !== canvas.width ||
+    base.image.height !== canvas.height
+  ) {
+    return;
+  }
+  const ratio = pixelRatio();
+  const pad = Math.ceil((draft.width / 2 + 2) * ratio);
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const point of draft.points) {
+    const px = point.x * width * ratio;
+    const py = point.y * height * ratio;
+    if (px < minX) minX = px;
+    if (px > maxX) maxX = px;
+    if (py < minY) minY = py;
+    if (py > maxY) maxY = py;
+  }
+  const sx = Math.max(0, Math.floor(minX - pad));
+  const sy = Math.max(0, Math.floor(minY - pad));
+  const ex = Math.min(canvas.width, Math.ceil(maxX + pad));
+  const ey = Math.min(canvas.height, Math.ceil(maxY + pad));
+  if (ex > sx && ey > sy) {
+    ctx.putImageData(base.image, 0, 0, sx, sy, ex - sx, ey - sy);
+  }
+}
 
 /** T-FIX47: a blocked or full storage is never shown as saved. */
 function saveStateForWrite(result: WriteResult): SaveState {
@@ -96,6 +141,8 @@ export function FieldNotebook({
 
   const lastBrushRef = useRef<'thin' | 'medium' | 'thick'>('medium');
   const draftRef = useRef<Stroke | null>(null);
+  /** T-INK1: page pixels under the live stroke, so smooth redraws never double. */
+  const liveBaseRef = useRef<LiveBase | null>(null);
   const firstSaveRef = useRef(true);
   const pageRef = useRef(page);
   pageRef.current = page;
@@ -290,8 +337,22 @@ export function FieldNotebook({
       // Older WebViews may skip capture; drawing still follows pointer moves.
     }
 
+    liveBaseRef.current = null;
+    const ctx = canvas.getContext('2d');
+    if (ctx && canvas.width > 0 && canvas.height > 0) {
+      try {
+        liveBaseRef.current = {
+          canvas,
+          image: ctx.getImageData(0, 0, canvas.width, canvas.height),
+        };
+      } catch {
+        // A blocked canvas read still draws live ink without the snapshot.
+      }
+    }
+
     const stroke: Stroke = {
       ...activeStroke(),
+      smooth: true,
       points: [point],
     };
     draftRef.current = stroke;
@@ -325,18 +386,11 @@ export function FieldNotebook({
     }
     draft.points.push(next);
 
-    // Draw just the new segment for smooth, low-cost live ink.
+    // T-INK1: restore just the touched area, then draw the whole draft with
+    // the same smooth curve the saved page uses so the line never jumps.
     drawLive((ctx) => {
-      ctx.strokeStyle = draft.erase ? page.paper : draft.color;
-      ctx.lineWidth = draft.width;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      const from = toPixels(prev, size.width, size.height);
-      const to = toPixels(next, size.width, size.height);
-      ctx.beginPath();
-      ctx.moveTo(from.x, from.y);
-      ctx.lineTo(to.x, to.y);
-      ctx.stroke();
+      restoreLiveBase(ctx, liveBaseRef.current, draft, size.width, size.height);
+      drawStroke(ctx, size.width, size.height, draft, page.paper);
     });
   };
 
@@ -347,10 +401,19 @@ export function FieldNotebook({
     const draft = draftRef.current;
     if (!draft) return;
     draftRef.current = null;
+    const base = liveBaseRef.current;
+    liveBaseRef.current = null;
     try {
       event.currentTarget.releasePointerCapture(event.pointerId);
     } catch {
       // Capture was never taken; nothing to release.
+    }
+    // T-INK1: clear the live preview, then the committed stroke is painted
+    // once with the same curve and no jump on lift.
+    if (base) {
+      drawLive((ctx) => {
+        restoreLiveBase(ctx, base, draft, size.width, size.height);
+      });
     }
     setRedoStack([]);
     setPage((prev) => addToPage(prev, draft, size.width, size.height));

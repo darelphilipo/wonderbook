@@ -2892,6 +2892,274 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect.poll(() => canvasSignature(page)).toBe(before);
   });
 
+  test('T-INK1: an old saved stroke without smooth draws the same straight pixels', async ({
+    page,
+  }) => {
+    const oldStroke = {
+      color: '#2b2118',
+      width: 11,
+      erase: false,
+      points: [
+        { x: 0.2, y: 0.2 },
+        { x: 0.5, y: 0.8 },
+        { x: 0.8, y: 0.2 },
+      ],
+    };
+    await openNotebookWithDraft(page, { strokes: [oldStroke] });
+    const board = page.locator('[data-notebook-board]');
+    const canvas = page.locator('[data-notebook-canvas]');
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
+
+    const matchesLegacy = await canvas.evaluate((node, stroke) => {
+      const source = node as HTMLCanvasElement;
+      const ctx = source.getContext('2d');
+      if (!ctx) return false;
+      const rect = source.getBoundingClientRect();
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+      const reference = document.createElement('canvas');
+      reference.width = source.width;
+      reference.height = source.height;
+      const ref = reference.getContext('2d');
+      if (!ref) return false;
+      ref.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ref.fillStyle = '#fffdf7';
+      ref.fillRect(0, 0, width, height);
+      ref.strokeStyle = stroke.color;
+      ref.fillStyle = stroke.color;
+      ref.lineWidth = stroke.width;
+      ref.lineCap = 'round';
+      ref.lineJoin = 'round';
+      const points = stroke.points.map((point) => ({
+        x: point.x * width,
+        y: point.y * height,
+      }));
+      ref.beginPath();
+      ref.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i += 1) {
+        ref.lineTo(points[i].x, points[i].y);
+      }
+      ref.stroke();
+      const actual = ctx.getImageData(0, 0, source.width, source.height);
+      const expected = ref.getImageData(0, 0, source.width, source.height);
+      if (actual.data.length !== expected.data.length) return false;
+      for (let i = 0; i < actual.data.length; i += 1) {
+        if (actual.data[i] !== expected.data[i]) return false;
+      }
+      return true;
+    }, oldStroke);
+    expect(matchesLegacy).toBe(true);
+
+    // Saving an old page never adds the new field to an old stroke.
+    await page.locator('[data-notebook-paper-swatch="sand"]').click();
+    await waitForSaved(page);
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect('smooth' in stored.strokes[0]).toBe(false);
+  });
+
+  test('T-INK1: a closed circle with few points fills only inside after reload', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const canvas = page.locator('[data-notebook-canvas]');
+    const board = page.locator('[data-notebook-board]');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    const b = box!;
+    const rx = 0.22;
+    const ry = (rx * b.width) / b.height;
+    const points = Array.from({ length: 8 }, (_, index) => {
+      const angle = (Math.PI * 2 * index) / 8;
+      return {
+        x: 0.5 + Math.cos(angle) * rx,
+        y: 0.5 + Math.sin(angle) * ry,
+      };
+    });
+    points.push(points[0]);
+
+    const pointerAt = (point: { x: number; y: number }) => ({
+      bubbles: true,
+      clientX: b.x + b.width * point.x,
+      clientY: b.y + b.height * point.y,
+      pointerId: 7,
+      pointerType: 'mouse',
+      button: 0,
+    });
+    await page.evaluate((events) => {
+      const node = document.querySelector(
+        '[data-notebook-canvas]',
+      ) as HTMLCanvasElement | null;
+      if (!node) return;
+      node.dispatchEvent(new PointerEvent('pointerdown', events[0]));
+      for (const event of events.slice(1)) {
+        node.dispatchEvent(new PointerEvent('pointermove', event));
+      }
+    }, points.map(pointerAt));
+    const livePicture = await canvasSignature(page);
+    await page.evaluate((event) => {
+      const node = document.querySelector(
+        '[data-notebook-canvas]',
+      ) as HTMLCanvasElement | null;
+      node?.dispatchEvent(new PointerEvent('pointerup', event));
+    }, pointerAt(points[points.length - 1]));
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    expect(await canvasSignature(page)).toBe(livePicture);
+    await waitForSaved(page);
+    const stored = await page.evaluate(() =>
+      JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+    );
+    expect(stored.strokes[0].smooth).toBe(true);
+
+    await page.locator('[data-notebook-fill]').click();
+    await page.locator('[data-notebook-color="orange"]').click();
+    await canvas.scrollIntoViewIfNeeded();
+    const fillBox = await canvas.boundingBox();
+    expect(fillBox).not.toBeNull();
+    await page.mouse.click(
+      fillBox!.x + fillBox!.width * 0.5,
+      fillBox!.y + fillBox!.height * 0.5,
+    );
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCreamPaper(await pixelAt(page, 0.1, 0.1)))
+      .toBe(true);
+    await waitForSaved(page);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect
+      .poll(async () => isOrangeInk(await pixelAt(page, 0.5, 0.5)))
+      .toBe(true);
+    await expect
+      .poll(async () => isCreamPaper(await pixelAt(page, 0.1, 0.1)))
+      .toBe(true);
+  });
+
+  test('T-INK1: smooth stays on strokes after save, reload, Undo, Redo, Keep drawing and safe copy', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const undo = page.locator('[data-notebook-undo]');
+    const redo = page.locator('[data-notebook-redo]');
+    const readDraft = () =>
+      page.evaluate(() =>
+        JSON.parse(
+          window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null',
+        ),
+      );
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    expect((await readDraft()).strokes[0].smooth).toBe(true);
+
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    let draft = await readDraft();
+    expect(draft.strokes).toHaveLength(2);
+    expect(draft.strokes.every((item: { smooth?: boolean }) => item.smooth === true)).toBe(true);
+
+    await undo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect.poll(() => strokePixel(page)).not.toEqual([255, 253, 247, 255]);
+    await waitForSaved(page);
+    draft = await readDraft();
+    expect(draft.strokes).toHaveLength(1);
+    expect(draft.strokes[0].smooth).toBe(true);
+
+    await redo.click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await waitForSaved(page);
+    draft = await readDraft();
+    expect(draft.strokes).toHaveLength(2);
+    expect(draft.strokes.every((item: { smooth?: boolean }) => item.smooth === true)).toBe(true);
+
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    const savedSmooth = await page.evaluate(
+      () =>
+        new Promise<boolean>((resolve, reject) => {
+          const request = indexedDB.open('wonderbook-notebook', 1);
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const db = request.result;
+            const all = db.transaction('pages', 'readonly').objectStore('pages').getAll();
+            all.onsuccess = () => {
+              const rows = Array.isArray(all.result) ? all.result : [];
+              resolve(
+                rows.length > 0 &&
+                  rows.every((row: { strokes?: Array<{ smooth?: boolean }> }) =>
+                    (row.strokes ?? []).every((item) => item.smooth === true),
+                  ),
+              );
+            };
+            all.onerror = () => reject(all.error);
+          };
+        }),
+    );
+    expect(savedSmooth).toBe(true);
+
+    await page.locator('[data-notebook-entries]').click();
+    await page.locator('[data-entry-drawing-open]').first().click();
+    const viewer = page.getByRole('dialog', {
+      name: copy.notebook.drawingViewerTitle,
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.locator('[data-notebook-keep-drawing]').click();
+    await expect(viewer).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    draft = await readDraft();
+    expect(draft.strokes.every((item: { smooth?: boolean }) => item.smooth === true)).toBe(true);
+
+    const safeCopy = await page.evaluate(async () => {
+      const path = '/src/storage/notebookPages.ts';
+      const api = (await import(/* @vite-ignore */ path)) as {
+        normalizePage(value: unknown): {
+          strokes: Array<{ smooth?: boolean }>;
+        } | null;
+      };
+      const saved = api.normalizePage({
+        id: 'page-t-ink1',
+        createdAt: 1,
+        paper: '#fffdf7',
+        thumbnail: '',
+        strokes: [
+          {
+            color: '#2b2118',
+            width: 11,
+            erase: false,
+            smooth: true,
+            points: [
+              { x: 0.2, y: 0.2 },
+              { x: 0.4, y: 0.5 },
+            ],
+          },
+        ],
+      });
+      return saved?.strokes[0]?.smooth ?? null;
+    });
+    expect(safeCopy).toBe(true);
+  });
+
   test('a bad stamp item is skipped and an unknown story stamp stays harmless', async ({
     page,
   }) => {

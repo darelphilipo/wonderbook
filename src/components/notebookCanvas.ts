@@ -161,6 +161,34 @@ function floodFill(
   if (filled > 0) ctx.putImageData(image, 0, 0);
 }
 
+/**
+ * T-INK1: trace a smooth stroke with quadratic curves. Each touch point is a
+ * control point and the curve ends at the midpoint to the next point. The path
+ * starts on the exact first point and ends on the exact last point. Kept here
+ * so the live line and the saved page use the exact same curve.
+ */
+function traceSmoothStroke(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  points: NotebookPoint[],
+): void {
+  const first = toPixels(points[0], width, height);
+  ctx.moveTo(first.x, first.y);
+  for (let i = 1; i < points.length - 1; i += 1) {
+    const control = toPixels(points[i], width, height);
+    const next = toPixels(points[i + 1], width, height);
+    ctx.quadraticCurveTo(
+      control.x,
+      control.y,
+      (control.x + next.x) / 2,
+      (control.y + next.y) / 2,
+    );
+  }
+  const last = toPixels(points[points.length - 1], width, height);
+  ctx.lineTo(last.x, last.y);
+}
+
 export function drawStroke(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -193,11 +221,15 @@ export function drawStroke(
   }
 
   ctx.beginPath();
-  const first = toPixels(points[0], width, height);
-  ctx.moveTo(first.x, first.y);
-  for (let i = 1; i < points.length; i += 1) {
-    const next = toPixels(points[i], width, height);
-    ctx.lineTo(next.x, next.y);
+  if (stroke.smooth) {
+    traceSmoothStroke(ctx, width, height, points);
+  } else {
+    const first = toPixels(points[0], width, height);
+    ctx.moveTo(first.x, first.y);
+    for (let i = 1; i < points.length; i += 1) {
+      const next = toPixels(points[i], width, height);
+      ctx.lineTo(next.x, next.y);
+    }
   }
   ctx.stroke();
 }

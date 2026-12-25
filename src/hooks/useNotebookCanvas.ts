@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   drawItem,
   pagePicturesReady,
@@ -59,7 +59,9 @@ export function useNotebookCanvas(page: Page) {
   // Repaint the whole page when the paper or canvas size changes, Undo or a
   // saved page loads; when one stroke was added at the end, draw just that
   // stroke on top so earlier fills do not run again (T-FIX42).
-  useEffect(() => {
+  // T-INK1: layout effect paints before the browser shows the frame, so the
+  // committed stroke never blinks after its live preview is cleared.
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || size.width === 0 || size.height === 0) return;
     let cancelled = false;
