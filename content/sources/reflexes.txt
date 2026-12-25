@@ -1,0 +1,78 @@
+## Simple
+A reflex (/ˈriːfleks/) or reflex action is an automatic and fast movement in response to a stimulus.
+A true reflex is a behaviour done by the reflex arc. This is the path the signal of a reflex takes. That path is from the outside stimulus to the central nervous system (CNS), then the path from the CNS to the appropriate muscle.
+The nerve cells responsible for reflexes are not always in the brain, but often in the spinal cord. This way, reflexes are processed faster. Nerve cells in the brain still get feedback that the reflex action occurred. And, of course, reflex actions involving sight and sound are done by the brain. With invertebrate animals, the brain is not so dominant, and more is done by local reflex arcs in the segments.
+Reflexes may take place even after death. The bite of a poisonous snake can be triggered up to several hours after it has died.
+If the behaviour is complex, the stimulus is called a releaser, and the behaviour which follows may involve the whole animal for a long time in what is called a fixed action pattern. However, this is not the usual use of the term "reflex". It is studied in ethology because it usually involves two animals of the same species.
+The word 'reflex' can also be used as a metaphor for something done quickly, without much thinking.
+
+Classical conditioning
+
+## English
+In biology, a reflex, or reflex action, is an involuntary, unplanned sequence or action and nearly instantaneous response to a stimulus.
+Reflexes are found with varying levels of complexity in organisms with a nervous system. A reflex occurs via neural pathways in the nervous system called reflex arcs. A stimulus initiates a neural signal, which is carried to a synapse. The signal is then transferred across the synapse to a motor neuron, which evokes a target response. These neural signals do not always travel to the brain, so many reflexes are an automatic response to a stimulus that does not receive or need conscious thought.
+Many reflexes are fine-tuned to increase organism survival and self-defense. This is observed in reflexes such as the startle reflex, which provides an automatic response to an unexpected stimulus, and the feline righting reflex, which reorients a cat's body when falling to ensure safe landing. The simplest type of reflex, a short-latency reflex, has a single synapse, or junction, in the signaling pathway. Long-latency reflexes produce nerve signals that are transduced across multiple synapses before generating the reflex response.
+
+The myotatic or muscle stretch reflexes (sometimes known as deep tendon reflexes) provide information on the integrity of the central nervous system and peripheral nervous system. This information can be detected using electromyography (EMG). Generally, decreased reflexes indicate a peripheral problem, and lively or exaggerated reflexes a central one. A stretch reflex is the contraction of a muscle in response to its lengthwise stretch.
+Biceps reflex (C5, C6)
+Brachioradialis reflex (C5, C6, C7)
+Extensor digitorum reflex (C6, C7)
+Triceps reflex (C6, C7, C8)
+Patellar reflex or knee-jerk reflex (L2, L3, L4)
+Ankle jerk reflex (Achilles reflex) (S1, S2)
+While the reflexes above are stimulated mechanically, the term H-reflex refers to the analogous reflex stimulated electrically, and tonic vibration reflex for those stimulated to vibration.
+
+A tendon reflex is the contraction of a muscle in response to striking its tendon. The Golgi tendon reflex is the inverse of a stretch reflex.
+
+Newborn babies have a number of other reflexes which are not seen in adults, referred to as primitive reflexes. These automatic reactions to stimuli enable infants to respond to the environment before any learning has taken place. They include:
+Asymmetrical tonic neck reflex
+Palmomental reflex
+Moro reflex, also known as the startle reflex
+Palmar grasp reflex
+Rooting reflex
+Sucking reflex
+Symmetrical tonic neck reflex
+Tonic labyrinthine reflex
+
+An adult female dog scratching itself near Frederikshavn, 2025
+Other reflexes found in the central nervous system include:
+Abdominal reflexes (T6-L1)
+Gastrocolic reflex
+Anocutaneous reflex (S2-S4)
+Baroreflex
+Cough reflex
+Cremasteric reflex (L1-L2)
+Diving reflex
+Lazarus sign
+Muscular defense
+Photic sneeze reflex
+Scratch reflex
+Sneeze
+Startle response
+Withdrawal reflex
+Crossed extensor reflex
+Many of these reflexes are quite complex, requiring a number of synapses in a number of different nuclei in the central nervous system (e.g., the escape reflex). Others of these involve just a couple of synapses to function (e.g., the withdrawal reflex).
+Processes such as breathing, digestion, and the maintenance of the heartbeat can also be regarded as reflex actions, according to some definitions of the term.
+
+In medicine, reflexes are often used to assess the health of the nervous system. Doctors will typically grade the activity of a reflex on a scale from 0 to 4. While 2+ is considered normal, some healthy individuals are hypo-reflexive and register all reflexes at 1+, while others are hyper-reflexive and register all reflexes at 3+.
+Depending on where you are, another way of grading is from –4 (absent) to +4 (clonus), where 0 is "normal".
+
+Most reflexes are flexible and can be substantially modified to match the requirements of the behavior in both vertebrates and invertebrates.
+A good example of reflex modulation is the stretch reflex. When a muscle is stretched at rest, the stretch reflex leads to contraction of the muscle, thereby opposing stretch (resistance reflex). This helps to stabilize posture. During voluntary movements, however, the intensity (gain) of the reflex is reduced or its sign is even reversed. This prevents resistance reflexes from impeding movements.
+The underlying sites and mechanisms of reflex modulation are not fully understood. There is evidence that the output of sensory neurons is directly modulated during behavior—for example, through presynaptic inhibition. The effect of sensory input upon motor neurons is also influenced by interneurons in the spinal cord or ventral nerve cord and by descending signals from the brain.
+
+Breathing can also be considered both involuntary and voluntary, since breath can be held through internal intercostal muscles.
+
+The concept of reflexes dates back to the 17th century with René Descartes. Descartes introduced the idea in his work "Treatise on Man", published posthumously in 1664. He described how the body could perform actions automatically in response to external stimuli without conscious thought. Descartes used the analogy of a mechanical statue to explain how sensory input could trigger motor responses in a deterministic and automatic manner.
+The term "reflex" was introduced in the 19th century by the English physiologist Marshall Hall, who is credited with formulating the concept of reflex action and explaining it scientifically. He introduced the term to describe involuntary movements triggered by external stimuli, which are mediated by the spinal cord and the nervous system, distinct from voluntary movements controlled by the brain. Hall's significant work on reflex function was detailed in his 1833 paper, "On the Reflex Function of the Medulla Oblongata and Medulla Spinalis," published in the Philosophical Transactions of the Royal Society, where he provided a clear account of how reflex actions were mediated by the spinal cord, independent of the brain's conscious control, distinguishing them from other neural activities.
+
+The patellar reflex, also called the knee reflex or knee-jerk, is a stretch reflex which tests the L2, L3, and L4 segments of the spinal cord. Many animals, most significantly humans, have been seen to have the patellar reflex, including dogs, cats, horses, and other mammalian species.
+
+Striking of the patellar tendon with a reflex hammer just below the patella stretches the muscle spindle in the quadriceps muscle. This produces a signal which travels back to the spinal cord and synapses (without interneurons) at the level of L3 or L4 in the spinal cord, completely independent of higher centres. From there, an alpha motor neuron conducts an efferent impulse back to the quadriceps femoris muscle, triggering contraction. This contraction, coordinated with the relaxation of the antagonistic flexor hamstring muscle causes the leg to kick. There is a latency of around 18 ms between the stretching of the patellar tendon and the beginning of contraction of the quadriceps femoris muscle. This is a reflex of proprioception which helps maintain posture and balance, allowing to keep one's balance with little effort or conscious thought.
+The patellar reflex is a clinical and classic example of the monosynaptic reflex arc. There is no interneuron in the pathway leading to contraction of the quadriceps muscle. Instead, the sensory neuron synapses directly on a motor neuron in the spinal cord. However, there is an inhibitory interneuron used to relax the antagonistic hamstring muscle (reciprocal innervation).
+This test of a basic automatic reflex may be influenced by the patient consciously inhibiting or exaggerating the response; the clinician may use the Jendrassik maneuver in order to ensure a more valid reflex test.
+
+After the tap of a hammer, the leg is normally extended once and comes to rest. The absence or decrease of this reflex is problematic, and known as Westphal's sign. This reflex may be diminished or absent in lower motor neuron lesions and during sleep. On the other hand, multiple oscillation of the leg (pendular reflex) following the tap may be a sign of cerebellar diseases. Exaggerated (brisk) deep tendon reflexes such as this can be found in upper motor neuron lesions, hyperthyroidism, anxiety or nervousness. The test itself assesses the nervous tissue between and including the L2 and L4 segments of the spinal cord.
+The patellar reflex is often tested in infants to test the nervous system.
+
+Wilhelm Heinrich Erb (1840–1921) and Karl Friedrich Otto Westphal (1833–1890) simultaneously reported the patellar tendon or knee reflex in 1875. The term knee-jerk was recorded by Sir Michael Foster in his Textbook of physiology in 1877: "Striking the tendon below the patella gives rise to a sudden extension of the leg, known as the knee-jerk."
