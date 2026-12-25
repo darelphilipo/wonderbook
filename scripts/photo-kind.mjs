@@ -1,5 +1,5 @@
 /**
- * T-PHOTO3: classify a bundled photo into one of seven visual shot kinds.
+ * T-PHOTO3: classify a bundled photo into one of eight visual shot kinds.
  *
  * The kind comes from the Commons file title first (it is the most specific
  * signal), then the Commons categories and description. Every photo gets
@@ -15,6 +15,7 @@ export const PHOTO_KINDS = [
   'place',
   'object',
   'space',
+  'drawing',
 ];
 
 const FOSSIL_RE =
@@ -63,6 +64,30 @@ const ALT_KIND_WORDS = {
   fossil: /\b(fossils?|fossilized|fossilised|amber)\b/i,
 };
 
+/** Makers whose medical drawings are clear, free to use and often have no words on them. */
+const MEDICAL_ARTIST_RE =
+  /\b(blausen|scientific ?animations|3d medical animation|nih bioart|patrick j\.? lynch|servier)/i;
+
+/** Textbook figures. They always carry labels, so they are never used. */
+const TEXTBOOK_FIGURE_RE =
+  /\b(openstax|anatomy (?:&|&amp;|and) physiology|hegasy|xbio|gray['\u2019]?s anatomy)/i;
+
+/**
+ * Says if a picture is a medical drawing: 'allowed', 'textbook' or null. Many
+ * do not say "drawing" in the title ("Blausen 0676 Neutrophil"), so give this
+ * the title, author, description and categories together.
+ */
+export function medicalDrawing(text) {
+  const value = normalizeForMatch(cleanText(text));
+  if (TEXTBOOK_FIGURE_RE.test(value)) return 'textbook';
+  return MEDICAL_ARTIST_RE.test(value) ? 'allowed' : null;
+}
+
+/** Medical drawings are only for the My Body shelf. */
+export function isBodyStory(article, pack = article?.pack) {
+  return article?.category === 'body' || pack === 'human-body-brain';
+}
+
 function cleanText(value) {
   if (Array.isArray(value)) return value.map((item) => String(item || '')).join(' ');
   return String(value || '');
@@ -88,7 +113,7 @@ function kindFromText(text) {
 }
 
 /**
- * Detect one of the seven shot kinds from a Commons file title, categories
+ * Detect one of the shot kinds from a Commons file title, categories
  * and description. Accepts either `(title, categories, description)` or a
  * single `{ title, categories, description }` object.
  */
@@ -96,6 +121,7 @@ export function detectPhotoKind(title, categories = [], description = '') {
   if (title && typeof title === 'object') {
     ({ title = '', categories = [], description = '' } = title);
   }
+  if (medicalDrawing([title, categories, description].flat())) return 'drawing';
   const titleText = cleanText(title);
   const titleKind = kindFromText(titleText);
   if (titleKind) return titleKind;

@@ -36,7 +36,12 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { writeThumbForPhoto } from './make-thumbs.mjs';
 import { isAllowedLicense } from './validate-content.mjs';
-import { detectPhotoKind, PHOTO_KINDS } from './photo-kind.mjs';
+import {
+  detectPhotoKind,
+  isBodyStory,
+  medicalDrawing,
+  PHOTO_KINDS,
+} from './photo-kind.mjs';
 import { isOnTopic, topicStems, withoutOwnWords } from './saved-photos.mjs';
 import {
   ROUND_SPACE_IDS,
@@ -855,6 +860,8 @@ const RERENDER_MODE = process.argv.includes('--rerender');
  * `more_photos`. Each file still goes through every rights, size and safety
  * gate; the search fallback picks the next passing candidate when one fails.
  */
+// A medical drawing (My Body only) also needs `drawing: true`, and an alt and
+// caption that say `drawing`.
 const EXTRA_PICKS = {
   velociraptor: [
     {
@@ -1941,11 +1948,21 @@ export function inspectRejectReason(meta, article, options = {}) {
     if (modelReason) return modelReason;
   }
 
+  // Medical drawings: only for My Body, only as an extra, only chosen by hand
+  // after opening the picture (`drawing: true` in EXTRA_PICKS).
+  const medical = medicalDrawing(`${haystack} ${meta.author || ''}`);
+  if (medical === 'textbook') return 'textbook figure with labels';
+  if (medical && !isBodyStory(article)) return 'medical drawing, only for My Body';
+  if (medical && !(options.extra && options.drawing)) {
+    return 'medical drawing, open it and pick it by hand as an extra';
+  }
+
   const checked = withoutOwnWords(haystack, article.id);
   for (const [pattern, reason] of REJECT_TEXT_PATTERNS) {
     const match = checked.match(pattern);
     if (!match) continue;
     if (reason === 'illustration/diagram' && dinosaurPaleoart) continue;
+    if (medical && /^(illustration|computer render)/.test(reason)) continue;
     return `${reason} ("${match[0]}")`;
   }
   if (
@@ -2185,6 +2202,7 @@ function buildCandidate(meta, sourceType, article, options = {}) {
       restrictions: meta.restrictions,
       mime: candidate.mime,
       descriptionUrl: candidate.descriptionUrl,
+      author: candidate.author,
     },
     article,
     options,
@@ -2970,11 +2988,13 @@ function buildAttributionEntry(
     license: candidate.licenseInfo.license,
     licenseUrl: candidate.licenseInfo.licenseUrl || '',
     source: candidate.descriptionUrl || '',
-    shot: detectPhotoKind(
-      candidate.fileTitle,
-      candidate.categories,
-      candidate.description,
-    ),
+    shot: medicalDrawing(candidate.author)
+      ? 'drawing'
+      : detectPhotoKind(
+          candidate.fileTitle,
+          candidate.categories,
+          candidate.description,
+        ),
     notes: photoNotesFor(renderInfo),
   };
 }
@@ -3463,6 +3483,7 @@ async function pickExtrasForArticle(
       }
       const candidate = candidateFromSearchPage(page, article, {
         extra: true,
+        drawing: pick.drawing === true,
         sourceType: 'commons-extra',
       });
       if (!candidate) continue;

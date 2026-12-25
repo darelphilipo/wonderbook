@@ -49,7 +49,9 @@ import {
   PHOTO_KINDS,
   altMentionsPhotoKind,
   altSaysArtwork,
+  isBodyStory,
   isPaleoartTitle,
+  medicalDrawing,
   titlePhotoKindHints,
 } from './photo-kind.mjs';
 
@@ -599,6 +601,25 @@ export function checkPhotoAltMatchesTitle(title, alt) {
     if (paleoart && (kind === 'model' || kind === 'fossil')) return false;
     return !altMentionsPhotoKind(altText, kind);
   });
+}
+
+/**
+ * Medical drawings are allowed only as one extra picture in a My Body story,
+ * and the alt and caption must say it is a drawing. Returns what is wrong.
+ */
+export function checkMedicalDrawing(credit, { body, main = false, alt = '', caption = '' }) {
+  const kind = medicalDrawing(`${credit?.title ?? ''} ${credit?.author ?? ''}`);
+  if (kind === 'textbook') return ['is a textbook figure with labels'];
+  if (!kind && credit?.shot !== 'drawing') return [];
+  const wrong = [];
+  if (credit.shot !== 'drawing') wrong.push('is a medical drawing, so shot must be "drawing"');
+  if (!body) wrong.push('is a medical drawing, which only My Body stories may use');
+  if (main) wrong.push('is a drawing, and the main photo must be a real photo');
+  if (!main && !altSaysArtwork(alt)) wrong.push('is a drawing, so its alt must say "drawing"');
+  if (!main && !altSaysArtwork(caption)) {
+    wrong.push('is a drawing, so its caption must say "drawing"');
+  }
+  return wrong;
 }
 
 function validatePhotoAltKind(scope, articleId, field, title, alt) {
@@ -1415,6 +1436,7 @@ function validateMorePhotos(scope, article, context) {
     ? article.photo
     : `${article.id}.webp`;
   const seen = new Set();
+  let drawings = 0;
   raw.forEach((item, i) => {
     const field = `more_photos[${i}]`;
     if (!item || typeof item !== 'object' || Array.isArray(item)) {
@@ -1469,6 +1491,16 @@ function validateMorePhotos(scope, article, context) {
             scope,
             `${field} attribution record points to article "${attribution.article}"`,
           );
+        }
+        if (attribution.shot === 'drawing' && (drawings += 1) > 1) {
+          error(scope, `${field} is a second drawing (max 1 per story)`);
+        }
+        for (const wrong of checkMedicalDrawing(attribution, {
+          body: isBodyStory(article, context.pack),
+          alt: item.alt,
+          caption: item.caption,
+        })) {
+          error(scope, `${field} ${wrong}`);
         }
         if (isNonEmptyString(attribution.title)) {
           validatePhotoAltKind(
@@ -1844,6 +1876,12 @@ function validateArticle(article, index, context) {
   const mainAttribution =
     context.attributionByFile?.get(path.basename(photoFile)) ??
     context.attributionByArticle?.get(article.id);
+  for (const wrong of checkMedicalDrawing(mainAttribution, {
+    body: isBodyStory(article, context.pack),
+    main: true,
+  })) {
+    error(scope, `main photo ${wrong}`);
+  }
   if (isNonEmptyString(mainAttribution?.title)) {
     validatePhotoAltKind(
       scope,
