@@ -43,6 +43,7 @@ import {
 import type { TrophyTarget } from './components/MyTrophies';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
+import { ReaderSwitcher } from './components/ReaderSwitcher';
 import { TabBar } from './components/TabBar';
 import { TimeUp } from './components/TimeUp';
 import { useBarRepaint } from './hooks/useBarRepaint';
@@ -76,6 +77,10 @@ import {
   loadSoundMuted,
   saveSoundMuted,
 } from './storage/sound';
+import {
+  loadProfiles,
+  type ProfileState,
+} from './storage/profiles';
 import { storageMode } from './storage/sqliteBridge';
 import { isTabReady, type TabId } from './tabs';
 
@@ -118,6 +123,10 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('explore');
   const { repaint: barRepaint, requestRepaint } = useBarRepaint(activeTab);
   const [parentsOpen, setParentsOpen] = useState(false);
+  const [readerList, setReaderList] = useState<ProfileState>(() =>
+    loadProfiles(),
+  );
+  const [readersOpen, setReadersOpen] = useState(false);
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
   // T-POLISH16b: Today's Discovery hides while the kid types a search.
@@ -320,6 +329,13 @@ export default function App() {
     void hapticTap();
     setParentsOpen(true);
   }, []);
+
+  const openReaders = useCallback(() => {
+    playSound('tap');
+    void hapticTap();
+    setReadersOpen(true);
+  }, []);
+  const closeReaders = useCallback(() => setReadersOpen(false), []);
 
   const openTrophies = useCallback(() => {
     playSound('tap');
@@ -527,6 +543,8 @@ export default function App() {
     announcedCelebrationsRef.current.clear();
     setPreferences({ ...DEFAULT_PREFERENCES });
     setParentsOpen(false);
+    setReadersOpen(false);
+    setReaderList(loadProfiles());
     resetReadingTime();
   }, [resetReadingTime]);
 
@@ -579,6 +597,9 @@ export default function App() {
         levelNumber={levelNumber}
         soundMuted={soundMuted}
         barRepaint={barRepaint}
+        profiles={readerList.profiles}
+        activeReaderId={readerList.active}
+        onOpenReaders={openReaders}
         onOpenTrophies={openTrophies}
         onToggleSound={toggleSound}
         onOpenParents={openParents}
@@ -683,6 +704,13 @@ export default function App() {
             />
           </Suspense>
         </ErrorBoundary>
+      )}
+      {readersOpen && readerList.profiles.length >= 2 && (
+        <ReaderSwitcher
+          profiles={readerList.profiles}
+          activeId={readerList.active}
+          onClose={closeReaders}
+        />
       )}
       {parentsOpen && (
         <ParentsGate

@@ -16,6 +16,7 @@ import './styles/lightbox.css';
 import './styles/notebook.css';
 import './styles/trophies.css';
 import './styles/parents.css';
+import './styles/readers.css';
 import { onSavedChange, savedCopyStorage } from './storage/localStore';
 import { startActiveProfile } from './storage/profiles';
 import { loadPreferences } from './storage/preferences';

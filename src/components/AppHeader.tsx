@@ -6,16 +6,26 @@ import {
   SpeakerSlash,
 } from '@phosphor-icons/react';
 import type { BarRepaint } from '../hooks/useBarRepaint';
+import type { Profile } from '../storage/profiles';
+import {
+  readerName,
+  readerPictures,
+} from '../content/readers';
 import { copy, format } from '../i18n';
+import { ReaderPictureMark } from './ReaderSwitcher';
 
 /**
  * Slim 64px Storybook header: 44px brand medallion, the Medal level button,
- * the sound switch and the tucked-away Parents' Corner lock.
+ * the sound switch and the tucked-away Parents' Corner lock. With 2 or more
+ * readers the brass book becomes this reader's picture button (T10a-2).
  */
 export function AppHeader({
   levelNumber,
   soundMuted,
   barRepaint,
+  profiles,
+  activeReaderId,
+  onOpenReaders,
   onOpenTrophies,
   onToggleSound,
   onOpenParents,
@@ -23,19 +33,51 @@ export function AppHeader({
   levelNumber: number;
   soundMuted: boolean;
   barRepaint: BarRepaint;
+  profiles: Profile[];
+  activeReaderId: string;
+  onOpenReaders: () => void;
   onOpenTrophies: () => void;
   onToggleSound: () => void;
   onOpenParents: () => void;
 }) {
+  const readerIndex = profiles.findIndex((kid) => kid.id === activeReaderId);
+  const showReaders = profiles.length >= 2 && readerIndex >= 0;
+  const reader =
+    showReaders
+      ? {
+          name: readerName(profiles[readerIndex], readerIndex),
+          picture: readerPictures(profiles)[readerIndex],
+        }
+      : null;
+
   return (
     <header className="topbar" data-repaint={barRepaint}>
       <div className="wordmark">
-        <span
-          className="wordmark__mark wb-medallion wb-medallion--brass"
-          aria-hidden="true"
-        >
-          <BookOpen weight="duotone" focusable="false" />
-        </span>
+        {reader ? (
+          <button
+            type="button"
+            className="wordmark__reader"
+            data-reader-switch
+            data-reader-picture={reader.picture}
+            aria-label={format(copy.readers.change, { name: reader.name })}
+            aria-haspopup="dialog"
+            onClick={onOpenReaders}
+          >
+            <span
+              className={`wordmark__mark wb-medallion reader-picture--${reader.picture}`}
+              aria-hidden="true"
+            >
+              <ReaderPictureMark picture={reader.picture} />
+            </span>
+          </button>
+        ) : (
+          <span
+            className="wordmark__mark wb-medallion wb-medallion--brass"
+            aria-hidden="true"
+          >
+            <BookOpen weight="duotone" focusable="false" />
+          </span>
+        )}
         <span className="wordmark__text">
           <span className="wordmark__name">{copy.app.name}</span>
         </span>

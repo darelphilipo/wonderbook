@@ -452,6 +452,21 @@ async function checkExploreRules(
   return result;
 }
 
+async function checkReaderSwitcherRules(page: Page): Promise<Scan> {
+  const trigger = page.locator('[data-reader-switch]');
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  await expect(page.locator('[data-reader-switcher]')).toBeVisible();
+  await expect(page.locator('[data-reader-tile]')).toHaveCount(2);
+  const result = await scan(page, '[role="dialog"]');
+  expectCleanScreen(result);
+  expect
+    .soft(result.exits, 'Exactly one exit in Who is reading?')
+    .toHaveLength(1);
+  await expectTapsClear(page, 'Who is reading?');
+  return result;
+}
+
 async function checkTrophiesRules(page: Page): Promise<Scan> {
   await page.locator('[data-trophies-trigger]').click();
   const panel = page.locator('[data-trophies-panel]');
@@ -511,6 +526,7 @@ async function checkMySavesRules(page: Page): Promise<Locator> {
 const BALANCED_GRID_SELECTORS = [
   '.trophies__grid',
   '.top10__grid',
+  '.readers__grid',
   '[data-notebook-colors]',
   '[data-notebook-papers]',
 ];
@@ -700,11 +716,25 @@ async function visitMainScreens(
   visit: (screen: string) => Promise<void>,
 ): Promise<void> {
   await markBadgesSeen(page, ['first-drawing', 'first-card']);
+  // Two readers so the header switch and "Who is reading?" are in the list.
+  const readerCount = await page.evaluate(async () => {
+    const path = '/src/storage/profiles.ts';
+    const api = (await import(/* @vite-ignore */ path)) as typeof import('../src/storage/profiles');
+    if (api.loadProfiles().profiles.length >= 2) return api.loadProfiles().profiles.length;
+    return api.addProfile('Mia', 'fish', 'explorer') ? 2 : api.loadProfiles().profiles.length;
+  });
+  expect(readerCount).toBeGreaterThanOrEqual(2);
   await page.setViewportSize(size);
   await page.goto('/');
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   const tag = `${size.width}x${size.height}`;
   await visit(`Explore ${tag}`);
+
+  await checkReaderSwitcherRules(page);
+  await visit(`Who is reading? ${tag}`);
+  await page.goBack();
+  await expect(page.locator('[data-reader-switcher]')).toBeHidden();
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
   await page.locator('[data-tab="sounds"]').first().click();
   await expect(page.locator('[data-sound-lab]')).toBeVisible();

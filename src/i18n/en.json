@@ -10,6 +10,13 @@
     "storybook": "Storybook",
     "space": "Space"
   },
+  "readers": {
+    "defaultName": "Reader {number}",
+    "change": "Reader: {name}. Change reader",
+    "title": "Who is reading?",
+    "readingNow": "Reading now",
+    "switchFailed": "That did not work. Try again."
+  },
   "sound": {
     "label": "Sound"
   },

@@ -1,0 +1,177 @@
+/* T10a-2: reader picture button in the brass book spot + "Who is reading?". */
+
+.wordmark__reader {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.wordmark__reader .wordmark__mark {
+  transition: transform 120ms ease;
+}
+
+.wordmark__reader:active .wordmark__mark {
+  transform: translateY(2px);
+}
+
+/* One jewel-tone medallion color for each reader picture. */
+.reader-picture--paw {
+  --medallion-light: var(--jewel-explore-light);
+  --medallion-dark: var(--jewel-explore-dark);
+  --medallion-lip: var(--jewel-explore-lip);
+}
+
+.reader-picture--rocket {
+  --medallion-light: var(--jewel-notebook-light);
+  --medallion-dark: var(--jewel-notebook-dark);
+  --medallion-lip: var(--jewel-notebook-lip);
+}
+
+.reader-picture--fish {
+  --medallion-light: var(--jewel-dino-light);
+  --medallion-dark: var(--jewel-dino-dark);
+  --medallion-lip: var(--jewel-dino-lip);
+}
+
+.reader-picture--butterfly {
+  --medallion-light: var(--jewel-wonders-light);
+  --medallion-dark: var(--jewel-wonders-dark);
+  --medallion-lip: var(--jewel-wonders-lip);
+}
+
+.reader-picture--leaf {
+  --medallion-light: var(--jewel-top10-light);
+  --medallion-dark: var(--jewel-top10-dark);
+  --medallion-lip: var(--jewel-top10-lip);
+}
+
+.reader-picture--planet {
+  --medallion-light: var(--jewel-sounds-light);
+  --medallion-dark: var(--jewel-sounds-dark);
+  --medallion-lip: var(--jewel-sounds-lip);
+}
+
+.reader-picture--bird {
+  --medallion-light: var(--jewel-brass-light);
+  --medallion-dark: var(--jewel-brass-dark);
+  --medallion-lip: var(--jewel-brass-lip);
+}
+
+.reader-picture--bug {
+  --medallion-light: var(--jewel-explore-light);
+  --medallion-dark: var(--jewel-explore-dark);
+  --medallion-lip: var(--jewel-explore-lip);
+}
+
+.readers {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.readers .overlay__title {
+  margin-top: 0;
+}
+
+.readers__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.reader-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 156px;
+  padding: 14px 8px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  box-shadow: 0 4px 0 var(--lip-card);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.reader-tile:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip-card);
+}
+
+.reader-tile[data-reader-current='true'] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface-card));
+  box-shadow: 0 4px 0 var(--brand-deep);
+}
+
+.reader-tile__picture.wb-medallion {
+  width: 64px;
+  height: 64px;
+}
+
+.reader-tile__picture.wb-medallion svg {
+  width: 34px;
+  height: 34px;
+}
+
+.reader-tile__name {
+  max-width: 100%;
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.reader-tile__now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: var(--ink-on-jewel);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.reader-tile__now svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: none;
+}
+
+.readers__error {
+  padding: 10px 12px;
+  border: 2px solid var(--danger-ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.35;
+}

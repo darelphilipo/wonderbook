@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T10a-2 (Switch Reader):** Read `.autopilot/research/T10.md` first and build Part 2 only. The storage is done (T10a-1, `src/storage/profiles.ts`). With 2 or more readers, the header book becomes this reader's picture and opens "Who is reading?". With one reader nothing changes. The plan is approved, also above 5 files.
 - [ ] **T10a-3 (Readers in Parents' Corner):** Do after T10a-2. Read `.autopilot/research/T10.md` first and build Part 3 only: Add, Edit and Delete readers behind the gate, 4 at most. The plan is approved, also above 5 files.
 - [ ] **T11 [research]:** Remaining Parents' Corner extras after T11a/T11b/T11c: **"Read Myself Only"** toggle (hides Read Aloud now that T5b-3a-2 has shipped). (The Profile Manager is T10a-3.) (The text credits moved to T11d.)
 - [ ] **T13b:** Wire native Google Play In-App Review prompt (**strictly triggered inside Parents' Corner behind the parental gate**, never in Kid Mode). **Complexity Gate:** native plugin install needs `bundle-plan-context.mjs`.
@@ -36,6 +35,7 @@
 
 ## Done
 
+- [x] **T10a-2:** With 2+ readers the header book becomes the reader's picture and opens a Back-aware "Who is reading?" pop-up that reloads onto their own look, text size and saved work; tests pass.
 - [x] **T10a-1:** Each reader has separate progress, settings and drawings; the first one keeps all old data. Storage only, no screen yet.
 - [x] **T10b-2:** Added Storybook/Space theme list, saved preferences theme with pre-paint apply and Pick a look row; phone/tablet tests pass.
 - [x] **T10b-1:** Applied Space theme tokens/patch, lifted colored text, fixed fav count and voice contrast, and added real-pixel Space tests on phone/tablet; checks pass.
