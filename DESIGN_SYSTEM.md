@@ -17,10 +17,18 @@
 - `--ink-primary`: `#1F1A17` | `--ink-secondary`: `#5A4E42`
 - `--accent-gold`: `#D99B26` (section eyebrows, quick-fact labels, gilded photo frame ring)
 
-### Deep Space Theme (Encarta Cosmic Navy, unlocked in T10)
-- `--bg-canvas`: `radial-gradient(circle at 25% 15%, #1E3A6E 0%, #0D1B38 60%, #081124 100%)`
-- `--surface-card`: `rgba(19, 36, 72, 0.88)` with `1.5px solid rgba(147, 197, 253, 0.28)`
-- `--ink-primary`: `#F8FAFC` | `--accent-gold`: `#FBBF24`
+### Space Theme (Cosmic Navy, free for every kid)
+- `--bg-canvas`: `#0D1B38` | `--bg-header`: `#081124` (navy header, same cream text and gold line)
+- `--surface-card`: `#132448` with a `#35507F` border. Cards and bars are solid, never see-through.
+- `--ink-primary`: `#F8FAFC` | `--ink-secondary`: `#CBD5E1` | `--accent-gold`: `#FBBF24`
+
+### Theme Rules (Every Theme)
+- **Two Themes:** Storybook (default) and Space. Both are free and picked by the kid in My Trophies, never locked or earned. No other theme is named or hinted at in the app.
+- **Only Colors Change:** A theme never moves, resizes or hides anything. Gold stays the main button color.
+- **Drawings Never Change:** The drawing page, paints, papers and stamp rings keep the same colors in every theme. Brush dots and paints sit on light paper (`--paper-well`), picked or not.
+- **Colored Text Uses the Lift:** Text in a shelf or tab color is mixed with `--ink-lift`, never a plain `-dark` or `-lip` token. Text and icons on a jewel color use `--ink-on-jewel`, never `--surface-card`.
+- **Check Both Themes:** Every new or changed screen is checked in Storybook and Space on phone and tablet. Text is 4.5 to 1 against the real pixels behind it (3 to 1 for large text). The axe check alone is not enough.
+- **Reading Page Stays Calm:** Any later theme with a light page keeps warm cream story cards and puts its color in the header and edges.
 
 ### Category & Tab Jewel Accents (Used Consistently Everywhere)
 1. **Wild Animals & Ocean / Explore:** `#15803D` -> `#22C55E` (lip `#14532D`)
