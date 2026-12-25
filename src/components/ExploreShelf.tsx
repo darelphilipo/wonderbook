@@ -56,6 +56,7 @@ import { ExploreControls } from './ExploreControls';
 import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
 import {
+  EXPLORE_PAGE_SIZE,
   clearStoryAnchor,
   loadExploreFilters,
   rememberExploreFilters,
@@ -126,6 +127,25 @@ export function ExploreShelf({
   const [favoritesOnly, setFavoritesOnly] = useState(
     initialFilters.favoritesOnly,
   );
+  // T-SCALE7: show 24 cards at a time. A new shelf, search or favorites filter
+  // starts at 24 again, while coming back from a story keeps how many were
+  // shown. The list is kept for the current app session like the filters.
+  const filterKey = `${category}|${favoritesOnly}|${query.trim()}`;
+  const [pageState, setPageState] = useState(() => ({
+    key: `${initialFilters.category}|${initialFilters.favoritesOnly}|${initialFilters.query.trim()}`,
+    count: Math.max(EXPLORE_PAGE_SIZE, initialFilters.visibleCount),
+  }));
+  const visibleCount =
+    pageState.key === filterKey ? pageState.count : EXPLORE_PAGE_SIZE;
+  const keepScrollRef = useRef<number | null>(null);
+  // A shelf picked earlier starts at 24 again when the kid comes back to it.
+  useEffect(() => {
+    setPageState((current) =>
+      current.key === filterKey
+        ? current
+        : { key: filterKey, count: EXPLORE_PAGE_SIZE },
+    );
+  }, [filterKey]);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   // T-FIX24: opened story ids, oldest first. Every Keep exploring hop adds
@@ -164,8 +184,17 @@ export function ExploreShelf({
   }, [gridMotionOn, setGridMotion]);
 
   useEffect(() => {
-    rememberExploreFilters({ query, category, favoritesOnly });
-  }, [query, category, favoritesOnly]);
+    rememberExploreFilters({ query, category, favoritesOnly, visibleCount });
+  }, [query, category, favoritesOnly, visibleCount]);
+
+  // T-SCALE7: adding cards never moves the page. Keep the exact scroll spot
+  // after Show more adds its 24 cards below.
+  useLayoutEffect(() => {
+    if (keepScrollRef.current === null) return;
+    const scrollY = keepScrollRef.current;
+    keepScrollRef.current = null;
+    window.scrollTo(0, scrollY);
+  }, [visibleCount]);
 
   // T-SCALE2b-3b: Today's Discovery is a small local file, so load its text
   // once Explore opens so the first tap shows straight away.
@@ -225,6 +254,8 @@ export function ExploreShelf({
     () => matchedResults.map((item) => item.article),
     [matchedResults],
   );
+  const shownResults = results.slice(0, visibleCount);
+  const hasMoreResults = results.length > visibleCount;
 
   // T-FIX53: for the first 10 results that matched only in facts, word
   // meanings or story text, load the cached story file and show one matching
@@ -545,6 +576,16 @@ export function ExploreShelf({
     nextPickRound();
   };
 
+  const showMoreResults = () => {
+    playSound('tap');
+    void hapticTap();
+    keepScrollRef.current = window.scrollY;
+    setPageState({
+      key: filterKey,
+      count: visibleCount + EXPLORE_PAGE_SIZE,
+    });
+  };
+
   return (
     <div className="shelf" data-explore-shelf>
       <WelcomeCard hidden={searching} refreshKey={welcomeRefreshKey} />
@@ -662,8 +703,9 @@ export function ExploreShelf({
           />
         )
       ) : (
-        <ul className="shelf__grid" ref={gridRef}>
-          {results.map((article) => (
+        <>
+          <ul className="shelf__grid" ref={gridRef}>
+            {shownResults.map((article) => (
             <li
               key={article.id}
               className="shelf-card"
@@ -761,8 +803,21 @@ export function ExploreShelf({
                 />
               </button>
             </li>
-          ))}
-        </ul>
+            ))}
+          </ul>
+          {hasMoreResults && (
+            <div className="shelf__more-row">
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost shelf__more"
+                data-show-more
+                onClick={showMoreResults}
+              >
+                {copy.explore.showMore}
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {activeArticle && (

@@ -841,6 +841,17 @@
   list-style: none;
 }
 
+/* T-SCALE7: one calm 56px button under the 24-card page. */
+.shelf__more-row {
+  display: flex;
+  justify-content: center;
+}
+
+.shelf__more {
+  width: 100%;
+  max-width: 360px;
+}
+
 .shelf-card {
   position: relative;
   display: flex;

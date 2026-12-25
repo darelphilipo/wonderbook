@@ -15,16 +15,21 @@ type StoryAnchor = {
   element: HTMLElement | null;
 };
 
+/** T-SCALE7: how many story cards Explore shows before `Show more`. */
+export const EXPLORE_PAGE_SIZE = 24;
+
 export type ExploreFilters = {
   category: CategoryFilter;
   favoritesOnly: boolean;
   query: string;
+  visibleCount: number;
 };
 
 const EMPTY_FILTERS: ExploreFilters = {
   category: 'all',
   favoritesOnly: false,
   query: '',
+  visibleCount: EXPLORE_PAGE_SIZE,
 };
 
 let savedScrollY: number | null = null;
@@ -58,9 +63,11 @@ export function rememberExploreScroll(): void {
   savedScrollY = window.scrollY;
 }
 
-/** Remember the picked shelf, My favorites switch and search words. */
-export function rememberExploreFilters(filters: ExploreFilters): void {
-  savedFilters = { ...filters };
+/** Remember the picked shelf, My favorites switch, search words and count. */
+export function rememberExploreFilters(
+  filters: Partial<ExploreFilters>,
+): void {
+  savedFilters = { ...savedFilters, ...filters };
 }
 
 /** Start Explore from the last shelf, My favorites switch and search words. */

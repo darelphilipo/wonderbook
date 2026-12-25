@@ -71,11 +71,54 @@ import {
   unlockParents,
 } from './helpers';
 
+/** Clicks Show more until every story card on the shelf is on screen. */
+async function showAllCards(shelf: Locator): Promise<void> {
+  const more = shelf.locator('[data-show-more]');
+  const cards = shelf.locator('[data-article-card]');
+  for (let step = 0; step < 30 && (await more.count()) > 0; step += 1) {
+    const before = await cards.count();
+    await more.click();
+    await expect(cards).not.toHaveCount(before);
+  }
+  await expect(more).toHaveCount(0);
+}
+
 // ---- Explore, reader and overlays (merged from e2e/explore.spec.ts) ----
 {
 /** Escapes visible copy so it can be matched inside an accessible-name RegExp. */
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * T-SCALE7: adds extra shelves to the dev Explore module so tests can check
+ * the 8-shelf layout before the new shelves ship. Labels reuse existing
+ * jewel tokens and icons, and the test addresses chips by data-category.
+ */
+async function injectShelves(
+  page: Page,
+  shelfIds: readonly string[],
+): Promise<void> {
+  const entries = shelfIds
+    .map(
+      (id) => `  {
+    id: '${id}',
+    labelKey: '${id}',
+    colorToken: 'jewel-explore',
+    icon: 'PawPrint',
+    speed: true,
+    searchAliases: ['${id}'],
+  },`,
+    )
+    .join('\n');
+  await page.route('**/src/content/shelves.ts*', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      'const SHELVES = [',
+      `const SHELVES = [\n${entries}`,
+    );
+    await route.fulfill({ response, body });
+  });
 }
 
 /** Checks a reader body against story text, with or without chunk headings. */
@@ -635,8 +678,9 @@ test.describe('WonderBook explore feature', () => {
     // A new kid sees the plain story grid, with no Picked for you row yet.
     await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
     await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      FULL_STORIES.length,
+      Math.min(24, FULL_STORIES.length),
     );
+    await expect(shelf.locator('[data-show-more]')).toBeVisible();
 
     // Heart one story from the same shelf as Today's Discovery.
     const discoveryArticle = FULL_STORIES.find(
@@ -683,6 +727,225 @@ test.describe('WonderBook explore feature', () => {
         });
       expect(await columnsOf('.shelf__grid')).toBe(3);
       expect(await columnsOf('.shelf-trail__list')).toBe(3);
+    }
+  });
+
+  test('Explore shows 24 cards, adds 24 with Show more, and fits 8 shelves (T-SCALE7)', async ({
+    page,
+  }, testInfo) => {
+    // Seed 8 shelves and enough animal stories for a picked shelf to need
+    // Show more too (21 Starter animals plus 30 seeded = 51).
+    await injectShelves(page, ['body', 'earth', 'machines', 'world']);
+    const seededStories = [];
+    for (let index = 0; index < 30; index += 1) {
+      seededStories.push({
+        id: `scale7-animal-${index}`,
+        category: 'animals',
+        title: `Seeded Animal ${index}`,
+        hook: `A short hook for seeded animal ${index}.`,
+        photo: 'blue-whale.webp',
+        photoAlt: 'A blue whale swimming in the ocean',
+        body: `Seeded animal ${index} lives in the test sea. It swims and eats small fish.`,
+        scholarBody: `Seeded animal ${index} lives in the test sea, where it swims and eats small fish every day.`,
+        facts: [`Seeded animal ${index} is a test story.`],
+      });
+    }
+    for (const shelfId of ['body', 'earth', 'machines', 'world']) {
+      seededStories.push({
+        id: `scale7-${shelfId}-0`,
+        category: shelfId,
+        title: `Seeded ${shelfId} story`,
+        hook: `A short hook for the seeded ${shelfId} shelf.`,
+        photo: 'blue-whale.webp',
+        photoAlt: 'A blue whale swimming in the ocean',
+        body: `This is a seeded ${shelfId} story for the shelf test.`,
+        scholarBody: `This is a seeded ${shelfId} story for the shelf layout test.`,
+        facts: [`The ${shelfId} shelf has a seeded story.`],
+      });
+    }
+    await injectStories(page, seededStories);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const cards = shelf.locator('[data-article-card]');
+    const showMore = shelf.locator('[data-show-more]');
+    const chips = shelf.locator('.shelf__cats .shelf-cat');
+    const row = shelf.locator('.shelf__cats');
+
+    // All 8 shelves plus All, each a 56px target. Phones keep one swipeable
+    // row and tablets wrap into at most two rows with every chip on screen.
+    await expect(chips).toHaveCount(9);
+    const chipBoxes = await chips.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          category: node.getAttribute('data-category'),
+          x: box.x,
+          y: box.y,
+          width: box.width,
+          height: box.height,
+        };
+      }),
+    );
+    for (const box of chipBoxes) {
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.width).toBeGreaterThanOrEqual(56);
+    }
+    if (testInfo.project.name === 'phone') {
+      expect(new Set(chipBoxes.map((box) => Math.round(box.y))).size).toBe(1);
+      const measure = await row.evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(measure.scrollWidth).toBeGreaterThan(measure.clientWidth);
+      for (const chip of await chips.all()) {
+        await chip.click();
+        await expect(chip).toHaveAttribute('aria-pressed', 'true');
+        await expect
+          .poll(() =>
+            chip.evaluate((node) => {
+              const rowBox = node.parentElement!.getBoundingClientRect();
+              const box = node.getBoundingClientRect();
+              return box.left >= rowBox.left - 0.5 &&
+                box.right <= rowBox.right + 0.5 &&
+                box.height >= 56;
+            }),
+          )
+          .toBe(true);
+      }
+      // Leaving and coming back still scrolls the picked chip into view.
+      await page.locator('.tabbar [data-tab="notebook"]').click();
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      await page.locator('.tabbar [data-tab="explore"]').click();
+      await expect(shelf).toBeVisible();
+      const returnedDino = shelf.locator(
+        '.shelf__cats [data-category="dinosaurs"]',
+      );
+      await expect(returnedDino).toHaveAttribute('aria-pressed', 'true');
+      await expect
+        .poll(() =>
+          returnedDino.evaluate((node) => {
+            const rowBox = node.parentElement!.getBoundingClientRect();
+            const box = node.getBoundingClientRect();
+            return (
+              box.left >= rowBox.left - 0.5 &&
+              box.right <= rowBox.right + 0.5
+            );
+          }),
+        )
+        .toBe(true);
+
+      const favChip = shelf.locator('.shelf-fav-chip');
+      await expect(favChip).toBeVisible();
+      const favBox = (await favChip.boundingBox())!;
+      expect(favBox.height).toBeGreaterThanOrEqual(56);
+      expect(favBox.width).toBeGreaterThanOrEqual(56);
+      await favChip.click();
+      await expect(favChip).toHaveAttribute('aria-pressed', 'true');
+      await expect
+        .poll(() =>
+          favChip.evaluate((node) => {
+            const rowBox = node.parentElement!.getBoundingClientRect();
+            const box = node.getBoundingClientRect();
+            return box.left >= rowBox.left - 0.5 && box.right <= rowBox.right + 0.5;
+          }),
+        )
+        .toBe(true);
+    } else {
+      const rowCount = new Set(chipBoxes.map((box) => Math.round(box.y))).size;
+      expect(rowCount).toBeLessThanOrEqual(2);
+      const measure = await row.evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(measure.scrollWidth).toBeLessThanOrEqual(measure.clientWidth + 1);
+      for (const box of chipBoxes) {
+        expect(box.x + box.width).toBeLessThanOrEqual(TABLET.width);
+      }
+      for (const chip of await chips.all()) {
+        await chip.click();
+        await expect(chip).toHaveAttribute('aria-pressed', 'true');
+      }
+    }
+
+    // Back on All: first 24 cards, then 24 more with Show more while the
+    // page scroll place stays exactly where it was.
+    await shelf.locator('.shelf__cats [data-category="all"]').click();
+    await expect(cards).toHaveCount(24);
+    await expect(showMore).toBeVisible();
+    await expect(showMore).toHaveText(copy.explore.showMore);
+    const showMoreBox = (await showMore.boundingBox())!;
+    expect(showMoreBox.height).toBeGreaterThanOrEqual(56);
+    await showMore.scrollIntoViewIfNeeded();
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+    await showMore.click();
+    await expect(cards).toHaveCount(48);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(scrollBefore);
+    await expect(showMore).toBeVisible();
+
+    // Opening a story from the 48 cards and pressing Back keeps all 48 and
+    // the same scroll spot.
+    const deepCard = cards.nth(30);
+    await deepCard.scrollIntoViewIfNeeded();
+    const storyScroll = await page.evaluate(() => window.scrollY);
+    await deepCard.locator('[data-article-open]').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(cards).toHaveCount(48);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(storyScroll);
+
+    // The picked shelf also shows 24 cards, then 48 after Show more.
+    await shelf.locator('.shelf__cats [data-category="animals"]').click();
+    await expect(cards).toHaveCount(24);
+    await expect(showMore).toBeVisible();
+    await showMore.scrollIntoViewIfNeeded();
+    const shelfScroll = await page.evaluate(() => window.scrollY);
+    await showMore.click();
+    await expect(cards).toHaveCount(48);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(shelfScroll);
+
+    // The new button label also fits at 360x740 with Extra large text.
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.evaluate(() => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: 'xlarge',
+            setupComplete: true,
+          }),
+        );
+      });
+      await reloadSettled(page);
+      const smallShelf = page.locator('[data-explore-shelf]');
+      await expect(smallShelf.locator('[data-article-card]')).toHaveCount(24);
+      const more = smallShelf.locator('[data-show-more]');
+      await expect(more).toBeVisible();
+      await expect(more).toHaveText(copy.explore.showMore);
+      await more.scrollIntoViewIfNeeded();
+      const box = (await more.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(
+        await more.evaluate(
+          (node) =>
+            node.scrollWidth <= node.clientWidth + 1 &&
+            node.scrollHeight <= node.clientHeight + 1,
+        ),
+      ).toBe(true);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(1);
     }
   });
 
@@ -980,6 +1243,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
 
     const cards = shelf.locator('[data-article-card]');
+    await showAllCards(shelf);
     await expect(cards).toHaveCount(FULL_STORIES.length);
 
     // Every card leads with its own bundled real photo, never a remote URL.
@@ -1096,6 +1360,7 @@ test.describe('WonderBook explore feature', () => {
     expect(clearBox!.height).toBeGreaterThanOrEqual(56);
 
     await clear.click();
+    await showAllCards(shelf);
     await expect(cards).toHaveCount(FULL_STORIES.length);
     if (testInfo.project.name === 'phone') {
       await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
@@ -1190,6 +1455,7 @@ test.describe('WonderBook explore feature', () => {
           nodes.map((node) => node.getAttribute('data-article-card') ?? ''),
         );
 
+    await showAllCards(shelf);
     const before = await cardIds();
     expect(before).toHaveLength(FULL_STORIES.length);
     expect(new Set(before).size).toBe(FULL_STORIES.length);
@@ -1232,9 +1498,25 @@ test.describe('WonderBook explore feature', () => {
       ...FULL_STORIES.filter((article) => article.category === 'dinosaurs').slice(0, 2),
     ].map((article) => article.id);
     expect(readIds).toHaveLength(10);
-    await page.addInitScript((ids) => {
-      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
-    }, readIds);
+    const celebrated = BADGE_RULES.map((rule) => rule.id);
+    await page.addInitScript(
+      (data) => {
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(data.ids),
+        );
+        // Seed recent reading without a badge card covering Show more.
+        window.localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: {},
+            celebrated: data.celebrated,
+          }),
+        );
+      },
+      { ids: readIds, celebrated },
+    );
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
@@ -1247,6 +1529,7 @@ test.describe('WonderBook explore feature', () => {
     const expected = orderExploreArticles(FULL_STORIES, readIds).map(
       (article) => article.id,
     );
+    await showAllCards(shelf);
     const shown = await cardIds();
     expect(shown).toEqual(expected);
     expect(new Set(shown).size).toBe(FULL_STORIES.length);
@@ -1369,6 +1652,7 @@ test.describe('WonderBook explore feature', () => {
     const thumbSrc = /\/media\/articles\/[a-z0-9-]+-thumb\.webp$/;
 
     // Every story card uses its small 400x267 thumbnail, never the full plate.
+    await showAllCards(shelf);
     const cardSrcs = await shelf
       .locator('[data-article-card] [data-article-photo]')
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src') ?? ''));
@@ -5126,7 +5410,7 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
     await search.fill('');
     await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      FULL_STORIES.length,
+      Math.min(24, FULL_STORIES.length),
     );
 
     await shelf
@@ -5264,6 +5548,7 @@ test.describe('WonderBook explore feature', () => {
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
+    await showAllCards(shelf);
     await shelf
       .locator('[data-article-card="sun"] [data-article-open]')
       .click();
@@ -5797,6 +6082,8 @@ test.describe('WonderBook explore feature', () => {
     // T-FIX53: fact-only matches swap their hook for a matching sentence
     // after the index loads; wait for that layout before reading the scroll.
     await expect(shelf.locator('[data-search-match]').first()).toBeVisible();
+    await showAllCards(shelf);
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(waterCount);
     const searchScroll = await scrollToEnd();
     expect(searchScroll).toBeGreaterThan(0);
     await notebookTab.click();
@@ -5825,8 +6112,9 @@ test.describe('WonderBook explore feature', () => {
     );
     await expect(shelf.getByRole('searchbox')).toHaveValue('');
     await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      FULL_STORIES.length,
+      Math.min(24, FULL_STORIES.length),
     );
+    await expect(shelf.locator('[data-show-more]')).toBeVisible();
   });
 
   test('phone Explore reveals the picked chip on return and Picked for you uses the shared row fade (T-POLISH20b)', async ({
@@ -11233,6 +11521,7 @@ test.describe('Wonder Trail in the app', () => {
       );
     });
     await page.goto('/');
+    await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator('[data-article-open="easter-island-moai"]').first().click();
     const reader = page.getByRole('dialog', {
       name: "Easter Island's Giant Statues",
@@ -13194,7 +13483,7 @@ test.describe('Search loads its index on first use', () => {
     const shelf = page.locator('[data-explore-shelf]');
     const search = shelf.getByRole('searchbox');
     await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      FULL_STORIES.length,
+      Math.min(24, FULL_STORIES.length),
     );
     expect(requested).toEqual([]);
 
