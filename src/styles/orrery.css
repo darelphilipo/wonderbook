@@ -11,7 +11,8 @@
 .orrery__stage {
   position: relative;
   width: 100%;
-  max-width: calc(var(--tap) * 7);
+  /* Short sideways tablets: keep Play and the speeds in view. */
+  max-width: max(calc(var(--tap) * 5), min(calc(var(--tap) * 7), calc(100dvh - 340px - var(--safe-area-inset-top, 0px))));
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   overflow: hidden;
@@ -124,6 +125,31 @@
   background: var(--surface-sunk);
   box-shadow: 0 4px 0 var(--accent-gold-ink);
   color: var(--accent-gold-ink);
+}
+
+.orrery__names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+  padding-bottom: 12px;
+}
+
+.orrery__names p {
+  flex: 1 0 100%;
+  text-align: center;
+}
+
+.orrery__name {
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.orrery__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--planet-color);
 }
 
 .orrery-card__credit {

@@ -104,7 +104,8 @@ export function ExploreControls({
     if (!isPhone || !row) return;
     const active = row.querySelector<HTMLElement>('[data-active="true"]');
     if (!active) return;
-    scrollRowItemIntoView(row, active);
+    // 30px clears the 28px edge fade, which would otherwise cover the chip.
+    scrollRowItemIntoView(row, active, 30);
   }, [
     isPhone,
     catsRef,

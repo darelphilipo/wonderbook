@@ -299,7 +299,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   }) => {
     await page.goto('/?setup=1');
     await expect(
-      page.getByText(/set a daily time limit there/),
+      page.getByText(/set a daily reading limit there/),
     ).toBeVisible();
 
     const soundOptions = page.locator('.setup__sound');
@@ -1630,6 +1630,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(panel.locator('[data-parents-pin-status="saved"]')).toBeVisible();
 
     await page.locator('[data-parents-reset-button]').click();
+    await expect(
+      page.locator('[data-parents-reset-confirm-button]'),
+    ).toBeInViewport({ ratio: 1 });
     await page.locator('[data-parents-reset-confirm-button]').click();
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
     expect(

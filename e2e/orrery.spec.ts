@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ORRERY_PLANETS } from '../src/content/orrery';
+import {
+  ORRERY_PLANETS,
+  nearestPlanet,
+  orbitPosition,
+} from '../src/content/orrery';
 import { copy, seedKidMode } from './helpers';
 
 const ORRERY_REQUEST_RE = /Orrery|orrery\.ts/;
@@ -442,6 +446,72 @@ test.describe('Solar System Orrery', () => {
     await page.locator('[data-orrery-back]').click();
     await expect(page.locator('[data-orrery]')).toHaveCount(0);
     await expect(page.locator('[data-orrery-entry]')).toBeVisible();
+  });
+
+  test('a tap in the middle of any planet opens that planet, not its neighbour', async ({
+    page,
+  }) => {
+    const misses: string[] = [];
+    for (let step = 0; step < 400; step += 1) {
+      const centers = ORRERY_PLANETS.map((planet) => ({
+        id: planet.id,
+        ...orbitPosition(planet, step * 1.7, 326),
+      }));
+      for (const { id, x, y } of centers) {
+        if (nearestPlanet(centers, x, y, 28) !== id) misses.push(`${step} ${id}`);
+      }
+    }
+    expect(misses).toEqual([]);
+    const sun = [{ id: 'sun', x: 0, y: 0 }];
+    expect(nearestPlanet(sun, 28, 0, 28)).toBe('sun');
+    expect(nearestPlanet(sun, 29, 0, 28)).toBeUndefined();
+
+    await page.goto('/');
+    await openOrrery(page);
+    // Let the inner planets bunch up, then hold them still.
+    await page.locator('[data-orrery-play]').click();
+    await page.waitForTimeout(2500);
+    await page.locator('[data-orrery-play]').click();
+    for (const id of ['mercury', 'venus', 'earth', 'mars']) {
+      const box = await page
+        .locator(`[data-orrery-planet="${id}"] .orrery__body`)
+        .boundingBox();
+      if (!box) throw new Error(`${id} has no box`);
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page.locator(`[data-orrery-card="${id}"]`)).toBeVisible();
+      await page.goBack();
+      await expect(page.locator('[data-orrery-card]')).toHaveCount(0);
+      await page.locator('[data-orrery-center]').click();
+    }
+  });
+
+  test('every planet can also be picked by its name', async ({ page }) => {
+    await page.goto('/');
+    await openOrrery(page);
+    const names = page.locator('[data-orrery-name]');
+    await expect(names).toHaveText(ORRERY_PLANETS.map((planet) => planet.name));
+    for (const id of ['neptune', 'eris']) {
+      await page.locator(`[data-orrery-name="${id}"]`).click();
+      await expect(page.locator(`[data-orrery-card="${id}"]`)).toBeVisible();
+      await page.goBack();
+      await expect(page.locator('[data-orrery-card]')).toHaveCount(0);
+    }
+  });
+
+  test('Play stays in view on a short sideways tablet', async ({ page }) => {
+    test.skip(test.info().project.name === 'phone', 'tablet sizes only');
+    await page.setViewportSize({ width: 1200, height: 680 });
+    await page.goto('/');
+    await page.evaluate(() =>
+      document.documentElement.style.setProperty(
+        '--safe-area-inset-top',
+        '36px',
+      ),
+    );
+    await openOrrery(page);
+    const play = await page.locator('[data-orrery-play]').boundingBox();
+    if (!play) throw new Error('Play has no box');
+    expect(play.y + play.height).toBeLessThanOrEqual(680);
   });
 
   test('browser Back closes the planet card, then leaves the orrery', async ({

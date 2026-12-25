@@ -398,7 +398,7 @@
 
 .reader-form__picture-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(84px, 5.6em), 1fr));
   gap: 8px;
 }
 
@@ -449,7 +449,6 @@
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
-  overflow-wrap: anywhere;
 }
 
 .reader-form__picture-taken {
@@ -494,9 +493,5 @@
 
   .reader-delete {
     grid-column: 1 / -1;
-  }
-
-  .reader-form__picture-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }

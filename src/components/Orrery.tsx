@@ -4,6 +4,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type MouseEvent,
 } from 'react';
 import {
   ArrowLeft,
@@ -14,6 +15,7 @@ import {
 import {
   ORRERY_PLANETS,
   ORRERY_SPEEDS,
+  nearestPlanet,
   orbitPosition,
   planetById,
   planetStyle,
@@ -32,6 +34,9 @@ import { Modal } from './Modal';
 type OrreryProps = {
   onClose: () => void;
 };
+
+/** Half of the 56px tap circle around each planet. */
+const TAP_REACH = 28;
 
 function prefersReducedMotion(): boolean {
   return (
@@ -148,6 +153,21 @@ export function Orrery({ onClose }: OrreryProps) {
     };
   }, [paint]);
 
+  // Tap circles overlap near the Sun, so a finger tap opens the planet whose
+  // center is nearest, not whichever button happens to be on top. Keyboard and
+  // screen reader clicks (detail 0) already name the exact planet.
+  const tapPlanet = (planet: OrreryPlanet, event: MouseEvent) => {
+    if (event.detail === 0) return openPlanet(planet);
+    const centers = ORRERY_PLANETS.flatMap(({ id }) => {
+      const box = planetRefs.current[id]?.getBoundingClientRect();
+      return box
+        ? [{ id, x: box.x + box.width / 2, y: box.y + box.height / 2 }]
+        : [];
+    });
+    const id = nearestPlanet(centers, event.clientX, event.clientY, TAP_REACH);
+    openPlanet((id && planetById(id)) || planet);
+  };
+
   const openPlanet = (planet: OrreryPlanet) => {
     playSound('tap');
     void hapticTap();
@@ -262,7 +282,7 @@ export function Orrery({ onClose }: OrreryProps) {
                   aria-label={format(copy.orrery.planetAria, {
                     name: planet.name,
                   })}
-                  onClick={() => openPlanet(planet)}
+                  onClick={(event) => tapPlanet(planet, event)}
                 >
                   <span className="orrery__body" aria-hidden="true" />
                   {planet.ring && (
@@ -327,6 +347,25 @@ export function Orrery({ onClose }: OrreryProps) {
                 <span>{copy.orrery.center}</span>
               </button>
             )}
+          </div>
+
+          <div className="orrery__names" role="group" aria-labelledby="orrery-names">
+            <p className="story__facts-label" id="orrery-names">
+              {copy.orrery.pickLabel}
+            </p>
+            {ORRERY_PLANETS.map((planet) => (
+              <button
+                key={planet.id}
+                type="button"
+                className="wb-btn wb-btn--ghost orrery__name"
+                data-orrery-name={planet.id}
+                style={planetStyle(planet)}
+                onClick={() => openPlanet(planet)}
+              >
+                <span className="orrery__dot" aria-hidden="true" />
+                {planet.name}
+              </button>
+            ))}
           </div>
         </div>
       </Modal>

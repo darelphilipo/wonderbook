@@ -522,6 +522,20 @@ test.describe('Badges show the way (T-LEVEL1d)', () => {
 
     await spaceButton.click();
     await expect(dialog).toBeHidden();
+    // The kid lands at the top with the whole Space chip in view, however far
+    // down the shelf was before.
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    const chip = page.locator('.shelf-cat[data-category="space"]');
+    await expect
+      .poll(() =>
+        chip.evaluate((node) => {
+          const row = node.parentElement!.getBoundingClientRect();
+          const box = node.getBoundingClientRect();
+          // Clear of the 28px edge fade too, not only inside the row.
+          return box.left >= row.left + 26 && box.right <= row.right - 26;
+        }),
+      )
+      .toBe(true);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(
       page.locator('button[data-category="space"][aria-pressed="true"]'),

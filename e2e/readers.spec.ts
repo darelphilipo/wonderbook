@@ -869,3 +869,40 @@ test('readers panel and add form fit at 360 with Extra large text', async ({
     expect(box!.height).toBeGreaterThanOrEqual(56);
   }
 });
+
+test('picture names never break in the middle of a word', async ({ page }) => {
+  for (const [width, textSize] of [
+    [360, 'xlarge'],
+    [390, 'regular'],
+    [750, 'large'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await page.evaluate((size) => {
+      const key = 'wonderbook.preferences.v1';
+      const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+      localStorage.setItem(key, JSON.stringify({ ...saved, textSize: size }));
+    }, textSize);
+    await page.reload();
+    await unlockParents(page);
+    await page.locator('[data-readers-add]').click();
+    const broken = await page
+      .locator('.reader-form__picture-name')
+      .evaluateAll((names) =>
+        names
+          .filter((name) => {
+            const range = document.createRange();
+            range.selectNodeContents(name);
+            const box = name.parentElement!.getBoundingClientRect();
+            const text = range.getBoundingClientRect();
+            return (
+              range.getClientRects().length > 1 ||
+              text.left < box.left ||
+              text.right > box.right
+            );
+          })
+          .map((name) => name.textContent),
+      );
+    expect(broken, `${width} ${textSize}`).toEqual([]);
+  }
+});

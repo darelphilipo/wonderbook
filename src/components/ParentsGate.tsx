@@ -204,7 +204,11 @@ export function ParentsGate({
   }, [lockedUntil]);
 
   useEffect(() => {
-    if (resetArmed) keepDataRef.current?.focus();
+    if (!resetArmed) return;
+    const keep = keepDataRef.current;
+    keep?.focus();
+    // Both answers must be on screen, not only the focused one.
+    keep?.parentElement?.scrollIntoView({ block: 'center' });
   }, [resetArmed]);
 
   const armReset = () => {

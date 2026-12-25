@@ -286,6 +286,7 @@ export default function App() {
           query: '',
         });
         setExploreResetKey((key) => key + 1);
+        window.scrollTo(0, 0);
       }
       changeTab(target.tab);
     },

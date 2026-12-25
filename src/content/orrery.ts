@@ -87,7 +87,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'With almost no air, Mercury swings from very hot days to very cold nights. One day on Mercury lasts about 59 Earth days. Its year is much shorter: Mercury zips around the Sun in 88 Earth days.',
       'NASA\'s MESSENGER spacecraft flew past and orbited Mercury. It took close photos and showed us a gray, cratered surface. Mercury has no moons.',
     ],
-    orbit: 0.25,
+    orbit: 0.29,
     period: 7,
     phase: deg(16),
     visualSize: 20,
@@ -113,7 +113,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Venus turns the opposite way from most planets. It spins very slowly, so one day on Venus lasts longer than its whole year. Its clouds are made of acid and help make the sky yellow.',
       'NASA\'s Magellan spacecraft used radar to see through the clouds. It found volcanoes, mountains and flat plains on the surface. Venus is sometimes called Earth\'s twin because they are so close in size.',
     ],
-    orbit: 0.31,
+    orbit: 0.36,
     period: 10,
     phase: deg(52),
     visualSize: 26,
@@ -139,7 +139,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Earth spins once every 24 hours, which gives us day and night. It goes around the Sun once every 365 days, which makes one year. Its tilt brings us the seasons.',
       'Earth has one large Moon. The Moon\'s gravity pulls on our oceans and makes the tides. Earth\'s air holds oxygen for us to breathe and helps keep the planet warm.',
     ],
-    orbit: 0.37,
+    orbit: 0.43,
     period: 13,
     phase: deg(88),
     visualSize: 26,
@@ -165,7 +165,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'The tallest volcano on Mars is Olympus Mons. It is about two and a half times as tall as Mount Everest. Mars spins in about 24.6 hours, almost like Earth, but its year is longer: 687 Earth days.',
       'NASA has sent many robots to Mars. Rovers like Perseverance drive over the rocks and take photos. They are looking for signs of ancient water and tiny life from long ago.',
     ],
-    orbit: 0.43,
+    orbit: 0.5,
     period: 17,
     phase: deg(124),
     visualSize: 21,
@@ -191,7 +191,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'The Great Red Spot is a giant storm on Jupiter. It is wider than Earth and has been watched for hundreds of years. Jupiter spins fast, so one day there lasts only about 10 hours.',
       'Jupiter has many moons. Some are small and rocky, and some may hide oceans under ice, like Europa. Jupiter\'s strong gravity helps keep asteroids and comets on safer paths.',
     ],
-    orbit: 0.5,
+    orbit: 0.575,
     period: 23,
     phase: deg(160),
     visualSize: 42,
@@ -217,7 +217,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Saturn is a gas giant, the second biggest planet. It spins so fast that it bulges at the middle. One day on Saturn lasts about 10.7 hours, and its year takes about 29 Earth years.',
       'Saturn has more than 100 known moons. Its largest moon is Titan, which has thick air and lakes of liquid methane. NASA\'s Cassini spacecraft studied Saturn and its rings for 13 years.',
     ],
-    orbit: 0.56,
+    orbit: 0.655,
     period: 29,
     phase: deg(196),
     visualSize: 36,
@@ -244,7 +244,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Uranus is tipped on its side. It rolls around the Sun like a ball on its side, and each pole gets many years of sunlight then many years of darkness. One day lasts about 17 hours and one year lasts 84 Earth years.',
       'Uranus has faint dark rings and many small moons. Only one spacecraft has visited it: NASA\'s Voyager 2 flew past in 1986. It sent back the first close photos of this strange, tilted world.',
     ],
-    orbit: 0.62,
+    orbit: 0.725,
     period: 36,
     phase: deg(232),
     visualSize: 28,
@@ -256,7 +256,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
     name: 'Neptune',
     kind: 'planet',
     photo: 'neptune-diamond-rain.webp',
-    photoAlt: 'Neptune as a deep blue ball seen by Voyager 2.',
+    photoAlt: 'Neptune as a pale blue ball with thin white clouds, seen by Voyager 2.',
     photoAuthor: 'NASA / Voyager 2 / PDS / OPUS / Ardenau4',
     photoLicense: 'CC0',
     hook: 'The windy blue world at the edge of the planets.',
@@ -266,11 +266,11 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       year: '165 Earth years',
     },
     story: [
-      'Neptune is the farthest planet from the Sun. It is a deep blue ice giant, and its color comes from methane gas in the air. It is a little smaller than Uranus but has more mass.',
-      'Neptune has the fastest winds in our solar system. They can blow faster than 1,200 miles per hour. One day on Neptune lasts about 16 hours, and one year takes about 165 Earth years.',
+      'Neptune is the farthest planet from the Sun. It is a pale blue ice giant, and its color comes from methane gas in the air. It is a little smaller than Uranus but has more mass.',
+      'Neptune has the fastest winds in our solar system. They can blow faster than 2,000 km per hour. One day on Neptune lasts about 16 hours, and one year takes about 165 Earth years.',
       'Neptune has one large moon called Triton. Triton orbits backwards and may be a captured world from the Kuiper Belt. NASA\'s Voyager 2 flew past Neptune in 1989 and is still the only spacecraft to visit it.',
     ],
-    orbit: 0.68,
+    orbit: 0.79,
     period: 43,
     phase: deg(268),
     visualSize: 28,
@@ -296,7 +296,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Pluto takes 248 Earth years to go around the Sun. It spins once every 6.4 Earth days. Its surface is very cold, with frozen nitrogen, methane and water ice.',
       'NASA\'s New Horizons spacecraft flew past Pluto in 2015. It showed us a huge heart-shaped plain of ice and tall mountains of water ice. Before that flyby, no one knew what Pluto looked like up close.',
     ],
-    orbit: 0.75,
+    orbit: 0.85,
     period: 50,
     phase: deg(304),
     visualSize: 15,
@@ -319,10 +319,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
     },
     story: [
       'Eris is a dwarf planet far beyond Neptune. It is about the same size as Pluto and has one known moon, Dysnomia. Eris is one of the most distant objects we can see in our solar system.',
-      'Eris takes about 558 Earth years to go around the Sun. It spins once every 15.8 Earth days, and one year takes about 558 Earth years. Sunlight there is very dim and weak.',
+      'Eris takes about 558 Earth years to go around the Sun. It spins once every 15.8 Earth days. Sunlight there is very dim and weak.',
       'Astronomers found Eris in 2005. The discovery made scientists rethink what counts as a planet, and Pluto was later reclassified as a dwarf planet. No spacecraft has visited Eris yet.',
     ],
-    orbit: 0.83,
+    orbit: 0.91,
     period: 58,
     phase: deg(340),
     visualSize: 13,
@@ -364,4 +364,27 @@ export function orbitPosition(
     x: Math.cos(angle) * radius,
     y: Math.sin(angle) * radius,
   };
+}
+
+/**
+ * The planet a finger meant: the one whose center is nearest the tap. Tap
+ * circles near the Sun overlap, so the top button alone would often be the
+ * neighbour. Returns undefined when nothing is within `reach` pixels.
+ */
+export function nearestPlanet(
+  centers: readonly { id: string; x: number; y: number }[],
+  tapX: number,
+  tapY: number,
+  reach: number,
+): string | undefined {
+  let best: string | undefined;
+  let bestDistance = reach;
+  for (const center of centers) {
+    const distance = Math.hypot(center.x - tapX, center.y - tapY);
+    if (distance <= bestDistance) {
+      best = center.id;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }

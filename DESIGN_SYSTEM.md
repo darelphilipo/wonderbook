@@ -129,7 +129,8 @@
 - **No Pressure:** No countdowns, no daily goals that can be failed, no comparing with other kids or siblings, no leaderboards.
 - **Reminders Live Inside the App:** Encouragement appears when the kid opens the app or finishes something. No push notifications, no messages outside the app.
 - **Celebrate Once, Then Get Out of the Way:** A badge celebration plays once, closes with one tap and never blocks reading. It shows right after the tap that earned it, over the same screen. It waits only while the kid is drawing or a pop-up is open. One Rex per celebration (section 7).
-- **Respect the Grown-Up's Limits:** Rewards never encourage going past the Screen-Time Timer. The Time's Up card shows today's wins, not a reason to keep going.
+- **Moving Things You Tap:** Anything a kid must catch while it moves also has a still way to pick it by name on the same screen. When tap circles can overlap (planets, map pins), the tap opens the item whose center is nearest the finger, never whichever button is on top. A short sideways tablet (1200x680 with a 36px status bar) still shows the whole stage and its Play button.
+- **Respect the Grown-Up's Limits:** Rewards never encourage going past the Daily Reading Timer. The Time's Up card shows today's wins, not a reason to keep going.
 
 ## 11. Fit & Alignment Rules (Every Size)
 - **Nothing Overlaps:** Text never runs under a button, badge, photo or Rex. If it does not fit, the layout changes; the text never gets covered.
