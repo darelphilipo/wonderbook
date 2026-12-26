@@ -64,9 +64,9 @@
     {
       "prompt": "Which of these can start hiccups?",
       "choices": [
-        "Eat too fast",
-        "Sleep all night",
-        "Walk very slowly"
+        "Eating too fast",
+        "Sleeping all night",
+        "Walking very slowly"
       ],
       "answer": 0,
       "because": "Hiccups may start when you eat too fast or swallow air."

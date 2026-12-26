@@ -62,7 +62,7 @@
       "because": "The left side of your brain moves the right side of your body."
     },
     {
-      "prompt": "Which sport is named for left-handed stars?",
+      "prompt": "In which sport do many left-handed players do well?",
       "choices": [
         "Tennis",
         "Soccer",
@@ -74,7 +74,7 @@
   ],
   "mystery": "Scientists still ask why most people use the right hand and why handedness is so common in animals, because the reasons are not yet fully understood.",
   "size_it_up": "Famous tennis stars like Rafael Nadal play with their left hand.",
-  "weird_but_true": "At Cueva de las Manos, more than 90 percent of the cave paintings show left hands.",
+  "weird_but_true": "At a cave in Argentina, over 90 percent of the old hand paintings show left hands.",
   "more_photos": [
     {
       "file": "left-or-right-handed-2.webp",

@@ -110,10 +110,10 @@ const PREFERRED_FILES = {
   blood: 'Humanrbc1000x.jpg',
   'bones-and-skeleton': 'Homo sapiens skeleton - MUSE.JPG',
   muscles: 'Wax male figure showing the muscles of the body, Florence, I Wellcome L0058030.jpg',
-  skin: 'Dermatoglyphs on Human Skin.jpg',
+  skin: 'Hand of a Teenage Boy.png',
   'eyes-and-color': 'Human eye with limbal ring, anterior view.jpg',
   'ears-and-balance': "Close up of man's ear.jpg",
-  'taste-and-tongue': 'Facies inferior linguae.JPG',
+  'taste-and-tongue': 'Vietnamese fruit.jpg',
   teeth: '06-10-06smile.jpg',
   'gut-microbes': 'Lactobacillus (Gram+).jpg',
   'germs-and-immune-system': 'Human neutrophil ingesting MRSA.jpg',
@@ -1858,6 +1858,11 @@ export const EXTRA_PICKS = {
     },
   ],
   'left-or-right-handed': [
+    {
+      fileTitle: 'SantaCruz-CuevaManos-P2210651b.jpg',
+      alt: 'A rock wall is covered with many old painted hand shapes',
+      caption: 'Old hand paintings in a cave in Argentina',
+    },
     {
       fileTitle: 'Reißbrettbesen-246.jpg',
       alt: 'A wooden brush with pale bristles lies flat on a green cloth',
