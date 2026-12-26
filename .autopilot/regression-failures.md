@@ -1,0 +1,5 @@
+# Regression Failures (Priority #0)
+
+- **explore.spec.ts :: the read list only grows when every story is finished** (phone): Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m([22m[2m)[22m failed  Locator:  getByRole('dialog', { name: 'Zombie Ant Fungus' }) Expected: hidden Received: visible Timeout:  5000ms  Call log: [2m  - Expect "toBeHidden" getByRole('dialog'
+- **explore.spec.ts :: the read list only grows when every story is finished** (tablet): Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m([22m[2m)[22m failed  Locator:  getByRole('dialog', { name: 'Zombie Ant Fungus' }) Expected: hidden Received: visible Timeout:  5000ms  Call log: [2m  - Expect "toBeHidden" getByRole('dialog'
+- **sound-lab.spec.ts :: groups habitat cards, plays one clip at a time, stops on second tap and leaving, and respects mute** (tablet) [flaky: passed on retry, check only if it repeats]: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m  Expected substring: [32m"/media/sounds/tiger.ogg"[39m Received string:    [31m"http://127.0.0.1:4173/media/sounds/orca.ogg"[39m
