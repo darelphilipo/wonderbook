@@ -110,7 +110,7 @@ const PREFERRED_FILES = {
   blood: 'Humanrbc1000x.jpg',
   'bones-and-skeleton': 'Homo sapiens skeleton - MUSE.JPG',
   muscles: 'Wax male figure showing the muscles of the body, Florence, I Wellcome L0058030.jpg',
-  skin: 'Skin section.jpg',
+  skin: 'Dermatoglyphs on Human Skin.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
