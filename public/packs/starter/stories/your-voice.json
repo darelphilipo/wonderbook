@@ -1,0 +1,88 @@
+{
+  "habitat": "Your throat and mouth",
+  "chunk_headings": [
+    "Air from your lungs",
+    "The vocal cords",
+    "Shaping the sound"
+  ],
+  "body": "Your voice starts in your lungs. You push air up through a tube in your neck. This tube is your windpipe. At the top of the windpipe sits your larynx, or voice box. Your vocal cords stretch across it. When air passes through, the cords begin to shake.\n\nThe vocal cords are two small folds of stretchy tissue. They open and close very fast. Moving air makes them vibrate, or shake. This shaking chops the air into tiny puffs of sound. Your vocal cords can stretch or relax. Stretching them tighter makes a higher sound. Relaxing them looser makes a lower sound.\n\nThe sound then travels up your throat. It passes through your mouth and nose. Your tongue, lips, teeth, and cheeks shape the sound. That is how you make words. Singers learn to control their breathing and mouth to make music. Every person's voice sounds a little different. Each voice box and mouth has a different shape.",
+  "scholarBody": "Your voice is made by three main parts: the lungs, the vocal folds inside the larynx, and the mouth and throat. The lungs act like a pump. They push a steady flow of air up the trachea, or windpipe. At the top of the trachea sits the larynx, also called the voice box. Inside it are the vocal folds, often called vocal cords. They are two folds of tissue that stretch across the opening. When air pushes past the folds, they open and close very fast.\n\nMoving air makes the vocal folds vibrate. These vibrations chop the airflow into tiny puffs of sound waves. Muscles in the larynx change the length and tension of the folds to adjust pitch and tone. A shorter, tighter fold makes a higher sound. Adult men usually have longer vocal folds, about 17 to 25 millimeters. Adult women usually have shorter folds, about 12.5 to 17.5 millimeters. Pitch also depends on the size of the vocal tract. The basic frequency averages about 125 Hz in adult men and 210 Hz in adult women. It is over 300 Hz in children. The folds also make many higher harmonics at the same time.\n\nAbove the larynx, the throat, mouth, and nose act as resonators. They make the sound louder and richer. The tongue, lips, teeth, and palate shape it into vowels and consonants. Singing uses the same system with more control of breath and resonance. Singers learn to project their voice so it carries over music. The shape of a person's vocal tract, chest, and neck helps make every voice sound unique. The tongue and lips can change that shape quickly to make different speech sounds. The vocal folds are often called vocal cords in everyday speech.",
+  "facts": [
+    "Your voice is made when air makes your vocal cords shake.",
+    "The larynx sits in your neck and is also called the voice box.",
+    "Your tongue, lips, and teeth shape sound into words."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Voice box",
+      "value": "The larynx in your neck"
+    },
+    {
+      "label": "Sound maker",
+      "value": "Vibrating vocal cords"
+    },
+    {
+      "label": "Air pump",
+      "value": "Your lungs push air up"
+    },
+    {
+      "label": "Pitch",
+      "value": "125 Hz in adult men, 300 Hz in kids"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Larynx",
+      "meaning": "The larynx is the voice box in your neck that holds your vocal cords."
+    },
+    {
+      "word": "Vocal cords",
+      "meaning": "Vocal cords are two small folds in the larynx that vibrate to make sound."
+    },
+    {
+      "word": "Pitch",
+      "meaning": "Pitch is how high or low a sound is."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which part of your body is the voice box?",
+      "choices": [
+        "The windpipe",
+        "The tongue",
+        "The larynx"
+      ],
+      "answer": 2,
+      "because": "The larynx is the voice box in your neck."
+    },
+    {
+      "prompt": "What do your vocal cords do to make sound?",
+      "choices": [
+        "They shake very fast",
+        "They stop moving",
+        "They fill with air"
+      ],
+      "answer": 0,
+      "because": "Moving air makes the vocal folds vibrate, or shake."
+    },
+    {
+      "prompt": "What shapes the sound into words?",
+      "choices": [
+        "Your knees and toes",
+        "Your tongue and lips",
+        "Your lungs and heart"
+      ],
+      "answer": 1,
+      "because": "Your tongue, lips, teeth, and cheeks shape the sound."
+    }
+  ],
+  "size_it_up": "An adult man's voice vibrates about 125 times a second, slower than a child's.",
+  "weird_but_true": "Some singers can sing two different notes at the same time.",
+  "more_photos": [
+    {
+      "file": "your-voice-2.webp",
+      "alt": "A view from above looks inside the open larynx model at its red and white parts",
+      "caption": "Looking down inside the larynx model"
+    }
+  ]
+}

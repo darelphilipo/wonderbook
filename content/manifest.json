@@ -2799,6 +2799,34 @@
         "water-life",
         "super-powers"
       ]
+    },
+    {
+      "id": "your-voice",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Your Voice",
+      "en_wiki": "Human voice",
+      "simple_wiki": "Human voice",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "larynx anatomical model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "ears-and-balance",
+        "lungs-and-breathing",
+        "taste-and-tongue",
+        "blue-whale"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain how the voice is made: air from the lungs makes the vocal cords inside the larynx vibrate, and the throat, tongue, lips and mouth shape the sound. Cover pitch, loudness, how voices differ, and how singing and speaking work. No medical conditions, illness, hormone details, surgery or scary close-ups.",
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "breathing",
+        "senses"
+      ]
     }
   ],
   "planned_expansion_packs": [

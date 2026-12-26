@@ -2811,6 +2811,37 @@
         "thirsty",
         "cooling down"
       ]
+    },
+    {
+      "id": "your-voice",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Your Voice",
+      "hook": "How does air turn into your voice?",
+      "photoAlt": "A plastic model of a human larynx shows its cartilage and muscle parts on a stand",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "ears-and-balance",
+        "lungs-and-breathing",
+        "taste-and-tongue",
+        "blue-whale"
+      ],
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "breathing",
+        "senses"
+      ],
+      "search_words": [
+        "voice",
+        "larynx",
+        "vocal cords",
+        "pitch",
+        "sound",
+        "singing",
+        "voice box",
+        "speech"
+      ]
     }
   ]
 }

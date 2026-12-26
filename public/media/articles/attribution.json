@@ -3029,5 +3029,27 @@
     "source": "https://commons.wikimedia.org/wiki/File:20250702_Drinking_water_fountain_Taborno_01.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 62), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/your-voice.webp",
+    "article": "your-voice",
+    "title": "Human Larynx Model (50692885828).jpg",
+    "author": "YVC Biology Department",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_Larynx_Model_(50692885828).jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/your-voice-2.webp",
+    "article": "your-voice",
+    "title": "Human Larynx Model (50692887438).jpg",
+    "author": "YVC Biology Department",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_Larynx_Model_(50692887438).jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   }
 ]

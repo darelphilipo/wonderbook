@@ -128,6 +128,7 @@ const PREFERRED_FILES = {
   goosebumps: '2003-09-17 Goose bumps.jpg',
   'left-or-right-handed': 'Leftie crochet.jpg',
   'body-water': 'DicWater.jpg',
+  'your-voice': 'Human Larynx Model (50692885828).jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1873,6 +1874,13 @@ export const EXTRA_PICKS = {
       fileTitle: '20250702 Drinking water fountain Taborno 01.jpg',
       alt: 'A stone drinking water fountain with a metal tap stands in a rocky garden',
       caption: 'A drinking water fountain in Taborno, Tenerife',
+    },
+  ],
+  'your-voice': [
+    {
+      fileTitle: 'Human Larynx Model (50692887438).jpg',
+      alt: 'A view from above looks inside the open larynx model at its red and white parts',
+      caption: 'Looking down inside the larynx model',
     },
   ],
 };
