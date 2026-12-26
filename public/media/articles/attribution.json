@@ -2908,5 +2908,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Fingernails2.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lungs-and-breathing.webp",
+    "article": "lungs-and-breathing",
+    "title": "Things About Me - Thinktank Birmingham Science Museum - lungs (8614750864).jpg",
+    "author": "ell brown",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Things_About_Me_-_Thinktank_Birmingham_Science_Museum_-_lungs_(8614750864).jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lungs-and-breathing-2.webp",
+    "article": "lungs-and-breathing",
+    "title": "Alveolar duct2.JPG",
+    "author": "Jpogi ( talk ) ( Uploads )",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Alveolar_duct2.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lungs-and-breathing-3.webp",
+    "article": "lungs-and-breathing",
+    "title": "Human Lungs (NIH BioArt 231 - 630892).png",
+    "author": "Courtesy of NIAID Ryan Kissinger",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_Lungs_(NIH_BioArt_231_-_630892).png",
+    "shot": "drawing",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/goosebumps.webp",
+    "article": "goosebumps",
+    "title": "2003-09-17 Goose bumps.jpg",
+    "author": "Ildar Sagdejev ( Specious )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2003-09-17_Goose_bumps.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/goosebumps-2.webp",
+    "article": "goosebumps",
+    "title": "Goose bumps.jpg",
+    "author": "EverJean",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goose_bumps.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/goosebumps-3.webp",
+    "article": "goosebumps",
+    "title": "Goosebumps in cat.jpg",
+    "author": "SKsiddhartthan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goosebumps_in_cat.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

@@ -2687,6 +2687,62 @@
         "senses",
         "super-powers"
       ]
+    },
+    {
+      "id": "lungs-and-breathing",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Lungs and Breathing",
+      "en_wiki": "Human lung",
+      "simple_wiki": "Lung",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human lungs anatomical model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "beating-heart",
+        "hiccups",
+        "sneezes",
+        "dolphins"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain how lungs and breathing work: two lungs, the trachea and airways, alveoli and gas exchange, the diaphragm, how many times we breathe, and how breathing supports speech and reflexes, without medical conditions, illness or scary close-ups. Use a clear lung model or close-up, with a microscope image or medical drawing as extras.",
+      "tags": [
+        "strange-bodies",
+        "breathing",
+        "muscles",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "goosebumps",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Goosebumps",
+      "en_wiki": "Goose bumps",
+      "simple_wiki": "Goose bumps",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "goose bumps skin",
+      "has_existing_photo": false,
+      "related_ids": [
+        "skin",
+        "hair-and-nails",
+        "reflexes",
+        "cats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain goosebumps as piloerection: tiny arrector pili muscles pull hairs upright when someone is cold, tickled or feeling strong emotions, and many mammals share the reflex. Keep it about the skin and animals, with no medical conditions, illness or scary close-ups. Use clear close-up arm or skin photos and an animal photo as extras.",
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "muscles",
+        "super-powers"
+      ]
     }
   ],
   "planned_expansion_packs": [

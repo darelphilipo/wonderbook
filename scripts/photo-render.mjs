@@ -28,7 +28,7 @@ export const WIDE_FIT_RATIO = 1.6;
  * Close-up body photos that fill the frame (T-CU2a): skin lines and texture
  * are the subject, with no face or whole body to crop off.
  */
-export const COVER_CROP_IDS = new Set(['skin']);
+export const COVER_CROP_IDS = new Set(['skin', 'goosebumps']);
 
 /** Animals and dinosaurs wider than 1.6 are never side-cropped. */
 export function isWholeAnimalPhoto(article, aspect) {

@@ -1,0 +1,94 @@
+{
+  "habitat": "On your skin, from head to toe",
+  "chunk_headings": [
+    "Tiny muscles",
+    "Cold and feelings",
+    "An animal reflex"
+  ],
+  "body": "Goosebumps are small bumps on your skin. They show up at the base of body hairs. They may appear when you feel cold, when you are tickled, or when you have strong feelings. They are also called goose pimples.\n\nTiny muscles sit at the base of each hair. They are called arrector pili muscles. When these muscles tighten, they pull the hair straight up. The bump you see is the skin around the hair follicle.\n\nMany mammals have this reflex. A porcupine raises its quills when it feels danger. A sea otter may raise its fur when it spots a shark. The raised fur can trap air to keep the animal warm. It can also make the animal look bigger.",
+  "scholarBody": "Goosebumps, or goose pimples, are the small bumps that form on your skin at the base of body hairs. They can appear when you are cold, tickled or feeling strong emotions. The reflex that causes them is called piloerection. The tiny arrector pili muscles at the base of each hair contract and pull the hair straight up. The bumps are also called gooseflesh.\n\nThe sympathetic nervous system starts this reflex as part of the body's fight-or-flight response. In animals with fur, raised hairs trap a layer of air. This layer acts like insulation and helps keep the animal warm. Raised hairs can also make an animal look larger, which may help scare off enemies. Chimpanzees, some monkeys such as the cotton-top tamarin, stressed mice and rats, and frightened cats all show this response.\n\nIn humans, goosebumps can appear wherever skin has hair, including the legs and neck. Goosebumps may also appear when someone hears nails scratch on a chalkboard or remembers a strong moment. Some people can even make goosebumps on purpose. This skill is called voluntarily generated piloerection. The name goosebumps comes from the skin of a goose after its feathers are plucked. That skin has bumps where the feathers used to grow.",
+  "facts": [
+    "Goosebumps form at the base of body hairs when tiny muscles pull the hairs up.",
+    "The reflex that makes goosebumps is called piloerection.",
+    "Many mammals, like porcupines and cats, raise their fur or quills in the same way."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What they are",
+      "value": "Bumps at the base of body hairs"
+    },
+    {
+      "label": "Tiny muscles",
+      "value": "Arrector pili"
+    },
+    {
+      "label": "Common triggers",
+      "value": "Cold, tickling, strong feelings"
+    },
+    {
+      "label": "Animal example",
+      "value": "Porcupines raise their quills"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Piloerection",
+      "meaning": "Piloerection is the reflex that pulls body hairs straight up."
+    },
+    {
+      "word": "Arrector pili",
+      "meaning": "Arrector pili are the tiny muscles at the base of each hair."
+    },
+    {
+      "word": "Goose pimples",
+      "meaning": "Goose pimples is another name for goosebumps."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What pulls your hairs straight up?",
+      "choices": [
+        "Your leg bones",
+        "Tiny skin muscles",
+        "Your heart muscle"
+      ],
+      "answer": 1,
+      "because": "Tiny arrector pili muscles at the base of each hair pull the hair straight up."
+    },
+    {
+      "prompt": "Which animal raises its quills when threatened?",
+      "choices": [
+        "A goldfish",
+        "A porcupine",
+        "A tiny snail"
+      ],
+      "answer": 1,
+      "because": "A porcupine raises its quills when it feels danger."
+    },
+    {
+      "prompt": "What is the goosebumps reflex called?",
+      "choices": [
+        "Piloerection",
+        "Digestion",
+        "Hibernation"
+      ],
+      "answer": 0,
+      "because": "The reflex that causes goosebumps is called piloerection."
+    }
+  ],
+  "mystery": "Scientists still study why strong feelings, and even music, can give people goosebumps, because what someone feels inside does not always match the bumps on their skin.",
+  "size_it_up": "A single tiny muscle sits at the base of each hair and pulls it upright.",
+  "weird_but_true": "The name goosebumps comes from bumpy goose skin after feathers are plucked.",
+  "more_photos": [
+    {
+      "file": "goosebumps-2.webp",
+      "alt": "Fine hairs stand up along the edge of an arm against a dark background",
+      "caption": "Hairs stand up on a person's arm"
+    },
+    {
+      "file": "goosebumps-3.webp",
+      "alt": "A small orange and white kitten crouches on a stone ledge with fluffy fur",
+      "caption": "A kitten's fur fluffs up on a ledge"
+    }
+  ]
+}

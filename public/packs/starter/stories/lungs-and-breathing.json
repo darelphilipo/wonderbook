@@ -1,0 +1,93 @@
+{
+  "habitat": "Inside your chest",
+  "chunk_headings": [
+    "Two lungs",
+    "Airways and air sacs",
+    "The breathing muscle"
+  ],
+  "body": "Your lungs are two soft organs in your chest. They sit on either side of your heart. The right lung is a little bigger than the left. Every day you breathe in air for your lungs. You breathe about 18 times a minute. Children breathe even faster than grown-ups.\n\nAir travels down a tube called the trachea. It splits into smaller tubes inside your lungs. These tubes end in tiny air sacs called alveoli. The air sacs look like tiny bunches of grapes. Oxygen from the air passes into your blood there. At the same time, carbon dioxide leaves your blood and goes into the air. Then you breathe it out.\n\nA muscle called the diaphragm helps you breathe. It sits under your lungs like a dome. When it pulls down, your lungs have room to fill with air. When it relaxes, air flows back out.",
+  "scholarBody": "Your lungs are two spongy organs in your chest, one on each side of your heart. The right lung is larger and has three lobes. The left lung has two lobes and makes room for your heart. Together, the lungs weigh approximately 1.3 kilograms. Air enters through your nose or mouth and travels down the trachea. The trachea splits into two bronchi, which branch into smaller bronchioles. In total, the airways reach about 2,400 kilometers. They terminate in microscopic air sacs called alveoli. Most people have about 300 to 500 million of them.\n\nBecause the lungs cannot inflate on their own, they expand only when the chest cavity becomes larger. The diaphragm is a dome-shaped muscle under the lungs. When it contracts, it pulls downward and creates more space. The intercostal muscles between the ribs also help by lifting the rib cage. At rest, breathing out happens mostly as these muscles relax. A part of the brainstem called the medulla sends nerve signals that set your breathing rate. Most people breathe about 18 times a minute at rest. When you exercise, your brain speeds up breathing so more oxygen can reach your blood.\n\nInside each alveolus, oxygen passes through a very thin wall into tiny blood vessels. Carbon dioxide moves the other way and leaves when you breathe out. The airways also warm and moisten the air. Tiny hairs called cilia catch dust and germs in mucus and move it upward. Breathing also provides the air you need to speak, laugh, yawn, cough and sneeze.",
+  "facts": [
+    "Your two lungs sit on either side of your heart while you breathe.",
+    "Tiny air sacs called alveoli move oxygen into your blood.",
+    "The diaphragm pulls down to make room for air in your lungs."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Number of lungs",
+      "value": "Two"
+    },
+    {
+      "label": "Right vs left",
+      "value": "The right lung is bigger"
+    },
+    {
+      "label": "Air sacs",
+      "value": "About 300 to 500 million"
+    },
+    {
+      "label": "Breathing rate",
+      "value": "About 18 times a minute"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Trachea",
+      "meaning": "The trachea is the tube that carries air down to your lungs."
+    },
+    {
+      "word": "Alveoli",
+      "meaning": "Alveoli are tiny air sacs in your lungs where oxygen enters your blood."
+    },
+    {
+      "word": "Diaphragm",
+      "meaning": "The diaphragm is the muscle under your lungs that pulls down when you breathe in."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which muscle pulls down to make room for air?",
+      "choices": [
+        "The heart muscle",
+        "The diaphragm",
+        "The jaw muscle"
+      ],
+      "answer": 1,
+      "because": "The diaphragm pulls down under your lungs to make room for air."
+    },
+    {
+      "prompt": "What happens to oxygen in the alveoli?",
+      "choices": [
+        "It passes into your blood",
+        "It stays in your mouth",
+        "It turns into water"
+      ],
+      "answer": 0,
+      "because": "Oxygen from the air passes through the alveoli into your blood."
+    },
+    {
+      "prompt": "About how many times does a grown-up breathe in a minute?",
+      "choices": [
+        "About 2 times",
+        "About 18 times",
+        "About 30 times"
+      ],
+      "answer": 1,
+      "because": "Grown-ups breathe about 18 times a minute."
+    }
+  ],
+  "size_it_up": "The airways inside your lungs add up to about 2,400 kilometers, a very long road trip.",
+  "weird_but_true": "Your first breath happens within about ten seconds after you are born.",
+  "more_photos": [
+    {
+      "file": "lungs-and-breathing-2.webp",
+      "alt": "A microscope image shows the tiny air sacs inside a human lung",
+      "caption": "Tiny air sacs seen through a microscope"
+    },
+    {
+      "file": "lungs-and-breathing-3.webp",
+      "alt": "A medical drawing shows the lungs and their branching airways",
+      "caption": "A drawing of the lungs and airways"
+    }
+  ]
+}

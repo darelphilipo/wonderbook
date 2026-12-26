@@ -123,6 +123,9 @@ const PREFERRED_FILES = {
   fingerprints: 'Fingerprint detail on male finger in Třebíč, Třebíč District.jpg',
   dna: 'Estrazione DNA (cropped).jpg',
   'hair-and-nails': 'Blackhair10.jpg',
+  'lungs-and-breathing':
+    'Things About Me - Thinktank Birmingham Science Museum - lungs (8614750864).jpg',
+  goosebumps: '2003-09-17 Goose bumps.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1824,6 +1827,31 @@ export const EXTRA_PICKS = {
       fileTitle: 'Fingernails2.jpg',
       alt: 'A hand shows four short natural fingernails against a dark background',
       caption: 'Short natural fingernails on a hand',
+    },
+  ],
+  'lungs-and-breathing': [
+    {
+      fileTitle: 'Alveolar duct2.JPG',
+      alt: 'A microscope image shows the tiny air sacs inside a human lung',
+      caption: 'Tiny air sacs seen through a microscope',
+    },
+    {
+      fileTitle: 'Human Lungs (NIH BioArt 231 - 630892).png',
+      alt: 'A medical drawing shows the lungs and their branching airways',
+      caption: 'A drawing of the lungs and airways',
+      drawing: true,
+    },
+  ],
+  goosebumps: [
+    {
+      fileTitle: 'Goose bumps.jpg',
+      alt: 'Fine hairs stand up along the edge of an arm against a dark background',
+      caption: 'Hairs stand up on a person\'s arm',
+    },
+    {
+      fileTitle: 'Goosebumps in cat.jpg',
+      alt: 'A small orange and white kitten crouches on a stone ledge with fluffy fur',
+      caption: 'A kitten\'s fur fluffs up on a ledge',
     },
   ],
 };

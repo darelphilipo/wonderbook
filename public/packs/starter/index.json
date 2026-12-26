@@ -2689,6 +2689,68 @@
       ],
       "photoAlt": "A close-up shows shiny black hair strands crossing in many directions",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "lungs-and-breathing",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Lungs and Breathing",
+      "hook": "How do your lungs turn air into the breath you need?",
+      "photoAlt": "A museum model shows the lungs and rib cage inside a chest",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "beating-heart",
+        "hiccups",
+        "sneezes",
+        "dolphins"
+      ],
+      "tags": [
+        "strange-bodies",
+        "breathing",
+        "muscles",
+        "super-powers"
+      ],
+      "search_words": [
+        "lungs",
+        "breathing",
+        "breath",
+        "oxygen",
+        "alveoli",
+        "diaphragm",
+        "trachea",
+        "airways"
+      ]
+    },
+    {
+      "id": "goosebumps",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Goosebumps",
+      "hook": "Why do little bumps pop up on your skin when you feel cold?",
+      "photoAlt": "A close-up of skin shows tiny bumps with hairs standing up",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "skin",
+        "hair-and-nails",
+        "reflexes",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "muscles",
+        "super-powers"
+      ],
+      "search_words": [
+        "goosebumps",
+        "goose pimples",
+        "piloerection",
+        "arrector pili",
+        "skin",
+        "hair",
+        "reflex",
+        "mammals"
+      ]
     }
   ]
 }
