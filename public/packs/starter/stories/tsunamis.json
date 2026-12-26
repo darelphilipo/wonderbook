@@ -1,0 +1,93 @@
+{
+  "habitat": "Ocean coasts",
+  "chunk_headings": [
+    "Waves in the ocean",
+    "A fast traveler",
+    "Warning signs"
+  ],
+  "body": "A tsunami is a giant wave or a series of waves in the ocean. It can start after a strong earthquake under the sea. A volcanic eruption or a landslide can also make one. The word tsunami comes from Japanese. It means harbor wave.\n\nIn deep water, a tsunami wave can travel very fast. It can go over 800 kilometers per hour! A wave can be 200 kilometers long. In deep water, the wave is not very tall. Out at sea, a ship may pass right over it. People on the ship may not even feel it.\n\nNear the coast, the water gets shallow. Then the wave slows down and grows taller. The sea may pull back from the beach first. That is a warning sign. People should move to high ground. Warning buoys and sirens help tell people that a wave is coming.",
+  "scholarBody": "A tsunami is a series of waves in the ocean caused by a sudden movement of water. Most tsunamis are started by powerful earthquakes under the sea. Volcanic eruptions and underwater landslides can also cause one. So can a meteorite impact. Unlike normal waves stirred by wind, a tsunami comes from a disturbance that moves the water itself. The word tsunami comes from Japanese and means harbor wave. About 80% of tsunamis happen in the Pacific Ocean, but they can occur in any large body of water, including lakes.\n\nIn the deep ocean, a tsunami has a very long wavelength. It may stretch for hundreds of kilometers from crest to crest, while a normal wind wave is only about 100 meters long. Because the wavelength is so long, the wave is very low in open water. It can pass beneath a ship without being noticed. Yet it travels at well over 800 kilometers per hour. As the wave reaches shallow water near the coast, it slows down to less than 80 kilometers per hour. Its wavelength shrinks to less than 20 kilometers, and its height grows into a much taller wave.\n\nScientists cannot always predict a tsunami, but warning systems can help. One system uses bottom pressure sensors attached to buoys. These sensors measure the pressure of the water above them. If the pressure changes, the buoy sends a signal to scientists on shore. Warning centers also watch earthquakes and use computer models to estimate when waves may arrive. Coastal communities use sirens, radio alerts, and warning signs to show people where to go. A strong earthquake or a strange pullback of the sea can also be a natural warning. In 2004, a ten-year-old girl in Thailand recognized the signs after learning about tsunamis in school. She warned her family, and dozens of people moved to safety.",
+  "facts": [
+    "A tsunami is a series of waves caused by a large movement of water.",
+    "In deep water, a tsunami can travel over 800 kilometers per hour.",
+    "Warning buoys use pressure sensors to help detect tsunamis."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A series of fast ocean waves"
+    },
+    {
+      "label": "Common cause",
+      "value": "Underwater earthquakes"
+    },
+    {
+      "label": "Deep water speed",
+      "value": "Over 800 kilometers per hour"
+    },
+    {
+      "label": "Warning tools",
+      "value": "Pressure buoys and sirens"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Tsunami",
+      "meaning": "A tsunami is a series of fast waves in the ocean, usually caused by an earthquake."
+    },
+    {
+      "word": "Wavelength",
+      "meaning": "A wavelength is the distance from the top of one wave to the top of the next."
+    },
+    {
+      "word": "Buoy",
+      "meaning": "A buoy is a floating object that can hold sensors and send signals from the sea."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What most often causes a tsunami?",
+      "choices": [
+        "A strong earthquake",
+        "A strong wind",
+        "A warm rain"
+      ],
+      "answer": 0,
+      "because": "Most tsunamis are started by powerful earthquakes under the sea."
+    },
+    {
+      "prompt": "What happens to a tsunami wave near the coast?",
+      "choices": [
+        "It speeds up",
+        "It grows taller",
+        "It turns to ice"
+      ],
+      "answer": 1,
+      "because": "Near the coast, the wave slows down and grows taller."
+    },
+    {
+      "prompt": "What sits on a buoy to measure water pressure?",
+      "choices": [
+        "A sound box",
+        "A wave gauge",
+        "A pressure sensor"
+      ],
+      "answer": 2,
+      "because": "One warning system uses bottom pressure sensors attached to buoys."
+    }
+  ],
+  "size_it_up": "In deep water, a single tsunami wave can be 200 kilometers long.",
+  "weird_but_true": "A tsunami can arrive at low tide and still reach the coast.",
+  "more_photos": [
+    {
+      "file": "tsunamis-2.webp",
+      "alt": "A blue sign reads Tsunami and Multi Hazard Early Warning Tower above palm leaves",
+      "caption": "A warning tower sign in Sri Lanka"
+    },
+    {
+      "file": "tsunamis-3.webp",
+      "alt": "A white and blue sign warns of tsunamis and shows a height of 7.4 meters above sea level",
+      "caption": "A tsunami warning sign in Japan shows the ground height"
+    }
+  ]
+}

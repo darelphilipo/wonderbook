@@ -1,0 +1,93 @@
+{
+  "habitat": "Along cracks in Earth's crust",
+  "chunk_headings": [
+    "What is a quake",
+    "Waves of shaking",
+    "Measuring the shaking"
+  ],
+  "body": "Earth is covered by huge rock plates. They move very slowly. Sometimes two plates get stuck along a crack in the ground. The crack is called a fault. Tension builds up as the plates try to move. At last, the rock breaks free. It slips and shakes the ground. That is an earthquake.\n\nThe shaking starts deep underground at a point called the focus. The point on the ground right above it is the epicenter. Energy travels out in waves from the focus. People feel these waves as shaking. The shaking can be weak, or it can be strong.\n\nScientists study earthquakes. They use a tool called a seismometer. It records the shaking on a graph. The size of an earthquake is called its magnitude. A big earthquake can also cause smaller shakes called aftershocks. Engineers can make buildings strong so they shake safely.",
+  "scholarBody": "An earthquake is the shaking of Earth's surface caused by a sudden release of energy in the crust. This energy travels outward as seismic waves. Most earthquakes happen where tectonic plates meet. As plates move, rough places along a fault can lock together. Stress builds up over time. When the rock finally slips, stored energy is released. The point where the break starts is called the focus. The point on the ground directly above it is the epicenter.\n\nThere are three main kinds of faults: normal, reverse, and strike-slip. The most powerful earthquakes happen at reverse faults along convergent boundaries, where one plate dives under another. Most of the world's earthquakes occur around the Pacific Ring of Fire. Scientists estimate that about 500,000 earthquakes happen each year, and people can feel about 100,000 of them.\n\nA seismometer records seismic waves as a graph called a seismograph. The Richter scale was invented in 1935 by Charles Francis Richter. Today scientists often use the moment magnitude scale, which also considers how much of a fault moved. For each whole step in magnitude, the energy released rises about thirty times. Smaller earthquakes called aftershocks can follow the main quake. Engineers design buildings to withstand shaking by using strong frames and flexible connections. Even Mars and the Moon have quakes.",
+  "facts": [
+    "An earthquake is the shaking of Earth's surface.",
+    "Tectonic plates stick and build pressure before they slip.",
+    "A seismometer records the shaking on a graph."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "Shaking of Earth's surface"
+    },
+    {
+      "label": "Where shake starts",
+      "value": "At the focus underground"
+    },
+    {
+      "label": "Main tool",
+      "value": "Seismometer"
+    },
+    {
+      "label": "Largest measured",
+      "value": "Magnitude 9.5"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Fault",
+      "meaning": "A fault is a crack in Earth's crust where rock can slip."
+    },
+    {
+      "word": "Seismometer",
+      "meaning": "A seismometer is a tool that measures and records the shaking of the ground."
+    },
+    {
+      "word": "Epicenter",
+      "meaning": "The epicenter is the point on the ground right above the focus of an earthquake."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the point on the ground directly above the focus called?",
+      "choices": [
+        "The epicenter",
+        "The magma chamber",
+        "The seismograph"
+      ],
+      "answer": 0,
+      "because": "The point on the ground directly above the focus is called the epicenter."
+    },
+    {
+      "prompt": "What does a seismometer do?",
+      "choices": [
+        "It measures wind speed",
+        "It records ground shaking",
+        "It makes the ground move"
+      ],
+      "answer": 1,
+      "because": "A seismometer records the shaking on a graph."
+    },
+    {
+      "prompt": "Why do tectonic plates suddenly slip?",
+      "choices": [
+        "They are pulled by the Moon",
+        "They are pushed by ocean waves",
+        "Stress builds until rock breaks free"
+      ],
+      "answer": 2,
+      "because": "Stress builds up until the rock slips and shakes the ground."
+    }
+  ],
+  "size_it_up": "Each year, about 500,000 earthquakes shake Earth, but people feel about 100,000 of them.",
+  "weird_but_true": "Rubber pads under a building can help it shake without breaking apart.",
+  "more_photos": [
+    {
+      "file": "earthquakes-2.webp",
+      "alt": "A round silver seismometer sits on a striped carpet in a lab",
+      "caption": "A seismometer that records ground shaking"
+    },
+    {
+      "file": "earthquakes-3.webp",
+      "alt": "A black and white photo shows a scientist reading wavy earthquake records on a screen",
+      "caption": "A scientist checks earthquake records"
+    }
+  ]
+}

@@ -3062,5 +3062,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fbrettbesen-246.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/volcanoes.webp",
+    "article": "volcanoes",
+    "title": "001 Volcano eruption of Litli-Hrútur in Iceland in 2023 Photo by Giles Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Photo_by_Giles_Laurent.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/volcanoes-2.webp",
+    "article": "volcanoes",
+    "title": "Aerial image of Stromboli (view from the northeast).jpg",
+    "author": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Stromboli_(view_from_the_northeast).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/volcanoes-3.webp",
+    "article": "volcanoes",
+    "title": "Lava channel overflow.JPG",
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lava_channel_overflow.JPG",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/earthquakes.webp",
+    "article": "earthquakes",
+    "title": "Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg",
+    "author": "Ikluft",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kluft-photo-Carrizo-Plain-Nov-2007-Img_0327.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/earthquakes-2.webp",
+    "article": "earthquakes",
+    "title": "CMG-40T Triaxial Broadband Seismometer.JPG",
+    "author": "Z22",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CMG-40T_Triaxial_Broadband_Seismometer.JPG",
+    "shot": "model",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/earthquakes-3.webp",
+    "article": "earthquakes",
+    "title": "Viewing of Develocorder Film.jpg",
+    "author": "R. McKenzie of U.S. Geological Survey National Earthquake Information Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Viewing_of_Develocorder_Film.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tsunamis.webp",
+    "article": "tsunamis",
+    "title": "Tsunami evac sign Seaside Oregon.JPG",
+    "author": "M.O. Stevens",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsunami_evac_sign_Seaside_Oregon.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tsunamis-2.webp",
+    "article": "tsunamis",
+    "title": "Tsunami-warning-centre hikkaduwa sri-lanka.jpg",
+    "author": "me",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsunami-warning-centre_hikkaduwa_sri-lanka.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tsunamis-3.webp",
+    "article": "tsunamis",
+    "title": "A tsunami warning sign in Kamakura, Japan.jpg",
+    "author": "Alexandar Vujadinovic",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_tsunami_warning_sign_in_Kamakura,_Japan.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

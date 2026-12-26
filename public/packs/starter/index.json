@@ -2842,6 +2842,96 @@
         "voice box",
         "speech"
       ]
+    },
+    {
+      "id": "volcanoes",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Volcanoes",
+      "hook": "Why does a volcano erupt hot rock and ash?",
+      "photoAlt": "Bright orange lava fountains and blue smoke rise from a dark crater",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "olympus-mons",
+        "pompeii",
+        "planet-earth"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "rocks",
+        "weather",
+        "explorers"
+      ],
+      "search_words": [
+        "volcano",
+        "lava",
+        "magma",
+        "eruption",
+        "volcanologist",
+        "ash",
+        "crater",
+        "olympus mons"
+      ]
+    },
+    {
+      "id": "earthquakes",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Earthquakes",
+      "hook": "Why does the ground shake during an earthquake?",
+      "photoAlt": "A long straight ridge marks the San Andreas Fault across dry land",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "planet-earth",
+        "pompeii",
+        "volcanoes"
+      ],
+      "tags": [
+        "earthquakes",
+        "rocks",
+        "builders",
+        "explorers"
+      ],
+      "search_words": [
+        "earthquake",
+        "quake",
+        "fault",
+        "seismometer",
+        "epicenter",
+        "tectonic plates",
+        "magnitude",
+        "aftershock"
+      ]
+    },
+    {
+      "id": "tsunamis",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Tsunamis",
+      "hook": "How does a tsunami start and travel across the ocean?",
+      "photoAlt": "A blue sign reads Tsunami Evacuation Route above a white arrow pointing left",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "earthquakes",
+        "volcanoes",
+        "planet-earth"
+      ],
+      "tags": [
+        "earthquakes",
+        "ocean",
+        "weather",
+        "survivors"
+      ],
+      "search_words": [
+        "tsunami",
+        "tsunamis",
+        "wave",
+        "harbor",
+        "earthquake",
+        "warning",
+        "buoy",
+        "evacuation"
+      ]
     }
   ]
 }

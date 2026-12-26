@@ -1,0 +1,93 @@
+{
+  "habitat": "Mountains and islands",
+  "chunk_headings": [
+    "A hot mountain",
+    "How it erupts",
+    "Gentle and steep"
+  ],
+  "body": "A volcano is a mountain with an opening to hot rock inside Earth. This hot, liquid rock is called magma. Under the ground, magma collects in a magma chamber. When a volcano is active, lava, steam, ash, and broken rock come out. Lava is magma that reaches the surface.\n\nVolcanoes form where huge pieces of Earth's crust move. These pieces are called tectonic plates. When two plates push together, one can slide under the other. The rock melts and turns into magma. Pressure builds up deep below. At last, the magma bursts out through the crust.\n\nSome volcanoes have gentle, wide sides. Mauna Loa in Hawaii is this kind of shield volcano. It is 4,196 meters tall. Other volcanoes have steep sides and erupt with force. Mount Fuji in Japan is one of these. Olympus Mons on Mars is a volcano too.",
+  "scholarBody": "A volcano is an opening in a planet's crust where hot lava, volcanic ash, and gases escape from a magma chamber below the surface. On Earth, volcanoes are most often found where tectonic plates meet. Most plate boundaries lie underwater, so most of Earth's volcanoes are underwater too. The Pacific Ring of Fire is a famous chain of volcanoes around the Pacific Ocean. It forms where one tectonic plate dives beneath another.\n\nVolcanoes can also form over hot spots in the mantle. A hot spot is a place where hot rock rises from deep inside Earth. The Hawaiian Islands were formed by a hot spot. The shape of a volcano depends on its lava. Shield volcanoes have gentle slopes because their runny lava spreads far. Mauna Loa in Hawaii is a shield volcano. It is 4,196 meters tall. Other volcanoes are steep and made of layers of ash and hardened lava. Mount Fuji in Japan is one of these steep volcanoes.\n\nScientists who study volcanoes watch for changes that may show an eruption is coming. An active volcano has erupted recently and may erupt again. A dormant volcano has been quiet for a long time but may wake up. An extinct volcano has no magma source and will not erupt again. Volcanoes exist on other worlds too. Olympus Mons on Mars is the largest known volcano in the Solar System. Its wide, gentle shape is like a giant shield.",
+  "facts": [
+    "A volcano is an opening where lava, ash, and gases escape.",
+    "Shield volcanoes have gentle slopes and runny lava.",
+    "Mauna Loa in Hawaii is a shield volcano 4,196 meters tall."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "An opening in Earth's crust"
+    },
+    {
+      "label": "Shield shape",
+      "value": "Gentle slopes and wide lava flows"
+    },
+    {
+      "label": "Mauna Loa height",
+      "value": "4,196 meters"
+    },
+    {
+      "label": "Other worlds",
+      "value": "Mars has Olympus Mons"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Magma",
+      "meaning": "Magma is hot, liquid rock that sits under the ground."
+    },
+    {
+      "word": "Lava",
+      "meaning": "Lava is hot, liquid rock that comes out of a volcano onto the surface."
+    },
+    {
+      "word": "Tectonic plate",
+      "meaning": "A tectonic plate is a huge piece of Earth's outer shell that slowly moves."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Where does magma collect under a volcano?",
+      "choices": [
+        "In a magma chamber",
+        "Inside a cloud",
+        "Inside a river"
+      ],
+      "answer": 0,
+      "because": "Under the ground, magma collects in a magma chamber."
+    },
+    {
+      "prompt": "Why do shield volcanoes have gentle slopes?",
+      "choices": [
+        "Heavy ash piles up",
+        "Runny lava spreads far",
+        "Cold ice melts fast"
+      ],
+      "answer": 1,
+      "because": "Shield volcanoes have gentle slopes because their runny lava spreads far."
+    },
+    {
+      "prompt": "What is a volcano called after it has no magma source?",
+      "choices": [
+        "Active",
+        "Dormant",
+        "Extinct"
+      ],
+      "answer": 2,
+      "because": "An extinct volcano has no magma source and will not erupt again."
+    }
+  ],
+  "size_it_up": "A lava trail from Mauna Loa once stretched 51 kilometers long.",
+  "weird_but_true": "Ash from a huge eruption can block sunlight and make Earth cooler.",
+  "more_photos": [
+    {
+      "file": "volcanoes-2.webp",
+      "alt": "A steep green volcanic island rises from a deep blue sea",
+      "caption": "The island volcano Stromboli from above"
+    },
+    {
+      "file": "volcanoes-3.webp",
+      "alt": "A thin stream of orange lava runs through dark folded rock",
+      "caption": "Glowing lava between folds of dark rock"
+    }
+  ]
+}

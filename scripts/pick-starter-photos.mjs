@@ -129,6 +129,7 @@ const PREFERRED_FILES = {
   'left-or-right-handed': 'Leftie crochet.jpg',
   'body-water': 'DicWater.jpg',
   'your-voice': 'Human Larynx Model (50692885828).jpg',
+  earthquakes: 'Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1886,6 +1887,18 @@ export const EXTRA_PICKS = {
       fileTitle: 'Human Larynx Model (50692887438).jpg',
       alt: 'A view from above looks inside the open larynx model at its red and white parts',
       caption: 'Looking down inside the larynx model',
+    },
+  ],
+  earthquakes: [
+    {
+      fileTitle: 'CMG-40T Triaxial Broadband Seismometer.JPG',
+      alt: 'A round metal seismometer instrument sits on a table in a lab',
+      caption: 'A seismometer that records ground shaking',
+    },
+    {
+      fileTitle: 'Viewing of Develocorder Film.jpg',
+      alt: 'A person views a reel of film that records signals from many seismometers',
+      caption: 'A machine that records shaking from many stations',
     },
   ],
 };

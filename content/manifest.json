@@ -7,7 +7,8 @@
     "space",
     "history",
     "dinosaurs",
-    "body"
+    "body",
+    "earth"
   ],
   "tags": [
     "ocean",
@@ -2826,6 +2827,87 @@
         "muscles",
         "breathing",
         "senses"
+      ]
+    },
+    {
+      "id": "volcanoes",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Volcanoes",
+      "en_wiki": "Volcano",
+      "simple_wiki": "Volcano",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "volcano eruption lava",
+      "has_existing_photo": false,
+      "related_ids": [
+        "olympus-mons",
+        "pompeii",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a volcano is, how magma rises at tectonic plate boundaries and hot spots, shield and steep volcanoes, active and dormant and extinct stages, and Olympus Mons on Mars. No eruption damage, people fleeing, or scary lava close-ups.",
+      "tags": [
+        "volcanoes-and-mountains",
+        "rocks",
+        "weather",
+        "explorers"
+      ]
+    },
+    {
+      "id": "earthquakes",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Earthquakes",
+      "en_wiki": "Earthquake",
+      "simple_wiki": "Earthquake",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "seismograph seismogram",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "pompeii",
+        "volcanoes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how tectonic plates stick and slip along faults, seismic waves, focus and epicenter, seismometers and magnitude, aftershocks and safer building design. No injured people, collapsed buildings with people, or rescue scenes.",
+      "tags": [
+        "earthquakes",
+        "rocks",
+        "builders",
+        "explorers"
+      ]
+    },
+    {
+      "id": "tsunamis",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Tsunamis",
+      "en_wiki": "Tsunami",
+      "simple_wiki": "Tsunami",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "tsunami warning buoy",
+      "has_existing_photo": false,
+      "related_ids": [
+        "earthquakes",
+        "volcanoes",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how underwater earthquakes and other events start tsunamis, how waves travel fast and low in deep water and grow near shore, and how buoys, sirens, signs and high ground help keep people safe. No deaths, injured people, destroyed homes, or rescue scenes.",
+      "tags": [
+        "earthquakes",
+        "ocean",
+        "weather",
+        "survivors"
       ]
     }
   ],
