@@ -31,5 +31,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Chinese_tape_measure.jpg",
     "shot": "object",
     "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/digestion.webp",
+    "article": "digestion",
+    "title": "Pomegranate fruit - whole and piece with arils.jpg",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+    "shot": "object",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   }
 ]

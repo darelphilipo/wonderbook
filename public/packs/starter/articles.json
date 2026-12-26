@@ -8479,8 +8479,8 @@
       "title": "Your Beating Heart",
       "hook": "How does your heart keep beating all day and night?",
       "habitat": "In the chest",
-      "photoAlt": "A cut-open model of a human heart shows its chambers",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A stethoscope lies beside a small wooden heart on a dark table",
+      "photoFocus": "40% 50%",
       "chunk_headings": [
         "A strong muscle",
         "Four rooms inside",
@@ -8570,8 +8570,8 @@
       "more_photos": [
         {
           "file": "beating-heart-2.webp",
-          "alt": "A stethoscope lies beside a small wooden heart on a dark table",
-          "caption": "A stethoscope and a wooden heart"
+          "alt": "A cut-open model of a human heart shows its chambers",
+          "caption": "A heart model with its chambers showing"
         },
         {
           "file": "beating-heart-3.webp",
@@ -8690,6 +8690,11 @@
           "file": "sneezes-2.webp",
           "alt": "A pale pink hibiscus flower with yellow pollen in its center",
           "caption": "Pollen dust from flowers makes some people sneeze"
+        },
+        {
+          "file": "sneezes-3.webp",
+          "alt": "A microscope image shows round spiky and oval pollen grains of many sizes",
+          "caption": "Pollen from plants, seen up close"
         }
       ]
     },
@@ -9170,8 +9175,8 @@
       "title": "Muscles",
       "hook": "How do your muscles help you move and stay strong?",
       "habitat": "All through your body",
-      "photoAlt": "A wax model in a glass case shows the muscles of a human body",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A person rides a galloping horse along a wet sandy beach",
+      "photoFocus": "45% 45%",
       "chunk_headings": [
         "Pull on your bones",
         "Three muscle types",
@@ -9280,8 +9285,8 @@
         },
         {
           "file": "muscles-3.webp",
-          "alt": "A person rides a galloping horse along a wet sandy beach",
-          "caption": "Strong muscles help a horse run fast"
+          "alt": "A wax model in a glass case shows the muscles of a human body",
+          "caption": "A wax model of the muscles in a body"
         }
       ]
     },
@@ -9519,8 +9524,8 @@
         },
         {
           "file": "eyes-and-color-3.webp",
-          "alt": "A round photo shows the orange retina with thin red blood vessels",
-          "caption": "The retina at the back of the eye"
+          "alt": "A close-up shows a gray blue human eye with gold around the pupil",
+          "caption": "Eyes come in many colors"
         }
       ]
     },
@@ -9531,8 +9536,8 @@
       "title": "Ears and Balance",
       "hook": "How do your ears help you hear and keep your balance?",
       "habitat": "On the sides of your head",
-      "photoAlt": "A close-up photo shows the curving ridges of a human ear",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A fennec fox with huge pointed ears sleeps on the ground",
+      "photoFocus": "50% 60%",
       "chunk_headings": [
         "Outer, middle, inner",
         "Tiny bones and hairs",
@@ -9636,8 +9641,8 @@
       "more_photos": [
         {
           "file": "ears-and-balance-2.webp",
-          "alt": "A fennec fox with huge pointed ears sleeps on the ground",
-          "caption": "Fennec foxes have very big ears"
+          "alt": "A close-up photo shows the curving ridges of a human ear",
+          "caption": "The outside part of a human ear"
         },
         {
           "file": "ears-and-balance-3.webp",
@@ -9653,8 +9658,8 @@
       "title": "Taste and the Tongue",
       "hook": "How does your tongue tell sweet food from sour food?",
       "habitat": "Inside your mouth",
-      "photoAlt": "Plates of cut fruit sit on a wooden table",
-      "photoFocus": "50% 50%",
+      "photoAlt": "Four spoons hold yellow, purple, red and green spices on black",
+      "photoFocus": "50% 40%",
       "chunk_headings": [
         "Taste buds on top",
         "Five main tastes",
@@ -9763,8 +9768,8 @@
         },
         {
           "file": "taste-and-tongue-3.webp",
-          "alt": "Four spoons hold yellow, purple, red and green spices on black",
-          "caption": "Spices add lots of flavor to food"
+          "alt": "Plates of cut fruit sit on a wooden table",
+          "caption": "Fruits have many different tastes"
         }
       ]
     },
@@ -9997,13 +10002,13 @@
         "bacteria",
         "colon"
       ],
-      "photoAlt": "A microscope image shows many pink and purple rod-shaped bacteria",
-      "photoFocus": "50% 50%",
+      "photoAlt": "Five bowls hold red and green kimchi and other vegetables on a table",
+      "photoFocus": "50% 60%",
       "more_photos": [
         {
           "file": "gut-microbes-2.webp",
-          "alt": "Five bowls hold red and green kimchi and other vegetables on a table",
-          "caption": "Kimchi is a food made with helpful microbes"
+          "alt": "A microscope image shows many pink and purple rod-shaped bacteria",
+          "caption": "Tiny bacteria seen through a microscope"
         },
         {
           "file": "gut-microbes-3.webp",
@@ -10119,13 +10124,13 @@
         "macrophages",
         "pathogens"
       ],
-      "photoAlt": "A colorized microscope image shows purple round bacteria on a green white blood cell",
+      "photoAlt": "A round teal white blood cell with a bumpy surface, colored and seen through a microscope",
       "photoFocus": "50% 50%",
       "more_photos": [
         {
           "file": "germs-and-immune-system-2.webp",
-          "alt": "A microscope image in gray tones shows round blood cells of several kinds",
-          "caption": "Blood carries red and white blood cells"
+          "alt": "A colorized microscope image shows purple round bacteria on a green white blood cell",
+          "caption": "Purple germs on a green white blood cell"
         },
         {
           "file": "germs-and-immune-system-3.webp",
@@ -10352,8 +10357,8 @@
         "pandiculation",
         "tired"
       ],
-      "photoAlt": "A lion lies on the ground and opens its mouth wide to yawn",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A lion with a thick orange mane yawns with its mouth wide open",
+      "photoFocus": "50% 0%",
       "more_photos": [
         {
           "file": "yawning-2.webp",
@@ -11334,8 +11339,8 @@
       "title": "Your Voice",
       "hook": "How does air turn into your voice?",
       "habitat": "Your throat and mouth",
-      "photoAlt": "A plastic model of a human larynx shows its cartilage and muscle parts on a stand",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A black bird with red shoulders sings on a leafy branch",
+      "photoFocus": "55% 30%",
       "chunk_headings": [
         "Air from your lungs",
         "The vocal cords",
@@ -11444,8 +11449,8 @@
         },
         {
           "file": "your-voice-3.webp",
-          "alt": "A black bird with red shoulders sings on a leafy branch",
-          "caption": "A red-winged blackbird singing"
+          "alt": "A plastic model of a human larynx shows its cartilage and muscle parts on a stand",
+          "caption": "A model of the larynx, or voice box"
         }
       ]
     },
