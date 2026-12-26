@@ -8,9 +8,9 @@
   "body": "The brain is the control center of your body. It sits safely inside the bones of your skull. It tells your muscles how to move. It helps you think, learn, remember, and feel. Your brain also runs jobs you do not think about, like breathing and your heartbeat.\n\nThe brain has three main parts. The largest part helps you think, learn, and remember. A smaller part at the back helps you keep your balance. The lowest part joins the brain to the spinal cord. It helps control breathing, swallowing, and eye blinking.\n\nThe brain is made of billions of tiny nerve cells called neurons. They send messages back and forth all the time. The brain uses about 20% of your body's energy. It is only about 2% of your body's weight. That is a big share of energy for a small organ.",
   "scholarBody": "The human brain is the main control organ of the nervous system. It works with the spinal cord to receive information from the senses. It also sends orders to the rest of the body. The brain sits inside the skull, which forms a strong helmet around it. A layer of special fluid cushions the brain and helps carry away waste. Every thought, movement, and feeling depends on signals moving through networks of nerve cells.\n\nThe cerebrum is the largest part of the brain. It is split into left and right halves called hemispheres. Its wrinkled outer layer is called the cerebral cortex. It has many ridges and grooves. This folding packs a large surface area into a small space. The cerebellum coordinates movements and helps keep the body balanced. Below it, the brainstem links the brain to the spinal cord. It controls automatic actions such as breathing, swallowing, and a steady heartbeat.\n\nBillions of neurons carry messages through the brain and body. Each neuron can connect with many neighbors. These links form networks that change as we learn. The brain makes up only about 2% of an adult's body weight. Yet it uses about 20% of the body's energy. It stays active during sleep, sorting information and clearing waste. Scientists study its activity with brain scans. Much about how the brain produces thoughts and memories is still being discovered.",
   "facts": [
-    "Your brain sits safely inside the bones of your skull.",
-    "The brain uses about 20% of your body's energy.",
-    "The brain is made of billions of nerve cells called neurons."
+    "Your brain floats in a special fluid that helps protect it inside your skull.",
+    "A brain has about 86 billion nerve cells and about as many helper cells.",
+    "Each nerve cell can connect to about 10,000 other nerve cells."
   ],
   "at_a_glance": [
     {
@@ -54,7 +54,7 @@
         "The lowest part"
       ],
       "answer": 0,
-      "because": "A smaller part at the back helps you keep your balance."
+      "because": "It works with your muscles so you do not fall over."
     },
     {
       "prompt": "What are nerve cells called?",

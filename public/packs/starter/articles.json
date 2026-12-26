@@ -8303,7 +8303,7 @@
             "The map maker"
           ],
           "answer": 0,
-          "because": "A quartermaster could veto the captain's orders."
+          "because": "Crews voted on rules and shared out the stolen goods."
         },
         {
           "prompt": "When was A General History of the Pyrates published?",
@@ -8379,9 +8379,9 @@
       "body": "The brain is the control center of your body. It sits safely inside the bones of your skull. It tells your muscles how to move. It helps you think, learn, remember, and feel. Your brain also runs jobs you do not think about, like breathing and your heartbeat.\n\nThe brain has three main parts. The largest part helps you think, learn, and remember. A smaller part at the back helps you keep your balance. The lowest part joins the brain to the spinal cord. It helps control breathing, swallowing, and eye blinking.\n\nThe brain is made of billions of tiny nerve cells called neurons. They send messages back and forth all the time. The brain uses about 20% of your body's energy. It is only about 2% of your body's weight. That is a big share of energy for a small organ.",
       "scholarBody": "The human brain is the main control organ of the nervous system. It works with the spinal cord to receive information from the senses. It also sends orders to the rest of the body. The brain sits inside the skull, which forms a strong helmet around it. A layer of special fluid cushions the brain and helps carry away waste. Every thought, movement, and feeling depends on signals moving through networks of nerve cells.\n\nThe cerebrum is the largest part of the brain. It is split into left and right halves called hemispheres. Its wrinkled outer layer is called the cerebral cortex. It has many ridges and grooves. This folding packs a large surface area into a small space. The cerebellum coordinates movements and helps keep the body balanced. Below it, the brainstem links the brain to the spinal cord. It controls automatic actions such as breathing, swallowing, and a steady heartbeat.\n\nBillions of neurons carry messages through the brain and body. Each neuron can connect with many neighbors. These links form networks that change as we learn. The brain makes up only about 2% of an adult's body weight. Yet it uses about 20% of the body's energy. It stays active during sleep, sorting information and clearing waste. Scientists study its activity with brain scans. Much about how the brain produces thoughts and memories is still being discovered.",
       "facts": [
-        "Your brain sits safely inside the bones of your skull.",
-        "The brain uses about 20% of your body's energy.",
-        "The brain is made of billions of nerve cells called neurons."
+        "Your brain floats in a special fluid that helps protect it inside your skull.",
+        "A brain has about 86 billion nerve cells and about as many helper cells.",
+        "Each nerve cell can connect to about 10,000 other nerve cells."
       ],
       "at_a_glance": [
         {
@@ -8425,7 +8425,7 @@
             "The lowest part"
           ],
           "answer": 0,
-          "because": "A smaller part at the back helps you keep your balance."
+          "because": "It works with your muscles so you do not fall over."
         },
         {
           "prompt": "What are nerve cells called?",
@@ -8489,8 +8489,8 @@
       "body": "Your heart is a strong muscle inside your chest. It sits between your two lungs. Every beat pushes blood through tubes called blood vessels. The blood carries oxygen and food to every part of your body. Then it comes back to the heart and goes around again.\n\nThe heart has four rooms called chambers. The two upper rooms collect the blood. The two lower rooms pump it out again. Special flaps called valves open and close with each beat. They work like tiny one-way doors. They keep the blood moving in one direction.\n\nThe heart makes its own electrical signal. A tiny group of cells starts it. The signal makes the heart squeeze, and then relax. When a grown-up rests, the heart beats about 72 times a minute. It does not wait for you to think about it. It just keeps going.",
       "scholarBody": "The heart is a muscular pump about the size of a closed fist. It sits in the chest between the lungs. Each beat pushes blood with oxygen and nutrients out through arteries. Veins bring the blood back to the heart. The heart and vessels form the circulatory system. This network delivers fuel to tissues and carries carbon dioxide to the lungs. A tough sac called the pericardium surrounds the heart. It holds a little fluid so the muscle can move smoothly.\n\nThe heart has four chambers: two upper atria and two lower ventricles. The right chambers receive returning blood and send it to the lungs. The left chambers receive oxygen-rich blood from the lungs. They pump it to the rest of the body through the aorta. Four valves sit at the chamber exits and prevent backflow. The left ventricle has a thicker muscular wall. It must push blood through the whole body.\n\nEach heartbeat begins with an electrical impulse from the sinoatrial node. This is a small group of pacemaker cells in the right atrium. The signal spreads through the atria and reaches the atrioventricular node. It then travels along pathways that tell the ventricles to squeeze. During systole the muscle contracts and pushes blood out. During diastole it relaxes and the chambers refill. An adult heart beats close to 72 times per minute at rest. It weighs about 250 to 350 grams.",
       "facts": [
-        "Your heart has four chambers.",
-        "Valves keep blood moving in one direction.",
+        "Your heart has four valves that stop blood from flowing backward.",
+        "A bag of fluid around your heart helps it move smoothly.",
         "A resting adult heart beats about 72 times a minute."
       ],
       "at_a_glance": [
@@ -8524,7 +8524,7 @@
             "Four chambers"
           ],
           "answer": 2,
-          "because": "A human heart has four chambers."
+          "because": "The two upper rooms collect blood, while the two lower rooms pump it out."
         },
         {
           "prompt": "What keeps blood moving one way through the heart?",
@@ -8544,7 +8544,7 @@
             "About 200 times"
           ],
           "answer": 1,
-          "because": "When a grown-up rests, the heart beats about 72 times a minute."
+          "because": "The heart can squeeze and relax for each beat, and a tiny group of cells keeps it going."
         }
       ],
       "size_it_up": "Your heart is about the size of a closed fist.",
@@ -8598,8 +8598,8 @@
       "scholarBody": "A sneeze is a sudden reflex that forces air, mucus, and saliva out through the nose and mouth. It usually begins when dust or other tiny irritants touch the lining of the nose. Nerves send signals to the brainstem. There, a control center starts a rapid response. First the diaphragm and chest muscles pull in a deep breath. Then the muscles of the chest and belly squeeze hard. The soft palate shifts so the burst rushes out.\n\nSneezing helps clear the nose of mucus and trapped particles. During the burst, the eyelids usually close at the same time. The common idea that people cannot sneeze with their eyes open is not completely true. Some people also sneeze after stepping into bright light. This response is called the photic sneeze reflex. It affects roughly 18 to 35% of people. A full stomach after a large meal is a much rarer trigger.\n\nA single sneeze can produce about 40,000 droplets. These droplets may carry viruses or bacteria. Health experts advise covering the mouth and nose with the inside of an elbow, a tissue, or a handkerchief. People often say that a sneeze rushes out at about 150 kilometers per hour. One study worked out a top speed of only 4.5 meters per second, which is much slower. In 2020, researchers recorded sneeze plumes reaching as far as 8 meters.",
       "facts": [
         "A sneeze helps clean dust and mucus from your nose.",
-        "One sneeze can send out about 40,000 tiny drops.",
-        "Your eyes squeeze shut when you sneeze."
+        "Cats, dogs, chickens, and iguanas can sneeze too.",
+        "A sudden cold breeze or a full stomach can make you sneeze."
       ],
       "at_a_glance": [
         {
@@ -8767,7 +8767,7 @@
             "The lungs"
           ],
           "answer": 1,
-          "because": "The hippocampus helps move fresh memories into long-term storage."
+          "because": "This curved part deep inside your brain works like a helper that sorts new facts."
         },
         {
           "prompt": "What is chunking?",
@@ -8834,8 +8834,8 @@
       "scholarBody": "Sleep is a state of reduced mental and physical activity. The brain still shows active patterns, but the sleeper responds less to sights and sounds. Almost all mammals and birds sleep, along with many reptiles, amphibians, and fish. Sleep timing is guided by the body's internal circadian clock, which follows day and night. Light from screens can affect this clock.\n\nSleep alternates between non-REM and REM sleep. During non-REM sleep, heart rate and body temperature fall, and the brain uses less energy. The deepest stage, slow-wave sleep, releases growth hormone and supports growth and healing. REM sleep is sometimes called paradoxical sleep because brain waves become fast while most muscles go still. The eyes dart beneath the eyelids. Most vivid dreams happen during REM sleep. Each cycle through these stages takes about 90 minutes.\n\nScientists are still studying why sleep is needed. During sleep the body repairs tissues, supports the immune system, and restores the brain's energy supply. After a poor night, people may struggle to focus, remember, or control their mood. Babies need much more sleep than older children and adults. A newborn sleeps about 18 hours a day, and a one-year-old sleeps about 14 hours. Dream research is also ongoing: scientists have many theories, but they still debate what dreams are for.",
       "facts": [
         "Your brain stays active while you sleep.",
-        "Deep sleep helps your body grow and heal.",
-        "Most dreams happen during REM sleep."
+        "Some cats sleep up to 15 hours a day.",
+        "A person has about 4 to 6 dreams each night."
       ],
       "at_a_glance": [
         {
@@ -8871,7 +8871,7 @@
             "Ready every moment"
           ],
           "answer": 0,
-          "because": "REM stands for rapid eye movement."
+          "because": "During this stage, your eyes move quickly under your lids and your muscles stay still."
         },
         {
           "prompt": "Which kind of sleep helps your body grow and heal?",
@@ -8881,7 +8881,7 @@
             "A short daytime nap"
           ],
           "answer": 0,
-          "because": "Deep non-REM sleep helps your body grow and heal."
+          "because": "During this stage, your breathing slows and your body rests."
         },
         {
           "prompt": "About how long is one sleep cycle?",
@@ -8947,9 +8947,9 @@
       "body": "Blood is a red fluid that travels through your body. Your heart pushes it through tubes called blood vessels. Blood carries oxygen and food to every cell. It also picks up waste. One kind is a gas called carbon dioxide, and you breathe it out.\n\nBlood has three main kinds of cells. Red blood cells carry oxygen using a protein called hemoglobin. Hemoglobin holds iron, which gives blood its red color. White blood cells fight germs. Platelets are tiny pieces that help blood clot and seal a cut. Plasma is the pale yellow fluid that carries the cells.\n\nMost blood cells are made in bone marrow. Bone marrow is the soft tissue inside your bones. Red blood cells are soft discs with a dip in the middle. That shape helps them squeeze through tiny blood vessels. A red blood cell lives for about 120 days. Your body makes millions of new ones every second.",
       "scholarBody": "Blood is a specialized connective tissue that circulates through the body. The heart pumps it through arteries, capillaries, and veins. Blood delivers oxygen and nutrients to tissues and carries away carbon dioxide and other waste. It also spreads heat and carries hormones that act as messengers. In an average adult, blood makes up about 7% of body weight and has a volume of roughly 5 liters.\n\nPlasma makes up about 55% of blood volume and is mostly water. It carries dissolved proteins, nutrients, salts, and waste. Red blood cells are the most numerous blood cells. Each is a flexible biconcave disk filled with hemoglobin, an iron-containing protein that binds oxygen. Mature human red blood cells lack a nucleus, leaving more room for hemoglobin. They live for about 100 to 120 days and are made in bone marrow. White blood cells defend against infections, while platelets are cell fragments that help clots form.\n\nWhen a blood vessel breaks, platelets gather at the injury and proteins in plasma form a mesh that seals the leak. This clotting process stops too much blood from escaping. Red blood cells also help carry carbon dioxide back to the lungs. Their red color changes with oxygen: oxygen-rich blood is bright red, while blood that has released oxygen is dark red. Blood also helps regulate body temperature by moving heat to the skin.",
       "facts": [
-        "Blood carries oxygen to every cell in your body.",
+        "More than half of your blood is a pale yellow liquid called plasma.",
         "Red blood cells use hemoglobin to grab oxygen.",
-        "Platelets help blood clot and seal a cut."
+        "Blood is bright red when it has oxygen and dark red when it does not."
       ],
       "at_a_glance": [
         {
@@ -9002,7 +9002,7 @@
             "White blood cells"
           ],
           "answer": 1,
-          "because": "Platelets help blood clot when you get a cut."
+          "because": "These tiny cell pieces float in plasma and form a plug over the cut."
         },
         {
           "prompt": "Where are most blood cells made?",
@@ -9012,7 +9012,7 @@
             "In bone marrow"
           ],
           "answer": 2,
-          "because": "Most blood cells are made in bone marrow."
+          "because": "This soft tissue inside your bones makes millions of new blood cells every second."
         }
       ],
       "size_it_up": "A grown-up has about 5 liters of blood, as much as five big 1-liter bottles of water.",
@@ -9071,7 +9071,7 @@
       "facts": [
         "Your skeleton holds you up and lets you move.",
         "Your skull and ribs keep important organs safe.",
-        "Bone marrow inside bones makes new blood cells."
+        "Your bones are strongest when you are about 20 years old."
       ],
       "at_a_glance": [
         {
@@ -9124,7 +9124,7 @@
             "100 bones"
           ],
           "answer": 1,
-          "because": "A grown-up has 206 bones."
+          "because": "A baby starts with about 270 bones, and some join together as you grow."
         },
         {
           "prompt": "What soft tissue inside big bones makes new blood cells?",
@@ -9134,7 +9134,7 @@
             "Marrow"
           ],
           "answer": 2,
-          "because": "The soft marrow inside big bones makes new blood cells."
+          "because": "Bones are living tissue that changes all the time and keeps making blood cells."
         }
       ],
       "size_it_up": "A baby is born with about 270 bones, which is more than the 206 in a grown-up.",
@@ -9187,7 +9187,7 @@
       "facts": [
         "Skeletal muscles pull on bones to help you move.",
         "Your heart is made of cardiac muscle that beats on its own.",
-        "Exercise makes muscle fibers thicker and stronger."
+        "Tiny muscles in your skin make your hair stand up when you are scared or cold."
       ],
       "at_a_glance": [
         {
@@ -9250,7 +9250,7 @@
             "It stops working"
           ],
           "answer": 1,
-          "because": "When a muscle contracts, it gets shorter and pulls."
+          "because": "Tiny proteins inside the muscle fibers slide past each other to make it shorter."
         }
       ],
       "size_it_up": "You have more than 600 skeletal muscles, many working in pairs on both sides of your body.",
@@ -9307,9 +9307,9 @@
       "body": "Your skin is the largest organ in your body. It covers you from head to toe. It makes up about 16% of your body weight. Skin keeps water inside and keeps germs and dirt outside.\n\nSkin has three main layers. The top layer is the epidermis. It is thin and tough, and its dead cells rub off and are replaced. Below it is the dermis. It holds nerve endings, hair roots, sweat glands, and blood vessels. The bottom layer is mostly soft fat.\n\nSkin has many jobs. Tiny nerve endings let you feel touch, heat, and cold. Blood vessels open or narrow to help control your temperature. Sweat cools you when you get hot. Special cells make a pigment called melanin. Melanin gives skin its color and helps block harmful sun rays. Sunscreen helps protect your skin when you play outside.",
       "scholarBody": "Skin is the largest organ of the human body. It makes up roughly 16% of body mass. Skin has three main layers. The outer layer is the epidermis, which is mostly made of cells called keratinocytes. These cells fill with the protein keratin as they move outward. At the surface they become dead cells and are shed. New cells replace them from below. The epidermis has no blood vessels. It forms a waterproof barrier that keeps water in and keeps bacteria and other pathogens out.\n\nBelow the epidermis is the dermis. The dermis is tough and stretchy because it contains collagen and elastin fibers. It holds nerve endings, hair follicles, sweat glands, oil glands, and blood vessels. The blood vessels widen to release heat or narrow to save heat. Nerve endings sense touch, pressure, heat, and cold. The layer below the dermis is the hypodermis, which is mostly fat. It pads the body and attaches skin to muscle and bone.\n\nMelanin is the main pigment that gives skin its color. Cells called melanocytes make melanin, which absorbs some harmful ultraviolet light from the sun. Skin also makes vitamin D when sunlight reaches it. Skin is thin under the eyes and on the eyelids, about 0.5 millimeters thick. It is thick on the palms and soles, about 4 millimeters thick. Skin cleans itself and repairs small damage, and dead cells on the surface rub off all the time. Sunscreen and shade help protect skin when you are outside.",
       "facts": [
-        "Skin keeps water inside and keeps germs out.",
-        "Nerve endings in skin let you feel touch and heat.",
-        "Melanin gives skin its color and helps block sun rays."
+        "Human skin is very similar to pig skin.",
+        "Tattoo ink stays trapped in the dermis layer of your skin.",
+        "Skin can heal a deep cut by making scar tissue."
       ],
       "at_a_glance": [
         {
@@ -9352,7 +9352,7 @@
             "The epidermis"
           ],
           "answer": 2,
-          "because": "The epidermis is the thin top layer of your skin."
+          "because": "It is thin and tough, and its dead cells rub off and are replaced."
         },
         {
           "prompt": "What does melanin do for your skin?",

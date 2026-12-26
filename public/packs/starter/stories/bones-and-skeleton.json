@@ -10,7 +10,7 @@
   "facts": [
     "Your skeleton holds you up and lets you move.",
     "Your skull and ribs keep important organs safe.",
-    "Bone marrow inside bones makes new blood cells."
+    "Your bones are strongest when you are about 20 years old."
   ],
   "at_a_glance": [
     {
@@ -63,7 +63,7 @@
         "100 bones"
       ],
       "answer": 1,
-      "because": "A grown-up has 206 bones."
+      "because": "A baby starts with about 270 bones, and some join together as you grow."
     },
     {
       "prompt": "What soft tissue inside big bones makes new blood cells?",
@@ -73,7 +73,7 @@
         "Marrow"
       ],
       "answer": 2,
-      "because": "The soft marrow inside big bones makes new blood cells."
+      "because": "Bones are living tissue that changes all the time and keeps making blood cells."
     }
   ],
   "size_it_up": "A baby is born with about 270 bones, which is more than the 206 in a grown-up.",

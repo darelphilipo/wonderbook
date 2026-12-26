@@ -9,8 +9,8 @@
   "scholarBody": "Sleep is a state of reduced mental and physical activity. The brain still shows active patterns, but the sleeper responds less to sights and sounds. Almost all mammals and birds sleep, along with many reptiles, amphibians, and fish. Sleep timing is guided by the body's internal circadian clock, which follows day and night. Light from screens can affect this clock.\n\nSleep alternates between non-REM and REM sleep. During non-REM sleep, heart rate and body temperature fall, and the brain uses less energy. The deepest stage, slow-wave sleep, releases growth hormone and supports growth and healing. REM sleep is sometimes called paradoxical sleep because brain waves become fast while most muscles go still. The eyes dart beneath the eyelids. Most vivid dreams happen during REM sleep. Each cycle through these stages takes about 90 minutes.\n\nScientists are still studying why sleep is needed. During sleep the body repairs tissues, supports the immune system, and restores the brain's energy supply. After a poor night, people may struggle to focus, remember, or control their mood. Babies need much more sleep than older children and adults. A newborn sleeps about 18 hours a day, and a one-year-old sleeps about 14 hours. Dream research is also ongoing: scientists have many theories, but they still debate what dreams are for.",
   "facts": [
     "Your brain stays active while you sleep.",
-    "Deep sleep helps your body grow and heal.",
-    "Most dreams happen during REM sleep."
+    "Some cats sleep up to 15 hours a day.",
+    "A person has about 4 to 6 dreams each night."
   ],
   "at_a_glance": [
     {
@@ -46,7 +46,7 @@
         "Ready every moment"
       ],
       "answer": 0,
-      "because": "REM stands for rapid eye movement."
+      "because": "During this stage, your eyes move quickly under your lids and your muscles stay still."
     },
     {
       "prompt": "Which kind of sleep helps your body grow and heal?",
@@ -56,7 +56,7 @@
         "A short daytime nap"
       ],
       "answer": 0,
-      "because": "Deep non-REM sleep helps your body grow and heal."
+      "because": "During this stage, your breathing slows and your body rests."
     },
     {
       "prompt": "About how long is one sleep cycle?",

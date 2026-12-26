@@ -10,7 +10,7 @@
   "facts": [
     "Skeletal muscles pull on bones to help you move.",
     "Your heart is made of cardiac muscle that beats on its own.",
-    "Exercise makes muscle fibers thicker and stronger."
+    "Tiny muscles in your skin make your hair stand up when you are scared or cold."
   ],
   "at_a_glance": [
     {
@@ -73,7 +73,7 @@
         "It stops working"
       ],
       "answer": 1,
-      "because": "When a muscle contracts, it gets shorter and pulls."
+      "because": "Tiny proteins inside the muscle fibers slide past each other to make it shorter."
     }
   ],
   "size_it_up": "You have more than 600 skeletal muscles, many working in pairs on both sides of your body.",
