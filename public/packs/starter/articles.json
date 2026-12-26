@@ -11273,7 +11273,7 @@
             "More than half"
           ],
           "answer": 2,
-          "because": "More than half of an adult human's body is water by weight."
+          "because": "It sits inside your cells, your blood and your bones."
         },
         {
           "prompt": "What does water help your cells do?",
@@ -11283,7 +11283,7 @@
             "Make extra heat"
           ],
           "answer": 0,
-          "because": "Water helps cells keep their shape."
+          "because": "Inside cells, water also helps many tiny jobs happen."
         },
         {
           "prompt": "What happens when sweat turns into gas?",
@@ -11293,7 +11293,7 @@
             "It makes more water"
           ],
           "answer": 1,
-          "because": "When sweat turns into gas, it takes heat away."
+          "because": "It cools your skin down."
         }
       ],
       "size_it_up": "An adult can make about one liter of sweat in an hour.",
@@ -11394,7 +11394,7 @@
             "The larynx"
           ],
           "answer": 2,
-          "because": "The larynx is the voice box in your neck."
+          "because": "It sits at the top of your windpipe."
         },
         {
           "prompt": "What do your vocal cords do to make sound?",
@@ -11516,7 +11516,7 @@
             "Inside a river"
           ],
           "answer": 0,
-          "because": "Under the ground, magma collects in a magma chamber."
+          "because": "Magma is the hot, liquid rock that sits under the ground."
         },
         {
           "prompt": "Why do shield volcanoes have gentle slopes?",
@@ -11526,7 +11526,7 @@
             "Cold ice melts fast"
           ],
           "answer": 1,
-          "because": "Shield volcanoes have gentle slopes because their runny lava spreads far."
+          "because": "Mauna Loa in Hawaii has gentle, wide sides."
         },
         {
           "prompt": "What is a volcano called after it has no magma source?",
@@ -11594,7 +11594,7 @@
       "facts": [
         "An earthquake is the shaking of Earth's surface.",
         "Tectonic plates stick and build pressure before they slip.",
-        "A seismometer records the shaking on a graph."
+        "An earthquake one magnitude higher releases about 32 times more energy."
       ],
       "at_a_glance": [
         {
@@ -11637,7 +11637,7 @@
             "The seismograph"
           ],
           "answer": 0,
-          "because": "The point on the ground directly above the focus is called the epicenter."
+          "because": "The shaking starts deep underground at the focus."
         },
         {
           "prompt": "What does a seismometer do?",
@@ -11647,7 +11647,7 @@
             "It makes the ground move"
           ],
           "answer": 1,
-          "because": "A seismometer records the shaking on a graph."
+          "because": "Scientists use it to study earthquakes."
         },
         {
           "prompt": "Why do tectonic plates suddenly slip?",
@@ -11955,7 +11955,7 @@
       "body": "Lightning is a giant spark of electricity in a storm cloud. Tiny ice bits bump inside the cloud and build up electric charge. When the charge gets strong enough, it jumps as a bright flash. It can jump inside one cloud, between two clouds, or down to the ground.\n\nThe flash heats the air very fast. The hot air expands in a sudden burst. That burst makes a shock wave we hear as thunder. Light travels much faster than sound. So you see the bright flash first and hear the loud boom later.\n\nLightning often strikes tall things, like towers and trees. A lightning rod is a metal pole on a roof. It gives the flash a safe path down to the ground. You can count the seconds between flash and thunder. Three seconds is about one kilometer away. When you hear thunder, go inside.",
       "scholarBody": "Lightning is a fast electrical discharge between charged regions in the atmosphere. Inside a tall storm cloud, rising air carries ice crystals up while heavier soft hail falls. Collisions between them separate charge. The top of the cloud becomes positively charged, and the middle and lower parts become negatively charged. When the electric field grows strong enough, a channel of ionized air called a leader reaches out. A sudden return stroke then carries a huge current and heats the channel until it glows blue-white.\n\nThunder is the sound of the shock wave this heating creates. Air around the flash can reach about 30,000 degrees Celsius. It expands faster than sound and sends out a shock wave. Light travels about 300,000,000 meters per second, and sound travels about 343 meters per second. That is why the flash is seen before the rumble arrives. Counting seconds between them estimates distance: three seconds is about one kilometer.\n\nMost lightning stays inside one cloud or jumps between clouds. Cloud-to-ground strikes hit the ground, and they are more likely to strike tall trees and buildings. A lightning rod safely carries the current to the ground and protects a building. NOAA satellites and ground networks track flashes around the world. Tall buildings such as the Empire State Building are hit many times each year.",
       "facts": [
-        "Lightning is a giant spark of electricity in a storm cloud.",
+        "About 50 to 100 lightning bolts strike Earth every second.",
         "Thunder is the sound made when lightning heats the air very fast.",
         "A lightning rod gives a strike a safe path to the ground."
       ],
@@ -12077,9 +12077,9 @@
       "body": "A hurricane is a huge spinning storm that starts over warm ocean water. It forms when warm, wet air rises fast from the sea. The air starts to turn in a big circle around a calm center. The storm can bring strong winds and very heavy rain.\n\nThe calm center is called the eye. It is a round spot with little wind or rain. Around the eye is the eye wall. This ring has the fastest winds and the heaviest rain. Thick rain bands also spin around the storm.\n\nHurricanes get weaker when they move over land or cool water. The same kind of storm has other names. It is called a typhoon in the western North Pacific. Weather planes and satellites watch storms so people can get warnings.",
       "scholarBody": "A tropical cyclone is a large rotating storm system that forms over warm ocean water near the equator. Most form where the sea surface is about 27 degrees Celsius or warmer. Warm, moist air rises and cools, and its water vapor condenses into clouds and rain. This releases heat and powers the storm. The winds spin in a circle around a low pressure center. In the Atlantic Ocean and northeastern Pacific Ocean, these storms are called hurricanes.\n\nThe center of a strong hurricane is the eye. It is a roughly circular area about 30 to 65 kilometers across. Inside the eye, winds are light and rain is scarce. The eye is surrounded by the eye wall, a ring of tall thunderstorms with the strongest winds. Outside the eye wall, spiral rain bands bring heavy rain. Most storms weaken over land because they lose their warm ocean fuel.\n\nStorms are named once their steady winds reach 62 kilometers per hour. Committees of the World Meteorological Organization choose the names. Weather satellites take pictures from space, and special planes called hurricane hunters fly inside the storm. They drop sensors to measure pressure, humidity and wind. Forecasters use computer models to predict where a storm will go. Warnings help people prepare and move to safe ground. About 80 to 90 named tropical cyclones form around the world each year.",
       "facts": [
-        "A hurricane is a huge spinning storm that forms over warm ocean water.",
-        "The eye is the calm center of a hurricane.",
-        "Weather planes and satellites help people get warnings about storms."
+        "Wind can cause up to 83 percent of a storm's damage.",
+        "The Atlantic hurricane season runs from June to November.",
+        "Storms get their names when steady winds reach 62 kilometers per hour."
       ],
       "at_a_glance": [
         {
@@ -12142,7 +12142,7 @@
             "A typhoon"
           ],
           "answer": 2,
-          "because": "Storms in the western North Pacific are called typhoons."
+          "because": "It is the same kind of storm as a hurricane."
         }
       ],
       "size_it_up": "The calm eye of a hurricane is usually about 30 to 65 kilometers across.",
@@ -12200,7 +12200,7 @@
       "facts": [
         "Hail is made of balls or lumps of ice called hailstones.",
         "Hail forms in tall thunderstorm clouds with strong rising wind.",
-        "Radar helps forecasters find storms that may make hail."
+        "A hailstone 8 centimeters across can fall at 48 meters per second."
       ],
       "at_a_glance": [
         {
@@ -12364,7 +12364,7 @@
             "Violet"
           ],
           "answer": 0,
-          "because": "Red sits on the outside of a primary rainbow."
+          "because": "The colors go from red on the outside to violet on the inside."
         },
         {
           "prompt": "What shape is a rainbow really?",
@@ -12374,7 +12374,7 @@
             "A square"
           ],
           "answer": 1,
-          "because": "A rainbow is really a full circle."
+          "because": "From the ground, the bottom part is usually hidden."
         },
         {
           "prompt": "What is different about a second rainbow?",
@@ -12384,7 +12384,7 @@
             "Its colors are in the opposite order"
           ],
           "answer": 2,
-          "because": "A second rainbow is fainter, and its colors are in the opposite order."
+          "because": "A second, fainter rainbow appears outside the first one."
         }
       ],
       "size_it_up": "The longest rainbow ever recorded lasted 8 hours and 58 minutes, longer than a school day.",
@@ -12441,7 +12441,7 @@
       "facts": [
         "A glacier is a huge, slow-moving body of ice and snow.",
         "Glaciers form where snow piles up and gets pressed into ice.",
-        "Glaciers hold most of the fresh water on Earth."
+        "Glaciers cover about 10 percent of Earth's land surface."
       ],
       "at_a_glance": [
         {
@@ -12607,7 +12607,7 @@
             "It has warm sand"
           ],
           "answer": 0,
-          "because": "An ice cave keeps ice inside all year."
+          "because": "It is often a cave in rock, such as limestone."
         },
         {
           "prompt": "What happens to cold air in a cave in winter?",
@@ -12627,7 +12627,7 @@
             "Melt water"
           ],
           "answer": 2,
-          "because": "Melt water carves a tunnel through the glacier ice."
+          "because": "Other ice caves form inside a glacier."
         }
       ],
       "size_it_up": "Some ice inside caves is tens of meters thick, as tall as an apartment building.",

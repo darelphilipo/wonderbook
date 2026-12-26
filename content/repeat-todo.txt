@@ -1,13 +1,3 @@
-body-water
-your-voice
-volcanoes
-earthquakes
-lightning
-hurricanes
-hailstones
-rainbows
-glaciers
-ice-caves
 geysers
 caves-and-stalactites
 coral-reefs

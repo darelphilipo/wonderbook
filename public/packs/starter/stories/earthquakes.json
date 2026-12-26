@@ -10,7 +10,7 @@
   "facts": [
     "An earthquake is the shaking of Earth's surface.",
     "Tectonic plates stick and build pressure before they slip.",
-    "A seismometer records the shaking on a graph."
+    "An earthquake one magnitude higher releases about 32 times more energy."
   ],
   "at_a_glance": [
     {
@@ -53,7 +53,7 @@
         "The seismograph"
       ],
       "answer": 0,
-      "because": "The point on the ground directly above the focus is called the epicenter."
+      "because": "The shaking starts deep underground at the focus."
     },
     {
       "prompt": "What does a seismometer do?",
@@ -63,7 +63,7 @@
         "It makes the ground move"
       ],
       "answer": 1,
-      "because": "A seismometer records the shaking on a graph."
+      "because": "Scientists use it to study earthquakes."
     },
     {
       "prompt": "Why do tectonic plates suddenly slip?",

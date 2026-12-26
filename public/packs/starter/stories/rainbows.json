@@ -53,7 +53,7 @@
         "Violet"
       ],
       "answer": 0,
-      "because": "Red sits on the outside of a primary rainbow."
+      "because": "The colors go from red on the outside to violet on the inside."
     },
     {
       "prompt": "What shape is a rainbow really?",
@@ -63,7 +63,7 @@
         "A square"
       ],
       "answer": 1,
-      "because": "A rainbow is really a full circle."
+      "because": "From the ground, the bottom part is usually hidden."
     },
     {
       "prompt": "What is different about a second rainbow?",
@@ -73,7 +73,7 @@
         "Its colors are in the opposite order"
       ],
       "answer": 2,
-      "because": "A second rainbow is fainter, and its colors are in the opposite order."
+      "because": "A second, fainter rainbow appears outside the first one."
     }
   ],
   "size_it_up": "The longest rainbow ever recorded lasted 8 hours and 58 minutes, longer than a school day.",

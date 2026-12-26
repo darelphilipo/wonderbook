@@ -53,7 +53,7 @@
         "Inside a river"
       ],
       "answer": 0,
-      "because": "Under the ground, magma collects in a magma chamber."
+      "because": "Magma is the hot, liquid rock that sits under the ground."
     },
     {
       "prompt": "Why do shield volcanoes have gentle slopes?",
@@ -63,7 +63,7 @@
         "Cold ice melts fast"
       ],
       "answer": 1,
-      "because": "Shield volcanoes have gentle slopes because their runny lava spreads far."
+      "because": "Mauna Loa in Hawaii has gentle, wide sides."
     },
     {
       "prompt": "What is a volcano called after it has no magma source?",

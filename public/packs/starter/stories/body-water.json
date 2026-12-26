@@ -49,7 +49,7 @@
         "More than half"
       ],
       "answer": 2,
-      "because": "More than half of an adult human's body is water by weight."
+      "because": "It sits inside your cells, your blood and your bones."
     },
     {
       "prompt": "What does water help your cells do?",
@@ -59,7 +59,7 @@
         "Make extra heat"
       ],
       "answer": 0,
-      "because": "Water helps cells keep their shape."
+      "because": "Inside cells, water also helps many tiny jobs happen."
     },
     {
       "prompt": "What happens when sweat turns into gas?",
@@ -69,7 +69,7 @@
         "It makes more water"
       ],
       "answer": 1,
-      "because": "When sweat turns into gas, it takes heat away."
+      "because": "It cools your skin down."
     }
   ],
   "size_it_up": "An adult can make about one liter of sweat in an hour.",

@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #461
-- **Timestamp (UTC):** 2026-12-26T20:50:58.607Z
-- **Outcome:** `main` | **Duration:** 206s | **Exit:** 0
+# WonderBook Last Run Digest — Run #462
+- **Timestamp (UTC):** 2026-12-26T21:07:25.117Z
+- **Outcome:** `main` | **Duration:** 243s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -13,14 +13,14 @@ M .autopilot/state.json
  M public/packs/starter/articles.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
- M public/packs/starter/stories/dna.json
- M public/packs/starter/stories/ears-and-balance.json
- M public/packs/starter/stories/eyes-and-color.json
- M public/packs/starter/stories/goosebumps.json
- M public/packs/starter/stories/hair-and-nails.json
- M public/packs/starter/stories/left-or-right-handed.json
- M public/packs/starter/stories/lungs-and-breathing.json
- M public/packs/starter/stories/reflexes.json
- M public/packs/starter/stories/taste-and-tongue.json
- M public/packs/starter/stories/teeth.json
+ M public/packs/starter/stories/body-water.json
+ M public/packs/starter/stories/earthquakes.json
+ M public/packs/starter/stories/glaciers.json
+ M public/packs/starter/stories/hailstones.json
+ M public/packs/starter/stories/hurricanes.json
+ M public/packs/starter/stories/ice-caves.json
+ M public/packs/starter/stories/lightning.json
+ M public/packs/starter/stories/rainbows.json
+ M public/packs/starter/stories/volcanoes.json
+ M public/packs/starter/stories/your-voice.json
 ```

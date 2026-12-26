@@ -53,7 +53,7 @@
         "It has warm sand"
       ],
       "answer": 0,
-      "because": "An ice cave keeps ice inside all year."
+      "because": "It is often a cave in rock, such as limestone."
     },
     {
       "prompt": "What happens to cold air in a cave in winter?",
@@ -73,7 +73,7 @@
         "Melt water"
       ],
       "answer": 2,
-      "because": "Melt water carves a tunnel through the glacier ice."
+      "because": "Other ice caves form inside a glacier."
     }
   ],
   "size_it_up": "Some ice inside caves is tens of meters thick, as tall as an apartment building.",
