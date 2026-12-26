@@ -219,6 +219,9 @@ jobs:
             fi
           fi
 
+          # A blank line above the first task makes the run timer see no work
+          node scripts/tidy-tasks.mjs || true
+
           # Auto-Consolidation Trigger for Playwright test sprawl
           SPEC_COUNT=$(find e2e -name '*.spec.ts' 2>/dev/null | wc -l | tr -d ' ')
           if { [ "$SPEC_COUNT" -gt 10 ] || [ "$E2E_SECS" -gt 150 ]; } && ! grep -q "T-CLEANUP" TASKS.md; then

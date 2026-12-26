@@ -1891,9 +1891,9 @@ export const EXTRA_PICKS = {
   ],
   earthquakes: [
     {
-      fileTitle: 'CMG-40T Triaxial Broadband Seismometer.JPG',
-      alt: 'A round metal seismometer instrument sits on a table in a lab',
-      caption: 'A seismometer that records ground shaking',
+      fileTitle: 'Kinemetrics seismograph.jpg',
+      alt: 'A machine draws wavy lines on a roll of white paper',
+      caption: 'A seismograph draws the shaking as wavy lines',
     },
     {
       fileTitle: 'Viewing of Develocorder Film.jpg',
