@@ -9,8 +9,8 @@
   "scholarBody": "Moai are huge stone figures carved by the Rapa Nui people on Easter Island, which they call Rapa Nui. Most were made between 1250 and 1500. Nearly half still sit at Rano Raraku, the main quarry, while hundreds were moved to stone platforms called ahu around the coast.\n\nCarvers cut the figures from volcanic tuff, a rock made of hardened ash. They outlined a body in the cliff, then chipped away the rock until only the statue was left. The heads are very large compared with the bodies, about three-eighths of the whole statue. After carving, the surface was rubbed smooth with pumice. The statues also have long ears, heavy brows and arms carved along their bodies. Some statues wore a red stone topknot called a pukao.\n\nMoving the statues is the part that puzzles people most. The tallest one ever put up, called Paro, was almost 10 m high and weighed 82 tonnes. One unfinished statue would have been about 21 m tall. People have tried moving copies with ropes, sledges and rollers, but the exact method is still unknown. When Europeans first visited the island in 1722, the statues were still standing. By the late 19th century, all of them had fallen down.",
   "facts": [
     "Most moai are between 2.5 and 10 meters tall.",
-    "Nearly 400 statues are still in the quarry, not finished.",
-    "The statues face inland, toward the villages."
+    "People carved most of the statues between 1250 and 1500.",
+    "Some statues were taken to museums in Paris and London."
   ],
   "at_a_glance": [
     {
@@ -44,7 +44,7 @@
         "Sphinxes"
       ],
       "answer": 0,
-      "because": "The statues are called moai."
+      "because": "Long ago, people there carved huge stone statues called moai."
     },
     {
       "prompt": "What rock were most of the statues carved from?",

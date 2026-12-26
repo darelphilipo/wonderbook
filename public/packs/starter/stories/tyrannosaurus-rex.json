@@ -6,7 +6,7 @@
   ],
   "facts": [
     "Tyrannosaurus rex was about 12 meters long.",
-    "Its bite was twice as strong as a hippo bite.",
+    "T. rex had a bite four times stronger than a lion's.",
     "Sue is one of the best T. rex skeletons."
   ],
   "at_a_glance": [
@@ -40,7 +40,7 @@
         "Arm lizard"
       ],
       "answer": 0,
-      "because": "Tyrannosaurus rex means king tyrant lizard."
+      "because": "The name means king tyrant lizard, which fits a huge meat-eating dinosaur."
     },
     {
       "prompt": "About how long was the biggest T. rex tooth?",
@@ -50,7 +50,7 @@
         "About 20 centimeters"
       ],
       "answer": 1,
-      "because": "The biggest tooth found was about 30 centimeters long."
+      "because": "The biggest tooth found was thick and curved, about 30 centimeters long."
     },
     {
       "prompt": "Where did T. rex live?",
@@ -60,7 +60,7 @@
         "Australia"
       ],
       "answer": 1,
-      "because": "T. rex lived in western North America."
+      "because": "T. rex lived in western North America about 66 million years ago."
     }
   ],
   "guess": {

@@ -5,9 +5,9 @@
     "Last dinosaurs"
   ],
   "facts": [
-    "Triceratops means three horned face.",
-    "It was about 9 meters long.",
-    "One Triceratops skull was 2.5 meters long."
+    "Triceratops had between 432 and 800 teeth.",
+    "Scientists named Triceratops in 1889.",
+    "The horns above each eye were about 1 meter long."
   ],
   "at_a_glance": [
     {
@@ -50,7 +50,7 @@
         "A shell"
       ],
       "answer": 0,
-      "because": "It had a huge bony frill behind its head."
+      "because": "Its frill was solid bone and may have helped it show off or stay cool."
     },
     {
       "prompt": "How long was the largest Triceratops skull?",
@@ -60,7 +60,7 @@
         "About 5 meters"
       ],
       "answer": 1,
-      "because": "One skull was 2.5 meters long."
+      "because": "One skull was 2.5 meters long, almost a third of the whole animal."
     }
   ],
   "guess": {

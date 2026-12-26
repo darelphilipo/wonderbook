@@ -1,13 +1,3 @@
-pompeii
-viking-longships
-stonehenge
-easter-island-moai
-ancient-olympics
-wright-flyer
-knights-and-castles
-tyrannosaurus-rex
-triceratops
-stegosaurus
 brachiosaurus
 velociraptor
 spinosaurus

@@ -6,8 +6,8 @@
   ],
   "facts": [
     "Stegosaurus had two rows of plates on its back.",
-    "Its tail had long spikes.",
-    "Its name means roofed lizard."
+    "Stegosaurus had four spikes on its tail.",
+    "Stegosaurus fossils were also found in Portugal."
   ],
   "at_a_glance": [
     {
@@ -50,7 +50,7 @@
         "Long spikes"
       ],
       "answer": 2,
-      "because": "It also had long spikes on its tail."
+      "because": "Stegosaurus had two rows of plates on its back and long spikes on its tail."
     },
     {
       "prompt": "What did people once say its brain was the size of?",
@@ -60,7 +60,7 @@
         "A pea"
       ],
       "answer": 0,
-      "because": "People once said its brain was the size of a walnut."
+      "because": "Its brain was small, and people once said it was the size of a walnut, but it was really bigger."
     }
   ],
   "guess": {
