@@ -23,6 +23,7 @@
 
 ## Done
 
+- [x] **T-FIX68:** Search ranks titles starting with the typed word first (Cats leads cat at both levels); dual-viewport search tests pass and regression file cleared.
 - [x] **T-CU2b (Write: Wild Earth, 30 Stories):** Added final 3 Wild Earth stories (quicksand, rogue-waves, salt-flats) with photos and credits; all listed earth-wild-weather topics are done and build passes.
 - [x] **T-FIX67:** Last-story read test marks the final level already celebrated so its Back step closes the story on phone and tablet; regression file cleared.
 - [x] **T-BODY-PHOTO:** Added hand-on-white skin, fruit taste and cave-hand first extra photos with credits, alts and review sheet; build and typecheck pass.

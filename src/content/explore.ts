@@ -657,6 +657,33 @@ export function titleHasWord(
   return article.title.toLowerCase().split(/[^a-z0-9]+/).includes(needle);
 }
 
+/**
+ * Priority #0: a title that starts with the typed word (Cats for `cat`) leads
+ * a title that only uses the word later (Saber-Toothed Cat), which leads
+ * stories that match elsewhere. MiniSearch keeps its score order inside each
+ * group, so a small content edit never pushes an everyday story below a
+ * passing mention.
+ */
+function titleLeadRank(
+  article: Pick<StoryIndexEntry, 'title'>,
+  needle: string,
+): number {
+  const words = article.title
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  if (needle.length >= 3 && words[0]?.startsWith(needle)) return 0;
+  if (
+    words.some(
+      (word) =>
+        word === needle || (needle.length >= 3 && word.startsWith(needle)),
+    )
+  ) {
+    return 1;
+  }
+  return 2;
+}
+
 export type MatchedArticle = {
   article: StoryIndexEntry;
   /** MiniSearch fields that matched, or empty for shelf/filter-only cards. */
@@ -717,7 +744,9 @@ export function filterArticleMatches({
           (article) => article.category !== shelf && !titleHasWord(article, needle),
         ),
       ]
-    : ranked;
+    : [...ranked].sort(
+        (a, b) => titleLeadRank(a, needle) - titleLeadRank(b, needle),
+      );
 
   return ordered
     .filter((article) => {
