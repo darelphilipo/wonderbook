@@ -1,0 +1,18 @@
+/* The app font draws 0 with a line through it, which new readers can take for
+   another sign. These two small files hold only its 0, with no line. They are
+   made from Atkinson Hyperlegible under the SIL Open Font License (OFL.txt). */
+@font-face {
+  font-family: 'WonderBook Zero';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/wonderbook-zero-400.woff2?no-inline') format('woff2');
+  unicode-range: U+30;
+}
+
+@font-face {
+  font-family: 'WonderBook Zero';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/wonderbook-zero-700.woff2?no-inline') format('woff2');
+  unicode-range: U+30;
+}

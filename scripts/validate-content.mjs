@@ -77,7 +77,7 @@ const I18N_PATH = path.join(ROOT, 'src', 'i18n', 'en.json');
 const WORDS_OK_PATH = path.join(ROOT, 'content', 'words-ok.txt');
 const WORDS_SCHOLAR_PATH = path.join(ROOT, 'content', 'words-scholar.txt');
 
-const QUIZ_WHY_TODO_PATH = path.join(ROOT, 'content', 'quiz-why-todo.txt');
+const REPEAT_TODO_PATH = path.join(ROOT, 'content', 'repeat-todo.txt');
 
 const errors = [];
 const stats = {
@@ -951,15 +951,31 @@ export function whyOnlyRepeats(question) {
   return new Set(mainWords(why).filter((word) => !known.has(word))).size < 2;
 }
 
-/** Older stories whose "why" lines still wait for a rewrite, one id a line. */
-const QUIZ_WHY_TODO = new Set(
-  fs.existsSync(QUIZ_WHY_TODO_PATH)
-    ? fs.readFileSync(QUIZ_WHY_TODO_PATH, 'utf8').split(/\r?\n/).filter(Boolean)
+/** True when a fact says nearly the same as one sentence of the story. */
+export function factOnlyRepeats(fact, body) {
+  const words = [...new Set(mainWords(fact))];
+  return splitStorySentences(body).some((sentence) => {
+    const known = new Set(mainWords(sentence));
+    return words.filter((word) => known.has(word)).length >= words.length * 0.75;
+  });
+}
+
+/** Older stories whose facts or "why" lines still repeat, one id a line. */
+const REPEAT_TODO = new Set(
+  fs.existsSync(REPEAT_TODO_PATH)
+    ? fs.readFileSync(REPEAT_TODO_PATH, 'utf8').split(/\r?\n/).filter(Boolean)
     : [],
 );
 
-function validateQuizWhy(scope, article) {
-  if (QUIZ_WHY_TODO.has(article.id)) return;
+function validateRepeats(scope, article) {
+  if (REPEAT_TODO.has(article.id)) return;
+  (Array.isArray(article.facts) ? article.facts : []).forEach((fact, index) => {
+    if (!isNonEmptyString(fact) || !factOnlyRepeats(fact, article.body ?? '')) return;
+    error(
+      `${scope} facts[${index}]`,
+      'fact only says a story sentence again; use something new from the saved source',
+    );
+  });
   quizQuestionList(article.quiz).forEach((question, index) => {
     if (!question || !whyOnlyRepeats(question)) return;
     error(
@@ -1676,7 +1692,7 @@ function validateArticle(article, index, context) {
   }
 
   validateQuiz(scope, article.quiz);
-  if (isStarterPack) validateQuizWhy(scope, article);
+  if (isStarterPack) validateRepeats(scope, article);
   checkCopyRules(scope, article, body);
   validateQuizAnswerLengths(scope, article);
   if (isStarterPack) validateAnswerSpots(scope, article);

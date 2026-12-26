@@ -672,11 +672,11 @@ test.describe('WonderBook app shell', () => {
     const question = await dialog.locator('label').innerText();
     const numbers = question.match(/(\d+)\s*×\s*(\d+)/);
     expect(numbers).not.toBeNull();
-    // Two-digit x single-digit multiplication, harder than simple addition.
-    expect(Number(numbers![1])).toBeGreaterThanOrEqual(16);
-    expect(Number(numbers![1])).toBeLessThanOrEqual(29);
-    expect(Number(numbers![2])).toBeGreaterThanOrEqual(12);
-    expect(Number(numbers![2])).toBeLessThanOrEqual(19);
+    // Two-digit x single-digit: easy in a grown-up's head, hard for young kids.
+    expect(Number(numbers![1])).toBeGreaterThanOrEqual(13);
+    expect(Number(numbers![1])).toBeLessThanOrEqual(19);
+    expect(Number(numbers![2])).toBeGreaterThanOrEqual(6);
+    expect(Number(numbers![2])).toBeLessThanOrEqual(9);
     await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await dialog
       .getByRole('button', { name: copy.parents.submit })
@@ -873,6 +873,26 @@ test.describe('WonderBook app shell', () => {
 
     expect(result).toEqual({ cleanupType: 'function', first: 0, exit: 0 });
     expect(nativePluginRequests).toEqual([]);
+  });
+
+  test('draws every 0 with the plain zero font', async ({ page }) => {
+    await page.goto('/');
+    const fonts = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const loaded = [400, 700].map(async (weight) => {
+        const faces = await document.fonts.load(
+          `${weight} 16px 'WonderBook Zero'`,
+          '0',
+        );
+        return faces.length;
+      });
+      return {
+        loaded: await Promise.all(loaded),
+        first: getComputedStyle(document.body).fontFamily.split(',')[0],
+      };
+    });
+    expect(fonts.loaded).toEqual([1, 1]);
+    expect(fonts.first).toContain('WonderBook Zero');
   });
 
   test('passes WCAG 2.x AA accessibility checks', async ({ page }) => {

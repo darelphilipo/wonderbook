@@ -36,7 +36,7 @@
 - **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
 - **Explore:** 24 cards + Show more; 8 shelves (hide <10); tablet labels wrap 2; Discovery turns shelves; per-shelf reasons.
 - **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
-- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; flip/swap; stamp; sr `, read`.
+- **Reader (`ArticleReader`):** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; swap; stamp; sr `, read`.
 - **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.
 - **Search:** index on first focus, 3+; 1-typo 4+ `fuzzyFields`; shelf starts; bold hits (10); glossary; restore waits.
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; seeded ties; top 3 span 2+ shelves; same/linked reasons; related goesWell.

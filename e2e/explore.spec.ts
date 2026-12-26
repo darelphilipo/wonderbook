@@ -1984,19 +1984,19 @@ test.describe('WonderBook explore feature', () => {
       expect(favBox.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
       expect(favBox.x + favBox.width).toBeLessThanOrEqual(animalsBox.x);
     } else {
-      // Tablets keep My favorites in the action row, not the shelf row.
+      // Tablets keep My favorites beside search, not in the shelf row.
       expect(await rowIds(shelf)).toEqual(['all', ...EXPLORE_CATEGORIES]);
       await expect(
-        shelf.locator('.shelf__bar .shelf__fav-filter'),
+        shelf.locator('.shelf__search-row .shelf__fav-filter'),
       ).toHaveCount(1);
       await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
       await reloadSettled(page);
       const reloaded = page.locator('[data-explore-shelf]');
       await expect(
-        reloaded.locator('.shelf__bar .shelf__fav-filter'),
+        reloaded.locator('.shelf__search-row .shelf__fav-filter'),
       ).toHaveCount(1);
       await expect(
-        reloaded.locator('.shelf__bar .shelf__fav-count'),
+        reloaded.locator('.shelf__search-row .shelf__fav-count'),
       ).toHaveText('1');
     }
   });
@@ -2430,7 +2430,7 @@ test.describe('WonderBook explore feature', () => {
       expect(box.height).toBeGreaterThanOrEqual(56);
     }
     if (testInfo.project.name === 'tablet') {
-      const barBox = await shelf.locator('.shelf__bar').boundingBox();
+      const barBox = await shelf.locator('.shelf__search-row').boundingBox();
       expect(barBox).not.toBeNull();
       for (const box of [favBox!, surpriseBox!]) {
         expect(box.x).toBeGreaterThanOrEqual(barBox!.x - 1);
@@ -3771,7 +3771,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
   });
 
-  test('Weird but true! card flips open and closed and Keep exploring shows question hooks', async ({
+  test('Weird but true! shows open above Quick facts and Keep exploring shows question hooks', async ({
     page,
   }, testInfo) => {
     const weirdFact =
@@ -3836,40 +3836,16 @@ test.describe('WonderBook explore feature', () => {
       return dialog;
     };
 
-    const expectWeirdCard = async (dialog: Locator, reduced: boolean) => {
+    const expectWeirdCard = async (dialog: Locator) => {
       const card = dialog.locator('[data-reader-weird]');
       await card.scrollIntoViewIfNeeded();
-      await expect(card).toBeVisible();
-      const toggle = card.locator('[data-reader-weird-toggle]');
-      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
       await expect(card.locator('[data-reader-weird-label]')).toHaveText(
         copy.explore.weirdLabel,
       );
       expect(copy.explore.weirdLabel).not.toContain('—');
       expect(weirdFact).not.toContain('—');
-      await expect(card.locator('[data-reader-weird-text]')).toHaveCount(0);
-
-      // Real 56px button target.
-      const box = await toggle.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.height).toBeGreaterThanOrEqual(56);
-      expect(box!.width).toBeGreaterThanOrEqual(56);
-
-      // Sits after Quick facts and before Word to know.
-      const order = await dialog.evaluate((node) => {
-        const facts = node.querySelector('[data-reader-facts]');
-        const weird = node.querySelector('[data-reader-weird]');
-        const glossary = node.querySelector('[data-reader-glossary]');
-        if (!facts || !weird || !glossary) return false;
-        const follows = (a: Element, b: Element) =>
-          Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-        return follows(facts, weird) && follows(weird, glossary);
-      });
-      expect(order).toBe(true);
-
-      // First tap flips open and shows the fact; second tap flips it closed.
-      await toggle.click();
-      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      // Always open: the fact shows with no tap.
+      await expect(card.getByRole('button')).toHaveCount(0);
       const fact = card.locator('[data-reader-weird-text]');
       await expect(fact).toBeVisible();
       await expect(fact).toHaveText(weirdFact);
@@ -3877,14 +3853,23 @@ test.describe('WonderBook explore feature', () => {
         parseFloat(getComputedStyle(node).fontSize),
       );
       expect(textSize).toBeGreaterThanOrEqual(16);
-      const animationName = await fact.evaluate(
-        (node) => getComputedStyle(node).animationName,
-      );
-      if (reduced) {
-        expect(animationName).toBe('none');
-      } else {
-        expect(animationName).not.toBe('none');
-      }
+
+      // Sits after the story and before Quick facts, with even gaps.
+      const gaps = await dialog.evaluate((node) => {
+        const box = (selector: string) =>
+          node.querySelector(selector)!.getBoundingClientRect();
+        const weird = box('[data-reader-weird]');
+        const before = node
+          .querySelector('[data-reader-weird]')!
+          .previousElementSibling!.getBoundingClientRect();
+        return {
+          above: weird.top - before.bottom,
+          below: box('[data-reader-facts]').top - weird.bottom,
+        };
+      });
+      expect(gaps.above).toBeGreaterThanOrEqual(12);
+      expect(gaps.below).toBeGreaterThanOrEqual(12);
+      expect(Math.abs(gaps.above - gaps.below)).toBeLessThanOrEqual(4);
 
       const fit = await card.evaluate((node) => {
         const rect = node.getBoundingClientRect();
@@ -3903,29 +3888,16 @@ test.describe('WonderBook explore feature', () => {
       expect(fit.width).toBeLessThanOrEqual(640);
       expect(fit.contentOverflow).toBeLessThanOrEqual(1);
       expect(fit.pageOverflow).toBeLessThanOrEqual(1);
-
-      await toggle.click();
-      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      await expect(card.locator('[data-reader-weird-text]')).toHaveCount(0);
     };
 
-    // Story with weird_but_true shows the card after Quick facts.
+    // Story with weird_but_true shows the card before Quick facts.
     let reader = await openStory('test-weird', weirdStory.title);
-    await expectWeirdCard(reader, false);
-
-    // Reduced motion shows and hides the fact with no flip animation.
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    const reducedCard = reader.locator('[data-reader-weird]');
-    await expect(reducedCard.locator('[data-reader-weird-text]')).toHaveCount(
-      0,
-    );
-    await expectWeirdCard(reader, true);
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expectWeirdCard(reader);
 
     // Small phone check: nothing cut off at 360x740.
     if (testInfo.project.name === 'phone') {
       await page.setViewportSize({ width: 360, height: 740 });
-      await expectWeirdCard(reader, false);
+      await expectWeirdCard(reader);
       await page.setViewportSize({ width: 390, height: 844 });
     }
 
@@ -5534,18 +5506,22 @@ test.describe('WonderBook explore feature', () => {
     }
 
     if (testInfo.project.name === 'tablet') {
-      // Tablet: My favorites + Surprise Me share one row with a 10px gap.
-      const bar = shelf.locator('.shelf__bar');
-      const barBox = (await bar.boundingBox())!;
+      // Tablet: search, My favorites and Surprise Me share one row, so the
+      // first row of story photos shows more.
+      const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
       const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
       const surpriseBox = (await shelf
         .locator('[data-surprise-me]')
         .boundingBox())!;
-      expect(Math.abs(favBox.x - barBox.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(favBox.y - searchBox.y)).toBeLessThanOrEqual(1);
+      expect(searchBox.width).toBeGreaterThanOrEqual(300);
+      const favGap = favBox.x - (searchBox.x + searchBox.width);
+      expect(favGap).toBeGreaterThanOrEqual(7);
+      expect(favGap).toBeLessThanOrEqual(9);
       expect(Math.abs(surpriseBox.y - favBox.y)).toBeLessThanOrEqual(1);
       const gap = surpriseBox.x - (favBox.x + favBox.width);
-      expect(gap).toBeGreaterThanOrEqual(9);
-      expect(gap).toBeLessThanOrEqual(11);
+      expect(gap).toBeGreaterThanOrEqual(7);
+      expect(gap).toBeLessThanOrEqual(9);
     } else {
       // Phone: Surprise Me sits beside search; with no saved heart yet,
       // favorites sits last after the topic shelves (T-KID1).

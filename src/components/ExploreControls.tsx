@@ -72,8 +72,8 @@ type ExploreControlsProps = {
 /**
  * T-POLISH17: Explore search, shelf chips and actions. Phones put Surprise me
  * beside the search box and My favorites right after All in the shelf row so
- * the first story card fits above the bottom bar. Tablets keep the full-width
- * search, 5-up shelf grid and separate action row.
+ * the first story card fits above the bottom bar. Tablets put both buttons
+ * beside the search box, above the 5-up shelf grid.
  */
 export function ExploreControls({
   isPhone,
@@ -189,14 +189,11 @@ export function ExploreControls({
 
   return (
     <>
-      {isPhone ? (
-        <div className="shelf__search-row">
-          {search}
-          {surpriseButton}
-        </div>
-      ) : (
-        search
-      )}
+      <div className="shelf__search-row">
+        {search}
+        {!isPhone && favoritesButton}
+        {surpriseButton}
+      </div>
 
       <div
         className="shelf-scroll-wrap shelf__cats-wrap"
@@ -278,13 +275,6 @@ export function ExploreControls({
           {!favoritesAfterAll && favoritesChip}
         </div>
       </div>
-
-      {!isPhone && (
-        <div className="shelf__bar">
-          {favoritesButton}
-          {surpriseButton}
-        </div>
-      )}
     </>
   );
 }

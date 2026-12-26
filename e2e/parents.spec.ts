@@ -1245,12 +1245,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const storedGate = () =>
       page.evaluate(() => window.localStorage.getItem('wonderbook.gate.v1'));
 
-    // The sum is two-digit x two-digit, hard enough to need a grown-up.
+    // The sum is two-digit x one-digit: a grown-up can do it in their head.
     const first = await readQuestion();
-    expect(first.a).toBeGreaterThanOrEqual(16);
-    expect(first.a).toBeLessThanOrEqual(29);
-    expect(first.b).toBeGreaterThanOrEqual(12);
-    expect(first.b).toBeLessThanOrEqual(19);
+    expect(first.a).toBeGreaterThanOrEqual(13);
+    expect(first.a).toBeLessThanOrEqual(19);
+    expect(first.b).toBeGreaterThanOrEqual(6);
+    expect(first.b).toBeLessThanOrEqual(9);
 
     // Two wrong tries, then a close and reopen: the tries are remembered.
     for (let attempt = 1; attempt <= 2; attempt += 1) {

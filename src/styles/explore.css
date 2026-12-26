@@ -14,7 +14,7 @@
   align-items: center;
 }
 
-/* T-POLISH17: phones put Surprise me beside the search box in one 56px row. */
+/* One 56px row: search, then Surprise me (and My favorites on tablets). */
 .shelf__search-row {
   display: flex;
   align-items: center;
@@ -259,14 +259,6 @@
   border-color: var(--cat-dark);
   background: color-mix(in srgb, var(--cat-light) 12%, var(--surface-card));
   box-shadow: 0 3px 0 var(--cat-lip);
-}
-
-.shelf__bar {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
 }
 
 /* One secondary button style across Explore: cream .wb-btn--ghost pills.

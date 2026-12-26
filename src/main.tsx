@@ -6,6 +6,7 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import './styles/fonts.css';
 import './styles/theme.css';
 import './styles/shell.css';
 import './styles/setup.css';

@@ -57,7 +57,7 @@ import { PhotoLightbox } from './PhotoLightbox';
 import { QuickQuiz } from './QuickQuiz';
 import { ReadAloudButton, useOfflineVoiceAvailable } from './ReadAloudButton';
 import { ReaderBody, storyBodyParts } from './ReaderBody';
-import { ReaderExtras } from './ReaderExtras';
+import { ReaderExtras, ReaderWeird } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
 import { ReaderSizeControl } from './ReaderSizeControl';
 import { StoryFactCard } from './StoryFactCard';
@@ -682,6 +682,8 @@ export function ArticleReader({
                 </button>
               </div>
             )}
+
+          <ReaderWeird fact={story.weird_but_true} />
 
           <div className="reader__facts" data-reader-facts>
             <p className="story__facts-label">{copy.explore.factsLabel}</p>

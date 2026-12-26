@@ -12,6 +12,7 @@ import {
   checkShippedIds,
   checkTop10Data,
   countStoryWords,
+  factOnlyRepeats,
   findMissingNumberComma,
   findUnsafeWord,
   splitStorySentences,
@@ -534,6 +535,17 @@ const whyCases = [
 for (const [because, expected] of whyCases) {
   if (whyOnlyRepeats({ ...teeth, because }) !== expected) {
     console.error(`quiz why check: wrong answer for "${because}"`);
+    failures += 1;
+  }
+}
+const whale = 'One blue whale was about 30 meters long. It eats tiny krill.';
+const factCases = [
+  ['A blue whale can grow about 30 meters long.', true],
+  ['Its heart can weigh as much as a small car.', false],
+];
+for (const [fact, expected] of factCases) {
+  if (factOnlyRepeats(fact, whale) !== expected) {
+    console.error(`repeat fact check: wrong answer for "${fact}"`);
     failures += 1;
   }
 }

@@ -1,9 +1,8 @@
 /**
- * T-ARCH8: the story extras (weird fact, glossary and mystery), moved out of
+ * T-ARCH8: the story extras (photos, weird fact, glossary and mystery), moved out of
  * ArticleReader without changing copy, markup or behavior.
  */
-import { useState } from 'react';
-import { CaretDown, QuestionMark, Sparkle } from '@phosphor-icons/react';
+import { QuestionMark, Sparkle } from '@phosphor-icons/react';
 import {
   storyPhotoSrc,
   type MorePhoto,
@@ -75,56 +74,40 @@ export function ReaderMorePhotos({
   );
 }
 
+/** The most surprising fact, always open, right after the story and before
+ * Quick facts, because it is the line a kid wants to tell a friend. */
+export function ReaderWeird({ fact }: { fact: string | undefined }) {
+  const text = fact?.trim();
+  if (!text) return null;
+
+  return (
+    <section
+      className="reader__weird"
+      data-reader-weird
+      aria-label={copy.explore.weirdLabel}
+    >
+      <span className="wb-medallion reader__weird-mark" aria-hidden="true">
+        <Sparkle weight="duotone" focusable="false" />
+      </span>
+      <div className="reader__weird-body">
+        <p className="reader__weird-label" data-reader-weird-label>
+          {copy.explore.weirdLabel}
+        </p>
+        <p className="reader__weird-text" data-reader-weird-text>
+          {text}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 type ReaderExtrasProps = {
   story: StoryBody;
 };
 
 export function ReaderExtras({ story }: ReaderExtrasProps) {
-  const [weirdOpen, setWeirdOpen] = useState(false);
-  const weirdFact = story.weird_but_true?.trim();
-
   return (
     <>
-      {weirdFact && (
-        <section className="reader__weird" data-reader-weird>
-          <button
-            type="button"
-            className="reader__weird-toggle"
-            data-reader-weird-toggle
-            aria-expanded={weirdOpen}
-            aria-controls="reader-weird-fact"
-            onClick={() => {
-              playSound('tap');
-              void hapticTap();
-              setWeirdOpen((open) => !open);
-            }}
-          >
-            <span className="wb-medallion reader__weird-mark" aria-hidden="true">
-              <Sparkle weight="duotone" focusable="false" />
-            </span>
-            <span className="reader__weird-label" data-reader-weird-label>
-              {copy.explore.weirdLabel}
-            </span>
-            <CaretDown
-              className="reader__weird-caret"
-              weight="bold"
-              aria-hidden="true"
-              focusable="false"
-              data-reader-weird-caret
-            />
-          </button>
-          {weirdOpen && (
-            <p
-              className="reader__weird-text"
-              id="reader-weird-fact"
-              data-reader-weird-text
-            >
-              {weirdFact}
-            </p>
-          )}
-        </section>
-      )}
-
       {story.glossary && story.glossary.length > 0 && (
         <section
           className="reader__glossary"

@@ -359,7 +359,7 @@
 
 /* Reader: Quick facts carry the same reading weight as the story body. */
 .reader__facts {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .reader__facts .story__facts-label {
@@ -825,36 +825,18 @@
 
 /* ---------- Reader: Weird but true! card (T-READER3b) ---------- */
 
-/* Sits right after Quick facts in the same 640px column. The whole header is
-   a 56px button that flips the fact open and closed on tap. */
+/* Always open, between the story and Quick facts, in the same 640px column. */
 .reader__weird {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   max-width: 640px;
   margin: 18px auto 0;
-  overflow: hidden;
+  padding: 12px 14px 14px 12px;
   border: 2px solid var(--border-card);
   border-radius: var(--radius-sm);
   background: var(--surface-card);
   box-shadow: 0 3px 0 var(--lip-card);
-}
-
-.reader__weird-toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: var(--tap);
-  padding: 8px 12px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-primary);
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.reader__weird-toggle:focus-visible {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: -3px;
 }
 
 .reader__weird-mark {
@@ -871,9 +853,13 @@
   height: 20px;
 }
 
-.reader__weird-label {
+.reader__weird-body {
   flex: 1;
   min-width: 0;
+}
+
+.reader__weird-label {
+  margin: 0 0 4px;
   color: var(--accent-gold-ink);
   font-size: var(--text-sm);
   font-weight: 700;
@@ -881,49 +867,12 @@
   text-transform: uppercase;
 }
 
-.reader__weird-caret {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  color: var(--ink-secondary);
-  transition: transform 160ms ease;
-}
-
-.reader__weird-toggle[aria-expanded='true'] .reader__weird-caret {
-  transform: rotate(180deg);
-}
-
 .reader__weird-text {
   margin: 0;
-  padding: 12px 14px 14px;
-  border-top: 2px solid var(--border-card);
   color: var(--ink-primary);
   font-size: var(--text-md);
   font-weight: 500;
   line-height: 1.45;
-  transform-origin: top center;
-  animation: reader-weird-flip 240ms ease-out both;
-}
-
-@keyframes reader-weird-flip {
-  from {
-    opacity: 0;
-    transform: perspective(600px) rotateX(-70deg);
-  }
-  to {
-    opacity: 1;
-    transform: perspective(600px) rotateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reader__weird-caret {
-    transition: none;
-  }
-
-  .reader__weird-text {
-    animation: none;
-  }
 }
 
 /* ---------- Reader: Still a mystery! card (T-READER2) ---------- */

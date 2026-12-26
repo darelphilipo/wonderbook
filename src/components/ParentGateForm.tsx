@@ -10,10 +10,10 @@ export type Challenge = {
 export type GateMode = 'sum' | 'pin';
 
 export function createChallenge(): Challenge {
-  // Two-digit x two-digit multiplication (16-29 x 12-19) is hard enough for
-  // young kids to need a grown-up's help, while staying quick for adults.
-  const a = 16 + Math.floor(Math.random() * 14);
-  const b = 12 + Math.floor(Math.random() * 8);
+  // 13-19 x 6-9 stops young kids but a grown-up can do it in their head. An
+  // older kid may solve it, which is what the parent PIN is for.
+  const a = 13 + Math.floor(Math.random() * 7);
+  const b = 6 + Math.floor(Math.random() * 4);
   return { a, b, answer: a * b };
 }
 

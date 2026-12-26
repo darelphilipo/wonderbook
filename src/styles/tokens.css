@@ -138,7 +138,7 @@
   /* Grown-up text size steps for the rem type scale (shell.css). */
   --root-text-large: 18px;
   --root-text-xlarge: 20px;
-  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'WonderBook Zero', 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --shadow-card: 0 12px 28px rgba(58, 46, 24, 0.08);
   --shadow-float: 0 18px 42px rgba(31, 26, 23, 0.24);
 }
