@@ -2924,9 +2924,10 @@
       "media_query": "tornado funnel cloud",
       "has_existing_photo": false,
       "related_ids": [
-        "planet-earth",
-        "earthquakes",
-        "tsunamis"
+        "hurricanes",
+        "lightning",
+        "hailstones",
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on what a tornado is, how rotating thunderstorms make funnel clouds, wind speeds, the Enhanced Fujita scale, Tornado Alley, radar and spotters, waterspouts, and staying safe on the lowest floor away from windows. No deaths, injured people, destroyed homes with people, or rescue scenes.",
@@ -3279,7 +3280,7 @@
       "media_query": "Amazon rainforest aerial river",
       "has_existing_photo": false,
       "related_ids": [
-        "inside-the-earth",
+        "zombie-ant-fungi",
         "sahara-desert",
         "coral-reefs",
         "planet-earth"
@@ -3307,10 +3308,10 @@
       "media_query": "quartz crystal cluster",
       "has_existing_photo": false,
       "related_ids": [
-        "inside-the-earth",
+        "diamonds",
+        "amber-fossils",
         "caves-and-stalactites",
-        "ice-caves",
-        "olympus-mons"
+        "inside-the-earth"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on what a crystal is, its repeating atom pattern, how crystals grow from liquid or gas, the flat faces that reflect light, everyday crystals like snow, salt and quartz, quartz in sand and clocks, and the giant Cave of Crystals. No magic or healing claims and no mine danger.",
@@ -3391,9 +3392,9 @@
       "media_query": "meteorite museum",
       "has_existing_photo": false,
       "related_ids": [
+        "chicxulub-asteroid",
         "crystals",
         "inside-the-earth",
-        "volcanoes",
         "moon-footprints"
       ],
       "sound_lab_candidate": false,
@@ -3419,8 +3420,8 @@
       "media_query": "Grand Canyon view",
       "has_existing_photo": false,
       "related_ids": [
+        "petra",
         "inside-the-earth",
-        "amazon-rainforest",
         "caves-and-stalactites",
         "planet-earth"
       ],
@@ -3506,7 +3507,7 @@
         "emperor-penguin",
         "volcanoes",
         "coral-reefs",
-        "inside-the-earth"
+        "easter-island-moai"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on the volcanic islands on the equator west of Ecuador, giant tortoises, marine iguanas, blue-footed boobies, penguins, sea lions, Charles Darwin and evolution, national park protection and people living on five islands. No whaling, pests, invasive species harm, environmental battles, violent confrontations or population conflict.",
@@ -3532,9 +3533,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "amazon-rainforest",
-        "mantis-shrimp",
-        "inside-the-earth",
-        "planet-earth"
+        "jumping-spider",
+        "honeybee-dance",
+        "amber-fossils"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on the fungus living in warm forests, how spores reach ants, the ant climbing and biting a leaf vein, the stalk growing and releasing spores, the 4 to 10 day process, graveyards, the fossil leaf and new research. No death, killing, death grip, gore, graphic parasite detail or medicines.",
@@ -3559,10 +3560,10 @@
       "media_query": "quicksand warning beach",
       "has_existing_photo": false,
       "related_ids": [
-        "inside-the-earth",
-        "planet-earth",
+        "sahara-desert",
+        "earthquakes",
         "tsunamis",
-        "sahara-desert"
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on what quicksand is, why it turns soft when pressed, why a person floats, how slow movement and floating help you get out, where it is found and the 2005 salt finding. No drowning panic, no injuries and no people in danger.",

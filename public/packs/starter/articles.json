@@ -11864,9 +11864,10 @@
       "weird_but_true": "A waterspout can lift fish from the sea and drop them on land.",
       "mystery": "Scientists still do not know exactly how most tornadoes form, or how a spinning storm first tightens into a funnel.",
       "related_ids": [
-        "planet-earth",
-        "earthquakes",
-        "tsunamis"
+        "hurricanes",
+        "lightning",
+        "hailstones",
+        "planet-earth"
       ],
       "tags": [
         "storms",
@@ -13350,19 +13351,19 @@
       "category": "earth",
       "tier": "iconic",
       "title": "Amazon Rainforest",
-      "hook": "How does a giant river help an entire rainforest grow?",
+      "hook": "How can a river spread right through a forest?",
       "habitat": "In South America, around the Amazon River",
       "chunk_headings": [
         "The biggest rainforest",
         "River and floods",
         "A world of life"
       ],
-      "body": "The Amazon is the largest tropical rainforest in the world. It lies in South America and covers about 5,500,000 square kilometers. Most of it is in Brazil. The forest has grown here for at least 55 million years. Its wide green leaves make a thick roof that blocks much sunlight from the ground.\n\nThe Amazon River and its many tributaries flow through this forest. It carries more water than any other river in the world. Every year, the river rises more than 9 meters. Flood water spreads between the trees before it drains back. Fresh water from the river also reaches far out into the ocean.\n\nThe rainforest is full of plants and animals. One in five birds in the world lives here. Monkeys call in the trees, and frogs live near the water. Insects and colorful flowers fill every layer. The Amazon basin is a giant home for life.",
+      "body": "The Amazon is the largest tropical rainforest in the world. It lies in South America and covers about 5,500,000 square kilometers. Most of it is in Brazil. The forest has grown here for at least 55 million years. Its wide green leaves make a thick roof that blocks much sunlight from the ground.\n\nThe Amazon River and its many tributaries flow through this forest. It carries more water than any other river in the world. Every year, the river rises more than 9 meters. Flood water spreads between the trees before it drains back. Fresh water from the river also reaches far out into the ocean.\n\nThe rainforest is full of plants and animals. One in five kinds of birds in the world lives here. Monkeys call in the trees, and frogs live near the water. Insects and colorful flowers fill every layer. The Amazon basin is a giant home for life.",
       "scholarBody": "The Amazon rainforest, also called Amazonia, is a moist tropical rainforest in the Amazon basin of South America. The basin covers about 7,000,000 square kilometers, and about 5,500,000 square kilometers of that area is covered by rainforest. Nine nations share the region, and about 60% of the forest lies in Brazil. The forest has existed for at least 55 million years. It formed during the Eocene epoch, after the Atlantic Ocean widened enough to bring warm, moist air to the basin.\n\nThe Amazon River and its 1,100 tributaries drain the basin. The river carries about 20% of the fresh water that flows from land into Earth's oceans. Its average discharge is about 209,000 cubic meters per second, and it rises more than 9 meters in the rainy season. Flooded forests cover 110,000 square kilometers in the dry season and up to 350,000 square kilometers in the wet season. The water later drains back into the river.\n\nThe forest holds an extraordinary variety of life. One in ten known species in the world lives in the Amazon rainforest. Scientists have counted about 40,000 plant species, 2,200 fishes, 1,294 birds, and 427 mammals there. A quarter of a square kilometer can hold more than 1,100 tree species. The trees also help make rain: about half of the rainfall in the Amazon area is produced by the forest itself. Dust blown from the Sahara Desert across the Atlantic Ocean supplies much of the phosphorus that the forest needs.",
       "facts": [
         "The Amazon is the largest tropical rainforest in the world.",
         "The Amazon River carries more water than any other river in the world.",
-        "One in five birds in the world lives in the Amazon rainforest."
+        "One in five kinds of birds in the world lives in the Amazon rainforest."
       ],
       "at_a_glance": [
         {
@@ -13428,7 +13429,7 @@
       "weird_but_true": "Long ago, the Amazon River is thought to have flowed in the opposite direction.",
       "mystery": "Scientists still debate whether the Amazon or the Nile is the longest river in the world. Measurements keep changing, so its exact length is still a mystery.",
       "related_ids": [
-        "inside-the-earth",
+        "zombie-ant-fungi",
         "sahara-desert",
         "coral-reefs",
         "planet-earth"
@@ -13549,10 +13550,10 @@
       "size_it_up": "The largest known crystal is 18 meters long, longer than a school bus.",
       "weird_but_true": "Glass, wax and many plastics are not crystals because their atoms have no neat pattern.",
       "related_ids": [
-        "inside-the-earth",
+        "diamonds",
+        "amber-fossils",
         "caves-and-stalactites",
-        "ice-caves",
-        "olympus-mons"
+        "inside-the-earth"
       ],
       "tags": [
         "rocks",
@@ -13664,7 +13665,7 @@
           "because": "Most natural diamonds formed deep in Earth's mantle."
         }
       ],
-      "size_it_up": "Diamond is so hard that only another diamond can scratch it.",
+      "size_it_up": "Most natural diamonds formed at least 150 kilometers down, far deeper than any mine or ocean.",
       "weird_but_true": "Diamonds and graphite are both pure carbon, yet graphite is soft enough to use as a lubricant.",
       "mystery": "Scientists still do not agree on how black diamonds form. Some think they came from space, but no one knows for sure.",
       "related_ids": [
@@ -13716,7 +13717,7 @@
         "Rafts on the sea"
       ],
       "body": "Pumice is a rock made from hot lava. It comes out of a volcano. The lava cools very fast. Tiny gas bubbles get trapped inside. This makes the rock full of little holes. It looks like a hard gray sponge.\n\nPumice floats on water. The air holes make it very light. A pumice rock can float for years. Later, it soaks up water and sinks. Some pumice is white, cream, gray or blue. Powdered pumice is called pumicite. People use pumice to polish things and scrub rough skin. Long ago, builders mixed pumice into concrete.\n\nAn underwater volcano can make a pumice raft. A raft is a huge floating sheet of rock. In 2012, a raft spread over a large area of sea. Small animals may ride on pumice rafts. The rafts can carry them to new islands.",
-      "scholarBody": "Pumice is a volcanic rock made of glass full of tiny bubbles. It forms when super-heated, highly pressurized rock is ejected from a volcano. Rapid cooling and a sudden drop in pressure make dissolved gases expand into bubbles. This works like the bubbles that appear when a carbonated drink is opened. The bubbles freeze in the glassy rock as it cools. Pumice is usually pale, from white and cream to gray or blue. Black pumice gets its color from tiny crystals of magnetite. Its porosity is about 64 to 85 percent by volume. Darker volcanic rock with bigger bubbles and thicker walls is usually denser than pumice.\n\nPumice can float on water for years until it soaks up water and sinks. Its low density comes from the trapped air spaces. One piece from Teide volcano had a density of about 0.25 grams per cubic centimeter. When more gas is present, pumice can form finer grains called pumicite. These particles are less than 4 millimeters across. People have used pumice for centuries. Its rough surface works as an abrasive in polishes, pencil erasers and stone-washed jeans. Powdered pumice was also added to Roman concrete. Builders used it in the dome of the Pantheon and in many aqueducts.\n\nUnderwater eruptions can create pumice rafts on the ocean surface. After the 1883 eruption of Krakatoa, floating pumice covered kilometers of sea. Some rafts drifted through the Indian Ocean for up to 20 years. Eruptions near Tonga in 1979, 1984 and 2006 sent rafts hundreds of kilometers to Fiji. Some were reported to be 30 kilometers wide. In 2012, a huge pumice raft appeared near New Zealand. Scientists think the eruption of Havre Seamount caused it. That was the largest known deep-ocean eruption. Pumice rafts can carry plants and small animals between islands. Scientists also study pumice for clues about eruptions.",
+      "scholarBody": "Pumice is a volcanic rock made of glass full of tiny bubbles. It forms when super-heated, highly pressurized rock is ejected from a volcano. Rapid cooling and a sudden drop in pressure make dissolved gases expand into bubbles. This works like the bubbles that appear when a carbonated drink is opened. The bubbles freeze in the glassy rock as it cools. Pumice is usually pale, from white and cream to gray or blue. Black pumice gets its color from tiny crystals of magnetite. Its porosity is about 64 to 85 percent by volume. Darker volcanic rock with bigger bubbles and thicker walls is usually denser than pumice.\n\nPumice can float on water for years until it soaks up water and sinks. Its low density comes from the trapped air spaces. One piece from Teide volcano had a density of about 0.25 grams per cubic centimeter. When more gas is present, pumice can form finer grains called pumicite. These particles are less than 4 millimeters across. People have used pumice for centuries. Its rough surface works as an abrasive in polishes, pencil erasers and stone-washed jeans. Powdered pumice was also added to Roman concrete. Builders used it in the dome of the Pantheon and in many aqueducts.\n\nUnderwater eruptions can create pumice rafts on the ocean surface. After the 1883 eruption of Krakatoa, floating pumice covered kilometers of sea. Some rafts drifted through the Indian Ocean for up to 20 years. Eruptions near Tonga in 1979, 1984 and 2006 sent rafts hundreds of kilometers to Fiji. In 2012, a huge pumice raft appeared near New Zealand. Scientists think the eruption of Havre Seamount caused it. That was the largest known deep-ocean eruption. Pumice rafts can carry plants and small animals between islands. Scientists also study pumice for clues about eruptions.",
       "facts": [
         "Pumice is a light volcanic rock full of trapped gas bubbles.",
         "The tiny holes in pumice help it float on water.",
@@ -13786,7 +13787,7 @@
           "because": "A pumice raft is a huge floating sheet of pumice rock."
         }
       ],
-      "size_it_up": "After Krakatoa erupted in 1883, pumice rafts drifted through the Indian Ocean for up to 20 years.",
+      "size_it_up": "Some pumice rafts near Tonga were reported to be 30 kilometers wide, as wide as a big city.",
       "weird_but_true": "Pumice powder was once used in toothpaste to polish teeth, but it is too rough for daily use.",
       "related_ids": [
         "volcanoes",
@@ -13908,13 +13909,13 @@
           "because": "The Hoba meteorite in Namibia is the largest intact one."
         }
       ],
-      "size_it_up": "The Hoba meteorite weighs about 60 tons, heavier than a fully loaded school bus.",
+      "size_it_up": "The Hoba meteorite weighs about 60 tons, as much as ten big elephants.",
       "weird_but_true": "The oldest known iron beads were hammered from meteorite iron in northern Egypt by 3200 BC.",
       "mystery": "Scientists still do not fully understand the whistling and hissing sounds that people sometimes hear during a meteorite fall, or what causes them.",
       "related_ids": [
+        "chicxulub-asteroid",
         "crystals",
         "inside-the-earth",
-        "volcanoes",
         "moon-footprints"
       ],
       "tags": [
@@ -13960,8 +13961,8 @@
         "Layers of rock",
         "Visiting the canyon"
       ],
-      "body": "The Grand Canyon is a huge canyon in Arizona. The Colorado River cut it through the rock. It is 446 kilometers long and up to 29 kilometers wide. In places it is about 1.83 kilometers deep. The river and smaller streams cut through many rock layers.\n\nThe canyon is about 5 to 6 million years old. The land was pushed up long ago. That made the river flow faster and cut deeper. Nearly two billion years of Earth's history show in its walls. The rock layers have many bright colors.\n\nThe North Rim and South Rim are high above the river. The North Rim is open from May to October. The South Rim is open all year. People hike, ride mules or float on the river. Bighorn sheep, elk and California condors live there too.",
-      "scholarBody": "The Grand Canyon is a steep-sided canyon in Arizona, United States. The Colorado River and its tributaries carved it through layer after layer of rock. It is 446 kilometers long and up to 29 kilometers wide. In places the canyon is 1.83 kilometers deep. Evidence suggests the river established its course through the area at least 17 million years ago. Most of the downward cutting happened in the last 2.5 million years.\n\nNearly 40 major sedimentary rock layers are exposed in the canyon. They range from the almost 2 billion year old Vishnu Schist at the bottom of the Inner Gorge to the 230 million year old Kaibab Limestone on the rim. Most layers formed in warm shallow seas or near ancient shorelines. A few preserve fossilized sand dunes. Uplift of the Colorado Plateau by 1,500 to 3,000 meters began about 65 million years ago. This steepened the river and made it cut faster. Stepped walls form where hard and soft layers erode at different rates. Between 3 million and 100,000 years ago, volcanic ash and lava covered parts of the area. These are the youngest rocks in the canyon.\n\nNative Americans have lived in the area for thousands of years. The Pueblo people considered the canyon a holy site. In 1540, a Spanish explorer became the first European known to see it. Today about five million people visit each year. The South Rim is open all year, and the North Rim is open from mid-May to mid-October. Trails lead down to Phantom Ranch, where hikers camp or stay in cabins. Visitors also float on the river, ride mules and take free shuttles between viewpoints. The park holds bighorn sheep, elk, mule deer and California condors.",
+      "body": "The Grand Canyon is a huge canyon in Arizona. The Colorado River cut it through the rock. It is 446 kilometers long and up to 29 kilometers wide. In places it is about 1.83 kilometers deep. The river and smaller streams cut through many rock layers.\n\nThe river has been cutting the canyon for about 5 to 6 million years. The land was pushed up long ago. That made the river flow faster and cut deeper. Nearly two billion years of Earth's history show in its walls. The rock layers have many bright colors.\n\nThe North Rim and South Rim are high above the river. The North Rim is open from May to October. The South Rim is open all year. People hike, ride mules or float on the river. Bighorn sheep, elk and California condors live there too.",
+      "scholarBody": "The Grand Canyon is a steep-sided canyon in Arizona, United States. The Colorado River and its tributaries carved it through layer after layer of rock. It is 446 kilometers long and up to 29 kilometers wide. In places the canyon is 1.83 kilometers deep. Some studies say parts of the canyon began to form about 17 million years ago, while others say the river took its path about 5 to 6 million years ago. Most of the downward cutting happened in the last 2.5 million years.\n\nNearly 40 major sedimentary rock layers are exposed in the canyon. They range from the almost 2 billion year old Vishnu Schist at the bottom of the Inner Gorge to the 270 million year old Kaibab Limestone on the rim. Most layers formed in warm shallow seas or near ancient shorelines. A few preserve fossilized sand dunes. Uplift of the Colorado Plateau by 1,500 to 3,000 meters began about 65 million years ago. This steepened the river and made it cut faster. Stepped walls form where hard and soft layers erode at different rates. Between 3 million and 100,000 years ago, volcanic ash and lava covered parts of the area. These are the youngest rocks in the canyon.\n\nNative Americans have lived in the area for thousands of years. The Pueblo people considered the canyon a holy site. In 1540, a Spanish explorer became the first European known to see it. Today about five million people visit each year. The South Rim is open all year, and the North Rim is open from mid-May to mid-October. Trails lead down to Phantom Ranch, where hikers camp or stay in cabins. Visitors also float on the river, ride mules and take free shuttles between viewpoints. The park holds bighorn sheep, elk, mule deer and California condors.",
       "facts": [
         "The Grand Canyon is in Arizona and was cut by the Colorado River.",
         "It is 446 kilometers long and up to 29 kilometers wide.",
@@ -14024,19 +14025,19 @@
           "prompt": "What can visitors do at the Grand Canyon?",
           "choices": [
             "Hike, ride mules or float",
-            "Ride trains up to the rim",
+            "Ski on thick sea ice",
             "Swim in warm ocean water"
           ],
           "answer": 0,
-          "because": "People hike, ride mules or float on the river."
+          "because": "Trails go down from the rim, and boats float on the river at the bottom."
         }
       ],
-      "size_it_up": "Uplift raised the Colorado Plateau by as much as 3,000 meters.",
+      "size_it_up": "In places the canyon is deeper than two of the tallest buildings on Earth put together.",
       "weird_but_true": "A glass-bottomed Skywalk lets visitors look straight down into the Grand Canyon.",
       "mystery": "Scientists still debate exactly when and how the Colorado River cut the Grand Canyon, and whether its separate segments formed at different times before joining.",
       "related_ids": [
+        "petra",
         "inside-the-earth",
-        "amazon-rainforest",
         "caves-and-stalactites",
         "planet-earth"
       ],
@@ -14084,7 +14085,7 @@
         "Base camps and weather"
       ],
       "body": "Mount Everest is the highest mountain on Earth. It stands in the Himalayas in Asia. It is on the border between Nepal and China. The mountain is 8,848 meters high. The air near the top is very thin, so most climbers carry bottles of oxygen. Without extra oxygen, breathing there is very hard.\n\nThe first people to reach the summit were Edmund Hillary and Tenzing Norgay. They stood on top in 1953. The Sherpa people live near the mountain. They call it Chomolungma, which means mother of the earth. Some Sherpas help climbing teams by carrying food, water and oxygen up the mountain.\n\nThere are two base camps at the bottom. One is in Nepal and one is in China. People rest there for about a week to get used to the thin air. Yaks carry supplies to the South Base Camp. The mountain is very cold and windy all year.",
-      "scholarBody": "Mount Everest rises 8,848 meters above sea level in the Mahalangur Himal, a sub-range of the Himalayas. It lies on the border between Nepal and China. In 1856, British surveyors mapped India and measured the peak at 8,840 meters, calling it Peak XV. In 1865, the Royal Geographical Society named it Mount Everest. The summit stands so high that the air is too thin for people to stay long. Most climbers use bottled oxygen to help them breathe.\n\nThe Sherpa people live near the base of the mountain and call it Chomolungma, or mother of the earth. Some Sherpas work with climbing teams. In spring, they look for the safest paths through rock and ice and carry food, water and oxygen bottles up the mountain. In 1953, Tenzing Norgay, a Sherpa climber, and Edmund Hillary from New Zealand became the first people known to reach the summit. In 1978, Reinhold Messner climbed to the top without bottled oxygen. In 2024, Kami Rita Sherpa reached the summit for the 30th time.\n\nClimbers usually start from one of two base camps. The South Base Camp in Nepal sits at 5,364 meters, while the North Base Camp in Tibet, China, is at 5,150 meters. There are 18 routes to the top, but most teams use two. People rest at base camp for about a week to let their bodies adjust to the thin air. Yaks or Sherpas carry supplies to South Base Camp, and a road reaches North Base Camp in summer. Winds can reach 285 kilometers per hour. The coldest month is January, with a high of -59 degrees C, and July is warmest at -23 degrees C. Because Earth is warming, scientists say glaciers around Everest may disappear by 2100.",
+      "scholarBody": "Mount Everest rises 8,848 meters above sea level in the Mahalangur Himal, a sub-range of the Himalayas. It lies on the border between Nepal and China. In 1856, British surveyors mapped India and measured the peak at 8,840 meters, calling it Peak XV. In 1865, the Royal Geographical Society named it Mount Everest. The summit stands so high that the air is too thin for people to stay long. Most climbers use bottled oxygen to help them breathe.\n\nThe Sherpa people live near the base of the mountain and call it Chomolungma, or mother of the earth. Some Sherpas work with climbing teams. In spring, they look for the safest paths through rock and ice and carry food, water and oxygen bottles up the mountain. In 1953, Tenzing Norgay, a Sherpa climber, and Edmund Hillary from New Zealand became the first people known to reach the summit. In 1978, Reinhold Messner climbed to the top without bottled oxygen. In 2024, Kami Rita Sherpa reached the summit for the 30th time.\n\nClimbers usually start from one of two base camps. The South Base Camp in Nepal sits at 5,364 meters, while the North Base Camp in Tibet, China, is at 5,150 meters. There are 18 routes to the top, but most teams use two. People rest at base camp for about a week to let their bodies adjust to the thin air. Yaks or Sherpas carry supplies to South Base Camp, and a road reaches North Base Camp in summer. Winds can reach 285 kilometers per hour. In January it can be as cold as -59 degrees C, and even July stays far below freezing. Because Earth is warming, scientists say glaciers around Everest may disappear by 2100.",
       "facts": [
         "Mount Everest is the highest mountain on Earth at 8,848 meters.",
         "It is on the border between Nepal and China.",
@@ -14154,8 +14155,8 @@
           "because": "Mount Everest is 8,848 meters high."
         }
       ],
-      "size_it_up": "Winds near the top can blow at 285 kilometers per hour.",
-      "weird_but_true": "Climber Kami Rita Sherpa has stood on the summit 30 times.",
+      "size_it_up": "Mount Everest is more than ten times as tall as the tallest building on Earth.",
+      "weird_but_true": "The rock at the top of Mount Everest holds tiny bits of sea animals, because it formed under the sea.",
       "related_ids": [
         "glaciers",
         "inside-the-earth",
@@ -14327,12 +14328,12 @@
         "Special animals",
         "Darwin and the park"
       ],
-      "body": "These 19 islands sit in the sea near Ecuador. They lie on the equator. They are far west of South America. The islands came from volcanoes. Some still erupt today.\n\nMany strange animals live there. Giant tortoises live only on these islands. Marine iguanas feed in the sea. Blue-footed boobies have bright blue feet. Penguins and sea lions live there too. People come from far away to see them.\n\nCharles Darwin came in 1835. He saw that the animals were not all the same. This helped him form his big idea about evolution. Most of the land is a park now. People live on only 5 of the islands. The park helps keep the animals safe.",
-      "scholarBody": "The Galapagos Islands are an archipelago of volcanic islands in the eastern Pacific Ocean. They lie on the equator, about 973 kilometers west of Ecuador. The country of Ecuador owns the islands. The group has 19 main islands and a total land area of about 8,010 square kilometers. Isabela is the largest island. Volcán Wolf on Isabela is the highest point at 1,700 meters.\n\nThe islands sit over a hotspot in Earth's crust. Hot rock rises there and forms volcanoes. Fernandina and Isabela are still being built by eruptions. A Wolf Volcano eruption happened in January 2022. Each island formed on its own. So many animals changed in different ways from island to island. Giant tortoises, land iguanas and marine iguanas are endemic and live nowhere else on Earth. The marine iguana is the only iguana that feeds in the sea. The islands also have blue-footed boobies, Galapagos penguins, waved albatrosses and sea lions.\n\nCharles Darwin visited the islands in 1835. He came on the ship HMS Beagle. He saw that mockingbirds and tortoises were different on each island. These clues helped him form his theory of evolution by natural selection. People live on only 5 of the 19 islands. About 30,000 people lived there in 2012. The biggest town is Puerto Ayora on Santa Cruz Island. It has about 10,000 people. Galapagos National Park was started in 1959. About 97 percent of the land is protected. The islands became a UNESCO World Heritage Site in 1978.",
+      "body": "These 19 islands sit in the sea near Ecuador. They lie on the equator. They are far west of South America. The islands came from volcanoes. Some still erupt today.\n\nMany strange animals live there. Galapagos giant tortoises live only on these islands. Marine iguanas feed in the sea. Blue-footed boobies have bright blue feet. Penguins and sea lions live there too. People come from far away to see them.\n\nCharles Darwin came in 1835. He saw that the animals were not all the same. This helped him form his big idea about evolution. Most of the land is a park now. People live on only 5 of the islands. The park helps keep the animals safe.",
+      "scholarBody": "The Galapagos Islands are an archipelago of volcanic islands in the eastern Pacific Ocean. They lie on the equator, about 973 kilometers west of Ecuador. The country of Ecuador owns the islands. The group has 19 main islands and a total land area of about 8,010 square kilometers. Isabela is the largest island. Volcán Wolf on Isabela is the highest point at 1,700 meters.\n\nThe islands sit over a hotspot in Earth's crust. Hot rock rises there and forms volcanoes. Fernandina and Isabela are still being built by eruptions. A Wolf Volcano eruption happened in January 2022. Each island formed on its own. So many animals changed in different ways from island to island. Galapagos giant tortoises, land iguanas and marine iguanas are endemic and live nowhere else on Earth. The marine iguana is the only iguana that feeds in the sea. The islands also have blue-footed boobies, Galapagos penguins, waved albatrosses and sea lions.\n\nCharles Darwin visited the islands in 1835. He came on the ship HMS Beagle. He saw that mockingbirds and tortoises were different on each island. These clues helped him form his theory of evolution by natural selection. People live on only 5 of the 19 islands. About 30,000 people lived there in 2012. The biggest town is Puerto Ayora on Santa Cruz Island. It has about 10,000 people. Galapagos National Park was started in 1959. About 97 percent of the land is protected. The islands became a UNESCO World Heritage Site in 1978.",
       "facts": [
         "The Galapagos Islands are a group of 19 islands in the Pacific Ocean.",
         "The islands belong to Ecuador and sit on the equator.",
-        "Giant tortoises and marine iguanas live there and nowhere else on Earth."
+        "Galapagos giant tortoises and marine iguanas live there and nowhere else on Earth."
       ],
       "at_a_glance": [
         {
@@ -14378,14 +14379,14 @@
           "because": "The Galapagos Islands are in the Pacific Ocean."
         },
         {
-          "prompt": "Which animal lives only on the Galapagos Islands?",
+          "prompt": "Which animals live only on the Galapagos Islands?",
           "choices": [
-            "The giant tortoise",
-            "The polar bear",
-            "The kangaroo"
+            "Galapagos tortoises",
+            "Emperor penguins",
+            "Red kangaroos"
           ],
           "answer": 0,
-          "because": "Giant tortoises live on the Galapagos Islands and nowhere else on Earth."
+          "because": "Each island formed on its own in the sea, so its animals changed in their own way."
         },
         {
           "prompt": "Who visited the islands in 1835?",
@@ -14399,12 +14400,12 @@
         }
       ],
       "size_it_up": "The islands sit about 973 kilometers west of mainland Ecuador.",
-      "weird_but_true": "Marine iguanas are the only iguanas that feed in the sea.",
+      "weird_but_true": "The Galapagos penguin is the only penguin that lives in the warm tropics.",
       "related_ids": [
         "emperor-penguin",
         "volcanoes",
         "coral-reefs",
-        "inside-the-earth"
+        "easter-island-moai"
       ],
       "tags": [
         "islands",
@@ -14449,7 +14450,7 @@
         "Climbing and holding on",
         "New spores spread"
       ],
-      "body": "The zombie-ant fungus is a tiny living thing that grows inside ants. It lives in warm, wet forests in Brazil, Thailand and other places.\n\nAn ant picks up tiny spores from the ground, and the spores get inside its body. Soon the ant shakes and falls from its nest high in a tree. The fungus makes the ant climb up a plant stem and bite a leaf vein with its jaws. The ant holds on tight and cannot let go.\n\nAfter a few days, the ant stops moving. A thin stalk grows from the ant's head and makes new spores. Other ants walk by and pick them up. Then the whole cycle starts again.",
+      "body": "The zombie-ant fungus is a tiny living thing that grows inside ants. It does not grow in people. It lives in warm, wet forests in Brazil, Thailand and other places.\n\nAn ant picks up tiny spores from the ground, and the spores get inside its body. Soon the ant shakes and falls from its nest high in a tree. The fungus makes the ant climb up a plant stem and bite a leaf vein with its jaws. The ant holds on tight and cannot let go.\n\nAfter a few days, the ant stops moving. A thin stalk grows from the ant's head and makes new spores. Other ants walk by and pick them up. Then the whole cycle starts again.",
       "scholarBody": "A fungus called Ophiocordyceps grows inside insects. It is commonly called the zombie-ant fungus. The British naturalist Alfred Russel Wallace discovered it in 1859. It lives mostly in tropical rainforests, and also in some warm forests. Its main hosts are ants in the tribe Camponotini, including carpenter ants.\n\nThe fungus starts when an ant picks up spores from the forest floor. The spores attach to the ant's outer skeleton and break through. Yeast cells then spread through the ant's body. They make the ant shake and fall from its nest in the tree canopy. The ant then climbs up a plant stem and uses its jaws to hold tight to a leaf vein. In many cases it clamps onto the underside of a leaf about 26 centimeters above the ground. The ant holds on with great force. Once its jaws are locked, the ant cannot open them.\n\nThe process takes 4 to 10 days. After that, a thin stalk grows from the ant's head. It releases new spores that can infect other ants. The fungus stays in warm, humid places with 94 to 95 percent humidity. Infected ants often collect in groups called graveyards, sometimes more than 25 per square meter. In 2011, scientists suggested that the zombie-ant fungus is really a group of many species, each tied to its own host ant. A fossil leaf from Germany shows marks like the ant's bite from 48 million years ago.",
       "facts": [
         "The zombie-ant fungus grows inside carpenter ants.",
@@ -14470,8 +14471,8 @@
           "value": "4 to 10 days"
         },
         {
-          "label": "Other name",
-          "value": "Zombie-ant fungus"
+          "label": "Science name",
+          "value": "Ophiocordyceps"
         }
       ],
       "word_to_know": [
@@ -14521,12 +14522,12 @@
         }
       ],
       "size_it_up": "The fungus often makes the ant bite a leaf about 26 centimeters above the ground.",
-      "weird_but_true": "Scientists found bite marks from zombie ants on a fossil leaf that is 48 million years old.",
+      "weird_but_true": "In one forest in Thailand, the ants all took their last bite at about noon.",
       "related_ids": [
         "amazon-rainforest",
-        "mantis-shrimp",
-        "inside-the-earth",
-        "planet-earth"
+        "jumping-spider",
+        "honeybee-dance",
+        "amber-fossils"
       ],
       "tags": [
         "tiny-wonders",
@@ -14565,8 +14566,8 @@
         "Why you float",
         "How to get out"
       ],
-      "body": "Quicksand is a soft mixture of sand and water. It can also hold tiny bits of soil called silt or clay. When it sits still, it looks firm and solid. But when you step on it, the sand and water pull apart. Then the wet sand turns soft and loose and acts like a thick liquid.\n\nCan a person sink all the way down? No! Your body is much lighter than the wet sand, so you always float near the top instead. Most people only sink to about their waist because the wet sand holds very tight. Pulling a leg out can be difficult.\n\nDo not jerk your legs when you are stuck. Move very slowly to let water back in, and lean back to float on your back. You can also roll slowly to free your legs. Quicksand is found near rivers, lakes, marshes and coasts. It is only wet, loose ground, not a trap.",
-      "scholarBody": "Quicksand is a mixture of fine grains and water, and the grains can be sand, silt or clay. It forms where water moves up through loose sand and loosens it. This often happens beside rivers, lakes, marshes and coasts. The surface often looks firm enough to hold leaves. This makes it difficult to tell quicksand apart from the ground around it.\n\nQuicksand acts like a special kind of fluid. When it is undisturbed, it can feel like a gel. But a small change in stress, less than 1 percent, makes it flow like a liquid. A person stepping onto it sinks until the body floats. This happens because quicksand has a density of about 2 grams per cubic centimeter. A human body is only about 1 gram per cubic centimeter. So sinking past the waist is impossible.\n\nGetting out takes slow, steady motion, because moving the legs slowly lets more water mix in. Lying back and floating also helps. Pulling a foot at 1 centimeter per second takes as much force as lifting a medium-sized car. In 2005, scientists found that salt makes quicksand grip even better. It is found inland along riverbanks and lakes, and by the sea. Morecambe Bay is a wide, shallow bay with quicksand and fast tides. Staying on marked paths is the safest way to explore.",
+      "body": "Quicksand is a soft mixture of sand and water. It can also hold tiny bits of soil called silt or clay. When it sits still, it looks firm and solid. But when you step on it, the sand and water pull apart. Then the wet sand turns soft and loose and acts like a thick liquid.\n\nCan a person sink all the way down? No! Your body is much lighter than the wet sand, so you always float near the top instead. Most people only sink to about their waist because the wet sand holds very tight.\n\nDo not jerk your legs when you are stuck. Move very slowly to let water back in, and lean back to float on your back. Then roll slowly to safety. Quicksand is found near rivers, lakes, marshes and coasts. Near the sea, fast tides are the real danger. Stay on marked paths and call for help.",
+      "scholarBody": "Quicksand is a mixture of fine grains and water, and the grains can be sand, silt or clay. It forms where water moves up through loose sand and loosens it. This often happens beside rivers, lakes, marshes and coasts. The surface often looks firm enough to hold leaves. This makes it difficult to tell quicksand apart from the ground around it.\n\nQuicksand acts like a special kind of fluid. When it is undisturbed, it can feel like a gel. But a small change in stress, less than 1 percent, makes it flow like a liquid. A person stepping onto it sinks until the body floats. This happens because quicksand has a density of about 2 grams per cubic centimeter. A human body is only about 1 gram per cubic centimeter. So sinking past the waist is impossible.\n\nGetting out takes slow, steady motion, because moving the legs slowly lets more water mix in. Lying back and floating also helps. Pulling a foot at 1 centimeter per second takes as much force as lifting a medium-sized car. In 2005, scientists found that salt makes quicksand grip even better. It is found inland along riverbanks and lakes, and by the sea. Morecambe Bay in England is a wide, shallow bay with quicksand. Its fast tides are the real danger for anyone who is stuck. Staying on marked paths is the safest way to explore.",
       "facts": [
         "Quicksand is wet sand that gets loose and soft when you step on it.",
         "You cannot sink all the way in quicksand because your body floats.",
@@ -14619,30 +14620,30 @@
           "prompt": "Why can you not sink all the way in quicksand?",
           "choices": [
             "You hold your breath",
-            "The sand pushes you up",
-            "Your body is lighter than it"
+            "The sand pushes you out",
+            "Your body is lighter than wet sand"
           ],
           "answer": 2,
-          "because": "Its wet mix is much heavier than your body, so you float near the top."
+          "because": "It works like floating in water, but wet sand holds you up even better."
         },
         {
           "prompt": "What should you do to get out of quicksand?",
           "choices": [
             "Kick your legs very fast",
-            "Move slowly and float back",
-            "Stand still and wait quietly"
+            "Move slowly and lean back",
+            "Jump up and down"
           ],
           "answer": 1,
           "because": "Slow motion lets water flow back in and loosens the grip around your legs."
         }
       ],
       "size_it_up": "Pulling one foot out slowly can take as much force as lifting a medium-sized car.",
-      "weird_but_true": "In 2005, scientists found that salt makes quicksand grip even harder.",
+      "weird_but_true": "A piece of metal can rest on top of quicksand until something shakes the sand.",
       "related_ids": [
-        "inside-the-earth",
-        "planet-earth",
+        "sahara-desert",
+        "earthquakes",
         "tsunamis",
-        "sahara-desert"
+        "planet-earth"
       ],
       "tags": [
         "rocks",
@@ -14732,7 +14733,7 @@
             "It is made of white foam"
           ],
           "answer": 1,
-          "because": "Scientists define it as more than twice the significant wave height around it."
+          "because": "It rises more than twice as high as the big waves around it."
         },
         {
           "prompt": "How is a rogue wave different from a tsunami?",
@@ -14805,8 +14806,8 @@
         "Mirror after rain",
         "Life on the flats"
       ],
-      "body": "A salt flat is a wide, flat stretch of white salt. It forms in dry places where a lake once stood. Over thousands of years, the lake water slowly dried up. It left behind a thick crust of salt and other minerals. The crust can be many meters deep.\n\nThe Salar de Uyuni in Bolivia is the largest salt flat in the world. It is bigger than 10,000 square kilometers. After rain, a thin layer of water covers the flat. The water becomes as smooth as glass. Then the sky and clouds shine on the surface like a giant mirror. It is 129 kilometers across.\n\nSalt flats are not empty. Flamingos gather there to feed and raise their young. Rows of tall cacti grow on rocky islands. People also cut salt blocks from the crust. Some buildings are even built from salt blocks. Scientists use the flat white ground to check cameras on satellites high above Earth.",
-      "scholarBody": "Salt flats, also called salt pans, are wide stretches of ground covered by salt and other minerals. They usually form in deserts where a lake or pond slowly dries up. Sunlight heats the shallow water until it evaporates, leaving minerals behind. Over thousands of years, these minerals build into a hard crust. Some salt flats, such as the Salar de Uyuni in Bolivia, cover thousands of square kilometers. The salt crust there is about 8 meters thick and lies 3,656 meters above sea level. Beneath the hard crust lies a pool of salty water called brine.\n\nSalar de Uyuni is the largest salt flat on Earth. It covers about 10,582 square kilometers in southwestern Bolivia, high in the Andes Mountains. When rain falls, a thin layer of water spreads over the flat. Because the ground is so level, the water stays calm and reflects the sky like a mirror 129 kilometers across. The flat is almost perfectly level, with less than 1 meter of height change across its whole area. That flat white surface and the clear desert sky are ideal for calibrating satellites. These satellites study Earth from space.\n\nSalt flats are full of surprising life and uses. Each November, Chilean, Andean and James's flamingos gather to breed and feed on tiny brine shrimp. Giant cacti grow on rocky islands such as Incahuasi Island. People cut blocks of salt from the crust for cooking and for building, and some hotels are made almost entirely from salt blocks. Other famous salt flats include the Bonneville Salt Flats in Utah and the Etosha pan in Namibia. The Rann of Kutch in India is another salt marsh that turns into a salt pan in the dry season. The Salar de Uyuni holds an estimated 10 billion tons of salt.",
+      "body": "A salt flat is a wide, flat stretch of white salt. It forms in dry places where a lake once stood. Over thousands of years, the lake water slowly dried up. It left behind a thick crust of salt and other minerals. The crust can be many meters deep.\n\nThe Salar de Uyuni in Bolivia is the largest salt flat in the world. It is bigger than 10,000 square kilometers. After rain, a thin layer of water covers the flat. The water becomes as smooth as glass. Then the sky and clouds shine on the surface like a giant mirror. It is 129 kilometers across.\n\nSalt flats are not empty. Flamingos gather there to feed and raise their young. Rows of tall cacti grow on rocky islands. People also cut salt blocks from the crust. Scientists use the flat white ground to check cameras on satellites high above Earth.",
+      "scholarBody": "Salt flats, also called salt pans, are wide stretches of ground covered by salt and other minerals. They usually form in deserts where a lake or pond slowly dries up. Sunlight heats the shallow water until it evaporates, leaving minerals behind. Over thousands of years, these minerals build into a hard crust. Some salt flats, such as the Salar de Uyuni in Bolivia, cover thousands of square kilometers. The salt crust there is about 8 meters thick and lies 3,656 meters above sea level. Beneath the hard crust lies a pool of salty water called brine.\n\nSalar de Uyuni is the largest salt flat on Earth. It covers about 10,582 square kilometers in southwestern Bolivia, high in the Andes Mountains. When rain falls, a thin layer of water spreads over the flat. Because the ground is so level, the water stays calm and reflects the sky like a mirror 129 kilometers across. The flat is almost perfectly level, with less than 1 meter of height change across its whole area. That flat white surface and the clear desert sky are ideal for calibrating satellites. These satellites study Earth from space.\n\nSalt flats are full of surprising life and uses. Each November, Chilean, Andean and James's flamingos gather to breed and feed on tiny brine shrimp. Giant cacti grow on rocky islands such as Incahuasi Island. People cut blocks of salt from the crust for cooking and for building. Other famous salt flats include the Bonneville Salt Flats in Utah and the Etosha pan in Namibia. The Rann of Kutch in India is a salt marsh that turns into a salt pan in the dry season. The Salar de Uyuni holds an estimated 10 billion tons of salt.",
       "facts": [
         "A salt flat is a wide, flat area covered with white salt.",
         "After rain, the Salar de Uyuni can reflect the sky like a giant mirror.",

@@ -2942,9 +2942,10 @@
       "photoAlt": "A tall white funnel cloud reaches from dark clouds down to a field",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "planet-earth",
-        "earthquakes",
-        "tsunamis"
+        "hurricanes",
+        "lightning",
+        "hailstones",
+        "planet-earth"
       ],
       "tags": [
         "storms",
@@ -3321,9 +3322,9 @@
       "category": "earth",
       "tier": "iconic",
       "title": "Amazon Rainforest",
-      "hook": "How does a giant river help an entire rainforest grow?",
+      "hook": "How can a river spread right through a forest?",
       "related_ids": [
-        "inside-the-earth",
+        "zombie-ant-fungi",
         "sahara-desert",
         "coral-reefs",
         "planet-earth"
@@ -3353,10 +3354,10 @@
       "title": "Crystals",
       "hook": "How can tiny pieces of salt build a perfect cube?",
       "related_ids": [
-        "inside-the-earth",
+        "diamonds",
+        "amber-fossils",
         "caves-and-stalactites",
-        "ice-caves",
-        "olympus-mons"
+        "inside-the-earth"
       ],
       "tags": [
         "rocks",
@@ -3445,9 +3446,9 @@
       "title": "Meteorites",
       "hook": "Why do some rocks fall from the sky?",
       "related_ids": [
+        "chicxulub-asteroid",
         "crystals",
         "inside-the-earth",
-        "volcanoes",
         "moon-footprints"
       ],
       "tags": [
@@ -3476,8 +3477,8 @@
       "title": "Grand Canyon",
       "hook": "Why is the Grand Canyon so big and deep?",
       "related_ids": [
+        "petra",
         "inside-the-earth",
-        "amazon-rainforest",
         "caves-and-stalactites",
         "planet-earth"
       ],
@@ -3572,7 +3573,7 @@
         "emperor-penguin",
         "volcanoes",
         "coral-reefs",
-        "inside-the-earth"
+        "easter-island-moai"
       ],
       "tags": [
         "islands",
@@ -3601,9 +3602,9 @@
       "hook": "How does a tiny fungus make an ant climb a leaf?",
       "related_ids": [
         "amazon-rainforest",
-        "mantis-shrimp",
-        "inside-the-earth",
-        "planet-earth"
+        "jumping-spider",
+        "honeybee-dance",
+        "amber-fossils"
       ],
       "tags": [
         "tiny-wonders",
@@ -3630,10 +3631,10 @@
       "title": "Quicksand",
       "hook": "Why can you never sink all the way in quicksand?",
       "related_ids": [
-        "inside-the-earth",
-        "planet-earth",
+        "sahara-desert",
+        "earthquakes",
         "tsunamis",
-        "sahara-desert"
+        "planet-earth"
       ],
       "tags": [
         "rocks",
