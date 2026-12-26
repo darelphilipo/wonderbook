@@ -3622,6 +3622,92 @@
       ],
       "photoAlt": "A dark ant clings to a green stem while a thin tan fungus stalk grows from its body",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "quicksand",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Quicksand",
+      "hook": "Why can you never sink all the way in quicksand?",
+      "related_ids": [
+        "inside-the-earth",
+        "planet-earth",
+        "tsunamis",
+        "sahara-desert"
+      ],
+      "tags": [
+        "rocks",
+        "water-life",
+        "ocean"
+      ],
+      "search_words": [
+        "quicksand",
+        "sinking sand",
+        "wet sand",
+        "sand",
+        "water",
+        "float"
+      ],
+      "photoAlt": "A smiling hiker stands waist deep in muddy quicksand in a shallow canyon stream",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "rogue-waves",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Rogue Waves",
+      "hook": "How can a giant wave suddenly rise above the open sea?",
+      "related_ids": [
+        "tsunamis",
+        "hurricanes",
+        "planet-earth",
+        "mariana-trench"
+      ],
+      "tags": [
+        "ocean",
+        "weather",
+        "storms",
+        "explorers"
+      ],
+      "search_words": [
+        "rogue wave",
+        "giant wave",
+        "ocean wave",
+        "draupner",
+        "tsunami",
+        "storm"
+      ],
+      "photoAlt": "A huge white wave crashes over the deck of a tanker ship at sea",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "salt-flats",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Salt Flats",
+      "hook": "How does a dry desert turn into a giant mirror after rain?",
+      "related_ids": [
+        "sahara-desert",
+        "crystals",
+        "planet-earth",
+        "amazon-rainforest"
+      ],
+      "tags": [
+        "deserts",
+        "rocks",
+        "water-life",
+        "record-breakers"
+      ],
+      "search_words": [
+        "salt flat",
+        "salt flats",
+        "salar de uyuni",
+        "mirror",
+        "desert",
+        "bolivia"
+      ],
+      "photoAlt": "Blue sky and white clouds reflect on shallow water over a white salt flat",
+      "photoFocus": "50% 50%"
     }
   ]
 }

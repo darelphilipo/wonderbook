@@ -145,6 +145,9 @@ const PREFERRED_FILES = {
   antarctica: 'Fryxellsee Opt.jpg',
   'galapagos-islands': 'Galapagos (47395199751).jpg',
   'zombie-ant-fungi': 'Ophiocordyceps unilateralis - Denis Zabin - 407452035.jpeg',
+  quicksand: 'Quicksand in Courthouse Wash (9737357112).jpg',
+  'rogue-waves': 'Wea03621 - Flickr - NOAA Photo Library.jpg',
+  'salt-flats': 'Salar de Uyuni-5 (53641294827).jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2196,6 +2199,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Casent0901895 p 1 high.jpg',
       alt: 'A close-up shows dark carpenter ants with fuzzy gray hair on pale wood',
       caption: 'Carpenter ants, the fungus host',
+    },
+  ],
+  quicksand: [
+    {
+      fileTitle: 'Kangerlussuaq-quicksands-greenland.jpg',
+      alt: 'Wide sand flats and pale blue water spread below green hills in Greenland',
+      caption: 'Sand flats at a Greenland estuary',
+    },
+    {
+      fileTitle: 'Treibsand auf Spiekeroog.jpg',
+      alt: 'Dark storm clouds hang over a wet beach and a shallow pool of water',
+      caption: 'Tidal sand flats under storm clouds on Spiekeroog',
+    },
+  ],
+  'rogue-waves': [
+    {
+      fileTitle: 'Ship1175 - Flickr - NOAA Photo Library.jpg',
+      alt: 'A tall blue wave rolls past the stern of a research ship in the open ocean',
+      caption: 'A large wave behind the NOAA ship Delaware II',
+    },
+    {
+      fileTitle: 'Wea00800,1.jpg',
+      alt: 'A black and white photo shows a huge wave beside a merchant ship at sea',
+      caption: 'A towering wave beside a merchant ship in the Bay of Biscay',
+    },
+  ],
+  'salt-flats': [
+    {
+      fileTitle: 'Piles of Salt Salar de Uyuni Bolivia Luca Galuzzi 2006 a.jpg',
+      alt: 'Conical piles of white salt sit in shallow water on a wide flat plain',
+      caption: 'Salt piles drying on the Salar de Uyuni',
+    },
+    {
+      fileTitle: 'Reflection on the Salar de Uyuni, bolivia.jpg',
+      alt: 'A white off-road car stands on a mirror-like salt flat under a pastel sky',
+      caption: 'A car reflects on the flooded salt flat at sunset',
     },
   ],
 };

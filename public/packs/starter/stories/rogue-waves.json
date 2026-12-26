@@ -1,0 +1,94 @@
+{
+  "habitat": "Open oceans, large seas and some big lakes",
+  "chunk_headings": [
+    "A giant wave",
+    "How waves grow",
+    "Proof at sea"
+  ],
+  "body": "A rogue wave is an unusually huge ocean wave. It rises far higher than the waves around it. Most waves roll in steady rows. A rogue wave pops up all at once. Then it can fade away again.\n\nHow do rogue waves form? Strong winds and fast currents can push waves into each other. When waves meet, they can add their height together. Sometimes energy from nearby waves flows into one wave and makes it grow. Scientists are still learning all the ways this works.\n\nFor a long time, sailors told stories about giant waves. Many people did not believe them. Then, in 1995, a laser on a North Sea platform measured a wave 25.6 meters tall. Now scientists know rogue waves are real. They study them with ships, buoys and satellites. Better warning tools could help ships stay safe.",
+  "scholarBody": "Rogue waves are large, unpredictable surface waves that appear on open oceans and large seas. Scientists define a rogue wave as one whose height is more than twice the significant wave height around it. Significant wave height is the average height of the tallest third of the waves in a given area. Rogue waves are not tsunamis. A tsunami is a long wave caused by a huge movement of water, often after an earthquake. In deep water, a tsunami can pass almost unnoticed, while a rogue wave forms far out at sea and rises steeply above its neighbors.\n\nScientists once thought such giant waves were only sailor stories. That changed on 1 January 1995, when the Draupner platform in the North Sea recorded a wave with a maximum height of 25.6 meters and a peak elevation of 18.5 meters. The surrounding significant wave height was about 12 meters. Instruments called wave recorders and satellites have since found many more. In 2000, the research ship RRS Discovery measured waves up to 29.1 meters west of Scotland. In 2004, European Space Agency satellites found ten waves of 25 meters or more in just three weeks.\n\nRogue waves can form when winds and currents make waves travel at different speeds and merge. Other times, energy moves between nearby waves and focuses into a single giant crest. The Draupner wave may have formed where waves from different directions met. In 2020, a buoy off Ucluelet, Canada, recorded a 17.6 meter wave among waves about 6 meters high. Research on rogue waves continues, because their exact causes are not yet fully understood. Scientists now use buoys, radar and computer models to learn when and where these rare waves may appear.",
+  "facts": [
+    "A rogue wave is much taller than the waves around it.",
+    "Winds and currents can make waves join into a single huge wave.",
+    "In 1995, a North Sea platform measured a huge rogue wave."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A giant wave far taller than its neighbors"
+    },
+    {
+      "label": "Where it forms",
+      "value": "Open oceans, large seas and big lakes"
+    },
+    {
+      "label": "First big measurement",
+      "value": "25.6 meters at Draupner in 1995"
+    },
+    {
+      "label": "How it differs",
+      "value": "Not a tsunami, which is a long wave"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Rogue wave",
+      "meaning": "A rogue wave is a giant, sudden wave far taller than the waves around it."
+    },
+    {
+      "word": "Tsunami",
+      "meaning": "A tsunami is a long wave often caused by an earthquake or a big movement of water."
+    },
+    {
+      "word": "Crest",
+      "meaning": "A crest is the top part of a wave."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes a wave a rogue wave?",
+      "choices": [
+        "It is taller than a tsunami",
+        "It is much taller than nearby waves",
+        "It is made of white foam"
+      ],
+      "answer": 1,
+      "because": "Scientists define it as more than twice the significant wave height around it."
+    },
+    {
+      "prompt": "How is a rogue wave different from a tsunami?",
+      "choices": [
+        "A tsunami is a long wave",
+        "A tsunami is always small",
+        "A tsunami is made of ice"
+      ],
+      "answer": 0,
+      "because": "Tsunamis are often caused by earthquakes and can pass almost unseen in deep water."
+    },
+    {
+      "prompt": "How tall was the Draupner wave recorded in 1995?",
+      "choices": [
+        "1 meter",
+        "10 meters",
+        "25.6 meters"
+      ],
+      "answer": 2,
+      "because": "A laser sensor under the North Sea platform measured it during a storm."
+    }
+  ],
+  "size_it_up": "The 29.1 meter waves recorded in 2000 were as tall as a ten-floor building.",
+  "weird_but_true": "The famous Great Wave painting by Hokusai may show a rogue wave, not a tsunami.",
+  "mystery": "Scientists are still learning how rogue waves form. Winds and currents play a part, but they do not yet know why some waves grow so huge.",
+  "more_photos": [
+    {
+      "file": "rogue-waves-2.webp",
+      "alt": "A tall blue wave rolls past the stern of a research ship in the open ocean",
+      "caption": "A large wave behind the NOAA ship Delaware II"
+    },
+    {
+      "file": "rogue-waves-3.webp",
+      "alt": "A black and white photo shows a huge wave beside a merchant ship at sea",
+      "caption": "A towering wave beside a merchant ship in the Bay of Biscay"
+    }
+  ]
+}

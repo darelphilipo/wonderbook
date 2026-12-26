@@ -1,13 +1,34 @@
-# WonderBook Last Run Digest — Run #451
-- **Timestamp (UTC):** 2026-12-26T17:06:05.929Z
-- **Outcome:** `main` | **Duration:** 174s | **Exit:** 0
+# WonderBook Last Run Digest — Run #452
+- **Timestamp (UTC):** 2026-12-26T17:54:33.259Z
+- **Outcome:** `main` | **Duration:** 1270s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-D .autopilot/regression-failures.md
- M .autopilot/state.json
+M .autopilot/state.json
+ M CONTEXT.md
  M TASKS.md
- M e2e/explore.spec.ts
+ M content/manifest.json
+ M content/review/starter-photos.html
+ M content/shipped-ids.json
+ M public/media/articles/attribution.json
+ M public/packs/starter/articles.json
+ M public/packs/starter/index.json
+ M public/packs/starter/search-explorer.json
+ M public/packs/starter/search-scholar.json
+ M scripts/pick-starter-photos.mjs
+?? public/media/articles/quicksand-2-thumb.webp
+?? public/media/articles/quicksand-2.webp
+?? public/media/articles/quicksand-3-thumb.webp
+?? public/media/articles/quicksand-3.webp
+?? public/media/articles/quicksand-thumb.webp
+?? public/media/articles/quicksand.webp
+?? public/media/articles/rogue-waves-2-thumb.webp
+?? public/media/articles/rogue-waves-2.webp
+?? public/media/articles/rogue-waves-3-thumb.webp
+?? public/media/articles/rogue-waves-3.webp
+?? public/media/articles/rogue-waves-thumb.webp
+?? public/media/articles/rogue-waves.webp
+?? public/media/articles/salt-flats-2-thumb.webp
 ```

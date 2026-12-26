@@ -3909,5 +3909,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Casent0901895_p_1_high.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/quicksand.webp",
+    "article": "quicksand",
+    "title": "Quicksand in Courthouse Wash (9737357112).jpg",
+    "author": "Arches National Park",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Quicksand_in_Courthouse_Wash_(9737357112).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/quicksand-2.webp",
+    "article": "quicksand",
+    "title": "Kangerlussuaq-quicksands-greenland.jpg",
+    "author": "Algkalv ( talk )",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Kangerlussuaq-quicksands-greenland.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/quicksand-3.webp",
+    "article": "quicksand",
+    "title": "Treibsand auf Spiekeroog.jpg",
+    "author": "Stephan Sprinz",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Treibsand_auf_Spiekeroog.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rogue-waves.webp",
+    "article": "rogue-waves",
+    "title": "Wea03621 - Flickr - NOAA Photo Library.jpg",
+    "author": "Captain Roger Wilson, Greenland, New Hampshire.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Wea03621_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rogue-waves-2.webp",
+    "article": "rogue-waves",
+    "title": "Ship1175 - Flickr - NOAA Photo Library.jpg",
+    "author": "Credit: Personnel of NOAA Ship DELAWARE II .",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Ship1175_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rogue-waves-3.webp",
+    "article": "rogue-waves",
+    "title": "Wea00800,1.jpg",
+    "author": "NOAA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Wea00800,1.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/salt-flats.webp",
+    "article": "salt-flats",
+    "title": "Salar de Uyuni-5 (53641294827).jpg",
+    "author": "Otávio Nogueira from Fortaleza, BR",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salar_de_Uyuni-5_(53641294827).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/salt-flats-2.webp",
+    "article": "salt-flats",
+    "title": "Piles of Salt Salar de Uyuni Bolivia Luca Galuzzi 2006 a.jpg",
+    "author": "Luca Galuzzi ( Lucag ), edit by Trialsanderrors",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/salt-flats-3.webp",
+    "article": "salt-flats",
+    "title": "Reflection on the Salar de Uyuni, bolivia.jpg",
+    "author": "Christopher Crouzet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reflection_on_the_Salar_de_Uyuni,_bolivia.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

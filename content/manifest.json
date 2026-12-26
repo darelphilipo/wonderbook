@@ -3544,6 +3544,89 @@
         "survivors",
         "strange-bodies"
       ]
+    },
+    {
+      "id": "quicksand",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Quicksand",
+      "en_wiki": "Quicksand",
+      "simple_wiki": "Quicksand",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "quicksand warning beach",
+      "has_existing_photo": false,
+      "related_ids": [
+        "inside-the-earth",
+        "planet-earth",
+        "tsunamis",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what quicksand is, why it turns soft when pressed, why a person floats, how slow movement and floating help you get out, where it is found and the 2005 salt finding. No drowning panic, no injuries and no people in danger.",
+      "tags": [
+        "rocks",
+        "water-life",
+        "ocean"
+      ]
+    },
+    {
+      "id": "rogue-waves",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Rogue Waves",
+      "en_wiki": "Rogue wave",
+      "simple_wiki": "Rogue wave",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "huge ocean wave ship",
+      "has_existing_photo": false,
+      "related_ids": [
+        "tsunamis",
+        "hurricanes",
+        "planet-earth",
+        "mariana-trench"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a rogue wave is, how winds and currents can merge waves, how rogue waves differ from tsunamis, the Draupner 1995 measurement, modern research and safety at sea. No deaths, lost ships, injuries or scary disaster details.",
+      "tags": [
+        "ocean",
+        "weather",
+        "storms",
+        "explorers"
+      ]
+    },
+    {
+      "id": "salt-flats",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Salt Flats",
+      "en_wiki": "Salt pan (geology)",
+      "simple_wiki": "Salt pan",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Salar de Uyuni reflection",
+      "has_existing_photo": false,
+      "related_ids": [
+        "sahara-desert",
+        "crystals",
+        "planet-earth",
+        "amazon-rainforest"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what salt flats are, how evaporation leaves salt behind, the Salar de Uyuni and its rain mirror, flamingos, cacti, salt blocks, satellite calibration and other examples like Bonneville and Etosha. No accidents, deaths, lithium politics or unsafe travel details.",
+      "tags": [
+        "deserts",
+        "rocks",
+        "water-life",
+        "record-breakers"
+      ]
     }
   ],
   "planned_expansion_packs": [

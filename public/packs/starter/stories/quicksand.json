@@ -1,0 +1,93 @@
+{
+  "habitat": "Near rivers, lakes, marshes and coasts",
+  "chunk_headings": [
+    "What is quicksand?",
+    "Why you float",
+    "How to get out"
+  ],
+  "body": "Quicksand is a soft mixture of sand and water. It can also hold tiny bits of soil called silt or clay. When it sits still, it looks firm and solid. But when you step on it, the sand and water pull apart. Then the wet sand turns soft and loose and acts like a thick liquid.\n\nCan a person sink all the way down? No! Your body is much lighter than the wet sand, so you always float near the top instead. Most people only sink to about their waist because the wet sand holds very tight. Pulling a leg out can be difficult.\n\nDo not jerk your legs when you are stuck. Move very slowly to let water back in, and lean back to float on your back. You can also roll slowly to free your legs. Quicksand is found near rivers, lakes, marshes and coasts. It is only wet, loose ground, not a trap.",
+  "scholarBody": "Quicksand is a mixture of fine grains and water, and the grains can be sand, silt or clay. It forms where water moves up through loose sand and loosens it. This often happens beside rivers, lakes, marshes and coasts. The surface often looks firm enough to hold leaves. This makes it difficult to tell quicksand apart from the ground around it.\n\nQuicksand acts like a special kind of fluid. When it is undisturbed, it can feel like a gel. But a small change in stress, less than 1 percent, makes it flow like a liquid. A person stepping onto it sinks until the body floats. This happens because quicksand has a density of about 2 grams per cubic centimeter. A human body is only about 1 gram per cubic centimeter. So sinking past the waist is impossible.\n\nGetting out takes slow, steady motion, because moving the legs slowly lets more water mix in. Lying back and floating also helps. Pulling a foot at 1 centimeter per second takes as much force as lifting a medium-sized car. In 2005, scientists found that salt makes quicksand grip even better. It is found inland along riverbanks and lakes, and by the sea. Morecambe Bay is a wide, shallow bay with quicksand and fast tides. Staying on marked paths is the safest way to explore.",
+  "facts": [
+    "Quicksand is wet sand that gets loose and soft when you step on it.",
+    "You cannot sink all the way in quicksand because your body floats.",
+    "Moving slowly and leaning back helps you get out of quicksand."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "Sand mixed with water"
+    },
+    {
+      "label": "Found near",
+      "value": "Rivers, lakes, marshes and coasts"
+    },
+    {
+      "label": "Why you float",
+      "value": "Your body is lighter than wet sand"
+    },
+    {
+      "label": "Best way out",
+      "value": "Move slowly and float on your back"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Quicksand",
+      "meaning": "Quicksand is wet sand or soil that turns soft and loose when you step on it."
+    },
+    {
+      "word": "Silt",
+      "meaning": "Silt is tiny bits of rock and soil that are smaller than sand."
+    },
+    {
+      "word": "Density",
+      "meaning": "Density is how much weight something has for its size."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What happens when you step on quicksand?",
+      "choices": [
+        "It turns soft and loose",
+        "It turns into hard rock",
+        "It turns into dry dust"
+      ],
+      "answer": 0,
+      "because": "The water and sand pull apart, so the wet ground acts like a thick liquid."
+    },
+    {
+      "prompt": "Why can you not sink all the way in quicksand?",
+      "choices": [
+        "You hold your breath",
+        "The sand pushes you up",
+        "Your body is lighter than it"
+      ],
+      "answer": 2,
+      "because": "Its wet mix is much heavier than your body, so you float near the top."
+    },
+    {
+      "prompt": "What should you do to get out of quicksand?",
+      "choices": [
+        "Kick your legs very fast",
+        "Move slowly and float back",
+        "Stand still and wait quietly"
+      ],
+      "answer": 1,
+      "because": "Slow motion lets water flow back in and loosens the grip around your legs."
+    }
+  ],
+  "size_it_up": "Pulling one foot out slowly can take as much force as lifting a medium-sized car.",
+  "weird_but_true": "In 2005, scientists found that salt makes quicksand grip even harder.",
+  "more_photos": [
+    {
+      "file": "quicksand-2.webp",
+      "alt": "Wide sand flats and pale blue water spread below green hills in Greenland",
+      "caption": "Sand flats at a Greenland estuary"
+    },
+    {
+      "file": "quicksand-3.webp",
+      "alt": "Dark storm clouds hang over a wet beach and a shallow pool of water",
+      "caption": "Tidal sand flats under storm clouds on Spiekeroog"
+    }
+  ]
+}

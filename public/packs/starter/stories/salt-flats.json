@@ -1,0 +1,93 @@
+{
+  "habitat": "In dry deserts, like the Salar de Uyuni in Bolivia",
+  "chunk_headings": [
+    "Salt flat basics",
+    "Mirror after rain",
+    "Life on the flats"
+  ],
+  "body": "A salt flat is a wide, flat stretch of white salt. It forms in dry places where a lake once stood. Over thousands of years, the lake water slowly dried up. It left behind a thick crust of salt and other minerals. The crust can be many meters deep.\n\nThe Salar de Uyuni in Bolivia is the largest salt flat in the world. It is bigger than 10,000 square kilometers. After rain, a thin layer of water covers the flat. The water becomes as smooth as glass. Then the sky and clouds shine on the surface like a giant mirror. It is 129 kilometers across.\n\nSalt flats are not empty. Flamingos gather there to feed and raise their young. Rows of tall cacti grow on rocky islands. People also cut salt blocks from the crust. Some buildings are even built from salt blocks. Scientists use the flat white ground to check cameras on satellites high above Earth.",
+  "scholarBody": "Salt flats, also called salt pans, are wide stretches of ground covered by salt and other minerals. They usually form in deserts where a lake or pond slowly dries up. Sunlight heats the shallow water until it evaporates, leaving minerals behind. Over thousands of years, these minerals build into a hard crust. Some salt flats, such as the Salar de Uyuni in Bolivia, cover thousands of square kilometers. The salt crust there is about 8 meters thick and lies 3,656 meters above sea level. Beneath the hard crust lies a pool of salty water called brine.\n\nSalar de Uyuni is the largest salt flat on Earth. It covers about 10,582 square kilometers in southwestern Bolivia, high in the Andes Mountains. When rain falls, a thin layer of water spreads over the flat. Because the ground is so level, the water stays calm and reflects the sky like a mirror 129 kilometers across. The flat is almost perfectly level, with less than 1 meter of height change across its whole area. That flat white surface and the clear desert sky are ideal for calibrating satellites. These satellites study Earth from space.\n\nSalt flats are full of surprising life and uses. Each November, Chilean, Andean and James's flamingos gather to breed and feed on tiny brine shrimp. Giant cacti grow on rocky islands such as Incahuasi Island. People cut blocks of salt from the crust for cooking and for building, and some hotels are made almost entirely from salt blocks. Other famous salt flats include the Bonneville Salt Flats in Utah and the Etosha pan in Namibia. The Rann of Kutch in India is another salt marsh that turns into a salt pan in the dry season. The Salar de Uyuni holds an estimated 10 billion tons of salt.",
+  "facts": [
+    "A salt flat is a wide, flat area covered with white salt.",
+    "After rain, the Salar de Uyuni can reflect the sky like a giant mirror.",
+    "Flamingos and tall cacti live around the Salar de Uyuni."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A wide, flat crust of salt in a desert"
+    },
+    {
+      "label": "Largest",
+      "value": "Salar de Uyuni in Bolivia"
+    },
+    {
+      "label": "Size",
+      "value": "About 10,582 square kilometers"
+    },
+    {
+      "label": "Mirror",
+      "value": "129 kilometers across after rain"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Salt flat",
+      "meaning": "A salt flat is a wide, flat area of salt left when a lake dries up."
+    },
+    {
+      "word": "Evaporate",
+      "meaning": "To evaporate means to dry up and turn from liquid into vapor."
+    },
+    {
+      "word": "Brine",
+      "meaning": "Brine is very salty water found under the crust of a salt flat."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "How does a salt flat form?",
+      "choices": [
+        "A lake dries up and leaves salt",
+        "A glacier melts and freezes",
+        "A volcano shoots out salt"
+      ],
+      "answer": 0,
+      "because": "Sunlight heats shallow water until it evaporates and leaves minerals behind."
+    },
+    {
+      "prompt": "What appears on the Salar de Uyuni after rain?",
+      "choices": [
+        "Thick green grass",
+        "A giant mirror of water",
+        "A deep blue ocean"
+      ],
+      "answer": 1,
+      "because": "A thin layer of calm water reflects the sky and clouds like glass."
+    },
+    {
+      "prompt": "Which birds gather at the Salar de Uyuni to breed?",
+      "choices": [
+        "Penguins",
+        "Parrots",
+        "Flamingos"
+      ],
+      "answer": 2,
+      "because": "Each November, Chilean, Andean and James's flamingos feed on tiny brine shrimp there."
+    }
+  ],
+  "size_it_up": "The Salar de Uyuni is about 100 times bigger than the Bonneville Salt Flats.",
+  "weird_but_true": "Some hotels near the Salar de Uyuni have walls, roofs and furniture made from salt blocks.",
+  "more_photos": [
+    {
+      "file": "salt-flats-2.webp",
+      "alt": "Conical piles of white salt sit in shallow water on a wide flat plain",
+      "caption": "Salt piles drying on the Salar de Uyuni"
+    },
+    {
+      "file": "salt-flats-3.webp",
+      "alt": "A white off-road car stands on a mirror-like salt flat under a pastel sky",
+      "caption": "A car reflects on the flooded salt flat at sunset"
+    }
+  ]
+}
