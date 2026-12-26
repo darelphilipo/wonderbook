@@ -1,13 +1,3 @@
-blue-whale
-emperor-penguin
-cheetah
-great-white-shark
-axolotl
-platypus
-pangolin
-giant-squid
-mimic-octopus
-narwhal
 firefly-glow
 jumping-spider
 saturn-rings

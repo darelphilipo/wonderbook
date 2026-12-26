@@ -44,7 +44,7 @@
         "A hard claw"
       ],
       "answer": 0,
-      "because": "The tusk is really a long canine tooth."
+      "because": "It is a long spiraled tooth that sticks out of the upper jaw of males."
     },
     {
       "prompt": "How deep can a narwhal dive?",
@@ -64,7 +64,7 @@
         "In deep freshwater lakes"
       ],
       "answer": 1,
-      "because": "Narwhals live in the cold Arctic Ocean."
+      "because": "They swim in icy waters around Greenland, Canada and Russia."
     }
   ],
   "size_it_up": "A narwhal can grow 3.5 meters long, a bit shorter than a car.",

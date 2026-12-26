@@ -9,8 +9,8 @@
   "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone. Its dark gray back and white underside are called countershading. It can roll its eyes backward into its skull to protect them from damage when it bites.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in oceans around the world, mostly in warm waters near the coast. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Special pits called ampullae of Lorenzini detect weak electric fields and help the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more. They are usually solitary. Their strong sense of smell also helps them find food.",
   "facts": [
     "A great white shark can grow up to 6.4 meters long.",
-    "It has about 300 teeth in many rows.",
-    "A great white shark can swim faster than 56 kilometers per hour."
+    "A great white shark's skeleton is made of cartilage, not bone.",
+    "A great white shark can live 70 years or more."
   ],
   "at_a_glance": [
     {
@@ -44,7 +44,7 @@
         "About 300"
       ],
       "answer": 2,
-      "because": "A great white shark has about 300 teeth."
+      "because": "Its front teeth grab food, and new teeth move forward when old ones fall out."
     },
     {
       "prompt": "What is a great white shark skeleton made of?",
@@ -64,7 +64,7 @@
         "About 20 kilometers per hour"
       ],
       "answer": 1,
-      "because": "Great white sharks can swim faster than 56 kilometers per hour."
+      "because": "It can only swim that fast for a short time."
     }
   ],
   "size_it_up": "A great white shark is about as long as half a school bus.",

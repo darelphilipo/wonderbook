@@ -19,9 +19,9 @@
       "body": "The blue whale is the biggest animal that has ever lived on Earth. One blue whale was about 30 meters long. That is about two and a half school buses in a row. Its huge body is long and slim, with a blue-gray back and a lighter belly.\n\nBlue whales eat mostly krill. Krill are tiny shrimp-like animals that swim in huge swarms. A blue whale takes in a mouthful of water and pushes it out through baleen. Baleen is a brushy filter in its mouth. The krill stay behind, and the whale swallows them.\n\nBlue whales also make low songs that travel far under the water. People hunted these whales for many years. In 1966, countries agreed to stop, and the whales slowly began to come back. Blue whales are still endangered, so people watch over them.",
       "scholarBody": "The blue whale is a baleen whale and the largest animal known to have existed. The biggest confirmed blue whales reach about 29.9 to 30.5 meters and can weigh as much as 190 to 200 tonnes. Its long, slender body is grayish-blue above and paler below, and it lives in every ocean. Blue whales are filter feeders. They swim with their mouths open, then push water out through baleen plates so that krill stay inside.\n\nKrill are inch-long, shrimp-like crustaceans that gather in huge swarms. In the Antarctic summer these swarms can be so thick that the water looks orange. A blue whale feeds mostly on krill and can eat several tons in a single day. It usually swims alone or in small groups, though mothers stay close to their calves.\n\nBlue whales make very low sounds, about 8 to 25 Hz. People can barely hear these calls, but they travel a long way through the ocean. Whalers hunted blue whales until the International Whaling Commission banned the practice in 1966. The species is still listed as endangered as of 2018, and ship strikes, pollution and ocean noise remain threats. Their numbers are still small compared with the past.",
       "facts": [
-        "A blue whale can grow about 30 meters long.",
+        "A blue whale's heart can weigh 180 kilograms.",
         "Blue whales were protected from hunting in 1966.",
-        "A blue whale eats mostly tiny krill."
+        "A blue whale calf gains about 90 kilograms every day."
       ],
       "at_a_glance": [
         {
@@ -65,7 +65,7 @@
             "About 300 meters"
           ],
           "answer": 0,
-          "because": "One blue whale was about 30 meters long."
+          "because": "A blue whale can be as long as two and a half school buses in a row."
         },
         {
           "prompt": "When did countries agree to stop hunting blue whales?",
@@ -75,7 +75,7 @@
             "1966"
           ],
           "answer": 2,
-          "because": "In 1966, countries agreed to stop hunting blue whales."
+          "because": "After 1966, blue whales slowly began to come back."
         }
       ],
       "size_it_up": "A blue whale is about as long as two and a half school buses parked in a row.",
@@ -198,7 +198,7 @@
             "Only small fish"
           ],
           "answer": 0,
-          "because": "They eat fish, krill and squid."
+          "because": "They dive deep to catch fish, krill and squid."
         }
       ],
       "size_it_up": "An emperor penguin is about as tall as a six-year-old kid.",
@@ -263,8 +263,8 @@
       "body": "The cheetah is the fastest land animal. It can run up to 104 kilometers per hour. It can go from 0 to 100 kilometers per hour in about 3 seconds. Its long thin legs and light body are built for speed.\n\nA cheetah has a long spotted tail that works like a rudder. Its tail swings out and helps it stay steady when it turns. It can only sprint for a short time. So it must get close to its food before it starts to run.\n\nCheetahs live in the savannas of Africa, and a few live in Iran. They are active during the day. A mother has about 3 or 4 cubs. She teaches them to hunt for about 20 months before they leave her.",
       "scholarBody": "The cheetah is the fastest land animal, able to run at 93 to 104 km/h for short bursts. Its light, slim body, long legs and flexible spine let it cover a lot of ground with each stride. A long spotted tail acts like a rudder, helping the animal change direction at top speed. Adults stand 67 to 94 cm at the shoulder and weigh 21 to 65 kg. Cheetahs cannot pull their claws all the way back, which gives them extra grip on the ground.\n\nCheetahs live in small groups across Africa, with a small number in central Iran. They are active during the day and often hunt near dawn or dusk. A cheetah stalks close to its prey, then charges and trips it during the chase. Most of their food is small or medium-sized, such as impala and springbok.\n\nAfter a pregnancy of about three months, a female gives birth to three or four cubs. The cubs are weak and easy prey for lions and hyenas, so their mother hides them and moves them often. They stay with her for about 20 months while they learn to hunt. Cheetahs have very low genetic variety, which may make it harder for them to adapt to change.",
       "facts": [
-        "A cheetah can go from 0 to 100 kilometers per hour in about 3 seconds.",
-        "Cheetahs live in the savannas of Africa.",
+        "Wild cheetahs usually live about 10 to 15 years.",
+        "Cheetah cubs open their eyes 4 to 11 days after birth.",
         "A cheetah has black tear lines on its face."
       ],
       "at_a_glance": [
@@ -299,7 +299,7 @@
             "Up to 20 kilometers per hour"
           ],
           "answer": 0,
-          "because": "A cheetah can run up to 104 kilometers per hour."
+          "because": "Its long thin legs and light body are built for speed."
         },
         {
           "prompt": "What helps a cheetah steer when it runs?",
@@ -319,7 +319,7 @@
             "Only 1"
           ],
           "answer": 1,
-          "because": "A mother has about 3 or 4 cubs."
+          "because": "She teaches them to hunt for about 20 months before they leave her."
         }
       ],
       "size_it_up": "A cheetah can run as fast as a car on a highway.",
@@ -507,8 +507,8 @@
       "scholarBody": "The great white shark is a large mackerel shark and the world's largest living predatory fish. Adults can reach 6.4 meters and weigh up to 3,324 kg. Its skeleton is made of cartilage instead of bone. Its dark gray back and white underside are called countershading. It can roll its eyes backward into its skull to protect them from damage when it bites.\n\nA great white shark has about 300 triangular, serrated teeth in several rows. When a tooth breaks or falls out, a new one moves forward from the rows behind. The shark's liver can be as much as 24 percent of its body weight, storing energy and helping it float. It is partly warm-blooded, so it can stay active in cold water.\n\nWhite sharks live in oceans around the world, mostly in warm waters near the coast. They can swim faster than 56 km/h in short bursts and travel long distances across open water. Special pits called ampullae of Lorenzini detect weak electric fields and help the shark find hidden prey. Great whites mature at about 15 years and may live 70 years or more. They are usually solitary. Their strong sense of smell also helps them find food.",
       "facts": [
         "A great white shark can grow up to 6.4 meters long.",
-        "It has about 300 teeth in many rows.",
-        "A great white shark can swim faster than 56 kilometers per hour."
+        "A great white shark's skeleton is made of cartilage, not bone.",
+        "A great white shark can live 70 years or more."
       ],
       "at_a_glance": [
         {
@@ -542,7 +542,7 @@
             "About 300"
           ],
           "answer": 2,
-          "because": "A great white shark has about 300 teeth."
+          "because": "Its front teeth grab food, and new teeth move forward when old ones fall out."
         },
         {
           "prompt": "What is a great white shark skeleton made of?",
@@ -562,7 +562,7 @@
             "About 20 kilometers per hour"
           ],
           "answer": 1,
-          "because": "Great white sharks can swim faster than 56 kilometers per hour."
+          "because": "It can only swim that fast for a short time."
         }
       ],
       "size_it_up": "A great white shark is about as long as half a school bus.",
@@ -662,7 +662,7 @@
             "Lake Xochimilco"
           ],
           "answer": 2,
-          "because": "Wild axolotls live in Lake Xochimilco in Mexico."
+          "because": "Mexico City has grown, and fish from other places eat the young."
         },
         {
           "prompt": "What feathery body part helps an axolotl breathe?",
@@ -986,9 +986,9 @@
       "body": "The platypus is a small mammal from eastern Australia. It has brown fur, a flat tail, and a rubbery bill like a duck. It also has webbed feet for swimming. The platypus lays eggs instead of giving birth to live babies.\n\nPlatypuses live in rivers and streams. They sleep by day and hunt at night. When they swim, their eyes, ears, and nose close tight. They find food with their bill instead. The bill feels tiny electric signals made by animals in the water. This is called electroreception. It helps them catch worms, small shrimp, and water insects. The platypus steers with its tail and back feet.\n\nA mother platypus digs a long tunnel in the river bank. She builds a nest at the end and lays eggs there. When the babies hatch, they drink milk from their mother's skin. She has no nipples. After four months, the babies no longer need her milk.",
       "scholarBody": "The platypus is a semiaquatic, egg-laying mammal found only in eastern Australia, including Tasmania. Together with four species of echidna, it is one of the five surviving monotremes. These are mammals that lay eggs rather than giving birth to live young. Adults have dense brown waterproof fur, a broad flat tail that stores fat, and a soft bill covered in skin. Males average about 50 cm in length and 1,700 g in weight. Females are smaller at about 43 cm and 900 g.\n\nWhen swimming, a platypus steers with its hind feet and tail while pushing forward with its front feet. Underwater its eyes, ears and nostrils close, so it relies on electrolocation instead. The skin of its bill holds about 40,000 electroreceptors. These detect tiny electric currents made by moving prey. This lets the animal find worms, insect larvae, shrimp and crayfish along muddy river bottoms, even in dark water. Platypuses also use their bill to dig prey from the bottom and store food in cheek pouches.\n\nFemales dig nesting burrows in river banks, sometimes up to 20 m long, and lay two small leathery eggs. After about ten days, the young hatch and feed on milk that comes from pores in the mother's skin, since platypuses have no nipples. The babies stay in the burrow for around four months. The species is classified as near threatened. Scientists warn that droughts, pollution and land clearing could make its situation worse.",
       "facts": [
-        "A platypus is a mammal that lays eggs.",
+        "Milk comes through small pores in a mother platypus's skin.",
         "A male platypus is about 50 centimeters long.",
-        "A platypus can feel tiny electric signals with its bill."
+        "Droughts and pollution put platypuses in danger."
       ],
       "at_a_glance": [
         {
@@ -1108,7 +1108,7 @@
       "scholarBody": "Pangolins are mammals of the order Pholidota and are the only living mammals covered in scales. Eight species are recognized, living in Asia and sub-Saharan Africa. Their large, overlapping scales are made of keratin, the same material found in fingernails and claws. The scales are soft at birth. They harden within days. When threatened, a pangolin curls into a ball. It tucks its face beneath its tail and turns its sharp scales outward like armor.\n\nPangolins are mostly nocturnal and feed almost entirely on ants and termites. Their sense of smell is strong, but their eyesight is poor. They use powerful front claws to break into insect mounds. Their sticky tongue can stretch up to 40 cm to collect prey. Some tree-dwelling species have prehensile tails that help them hang from branches. Pangolins sometimes stand and walk on their hind legs. Their heavy tail helps keep them balanced. They are also very good swimmers.\n\nAll eight pangolin species are threatened, and three are critically endangered. They are among the most trafficked wild mammals. People want their scales and meat. Their forest habitats are also being cut down for timber. Conservation groups work to stop illegal trade and protect pangolins in the wild.",
       "facts": [
         "A pangolin's scales are made of keratin.",
-        "A pangolin can stick out its tongue up to 40 centimeters.",
+        "A baby pangolin rides on its mother's back.",
         "Pangolins curl into a ball to stay safe."
       ],
       "at_a_glance": [
@@ -1229,8 +1229,8 @@
       "body": "The giant squid is a real animal that lives in the deep, cold ocean. It has a long body called a mantle, eight arms and two long tentacles. A giant squid can grow up to 13 meters long. That is longer than a school bus. Its arms are lined with suckers.\n\nThe giant squid catches food in the dark water. It uses its two long tentacles to grab deep-sea fish and other squid. Then it pulls the food to its strong beak. The squid uses a tongue with tiny teeth to cut its food into small pieces.\n\nFor a long time, no one had seen a live giant squid. People only found giant squid that had washed up on shore or been caught in fishing nets. Then, in 2004, a team from Japan took the first photos of a live giant squid. It was in its deep home. They used a camera on a long line.",
       "scholarBody": "The giant squid, Architeuthis dux, is a deep-ocean squid that can reach a remarkable size. Estimates put the maximum total length at about 13 meters for females and 10 meters for males. That is measured from the rear fins to the tips of the two long tentacles. Its mantle, the main part of its body, is about 2 meters long. Like other squid, it has eight arms and two feeding tentacles, plus a powerful beak shaped like a parrot's. Sharp rings of chitin line the suckers on its arms.\n\nThe giant squid lives in the deep ocean around the world, usually near continental and island slopes. Scientists have found its remains in the stomachs of sperm whales, which dive deep to hunt it. The squid catches deep-sea fish and other squid with its two long tentacles. It then draws the prey toward its beak and shreds it with a tongue covered in small, file-like teeth. Like many squid, it moves by jet propulsion: it pulls water into its mantle and pushes it out through a siphon.\n\nFor centuries, sailors told stories about giant squid, and the animals may have inspired the legend of the kraken. Until 2004, no one had officially seen a live giant squid. On 30 September 2004, Japanese researchers took the first images of a live giant squid in its natural habitat. They used a baited line and a camera at a depth of 900 meters. The squid grabbed the lure with a tentacle and stayed near it for hours. In 2013, scientists reported that DNA from giant squid around the world is so similar that there is probably only one species. Much about their reproduction is still a mystery.",
       "facts": [
-        "A giant squid can grow up to 13 meters long.",
-        "It has eight arms and two long tentacles.",
+        "A giant squid can weigh up to 275 kilograms.",
+        "A giant squid has dark ink inside its body.",
         "In 2004, scientists took the first photos of a live giant squid in the deep sea."
       ],
       "at_a_glance": [
@@ -1265,7 +1265,7 @@
             "About 30 meters"
           ],
           "answer": 1,
-          "because": "A giant squid can grow up to about 13 meters long."
+          "because": "It can grow longer than a school bus."
         },
         {
           "prompt": "Where does a giant squid live?",
@@ -1275,7 +1275,7 @@
             "On sandy beaches"
           ],
           "answer": 0,
-          "because": "Giant squid live in the deep, cold ocean."
+          "because": "They live in the cold, dark water and catch food there."
         },
         {
           "prompt": "What did Japanese scientists do in 2004?",
@@ -1351,7 +1351,7 @@
       "scholarBody": "The mimic octopus is a species of octopus from the Indo-Pacific region. It grows to about 60 cm long, including its arms. Its body is only about as wide as a pencil at its widest point. It was first found off the coast of Sulawesi, Indonesia, in 1998. People have since seen it from the Red Sea to New Caledonia. It lives in shallow water less than 15 meters deep.\n\nMost octopuses hide in reefs. The mimic octopus likes muddy river mouths and sandy estuaries instead. It pushes water through its funnel to glide above the sand. It looks for small fish, crabs, worms and other crustaceans. It can imitate many animals, such as flatfish, sea snakes, lionfish, jellyfish, sponges and tube worms. It changes its shape and the way it swims to copy each one. In a 2008 study, one octopus copied a flatfish nearly 500 times over five days.\n\nThe mimic octopus can control its skin in amazing ways. Its skin is quite reflective. Because it lives in shallow, murky water, its disguises may help it hide from predators and sneak up on prey. For example, one octopus was bothered by damselfish. It made itself look like a banded sea snake, which eats damselfish. Scientists think the octopus may pick a disguise to fit the situation. They are still studying this behavior. Octopuses have big brains for invertebrates. Their brains have about 300 million neurons, and their arms have 50 million.",
       "facts": [
         "A mimic octopus can grow about 60 centimeters long.",
-        "It was first discovered off the coast of Indonesia in 1998.",
+        "A mimic octopus can also pretend to be a sponge or a tube worm.",
         "It can copy the shape of a flatfish, a sea snake or a jellyfish."
       ],
       "at_a_glance": [
@@ -1406,7 +1406,7 @@
             "Solid black with red spots"
           ],
           "answer": 0,
-          "because": "It is light brown with white stripes or spots."
+          "because": "It is light brown, and it can switch its disguise when danger comes near."
         }
       ],
       "size_it_up": "A mimic octopus can be 60 centimeters long, about as long as 2 rulers laid end to end.",
@@ -1506,7 +1506,7 @@
             "A hard claw"
           ],
           "answer": 0,
-          "because": "The tusk is really a long canine tooth."
+          "because": "It is a long spiraled tooth that sticks out of the upper jaw of males."
         },
         {
           "prompt": "How deep can a narwhal dive?",
@@ -1526,7 +1526,7 @@
             "In deep freshwater lakes"
           ],
           "answer": 1,
-          "because": "Narwhals live in the cold Arctic Ocean."
+          "because": "They swim in icy waters around Greenland, Canada and Russia."
         }
       ],
       "size_it_up": "A narwhal can grow 3.5 meters long, a bit shorter than a car.",
