@@ -81,13 +81,13 @@
   "more_photos": [
     {
       "file": "earthquakes-2.webp",
-      "alt": "A round silver seismometer sits on a striped carpet in a lab",
-      "caption": "A seismometer that records ground shaking"
+      "alt": "A seismograph in an open case holds a roll of wavy paper",
+      "caption": "A seismograph records shaking as wavy lines"
     },
     {
       "file": "earthquakes-3.webp",
-      "alt": "A black and white photo shows a scientist reading wavy earthquake records on a screen",
-      "caption": "A scientist checks earthquake records"
+      "alt": "A person views a reel of film that records signals from many seismometers",
+      "caption": "A person reads earthquake records on film"
     }
   ]
 }

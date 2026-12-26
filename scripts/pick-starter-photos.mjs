@@ -150,6 +150,14 @@ const REJECT_FILE_KEYS = new Map([
   ],
   ['asteroid mining (7680749368).jpg', 'off-topic equipment photo'],
   [
+    'sfearthquake3b.jpg',
+    'burning city with people after the 1906 earthquake, not kid-safe',
+  ],
+  [
+    'shown here may 22, 2013, is an aerial view of homes destroyed by a tornado in moore, okla 130522-f-ie715-379.jpg',
+    'destroyed homes after a tornado, not kid-safe',
+  ],
+  [
     'robin williams (6451555147).jpg',
     'person with a mascot costume, not an emperor penguin',
   ],
@@ -1892,16 +1900,36 @@ export const EXTRA_PICKS = {
   earthquakes: [
     {
       fileTitle: 'Kinemetrics seismograph.jpg',
-      alt: 'A machine draws wavy lines on a roll of white paper',
-      caption: 'A seismograph draws the shaking as wavy lines',
+      alt: 'A seismograph in an open case holds a roll of wavy paper',
+      caption: 'A seismograph records shaking as wavy lines',
     },
     {
       fileTitle: 'Viewing of Develocorder Film.jpg',
       alt: 'A person views a reel of film that records signals from many seismometers',
-      caption: 'A machine that records shaking from many stations',
+      caption: 'A person reads earthquake records on film',
+    },
+  ],
+  tornadoes: [
+    {
+      fileTitle: 'A tornado near Anadarko, Oklahoma, on May 3, 1999.jpg',
+      alt: 'A thin gray funnel cloud reaches from dark storm clouds to a flat field',
+      caption: 'A thin rope tornado over open land',
+    },
+    {
+      fileTitle: 'Punta Gorda waterspout.jpg',
+      alt: 'A white waterspout reaches from dark clouds down to the sea behind trees',
+      caption: 'A waterspout over water near a green park',
     },
   ],
 };
+
+/**
+ * Commons file pages whose author sits outside the machine-readable infobox
+ * (checked by hand on the file page). The license still comes from metadata.
+ */
+const SAVED_AUTHOR_FALLBACKS = new Map([
+  ['kinemetrics seismograph.jpg', 'Yamaguchi先生'],
+]);
 
 /** Extra searches for the first stories, each query aiming at a different view. */
 const EXTRA_MEDIA_QUERIES = {
@@ -2497,7 +2525,10 @@ function candidateFromSearchPage(pageRecord, article, options = {}) {
     licenseShortName: textField('LicenseShortName'),
     licenseUrl: textField('LicenseUrl'),
     usageTerms: textField('UsageTerms'),
-    artist: textField('Artist'),
+    artist:
+      textField('Artist') ||
+      SAVED_AUTHOR_FALLBACKS.get(normalizeFileKey(pageRecord.title || '')) ||
+      '',
     credit: textField('Credit'),
     restrictions: textField('Restrictions'),
     description: textField('ImageDescription'),

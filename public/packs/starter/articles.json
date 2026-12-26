@@ -11644,13 +11644,13 @@
       "more_photos": [
         {
           "file": "earthquakes-2.webp",
-          "alt": "A round silver seismometer sits on a striped carpet in a lab",
-          "caption": "A seismometer that records ground shaking"
+          "alt": "A seismograph in an open case holds a roll of wavy paper",
+          "caption": "A seismograph records shaking as wavy lines"
         },
         {
           "file": "earthquakes-3.webp",
-          "alt": "A black and white photo shows a scientist reading wavy earthquake records on a screen",
-          "caption": "A scientist checks earthquake records"
+          "alt": "A person views a reel of film that records signals from many seismometers",
+          "caption": "A person reads earthquake records on film"
         }
       ]
     },
@@ -11772,6 +11772,128 @@
           "file": "tsunamis-3.webp",
           "alt": "A white and blue sign warns of tsunamis and shows a height of 7.4 meters above sea level",
           "caption": "A tsunami warning sign in Japan shows the ground height"
+        }
+      ]
+    },
+    {
+      "id": "tornadoes",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Tornadoes",
+      "hook": "How does a thunderstorm spin air into a tornado?",
+      "habitat": "Storms over land",
+      "photoAlt": "A tall white funnel cloud reaches from dark clouds down to a field",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A spinning funnel",
+        "How storms spin",
+        "Watching and warning"
+      ],
+      "body": "A tornado is a fast spinning column of air. It reaches down from a dark storm cloud to the ground. The funnel can look like a thin rope or a wide cone. Most tornadoes are a few hundred meters across. Some are much wider. The wind inside is very fast.\n\nMany tornadoes come from strong rotating storms. These storms have a slowly spinning updraft. Warm air rises and turns inside the storm. A funnel of wind dips down from the cloud. Low pressure makes water vapor turn into a cloud of mist. That is why you can see the funnel.\n\nWeather radar helps scientists spot the spin in a storm. Storm spotters also watch the sky. In the United States, tornadoes are rated from EF0 to EF5. EF5 is the strongest. When a warning is called, go to the lowest floor and stay away from windows.",
+      "scholarBody": "A tornado is a rapidly rotating column of air that touches both the ground and a storm cloud. Most tornadoes form from a severe thunderstorm with a spinning updraft. A funnel of condensing water vapor can spin down toward the ground. Storms that make tornadoes can have updrafts faster than 240 kilometers per hour. The most extreme tornadoes can stay on the ground for more than 100 kilometers.\n\nNearly three quarters of the world's tornadoes happen in the United States, especially in the central plains region called Tornado Alley. The Fujita scale was created in 1971 by meteorologist Ted Fujita. Since 2007, the United States has used the Enhanced Fujita scale, which runs from EF0 to EF5. An EF0 tornado can damage trees, while an EF5 tornado can rip a building off its foundation. About 80% of United States tornadoes are EF0 or EF1. Less than 1% are EF4 or EF5.\n\nRadar and trained storm spotters help warn people before a tornado arrives. A waterspout is a tornado that forms over water, and most fair-weather waterspouts are weak and brief. When a warning is issued, the safest place is a basement or a small central room on the lowest floor, away from windows. Experts say to cover your head with your hands. Opening windows does not save a house from damage, and a highway overpass is not safe shelter.",
+      "facts": [
+        "A tornado is a fast spinning column of air that touches the ground.",
+        "Strong thunderstorm updrafts can spin into a funnel cloud.",
+        "Radar and trained spotters help warn people about tornadoes."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A spinning column of air"
+        },
+        {
+          "label": "Storm updraft speed",
+          "value": "Over 240 kilometers per hour"
+        },
+        {
+          "label": "Where most happen",
+          "value": "The United States"
+        },
+        {
+          "label": "Rating scale",
+          "value": "EF0 to EF5"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tornado",
+          "meaning": "A tornado is a fast spinning column of air that touches the ground."
+        },
+        {
+          "word": "Funnel",
+          "meaning": "A funnel is the cloud of spinning air that narrows down from a storm cloud."
+        },
+        {
+          "word": "Waterspout",
+          "meaning": "A waterspout is a tornado that spins over water instead of land."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a tornado?",
+          "choices": [
+            "A fast spinning column of air",
+            "A slow rolling ocean wave",
+            "A thick cloud made of dust"
+          ],
+          "answer": 0,
+          "because": "A tornado is a fast spinning column of air that reaches the ground."
+        },
+        {
+          "prompt": "Which scale is used to rate tornadoes today?",
+          "choices": [
+            "The Celsius weather scale",
+            "The Enhanced Fujita scale",
+            "The Richter earthquake scale"
+          ],
+          "answer": 1,
+          "because": "The United States has used the Enhanced Fujita scale since 2007."
+        },
+        {
+          "prompt": "What should you do in a tornado warning?",
+          "choices": [
+            "Open every window wide",
+            "Stand under a bridge",
+            "Go to the lowest floor"
+          ],
+          "answer": 2,
+          "because": "Go to the lowest floor, stay away from windows, and cover your head."
+        }
+      ],
+      "size_it_up": "The longest tornado path on record stretched 352 kilometers across three states.",
+      "weird_but_true": "A waterspout can lift fish from the sea and drop them on land.",
+      "mystery": "Scientists still do not know exactly how most tornadoes form, or how a spinning storm first tightens into a funnel.",
+      "related_ids": [
+        "planet-earth",
+        "earthquakes",
+        "tsunamis"
+      ],
+      "tags": [
+        "storms",
+        "weather",
+        "speed",
+        "survivors"
+      ],
+      "search_words": [
+        "tornado",
+        "twister",
+        "funnel cloud",
+        "tornado alley",
+        "waterspout",
+        "storm chaser",
+        "weather radar",
+        "spin"
+      ],
+      "more_photos": [
+        {
+          "file": "tornadoes-2.webp",
+          "alt": "A thin gray funnel cloud reaches from dark storm clouds to a flat field",
+          "caption": "A thin rope tornado over open land"
+        },
+        {
+          "file": "tornadoes-3.webp",
+          "alt": "A white waterspout reaches from dark clouds down to the sea behind trees",
+          "caption": "A waterspout over water near a green park"
         }
       ]
     }

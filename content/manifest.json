@@ -2909,6 +2909,33 @@
         "weather",
         "survivors"
       ]
+    },
+    {
+      "id": "tornadoes",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Tornadoes",
+      "en_wiki": "Tornado",
+      "simple_wiki": "Tornado",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "tornado funnel cloud",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "earthquakes",
+        "tsunamis"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a tornado is, how rotating thunderstorms make funnel clouds, wind speeds, the Enhanced Fujita scale, Tornado Alley, radar and spotters, waterspouts, and staying safe on the lowest floor away from windows. No deaths, injured people, destroyed homes with people, or rescue scenes.",
+      "tags": [
+        "storms",
+        "weather",
+        "speed",
+        "survivors"
+      ]
     }
   ],
   "planned_expansion_packs": [

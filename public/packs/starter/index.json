@@ -2932,6 +2932,36 @@
         "buoy",
         "evacuation"
       ]
+    },
+    {
+      "id": "tornadoes",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Tornadoes",
+      "hook": "How does a thunderstorm spin air into a tornado?",
+      "photoAlt": "A tall white funnel cloud reaches from dark clouds down to a field",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "planet-earth",
+        "earthquakes",
+        "tsunamis"
+      ],
+      "tags": [
+        "storms",
+        "weather",
+        "speed",
+        "survivors"
+      ],
+      "search_words": [
+        "tornado",
+        "twister",
+        "funnel cloud",
+        "tornado alley",
+        "waterspout",
+        "storm chaser",
+        "weather radar",
+        "spin"
+      ]
     }
   ]
 }

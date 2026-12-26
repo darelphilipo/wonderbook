@@ -3108,28 +3108,6 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
-    "file": "public/media/articles/earthquakes-2.webp",
-    "article": "earthquakes",
-    "title": "CMG-40T Triaxial Broadband Seismometer.JPG",
-    "author": "Z22",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:CMG-40T_Triaxial_Broadband_Seismometer.JPG",
-    "shot": "model",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/earthquakes-3.webp",
-    "article": "earthquakes",
-    "title": "Viewing of Develocorder Film.jpg",
-    "author": "R. McKenzie of U.S. Geological Survey National Earthquake Information Center",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Viewing_of_Develocorder_Film.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
     "file": "public/media/articles/tsunamis.webp",
     "article": "tsunamis",
     "title": "Tsunami evac sign Seaside Oregon.JPG",
@@ -3159,6 +3137,61 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_tsunami_warning_sign_in_Kamakura,_Japan.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/earthquakes-2.webp",
+    "article": "earthquakes",
+    "title": "Kinemetrics seismograph.jpg",
+    "author": "Yamaguchi先生",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kinemetrics_seismograph.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/earthquakes-3.webp",
+    "article": "earthquakes",
+    "title": "Viewing of Develocorder Film.jpg",
+    "author": "R. McKenzie of U.S. Geological Survey National Earthquake Information Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Viewing_of_Develocorder_Film.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tornadoes.webp",
+    "article": "tornadoes",
+    "title": "F5 tornado Elie Manitoba 2007.jpg",
+    "author": "Justin Hobson ( Justin1569 at English Wikipedia )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:F5_tornado_Elie_Manitoba_2007.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tornadoes-2.webp",
+    "article": "tornadoes",
+    "title": "A tornado near Anadarko, Oklahoma, on May 3, 1999.jpg",
+    "author": "Daphne Zaras",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:A_tornado_near_Anadarko,_Oklahoma,_on_May_3,_1999.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/tornadoes-3.webp",
+    "article": "tornadoes",
+    "title": "Punta Gorda waterspout.jpg",
+    "author": "Punta Gorda Police Department",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Punta_Gorda_waterspout.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
