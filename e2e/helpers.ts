@@ -182,17 +182,22 @@ export async function unlockParents(
 /** Clicks Show more until no more story cards can be added. */
 export async function showAllCards(shelf: Locator): Promise<void> {
   const dismissals = shelf.page().locator('[data-badge-dismiss]');
-  while (await dismissals.first().isVisible().catch(() => false)) {
-    await dismissals.first().click();
-  }
   const more = shelf.locator('[data-show-more]');
   const cards = shelf.locator('[data-article-card]');
-  for (let step = 0; step < 30 && (await more.count()) > 0; step += 1) {
-    const before = await cards.count();
-    await more.click();
-    await expect(cards).not.toHaveCount(before);
-  }
-  await expect(more).toHaveCount(0);
+  await expect(cards.first()).toBeVisible();
+  // A badge card can arrive at any moment and cover Show more, so each try
+  // closes it first instead of looking for it only once.
+  await expect(async () => {
+    for (let step = 0; step < 30 && (await more.count()) > 0; step += 1) {
+      if (await dismissals.first().isVisible()) {
+        await dismissals.first().click({ timeout: 1500 });
+      }
+      const before = await cards.count();
+      await more.click({ timeout: 1500 });
+      await expect(cards).not.toHaveCount(before, { timeout: 1500 });
+    }
+    await expect(more).toHaveCount(0, { timeout: 1500 });
+  }).toPass({ timeout: 20_000 });
 }
 
 /** Waits until no bar redraw has happened for half a second. */
