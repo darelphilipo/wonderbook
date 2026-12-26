@@ -2743,6 +2743,34 @@
         "muscles",
         "super-powers"
       ]
+    },
+    {
+      "id": "left-or-right-handed",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Left or Right Handed",
+      "en_wiki": "Handedness",
+      "simple_wiki": "Left-handedness",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "left handed scissors",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "muscles",
+        "reflexes",
+        "cats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain handedness as a natural hand preference: about 90 percent of people are right-handed, some are ambidextrous, the left side of the brain controls the right side, tools like scissors and writing can favor one hand, and left-handed sports stars and animals also show side preferences. Keep it positive and stigma-free, with no medical detail or living people photos; use close-up hand or tool photos.",
+      "tags": [
+        "strange-bodies",
+        "brain",
+        "muscles",
+        "super-powers"
+      ]
     }
   ],
   "planned_expansion_packs": [

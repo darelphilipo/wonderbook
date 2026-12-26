@@ -39,6 +39,7 @@ intercostal
 keratinocytes
 knarr
 lawsoni
+lateralization
 luciferase
 lunula
 magniventris

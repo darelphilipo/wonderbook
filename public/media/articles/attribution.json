@@ -2974,5 +2974,27 @@
     "source": "https://commons.wikimedia.org/wiki/File:Goosebumps_in_cat.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/left-or-right-handed.webp",
+    "article": "left-or-right-handed",
+    "title": "Leftie crochet.jpg",
+    "author": "Kravk",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Leftie_crochet.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/left-or-right-handed-2.webp",
+    "article": "left-or-right-handed",
+    "title": "Reißbrettbesen-246.jpg",
+    "author": "Dontworry",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fbrettbesen-246.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

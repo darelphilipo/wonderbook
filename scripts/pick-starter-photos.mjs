@@ -126,6 +126,7 @@ const PREFERRED_FILES = {
   'lungs-and-breathing':
     'Things About Me - Thinktank Birmingham Science Museum - lungs (8614750864).jpg',
   goosebumps: '2003-09-17 Goose bumps.jpg',
+  'left-or-right-handed': 'Leftie crochet.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1852,6 +1853,13 @@ export const EXTRA_PICKS = {
       fileTitle: 'Goosebumps in cat.jpg',
       alt: 'A small orange and white kitten crouches on a stone ledge with fluffy fur',
       caption: 'A kitten\'s fur fluffs up on a ledge',
+    },
+  ],
+  'left-or-right-handed': [
+    {
+      fileTitle: 'Reißbrettbesen-246.jpg',
+      alt: 'A wooden brush with pale bristles lies flat on a green cloth',
+      caption: 'A brush made for left-handed artists',
     },
   ],
 };

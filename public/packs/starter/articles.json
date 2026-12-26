@@ -11059,6 +11059,119 @@
           "caption": "A kitten's fur fluffs up on a ledge"
         }
       ]
+    },
+    {
+      "id": "left-or-right-handed",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Left or Right Handed",
+      "hook": "Why do most people use one hand more than the other?",
+      "habitat": "In your hands and brain",
+      "photoAlt": "Two hands use a silver hook to work yarn on a colorful blanket",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "One favorite hand",
+        "Brain and tools",
+        "Animals and sports"
+      ],
+      "body": "Most people have one hand they use first. They use it to write or cut with scissors. About 90 percent of people are right-handed. The rest are left-handed. A few people can use both hands well. We call them ambidextrous.\n\nYour brain helps choose your hand. The left side of your brain moves the right side of your body. It also helps most people talk. That may be why right-handed people are so common. Long ago, some kids were made to write with the other hand. Left-handed writers may cover fresh words with their hand.\n\nMany tools are made for right-handed people. Scissors can be hard for a left-handed kid to use. Left-handed scissors are sold too. Left-handed people often do well in tennis. Many animals also pick a favorite side. A parrot may use one foot more than the other.",
+      "scholarBody": "Handedness is a person's habit of using one hand more than the other for everyday tasks. Globally, about 90 percent of people are right-handed. A 1975 study of 7,688 children in United States grades 1 to 6 found that 9.6 percent were left-handed, including 10.5 percent of boys and 8.7 percent of girls. Some people are mixed-handed, so their choice changes from task to task. Being equally skilled with both hands is very rare. People also tend to prefer one foot, one eye or one ear.\n\nScientists explain handedness through lateralization of the brain. In most people, the left side of the brain controls the right side of the body. In 90 to 92 percent of humans, the left hemisphere also handles language, which may help explain why right-handedness is so common. Handedness is shaped by both genes and the environment. Many tools are built for right-handed users. Scissors made for the right hand can hide the cutting edge from a left-handed person. Special left-handed scissors exist, but they often cost more. Writing systems can also matter: most move from left to right, so a left-handed writer's hand passes over fresh ink. Some languages, such as Arabic, Hebrew, Persian and Urdu, are written from right to left.\n\nHandedness appears across the animal kingdom too. Chimpanzees and other apes show hand preferences, and a study compared hand use in 41 species of apes and monkeys. Elephants often favor one side when they swing their trunks, and parrots may be left-footed or right-footed. Among people, left-handedness can be an advantage in sports such as tennis and sword fighting, because an unusual angle can surprise an opponent. Famous left-handed tennis players include John McEnroe, Martina Navratilova and Rafael Nadal. Long ago, some schools forced left-handed children to write with their right hand. Research shows this usually did not work well and caused distress.",
+      "facts": [
+        "About 90 percent of people are right-handed.",
+        "The left side of your brain moves the right side of your body.",
+        "Many tools, like scissors, are made for right-handed people."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Common hand",
+          "value": "About 90 percent use the right hand"
+        },
+        {
+          "label": "Both hands",
+          "value": "Ambidextrous"
+        },
+        {
+          "label": "Brain control",
+          "value": "Left side moves the right side"
+        },
+        {
+          "label": "Animals",
+          "value": "Many pick a favorite side"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ambidextrous",
+          "meaning": "Ambidextrous means you can use both hands about equally well."
+        },
+        {
+          "word": "Handedness",
+          "meaning": "Handedness is the habit of using one hand more than the other."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "About how many people are right-handed?",
+          "choices": [
+            "About 10 percent",
+            "About 12 percent",
+            "About 90 percent"
+          ],
+          "answer": 2,
+          "because": "About 90 percent of people are right-handed."
+        },
+        {
+          "prompt": "Which side of your brain moves your right hand?",
+          "choices": [
+            "The right side",
+            "The left side",
+            "The back side"
+          ],
+          "answer": 1,
+          "because": "The left side of your brain moves the right side of your body."
+        },
+        {
+          "prompt": "Which sport is named for left-handed stars?",
+          "choices": [
+            "Tennis",
+            "Soccer",
+            "Swimming"
+          ],
+          "answer": 0,
+          "because": "Left-handed people often do well in tennis."
+        }
+      ],
+      "mystery": "Scientists still ask why most people use the right hand and why handedness is so common in animals, because the reasons are not yet fully understood.",
+      "size_it_up": "Famous tennis stars like Rafael Nadal play with their left hand.",
+      "weird_but_true": "At Cueva de las Manos, more than 90 percent of the cave paintings show left hands.",
+      "related_ids": [
+        "your-brain",
+        "muscles",
+        "reflexes",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "brain",
+        "muscles",
+        "super-powers"
+      ],
+      "search_words": [
+        "left-handed",
+        "left handed",
+        "right-handed",
+        "ambidextrous",
+        "handedness",
+        "scissors",
+        "leftie"
+      ],
+      "more_photos": [
+        {
+          "file": "left-or-right-handed-2.webp",
+          "alt": "A wooden brush with pale bristles lies flat on a green cloth",
+          "caption": "A brush made for left-handed artists"
+        }
+      ]
     }
   ]
 }

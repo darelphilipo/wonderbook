@@ -2751,6 +2751,36 @@
         "reflex",
         "mammals"
       ]
+    },
+    {
+      "id": "left-or-right-handed",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Left or Right Handed",
+      "hook": "Why do most people use one hand more than the other?",
+      "photoAlt": "Two hands use a silver hook to work yarn on a colorful blanket",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "your-brain",
+        "muscles",
+        "reflexes",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "brain",
+        "muscles",
+        "super-powers"
+      ],
+      "search_words": [
+        "left-handed",
+        "left handed",
+        "right-handed",
+        "ambidextrous",
+        "handedness",
+        "scissors",
+        "leftie"
+      ]
     }
   ]
 }
