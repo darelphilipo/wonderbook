@@ -78,8 +78,13 @@
   "more_photos": [
     {
       "file": "reflexes-2.webp",
-      "alt": "A black-and-white drawing shows a seated person having their knee tapped with a hammer",
-      "caption": "An old drawing of the knee-jerk test"
+      "alt": "A metal reflex hammer with a black handle lies on a pale wooden table",
+      "caption": "A doctor taps your knee with this hammer"
+    },
+    {
+      "file": "reflexes-3.webp",
+      "alt": "A lit blue candle burns brightly in the dark",
+      "caption": "You pull back from something hot without thinking"
     }
   ]
 }

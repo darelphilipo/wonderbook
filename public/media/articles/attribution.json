@@ -90,13 +90,13 @@
   {
     "file": "public/media/articles/platypus.webp",
     "article": "platypus",
-    "title": "Wild Platypus 4.jpg",
-    "author": "Klaus",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Wild_Platypus_4.jpg",
+    "title": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale 4.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale_4.jpg",
     "shot": "alive",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/pangolin.webp",
@@ -222,13 +222,13 @@
   {
     "file": "public/media/articles/jupiter-red-spot.webp",
     "article": "jupiter-red-spot",
-    "title": "Great Red Spot From Voyager 1.jpg",
+    "title": "Great Red Spot of Jupiter.jpg",
     "author": "NASA",
     "license": "Public domain",
     "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Great_Red_Spot_From_Voyager_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Red_Spot_of_Jupiter.jpg",
     "shot": "space",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/neptune-diamond-rain.webp",
@@ -409,22 +409,22 @@
   {
     "file": "public/media/articles/viking-longships.webp",
     "article": "viking-longships",
-    "title": "VIKING LONGSHIP \"SEA STALLION\" ARRIVES IN DUBLIN.jpg",
-    "author": "William Murphy",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:VIKING_LONGSHIP_%22SEA_STALLION%22_ARRIVES_IN_DUBLIN.jpg",
+    "title": "Viking Longship.jpg",
+    "author": "Marilyn Sherman",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Viking_Longship.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/ancient-egyptian-mummies.webp",
     "article": "ancient-egyptian-mummies",
-    "title": "Ancient Egyptian sarcophagus Archaeological Museum of Odessa.JPG",
-    "author": "Erud",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ancient_Egyptian_sarcophagus_Archaeological_Museum_of_Odessa.JPG",
+    "title": "Gilded face of an Ancient Egyptian anthropoid coffin, Musée de la civilisation.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Gilded_face_of_an_Ancient_Egyptian_anthropoid_coffin,_Mus%C3%A9e_de_la_civilisation.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -761,24 +761,24 @@
   {
     "file": "public/media/articles/dogs.webp",
     "article": "dogs",
-    "title": "Wilde huendin am stillen.jpg",
-    "author": "Stephan Gillmeier",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Wilde_huendin_am_stillen.jpg",
+    "title": "Dalmatian fetching a stick.jpg",
+    "author": "Lucasbosch",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dalmatian_fetching_a_stick.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/cats.webp",
     "article": "cats",
-    "title": "Siam lilacpoint.jpg",
-    "author": "Karin Langner-Bahmann , upload von Martin Bahmann",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
+    "title": "Red Kitten 01.jpg",
+    "author": "Mathias Erhart from Nenzing, Austria",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg",
     "shot": "alive",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/elephants.webp",
@@ -827,13 +827,13 @@
   {
     "file": "public/media/articles/sun.webp",
     "article": "sun",
-    "title": "Sun white.jpg",
-    "author": "Geoff Elston",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sun_white.jpg",
+    "title": "FilamentEruptSun.jpg",
+    "author": "NASA Official: Michael Kirk",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:FilamentEruptSun.jpg",
     "shot": "space",
-    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/planet-earth.webp",
@@ -893,13 +893,13 @@
   {
     "file": "public/media/articles/platypus-3.webp",
     "article": "platypus",
-    "title": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale 4.jpg",
-    "author": "Charles J. Sharp",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale_4.jpg",
+    "title": "Wild Platypus 4.jpg",
+    "author": "Klaus",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wild_Platypus_4.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/emperor-penguin-2.webp",
@@ -1212,13 +1212,13 @@
   {
     "file": "public/media/articles/jupiter-red-spot-2.webp",
     "article": "jupiter-red-spot",
-    "title": "Great Red Spot of Jupiter.jpg",
+    "title": "Great Red Spot From Voyager 1.jpg",
     "author": "NASA",
     "license": "Public domain",
     "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Great_Red_Spot_of_Jupiter.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Red_Spot_From_Voyager_1.jpg",
     "shot": "space",
-    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/jupiter-red-spot-3.webp",
@@ -1322,13 +1322,13 @@
   {
     "file": "public/media/articles/astronaut-life-2.webp",
     "article": "astronaut-life",
-    "title": "Plant Habitat-04 (PH-04) Pepper Seed Planting (KSC-20210408-PH-ILW01 0003).jpg",
-    "author": "NASA Kennedy Space Center / NASA/Isaac Watson",
+    "title": "s09-05-0153~large.jpg",
+    "author": "NASA Johnson Space Center",
     "license": "Public domain",
     "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Plant_Habitat-04_(PH-04)_Pepper_Seed_Planting_(KSC-20210408-PH-ILW01_0003).jpg",
-    "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "source": "https://images.nasa.gov/details/s09-05-0153",
+    "shot": "object",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/astronaut-life-3.webp",
@@ -1509,13 +1509,13 @@
   {
     "file": "public/media/articles/great-wall-3.webp",
     "article": "great-wall",
-    "title": "Great Wall of China crossing hilly terrain, China, ca.1917-1923 (IMP-YDS-RG224-OV1-0000-0010).jpg",
-    "author": "Unknown author Unknown author",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_crossing_hilly_terrain,_China,_ca.1917-1923_(IMP-YDS-RG224-OV1-0000-0010).jpg",
+    "title": "20090529 Great Wall 8185.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8185.jpg",
     "shot": "place",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/pyramids-of-giza-2.webp",
@@ -1652,13 +1652,13 @@
   {
     "file": "public/media/articles/viking-longships-2.webp",
     "article": "viking-longships",
-    "title": "Viking Longship.jpg",
-    "author": "Marilyn Sherman",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Viking_Longship.jpg",
+    "title": "VIKING LONGSHIP \"SEA STALLION\" ARRIVES IN DUBLIN.jpg",
+    "author": "William Murphy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VIKING_LONGSHIP_%22SEA_STALLION%22_ARRIVES_IN_DUBLIN.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/ancient-egyptian-mummies-2.webp",
@@ -1674,11 +1674,11 @@
   {
     "file": "public/media/articles/ancient-egyptian-mummies-3.webp",
     "article": "ancient-egyptian-mummies",
-    "title": "Gilded face of an Ancient Egyptian anthropoid coffin, Musée de la civilisation.jpg",
-    "author": "Wilfredo Rodríguez (Wilfredor)",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Gilded_face_of_an_Ancient_Egyptian_anthropoid_coffin,_Mus%C3%A9e_de_la_civilisation.jpg",
+    "title": "Ancient Egyptian sarcophagus Archaeological Museum of Odessa.JPG",
+    "author": "Erud",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancient_Egyptian_sarcophagus_Archaeological_Museum_of_Odessa.JPG",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -2070,13 +2070,13 @@
   {
     "file": "public/media/articles/cats-3.webp",
     "article": "cats",
-    "title": "Red Kitten 01.jpg",
-    "author": "Mathias Erhart from Nenzing, Austria",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg",
+    "title": "Siam lilacpoint.jpg",
+    "author": "Karin Langner-Bahmann , upload von Martin Bahmann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/elephants-2.webp",
@@ -2169,13 +2169,13 @@
   {
     "file": "public/media/articles/sun-2.webp",
     "article": "sun",
-    "title": "FilamentEruptSun.jpg",
-    "author": "NASA Official: Michael Kirk",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:FilamentEruptSun.jpg",
+    "title": "Sun white.jpg",
+    "author": "Geoff Elston",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_white.jpg",
     "shot": "space",
-    "notes": "Real photograph, whole photo on black background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, center-padded whole photo, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/sun-3.webp",
@@ -2246,11 +2246,11 @@
   {
     "file": "public/media/articles/dogs-2.webp",
     "article": "dogs",
-    "title": "Dalmatian fetching a stick.jpg",
-    "author": "Lucasbosch",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Dalmatian_fetching_a_stick.jpg",
+    "title": "Wilde huendin am stillen.jpg",
+    "author": "Stephan Gillmeier",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Wilde_huendin_am_stillen.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -2417,13 +2417,13 @@
   {
     "file": "public/media/articles/sleep-and-dreams.webp",
     "article": "sleep-and-dreams",
-    "title": "Door open; empty bed with pillow and side pillow 01.jpg",
-    "author": "Afifa Afrin",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Door_open;_empty_bed_with_pillow_and_side_pillow_01.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "Cairns City, Australia (Unsplash).jpg",
+    "author": "Cris Saur crisaur",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cairns_City,_Australia_(Unsplash).jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/blood.webp",
@@ -2450,24 +2450,24 @@
   {
     "file": "public/media/articles/how-memory-works-3.webp",
     "article": "how-memory-works",
-    "title": "Human brain 02.jpg",
-    "author": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Human_brain_02.jpg",
-    "shot": "model",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "title": "Postitmosiac.jpg",
+    "author": "Russell Elbert",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Postitmosiac.jpg",
+    "shot": "object",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/sleep-and-dreams-2.webp",
     "article": "sleep-and-dreams",
-    "title": "Sleeping cat named Kimchi.jpg",
-    "author": "Lisa",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sleeping_cat_named_Kimchi.jpg",
+    "title": "Sleeping cat curled up.JPG",
+    "author": "Matthew Paul Argall",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sleeping_cat_curled_up.JPG",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/sleep-and-dreams-3.webp",
@@ -2547,6 +2547,17 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
+    "file": "public/media/articles/muscles-3.webp",
+    "article": "muscles",
+    "title": "04032012-Plage de Temara (6952972729).jpg",
+    "author": "WiLPrZ from Rabat, Maroc",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:04032012-Plage_de_Temara_(6952972729).jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
     "file": "public/media/articles/skin.webp",
     "article": "skin",
     "title": "Hand of a Teenage Boy.png",
@@ -2582,13 +2593,13 @@
   {
     "file": "public/media/articles/eyes-and-color-2.webp",
     "article": "eyes-and-color",
-    "title": "Eye orbit anatomy anterior2.jpg",
-    "author": "Patrick J. Lynch, medical illustrator",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Eye_orbit_anatomy_anterior2.jpg",
-    "shot": "drawing",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "2011-02-03 Red-eyed Treefrog (Agalychnis callidryas).jpg",
+    "author": "Brian Gratwicke",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2011-02-03_Red-eyed_Treefrog_(Agalychnis_callidryas).jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/eyes-and-color-3.webp",
@@ -2615,24 +2626,35 @@
   {
     "file": "public/media/articles/ears-and-balance-2.webp",
     "article": "ears-and-balance",
-    "title": "Normal ear drum.jpg",
-    "author": "Mustafakapadiya",
+    "title": "Sleeping Vulpes zerda at Happy Hollow, closeup.jpg",
+    "author": "Grendelkhan",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Normal_ear_drum.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "source": "https://commons.wikimedia.org/wiki/File:Sleeping_Vulpes_zerda_at_Happy_Hollow,_closeup.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ears-and-balance-3.webp",
+    "article": "ears-and-balance",
+    "title": "005b Greater flamingos courtship display in the Camargue during mating season Photo by Giles Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:005b_Greater_flamingos_courtship_display_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/teeth.webp",
     "article": "teeth",
-    "title": "06-10-06smile.jpg",
-    "author": "dozenist",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:06-10-06smile.jpg",
+    "title": "Applying toothpaste to a toothbrush closeup.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Applying_toothpaste_to_a_toothbrush_closeup.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/taste-and-tongue.webp",
@@ -2648,24 +2670,24 @@
   {
     "file": "public/media/articles/taste-and-tongue-2.webp",
     "article": "taste-and-tongue",
-    "title": "Tongue and taste buds.jpg",
-    "author": "Saurabh R. Patil",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tongue_and_taste_buds.jpg",
+    "title": "Sour rainbow belts.jpg",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sour_rainbow_belts.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/taste-and-tongue-3.webp",
     "article": "taste-and-tongue",
-    "title": "Histological section of tongue, with zoom.jpg",
-    "author": "Otávio Astor Vaz Costa",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Histological_section_of_tongue,_with_zoom.jpg",
+    "title": "Common Indian spices.jpg",
+    "author": "PilotChicago",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_Indian_spices.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/teeth-2.webp",
@@ -2703,24 +2725,24 @@
   {
     "file": "public/media/articles/gut-microbes-2.webp",
     "article": "gut-microbes",
-    "title": "Lactobacillus spp Sauerkraut 2.jpg",
-    "author": "A doubt",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lactobacillus_spp_Sauerkraut_2.jpg",
+    "title": "Five different Kimchi.jpg",
+    "author": "Brücke-Osteuropa",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Five_different_Kimchi.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/gut-microbes-3.webp",
     "article": "gut-microbes",
-    "title": "Bacteria growing in interesting structures 20200214 145246 01.jpg",
-    "author": "Korinna",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bacteria_growing_in_interesting_structures_20200214_145246_01.jpg",
+    "title": "Beans in the market.jpg",
+    "author": "Charlie.Smatt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beans_in_the_market.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/germs-and-immune-system.webp",
@@ -2778,6 +2800,17 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
+    "file": "public/media/articles/hiccups-3.webp",
+    "article": "hiccups",
+    "title": "Cockapoo puppy asleep.jpg",
+    "author": "Hurworth",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cockapoo_puppy_asleep.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
     "file": "public/media/articles/yawning.webp",
     "article": "yawning",
     "title": "Bristol.zoo.lion.yawns.arp.jpg",
@@ -2813,6 +2846,17 @@
   {
     "file": "public/media/articles/reflexes.webp",
     "article": "reflexes",
+    "title": "2006-07-09 katze2.jpg",
+    "author": "Stephan Czuratis",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:2006-07-09_katze2.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/reflexes-2.webp",
+    "article": "reflexes",
     "title": "Reflexhammer IMG 0402.JPG",
     "author": "Politikaner",
     "license": "CC BY-SA 3.0",
@@ -2822,15 +2866,15 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
-    "file": "public/media/articles/reflexes-2.webp",
+    "file": "public/media/articles/reflexes-3.webp",
     "article": "reflexes",
-    "title": "The knee jerk Wellcome L0022447.jpg",
-    "author": "https://wellcomeimages.org/indexplus/obf_images/b4/1d/ebc0705e8aae846758c5951ed2c5.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0022447.html Wellcome Collection gallery (2018-04-03): https",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:The_knee_jerk_Wellcome_L0022447.jpg",
+    "title": "Kerze -- 2021 -- 5335.jpg",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kerze_--_2021_--_5335.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/fingerprints.webp",
@@ -2855,6 +2899,17 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
+    "file": "public/media/articles/fingerprints-3.webp",
+    "article": "fingerprints",
+    "title": "Koala in Zoo Duisburg.jpg",
+    "author": "Till Niermann",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koala_in_Zoo_Duisburg.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
     "file": "public/media/articles/dna.webp",
     "article": "dna",
     "title": "Estrazione DNA (cropped).jpg",
@@ -2868,13 +2923,24 @@
   {
     "file": "public/media/articles/dna-2.webp",
     "article": "dna",
-    "title": "Pencil sketch of the DNA double helix by Francis Crick Wellcome L0051225.jpg",
-    "author": "https://wellcomeimages.org/indexplus/obf_images/a2/0c/23cf65b022b84aa38d0dad401daf.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0051225.html",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg",
+    "title": "Bowl of fresh strawberries on a tray.jpg",
+    "author": "Hayan Alhasan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_fresh_strawberries_on_a_tray.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dna-3.webp",
+    "article": "dna",
+    "title": "01 Angie 11 Wochen, Tag 3.jpg",
+    "author": "Maja Dumat",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Angie_11_Wochen,_Tag_3.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/hair-and-nails.webp",
@@ -2978,13 +3044,13 @@
   {
     "file": "public/media/articles/left-or-right-handed.webp",
     "article": "left-or-right-handed",
-    "title": "Leftie crochet.jpg",
-    "author": "Kravk",
+    "title": "Taking notes with a pencil (Unsplash).jpg",
+    "author": "Thought Catalog thoughtcatalog",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Leftie_crochet.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taking_notes_with_a_pencil_(Unsplash).jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/body-water.webp",
@@ -3011,13 +3077,13 @@
   {
     "file": "public/media/articles/body-water-3.webp",
     "article": "body-water",
-    "title": "20250702 Drinking water fountain Taborno 01.jpg",
-    "author": "Flocci Nivis",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:20250702_Drinking_water_fountain_Taborno_01.jpg",
+    "title": "Fresh watermelon slices.jpg",
+    "author": "Aerous",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresh_watermelon_slices.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 62), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/your-voice.webp",
@@ -3042,6 +3108,17 @@
     "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
+    "file": "public/media/articles/your-voice-3.webp",
+    "article": "your-voice",
+    "title": "Red-winged blackbird singing (94019).jpg",
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red-winged_blackbird_singing_(94019).jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
     "file": "public/media/articles/left-or-right-handed-2.webp",
     "article": "left-or-right-handed",
     "title": "SantaCruz-CuevaManos-P2210651b.jpg",
@@ -3055,13 +3132,13 @@
   {
     "file": "public/media/articles/left-or-right-handed-3.webp",
     "article": "left-or-right-handed",
-    "title": "Reißbrettbesen-246.jpg",
-    "author": "Dontworry",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fbrettbesen-246.jpg",
+    "title": "(303-365) Orange (colored pencil) (6106892033).jpg",
+    "author": "Sander van der Wel from Netherlands",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(303-365)_Orange_(colored_pencil)_(6106892033).jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/volcanoes.webp",
@@ -3099,13 +3176,13 @@
   {
     "file": "public/media/articles/earthquakes.webp",
     "article": "earthquakes",
-    "title": "Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg",
-    "author": "Ikluft",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kluft-photo-Carrizo-Plain-Nov-2007-Img_0327.jpg",
+    "title": "Cracked Road (28167097890).jpg",
+    "author": "U.S. Geological Survey from Reston, VA, USA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cracked_Road_(28167097890).jpg",
     "shot": "place",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/tsunamis.webp",
@@ -3220,13 +3297,13 @@
   {
     "file": "public/media/articles/lightning-3.webp",
     "article": "lightning",
-    "title": "Lightning 2012.jpg",
-    "author": "Biso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lightning_2012.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "A great flash thunderstorm picture.jpg",
+    "author": "FelixMittermeier",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:A_great_flash_thunderstorm_picture.jpg",
+    "shot": "place",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/hurricanes.webp",
@@ -3341,13 +3418,13 @@
   {
     "file": "public/media/articles/glaciers-2.webp",
     "article": "glaciers",
-    "title": "TitlisIceCracksDeep.jpg",
-    "author": "Audrius Meskauskas",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:TitlisIceCracksDeep.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "\"Grandeur\" - The Perito Moreno Glacier (Argentina) (8095666402).jpg",
+    "author": "Jorge Láscar from Australia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Grandeur%22_-_The_Perito_Moreno_Glacier_(Argentina)_(8095666402).jpg",
+    "shot": "place",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/glaciers-3.webp",
@@ -3363,6 +3440,17 @@
   {
     "file": "public/media/articles/ice-caves.webp",
     "article": "ice-caves",
+    "title": "Glacier-cave-man-iceland (Unsplash).jpg",
+    "author": "Davide Cantelli cant89",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Glacier-cave-man-iceland_(Unsplash).jpg",
+    "shot": "place",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ice-caves-2.webp",
+    "article": "ice-caves",
     "title": "Inside an icecave (2005).jpg",
     "author": "Godot13",
     "license": "CC BY-SA 3.0",
@@ -3372,26 +3460,15 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
-    "file": "public/media/articles/ice-caves-2.webp",
-    "article": "ice-caves",
-    "title": "Wannian Ice Cave.JPG",
-    "author": "Underbar dk",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Wannian_Ice_Cave.JPG",
-    "shot": "place",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
     "file": "public/media/articles/ice-caves-3.webp",
     "article": "ice-caves",
-    "title": "Ice Cave Arches Over the Meltwater of Athabasca Glacier.jpg",
-    "author": "Wing-Chi Poon",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ice_Cave_Arches_Over_the_Meltwater_of_Athabasca_Glacier.jpg",
+    "title": "Ätna Eishöhle.jpg",
+    "author": "Simon Höger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%84tna_Eish%C3%B6hle.jpg",
     "shot": "place",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/geysers.webp",
@@ -3638,13 +3715,13 @@
   {
     "file": "public/media/articles/crystals-2.webp",
     "article": "crystals",
-    "title": "Ice crystals.jpg",
-    "author": "Brocken Inaglory",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ice_crystals.jpg",
+    "title": "Amethyst. Magaliesburg, South Africa.jpg",
+    "author": "JJ Harrison",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amethyst._Magaliesburg,_South_Africa.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/crystals-3.webp",
@@ -3671,13 +3748,13 @@
   {
     "file": "public/media/articles/diamonds-2.webp",
     "article": "diamonds",
-    "title": "Diamond face trigons scale.jpg",
-    "author": "Gump Stump",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Diamond_face_trigons_scale.jpg",
+    "title": "Periodo mogul, diamanti tagliati, da bijapur o golconda, xvii-xviii secolo, 01,0.jpg",
+    "author": "Francesco Bini",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Periodo_mogul,_diamanti_tagliati,_da_bijapur_o_golconda,_xvii-xviii_secolo,_01,0.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/diamonds-3.webp",
@@ -3909,6 +3986,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Casent0901895_p_1_high.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/zombie-ant-fungi-3.webp",
+    "article": "zombie-ant-fungi",
+    "title": "Atta cephalotes-pjt.jpg",
+    "author": "Pjt56",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Atta_cephalotes-pjt.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/quicksand.webp",

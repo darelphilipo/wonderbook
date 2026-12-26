@@ -248,7 +248,7 @@
       "tier": "weird",
       "title": "Platypus",
       "hook": "Which mammal lays eggs and swims with its eyes shut?",
-      "photoAlt": "A brown platypus swimming at the surface of a stream with its duck bill above the water",
+      "photoAlt": "A platypus swimming in shallow water shows its bill and tail",
       "related_ids": [
         "pangolin",
         "axolotl",
@@ -270,7 +270,7 @@
         "venom",
         "river"
       ],
-      "photoFocus": "70% 65%"
+      "photoFocus": "45% 45%"
     },
     {
       "id": "pangolin",
@@ -601,7 +601,7 @@
       "tier": "weird",
       "title": "Jupiter's Giant Storm",
       "hook": "Which giant storm has been spinning for hundreds of years?",
-      "photoAlt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
+      "photoAlt": "Jupiter shows its swirling clouds and the Great Red Spot near the top",
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
@@ -622,7 +622,8 @@
         "storm",
         "biggest planet",
         "planet"
-      ]
+      ],
+      "photoFocus": "50% 0%"
     },
     {
       "id": "neptune-diamond-rain",
@@ -1102,7 +1103,7 @@
       "tier": "weird",
       "title": "Viking Longships",
       "hook": "How could a Viking ship sail on the ocean and a river?",
-      "photoAlt": "A wooden Viking longship with a striped sail on the water",
+      "photoAlt": "A colorful wooden Viking longship rests by a grassy green bank",
       "related_ids": [
         "knights-and-castles",
         "wright-flyer",
@@ -1125,7 +1126,7 @@
         "sailing",
         "norse"
       ],
-      "photoFocus": "40% 50%"
+      "photoFocus": "50% 60%"
     },
     {
       "id": "ancient-egyptian-mummies",
@@ -1133,7 +1134,7 @@
       "tier": "weird",
       "title": "Ancient Egyptian Mummies",
       "hook": "Why did ancient Egyptians wrap a body in so much linen?",
-      "photoAlt": "A painted ancient Egyptian coffin and mask in a museum",
+      "photoAlt": "A gold-painted face on an ancient Egyptian coffin",
       "related_ids": [
         "pyramids-of-giza",
         "terracotta-army",
@@ -1155,7 +1156,8 @@
         "tomb",
         "wrapped",
         "pyramid"
-      ]
+      ],
+      "photoFocus": "50% 45%"
     },
     {
       "id": "samurai-armor",
@@ -1781,8 +1783,8 @@
       "tier": "iconic",
       "title": "Dogs",
       "hook": "How does a dog read the world with its nose?",
-      "photoAlt": "A calm brown dog on a beach with her nursing puppies",
-      "photoFocus": "50% 40%",
+      "photoAlt": "A black and white Dalmatian dog leaps with a stick in its mouth",
+      "photoFocus": "50% 30%",
       "related_ids": [
         "cats",
         "elephants",
@@ -1812,7 +1814,7 @@
       "tier": "iconic",
       "title": "Cats",
       "hook": "How does a cat twist in the air to land on its feet?",
-      "photoAlt": "A pale Siamese cat with blue eyes sitting on a fluffy perch",
+      "photoAlt": "A small orange kitten lies on a wooden deck in sunlight",
       "photoFocus": "50% 45%",
       "related_ids": [
         "dogs",
@@ -1972,7 +1974,7 @@
       "tier": "iconic",
       "title": "The Sun",
       "hook": "What color is the Sun really?",
-      "photoAlt": "The white Sun with dark sunspots against black space",
+      "photoAlt": "A fiery orange Sun shows bright swirling active regions on black space",
       "photoFocus": "50% 50%",
       "related_ids": [
         "solar-eclipse",
@@ -2180,8 +2182,8 @@
       "tier": "iconic",
       "title": "Why We Sleep and Dream",
       "hook": "Why do we sleep, and why do we dream?",
-      "photoAlt": "A bedroom with a bed, colorful blanket, three pillows, and a red stool by the door",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A gray koala sleeps sitting on a branch, leaning on a tree trunk",
+      "photoFocus": "65% 35%",
       "related_ids": [
         "your-brain",
         "how-memory-works",
@@ -2426,8 +2428,8 @@
       "tier": "iconic",
       "title": "Teeth",
       "hook": "Why do kids lose their baby teeth and grow new ones?",
-      "photoAlt": "A close-up photo shows a healthy row of white front teeth",
-      "photoFocus": "50% 50%",
+      "photoAlt": "Two hands squeeze toothpaste onto a small green toothbrush",
+      "photoFocus": "55% 55%",
       "related_ids": [
         "bones-and-skeleton",
         "taste-and-tongue",
@@ -2596,8 +2598,8 @@
         "automatic",
         "blink"
       ],
-      "photoAlt": "A metal reflex hammer with a black handle lies on a pale wooden table",
-      "photoFocus": "50% 50%"
+      "photoAlt": "A striped kitten jumps at a toy hanging on a string",
+      "photoFocus": "45% 40%"
     },
     {
       "id": "fingerprints",
@@ -2758,8 +2760,8 @@
       "tier": "iconic",
       "title": "Left or Right Handed",
       "hook": "Why do most people use one hand more than the other?",
-      "photoAlt": "Two hands use a silver hook to work yarn on a colorful blanket",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A hand writes with a yellow pencil in a lined notebook",
+      "photoFocus": "35% 45%",
       "related_ids": [
         "your-brain",
         "muscles",
@@ -2879,8 +2881,8 @@
       "tier": "iconic",
       "title": "Earthquakes",
       "hook": "Why does the ground shake during an earthquake?",
-      "photoAlt": "A long straight ridge marks the San Andreas Fault across dry land",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A road split by deep cracks, with a white jeep driving up behind them",
+      "photoFocus": "45% 10%",
       "related_ids": [
         "planet-earth",
         "pompeii",
@@ -3138,8 +3140,8 @@
         "icicle",
         "frost"
       ],
-      "photoAlt": "Blue ice walls curve around a bright opening with hanging icicles in an ice cave",
-      "photoFocus": "50% 50%"
+      "photoAlt": "A person stands in a glowing blue ice cave with smooth icy walls",
+      "photoFocus": "55% 60%"
     },
     {
       "id": "geysers",

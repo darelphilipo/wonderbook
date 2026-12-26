@@ -82,8 +82,13 @@
   "more_photos": [
     {
       "file": "dna-2.webp",
-      "alt": "A hand-drawn pencil sketch shows a spiral DNA helix with loops for bases",
-      "caption": "Francis Crick drew the DNA helix by hand"
+      "alt": "A glass bowl full of ripe red strawberries with green leaves",
+      "caption": "Strawberries have DNA too, just like you"
+    },
+    {
+      "file": "dna-3.webp",
+      "alt": "A black and white spotted Dalmatian puppy wears a red collar",
+      "caption": "DNA helps give this puppy its spots"
     }
   ]
 }

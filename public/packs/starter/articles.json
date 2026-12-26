@@ -977,7 +977,7 @@
       "title": "Platypus",
       "hook": "Which mammal lays eggs and swims with its eyes shut?",
       "habitat": "Australian rivers",
-      "photoAlt": "A brown platypus swimming at the surface of a stream with its duck bill above the water",
+      "photoAlt": "A platypus swimming in shallow water shows its bill and tail",
       "chunk_headings": [
         "A mixed-up mammal",
         "Hunting in dark water",
@@ -1077,7 +1077,7 @@
         "venom",
         "river"
       ],
-      "photoFocus": "70% 65%",
+      "photoFocus": "45% 45%",
       "more_photos": [
         {
           "file": "platypus-2.webp",
@@ -1086,8 +1086,8 @@
         },
         {
           "file": "platypus-3.webp",
-          "alt": "A platypus swimming in shallow water shows its bill and tail",
-          "caption": "A close look at a platypus"
+          "alt": "A brown platypus swimming at the surface of a stream with its duck bill above the water",
+          "caption": "A platypus swims with its bill above water"
         }
       ]
     },
@@ -2428,7 +2428,7 @@
       "title": "Jupiter's Giant Storm",
       "hook": "Which giant storm has been spinning for hundreds of years?",
       "habitat": "Jupiter",
-      "photoAlt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
+      "photoAlt": "Jupiter shows its swirling clouds and the Great Red Spot near the top",
       "chunk_headings": [
         "A giant storm",
         "Fast winds",
@@ -2531,15 +2531,16 @@
       "more_photos": [
         {
           "file": "jupiter-red-spot-2.webp",
-          "alt": "Jupiter shows its swirling clouds and the Great Red Spot near the top",
-          "caption": "Jupiter and the Great Red Spot"
+          "alt": "The Great Red Spot, a huge red orange storm on Jupiter, seen from Voyager 1",
+          "caption": "The Great Red Spot seen by Voyager 1"
         },
         {
           "file": "jupiter-red-spot-3.webp",
           "alt": "Jupiter's tan and white cloud bands swirl around the Great Red Spot",
           "caption": "Swirling clouds around the Great Red Spot"
         }
-      ]
+      ],
+      "photoFocus": "50% 0%"
     },
     {
       "id": "neptune-diamond-rain",
@@ -2772,8 +2773,8 @@
       "more_photos": [
         {
           "file": "astronaut-life-2.webp",
-          "alt": "A gloved hand holds bags of small seeds in clear dishes",
-          "caption": "Small seed samples in clear dishes"
+          "alt": "A tray holds a drink can and packs of food beside flight controls",
+          "caption": "A meal on a tray inside a Space Shuttle"
         },
         {
           "file": "astronaut-life-3.webp",
@@ -3749,8 +3750,8 @@
         },
         {
           "file": "great-wall-3.webp",
-          "alt": "An old hand-colored photo of the Great Wall with two stone watchtowers",
-          "caption": "The Great Wall as it looked over 100 years ago"
+          "alt": "Stone towers and steps of the Great Wall climb a green hill under blue sky",
+          "caption": "Towers and steep steps on the Great Wall"
         }
       ]
     },
@@ -4494,7 +4495,7 @@
       "title": "Viking Longships",
       "hook": "How could a Viking ship sail on the ocean and a river?",
       "habitat": "Scandinavia and the North Sea",
-      "photoAlt": "A wooden Viking longship with a striped sail on the water",
+      "photoAlt": "A colorful wooden Viking longship rests by a grassy green bank",
       "chunk_headings": [
         "Light and fast",
         "Built of wood",
@@ -4595,12 +4596,12 @@
         "sailing",
         "norse"
       ],
-      "photoFocus": "40% 50%",
+      "photoFocus": "50% 60%",
       "more_photos": [
         {
           "file": "viking-longships-2.webp",
-          "alt": "A colorful wooden Viking longship rests by a grassy green bank",
-          "caption": "A colorful Viking longship on the water"
+          "alt": "A wooden Viking longship with a striped sail on the water",
+          "caption": "A longship sailing with a striped sail"
         },
         {
           "file": "viking-longships-3.webp",
@@ -4616,7 +4617,7 @@
       "title": "Ancient Egyptian Mummies",
       "hook": "Why did ancient Egyptians wrap a body in so much linen?",
       "habitat": "Ancient Egypt",
-      "photoAlt": "A painted ancient Egyptian coffin and mask in a museum",
+      "photoAlt": "A gold-painted face on an ancient Egyptian coffin",
       "chunk_headings": [
         "Making a mummy",
         "Coffins and masks",
@@ -4735,10 +4736,11 @@
         },
         {
           "file": "ancient-egyptian-mummies-3.webp",
-          "alt": "A gold-painted face on an ancient Egyptian coffin",
-          "caption": "A gold coffin face with stripes"
+          "alt": "A painted ancient Egyptian coffin and mask in a museum",
+          "caption": "A painted coffin in a museum"
         }
-      ]
+      ],
+      "photoFocus": "50% 45%"
     },
     {
       "id": "samurai-armor",
@@ -5576,7 +5578,7 @@
         {
           "file": "tyrannosaurus-rex-2.webp",
           "alt": "A Tyrannosaurus rex skeleton standing in a museum hall",
-          "caption": "Its real bones in a museum"
+          "caption": "This skeleton shows its huge jaws and teeth"
         },
         {
           "file": "tyrannosaurus-rex-3.webp",
@@ -5695,7 +5697,7 @@
         {
           "file": "triceratops-2.webp",
           "alt": "A Triceratops skeleton with its three horns and big frill",
-          "caption": "Its real bones in a museum"
+          "caption": "Its skeleton has three horns and a big frill"
         },
         {
           "file": "triceratops-3.webp",
@@ -5814,7 +5816,7 @@
         {
           "file": "stegosaurus-2.webp",
           "alt": "A Stegosaurus skeleton with plates along its back",
-          "caption": "Its real bones in a museum"
+          "caption": "Its skeleton shows the plates along its back"
         },
         {
           "file": "stegosaurus-3.webp",
@@ -5934,8 +5936,8 @@
       "more_photos": [
         {
           "file": "brachiosaurus-2.webp",
-          "alt": "A tall Brachiosaurus skeleton reaching up in a museum",
-          "caption": "Its real bones in a museum"
+          "alt": "A tall dark Brachiosaurus skeleton stands outdoors near city buildings",
+          "caption": "This tall skeleton stands outside in a city"
         },
         {
           "file": "brachiosaurus-3.webp",
@@ -6172,8 +6174,8 @@
       "more_photos": [
         {
           "file": "spinosaurus-2.webp",
-          "alt": "A Spinosaurus skeleton with a tall sail on its back",
-          "caption": "Its real bones in a museum"
+          "alt": "A long Spinosaurus skeleton with a tall sail on a white background",
+          "caption": "How its bones fit together, tall sail and all"
         },
         {
           "file": "spinosaurus-3.webp",
@@ -6538,8 +6540,8 @@
       "more_photos": [
         {
           "file": "quetzalcoatlus-2.webp",
-          "alt": "A Quetzalcoatlus skeleton with a long neck and huge wings",
-          "caption": "Its real bones in a museum"
+          "alt": "A Quetzalcoatlus skeleton with long wings hangs from a museum ceiling",
+          "caption": "This skeleton hangs from a museum ceiling"
         },
         {
           "file": "quetzalcoatlus-3.webp",
@@ -6776,8 +6778,8 @@
       "more_photos": [
         {
           "file": "megalodon-2.webp",
-          "alt": "A Megalodon shark jaw fossil with rows of big teeth in a museum",
-          "caption": "Its real bones in a museum"
+          "alt": "Huge open Megalodon jaws lined with rows of big teeth in a museum",
+          "caption": "Its giant jaws, set up in a museum"
         },
         {
           "file": "megalodon-3.webp",
@@ -6899,7 +6901,7 @@
         {
           "file": "woolly-mammoth-2.webp",
           "alt": "A woolly mammoth skeleton with long curved tusks in a museum",
-          "caption": "Its real bones in a museum"
+          "caption": "Its skeleton has long curved tusks"
         },
         {
           "file": "woolly-mammoth-3.webp",
@@ -7020,7 +7022,7 @@
         {
           "file": "saber-toothed-cat-2.webp",
           "alt": "A Smilodon saber-toothed cat skeleton with long upper teeth in a museum",
-          "caption": "Its real bones in a museum"
+          "caption": "Its skeleton shows two very long teeth"
         },
         {
           "file": "saber-toothed-cat-3.webp",
@@ -7268,8 +7270,8 @@
       "title": "Dogs",
       "hook": "How does a dog read the world with its nose?",
       "habitat": "Homes and farms",
-      "photoAlt": "A calm brown dog on a beach with her nursing puppies",
-      "photoFocus": "50% 40%",
+      "photoAlt": "A black and white Dalmatian dog leaps with a stick in its mouth",
+      "photoFocus": "50% 30%",
       "chunk_headings": [
         "A nose expert",
         "Better senses",
@@ -7373,8 +7375,8 @@
       "more_photos": [
         {
           "file": "dogs-2.webp",
-          "alt": "A black and white Dalmatian dog leaps with a stick in its mouth",
-          "caption": "A Dalmatian dog leaps across dry grass"
+          "alt": "A calm brown dog on a beach with her nursing puppies",
+          "caption": "A dog feeds her puppies"
         },
         {
           "file": "dogs-3.webp",
@@ -7390,7 +7392,7 @@
       "title": "Cats",
       "hook": "How does a cat twist in the air to land on its feet?",
       "habitat": "Homes and farms",
-      "photoAlt": "A pale Siamese cat with blue eyes sitting on a fluffy perch",
+      "photoAlt": "A small orange kitten lies on a wooden deck in sunlight",
       "photoFocus": "50% 45%",
       "chunk_headings": [
         "Quiet hunters",
@@ -7496,8 +7498,8 @@
         },
         {
           "file": "cats-3.webp",
-          "alt": "A small orange kitten lies on a wooden deck in sunlight",
-          "caption": "A tiny orange kitten resting"
+          "alt": "A pale Siamese cat with blue eyes sitting on a fluffy perch",
+          "caption": "A Siamese cat with blue eyes"
         }
       ]
     },
@@ -8001,7 +8003,7 @@
       "title": "The Sun",
       "hook": "What color is the Sun really?",
       "habitat": "The center of the Solar System",
-      "photoAlt": "The white Sun with dark sunspots against black space",
+      "photoAlt": "A fiery orange Sun shows bright swirling active regions on black space",
       "photoFocus": "50% 50%",
       "chunk_headings": [
         "A white star",
@@ -8106,8 +8108,8 @@
       "more_photos": [
         {
           "file": "sun-2.webp",
-          "alt": "A fiery orange Sun shows bright swirling active regions on black space",
-          "caption": "The Sun glowing bright orange"
+          "alt": "The white Sun with dark sunspots against black space",
+          "caption": "Dark sunspots on the bright Sun"
         },
         {
           "file": "sun-3.webp",
@@ -8804,8 +8806,8 @@
         },
         {
           "file": "how-memory-works-3.webp",
-          "alt": "A pink model of a human brain sits on a white base",
-          "caption": "A brain model on a white stand"
+          "alt": "Two big orange fish made of colored paper squares cover a wall",
+          "caption": "Sticky notes help us remember, and make art too"
         }
       ]
     },
@@ -8816,8 +8818,8 @@
       "title": "Why We Sleep and Dream",
       "hook": "Why do we sleep, and why do we dream?",
       "habitat": "At night",
-      "photoAlt": "A bedroom with a bed, colorful blanket, three pillows, and a red stool by the door",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A gray koala sleeps sitting on a branch, leaning on a tree trunk",
+      "photoFocus": "65% 35%",
       "chunk_headings": [
         "A nightly rest",
         "Two kinds of sleep",
@@ -8913,8 +8915,8 @@
       "more_photos": [
         {
           "file": "sleep-and-dreams-2.webp",
-          "alt": "A black and white cat sleeps with its head resting on a bed",
-          "caption": "Many animals sleep too, like this cat"
+          "alt": "An orange cat sleeps curled up in a ball on a towel",
+          "caption": "A cat curled up tight for a nap"
         },
         {
           "file": "sleep-and-dreams-3.webp",
@@ -9275,6 +9277,11 @@
           "file": "muscles-2.webp",
           "alt": "A microscope image shows long pink striped skeletal muscle fibers",
           "caption": "Skeletal muscle fibers seen up close"
+        },
+        {
+          "file": "muscles-3.webp",
+          "alt": "A person rides a galloping horse along a wet sandy beach",
+          "caption": "Strong muscles help a horse run fast"
         }
       ]
     },
@@ -9507,8 +9514,8 @@
       "more_photos": [
         {
           "file": "eyes-and-color-2.webp",
-          "alt": "A medical drawing shows the eye and its muscles in the skull",
-          "caption": "A drawing of the eye in its bony socket"
+          "alt": "A green tree frog with big red eyes and orange feet",
+          "caption": "A red-eyed tree frog"
         },
         {
           "file": "eyes-and-color-3.webp",
@@ -9629,8 +9636,13 @@
       "more_photos": [
         {
           "file": "ears-and-balance-2.webp",
-          "alt": "A close-up photo shows the healthy eardrum deep inside the ear canal",
-          "caption": "The eardrum sits at the end of the ear canal"
+          "alt": "A fennec fox with huge pointed ears sleeps on the ground",
+          "caption": "Fennec foxes have very big ears"
+        },
+        {
+          "file": "ears-and-balance-3.webp",
+          "alt": "Tall pink flamingos walk through shallow water on thin legs",
+          "caption": "Flamingos need good balance on those long legs"
         }
       ]
     },
@@ -9746,13 +9758,13 @@
       "more_photos": [
         {
           "file": "taste-and-tongue-2.webp",
-          "alt": "A close-up photo shows the tiny bumps called papillae on a tongue",
-          "caption": "Tiny bumps on a tongue hold taste buds"
+          "alt": "Sugary rainbow striped candy strips lie on a white table",
+          "caption": "These sweets taste sour and sweet"
         },
         {
           "file": "taste-and-tongue-3.webp",
-          "alt": "A microscope image shows pink layers of tissue inside a tongue",
-          "caption": "Tongue tissue seen under a microscope"
+          "alt": "Four spoons hold yellow, purple, red and green spices on black",
+          "caption": "Spices add lots of flavor to food"
         }
       ]
     },
@@ -9763,8 +9775,8 @@
       "title": "Teeth",
       "hook": "Why do kids lose their baby teeth and grow new ones?",
       "habitat": "In your mouth",
-      "photoAlt": "A close-up photo shows a healthy row of white front teeth",
-      "photoFocus": "50% 50%",
+      "photoAlt": "Two hands squeeze toothpaste onto a small green toothbrush",
+      "photoFocus": "55% 55%",
       "chunk_headings": [
         "Teeth are tools",
         "Layers inside",
@@ -9990,13 +10002,13 @@
       "more_photos": [
         {
           "file": "gut-microbes-2.webp",
-          "alt": "A close-up photo shows small round bacterial colonies on lab gel",
-          "caption": "Small colonies grow on nutrient gel"
+          "alt": "Five bowls hold red and green kimchi and other vegetables on a table",
+          "caption": "Kimchi is a food made with helpful microbes"
         },
         {
           "file": "gut-microbes-3.webp",
-          "alt": "A microscope image shows colorful patterns made by growing bacterial colonies",
-          "caption": "Bacteria form wavy colonies as they grow"
+          "alt": "A big pile of small reddish brown beans",
+          "caption": "Beans have fiber that feeds helpful microbes"
         }
       ]
     },
@@ -10231,6 +10243,11 @@
           "file": "hiccups-2.webp",
           "alt": "A medical drawing shows the diaphragm sheet beneath the heart and lungs",
           "caption": "A drawing of the diaphragm"
+        },
+        {
+          "file": "hiccups-3.webp",
+          "alt": "A fluffy cream and tan puppy sleeps on a carpet",
+          "caption": "Dogs can get hiccups too"
         }
       ]
     },
@@ -10452,13 +10469,18 @@
         "automatic",
         "blink"
       ],
-      "photoAlt": "A metal reflex hammer with a black handle lies on a pale wooden table",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A striped kitten jumps at a toy hanging on a string",
+      "photoFocus": "45% 40%",
       "more_photos": [
         {
           "file": "reflexes-2.webp",
-          "alt": "A black-and-white drawing shows a seated person having their knee tapped with a hammer",
-          "caption": "An old drawing of the knee-jerk test"
+          "alt": "A metal reflex hammer with a black handle lies on a pale wooden table",
+          "caption": "A doctor taps your knee with this hammer"
+        },
+        {
+          "file": "reflexes-3.webp",
+          "alt": "A lit blue candle burns brightly in the dark",
+          "caption": "You pull back from something hot without thinking"
         }
       ]
     },
@@ -10572,6 +10594,11 @@
           "file": "fingerprints-2.webp",
           "alt": "An old sheet shows inked fingerprints and palm print samples collected in the 1800s",
           "caption": "Early fingerprint samples collected by William Herschel"
+        },
+        {
+          "file": "fingerprints-3.webp",
+          "alt": "A gray koala walks along a thick tree branch",
+          "caption": "Koalas have fingerprints too"
         }
       ]
     },
@@ -10688,8 +10715,13 @@
       "more_photos": [
         {
           "file": "dna-2.webp",
-          "alt": "A hand-drawn pencil sketch shows a spiral DNA helix with loops for bases",
-          "caption": "Francis Crick drew the DNA helix by hand"
+          "alt": "A glass bowl full of ripe red strawberries with green leaves",
+          "caption": "Strawberries have DNA too, just like you"
+        },
+        {
+          "file": "dna-3.webp",
+          "alt": "A black and white spotted Dalmatian puppy wears a red collar",
+          "caption": "DNA helps give this puppy its spots"
         }
       ]
     },
@@ -11067,8 +11099,8 @@
       "title": "Left or Right Handed",
       "hook": "Why do most people use one hand more than the other?",
       "habitat": "In your hands and brain",
-      "photoAlt": "Two hands use a silver hook to work yarn on a colorful blanket",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A hand writes with a yellow pencil in a lined notebook",
+      "photoFocus": "35% 45%",
       "chunk_headings": [
         "One favorite hand",
         "Brain and tools",
@@ -11173,8 +11205,8 @@
         },
         {
           "file": "left-or-right-handed-3.webp",
-          "alt": "A wooden brush with pale bristles lies flat on a green cloth",
-          "caption": "A brush made for left-handed artists"
+          "alt": "The tip of a sharp orange pencil on a blue background",
+          "caption": "Which hand do you draw with?"
         }
       ]
     },
@@ -11290,8 +11322,8 @@
         },
         {
           "file": "body-water-3.webp",
-          "alt": "A stone drinking water fountain with a metal tap stands in a rocky garden",
-          "caption": "A drinking water fountain in Taborno, Tenerife"
+          "alt": "Slices of red watermelon sit in a row beside whole green melons",
+          "caption": "Juicy fruit like watermelon is full of water"
         }
       ]
     },
@@ -11409,6 +11441,11 @@
           "file": "your-voice-2.webp",
           "alt": "A view from above looks inside the open larynx model at its red and white parts",
           "caption": "Looking down inside the larynx model"
+        },
+        {
+          "file": "your-voice-3.webp",
+          "alt": "A black bird with red shoulders sings on a leafy branch",
+          "caption": "A red-winged blackbird singing"
         }
       ]
     },
@@ -11540,8 +11577,8 @@
       "title": "Earthquakes",
       "hook": "Why does the ground shake during an earthquake?",
       "habitat": "Along cracks in Earth's crust",
-      "photoAlt": "A long straight ridge marks the San Andreas Fault across dry land",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A road split by deep cracks, with a white jeep driving up behind them",
+      "photoFocus": "45% 10%",
       "chunk_headings": [
         "What is a quake",
         "Waves of shaking",
@@ -12013,8 +12050,8 @@
         },
         {
           "file": "lightning-3.webp",
-          "alt": "Lightning branches spread across a stormy sky behind a tall pale building",
-          "caption": "Lightning lights the sky behind a tall building"
+          "alt": "A bright white bolt of lightning with thin branches in a purple sky",
+          "caption": "One bolt can split into many branches"
         }
       ],
       "photoAlt": "Lightning bolts flash over the sea beside two lighthouses and a long pier",
@@ -12495,8 +12532,8 @@
       "more_photos": [
         {
           "file": "glaciers-2.webp",
-          "alt": "Deep cracks cut through pale gray ice on a glacier",
-          "caption": "Cracks and ridges on the Titlis Glacier"
+          "alt": "Two tiny people stand before a long wall of blue ice below snowy mountains",
+          "caption": "The Perito Moreno Glacier in Argentina"
         },
         {
           "file": "glaciers-3.webp",
@@ -12611,18 +12648,18 @@
         "icicle",
         "frost"
       ],
-      "photoAlt": "Blue ice walls curve around a bright opening with hanging icicles in an ice cave",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A person stands in a glowing blue ice cave with smooth icy walls",
+      "photoFocus": "55% 60%",
       "more_photos": [
         {
           "file": "ice-caves-2.webp",
-          "alt": "White frost and ice cover the ceiling above wooden stairs inside an ice cave",
-          "caption": "Ice and frost above a cave stairway"
+          "alt": "Blue ice walls curve around a bright opening with hanging icicles in an ice cave",
+          "caption": "Sunlight shines in through a hole in the ice"
         },
         {
           "file": "ice-caves-3.webp",
-          "alt": "A pale blue ice arch curves over fast meltwater from a glacier",
-          "caption": "An ice arch over meltwater at Athabasca Glacier"
+          "alt": "A long column of ice stands in a dark rocky cave",
+          "caption": "A tall icicle inside a cave on Mount Etna"
         }
       ]
     },
@@ -13576,8 +13613,8 @@
       "more_photos": [
         {
           "file": "crystals-2.webp",
-          "alt": "Fine feathery ice crystals spread across a dark window",
-          "caption": "Frost crystals branch across a cold window"
+          "alt": "A cluster of pointed purple amethyst crystals on a white background",
+          "caption": "Purple amethyst crystals from South Africa"
         },
         {
           "file": "crystals-3.webp",
@@ -13694,8 +13731,8 @@
       "more_photos": [
         {
           "file": "diamonds-2.webp",
-          "alt": "A magnified diamond face shows tiny triangle patterns on a silvery surface",
-          "caption": "Tiny triangle marks cover the flat face of a rough diamond"
+          "alt": "Three pale yellow cut diamonds stand on thin pins in a museum case",
+          "caption": "Diamonds cut in India hundreds of years ago"
         },
         {
           "file": "diamonds-3.webp",
@@ -14551,6 +14588,11 @@
           "file": "zombie-ant-fungi-2.webp",
           "alt": "A close-up shows dark carpenter ants with fuzzy gray hair on pale wood",
           "caption": "Carpenter ants, the fungus host"
+        },
+        {
+          "file": "zombie-ant-fungi-3.webp",
+          "alt": "Red brown ants walk on a thorny twig, and one carries a leaf",
+          "caption": "Healthy leafcutter ants at work"
         }
       ]
     },

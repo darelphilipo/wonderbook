@@ -1,0 +1,35 @@
+[
+  {
+    "file": "public/media/articles/smell.webp",
+    "article": "smell",
+    "title": "1Yorkshire-terrier-171701 640.jpg",
+    "author": "Liza",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:1Yorkshire-terrier-171701_640.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/laughing.webp",
+    "article": "laughing",
+    "title": "Dacelo novaeguineae waterworks.jpg",
+    "author": "JJ Harrison",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dacelo_novaeguineae_waterworks.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/growing-taller.webp",
+    "article": "growing-taller",
+    "title": "Chinese tape measure.jpg",
+    "author": "Yejianfei",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_tape_measure.jpg",
+    "shot": "object",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  }
+]
