@@ -60,3 +60,13 @@ keratinocytes
 elastin
 hypodermis
 melanocytes
+pinna
+malleus
+incus
+stapes
+vestibulocochlear
+vestibular
+cupula
+utricle
+saccule
+otoliths

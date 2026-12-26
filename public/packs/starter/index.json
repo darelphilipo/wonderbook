@@ -2302,7 +2302,7 @@
       "tier": "iconic",
       "title": "Skin",
       "hook": "How does your skin protect your whole body?",
-      "photoAlt": "A microscope image shows a thin slice of human skin with hair follicles",
+      "photoAlt": "A close-up of a finger shows the tiny lines in human skin",
       "photoFocus": "50% 50%",
       "related_ids": [
         "your-brain",
@@ -2325,6 +2325,68 @@
         "sweat glands",
         "touch",
         "body"
+      ]
+    },
+    {
+      "id": "eyes-and-color",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Eyes and Color",
+      "hook": "How does your eye turn light into colors?",
+      "photoAlt": "A close-up shows a brown human eye with a clear dark pupil",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "your-brain",
+        "sleep-and-dreams",
+        "mantis-shrimp",
+        "dogs"
+      ],
+      "tags": [
+        "eyes",
+        "colors",
+        "senses",
+        "brain"
+      ],
+      "search_words": [
+        "eyes",
+        "eye color",
+        "iris",
+        "pupil",
+        "rods and cones",
+        "color blindness",
+        "vision",
+        "sight"
+      ]
+    },
+    {
+      "id": "ears-and-balance",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Ears and Balance",
+      "hook": "How do your ears help you hear and keep your balance?",
+      "photoAlt": "A close-up photo shows the curving ridges of a human ear",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "your-brain",
+        "bones-and-skeleton",
+        "dolphins",
+        "beating-heart"
+      ],
+      "tags": [
+        "hearing",
+        "senses",
+        "strange-bodies",
+        "brain"
+      ],
+      "search_words": [
+        "ears",
+        "hearing",
+        "eardrum",
+        "cochlea",
+        "balance",
+        "ear canal",
+        "bones",
+        "sound"
       ]
     }
   ]

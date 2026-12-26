@@ -61,6 +61,13 @@ assert(
   'round space object stays on black',
 );
 
+const skinCloseUp = { id: 'skin', category: 'body' };
+const skinChoice = renderModeFor(skinCloseUp, { aspect: 0.75 });
+assert(
+  skinChoice.mode === 'cover' && skinChoice.fill === 'solid',
+  'portrait skin close-up crops so skin lines fill the frame',
+);
+
 const manifest = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'content', 'manifest.json'), 'utf8'),
 );

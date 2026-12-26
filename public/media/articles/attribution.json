@@ -2549,13 +2549,13 @@
   {
     "file": "public/media/articles/skin.webp",
     "article": "skin",
-    "title": "Skin section.jpg",
-    "author": "Pathologist without beard",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Skin_section.jpg",
+    "title": "Dermatoglyphs on Human Skin.jpg",
+    "author": "Andreiflorea993",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dermatoglyphs_on_Human_Skin.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/skin-2.webp",
@@ -2565,6 +2565,61 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Piel_de_humano.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/eyes-and-color.webp",
+    "article": "eyes-and-color",
+    "title": "Human eye with limbal ring, anterior view.jpg",
+    "author": "Rapidreflex",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_eye_with_limbal_ring,_anterior_view.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/eyes-and-color-2.webp",
+    "article": "eyes-and-color",
+    "title": "Eye orbit anatomy anterior2.jpg",
+    "author": "Patrick J. Lynch, medical illustrator",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Eye_orbit_anatomy_anterior2.jpg",
+    "shot": "drawing",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/eyes-and-color-3.webp",
+    "article": "eyes-and-color",
+    "title": "Fundus photograph of normal right eye.jpg",
+    "author": "Mikael Häggström . When using this image in external works, it may be cited as: Häggström, Mikael (2014). \" Medical gallery of Mikael Häggström 2014 \". WikiJournal of Medicine 1 (2). DOI : 10.15347/wj",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_right_eye.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ears-and-balance.webp",
+    "article": "ears-and-balance",
+    "title": "Close up of man's ear.jpg",
+    "author": "BIT0865",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close_up_of_man%27s_ear.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/ears-and-balance-2.webp",
+    "article": "ears-and-balance",
+    "title": "Normal ear drum.jpg",
+    "author": "Mustafakapadiya",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Normal_ear_drum.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }

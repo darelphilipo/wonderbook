@@ -2351,6 +2351,62 @@
         "senses",
         "skin"
       ]
+    },
+    {
+      "id": "eyes-and-color",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Eyes and Color",
+      "en_wiki": "Human eye",
+      "simple_wiki": "Human eye",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human iris eye macro",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "sleep-and-dreams",
+        "mantis-shrimp",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the eye as a light-sensing organ, its main parts, rods and cones, how the brain reads color, iris color and melanin, and color blindness. No medical advice, eye disease, surgery or scary close-ups.",
+      "tags": [
+        "eyes",
+        "colors",
+        "senses",
+        "brain"
+      ]
+    },
+    {
+      "id": "ears-and-balance",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Ears and Balance",
+      "en_wiki": "Ear",
+      "simple_wiki": "Ear",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human ear anatomical model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "bones-and-skeleton",
+        "dolphins",
+        "beating-heart"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the ear's three parts, how sound passes through the eardrum and tiny bones to the cochlea, the semicircular canals and balance, and self-cleaning earwax. No medical advice, hearing loss, ear infections or scary close-ups.",
+      "tags": [
+        "hearing",
+        "senses",
+        "strange-bodies",
+        "brain"
+      ]
     }
   ],
   "planned_expansion_packs": [

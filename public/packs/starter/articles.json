@@ -9285,7 +9285,7 @@
       "title": "Skin",
       "hook": "How does your skin protect your whole body?",
       "habitat": "All over your body",
-      "photoAlt": "A microscope image shows a thin slice of human skin with hair follicles",
+      "photoAlt": "A close-up of a finger shows the tiny lines in human skin",
       "photoFocus": "50% 50%",
       "chunk_headings": [
         "Your biggest organ",
@@ -9392,6 +9392,245 @@
           "file": "skin-2.webp",
           "alt": "A microscope image shows the layered cells of the epidermis in gold and brown",
           "caption": "Cells of the epidermis seen up close"
+        }
+      ]
+    },
+    {
+      "id": "eyes-and-color",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Eyes and Color",
+      "hook": "How does your eye turn light into colors?",
+      "habitat": "In bony sockets in your skull",
+      "photoAlt": "A close-up shows a brown human eye with a clear dark pupil",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A window for light",
+        "Rods and cones",
+        "Color of your eyes"
+      ],
+      "body": "Your eyes are round organs that catch light. Each sits in a bony pocket in your skull. Light enters through a clear window called the cornea. The colored iris opens and closes the black pupil. A clear lens focuses the light. Light lands on the retina at the back of your eye. The retina turns light into signals. Signals travel along the optic nerve to your brain.\n\nThe retina has two main kinds of cells. Rods help you see in dim light. Cones help you see colors and details. Your brain mixes signals from three kinds of cones. Some people cannot tell certain colors apart, which is called color blindness.\n\nYour eye color comes from the iris. Brown eyes have more melanin, a dark pigment. Blue eyes have less melanin, and light scattering makes them look blue. Brown is the most common eye color. Six small muscles turn each eye. Both eyes work as a team to judge distance.",
+      "scholarBody": "The human eye is a nearly spherical organ that senses light. Each eye sits in a bony orbit in the skull. It is about 24 millimeters wide and 23.7 millimeters tall. Light first passes through the clear curved cornea, which is about 11.5 millimeters across and does most of the focusing. The iris is a ring of muscle that controls the pupil, the opening for light. The pupil narrows to about 2 millimeters in bright light and opens to about 8 millimeters in dim light. A flexible lens behind the pupil changes shape to focus near and far objects. Light then travels through a clear gel to the retina at the back of the eye.\n\nThe retina contains light-sensitive cells called rods and cones. Rods work in low light and help us see shapes in dim scenes. Cones work in brighter light and give us sharp, colorful vision. Most people have three types of cones, sensitive to different ranges of light. A small spot near the center of the retina is packed with cones. That is why color and fine detail are clearest when we look straight at something. Signals from the retina travel along the optic nerve to the brain. Special ganglion cells in the retina also sense light to help set the body's daily clock.\n\nIris color depends mostly on how much melanin pigment it holds. Brown eyes have more melanin, and brown is the most common eye color worldwide. Blue eyes have less melanin, so light scatters in the iris and looks blue. Genes on the X chromosome help build the light-sensitive pigments in cones. Changes in those genes are linked to common color blindness, especially trouble telling red from green. Six small muscles turn each eye, and both eyes must aim together for depth vision. Even when you stare at one spot, your eyes make tiny movements to keep the image clear.",
+      "facts": [
+        "The cornea is the clear front window of your eye.",
+        "Rods help you see in dim light, and cones help you see color.",
+        "The pupil is a black opening that lets light into the eye."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Width in adults",
+          "value": "About 24 millimeters"
+        },
+        {
+          "label": "Pupil size",
+          "value": "About 2 to 8 millimeters"
+        },
+        {
+          "label": "Main light sensors",
+          "value": "Rods and cones"
+        },
+        {
+          "label": "Most common color",
+          "value": "Brown"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Cornea",
+          "meaning": "The cornea is the clear curved layer at the front of your eye."
+        },
+        {
+          "word": "Retina",
+          "meaning": "The retina is the light-sensitive layer at the back of your eye."
+        },
+        {
+          "word": "Melanin",
+          "meaning": "Melanin is the pigment that gives color to your eyes and skin."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which part of the eye lets light in?",
+          "choices": [
+            "The iris",
+            "The pupil",
+            "The retina"
+          ],
+          "answer": 1,
+          "because": "The pupil is the black opening that lets light into the eye."
+        },
+        {
+          "prompt": "Which cells help you see color?",
+          "choices": [
+            "Rod cells",
+            "Cone cells",
+            "Iris cells"
+          ],
+          "answer": 1,
+          "because": "Cone cells in the retina help you see colors."
+        },
+        {
+          "prompt": "What gives brown eyes their color?",
+          "choices": [
+            "More melanin",
+            "Less melanin",
+            "Bright light"
+          ],
+          "answer": 0,
+          "because": "Brown eyes have more melanin, a dark pigment."
+        }
+      ],
+      "size_it_up": "Your eyes grow from about 16 millimeters wide at birth to about 23 millimeters by age 3.",
+      "weird_but_true": "Most people can tell about 10 million different colors apart.",
+      "related_ids": [
+        "your-brain",
+        "sleep-and-dreams",
+        "mantis-shrimp",
+        "dogs"
+      ],
+      "tags": [
+        "eyes",
+        "colors",
+        "senses",
+        "brain"
+      ],
+      "search_words": [
+        "eyes",
+        "eye color",
+        "iris",
+        "pupil",
+        "rods and cones",
+        "color blindness",
+        "vision",
+        "sight"
+      ],
+      "more_photos": [
+        {
+          "file": "eyes-and-color-2.webp",
+          "alt": "A medical drawing shows the eye and its muscles in the skull",
+          "caption": "A drawing of the eye in its bony socket"
+        },
+        {
+          "file": "eyes-and-color-3.webp",
+          "alt": "A round photo shows the orange retina with thin red blood vessels",
+          "caption": "The retina at the back of the eye"
+        }
+      ]
+    },
+    {
+      "id": "ears-and-balance",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Ears and Balance",
+      "hook": "How do your ears help you hear and keep your balance?",
+      "habitat": "On the sides of your head",
+      "photoAlt": "A close-up photo shows the curving ridges of a human ear",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Outer, middle, inner",
+        "Tiny bones and hairs",
+        "Keeping your balance"
+      ],
+      "body": "Your ears help you hear and keep your balance. Each ear has three parts. The outer ear is the part you see. It funnels sound into a short ear canal. Sound hits a thin sheet called the eardrum. The eardrum shakes.\n\nThree tiny bones sit in the middle ear. They pass the shaking to the inner ear. The inner ear has a spiral part called the cochlea. It is filled with fluid. Tiny hair cells inside bend when the fluid moves. They turn the movement into signals. The hearing nerve carries the signals to your brain.\n\nYour inner ear also helps you balance. Three small loops sit at right angles. They are called semicircular canals. When you turn your head, the fluid inside moves. It pushes tiny hairs and sends a message. Your other ear sends one too. Your brain compares them. Your eyes and muscles also help you stay steady. Earwax slowly carries dust out of the ear canal.",
+      "scholarBody": "The human ear has three parts: the outer ear, middle ear, and inner ear. The outer ear includes the visible pinna and the ear canal, which is about 2.5 centimeters long. The canal ends at the eardrum, a thin membrane that vibrates when sound waves arrive. The middle ear is an air-filled space holding three tiny bones called ossicles. Their names are the malleus, incus, and stapes. They carry vibrations from the eardrum to the oval window and amplify sound nearly 15 to 20 times. The middle ear also connects to the throat through the Eustachian tube.\n\nThe inner ear sits inside a bony labyrinth. Its hearing organ is the cochlea, a spiral structure filled with fluid. Fluid movement bends microscopic hair cells inside it. Those cells turn the bending into electrical signals that travel along the vestibulocochlear nerve to the brain. People can generally hear sounds from 20 hertz to 20 kilohertz. Earwax slowly moves outward through the ear canal, helping keep the ear clean.\n\nThe inner ear also holds the vestibular system for balance. Three semicircular canals sit at right angles to each other, with fluid and hair cells inside. When the head turns, the fluid shifts and pushes a jelly-like flap called the cupula, bending the tiny hairs. Two other organs, the utricle and saccule, contain small calcium carbonate crystals called otoliths. They sense gravity and head tilt. Signals go to the brain, eyes, and muscles so the body stays upright and the eyes stay steady.",
+      "facts": [
+        "Three tiny bones in the middle ear carry sound to the inner ear.",
+        "The cochlea is a spiral part of the inner ear filled with fluid.",
+        "Three loops in the inner ear help you sense when your head turns."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Ear parts",
+          "value": "Outer, middle, and inner"
+        },
+        {
+          "label": "Middle ear bones",
+          "value": "Three tiny ossicles"
+        },
+        {
+          "label": "Ear canal length",
+          "value": "About 2.5 centimeters"
+        },
+        {
+          "label": "Balance loops",
+          "value": "Three semicircular canals"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Eardrum",
+          "meaning": "The eardrum is the thin sheet that shakes when sound hits it."
+        },
+        {
+          "word": "Cochlea",
+          "meaning": "The cochlea is the spiral part of the inner ear that helps you hear."
+        },
+        {
+          "word": "Semicircular canals",
+          "meaning": "Semicircular canals are three loops in the inner ear that sense head turns."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which part shakes when sound hits it?",
+          "choices": [
+            "The cochlea",
+            "The eardrum",
+            "The ear canal"
+          ],
+          "answer": 1,
+          "because": "Sound hits the eardrum and makes it shake."
+        },
+        {
+          "prompt": "What do the three tiny middle ear bones do?",
+          "choices": [
+            "They pass sound along",
+            "They make earwax",
+            "They clean the nose"
+          ],
+          "answer": 0,
+          "because": "The three tiny bones pass sound to the inner ear."
+        },
+        {
+          "prompt": "Which parts in the inner ear sense head turns?",
+          "choices": [
+            "The canals",
+            "The cochlea",
+            "The eardrum"
+          ],
+          "answer": 0,
+          "because": "Three semicircular canals sense turns of your head."
+        }
+      ],
+      "size_it_up": "Your ear canal is about 2.5 centimeters long, about the same as one inch.",
+      "weird_but_true": "The smallest bone in your body sits deep inside your ear.",
+      "related_ids": [
+        "your-brain",
+        "bones-and-skeleton",
+        "dolphins",
+        "beating-heart"
+      ],
+      "tags": [
+        "hearing",
+        "senses",
+        "strange-bodies",
+        "brain"
+      ],
+      "search_words": [
+        "ears",
+        "hearing",
+        "eardrum",
+        "cochlea",
+        "balance",
+        "ear canal",
+        "bones",
+        "sound"
+      ],
+      "more_photos": [
+        {
+          "file": "ears-and-balance-2.webp",
+          "alt": "A close-up photo shows the healthy eardrum deep inside the ear canal",
+          "caption": "The eardrum sits at the end of the ear canal"
         }
       ]
     }

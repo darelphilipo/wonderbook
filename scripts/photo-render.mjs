@@ -24,6 +24,12 @@ export const ROUND_SPACE_IDS = new Set([
 /** Source photos wider than this for animals/dinosaurs are fitted whole. */
 export const WIDE_FIT_RATIO = 1.6;
 
+/**
+ * Close-up body photos that fill the frame (T-CU2a): skin lines and texture
+ * are the subject, with no face or whole body to crop off.
+ */
+export const COVER_CROP_IDS = new Set(['skin']);
+
 /** Animals and dinosaurs wider than 1.6 are never side-cropped. */
 export function isWholeAnimalPhoto(article, aspect) {
   if (article?.category !== 'animals' && article?.category !== 'dinosaurs') {
@@ -48,7 +54,7 @@ export function renderModeFor(article, candidate) {
     };
   }
   const aspect = candidate?.aspect || 1;
-  if (aspect < 1.25 || isWholeAnimalPhoto(article, aspect)) {
+  if (!COVER_CROP_IDS.has(article?.id) && (aspect < 1.25 || isWholeAnimalPhoto(article, aspect))) {
     return {
       mode: 'contain',
       background: 'auto',

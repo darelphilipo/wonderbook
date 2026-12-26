@@ -111,6 +111,8 @@ const PREFERRED_FILES = {
   'bones-and-skeleton': 'Homo sapiens skeleton - MUSE.JPG',
   muscles: 'Wax male figure showing the muscles of the body, Florence, I Wellcome L0058030.jpg',
   skin: 'Dermatoglyphs on Human Skin.jpg',
+  'eyes-and-color': 'Human eye with limbal ring, anterior view.jpg',
+  'ears-and-balance': "Close up of man's ear.jpg",
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1679,6 +1681,26 @@ export const EXTRA_PICKS = {
       fileTitle: 'Piel de humano.jpg',
       alt: 'A microscope image shows a thin slice of human skin',
       caption: 'A close look at the layers of skin',
+    },
+  ],
+  'eyes-and-color': [
+    {
+      fileTitle: 'Eye orbit anatomy anterior2.jpg',
+      alt: 'A medical drawing shows the eye and its muscles in the skull',
+      caption: 'A drawing of the eye in its bony socket',
+      drawing: true,
+    },
+    {
+      fileTitle: 'Fundus photograph of normal right eye.jpg',
+      alt: 'A round photo shows the orange retina with thin red blood vessels',
+      caption: 'The retina at the back of the eye',
+    },
+  ],
+  'ears-and-balance': [
+    {
+      fileTitle: 'Normal ear drum.jpg',
+      alt: 'A close-up photo shows the healthy eardrum deep inside the ear canal',
+      caption: 'The eardrum sits at the end of the ear canal',
     },
   ],
 };
