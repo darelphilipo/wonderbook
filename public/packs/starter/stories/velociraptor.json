@@ -5,9 +5,9 @@
     "Desert fossils"
   ],
   "facts": [
-    "Velociraptor was about 1.5 to 2 meters long.",
-    "It had feathers.",
-    "Its fossils were first found in 1922."
+    "Scientists named Velociraptor in 1924.",
+    "Its brain was tucked at the back of its skull.",
+    "Scientists found its bones in China in 1988."
   ],
   "at_a_glance": [
     {
@@ -60,7 +60,7 @@
         "No, it could not fly"
       ],
       "answer": 2,
-      "because": "Even so, it could not fly."
+      "because": "It was warm blooded and had feathers, but its body was not built to fly."
     }
   ],
   "guess": {

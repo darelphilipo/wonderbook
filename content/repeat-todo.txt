@@ -1,13 +1,3 @@
-brachiosaurus
-velociraptor
-spinosaurus
-microraptor
-ankylosaurus
-quetzalcoatlus
-therizinosaurus
-megalodon
-woolly-mammoth
-saber-toothed-cat
 chicxulub-asteroid
 amber-fossils
 dogs

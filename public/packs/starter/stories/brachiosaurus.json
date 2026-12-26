@@ -5,9 +5,9 @@
     "Tall skeleton"
   ],
   "facts": [
-    "Brachiosaurus means arm lizard.",
-    "It was about 25 meters long.",
-    "Its front legs were longer than its back legs."
+    "It was one of the biggest dinosaurs.",
+    "It may have moved in loose herds.",
+    "Scientists first described it in 1903."
   ],
   "at_a_glance": [
     {
@@ -50,7 +50,7 @@
         "Tyrant lizard"
       ],
       "answer": 1,
-      "because": "Its name means arm lizard."
+      "because": "Its front legs were longer than its back legs, which is why it is called arm lizard."
     },
     {
       "prompt": "About how long was Brachiosaurus?",
@@ -60,7 +60,7 @@
         "About 18 meters"
       ],
       "answer": 1,
-      "because": "Brachiosaurus was about 25 meters long."
+      "because": "It was about 25 meters long, and its long neck helped it reach high leaves."
     }
   ],
   "guess": {

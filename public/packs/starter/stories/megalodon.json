@@ -5,9 +5,9 @@
     "Finding teeth"
   ],
   "facts": [
-    "Megalodon teeth were over 18 centimeters long.",
-    "Its name means big tooth.",
-    "It lived about 23 to 3.6 million years ago."
+    "Megalodon was the largest fish that ever lived.",
+    "It may have weighed up to 103 metric tons.",
+    "Scientists think it was usually about 17 meters long."
   ],
   "at_a_glance": [
     {
@@ -40,7 +40,7 @@
         "Big eye"
       ],
       "answer": 0,
-      "because": "Megalodon means big tooth."
+      "because": "Megalodon had huge teeth, some over 18 centimeters long, so its name means big tooth."
     },
     {
       "prompt": "Which shark was once thought to be Megalodon's closest relative?",

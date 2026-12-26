@@ -5838,9 +5838,9 @@
         "Tall skeleton"
       ],
       "facts": [
-        "Brachiosaurus means arm lizard.",
-        "It was about 25 meters long.",
-        "Its front legs were longer than its back legs."
+        "It was one of the biggest dinosaurs.",
+        "It may have moved in loose herds.",
+        "Scientists first described it in 1903."
       ],
       "at_a_glance": [
         {
@@ -5883,7 +5883,7 @@
             "Tyrant lizard"
           ],
           "answer": 1,
-          "because": "Its name means arm lizard."
+          "because": "Its front legs were longer than its back legs, which is why it is called arm lizard."
         },
         {
           "prompt": "About how long was Brachiosaurus?",
@@ -5893,7 +5893,7 @@
             "About 18 meters"
           ],
           "answer": 1,
-          "because": "Brachiosaurus was about 25 meters long."
+          "because": "It was about 25 meters long, and its long neck helped it reach high leaves."
         }
       ],
       "guess": {
@@ -5958,9 +5958,9 @@
         "Desert fossils"
       ],
       "facts": [
-        "Velociraptor was about 1.5 to 2 meters long.",
-        "It had feathers.",
-        "Its fossils were first found in 1922."
+        "Scientists named Velociraptor in 1924.",
+        "Its brain was tucked at the back of its skull.",
+        "Scientists found its bones in China in 1988."
       ],
       "at_a_glance": [
         {
@@ -6013,7 +6013,7 @@
             "No, it could not fly"
           ],
           "answer": 2,
-          "because": "Even so, it could not fly."
+          "because": "It was warm blooded and had feathers, but its body was not built to fly."
         }
       ],
       "guess": {
@@ -6077,9 +6077,9 @@
         "Lost bones"
       ],
       "facts": [
-        "Spinosaurus grew up to 14 meters long.",
-        "The sail on its back was about two meters high.",
-        "Its first fossils were found in Egypt in 1912."
+        "Its short back legs helped it walk on muddy ground.",
+        "Only six Spinosaurus specimens have been found.",
+        "The first Spinosaurus fossils were destroyed in 1944."
       ],
       "at_a_glance": [
         {
@@ -6198,8 +6198,8 @@
       ],
       "facts": [
         "Microraptor was only about 42 to 83 centimeters long.",
-        "It had long flight feathers on its arms and legs.",
-        "Over 300 Microraptor specimens have been found."
+        "Microraptor was related to Velociraptor.",
+        "Its fossils were found in Liaoning, China."
       ],
       "at_a_glance": [
         {
@@ -6317,9 +6317,9 @@
         "Plant eater"
       ],
       "facts": [
-        "Ankylosaurus was about 8 meters long.",
-        "It ate plants like ferns.",
-        "Barnum Brown named Ankylosaurus in 1908."
+        "Ankylosaurus was the largest kind of armored dinosaur.",
+        "Crocodiles and armadillos have armor plates too.",
+        "Its body was broad and low to the ground."
       ],
       "at_a_glance": [
         {
@@ -6443,9 +6443,9 @@
         "Fish or land food"
       ],
       "facts": [
-        "Quetzalcoatlus had wings about 10 to 12 meters wide.",
-        "It stood as tall as a giraffe.",
-        "Its first fossil was found in Texas in 1971."
+        "Quetzalcoatlus was the largest animal that ever flew.",
+        "Quetzalcoatlus was related to dinosaurs.",
+        "It lived at the same time as Tyrannosaurus rex."
       ],
       "at_a_glance": [
         {
@@ -6562,9 +6562,9 @@
         "Fossil puzzle"
       ],
       "facts": [
-        "Therizinosaurus had claws about 90 centimeters long.",
+        "No Therizinosaurus skull has ever been found.",
         "It lived in the Gobi Desert in Asia.",
-        "Scientists first found its bones in 1948."
+        "Its claws may have helped it fight off predators."
       ],
       "at_a_glance": [
         {
@@ -6681,9 +6681,9 @@
         "Finding teeth"
       ],
       "facts": [
-        "Megalodon teeth were over 18 centimeters long.",
-        "Its name means big tooth.",
-        "It lived about 23 to 3.6 million years ago."
+        "Megalodon was the largest fish that ever lived.",
+        "It may have weighed up to 103 metric tons.",
+        "Scientists think it was usually about 17 meters long."
       ],
       "at_a_glance": [
         {
@@ -6716,7 +6716,7 @@
             "Big eye"
           ],
           "answer": 0,
-          "because": "Megalodon means big tooth."
+          "because": "Megalodon had huge teeth, some over 18 centimeters long, so its name means big tooth."
         },
         {
           "prompt": "Which shark was once thought to be Megalodon's closest relative?",
@@ -6802,8 +6802,8 @@
       ],
       "facts": [
         "Woolly mammoths were about the size of modern elephants.",
-        "Their closest living relatives are Asian elephants.",
-        "A newborn calf weighed about 90 kilograms."
+        "People made tools and homes from mammoth bones and tusks.",
+        "Cave paintings of mammoths were found in France and Spain."
       ],
       "at_a_glance": [
         {
@@ -6923,8 +6923,8 @@
       ],
       "facts": [
         "Smilodon had upper canine teeth up to 28 centimeters long.",
-        "It lived in the Americas.",
-        "Smilodon was not closely related to modern tigers."
+        "There were three species of Smilodon.",
+        "Smilodon's long teeth were fragile and could not bite bone."
       ],
       "at_a_glance": [
         {
