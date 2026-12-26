@@ -1,0 +1,93 @@
+{
+  "habitat": "Under hills and mountains around the world",
+  "chunk_headings": [
+    "What is a cave?",
+    "Dripping stone shapes",
+    "Cave life and art"
+  ],
+  "body": "A cave is a natural hole under the ground. Many caves form in soft rock called limestone. Rainwater picks up a tiny bit of acid from the air. Over a very long time, this weak acid wears the limestone away. The rock slowly dissolves and leaves empty rooms behind.\n\nInside many caves, water drips from the roof. Each drop leaves a tiny bit of mineral called calcite behind. Over thousands of years, this builds a stone spike hanging down. It is called a stalactite. The matching spike that grows up from the floor is a stalagmite. When the two meet, they join into a column.\n\nBats sleep in caves by day and fly out at night. Cave crickets and blind cave fish live deeper inside. Long ago, people painted animals and hands on cave walls. Cavers explore caves with helmets, lights and friends. They never go alone.",
+  "scholarBody": "A cave is a natural hollow beneath the surface of the Earth. Most caves form in limestone, a soft rock that dissolves in weak acid. Rainwater absorbs carbon dioxide from the air and becomes a mild acid called carbonic acid. As this water seeps through cracks, it slowly widens them over millions of years. The process is called speleogenesis. The result is a karst landscape with sinkholes, underground streams and rooms filled with stone formations. Some caves form in other ways. Lava tubes are left when molten lava drains out of a hardened crust, and sea caves are carved by waves along rocky coasts.\n\nWater that drips into a limestone cave carries dissolved calcium carbonate. When the drop meets air, a tiny amount of mineral is left behind as calcite. Each new ring of calcite on the ceiling slowly grows into a stalactite. The same water often falls to the floor and builds a stalagmite below. Stalactites can begin as thin hollow tubes called soda straws. The average growth rate is only about 0.13 millimeters a year, though fast ones can grow 3 millimeters a year. Given enough time, a stalactite and stalagmite can fuse into a single column. The largest known stalagmite is in Son Doong Cave in Vietnam and stands more than 70 meters tall.\n\nMany animals are adapted to life in the dark. Bats roost in caves and fly out to hunt, while blind cave fish and the olm have lost their eyes. People have used caves for shelter and art for many thousands of years. The painted hands of Cueva de las Manos in Argentina were made between 7,300 BC and 700 AD. Mammoth Cave in Kentucky is the longest known cave system, with 675.9 kilometers of surveyed passage. Cavers explore these passages in groups and carry several light sources.",
+  "facts": [
+    "A cave is a natural hole under the ground.",
+    "Water dripping in a cave leaves calcite that builds stalactites and stalagmites.",
+    "Mammoth Cave in Kentucky is the longest known cave system."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A natural hole under the ground"
+    },
+    {
+      "label": "Made by",
+      "value": "Water dissolving soft limestone"
+    },
+    {
+      "label": "Hangs down",
+      "value": "A stalactite"
+    },
+    {
+      "label": "Grows up",
+      "value": "A stalagmite"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Stalactite",
+      "meaning": "A stalactite is a stone spike hanging down from a cave roof."
+    },
+    {
+      "word": "Stalagmite",
+      "meaning": "A stalagmite is a stone spike that grows up from a cave floor."
+    },
+    {
+      "word": "Calcite",
+      "meaning": "Calcite is the mineral left behind when water drips in a cave."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which rock do most caves form in?",
+      "choices": [
+        "Limestone",
+        "Granite",
+        "Marble"
+      ],
+      "answer": 0,
+      "because": "Many caves form in soft rock called limestone."
+    },
+    {
+      "prompt": "What is a stalagmite?",
+      "choices": [
+        "A spike that hangs down",
+        "A spike that grows up",
+        "A pool of warm water"
+      ],
+      "answer": 1,
+      "because": "A stalagmite grows up from the cave floor."
+    },
+    {
+      "prompt": "Which animal sleeps in caves by day?",
+      "choices": [
+        "Dolphins",
+        "Penguins",
+        "Bats"
+      ],
+      "answer": 2,
+      "because": "Bats sleep in caves by day and fly out at night."
+    }
+  ],
+  "size_it_up": "Some stalactites are thousands of years old because they grow so slowly.",
+  "weird_but_true": "Lava can make stalactites in just hours, while limestone stalactites may take thousands of years.",
+  "more_photos": [
+    {
+      "file": "caves-and-stalactites-2.webp",
+      "alt": "A single water drop hangs from the tip of a stone stalactite",
+      "caption": "A drop of water slowly builds a stalactite"
+    },
+    {
+      "file": "caves-and-stalactites-3.webp",
+      "alt": "Warm orange light falls on hanging stalactites above a still cave pool",
+      "caption": "Stalactites glow above a quiet pool in Domica Cave"
+    }
+  ]
+}

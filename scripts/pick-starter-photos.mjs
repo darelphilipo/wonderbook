@@ -131,6 +131,7 @@ const PREFERRED_FILES = {
   'your-voice': 'Human Larynx Model (50692885828).jpg',
   earthquakes: 'Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg',
   'ice-caves': 'Inside an icecave (2005).jpg',
+  'mariana-trench': 'Limiting Factor floating on the water surface.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2004,6 +2005,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Steamboat Geyser in Yellowstone.jpg',
       alt: 'White water jets and gray steam rise behind orange and gray mineral rock',
       caption: 'Steamboat Geyser erupts beyond colorful mineral rock',
+    },
+  ],
+  'caves-and-stalactites': [
+    {
+      fileTitle: 'Stalactite-drop.jpg',
+      alt: 'A single water drop hangs from the tip of a stone stalactite',
+      caption: 'A drop of water slowly builds a stalactite',
+    },
+    {
+      fileTitle: 'Domica Cave 22.jpg',
+      alt: 'Warm orange light falls on hanging stalactites above a still cave pool',
+      caption: 'Stalactites glow above a quiet pool in Domica Cave',
+    },
+  ],
+  'coral-reefs': [
+    {
+      fileTitle: 'Meandrina meandrites (Maze Coral).jpg',
+      alt: 'A round yellow-green maze coral with curving ridges sits on a dark reef',
+      caption: 'The curving ridges of a maze coral',
+    },
+    {
+      fileTitle: 'Green turtle John Pennekamp.jpg',
+      alt: 'A sea turtle swims in clear water above a coral reef',
+      caption: 'A green sea turtle near the reef',
+    },
+  ],
+  'mariana-trench': [
+    {
+      fileTitle: 'Bathyscaphe Trieste.jpg',
+      alt: 'A black-and-white photo of a deep-sea vessel hanging from cables above the sea',
+      caption: 'The bathyscaphe Trieste, first to reach Challenger Deep',
+    },
+    {
+      fileTitle: 'Challenger Deep Dive 071222 by V Vescovo in DSV Limiting Factor - Southern Wall of Western Pool.jpg',
+      alt: 'A rocky blue wall of the deep ocean floor seen through a porthole',
+      caption: 'The steep wall of the Challenger Deep',
     },
   ],
 };

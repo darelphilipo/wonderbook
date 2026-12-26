@@ -12,6 +12,7 @@ borealis
 bottlenose
 brainstem
 bronchioles
+carbonic
 catagen
 ceratopsid
 countershading
@@ -20,6 +21,7 @@ deoxyribonucleic
 dioptra
 dragline
 dromaeosaur
+dugongs
 dux
 elastin
 electrolocation
@@ -28,6 +30,7 @@ elektron
 eumelanin
 fatalis
 filiform
+foraminifera
 gokenin
 gooseflesh
 gracilis
@@ -37,10 +40,11 @@ hypodermis
 incus
 intercostal
 intracellular
+karst
 keratinocytes
 knarr
-lawsoni
 lateralization
+lawsoni
 luciferase
 lunula
 magniventris
@@ -56,12 +60,14 @@ myoglobin
 myosin
 naginata
 neotenic
+olm
 orca
 osmolskae
 osteoblast
 osteoclast
 osteon
 otoliths
+overfishing
 pheomelanin
 photic
 photophore
@@ -75,7 +81,9 @@ saccule
 scopulae
 semiaquatic
 sinoatrial
+snailfish
 spearer
+speleogenesis
 stadion
 stapes
 superpod

@@ -3425,5 +3425,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Geyser_in_Yellowstone.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/caves-and-stalactites.webp",
+    "article": "caves-and-stalactites",
+    "title": "Choranche caves stalactites.jpg",
+    "author": "David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Choranche_caves_stalactites.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/caves-and-stalactites-2.webp",
+    "article": "caves-and-stalactites",
+    "title": "Stalactite-drop.jpg",
+    "author": "Magister Mathematicae",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stalactite-drop.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/caves-and-stalactites-3.webp",
+    "article": "caves-and-stalactites",
+    "title": "Domica Cave 22.jpg",
+    "author": "Jojo , en:Jojo_1 , pl:Jojo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Domica_Cave_22.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/coral-reefs.webp",
+    "article": "coral-reefs",
+    "title": "Coral Outcrop Flynn Reef.jpg",
+    "author": "Toby Hudson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/mariana-trench.webp",
+    "article": "mariana-trench",
+    "title": "Limiting Factor floating on the water surface.jpg",
+    "author": "Richard Varcoe on behalf of Caladan Oceanic",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Limiting_Factor_floating_on_the_water_surface.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/coral-reefs-2.webp",
+    "article": "coral-reefs",
+    "title": "Green turtle John Pennekamp.jpg",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_turtle_John_Pennekamp.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/coral-reefs-3.webp",
+    "article": "coral-reefs",
+    "title": "Meandrina meandrites (Maze Coral).jpg",
+    "author": "Nhobgood Nick Hobgood",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meandrina_meandrites_(Maze_Coral).jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/mariana-trench-2.webp",
+    "article": "mariana-trench",
+    "title": "Bathyscaphe Trieste.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/mariana-trench-3.webp",
+    "article": "mariana-trench",
+    "title": "Challenger Deep Dive 071222 by V Vescovo in DSV Limiting Factor - Southern Wall of Western Pool.jpg",
+    "author": "Vlvescovo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Challenger_Deep_Dive_071222_by_V_Vescovo_in_DSV_Limiting_Factor_-_Southern_Wall_of_Western_Pool.jpg",
+    "shot": "place",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

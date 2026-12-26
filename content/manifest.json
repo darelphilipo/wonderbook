@@ -3127,6 +3127,87 @@
         "water-life",
         "explorers"
       ]
+    },
+    {
+      "id": "caves-and-stalactites",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Caves and Stalactites",
+      "en_wiki": "Cave",
+      "simple_wiki": "Cave",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "cave stalactites",
+      "has_existing_photo": false,
+      "related_ids": [
+        "geysers",
+        "glaciers",
+        "earthquakes",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a cave is, how water dissolves limestone to carve caves, stalactites and stalagmites growing drip by drip, cave animals like bats and blind cave fish, cave paintings, and caving safely with lights and a group. No trapped cavers, collapses or injuries.",
+      "tags": [
+        "rocks",
+        "water-life",
+        "explorers"
+      ]
+    },
+    {
+      "id": "coral-reefs",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Coral Reefs",
+      "en_wiki": "Coral reef",
+      "simple_wiki": "Coral reef",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "coral reef fish",
+      "has_existing_photo": false,
+      "related_ids": [
+        "geysers",
+        "glaciers",
+        "blue-whale",
+        "dolphins"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a coral reef is, how coral polyps build stony reefs, the many animals that live there, the Great Barrier Reef, how reefs grow, and simple ways people protect reefs. No dead reefs, bleaching disasters or scary sea creatures.",
+      "tags": [
+        "ocean",
+        "underwater",
+        "water-life"
+      ]
+    },
+    {
+      "id": "mariana-trench",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Mariana Trench",
+      "en_wiki": "Mariana Trench",
+      "simple_wiki": "Mariana Trench",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "deep sea hydrothermal vent Mariana",
+      "has_existing_photo": false,
+      "related_ids": [
+        "geysers",
+        "coral-reefs",
+        "blue-whale",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what the Mariana Trench is, how deep it is compared with Mount Everest, how two plates formed it, the Challenger Deep, the Trieste dive, and the strange animals and microbes found there. No scary deep-sea close-ups, nuclear waste or pollution details.",
+      "tags": [
+        "ocean",
+        "deep-mysteries",
+        "explorers"
+      ]
     }
   ],
   "planned_expansion_packs": [

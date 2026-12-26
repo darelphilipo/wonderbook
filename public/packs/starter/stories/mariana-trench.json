@@ -1,0 +1,93 @@
+{
+  "habitat": "The western Pacific Ocean",
+  "chunk_headings": [
+    "The deepest valley",
+    "How it formed",
+    "Visiting the bottom"
+  ],
+  "body": "The Mariana Trench is a long, deep valley in the ocean floor. It lies in the western Pacific Ocean. The trench is shaped like a crescent moon. It is about 2,550 kilometers long and only about 69 kilometers wide. Its deepest spot is called the Challenger Deep.\n\nThe Challenger Deep is almost 11,000 meters down. Mount Everest could fit inside it with more than 2 kilometers to spare. The water there presses down very hard. It is more than a thousand times the pressure at the surface. The trench formed where two giant plates of ocean floor slowly push together.\n\nIn 1960, two explorers went down in a small deep-sea boat called Trieste. They reached the bottom of the Challenger Deep. Other robots and divers have visited since then. Scientists found tiny living things in the mud. They also filmed a small, pale fish deep down. The trench is a dark, cold and quiet world.",
+  "scholarBody": "The Mariana Trench is the deepest known oceanic trench on Earth. It lies in the western Pacific Ocean, about 200 kilometers east of the Mariana Islands. The trench is crescent shaped and stretches about 2,550 kilometers long and 69 kilometers wide. Its deepest point is the Challenger Deep, a small slot-shaped valley at the southern end. The ocean floor there lies about 10,935 meters below sea level. That is more than 2 kilometers deeper than the peak of Mount Everest is tall. The water at the bottom pushes down with a pressure of about 1,100 times the normal air pressure at sea level.\n\nThe trench formed at a boundary between two tectonic plates. The old, dense Pacific Plate slowly slides beneath the smaller Mariana Plate. This process is called subduction. The sinking plate also helps create the volcanic Mariana Islands nearby. In 1960, the bathyscaphe Trieste carried two people to the bottom of the Challenger Deep. The crew was Don Walsh and Jacques Piccard. Since then, robots and crewed submersibles have returned many times. In 2012, James Cameron made a solo dive in Deepsea Challenger. In 2019, Victor Vescovo reached the deepest point in Limiting Factor.\n\nLife still finds a way in the dark and cold. Scientists have found microbes and tiny living things called foraminifera. They have also seen small deep-sea animals such as sea cucumbers and shrimp. A pale snailfish was filmed at 8,145 meters down. The trench is protected in part as the Mariana Trench Marine National Monument. Scientists continue to map its floor and study how animals survive under huge pressure.",
+  "facts": [
+    "The Mariana Trench is the deepest part of the ocean.",
+    "Its deepest spot is called the Challenger Deep.",
+    "The bathyscaphe Trieste reached the bottom in 1960."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "The deepest ocean trench on Earth"
+    },
+    {
+      "label": "Where",
+      "value": "In the western Pacific Ocean"
+    },
+    {
+      "label": "Deepest spot",
+      "value": "The Challenger Deep"
+    },
+    {
+      "label": "First crewed dive",
+      "value": "The Trieste in 1960"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Trench",
+      "meaning": "A trench is a long, deep valley on the ocean floor."
+    },
+    {
+      "word": "Subduction",
+      "meaning": "Subduction is when one tectonic plate slides under another plate."
+    },
+    {
+      "word": "Pressure",
+      "meaning": "Pressure is the push of water or air against something."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the deepest spot in the Mariana Trench called?",
+      "choices": [
+        "The Mariana Deep",
+        "The Challenger Deep",
+        "The Pacific Deep"
+      ],
+      "answer": 1,
+      "because": "The deepest spot in the Mariana Trench is the Challenger Deep."
+    },
+    {
+      "prompt": "About how deep is the Challenger Deep?",
+      "choices": [
+        "About 1,000 meters",
+        "About 5,000 meters",
+        "Almost 11,000 meters"
+      ],
+      "answer": 2,
+      "because": "The Challenger Deep is almost 11,000 meters down."
+    },
+    {
+      "prompt": "Who went down in the Trieste in 1960?",
+      "choices": [
+        "Two explorers",
+        "Three students",
+        "Ten scientists"
+      ],
+      "answer": 0,
+      "because": "In 1960, two explorers went down in a small deep-sea boat called Trieste."
+    }
+  ],
+  "size_it_up": "The Challenger Deep is more than 2 kilometers deeper than Mount Everest is tall.",
+  "weird_but_true": "The 1960 Trieste crew thought they saw a flatfish, but it may have been a sea cucumber.",
+  "more_photos": [
+    {
+      "file": "mariana-trench-2.webp",
+      "alt": "A black-and-white photo of a deep-sea vessel hanging from cables above the sea",
+      "caption": "The bathyscaphe Trieste, first to reach Challenger Deep"
+    },
+    {
+      "file": "mariana-trench-3.webp",
+      "alt": "A rocky blue wall of the deep ocean floor seen through a round window",
+      "caption": "The steep wall of the Challenger Deep"
+    }
+  ]
+}

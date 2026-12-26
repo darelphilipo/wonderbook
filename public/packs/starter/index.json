@@ -3167,6 +3167,93 @@
       ],
       "photoAlt": "A tall white plume of water and steam shoots up from a pale gray mound under a deep blue sky",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "caves-and-stalactites",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Caves and Stalactites",
+      "hook": "How does water turn solid rock into a giant underground cave?",
+      "related_ids": [
+        "geysers",
+        "glaciers",
+        "earthquakes",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "water-life",
+        "explorers"
+      ],
+      "search_words": [
+        "cave",
+        "caves",
+        "stalactite",
+        "stalagmite",
+        "bat",
+        "limestone",
+        "cavern"
+      ],
+      "photoAlt": "Thin white stalactites hang above a calm cave pool that mirrors the rock",
+      "photoFocus": "50% 35%"
+    },
+    {
+      "id": "coral-reefs",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Coral Reefs",
+      "hook": "Why do so many fish live around a coral reef?",
+      "related_ids": [
+        "geysers",
+        "glaciers",
+        "blue-whale",
+        "dolphins"
+      ],
+      "tags": [
+        "ocean",
+        "underwater",
+        "water-life"
+      ],
+      "search_words": [
+        "coral",
+        "coral reef",
+        "reef",
+        "great barrier reef",
+        "polyp",
+        "ocean",
+        "fish"
+      ],
+      "photoAlt": "Colorful coral branches and plates cover a reef under clear blue water with tiny fish nearby",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "mariana-trench",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Mariana Trench",
+      "hook": "How deep is the deepest place in the ocean?",
+      "related_ids": [
+        "geysers",
+        "coral-reefs",
+        "blue-whale",
+        "planet-earth"
+      ],
+      "tags": [
+        "ocean",
+        "deep-mysteries",
+        "explorers"
+      ],
+      "search_words": [
+        "mariana trench",
+        "challenger deep",
+        "deep ocean",
+        "trench",
+        "submarine",
+        "pacific",
+        "trieste"
+      ],
+      "photoAlt": "A white deep-sea submersible floats just below the bright blue ocean surface",
+      "photoFocus": "50% 50%"
     }
   ]
 }
