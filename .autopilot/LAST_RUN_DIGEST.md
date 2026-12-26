@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #465
-- **Timestamp (UTC):** 2026-12-26T22:19:19.054Z
-- **Outcome:** `main` | **Duration:** 102s | **Exit:** 0
+# WonderBook Last Run Digest — Run #466
+- **Timestamp (UTC):** 2026-12-26T22:52:53.762Z
+- **Outcome:** `main` | **Duration:** 1149s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,16 +8,27 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
+ M README.md
  M TASKS.md
- M content/repeat-todo.txt
+ M content/manifest.json
+ M content/owner-photos/credits.json
+ D content/owner-photos/digestion-thumb.webp
+ D content/owner-photos/digestion.webp
+ D content/owner-photos/growing-taller-thumb.webp
+ D content/owner-photos/growing-taller.webp
+ D content/owner-photos/laughing-thumb.webp
+ D content/owner-photos/laughing.webp
+ D content/owner-photos/smell-thumb.webp
+ D content/owner-photos/smell.webp
+ M content/review/starter-photos.html
+ M content/shipped-ids.json
+ M public/media/articles/attribution.json
  M public/packs/starter/articles.json
+ M public/packs/starter/index.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
- M public/packs/starter/stories/antarctica.json
- M public/packs/starter/stories/galapagos-islands.json
- M public/packs/starter/stories/grand-canyon.json
- M public/packs/starter/stories/meteorites.json
- M public/packs/starter/stories/mount-everest.json
- M public/packs/starter/stories/rogue-waves.json
- M public/packs/starter/stories/zombie-ant-fungi.json
+ M scripts/pick-starter-photos.mjs
+?? public/media/articles/digestion-2-thumb.webp
+?? public/media/articles/digestion-2.webp
+?? public/media/articles/digestion-thumb.webp
 ```

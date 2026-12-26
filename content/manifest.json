@@ -3628,6 +3628,118 @@
         "water-life",
         "record-breakers"
       ]
+    },
+    {
+      "id": "smell",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Smell",
+      "en_wiki": "Sense of smell",
+      "simple_wiki": "Olfaction",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human nose anatomy model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "taste-and-tongue",
+        "sneezes",
+        "your-brain",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how the nose catches smells, smell cells and signals to the brain, how smell works with taste and memory, and how animals use smell. No medical advice, illness close-ups or scary images.",
+      "tags": [
+        "senses",
+        "smell",
+        "brain",
+        "strange-bodies"
+      ]
+    },
+    {
+      "id": "laughing",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Laughing",
+      "en_wiki": "Laughter",
+      "simple_wiki": "Laughter",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "laughing sculpture",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "sneezes",
+        "your-voice",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how laughter works in the body and brain, how it spreads socially, and how it affects health. No scary medical details or embarrassing close-ups.",
+      "tags": [
+        "brain",
+        "senses",
+        "strange-bodies",
+        "muscles"
+      ]
+    },
+    {
+      "id": "growing-taller",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Growing Taller",
+      "en_wiki": "Human height",
+      "simple_wiki": "Human height",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "height chart measuring growth",
+      "has_existing_photo": false,
+      "related_ids": [
+        "bones-and-skeleton",
+        "muscles",
+        "dna",
+        "blue-whale"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how height is measured, how growth plates make bones longer, and how genes, food and rest affect growth. No body-shaming or medical-advice framing.",
+      "tags": [
+        "bones",
+        "muscles",
+        "food",
+        "strange-bodies"
+      ]
+    },
+    {
+      "id": "digestion",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "How Food Is Digested",
+      "en_wiki": "Human digestive system",
+      "simple_wiki": "Digestion",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "digestive system anatomical model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "taste-and-tongue",
+        "teeth",
+        "gut-microbes",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how food moves through the mouth, stomach and intestines and how nutrients and water are taken in. No medical advice, illness or graphic waste details.",
+      "tags": [
+        "food",
+        "teeth",
+        "smell",
+        "strange-bodies"
+      ]
     }
   ],
   "planned_expansion_packs": [

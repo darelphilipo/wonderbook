@@ -1,0 +1,89 @@
+{
+  "habitat": "Inside your digestive system",
+  "chunk_headings": [
+    "Chew and swallow",
+    "Stomach and intestines",
+    "Water and waste"
+  ],
+  "body": "Digestion is the way your body breaks food into tiny parts. It starts in your mouth. Your teeth chew food into smaller pieces. Saliva makes it wet and soft. Then you swallow. Food slides down a long tube called the esophagus. It reaches your stomach.\n\nYour stomach mixes food with acid and enzymes. This makes a soupy mix. The mix moves into your small intestine. Most of your food is broken down and taken in there. Tiny bumps called villi help soak up the nutrients. They give your body fuel to grow and play.\n\nFood that is still left moves to your large intestine. This part takes back water. Helpful germs live there and break down some bits your body cannot digest. At the end, what is left leaves your body as waste. The whole trip can take about 18 hours or longer.",
+  "scholarBody": "Digestion is the way the body breaks food into small pieces that can pass into the blood. It starts in the mouth. Teeth chew food into smaller pieces, and saliva makes it soft. Saliva also holds an enzyme that begins to break down starch. The tongue rolls the food into a small mass that is easy to swallow. Muscles in the esophagus squeeze in waves to push food down to the stomach.\n\nIn the stomach, strong muscles churn the food. Gastric juice contains acid and enzymes. These break down proteins and turn the food into a thick, soupy mix. Mucus lines the stomach wall and protects it from the acid. The mix then enters the small intestine, where most digestion and absorption take place. The walls of the small intestine are covered with tiny finger-like bumps called villi. Villi increase the surface area so nutrients can pass into the blood. Other organs add more enzymes and bile to help digest fats and other food.\n\nWhat is left moves into the large intestine. Water is taken back into the body there. Helpful bacteria live in the large intestine and make some vitamins. The remaining waste is stored and later leaves the body. The whole digestive tract is about 9 meters long, and digestion usually takes about 18 hours. Sometimes it can take between 24 and 72 hours. The small intestine is about six meters long if it is stretched out.",
+  "facts": [
+    "Food usually stays in your stomach for about three hours.",
+    "Helpful germs in your large intestine can make some vitamins.",
+    "Some people cannot digest milk sugar well."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First step",
+      "value": "Chewing in your mouth"
+    },
+    {
+      "label": "Soupy mix",
+      "value": "Food mixed with acid"
+    },
+    {
+      "label": "Main work",
+      "value": "Small intestine"
+    },
+    {
+      "label": "Trip time",
+      "value": "About 18 hours"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Digestion",
+      "meaning": "Digestion is the way your body breaks food into tiny parts it can use."
+    },
+    {
+      "word": "Enzymes",
+      "meaning": "Enzymes are body helpers that break food into simpler parts."
+    },
+    {
+      "word": "Villi",
+      "meaning": "Villi are tiny bumps in the small intestine that take in nutrients."
+    }
+  ],
+  "mystery": "Scientists are still learning how the many germs in your gut help digest food. They also study how the brain and stomach work together during a meal.",
+  "quiz": [
+    {
+      "prompt": "Where does digestion first begin?",
+      "choices": [
+        "In your mouth",
+        "In your large intestine",
+        "In your lungs"
+      ],
+      "answer": 0,
+      "because": "Saliva contains an enzyme that starts breaking down starch."
+    },
+    {
+      "prompt": "What do villi help your body do?",
+      "choices": [
+        "Make new teeth",
+        "Take in nutrients",
+        "Pump air to your lungs"
+      ],
+      "answer": 1,
+      "because": "These tiny bumps add a lot of surface area inside the small intestine."
+    },
+    {
+      "prompt": "What does your large intestine take back from leftover food?",
+      "choices": [
+        "Sugar",
+        "Salt",
+        "Water"
+      ],
+      "answer": 2,
+      "because": "It also holds germs that make some vitamins for your body."
+    }
+  ],
+  "size_it_up": "If you stretched out your small intestine, it would be about six meters long.",
+  "weird_but_true": "Your whole digestive tract is about 9 meters long, which is about as long as a bus.",
+  "more_photos": [
+    {
+      "file": "digestion-2.webp",
+      "alt": "The red trap of a Venus flytrap is open with thin trigger hairs inside",
+      "caption": "A Venus flytrap shows tiny trigger hairs"
+    }
+  ]
+}

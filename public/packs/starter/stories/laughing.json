@@ -1,0 +1,89 @@
+{
+  "habitat": "Inside your brain and body",
+  "chunk_headings": [
+    "A happy body sound",
+    "Your laughing brain",
+    "Laughs spread fast"
+  ],
+  "body": "A laugh is a happy sound you make when something is funny. A joke or a tickle can make you laugh. A muscle called the diaphragm squeezes in quick bursts. It sits under your lungs. The air rushing out makes the laugh sound.\n\nLaughing is also a workout for your brain. Small parts deep inside your brain help start a laugh. They release helpful chemicals called endorphins. Endorphins ease pain and help you feel good. Laughing can calm stress too. It helps your blood vessels open wider and lets more blood flow.\n\nLaughter spreads between people. When one person laughs, people nearby often laugh with them. Babies first laugh when they are about three or four months old. People laugh in many ways, from quiet giggles to loud roars. Some people laugh when they feel shy or worried. That is a normal way to let out nervous feelings.",
+  "scholarBody": "Laughter is a physical reaction that starts in the brain. It uses rhythmic squeezing of the diaphragm and other breathing muscles. Air passes through the vocal tract in short bursts, which makes the sound of a laugh. People laugh at jokes, tickles or funny ideas. Some people also laugh when they feel embarrassed, shy or nervous.\n\nSeveral brain areas take part in laughter. Scientists link it to deep areas that help with emotion and memory. A review described two systems: one for laughter that happens on its own and one for laughter people choose. A laugh center may join the two. Laughter also changes the body. It releases endorphins, which can ease pain, and lowers stress hormones. It can help blood vessels open and increase blood flow.\n\nLaughter is also social. It is often contagious, so hearing one person laugh can make others laugh too. Most babies laugh before they learn to speak. Children born blind and deaf can still laugh. Studies of separated twins suggest that some parts of a laugh pattern may be inherited. Laughs differ from person to person, and even other animals make laugh-like sounds. Chimpanzees, gorillas and orangutans make these sounds during play or tickling. Rats and dolphins also make sounds that resemble laughter.",
+  "facts": [
+    "Children born blind and deaf can still laugh.",
+    "Laughter can help your body fight germs.",
+    "Some animals, including rats and dolphins, make laugh-like sounds."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First laughs",
+      "value": "Around three or four months old"
+    },
+    {
+      "label": "Daily laughs",
+      "value": "About 18 in a study"
+    },
+    {
+      "label": "Pain relief",
+      "value": "Endorphins released by the brain"
+    },
+    {
+      "label": "Contagious",
+      "value": "Laughter spreads to nearby people"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Laughter",
+      "meaning": "Laughter is the act and sound of laughing."
+    },
+    {
+      "word": "Diaphragm",
+      "meaning": "The diaphragm is the muscle under your lungs that helps you breathe and laugh."
+    },
+    {
+      "word": "Endorphins",
+      "meaning": "Endorphins are chemicals your brain releases that can ease pain and lift your mood."
+    }
+  ],
+  "mystery": "Scientists still do not know exactly what makes something funny in the brain. They also keep studying why laughter spreads so easily between people.",
+  "quiz": [
+    {
+      "prompt": "What muscle squeezes in quick bursts when you laugh?",
+      "choices": [
+        "The stomach",
+        "The diaphragm",
+        "The tongue"
+      ],
+      "answer": 1,
+      "because": "It works together with other muscles used for breathing."
+    },
+    {
+      "prompt": "What do endorphins do when you laugh?",
+      "choices": [
+        "They ease pain",
+        "They grow new teeth",
+        "They cool your skin"
+      ],
+      "answer": 0,
+      "because": "The brain releases them during a laugh, and they also help lower stress hormones."
+    },
+    {
+      "prompt": "When do most babies first laugh?",
+      "choices": [
+        "Before they are born",
+        "After they start school",
+        "At three or four months"
+      ],
+      "answer": 2,
+      "because": "Babies can laugh before they learn to speak."
+    }
+  ],
+  "size_it_up": "In one study, people laughed about 18 times each day, and some laughed 89 times.",
+  "weird_but_true": "Laughing can make your eyes water, because tears are a reflex of laughter.",
+  "more_photos": [
+    {
+      "file": "laughing-2.webp",
+      "alt": "A kookaburra perches on a thin branch with a pale chest and blue wing spots",
+      "caption": "A kookaburra rests on a tree branch"
+    }
+  ]
+}

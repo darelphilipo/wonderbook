@@ -1,0 +1,82 @@
+{
+  "habitat": "In your bones",
+  "chunk_headings": [
+    "How tall are you",
+    "Bones grow longer",
+    "Food, genes and rest"
+  ],
+  "body": "Your height is the distance from your feet to the top of your head. You stand tall when it is measured. A tall ruler called a stadiometer can measure you. Height is often measured in centimeters.\n\nBones grow longer at special spots near their ends. These spots are called growth plates. They are made of soft cartilage when you are young. New bone forms there and pushes your bones longer. Growth plates stay open while you are a kid. Later, they turn into solid bone and you stop growing taller.\n\nMany things help decide how tall you will be. Your genes are a big part. Eating good food and staying healthy helps too. Kids grow fastest as babies and toddlers. Some kids have another fast growth spurt as teens. Girls often finish growing around 15 or 16, and boys often finish around 18 or 19.",
+  "scholarBody": "Human height is the distance from the bottom of the feet to the top of the head while standing straight. A stadiometer is used to measure it. Heights are usually recorded in centimeters. Babies and very young children are measured lying down instead. This is called recumbent length, and a newborn is usually about 50 centimeters long. Standing height is slightly less than recumbent length.\n\nLong bones grow longer at the growth plate, a strip of cartilage near each end. Cells in the plate divide and push older cells toward the middle of the bone. The older cells are slowly replaced by bone. Growth plates stay open through childhood and close during the teen years, after which a person stops getting taller. Girls often finish growing around 15 or 16, while boys often finish around 18 or 19.\n\nBoth genes and environment shape height. Twin studies suggest that 60 to 80 percent of height differences are heritable. Hundreds of genetic variants are linked to adult height. Food, health and sleep also matter. Children who do not get enough protein or who are often sick may grow less than their genetic potential allows. People grow fastest as babies and toddlers. A second growth spurt often happens during the teen years. Height can even change a little during one day, because the spine relaxes after lying down.",
+  "facts": [
+    "A newborn baby is usually about 50 centimeters long.",
+    "Your height can be a little different from morning to night.",
+    "The tallest person on record was 272 centimeters tall."
+  ],
+  "at_a_glance": [
+    {
+      "label": "How height is measured",
+      "value": "From feet to top of head"
+    },
+    {
+      "label": "Bone growing spots",
+      "value": "Growth plates"
+    },
+    {
+      "label": "Newborn length",
+      "value": "About 50 centimeters"
+    },
+    {
+      "label": "Fast growth time",
+      "value": "Babies and toddlers"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Height",
+      "meaning": "Height is the distance from the bottom of your feet to the top of your head."
+    },
+    {
+      "word": "Growth plate",
+      "meaning": "A growth plate is a soft spot near the end of a long bone where new bone forms."
+    },
+    {
+      "word": "Stadiometer",
+      "meaning": "A stadiometer is a tall measuring device used to check how tall a person is."
+    }
+  ],
+  "mystery": "Scientists know that genes and food both shape height. They still study how these things work together to make one person taller than another.",
+  "quiz": [
+    {
+      "prompt": "What is a growing spot near the end of a long bone called?",
+      "choices": [
+        "A growth plate",
+        "A taste bud",
+        "A growth line"
+      ],
+      "answer": 0,
+      "because": "Teams of special bone cells build new bone there as you grow."
+    },
+    {
+      "prompt": "Which thing is a big factor in how tall you will grow?",
+      "choices": [
+        "Your favorite color",
+        "Your genes",
+        "Your shoe size"
+      ],
+      "answer": 1,
+      "because": "Scientists found that height tends to run in families."
+    },
+    {
+      "prompt": "About how long is a newborn baby?",
+      "choices": [
+        "About 20 centimeters",
+        "About 100 centimeters",
+        "About 50 centimeters"
+      ],
+      "answer": 2,
+      "because": "Doctors measure babies lying down before they can stand."
+    }
+  ],
+  "size_it_up": "People in the Netherlands are among the tallest today, with young men averaging 183 centimeters.",
+  "weird_but_true": "Over the last 150 years, the average height in many countries has grown by up to 10 centimeters."
+}

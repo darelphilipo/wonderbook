@@ -4107,5 +4107,82 @@
     "source": "https://commons.wikimedia.org/wiki/File:Reflection_on_the_Salar_de_Uyuni,_bolivia.jpg",
     "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/smell.webp",
+    "article": "smell",
+    "title": "1Yorkshire-terrier-171701 640.jpg",
+    "author": "Liza",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:1Yorkshire-terrier-171701_640.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/smell-2.webp",
+    "article": "smell",
+    "title": "(Toulouse) L'Odorat (La Dame à la licorne) - Musée de Cluny Paris.jpg",
+    "author": "anonymous",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:(Toulouse)_L%27Odorat_(La_Dame_%C3%A0_la_licorne)_-_Mus%C3%A9e_de_Cluny_Paris.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/laughing.webp",
+    "article": "laughing",
+    "title": "Dacelo novaeguineae waterworks.jpg",
+    "author": "JJ Harrison",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dacelo_novaeguineae_waterworks.jpg",
+    "shot": "alive",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/laughing-2.webp",
+    "article": "laughing",
+    "title": "Laughing Kookaburra (Flickr 5a07cbed)",
+    "author": "James Niland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/25027666@N02/7650096850",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/growing-taller.webp",
+    "article": "growing-taller",
+    "title": "Chinese tape measure.jpg",
+    "author": "Yejianfei",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_tape_measure.jpg",
+    "shot": "object",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/digestion.webp",
+    "article": "digestion",
+    "title": "Pomegranate fruit - whole and piece with arils.jpg",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+    "shot": "object",
+    "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/digestion-2.webp",
+    "article": "digestion",
+    "title": "Venus Flytrap showing trigger hairs.jpg",
+    "author": "Noah Elhardt",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_showing_trigger_hairs.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

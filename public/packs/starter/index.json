@@ -3711,6 +3711,125 @@
       ],
       "photoAlt": "Blue sky and white clouds reflect on shallow water over a white salt flat",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "smell",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Smell",
+      "hook": "How does your nose notice so many different smells?",
+      "photoAlt": "A small tan terrier rests its chin on a shiny floor",
+      "photoFocus": "50% 55%",
+      "related_ids": [
+        "taste-and-tongue",
+        "sneezes",
+        "your-brain",
+        "dogs"
+      ],
+      "tags": [
+        "senses",
+        "smell",
+        "brain",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "smell",
+        "nose",
+        "sniff",
+        "scent",
+        "odor",
+        "olfaction"
+      ]
+    },
+    {
+      "id": "laughing",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Laughing",
+      "hook": "Why do people laugh when they hear a funny joke?",
+      "photoAlt": "A kookaburra with a pale head and blue wing feathers perches on a branch",
+      "photoFocus": "45% 20%",
+      "related_ids": [
+        "your-brain",
+        "sneezes",
+        "your-voice",
+        "dogs"
+      ],
+      "tags": [
+        "brain",
+        "senses",
+        "strange-bodies",
+        "muscles"
+      ],
+      "search_words": [
+        "laugh",
+        "laughing",
+        "laughter",
+        "giggle",
+        "funny",
+        "joke",
+        "endorphins"
+      ]
+    },
+    {
+      "id": "growing-taller",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Growing Taller",
+      "hook": "Why do some kids grow taller than other kids?",
+      "photoAlt": "A folded white tape measure with red marks lies on a pale surface",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "bones-and-skeleton",
+        "muscles",
+        "dna",
+        "blue-whale"
+      ],
+      "tags": [
+        "bones",
+        "muscles",
+        "food",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "height",
+        "tall",
+        "grow",
+        "bones",
+        "growth",
+        "stadiometer",
+        "measure"
+      ]
+    },
+    {
+      "id": "digestion",
+      "category": "body",
+      "tier": "iconic",
+      "title": "How Food Is Digested",
+      "hook": "How does your body break down the food you eat?",
+      "photoAlt": "A whole red pomegranate sits beside a broken piece showing red seeds",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "taste-and-tongue",
+        "teeth",
+        "gut-microbes",
+        "dogs"
+      ],
+      "tags": [
+        "food",
+        "teeth",
+        "smell",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "digestion",
+        "stomach",
+        "intestine",
+        "food",
+        "villi",
+        "enzymes",
+        "chew"
+      ]
     }
   ]
 }

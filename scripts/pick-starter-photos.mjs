@@ -1669,6 +1669,32 @@ export const EXTRA_PICKS = {
       caption: 'Pollen dust from flowers makes some people sneeze',
     },
   ],
+  smell: [
+    {
+      fileTitle: "(Toulouse) L'Odorat (La Dame à la licorne) - Musée de Cluny Paris.jpg",
+      alt: 'A woven tapestry shows a lady between a lion and a unicorn among flowers',
+      caption: 'A tapestry shows the sense of smell',
+    },
+  ],
+  laughing: [
+    {
+      fileTitle: 'Laughing Kookaburra (Flickr 88f96a16)',
+      alt: "A close-up shows a kookaburra's pale spiky head and open dark beak",
+      caption: 'A kookaburra holds its beak open',
+    },
+    {
+      fileTitle: 'Laughing Kookaburra (Flickr 5a07cbed)',
+      alt: 'A kookaburra perches on a thin branch with a pale chest and blue wing spots',
+      caption: 'A kookaburra rests on a tree branch',
+    },
+  ],
+  digestion: [
+    {
+      fileTitle: 'Venus Flytrap showing trigger hairs.jpg',
+      alt: 'The red trap of a Venus flytrap is open with thin trigger hairs inside',
+      caption: 'A Venus flytrap shows tiny trigger hairs',
+    },
+  ],
   'how-memory-works': [
     {
       fileTitle: 'Human brain 01.jpg',

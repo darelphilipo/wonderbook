@@ -1,0 +1,85 @@
+{
+  "habitat": "Inside your nose",
+  "chunk_headings": [
+    "Smells float inside",
+    "Tiny smell catchers",
+    "Smell and memory"
+  ],
+  "body": "Your nose can notice many different smells. When you breathe in, tiny bits from flowers, food or smoke float slowly into your nose. They travel high up inside it. There is a small patch of tissue there that catches them.\n\nThis patch is called the smell area. It holds millions of tiny smell cells. Each cell has little hairs that grab bits from the air. Then the cell sends a signal to your brain, which reads it and tells you what you smell. Smells can also warn you when smoke or spoiled food smells wrong.\n\nSmell also works closely with taste. When you chew, tiny smell bits drift up to your nose. That helps you enjoy your food. If a cold blocks your nose, food may taste plain. Smell can bring back old memories as well. The smell of fresh bread may remind you of home. Your brain links smells with memories and strong feelings.",
+  "scholarBody": "Smell is one of the special senses. It starts when odor molecules drift into the nasal cavity and dissolve in the mucus that lines it. This mucus is replaced about every ten minutes. High inside each nostril is a thin patch called the olfactory epithelium. It holds millions of smell receptor cells, each with tiny hairs called cilia that reach into the mucus.\n\nWhen a smell molecule binds to a receptor, the cell sends an electrical signal along the olfactory nerve. The signal reaches the olfactory bulb, a small structure at the base of the brain. From there it travels to the olfactory cortex, which helps identify the smell. Some signals also reach the amygdala and hippocampus. These brain areas are linked to emotion and memory, which is why a familiar scent can bring back a strong feeling.\n\nSmell works closely with taste to make flavor. While you chew, odor molecules travel from the back of the mouth up into the nose. That is why food can taste dull when a cold blocks your nose. Smell is also a safety sense. It can warn people about smoke, gas leaks or spoiled food. Animals use smell to find food, track other animals and sense danger. Insects smell with their antennae, and fish can smell chemicals dissolved in water. Dogs have far more smell receptors than people, and their noses can detect very faint scents.",
+  "facts": [
+    "A bad smell can alert you to smoke or food that is not safe.",
+    "Smell often gets weaker as people grow older.",
+    "Dogs have many more smell cells in their noses than people do."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Smell cells",
+      "value": "Millions in the nose"
+    },
+    {
+      "label": "Tiny hairs",
+      "value": "Cilia pick up smell bits"
+    },
+    {
+      "label": "Memories",
+      "value": "Smells can bring them back"
+    },
+    {
+      "label": "Dogs",
+      "value": "Much stronger smell than people"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Smell cells",
+      "meaning": "Smell cells are tiny cells high in your nose that catch bits from the air."
+    },
+    {
+      "word": "Memory",
+      "meaning": "Memory is the way your brain keeps and recalls things you have done or known."
+    }
+  ],
+  "mystery": "Scientists still do not know exactly how the brain puts smell signals together. They are also not sure why different people smell the same thing in different ways.",
+  "quiz": [
+    {
+      "prompt": "Where does your nose catch tiny bits from the air?",
+      "choices": [
+        "High inside the nose",
+        "Down in the throat",
+        "Inside the ears"
+      ],
+      "answer": 0,
+      "because": "A small patch of tissue there holds the cells that grab smell bits."
+    },
+    {
+      "prompt": "What do smell cells send to your brain?",
+      "choices": [
+        "A sound",
+        "A signal",
+        "A picture"
+      ],
+      "answer": 1,
+      "because": "Tiny hairs on the cell catch bits from the air and start the signal."
+    },
+    {
+      "prompt": "Which of these may smell wrong and warn you?",
+      "choices": [
+        "Fresh bread",
+        "Spoiled food",
+        "Clean water"
+      ],
+      "answer": 1,
+      "because": "Your nose can notice danger long before your eyes can see it."
+    }
+  ],
+  "size_it_up": "Your nose can recognize thousands of different smells, even in small amounts.",
+  "weird_but_true": "Some people can smell a strong odor in certain vegetables while others cannot smell it at all.",
+  "more_photos": [
+    {
+      "file": "smell-2.webp",
+      "alt": "A woven tapestry shows a lady between a lion and a unicorn among flowers",
+      "caption": "A tapestry shows the sense of smell"
+    }
+  ]
+}
