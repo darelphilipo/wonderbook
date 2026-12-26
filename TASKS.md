@@ -24,6 +24,7 @@
 
 ## Done
 
+- [x] **T-FIX67:** Last-story read test marks the final level already celebrated so its Back step closes the story on phone and tablet; regression file cleared.
 - [x] **T-BODY-PHOTO:** Added hand-on-white skin, fruit taste and cave-hand first extra photos with credits, alts and review sheet; build and typecheck pass.
 - [x] **T-CU2a (Write: My Body):** 26 of 30 stories are written and checked; the other 4 wait for a photo in T-CU2a-REST.
 - [x] **T-CU2a:** Added 26 My Body stories with owned photos and credits; 4 topics skipped for no valid main photo and named in Handoff.

@@ -57,6 +57,7 @@ import {
 } from '../src/content/searchMatch';
 import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
 import { VISIBLE_TAB_IDS } from '../src/tabs';
+import { calculateLevel, xpFromRecords } from '../src/content/levels';
 import {
   FULL_STORIES,
   PHONE,
@@ -8890,10 +8891,21 @@ test.describe('WonderBook progress model', () => {
     // UI check: finish the last unread story with a quiz answer.
     const last = FULL_STORIES[FULL_STORIES.length - 1];
     const seeded = allIds.filter((id) => id !== last.id);
-    await page.addInitScript((ids) => {
-      if (window.localStorage.getItem('wonderbook.read.v1')) return;
-      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
-    }, seeded);
+    // Finishing the last story can cross a level, which would put its own
+    // Back-aware card over the reader. This test checks the read list, so
+    // mark every level already seen whatever the current story total is.
+    const allLevel = calculateLevel(xpFromRecords({ readIds: allIds })).level;
+    await page.addInitScript(
+      ({ ids, level }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+        window.localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: level, celebrated: level }),
+        );
+      },
+      { ids: seeded, level: allLevel },
+    );
     await seedKidMode(page);
     await page.goto('/');
 
