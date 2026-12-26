@@ -12018,6 +12018,368 @@
       ],
       "photoAlt": "Lightning bolts flash over the sea beside two lighthouses and a long pier",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "hurricanes",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Hurricanes",
+      "hook": "Why does a hurricane have a calm eye in the middle?",
+      "habitat": "Warm ocean waters",
+      "chunk_headings": [
+        "A spinning storm",
+        "Inside the eye",
+        "Watching storms"
+      ],
+      "body": "A hurricane is a huge spinning storm that starts over warm ocean water. It forms when warm, wet air rises fast from the sea. The air starts to turn in a big circle around a calm center. The storm can bring strong winds and very heavy rain.\n\nThe calm center is called the eye. It is a round spot with little wind or rain. Around the eye is the eye wall. This ring has the fastest winds and the heaviest rain. Thick rain bands also spin around the storm.\n\nHurricanes get weaker when they move over land or cool water. The same kind of storm has other names. It is called a typhoon in the western North Pacific. Weather planes and satellites watch storms so people can get warnings.",
+      "scholarBody": "A tropical cyclone is a large rotating storm system that forms over warm ocean water near the equator. Most form where the sea surface is about 27 degrees Celsius or warmer. Warm, moist air rises and cools, and its water vapor condenses into clouds and rain. This releases heat and powers the storm. The winds spin in a circle around a low pressure center. In the Atlantic Ocean and northeastern Pacific Ocean, these storms are called hurricanes.\n\nThe center of a strong hurricane is the eye. It is a roughly circular area about 30 to 65 kilometers across. Inside the eye, winds are light and rain is scarce. The eye is surrounded by the eye wall, a ring of tall thunderstorms with the strongest winds. Outside the eye wall, spiral rain bands bring heavy rain. Most storms weaken over land because they lose their warm ocean fuel.\n\nStorms are named once their steady winds reach 62 kilometers per hour. Committees of the World Meteorological Organization choose the names. Weather satellites take pictures from space, and special planes called hurricane hunters fly inside the storm. They drop sensors to measure pressure, humidity and wind. Forecasters use computer models to predict where a storm will go. Warnings help people prepare and move to safe ground. About 80 to 90 named tropical cyclones form around the world each year.",
+      "facts": [
+        "A hurricane is a huge spinning storm that forms over warm ocean water.",
+        "The eye is the calm center of a hurricane.",
+        "Weather planes and satellites help people get warnings about storms."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A huge spinning storm"
+        },
+        {
+          "label": "Warm water",
+          "value": "27 degrees Celsius or warmer"
+        },
+        {
+          "label": "Eye size",
+          "value": "About 30 to 65 kilometers across"
+        },
+        {
+          "label": "Other name",
+          "value": "Typhoon in the Northwest Pacific"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Hurricane",
+          "meaning": "A hurricane is a huge spinning storm that forms over warm ocean water."
+        },
+        {
+          "word": "Eye",
+          "meaning": "The eye is the calm center of a hurricane with little wind or rain."
+        },
+        {
+          "word": "Typhoon",
+          "meaning": "A typhoon is the same kind of storm as a hurricane in the western North Pacific."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the calm center of a hurricane called?",
+          "choices": [
+            "The eye",
+            "The rain band",
+            "The storm wall"
+          ],
+          "answer": 0,
+          "because": "The eye is the calm center with little wind or rain."
+        },
+        {
+          "prompt": "Which place makes a hurricane weaker?",
+          "choices": [
+            "Over warm sea",
+            "Over cool water",
+            "Inside a big cloud"
+          ],
+          "answer": 1,
+          "because": "A hurricane weakens over land or cool ocean water."
+        },
+        {
+          "prompt": "What is a hurricane called in the western North Pacific?",
+          "choices": [
+            "A sun shower",
+            "A rain band",
+            "A typhoon"
+          ],
+          "answer": 2,
+          "because": "Storms in the western North Pacific are called typhoons."
+        }
+      ],
+      "size_it_up": "The calm eye of a hurricane is usually about 30 to 65 kilometers across.",
+      "weird_but_true": "Hurricane Wilma had a tiny pinhole eye only 3.7 kilometers across.",
+      "mystery": "Scientists still do not know exactly how the calm eye forms, or why a ring of clouds builds around the center instead of on top of it.",
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "lightning"
+      ],
+      "tags": [
+        "weather",
+        "storms",
+        "ocean",
+        "survivors"
+      ],
+      "search_words": [
+        "hurricane",
+        "typhoon",
+        "cyclone",
+        "tropical storm",
+        "eye of the storm",
+        "storm surge",
+        "weather satellite"
+      ],
+      "more_photos": [
+        {
+          "file": "hurricanes-2.webp",
+          "alt": "A dark oval eye sits in a pale blue blanket of clouds",
+          "caption": "The calm eye of Typhoon Maysak from space"
+        },
+        {
+          "file": "hurricanes-3.webp",
+          "alt": "Three white swirling storms spin over dark blue ocean near green islands",
+          "caption": "Three typhoons spinning over the Pacific Ocean"
+        }
+      ],
+      "photoAlt": "A white spiral hurricane with a dark eye swirls over deep blue ocean",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "hailstones",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Hailstones",
+      "hook": "How do hailstones grow inside a thunderstorm cloud?",
+      "habitat": "Thunderstorm clouds",
+      "chunk_headings": [
+        "What is hail?",
+        "How it grows",
+        "Where hail falls"
+      ],
+      "body": "Hail is falling ice made of small balls or lumps. Each piece of ice is called a hailstone. Hailstones are usually between 5 millimeters and 15 centimeters across. They can be clear or cloudy.\n\nHail forms inside tall thunderstorm clouds. Strong winds push water drops high up into very cold air. The drops freeze into ice. As the hailstone moves up and down in the cloud, more water freezes onto it. This makes layers like the rings of an onion. The stone keeps growing until it is too heavy for the wind. Then it falls to the ground.\n\nHail falls most often inside large continents in the middle of Earth. In the United States, Hail Alley is where Colorado, Nebraska and Wyoming meet. Cheyenne, Wyoming gets about nine to ten hailstorms each season. Radar helps forecasters spot storms that may make hail. When hail is coming, people can stay inside and park cars under cover.",
+      "scholarBody": "Hail is solid precipitation made of balls or lumps of ice called hailstones. It forms in strong thunderstorm clouds. These storms have powerful upward winds and plenty of liquid water. Hailstones usually measure between 5 millimeters and 15 centimeters in diameter. The largest can grow up to 15 centimeters and weigh more than 0.5 kilograms. Unlike snow or small ice pellets, hail is often layered and irregular.\n\nA hailstone begins as a water droplet that is lifted into freezing air. It freezes onto a tiny particle. As it moves through the storm, it collects more water. Wet growth makes a thick, clear layer, while dry growth traps air bubbles and makes white, opaque ice. A cut hailstone shows these layers like an onion. The growing stone stays up in the strong rising wind until its weight is too great. This can take at least 30 minutes. Then it falls, and may melt before reaching the ground.\n\nHail is most common in the middle latitudes inside large continents, where the freezing level is low. Mountains also boost hail because they force air upward. In North America, Hail Alley lies where Colorado, Nebraska and Wyoming meet. Radar helps forecasters detect hail-producing thunderstorms from the signals they send back. Large hailstones can damage roofs, cars and crops. In 2023, hailstorms cost the United States 46 billion dollars in damage. The heaviest hailstone recorded weighed 1.02 kilograms in Bangladesh in 1986.",
+      "facts": [
+        "Hail is made of balls or lumps of ice called hailstones.",
+        "Hail forms in tall thunderstorm clouds with strong rising wind.",
+        "Radar helps forecasters find storms that may make hail."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "Balls or lumps of ice"
+        },
+        {
+          "label": "Usual size",
+          "value": "5 millimeters to 15 centimeters"
+        },
+        {
+          "label": "Heaviest found",
+          "value": "1.02 kilograms"
+        },
+        {
+          "label": "Where most common",
+          "value": "Hail Alley in the United States"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Hailstone",
+          "meaning": "A hailstone is a ball or lump of ice that falls from a thunderstorm."
+        },
+        {
+          "word": "Hail",
+          "meaning": "Hail is frozen water that falls from a storm as small balls or lumps of ice."
+        },
+        {
+          "word": "Hail Alley",
+          "meaning": "Hail Alley is the area where Colorado, Nebraska and Wyoming meet, with many hailstorms."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a hailstone made of?",
+          "choices": [
+            "Solid ice",
+            "Soft sand",
+            "Crushed rock"
+          ],
+          "answer": 0,
+          "because": "A hailstone is a ball or lump of ice that falls from a storm."
+        },
+        {
+          "prompt": "What shape do the layers inside a hailstone look like?",
+          "choices": [
+            "A flat sheet",
+            "An onion",
+            "A long rope"
+          ],
+          "answer": 1,
+          "because": "A cut hailstone shows layers like an onion."
+        },
+        {
+          "prompt": "Where is Hail Alley in the United States?",
+          "choices": [
+            "Far out at sea",
+            "Near a quiet beach",
+            "Where three states meet"
+          ],
+          "answer": 2,
+          "because": "Hail Alley is where Colorado, Nebraska and Wyoming meet."
+        }
+      ],
+      "size_it_up": "Some hailstones grow up to 15 centimeters across, much bigger than a golf ball.",
+      "weird_but_true": "Kericho, Kenya once had hail on 132 days in one single year.",
+      "mystery": "Scientists are still studying how hailstones grow and how their layers form inside a storm. They are also working out how to predict the size of the stones.",
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "lightning",
+        "hurricanes"
+      ],
+      "tags": [
+        "weather",
+        "storms",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "hail",
+        "hailstone",
+        "hailstones",
+        "hailstorm",
+        "ice ball",
+        "thunderstorm",
+        "hail alley"
+      ],
+      "more_photos": [
+        {
+          "file": "hailstones-2.webp",
+          "alt": "A sliced hailstone shows pale rings around a cloudy center on wood",
+          "caption": "A cut hailstone shows its onion-like layers"
+        },
+        {
+          "file": "hailstones-3.webp",
+          "alt": "A large white spiky hailstone lies beside a ruler on a towel",
+          "caption": "A record hailstone measured next to a ruler"
+        }
+      ],
+      "photoAlt": "A hand holds a pile of white hailstones above a wet red car",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "rainbows",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Rainbows",
+      "hook": "How does sunlight make a rainbow in the sky?",
+      "habitat": "Rainy skies and waterfalls",
+      "chunk_headings": [
+        "A curve of color",
+        "Inside a raindrop",
+        "Double rainbows"
+      ],
+      "body": "A rainbow is a bright arc of color in the sky. It shows up when sunlight shines through rain. The colors go from red on the outside to violet on the inside. People often list seven colors. They are red, orange, yellow, green, blue, indigo and violet.\n\nA rainbow forms inside tiny drops of water. Sunlight enters a drop and bends. The drop splits white light into many colors. The light bounces off the back of the drop and bends again as it leaves. Each color bends a bit differently. That spreads the colors into a band.\n\nA rainbow is really a full circle. From the ground, the bottom part is usually hidden. From an airplane, you can sometimes see the whole circle. A second, fainter rainbow may appear outside the first one. Its colors are in the opposite order.",
+      "scholarBody": "A rainbow is an optical phenomenon that appears when sunlight passes through water droplets in the air. White sunlight is a mix of many colors. When light enters a raindrop, it bends, or refracts. The different colors bend by slightly different amounts, an effect called dispersion. The light reflects off the inside back of the drop and refracts again as it exits. Red light leaves at about 42 degrees from the direction opposite the Sun, while blue light leaves at a slightly smaller angle. This is why red sits on the outside of a primary rainbow and violet on the inside.\n\nRainbows always appear opposite the Sun. The center of the arc is the point directly opposite the Sun from the observer. Because raindrops are round, the colored light forms a cone, and the rainbow is really a full circle. From the ground, the lower half is usually below the horizon, so we see only an arc. From a high place, such as an airplane, or near a waterfall or garden hose spray, a full circle can sometimes be seen. The sky inside a primary rainbow looks brighter than the sky outside it.\n\nSometimes a second, fainter rainbow appears about 10 degrees outside the first one. This secondary rainbow forms when light reflects twice inside the raindrops. Its colors are reversed, with red on the inner side. The dark strip of sky between the two bows is called Alexander's band. Rarely, extra faint pastel bands called supernumerary rainbows appear inside the primary bow. They form when light waves interfere inside small, evenly sized droplets. Rainbows can also form from moonlight at night, though they are much dimmer and often look white.",
+      "facts": [
+        "A rainbow is an arc of color that appears when sunlight shines through rain.",
+        "Rainbows form when water drops bend and split sunlight into colors.",
+        "A rainbow is really a full circle, but the ground hides the bottom part."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "An arc of color in the sky"
+        },
+        {
+          "label": "Color order",
+          "value": "Red outside, violet inside"
+        },
+        {
+          "label": "Shape",
+          "value": "A full circle"
+        },
+        {
+          "label": "Second bow",
+          "value": "About 10 degrees outside the first"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Rainbow",
+          "meaning": "A rainbow is a bright arc of color that appears when sunlight shines through rain."
+        },
+        {
+          "word": "Dispersion",
+          "meaning": "Dispersion is when light splits into separate colors as it bends."
+        },
+        {
+          "word": "Alexander's band",
+          "meaning": "Alexander's band is the dark strip of sky between two rainbows."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which color is on the outside of a primary rainbow?",
+          "choices": [
+            "Red",
+            "Green",
+            "Violet"
+          ],
+          "answer": 0,
+          "because": "Red sits on the outside of a primary rainbow."
+        },
+        {
+          "prompt": "What shape is a rainbow really?",
+          "choices": [
+            "A flat line",
+            "A full circle",
+            "A square"
+          ],
+          "answer": 1,
+          "because": "A rainbow is really a full circle."
+        },
+        {
+          "prompt": "What is the dark strip between two rainbows called?",
+          "choices": [
+            "A rain band",
+            "A sun dog",
+            "Alexander's band"
+          ],
+          "answer": 2,
+          "because": "The dark strip of sky between the two bows is called Alexander's band."
+        }
+      ],
+      "size_it_up": "A rainbow is really a full circle, but the ground hides the bottom half.",
+      "weird_but_true": "The longest rainbow ever recorded lasted 8 hours and 58 minutes in Taiwan.",
+      "mystery": "Scientists are still studying rare twinned rainbows, which split from one base. They believe a mix of different raindrop sizes may cause them.",
+      "related_ids": [
+        "planet-earth",
+        "lightning",
+        "hurricanes"
+      ],
+      "tags": [
+        "weather",
+        "colors",
+        "glow-and-light"
+      ],
+      "search_words": [
+        "rainbow",
+        "rainbows",
+        "double rainbow",
+        "sunlight",
+        "raindrop",
+        "dispersion",
+        "moonbow"
+      ],
+      "more_photos": [
+        {
+          "file": "rainbows-2.webp",
+          "alt": "A bright rainbow and a faint second bow arch over green hills",
+          "caption": "A double rainbow over green hills"
+        },
+        {
+          "file": "rainbows-3.webp",
+          "alt": "A bright rainbow with faint pastel bands glows behind a dark tree",
+          "caption": "Faint supernumerary bands inside a bright rainbow"
+        }
+      ],
+      "photoAlt": "A gull flies past a soft rainbow over misty water and buildings",
+      "photoFocus": "50% 50%"
     }
   ]
 }

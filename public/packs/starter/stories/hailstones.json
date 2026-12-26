@@ -1,0 +1,94 @@
+{
+  "habitat": "Thunderstorm clouds",
+  "chunk_headings": [
+    "What is hail?",
+    "How it grows",
+    "Where hail falls"
+  ],
+  "body": "Hail is falling ice made of small balls or lumps. Each piece of ice is called a hailstone. Hailstones are usually between 5 millimeters and 15 centimeters across. They can be clear or cloudy.\n\nHail forms inside tall thunderstorm clouds. Strong winds push water drops high up into very cold air. The drops freeze into ice. As the hailstone moves up and down in the cloud, more water freezes onto it. This makes layers like the rings of an onion. The stone keeps growing until it is too heavy for the wind. Then it falls to the ground.\n\nHail falls most often inside large continents in the middle of Earth. In the United States, Hail Alley is where Colorado, Nebraska and Wyoming meet. Cheyenne, Wyoming gets about nine to ten hailstorms each season. Radar helps forecasters spot storms that may make hail. When hail is coming, people can stay inside and park cars under cover.",
+  "scholarBody": "Hail is solid precipitation made of balls or lumps of ice called hailstones. It forms in strong thunderstorm clouds. These storms have powerful upward winds and plenty of liquid water. Hailstones usually measure between 5 millimeters and 15 centimeters in diameter. The largest can grow up to 15 centimeters and weigh more than 0.5 kilograms. Unlike snow or small ice pellets, hail is often layered and irregular.\n\nA hailstone begins as a water droplet that is lifted into freezing air. It freezes onto a tiny particle. As it moves through the storm, it collects more water. Wet growth makes a thick, clear layer, while dry growth traps air bubbles and makes white, opaque ice. A cut hailstone shows these layers like an onion. The growing stone stays up in the strong rising wind until its weight is too great. This can take at least 30 minutes. Then it falls, and may melt before reaching the ground.\n\nHail is most common in the middle latitudes inside large continents, where the freezing level is low. Mountains also boost hail because they force air upward. In North America, Hail Alley lies where Colorado, Nebraska and Wyoming meet. Radar helps forecasters detect hail-producing thunderstorms from the signals they send back. Large hailstones can damage roofs, cars and crops. In 2023, hailstorms cost the United States 46 billion dollars in damage. The heaviest hailstone recorded weighed 1.02 kilograms in Bangladesh in 1986.",
+  "facts": [
+    "Hail is made of balls or lumps of ice called hailstones.",
+    "Hail forms in tall thunderstorm clouds with strong rising wind.",
+    "Radar helps forecasters find storms that may make hail."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "Balls or lumps of ice"
+    },
+    {
+      "label": "Usual size",
+      "value": "5 millimeters to 15 centimeters"
+    },
+    {
+      "label": "Heaviest found",
+      "value": "1.02 kilograms"
+    },
+    {
+      "label": "Where most common",
+      "value": "Hail Alley in the United States"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Hailstone",
+      "meaning": "A hailstone is a ball or lump of ice that falls from a thunderstorm."
+    },
+    {
+      "word": "Hail",
+      "meaning": "Hail is frozen water that falls from a storm as small balls or lumps of ice."
+    },
+    {
+      "word": "Hail Alley",
+      "meaning": "Hail Alley is the area where Colorado, Nebraska and Wyoming meet, with many hailstorms."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is a hailstone made of?",
+      "choices": [
+        "Solid ice",
+        "Soft sand",
+        "Crushed rock"
+      ],
+      "answer": 0,
+      "because": "A hailstone is a ball or lump of ice that falls from a storm."
+    },
+    {
+      "prompt": "What shape do the layers inside a hailstone look like?",
+      "choices": [
+        "A flat sheet",
+        "An onion",
+        "A long rope"
+      ],
+      "answer": 1,
+      "because": "A cut hailstone shows layers like an onion."
+    },
+    {
+      "prompt": "Where is Hail Alley in the United States?",
+      "choices": [
+        "Far out at sea",
+        "Near a quiet beach",
+        "Where three states meet"
+      ],
+      "answer": 2,
+      "because": "Hail Alley is where Colorado, Nebraska and Wyoming meet."
+    }
+  ],
+  "size_it_up": "Some hailstones grow up to 15 centimeters across, much bigger than a golf ball.",
+  "weird_but_true": "Kericho, Kenya once had hail on 132 days in one single year.",
+  "mystery": "Scientists are still studying how hailstones grow and how their layers form inside a storm. They are also working out how to predict the size of the stones.",
+  "more_photos": [
+    {
+      "file": "hailstones-2.webp",
+      "alt": "A sliced hailstone shows pale rings around a cloudy center on wood",
+      "caption": "A cut hailstone shows its onion-like layers"
+    },
+    {
+      "file": "hailstones-3.webp",
+      "alt": "A large white spiky hailstone lies beside a ruler on a towel",
+      "caption": "A record hailstone measured next to a ruler"
+    }
+  ]
+}

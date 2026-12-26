@@ -1,0 +1,94 @@
+{
+  "habitat": "Rainy skies and waterfalls",
+  "chunk_headings": [
+    "A curve of color",
+    "Inside a raindrop",
+    "Double rainbows"
+  ],
+  "body": "A rainbow is a bright arc of color in the sky. It shows up when sunlight shines through rain. The colors go from red on the outside to violet on the inside. People often list seven colors. They are red, orange, yellow, green, blue, indigo and violet.\n\nA rainbow forms inside tiny drops of water. Sunlight enters a drop and bends. The drop splits white light into many colors. The light bounces off the back of the drop and bends again as it leaves. Each color bends a bit differently. That spreads the colors into a band.\n\nA rainbow is really a full circle. From the ground, the bottom part is usually hidden. From an airplane, you can sometimes see the whole circle. A second, fainter rainbow may appear outside the first one. Its colors are in the opposite order.",
+  "scholarBody": "A rainbow is an optical phenomenon that appears when sunlight passes through water droplets in the air. White sunlight is a mix of many colors. When light enters a raindrop, it bends, or refracts. The different colors bend by slightly different amounts, an effect called dispersion. The light reflects off the inside back of the drop and refracts again as it exits. Red light leaves at about 42 degrees from the direction opposite the Sun, while blue light leaves at a slightly smaller angle. This is why red sits on the outside of a primary rainbow and violet on the inside.\n\nRainbows always appear opposite the Sun. The center of the arc is the point directly opposite the Sun from the observer. Because raindrops are round, the colored light forms a cone, and the rainbow is really a full circle. From the ground, the lower half is usually below the horizon, so we see only an arc. From a high place, such as an airplane, or near a waterfall or garden hose spray, a full circle can sometimes be seen. The sky inside a primary rainbow looks brighter than the sky outside it.\n\nSometimes a second, fainter rainbow appears about 10 degrees outside the first one. This secondary rainbow forms when light reflects twice inside the raindrops. Its colors are reversed, with red on the inner side. The dark strip of sky between the two bows is called Alexander's band. Rarely, extra faint pastel bands called supernumerary rainbows appear inside the primary bow. They form when light waves interfere inside small, evenly sized droplets. Rainbows can also form from moonlight at night, though they are much dimmer and often look white.",
+  "facts": [
+    "A rainbow is an arc of color that appears when sunlight shines through rain.",
+    "Rainbows form when water drops bend and split sunlight into colors.",
+    "A rainbow is really a full circle, but the ground hides the bottom part."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "An arc of color in the sky"
+    },
+    {
+      "label": "Color order",
+      "value": "Red outside, violet inside"
+    },
+    {
+      "label": "Shape",
+      "value": "A full circle"
+    },
+    {
+      "label": "Second bow",
+      "value": "About 10 degrees outside the first"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Rainbow",
+      "meaning": "A rainbow is a bright arc of color that appears when sunlight shines through rain."
+    },
+    {
+      "word": "Dispersion",
+      "meaning": "Dispersion is when light splits into separate colors as it bends."
+    },
+    {
+      "word": "Alexander's band",
+      "meaning": "Alexander's band is the dark strip of sky between two rainbows."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which color is on the outside of a primary rainbow?",
+      "choices": [
+        "Red",
+        "Green",
+        "Violet"
+      ],
+      "answer": 0,
+      "because": "Red sits on the outside of a primary rainbow."
+    },
+    {
+      "prompt": "What shape is a rainbow really?",
+      "choices": [
+        "A flat line",
+        "A full circle",
+        "A square"
+      ],
+      "answer": 1,
+      "because": "A rainbow is really a full circle."
+    },
+    {
+      "prompt": "What is the dark strip between two rainbows called?",
+      "choices": [
+        "A rain band",
+        "A sun dog",
+        "Alexander's band"
+      ],
+      "answer": 2,
+      "because": "The dark strip of sky between the two bows is called Alexander's band."
+    }
+  ],
+  "size_it_up": "A rainbow is really a full circle, but the ground hides the bottom half.",
+  "weird_but_true": "The longest rainbow ever recorded lasted 8 hours and 58 minutes in Taiwan.",
+  "mystery": "Scientists are still studying rare twinned rainbows, which split from one base. They believe a mix of different raindrop sizes may cause them.",
+  "more_photos": [
+    {
+      "file": "rainbows-2.webp",
+      "alt": "A bright rainbow and a faint second bow arch over green hills",
+      "caption": "A double rainbow over green hills"
+    },
+    {
+      "file": "rainbows-3.webp",
+      "alt": "A bright rainbow with faint pastel bands glows behind a dark tree",
+      "caption": "Faint supernumerary bands inside a bright rainbow"
+    }
+  ]
+}

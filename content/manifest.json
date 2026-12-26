@@ -2963,6 +2963,86 @@
         "survivors",
         "storms"
       ]
+    },
+    {
+      "id": "hurricanes",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Hurricanes",
+      "en_wiki": "Tropical cyclone",
+      "simple_wiki": "Tropical cyclone",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "hurricane from space eye",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "lightning"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a hurricane is, how warm ocean water powers it, the calm eye and strong eye wall, spiral rain bands, weather satellites, hurricane hunter planes and warnings. No deaths, destroyed homes, flooding rescues or people in danger.",
+      "tags": [
+        "weather",
+        "storms",
+        "ocean",
+        "survivors"
+      ]
+    },
+    {
+      "id": "hailstones",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Hailstones",
+      "en_wiki": "Hail",
+      "simple_wiki": "Hail",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "hailstone",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "lightning",
+        "hurricanes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what hail is, how hailstones grow in thunderstorm clouds, their onion-like layers, sizes, Hail Alley, radar and staying safe inside and under cover. No damaged homes, hurt people, injured animals or smashed windshields.",
+      "tags": [
+        "weather",
+        "storms",
+        "ice-and-cold"
+      ]
+    },
+    {
+      "id": "rainbows",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Rainbows",
+      "en_wiki": "Rainbow",
+      "simple_wiki": "Rainbow",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "rainbow landscape",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "lightning",
+        "hurricanes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a rainbow is, how sunlight bends and splits inside raindrops, color order, full-circle shape, double rainbows, Alexander band, supernumerary bands and moonbows. No myths, pot-of-gold tales or religious stories.",
+      "tags": [
+        "weather",
+        "colors",
+        "glow-and-light"
+      ]
     }
   ],
   "planned_expansion_packs": [

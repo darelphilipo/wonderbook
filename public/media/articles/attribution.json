@@ -3227,5 +3227,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lightning_2012.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hurricanes.webp",
+    "article": "hurricanes",
+    "title": "Cyclone Catarina from the ISS on March 26 2004.JPG",
+    "author": "Astronaut photograph ISS008-E-19646 was taken March 7, 2004, with a Kodak DCS760 digital camera equipped with an 50-mm lens, and is provided by the Earth Observations Laboratory, Johnson Space Center.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclone_Catarina_from_the_ISS_on_March_26_2004.JPG",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hurricanes-2.webp",
+    "article": "hurricanes",
+    "title": "Maysak seen from the ISS 3.jpg",
+    "author": "Terry Virts/NASA/ISS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Maysak_seen_from_the_ISS_3.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hurricanes-3.webp",
+    "article": "hurricanes",
+    "title": "Maria, Bopha and Saomai 2006-08-07 0435Z.jpg",
+    "author": "NASA image by Jeff Schmaltz, MODIS Rapid Response Team, Goddard Space Flight Center.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Maria,_Bopha_and_Saomai_2006-08-07_0435Z.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hailstones.webp",
+    "article": "hailstones",
+    "title": "Hailstones.jpg",
+    "author": "Bdahl",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Hailstones.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hailstones-2.webp",
+    "article": "hailstones",
+    "title": "Hagelkorn mit Anlagerungsschichten.jpg",
+    "author": "ERZ",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hagelkorn_mit_Anlagerungsschichten.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hailstones-3.webp",
+    "article": "hailstones",
+    "title": "Record hailstone Vivian, SD.jpg",
+    "author": "NWS Aberdeen, SD",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Record_hailstone_Vivian,_SD.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rainbows.webp",
+    "article": "rainbows",
+    "title": "Ring-billed gull and a rainbow (52910).jpg",
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ring-billed_gull_and_a_rainbow_(52910).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rainbows-2.webp",
+    "article": "rainbows",
+    "title": "Double-alaskan-rainbow.jpg",
+    "author": "Eric Rolph at English Wikipedia",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rainbows-3.webp",
+    "article": "rainbows",
+    "title": "Supernumerary-rainbows-jb.jpg",
+    "author": "Johannes Bahrdt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Supernumerary-rainbows-jb.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

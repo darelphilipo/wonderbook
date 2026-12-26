@@ -1933,6 +1933,42 @@ export const EXTRA_PICKS = {
       caption: 'Lightning lights the sky behind a tall building',
     },
   ],
+  hurricanes: [
+    {
+      fileTitle: 'Maysak seen from the ISS 3.jpg',
+      alt: 'A dark oval eye sits in a pale blue blanket of clouds',
+      caption: 'The calm eye of Typhoon Maysak from space',
+    },
+    {
+      fileTitle: 'Maria, Bopha and Saomai 2006-08-07 0435Z.jpg',
+      alt: 'Three white swirling storms spin over dark blue ocean near green islands',
+      caption: 'Three typhoons spinning over the Pacific Ocean',
+    },
+  ],
+  hailstones: [
+    {
+      fileTitle: 'Hagelkorn mit Anlagerungsschichten.jpg',
+      alt: 'A sliced hailstone shows pale rings around a cloudy center on wood',
+      caption: 'A cut hailstone shows its onion-like layers',
+    },
+    {
+      fileTitle: 'Record hailstone Vivian, SD.jpg',
+      alt: 'A large white spiky hailstone lies beside a ruler on a towel',
+      caption: 'A record hailstone measured next to a ruler',
+    },
+  ],
+  rainbows: [
+    {
+      fileTitle: 'Double-alaskan-rainbow.jpg',
+      alt: 'A bright rainbow and a faint second bow arch over green hills',
+      caption: 'A double rainbow over green hills',
+    },
+    {
+      fileTitle: 'Supernumerary-rainbows-jb.jpg',
+      alt: 'A bright rainbow with faint pastel bands glows behind a dark tree',
+      caption: 'Faint supernumerary bands inside a bright rainbow',
+    },
+  ],
 };
 
 /**

@@ -1,0 +1,94 @@
+{
+  "habitat": "Warm ocean waters",
+  "chunk_headings": [
+    "A spinning storm",
+    "Inside the eye",
+    "Watching storms"
+  ],
+  "body": "A hurricane is a huge spinning storm that starts over warm ocean water. It forms when warm, wet air rises fast from the sea. The air starts to turn in a big circle around a calm center. The storm can bring strong winds and very heavy rain.\n\nThe calm center is called the eye. It is a round spot with little wind or rain. Around the eye is the eye wall. This ring has the fastest winds and the heaviest rain. Thick rain bands also spin around the storm.\n\nHurricanes get weaker when they move over land or cool water. The same kind of storm has other names. It is called a typhoon in the western North Pacific. Weather planes and satellites watch storms so people can get warnings.",
+  "scholarBody": "A tropical cyclone is a large rotating storm system that forms over warm ocean water near the equator. Most form where the sea surface is about 27 degrees Celsius or warmer. Warm, moist air rises and cools, and its water vapor condenses into clouds and rain. This releases heat and powers the storm. The winds spin in a circle around a low pressure center. In the Atlantic Ocean and northeastern Pacific Ocean, these storms are called hurricanes.\n\nThe center of a strong hurricane is the eye. It is a roughly circular area about 30 to 65 kilometers across. Inside the eye, winds are light and rain is scarce. The eye is surrounded by the eye wall, a ring of tall thunderstorms with the strongest winds. Outside the eye wall, spiral rain bands bring heavy rain. Most storms weaken over land because they lose their warm ocean fuel.\n\nStorms are named once their steady winds reach 62 kilometers per hour. Committees of the World Meteorological Organization choose the names. Weather satellites take pictures from space, and special planes called hurricane hunters fly inside the storm. They drop sensors to measure pressure, humidity and wind. Forecasters use computer models to predict where a storm will go. Warnings help people prepare and move to safe ground. About 80 to 90 named tropical cyclones form around the world each year.",
+  "facts": [
+    "A hurricane is a huge spinning storm that forms over warm ocean water.",
+    "The eye is the calm center of a hurricane.",
+    "Weather planes and satellites help people get warnings about storms."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A huge spinning storm"
+    },
+    {
+      "label": "Warm water",
+      "value": "27 degrees Celsius or warmer"
+    },
+    {
+      "label": "Eye size",
+      "value": "About 30 to 65 kilometers across"
+    },
+    {
+      "label": "Other name",
+      "value": "Typhoon in the Northwest Pacific"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Hurricane",
+      "meaning": "A hurricane is a huge spinning storm that forms over warm ocean water."
+    },
+    {
+      "word": "Eye",
+      "meaning": "The eye is the calm center of a hurricane with little wind or rain."
+    },
+    {
+      "word": "Typhoon",
+      "meaning": "A typhoon is the same kind of storm as a hurricane in the western North Pacific."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the calm center of a hurricane called?",
+      "choices": [
+        "The eye",
+        "The rain band",
+        "The storm wall"
+      ],
+      "answer": 0,
+      "because": "The eye is the calm center with little wind or rain."
+    },
+    {
+      "prompt": "Which place makes a hurricane weaker?",
+      "choices": [
+        "Over warm sea",
+        "Over cool water",
+        "Inside a big cloud"
+      ],
+      "answer": 1,
+      "because": "A hurricane weakens over land or cool ocean water."
+    },
+    {
+      "prompt": "What is a hurricane called in the western North Pacific?",
+      "choices": [
+        "A sun shower",
+        "A rain band",
+        "A typhoon"
+      ],
+      "answer": 2,
+      "because": "Storms in the western North Pacific are called typhoons."
+    }
+  ],
+  "size_it_up": "The calm eye of a hurricane is usually about 30 to 65 kilometers across.",
+  "weird_but_true": "Hurricane Wilma had a tiny pinhole eye only 3.7 kilometers across.",
+  "mystery": "Scientists still do not know exactly how the calm eye forms, or why a ring of clouds builds around the center instead of on top of it.",
+  "more_photos": [
+    {
+      "file": "hurricanes-2.webp",
+      "alt": "A dark oval eye sits in a pale blue blanket of clouds",
+      "caption": "The calm eye of Typhoon Maysak from space"
+    },
+    {
+      "file": "hurricanes-3.webp",
+      "alt": "Three white swirling storms spin over dark blue ocean near green islands",
+      "caption": "Three typhoons spinning over the Pacific Ocean"
+    }
+  ]
+}

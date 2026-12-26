@@ -101,6 +101,9 @@
     "earthquakes",
     "tsunamis",
     "tornadoes",
-    "lightning"
+    "lightning",
+    "hurricanes",
+    "hailstones",
+    "rainbows"
   ]
 }

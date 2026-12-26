@@ -2992,6 +2992,92 @@
       ],
       "photoAlt": "Lightning bolts flash over the sea beside two lighthouses and a long pier",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "hurricanes",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Hurricanes",
+      "hook": "Why does a hurricane have a calm eye in the middle?",
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "lightning"
+      ],
+      "tags": [
+        "weather",
+        "storms",
+        "ocean",
+        "survivors"
+      ],
+      "search_words": [
+        "hurricane",
+        "typhoon",
+        "cyclone",
+        "tropical storm",
+        "eye of the storm",
+        "storm surge",
+        "weather satellite"
+      ],
+      "photoAlt": "A white spiral hurricane with a dark eye swirls over deep blue ocean",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "hailstones",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Hailstones",
+      "hook": "How do hailstones grow inside a thunderstorm cloud?",
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "lightning",
+        "hurricanes"
+      ],
+      "tags": [
+        "weather",
+        "storms",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "hail",
+        "hailstone",
+        "hailstones",
+        "hailstorm",
+        "ice ball",
+        "thunderstorm",
+        "hail alley"
+      ],
+      "photoAlt": "A hand holds a pile of white hailstones above a wet red car",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "rainbows",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Rainbows",
+      "hook": "How does sunlight make a rainbow in the sky?",
+      "related_ids": [
+        "planet-earth",
+        "lightning",
+        "hurricanes"
+      ],
+      "tags": [
+        "weather",
+        "colors",
+        "glow-and-light"
+      ],
+      "search_words": [
+        "rainbow",
+        "rainbows",
+        "double rainbow",
+        "sunlight",
+        "raindrop",
+        "dispersion",
+        "moonbow"
+      ],
+      "photoAlt": "A gull flies past a soft rainbow over misty water and buildings",
+      "photoFocus": "50% 50%"
     }
   ]
 }
