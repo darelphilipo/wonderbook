@@ -1,13 +1,3 @@
-geysers
-caves-and-stalactites
-coral-reefs
-mariana-trench
-inside-the-earth
-sahara-desert
-amazon-rainforest
-crystals
-diamonds
-floating-rock-pumice
 meteorites
 grand-canyon
 mount-everest

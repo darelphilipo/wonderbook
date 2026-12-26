@@ -8,9 +8,9 @@
   "body": "The Amazon is the largest tropical rainforest in the world. It lies in South America and covers about 5,500,000 square kilometers. Most of it is in Brazil. The forest has grown here for at least 55 million years. Its wide green leaves make a thick roof that blocks much sunlight from the ground.\n\nThe Amazon River and its many tributaries flow through this forest. It carries more water than any other river in the world. Every year, the river rises more than 9 meters. Flood water spreads between the trees before it drains back. Fresh water from the river also reaches far out into the ocean.\n\nThe rainforest is full of plants and animals. One in five kinds of birds in the world lives here. Monkeys call in the trees, and frogs live near the water. Insects and colorful flowers fill every layer. The Amazon basin is a giant home for life.",
   "scholarBody": "The Amazon rainforest, also called Amazonia, is a moist tropical rainforest in the Amazon basin of South America. The basin covers about 7,000,000 square kilometers, and about 5,500,000 square kilometers of that area is covered by rainforest. Nine nations share the region, and about 60% of the forest lies in Brazil. The forest has existed for at least 55 million years. It formed during the Eocene epoch, after the Atlantic Ocean widened enough to bring warm, moist air to the basin.\n\nThe Amazon River and its 1,100 tributaries drain the basin. The river carries about 20% of the fresh water that flows from land into Earth's oceans. Its average discharge is about 209,000 cubic meters per second, and it rises more than 9 meters in the rainy season. Flooded forests cover 110,000 square kilometers in the dry season and up to 350,000 square kilometers in the wet season. The water later drains back into the river.\n\nThe forest holds an extraordinary variety of life. One in ten known species in the world lives in the Amazon rainforest. Scientists have counted about 40,000 plant species, 2,200 fishes, 1,294 birds, and 427 mammals there. A quarter of a square kilometer can hold more than 1,100 tree species. The trees also help make rain: about half of the rainfall in the Amazon area is produced by the forest itself. Dust blown from the Sahara Desert across the Atlantic Ocean supplies much of the phosphorus that the forest needs.",
   "facts": [
-    "The Amazon is the largest tropical rainforest in the world.",
-    "The Amazon River carries more water than any other river in the world.",
-    "One in five kinds of birds in the world lives in the Amazon rainforest."
+    "The Amazon holds more than half of the planet's rainforest.",
+    "The Amazon River carries more water than the next eight largest rivers together.",
+    "One square kilometer of the Amazon can hold about 90,000 tons of plants."
   ],
   "at_a_glance": [
     {
@@ -49,7 +49,7 @@
         "The Taiga"
       ],
       "answer": 0,
-      "because": "The Amazon is the largest tropical rainforest in the world."
+      "because": "It covers about 5,500,000 square kilometers, mostly in Brazil."
     },
     {
       "prompt": "What happens to the Amazon River in the rainy season?",
@@ -69,7 +69,7 @@
         "Many kinds of plants and animals"
       ],
       "answer": 2,
-      "because": "The rainforest is full of plants and animals."
+      "because": "Monkeys call in the trees, and frogs live near the water."
     }
   ],
   "size_it_up": "The Amazon River carries about 20% of Earth's fresh water that reaches the ocean.",

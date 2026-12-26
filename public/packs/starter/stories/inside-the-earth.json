@@ -63,7 +63,7 @@
         "A thermometer"
       ],
       "answer": 0,
-      "because": "A seismograph records waves from earthquakes."
+      "because": "The waves bend when they hit each layer, and a seismograph records them."
     },
     {
       "prompt": "What is Earth's inner core made of?",

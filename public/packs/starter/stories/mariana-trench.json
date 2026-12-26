@@ -9,7 +9,7 @@
   "scholarBody": "The Mariana Trench is the deepest known oceanic trench on Earth. It lies in the western Pacific Ocean, about 200 kilometers east of the Mariana Islands. The trench is crescent shaped and stretches about 2,550 kilometers long and 69 kilometers wide. Its deepest point is the Challenger Deep, a small slot-shaped valley at the southern end. The ocean floor there lies about 10,935 meters below sea level. That is more than 2 kilometers deeper than the peak of Mount Everest is tall. The water at the bottom pushes down with a pressure of about 1,100 times the normal air pressure at sea level.\n\nThe trench formed at a boundary between two tectonic plates. The old, dense Pacific Plate slowly slides beneath the smaller Mariana Plate. This process is called subduction. The sinking plate also helps create the volcanic Mariana Islands nearby. In 1960, the bathyscaphe Trieste carried two people to the bottom of the Challenger Deep. The crew was Don Walsh and Jacques Piccard. Since then, robots and crewed submersibles have returned many times. In 2012, James Cameron made a solo dive in Deepsea Challenger. In 2019, Victor Vescovo reached the deepest point in Limiting Factor.\n\nLife still finds a way in the dark and cold. Scientists have found microbes and tiny living things called foraminifera. They have also seen small deep-sea animals such as sea cucumbers and shrimp. A pale snailfish was filmed at 8,145 meters down. The trench is protected in part as the Mariana Trench Marine National Monument. Scientists continue to map its floor and study how animals survive under huge pressure.",
   "facts": [
     "The Mariana Trench is the deepest part of the ocean.",
-    "Its deepest spot is called the Challenger Deep.",
+    "The Challenger Deep is named after a British Royal Navy ship.",
     "The bathyscaphe Trieste reached the bottom in 1960."
   ],
   "at_a_glance": [
@@ -53,7 +53,7 @@
         "The Pacific Deep"
       ],
       "answer": 1,
-      "because": "The deepest spot in the Mariana Trench is the Challenger Deep."
+      "because": "The trench is shaped like a crescent moon."
     },
     {
       "prompt": "About how deep is the Challenger Deep?",
@@ -63,7 +63,7 @@
         "Almost 11,000 meters"
       ],
       "answer": 2,
-      "because": "The Challenger Deep is almost 11,000 meters down."
+      "because": "Mount Everest could fit inside it with more than 2 kilometers to spare."
     },
     {
       "prompt": "Who went down in the Trieste in 1960?",

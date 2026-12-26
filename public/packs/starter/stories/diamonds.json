@@ -49,7 +49,7 @@
         "Pure salt"
       ],
       "answer": 0,
-      "because": "A diamond is made of pure carbon."
+      "because": "Carbon is also found in graphite and coal."
     },
     {
       "prompt": "What score does diamond get on the Mohs hardness scale?",
@@ -59,7 +59,7 @@
         "10"
       ],
       "answer": 2,
-      "because": "On the Mohs scale, diamond scores 10, the highest score."
+      "because": "Only another diamond can scratch one, so it gets the highest score of 10."
     },
     {
       "prompt": "Where did most natural diamonds form?",
@@ -69,7 +69,7 @@
         "Inside plants"
       ],
       "answer": 1,
-      "because": "Most natural diamonds formed deep in Earth's mantle."
+      "because": "They grow under huge heat and pressure, and some are at least 1 billion years old."
     }
   ],
   "size_it_up": "Most natural diamonds formed at least 150 kilometers down, far deeper than any mine or ocean.",

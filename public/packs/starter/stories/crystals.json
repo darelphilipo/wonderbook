@@ -10,7 +10,7 @@
   "facts": [
     "A crystal is a solid with atoms in a repeating pattern.",
     "Table salt forms cube-shaped crystals.",
-    "Quartz crystals are used in clocks."
+    "Quartz has a mineral hardness of 7."
   ],
   "at_a_glance": [
     {
@@ -63,7 +63,7 @@
         "Tiny bits of quartz"
       ],
       "answer": 2,
-      "because": "Most of the sand on Earth is made of tiny quartz bits."
+      "because": "Quartz is one of the most common minerals on land, and it can be many colors."
     },
     {
       "prompt": "Which tool can use a quartz crystal?",
@@ -73,7 +73,7 @@
         "A wooden spoon"
       ],
       "answer": 1,
-      "because": "Quartz crystals are used in clocks."
+      "because": "People use quartz crystals in clocks, and most sand is made of quartz bits."
     }
   ],
   "size_it_up": "The largest known crystal is 18 meters long, longer than a school bus.",
