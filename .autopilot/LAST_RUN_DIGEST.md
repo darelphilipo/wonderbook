@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #460
-- **Timestamp (UTC):** 2026-12-26T20:36:49.301Z
-- **Outcome:** `main` | **Duration:** 248s | **Exit:** 0
+# WonderBook Last Run Digest — Run #461
+- **Timestamp (UTC):** 2026-12-26T20:50:58.607Z
+- **Outcome:** `main` | **Duration:** 206s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -13,14 +13,14 @@ M .autopilot/state.json
  M public/packs/starter/articles.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
- M public/packs/starter/stories/beating-heart.json
- M public/packs/starter/stories/blood.json
- M public/packs/starter/stories/bones-and-skeleton.json
- M public/packs/starter/stories/how-memory-works.json
- M public/packs/starter/stories/muscles.json
- M public/packs/starter/stories/pirates.json
- M public/packs/starter/stories/skin.json
- M public/packs/starter/stories/sleep-and-dreams.json
- M public/packs/starter/stories/sneezes.json
- M public/packs/starter/stories/your-brain.json
+ M public/packs/starter/stories/dna.json
+ M public/packs/starter/stories/ears-and-balance.json
+ M public/packs/starter/stories/eyes-and-color.json
+ M public/packs/starter/stories/goosebumps.json
+ M public/packs/starter/stories/hair-and-nails.json
+ M public/packs/starter/stories/left-or-right-handed.json
+ M public/packs/starter/stories/lungs-and-breathing.json
+ M public/packs/starter/stories/reflexes.json
+ M public/packs/starter/stories/taste-and-tongue.json
+ M public/packs/starter/stories/teeth.json
 ```

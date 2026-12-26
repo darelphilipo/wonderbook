@@ -63,7 +63,7 @@
         "They tear tough food"
       ],
       "answer": 0,
-      "because": "Incisors at the front cut food."
+      "because": "Incisors are the sharp front teeth that bite and cut food into small pieces."
     },
     {
       "prompt": "How many baby teeth do children usually have?",
@@ -73,7 +73,7 @@
         "32 teeth"
       ],
       "answer": 0,
-      "because": "Children have 20 baby teeth."
+      "because": "The 20 baby teeth start to come in when a baby is about 6 months old."
     }
   ],
   "size_it_up": "Adults have 32 teeth, 12 more than the 20 baby teeth in a child's first set.",

@@ -59,7 +59,7 @@
         "In your ears"
       ],
       "answer": 1,
-      "because": "The knee-jerk signal travels to and from the spinal cord."
+      "because": "The knee-jerk signal skips your brain and makes a quick loop through the spinal cord."
     },
     {
       "prompt": "What does the doctor tap for a knee-jerk?",
@@ -69,7 +69,7 @@
         "A muscle in your arm"
       ],
       "answer": 0,
-      "because": "The doctor taps the tendon just below your kneecap."
+      "because": "The tap stretches a muscle in your thigh, and then your leg kicks up."
     }
   ],
   "mystery": "Scientists still do not fully understand exactly how the brain and spinal cord adjust the strength of reflexes during movements.",

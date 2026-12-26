@@ -9479,7 +9479,7 @@
             "Iris cells"
           ],
           "answer": 1,
-          "because": "Cone cells in the retina help you see colors."
+          "because": "Cones work best in bright light and help you see sharp colors and details."
         },
         {
           "prompt": "What gives brown eyes their color?",
@@ -9591,7 +9591,7 @@
             "The ear canal"
           ],
           "answer": 1,
-          "because": "Sound hits the eardrum and makes it shake."
+          "because": "The eardrum is a thin sheet that shakes and passes sound to three tiny bones."
         },
         {
           "prompt": "What do the three tiny middle ear bones do?",
@@ -9601,7 +9601,7 @@
             "They clean the nose"
           ],
           "answer": 0,
-          "because": "The three tiny bones pass sound to the inner ear."
+          "because": "The three tiny bones shake with the eardrum and carry sound to the inner ear."
         },
         {
           "prompt": "Which parts in the inner ear sense head turns?",
@@ -9668,7 +9668,7 @@
       "body": "Your tongue is a strong, bendy muscle inside your mouth. It helps you talk, chew and swallow. The top of your tongue is covered with tiny bumps called papillae. Each bump holds many taste buds. When you eat, food mixes with saliva and touches the buds. The buds spot chemicals and send signals to your brain.\n\nYour tongue can taste five main flavors. They are sweet, salty, sour, bitter and umami. Umami is a savory taste found in cheese, mushrooms and meat. Sweet foods like fruit and honey tell your body they have energy. Sour foods like lemons have acid. Bitter foods can warn you that something may be bad to eat.\n\nTaste is only part of flavor. Smell, texture and temperature all join in. When you chew, tiny scent particles drift up to your nose. That is why food can taste dull when your nose is blocked. The tongue is flexible, so it helps you eat and talk.",
       "scholarBody": "The tongue is a muscular organ on the floor of the mouth. Its upper surface is covered with thousands of small bumps called papillae. Most of these bumps hold hundreds of taste buds, although the threadlike filiform papillae have none. Humans have between 2,000 and 5,000 taste buds on the tongue, with more on the roof, sides and back of the mouth. Each taste bud contains 50 to 100 taste receptor cells. Saliva dissolves chemicals from food so they can reach these cells. The cells send signals along nerves to the brain stem and on to the gustatory cortex, where the brain recognizes the taste.\n\nThe five basic tastes are sweet, salty, sour, bitter and savory, also called umami. Each taste helps people judge food. Sweetness signals energy-rich sugars, while saltiness detects sodium that the body needs. Sourness comes from acids, and bitterness can warn of plant toxins. Umami detects amino acids in protein-rich foods such as meat, cheese and soy sauce. The word umami comes from Japanese and became an official scientific term in 1985. Not every animal shares all five tastes.\n\nFlavor is much richer than taste alone. The brain combines taste with smell, texture, temperature and even the cool feeling of mint. When you chew, odor molecules travel from the back of the mouth up into the nasal cavity. This path helps explain why a blocked nose can make food seem bland. The tongue is also a strong muscle that moves food around and helps people speak. Some people inherit the ability to roll their tongue into a tube.",
       "facts": [
-        "Your tongue is covered with tiny bumps called papillae.",
+        "Each taste bud holds 50 to 100 taste receptor cells.",
         "People can taste five main flavors: sweet, salty, sour, bitter and umami.",
         "Smell, texture and temperature help make the flavor of food."
       ],
@@ -9713,7 +9713,7 @@
             "Saliva"
           ],
           "answer": 0,
-          "because": "Tiny bumps on the tongue are called papillae."
+          "because": "Papillae are the bumps that hold taste buds, which spot chemicals in food."
         },
         {
           "prompt": "What taste does umami describe?",
@@ -9845,7 +9845,7 @@
             "They tear tough food"
           ],
           "answer": 0,
-          "because": "Incisors at the front cut food."
+          "because": "Incisors are the sharp front teeth that bite and cut food into small pieces."
         },
         {
           "prompt": "How many baby teeth do children usually have?",
@@ -9855,7 +9855,7 @@
             "32 teeth"
           ],
           "answer": 0,
-          "because": "Children have 20 baby teeth."
+          "because": "The 20 baby teeth start to come in when a baby is about 6 months old."
         }
       ],
       "size_it_up": "Adults have 32 teeth, 12 more than the 20 baby teeth in a child's first set.",
@@ -10438,7 +10438,7 @@
             "In your ears"
           ],
           "answer": 1,
-          "because": "The knee-jerk signal travels to and from the spinal cord."
+          "because": "The knee-jerk signal skips your brain and makes a quick loop through the spinal cord."
         },
         {
           "prompt": "What does the doctor tap for a knee-jerk?",
@@ -10448,7 +10448,7 @@
             "A muscle in your arm"
           ],
           "answer": 0,
-          "because": "The doctor taps the tendon just below your kneecap."
+          "because": "The tap stretches a muscle in your thigh, and then your leg kicks up."
         }
       ],
       "mystery": "Scientists still do not fully understand exactly how the brain and spinal cord adjust the strength of reflexes during movements.",
@@ -10622,7 +10622,7 @@
       "body": "Inside most cells of your body is a tiny set of instructions. It is called DNA. DNA is a long molecule twisted into a shape called a double helix. Imagine a ladder twisted into a spiral.\n\nThe rungs of the DNA ladder are made from four bases. The bases have the letters A, T, C and G. Each A always pairs with T, and each C always pairs with G in a fixed match. The order of these letters is a code. It tells your cells how to make proteins. Proteins help build your body and do its work.\n\nYou get DNA from both your parents. This is why children may share traits like skin, hair and eye color with them. DNA is found in animals, plants and many germs too. Most of your cells have DNA, but mature red blood cells do not.",
       "scholarBody": "DNA stands for deoxyribonucleic acid. It is a molecule made of two long chains called polynucleotide strands. These chains coil around each other in a double helix, like a twisted ladder. Each side of the ladder is built from sugars and phosphate groups. The rungs are pairs of nitrogen bases: adenine (A), thymine (T), cytosine (C) and guanine (G). A bonds with T, and C bonds with G in fixed pairs. The order of these bases carries the genetic code.\n\nA section of DNA that holds instructions to make a protein is called a gene. Cells copy the code into messenger RNA, and ribosomes use that copy to join amino acids into proteins. Proteins form structures in the body and act as enzymes that do most of the work inside cells. DNA is stored in chromosomes inside the cell nucleus. Humans have 46 chromosomes and about 3 billion base pairs of DNA in each cell. Most cells carry DNA, though mature red blood cells do not.\n\nDNA was first isolated by Friedrich Miescher in 1869. In 1953, James Watson and Francis Crick proposed the double-helix model. Their work relied on X-ray images, including Photo 51 taken by Rosalind Franklin and Raymond Gosling. Watson, Crick and Maurice Wilkins won the Nobel Prize in 1962. Franklin was not named, because Nobel Prizes are given only to living people. Scientists still study how DNA copies itself, repairs mistakes and switches genes on and off.",
       "facts": [
-        "DNA is a long molecule twisted into a shape called a double helix.",
+        "In 1953, James Watson and Francis Crick proposed the double helix model.",
         "The four DNA letters are A, T, C and G, and A pairs with T.",
         "A gene is a section of DNA that tells cells how to make a protein."
       ],
@@ -10745,8 +10745,8 @@
       "body": "Hair and nails are made from a strong protein called keratin. Hair grows from tiny pockets in your skin called follicles. Most hair grows on your head. Each strand starts under the skin and pushes out as it grows.\n\nHair comes in many colors and shapes. Special cells add a pigment called melanin. More melanin makes hair darker. Straight hair has a round strand, while curly hair has a flatter strand. You have about 90,000 to 130,000 hairs on your head.\n\nNails are hard plates on your fingers and toes. They are made of keratin too. A fingernail protects the soft fingertip below it. It also presses back when you touch things, which helps you feel small details. Nails keep growing, so you need to cut them.",
       "scholarBody": "Hair is a slender fiber made mostly of the protein keratin. It grows from a tiny organ in the dermis called a hair follicle. At the base of the follicle, living cells divide and build the hair shaft. The shaft above the skin is no longer alive. Its outer layer, the cuticle, is made of flat cells that overlap like roof shingles. Inside, the cortex holds bundles of keratin and grains of melanin pigment. A person usually has between 90,000 and 130,000 hairs on the scalp, and about 100 to 150 fall out each day.\n\nHair color comes from melanin made inside the follicle. There are two main kinds of melanin. Eumelanin makes hair brown or black, while pheomelanin helps make it red. Blond hair has very little pigment. Hair grows in a cycle with three phases called anagen, catagen and telogen. Each hair follows its own schedule, so hairs do not all grow at once. Scalp hair grows about 1 centimeter per month on average. Straight hair has a round shaft, while curly hair tends to have a flatter shaft.\n\nNails are hard plates of keratin at the tips of the fingers and toes. They grow from living cells in the nail matrix, which sits near the root under the skin. As new cells form, older cells flatten, harden and pack together to build the nail plate. The nail plate has no nerves, so cutting it does not hurt. Its pink color comes from tiny blood vessels in the nail bed beneath it. The pale half-moon at the base is called the lunula. Nails protect the fingertip and press against objects to help you grip and feel small details. Fingernails grow about 3.5 millimeters per month, while toenails grow about 1.6 millimeters per month. A full fingernail takes about 3 to 6 months to regrow, and a toenail takes 12 to 18 months.",
       "facts": [
-        "Hair and nails are both made from a strong protein called keratin.",
-        "Hair grows from tiny pockets in the skin called follicles.",
+        "The only living part of a hair is inside its follicle.",
+        "Your fingernails are made from the same material as animal claws.",
         "Nails protect your fingertips and help you feel small details."
       ],
       "at_a_glance": [
@@ -10934,7 +10934,7 @@
             "About 30 times"
           ],
           "answer": 1,
-          "because": "Grown-ups breathe about 18 times a minute."
+          "because": "Children breathe faster than grown-ups, so they take more breaths each minute."
         }
       ],
       "size_it_up": "The airways inside your lungs add up to about 2,400 kilometers, a very long road trip.",
@@ -11056,7 +11056,7 @@
             "Hibernation"
           ],
           "answer": 0,
-          "because": "The reflex that causes goosebumps is called piloerection."
+          "because": "Piloerection pulls each hair upright with tiny muscles at its base."
         }
       ],
       "mystery": "Scientists still study why strong feelings, and even music, can give people goosebumps when there is no cold air around them.",
@@ -11114,8 +11114,8 @@
       "body": "Most people have one hand they use first. They use it to write or cut with scissors. About 90 percent of people are right-handed. The rest are left-handed. A few people can use both hands well. We call them ambidextrous.\n\nYour brain helps choose your hand. The left side of your brain moves the right side of your body. It also helps most people talk. That may be why right-handed people are so common. Long ago, some kids were made to write with the other hand. Left-handed writers may cover fresh words with their hand.\n\nMany tools are made for right-handed people. Scissors can be hard for a left-handed kid to use. Left-handed scissors are sold too. Left-handed people often do well in tennis. Many animals also pick a favorite side. A parrot may use one foot more than the other.",
       "scholarBody": "Handedness is a person's habit of using one hand more than the other for everyday tasks. Globally, about 90 percent of people are right-handed. A 1975 study of 7,688 children in United States grades 1 to 6 found that 9.6 percent were left-handed, including 10.5 percent of boys and 8.7 percent of girls. Some people are mixed-handed, so their choice changes from task to task. Being equally skilled with both hands is very rare. People also tend to prefer one foot, one eye or one ear.\n\nScientists explain handedness through lateralization of the brain. In most people, the left side of the brain controls the right side of the body. In 90 to 92 percent of humans, the left hemisphere also handles language, which may help explain why right-handedness is so common. Handedness is shaped by both genes and the environment. Many tools are built for right-handed users. Scissors made for the right hand can hide the cutting edge from a left-handed person. Special left-handed scissors exist, but they often cost more. Writing systems can also matter: most move from left to right, so a left-handed writer's hand passes over fresh ink. Some languages, such as Arabic, Hebrew, Persian and Urdu, are written from right to left.\n\nHandedness appears across the animal kingdom too. Chimpanzees and other apes show hand preferences, and a study compared hand use in 41 species of apes and monkeys. Elephants often favor one side when they swing their trunks, and parrots may be left-footed or right-footed. Among people, left-handedness can be an advantage in sports such as tennis and sword fighting, because an unusual angle can surprise an opponent. Famous left-handed tennis players include John McEnroe, Martina Navratilova and Rafael Nadal. Long ago, some schools forced left-handed children to write with their right hand. Research shows this usually did not work well and caused distress.",
       "facts": [
-        "About 90 percent of people are right-handed.",
-        "The left side of your brain moves the right side of your body.",
+        "Most left-handed people still use the left side of their brain for talking.",
+        "In many languages, the word left also means awkward.",
         "Many tools, like scissors, are made for right-handed people."
       ],
       "at_a_glance": [
@@ -11155,7 +11155,7 @@
             "About 90 percent"
           ],
           "answer": 2,
-          "because": "About 90 percent of people are right-handed."
+          "because": "Only a small group of people use their left hand first."
         },
         {
           "prompt": "Which side of your brain moves your right hand?",
@@ -11165,7 +11165,7 @@
             "The back side"
           ],
           "answer": 1,
-          "because": "The left side of your brain moves the right side of your body."
+          "because": "The left side of the brain controls the right hand and also helps most people talk."
         },
         {
           "prompt": "In which sport do many left-handed players do well?",

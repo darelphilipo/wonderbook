@@ -53,7 +53,7 @@
         "The ear canal"
       ],
       "answer": 1,
-      "because": "Sound hits the eardrum and makes it shake."
+      "because": "The eardrum is a thin sheet that shakes and passes sound to three tiny bones."
     },
     {
       "prompt": "What do the three tiny middle ear bones do?",
@@ -63,7 +63,7 @@
         "They clean the nose"
       ],
       "answer": 0,
-      "because": "The three tiny bones pass sound to the inner ear."
+      "because": "The three tiny bones shake with the eardrum and carry sound to the inner ear."
     },
     {
       "prompt": "Which parts in the inner ear sense head turns?",
