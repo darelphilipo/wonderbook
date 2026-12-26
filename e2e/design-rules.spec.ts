@@ -389,6 +389,49 @@ async function seedSavedDrawing(page: Page): Promise<void> {
   }, PINNED_THUMB);
 }
 
+/**
+ * Biggest color jump (0 to 255) between the page just outside a scrolling row
+ * and the first pixels inside its cut edge, read from a real screenshot.
+ */
+async function rowEdgeStep(
+  page: Page,
+  row: Locator,
+  side: 'left' | 'right',
+): Promise<number> {
+  const box = (await row.boundingBox())!;
+  const edge = side === 'left' ? box.x : box.x + box.width;
+  const shot = await page.screenshot({
+    clip: { x: Math.round(edge) - 3, y: box.y + 8, width: 6, height: box.height - 16 },
+    scale: 'css',
+  });
+  return page.evaluate(
+    async ({ data, outside, inside }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      let worst = 0;
+      for (let y = 0; y < image.height; y += 1) {
+        const a = context.getImageData(outside, y, 1, 1).data;
+        const b = context.getImageData(inside, y, 1, 1).data;
+        for (let c = 0; c < 3; c += 1) {
+          worst = Math.max(worst, Math.abs(a[c] - b[c]));
+        }
+      }
+      return worst;
+    },
+    {
+      data: shot.toString('base64'),
+      outside: side === 'left' ? 1 : 4,
+      inside: side === 'left' ? 3 : 2,
+    },
+  );
+}
+
 /** Mark notebook First Drawing / First Fact Card cards as already seen. */
 async function markBadgesSeen(page: Page, ids: string[]): Promise<void> {
   await page.evaluate((badgeIds) => {
@@ -1041,12 +1084,23 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       .toBe('true');
     await expect
       .poll(() =>
-        catsWrap.evaluate((node) => ({
-          before: getComputedStyle(node, '::before').opacity,
-          after: getComputedStyle(node, '::after').opacity,
+        cats.evaluate((node) => ({
+          left: getComputedStyle(node).getPropertyValue('--row-fade-left'),
+          right: getComputedStyle(node).getPropertyValue('--row-fade-right'),
         })),
       )
-      .toEqual({ before: '1', after: '0' });
+      .toEqual({ left: '28px', right: '0px' });
+    // The row itself fades, so its cut edge shows the plain page: the two
+    // outside pixels are almost the same as the page right next to them.
+    await cats.evaluate((row) => {
+      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2;
+    });
+    await expect(catsWrap).toHaveAttribute('data-fade-right', 'true');
+    for (const side of ['left', 'right'] as const) {
+      await expect
+        .poll(() => rowEdgeStep(page, cats, side), { timeout: 5_000 })
+        .toBeLessThanOrEqual(24);
+    }
   });
 
   test('Explore fits small phones and keeps both words from 360 up (T-POLISH20a)', async ({

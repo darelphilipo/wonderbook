@@ -168,34 +168,45 @@
   min-width: 0;
 }
 
-/* T-POLISH17: a soft parchment fade on a scrolling shelf row only at an edge
-   that still has more chips past it, never at the start or the end. */
-.shelf-scroll-wrap::before,
-.shelf-scroll-wrap::after {
-  position: absolute;
-  top: 0;
-  bottom: 4px;
-  z-index: 2;
-  width: 28px;
-  pointer-events: none;
-  content: '';
-  opacity: 0;
-  transition: opacity 140ms ease;
+/* T-POLISH17: a scrolling row fades out only at an edge that still has more
+   past it, never at the start or the end. The row itself fades (a mask), so
+   the fade always ends exactly where the row is cut, whatever margins it has,
+   and no colored strip shows on the tinted page. */
+@property --row-fade-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
 }
 
-.shelf-scroll-wrap::before {
-  left: -2px;
-  background: linear-gradient(to right, var(--bg-canvas), transparent);
+@property --row-fade-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
 }
 
-.shelf-scroll-wrap::after {
-  right: -2px;
-  background: linear-gradient(to left, var(--bg-canvas), transparent);
+.shelf-scroll-wrap > * {
+  transition: --row-fade-left 140ms ease, --row-fade-right 140ms ease;
 }
 
-.shelf-scroll-wrap[data-fade-left='true']::before,
-.shelf-scroll-wrap[data-fade-right='true']::after {
-  opacity: 1;
+.shelf-scroll-wrap[data-fade-left='true'] > *,
+.shelf-scroll-wrap[data-fade-right='true'] > * {
+  --row-mask: linear-gradient(
+    to right,
+    transparent,
+    black var(--row-fade-left),
+    black calc(100% - var(--row-fade-right)),
+    transparent
+  );
+  -webkit-mask-image: var(--row-mask);
+  mask-image: var(--row-mask);
+}
+
+.shelf-scroll-wrap[data-fade-left='true'] > * {
+  --row-fade-left: 28px;
+}
+
+.shelf-scroll-wrap[data-fade-right='true'] > * {
+  --row-fade-right: 28px;
 }
 
 /* T-FIX65: room inside the clipped swipe row for the chip lip, focus ring

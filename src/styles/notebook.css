@@ -174,21 +174,6 @@
   gap: 6px;
 }
 
-/* Keep the shared row fade inside the wrapper so it never widens the page. */
-.shelf-scroll-wrap.notebook__colors-wrap::before,
-.shelf-scroll-wrap.notebook__colors-wrap::after {
-  top: 0;
-  bottom: 0;
-}
-
-.shelf-scroll-wrap.notebook__colors-wrap::before {
-  left: 0;
-}
-
-.shelf-scroll-wrap.notebook__colors-wrap::after {
-  right: 0;
-}
-
 @media (max-width: 899px) {
   .notebook__field--colors {
     flex: 1 1 100%;
