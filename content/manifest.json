@@ -2519,6 +2519,146 @@
         "skin",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "hiccups",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Hiccups",
+      "en_wiki": "Hiccup",
+      "simple_wiki": "Hiccup",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human torso diaphragm model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "sneezes",
+        "muscles",
+        "bones-and-skeleton",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a hiccup is: a sudden squeeze of the diaphragm, the reflex that closes the throat, common triggers, and home remedies without promising a cure. Include the leading idea that hiccups helped baby mammals drink more milk. No medical advice or scary imagery.",
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "breathing",
+        "senses"
+      ]
+    },
+    {
+      "id": "yawning",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Why We Yawn",
+      "en_wiki": "Yawn",
+      "simple_wiki": "Yawn",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "yawning lion",
+      "has_existing_photo": false,
+      "related_ids": [
+        "sleep-and-dreams",
+        "hiccups",
+        "sneezes",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a yawn is, how it stretches the jaw and throat, that yawning is contagious in people and many animals, and the open ideas about why we yawn. No scary animal close-ups, no people as hero photos.",
+      "tags": [
+        "strange-bodies",
+        "sleep",
+        "senses",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "reflexes",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Reflexes",
+      "en_wiki": "Reflex",
+      "simple_wiki": "Reflex",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "reflex hammer",
+      "has_existing_photo": false,
+      "related_ids": [
+        "hiccups",
+        "sneezes",
+        "muscles",
+        "cats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain what a reflex is and how a fast reflex arc skips the brain. Use the knee-jerk test as the clear example, mention newborn reflexes and that doctors test reflexes, with no medical procedure detail or scary injury imagery.",
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "senses",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "fingerprints",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Fingerprints",
+      "en_wiki": "Fingerprint",
+      "simple_wiki": "Fingerprint",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "fingerprint ink",
+      "has_existing_photo": false,
+      "related_ids": [
+        "skin",
+        "teeth",
+        "taste-and-tongue",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain the ridges on fingers, how prints form, that every person has a unique pattern including twins, the three main patterns, and simple ways prints are used. Avoid crime-scene gore and focus on everyday science.",
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "senses",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "dna",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "DNA",
+      "en_wiki": "DNA",
+      "simple_wiki": "DNA",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "DNA double helix model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "skin",
+        "how-memory-works",
+        "blood",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain DNA as the instruction molecule in cells: its twisted ladder shape, four letters, genes and proteins, and that children inherit DNA from parents. Include the 1953 discovery and Rosalind Franklin with care, no eugenics or scary genetic claims.",
+      "tags": [
+        "strange-bodies",
+        "brain",
+        "skin",
+        "tiny-wonders"
+      ]
     }
   ],
   "planned_expansion_packs": [

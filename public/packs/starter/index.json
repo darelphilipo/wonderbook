@@ -2512,6 +2512,153 @@
       ],
       "photoAlt": "A colorized microscope image shows purple round bacteria on a green white blood cell",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "hiccups",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Hiccups",
+      "hook": "Why do you get hiccups without even trying?",
+      "related_ids": [
+        "sneezes",
+        "muscles",
+        "bones-and-skeleton",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "breathing",
+        "senses"
+      ],
+      "search_words": [
+        "hiccups",
+        "hiccup",
+        "hiccough",
+        "diaphragm",
+        "singultus",
+        "breathing muscle"
+      ],
+      "photoAlt": "A clear glass of water sits on a dark table against a plain gray background",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "yawning",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Why We Yawn",
+      "hook": "Why does seeing someone yawn make you yawn?",
+      "related_ids": [
+        "sleep-and-dreams",
+        "hiccups",
+        "sneezes",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "sleep",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "yawn",
+        "yawning",
+        "contagious yawning",
+        "pandiculation",
+        "tired"
+      ],
+      "photoAlt": "A lion lies on the ground and opens its mouth wide to yawn",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "reflexes",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Reflexes",
+      "hook": "Why does your leg kick before you even think?",
+      "related_ids": [
+        "hiccups",
+        "sneezes",
+        "muscles",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "reflex",
+        "reflexes",
+        "knee jerk",
+        "spinal cord",
+        "automatic",
+        "blink"
+      ],
+      "photoAlt": "A metal reflex hammer with a black handle lies on a pale wooden table",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "fingerprints",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Fingerprints",
+      "hook": "Why does every finger leave its own special mark?",
+      "related_ids": [
+        "skin",
+        "teeth",
+        "taste-and-tongue",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "fingerprints",
+        "fingerprint",
+        "ridges",
+        "whorls",
+        "loops",
+        "arches",
+        "koala"
+      ],
+      "photoAlt": "A close-up photo shows the tiny ridges on a person fingertip",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "dna",
+      "category": "body",
+      "tier": "iconic",
+      "title": "DNA",
+      "hook": "Why do you share traits with your parents?",
+      "related_ids": [
+        "skin",
+        "how-memory-works",
+        "blood",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "brain",
+        "skin",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "dna",
+        "double helix",
+        "genes",
+        "bases",
+        "adenine",
+        "thymine",
+        "cytosine",
+        "guanine"
+      ],
+      "photoAlt": "A clear glass test tube holds pale clumps of DNA in liquid",
+      "photoFocus": "50% 50%"
     }
   ]
 }

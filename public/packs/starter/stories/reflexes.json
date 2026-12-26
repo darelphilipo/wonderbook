@@ -1,0 +1,85 @@
+{
+  "habitat": "In your nerves and muscles",
+  "chunk_headings": [
+    "A fast shortcut",
+    "The knee-jerk test",
+    "Reflexes keep us safe"
+  ],
+  "body": "A reflex is a fast move your body makes on its own. You do it without thinking. When something touches you or surprises you, your nerves send a quick signal. That signal can travel through your spinal cord. It does not always need to go to your brain first.\n\nThe knee-jerk test is a famous reflex. A doctor taps just below your kneecap with a small rubber hammer. That tap stretches a muscle in your thigh. A signal races to your spinal cord and back. Your leg kicks up in a quick jump.\n\nYour body has many other reflexes. You blink when dust gets near your eye. You pull your hand back from something hot. Newborn babies even have reflexes that help them eat. This fast shortcut helps protect your body every day.",
+  "scholarBody": "A reflex is an involuntary, nearly instant response to a stimulus. The signal follows a path called a reflex arc. It starts at a sensor in the skin, eye or muscle and travels along a nerve. In many reflexes, the signal reaches the spinal cord and connects straight to a motor nerve. The muscle acts before the brain consciously decides anything. Other reflexes use the brain, especially ones that involve sight and sound.\n\nThe knee-jerk is a classic stretch reflex. A doctor strikes the tendon just below the kneecap with a reflex hammer. This stretches the quadriceps muscle in the thigh. A signal races to the spinal cord at the L2, L3 and L4 levels. There it connects directly to a motor nerve and the muscle contracts. The kick takes about 18 milliseconds from tap to movement. Doctors often grade reflexes from 0 to 4, with 2 considered normal.\n\nReflexes help animals survive and stay balanced. A startled animal jumps back from danger. A falling cat twists its body so its feet point down before it lands. Newborn babies have primitive reflexes like rooting, sucking and grasping. Adults keep reflexes too, such as blinking, coughing and pulling a hand away from heat. The word reflex appeared in the 19th century, when Marshall Hall described how the spinal cord acts without the brain.",
+  "facts": [
+    "A reflex is an automatic move your body makes without thinking.",
+    "The knee-jerk test taps the tendon below the kneecap.",
+    "Many reflex signals travel through the spinal cord, not the brain."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "An automatic fast body move"
+    },
+    {
+      "label": "Main path",
+      "value": "A nerve loop through the spinal cord"
+    },
+    {
+      "label": "Knee-jerk speed",
+      "value": "About 18 milliseconds"
+    },
+    {
+      "label": "Who has them",
+      "value": "People and many animals"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Reflex",
+      "meaning": "A reflex is a fast move your body makes without thinking."
+    },
+    {
+      "word": "Spinal cord",
+      "meaning": "The spinal cord is the nerve bundle that runs down the middle of your back."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is a reflex?",
+      "choices": [
+        "A fast automatic move",
+        "A slow chosen move",
+        "A kind of dream"
+      ],
+      "answer": 0,
+      "because": "A reflex is an automatic movement your body makes without thinking."
+    },
+    {
+      "prompt": "Where is the knee-jerk signal handled?",
+      "choices": [
+        "In your stomach",
+        "In your spinal cord",
+        "In your ears"
+      ],
+      "answer": 1,
+      "because": "The knee-jerk signal travels to and from the spinal cord."
+    },
+    {
+      "prompt": "What does the doctor tap for a knee-jerk?",
+      "choices": [
+        "A tendon below the kneecap",
+        "A bone in your toe",
+        "A muscle in your arm"
+      ],
+      "answer": 0,
+      "because": "The doctor taps the tendon just below your kneecap."
+    }
+  ],
+  "mystery": "Scientists still do not fully understand exactly how the brain and spinal cord adjust the strength of reflexes during movements.",
+  "size_it_up": "A knee-jerk signal takes about 18 milliseconds from the tap to the kick.",
+  "weird_but_true": "A falling cat can twist its body so its feet point down before it lands.",
+  "more_photos": [
+    {
+      "file": "reflexes-2.webp",
+      "alt": "A black-and-white drawing shows a seated person having their knee tapped with a hammer",
+      "caption": "An old drawing of the knee-jerk test"
+    }
+  ]
+}

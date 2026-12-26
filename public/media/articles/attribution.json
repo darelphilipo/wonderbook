@@ -2754,5 +2754,126 @@
     "source": "https://commons.wikimedia.org/wiki/File:Neutrophils.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hiccups.webp",
+    "article": "hiccups",
+    "title": "A glass of water (Flickr f0fd7f52)",
+    "author": "gromgull",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/82775126@N00/4258976764",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hiccups-2.webp",
+    "article": "hiccups",
+    "title": "3D Medical Animation Diaphragm Structure.jpg",
+    "author": "In source box put https://www.scientificanimations.com",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3D_Medical_Animation_Diaphragm_Structure.jpg",
+    "shot": "drawing",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/yawning.webp",
+    "article": "yawning",
+    "title": "Bristol.zoo.lion.yawns.arp.jpg",
+    "author": "Adrian Pingstone",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bristol.zoo.lion.yawns.arp.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/yawning-2.webp",
+    "article": "yawning",
+    "title": "Hippo yawning.JPG",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hippo_yawning.JPG",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/yawning-3.webp",
+    "article": "yawning",
+    "title": "Beagle yawning.jpg",
+    "author": "Slyronit",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beagle_yawning.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/reflexes.webp",
+    "article": "reflexes",
+    "title": "Reflexhammer IMG 0402.JPG",
+    "author": "Politikaner",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reflexhammer_IMG_0402.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/reflexes-2.webp",
+    "article": "reflexes",
+    "title": "The knee jerk Wellcome L0022447.jpg",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/b4/1d/ebc0705e8aae846758c5951ed2c5.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0022447.html Wellcome Collection gallery (2018-04-03): https",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_knee_jerk_Wellcome_L0022447.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/fingerprints.webp",
+    "article": "fingerprints",
+    "title": "Fingerprint detail on male finger in Třebíč, Třebíč District.jpg",
+    "author": "Frettie",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fingerprint_detail_on_male_finger_in_T%C5%99eb%C3%AD%C4%8D,_T%C5%99eb%C3%AD%C4%8D_District.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/fingerprints-2.webp",
+    "article": "fingerprints",
+    "title": "Fingerprints taken by William James Herschel 1859-1860.jpg",
+    "author": "William James Herschel (1833-1917)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Fingerprints_taken_by_William_James_Herschel_1859-1860.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dna.webp",
+    "article": "dna",
+    "title": "Estrazione DNA (cropped).jpg",
+    "author": "Mariano Avagliano",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Estrazione_DNA_(cropped).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/dna-2.webp",
+    "article": "dna",
+    "title": "Pencil sketch of the DNA double helix by Francis Crick Wellcome L0051225.jpg",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/a2/0c/23cf65b022b84aa38d0dad401daf.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0051225.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

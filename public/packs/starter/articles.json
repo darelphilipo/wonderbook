@@ -1774,7 +1774,7 @@
         }
       ],
       "size_it_up": "A jumping spider can jump 16 centimeters, about as long as a pencil.",
-      "weird_but_true": "A jumping spider can see almost all the way around itself, with a near 360\u00b0 view of the world.",
+      "weird_but_true": "A jumping spider can see almost all the way around itself, with a near 360° view of the world.",
       "guess": {
         "question": "What do jumping spiders do at night?",
         "choices": [
@@ -4134,7 +4134,7 @@
         "Lost and found"
       ],
       "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 meters above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
-      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agust\u00edn Liz\u00e1rraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
+      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
       "facts": [
         "Machu Picchu sits 2,430 meters above sea level.",
         "The Inca walls were built from stone without mortar.",
@@ -4167,7 +4167,7 @@
         {
           "prompt": "Who brought Machu Picchu to world attention?",
           "choices": [
-            "Agust\u00edn Liz\u00e1rraga",
+            "Agustín Lizárraga",
             "Hiram Bingham",
             "Pachacuti"
           ],
@@ -7043,7 +7043,7 @@
       "facts": [
         "The Chicxulub crater is about 200 kilometers wide.",
         "It was made by an asteroid about 10 kilometers wide.",
-        "The crater lies under the Yucat\u00e1n Peninsula in Mexico."
+        "The crater lies under the Yucatán Peninsula in Mexico."
       ],
       "at_a_glance": [
         {
@@ -7060,7 +7060,7 @@
         },
         {
           "label": "Location",
-          "value": "Yucat\u00e1n Peninsula, Mexico"
+          "value": "Yucatán Peninsula, Mexico"
         }
       ],
       "word_to_know": {
@@ -7071,12 +7071,12 @@
         {
           "prompt": "Where is the Chicxulub crater?",
           "choices": [
-            "Under the Yucat\u00e1n Peninsula",
+            "Under the Yucatán Peninsula",
             "Under the Sahara Desert",
             "Under the Antarctic ice"
           ],
           "answer": 0,
-          "because": "The Chicxulub crater is buried under the Yucat\u00e1n Peninsula in Mexico."
+          "because": "The Chicxulub crater is buried under the Yucatán Peninsula in Mexico."
         },
         {
           "prompt": "About how wide is the Chicxulub crater?",
@@ -7130,8 +7130,8 @@
         "dinosaurs"
       ],
       "hook": "How did scientists find a giant crater nobody could see?",
-      "body": "A huge crater hides under the Yucat\u00e1n Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide. It is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth. But it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
-      "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucat\u00e1n Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucat\u00e1n in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
+      "body": "A huge crater hides under the Yucatán Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide. It is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth. But it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
+      "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
       "mystery": "Did one asteroid end the dinosaurs, or did volcanoes help? Most scientists blame Chicxulub, but a few still point to huge eruptions in India.",
       "size_it_up": "The asteroid was about 10 kilometers wide, about a two-hour walk at walking speed.",
       "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo.",
@@ -10119,6 +10119,577 @@
           "file": "germs-and-immune-system-3.webp",
           "alt": "A stained microscope image shows several neutrophils with dark lobed centers",
           "caption": "Neutrophils are a common kind of white blood cell"
+        }
+      ]
+    },
+    {
+      "id": "hiccups",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Hiccups",
+      "hook": "Why do you get hiccups without even trying?",
+      "habitat": "Your chest and throat",
+      "chunk_headings": [
+        "A sudden squeeze",
+        "When hiccups start",
+        "What may help"
+      ],
+      "body": "A hiccup is a sudden squeeze of your diaphragm. The diaphragm is a muscle under your lungs. It helps you breathe. Air rushes in when it squeezes. Then your throat closes for a moment.\n\nThat quick closing stops the air. It makes the \"hic\" sound you hear. A hiccup is a reflex. That means your body does it without asking you. Hiccups often come again and again, several times a minute. Most bouts stop on their own in under 30 minutes.\n\nHiccups may start when you swallow air, eat too fast or laugh for a long time. People try many home remedies, like sipping cold water. No remedy is proven to work every time. Scientists are still not sure why hiccups happen.",
+      "scholarBody": "The diaphragm is a dome-shaped sheet of muscle that separates the chest from the belly. When it contracts, it moves down and makes room for the lungs to fill with air. A hiccup begins with a sudden, involuntary contraction of the diaphragm. Almost at once, the space between the vocal cords, called the glottis, snaps shut. This closing stops the rush of air and produces the \"hic\" sound. The whole reflex arc takes only about 35 milliseconds.\n\nHiccups can happen one at a time or in a bout. During a bout, the spacing between hiccups is often fairly steady. Most bouts end by themselves within a few minutes, and nearly all last under 30 minutes. Common triggers include swallowing air, eating very quickly, laughing for a long time, carbonated drinks and spicy food. Hiccups have also been seen in cats, rats, rabbits, dogs, horses and even unborn babies. They become less frequent as people grow older.\n\nPeople have tried many folk cures, such as holding a breath, sipping cold water, swallowing sugar or breathing into a paper bag. No treatment is known to work especially well, because good evidence is limited. Scientists do not know for sure why hiccups exist. One leading idea is that the reflex helped baby mammals get more milk. An air bubble in the belly may trigger the squeeze, which is why suckling babies hiccup so often. Other scientists think hiccups may be an ancient leftover from amphibian breathing.",
+      "facts": [
+        "A hiccup is a sudden squeeze of the diaphragm, a muscle below your lungs.",
+        "The \"hic\" sound comes from your throat closing right after the squeeze.",
+        "Hiccups can start from eating fast, laughing or swallowing air."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A sudden squeeze of the diaphragm"
+        },
+        {
+          "label": "Where it starts",
+          "value": "The muscle below your lungs"
+        },
+        {
+          "label": "How long",
+          "value": "Most bouts end within minutes"
+        },
+        {
+          "label": "Sure cure",
+          "value": "None proven yet"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Diaphragm",
+          "meaning": "The diaphragm is the muscle under your lungs that helps you breathe."
+        },
+        {
+          "word": "Reflex",
+          "meaning": "A reflex is an action your body does without you thinking about it."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which muscle squeezes during a hiccup?",
+          "choices": [
+            "Your diaphragm",
+            "Your heart",
+            "Your tongue"
+          ],
+          "answer": 0,
+          "because": "A hiccup begins with a sudden squeeze of the diaphragm."
+        },
+        {
+          "prompt": "What makes the \"hic\" sound?",
+          "choices": [
+            "Air leaving the nose",
+            "The throat closing",
+            "The belly moving"
+          ],
+          "answer": 1,
+          "because": "Your throat closes right after the squeeze and stops the air."
+        },
+        {
+          "prompt": "Which of these can start hiccups?",
+          "choices": [
+            "Eat too fast",
+            "Sleep all night",
+            "Walk very slowly"
+          ],
+          "answer": 0,
+          "because": "Hiccups may start when you eat too fast or swallow air."
+        }
+      ],
+      "mystery": "Scientists still do not know for sure why people hiccup. One leading idea is that hiccups helped baby mammals drink more milk long ago.",
+      "size_it_up": "Most bouts of hiccups end on their own in under 30 minutes.",
+      "weird_but_true": "A man named Charles Osborne had hiccups for 68 years, from 1922 to 1990.",
+      "related_ids": [
+        "sneezes",
+        "muscles",
+        "bones-and-skeleton",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "breathing",
+        "senses"
+      ],
+      "search_words": [
+        "hiccups",
+        "hiccup",
+        "hiccough",
+        "diaphragm",
+        "singultus",
+        "breathing muscle"
+      ],
+      "photoAlt": "A clear glass of water sits on a dark table against a plain gray background",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "hiccups-2.webp",
+          "alt": "A medical drawing shows the diaphragm sheet beneath the heart and lungs",
+          "caption": "A drawing of the diaphragm"
+        }
+      ]
+    },
+    {
+      "id": "yawning",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Why We Yawn",
+      "hook": "Why does seeing someone yawn make you yawn?",
+      "habitat": "In your mouth and chest",
+      "chunk_headings": [
+        "A big breath in",
+        "Catching a yawn",
+        "Still a mystery"
+      ],
+      "body": "A yawn is a reflex. You take a long, deep breath in. Your mouth opens very wide. Your jaw stretches and your eardrums pull a little. Then you breathe out. Sometimes people stretch their arms too. That is called pandiculation.\n\nAlmost all animals with backbones yawn. This includes mammals, birds, reptiles, amphibians and even fish. People often yawn when they are tired or bored. Yawning is also catching. If you see or hear someone yawn, you may yawn too. Dogs and chimpanzees catch yawns from each other.\n\nDuring a big yawn, your airway opens three or four times wider than usual. Scientists still argue about why we yawn. Some think it cools the brain. Others think it keeps a group alert.",
+      "scholarBody": "A yawn is a reflex seen in vertebrates, including mammals, birds, reptiles, amphibians and even fish. It starts with a long breath in and a wide opening of the mouth. The jaw and throat muscles stretch, and the airway widens to three or four times its usual size. A tiny muscle in the middle ear contracts too. That can make a soft rumbling sound inside the head. A yawn often ends with a quick breath out.\n\nYawning appears in many animals, from elephants to birds and reptiles. People yawn most often just before or after sleep, and when they feel tired, stressed or bored. Yawning is contagious. Seeing, hearing or even reading about a yawn can make you yawn. This happens in chimpanzees and dogs too. Scientists think mirror neurons in the brain may help copy the action, though the exact link is still debated.\n\nResearchers have proposed several reasons for yawning, but none is fully settled. One idea is that a yawn cools the brain, like a small fan. Another is that it stretches the throat muscles and keeps the airways ready for speech and swallowing. Some studies suggest contagious yawning helps a group stay alert. A 2011 study found that people yawn more after seeing family than strangers, which may point to social bonding. Despite many studies, a 2020 review said the debate about contagious yawning and feelings is still open.",
+      "facts": [
+        "A yawn is a reflex that stretches your jaw and takes in a long breath.",
+        "Seeing or hearing someone yawn can make you yawn too.",
+        "Dogs, birds, reptiles and even fish yawn."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A long breath and a wide mouth stretch"
+        },
+        {
+          "label": "Contagious",
+          "value": "Yes, in people and some animals"
+        },
+        {
+          "label": "Airway width",
+          "value": "Three or four times wider"
+        },
+        {
+          "label": "Why we do it",
+          "value": "Scientists still debate it"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Reflex",
+          "meaning": "A reflex is an action your body does without you thinking about it."
+        },
+        {
+          "word": "Pandiculation",
+          "meaning": "Pandiculation is yawning and stretching your body at the same time."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a yawn?",
+          "choices": [
+            "A long breath in",
+            "A quick small cough",
+            "A sudden loud sneeze"
+          ],
+          "answer": 0,
+          "because": "A yawn starts with a long breath in and a wide open mouth."
+        },
+        {
+          "prompt": "Which animals can yawn?",
+          "choices": [
+            "Only dogs and cats yawn",
+            "Only people and apes yawn",
+            "Nearly all animals with backbones"
+          ],
+          "answer": 2,
+          "because": "Almost all animals with backbones yawn, even fish."
+        },
+        {
+          "prompt": "Why might we yawn?",
+          "choices": [
+            "To cool the brain",
+            "To grow taller",
+            "To fix their teeth"
+          ],
+          "answer": 0,
+          "because": "One idea is that a yawn helps cool the brain."
+        }
+      ],
+      "mystery": "Scientists have several ideas about why we yawn, such as cooling the brain or keeping a group alert. A 2020 review said the debate is still open.",
+      "size_it_up": "During a yawn, your airway opens three or four times wider than usual.",
+      "weird_but_true": "In one study, 21 of 29 dogs yawned when a stranger yawned in front of them.",
+      "related_ids": [
+        "sleep-and-dreams",
+        "hiccups",
+        "sneezes",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "sleep",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "yawn",
+        "yawning",
+        "contagious yawning",
+        "pandiculation",
+        "tired"
+      ],
+      "photoAlt": "A lion lies on the ground and opens its mouth wide to yawn",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "yawning-2.webp",
+          "alt": "A hippo opens its huge mouth wide in a yawn",
+          "caption": "A hippo gives a big yawn"
+        },
+        {
+          "file": "yawning-3.webp",
+          "alt": "A beagle dog yawns with its mouth wide open",
+          "caption": "A beagle dog gives a big yawn"
+        }
+      ]
+    },
+    {
+      "id": "reflexes",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Reflexes",
+      "hook": "Why does your leg kick before you even think?",
+      "habitat": "In your nerves and muscles",
+      "chunk_headings": [
+        "A fast shortcut",
+        "The knee-jerk test",
+        "Reflexes keep us safe"
+      ],
+      "body": "A reflex is a fast move your body makes on its own. You do it without thinking. When something touches you or surprises you, your nerves send a quick signal. That signal can travel through your spinal cord. It does not always need to go to your brain first.\n\nThe knee-jerk test is a famous reflex. A doctor taps just below your kneecap with a small rubber hammer. That tap stretches a muscle in your thigh. A signal races to your spinal cord and back. Your leg kicks up in a quick jump.\n\nYour body has many other reflexes. You blink when dust gets near your eye. You pull your hand back from something hot. Newborn babies even have reflexes that help them eat. This fast shortcut helps protect your body every day.",
+      "scholarBody": "A reflex is an involuntary, nearly instant response to a stimulus. The signal follows a path called a reflex arc. It starts at a sensor in the skin, eye or muscle and travels along a nerve. In many reflexes, the signal reaches the spinal cord and connects straight to a motor nerve. The muscle acts before the brain consciously decides anything. Other reflexes use the brain, especially ones that involve sight and sound.\n\nThe knee-jerk is a classic stretch reflex. A doctor strikes the tendon just below the kneecap with a reflex hammer. This stretches the quadriceps muscle in the thigh. A signal races to the spinal cord at the L2, L3 and L4 levels. There it connects directly to a motor nerve and the muscle contracts. The kick takes about 18 milliseconds from tap to movement. Doctors often grade reflexes from 0 to 4, with 2 considered normal.\n\nReflexes help animals survive and stay balanced. A startled animal jumps back from danger. A falling cat twists its body so its feet point down before it lands. Newborn babies have primitive reflexes like rooting, sucking and grasping. Adults keep reflexes too, such as blinking, coughing and pulling a hand away from heat. The word reflex appeared in the 19th century, when Marshall Hall described how the spinal cord acts without the brain.",
+      "facts": [
+        "A reflex is an automatic move your body makes without thinking.",
+        "The knee-jerk test taps the tendon below the kneecap.",
+        "Many reflex signals travel through the spinal cord, not the brain."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "An automatic fast body move"
+        },
+        {
+          "label": "Main path",
+          "value": "A nerve loop through the spinal cord"
+        },
+        {
+          "label": "Knee-jerk speed",
+          "value": "About 18 milliseconds"
+        },
+        {
+          "label": "Who has them",
+          "value": "People and many animals"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Reflex",
+          "meaning": "A reflex is a fast move your body makes without thinking."
+        },
+        {
+          "word": "Spinal cord",
+          "meaning": "The spinal cord is the nerve bundle that runs down the middle of your back."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a reflex?",
+          "choices": [
+            "A fast automatic move",
+            "A slow chosen move",
+            "A kind of dream"
+          ],
+          "answer": 0,
+          "because": "A reflex is an automatic movement your body makes without thinking."
+        },
+        {
+          "prompt": "Where is the knee-jerk signal handled?",
+          "choices": [
+            "In your stomach",
+            "In your spinal cord",
+            "In your ears"
+          ],
+          "answer": 1,
+          "because": "The knee-jerk signal travels to and from the spinal cord."
+        },
+        {
+          "prompt": "What does the doctor tap for a knee-jerk?",
+          "choices": [
+            "A tendon below the kneecap",
+            "A bone in your toe",
+            "A muscle in your arm"
+          ],
+          "answer": 0,
+          "because": "The doctor taps the tendon just below your kneecap."
+        }
+      ],
+      "mystery": "Scientists still do not fully understand exactly how the brain and spinal cord adjust the strength of reflexes during movements.",
+      "size_it_up": "A knee-jerk signal takes about 18 milliseconds from the tap to the kick.",
+      "weird_but_true": "A falling cat can twist its body so its feet point down before it lands.",
+      "related_ids": [
+        "hiccups",
+        "sneezes",
+        "muscles",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "muscles",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "reflex",
+        "reflexes",
+        "knee jerk",
+        "spinal cord",
+        "automatic",
+        "blink"
+      ],
+      "photoAlt": "A metal reflex hammer with a black handle lies on a pale wooden table",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "reflexes-2.webp",
+          "alt": "A black-and-white drawing shows a seated person having their knee tapped with a hammer",
+          "caption": "An old drawing of the knee-jerk test"
+        }
+      ]
+    },
+    {
+      "id": "fingerprints",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Fingerprints",
+      "hook": "Why does every finger leave its own special mark?",
+      "habitat": "On the tips of your fingers",
+      "chunk_headings": [
+        "Tiny lines on skin",
+        "Your own mark",
+        "Loops, whorls and arches"
+      ],
+      "body": "Look closely at the tip of your finger. You will see tiny lines and swirls. They are called friction ridges. They are like little hills and valleys on your skin. They help your fingers feel rough and smooth surfaces.\n\nWhen you touch glass, tiny bits of oil and sweat stay behind. These bits make a fingerprint. It is a copy of your ridges. Your fingerprints are unique. Not even identical twins share the same prints. They form before you are born and stay with you for life.\n\nThere are three main fingerprint patterns. They are loops, whorls and arches. A loop curves back out the same side. A whorl curls around a center. An arch rises like a small hill. Fingerprints help police and scientists tell people apart.",
+      "scholarBody": "Fingerprints are impressions left by the friction ridges on the pads of fingers, thumbs, palms, toes and soles. These raised ridges form in patterns of loops, whorls and arches. Loops make up about 60 to 65 percent of fingerprints, whorls about 30 to 35 percent and arches about 5 percent. The ridges are shaped before birth, around the 15th week of development. Once formed, they stay much the same through a person's life.\n\nThe ridges do more than leave marks. They help transmit vibrations to sensory nerves when a fingertip brushes across a surface. This helps people feel fine textures. Because fingers carry natural skin oil and moisture, touching a surface leaves a hidden mark called a latent print. Scientists can make hidden prints visible with fine powder, chemical sprays or special lights. Fingerprints made with ink on paper are called exemplar prints.\n\nFingerprints are used for identification and have been found on ancient clay tablets and pottery. In 1892, Francis Galton calculated that the chance of two people sharing a fingerprint match was tiny. Even identical twins, who share DNA, have different ridge details. Scientists are still studying how genes and tiny changes in a growing finger shape each unique pattern. Other animals can have unique prints too, including gorillas, chimpanzees and koalas.",
+      "facts": [
+        "Your fingerprint is a copy of the tiny ridges on your finger.",
+        "Loops, whorls and arches are the three main fingerprint patterns.",
+        "No two people have exactly the same fingerprints, not even identical twins."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A mark made by tiny finger ridges"
+        },
+        {
+          "label": "Main patterns",
+          "value": "Loops, whorls and arches"
+        },
+        {
+          "label": "How long they last",
+          "value": "Your whole life"
+        },
+        {
+          "label": "Who studies them",
+          "value": "Police and forensic scientists"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Fingerprint",
+          "meaning": "A fingerprint is the mark left by the tiny ridges on a finger."
+        },
+        {
+          "word": "Ridge",
+          "meaning": "A ridge is a raised line on the skin, like a tiny hill."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What makes a fingerprint?",
+          "choices": [
+            "Tiny ridges on your finger",
+            "Tiny hairs on your hand",
+            "Tiny drops of water"
+          ],
+          "answer": 0,
+          "because": "A fingerprint is a copy of the tiny friction ridges on your finger."
+        },
+        {
+          "prompt": "Which is one of the three main fingerprint patterns?",
+          "choices": [
+            "A square",
+            "A loop",
+            "A star"
+          ],
+          "answer": 1,
+          "because": "Loops, whorls and arches are the three main patterns."
+        },
+        {
+          "prompt": "Which animal has fingerprints that look like human ones?",
+          "choices": [
+            "Koalas",
+            "Penguins",
+            "Elephants"
+          ],
+          "answer": 0,
+          "because": "Koala fingerprints can be hard to tell apart from human ones."
+        }
+      ],
+      "mystery": "Scientists are still learning exactly how genes and the tiny spaces around a growing finger shape each unique ridge pattern over time.",
+      "size_it_up": "Loops make up about 60 to 65 percent of all fingerprints.",
+      "weird_but_true": "Koalas have fingerprints that look so much like human ones they are hard to tell apart.",
+      "related_ids": [
+        "skin",
+        "teeth",
+        "taste-and-tongue",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "fingerprints",
+        "fingerprint",
+        "ridges",
+        "whorls",
+        "loops",
+        "arches",
+        "koala"
+      ],
+      "photoAlt": "A close-up photo shows the tiny ridges on a person fingertip",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "fingerprints-2.webp",
+          "alt": "An old sheet shows inked fingerprints and palm print samples collected in the 1800s",
+          "caption": "Early fingerprint samples collected by William Herschel"
+        }
+      ]
+    },
+    {
+      "id": "dna",
+      "category": "body",
+      "tier": "iconic",
+      "title": "DNA",
+      "hook": "Why do you share traits with your parents?",
+      "habitat": "Inside almost every cell in your body",
+      "chunk_headings": [
+        "A twisted ladder",
+        "Letters of life",
+        "Who figured it out"
+      ],
+      "body": "Inside most cells of your body is a tiny set of instructions. It is called DNA. DNA is a long molecule twisted into a shape called a double helix. Imagine a ladder twisted into a spiral.\n\nThe rungs of the DNA ladder are made from four bases. The bases have the letters A, T, C and G. Each A always pairs with T, and each C always pairs with G in a fixed match. The order of these letters is a code. It tells your cells how to make proteins. Proteins help build your body and do its work.\n\nYou get DNA from both your parents. This is why children may share traits like skin, hair and eye color with them. DNA is found in animals, plants and many germs too. Most of your cells have DNA, but mature red blood cells do not.",
+      "scholarBody": "DNA stands for deoxyribonucleic acid. It is a molecule made of two long chains called polynucleotide strands. These chains coil around each other in a double helix, like a twisted ladder. Each side of the ladder is built from sugars and phosphate groups. The rungs are pairs of nitrogen bases: adenine (A), thymine (T), cytosine (C) and guanine (G). A bonds with T, and C bonds with G in fixed pairs. The order of these bases carries the genetic code.\n\nA section of DNA that holds instructions to make a protein is called a gene. Cells copy the code into messenger RNA, and ribosomes use that copy to join amino acids into proteins. Proteins form structures in the body and act as enzymes that do most of the work inside cells. DNA is stored in chromosomes inside the cell nucleus. Humans have 46 chromosomes and about 3 billion base pairs of DNA in each cell. Most cells carry DNA, though mature red blood cells do not.\n\nDNA was first isolated by Friedrich Miescher in 1869. In 1953, James Watson and Francis Crick proposed the double-helix model. Their work relied on X-ray images, including Photo 51 taken by Rosalind Franklin and Raymond Gosling. Watson, Crick and Maurice Wilkins won the Nobel Prize in 1962. Franklin was not named, because Nobel Prizes are given only to living people. Scientists still study how DNA copies itself, repairs mistakes and switches genes on and off.",
+      "facts": [
+        "DNA is a long molecule twisted into a shape called a double helix.",
+        "The four DNA letters are A, T, C and G, and A pairs with T.",
+        "A gene is a section of DNA that tells cells how to make a protein."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A twisted molecule of instructions"
+        },
+        {
+          "label": "Shape",
+          "value": "A double helix"
+        },
+        {
+          "label": "Letters",
+          "value": "A, T, C and G"
+        },
+        {
+          "label": "Where it sits",
+          "value": "Mostly in the cell nucleus"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "DNA",
+          "meaning": "DNA is the molecule that carries the instructions for living things."
+        },
+        {
+          "word": "Double helix",
+          "meaning": "A double helix is a shape like a ladder twisted into a spiral."
+        },
+        {
+          "word": "Gene",
+          "meaning": "A gene is a section of DNA that holds instructions for making a protein."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What shape is DNA?",
+          "choices": [
+            "A double helix",
+            "A plain circle",
+            "A straight cube"
+          ],
+          "answer": 0,
+          "because": "DNA is twisted into a shape called a double helix."
+        },
+        {
+          "prompt": "Which base always pairs with A in DNA?",
+          "choices": [
+            "Cytosine",
+            "Thymine",
+            "Guanine"
+          ],
+          "answer": 1,
+          "because": "Each A always pairs with T, which is also called thymine."
+        },
+        {
+          "prompt": "Who proposed the double-helix model in 1953?",
+          "choices": [
+            "Watson and Crick",
+            "Miescher and Chargaff",
+            "Franklin and Wilkins"
+          ],
+          "answer": 0,
+          "because": "James Watson and Francis Crick proposed the double-helix model in 1953."
+        }
+      ],
+      "mystery": "People still debate who should get credit for the structure of DNA, since Rosalind Franklin was not named in the 1962 Nobel Prize.",
+      "size_it_up": "Humans have about 3 billion base pairs of DNA in each cell.",
+      "weird_but_true": "Pure DNA clumps into white, stringy strands when it is taken from cells.",
+      "related_ids": [
+        "skin",
+        "how-memory-works",
+        "blood",
+        "dogs"
+      ],
+      "tags": [
+        "strange-bodies",
+        "brain",
+        "skin",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "dna",
+        "double helix",
+        "genes",
+        "bases",
+        "adenine",
+        "thymine",
+        "cytosine",
+        "guanine"
+      ],
+      "photoAlt": "A clear glass test tube holds pale clumps of DNA in liquid",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "dna-2.webp",
+          "alt": "A hand-drawn pencil sketch shows a spiral DNA helix with loops for bases",
+          "caption": "Francis Crick drew the DNA helix by hand"
         }
       ]
     }

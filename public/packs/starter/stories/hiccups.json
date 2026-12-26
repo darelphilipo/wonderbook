@@ -1,0 +1,85 @@
+{
+  "habitat": "Your chest and throat",
+  "chunk_headings": [
+    "A sudden squeeze",
+    "When hiccups start",
+    "What may help"
+  ],
+  "body": "A hiccup is a sudden squeeze of your diaphragm. The diaphragm is a muscle under your lungs. It helps you breathe. Air rushes in when it squeezes. Then your throat closes for a moment.\n\nThat quick closing stops the air. It makes the \"hic\" sound you hear. A hiccup is a reflex. That means your body does it without asking you. Hiccups often come again and again, several times a minute. Most bouts stop on their own in under 30 minutes.\n\nHiccups may start when you swallow air, eat too fast or laugh for a long time. People try many home remedies, like sipping cold water. No remedy is proven to work every time. Scientists are still not sure why hiccups happen.",
+  "scholarBody": "The diaphragm is a dome-shaped sheet of muscle that separates the chest from the belly. When it contracts, it moves down and makes room for the lungs to fill with air. A hiccup begins with a sudden, involuntary contraction of the diaphragm. Almost at once, the space between the vocal cords, called the glottis, snaps shut. This closing stops the rush of air and produces the \"hic\" sound. The whole reflex arc takes only about 35 milliseconds.\n\nHiccups can happen one at a time or in a bout. During a bout, the spacing between hiccups is often fairly steady. Most bouts end by themselves within a few minutes, and nearly all last under 30 minutes. Common triggers include swallowing air, eating very quickly, laughing for a long time, carbonated drinks and spicy food. Hiccups have also been seen in cats, rats, rabbits, dogs, horses and even unborn babies. They become less frequent as people grow older.\n\nPeople have tried many folk cures, such as holding a breath, sipping cold water, swallowing sugar or breathing into a paper bag. No treatment is known to work especially well, because good evidence is limited. Scientists do not know for sure why hiccups exist. One leading idea is that the reflex helped baby mammals get more milk. An air bubble in the belly may trigger the squeeze, which is why suckling babies hiccup so often. Other scientists think hiccups may be an ancient leftover from amphibian breathing.",
+  "facts": [
+    "A hiccup is a sudden squeeze of the diaphragm, a muscle below your lungs.",
+    "The \"hic\" sound comes from your throat closing right after the squeeze.",
+    "Hiccups can start from eating fast, laughing or swallowing air."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A sudden squeeze of the diaphragm"
+    },
+    {
+      "label": "Where it starts",
+      "value": "The muscle below your lungs"
+    },
+    {
+      "label": "How long",
+      "value": "Most bouts end within minutes"
+    },
+    {
+      "label": "Sure cure",
+      "value": "None proven yet"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Diaphragm",
+      "meaning": "The diaphragm is the muscle under your lungs that helps you breathe."
+    },
+    {
+      "word": "Reflex",
+      "meaning": "A reflex is an action your body does without you thinking about it."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which muscle squeezes during a hiccup?",
+      "choices": [
+        "Your diaphragm",
+        "Your heart",
+        "Your tongue"
+      ],
+      "answer": 0,
+      "because": "A hiccup begins with a sudden squeeze of the diaphragm."
+    },
+    {
+      "prompt": "What makes the \"hic\" sound?",
+      "choices": [
+        "Air leaving the nose",
+        "The throat closing",
+        "The belly moving"
+      ],
+      "answer": 1,
+      "because": "Your throat closes right after the squeeze and stops the air."
+    },
+    {
+      "prompt": "Which of these can start hiccups?",
+      "choices": [
+        "Eat too fast",
+        "Sleep all night",
+        "Walk very slowly"
+      ],
+      "answer": 0,
+      "because": "Hiccups may start when you eat too fast or swallow air."
+    }
+  ],
+  "mystery": "Scientists still do not know for sure why people hiccup. One leading idea is that hiccups helped baby mammals drink more milk long ago.",
+  "size_it_up": "Most bouts of hiccups end on their own in under 30 minutes.",
+  "weird_but_true": "A man named Charles Osborne had hiccups for 68 years, from 1922 to 1990.",
+  "more_photos": [
+    {
+      "file": "hiccups-2.webp",
+      "alt": "A medical drawing shows the diaphragm sheet beneath the heart and lungs",
+      "caption": "A drawing of the diaphragm"
+    }
+  ]
+}

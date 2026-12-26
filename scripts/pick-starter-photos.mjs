@@ -117,6 +117,11 @@ const PREFERRED_FILES = {
   teeth: '06-10-06smile.jpg',
   'gut-microbes': 'Lactobacillus (Gram+).jpg',
   'germs-and-immune-system': 'Human neutrophil ingesting MRSA.jpg',
+  hiccups: 'A glass of water (Flickr f0fd7f52)',
+  yawning: 'Bristol.zoo.lion.yawns.arp.jpg',
+  reflexes: 'Airmen perform flight medicine exams 120502-F-YG608-016.jpg',
+  fingerprints: 'Fingerprint detail on male finger in Třebíč, Třebíč District.jpg',
+  dna: 'Estrazione DNA (cropped).jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1748,6 +1753,64 @@ export const EXTRA_PICKS = {
       fileTitle: 'Neutrophils.jpg',
       alt: 'A stained microscope image shows several neutrophils with dark lobed centers',
       caption: 'Neutrophils are a common kind of white blood cell',
+    },
+  ],
+  hiccups: [
+    {
+      fileTitle: '3D Medical Animation Diaphragm Structure.jpg',
+      alt: 'A medical drawing shows the diaphragm sheet beneath the heart and lungs',
+      caption: 'A drawing of the diaphragm',
+      drawing: true,
+    },
+  ],
+  yawning: [
+    {
+      fileTitle: 'Hippo yawning.JPG',
+      alt: 'A hippo opens its huge mouth wide in a yawn',
+      caption: 'A hippo gives a big yawn',
+    },
+    {
+      fileTitle: 'Beagle yawning.jpg',
+      alt: 'A beagle dog yawns with its mouth wide open',
+      caption: 'A beagle dog gives a big yawn',
+    },
+  ],
+  reflexes: [
+    {
+      fileTitle: 'The knee jerk Wellcome L0022447.jpg',
+      alt: 'A black-and-white drawing shows a seated person having their knee tapped with a hammer',
+      caption: 'An old drawing of the knee-jerk test',
+      drawing: true,
+    },
+    {
+      fileTitle: 'Reflex hammer.jpg',
+      alt: 'A wooden reflex hammer lies on a plain background',
+      caption: 'A reflex hammer used to test knees',
+    },
+  ],
+  fingerprints: [
+    {
+      fileTitle: 'Fingerprints taken by William James Herschel 1859-1860.jpg',
+      alt: 'An old sheet shows inked fingerprints and palm print samples collected in the 1800s',
+      caption: 'Early fingerprint samples collected by William Herschel',
+    },
+    {
+      fileTitle: 'Dacty poederen.JPG',
+      alt: 'A person dusts powder on a surface to reveal a fingerprint',
+      caption: 'Powder helps make a hidden print visible',
+    },
+  ],
+  dna: [
+    {
+      fileTitle: 'Pencil sketch of the DNA double helix by Francis Crick Wellcome L0051225.jpg',
+      alt: 'A hand-drawn pencil sketch shows a spiral DNA helix with loops for bases',
+      caption: 'Francis Crick drew the DNA helix by hand',
+      drawing: true,
+    },
+    {
+      fileTitle: 'Maclyn McCarty with Francis Crick and James D Watson - 10.1371 journal.pbio.0030341.g001-O.jpg',
+      alt: 'Three scientists stand together beside a model of the DNA double helix',
+      caption: 'McCarty, Crick and Watson with a DNA model',
     },
   ],
 };

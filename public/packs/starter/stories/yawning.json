@@ -1,0 +1,90 @@
+{
+  "habitat": "In your mouth and chest",
+  "chunk_headings": [
+    "A big breath in",
+    "Catching a yawn",
+    "Still a mystery"
+  ],
+  "body": "A yawn is a reflex. You take a long, deep breath in. Your mouth opens very wide. Your jaw stretches and your eardrums pull a little. Then you breathe out. Sometimes people stretch their arms too. That is called pandiculation.\n\nAlmost all animals with backbones yawn. This includes mammals, birds, reptiles, amphibians and even fish. People often yawn when they are tired or bored. Yawning is also catching. If you see or hear someone yawn, you may yawn too. Dogs and chimpanzees catch yawns from each other.\n\nDuring a big yawn, your airway opens three or four times wider than usual. Scientists still argue about why we yawn. Some think it cools the brain. Others think it keeps a group alert.",
+  "scholarBody": "A yawn is a reflex seen in vertebrates, including mammals, birds, reptiles, amphibians and even fish. It starts with a long breath in and a wide opening of the mouth. The jaw and throat muscles stretch, and the airway widens to three or four times its usual size. A tiny muscle in the middle ear contracts too. That can make a soft rumbling sound inside the head. A yawn often ends with a quick breath out.\n\nYawning appears in many animals, from elephants to birds and reptiles. People yawn most often just before or after sleep, and when they feel tired, stressed or bored. Yawning is contagious. Seeing, hearing or even reading about a yawn can make you yawn. This happens in chimpanzees and dogs too. Scientists think mirror neurons in the brain may help copy the action, though the exact link is still debated.\n\nResearchers have proposed several reasons for yawning, but none is fully settled. One idea is that a yawn cools the brain, like a small fan. Another is that it stretches the throat muscles and keeps the airways ready for speech and swallowing. Some studies suggest contagious yawning helps a group stay alert. A 2011 study found that people yawn more after seeing family than strangers, which may point to social bonding. Despite many studies, a 2020 review said the debate about contagious yawning and feelings is still open.",
+  "facts": [
+    "A yawn is a reflex that stretches your jaw and takes in a long breath.",
+    "Seeing or hearing someone yawn can make you yawn too.",
+    "Dogs, birds, reptiles and even fish yawn."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A long breath and a wide mouth stretch"
+    },
+    {
+      "label": "Contagious",
+      "value": "Yes, in people and some animals"
+    },
+    {
+      "label": "Airway width",
+      "value": "Three or four times wider"
+    },
+    {
+      "label": "Why we do it",
+      "value": "Scientists still debate it"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Reflex",
+      "meaning": "A reflex is an action your body does without you thinking about it."
+    },
+    {
+      "word": "Pandiculation",
+      "meaning": "Pandiculation is yawning and stretching your body at the same time."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is a yawn?",
+      "choices": [
+        "A long breath in",
+        "A quick small cough",
+        "A sudden loud sneeze"
+      ],
+      "answer": 0,
+      "because": "A yawn starts with a long breath in and a wide open mouth."
+    },
+    {
+      "prompt": "Which animals can yawn?",
+      "choices": [
+        "Only dogs and cats yawn",
+        "Only people and apes yawn",
+        "Nearly all animals with backbones"
+      ],
+      "answer": 2,
+      "because": "Almost all animals with backbones yawn, even fish."
+    },
+    {
+      "prompt": "Why might we yawn?",
+      "choices": [
+        "To cool the brain",
+        "To grow taller",
+        "To fix their teeth"
+      ],
+      "answer": 0,
+      "because": "One idea is that a yawn helps cool the brain."
+    }
+  ],
+  "mystery": "Scientists have several ideas about why we yawn, such as cooling the brain or keeping a group alert. A 2020 review said the debate is still open.",
+  "size_it_up": "During a yawn, your airway opens three or four times wider than usual.",
+  "weird_but_true": "In one study, 21 of 29 dogs yawned when a stranger yawned in front of them.",
+  "more_photos": [
+    {
+      "file": "yawning-2.webp",
+      "alt": "A hippo opens its huge mouth wide in a yawn",
+      "caption": "A hippo gives a big yawn"
+    },
+    {
+      "file": "yawning-3.webp",
+      "alt": "A beagle dog yawns with its mouth wide open",
+      "caption": "A beagle dog gives a big yawn"
+    }
+  ]
+}

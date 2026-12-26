@@ -1,0 +1,89 @@
+{
+  "habitat": "Inside almost every cell in your body",
+  "chunk_headings": [
+    "A twisted ladder",
+    "Letters of life",
+    "Who figured it out"
+  ],
+  "body": "Inside most cells of your body is a tiny set of instructions. It is called DNA. DNA is a long molecule twisted into a shape called a double helix. Imagine a ladder twisted into a spiral.\n\nThe rungs of the DNA ladder are made from four bases. The bases have the letters A, T, C and G. Each A always pairs with T, and each C always pairs with G in a fixed match. The order of these letters is a code. It tells your cells how to make proteins. Proteins help build your body and do its work.\n\nYou get DNA from both your parents. This is why children may share traits like skin, hair and eye color with them. DNA is found in animals, plants and many germs too. Most of your cells have DNA, but mature red blood cells do not.",
+  "scholarBody": "DNA stands for deoxyribonucleic acid. It is a molecule made of two long chains called polynucleotide strands. These chains coil around each other in a double helix, like a twisted ladder. Each side of the ladder is built from sugars and phosphate groups. The rungs are pairs of nitrogen bases: adenine (A), thymine (T), cytosine (C) and guanine (G). A bonds with T, and C bonds with G in fixed pairs. The order of these bases carries the genetic code.\n\nA section of DNA that holds instructions to make a protein is called a gene. Cells copy the code into messenger RNA, and ribosomes use that copy to join amino acids into proteins. Proteins form structures in the body and act as enzymes that do most of the work inside cells. DNA is stored in chromosomes inside the cell nucleus. Humans have 46 chromosomes and about 3 billion base pairs of DNA in each cell. Most cells carry DNA, though mature red blood cells do not.\n\nDNA was first isolated by Friedrich Miescher in 1869. In 1953, James Watson and Francis Crick proposed the double-helix model. Their work relied on X-ray images, including Photo 51 taken by Rosalind Franklin and Raymond Gosling. Watson, Crick and Maurice Wilkins won the Nobel Prize in 1962. Franklin was not named, because Nobel Prizes are given only to living people. Scientists still study how DNA copies itself, repairs mistakes and switches genes on and off.",
+  "facts": [
+    "DNA is a long molecule twisted into a shape called a double helix.",
+    "The four DNA letters are A, T, C and G, and A pairs with T.",
+    "A gene is a section of DNA that tells cells how to make a protein."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A twisted molecule of instructions"
+    },
+    {
+      "label": "Shape",
+      "value": "A double helix"
+    },
+    {
+      "label": "Letters",
+      "value": "A, T, C and G"
+    },
+    {
+      "label": "Where it sits",
+      "value": "Mostly in the cell nucleus"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "DNA",
+      "meaning": "DNA is the molecule that carries the instructions for living things."
+    },
+    {
+      "word": "Double helix",
+      "meaning": "A double helix is a shape like a ladder twisted into a spiral."
+    },
+    {
+      "word": "Gene",
+      "meaning": "A gene is a section of DNA that holds instructions for making a protein."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What shape is DNA?",
+      "choices": [
+        "A double helix",
+        "A plain circle",
+        "A straight cube"
+      ],
+      "answer": 0,
+      "because": "DNA is twisted into a shape called a double helix."
+    },
+    {
+      "prompt": "Which base always pairs with A in DNA?",
+      "choices": [
+        "Cytosine",
+        "Thymine",
+        "Guanine"
+      ],
+      "answer": 1,
+      "because": "Each A always pairs with T, which is also called thymine."
+    },
+    {
+      "prompt": "Who proposed the double-helix model in 1953?",
+      "choices": [
+        "Watson and Crick",
+        "Miescher and Chargaff",
+        "Franklin and Wilkins"
+      ],
+      "answer": 0,
+      "because": "James Watson and Francis Crick proposed the double-helix model in 1953."
+    }
+  ],
+  "mystery": "People still debate who should get credit for the structure of DNA, since Rosalind Franklin was not named in the 1962 Nobel Prize.",
+  "size_it_up": "Humans have about 3 billion base pairs of DNA in each cell.",
+  "weird_but_true": "Pure DNA clumps into white, stringy strands when it is taken from cells.",
+  "more_photos": [
+    {
+      "file": "dna-2.webp",
+      "alt": "A hand-drawn pencil sketch shows a spiral DNA helix with loops for bases",
+      "caption": "Francis Crick drew the DNA helix by hand"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "habitat": "On the tips of your fingers",
+  "chunk_headings": [
+    "Tiny lines on skin",
+    "Your own mark",
+    "Loops, whorls and arches"
+  ],
+  "body": "Look closely at the tip of your finger. You will see tiny lines and swirls. They are called friction ridges. They are like little hills and valleys on your skin. They help your fingers feel rough and smooth surfaces.\n\nWhen you touch glass, tiny bits of oil and sweat stay behind. These bits make a fingerprint. It is a copy of your ridges. Your fingerprints are unique. Not even identical twins share the same prints. They form before you are born and stay with you for life.\n\nThere are three main fingerprint patterns. They are loops, whorls and arches. A loop curves back out the same side. A whorl curls around a center. An arch rises like a small hill. Fingerprints help police and scientists tell people apart.",
+  "scholarBody": "Fingerprints are impressions left by the friction ridges on the pads of fingers, thumbs, palms, toes and soles. These raised ridges form in patterns of loops, whorls and arches. Loops make up about 60 to 65 percent of fingerprints, whorls about 30 to 35 percent and arches about 5 percent. The ridges are shaped before birth, around the 15th week of development. Once formed, they stay much the same through a person's life.\n\nThe ridges do more than leave marks. They help transmit vibrations to sensory nerves when a fingertip brushes across a surface. This helps people feel fine textures. Because fingers carry natural skin oil and moisture, touching a surface leaves a hidden mark called a latent print. Scientists can make hidden prints visible with fine powder, chemical sprays or special lights. Fingerprints made with ink on paper are called exemplar prints.\n\nFingerprints are used for identification and have been found on ancient clay tablets and pottery. In 1892, Francis Galton calculated that the chance of two people sharing a fingerprint match was tiny. Even identical twins, who share DNA, have different ridge details. Scientists are still studying how genes and tiny changes in a growing finger shape each unique pattern. Other animals can have unique prints too, including gorillas, chimpanzees and koalas.",
+  "facts": [
+    "Your fingerprint is a copy of the tiny ridges on your finger.",
+    "Loops, whorls and arches are the three main fingerprint patterns.",
+    "No two people have exactly the same fingerprints, not even identical twins."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A mark made by tiny finger ridges"
+    },
+    {
+      "label": "Main patterns",
+      "value": "Loops, whorls and arches"
+    },
+    {
+      "label": "How long they last",
+      "value": "Your whole life"
+    },
+    {
+      "label": "Who studies them",
+      "value": "Police and forensic scientists"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Fingerprint",
+      "meaning": "A fingerprint is the mark left by the tiny ridges on a finger."
+    },
+    {
+      "word": "Ridge",
+      "meaning": "A ridge is a raised line on the skin, like a tiny hill."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes a fingerprint?",
+      "choices": [
+        "Tiny ridges on your finger",
+        "Tiny hairs on your hand",
+        "Tiny drops of water"
+      ],
+      "answer": 0,
+      "because": "A fingerprint is a copy of the tiny friction ridges on your finger."
+    },
+    {
+      "prompt": "Which is one of the three main fingerprint patterns?",
+      "choices": [
+        "A square",
+        "A loop",
+        "A star"
+      ],
+      "answer": 1,
+      "because": "Loops, whorls and arches are the three main patterns."
+    },
+    {
+      "prompt": "Which animal has fingerprints that look like human ones?",
+      "choices": [
+        "Koalas",
+        "Penguins",
+        "Elephants"
+      ],
+      "answer": 0,
+      "because": "Koala fingerprints can be hard to tell apart from human ones."
+    }
+  ],
+  "mystery": "Scientists are still learning exactly how genes and the tiny spaces around a growing finger shape each unique ridge pattern over time.",
+  "size_it_up": "Loops make up about 60 to 65 percent of all fingerprints.",
+  "weird_but_true": "Koalas have fingerprints that look so much like human ones they are hard to tell apart.",
+  "more_photos": [
+    {
+      "file": "fingerprints-2.webp",
+      "alt": "An old sheet shows inked fingerprints and palm print samples collected in the 1800s",
+      "caption": "Early fingerprint samples collected by William Herschel"
+    }
+  ]
+}
