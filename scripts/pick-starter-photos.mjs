@@ -108,6 +108,9 @@ const PREFERRED_FILES = {
   'how-memory-works': 'Anatomical model of human brain, Wellcome L0010008.jpg',
   'sleep-and-dreams': 'Door open; empty bed with pillow and side pillow 01.jpg',
   blood: 'Humanrbc1000x.jpg',
+  'bones-and-skeleton': 'Homo sapiens skeleton - MUSE.JPG',
+  muscles: 'Wax male figure showing the muscles of the body, Florence, I Wellcome L0058030.jpg',
+  skin: 'Skin section.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1657,6 +1660,27 @@ const EXTRA_PICKS = {
       caption: 'A close look at one red blood cell',
     },
   ],
+  'bones-and-skeleton': [
+    {
+      fileTitle: 'Is it a planet? Or is it an osteonic compact bone as seen under a microscope...? (13617752203).jpg',
+      alt: 'A microscope image shows the round tubes inside compact bone',
+      caption: 'Tiny bone tubes seen under a microscope',
+    },
+  ],
+  muscles: [
+    {
+      fileTitle: 'Muscle Tissue Skeletal Muscle Fibers (28089114338).jpg',
+      alt: 'A microscope image shows long striped skeletal muscle fibers',
+      caption: 'Skeletal muscle fibers seen up close',
+    },
+  ],
+  skin: [
+    {
+      fileTitle: 'Piel de humano.jpg',
+      alt: 'A microscope image shows a thin slice of human skin',
+      caption: 'A close look at the layers of skin',
+    },
+  ],
 };
 
 /** Extra searches for the first stories, each query aiming at a different view. */
@@ -3170,6 +3194,25 @@ async function pickForArticle(
   for (const candidate of leadCandidates) candidate.articleId = article.id;
   candidates.push(...leadCandidates);
 
+  const preferredTitle = PREFERRED_FILES[article.id];
+  if (preferredTitle) {
+    let preferredPages = [];
+    try {
+      preferredPages = await commonsTitlesWithRetry(article, [preferredTitle]);
+    } catch (error) {
+      console.warn(`Could not fetch preferred photo for ${article.id}: ${error.message}`);
+    }
+    for (const pageRecord of preferredPages) {
+      const candidate = candidateFromSearchPage(pageRecord, article, {
+        sourceType: 'commons-preferred',
+      });
+      if (candidate) {
+        candidate.articleId = article.id;
+        candidates.push(candidate);
+      }
+    }
+  }
+
   const leadPassing =
     preferDifferentKind(
       leadCandidates.filter(
@@ -4497,7 +4540,24 @@ async function main() {
       orderedAttribution.push(extra);
     }
   }
-  if (!ONLY_ID) {
+  if (ONLY_ID) {
+    const entry = attributionByArticle.get(ONLY_ID);
+    if (entry) {
+      const mainFile = `${ONLY_ID}.webp`;
+      const existingIndex = existingAttribution.findIndex(
+        (item) =>
+          item?.article === ONLY_ID &&
+          path.basename(item.file || '') === mainFile,
+      );
+      const nextAttribution =
+        existingIndex >= 0
+          ? existingAttribution.map((item, index) =>
+              index === existingIndex ? entry : item,
+            )
+          : [...existingAttribution, entry];
+      writeJson(ATTRIBUTION_PATH, nextAttribution);
+    }
+  } else {
     writeJson(ATTRIBUTION_PATH, orderedAttribution);
   }
 

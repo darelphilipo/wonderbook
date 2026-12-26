@@ -1,0 +1,88 @@
+{
+  "habitat": "All through your body",
+  "chunk_headings": [
+    "Pull on your bones",
+    "Three muscle types",
+    "Stronger with use"
+  ],
+  "body": "Your muscles are soft tissues that pull on your bones. You have more than 600 skeletal muscles. A tendon is a strong cord that joins a muscle to a bone. When a muscle contracts, it gets shorter. It pulls the bone, and your arm or leg moves.\n\nYou have three types of muscle. Skeletal muscles move your bones and are under your control. Smooth muscles work on their own inside your stomach, blood vessels, and other organs. Cardiac muscle is found only in your heart. It keeps beating without you having to think about it.\n\nMuscles are made of long, thin fibers. Tiny proteins inside them slide past each other to make the muscle shorter. This takes steady energy from the food you eat. Exercise makes your muscle fibers grow thicker and stronger. Muscles also make most of your body heat.",
+  "scholarBody": "The muscular system has three types of muscle tissue: skeletal, cardiac, and smooth. Tendons are strong bands of connective tissue that attach skeletal muscles to bones. When a muscle contracts, it pulls on the bone and makes movement. Skeletal muscles also help keep posture, steady joints, and make heat. Sources disagree about how much body weight skeletal muscle makes up. They give about 35% to about 40% in healthy young adults. More than 600 skeletal muscles are named in the human body.\n\nSkeletal muscles are voluntary. That means you choose to move them. Smooth muscle and cardiac muscle are involuntary. Smooth muscle is in the walls of blood vessels, the stomach, the intestines, and other organs. It changes the width of blood vessels and moves food through the digestive tract. Cardiac muscle makes up the heart and contracts on its own. Nerves send signals that tell muscle fibers when to contract. The signals cause calcium to be released inside the cells.\n\nMuscle fibers hold long protein filaments called actin and myosin. Calcium lets myosin bind to actin. The filaments slide past each other and shorten the muscle. This process uses energy in the form of ATP. Cells make ATP from glucose and other nutrients. Skeletal muscle fibers are striated, and some are slow while others are fast. Slow fibers are rich in myoglobin and resist fatigue. Fast fibers contract quickly for short bursts. Exercise makes existing fibers grow thicker and stronger. Muscle cells do not divide to make new ones. Muscles also release signaling molecules that may help the body respond to exercise.",
+  "facts": [
+    "Skeletal muscles pull on bones to help you move.",
+    "Your heart is made of cardiac muscle that beats on its own.",
+    "Exercise makes muscle fibers thicker and stronger."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Number of skeletal muscles",
+      "value": "More than 600"
+    },
+    {
+      "label": "Three types",
+      "value": "Skeletal, smooth, and cardiac"
+    },
+    {
+      "label": "How muscles pull",
+      "value": "They shorten and pull on bones"
+    },
+    {
+      "label": "Energy from food",
+      "value": "Glucose from meals"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Tendon",
+      "meaning": "A tendon is a strong cord that joins a muscle to a bone."
+    },
+    {
+      "word": "Contract",
+      "meaning": "To contract means to get shorter and pull."
+    },
+    {
+      "word": "Cardiac muscle",
+      "meaning": "Cardiac muscle is the special muscle found only in your heart."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What joins a muscle to a bone?",
+      "choices": [
+        "A tendon",
+        "A blood vessel",
+        "A nerve"
+      ],
+      "answer": 0,
+      "because": "A tendon is a strong cord that joins a muscle to a bone."
+    },
+    {
+      "prompt": "Which muscle keeps your heart beating without you thinking about it?",
+      "choices": [
+        "Smooth muscle",
+        "Skeletal muscle",
+        "Cardiac muscle"
+      ],
+      "answer": 2,
+      "because": "Cardiac muscle is found only in your heart and keeps beating on its own."
+    },
+    {
+      "prompt": "What happens when a muscle contracts?",
+      "choices": [
+        "It gets longer",
+        "It gets shorter",
+        "It stops working"
+      ],
+      "answer": 1,
+      "because": "When a muscle contracts, it gets shorter and pulls."
+    }
+  ],
+  "size_it_up": "You have more than 600 skeletal muscles, many working in pairs on both sides of your body.",
+  "weird_but_true": "A single biceps muscle in a young adult can hold about 253,000 muscle fibers.",
+  "more_photos": [
+    {
+      "file": "muscles-2.webp",
+      "alt": "A microscope image shows long pink striped skeletal muscle fibers",
+      "caption": "Skeletal muscle fibers seen up close"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "habitat": "All through your body",
+  "chunk_headings": [
+    "A frame of bones",
+    "Bones protect you",
+    "Bones stay busy"
+  ],
+  "body": "Your skeleton is the strong frame inside your body, and it is made of bones. Bones hold you up and give your body its shape. Without them, you could not stand up or move. Your bones meet at places called joints. Muscles pull on bones to move your arms and legs.\n\nBones keep important organs safe. Your skull is like a hard helmet around your brain. Your ribs make a cage around your heart and lungs. Your spine has many small bones that protect your spinal cord.\n\nBones are living tissue that changes all the time. At birth, a baby has about 270 bones. Some of those bones join together as a child grows. A grown-up has 206 bones. The soft marrow inside big bones makes new blood cells every day. Bones also store calcium from foods like milk, spinach, and leafy greens.",
+  "scholarBody": "The human skeleton is the living framework of the body. It contains about 270 bones at birth. Many of these bones fuse as a child grows, leaving 206 separate bones in most adults. The skeleton is divided into two main parts. The axial skeleton includes the skull, the spine, and the rib cage. The appendicular skeleton includes the arms, legs, and the bones that attach them to the body. Together they support the body and allow movement.\n\nBones also protect soft organs. The skull encloses the brain, while the ribs shield the heart and lungs. The spine surrounds and protects the spinal cord. Joints connect bones and let them move. Some joints move freely, such as the ball and socket joint in the hip. Others move very little. Skeletal muscles pull on bones through tendons to produce movement.\n\nBone is living tissue that is constantly remodeled. Most bones have a dense outer layer of compact bone and a spongy inner layer. Compact bone is built from tiny tube-like units called osteons. Each osteon is about 0.2 millimeters wide and has a central canal with blood vessels. Bone marrow fills spaces inside many bones and produces red blood cells, white blood cells, and platelets. Bones also store minerals, especially calcium and phosphorus. Specialized cells called osteoblasts build bone, while osteoclasts break it down and release stored minerals. Bone stays strong when people exercise and get enough calcium from foods such as milk and leafy greens.",
+  "facts": [
+    "Your skeleton holds you up and lets you move.",
+    "Your skull and ribs keep important organs safe.",
+    "Bone marrow inside bones makes new blood cells."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Bones in a baby",
+      "value": "About 270"
+    },
+    {
+      "label": "Bones in a grown-up",
+      "value": "206"
+    },
+    {
+      "label": "Inside big bones",
+      "value": "Marrow makes blood cells"
+    },
+    {
+      "label": "Main jobs",
+      "value": "Support, movement, and protection"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Marrow",
+      "meaning": "Marrow is the soft tissue inside big bones that makes new blood cells."
+    },
+    {
+      "word": "Joint",
+      "meaning": "A joint is a place where two bones meet and can move."
+    },
+    {
+      "word": "Skeleton",
+      "meaning": "Your skeleton is the set of bones that holds up your body."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What does your skull protect?",
+      "choices": [
+        "Your brain",
+        "Your knees",
+        "Your fingers"
+      ],
+      "answer": 0,
+      "because": "Your skull is like a hard helmet around your brain."
+    },
+    {
+      "prompt": "How many bones does a grown-up have?",
+      "choices": [
+        "270 bones",
+        "206 bones",
+        "100 bones"
+      ],
+      "answer": 1,
+      "because": "A grown-up has 206 bones."
+    },
+    {
+      "prompt": "What soft tissue inside big bones makes new blood cells?",
+      "choices": [
+        "Calcium",
+        "Muscle",
+        "Marrow"
+      ],
+      "answer": 2,
+      "because": "The soft marrow inside big bones makes new blood cells."
+    }
+  ],
+  "size_it_up": "A baby is born with about 270 bones, which is more than the 206 in a grown-up.",
+  "weird_but_true": "Your longest bone is your thigh bone, and your smallest bone sits deep inside your ear.",
+  "more_photos": [
+    {
+      "file": "bones-and-skeleton-2.webp",
+      "alt": "A microscope image shows round rings and tiny canals inside compact bone",
+      "caption": "Tiny bone rings seen under a microscope"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "habitat": "All over your body",
+  "chunk_headings": [
+    "Your biggest organ",
+    "Three layers deep",
+    "Color and touch"
+  ],
+  "body": "Your skin is the largest organ in your body. It covers you from head to toe. It makes up about 16% of your body weight. Skin keeps water inside and keeps germs and dirt outside.\n\nSkin has three main layers. The top layer is the epidermis. It is thin and tough, and its dead cells rub off and are replaced. Below it is the dermis. It holds nerve endings, hair roots, sweat glands, and blood vessels. The bottom layer is mostly soft fat.\n\nSkin has many jobs. Tiny nerve endings let you feel touch, heat, and cold. Blood vessels open or narrow to help control your temperature. Sweat cools you when you get hot. Special cells make a pigment called melanin. Melanin gives skin its color and helps block harmful sun rays. Sunscreen helps protect your skin when you play outside.",
+  "scholarBody": "Skin is the largest organ of the human body. It makes up roughly 16% of body mass. Skin has three main layers. The outer layer is the epidermis, which is mostly made of cells called keratinocytes. These cells fill with the protein keratin as they move outward. At the surface they become dead cells and are shed. New cells replace them from below. The epidermis has no blood vessels. It forms a waterproof barrier that keeps water in and keeps bacteria and other pathogens out.\n\nBelow the epidermis is the dermis. The dermis is tough and stretchy because it contains collagen and elastin fibers. It holds nerve endings, hair follicles, sweat glands, oil glands, and blood vessels. The blood vessels widen to release heat or narrow to save heat. Nerve endings sense touch, pressure, heat, and cold. The layer below the dermis is the hypodermis, which is mostly fat. It pads the body and attaches skin to muscle and bone.\n\nMelanin is the main pigment that gives skin its color. Cells called melanocytes make melanin, which absorbs some harmful ultraviolet light from the sun. Skin also makes vitamin D when sunlight reaches it. Skin is thin under the eyes and on the eyelids, about 0.5 millimeters thick. It is thick on the palms and soles, about 4 millimeters thick. Skin cleans itself and repairs small damage, and dead cells on the surface rub off all the time. Sunscreen and shade help protect skin when you are outside.",
+  "facts": [
+    "Skin keeps water inside and keeps germs out.",
+    "Nerve endings in skin let you feel touch and heat.",
+    "Melanin gives skin its color and helps block sun rays."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Largest organ",
+      "value": "Your skin"
+    },
+    {
+      "label": "Three main layers",
+      "value": "Epidermis, dermis, and fat layer"
+    },
+    {
+      "label": "Body weight",
+      "value": "About 16%"
+    },
+    {
+      "label": "Main jobs",
+      "value": "Protect, feel, and cool your body"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Epidermis",
+      "meaning": "The epidermis is the thin top layer of your skin."
+    },
+    {
+      "word": "Dermis",
+      "meaning": "The dermis is the layer of skin under the epidermis."
+    },
+    {
+      "word": "Melanin",
+      "meaning": "Melanin is the pigment that gives skin its color and helps block sun rays."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the top layer of your skin called?",
+      "choices": [
+        "The dermis",
+        "The fat layer",
+        "The epidermis"
+      ],
+      "answer": 2,
+      "because": "The epidermis is the thin top layer of your skin."
+    },
+    {
+      "prompt": "What does melanin do for your skin?",
+      "choices": [
+        "It gives skin color",
+        "It makes new blood cells",
+        "It helps you hear sounds"
+      ],
+      "answer": 0,
+      "because": "Melanin gives skin its color and helps block harmful sun rays."
+    },
+    {
+      "prompt": "Which layer holds nerve endings, hair roots, and blood vessels?",
+      "choices": [
+        "The epidermis",
+        "The dermis",
+        "The outer skin"
+      ],
+      "answer": 1,
+      "because": "The dermis holds nerve endings, hair roots, sweat glands, and blood vessels."
+    }
+  ],
+  "size_it_up": "Skin covers your whole body, from your scalp to the soles of your feet.",
+  "weird_but_true": "Your skin is about 0.5 millimeters thick under your eyes and about 4 millimeters thick on your palms.",
+  "more_photos": [
+    {
+      "file": "skin-2.webp",
+      "alt": "A microscope image shows the layered cells of the epidermis in gold and brown",
+      "caption": "Cells of the epidermis seen up close"
+    }
+  ]
+}

@@ -49,3 +49,14 @@ backflow
 brainstem
 photic
 sinoatrial
+appendicular
+osteoblast
+osteoclast
+osteon
+actin
+myosin
+myoglobin
+keratinocytes
+elastin
+hypodermis
+melanocytes

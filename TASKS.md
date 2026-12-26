@@ -5,8 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-CU2a-2 (Write: My Body, Next 6 Stories Only):** Follow every step written in T-CU2a (under `## Waiting for a Story Check`) for these 6 stories, in this order: `how-memory-works`, `sleep-and-dreams`, `blood`, `bones-and-skeleton`, `muscles` and `skin`. 3 stories per run, one finished before the next. The first 3 stories (`your-brain`, `beating-heart`, `sneezes`) were checked and fixed by the owner: read `beating-heart` first and copy its style. Read the My Body rules in CONTENT_RULES again, since 3 are new: say the real word (`blood`, not `liquid`), what to do when sources disagree, and the main photo shows the topic. Leave out `mystery` when the sources name no open question. Before you keep a story, read the Explorer text once as an 8 year old: every sentence is clear, and the photo and title fit together. Keep a Handoff line `Stories done: <n>/9. Next: <topic>.` When 9 My Body stories are in the file, move this task to Done and stop. Never write a 10th, because the shelf opens to kids at 10 and the owner has these checked first. Photos already chosen in run #427, so do not search again: **bones-and-skeleton** main `Homo sapiens skeleton - MUSE.JPG`, extra `Is it a planet? Or is it an osteonic compact bone as seen under a microscope...? (13617752203).jpg`. **muscles** main `Wax male figure showing the muscles of the body, Florence, I Wellcome L0058030.jpg`, extra `Muscle Tissue Skeletal Muscle Fibers (28089114338).jpg`. **skin** main `Skin section.jpg`, extra `Piel de humano.jpg`. Put the mains in the preferred files list of the photo picker and the extras in `EXTRA_PICKS`. The owner checks them afterwards.
-  **Handoff:** Stories done: 6/9. Next: bones-and-skeleton.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -25,6 +23,7 @@
 
 ## Done
 
+- [x] **T-CU2a-2:** Added final 3 My Body Starter stories (`bones-and-skeleton`, `muscles`, `skin`) with owned photos, credits and review sheet; build and typecheck pass.
 - [x] **T-INK1:** Notebook ink draws smooth shared curves with `smooth: true` on new strokes; old pages stay straight; dual-viewport tests pass.
 - [x] **T-CU2a-1:** Added first 3 My Body Starter stories (`your-brain`, `beating-heart`, `sneezes`) with verified photos, credits and review sheet; build and typecheck pass.
 - [x] **T-FETCH1a:** Added 4m prefetch of next T-CU2 pack photos and picker serial Retry-After/1920px requests with safe wait text; script tests pass.

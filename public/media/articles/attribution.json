@@ -2501,5 +2501,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Electron_microscopy_of_surface_of_red_blood_corpuscle._Photograph_taken_March_11,_1965._John_H._Lawrence_Collection-4851._(Photograph_by-_Unknown)_-_DPLA_-_d106dcb1bfd486d353321e358f67db49.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/bones-and-skeleton.webp",
+    "article": "bones-and-skeleton",
+    "title": "Homo sapiens skeleton - MUSE.JPG",
+    "author": "Matteo De Stefano/MUSE This file was uploaded by MUSE - Science Museum of Trento in cooperation with Wikimedia Italia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Homo_sapiens_skeleton_-_MUSE.JPG",
+    "shot": "skeleton",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/bones-and-skeleton-2.webp",
+    "article": "bones-and-skeleton",
+    "title": "Is it a planet? Or is it an osteonic compact bone as seen under a microscope...? (13617752203).jpg",
+    "author": "Jason Tong from Sydney, Australia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Is_it_a_planet%3F_Or_is_it_an_osteonic_compact_bone_as_seen_under_a_microscope...%3F_(13617752203).jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/muscles.webp",
+    "article": "muscles",
+    "title": "Wax male figure showing the muscles of the body, Florence, I Wellcome L0058030.jpg",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/0b/73/cc4f5b43bbcfa8f7f154b791590d.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0058030.html Wellcome Collection gallery (2018-04-06): https",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wax_male_figure_showing_the_muscles_of_the_body,_Florence,_I_Wellcome_L0058030.jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/muscles-2.webp",
+    "article": "muscles",
+    "title": "Muscle Tissue Skeletal Muscle Fibers (28089114338).jpg",
+    "author": "Berkshire Community College Bioscience Image Library",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Skeletal_Muscle_Fibers_(28089114338).jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/skin.webp",
+    "article": "skin",
+    "title": "Skin section.jpg",
+    "author": "Pathologist without beard",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skin_section.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/skin-2.webp",
+    "article": "skin",
+    "title": "Piel de humano.jpg",
+    "author": "Rosario Ortiz H",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Piel_de_humano.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

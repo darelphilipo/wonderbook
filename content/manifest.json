@@ -2268,6 +2268,89 @@
         "strange-bodies",
         "muscles"
       ]
+    },
+    {
+      "id": "bones-and-skeleton",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Bones and the Skeleton",
+      "en_wiki": "Human skeleton",
+      "simple_wiki": "Human skeleton",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human skeleton model museum",
+      "has_existing_photo": false,
+      "related_ids": [
+        "blood",
+        "beating-heart",
+        "your-brain",
+        "blue-whale"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the skeleton as the living frame of the body, its main jobs, how bones protect organs, joints, bone marrow and calcium. No medical advice, bone disease or injury details.",
+      "tags": [
+        "bones",
+        "muscles",
+        "strange-bodies"
+      ]
+    },
+    {
+      "id": "muscles",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Muscles",
+      "en_wiki": "Skeletal muscle",
+      "simple_wiki": "Muscle",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human muscle anatomical model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "bones-and-skeleton",
+        "beating-heart",
+        "blood",
+        "blue-whale"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the three kinds of muscle, how muscles pull on bones through tendons, how muscle fibers contract with actin and myosin, and how exercise makes muscles stronger. No medical advice, muscle disease or injury details.",
+      "tags": [
+        "super-powers",
+        "muscles",
+        "strange-bodies",
+        "breathing"
+      ]
+    },
+    {
+      "id": "skin",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Skin",
+      "en_wiki": "Human skin",
+      "simple_wiki": "Skin",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human skin microscope section",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "bones-and-skeleton",
+        "beating-heart",
+        "blue-whale"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on skin as the largest organ, its three layers, how skin protects the body, touch, temperature control, melanin and skin color, and sun safety. No medical advice, skin disease or scary close-ups.",
+      "tags": [
+        "super-powers",
+        "strange-bodies",
+        "senses",
+        "skin"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -9044,6 +9044,356 @@
           "caption": "A close look at one red blood cell"
         }
       ]
+    },
+    {
+      "id": "bones-and-skeleton",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Bones and the Skeleton",
+      "hook": "How do your bones hold you up and keep you safe?",
+      "habitat": "All through your body",
+      "photoAlt": "A full human skeleton model sits with its skull, ribs, spine, and leg bones showing",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A frame of bones",
+        "Bones protect you",
+        "Bones stay busy"
+      ],
+      "body": "Your skeleton is the strong frame inside your body, and it is made of bones. Bones hold you up and give your body its shape. Without them, you could not stand up or move. Your bones meet at places called joints. Muscles pull on bones to move your arms and legs.\n\nBones keep important organs safe. Your skull is like a hard helmet around your brain. Your ribs make a cage around your heart and lungs. Your spine has many small bones that protect your spinal cord.\n\nBones are living tissue that changes all the time. At birth, a baby has about 270 bones. Some of those bones join together as a child grows. A grown-up has 206 bones. The soft marrow inside big bones makes new blood cells every day. Bones also store calcium from foods like milk, spinach, and leafy greens.",
+      "scholarBody": "The human skeleton is the living framework of the body. It contains about 270 bones at birth. Many of these bones fuse as a child grows, leaving 206 separate bones in most adults. The skeleton is divided into two main parts. The axial skeleton includes the skull, the spine, and the rib cage. The appendicular skeleton includes the arms, legs, and the bones that attach them to the body. Together they support the body and allow movement.\n\nBones also protect soft organs. The skull encloses the brain, while the ribs shield the heart and lungs. The spine surrounds and protects the spinal cord. Joints connect bones and let them move. Some joints move freely, such as the ball and socket joint in the hip. Others move very little. Skeletal muscles pull on bones through tendons to produce movement.\n\nBone is living tissue that is constantly remodeled. Most bones have a dense outer layer of compact bone and a spongy inner layer. Compact bone is built from tiny tube-like units called osteons. Each osteon is about 0.2 millimeters wide and has a central canal with blood vessels. Bone marrow fills spaces inside many bones and produces red blood cells, white blood cells, and platelets. Bones also store minerals, especially calcium and phosphorus. Specialized cells called osteoblasts build bone, while osteoclasts break it down and release stored minerals. Bone stays strong when people exercise and get enough calcium from foods such as milk and leafy greens.",
+      "facts": [
+        "Your skeleton holds you up and lets you move.",
+        "Your skull and ribs keep important organs safe.",
+        "Bone marrow inside bones makes new blood cells."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Bones in a baby",
+          "value": "About 270"
+        },
+        {
+          "label": "Bones in a grown-up",
+          "value": "206"
+        },
+        {
+          "label": "Inside big bones",
+          "value": "Marrow makes blood cells"
+        },
+        {
+          "label": "Main jobs",
+          "value": "Support, movement, and protection"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Marrow",
+          "meaning": "Marrow is the soft tissue inside big bones that makes new blood cells."
+        },
+        {
+          "word": "Joint",
+          "meaning": "A joint is a place where two bones meet and can move."
+        },
+        {
+          "word": "Skeleton",
+          "meaning": "Your skeleton is the set of bones that holds up your body."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does your skull protect?",
+          "choices": [
+            "Your brain",
+            "Your knees",
+            "Your fingers"
+          ],
+          "answer": 0,
+          "because": "Your skull is like a hard helmet around your brain."
+        },
+        {
+          "prompt": "How many bones does a grown-up have?",
+          "choices": [
+            "270 bones",
+            "206 bones",
+            "100 bones"
+          ],
+          "answer": 1,
+          "because": "A grown-up has 206 bones."
+        },
+        {
+          "prompt": "What soft tissue inside big bones makes new blood cells?",
+          "choices": [
+            "Calcium",
+            "Muscle",
+            "Marrow"
+          ],
+          "answer": 2,
+          "because": "The soft marrow inside big bones makes new blood cells."
+        }
+      ],
+      "size_it_up": "A baby is born with about 270 bones, which is more than the 206 in a grown-up.",
+      "weird_but_true": "Your longest bone is your thigh bone, and your smallest bone sits deep inside your ear.",
+      "related_ids": [
+        "blood",
+        "beating-heart",
+        "your-brain",
+        "blue-whale"
+      ],
+      "tags": [
+        "bones",
+        "muscles",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "bones",
+        "skeleton",
+        "joints",
+        "skull",
+        "ribs",
+        "spine",
+        "marrow",
+        "calcium"
+      ],
+      "more_photos": [
+        {
+          "file": "bones-and-skeleton-2.webp",
+          "alt": "A microscope image shows round rings and tiny canals inside compact bone",
+          "caption": "Tiny bone rings seen under a microscope"
+        }
+      ]
+    },
+    {
+      "id": "muscles",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Muscles",
+      "hook": "How do your muscles help you move and stay strong?",
+      "habitat": "All through your body",
+      "photoAlt": "A wax model in a glass case shows the muscles of a human body",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Pull on your bones",
+        "Three muscle types",
+        "Stronger with use"
+      ],
+      "body": "Your muscles are soft tissues that pull on your bones. You have more than 600 skeletal muscles. A tendon is a strong cord that joins a muscle to a bone. When a muscle contracts, it gets shorter. It pulls the bone, and your arm or leg moves.\n\nYou have three types of muscle. Skeletal muscles move your bones and are under your control. Smooth muscles work on their own inside your stomach, blood vessels, and other organs. Cardiac muscle is found only in your heart. It keeps beating without you having to think about it.\n\nMuscles are made of long, thin fibers. Tiny proteins inside them slide past each other to make the muscle shorter. This takes steady energy from the food you eat. Exercise makes your muscle fibers grow thicker and stronger. Muscles also make most of your body heat.",
+      "scholarBody": "The muscular system has three types of muscle tissue: skeletal, cardiac, and smooth. Tendons are strong bands of connective tissue that attach skeletal muscles to bones. When a muscle contracts, it pulls on the bone and makes movement. Skeletal muscles also help keep posture, steady joints, and make heat. Sources disagree about how much body weight skeletal muscle makes up. They give about 35% to about 40% in healthy young adults. More than 600 skeletal muscles are named in the human body.\n\nSkeletal muscles are voluntary. That means you choose to move them. Smooth muscle and cardiac muscle are involuntary. Smooth muscle is in the walls of blood vessels, the stomach, the intestines, and other organs. It changes the width of blood vessels and moves food through the digestive tract. Cardiac muscle makes up the heart and contracts on its own. Nerves send signals that tell muscle fibers when to contract. The signals cause calcium to be released inside the cells.\n\nMuscle fibers hold long protein filaments called actin and myosin. Calcium lets myosin bind to actin. The filaments slide past each other and shorten the muscle. This process uses energy in the form of ATP. Cells make ATP from glucose and other nutrients. Skeletal muscle fibers are striated, and some are slow while others are fast. Slow fibers are rich in myoglobin and resist fatigue. Fast fibers contract quickly for short bursts. Exercise makes existing fibers grow thicker and stronger. Muscle cells do not divide to make new ones. Muscles also release signaling molecules that may help the body respond to exercise.",
+      "facts": [
+        "Skeletal muscles pull on bones to help you move.",
+        "Your heart is made of cardiac muscle that beats on its own.",
+        "Exercise makes muscle fibers thicker and stronger."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Number of skeletal muscles",
+          "value": "More than 600"
+        },
+        {
+          "label": "Three types",
+          "value": "Skeletal, smooth, and cardiac"
+        },
+        {
+          "label": "How muscles pull",
+          "value": "They shorten and pull on bones"
+        },
+        {
+          "label": "Energy from food",
+          "value": "Glucose from meals"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tendon",
+          "meaning": "A tendon is a strong cord that joins a muscle to a bone."
+        },
+        {
+          "word": "Contract",
+          "meaning": "To contract means to get shorter and pull."
+        },
+        {
+          "word": "Cardiac muscle",
+          "meaning": "Cardiac muscle is the special muscle found only in your heart."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What joins a muscle to a bone?",
+          "choices": [
+            "A tendon",
+            "A blood vessel",
+            "A nerve"
+          ],
+          "answer": 0,
+          "because": "A tendon is a strong cord that joins a muscle to a bone."
+        },
+        {
+          "prompt": "Which muscle keeps your heart beating without you thinking about it?",
+          "choices": [
+            "Smooth muscle",
+            "Skeletal muscle",
+            "Cardiac muscle"
+          ],
+          "answer": 2,
+          "because": "Cardiac muscle is found only in your heart and keeps beating on its own."
+        },
+        {
+          "prompt": "What happens when a muscle contracts?",
+          "choices": [
+            "It gets longer",
+            "It gets shorter",
+            "It stops working"
+          ],
+          "answer": 1,
+          "because": "When a muscle contracts, it gets shorter and pulls."
+        }
+      ],
+      "size_it_up": "You have more than 600 skeletal muscles, many working in pairs on both sides of your body.",
+      "weird_but_true": "A single biceps muscle in a young adult can hold about 253,000 muscle fibers.",
+      "related_ids": [
+        "bones-and-skeleton",
+        "beating-heart",
+        "blood",
+        "blue-whale"
+      ],
+      "tags": [
+        "super-powers",
+        "muscles",
+        "strange-bodies",
+        "breathing"
+      ],
+      "search_words": [
+        "muscles",
+        "muscle fibers",
+        "skeletal muscle",
+        "smooth muscle",
+        "cardiac muscle",
+        "tendon",
+        "contract",
+        "heart"
+      ],
+      "more_photos": [
+        {
+          "file": "muscles-2.webp",
+          "alt": "A microscope image shows long pink striped skeletal muscle fibers",
+          "caption": "Skeletal muscle fibers seen up close"
+        }
+      ]
+    },
+    {
+      "id": "skin",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Skin",
+      "hook": "How does your skin protect your whole body?",
+      "habitat": "All over your body",
+      "photoAlt": "A microscope image shows a thin slice of human skin with hair follicles",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Your biggest organ",
+        "Three layers deep",
+        "Color and touch"
+      ],
+      "body": "Your skin is the largest organ in your body. It covers you from head to toe. It makes up about 16% of your body weight. Skin keeps water inside and keeps germs and dirt outside.\n\nSkin has three main layers. The top layer is the epidermis. It is thin and tough, and its dead cells rub off and are replaced. Below it is the dermis. It holds nerve endings, hair roots, sweat glands, and blood vessels. The bottom layer is mostly soft fat.\n\nSkin has many jobs. Tiny nerve endings let you feel touch, heat, and cold. Blood vessels open or narrow to help control your temperature. Sweat cools you when you get hot. Special cells make a pigment called melanin. Melanin gives skin its color and helps block harmful sun rays. Sunscreen helps protect your skin when you play outside.",
+      "scholarBody": "Skin is the largest organ of the human body. It makes up roughly 16% of body mass. Skin has three main layers. The outer layer is the epidermis, which is mostly made of cells called keratinocytes. These cells fill with the protein keratin as they move outward. At the surface they become dead cells and are shed. New cells replace them from below. The epidermis has no blood vessels. It forms a waterproof barrier that keeps water in and keeps bacteria and other pathogens out.\n\nBelow the epidermis is the dermis. The dermis is tough and stretchy because it contains collagen and elastin fibers. It holds nerve endings, hair follicles, sweat glands, oil glands, and blood vessels. The blood vessels widen to release heat or narrow to save heat. Nerve endings sense touch, pressure, heat, and cold. The layer below the dermis is the hypodermis, which is mostly fat. It pads the body and attaches skin to muscle and bone.\n\nMelanin is the main pigment that gives skin its color. Cells called melanocytes make melanin, which absorbs some harmful ultraviolet light from the sun. Skin also makes vitamin D when sunlight reaches it. Skin is thin under the eyes and on the eyelids, about 0.5 millimeters thick. It is thick on the palms and soles, about 4 millimeters thick. Skin cleans itself and repairs small damage, and dead cells on the surface rub off all the time. Sunscreen and shade help protect skin when you are outside.",
+      "facts": [
+        "Skin keeps water inside and keeps germs out.",
+        "Nerve endings in skin let you feel touch and heat.",
+        "Melanin gives skin its color and helps block sun rays."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Largest organ",
+          "value": "Your skin"
+        },
+        {
+          "label": "Three main layers",
+          "value": "Epidermis, dermis, and fat layer"
+        },
+        {
+          "label": "Body weight",
+          "value": "About 16%"
+        },
+        {
+          "label": "Main jobs",
+          "value": "Protect, feel, and cool your body"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Epidermis",
+          "meaning": "The epidermis is the thin top layer of your skin."
+        },
+        {
+          "word": "Dermis",
+          "meaning": "The dermis is the layer of skin under the epidermis."
+        },
+        {
+          "word": "Melanin",
+          "meaning": "Melanin is the pigment that gives skin its color and helps block sun rays."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the top layer of your skin called?",
+          "choices": [
+            "The dermis",
+            "The fat layer",
+            "The epidermis"
+          ],
+          "answer": 2,
+          "because": "The epidermis is the thin top layer of your skin."
+        },
+        {
+          "prompt": "What does melanin do for your skin?",
+          "choices": [
+            "It gives skin color",
+            "It makes new blood cells",
+            "It helps you hear sounds"
+          ],
+          "answer": 0,
+          "because": "Melanin gives skin its color and helps block harmful sun rays."
+        },
+        {
+          "prompt": "Which layer holds nerve endings, hair roots, and blood vessels?",
+          "choices": [
+            "The epidermis",
+            "The dermis",
+            "The outer skin"
+          ],
+          "answer": 1,
+          "because": "The dermis holds nerve endings, hair roots, sweat glands, and blood vessels."
+        }
+      ],
+      "size_it_up": "Skin covers your whole body, from your scalp to the soles of your feet.",
+      "weird_but_true": "Your skin is about 0.5 millimeters thick under your eyes and about 4 millimeters thick on your palms.",
+      "related_ids": [
+        "your-brain",
+        "bones-and-skeleton",
+        "beating-heart",
+        "blue-whale"
+      ],
+      "tags": [
+        "super-powers",
+        "strange-bodies",
+        "senses",
+        "skin"
+      ],
+      "search_words": [
+        "skin",
+        "epidermis",
+        "dermis",
+        "melanin",
+        "pores",
+        "sweat glands",
+        "touch",
+        "body"
+      ],
+      "more_photos": [
+        {
+          "file": "skin-2.webp",
+          "alt": "A microscope image shows the layered cells of the epidermis in gold and brown",
+          "caption": "Cells of the epidermis seen up close"
+        }
+      ]
     }
   ]
 }
