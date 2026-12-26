@@ -2407,6 +2407,62 @@
         "strange-bodies",
         "brain"
       ]
+    },
+    {
+      "id": "taste-and-tongue",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Taste and the Tongue",
+      "en_wiki": "Taste",
+      "simple_wiki": "Taste",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "tongue taste buds microscope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "teeth",
+        "your-brain",
+        "cats",
+        "sneezes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the tongue and taste buds, the five main tastes, tiny bumps called papillae, how taste and smell work together for flavor, and how taste sends signals to the brain. No medical advice, illness, or scary close-ups.",
+      "tags": [
+        "senses",
+        "food",
+        "smell",
+        "strange-bodies"
+      ]
+    },
+    {
+      "id": "teeth",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Teeth",
+      "en_wiki": "Human tooth",
+      "simple_wiki": "Tooth",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human teeth model dental",
+      "has_existing_photo": false,
+      "related_ids": [
+        "bones-and-skeleton",
+        "taste-and-tongue",
+        "great-white-shark",
+        "muscles"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on teeth as hard body parts, their outer enamel, the layers inside, the four kinds of teeth and what each does, the different shapes of teeth, and milk teeth falling out for adult teeth. No medical advice, tooth decay close-ups, or scary dental images.",
+      "tags": [
+        "teeth",
+        "bones",
+        "senses",
+        "food"
+      ]
     }
   ],
   "planned_expansion_packs": [

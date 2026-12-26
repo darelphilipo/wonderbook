@@ -1,0 +1,93 @@
+{
+  "habitat": "In your mouth",
+  "chunk_headings": [
+    "Teeth are tools",
+    "Layers inside",
+    "Baby to adult teeth"
+  ],
+  "body": "Your teeth bite, tear and crush your food. They are important tools in your mouth. You use your front teeth to cut food. Your pointed teeth tear it. Your back teeth grind it into small bits. That makes food easier to swallow. Teeth also help you say words clearly.\n\nThe outside of a tooth is called enamel. Enamel is very hard and made of calcium. Under the enamel is a softer layer called dentin. Inside that is the pulp, with nerves and blood vessels. Plaque is a soft white layer that forms on teeth. Brushing can clean plaque off teeth.\n\nKids have a first set of 20 baby teeth. They start to come in when a baby is about 6 months old. Around age 6 or 7, those teeth begin to loosen. Adult teeth push in behind them. Grown-ups have 32 teeth in all. The last ones are called wisdom teeth, and they come in much later.",
+  "scholarBody": "Teeth are hard structures set in the upper and lower jaws. Humans have four kinds of teeth, and each kind does a special job. Incisors at the front cut food. Canines beside them tear food. Premolars and molars in back crush and grind it. Most teeth have a crown above the gum and one or more roots fitted into the jaw bone. Around the roots, cementum helps anchor the tooth. Teeth let people chew food into small pieces and speak clearly.\n\nEnamel covers the outside of the crown and is the hardest substance in the human body. About 96% of enamel is mineral, mainly calcium phosphate. Under it lies dentin, a softer layer, and inside that sits the pulp with nerves and blood vessels. Enamel is made of mineral crystals, which makes it hard but brittle. Acids made by mouth bacteria can dissolve enamel and cause cavities. Fluoride in water and toothpaste helps enamel repair small losses. Brushing and flossing also remove plaque and food particles.\n\nPeople grow two sets of teeth. The first set, called primary teeth or milk teeth, has 20 teeth and usually starts to appear at about 6 months of age. Permanent teeth begin to push through around ages 6 or 7, replacing the baby teeth. Most adults have 32 permanent teeth, including four wisdom teeth that may arrive between ages 17 and 25. Some people never develop wisdom teeth. Teeth vary in shape among animals because different diets need different tools for cutting, tearing and grinding.",
+  "facts": [
+    "Adults usually have 32 teeth, while children have 20.",
+    "Enamel is the hard outer layer of a tooth.",
+    "Incisors cut food, canines tear it, and molars grind it."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Adult teeth",
+      "value": "32"
+    },
+    {
+      "label": "Baby teeth",
+      "value": "20"
+    },
+    {
+      "label": "Four tooth types",
+      "value": "Incisors, canines, premolars, molars"
+    },
+    {
+      "label": "Hardest layer",
+      "value": "Enamel"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Enamel",
+      "meaning": "Enamel is the hard outer layer that covers the crown of a tooth."
+    },
+    {
+      "word": "Dentin",
+      "meaning": "Dentin is the softer layer of a tooth just under the enamel."
+    },
+    {
+      "word": "Crown",
+      "meaning": "The crown is the part of a tooth you can see above the gum."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which part of a tooth is the hardest?",
+      "choices": [
+        "The pulp",
+        "The enamel",
+        "The dentin"
+      ],
+      "answer": 1,
+      "because": "Enamel is the hardest substance in the human body."
+    },
+    {
+      "prompt": "What do your front incisors do?",
+      "choices": [
+        "They cut food",
+        "They grind food",
+        "They tear tough food"
+      ],
+      "answer": 0,
+      "because": "Incisors at the front cut food."
+    },
+    {
+      "prompt": "How many baby teeth do children usually have?",
+      "choices": [
+        "20 teeth",
+        "28 teeth",
+        "32 teeth"
+      ],
+      "answer": 0,
+      "because": "Children have 20 baby teeth."
+    }
+  ],
+  "size_it_up": "Adults have 32 teeth, 12 more than the 20 baby teeth in a child's first set.",
+  "weird_but_true": "Enamel has no living cells, so damage to it cannot heal on its own.",
+  "more_photos": [
+    {
+      "file": "teeth-2.webp",
+      "alt": "A close-up photo shows the soft bristles of a blue toothbrush",
+      "caption": "A toothbrush helps clean plaque off teeth"
+    },
+    {
+      "file": "teeth-3.webp",
+      "alt": "A dental X-ray shows tooth roots and a molar still inside the jaw",
+      "caption": "A dental X-ray shows a molar forming in the jaw"
+    }
+  ]
+}

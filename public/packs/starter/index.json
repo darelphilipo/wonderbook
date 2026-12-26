@@ -2388,6 +2388,68 @@
         "bones",
         "sound"
       ]
+    },
+    {
+      "id": "taste-and-tongue",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Taste and the Tongue",
+      "hook": "How does your tongue tell sweet food from sour food?",
+      "photoAlt": "A close-up photo shows the underside of a healthy pink human tongue",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "teeth",
+        "your-brain",
+        "cats",
+        "sneezes"
+      ],
+      "tags": [
+        "senses",
+        "food",
+        "smell",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "taste",
+        "tongue",
+        "taste buds",
+        "umami",
+        "sweet",
+        "sour",
+        "bitter",
+        "salty"
+      ]
+    },
+    {
+      "id": "teeth",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Teeth",
+      "hook": "Why do kids lose their baby teeth and grow new ones?",
+      "photoAlt": "A close-up photo shows a healthy row of white front teeth",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "bones-and-skeleton",
+        "taste-and-tongue",
+        "great-white-shark",
+        "muscles"
+      ],
+      "tags": [
+        "teeth",
+        "bones",
+        "senses",
+        "food"
+      ],
+      "search_words": [
+        "teeth",
+        "tooth",
+        "enamel",
+        "cavities",
+        "dentist",
+        "molars",
+        "incisors",
+        "wisdom teeth"
+      ]
     }
   ]
 }

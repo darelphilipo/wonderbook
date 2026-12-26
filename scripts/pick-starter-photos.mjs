@@ -113,6 +113,8 @@ const PREFERRED_FILES = {
   skin: 'Dermatoglyphs on Human Skin.jpg',
   'eyes-and-color': 'Human eye with limbal ring, anterior view.jpg',
   'ears-and-balance': "Close up of man's ear.jpg",
+  'taste-and-tongue': 'Facies inferior linguae.JPG',
+  teeth: '06-10-06smile.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1701,6 +1703,25 @@ export const EXTRA_PICKS = {
       fileTitle: 'Normal ear drum.jpg',
       alt: 'A close-up photo shows the healthy eardrum deep inside the ear canal',
       caption: 'The eardrum sits at the end of the ear canal',
+    },
+  ],
+  'taste-and-tongue': [
+    {
+      fileTitle: 'Tongue and taste buds.jpg',
+      alt: 'A close-up photo shows the tiny bumps called papillae on a tongue',
+      caption: 'Tiny bumps on a tongue hold taste buds',
+    },
+    {
+      fileTitle: 'Histological section of tongue, with zoom.jpg',
+      alt: 'A microscope image shows pink layers of tissue inside a tongue',
+      caption: 'Tongue tissue seen under a microscope',
+    },
+  ],
+  teeth: [
+    {
+      fileTitle: 'Toothbrush 20050716 004.jpg',
+      alt: 'A close-up photo shows the soft bristles of a blue toothbrush',
+      caption: 'A toothbrush helps clean plaque off teeth',
     },
   ],
 };

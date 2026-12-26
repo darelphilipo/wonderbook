@@ -1,0 +1,93 @@
+{
+  "habitat": "Inside your mouth",
+  "chunk_headings": [
+    "Taste buds on top",
+    "Five main tastes",
+    "Smell and flavor"
+  ],
+  "body": "Your tongue is a strong, bendy muscle inside your mouth. It helps you talk, chew and swallow. The top of your tongue is covered with tiny bumps called papillae. Each bump holds many taste buds. When you eat, food mixes with saliva and touches the buds. The buds spot chemicals and send signals to your brain.\n\nYour tongue can taste five main flavors. They are sweet, salty, sour, bitter and umami. Umami is a savory taste found in cheese, mushrooms and meat. Sweet foods like fruit and honey tell your body they have energy. Sour foods like lemons have acid. Bitter foods can warn you that something may be bad to eat.\n\nTaste is only part of flavor. Smell, texture and temperature all join in. When you chew, tiny scent particles drift up to your nose. That is why food can taste dull when your nose is blocked. The tongue is flexible, so it helps you eat and talk.",
+  "scholarBody": "The tongue is a muscular organ on the floor of the mouth. Its upper surface is covered with thousands of small bumps called papillae. Most of these bumps hold hundreds of taste buds, although the threadlike filiform papillae have none. Humans have between 2,000 and 5,000 taste buds on the tongue, with more on the roof, sides and back of the mouth. Each taste bud contains 50 to 100 taste receptor cells. Saliva dissolves chemicals from food so they can reach these cells. The cells send signals along nerves to the brain stem and on to the gustatory cortex, where the brain recognizes the taste.\n\nThe five basic tastes are sweet, salty, sour, bitter and savory, also called umami. Each taste helps people judge food. Sweetness signals energy-rich sugars, while saltiness detects sodium that the body needs. Sourness comes from acids, and bitterness can warn of plant toxins. Umami detects amino acids in protein-rich foods such as meat, cheese and soy sauce. The word umami comes from Japanese and became an official scientific term in 1985. Not every animal shares all five tastes.\n\nFlavor is much richer than taste alone. The brain combines taste with smell, texture, temperature and even the cool feeling of mint. When you chew, odor molecules travel from the back of the mouth up into the nasal cavity. This path helps explain why a blocked nose can make food seem bland. The tongue is also a strong muscle that moves food around and helps people speak. Some people inherit the ability to roll their tongue into a tube.",
+  "facts": [
+    "Your tongue is covered with tiny bumps called papillae.",
+    "People can taste five main flavors: sweet, salty, sour, bitter and umami.",
+    "Smell, texture and temperature help make the flavor of food."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Main tastes",
+      "value": "Five"
+    },
+    {
+      "label": "Taste buds",
+      "value": "2,000 to 5,000 on the tongue"
+    },
+    {
+      "label": "Cells in one bud",
+      "value": "50 to 100"
+    },
+    {
+      "label": "Umami taste",
+      "value": "Savory foods like cheese"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Papillae",
+      "meaning": "Papillae are the tiny bumps on the tongue that hold taste buds."
+    },
+    {
+      "word": "Umami",
+      "meaning": "Umami is a savory taste found in foods like cheese and mushrooms."
+    },
+    {
+      "word": "Taste buds",
+      "meaning": "Taste buds are small groups of cells on the tongue that sense tastes."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What are the tiny bumps on the tongue called?",
+      "choices": [
+        "Papillae",
+        "Taste nerves",
+        "Saliva"
+      ],
+      "answer": 0,
+      "because": "Tiny bumps on the tongue are called papillae."
+    },
+    {
+      "prompt": "What taste does umami describe?",
+      "choices": [
+        "A sour taste",
+        "A salty taste",
+        "A savory taste"
+      ],
+      "answer": 2,
+      "because": "Umami is a savory taste found in cheese and meat."
+    },
+    {
+      "prompt": "Which clue joins taste to make flavor?",
+      "choices": [
+        "Smell and texture",
+        "Only bright color",
+        "Only loud sound"
+      ],
+      "answer": 0,
+      "because": "Smell, texture and temperature all join to make flavor."
+    }
+  ],
+  "size_it_up": "Your tongue has about 2,000 to 5,000 taste buds, more than you have fingers and toes.",
+  "weird_but_true": "Cats cannot taste anything sweet, even though they can taste other flavors.",
+  "more_photos": [
+    {
+      "file": "taste-and-tongue-2.webp",
+      "alt": "A close-up photo shows the tiny bumps called papillae on a tongue",
+      "caption": "Tiny bumps on a tongue hold taste buds"
+    },
+    {
+      "file": "taste-and-tongue-3.webp",
+      "alt": "A microscope image shows pink layers of tissue inside a tongue",
+      "caption": "Tongue tissue seen under a microscope"
+    }
+  ]
+}

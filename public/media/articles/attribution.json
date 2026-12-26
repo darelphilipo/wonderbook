@@ -2622,5 +2622,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Normal_ear_drum.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/teeth.webp",
+    "article": "teeth",
+    "title": "06-10-06smile.jpg",
+    "author": "dozenist",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:06-10-06smile.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/taste-and-tongue.webp",
+    "article": "taste-and-tongue",
+    "title": "Facies inferior linguae.JPG",
+    "author": "Miserlou at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Facies_inferior_linguae.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/taste-and-tongue-2.webp",
+    "article": "taste-and-tongue",
+    "title": "Tongue and taste buds.jpg",
+    "author": "Saurabh R. Patil",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tongue_and_taste_buds.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/taste-and-tongue-3.webp",
+    "article": "taste-and-tongue",
+    "title": "Histological section of tongue, with zoom.jpg",
+    "author": "Otávio Astor Vaz Costa",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Histological_section_of_tongue,_with_zoom.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/teeth-2.webp",
+    "article": "teeth",
+    "title": "Toothbrush 20050716 004.jpg",
+    "author": "Jonas Bergsten",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Toothbrush_20050716_004.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/teeth-3.webp",
+    "article": "teeth",
+    "title": "Molarsindevelopment11-24-05.jpg",
+    "author": "No machine-readable author provided. Dozenist assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Molarsindevelopment11-24-05.jpg",
+    "shot": "object",
+    "notes": "Dental radiograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
