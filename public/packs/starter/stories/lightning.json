@@ -1,0 +1,94 @@
+{
+  "habitat": "Storm clouds",
+  "chunk_headings": [
+    "A giant spark",
+    "How thunder forms",
+    "Tall towers and safety"
+  ],
+  "body": "Lightning is a giant spark of electricity in a storm cloud. Tiny ice bits bump inside the cloud and build up electric charge. When the charge gets strong enough, it jumps as a bright flash. It can jump inside one cloud, between two clouds, or down to the ground.\n\nThe flash heats the air very fast. The hot air expands in a sudden burst. That burst makes a shock wave we hear as thunder. Light travels much faster than sound. So you see the bright flash first and hear the loud boom later.\n\nLightning often strikes tall things, like towers and trees. A lightning rod is a metal pole on a roof. It gives the flash a safe path down to the ground. You can count the seconds between flash and thunder. Three seconds is about one kilometer away.",
+  "scholarBody": "Lightning is a fast electrical discharge between charged regions in the atmosphere. Inside a tall storm cloud, rising air carries ice crystals up while heavier soft hail falls. Collisions between them separate charge. The top of the cloud becomes positively charged, and the middle and lower parts become negatively charged. When the electric field grows strong enough, a channel of ionized air called a leader reaches out. A sudden return stroke then carries a huge current and heats the channel until it glows blue-white.\n\nThunder is the sound of the shock wave this heating creates. Air around the flash can reach about 30,000 degrees Celsius. It expands faster than sound and sends out a shock wave. Light travels about 300,000,000 meters per second, and sound travels about 343 meters per second. That is why the flash is seen before the rumble arrives. Counting seconds between them estimates distance: three seconds is about one kilometer.\n\nMost lightning stays inside one cloud or jumps between clouds. Cloud-to-ground strikes hit the ground, and they are more likely to strike tall trees and buildings. A lightning rod safely carries the current to the ground and protects a building. NOAA satellites and ground networks track flashes around the world. The Catatumbo lightning over Lake Maracaibo produces about 250 bolts a day.",
+  "facts": [
+    "Lightning is a giant spark of electricity in a storm cloud.",
+    "Thunder is the sound made when lightning heats the air very fast.",
+    "A lightning rod gives a strike a safe path to the ground."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A giant spark in a storm"
+    },
+    {
+      "label": "Flash heat",
+      "value": "About 30,000 degrees Celsius"
+    },
+    {
+      "label": "Thunder delay",
+      "value": "Three seconds per kilometer"
+    },
+    {
+      "label": "Hotspot",
+      "value": "Lake Maracaibo"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Lightning",
+      "meaning": "Lightning is a giant spark of electricity that flashes in a storm cloud."
+    },
+    {
+      "word": "Thunder",
+      "meaning": "Thunder is the loud sound made when lightning heats the air fast."
+    },
+    {
+      "word": "Lightning rod",
+      "meaning": "A lightning rod is a metal pole that carries a strike safely to the ground."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes thunder?",
+      "choices": [
+        "A lightning flash heats the air fast",
+        "Wind blows through tall trees",
+        "Rain hits the ground hard"
+      ],
+      "answer": 0,
+      "because": "Thunder is the shock wave made when lightning heats the air fast."
+    },
+    {
+      "prompt": "How can you tell how far away a flash is?",
+      "choices": [
+        "Count the clouds in the sky",
+        "Count seconds until thunder",
+        "Count the raindrops falling"
+      ],
+      "answer": 1,
+      "because": "Three seconds between flash and thunder is about one kilometer."
+    },
+    {
+      "prompt": "What does a lightning rod do?",
+      "choices": [
+        "It catches rain for a roof",
+        "It makes a storm cloud smaller",
+        "It carries a strike to the ground"
+      ],
+      "answer": 2,
+      "because": "A lightning rod gives a strike a safe path down to the ground."
+    }
+  ],
+  "size_it_up": "Lightning can heat the air to about 30,000 degrees Celsius, hotter than the Sun.",
+  "weird_but_true": "Lightning has struck the Empire State Building as many as 500 times in one year.",
+  "mystery": "Scientists still do not know exactly how a lightning leader first forms inside a storm cloud. They are also still studying how the cloud's electric charge builds up.",
+  "more_photos": [
+    {
+      "file": "lightning-2.webp",
+      "alt": "Bright white lightning branches spread across a dark purple night sky",
+      "caption": "Cloud-to-cloud lightning branches across the sky"
+    },
+    {
+      "file": "lightning-3.webp",
+      "alt": "Lightning branches spread across a stormy sky behind a tall pale building",
+      "caption": "Lightning lights the sky behind a tall building"
+    }
+  ]
+}

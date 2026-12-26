@@ -2962,6 +2962,36 @@
         "weather radar",
         "spin"
       ]
+    },
+    {
+      "id": "lightning",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Lightning",
+      "hook": "Why does thunder come after a lightning flash?",
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "earthquakes"
+      ],
+      "tags": [
+        "weather",
+        "speed",
+        "survivors",
+        "storms"
+      ],
+      "search_words": [
+        "lightning",
+        "thunder",
+        "thunderstorm",
+        "lightning rod",
+        "spark",
+        "storm",
+        "bolt",
+        "flash"
+      ],
+      "photoAlt": "Lightning bolts flash over the sea beside two lighthouses and a long pier",
+      "photoFocus": "50% 50%"
     }
   ]
 }

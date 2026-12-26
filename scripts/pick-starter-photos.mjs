@@ -1921,6 +1921,18 @@ export const EXTRA_PICKS = {
       caption: 'A waterspout over water near a green park',
     },
   ],
+  lightning: [
+    {
+      fileTitle: 'CC lightning, Albury NSW.JPG',
+      alt: 'Bright white lightning branches spread across a dark purple night sky',
+      caption: 'Cloud-to-cloud lightning branches across the sky',
+    },
+    {
+      fileTitle: 'Lightning 2012.jpg',
+      alt: 'Lightning branches spread across a stormy sky behind a tall pale building',
+      caption: 'Lightning lights the sky behind a tall building',
+    },
+  ],
 };
 
 /**

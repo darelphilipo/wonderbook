@@ -2936,6 +2936,33 @@
         "speed",
         "survivors"
       ]
+    },
+    {
+      "id": "lightning",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Lightning",
+      "en_wiki": "Lightning",
+      "simple_wiki": "Lightning",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "lightning strike night",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "tornadoes",
+        "earthquakes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what lightning is, how storm clouds build electric charge, cloud-to-cloud and cloud-to-ground flashes, how heated air makes thunder, counting seconds to estimate distance, tall structures and lightning rods, and lightning hotspots. No injuries, deaths or struck people.",
+      "tags": [
+        "weather",
+        "speed",
+        "survivors",
+        "storms"
+      ]
     }
   ],
   "planned_expansion_packs": [

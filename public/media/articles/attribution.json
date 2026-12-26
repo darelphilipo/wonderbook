@@ -3194,5 +3194,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Punta_Gorda_waterspout.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lightning.webp",
+    "article": "lightning",
+    "title": "Port and lighthouse overnight storm with lightning in Port-la-Nouvelle.jpg",
+    "author": "Maxime Raynal from France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lightning-2.webp",
+    "article": "lightning",
+    "title": "CC lightning, Albury NSW.JPG",
+    "author": "Thennicke",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CC_lightning,_Albury_NSW.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/lightning-3.webp",
+    "article": "lightning",
+    "title": "Lightning 2012.jpg",
+    "author": "Biso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_2012.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
