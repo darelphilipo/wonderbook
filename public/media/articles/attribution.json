@@ -2549,13 +2549,13 @@
   {
     "file": "public/media/articles/skin.webp",
     "article": "skin",
-    "title": "Dermatoglyphs on Human Skin.jpg",
-    "author": "Andreiflorea993",
+    "title": "Hand of a Teenage Boy.png",
+    "author": "Eyefive45",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Dermatoglyphs_on_Human_Skin.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hand_of_a_Teenage_Boy.png",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on white background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/skin-2.webp",
@@ -2637,11 +2637,11 @@
   {
     "file": "public/media/articles/taste-and-tongue.webp",
     "article": "taste-and-tongue",
-    "title": "Facies inferior linguae.JPG",
-    "author": "Miserlou at English Wikipedia",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Facies_inferior_linguae.JPG",
+    "title": "Vietnamese fruit.jpg",
+    "author": "Seba Della y Sole Bossio",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_fruit.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -2987,17 +2987,6 @@
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
-    "file": "public/media/articles/left-or-right-handed-2.webp",
-    "article": "left-or-right-handed",
-    "title": "Reißbrettbesen-246.jpg",
-    "author": "Dontworry",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fbrettbesen-246.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
     "file": "public/media/articles/body-water.webp",
     "article": "body-water",
     "title": "DicWater.jpg",
@@ -3051,5 +3040,27 @@
     "source": "https://commons.wikimedia.org/wiki/File:Human_Larynx_Model_(50692887438).jpg",
     "shot": "model",
     "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/left-or-right-handed-2.webp",
+    "article": "left-or-right-handed",
+    "title": "SantaCruz-CuevaManos-P2210651b.jpg",
+    "author": "Mariano",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:SantaCruz-CuevaManos-P2210651b.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/left-or-right-handed-3.webp",
+    "article": "left-or-right-handed",
+    "title": "Reißbrettbesen-246.jpg",
+    "author": "Dontworry",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fbrettbesen-246.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

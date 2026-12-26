@@ -82,6 +82,8 @@ export function photoNotesFor(renderInfo) {
           : 'whole photo on blurred background, 800x533 WebP';
     } else if (renderInfo.background === '#000000') {
       widthNote = 'whole photo on black background, 800x533 WebP';
+    } else if (renderInfo.background === '#FFFFFF') {
+      widthNote = 'whole photo on white background, 800x533 WebP';
     }
     return `Real photograph, ${widthNote}, EXIF stripped.`;
   }

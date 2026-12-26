@@ -2295,6 +2295,11 @@ export function inspectRejectReason(meta, article, options = {}) {
     !/\b(svg|diagram|map|maps|chart|graph|collage|watermark|logo|logos|coat of arms|flag|flags|stamp|currency|banknote|cartoon|drawing|drawings|poster|papyrus|scroll)\b/i.test(
       haystack,
     );
+  const rockArtPhoto =
+    options.extra &&
+    article.id === 'left-or-right-handed' &&
+    /\b(rock paintings?|cave paintings?|rock art|cave art)\b/i.test(haystack) &&
+    /\b(hands?|fingers?)\b/i.test(haystack);
 
   if (AI_TERMS.test(haystack)) return 'AI-generated or synthetic media';
   if (meta.restrictions) return `restrictions: ${meta.restrictions}`;
@@ -2323,7 +2328,7 @@ export function inspectRejectReason(meta, article, options = {}) {
   for (const [pattern, reason] of REJECT_TEXT_PATTERNS) {
     const match = checked.match(pattern);
     if (!match) continue;
-    if (reason === 'illustration/diagram' && dinosaurPaleoart) continue;
+    if (reason === 'illustration/diagram' && (dinosaurPaleoart || rockArtPhoto)) continue;
     if (medical && /^(illustration|computer render)/.test(reason)) continue;
     return `${reason} ("${match[0]}")`;
   }
@@ -3193,9 +3198,30 @@ async function encodePlate(imageBuffer, mime, options) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       let backgroundKind = 'solid';
+      // A transparent PNG cutout (for example a hand on a clear background)
+      // looks blank if cropped or drawn on transparency. Fit the whole picture
+      // on a plain white plate so every part of the subject stays in frame.
+      let sourceTransparent = false;
+      {
+        const N = 64;
+        const sample = document.createElement('canvas');
+        sample.width = N;
+        sample.height = N;
+        const sctx = sample.getContext('2d', { willReadFrequently: true });
+        sctx.drawImage(img, 0, 0, N, N);
+        const data = sctx.getImageData(0, 0, N, N).data;
+        let clear = 0;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] < 250) clear += 1;
+        }
+        sourceTransparent = clear / (N * N) > 0.02;
+      }
+      const effectiveMode = sourceTransparent ? 'contain' : mode;
+      const effectiveFill = sourceTransparent ? 'solid' : fill;
+      const effectiveBackground = sourceTransparent ? '#FFFFFF' : background;
 
-      if (mode === 'contain') {
-        if (fill === 'auto') {
+      if (effectiveMode === 'contain') {
+        if (effectiveFill === 'auto') {
           // Sample the source border at low resolution. When almost all edge
           // pixels share one plain color (for example a studio white sweep),
           // fill with that color instead of blur.
@@ -3267,10 +3293,11 @@ async function encodePlate(imageBuffer, mime, options) {
             ctx.fillRect(0, 0, width, height);
           }
         } else {
-          ctx.fillStyle = background;
+          ctx.fillStyle = effectiveBackground;
           ctx.fillRect(0, 0, width, height);
         }
-        const scale = Math.min(width / sourceW, height / sourceH);
+        const maxHeight = sourceTransparent ? (width * 9) / 16 : height;
+        const scale = Math.min(width / sourceW, maxHeight / sourceH);
         const drawW = sourceW * scale;
         const drawH = sourceH * scale;
         ctx.drawImage(img, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
@@ -3304,6 +3331,9 @@ async function encodePlate(imageBuffer, mime, options) {
         sourceW,
         sourceH,
         backgroundKind,
+        mode: effectiveMode,
+        fill: effectiveFill,
+        background: effectiveBackground,
       };
     },
     {
@@ -3332,6 +3362,21 @@ async function encodePlate(imageBuffer, mime, options) {
     sourceWidth: render.sourceW,
     sourceHeight: render.sourceH,
     backgroundKind: render.backgroundKind,
+    mode: render.mode,
+    fill: render.fill,
+    background: render.background,
+  };
+}
+
+/** Carries any render choice changed while decoding (for example a white plate). */
+function decodedRenderInfo(renderMode, encoded) {
+  return {
+    ...renderMode,
+    mode: encoded.mode || renderMode.mode,
+    fill: encoded.fill ?? renderMode.fill,
+    background: encoded.background ?? renderMode.background,
+    quality: encoded.quality,
+    backgroundKind: encoded.backgroundKind,
   };
 }
 
@@ -3625,11 +3670,8 @@ async function pickForArticle(
   // T-SCALE5: every saved photo gets its small card thumbnail too.
   await writeThumbForPhoto(platePath);
 
-  const entry = buildAttributionEntry(article, chosen, {
-    ...renderMode,
-    quality: encoded.quality,
-    backgroundKind: encoded.backgroundKind,
-  });
+  const renderInfo = decodedRenderInfo(renderMode, encoded);
+  const entry = buildAttributionEntry(article, chosen, renderInfo);
   if (encoded.bytes > MAX_BYTES) {
     entry.notes += ' Over 150 KB after quality reduction.';
   }
@@ -3646,7 +3688,7 @@ async function pickForArticle(
           height: chosen.height,
           outcome: 'pass',
           chosen: true,
-          reason: `chosen (${renderMode.mode}, quality ${encoded.quality}, ${encoded.bytes} bytes)`,
+          reason: `chosen (${renderInfo.mode}, quality ${encoded.quality}, ${encoded.bytes} bytes)`,
         },
       ]
     : []
@@ -3682,7 +3724,7 @@ async function pickForArticle(
       source: chosen.descriptionUrl,
       width: chosen.width,
       height: chosen.height,
-      mode: renderMode.mode,
+      mode: renderInfo.mode,
       quality: encoded.quality,
       bytes: encoded.bytes,
     },
@@ -4013,6 +4055,7 @@ async function pickExtrasForArticle(
       const imageBuffer = await downloadImage(candidate, article);
       const renderMode = renderModeFor(article, candidate);
       const encoded = await encodePlate(imageBuffer, candidate.mime, renderMode);
+      const renderInfo = decodedRenderInfo(renderMode, encoded);
       const fileName = `${article.id}-${fileIndex}.webp`;
       const platePath = path.join(ARTICLES_DIR, fileName);
       fs.writeFileSync(platePath, encoded.buffer);
@@ -4020,11 +4063,7 @@ async function pickExtrasForArticle(
       const entry = buildAttributionEntry(
         article,
         candidate,
-        {
-          ...renderMode,
-          quality: encoded.quality,
-          backgroundKind: encoded.backgroundKind,
-        },
+        renderInfo,
         fileName,
       );
       if (encoded.bytes > MAX_BYTES) {
@@ -4042,7 +4081,7 @@ async function pickExtrasForArticle(
         height: candidate.height,
         outcome: 'pass',
         chosen: true,
-        reason: `chosen as extra ${fileIndex - 1} (${renderMode.mode}, quality ${encoded.quality}, ${encoded.bytes} bytes)`,
+        reason: `chosen as extra ${fileIndex - 1} (${renderInfo.mode}, quality ${encoded.quality}, ${encoded.bytes} bytes)`,
       });
       fileIndex += 1;
     } catch (error) {
@@ -4214,6 +4253,7 @@ async function pickModelForArticle(
     const imageBuffer = await downloadImage(pick, article);
     const renderMode = renderModeFor(article, pick);
     const encoded = await encodePlate(imageBuffer, pick.mime, renderMode);
+    const renderInfo = decodedRenderInfo(renderMode, encoded);
     fs.copyFileSync(oldMainPath, skeletonPath);
     await writeThumbForPhoto(skeletonPath);
     fs.writeFileSync(oldMainPath, encoded.buffer);
@@ -4222,11 +4262,7 @@ async function pickModelForArticle(
     const entry = buildAttributionEntry(
       article,
       pick,
-      {
-        ...renderMode,
-        quality: encoded.quality,
-        backgroundKind: encoded.backgroundKind,
-      },
+      renderInfo,
       mainFile,
     );
     if (encoded.bytes > MAX_BYTES) {
@@ -4379,20 +4415,17 @@ async function runRerenderMode(manifest) {
     const imageBuffer = await downloadImage(candidate, article);
     const renderMode = renderModeFor(article, candidate);
     const encoded = await encodePlate(imageBuffer, candidate.mime, renderMode);
+    const renderInfo = decodedRenderInfo(renderMode, encoded);
     const platePath = path.join(ROOT, entry.file);
     fs.writeFileSync(platePath, encoded.buffer);
     await writeThumbForPhoto(platePath);
-    entry.notes = photoNotesFor({
-      ...renderMode,
-      quality: encoded.quality,
-      backgroundKind: encoded.backgroundKind,
-    });
+    entry.notes = photoNotesFor(renderInfo);
     if (encoded.bytes > MAX_BYTES) {
       entry.notes += ' Over 150 KB after quality reduction.';
     }
     changed += 1;
     console.log(
-      `[RERENDERED] ${path.basename(entry.file)}: ${renderMode.mode} (${renderMode.fill === 'auto' ? encoded.backgroundKind : renderMode.background}), quality ${encoded.quality}, ${encoded.bytes} bytes`,
+      `[RERENDERED] ${path.basename(entry.file)}: ${renderInfo.mode} (${renderInfo.fill === 'auto' ? encoded.backgroundKind : renderInfo.background}), quality ${encoded.quality}, ${encoded.bytes} bytes`,
     );
   }
 

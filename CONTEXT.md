@@ -58,5 +58,5 @@
 - **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 cards (phone stack; tablet row); scroll back, Back.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; `FULL_STORIES`.
-- **Photos:** extra 0-2 `{file,alt,caption}`; gate reads title/desc; paleoart alt; wide plates whole/blur; space black.
+- **Photos:** extra 0-2 `{file,alt,caption}`; gate title/desc; paleoart alt; wide whole/blur; space black; clear PNG on white.
 - **Dino models:** 11 models, 2 skeletons; `<id>-2.webp`; category first; alt/focus.

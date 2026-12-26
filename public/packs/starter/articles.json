@@ -9285,7 +9285,7 @@
       "title": "Skin",
       "hook": "How does your skin protect your whole body?",
       "habitat": "All over your body",
-      "photoAlt": "A close-up of a finger shows the tiny lines in human skin",
+      "photoAlt": "A hand with its fingers spread shows the skin on its back",
       "photoFocus": "50% 50%",
       "chunk_headings": [
         "Your biggest organ",
@@ -9641,7 +9641,7 @@
       "title": "Taste and the Tongue",
       "hook": "How does your tongue tell sweet food from sour food?",
       "habitat": "Inside your mouth",
-      "photoAlt": "A close-up photo shows the underside of a healthy pink human tongue",
+      "photoAlt": "Plates of cut fruit sit on a wooden table",
       "photoFocus": "50% 50%",
       "chunk_headings": [
         "Taste buds on top",
@@ -11168,6 +11168,11 @@
       "more_photos": [
         {
           "file": "left-or-right-handed-2.webp",
+          "alt": "A rock wall is covered with many old painted hand shapes",
+          "caption": "Old hand paintings in a cave in Argentina"
+        },
+        {
+          "file": "left-or-right-handed-3.webp",
           "alt": "A wooden brush with pale bristles lies flat on a green cloth",
           "caption": "A brush made for left-handed artists"
         }

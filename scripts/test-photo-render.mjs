@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { renderModeFor } from './photo-render.mjs';
+import { photoNotesFor, renderModeFor } from './photo-render.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -66,6 +66,16 @@ const skinChoice = renderModeFor(skinCloseUp, { aspect: 0.75 });
 assert(
   skinChoice.mode === 'cover' && skinChoice.fill === 'solid',
   'portrait skin close-up crops so skin lines fill the frame',
+);
+
+const whiteChoice = photoNotesFor({
+  mode: 'contain',
+  background: '#FFFFFF',
+  fill: 'solid',
+});
+assert(
+  whiteChoice.includes('whole photo on white background'),
+  'transparent cutouts on plain white say so in credits',
 );
 
 const manifest = JSON.parse(

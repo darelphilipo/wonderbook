@@ -81,6 +81,34 @@ const allowedCases = [
   ['Blue whale tail fluke.JPG', 'ordinary animal photo'],
 ];
 
+const rockArtReason = inspectRejectReason(
+  metaFor('SantaCruz-CuevaManos-P2210651b.jpg', {
+    description: 'Hands at the Cuevas de las Manos cave paintings in Argentina.',
+    categories: ['Rock paintings of hands', 'Cave paintings in Cueva de las Manos'],
+    mime: 'image/jpeg',
+  }),
+  { id: 'left-or-right-handed', category: 'body' },
+  { extra: true },
+);
+assert(
+  rockArtReason === null,
+  `allows a real photo of old painted hands in a cave as an extra: ${rockArtReason || 'pass'}`,
+);
+
+const plainPaintingReason = inspectRejectReason(
+  metaFor('Cave painting drawing.jpg', {
+    description: 'A modern illustration of cave paintings.',
+    categories: ['Cave paintings'],
+    mime: 'image/jpeg',
+  }),
+  { id: 'caves-and-stalactites', category: 'earth' },
+  { extra: true },
+);
+assert(
+  /illustration|drawing/i.test(plainPaintingReason || ''),
+  'still rejects drawn cave paintings for other topics',
+);
+
 for (const [title, label] of allowedCases) {
   const reason = inspectRejectReason(metaFor(title), article);
   assert(
