@@ -9,7 +9,7 @@
   "scholarBody": "Petra is an ancient city and archaeological site in southern Jordan. People lived in the area as early as 7000 BC, and the Nabataeans settled there in the 4th century BC. The city later became the capital of the Nabataean Kingdom in the second century BC. It grew rich by controlling trade routes that carried spices and other goods through the desert.\n\nPetra grew in the 1st century AD. Its population reached about 20,000 people. Its most famous building, Al-Khazneh or the Treasury, may have been the tomb of King Aretas IV. The Nabataeans were skilled water engineers. They built dams, cisterns, and channels. These controlled flash floods and stored water for dry seasons. This clever system let the city survive in the desert.\n\nIn 106 AD, Petra was absorbed into the Roman Empire. Sea trade routes grew, and the city became less important. An earthquake in 363 destroyed many buildings and damaged the water system. Christian churches were built later. By the early Islamic era, the city was mostly abandoned. In 1812, the Swiss traveler Johann Ludwig Burckhardt brought news of the ruins to the wider world. Petra became a UNESCO World Heritage Site in 1985 and was named one of the New 7 Wonders of the World in 2007.",
   "facts": [
     "Petra is called the Rose City because of its pink sandstone.",
-    "The Treasury is 24 meters wide and 37 meters tall.",
+    "Long ago, about 20,000 people lived in Petra.",
     "Petra became a UNESCO World Heritage Site in 1985."
   ],
   "at_a_glance": [
@@ -64,7 +64,7 @@
         "A flood washed them away"
       ],
       "answer": 1,
-      "because": "An earthquake in 363 destroyed many buildings in Petra."
+      "because": "A strong quake broke buildings, and the city was mostly empty for hundreds of years."
     }
   ],
   "size_it_up": "The Treasury is 24 meters wide, about as wide as two school buses end to end.",

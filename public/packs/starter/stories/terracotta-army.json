@@ -10,7 +10,7 @@
   "facts": [
     "Farmers found the Terracotta Army in 1974.",
     "No two clay soldiers have the exact same face.",
-    "The statues were once painted in bright colors."
+    "The clay army includes horses and chariots."
   ],
   "at_a_glance": [
     {
@@ -54,7 +54,7 @@
         "About 4 meters"
       ],
       "answer": 0,
-      "because": "Most of the clay soldiers are about 2 meters tall."
+      "because": "Most stand between 1.75 and 2 meters, and no two faces look the same."
     },
     {
       "prompt": "About how many base face shapes have scholars found?",

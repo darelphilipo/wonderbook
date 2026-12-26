@@ -2921,7 +2921,7 @@
       "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions. Then they give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide. The band is centered on 67 degrees north and south. Green light at 557.7 nanometers is the most common color. It comes from oxygen at lower altitudes. Red light at 630 nanometers appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high. None appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle. The best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A space weather forecast can give about 30 to 90 minutes of warning about the aurora. In 2016 citizen scientists named a strange ribbon of light STEVE. It turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
       "facts": [
         "The northern lights are made when particles from the Sun hit our air.",
-        "Green is the most common color of aurora.",
+        "Jupiter and Saturn have lights like these too.",
         "Most auroras glow about 100 kilometers above the ground."
       ],
       "at_a_glance": [
@@ -2966,7 +2966,7 @@
             "Blue"
           ],
           "answer": 1,
-          "because": "Green is the most common color."
+          "because": "Green is the most common color, while red glow shows higher up."
         },
         {
           "prompt": "Where do most auroras glow?",
@@ -3044,8 +3044,8 @@
       "scholarBody": "A black hole is a place in space where gravity is so strong that nothing can escape, not even light. Its outer edge is called the event horizon. Anything that crosses the event horizon cannot come back. Albert Einstein's general theory of relativity explains how mass bends space and time. It predicts that a very compact mass will form a black hole. Because no light can leave the event horizon, telescopes see only a dark shadow ringed by glowing gas.\n\nMost black holes form when a very massive star runs out of fuel and falls in on itself. A star must be at least three times as massive as the Sun to leave a black hole behind. Supermassive black holes are millions or billions of times heavier than the Sun. Almost every large galaxy has one at its center. Matter that falls toward a black hole forms a spinning accretion disk. Friction heats the disk until it glows. Sometimes this glow is a quasar, one of the brightest objects in the universe.\n\nBlack holes are invisible, so astronomers look for their effects. They watch stars swinging around an unseen partner. They also see gas glowing in X-rays. In 2019, the Event Horizon Telescope released the first direct image of a black hole, in the galaxy Messier 87. The team linked radio telescopes around the world so they worked like one telescope the size of Earth. Near a black hole, time itself slows down. This effect is called gravitational time dilation. Stephen Hawking also showed that black holes slowly leak a tiny amount of energy, called Hawking radiation.",
       "facts": [
         "A black hole pulls so hard that even light cannot get away.",
-        "The edge of a black hole is called the event horizon.",
-        "The first picture of a black hole was shared in 2019."
+        "Scientists can find black holes by watching nearby stars move.",
+        "The first black hole found was in 1971."
       ],
       "at_a_glance": [
         {
@@ -3079,7 +3079,7 @@
             "The dark star"
           ],
           "answer": 0,
-          "because": "The outer edge of a black hole is called the event horizon."
+          "because": "Once something crosses the edge, it cannot come back out."
         },
         {
           "prompt": "What do gas and dust make near a black hole?",
@@ -3099,7 +3099,7 @@
             "Millions of times heavier than the Sun"
           ],
           "answer": 2,
-          "because": "Supermassive black holes are millions of times heavier than our Sun."
+          "because": "These huge black holes sit at the middle of many galaxies."
         }
       ],
       "size_it_up": "Some black holes are millions of times heavier than our Sun, and a few are billions.",
@@ -3198,7 +3198,7 @@
             "Earth and the Moon"
           ],
           "answer": 0,
-          "because": "On its way out, Voyager 1 flew past Jupiter and Saturn."
+          "because": "It sent back the first close-up photos of their moons."
         },
         {
           "prompt": "What is on Voyager 1's gold record?",
@@ -3218,7 +3218,7 @@
             "In 2036"
           ],
           "answer": 1,
-          "because": "In 2012, it crossed into interstellar space."
+          "because": "It crossed into the space between the stars."
         }
       ],
       "size_it_up": "Voyager 1 is more than 24 billion kilometers away, farther than any other thing people made.",
@@ -3282,8 +3282,8 @@
       "body": "The International Space Station is a big home in space. It flies about 400 kilometers above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their legs do not get weak.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. Crews use it to watch spacewalks and robots outside.",
       "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because their legs and muscles weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide. Astronauts use it to watch spacewalks and robotic arms outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. In total, 298 people from 26 countries have visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
       "facts": [
-        "The station flies about 400 kilometers above Earth.",
-        "People have lived on the station without a break since 2000.",
+        "People on the station see the Sun rise and set 16 times a day.",
+        "The station is the biggest spacecraft ever built.",
         "The Cupola has seven windows for looking at Earth."
       ],
       "at_a_glance": [
@@ -3328,7 +3328,7 @@
             "Wear warm coats"
           ],
           "answer": 0,
-          "because": "Astronauts must exercise hard every day to stay healthy."
+          "because": "Without exercise their legs would get weak in space."
         },
         {
           "prompt": "How high does the station fly?",
@@ -3402,9 +3402,9 @@
       "body": "The James Webb Space Telescope is the biggest telescope in space. It has a huge mirror made of 18 gold-coated pieces. The pieces fold up like a puzzle so the telescope can fit inside a rocket. Its mirror is 6.5 meters wide.\n\nWebb does not go around Earth. It sits far away, about 1,500,000 kilometers from us, and a big sunshield keeps it cold and dark. Webb looks at infrared light, which is like heat. That lets it see through the dust clouds that block normal light.\n\nPeople launched Webb in 2021, and the first pictures came back in 2022. They showed young stars and faraway galaxies. Some of that light left those galaxies billions of years ago. Webb helps us learn how the first stars and galaxies were made.",
       "scholarBody": "The James Webb Space Telescope is the largest telescope in space. Its primary mirror is 6.5 meters across, which gives it about six times the collecting area of the Hubble Space Telescope. The mirror is built from 18 hexagonal pieces of gold-coated beryllium that folded up for launch and then opened in space. Gold reflects infrared light very well. A thin layer of glass protects the gold.\n\nWebb does not orbit Earth. It follows Earth around the Sun near a point called L2, about 1,500,000 km away, roughly four times farther than the Moon. A five-layer sunshield the size of a tennis court keeps the telescope cold and blocks heat from the Sun, Earth and Moon. Webb sees infrared light, which is why it can look through dust clouds and detect objects up to 100 times fainter than Hubble can.\n\nThe telescope launched on December 25, 2021, on an Ariane 5 rocket. Its first image was released on July 11, 2022. Astronomers use it to study the first stars and galaxies, the birth of new stars, and the air around planets that circle other stars. Its mirror segments can be moved in steps of 10 nanometers, so the huge eye can focus sharply on very faint, very distant light.",
       "facts": [
-        "Webb has a gold-coated mirror made of 18 pieces.",
-        "It sits about 1,500,000 kilometers from Earth.",
-        "Its first pictures came back in 2022."
+        "Webb's sunshield has five layers.",
+        "Webb has 132 small motors that move its mirror.",
+        "Webb took about 30 days to reach its orbit."
       ],
       "at_a_glance": [
         {
@@ -3438,7 +3438,7 @@
             "It keeps the mirror warm"
           ],
           "answer": 1,
-          "because": "Gold reflects infrared light very well."
+          "because": "Gold-coated pieces bounce infrared light so Webb can see through dust."
         },
         {
           "prompt": "How many pieces make up Webb's mirror?",
@@ -3458,7 +3458,7 @@
             "About 550 kilometers"
           ],
           "answer": 0,
-          "because": "Webb sits about 1,500,000 kilometers from Earth."
+          "because": "A big sunshield keeps it cold and dark far from Earth."
         }
       ],
       "size_it_up": "Webb's sunshield is about as big as a tennis court, and it keeps the telescope cold.",
@@ -3522,8 +3522,8 @@
       "body": "Europa is a moon that goes around Jupiter. It is about 3,000 kilometers wide, a little smaller than our Moon. Its surface is ice. It is very smooth, with long cracks and lines. It has almost no big craters.\n\nUnder the ice, scientists think there is a deep ocean of salty water. Jupiter pulls on Europa and kneads it. That squeezing makes heat. The heat keeps the water from freezing. The layer of water may be about 100 kilometers thick, with ice on top and liquid water below.\n\nScientists think Europa is one of the best places in the Solar System to look for life. NASA sent a spacecraft called Europa Clipper to learn more. It launched in 2024 and will arrive in 2030. It will fly past Europa 49 times and study the ice and the water below.",
       "scholarBody": "Europa is the smallest of Jupiter's four large Galilean moons, and it is a little smaller than Earth's Moon. It is about 3,000 kilometers across, and its surface is covered in ice. Long tan cracks and streaks cross the ice, but there are almost no mountains or large craters. That makes Europa the smoothest solid object known in the Solar System.\n\nUnder the ice, a salty ocean probably wraps the whole moon. Jupiter's gravity squeezes and stretches Europa, and that tidal flexing makes heat. Scientists think the water layer may be around 100 km thick, with a frozen crust above it and liquid water below. Reddish streaks along some cracks may be salts left when water from below reached the surface. The Hubble Space Telescope has also seen signs of water vapor plumes near the south pole.\n\nEuropa was discovered by Simon Marius and Galileo Galilei in 1609 and 1610. It is named after a princess in Greek myths. Because its hidden ocean may be able to support life, scientists want a closer look. NASA's Europa Clipper launched on October 14, 2024, and will arrive in 2030. It will make 49 flybys of the moon over four years, studying the ice shell and the hidden ocean below.",
       "facts": [
-        "Europa is a moon that goes around Jupiter.",
-        "Scientists think a salty ocean is hidden under its ice.",
+        "Europa is named after a princess from Greek stories.",
+        "Europa has a thin atmosphere made mostly of oxygen.",
         "A spacecraft called Europa Clipper will arrive in 2030."
       ],
       "at_a_glance": [
@@ -3568,7 +3568,7 @@
             "Earth"
           ],
           "answer": 1,
-          "because": "Jupiter pulls on Europa and squeezes it, which makes heat."
+          "because": "The squeezing makes heat that keeps the water from freezing."
         },
         {
           "prompt": "When will Europa Clipper arrive?",
@@ -3578,7 +3578,7 @@
             "In 2030"
           ],
           "answer": 2,
-          "because": "The spacecraft will arrive at Europa in 2030."
+          "because": "It launched in 2024 and will fly past Europa 49 times."
         }
       ],
       "size_it_up": "Europa's layer of water may be about 100 kilometers thick, with a frozen crust above a salty ocean.",
@@ -3773,7 +3773,7 @@
       "facts": [
         "The Great Pyramid is the oldest of the Seven Wonders of the Ancient World.",
         "It is about 4,600 years old and stands 18.4 kilometers from Cairo.",
-        "There are three known chambers inside the pyramid."
+        "Three small pyramids nearby were built for Khufu's wives."
       ],
       "at_a_glance": [
         {
@@ -3817,7 +3817,7 @@
             "Three chambers"
           ],
           "answer": 2,
-          "because": "There are three known chambers inside the Great Pyramid."
+          "because": "The lowest room was cut into the rock and never finished."
         },
         {
           "prompt": "What still sits inside the King's Chamber today?",
@@ -3827,7 +3827,7 @@
             "A wooden boat"
           ],
           "answer": 0,
-          "because": "The King's Chamber still holds a granite sarcophagus."
+          "because": "Only one remains there, high above the unfinished lowest room."
         }
       ],
       "size_it_up": "The Great Pyramid was 146.5 meters tall, about as far as twelve school buses parked in a row.",
@@ -3892,7 +3892,7 @@
       "scholarBody": "Petra is an ancient city and archaeological site in southern Jordan. People lived in the area as early as 7000 BC, and the Nabataeans settled there in the 4th century BC. The city later became the capital of the Nabataean Kingdom in the second century BC. It grew rich by controlling trade routes that carried spices and other goods through the desert.\n\nPetra grew in the 1st century AD. Its population reached about 20,000 people. Its most famous building, Al-Khazneh or the Treasury, may have been the tomb of King Aretas IV. The Nabataeans were skilled water engineers. They built dams, cisterns, and channels. These controlled flash floods and stored water for dry seasons. This clever system let the city survive in the desert.\n\nIn 106 AD, Petra was absorbed into the Roman Empire. Sea trade routes grew, and the city became less important. An earthquake in 363 destroyed many buildings and damaged the water system. Christian churches were built later. By the early Islamic era, the city was mostly abandoned. In 1812, the Swiss traveler Johann Ludwig Burckhardt brought news of the ruins to the wider world. Petra became a UNESCO World Heritage Site in 1985 and was named one of the New 7 Wonders of the World in 2007.",
       "facts": [
         "Petra is called the Rose City because of its pink sandstone.",
-        "The Treasury is 24 meters wide and 37 meters tall.",
+        "Long ago, about 20,000 people lived in Petra.",
         "Petra became a UNESCO World Heritage Site in 1985."
       ],
       "at_a_glance": [
@@ -3947,7 +3947,7 @@
             "A flood washed them away"
           ],
           "answer": 1,
-          "because": "An earthquake in 363 destroyed many buildings in Petra."
+          "because": "A strong quake broke buildings, and the city was mostly empty for hundreds of years."
         }
       ],
       "size_it_up": "The Treasury is 24 meters wide, about as wide as two school buses end to end.",
@@ -4137,7 +4137,7 @@
       "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 meters above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
       "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
       "facts": [
-        "Machu Picchu sits 2,430 meters above sea level.",
+        "Machu Picchu means Old Peak in the Quechua language.",
         "The Inca walls were built from stone without mortar.",
         "Hiram Bingham brought the ruins to world attention in 1911."
       ],
@@ -4259,7 +4259,7 @@
       "facts": [
         "Farmers found the Terracotta Army in 1974.",
         "No two clay soldiers have the exact same face.",
-        "The statues were once painted in bright colors."
+        "The clay army includes horses and chariots."
       ],
       "at_a_glance": [
         {
@@ -4303,7 +4303,7 @@
             "About 4 meters"
           ],
           "answer": 0,
-          "because": "Most of the clay soldiers are about 2 meters tall."
+          "because": "Most stand between 1.75 and 2 meters, and no two faces look the same."
         },
         {
           "prompt": "About how many base face shapes have scholars found?",

@@ -44,7 +44,7 @@
         "Earth and the Moon"
       ],
       "answer": 0,
-      "because": "On its way out, Voyager 1 flew past Jupiter and Saturn."
+      "because": "It sent back the first close-up photos of their moons."
     },
     {
       "prompt": "What is on Voyager 1's gold record?",
@@ -64,7 +64,7 @@
         "In 2036"
       ],
       "answer": 1,
-      "because": "In 2012, it crossed into interstellar space."
+      "because": "It crossed into the space between the stars."
     }
   ],
   "size_it_up": "Voyager 1 is more than 24 billion kilometers away, farther than any other thing people made.",

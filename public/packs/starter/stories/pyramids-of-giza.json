@@ -10,7 +10,7 @@
   "facts": [
     "The Great Pyramid is the oldest of the Seven Wonders of the Ancient World.",
     "It is about 4,600 years old and stands 18.4 kilometers from Cairo.",
-    "There are three known chambers inside the pyramid."
+    "Three small pyramids nearby were built for Khufu's wives."
   ],
   "at_a_glance": [
     {
@@ -54,7 +54,7 @@
         "Three chambers"
       ],
       "answer": 2,
-      "because": "There are three known chambers inside the Great Pyramid."
+      "because": "The lowest room was cut into the rock and never finished."
     },
     {
       "prompt": "What still sits inside the King's Chamber today?",
@@ -64,7 +64,7 @@
         "A wooden boat"
       ],
       "answer": 0,
-      "because": "The King's Chamber still holds a granite sarcophagus."
+      "because": "Only one remains there, high above the unfinished lowest room."
     }
   ],
   "size_it_up": "The Great Pyramid was 146.5 meters tall, about as far as twelve school buses parked in a row.",

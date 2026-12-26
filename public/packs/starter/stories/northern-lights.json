@@ -9,7 +9,7 @@
   "scholarBody": "An aurora is light made when charged particles from the Sun strike atoms and molecules in Earth's upper atmosphere. Oxygen and nitrogen are excited by the collisions. Then they give off light. Near the Arctic the display is called the aurora borealis, or northern lights. Near the Antarctic it is the aurora australis, or southern lights.\n\nMost auroras appear in a band about 6 degrees wide. The band is centered on 67 degrees north and south. Green light at 557.7 nanometers is the most common color. It comes from oxygen at lower altitudes. Red light at 630 nanometers appears higher up, where oxygen is thinner. Blue and purple edges come from nitrogen. Most auroras glow around 100 km high. None appear below 70 km.\n\nAuroras grow stronger during the 11-year sunspot cycle. The best shows often come in the years around the peak of that cycle. A big geomagnetic storm can push them toward the equator. A space weather forecast can give about 30 to 90 minutes of warning about the aurora. In 2016 citizen scientists named a strange ribbon of light STEVE. It turned out not to be an aurora at all. Other planets with magnetic fields, such as Jupiter and Saturn, have auroras too.",
   "facts": [
     "The northern lights are made when particles from the Sun hit our air.",
-    "Green is the most common color of aurora.",
+    "Jupiter and Saturn have lights like these too.",
     "Most auroras glow about 100 kilometers above the ground."
   ],
   "at_a_glance": [
@@ -54,7 +54,7 @@
         "Blue"
       ],
       "answer": 1,
-      "because": "Green is the most common color."
+      "because": "Green is the most common color, while red glow shows higher up."
     },
     {
       "prompt": "Where do most auroras glow?",
