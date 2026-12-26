@@ -55,6 +55,7 @@ These rules apply to every story in the four planned packs (My Body, Wild Earth,
 - **`size_it_up`:** Use the same rule as above: one true comparison with something a kid knows, or a fun loose fact about time or age. Check the math and keep every number in the cached source.
 - **`Still a mystery!`:** Write `mystery` only when the cached sources name an open question. Never invent a mystery for a story the sources say is settled: leave the field out, the build allows that on the four new shelves.
 - **Kid life part:** Every Kids Around the World story and every new History story must have one story part headed `If you were a kid in <place>` (for example `If you were a kid in Japan` or `If you were a kid in Rome`). That heading is one of the 3 `chunk_headings` and may be longer than 4 words. Its paragraph uses only facts from the cached sources about daily life, such as home, school, food, games or getting around.
+- **Finish one story before you start the next:** text, main photo and extras, then `npm run build`. Only when it passes, write the next story. A run that stops with a passing build keeps its work for the next run; a run that stops with half-made stories loses all of it. Spend 4 minutes at most on the photos of one story: take the best ones from its saved list (`content/photo-lists/<id>.json`), and do not read the photo picker code or keep searching for a better one. If no photo passes, leave that story out and name it in the Handoff line. After 15 minutes, do not start another story.
 
 ### New Pack Safety and Respect Rules
 
