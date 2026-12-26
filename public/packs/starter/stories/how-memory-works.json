@@ -1,0 +1,90 @@
+{
+  "habitat": "Inside your head",
+  "chunk_headings": [
+    "Short or long stay",
+    "A brain helper",
+    "Make it stick"
+  ],
+  "body": "Your brain can hold a memory for a short time or a long time. Short-term memory keeps something in mind for only a few seconds. You might hold a phone number there until you write it down. Long-term memory keeps things for much longer. It can store a happy day from last year.\n\nDeep inside your brain is a curved part called the hippocampus. It helps move fresh memories into long-term storage. It does not seem to keep them there. The hippocampus works like a helper that sorts new facts. When you pay close attention, a memory is more likely to stay.\n\nYou can help your memory by grouping things together. This trick is called chunking. Split ten single digits into three small groups. Then the number is easier to hold in mind. Repeating a fact again and again also helps. Each time, the path in your brain gets stronger.",
+  "scholarBody": "Memory is how the brain takes in, stores, and finds information. Sensory memory holds what you see or hear for less than a second. Short-term memory keeps a small amount of information for several seconds to a minute. In 1956, George Miller said it could hold about seven items, give or take two. Modern studies suggest a smaller limit, often four or five items. Chunking helps by joining separate pieces into meaningful groups.\n\nThe change from short-term to long-term memory is called consolidation. The hippocampus is a curved part of the brain that helps make new memories last. It does not seem to store them forever. The case of Henry Molaison helped show this. After surgery damaged his hippocampus, he could not form new lasting memories. Yet he recalled events from long before. Later study of his brain showed the hippocampus was more intact than doctors first thought. So scientists still debate some details of the case.\n\nLong-term memory includes facts, personal events, and skills like riding a bike. The hippocampus also helps with spatial memory. Many nerve cells there act as place cells. They fire when an animal visits a familiar spot. Studies of London taxi drivers found they have a larger rear hippocampus. Scientists think lasting changes in links between nerve cells strengthen memories. They still do not fully understand how consolidation works.",
+  "facts": [
+    "Short-term memory holds only a few things for a short time.",
+    "The hippocampus helps turn new memories into lasting ones.",
+    "Grouping numbers into chunks makes them easier to remember."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Short-term memory",
+      "value": "A few seconds to a minute"
+    },
+    {
+      "label": "Long-term memory",
+      "value": "Can last a lifetime"
+    },
+    {
+      "label": "Key helper",
+      "value": "The hippocampus"
+    },
+    {
+      "label": "Main job",
+      "value": "Store and remember information"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Hippocampus",
+      "meaning": "The hippocampus is a curved part of the brain that helps make long-term memories."
+    },
+    {
+      "word": "Chunking",
+      "meaning": "Chunking is a trick that groups small pieces of information into bigger pieces to remember them."
+    }
+  ],
+  "mystery": "How does the brain turn a short-term memory into a lasting one? Scientists know the hippocampus helps, but they still do not fully understand how it works.",
+  "quiz": [
+    {
+      "prompt": "Which kind of memory keeps a phone number in mind for a few seconds?",
+      "choices": [
+        "Short-term memory",
+        "Long-term memory",
+        "Muscle memory"
+      ],
+      "answer": 0,
+      "because": "Short-term memory keeps something in mind for only a few seconds."
+    },
+    {
+      "prompt": "Which part of the brain helps move new memories into long-term storage?",
+      "choices": [
+        "The heart",
+        "The hippocampus",
+        "The lungs"
+      ],
+      "answer": 1,
+      "because": "The hippocampus helps move fresh memories into long-term storage."
+    },
+    {
+      "prompt": "What is chunking?",
+      "choices": [
+        "Forgetting a whole day",
+        "Hiding a phone number",
+        "Grouping small parts together"
+      ],
+      "answer": 2,
+      "because": "Chunking groups small pieces into bigger pieces to remember."
+    }
+  ],
+  "size_it_up": "Long-term memory can last a whole lifetime, from childhood into old age.",
+  "weird_but_true": "London taxi drivers who learn many city streets can have a larger rear hippocampus.",
+  "more_photos": [
+    {
+      "file": "how-memory-works-2.webp",
+      "alt": "A teaching model of a human brain in a museum",
+      "caption": "A brain model on display in a museum"
+    },
+    {
+      "file": "how-memory-works-3.webp",
+      "alt": "A pink model of a human brain sits on a white base",
+      "caption": "A brain model on a white stand"
+    }
+  ]
+}

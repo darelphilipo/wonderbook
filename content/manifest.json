@@ -2186,6 +2186,88 @@
         "breathing",
         "strange-bodies"
       ]
+    },
+    {
+      "id": "how-memory-works",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "How Memory Works",
+      "en_wiki": "Memory",
+      "simple_wiki": "Memory",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "hippocampus brain model",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "sleep-and-dreams",
+        "dolphins",
+        "honeybee-dance"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on short-term and long-term memory, the hippocampus, chunks and how learning strengthens memory. No medical advice, dementia detail or illness close-ups.",
+      "tags": [
+        "brain",
+        "sleep",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "sleep-and-dreams",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Why We Sleep and Dream",
+      "en_wiki": "Sleep",
+      "simple_wiki": "Sleep",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "sleeping bed bedroom moonlight",
+      "has_existing_photo": false,
+      "related_ids": [
+        "your-brain",
+        "how-memory-works",
+        "cats",
+        "dolphins"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on sleep as rest for body and brain, REM and non-REM sleep, dreams and sleep needs by age. No medical advice, sleep disorders or scary dream content.",
+      "tags": [
+        "sleep",
+        "brain",
+        "strange-bodies"
+      ]
+    },
+    {
+      "id": "blood",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Blood",
+      "en_wiki": "Blood",
+      "simple_wiki": "Blood",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "red blood cells microscope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "beating-heart",
+        "your-brain",
+        "how-memory-works",
+        "blue-whale"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on blood as the red fluid that carries oxygen and waste, red and white blood cells, platelets, plasma and bone marrow. No injuries, illness, medical advice or scary close-ups.",
+      "tags": [
+        "super-powers",
+        "breathing",
+        "strange-bodies",
+        "muscles"
+      ]
     }
   ],
   "planned_expansion_packs": [

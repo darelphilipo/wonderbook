@@ -8690,6 +8690,360 @@
           "caption": "Pollen dust from flowers makes some people sneeze"
         }
       ]
+    },
+    {
+      "id": "how-memory-works",
+      "category": "body",
+      "tier": "iconic",
+      "title": "How Memory Works",
+      "hook": "How does your brain keep a memory for years?",
+      "habitat": "Inside your head",
+      "photoAlt": "A gray anatomical model of a human brain on a pale surface",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Short or long stay",
+        "A brain helper",
+        "Make it stick"
+      ],
+      "body": "Your brain can hold a memory for a short time or a long time. Short-term memory keeps something in mind for only a few seconds. You might hold a phone number there until you write it down. Long-term memory keeps things for much longer. It can store a happy day from last year.\n\nDeep inside your brain is a curved part called the hippocampus. It helps move fresh memories into long-term storage. It does not seem to keep them there. The hippocampus works like a helper that sorts new facts. When you pay close attention, a memory is more likely to stay.\n\nYou can help your memory by grouping things together. This trick is called chunking. Split ten single digits into three small groups. Then the number is easier to hold in mind. Repeating a fact again and again also helps. Each time, the path in your brain gets stronger.",
+      "scholarBody": "Memory is how the brain takes in, stores, and finds information. Sensory memory holds what you see or hear for less than a second. Short-term memory keeps a small amount of information for several seconds to a minute. In 1956, George Miller said it could hold about seven items, give or take two. Modern studies suggest a smaller limit, often four or five items. Chunking helps by joining separate pieces into meaningful groups.\n\nThe change from short-term to long-term memory is called consolidation. The hippocampus is a curved part of the brain that helps make new memories last. It does not seem to store them forever. The case of Henry Molaison helped show this. After surgery damaged his hippocampus, he could not form new lasting memories. Yet he recalled events from long before. Later study of his brain showed the hippocampus was more intact than doctors first thought. So scientists still debate some details of the case.\n\nLong-term memory includes facts, personal events, and skills like riding a bike. The hippocampus also helps with spatial memory. Many nerve cells there act as place cells. They fire when an animal visits a familiar spot. Studies of London taxi drivers found they have a larger rear hippocampus. Scientists think lasting changes in links between nerve cells strengthen memories. They still do not fully understand how consolidation works.",
+      "facts": [
+        "Short-term memory holds only a few things for a short time.",
+        "The hippocampus helps turn new memories into lasting ones.",
+        "Grouping numbers into chunks makes them easier to remember."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Short-term memory",
+          "value": "A few seconds to a minute"
+        },
+        {
+          "label": "Long-term memory",
+          "value": "Can last a lifetime"
+        },
+        {
+          "label": "Key helper",
+          "value": "The hippocampus"
+        },
+        {
+          "label": "Main job",
+          "value": "Store and remember information"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Hippocampus",
+          "meaning": "The hippocampus is a curved part of the brain that helps make long-term memories."
+        },
+        {
+          "word": "Chunking",
+          "meaning": "Chunking is a trick that groups small pieces of information into bigger pieces to remember them."
+        }
+      ],
+      "mystery": "How does the brain turn a short-term memory into a lasting one? Scientists know the hippocampus helps, but they still do not fully understand how it works.",
+      "quiz": [
+        {
+          "prompt": "Which kind of memory keeps a phone number in mind for a few seconds?",
+          "choices": [
+            "Short-term memory",
+            "Long-term memory",
+            "Muscle memory"
+          ],
+          "answer": 0,
+          "because": "Short-term memory keeps something in mind for only a few seconds."
+        },
+        {
+          "prompt": "Which part of the brain helps move new memories into long-term storage?",
+          "choices": [
+            "The heart",
+            "The hippocampus",
+            "The lungs"
+          ],
+          "answer": 1,
+          "because": "The hippocampus helps move fresh memories into long-term storage."
+        },
+        {
+          "prompt": "What is chunking?",
+          "choices": [
+            "Forgetting a whole day",
+            "Hiding a phone number",
+            "Grouping small parts together"
+          ],
+          "answer": 2,
+          "because": "Chunking groups small pieces into bigger pieces to remember."
+        }
+      ],
+      "size_it_up": "Long-term memory can last a whole lifetime, from childhood into old age.",
+      "weird_but_true": "London taxi drivers who learn many city streets can have a larger rear hippocampus.",
+      "related_ids": [
+        "your-brain",
+        "sleep-and-dreams",
+        "dolphins",
+        "honeybee-dance"
+      ],
+      "tags": [
+        "brain",
+        "sleep",
+        "super-powers"
+      ],
+      "search_words": [
+        "memory",
+        "remember",
+        "forget",
+        "hippocampus",
+        "short term memory",
+        "long term memory",
+        "brain",
+        "chunking"
+      ],
+      "more_photos": [
+        {
+          "file": "how-memory-works-2.webp",
+          "alt": "A teaching model of a human brain in a museum",
+          "caption": "A brain model on display in a museum"
+        },
+        {
+          "file": "how-memory-works-3.webp",
+          "alt": "A pink model of a human brain sits on a white base",
+          "caption": "A brain model on a white stand"
+        }
+      ]
+    },
+    {
+      "id": "sleep-and-dreams",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Why We Sleep and Dream",
+      "hook": "Why do we sleep, and why do we dream?",
+      "habitat": "At night",
+      "photoAlt": "A bedroom with a bed, colorful blanket, three pillows, and a red stool by the door",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A nightly rest",
+        "Two kinds of sleep",
+        "Dreams in the night"
+      ],
+      "body": "Sleep is a time when your body rests and your brain stays busy. Most animals sleep, including birds, fish, and mammals. You cannot react to much around you. Yet your brain still sorts what you learned. A good night of sleep helps you focus and remember.\n\nThere are two main kinds of sleep: non-REM and REM. During non-REM sleep, your breathing slows and your body rests. Deep non-REM sleep helps your body grow and heal. REM stands for rapid eye movement. In REM sleep, your eyes move quickly under their lids, and most dreams happen. Your muscles also become very still.\n\nYour sleep follows a pattern through the night. You move between non-REM and REM sleep many times. Each round takes about 90 minutes. Later rounds have longer REM sleep and more dreams. When you wake up, you may remember a dream or none at all.",
+      "scholarBody": "Sleep is a state of reduced mental and physical activity. The brain still shows active patterns, but the sleeper responds less to sights and sounds. Almost all mammals and birds sleep, along with many reptiles, amphibians, and fish. Sleep timing is guided by the body's internal circadian clock, which follows day and night. Light from screens can affect this clock.\n\nSleep alternates between non-REM and REM sleep. During non-REM sleep, heart rate and body temperature fall, and the brain uses less energy. The deepest stage, slow-wave sleep, releases growth hormone and supports growth and healing. REM sleep is sometimes called paradoxical sleep because brain waves become fast while most muscles go still. The eyes dart beneath the eyelids. Most vivid dreams happen during REM sleep. Each cycle through these stages takes about 90 minutes.\n\nScientists are still studying why sleep is needed. During sleep the body repairs tissues, supports the immune system, and restores the brain's energy supply. After a poor night, people may struggle to focus, remember, or control their mood. Babies need much more sleep than older children and adults. A newborn sleeps about 18 hours a day, and a one-year-old sleeps about 14 hours. Dream research is also ongoing: scientists have many theories, but they still debate what dreams are for.",
+      "facts": [
+        "Your brain stays active while you sleep.",
+        "Deep sleep helps your body grow and heal.",
+        "Most dreams happen during REM sleep."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Kinds",
+          "value": "Non-REM and REM"
+        },
+        {
+          "label": "Dream time",
+          "value": "Mostly in REM sleep"
+        },
+        {
+          "label": "Sleep cycle",
+          "value": "About 90 minutes"
+        },
+        {
+          "label": "Newborn sleep",
+          "value": "About 18 hours a day"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "REM sleep",
+          "meaning": "REM sleep is a stage of sleep when your eyes move quickly and most dreams happen."
+        }
+      ],
+      "mystery": "Why do we dream? Scientists have many ideas, but they still do not know if dreams help the brain or just happen during sleep.",
+      "quiz": [
+        {
+          "prompt": "What does REM stand for?",
+          "choices": [
+            "Rapid eye movement",
+            "Resting every morning",
+            "Ready every moment"
+          ],
+          "answer": 0,
+          "because": "REM stands for rapid eye movement."
+        },
+        {
+          "prompt": "Which kind of sleep helps your body grow and heal?",
+          "choices": [
+            "Deep non-REM sleep",
+            "Quick REM sleep",
+            "A short daytime nap"
+          ],
+          "answer": 0,
+          "because": "Deep non-REM sleep helps your body grow and heal."
+        },
+        {
+          "prompt": "About how long is one sleep cycle?",
+          "choices": [
+            "About 10 minutes",
+            "About 90 minutes",
+            "About 9 hours"
+          ],
+          "answer": 1,
+          "because": "Each round through the stages takes about 90 minutes."
+        }
+      ],
+      "size_it_up": "A newborn baby sleeps about 18 hours a day, which is three quarters of the day.",
+      "weird_but_true": "People tend to remember only the last two dreams from a night.",
+      "related_ids": [
+        "your-brain",
+        "how-memory-works",
+        "cats",
+        "dolphins"
+      ],
+      "tags": [
+        "sleep",
+        "brain",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "sleep",
+        "dream",
+        "dreams",
+        "rem sleep",
+        "bedtime",
+        "nap",
+        "nightmare",
+        "brain"
+      ],
+      "more_photos": [
+        {
+          "file": "sleep-and-dreams-2.webp",
+          "alt": "A black and white cat sleeps with its head resting on a bed",
+          "caption": "Many animals sleep too, like this cat"
+        },
+        {
+          "file": "sleep-and-dreams-3.webp",
+          "alt": "A cat and a dog sleep side by side on a blanket",
+          "caption": "A cat and a dog nap side by side"
+        }
+      ]
+    },
+    {
+      "id": "blood",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Blood",
+      "hook": "How does blood carry oxygen all around your body?",
+      "habitat": "All through your body",
+      "photoAlt": "A microscope image shows many red blood cells with pale centers",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A river inside",
+        "Three cell helpers",
+        "Made in your bones"
+      ],
+      "body": "Blood is a red fluid that travels through your body. Your heart pushes it through tubes called blood vessels. Blood carries oxygen and food to every cell. It also picks up carbon dioxide and other waste. Then you breathe it out.\n\nBlood has three main kinds of cells. Red blood cells carry oxygen using a protein called hemoglobin. Hemoglobin holds iron, which gives blood its red color. White blood cells fight germs. Platelets are tiny pieces that help blood clot and seal a cut. Plasma is the pale yellow fluid that carries the cells.\n\nMost blood cells are made in bone marrow. Bone marrow is the soft tissue inside your bones. Red blood cells are soft discs with a dip in the middle. That shape helps them squeeze through tiny blood vessels. A red blood cell lives for about 120 days. Your body makes millions of new ones every second.",
+      "scholarBody": "Blood is a specialized connective tissue that circulates through the body. The heart pumps it through arteries, capillaries, and veins. Blood delivers oxygen and nutrients to tissues and carries away carbon dioxide and other waste. It also spreads heat and carries hormones that act as messengers. In an average adult, blood makes up about 7% of body weight and has a volume of roughly 5 liters.\n\nPlasma makes up about 55% of blood volume and is mostly water. It carries dissolved proteins, nutrients, salts, and waste. Red blood cells are the most numerous blood cells. Each is a flexible biconcave disk filled with hemoglobin, an iron-containing protein that binds oxygen. Mature human red blood cells lack a nucleus, leaving more room for hemoglobin. They live for about 100 to 120 days and are made in bone marrow. White blood cells defend against infections, while platelets are cell fragments that help clots form.\n\nWhen a blood vessel breaks, platelets gather at the injury and proteins in plasma form a mesh that seals the leak. This clotting process stops too much blood from escaping. Red blood cells also help carry carbon dioxide back to the lungs. Their red color changes with oxygen: oxygen-rich blood is bright red, while blood that has released oxygen is dark red. Blood also helps regulate body temperature by moving heat to the skin.",
+      "facts": [
+        "Blood carries oxygen to every cell in your body.",
+        "Red blood cells use hemoglobin to grab oxygen.",
+        "Platelets help blood clot and seal a cut."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Amount in adults",
+          "value": "About 5 liters"
+        },
+        {
+          "label": "Red color",
+          "value": "From iron in hemoglobin"
+        },
+        {
+          "label": "Main jobs",
+          "value": "Carry oxygen and remove waste"
+        },
+        {
+          "label": "Made inside",
+          "value": "Bone marrow"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Hemoglobin",
+          "meaning": "Hemoglobin is the iron-rich protein in red blood cells that carries oxygen."
+        },
+        {
+          "word": "Platelets",
+          "meaning": "Platelets are tiny blood pieces that help blood clot and seal a cut."
+        },
+        {
+          "word": "Bone marrow",
+          "meaning": "Bone marrow is the soft tissue inside bones where blood cells are made."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What part of blood carries oxygen?",
+          "choices": [
+            "Red blood cells",
+            "White blood cells",
+            "Platelets"
+          ],
+          "answer": 0,
+          "because": "Red blood cells carry oxygen using hemoglobin."
+        },
+        {
+          "prompt": "What helps blood clot when you get a cut?",
+          "choices": [
+            "Plasma",
+            "Platelets",
+            "White blood cells"
+          ],
+          "answer": 1,
+          "because": "Platelets help blood clot when you get a cut."
+        },
+        {
+          "prompt": "Where are most blood cells made?",
+          "choices": [
+            "In the lungs",
+            "In the heart",
+            "In bone marrow"
+          ],
+          "answer": 2,
+          "because": "Most blood cells are made in bone marrow."
+        }
+      ],
+      "size_it_up": "A grown-up has about 5 liters of blood, enough to fill a large paint bucket.",
+      "weird_but_true": "Each red blood cell carries about 270 million molecules of hemoglobin.",
+      "related_ids": [
+        "beating-heart",
+        "your-brain",
+        "how-memory-works",
+        "blue-whale"
+      ],
+      "tags": [
+        "super-powers",
+        "breathing",
+        "strange-bodies",
+        "muscles"
+      ],
+      "search_words": [
+        "blood",
+        "red blood cells",
+        "white blood cells",
+        "platelets",
+        "plasma",
+        "hemoglobin",
+        "circulation",
+        "blood vessels"
+      ],
+      "more_photos": [
+        {
+          "file": "blood-2.webp",
+          "alt": "A microscope image shows many bright red blood cells on black",
+          "caption": "Red blood cells seen up close"
+        },
+        {
+          "file": "blood-3.webp",
+          "alt": "An electron microscope image shows the bumpy surface of a red blood cell",
+          "caption": "A close look at one red blood cell"
+        }
+      ]
     }
   ]
 }

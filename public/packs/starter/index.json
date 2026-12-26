@@ -2143,6 +2143,97 @@
         "tickle",
         "nose"
       ]
+    },
+    {
+      "id": "how-memory-works",
+      "category": "body",
+      "tier": "iconic",
+      "title": "How Memory Works",
+      "hook": "How does your brain keep a memory for years?",
+      "photoAlt": "A gray anatomical model of a human brain on a pale surface",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "your-brain",
+        "sleep-and-dreams",
+        "dolphins",
+        "honeybee-dance"
+      ],
+      "tags": [
+        "brain",
+        "sleep",
+        "super-powers"
+      ],
+      "search_words": [
+        "memory",
+        "remember",
+        "forget",
+        "hippocampus",
+        "short term memory",
+        "long term memory",
+        "brain",
+        "chunking"
+      ]
+    },
+    {
+      "id": "sleep-and-dreams",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Why We Sleep and Dream",
+      "hook": "Why do we sleep, and why do we dream?",
+      "photoAlt": "A bedroom with a bed, colorful blanket, three pillows, and a red stool by the door",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "your-brain",
+        "how-memory-works",
+        "cats",
+        "dolphins"
+      ],
+      "tags": [
+        "sleep",
+        "brain",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "sleep",
+        "dream",
+        "dreams",
+        "rem sleep",
+        "bedtime",
+        "nap",
+        "nightmare",
+        "brain"
+      ]
+    },
+    {
+      "id": "blood",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Blood",
+      "hook": "How does blood carry oxygen all around your body?",
+      "photoAlt": "A microscope image shows many red blood cells with pale centers",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "beating-heart",
+        "your-brain",
+        "how-memory-works",
+        "blue-whale"
+      ],
+      "tags": [
+        "super-powers",
+        "breathing",
+        "strange-bodies",
+        "muscles"
+      ],
+      "search_words": [
+        "blood",
+        "red blood cells",
+        "white blood cells",
+        "platelets",
+        "plasma",
+        "hemoglobin",
+        "circulation",
+        "blood vessels"
+      ]
     }
   ]
 }

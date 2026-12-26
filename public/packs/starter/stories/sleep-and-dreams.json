@@ -1,0 +1,86 @@
+{
+  "habitat": "At night",
+  "chunk_headings": [
+    "A nightly rest",
+    "Two kinds of sleep",
+    "Dreams in the night"
+  ],
+  "body": "Sleep is a time when your body rests and your brain stays busy. Most animals sleep, including birds, fish, and mammals. You cannot react to much around you. Yet your brain still sorts what you learned. A good night of sleep helps you focus and remember.\n\nThere are two main kinds of sleep: non-REM and REM. During non-REM sleep, your breathing slows and your body rests. Deep non-REM sleep helps your body grow and heal. REM stands for rapid eye movement. In REM sleep, your eyes move quickly under their lids, and most dreams happen. Your muscles also become very still.\n\nYour sleep follows a pattern through the night. You move between non-REM and REM sleep many times. Each round takes about 90 minutes. Later rounds have longer REM sleep and more dreams. When you wake up, you may remember a dream or none at all.",
+  "scholarBody": "Sleep is a state of reduced mental and physical activity. The brain still shows active patterns, but the sleeper responds less to sights and sounds. Almost all mammals and birds sleep, along with many reptiles, amphibians, and fish. Sleep timing is guided by the body's internal circadian clock, which follows day and night. Light from screens can affect this clock.\n\nSleep alternates between non-REM and REM sleep. During non-REM sleep, heart rate and body temperature fall, and the brain uses less energy. The deepest stage, slow-wave sleep, releases growth hormone and supports growth and healing. REM sleep is sometimes called paradoxical sleep because brain waves become fast while most muscles go still. The eyes dart beneath the eyelids. Most vivid dreams happen during REM sleep. Each cycle through these stages takes about 90 minutes.\n\nScientists are still studying why sleep is needed. During sleep the body repairs tissues, supports the immune system, and restores the brain's energy supply. After a poor night, people may struggle to focus, remember, or control their mood. Babies need much more sleep than older children and adults. A newborn sleeps about 18 hours a day, and a one-year-old sleeps about 14 hours. Dream research is also ongoing: scientists have many theories, but they still debate what dreams are for.",
+  "facts": [
+    "Your brain stays active while you sleep.",
+    "Deep sleep helps your body grow and heal.",
+    "Most dreams happen during REM sleep."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Kinds",
+      "value": "Non-REM and REM"
+    },
+    {
+      "label": "Dream time",
+      "value": "Mostly in REM sleep"
+    },
+    {
+      "label": "Sleep cycle",
+      "value": "About 90 minutes"
+    },
+    {
+      "label": "Newborn sleep",
+      "value": "About 18 hours a day"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "REM sleep",
+      "meaning": "REM sleep is a stage of sleep when your eyes move quickly and most dreams happen."
+    }
+  ],
+  "mystery": "Why do we dream? Scientists have many ideas, but they still do not know if dreams help the brain or just happen during sleep.",
+  "quiz": [
+    {
+      "prompt": "What does REM stand for?",
+      "choices": [
+        "Rapid eye movement",
+        "Resting every morning",
+        "Ready every moment"
+      ],
+      "answer": 0,
+      "because": "REM stands for rapid eye movement."
+    },
+    {
+      "prompt": "Which kind of sleep helps your body grow and heal?",
+      "choices": [
+        "Deep non-REM sleep",
+        "Quick REM sleep",
+        "A short daytime nap"
+      ],
+      "answer": 0,
+      "because": "Deep non-REM sleep helps your body grow and heal."
+    },
+    {
+      "prompt": "About how long is one sleep cycle?",
+      "choices": [
+        "About 10 minutes",
+        "About 90 minutes",
+        "About 9 hours"
+      ],
+      "answer": 1,
+      "because": "Each round through the stages takes about 90 minutes."
+    }
+  ],
+  "size_it_up": "A newborn baby sleeps about 18 hours a day, which is three quarters of the day.",
+  "weird_but_true": "People tend to remember only the last two dreams from a night.",
+  "more_photos": [
+    {
+      "file": "sleep-and-dreams-2.webp",
+      "alt": "A black and white cat sleeps with its head resting on a bed",
+      "caption": "Many animals sleep too, like this cat"
+    },
+    {
+      "file": "sleep-and-dreams-3.webp",
+      "alt": "A cat and a dog sleep side by side on a blanket",
+      "caption": "A cat and a dog nap side by side"
+    }
+  ]
+}

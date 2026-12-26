@@ -105,6 +105,9 @@ const PREFERRED_FILES = {
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
+  'how-memory-works': 'Anatomical model of human brain, Wellcome L0010008.jpg',
+  'sleep-and-dreams': 'Door open; empty bed with pillow and side pillow 01.jpg',
+  blood: 'Humanrbc1000x.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -112,6 +115,8 @@ const EXTRA_QUERIES = {
   'giant-squid': ['Giant squid model museum'],
   'pangolin': ['Philippine Pangolins'],
   'jumping-spider': ['Maratus volans'],
+  'how-memory-works': ['anatomical model human brain Wellcome', 'brain model museum'],
+  'sleep-and-dreams': ['bedroom bed pillow', 'sleeping cat bed'],
 };
 
 /** Files that look like photos at a glance but are hand-drawn or off-topic. */
@@ -1614,6 +1619,42 @@ const EXTRA_PICKS = {
       fileTitle: 'Hibiscus Pollen 05.jpg',
       alt: 'A pale pink hibiscus flower with yellow pollen in its center',
       caption: 'Pollen dust from flowers makes some people sneeze',
+    },
+  ],
+  'how-memory-works': [
+    {
+      fileTitle: 'Human brain 01.jpg',
+      alt: 'A teaching model of a human brain in a museum',
+      caption: 'A brain model on display in a museum',
+    },
+    {
+      fileTitle: 'Human brain 02.jpg',
+      alt: 'A pink model of a human brain sits on a white base',
+      caption: 'A brain model on a white stand',
+    },
+  ],
+  'sleep-and-dreams': [
+    {
+      fileTitle: 'Sleeping cat named Kimchi.jpg',
+      alt: 'A black and white cat sleeps with its head resting on a bed',
+      caption: 'Many animals sleep too, like this cat',
+    },
+    {
+      fileTitle: 'December 2008 sleeping cat and dog.jpg',
+      alt: 'A cat and a dog sleep side by side on a blanket',
+      caption: 'A cat and a dog nap side by side',
+    },
+  ],
+  blood: [
+    {
+      fileTitle: 'DHM image of human red blood cells.jpg',
+      alt: 'A microscope image shows many bright red blood cells on black',
+      caption: 'Red blood cells seen up close',
+    },
+    {
+      fileTitle: 'Electron microscopy of surface of red blood corpuscle. Photograph taken March 11, 1965. John H. Lawrence Collection-4851. (Photograph by- Unknown) - DPLA - d106dcb1bfd486d353321e358f67db49.jpg',
+      alt: 'An electron microscope image shows the bumpy surface of a red blood cell',
+      caption: 'A close look at one red blood cell',
     },
   ],
 };

@@ -2402,5 +2402,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_Pollen_05.jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-memory-works.webp",
+    "article": "how-memory-works",
+    "title": "Anatomical model of human brain, Wellcome L0010008.jpg",
+    "author": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anatomical_model_of_human_brain,_Wellcome_L0010008.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sleep-and-dreams.webp",
+    "article": "sleep-and-dreams",
+    "title": "Door open; empty bed with pillow and side pillow 01.jpg",
+    "author": "Afifa Afrin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Door_open;_empty_bed_with_pillow_and_side_pillow_01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/blood.webp",
+    "article": "blood",
+    "title": "Humanrbc1000x.jpg",
+    "author": "John Alan Elson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Humanrbc1000x.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-memory-works-2.webp",
+    "article": "how-memory-works",
+    "title": "Human brain 01.jpg",
+    "author": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_brain_01.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-memory-works-3.webp",
+    "article": "how-memory-works",
+    "title": "Human brain 02.jpg",
+    "author": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_brain_02.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sleep-and-dreams-2.webp",
+    "article": "sleep-and-dreams",
+    "title": "Sleeping cat named Kimchi.jpg",
+    "author": "Lisa",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sleeping_cat_named_Kimchi.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sleep-and-dreams-3.webp",
+    "article": "sleep-and-dreams",
+    "title": "December 2008 sleeping cat and dog.jpg",
+    "author": "BlackKitten",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:December_2008_sleeping_cat_and_dog.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/blood-2.webp",
+    "article": "blood",
+    "title": "DHM image of human red blood cells.jpg",
+    "author": "Egelberg ( talk )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DHM_image_of_human_red_blood_cells.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/blood-3.webp",
+    "article": "blood",
+    "title": "Electron microscopy of surface of red blood corpuscle. Photograph taken March 11, 1965. John H. Lawrence Collection-4851. (Photograph by- Unknown) - DPLA - d106dcb1bfd486d353321e358f67db49.jpg",
+    "author": "Department of Energy. Lawrence Berkeley National Laboratory. Public Affairs Department. Strategic Resources Office. Photography Services. 2012",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Electron_microscopy_of_surface_of_red_blood_corpuscle._Photograph_taken_March_11,_1965._John_H._Lawrence_Collection-4851._(Photograph_by-_Unknown)_-_DPLA_-_d106dcb1bfd486d353321e358f67db49.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]
