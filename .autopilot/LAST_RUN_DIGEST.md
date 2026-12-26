@@ -1,34 +1,16 @@
-# WonderBook Last Run Digest — Run #452
-- **Timestamp (UTC):** 2026-12-26T17:54:33.259Z
-- **Outcome:** `main` | **Duration:** 1270s | **Exit:** 0
-- **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
-- **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
+# WonderBook Last Run Digest — Run #453
+- **Timestamp (UTC):** 2026-12-26T18:01:38.062Z
+- **Outcome:** `no-op` | **Duration:** 2s | **Exit:** 1
+- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
+- **Review:** OFF | **Build:** skip | **Smoke E2E:** skip
 
 ## Changed Files
 ```
 M .autopilot/state.json
- M CONTEXT.md
- M TASKS.md
- M content/manifest.json
- M content/review/starter-photos.html
- M content/shipped-ids.json
- M public/media/articles/attribution.json
- M public/packs/starter/articles.json
- M public/packs/starter/index.json
- M public/packs/starter/search-explorer.json
- M public/packs/starter/search-scholar.json
- M scripts/pick-starter-photos.mjs
-?? public/media/articles/quicksand-2-thumb.webp
-?? public/media/articles/quicksand-2.webp
-?? public/media/articles/quicksand-3-thumb.webp
-?? public/media/articles/quicksand-3.webp
-?? public/media/articles/quicksand-thumb.webp
-?? public/media/articles/quicksand.webp
-?? public/media/articles/rogue-waves-2-thumb.webp
-?? public/media/articles/rogue-waves-2.webp
-?? public/media/articles/rogue-waves-3-thumb.webp
-?? public/media/articles/rogue-waves-3.webp
-?? public/media/articles/rogue-waves-thumb.webp
-?? public/media/articles/rogue-waves.webp
-?? public/media/articles/salt-flats-2-thumb.webp
+```
+
+## OpenCode Signal / Error Tail
+```
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+> build · deepseek-v4.1-flash-free
 ```
