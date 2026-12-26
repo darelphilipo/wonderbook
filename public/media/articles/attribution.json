@@ -2875,5 +2875,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hair-and-nails.webp",
+    "article": "hair-and-nails",
+    "title": "Blackhair10.jpg",
+    "author": "Tharish",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blackhair10.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 62), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hair-and-nails-2.webp",
+    "article": "hair-and-nails",
+    "title": "CSIRO ScienceImage 8115 Human hair and Merino wool fibre.jpg",
+    "author": "division, CSIRO",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_8115_Human_hair_and_Merino_wool_fibre.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/hair-and-nails-3.webp",
+    "article": "hair-and-nails",
+    "title": "Fingernails2.jpg",
+    "author": "Kommissar",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Fingernails2.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

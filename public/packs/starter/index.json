@@ -2659,6 +2659,36 @@
       ],
       "photoAlt": "A clear glass test tube holds pale clumps of DNA in liquid",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "hair-and-nails",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Hair and Nails",
+      "hook": "Why do you have hair on your head and nails on your fingers?",
+      "related_ids": [
+        "skin",
+        "teeth",
+        "fingerprints",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "hair",
+        "nails",
+        "keratin",
+        "follicles",
+        "melanin",
+        "fingernails",
+        "toenails"
+      ],
+      "photoAlt": "A close-up shows shiny black hair strands crossing in many directions",
+      "photoFocus": "50% 50%"
     }
   ]
 }

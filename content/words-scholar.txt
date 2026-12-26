@@ -1,6 +1,7 @@
 actin
 ahu
 ampullae
+anagen
 appendicular
 australis
 azhdarchid
@@ -9,6 +10,7 @@ bioluminescence
 borealis
 bottlenose
 brainstem
+catagen
 ceratopsid
 countershading
 cupula
@@ -21,6 +23,7 @@ elastin
 electrolocation
 electroreceptor
 elektron
+eumelanin
 fatalis
 filiform
 gokenin
@@ -33,6 +36,7 @@ keratinocytes
 knarr
 lawsoni
 luciferase
+lunula
 magniventris
 malleus
 maniraptoran
@@ -53,6 +57,7 @@ osteoclast
 osteon
 otoliths
 photic
+pheomelanin
 photophore
 pinna
 polearm
@@ -68,6 +73,7 @@ spearer
 stadion
 stapes
 superpod
+telogen
 thermoelectric
 utricle
 vestibular

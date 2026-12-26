@@ -10692,6 +10692,128 @@
           "caption": "Francis Crick drew the DNA helix by hand"
         }
       ]
+    },
+    {
+      "id": "hair-and-nails",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Hair and Nails",
+      "hook": "Why do you have hair on your head and nails on your fingers?",
+      "habitat": "On your skin, from head to toe",
+      "chunk_headings": [
+        "Hair and keratin",
+        "Colors and curls",
+        "Built for touch"
+      ],
+      "body": "Hair and nails are made from a strong protein called keratin. Hair grows from tiny pockets in your skin called follicles. Most hair grows on your head. Each strand starts under the skin and pushes out as it grows.\n\nHair comes in many colors and shapes. Special cells add a pigment called melanin. More melanin makes hair darker. Straight hair has a round strand, while curly hair has a flatter strand. You have about 90,000 to 130,000 hairs on your head.\n\nNails are hard plates on your fingers and toes. They are made of keratin too. A fingernail protects the soft fingertip below it. It also presses back when you touch things, which helps you feel small details. Nails keep growing, so you need to cut them.",
+      "scholarBody": "Hair is a slender fiber made mostly of the protein keratin. It grows from a tiny organ in the dermis called a hair follicle. At the base of the follicle, living cells divide and build the hair shaft. The shaft above the skin is no longer alive. Its outer layer, the cuticle, is made of flat cells that overlap like roof shingles. Inside, the cortex holds bundles of keratin and grains of melanin pigment. A person usually has between 90,000 and 130,000 hairs on the scalp, and about 100 to 150 fall out each day.\n\nHair color comes from melanin made inside the follicle. There are two main kinds of melanin. Eumelanin makes hair brown or black, while pheomelanin helps make it red. Blond hair has very little pigment. Hair grows in a cycle with three phases called anagen, catagen and telogen. Each hair follows its own schedule, so hairs do not all grow at once. Scalp hair grows about 1 centimeter per month on average. Straight hair has a round shaft, while curly hair tends to have a flatter shaft.\n\nNails are hard plates of keratin at the tips of the fingers and toes. They grow from living cells in the nail matrix, which sits near the root under the skin. As new cells form, older cells flatten, harden and pack together to build the nail plate. The nail plate has no nerves, so cutting it does not hurt. Its pink color comes from tiny blood vessels in the nail bed beneath it. The pale half-moon at the base is called the lunula. Nails protect the fingertip and press against objects to help you grip and feel small details. Fingernails grow about 3.5 millimeters per month, while toenails grow about 1.6 millimeters per month. A full fingernail takes about 3 to 6 months to regrow, and a toenail takes 12 to 18 months.",
+      "facts": [
+        "Hair and nails are both made from a strong protein called keratin.",
+        "Hair grows from tiny pockets in the skin called follicles.",
+        "Nails protect your fingertips and help you feel small details."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Made of",
+          "value": "Keratin, a strong protein"
+        },
+        {
+          "label": "Head hairs",
+          "value": "About 90,000 to 130,000"
+        },
+        {
+          "label": "Hair color",
+          "value": "Set by melanin pigment"
+        },
+        {
+          "label": "Nail growth",
+          "value": "Fingernails grow faster than toenails"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Keratin",
+          "meaning": "Keratin is the strong protein that makes up hair and nails."
+        },
+        {
+          "word": "Follicle",
+          "meaning": "A follicle is a tiny pocket in the skin where a hair grows."
+        },
+        {
+          "word": "Melanin",
+          "meaning": "Melanin is the pigment that gives hair its color."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What protein makes up hair and nails?",
+          "choices": [
+            "Keratin",
+            "Melanin",
+            "Calcium"
+          ],
+          "answer": 0,
+          "because": "Hair and nails are made from a strong protein called keratin."
+        },
+        {
+          "prompt": "What gives hair its color?",
+          "choices": [
+            "Keratin",
+            "Melanin",
+            "Water"
+          ],
+          "answer": 1,
+          "because": "Special cells add a pigment called melanin, which gives hair its color."
+        },
+        {
+          "prompt": "What do fingernails do for your fingertips?",
+          "choices": [
+            "They help you hear sounds",
+            "They make your blood cells",
+            "They protect and help you feel"
+          ],
+          "answer": 2,
+          "because": "A fingernail protects the fingertip and helps you feel small details."
+        }
+      ],
+      "mystery": "Scientists still debate what body hair does for people. Some think it once helped early humans stay cool by sweating as they walked and ran in hot places.",
+      "size_it_up": "Fingernails grow about 3.5 millimeters a month, more than twice as fast as toenails.",
+      "weird_but_true": "You lose about 100 to 150 hairs every day, and most of them grow back.",
+      "related_ids": [
+        "skin",
+        "teeth",
+        "fingerprints",
+        "cats"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "senses",
+        "super-powers"
+      ],
+      "search_words": [
+        "hair",
+        "nails",
+        "keratin",
+        "follicles",
+        "melanin",
+        "fingernails",
+        "toenails"
+      ],
+      "photoAlt": "A close-up shows shiny black hair strands crossing in many directions",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "hair-and-nails-2.webp",
+          "alt": "A microscope photo shows a thick human hair below a thin wool fiber",
+          "caption": "A human hair (bottom) is much thicker than wool"
+        },
+        {
+          "file": "hair-and-nails-3.webp",
+          "alt": "A hand shows four short natural fingernails against a dark background",
+          "caption": "Short natural fingernails on a hand"
+        }
+      ]
     }
   ]
 }

@@ -2659,6 +2659,34 @@
         "skin",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "hair-and-nails",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Hair and Nails",
+      "en_wiki": "Human hair",
+      "simple_wiki": "Hair",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "human hair electron microscope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "skin",
+        "teeth",
+        "fingerprints",
+        "cats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain hair and nails as keratin structures: how hair grows from follicles, why hair has color, how nails grow and protect fingertips, without medical conditions, body change topics or close-up faces. Use close-up hair and nail photos with no face, or microscope images.",
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "senses",
+        "super-powers"
+      ]
     }
   ],
   "planned_expansion_packs": [

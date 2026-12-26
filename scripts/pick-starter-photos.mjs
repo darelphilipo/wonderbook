@@ -122,6 +122,7 @@ const PREFERRED_FILES = {
   reflexes: 'Airmen perform flight medicine exams 120502-F-YG608-016.jpg',
   fingerprints: 'Fingerprint detail on male finger in Třebíč, Třebíč District.jpg',
   dna: 'Estrazione DNA (cropped).jpg',
+  'hair-and-nails': 'Blackhair10.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1811,6 +1812,18 @@ export const EXTRA_PICKS = {
       fileTitle: 'Maclyn McCarty with Francis Crick and James D Watson - 10.1371 journal.pbio.0030341.g001-O.jpg',
       alt: 'Three scientists stand together beside a model of the DNA double helix',
       caption: 'McCarty, Crick and Watson with a DNA model',
+    },
+  ],
+  'hair-and-nails': [
+    {
+      fileTitle: 'CSIRO ScienceImage 8115 Human hair and Merino wool fibre.jpg',
+      alt: 'A microscope photo shows a thick human hair below a thin wool fiber',
+      caption: 'A human hair (bottom) is much thicker than wool',
+    },
+    {
+      fileTitle: 'Fingernails2.jpg',
+      alt: 'A hand shows four short natural fingernails against a dark background',
+      caption: 'Short natural fingernails on a hand',
     },
   ],
 };
