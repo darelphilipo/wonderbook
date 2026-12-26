@@ -1,6 +1,8 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   DISCOVERY_ROTATION,
+  spreadShelves,
+  titleHasWord,
   EXPLORE_CATEGORIES,
   READER_RELATED_COUNT,
   STARTER_ARTICLES,
@@ -1374,6 +1376,21 @@ test.describe('WonderBook explore feature', () => {
       );
     }
 
+    // Shelves of very different sizes are spread out, also over the last days.
+    const uneven = Object.entries({ a: 21, b: 17, c: 16, d: 15, e: 40 }).flatMap(
+      ([category, count]) =>
+        Array.from({ length: count }, (_, index) => ({ category, index })),
+    );
+    const spread = spreadShelves(uneven);
+    expect(new Set(spread).size).toBe(uneven.length);
+    spread.forEach((story, index) => {
+      expect(story.category, `spread day ${index + 1}`).not.toBe(
+        spread[(index + 1) % spread.length].category,
+      );
+    });
+    expect(spreadShelves(uneven.slice(0, 3))).toHaveLength(3);
+    expect(spreadShelves([])).toEqual([]);
+
     // The banner and the overlay both show today's pick, and Back closes it.
     const discovery = todaysDiscovery();
     await page.goto('/');
@@ -2206,6 +2223,12 @@ test.describe('WonderBook explore feature', () => {
       animalIds.length,
     );
     expect(animalLead.every((value) => value === 'animals')).toBe(true);
+
+    // A story named with the shelf word leads that shelf: `earth` must find
+    // Planet Earth before 29 Wild Earth stories once that shelf opens.
+    expect(titleHasWord({ title: 'Planet Earth' }, 'earth')).toBe(true);
+    expect(titleHasWord({ title: 'Earthquakes' }, 'earth')).toBe(false);
+    expect(titleHasWord({ title: 'Beating Heart' }, 'eart')).toBe(false);
 
     // Extra search words a kid might type find the story even when the words
     // are not in the title.

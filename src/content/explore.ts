@@ -356,16 +356,62 @@ export type DiscoveryPick = {
   photoAlt: string;
 };
 
-/** Every bundled Discovery pick: one story from each shelf in turn. */
-const DISCOVERY_ORDER = interleaveShelves(STARTER_ARTICLES);
-if (
-  DISCOVERY_ORDER.length > 1 &&
-  DISCOVERY_ORDER[0].category ===
-    DISCOVERY_ORDER[DISCOVERY_ORDER.length - 1].category
-) {
-  // Keep the cycle's last and first days on different shelves too.
-  DISCOVERY_ORDER.push(DISCOVERY_ORDER.shift()!);
+/**
+ * Each shelf's stories spread evenly over the whole cycle, so a big shelf never
+ * fills the last days on its own.
+ */
+export function spreadShelves<T extends { category: string }>(
+  stories: readonly T[],
+): T[] {
+  const queues = new Map<string, T[]>();
+  for (const story of stories) {
+    const queue = queues.get(story.category);
+    if (queue) queue.push(story);
+    else queues.set(story.category, [story]);
+  }
+  const used = new Map<string, number>();
+  const order: T[] = [];
+  while (order.length < stories.length) {
+    const last = order.at(-1)?.category;
+    let pick: T | undefined;
+    let fallback: T | undefined;
+    let earliest = Infinity;
+    for (const [category, queue] of queues) {
+      const done = used.get(category) ?? 0;
+      if (done >= queue.length) continue;
+      if (category === last) {
+        fallback = queue[done];
+        continue;
+      }
+      const due = (done + 0.5) / queue.length;
+      if (due < earliest) {
+        earliest = due;
+        pick = queue[done];
+      }
+    }
+    const next = (pick ?? fallback)!;
+    used.set(next.category, (used.get(next.category) ?? 0) + 1);
+    order.push(next);
+  }
+  // The day after the last story is the first one again, so those two differ too.
+  const end = order.at(-1);
+  if (end && order.length > 2 && end.category === order[0].category) {
+    for (let at = order.length - 2; at > 0; at -= 1) {
+      if (
+        order[at].category !== end.category &&
+        order[at - 1].category !== end.category
+      ) {
+        order.pop();
+        order.splice(at, 0, end);
+        break;
+      }
+    }
+  }
+  return order;
 }
+
+/** Every bundled Discovery pick, one shelf after another. */
+const DISCOVERY_ORDER = spreadShelves(STARTER_ARTICLES);
 
 export const DISCOVERY_ROTATION: DiscoveryPick[] = DISCOVERY_ORDER.map(
   (article) => ({
@@ -603,6 +649,14 @@ function shelfForQuery(needle: string): ExploreCategory | null {
   return null;
 }
 
+/** `earth` is a word in Planet Earth, but `eart` or `hear` is not. */
+export function titleHasWord(
+  article: Pick<StoryIndexEntry, 'title'>,
+  needle: string,
+): boolean {
+  return article.title.toLowerCase().split(/[^a-z0-9]+/).includes(needle);
+}
+
 export type MatchedArticle = {
   article: StoryIndexEntry;
   /** MiniSearch fields that matched, or empty for shelf/filter-only cards. */
@@ -654,8 +708,14 @@ export function filterArticleMatches({
   const shelf = shelfForQuery(needle);
   const ordered = shelf
     ? [
+        // `earth` finds Planet Earth before the whole Wild Earth shelf.
+        ...ranked.filter(
+          (article) => article.category !== shelf && titleHasWord(article, needle),
+        ),
         ...STARTER_ARTICLES.filter((article) => article.category === shelf),
-        ...ranked.filter((article) => article.category !== shelf),
+        ...ranked.filter(
+          (article) => article.category !== shelf && !titleHasWord(article, needle),
+        ),
       ]
     : ranked;
 

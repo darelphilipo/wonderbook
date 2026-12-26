@@ -5,6 +5,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -32,7 +33,6 @@ import {
   drawStroke,
   addToPage,
   makeThumbnail,
-  pixelRatio,
   preloadPagePictures,
   SKETCH_INK,
   stampAtPoint,
@@ -40,6 +40,11 @@ import {
   type Point,
   type Stroke,
 } from './notebookCanvas';
+import {
+  clearLiveInk,
+  extendLiveInk,
+  startLiveInk,
+} from './notebookLiveInk';
 
 /** Wait until the finger lifts and pauses before writing the page. */
 const SAVE_DELAY_MS = 350;
@@ -47,51 +52,6 @@ const SAVE_DELAY_MS = 350;
 const ERASER_WIDTH = 26;
 
 type SaveState = NotebookSaveState;
-
-type LiveBase = {
-  canvas: HTMLCanvasElement;
-  image: ImageData;
-};
-
-/** T-INK1: put the page pixels back under a live draft stroke. */
-function restoreLiveBase(
-  ctx: CanvasRenderingContext2D,
-  base: LiveBase | null,
-  draft: Stroke,
-  width: number,
-  height: number,
-): void {
-  const canvas = ctx.canvas;
-  if (
-    !base ||
-    base.canvas !== canvas ||
-    base.image.width !== canvas.width ||
-    base.image.height !== canvas.height
-  ) {
-    return;
-  }
-  const ratio = pixelRatio();
-  const pad = Math.ceil((draft.width / 2 + 2) * ratio);
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const point of draft.points) {
-    const px = point.x * width * ratio;
-    const py = point.y * height * ratio;
-    if (px < minX) minX = px;
-    if (px > maxX) maxX = px;
-    if (py < minY) minY = py;
-    if (py > maxY) maxY = py;
-  }
-  const sx = Math.max(0, Math.floor(minX - pad));
-  const sy = Math.max(0, Math.floor(minY - pad));
-  const ex = Math.min(canvas.width, Math.ceil(maxX + pad));
-  const ey = Math.min(canvas.height, Math.ceil(maxY + pad));
-  if (ex > sx && ey > sy) {
-    ctx.putImageData(base.image, 0, 0, sx, sy, ex - sx, ey - sy);
-  }
-}
 
 /** T-FIX47: a blocked or full storage is never shown as saved. */
 function saveStateForWrite(result: WriteResult): SaveState {
@@ -142,7 +102,9 @@ export function FieldNotebook({
   const lastBrushRef = useRef<'thin' | 'medium' | 'thick'>('medium');
   const draftRef = useRef<Stroke | null>(null);
   /** T-INK1: page pixels under the live stroke, so smooth redraws never double. */
-  const liveBaseRef = useRef<LiveBase | null>(null);
+  const liveInkRef = useRef<HTMLCanvasElement | null>(null);
+  /** The one finger or pen that is drawing. Others are ignored until it lifts. */
+  const drawingPointerRef = useRef<{ id: number; type: string } | null>(null);
   const firstSaveRef = useRef(true);
   const pageRef = useRef(page);
   pageRef.current = page;
@@ -292,11 +254,38 @@ export function FieldNotebook({
     };
   };
 
+  /** Save the line being drawn, painted once with the same curve. */
+  const commitDraft = () => {
+    onDrawingChange?.(false);
+    const draft = draftRef.current;
+    const live = liveInkRef.current;
+    draftRef.current = null;
+    liveInkRef.current = null;
+    drawingPointerRef.current = null;
+    if (!draft) return;
+    if (live) {
+      drawLive((ctx) => {
+        clearLiveInk(ctx, live, draft, size.width, size.height);
+      });
+    }
+    setRedoStack([]);
+    setPage((prev) => addToPage(prev, draft, size.width, size.height));
+  };
+
   const handlePointerDown = (
     event: ReactPointerEvent<HTMLCanvasElement>,
   ) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (size.width === 0 || size.height === 0) return;
+
+    // A palm or a second finger never joins or cuts off the line being drawn.
+    // A new first touch means the old one ended without telling us.
+    const drawing = drawingPointerRef.current;
+    if (drawing && drawing.id !== event.pointerId) {
+      if (!event.isPrimary || drawing.type !== event.pointerType) return;
+    }
+    // Paint that line now, before the new one copies the page under it.
+    if (draftRef.current) flushSync(commitDraft);
 
     const point = pointFromEvent(event);
     if (tool === 'fill') {
@@ -337,18 +326,8 @@ export function FieldNotebook({
       // Older WebViews may skip capture; drawing still follows pointer moves.
     }
 
-    liveBaseRef.current = null;
-    const ctx = canvas.getContext('2d');
-    if (ctx && canvas.width > 0 && canvas.height > 0) {
-      try {
-        liveBaseRef.current = {
-          canvas,
-          image: ctx.getImageData(0, 0, canvas.width, canvas.height),
-        };
-      } catch {
-        // A blocked canvas read still draws live ink without the snapshot.
-      }
-    }
+    liveInkRef.current = startLiveInk(canvas);
+    drawingPointerRef.current = { id: event.pointerId, type: event.pointerType };
 
     const stroke: Stroke = {
       ...activeStroke(),
@@ -374,7 +353,7 @@ export function FieldNotebook({
     event: ReactPointerEvent<HTMLCanvasElement>,
   ) => {
     const draft = draftRef.current;
-    if (!draft) return;
+    if (!draft || event.pointerId !== drawingPointerRef.current?.id) return;
     const next = pointFromEvent(event);
     const prev = draft.points[draft.points.length - 1];
     if (
@@ -386,37 +365,28 @@ export function FieldNotebook({
     }
     draft.points.push(next);
 
-    // T-INK1: restore just the touched area, then draw the whole draft with
-    // the same smooth curve the saved page uses so the line never jumps.
     drawLive((ctx) => {
-      restoreLiveBase(ctx, liveBaseRef.current, draft, size.width, size.height);
-      drawStroke(ctx, size.width, size.height, draft, page.paper);
+      extendLiveInk(
+        ctx,
+        liveInkRef.current,
+        draft,
+        size.width,
+        size.height,
+        page.paper,
+      );
     });
   };
 
   const finishStroke = (
     event: ReactPointerEvent<HTMLCanvasElement>,
   ) => {
-    onDrawingChange?.(false);
-    const draft = draftRef.current;
-    if (!draft) return;
-    draftRef.current = null;
-    const base = liveBaseRef.current;
-    liveBaseRef.current = null;
+    if (event.pointerId !== drawingPointerRef.current?.id) return;
     try {
       event.currentTarget.releasePointerCapture(event.pointerId);
     } catch {
       // Capture was never taken; nothing to release.
     }
-    // T-INK1: clear the live preview, then the committed stroke is painted
-    // once with the same curve and no jump on lift.
-    if (base) {
-      drawLive((ctx) => {
-        restoreLiveBase(ctx, base, draft, size.width, size.height);
-      });
-    }
-    setRedoStack([]);
-    setPage((prev) => addToPage(prev, draft, size.width, size.height));
+    commitDraft();
   };
 
   const pickColor = (value: string) => {

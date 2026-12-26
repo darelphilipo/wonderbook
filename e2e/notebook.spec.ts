@@ -2961,6 +2961,65 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect('smooth' in stored.strokes[0]).toBe(false);
   });
 
+  test('a palm or second finger never joins, cuts or loses the line being drawn', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-strokes]');
+    const savedDraft = () =>
+      page.evaluate(() =>
+        JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
+      );
+    const touch = (type: string, x: number, y: number, id: number) =>
+      page.locator('[data-notebook-canvas]').evaluate(
+        (node, event) => {
+          const box = node.getBoundingClientRect();
+          node.dispatchEvent(
+            new PointerEvent(event.type, {
+              bubbles: true,
+              pointerId: event.id,
+              pointerType: 'touch',
+              isPrimary: event.id !== 2,
+              clientX: box.left + box.width * event.x,
+              clientY: box.top + box.height * event.y,
+            }),
+          );
+        },
+        { type, x, y, id },
+      );
+    await touch('pointerdown', 0.1, 0.2, 1);
+    await touch('pointermove', 0.3, 0.2, 1);
+    await touch('pointerdown', 0.9, 0.9, 2);
+    await touch('pointermove', 0.8, 0.9, 2);
+    await touch('pointermove', 0.6, 0.2, 1);
+    await touch('pointerup', 0.8, 0.9, 2);
+    await touch('pointermove', 0.7, 0.2, 1);
+    await touch('pointerup', 0.7, 0.2, 1);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect.poll(async () => (await savedDraft())?.strokes[0]?.points.length).toBe(4);
+    const draft = await savedDraft();
+    expect(draft.strokes[0].points.every((point: { y: number }) => point.y < 0.25)).toBe(true);
+    expect(isCreamPaper(await pixelAt(page, 0.8, 0.9))).toBe(true);
+
+    // A lift that never arrives keeps that line, and the next touch draws.
+    await touch('pointerdown', 0.1, 0.5, 3);
+    await touch('pointermove', 0.7, 0.5, 3);
+    await touch('pointerdown', 0.4, 0.3, 4);
+    await touch('pointermove', 0.4, 0.8, 4);
+    await touch('pointerup', 0.4, 0.8, 4);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    const drawn = await canvasSignature(page);
+    expect(isCreamPaper(await pixelAt(page, 0.2, 0.5))).toBe(false);
+    await waitForSaved(page);
+    await reloadSettled(page);
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '3');
+    await expect.poll(() => canvasSignature(page)).toBe(drawn);
+  });
+
   test('T-INK1: a closed circle with few points fills only inside after reload', async ({
     page,
   }) => {
@@ -3000,7 +3059,14 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         node.dispatchEvent(new PointerEvent('pointermove', event));
       }
     }, points.map(pointerAt));
-    const livePicture = await canvasSignature(page);
+    // Keep the live line, to compare it with the saved one after the lift.
+    await canvas.evaluate((node) => {
+      const live = node as HTMLCanvasElement;
+      const { data } = live
+        .getContext('2d')!
+        .getImageData(0, 0, live.width, live.height);
+      (window as unknown as { liveInk: Uint8ClampedArray }).liveInk = data;
+    });
     await page.evaluate((event) => {
       const node = document.querySelector(
         '[data-notebook-canvas]',
@@ -3008,7 +3074,34 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       node?.dispatchEvent(new PointerEvent('pointerup', event));
     }, pointerAt(points[points.length - 1]));
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
-    expect(await canvasSignature(page)).toBe(livePicture);
+    // Nothing may move on lift: a pixel can differ only on the soft edge of the
+    // line, where ink and paper are both within one pixel.
+    const moved = await canvas.evaluate((node) => {
+      const saved = node as HTMLCanvasElement;
+      const { width, height } = saved;
+      const { data } = saved.getContext('2d')!.getImageData(0, 0, width, height);
+      const live = (window as unknown as { liveInk: Uint8ClampedArray }).liveInk;
+      if (live.length !== data.length) return -1;
+      let count = 0;
+      for (let y = 1; y < height - 1; y += 1) {
+        for (let x = 1; x < width - 1; x += 1) {
+          const at = (y * width + x) * 4;
+          if (Math.abs(data[at] - live[at]) < 3) continue;
+          let low = 255;
+          let high = 0;
+          for (let dy = -1; dy <= 1; dy += 1) {
+            for (let dx = -1; dx <= 1; dx += 1) {
+              const near = data[at + (dy * width + dx) * 4];
+              low = Math.min(low, near);
+              high = Math.max(high, near);
+            }
+          }
+          if (high - low < 100) count += 1;
+        }
+      }
+      return count;
+    });
+    expect(moved).toBe(0);
     await waitForSaved(page);
     const stored = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
