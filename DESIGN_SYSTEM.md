@@ -119,7 +119,7 @@
 - **Header Spans the Top:** The walnut header runs the full width, above the left navigation rail.
 - **Check a Real Tablet:** Also look at 1200x680 sideways and 750x1130 upright, both with a 36px status bar (the owner's tablet), and turn the screen while the page is open. All drawing tools fit sideways without scrolling. Nothing is cut, stretched or lost after a turn.
 - **Header Buttons Stay Inside:** Header buttons end above the brass line, with a 2px lip and no soft shadow, so nothing hangs over the page.
-- **The Photo Wins:** In the photo viewer the whole photo is always visible above its caption. On tablets the arrows sit at the two ends of the caption, so the strip stays short.
+- **The Photo Wins:** In the photo viewer the whole photo is always visible above its caption. On tablets the arrows sit at the two ends of the caption, so the strip stays short. The arrows are pinned from the bottom, so they never move when a caption or credit changes length.
 - **Check Three Sizes:** Every UI change is looked at on a small phone (360x740), a phone (390x844) and a tablet (1024x768) before it ships. Many Android phones are 360px wide, and a larger display size in Android settings makes them narrower still, so nothing may overlap or be cut at 345px either. Do the 360x740 check again with text size set to Extra large in Parents' Corner: labels, titles and search hints still fit, with nothing cut or overlapping. Also check 383x716, the owner's real phone in Chrome: a layout that only just fits at 390px breaks there.
 
 ## 9. Automated Design Checks

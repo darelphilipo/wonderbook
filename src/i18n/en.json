@@ -102,7 +102,8 @@
     "appMessage": "Oops, something went wrong.",
     "appAction": "Back to Explore",
     "storyMessage": "This story could not open.",
-    "partMessage": "This part did not open. Close and open the app again."
+    "partMessage": "This part did not open.",
+    "partAction": "Try again"
   },
   "setup": {
     "eyebrow": "Grown-ups' setup",

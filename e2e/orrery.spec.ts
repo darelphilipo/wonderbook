@@ -6,6 +6,13 @@ import {
 } from '../src/content/orrery';
 import { copy, seedKidMode } from './helpers';
 
+/** Pretend the page already loaded itself again, so the message shows. */
+async function skipReload(page: Page): Promise<void> {
+  await page.addInitScript(() =>
+    window.sessionStorage.setItem('wonderbook.partReload', String(Date.now())),
+  );
+}
+
 const ORRERY_REQUEST_RE = /Orrery|orrery\.ts/;
 
 async function openOrrery(page: Page): Promise<void> {
@@ -660,4 +667,73 @@ test.describe('Solar System Orrery', () => {
     expect(cardLayout.textsFit).toBe(true);
     expect(cardLayout.minFont).toBeGreaterThanOrEqual(14);
   });
+});
+
+test.describe('A screen whose file does not load', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('an old web page loads itself again once, then the tab opens', async ({
+    page,
+  }) => {
+    await page.route('**/src/components/SoundLab.tsx*', (route) => route.abort(), {
+      times: 1,
+    });
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    const soundTab = page.locator('[data-tab="sounds"]');
+    const again = page.waitForEvent('load');
+    await soundTab.click();
+    await again;
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await soundTab.click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+    await expect(page.locator('[data-error-part]')).toHaveCount(0);
+  });
+
+  test('a tab that stays broken says so with a Try again button', async ({ page }) => {
+    await skipReload(page);
+    await page.route('**/src/components/SoundLab.tsx*', (route) => route.abort());
+    await page.goto('/');
+    await page.locator('[data-tab="sounds"]').click();
+    await expect(page.locator('[data-error-part]')).toHaveText(
+      copy.error.partMessage,
+    );
+    const button = page.locator('[data-error-action="part"]');
+    await expect(button).toBeInViewport({ ratio: 1 });
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  });
+
+  for (const part of ['Orrery', 'MyTrophies']) {
+    test(`${part} shows its message over the page and Back closes it`, async ({
+      page,
+    }) => {
+      await skipReload(page);
+      await page.route(`**/src/components/${part}.tsx*`, (route) => route.abort());
+      await page.goto('/');
+      const opener = page.locator(
+        part === 'Orrery' ? '[data-orrery-open]' : '[data-trophies-trigger]',
+      );
+      if (part === 'Orrery') {
+        await page.locator('.shelf-cat[data-category="space"]').click();
+      }
+      await opener.click();
+      const sheet = page.getByRole('dialog', { name: copy.error.partMessage });
+      await expect(sheet).toBeInViewport({ ratio: 1 });
+      const button = sheet.locator('[data-error-action="part"]');
+      await expect(button).toBeVisible();
+      const close = (await sheet.locator('[data-overlay-close]').boundingBox())!;
+      const words = (await sheet.locator('[data-error-part]').boundingBox())!;
+      expect(words.y).toBeGreaterThanOrEqual(close.y + close.height);
+      await page.goBack();
+      await expect(sheet).toHaveCount(0);
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+      // The same button answers every tap, not only the first one.
+      await opener.click();
+      await expect(sheet).toBeVisible();
+      await sheet.locator('[data-overlay-close]').click();
+      await expect(sheet).toHaveCount(0);
+    });
+  }
 });

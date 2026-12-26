@@ -1227,3 +1227,22 @@
   min-height: var(--tap);
   margin-top: 4px;
 }
+
+/* One part that did not load: the message with its button under it. */
+.error-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.error-part__text {
+  margin: 0;
+}
+
+/* Over the page, the words and button start below the close X. */
+.overlay__panel > .error-part {
+  padding-top: calc(var(--tap) + 12px);
+}

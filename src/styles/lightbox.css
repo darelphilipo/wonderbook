@@ -94,7 +94,9 @@
 }
 
 .lightbox__caption {
+  display: flex;
   flex: none;
+  flex-direction: column;
   margin: 0;
   padding: 12px calc(16px + var(--wb-safe-right))
     calc(14px + var(--wb-safe-bottom))
@@ -111,14 +113,16 @@
   line-height: 1.35;
 }
 
-/* T-PHOTO1b: one row of photo navigation above the caption when a story has
-   extra photos. Both arrows are 56px round cream buttons, like the close X. */
+/* T-PHOTO1b: one row of photo navigation when a story has extra photos. It is
+   pinned to the bottom, so the arrows stay under the finger when the caption
+   or credit has more lines. Both are 56px round cream buttons, like the X. */
 .lightbox__nav {
   display: flex;
+  order: 1;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-top: 10px;
 }
 
 .lightbox__arrow {
@@ -194,13 +198,14 @@
   }
 
   .lightbox__nav {
+    order: 0;
     justify-content: center;
-    margin-bottom: 2px;
+    margin: 0 0 2px;
   }
 
   .lightbox__arrow {
     position: absolute;
-    top: calc(50% - var(--wb-safe-bottom) / 2 - var(--tap) / 2);
+    bottom: calc(16px + var(--wb-safe-bottom));
   }
 
   .lightbox__arrow[data-lightbox-prev] {

@@ -1,6 +1,5 @@
 import {
   Suspense,
-  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -81,6 +80,7 @@ import {
   loadProfiles,
   type ProfileState,
 } from './storage/profiles';
+import { lazyPart } from './platform/lazyPart';
 import { storageMode } from './storage/sqliteBridge';
 import { isTabReady, type TabId } from './tabs';
 
@@ -90,28 +90,28 @@ const loadFieldNotebook = () =>
   }));
 
 // T9c-4b-1: the Notebook stays out of the main JS file and loads when idle.
-const FieldNotebook = lazy(loadFieldNotebook);
+const FieldNotebook = lazyPart(loadFieldNotebook);
 
 // T7b: the Sound Lab tab loads on its own so it stays out of the main JS file.
 const loadSoundLab = () =>
   import('./components/SoundLab').then((module) => ({
     default: module.SoundLab,
   }));
-const SoundLab = lazy(loadSoundLab);
+const SoundLab = lazyPart(loadSoundLab);
 
 // T8b: the Top 10 tab loads on its own so it stays out of the main JS file.
 const loadTop10 = () =>
   import('./components/Top10').then((module) => ({
     default: module.Top10,
   }));
-const Top10 = lazy(loadTop10);
+const Top10 = lazyPart(loadTop10);
 
 // T10b-2: My Trophies (with the theme picker) loads when the kid opens it.
 const loadMyTrophies = () =>
   import('./components/MyTrophies').then((module) => ({
     default: module.MyTrophies,
   }));
-const MyTrophies = lazy(loadMyTrophies);
+const MyTrophies = lazyPart(loadMyTrophies);
 
 /** How long the root "press Back again" hint stays on screen. */
 const BACK_HINT_MS = 2000;
@@ -694,7 +694,7 @@ export default function App() {
       <TabBar activeTab={tabId} onChange={changeTab} />
 
       {trophiesOpen && (
-        <ErrorBoundary variant="part">
+        <ErrorBoundary variant="sheet" onBack={closeTrophies}>
           <Suspense fallback={null}>
             <MyTrophies
               onClose={closeTrophies}

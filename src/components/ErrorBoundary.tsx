@@ -40,6 +40,30 @@ function AppErrorScreen() {
   );
 }
 
+/** Calm line and a way to try again for one part that did not load. */
+function PartError({ titleId }: { titleId?: string }) {
+  return (
+    <div className="error-part">
+      <p
+        className="overlay__body error-part__text"
+        id={titleId}
+        data-error-part
+        role="alert"
+      >
+        {copy.error.partMessage}
+      </p>
+      <button
+        type="button"
+        className="wb-btn wb-btn--gold error-card__button"
+        data-error-action="part"
+        onClick={() => window.location.reload()}
+      >
+        {copy.error.partAction}
+      </button>
+    </div>
+  );
+}
+
 /** Story reader fallback: normal Back button, live header and tabs around it. */
 function StoryErrorScreen({ onBack }: { onBack: () => void }) {
   return (
@@ -81,7 +105,8 @@ function StoryErrorScreen({ onBack }: { onBack: () => void }) {
 }
 
 type ErrorBoundaryProps = {
-  variant: 'app' | 'story' | 'part';
+  /** `sheet` is a `part` that opens over the page, so its message does too. */
+  variant: 'app' | 'story' | 'part' | 'sheet';
   onBack?: () => void;
   /** Changing this clears a caught story error without remounting children. */
   resetKey?: string;
@@ -128,13 +153,16 @@ export class ErrorBoundary extends Component<
     if (!this.state.hasError) return this.props.children;
     if (this.props.variant === 'app') return <AppErrorScreen />;
     if (this.props.variant === 'part') {
-      return (
-        <p className="overlay__body error-part" data-error-part role="alert">
-          {copy.error.partMessage}
-        </p>
-      );
+      return <PartError />;
     }
     const onBack = this.props.onBack ?? (() => window.location.reload());
+    if (this.props.variant === 'sheet') {
+      return (
+        <Modal labelledBy="part-error-title" onClose={onBack}>
+          <PartError titleId="part-error-title" />
+        </Modal>
+      );
+    }
     return <StoryErrorScreen onBack={onBack} />;
   }
 }

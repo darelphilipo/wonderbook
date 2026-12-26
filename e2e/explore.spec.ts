@@ -7067,6 +7067,22 @@ test.describe('WonderBook explore feature', () => {
     await expect(prev).toHaveAccessibleName(copy.explore.photoPrevious);
     await expect(next).toHaveAccessibleName(copy.explore.photoNext);
 
+    // The arrows stay under the finger however many lines the words need.
+    const arrowTop = async () => Math.round((await next.boundingBox())!.y);
+    const steady = await arrowTop();
+    await credit.evaluate((node) => {
+      node.style.display = 'none';
+    });
+    expect(await arrowTop()).toBe(steady);
+    await credit.evaluate((node) => {
+      node.style.display = '';
+      node.style.minHeight = '80px';
+    });
+    expect(await arrowTop()).toBe(steady);
+    await credit.evaluate((node) => {
+      node.style.minHeight = '';
+    });
+
     // Previous moves to the middle photo with its own caption and credit.
     await prev.click();
     await expect(

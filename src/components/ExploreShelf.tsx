@@ -1,7 +1,6 @@
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import {
   Suspense,
-  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -64,9 +63,10 @@ import {
   restoreExploreScroll,
 } from './explorePlace';
 import { WelcomeCard } from './WelcomeCard';
+import { lazyPart } from '../platform/lazyPart';
 import type { ReadingLevel } from '../storage/preferences';
 
-const LazyOrrery = lazy(() =>
+const LazyOrrery = lazyPart(() =>
   import('./Orrery').then((module) => ({ default: module.Orrery })),
 );
 
@@ -853,7 +853,7 @@ export function ExploreShelf({
         ))}
 
       {orreryOpen && (
-        <ErrorBoundary variant="part" resetKey="orrery">
+        <ErrorBoundary variant="sheet" onBack={() => setOrreryOpen(false)}>
           <Suspense fallback={null}>
             <LazyOrrery onClose={() => setOrreryOpen(false)} />
           </Suspense>
