@@ -13104,6 +13104,604 @@
           "caption": "The steep wall of the Challenger Deep"
         }
       ]
+    },
+    {
+      "id": "inside-the-earth",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Inside the Earth",
+      "hook": "How can earthquake waves show us the hidden layers of Earth?",
+      "habitat": "Deep below our feet, all around the world",
+      "chunk_headings": [
+        "Layers like an onion",
+        "Waves from earthquakes",
+        "Moving iron inside"
+      ],
+      "body": "Earth has four main layers. The thin outer layer is the crust, a shell of solid rock. Under the crust is the mantle, a thick layer of hot rock. Below the mantle is the outer core, made of liquid iron and nickel. At the very center is the inner core, a solid ball of iron and nickel.\n\nScientists cannot dig all the way to the center. Instead, they study waves from earthquakes. These waves travel through the Earth and bend when they hit each layer. Seismographs record the waves. The patterns show scientists how thick and dense each hidden layer is.\n\nThe mantle is hot enough to flow very slowly. The outer core is liquid and keeps moving. That moving iron makes Earth's magnetic field. The inner core is about as hot as the surface of the Sun. It stays solid because the pressure there is huge.",
+      "scholarBody": "Earth is built from layers that differ in what they are made of and how they behave. The crust is a thin outer shell of solid rock. It is only 5 to 10 kilometers thick under the oceans, but much thicker on the continents. Beneath it lies the mantle, a layer of hot silicate rock about 2,900 kilometers thick. The mantle makes up 84% of Earth's volume. Below the mantle is the liquid outer core, which is about 2,260 kilometers thick and made mostly of iron and nickel. At the center sits the solid inner core, a ball with a radius of about 1,220 kilometers.\n\nScientists cannot drill to the center. The deepest hole ever dug reached only 12,260 meters. Instead, they learn about the interior from seismic waves created by earthquakes. Primary waves can pass through solids and liquids, while secondary waves cannot travel through the liquid outer core. Seismographs record how fast the waves arrive and where they bend. In 1909, Andrija Mohorovičić noticed a sudden change in wave speed at the boundary between the crust and the mantle. That boundary is called the Moho. In 1936, Inge Lehmann studied earthquake waves and found the solid inner core inside the liquid outer core.\n\nThe core is extremely hot. The inner core reaches about 5,400 to 5,700 kelvin, close to the temperature of the Sun's surface. Iron stays solid there because enormous pressure raises its melting point. Moving liquid iron in the outer core works like a dynamo. It creates Earth's magnetic field, which helps protect the planet from solar radiation. The inner core is slowly growing as the outer core cools and freezes onto it. Scientists still debate when the inner core first formed.",
+      "facts": [
+        "Earth has four main layers, from the crust down to the inner core.",
+        "Waves from earthquakes help scientists map the layers inside Earth.",
+        "The liquid outer core helps make Earth's magnetic field."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Main layers",
+          "value": "Crust, mantle, outer core and inner core"
+        },
+        {
+          "label": "Thickest layer",
+          "value": "Mantle, about 2,900 kilometers thick"
+        },
+        {
+          "label": "Deepest hole",
+          "value": "12,260 meters"
+        },
+        {
+          "label": "Inner core",
+          "value": "Solid iron and nickel"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Crust",
+          "meaning": "The crust is the thin outer shell of solid rock on Earth's surface."
+        },
+        {
+          "word": "Mantle",
+          "meaning": "The mantle is the thick, hot layer of rock between the crust and the core."
+        },
+        {
+          "word": "Seismograph",
+          "meaning": "A seismograph is a tool that records waves from earthquakes."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which layer of Earth is liquid?",
+          "choices": [
+            "The crust",
+            "The mantle",
+            "The outer core"
+          ],
+          "answer": 2,
+          "because": "The outer core is a liquid layer of iron and nickel."
+        },
+        {
+          "prompt": "What tool records earthquake waves?",
+          "choices": [
+            "A seismograph",
+            "A telescope",
+            "A thermometer"
+          ],
+          "answer": 0,
+          "because": "A seismograph records waves from earthquakes."
+        },
+        {
+          "prompt": "What is Earth's inner core made of?",
+          "choices": [
+            "Sand and clay",
+            "Iron and nickel",
+            "Ice and gas"
+          ],
+          "answer": 1,
+          "because": "The inner core is a solid ball of iron and nickel."
+        }
+      ],
+      "size_it_up": "Earth's mantle is 2,900 kilometers thick, nearly half the distance to Earth's center.",
+      "weird_but_true": "Some scientists think Earth's inner core may be one giant iron crystal.",
+      "mystery": "Scientists still do not know when Earth's solid inner core first formed. The answer is still a mystery, and estimates keep changing.",
+      "related_ids": [
+        "earthquakes",
+        "volcanoes",
+        "geysers",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "earthquakes",
+        "deep-mysteries",
+        "explorers"
+      ],
+      "search_words": [
+        "layers of earth",
+        "crust",
+        "mantle",
+        "outer core",
+        "inner core",
+        "seismic",
+        "earthquake waves"
+      ],
+      "photoAlt": "A green rock from Earth's mantle sits inside brown basalt",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "inside-the-earth-2.webp",
+          "alt": "A bright green peridotite rock glitters with dark and yellow crystals",
+          "caption": "A close-up of a green peridotite rock"
+        },
+        {
+          "file": "inside-the-earth-3.webp",
+          "alt": "A white paper drum is covered with wavy black earthquake lines",
+          "caption": "A seismograph drum records earthquake waves"
+        }
+      ]
+    },
+    {
+      "id": "sahara-desert",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Sahara Desert",
+      "hook": "How can the Sahara be both a hot desert and a green land?",
+      "habitat": "Across North Africa, from the Atlantic to the Red Sea",
+      "chunk_headings": [
+        "Largest hot desert",
+        "Water and life",
+        "A greener past"
+      ],
+      "body": "The Sahara is the largest hot desert in the world. It covers much of North Africa. It is about the size of the whole United States. Most of the Sahara is rock or gravel. About a quarter of it is sand dunes. Some dunes rise higher than 180 meters.\n\nMany people think the Sahara is just empty sand. Yet an oasis can bloom where water rises from under the ground. Date palms, corn and fruits grow there. Camels cross the hot desert in groups. A small fox hunts at night. An antelope can go nearly a year without a drink.\n\nLong ago, the Sahara was not a desert. About 4,000 years ago, it was a green grassland. Elephants and giraffes lived there. Rock art shows crocodiles and other river animals. Now the land is dry again. Scientists think the Sahara will turn green again in about 15,000 years.",
+      "scholarBody": "The Sahara is the largest hot desert on Earth and the third-largest desert overall, after Antarctica and the Arctic. It stretches across North Africa and covers about 9,200,000 square kilometers, or 31 percent of the African continent. Its surface is more varied than a plain field of sand. Sand sheets and dunes make up about 25 percent of the desert. The rest is rocky plateau, gravel plain, mountain and oasis. The highest peak, Emi Koussi in Chad, rises 3,415 meters. The lowest point, the Qattara Depression in Egypt, lies about 130 meters below sea level.\n\nThe Sahara has one of the harshest climates in the world. Most of the desert receives less than 20 millimeters of rain a year. Some central areas can go for years without rain. Summer daytime temperatures often pass 38 degrees Celsius, and sand can reach 80 degrees Celsius or more. Nights cool quickly and can drop to freezing in winter. The Nile and Niger rivers flow through the desert all year. In fertile oases fed by underground water, people grow dates, corn and fruits. About 4 million people live in the Sahara, and many are Sahrawi or Tuareg. Animals adapt to the dry conditions. A desert antelope can go nearly a year without drinking water, and a silver ant leaves its nest for only ten minutes each day.\n\nThe Sahara has not always been so dry. About 4,000 years ago it was a green grassland with elephants, giraffes and crocodiles. Rock art shows the river animals that lived there. Scientists think long-term changes in Earth's orbit change the North African monsoon. These changes shift the region between desert and green grassland over thousands of years. The last wet period ended as the monsoon moved south. The Sahara is now about as dry as it was 13,000 years ago. Scientists expect it to turn green again in about 15,000 years.",
+      "facts": [
+        "The Sahara is the largest hot desert in the world.",
+        "Oases in the desert grow dates, corn and fruits.",
+        "Long ago, the Sahara was a grassland with elephants and giraffes."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Main land",
+          "value": "Sand, rock, mountains and oases"
+        },
+        {
+          "label": "Size",
+          "value": "About 9,200,000 square kilometers"
+        },
+        {
+          "label": "People",
+          "value": "About 4 million people"
+        },
+        {
+          "label": "Highest peak",
+          "value": "Emi Koussi in Chad, 3,415 meters"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Oasis",
+          "meaning": "An oasis is a fertile place in a desert where water rises from the ground."
+        },
+        {
+          "word": "Dune",
+          "meaning": "A dune is a hill or ridge of sand shaped by the wind."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which is the largest hot desert in the world?",
+          "choices": [
+            "The Gobi",
+            "The Atacama",
+            "The Sahara"
+          ],
+          "answer": 2,
+          "because": "The Sahara is the largest hot desert in the world."
+        },
+        {
+          "prompt": "What grows in a Saharan oasis?",
+          "choices": [
+            "Date palms and corn",
+            "Ice and snow",
+            "Pine forests"
+          ],
+          "answer": 0,
+          "because": "Oases grow dates, corn and fruits."
+        },
+        {
+          "prompt": "What was the Sahara like about 4,000 years ago?",
+          "choices": [
+            "A thick ice sheet",
+            "A green grassland",
+            "A deep ocean"
+          ],
+          "answer": 1,
+          "because": "About 4,000 years ago, the Sahara was a green grassland."
+        }
+      ],
+      "size_it_up": "The Sahara is about 9,200,000 square kilometers, nearly as big as the whole United States.",
+      "weird_but_true": "Scientists expect the Sahara to turn green again in about 15,000 years.",
+      "related_ids": [
+        "geysers",
+        "volcanoes",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "tags": [
+        "deserts",
+        "weather",
+        "water-life",
+        "rocks"
+      ],
+      "search_words": [
+        "sahara",
+        "desert",
+        "dunes",
+        "oasis",
+        "sand",
+        "north africa",
+        "camels",
+        "date palms"
+      ],
+      "photoAlt": "Warm orange sand dunes rise under a pale sky in the Sahara",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "sahara-desert-2.webp",
+          "alt": "Palm trees and green reeds grow beside a blue lake in the desert",
+          "caption": "An oasis lake among the dunes of Libya"
+        },
+        {
+          "file": "sahara-desert-3.webp",
+          "alt": "A huge natural rock arch stands over pale sand under a blue sky",
+          "caption": "A natural rock arch in the Sahara of Libya"
+        }
+      ]
+    },
+    {
+      "id": "amazon-rainforest",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Amazon Rainforest",
+      "hook": "How does a giant river help an entire rainforest grow?",
+      "habitat": "In South America, around the Amazon River",
+      "chunk_headings": [
+        "The biggest rainforest",
+        "River and floods",
+        "A world of life"
+      ],
+      "body": "The Amazon is the largest tropical rainforest in the world. It lies in South America and covers about 5,500,000 square kilometers. Most of it is in Brazil. The forest has grown here for at least 55 million years. Its wide green leaves make a thick roof that blocks much sunlight from the ground.\n\nThe Amazon River and its many tributaries flow through this forest. It carries more water than any other river in the world. Every year, the river rises more than 9 meters. Flood water spreads between the trees before it drains back. Fresh water from the river also reaches far out into the ocean.\n\nThe rainforest is full of plants and animals. One in five birds in the world lives here. Monkeys call in the trees, and frogs live near the water. Insects and colorful flowers fill every layer. The Amazon basin is a giant home for life.",
+      "scholarBody": "The Amazon rainforest, also called Amazonia, is a moist tropical rainforest in the Amazon basin of South America. The basin covers about 7,000,000 square kilometers, and about 5,500,000 square kilometers of that area is covered by rainforest. Nine nations share the region, and about 60% of the forest lies in Brazil. The forest has existed for at least 55 million years. It formed during the Eocene epoch, after the Atlantic Ocean widened enough to bring warm, moist air to the basin.\n\nThe Amazon River and its 1,100 tributaries drain the basin. The river carries about 20% of the fresh water that flows from land into Earth's oceans. Its average discharge is about 209,000 cubic meters per second, and it rises more than 9 meters in the rainy season. Flooded forests cover 110,000 square kilometers in the dry season and up to 350,000 square kilometers in the wet season. The water later drains back into the river.\n\nThe forest holds an extraordinary variety of life. One in ten known species in the world lives in the Amazon rainforest. Scientists have counted about 40,000 plant species, 2,200 fishes, 1,294 birds, and 427 mammals there. A quarter of a square kilometer can hold more than 1,100 tree species. The trees also help make rain: about half of the rainfall in the Amazon area is produced by the forest itself. Dust blown from the Sahara Desert across the Atlantic Ocean supplies much of the phosphorus that the forest needs.",
+      "facts": [
+        "The Amazon is the largest tropical rainforest in the world.",
+        "The Amazon River carries more water than any other river in the world.",
+        "One in five birds in the world lives in the Amazon rainforest."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "South America, mostly Brazil"
+        },
+        {
+          "label": "Size",
+          "value": "About 5,500,000 square kilometers"
+        },
+        {
+          "label": "Age",
+          "value": "At least 55 million years"
+        },
+        {
+          "label": "River",
+          "value": "The Amazon River"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tributary",
+          "meaning": "A tributary is a smaller river that flows into a larger river."
+        },
+        {
+          "word": "Basin",
+          "meaning": "A basin is the low land around a river where its water drains."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which is the largest tropical rainforest in the world?",
+          "choices": [
+            "The Amazon",
+            "The Congo",
+            "The Taiga"
+          ],
+          "answer": 0,
+          "because": "The Amazon is the largest tropical rainforest in the world."
+        },
+        {
+          "prompt": "What happens to the Amazon River in the rainy season?",
+          "choices": [
+            "It dries up completely",
+            "It rises and floods the forest",
+            "It freezes into solid ice"
+          ],
+          "answer": 1,
+          "because": "Every year, the Amazon River rises more than 9 meters."
+        },
+        {
+          "prompt": "What lives in the Amazon rainforest?",
+          "choices": [
+            "Very few kinds of life",
+            "Only fish and insects",
+            "Many kinds of plants and animals"
+          ],
+          "answer": 2,
+          "because": "The rainforest is full of plants and animals."
+        }
+      ],
+      "size_it_up": "The Amazon River carries about 20% of Earth's fresh water that reaches the ocean.",
+      "weird_but_true": "Long ago, the Amazon River is thought to have flowed in the opposite direction.",
+      "mystery": "Scientists still debate whether the Amazon or the Nile is the longest river in the world. Measurements keep changing, so its exact length is still a mystery.",
+      "related_ids": [
+        "inside-the-earth",
+        "sahara-desert",
+        "coral-reefs",
+        "planet-earth"
+      ],
+      "tags": [
+        "rivers",
+        "water-life",
+        "forests",
+        "weather"
+      ],
+      "search_words": [
+        "amazon",
+        "rainforest",
+        "jungle",
+        "amazon river",
+        "river",
+        "rain forest",
+        "south america"
+      ],
+      "photoAlt": "A wide muddy river curves between thick green rainforest under a blue sky",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "amazon-rainforest-2.webp",
+          "alt": "Many green and blue parrots cling to a steep red clay bank",
+          "caption": "Parrots gather at a clay bank in Ecuador"
+        },
+        {
+          "file": "amazon-rainforest-3.webp",
+          "alt": "A red howler monkey with a long tail moves through green vines",
+          "caption": "A red howler monkey climbs through the rainforest"
+        }
+      ]
+    },
+    {
+      "id": "crystals",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Crystals",
+      "hook": "How can tiny pieces of salt build a perfect cube?",
+      "habitat": "In rocks, snow, salt and even sweet sugar",
+      "chunk_headings": [
+        "A neat secret pattern",
+        "How crystals grow",
+        "In rocks and snow"
+      ],
+      "body": "A crystal is a solid with a secret pattern inside. Its atoms are stacked in neat rows that repeat again and again. This pattern gives a crystal its smooth, flat faces. The faces meet at sharp corners. Light bounces off these flat faces, so crystals can sparkle in the sun.\n\nCrystals grow from liquids, and sometimes from gas. Water in the air can turn straight into snow crystals. Liquid water freezes into ice crystals too. Some crystals form from hot melted rock. Others grow from water that has minerals dissolved in it. Table salt makes tiny cube crystals as the water dries up.\n\nQuartz is one of the most common minerals on land. Its crystals can be clear, purple, pink or smoky. Most of the sand on Earth is made of tiny quartz bits. People use quartz crystals in clocks. Snowflakes, diamonds and table salt are all crystals too.",
+      "scholarBody": "A crystal is a solid whose atoms, molecules, or ions form a repeating pattern. This orderly structure makes most single crystals easy to recognize. They have flat faces that meet at sharp angles. Scientists call the study of crystal structure crystallography. Many solids are made of many tiny crystals joined together. Glass, wax, and plastic have no such order, so they are not crystals.\n\nCrystals grow when a liquid or gas becomes solid in an orderly way. Water vapor can turn straight into snowflakes when air cools. Table salt forms cube-shaped crystals as salty water evaporates. Quartz is one of the most common minerals in Earth's continental crust. Clear quartz is used in oscillators for quartz clocks, and silicon from quartz is used to make electronic parts. Quartz also makes up most of the sand on Earth and has a hardness of 7 on the Mohs scale.\n\nSome crystals grow very large. In the Cave of Crystals in Naica, Mexico, gypsum beams reach 11.4 meters long and weigh about 12 metric tons. They grew slowly underground for at least 500,000 years. The largest known natural crystal is a beryl from Madagascar, 18 meters long and weighing 380,000 kilograms. Living things can make crystals too. Bones and teeth contain mineral crystals, and some sea animals build shells from calcite crystals.",
+      "facts": [
+        "A crystal is a solid with atoms in a repeating pattern.",
+        "Table salt forms cube-shaped crystals.",
+        "Quartz crystals are used in clocks."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Inside",
+          "value": "Atoms in a repeating pattern"
+        },
+        {
+          "label": "Table salt",
+          "value": "Tiny cubes"
+        },
+        {
+          "label": "Quartz hardness",
+          "value": "7 on the Mohs scale"
+        },
+        {
+          "label": "Giant crystal",
+          "value": "18 meters long in Madagascar"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Crystal",
+          "meaning": "A crystal is a solid whose atoms are arranged in a neat repeating pattern."
+        },
+        {
+          "word": "Atom",
+          "meaning": "An atom is a tiny building block that makes up everything around us."
+        },
+        {
+          "word": "Mineral",
+          "meaning": "A mineral is a natural solid from the ground that has its own recipe."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What shape are table salt crystals?",
+          "choices": [
+            "Perfect cubes",
+            "Round balls",
+            "Flat sheets"
+          ],
+          "answer": 0,
+          "because": "Table salt forms tiny cube-shaped crystals."
+        },
+        {
+          "prompt": "What makes up most of the sand on Earth?",
+          "choices": [
+            "Tiny bits of ice",
+            "Tiny bits of wood",
+            "Tiny bits of quartz"
+          ],
+          "answer": 2,
+          "because": "Most of the sand on Earth is made of tiny quartz bits."
+        },
+        {
+          "prompt": "Which tool can use a quartz crystal?",
+          "choices": [
+            "A paper cup",
+            "A clock",
+            "A wooden spoon"
+          ],
+          "answer": 1,
+          "because": "Quartz crystals are used in clocks."
+        }
+      ],
+      "size_it_up": "The largest known crystal is 18 meters long, longer than a school bus.",
+      "weird_but_true": "Glass, wax and many plastics are not crystals because their atoms have no neat pattern.",
+      "related_ids": [
+        "inside-the-earth",
+        "caves-and-stalactites",
+        "ice-caves",
+        "olympus-mons"
+      ],
+      "tags": [
+        "rocks",
+        "gems",
+        "glow-and-light",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "crystal",
+        "crystals",
+        "quartz",
+        "salt",
+        "gem",
+        "snowflake",
+        "mineral",
+        "sparkle"
+      ],
+      "photoAlt": "A large golden citrine crystal stands against a dark background",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "crystals-2.webp",
+          "alt": "Fine feathery ice crystals spread across a dark window",
+          "caption": "Frost crystals branch across a cold window"
+        },
+        {
+          "file": "crystals-3.webp",
+          "alt": "A cluster of shiny silver crystals with flat faces sits on a pale surface",
+          "caption": "Shiny gallium metal forms blocky crystals"
+        }
+      ]
+    },
+    {
+      "id": "diamonds",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Diamonds",
+      "hook": "How can one of the hardest things on Earth come from soft black carbon?",
+      "habitat": "Deep underground in Earth, and in jewelry and tools",
+      "chunk_headings": [
+        "A tight crystal pattern",
+        "The hardest natural material",
+        "Deep in the ground"
+      ],
+      "body": "Diamonds are a surprise. They are made of carbon. Carbon is also found in graphite and coal. In a diamond, the carbon atoms lock into a tight, neat crystal. Pure diamonds are clear like glass. Bits of other atoms make some yellow, blue, pink or brown.\n\nDiamonds are the hardest natural thing on Earth. On the Mohs hardness scale, they score 10 out of 10. Only another diamond can scratch one. People use diamonds in drill bits and saws. The cutting edge can be made of tiny diamond grit.\n\nMost natural diamonds form deep in the ground. They grow under huge heat and pressure. Some are at least 1 billion years old. Long ago, hot rock pushed some diamonds up near the surface. Today people find them in India, Africa and Australia. People also make diamonds in labs.",
+      "scholarBody": "Diamond is a mineral made of pure carbon. Its carbon atoms sit in a crystal pattern called diamond cubic. Each carbon atom is locked to four others. This rigid pattern makes diamond the hardest natural material. On the Mohs scale, diamond scores 10. That is the highest score. Only another diamond can scratch it. Diamond also carries heat very well. It does not carry electricity well.\n\nPure diamond has no color. Tiny bits of other elements can give it color. Nitrogen makes diamonds yellow or brown. Boron makes them blue. Radiation can make diamonds green. Some pink and red diamonds get their color from bending in their crystal lattice. Diamonds with strong colors are called fancy colored diamonds.\n\nMost natural diamonds formed 1 billion to 3.5 billion years ago. They grew 150 to 250 kilometers deep in Earth's mantle. There, great heat and pressure turned carbon-bearing fluids into diamond crystals. Later, volcanic eruptions carried them up toward the surface. Today, about 80% of natural diamonds are not good enough for jewelry. These industrial diamonds are used in drill bits, saws and cutting tools. In 1772, the French scientist Antoine Lavoisier burned a diamond with focused sunlight. He showed that it was made of carbon. People have also learned to grow synthetic diamonds in labs.",
+      "facts": [
+        "Diamond is made of pure carbon arranged in a tight crystal.",
+        "Diamond scores 10, the highest score on the Mohs hardness scale.",
+        "About 80% of natural diamonds are used in tools, not jewelry."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Made of",
+          "value": "Pure carbon"
+        },
+        {
+          "label": "Hardness",
+          "value": "10 on the Mohs scale"
+        },
+        {
+          "label": "Age",
+          "value": "1 to 3.5 billion years"
+        },
+        {
+          "label": "Deep home",
+          "value": "150 to 250 kilometers underground"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Carbon",
+          "meaning": "Carbon is an element found in charcoal, graphite and all living things."
+        },
+        {
+          "word": "Graphite",
+          "meaning": "Graphite is a soft form of carbon used in pencils and as a lubricant."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a diamond made of?",
+          "choices": [
+            "Pure carbon",
+            "Pure iron",
+            "Pure salt"
+          ],
+          "answer": 0,
+          "because": "A diamond is made of pure carbon."
+        },
+        {
+          "prompt": "What score does diamond get on the Mohs hardness scale?",
+          "choices": [
+            "1",
+            "7",
+            "10"
+          ],
+          "answer": 2,
+          "because": "On the Mohs scale, diamond scores 10, the highest score."
+        },
+        {
+          "prompt": "Where did most natural diamonds form?",
+          "choices": [
+            "On the ocean floor",
+            "Deep in Earth's mantle",
+            "Inside plants"
+          ],
+          "answer": 1,
+          "because": "Most natural diamonds formed deep in Earth's mantle."
+        }
+      ],
+      "size_it_up": "Diamond is so hard that only another diamond can scratch it.",
+      "weird_but_true": "Diamonds and graphite are both pure carbon, yet graphite is soft enough to use as a lubricant.",
+      "mystery": "Scientists still do not agree on how black diamonds form. Some think they came from space, but no one knows for sure.",
+      "related_ids": [
+        "crystals",
+        "inside-the-earth",
+        "volcanoes",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "gems",
+        "glow-and-light",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "diamond",
+        "diamonds",
+        "gem",
+        "carbon",
+        "hardness",
+        "crystal",
+        "jewel"
+      ],
+      "photoAlt": "A deep blue faceted diamond shines on a soft gray display stand",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "diamonds-2.webp",
+          "alt": "A magnified diamond face shows tiny triangle patterns on a silvery surface",
+          "caption": "Tiny triangle marks cover the flat face of a rough diamond"
+        },
+        {
+          "file": "diamonds-3.webp",
+          "alt": "A craftsperson holds a small diamond against a spinning polishing wheel",
+          "caption": "A diamond polisher shapes a gem on a spinning wheel"
+        }
+      ]
     }
   ]
 }

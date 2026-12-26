@@ -1,0 +1,94 @@
+{
+  "habitat": "Deep below our feet, all around the world",
+  "chunk_headings": [
+    "Layers like an onion",
+    "Waves from earthquakes",
+    "Moving iron inside"
+  ],
+  "body": "Earth has four main layers. The thin outer layer is the crust, a shell of solid rock. Under the crust is the mantle, a thick layer of hot rock. Below the mantle is the outer core, made of liquid iron and nickel. At the very center is the inner core, a solid ball of iron and nickel.\n\nScientists cannot dig all the way to the center. Instead, they study waves from earthquakes. These waves travel through the Earth and bend when they hit each layer. Seismographs record the waves. The patterns show scientists how thick and dense each hidden layer is.\n\nThe mantle is hot enough to flow very slowly. The outer core is liquid and keeps moving. That moving iron makes Earth's magnetic field. The inner core is about as hot as the surface of the Sun. It stays solid because the pressure there is huge.",
+  "scholarBody": "Earth is built from layers that differ in what they are made of and how they behave. The crust is a thin outer shell of solid rock. It is only 5 to 10 kilometers thick under the oceans, but much thicker on the continents. Beneath it lies the mantle, a layer of hot silicate rock about 2,900 kilometers thick. The mantle makes up 84% of Earth's volume. Below the mantle is the liquid outer core, which is about 2,260 kilometers thick and made mostly of iron and nickel. At the center sits the solid inner core, a ball with a radius of about 1,220 kilometers.\n\nScientists cannot drill to the center. The deepest hole ever dug reached only 12,260 meters. Instead, they learn about the interior from seismic waves created by earthquakes. Primary waves can pass through solids and liquids, while secondary waves cannot travel through the liquid outer core. Seismographs record how fast the waves arrive and where they bend. In 1909, Andrija Mohorovičić noticed a sudden change in wave speed at the boundary between the crust and the mantle. That boundary is called the Moho. In 1936, Inge Lehmann studied earthquake waves and found the solid inner core inside the liquid outer core.\n\nThe core is extremely hot. The inner core reaches about 5,400 to 5,700 kelvin, close to the temperature of the Sun's surface. Iron stays solid there because enormous pressure raises its melting point. Moving liquid iron in the outer core works like a dynamo. It creates Earth's magnetic field, which helps protect the planet from solar radiation. The inner core is slowly growing as the outer core cools and freezes onto it. Scientists still debate when the inner core first formed.",
+  "facts": [
+    "Earth has four main layers, from the crust down to the inner core.",
+    "Waves from earthquakes help scientists map the layers inside Earth.",
+    "The liquid outer core helps make Earth's magnetic field."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Main layers",
+      "value": "Crust, mantle, outer core and inner core"
+    },
+    {
+      "label": "Thickest layer",
+      "value": "Mantle, about 2,900 kilometers thick"
+    },
+    {
+      "label": "Deepest hole",
+      "value": "12,260 meters"
+    },
+    {
+      "label": "Inner core",
+      "value": "Solid iron and nickel"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Crust",
+      "meaning": "The crust is the thin outer shell of solid rock on Earth's surface."
+    },
+    {
+      "word": "Mantle",
+      "meaning": "The mantle is the thick, hot layer of rock between the crust and the core."
+    },
+    {
+      "word": "Seismograph",
+      "meaning": "A seismograph is a tool that records waves from earthquakes."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which layer of Earth is liquid?",
+      "choices": [
+        "The crust",
+        "The mantle",
+        "The outer core"
+      ],
+      "answer": 2,
+      "because": "The outer core is a liquid layer of iron and nickel."
+    },
+    {
+      "prompt": "What tool records earthquake waves?",
+      "choices": [
+        "A seismograph",
+        "A telescope",
+        "A thermometer"
+      ],
+      "answer": 0,
+      "because": "A seismograph records waves from earthquakes."
+    },
+    {
+      "prompt": "What is Earth's inner core made of?",
+      "choices": [
+        "Sand and clay",
+        "Iron and nickel",
+        "Ice and gas"
+      ],
+      "answer": 1,
+      "because": "The inner core is a solid ball of iron and nickel."
+    }
+  ],
+  "size_it_up": "Earth's mantle is 2,900 kilometers thick, nearly half the distance to Earth's center.",
+  "weird_but_true": "Some scientists think Earth's inner core may be one giant iron crystal.",
+  "mystery": "Scientists still do not know when Earth's solid inner core first formed. The answer is still a mystery, and estimates keep changing.",
+  "more_photos": [
+    {
+      "file": "inside-the-earth-2.webp",
+      "alt": "A bright green peridotite rock glitters with dark and yellow crystals",
+      "caption": "A close-up of a green peridotite rock"
+    },
+    {
+      "file": "inside-the-earth-3.webp",
+      "alt": "A white paper drum is covered with wavy black earthquake lines",
+      "caption": "A seismograph drum records earthquake waves"
+    }
+  ]
+}

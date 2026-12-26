@@ -132,6 +132,13 @@ const PREFERRED_FILES = {
   earthquakes: 'Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg',
   'ice-caves': 'Inside an icecave (2005).jpg',
   'mariana-trench': 'Limiting Factor floating on the water surface.jpg',
+  'inside-the-earth':
+    'Lherzolite mantle xenolith in basalt (Afton Basalt Flow Upper Pleistocene, 15-20 ka; Kilbourne Hole Crater, Aden-Afton Basalt Field, Potrillo Volcanic Field, southwestern New Mexico, USA) (15013320336).jpg',
+  'sahara-desert':
+    'Libya 4608 Idehan Ubari Dunes Luca Galuzzi 2007.jpg',
+  'amazon-rainforest': 'Amazon CIAT (2).jpg',
+  crystals: 'Citrine 1 (Russie).jpg',
+  diamonds: 'HopeDiamondwithLighting2.JPG',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2041,6 +2048,68 @@ export const EXTRA_PICKS = {
       fileTitle: 'Challenger Deep Dive 071222 by V Vescovo in DSV Limiting Factor - Southern Wall of Western Pool.jpg',
       alt: 'A rocky blue wall of the deep ocean floor seen through a porthole',
       caption: 'The steep wall of the Challenger Deep',
+    },
+  ],
+  'inside-the-earth': [
+    {
+      fileTitle: 'Peridotite (Baja California, Mexico) 5.jpg',
+      alt: 'A bright green peridotite rock glitters with dark and yellow crystals',
+      caption: 'A close-up of a green peridotite rock',
+    },
+    {
+      fileTitle: 'Seismogram at Weston Observatory.JPG',
+      alt: 'A white paper drum is covered with wavy black earthquake lines',
+      caption: 'A seismograph drum records earthquake waves',
+    },
+  ],
+  'sahara-desert': [
+    {
+      fileTitle: 'Libya 5391 Ubari Lakes Luca Galuzzi 2007.jpg',
+      alt: 'Palm trees and green reeds grow beside a blue lake in the desert',
+      caption: 'An oasis lake among the dunes of Libya',
+    },
+    {
+      fileTitle:
+        'Libya 5101 Fozzigiaren Arch Tadrart Acacus Luca Galuzzi 2007.jpg',
+      alt: 'A huge natural rock arch stands over pale sand under a blue sky',
+      caption: 'A natural rock arch in the Sahara of Libya',
+    },
+  ],
+  'amazon-rainforest': [
+    {
+      fileTitle:
+        'Many parrots -Anangu, Yasuni National Park, Ecuador -clay lick-8.jpg',
+      alt: 'Many green and blue parrots cling to a steep red clay bank',
+      caption: 'Parrots gather at a clay bank in Ecuador',
+    },
+    {
+      fileTitle: 'Purus Red Howler Monkey.jpg',
+      alt: 'A red howler monkey with a long tail moves through green vines',
+      caption: 'A red howler monkey climbs through the rainforest',
+    },
+  ],
+  crystals: [
+    {
+      fileTitle: 'Ice crystals.jpg',
+      alt: 'Feathery ice crystals spread across a dark window in pale gold',
+      caption: 'Frost crystals branch across a cold window',
+    },
+    {
+      fileTitle: 'Gallium crystals.jpg',
+      alt: 'A cluster of shiny silver crystals with flat faces sits on a pale surface',
+      caption: 'Shiny gallium metal forms blocky crystals',
+    },
+  ],
+  diamonds: [
+    {
+      fileTitle: 'Diamond face trigons scale.jpg',
+      alt: 'A magnified diamond face shows tiny triangle patterns on a silvery surface',
+      caption: 'Tiny triangle marks cover the flat face of a rough diamond',
+    },
+    {
+      fileTitle: 'Diamond Polisher.jpg',
+      alt: 'A craftsperson holds a small diamond against a spinning polishing wheel',
+      caption: 'A diamond polisher shapes a gem on a spinning wheel',
     },
   ],
 };

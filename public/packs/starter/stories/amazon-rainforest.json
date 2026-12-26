@@ -1,0 +1,90 @@
+{
+  "habitat": "In South America, around the Amazon River",
+  "chunk_headings": [
+    "The biggest rainforest",
+    "River and floods",
+    "A world of life"
+  ],
+  "body": "The Amazon is the largest tropical rainforest in the world. It lies in South America and covers about 5,500,000 square kilometers. Most of it is in Brazil. The forest has grown here for at least 55 million years. Its wide green leaves make a thick roof that blocks much sunlight from the ground.\n\nThe Amazon River and its many tributaries flow through this forest. It carries more water than any other river in the world. Every year, the river rises more than 9 meters. Flood water spreads between the trees before it drains back. Fresh water from the river also reaches far out into the ocean.\n\nThe rainforest is full of plants and animals. One in five birds in the world lives here. Monkeys call in the trees, and frogs live near the water. Insects and colorful flowers fill every layer. The Amazon basin is a giant home for life.",
+  "scholarBody": "The Amazon rainforest, also called Amazonia, is a moist tropical rainforest in the Amazon basin of South America. The basin covers about 7,000,000 square kilometers, and about 5,500,000 square kilometers of that area is covered by rainforest. Nine nations share the region, and about 60% of the forest lies in Brazil. The forest has existed for at least 55 million years. It formed during the Eocene epoch, after the Atlantic Ocean widened enough to bring warm, moist air to the basin.\n\nThe Amazon River and its 1,100 tributaries drain the basin. The river carries about 20% of the fresh water that flows from land into Earth's oceans. Its average discharge is about 209,000 cubic meters per second, and it rises more than 9 meters in the rainy season. Flooded forests cover 110,000 square kilometers in the dry season and up to 350,000 square kilometers in the wet season. The water later drains back into the river.\n\nThe forest holds an extraordinary variety of life. One in ten known species in the world lives in the Amazon rainforest. Scientists have counted about 40,000 plant species, 2,200 fishes, 1,294 birds, and 427 mammals there. A quarter of a square kilometer can hold more than 1,100 tree species. The trees also help make rain: about half of the rainfall in the Amazon area is produced by the forest itself. Dust blown from the Sahara Desert across the Atlantic Ocean supplies much of the phosphorus that the forest needs.",
+  "facts": [
+    "The Amazon is the largest tropical rainforest in the world.",
+    "The Amazon River carries more water than any other river in the world.",
+    "One in five birds in the world lives in the Amazon rainforest."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where",
+      "value": "South America, mostly Brazil"
+    },
+    {
+      "label": "Size",
+      "value": "About 5,500,000 square kilometers"
+    },
+    {
+      "label": "Age",
+      "value": "At least 55 million years"
+    },
+    {
+      "label": "River",
+      "value": "The Amazon River"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Tributary",
+      "meaning": "A tributary is a smaller river that flows into a larger river."
+    },
+    {
+      "word": "Basin",
+      "meaning": "A basin is the low land around a river where its water drains."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which is the largest tropical rainforest in the world?",
+      "choices": [
+        "The Amazon",
+        "The Congo",
+        "The Taiga"
+      ],
+      "answer": 0,
+      "because": "The Amazon is the largest tropical rainforest in the world."
+    },
+    {
+      "prompt": "What happens to the Amazon River in the rainy season?",
+      "choices": [
+        "It dries up completely",
+        "It rises and floods the forest",
+        "It freezes into solid ice"
+      ],
+      "answer": 1,
+      "because": "Every year, the Amazon River rises more than 9 meters."
+    },
+    {
+      "prompt": "What lives in the Amazon rainforest?",
+      "choices": [
+        "Very few kinds of life",
+        "Only fish and insects",
+        "Many kinds of plants and animals"
+      ],
+      "answer": 2,
+      "because": "The rainforest is full of plants and animals."
+    }
+  ],
+  "size_it_up": "The Amazon River carries about 20% of Earth's fresh water that reaches the ocean.",
+  "weird_but_true": "Long ago, the Amazon River is thought to have flowed in the opposite direction.",
+  "mystery": "Scientists still debate whether the Amazon or the Nile is the longest river in the world. Measurements keep changing, so its exact length is still a mystery.",
+  "more_photos": [
+    {
+      "file": "amazon-rainforest-2.webp",
+      "alt": "Many green and blue parrots cling to a steep red clay bank",
+      "caption": "Parrots gather at a clay bank in Ecuador"
+    },
+    {
+      "file": "amazon-rainforest-3.webp",
+      "alt": "A red howler monkey with a long tail moves through green vines",
+      "caption": "A red howler monkey climbs through the rainforest"
+    }
+  ]
+}

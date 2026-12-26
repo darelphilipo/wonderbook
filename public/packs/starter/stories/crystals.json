@@ -1,0 +1,93 @@
+{
+  "habitat": "In rocks, snow, salt and even sweet sugar",
+  "chunk_headings": [
+    "A neat secret pattern",
+    "How crystals grow",
+    "In rocks and snow"
+  ],
+  "body": "A crystal is a solid with a secret pattern inside. Its atoms are stacked in neat rows that repeat again and again. This pattern gives a crystal its smooth, flat faces. The faces meet at sharp corners. Light bounces off these flat faces, so crystals can sparkle in the sun.\n\nCrystals grow from liquids, and sometimes from gas. Water in the air can turn straight into snow crystals. Liquid water freezes into ice crystals too. Some crystals form from hot melted rock. Others grow from water that has minerals dissolved in it. Table salt makes tiny cube crystals as the water dries up.\n\nQuartz is one of the most common minerals on land. Its crystals can be clear, purple, pink or smoky. Most of the sand on Earth is made of tiny quartz bits. People use quartz crystals in clocks. Snowflakes, diamonds and table salt are all crystals too.",
+  "scholarBody": "A crystal is a solid whose atoms, molecules, or ions form a repeating pattern. This orderly structure makes most single crystals easy to recognize. They have flat faces that meet at sharp angles. Scientists call the study of crystal structure crystallography. Many solids are made of many tiny crystals joined together. Glass, wax, and plastic have no such order, so they are not crystals.\n\nCrystals grow when a liquid or gas becomes solid in an orderly way. Water vapor can turn straight into snowflakes when air cools. Table salt forms cube-shaped crystals as salty water evaporates. Quartz is one of the most common minerals in Earth's continental crust. Clear quartz is used in oscillators for quartz clocks, and silicon from quartz is used to make electronic parts. Quartz also makes up most of the sand on Earth and has a hardness of 7 on the Mohs scale.\n\nSome crystals grow very large. In the Cave of Crystals in Naica, Mexico, gypsum beams reach 11.4 meters long and weigh about 12 metric tons. They grew slowly underground for at least 500,000 years. The largest known natural crystal is a beryl from Madagascar, 18 meters long and weighing 380,000 kilograms. Living things can make crystals too. Bones and teeth contain mineral crystals, and some sea animals build shells from calcite crystals.",
+  "facts": [
+    "A crystal is a solid with atoms in a repeating pattern.",
+    "Table salt forms cube-shaped crystals.",
+    "Quartz crystals are used in clocks."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Inside",
+      "value": "Atoms in a repeating pattern"
+    },
+    {
+      "label": "Table salt",
+      "value": "Tiny cubes"
+    },
+    {
+      "label": "Quartz hardness",
+      "value": "7 on the Mohs scale"
+    },
+    {
+      "label": "Giant crystal",
+      "value": "18 meters long in Madagascar"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Crystal",
+      "meaning": "A crystal is a solid whose atoms are arranged in a neat repeating pattern."
+    },
+    {
+      "word": "Atom",
+      "meaning": "An atom is a tiny building block that makes up everything around us."
+    },
+    {
+      "word": "Mineral",
+      "meaning": "A mineral is a natural solid from the ground that has its own recipe."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What shape are table salt crystals?",
+      "choices": [
+        "Perfect cubes",
+        "Round balls",
+        "Flat sheets"
+      ],
+      "answer": 0,
+      "because": "Table salt forms tiny cube-shaped crystals."
+    },
+    {
+      "prompt": "What makes up most of the sand on Earth?",
+      "choices": [
+        "Tiny bits of ice",
+        "Tiny bits of wood",
+        "Tiny bits of quartz"
+      ],
+      "answer": 2,
+      "because": "Most of the sand on Earth is made of tiny quartz bits."
+    },
+    {
+      "prompt": "Which tool can use a quartz crystal?",
+      "choices": [
+        "A paper cup",
+        "A clock",
+        "A wooden spoon"
+      ],
+      "answer": 1,
+      "because": "Quartz crystals are used in clocks."
+    }
+  ],
+  "size_it_up": "The largest known crystal is 18 meters long, longer than a school bus.",
+  "weird_but_true": "Glass, wax and many plastics are not crystals because their atoms have no neat pattern.",
+  "more_photos": [
+    {
+      "file": "crystals-2.webp",
+      "alt": "Fine feathery ice crystals spread across a dark window",
+      "caption": "Frost crystals branch across a cold window"
+    },
+    {
+      "file": "crystals-3.webp",
+      "alt": "A cluster of shiny silver crystals with flat faces sits on a pale surface",
+      "caption": "Shiny gallium metal forms blocky crystals"
+    }
+  ]
+}

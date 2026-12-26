@@ -1,0 +1,89 @@
+{
+  "habitat": "Across North Africa, from the Atlantic to the Red Sea",
+  "chunk_headings": [
+    "Largest hot desert",
+    "Water and life",
+    "A greener past"
+  ],
+  "body": "The Sahara is the largest hot desert in the world. It covers much of North Africa. It is about the size of the whole United States. Most of the Sahara is rock or gravel. About a quarter of it is sand dunes. Some dunes rise higher than 180 meters.\n\nMany people think the Sahara is just empty sand. Yet an oasis can bloom where water rises from under the ground. Date palms, corn and fruits grow there. Camels cross the hot desert in groups. A small fox hunts at night. An antelope can go nearly a year without a drink.\n\nLong ago, the Sahara was not a desert. About 4,000 years ago, it was a green grassland. Elephants and giraffes lived there. Rock art shows crocodiles and other river animals. Now the land is dry again. Scientists think the Sahara will turn green again in about 15,000 years.",
+  "scholarBody": "The Sahara is the largest hot desert on Earth and the third-largest desert overall, after Antarctica and the Arctic. It stretches across North Africa and covers about 9,200,000 square kilometers, or 31 percent of the African continent. Its surface is more varied than a plain field of sand. Sand sheets and dunes make up about 25 percent of the desert. The rest is rocky plateau, gravel plain, mountain and oasis. The highest peak, Emi Koussi in Chad, rises 3,415 meters. The lowest point, the Qattara Depression in Egypt, lies about 130 meters below sea level.\n\nThe Sahara has one of the harshest climates in the world. Most of the desert receives less than 20 millimeters of rain a year. Some central areas can go for years without rain. Summer daytime temperatures often pass 38 degrees Celsius, and sand can reach 80 degrees Celsius or more. Nights cool quickly and can drop to freezing in winter. The Nile and Niger rivers flow through the desert all year. In fertile oases fed by underground water, people grow dates, corn and fruits. About 4 million people live in the Sahara, and many are Sahrawi or Tuareg. Animals adapt to the dry conditions. A desert antelope can go nearly a year without drinking water, and a silver ant leaves its nest for only ten minutes each day.\n\nThe Sahara has not always been so dry. About 4,000 years ago it was a green grassland with elephants, giraffes and crocodiles. Rock art shows the river animals that lived there. Scientists think long-term changes in Earth's orbit change the North African monsoon. These changes shift the region between desert and green grassland over thousands of years. The last wet period ended as the monsoon moved south. The Sahara is now about as dry as it was 13,000 years ago. Scientists expect it to turn green again in about 15,000 years.",
+  "facts": [
+    "The Sahara is the largest hot desert in the world.",
+    "Oases in the desert grow dates, corn and fruits.",
+    "Long ago, the Sahara was a grassland with elephants and giraffes."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Main land",
+      "value": "Sand, rock, mountains and oases"
+    },
+    {
+      "label": "Size",
+      "value": "About 9,200,000 square kilometers"
+    },
+    {
+      "label": "People",
+      "value": "About 4 million people"
+    },
+    {
+      "label": "Highest peak",
+      "value": "Emi Koussi in Chad, 3,415 meters"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Oasis",
+      "meaning": "An oasis is a fertile place in a desert where water rises from the ground."
+    },
+    {
+      "word": "Dune",
+      "meaning": "A dune is a hill or ridge of sand shaped by the wind."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which is the largest hot desert in the world?",
+      "choices": [
+        "The Gobi",
+        "The Atacama",
+        "The Sahara"
+      ],
+      "answer": 2,
+      "because": "The Sahara is the largest hot desert in the world."
+    },
+    {
+      "prompt": "What grows in a Saharan oasis?",
+      "choices": [
+        "Date palms and corn",
+        "Ice and snow",
+        "Pine forests"
+      ],
+      "answer": 0,
+      "because": "Oases grow dates, corn and fruits."
+    },
+    {
+      "prompt": "What was the Sahara like about 4,000 years ago?",
+      "choices": [
+        "A thick ice sheet",
+        "A green grassland",
+        "A deep ocean"
+      ],
+      "answer": 1,
+      "because": "About 4,000 years ago, the Sahara was a green grassland."
+    }
+  ],
+  "size_it_up": "The Sahara is about 9,200,000 square kilometers, nearly as big as the whole United States.",
+  "weird_but_true": "Scientists expect the Sahara to turn green again in about 15,000 years.",
+  "more_photos": [
+    {
+      "file": "sahara-desert-2.webp",
+      "alt": "Palm trees and green reeds grow beside a blue lake in the desert",
+      "caption": "An oasis lake among the dunes of Libya"
+    },
+    {
+      "file": "sahara-desert-3.webp",
+      "alt": "A huge natural rock arch stands over pale sand under a blue sky",
+      "caption": "A natural rock arch in the Sahara of Libya"
+    }
+  ]
+}

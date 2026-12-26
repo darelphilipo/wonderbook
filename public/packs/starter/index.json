@@ -3254,6 +3254,158 @@
       ],
       "photoAlt": "A white deep-sea submersible floats just below the bright blue ocean surface",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "inside-the-earth",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Inside the Earth",
+      "hook": "How can earthquake waves show us the hidden layers of Earth?",
+      "related_ids": [
+        "earthquakes",
+        "volcanoes",
+        "geysers",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "earthquakes",
+        "deep-mysteries",
+        "explorers"
+      ],
+      "search_words": [
+        "layers of earth",
+        "crust",
+        "mantle",
+        "outer core",
+        "inner core",
+        "seismic",
+        "earthquake waves"
+      ],
+      "photoAlt": "A green rock from Earth's mantle sits inside brown basalt",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "sahara-desert",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Sahara Desert",
+      "hook": "How can the Sahara be both a hot desert and a green land?",
+      "related_ids": [
+        "geysers",
+        "volcanoes",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "tags": [
+        "deserts",
+        "weather",
+        "water-life",
+        "rocks"
+      ],
+      "search_words": [
+        "sahara",
+        "desert",
+        "dunes",
+        "oasis",
+        "sand",
+        "north africa",
+        "camels",
+        "date palms"
+      ],
+      "photoAlt": "Warm orange sand dunes rise under a pale sky in the Sahara",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "amazon-rainforest",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Amazon Rainforest",
+      "hook": "How does a giant river help an entire rainforest grow?",
+      "related_ids": [
+        "inside-the-earth",
+        "sahara-desert",
+        "coral-reefs",
+        "planet-earth"
+      ],
+      "tags": [
+        "rivers",
+        "water-life",
+        "forests",
+        "weather"
+      ],
+      "search_words": [
+        "amazon",
+        "rainforest",
+        "jungle",
+        "amazon river",
+        "river",
+        "rain forest",
+        "south america"
+      ],
+      "photoAlt": "A wide muddy river curves between thick green rainforest under a blue sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "crystals",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Crystals",
+      "hook": "How can tiny pieces of salt build a perfect cube?",
+      "related_ids": [
+        "inside-the-earth",
+        "caves-and-stalactites",
+        "ice-caves",
+        "olympus-mons"
+      ],
+      "tags": [
+        "rocks",
+        "gems",
+        "glow-and-light",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "crystal",
+        "crystals",
+        "quartz",
+        "salt",
+        "gem",
+        "snowflake",
+        "mineral",
+        "sparkle"
+      ],
+      "photoAlt": "A large golden citrine crystal stands against a dark background",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "diamonds",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Diamonds",
+      "hook": "How can one of the hardest things on Earth come from soft black carbon?",
+      "related_ids": [
+        "crystals",
+        "inside-the-earth",
+        "volcanoes",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "gems",
+        "glow-and-light",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "diamond",
+        "diamonds",
+        "gem",
+        "carbon",
+        "hardness",
+        "crystal",
+        "jewel"
+      ],
+      "photoAlt": "A deep blue faceted diamond shines on a soft gray display stand",
+      "photoFocus": "50% 50%"
     }
   ]
 }

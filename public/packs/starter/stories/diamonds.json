@@ -1,0 +1,90 @@
+{
+  "habitat": "Deep underground in Earth, and in jewelry and tools",
+  "chunk_headings": [
+    "A tight crystal pattern",
+    "The hardest natural material",
+    "Deep in the ground"
+  ],
+  "body": "Diamonds are a surprise. They are made of carbon. Carbon is also found in graphite and coal. In a diamond, the carbon atoms lock into a tight, neat crystal. Pure diamonds are clear like glass. Bits of other atoms make some yellow, blue, pink or brown.\n\nDiamonds are the hardest natural thing on Earth. On the Mohs hardness scale, they score 10 out of 10. Only another diamond can scratch one. People use diamonds in drill bits and saws. The cutting edge can be made of tiny diamond grit.\n\nMost natural diamonds form deep in the ground. They grow under huge heat and pressure. Some are at least 1 billion years old. Long ago, hot rock pushed some diamonds up near the surface. Today people find them in India, Africa and Australia. People also make diamonds in labs.",
+  "scholarBody": "Diamond is a mineral made of pure carbon. Its carbon atoms sit in a crystal pattern called diamond cubic. Each carbon atom is locked to four others. This rigid pattern makes diamond the hardest natural material. On the Mohs scale, diamond scores 10. That is the highest score. Only another diamond can scratch it. Diamond also carries heat very well. It does not carry electricity well.\n\nPure diamond has no color. Tiny bits of other elements can give it color. Nitrogen makes diamonds yellow or brown. Boron makes them blue. Radiation can make diamonds green. Some pink and red diamonds get their color from bending in their crystal lattice. Diamonds with strong colors are called fancy colored diamonds.\n\nMost natural diamonds formed 1 billion to 3.5 billion years ago. They grew 150 to 250 kilometers deep in Earth's mantle. There, great heat and pressure turned carbon-bearing fluids into diamond crystals. Later, volcanic eruptions carried them up toward the surface. Today, about 80% of natural diamonds are not good enough for jewelry. These industrial diamonds are used in drill bits, saws and cutting tools. In 1772, the French scientist Antoine Lavoisier burned a diamond with focused sunlight. He showed that it was made of carbon. People have also learned to grow synthetic diamonds in labs.",
+  "facts": [
+    "Diamond is made of pure carbon arranged in a tight crystal.",
+    "Diamond scores 10, the highest score on the Mohs hardness scale.",
+    "About 80% of natural diamonds are used in tools, not jewelry."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Made of",
+      "value": "Pure carbon"
+    },
+    {
+      "label": "Hardness",
+      "value": "10 on the Mohs scale"
+    },
+    {
+      "label": "Age",
+      "value": "1 to 3.5 billion years"
+    },
+    {
+      "label": "Deep home",
+      "value": "150 to 250 kilometers underground"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Carbon",
+      "meaning": "Carbon is an element found in charcoal, graphite and all living things."
+    },
+    {
+      "word": "Graphite",
+      "meaning": "Graphite is a soft form of carbon used in pencils and as a lubricant."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is a diamond made of?",
+      "choices": [
+        "Pure carbon",
+        "Pure iron",
+        "Pure salt"
+      ],
+      "answer": 0,
+      "because": "A diamond is made of pure carbon."
+    },
+    {
+      "prompt": "What score does diamond get on the Mohs hardness scale?",
+      "choices": [
+        "1",
+        "7",
+        "10"
+      ],
+      "answer": 2,
+      "because": "On the Mohs scale, diamond scores 10, the highest score."
+    },
+    {
+      "prompt": "Where did most natural diamonds form?",
+      "choices": [
+        "On the ocean floor",
+        "Deep in Earth's mantle",
+        "Inside plants"
+      ],
+      "answer": 1,
+      "because": "Most natural diamonds formed deep in Earth's mantle."
+    }
+  ],
+  "size_it_up": "Diamond is so hard that only another diamond can scratch it.",
+  "weird_but_true": "Diamonds and graphite are both pure carbon, yet graphite is soft enough to use as a lubricant.",
+  "mystery": "Scientists still do not agree on how black diamonds form. Some think they came from space, but no one knows for sure.",
+  "more_photos": [
+    {
+      "file": "diamonds-2.webp",
+      "alt": "A magnified diamond face shows tiny triangle patterns on a silvery surface",
+      "caption": "Tiny triangle marks cover the flat face of a rough diamond"
+    },
+    {
+      "file": "diamonds-3.webp",
+      "alt": "A craftsperson holds a small diamond against a spinning polishing wheel",
+      "caption": "A diamond polisher shapes a gem on a spinning wheel"
+    }
+  ]
+}
