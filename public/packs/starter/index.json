@@ -3254,6 +3254,67 @@
       ],
       "photoAlt": "A white deep-sea submersible floats just below the bright blue ocean surface",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "inside-the-earth",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Inside the Earth",
+      "hook": "How can earthquake waves show us the hidden layers of Earth?",
+      "related_ids": [
+        "earthquakes",
+        "volcanoes",
+        "geysers",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "earthquakes",
+        "deep-mysteries",
+        "explorers"
+      ],
+      "search_words": [
+        "layers of earth",
+        "crust",
+        "mantle",
+        "outer core",
+        "inner core",
+        "seismic",
+        "earthquake waves"
+      ],
+      "photoAlt": "A green rock from Earth's mantle sits inside brown basalt",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "sahara-desert",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Sahara Desert",
+      "hook": "How can the Sahara be both a hot desert and a green land?",
+      "related_ids": [
+        "geysers",
+        "volcanoes",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "tags": [
+        "deserts",
+        "weather",
+        "water-life",
+        "rocks"
+      ],
+      "search_words": [
+        "sahara",
+        "desert",
+        "dunes",
+        "oasis",
+        "sand",
+        "north africa",
+        "camels",
+        "date palms"
+      ],
+      "photoAlt": "Warm orange sand dunes rise under a pale sky in the Sahara",
+      "photoFocus": "50% 50%"
     }
   ]
 }

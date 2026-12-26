@@ -3208,6 +3208,62 @@
         "deep-mysteries",
         "explorers"
       ]
+    },
+    {
+      "id": "inside-the-earth",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Inside the Earth",
+      "en_wiki": "Internal structure of Earth",
+      "simple_wiki": "Structure of the Earth",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Earth layers model cutaway",
+      "has_existing_photo": false,
+      "related_ids": [
+        "earthquakes",
+        "volcanoes",
+        "geysers",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Earth's four main layers (crust, mantle, outer core, inner core), how earthquake waves reveal them, the hot flowing mantle, the solid iron-nickel inner core and Earth's magnetic field. No scary disasters, deep drilling danger or pollution details.",
+      "tags": [
+        "rocks",
+        "earthquakes",
+        "deep-mysteries",
+        "explorers"
+      ]
+    },
+    {
+      "id": "sahara-desert",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Sahara Desert",
+      "en_wiki": "Sahara",
+      "simple_wiki": "Sahara",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Sahara dunes",
+      "has_existing_photo": false,
+      "related_ids": [
+        "geysers",
+        "volcanoes",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the Sahara as the largest hot desert, its dunes and rocky plains, its climate, oases and underground water, desert plants and animals, and its greener past. No drought suffering, water conflict or unsafe travel details.",
+      "tags": [
+        "deserts",
+        "weather",
+        "water-life",
+        "rocks"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -3524,5 +3524,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Challenger_Deep_Dive_071222_by_V_Vescovo_in_DSV_Limiting_Factor_-_Southern_Wall_of_Western_Pool.jpg",
     "shot": "place",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/inside-the-earth.webp",
+    "article": "inside-the-earth",
+    "title": "Lherzolite mantle xenolith in basalt (Afton Basalt Flow Upper Pleistocene, 15-20 ka; Kilbourne Hole Crater, Aden-Afton Basalt Field, Potrillo Volcanic Field, southwestern New Mexico, USA) (15013320336).jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lherzolite_mantle_xenolith_in_basalt_(Afton_Basalt_Flow_Upper_Pleistocene,_15-20_ka;_Kilbourne_Hole_Crater,_Aden-Afton_Basalt_Field,_Potrillo_Volcanic_Field,_southwestern_New_Mexico,_USA)_(15013320336).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/inside-the-earth-2.webp",
+    "article": "inside-the-earth",
+    "title": "Peridotite (Baja California, Mexico) 5.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peridotite_(Baja_California,_Mexico)_5.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/inside-the-earth-3.webp",
+    "article": "inside-the-earth",
+    "title": "Seismogram at Weston Observatory.JPG",
+    "author": "Z22",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seismogram_at_Weston_Observatory.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sahara-desert.webp",
+    "article": "sahara-desert",
+    "title": "Libya 4608 Idehan Ubari Dunes Luca Galuzzi 2007.jpg",
+    "author": "Luca Galuzzi ( Lucag )",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sahara-desert-2.webp",
+    "article": "sahara-desert",
+    "title": "Libya 5391 Ubari Lakes Luca Galuzzi 2007.jpg",
+    "author": "Luca Galuzzi ( Lucag )",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Libya_5391_Ubari_Lakes_Luca_Galuzzi_2007.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sahara-desert-3.webp",
+    "article": "sahara-desert",
+    "title": "Libya 5101 Fozzigiaren Arch Tadrart Acacus Luca Galuzzi 2007.jpg",
+    "author": "Luca Galuzzi ( Lucag )",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Libya_5101_Fozzigiaren_Arch_Tadrart_Acacus_Luca_Galuzzi_2007.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

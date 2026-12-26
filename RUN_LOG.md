@@ -431,3 +431,4 @@
 | 2026-12-26 13:16 | #444 | 768s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-26 13:57 | #445 | 501s | no | no | 83 tokens | OFF | pass | pass | main |
 | 2026-12-26 14:25 | #446 | 421s | no | no | 83 tokens | OFF | pass | pass | main |
+| 2026-12-26 15:11 | #447 | 1320s | yes | no | 83 tokens | OFF | pass | pass | checkpoint |
