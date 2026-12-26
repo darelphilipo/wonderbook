@@ -1,0 +1,94 @@
+{
+  "habitat": "Space, then the surface of Earth",
+  "chunk_headings": [
+    "What is a meteorite?",
+    "Three kinds of rock",
+    "Finding space rocks"
+  ],
+  "body": "A meteorite is a rock from space that lands on Earth. Before it lands, it is called a meteoroid. When it enters the air, it gets very hot. Most burns up in a bright streak called a meteor. Some small pieces survive and hit the ground. Those pieces are meteorites. Most come from asteroids.\n\nMeteorites come in three main kinds. Stony ones are mostly rock. Iron ones are mostly iron and nickel. Stony-iron ones have both rock and metal. Most meteorites are stony. Many are about 4.55 billion years old. The Hoba meteorite in Namibia is the largest intact one. It weighs about 60 tons.\n\nMeteorites can land in deserts and on ice. In Antarctica, dark ones stand out on blue ice. Scientists have found over 23,000 there since 1974. Some have a thin black crust. Others have small dents like thumbprints. Scientists study them to learn about the early Solar System.",
+  "scholarBody": "A meteoroid is a piece of rock or dust moving through space. When it enters Earth's atmosphere, friction and pressure heat it until it glows. The bright streak is called a meteor, or shooting star. Most meteoroids burn up completely. The few that survive and reach the ground are called meteorites. Tiny pieces smaller than about 1 millimeter usually melt in the air. Most meteorites come from a small number of asteroids in the main asteroid belt. Scientists can trace many of them to just a few asteroid breakups.\n\nMeteorites are divided into three main groups. Stony meteorites are mostly made of rock minerals. About 86 percent are a stony type that contains tiny round grains. This type is about 4.55 billion years old and is among the oldest material in the Solar System. Iron meteorites are about 6 percent and are made of iron and nickel. They are thought to come from the cores of small early planets. Stony-iron meteorites make up about 1 percent. The 60 ton, 2.7 meter Hoba meteorite in Namibia is the largest intact meteorite. During entry, the surface melts and forms a thin black fusion crust. Some meteorites also get shallow dents that look like thumbprints.\n\nMeteorites that are seen falling and then collected are called falls. Others found later are called finds. Only about five to ten falls are recovered each year. Antarctica is a great place to find meteorites because dark rocks stand out on blue ice. Since 1974, teams there have collected more than 23,000 classified specimens. Hot deserts such as the Nullarbor Plain in Australia are also good places. Meteorites help scientists learn about the early Solar System. Some contain water or organic molecules such as amino acids. In 2019, scientists reported finding sugar molecules in meteorites. These findings help researchers study how the building blocks of life may have formed in space.",
+  "facts": [
+    "A meteorite is a space rock that lands on Earth.",
+    "Most meteorites are stony and about 4.55 billion years old.",
+    "The Hoba meteorite in Namibia is the largest intact one."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A space rock that reaches Earth"
+    },
+    {
+      "label": "Main kinds",
+      "value": "Stony, iron and stony-iron"
+    },
+    {
+      "label": "Largest intact",
+      "value": "Hoba in Namibia, about 60 tons"
+    },
+    {
+      "label": "Age of many",
+      "value": "About 4.55 billion years"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Meteor",
+      "meaning": "A meteor is the bright streak of light made by a space rock burning in the air."
+    },
+    {
+      "word": "Meteoroid",
+      "meaning": "A meteoroid is a rock or dust piece in space before it enters Earth's air."
+    },
+    {
+      "word": "Meteorite",
+      "meaning": "A meteorite is a space rock that survives the trip and lands on Earth."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is a meteorite?",
+      "choices": [
+        "A bright star in space",
+        "A rock from space on Earth",
+        "A cloud of gas"
+      ],
+      "answer": 1,
+      "because": "A meteorite is a rock from space that lands on Earth."
+    },
+    {
+      "prompt": "Which kind of meteorite is the most common?",
+      "choices": [
+        "Iron",
+        "Stony",
+        "Stony-iron"
+      ],
+      "answer": 1,
+      "because": "Most meteorites are stony."
+    },
+    {
+      "prompt": "Where is the largest intact meteorite?",
+      "choices": [
+        "In Namibia",
+        "In Egypt",
+        "In Antarctica"
+      ],
+      "answer": 0,
+      "because": "The Hoba meteorite in Namibia is the largest intact one."
+    }
+  ],
+  "size_it_up": "The Hoba meteorite weighs about 60 tons, heavier than a fully loaded school bus.",
+  "weird_but_true": "The oldest known iron beads were hammered from meteorite iron in northern Egypt by 3200 BC.",
+  "mystery": "Scientists still do not fully understand the whistling and hissing sounds that people sometimes hear during a meteorite fall, or what causes them.",
+  "more_photos": [
+    {
+      "file": "meteorites-2.webp",
+      "alt": "A dark brown stony meteorite with a pale broken corner rests on white",
+      "caption": "A stony meteorite shows its dark outer crust"
+    },
+    {
+      "file": "meteorites-3.webp",
+      "alt": "A cut meteorite shows a speckled gray and rust interior on a white background",
+      "caption": "Inside a stony meteorite full of tiny grains"
+    }
+  ]
+}

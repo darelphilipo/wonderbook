@@ -3689,5 +3689,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Diamond_Polisher.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/floating-rock-pumice.webp",
+    "article": "floating-rock-pumice",
+    "title": "Pumice Floating in Water.JPG",
+    "author": "Outlookxp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumice_Floating_in_Water.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/floating-rock-pumice-2.webp",
+    "article": "floating-rock-pumice",
+    "title": "Airfall pumice (~1065 A.D. eruption of Medicine Lake Volcano's Glass Mountain eruptive center, northern California, USA).jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Airfall_pumice_(~1065_A.D._eruption_of_Medicine_Lake_Volcano%27s_Glass_Mountain_eruptive_center,_northern_California,_USA).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/floating-rock-pumice-3.webp",
+    "article": "floating-rock-pumice",
+    "title": "Pumice stone detail444.jpg",
+    "author": "Benjamint444",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumice_stone_detail444.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/meteorites.webp",
+    "article": "meteorites",
+    "title": "Namibie Hoba Meteorite 05.JPG",
+    "author": "No machine-readable author provided. Calips assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Namibie_Hoba_Meteorite_05.JPG",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/meteorites-2.webp",
+    "article": "meteorites",
+    "title": "Meteorito Marília.jpg",
+    "author": "Gabisfunny",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Meteorito_Mar%C3%ADlia.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/meteorites-3.webp",
+    "article": "meteorites",
+    "title": "NWA869Meteorite.jpg",
+    "author": "H. Raab ( User:Vesta )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:NWA869Meteorite.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

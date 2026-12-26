@@ -2113,6 +2113,31 @@ export const EXTRA_PICKS = {
       caption: 'A diamond polisher shapes a gem on a spinning wheel',
     },
   ],
+  'floating-rock-pumice': [
+    {
+      fileTitle:
+        "Airfall pumice (~1065 A.D. eruption of Medicine Lake Volcano's Glass Mountain eruptive center, northern California, USA).jpg",
+      alt: 'Pale pumice rocks with many small holes lie packed together in a pile',
+      caption: 'Light pumice rocks covered in tiny air holes',
+    },
+    {
+      fileTitle: 'Pumice stone detail444.jpg',
+      alt: 'A close-up shows many small holes across a rough pale pumice stone',
+      caption: 'Tiny gas bubbles left holes in this pumice',
+    },
+  ],
+  meteorites: [
+    {
+      fileTitle: 'Meteorito Marília.jpg',
+      alt: 'A dark brown stony meteorite with a pale broken corner rests on white',
+      caption: 'A stony meteorite shows its dark outer crust',
+    },
+    {
+      fileTitle: 'NWA869Meteorite.jpg',
+      alt: 'A cut meteorite shows a speckled gray and rust interior on a white background',
+      caption: 'Inside a stony meteorite full of tiny grains',
+    },
+  ],
 };
 
 /**

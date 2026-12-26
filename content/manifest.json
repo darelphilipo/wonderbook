@@ -3348,6 +3348,62 @@
         "glow-and-light",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "floating-rock-pumice",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Floating Rock (Pumice)",
+      "en_wiki": "Pumice",
+      "simple_wiki": "Pumice",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "pumice stone",
+      "has_existing_photo": false,
+      "related_ids": [
+        "volcanoes",
+        "geysers",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what pumice is, how trapped gas bubbles make it light, why it floats and later sinks, its colors and scoria, pumice rafts after underwater eruptions, rafts carrying marine life, and how people use pumice as an abrasive, in concrete and in soil. No volcano disasters, people hurt or ships in danger.",
+      "tags": [
+        "rocks",
+        "volcanoes-and-mountains",
+        "water-life",
+        "ocean"
+      ]
+    },
+    {
+      "id": "meteorites",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Meteorites",
+      "en_wiki": "Meteorite",
+      "simple_wiki": "Meteorite",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "meteorite museum",
+      "has_existing_photo": false,
+      "related_ids": [
+        "crystals",
+        "inside-the-earth",
+        "volcanoes",
+        "moon-footprints"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what meteoroids, meteors and meteorites are, why they glow, the three main kinds, chondrites and their age, Hoba as the largest intact meteorite, fusion crust and thumbprint dents, falls and finds, collecting on Antarctic blue ice and hot deserts, and what they teach us about the early Solar System. No people or homes being hit, injuries, mass extinctions or scary impact disasters.",
+      "tags": [
+        "rocks",
+        "stars",
+        "deep-mysteries",
+        "tiny-wonders"
+      ]
     }
   ],
   "planned_expansion_packs": [

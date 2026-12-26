@@ -3406,6 +3406,68 @@
       ],
       "photoAlt": "A deep blue faceted diamond shines on a soft gray display stand",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "floating-rock-pumice",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Floating Rock (Pumice)",
+      "hook": "Why can some rocks float on water?",
+      "related_ids": [
+        "volcanoes",
+        "geysers",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "volcanoes-and-mountains",
+        "water-life",
+        "ocean"
+      ],
+      "search_words": [
+        "pumice",
+        "pumice stone",
+        "floating rock",
+        "pumice raft",
+        "volcanic rock",
+        "bubbles",
+        "lava",
+        "foam"
+      ],
+      "photoAlt": "A gray pumice stone full of tiny holes floats in a red bucket of water",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "meteorites",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Meteorites",
+      "hook": "Why do some rocks fall from the sky?",
+      "related_ids": [
+        "crystals",
+        "inside-the-earth",
+        "volcanoes",
+        "moon-footprints"
+      ],
+      "tags": [
+        "rocks",
+        "stars",
+        "deep-mysteries",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "meteorite",
+        "meteor",
+        "shooting star",
+        "space rock",
+        "hoba",
+        "asteroid",
+        "meteoroid",
+        "falling star"
+      ],
+      "photoAlt": "A huge rusty dark Hoba meteorite sits on sand inside a low stone circle",
+      "photoFocus": "50% 50%"
     }
   ]
 }

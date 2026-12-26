@@ -1,0 +1,93 @@
+{
+  "habitat": "Near volcanoes and on the ocean surface",
+  "chunk_headings": [
+    "What is pumice?",
+    "Why it floats",
+    "Rafts on the sea"
+  ],
+  "body": "Pumice is a rock made from hot lava. It comes out of a volcano. The lava cools very fast. Tiny gas bubbles get trapped inside. This makes the rock full of little holes. It looks like a hard gray sponge.\n\nPumice floats on water. The air holes make it very light. A pumice rock can float for years. Later, it soaks up water and sinks. Some pumice is white, cream, gray or blue. Powdered pumice is called pumicite. People use pumice to polish things and scrub rough skin. Long ago, builders mixed pumice into concrete.\n\nAn underwater volcano can make a pumice raft. A raft is a huge floating sheet of rock. In 2012, a raft spread over a large area of sea. Small animals may ride on pumice rafts. The rafts can carry them to new islands.",
+  "scholarBody": "Pumice is a volcanic rock made of glass full of tiny bubbles. It forms when super-heated, highly pressurized rock is ejected from a volcano. Rapid cooling and a sudden drop in pressure make dissolved gases expand into bubbles. This works like the bubbles that appear when a carbonated drink is opened. The bubbles freeze in the glassy rock as it cools. Pumice is usually pale, from white and cream to gray or blue. Black pumice gets its color from tiny crystals of magnetite. Its porosity is about 64 to 85 percent by volume. Darker volcanic rock with bigger bubbles and thicker walls is usually denser than pumice.\n\nPumice can float on water for years until it soaks up water and sinks. Its low density comes from the trapped air spaces. One piece from Teide volcano had a density of about 0.25 grams per cubic centimeter. When more gas is present, pumice can form finer grains called pumicite. These particles are less than 4 millimeters across. People have used pumice for centuries. Its rough surface works as an abrasive in polishes, pencil erasers and stone-washed jeans. Powdered pumice was also added to Roman concrete. Builders used it in the dome of the Pantheon and in many aqueducts.\n\nUnderwater eruptions can create pumice rafts on the ocean surface. After the 1883 eruption of Krakatoa, floating pumice covered kilometers of sea. Some rafts drifted through the Indian Ocean for up to 20 years. Eruptions near Tonga in 1979, 1984 and 2006 sent rafts hundreds of kilometers to Fiji. Some were reported to be 30 kilometers wide. In 2012, a huge pumice raft appeared near New Zealand. Scientists think the eruption of Havre Seamount caused it. That was the largest known deep-ocean eruption. Pumice rafts can carry plants and small animals between islands. Scientists also study pumice for clues about eruptions.",
+  "facts": [
+    "Pumice is a light volcanic rock full of trapped gas bubbles.",
+    "The tiny holes in pumice help it float on water.",
+    "Underwater eruptions can make huge floating pumice rafts."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A light volcanic rock full of holes"
+    },
+    {
+      "label": "Where it forms",
+      "value": "From erupting volcanoes"
+    },
+    {
+      "label": "Why it floats",
+      "value": "Trapped air bubbles make it light"
+    },
+    {
+      "label": "Colors",
+      "value": "White, cream, gray or blue"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Pumice",
+      "meaning": "Pumice is a light volcanic rock full of tiny air bubbles."
+    },
+    {
+      "word": "Pumicite",
+      "meaning": "Pumicite is pumice ground into fine powder or dust."
+    },
+    {
+      "word": "Pumice raft",
+      "meaning": "A pumice raft is a floating sheet of pumice on the ocean."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes pumice rock so light?",
+      "choices": [
+        "Heavy metal pieces",
+        "Trapped gas bubbles",
+        "Thick layers of ice"
+      ],
+      "answer": 1,
+      "because": "Trapped gas bubbles make the rock full of holes and very light."
+    },
+    {
+      "prompt": "What happens to a pumice rock after it floats for years?",
+      "choices": [
+        "It turns into metal",
+        "It melts into glass",
+        "It sinks when soaked"
+      ],
+      "answer": 2,
+      "because": "A pumice rock can float for years, then it soaks up water and sinks."
+    },
+    {
+      "prompt": "What is a pumice raft?",
+      "choices": [
+        "A floating sheet of rock",
+        "A wooden sailing boat",
+        "A kind of sea cloud"
+      ],
+      "answer": 0,
+      "because": "A pumice raft is a huge floating sheet of pumice rock."
+    }
+  ],
+  "size_it_up": "After Krakatoa erupted in 1883, pumice rafts drifted through the Indian Ocean for up to 20 years.",
+  "weird_but_true": "Pumice powder was once used in toothpaste to polish teeth, but it is too rough for daily use.",
+  "more_photos": [
+    {
+      "file": "floating-rock-pumice-2.webp",
+      "alt": "Pale pumice rocks with many small holes lie packed together in a pile",
+      "caption": "Light pumice rocks covered in tiny air holes"
+    },
+    {
+      "file": "floating-rock-pumice-3.webp",
+      "alt": "A close-up shows many small holes across a rough pale pumice stone",
+      "caption": "Tiny gas bubbles left holes in this pumice"
+    }
+  ]
+}

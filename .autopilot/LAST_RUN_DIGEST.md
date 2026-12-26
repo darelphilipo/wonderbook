@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #448
-- **Timestamp (UTC):** 2026-12-26T15:43:22.727Z
-- **Outcome:** `main` | **Duration:** 540s | **Exit:** 0
+# WonderBook Last Run Digest — Run #449
+- **Timestamp (UTC):** 2026-12-26T16:12:35.016Z
+- **Outcome:** `main` | **Duration:** 527s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -18,17 +18,17 @@ M .autopilot/state.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
  M scripts/pick-starter-photos.mjs
-?? public/media/articles/amazon-rainforest-2-thumb.webp
-?? public/media/articles/amazon-rainforest-2.webp
-?? public/media/articles/amazon-rainforest-3-thumb.webp
-?? public/media/articles/amazon-rainforest-3.webp
-?? public/media/articles/amazon-rainforest-thumb.webp
-?? public/media/articles/amazon-rainforest.webp
-?? public/media/articles/crystals-2-thumb.webp
-?? public/media/articles/crystals-2.webp
-?? public/media/articles/crystals-3-thumb.webp
-?? public/media/articles/crystals-3.webp
-?? public/media/articles/crystals-thumb.webp
-?? public/media/articles/crystals.webp
-?? public/media/articles/diamonds-2-thumb.webp
+?? public/media/articles/floating-rock-pumice-2-thumb.webp
+?? public/media/articles/floating-rock-pumice-2.webp
+?? public/media/articles/floating-rock-pumice-3-thumb.webp
+?? public/media/articles/floating-rock-pumice-3.webp
+?? public/media/articles/floating-rock-pumice-thumb.webp
+?? public/media/articles/floating-rock-pumice.webp
+?? public/media/articles/meteorites-2-thumb.webp
+?? public/media/articles/meteorites-2.webp
+?? public/media/articles/meteorites-3-thumb.webp
+?? public/media/articles/meteorites-3.webp
+?? public/media/articles/meteorites-thumb.webp
+?? public/media/articles/meteorites.webp
+?? public/packs/starter/stories/floating-rock-pumice.json
 ```
