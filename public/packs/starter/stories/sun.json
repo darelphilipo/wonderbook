@@ -8,9 +8,9 @@
   "body": "The Sun is a star, a huge ball of hot gas at the center of our solar system. It looks yellow in our sky. But its light is really white. Our air makes it look yellow from the ground. From space, the Sun looks white.\n\nThe Sun is made mostly of hydrogen and helium. Deep inside, hydrogen is squeezed together into helium. This is called nuclear fusion. It gives off huge amounts of light and heat. Sunlight takes about 8 minutes to travel 150 million kilometers to Earth.\n\nThe Sun is about 109 times wider than Earth. It is about 4.6 billion years old. Dark spots called sunspots come and go on its surface. They are caused by the Sun's magnetic field. The Sun keeps our planet warm and makes life possible.",
   "scholarBody": "The Sun is a G-type main-sequence star at the center of the Solar System. It is a nearly perfect sphere of hot plasma, mostly hydrogen and helium. It holds about 99.86% of the mass of the Solar System, so its gravity controls the orbits of all the planets, moons, asteroids, and comets. Its diameter is about 1.39 million kilometers, or about 109 times the width of Earth. It formed about 4.6 billion years ago from a collapsing cloud of gas and dust.\n\nDeep in the Sun's core, nuclear fusion turns hydrogen into helium. Every second, the Sun fuses about 600 billion kilograms of hydrogen into helium. This releases energy that moves slowly outward, then radiates into space as light and heat. Sunlight takes about 8 minutes to cross the 150 million kilometers to Earth. That distance is called 1 astronomical unit, or AU.\n\nThe Sun does not look like a calm ball of light up close. Its magnetic field creates dark sunspots, bright flares, and huge arches of hot gas called prominences. The number of sunspots rises and falls in a cycle of about 11 years. The Sun looks yellow from Earth because our atmosphere scatters blue light, but its true color is white. In about 5 billion years, the Sun will run out of hydrogen in its core and grow into a red giant.",
   "facts": [
-    "The Sun is a star made mostly of hydrogen and helium.",
-    "The Sun is about 109 times wider than Earth.",
-    "Sunlight takes about 8 minutes to reach Earth."
+    "Our air scatters blue light from the Sun, so the Sun looks yellow.",
+    "Energy made deep in the Sun can take 10,000 to 170,000 years to reach the surface.",
+    "The Sun takes about 230 million years to circle the Milky Way."
   ],
   "at_a_glance": [
     {
@@ -44,7 +44,7 @@
         "Liquid water"
       ],
       "answer": 1,
-      "because": "The Sun is mostly hydrogen and helium."
+      "because": "Deep inside the Sun, hydrogen is squeezed together to make helium."
     },
     {
       "prompt": "How long does sunlight take to reach Earth?",
@@ -54,7 +54,7 @@
         "About 8 minutes"
       ],
       "answer": 2,
-      "because": "Sunlight takes about 8 minutes to travel to Earth."
+      "because": "Sunlight crosses about 150 million kilometers of space to get here."
     },
     {
       "prompt": "Why does the Sun look yellow from Earth?",

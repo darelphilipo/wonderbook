@@ -1,13 +1,3 @@
-chicxulub-asteroid
-amber-fossils
-dogs
-cats
-elephants
-dolphins
-lions
-giant-pandas
-sun
-planet-earth
 pirates
 your-brain
 beating-heart

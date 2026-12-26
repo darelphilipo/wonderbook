@@ -5,9 +5,9 @@
     "Electric stone"
   ],
   "facts": [
-    "Amber is fossil tree resin.",
-    "Most amber is 30 to 90 million years old.",
-    "The oldest amber found is about 345 million years old."
+    "Amber is fossil tree resin that can be yellow, red, green, or blue.",
+    "The oldest amber with a trapped bug is about 230 million years old.",
+    "About 90% of the amber people can mine is in the Kaliningrad area."
   ],
   "at_a_glance": [
     {
@@ -50,7 +50,7 @@
         "A drop of water"
       ],
       "answer": 0,
-      "because": "Often only an empty hollow is left behind."
+      "because": "Over millions of years, the soft parts can rot away and leave a hole."
     },
     {
       "prompt": "What is the oldest amber in the world about?",
@@ -60,7 +60,7 @@
         "About 30 million years old"
       ],
       "answer": 0,
-      "because": "The oldest amber is about 345 million years old."
+      "because": "The oldest amber was found in Northumberland in the United States."
     }
   ],
   "guess": {

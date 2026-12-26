@@ -7043,9 +7043,9 @@
         "Finding the crater"
       ],
       "facts": [
-        "The Chicxulub crater is about 200 kilometers wide.",
-        "It was made by an asteroid about 10 kilometers wide.",
-        "The crater lies under the Yucatán Peninsula in Mexico."
+        "The Chicxulub crater still has a whole ring of peaks deep inside it.",
+        "The clay layer in Italy had up to 160 times more iridium than normal.",
+        "In 2010, 41 experts agreed the impact ended the age of dinosaurs."
       ],
       "at_a_glance": [
         {
@@ -7157,9 +7157,9 @@
         "Electric stone"
       ],
       "facts": [
-        "Amber is fossil tree resin.",
-        "Most amber is 30 to 90 million years old.",
-        "The oldest amber found is about 345 million years old."
+        "Amber is fossil tree resin that can be yellow, red, green, or blue.",
+        "The oldest amber with a trapped bug is about 230 million years old.",
+        "About 90% of the amber people can mine is in the Kaliningrad area."
       ],
       "at_a_glance": [
         {
@@ -7202,7 +7202,7 @@
             "A drop of water"
           ],
           "answer": 0,
-          "because": "Often only an empty hollow is left behind."
+          "because": "Over millions of years, the soft parts can rot away and leave a hole."
         },
         {
           "prompt": "What is the oldest amber in the world about?",
@@ -7212,7 +7212,7 @@
             "About 30 million years old"
           ],
           "answer": 0,
-          "because": "The oldest amber is about 345 million years old."
+          "because": "The oldest amber was found in Northumberland in the United States."
         }
       ],
       "guess": {
@@ -7280,9 +7280,9 @@
       "body": "Dogs have lived with people for more than 14,000 years. They came from wolves long ago. People bred dogs for many jobs, like herding sheep, pulling sleds, and helping people who cannot see. Today there are about 450 breeds, from tiny Chihuahuas to huge Great Danes.\n\nA dog's nose is its best tool. Dogs have about 40 times more smell cells than people. They can sniff out food, animals, and even people. Their ears are sharp too. Dogs can hear sounds four times farther away than people can. Their eyes see mostly yellow, blue, and gray, but they see well in low light.\n\nDogs talk with their bodies too. A wagging tail can show a dog is happy. Small dogs often live longer than big dogs. A Chihuahua may live 20 years, but a Great Dane may live 6 to 8 years. Dogs are loyal friends and clever helpers.",
       "scholarBody": "The dog is a domesticated member of the family Canidae and a close relative of the gray wolf. Genetic studies suggest that dogs and wolves split from a common ancestor between 27,000 and 40,000 years ago. Dogs were the first species people domesticated, at least 14,000 years ago, long before farming began. People bred dogs for particular jobs, such as herding, hunting, guarding, and pulling loads. Today there are about 450 official breeds, more than any other mammal.\n\nA dog experiences the world through powerful senses. Its nose has about 40 times more smell receptors than a human nose, and bloodhounds may have nearly 300 million. Dogs can also hear sounds from about 400 meters away, while people notice them at about 90 meters. Their eyes contain only two kinds of cone cells, so they see mainly yellows, blues, and grays. They have trouble telling red from green, and their eyesight is much less sharp than ours.\n\nDogs communicate with more than barking. They use eye contact, tail position, ear movement, and scent. A study found that dogs respond to human voices in brain areas similar to those used by people. Most dogs have 42 teeth and about 26 tail vertebrae, though some short-tailed dogs have only a few. Dogs also have whiskers that feel air movements and nearby objects in dim light. Over thousands of years, dogs have adapted closely to human life.",
       "facts": [
-        "Dogs have about 40 times more smell cells than people.",
+        "Dogs were the first animals to live with people.",
         "Dogs came from wolves more than 14,000 years ago.",
-        "Small dogs often live longer than big dogs."
+        "Dogs have about 42 teeth."
       ],
       "at_a_glance": [
         {
@@ -7403,8 +7403,8 @@
       "scholarBody": "The domestic cat is a small meat-eating mammal in the family Felidae. Genetic evidence shows that cats were domesticated from African wildcats in the Near East about 7,500 years ago. Ancient Egyptians later kept them as honored pets. Farmers welcomed cats because they caught mice and rats around stored grain. Sailors also carried cats on ships to control rodents. Today cats live on every continent except Antarctica and are among the most popular pets in the world.\n\nA cat's skeleton is unusually flexible. It has 13 thoracic vertebrae and seven lumbar vertebrae. These extra bones help its spine bend and twist. Its collarbones float free of the shoulder instead of joining the breastbone. This lets the cat squeeze through any space as wide as its head. When falling, a cat twists its body to face the ground and lands on its paws. This righting reflex works in falls of at least 90 centimeters. Cats walk on their toes and have retractable claws that stay sharp and quiet.\n\nCats are crepuscular hunters, most active at dawn and dusk. Their large eyes gather light. Their hearing reaches frequencies beyond human range. Cats cannot taste sweetness because of a mutation in one taste receptor gene. They communicate with meows, purrs, trills, ear position, and tail movement. A slow blink often signals trust. Cats also groom with tongues covered in tiny backward spines called filiform papillae. Studies suggest that cats remember places and people for years. Their brains contain about 250 million neurons in the cerebral cortex.",
       "facts": [
         "Cats have extra back bones that make their bodies very flexible.",
-        "A falling cat can twist in the air and land on its feet.",
-        "Cats cannot taste sweet food."
+        "Cats spend 12 to 16 hours a day sleeping.",
+        "Most cats have five toes on their front paws and four on their back paws."
       ],
       "at_a_glance": [
         {
@@ -7454,7 +7454,7 @@
             "Water"
           ],
           "answer": 0,
-          "because": "Most cats cannot taste sweet food."
+          "because": "A change in their taste buds long ago stopped them from tasting sweet things."
         }
       ],
       "size_it_up": "A grown cat is about 46 centimeters long, roughly the size of a school backpack.",
@@ -7522,7 +7522,7 @@
       "facts": [
         "Elephants are the largest land animals alive today.",
         "An elephant's trunk has no bones, only muscles.",
-        "A baby elephant can weigh about 120 kilograms at birth."
+        "A baby elephant grows inside its mother for about 22 months."
       ],
       "at_a_glance": [
         {
@@ -7645,7 +7645,7 @@
       "facts": [
         "Dolphins are mammals that breathe air through a blowhole.",
         "Dolphins use sound to find food underwater.",
-        "A dolphin sleeps with half of its brain awake."
+        "Some dolphins can swim as fast as 29 kilometers per hour."
       ],
       "at_a_glance": [
         {
@@ -7767,7 +7767,7 @@
       "body": "Lions are big cats that live in Africa and India. A male lion has a thick mane of hair around his neck and head. Lions live in groups called prides. A pride can have 10 to 40 lions. Most are related females and their cubs. One or two adult males stay with them.\n\nFemale lions do most of the hunting. They work as a team to catch animals such as zebras and antelopes. Lions are fast for a short time. They cannot run far at top speed. Their roar is loud and deep. Each lion has its own roar. It helps warn other lions to stay away.\n\nA lion cub is born blind. Its eyes open after about a week. The mother hides her cubs in thick bushes. At about 6 weeks old, she brings them into the pride. Then the whole family helps keep them safe.",
       "scholarBody": "Lions are large cats that live in grasslands and open woodlands of sub-Saharan Africa and one region of western India. Adult males can weigh more than 250 kilograms and are the only cats with a full mane. A male's mane extends from the head to the shoulders and chest. About 30,000 lions remain in the wild in Africa, while only about 350 Asiatic lions survive in India's Gir Forest.\n\nLions are unusual among cats because they live in stable social groups called prides. A typical pride includes related females, their cubs, and one or a few adult males. Females usually hunt together, while males defend the territory. Lions are not built for long chases. They run fast only in short bursts, reaching about 48 to 59 kilometers per hour, and rest for about 20 hours each day. Their roar can travel 8 kilometers. Roaring is used to advertise presence and warn intruders.\n\nLion cubs are born blind and spend their first weeks hidden in thick bush or rocky places. Their eyes open at about a week, and they join the pride around 6 weeks of age. Life in a pride helps cubs survive. Lionesses may give birth at about the same time and even nurse each other's young. Males usually leave their birth pride as they grow, while most females stay in the group where they were born.",
       "facts": [
-        "Lions live in family groups called prides.",
+        "A lion's roar can be heard up to 8 kilometers away.",
         "Female lions work together to hunt.",
         "A lion cub is born blind and opens its eyes after about a week."
       ],
@@ -7803,7 +7803,7 @@
             "The cubs"
           ],
           "answer": 1,
-          "because": "Female lions do most of the hunting."
+          "because": "Female lions work as a team to catch animals such as zebras and antelopes."
         },
         {
           "prompt": "What is a group of lions called?",
@@ -7813,7 +7813,7 @@
             "A herd"
           ],
           "answer": 0,
-          "because": "Lions live in groups called prides."
+          "because": "A pride is a family group of related females, their cubs, and one or two adult males."
         },
         {
           "prompt": "How far can a lion roar be heard?",
@@ -7890,7 +7890,7 @@
       "body": "Giant pandas are bears that live in the mountains of central China. They have black and white fur. The black fur is on their ears, around their eyes, on their legs, and on their shoulders. Pandas live in forests of tall trees. They eat the bamboo that grows under the trees. The weather there is rainy and misty.\n\nBamboo is almost all that a panda eats. It makes up 99 percent of their food. Pandas spend 10 to 16 hours every day looking for food and eating it. Bamboo is a grass.\n\nA panda's paw has a special helper for eating bamboo. It is a changed wrist bone that acts like a thumb. It is called a pseudo-thumb. It helps the panda hold bamboo stems. Giant panda cubs are very small at birth. They are pink, blind, and have no teeth. They stay with their mother for up to three years.",
       "scholarBody": "The giant panda is a bear native to China. It lives in mountain forests at high elevations, mainly in Sichuan and also in Shaanxi and Gansu. Its white coat has black patches around the eyes, ears, legs, and shoulders. The coloring may help it hide in snow and shade. Males can weigh up to 160 kilograms, while females weigh between 70 and 125 kilograms.\n\nNearly 99 percent of a panda's diet is bamboo, though it still has the digestive system of a meat eater. Because bamboo provides little energy, a panda spends 10 to 16 hours a day eating and rests often to save energy. It eats many kinds of bamboo and must have at least two species in its range. That is because all bamboo of one species may flower and then regrow at the same time.\n\nThe panda's paw has five fingers plus a thumb-like digit, a modified wrist bone called a pseudo-thumb. This extra grip helps it hold bamboo stems while eating. Giant pandas are mostly solitary. A mother raises her cub alone, and cubs stay with her for 18 to 24 months. Conservation has helped the wild population rise above 1,800, and in 2021 China announced that giant pandas are no longer endangered in the wild.",
       "facts": [
-        "Giant pandas are bears that live in China.",
+        "A male giant panda can weigh up to 160 kilograms.",
         "Bamboo makes up 99 percent of a panda's food.",
         "A panda's pseudo-thumb is a wrist bone that works like a thumb."
       ],
@@ -7936,7 +7936,7 @@
             "A soft pad for walking on snow"
           ],
           "answer": 1,
-          "because": "A panda's pseudo-thumb is a changed wrist bone that acts like a thumb."
+          "because": "It helps the panda hold bamboo stems while it eats."
         },
         {
           "prompt": "About how long does a giant panda spend eating each day?",
@@ -8013,9 +8013,9 @@
       "body": "The Sun is a star, a huge ball of hot gas at the center of our solar system. It looks yellow in our sky. But its light is really white. Our air makes it look yellow from the ground. From space, the Sun looks white.\n\nThe Sun is made mostly of hydrogen and helium. Deep inside, hydrogen is squeezed together into helium. This is called nuclear fusion. It gives off huge amounts of light and heat. Sunlight takes about 8 minutes to travel 150 million kilometers to Earth.\n\nThe Sun is about 109 times wider than Earth. It is about 4.6 billion years old. Dark spots called sunspots come and go on its surface. They are caused by the Sun's magnetic field. The Sun keeps our planet warm and makes life possible.",
       "scholarBody": "The Sun is a G-type main-sequence star at the center of the Solar System. It is a nearly perfect sphere of hot plasma, mostly hydrogen and helium. It holds about 99.86% of the mass of the Solar System, so its gravity controls the orbits of all the planets, moons, asteroids, and comets. Its diameter is about 1.39 million kilometers, or about 109 times the width of Earth. It formed about 4.6 billion years ago from a collapsing cloud of gas and dust.\n\nDeep in the Sun's core, nuclear fusion turns hydrogen into helium. Every second, the Sun fuses about 600 billion kilograms of hydrogen into helium. This releases energy that moves slowly outward, then radiates into space as light and heat. Sunlight takes about 8 minutes to cross the 150 million kilometers to Earth. That distance is called 1 astronomical unit, or AU.\n\nThe Sun does not look like a calm ball of light up close. Its magnetic field creates dark sunspots, bright flares, and huge arches of hot gas called prominences. The number of sunspots rises and falls in a cycle of about 11 years. The Sun looks yellow from Earth because our atmosphere scatters blue light, but its true color is white. In about 5 billion years, the Sun will run out of hydrogen in its core and grow into a red giant.",
       "facts": [
-        "The Sun is a star made mostly of hydrogen and helium.",
-        "The Sun is about 109 times wider than Earth.",
-        "Sunlight takes about 8 minutes to reach Earth."
+        "Our air scatters blue light from the Sun, so the Sun looks yellow.",
+        "Energy made deep in the Sun can take 10,000 to 170,000 years to reach the surface.",
+        "The Sun takes about 230 million years to circle the Milky Way."
       ],
       "at_a_glance": [
         {
@@ -8049,7 +8049,7 @@
             "Liquid water"
           ],
           "answer": 1,
-          "because": "The Sun is mostly hydrogen and helium."
+          "because": "Deep inside the Sun, hydrogen is squeezed together to make helium."
         },
         {
           "prompt": "How long does sunlight take to reach Earth?",
@@ -8059,7 +8059,7 @@
             "About 8 minutes"
           ],
           "answer": 2,
-          "because": "Sunlight takes about 8 minutes to travel to Earth."
+          "because": "Sunlight crosses about 150 million kilometers of space to get here."
         },
         {
           "prompt": "Why does the Sun look yellow from Earth?",
@@ -8135,7 +8135,7 @@
       "body": "Earth is our home planet. It is the third planet from the Sun. Earth is the only place we know where life exists. It is also an ocean world. About 71% of Earth's surface is covered by water. The rest is dry land.\n\nEarth is not a perfect ball. It spins, so it bulges a little at the equator. The equator is about 43 kilometers wider than the distance from pole to pole. Earth has a rocky outer shell called the crust. Deep inside, hot liquid metal makes a magnetic field. This field shields Earth from most harmful solar wind from the Sun.\n\nEarth's air is mostly nitrogen and oxygen. A layer of ozone high above blocks harmful rays from the Sun. Earth's axis is tilted. That tilt gives us seasons as Earth orbits the Sun. The Moon also helps keep the tilt steady. One day on Earth takes about 24 hours.",
       "scholarBody": "Earth is the third planet from the Sun and the only known world with life. It is a rocky planet and an ocean world. Water covers about 71% of its surface, while the rest is dry land. Earth's outer layer, the crust, is broken into large tectonic plates. These plates move slowly and shape mountains, volcanoes, and earthquakes. At the center, a hot liquid outer core creates Earth's magnetic field, called the magnetosphere. This field deflects most of the solar wind and cosmic radiation that would otherwise reach the surface.\n\nEarth is not a perfect sphere. Its spin makes it bulge slightly at the equator, so the distance around the equator is about 43 kilometers wider than pole to pole. The planet's average diameter is about 12,742 kilometers. Its atmosphere is mostly nitrogen and oxygen, with clouds of water vapor. The atmosphere traps heat from the Sun, keeping the average surface temperature around 15 degrees C. It also blocks most meteoroids and harmful ultraviolet light. An ozone layer high in the atmosphere shields living things from the Sun's strongest rays.\n\nEarth's axis is tilted. As Earth travels around the Sun, the tilt changes how much sunlight each half of the planet receives, creating the seasons. The Moon orbits Earth at about 384,400 kilometers and helps keep this tilt stable. Its gravity also raises ocean tides and slowly lengthens our day. Earth formed about 4.5 billion years ago. Life appeared in its oceans within the first billion years, and tiny bacteria later filled the air with oxygen. Today, humans are changing the planet's climate and habitats in ways that many scientists say are not sustainable.",
       "facts": [
-        "About 71% of Earth's surface is covered by water.",
+        "Earth is the only planet in our solar system with liquid water on its surface.",
         "Earth's magnetic field shields it from most solar wind.",
         "The Moon helps keep Earth's tilt steady for seasons."
       ],
@@ -8191,7 +8191,7 @@
             "The hot liquid outer core"
           ],
           "answer": 2,
-          "because": "A hot liquid outer core creates Earth's magnetic field."
+          "because": "Deep inside Earth, hot liquid metal moves around and makes a giant magnet."
         }
       ],
       "size_it_up": "If you walked around Earth at the equator, you would travel about 40,000 kilometers.",
