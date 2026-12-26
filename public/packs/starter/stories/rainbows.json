@@ -66,29 +66,29 @@
       "because": "A rainbow is really a full circle."
     },
     {
-      "prompt": "What is the dark strip between two rainbows called?",
+      "prompt": "What is different about a second rainbow?",
       "choices": [
-        "A rain band",
-        "A sun dog",
-        "Alexander's band"
+        "It has only one color",
+        "It shows up only at night",
+        "Its colors are in the opposite order"
       ],
       "answer": 2,
-      "because": "The dark strip of sky between the two bows is called Alexander's band."
+      "because": "A second rainbow is fainter, and its colors are in the opposite order."
     }
   ],
-  "size_it_up": "A rainbow is really a full circle, but the ground hides the bottom half.",
-  "weird_but_true": "The longest rainbow ever recorded lasted 8 hours and 58 minutes in Taiwan.",
+  "size_it_up": "The longest rainbow ever recorded lasted 8 hours and 58 minutes, longer than a school day.",
+  "weird_but_true": "Two people standing side by side never see exactly the same rainbow.",
   "mystery": "Scientists are still studying rare twinned rainbows, which split from one base. They believe a mix of different raindrop sizes may cause them.",
   "more_photos": [
     {
       "file": "rainbows-2.webp",
-      "alt": "A bright rainbow and a faint second bow arch over green hills",
-      "caption": "A double rainbow over green hills"
+      "alt": "A gull flies past a soft rainbow over misty water and buildings",
+      "caption": "A gull flies past a rainbow in the mist"
     },
     {
       "file": "rainbows-3.webp",
       "alt": "A bright rainbow with faint pastel bands glows behind a dark tree",
-      "caption": "Faint supernumerary bands inside a bright rainbow"
+      "caption": "Extra pale bands inside a bright rainbow"
     }
   ]
 }

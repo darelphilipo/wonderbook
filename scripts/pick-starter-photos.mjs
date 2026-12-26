@@ -132,6 +132,7 @@ const PREFERRED_FILES = {
   earthquakes: 'Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg',
   'ice-caves': 'Inside an icecave (2005).jpg',
   'mariana-trench': 'Limiting Factor floating on the water surface.jpg',
+  rainbows: 'Double-alaskan-rainbow.jpg',
   'inside-the-earth':
     'Lherzolite mantle xenolith in basalt (Afton Basalt Flow Upper Pleistocene, 15-20 ka; Kilbourne Hole Crater, Aden-Afton Basalt Field, Potrillo Volcanic Field, southwestern New Mexico, USA) (15013320336).jpg',
   'sahara-desert':
@@ -1968,14 +1969,14 @@ export const EXTRA_PICKS = {
   ],
   rainbows: [
     {
-      fileTitle: 'Double-alaskan-rainbow.jpg',
-      alt: 'A bright rainbow and a faint second bow arch over green hills',
-      caption: 'A double rainbow over green hills',
+      fileTitle: 'Ring-billed gull and a rainbow (52910).jpg',
+      alt: 'A gull flies past a soft rainbow over misty water and buildings',
+      caption: 'A gull flies past a rainbow in the mist',
     },
     {
       fileTitle: 'Supernumerary-rainbows-jb.jpg',
       alt: 'A bright rainbow with faint pastel bands glows behind a dark tree',
-      caption: 'Faint supernumerary bands inside a bright rainbow',
+      caption: 'Extra pale bands inside a bright rainbow',
     },
   ],
   glaciers: [
@@ -2046,8 +2047,8 @@ export const EXTRA_PICKS = {
     },
     {
       fileTitle: 'Challenger Deep Dive 071222 by V Vescovo in DSV Limiting Factor - Southern Wall of Western Pool.jpg',
-      alt: 'A rocky blue wall of the deep ocean floor seen through a porthole',
-      caption: 'The steep wall of the Challenger Deep',
+      alt: 'Pale rocks on a deep blue slope, seen through a round window',
+      caption: 'Rocks in the Challenger Deep, seen from a deep-sea boat',
     },
   ],
   'inside-the-earth': [

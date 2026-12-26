@@ -2998,7 +2998,7 @@
       "category": "earth",
       "tier": "iconic",
       "title": "Hurricanes",
-      "hook": "Why does a hurricane have a calm eye in the middle?",
+      "hook": "How do people know when a hurricane is coming?",
       "related_ids": [
         "planet-earth",
         "tornadoes",
@@ -3076,8 +3076,8 @@
         "dispersion",
         "moonbow"
       ],
-      "photoAlt": "A gull flies past a soft rainbow over misty water and buildings",
-      "photoFocus": "50% 50%"
+      "photoAlt": "A bright double rainbow arches over green hills and a person in a red coat",
+      "photoFocus": "50% 40%"
     },
     {
       "id": "glaciers",
@@ -3117,10 +3117,10 @@
       "title": "Ice Caves",
       "hook": "How can a cave stay filled with ice all summer?",
       "related_ids": [
-        "planet-earth",
         "glaciers",
+        "caves-and-stalactites",
         "emperor-penguin",
-        "rainbows"
+        "planet-earth"
       ],
       "tags": [
         "ice-and-cold",
@@ -3148,8 +3148,8 @@
       "hook": "Why does a geyser shoot hot water high into the air?",
       "related_ids": [
         "volcanoes",
-        "glaciers",
-        "emperor-penguin",
+        "ice-caves",
+        "caves-and-stalactites",
         "planet-earth"
       ],
       "tags": [
@@ -3204,10 +3204,10 @@
       "title": "Coral Reefs",
       "hook": "Why do so many fish live around a coral reef?",
       "related_ids": [
-        "geysers",
-        "glaciers",
-        "blue-whale",
-        "dolphins"
+        "mariana-trench",
+        "mimic-octopus",
+        "dolphins",
+        "blue-whale"
       ],
       "tags": [
         "ocean",
@@ -3233,10 +3233,10 @@
       "title": "Mariana Trench",
       "hook": "How deep is the deepest place in the ocean?",
       "related_ids": [
-        "geysers",
         "coral-reefs",
+        "giant-squid",
         "blue-whale",
-        "planet-earth"
+        "earthquakes"
       ],
       "tags": [
         "ocean",
@@ -3292,10 +3292,10 @@
       "title": "Sahara Desert",
       "hook": "How can the Sahara be both a hot desert and a green land?",
       "related_ids": [
-        "geysers",
-        "volcanoes",
-        "inside-the-earth",
-        "planet-earth"
+        "caves-and-stalactites",
+        "pyramids-of-giza",
+        "planet-earth",
+        "hailstones"
       ],
       "tags": [
         "deserts",

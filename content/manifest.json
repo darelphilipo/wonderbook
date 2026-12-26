@@ -3087,10 +3087,10 @@
       "media_query": "ice cave blue",
       "has_existing_photo": false,
       "related_ids": [
-        "planet-earth",
         "glaciers",
+        "caves-and-stalactites",
         "emperor-penguin",
-        "rainbows"
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on what an ice cave is, how cold air and frozen water stay inside caves, ice crystals and ice formations, glacier caves carved by melt water, how scientists study ice caves, and visiting with guides on safe paths. No collapses, trapped visitors, injuries or people in danger.",
@@ -3116,8 +3116,8 @@
       "has_existing_photo": false,
       "related_ids": [
         "volcanoes",
-        "glaciers",
-        "emperor-penguin",
+        "ice-caves",
+        "caves-and-stalactites",
         "planet-earth"
       ],
       "sound_lab_candidate": false,
@@ -3169,10 +3169,10 @@
       "media_query": "coral reef fish",
       "has_existing_photo": false,
       "related_ids": [
-        "geysers",
-        "glaciers",
-        "blue-whale",
-        "dolphins"
+        "mariana-trench",
+        "mimic-octopus",
+        "dolphins",
+        "blue-whale"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on what a coral reef is, how coral polyps build stony reefs, the many animals that live there, the Great Barrier Reef, how reefs grow, and simple ways people protect reefs. No dead reefs, bleaching disasters or scary sea creatures.",
@@ -3196,10 +3196,10 @@
       "media_query": "deep sea hydrothermal vent Mariana",
       "has_existing_photo": false,
       "related_ids": [
-        "geysers",
         "coral-reefs",
+        "giant-squid",
         "blue-whale",
-        "planet-earth"
+        "earthquakes"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on what the Mariana Trench is, how deep it is compared with Mount Everest, how two plates formed it, the Challenger Deep, the Trieste dive, and the strange animals and microbes found there. No scary deep-sea close-ups, nuclear waste or pollution details.",
@@ -3251,10 +3251,10 @@
       "media_query": "Sahara dunes",
       "has_existing_photo": false,
       "related_ids": [
-        "geysers",
-        "volcanoes",
-        "inside-the-earth",
-        "planet-earth"
+        "caves-and-stalactites",
+        "pyramids-of-giza",
+        "planet-earth",
+        "hailstones"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on the Sahara as the largest hot desert, its dunes and rocky plains, its climate, oases and underground water, desert plants and animals, and its greener past. No drought suffering, water conflict or unsafe travel details.",

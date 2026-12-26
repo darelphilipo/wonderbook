@@ -5,8 +5,8 @@
     "Water and life",
     "A greener past"
   ],
-  "body": "The Sahara is the largest hot desert in the world. It covers much of North Africa. It is about the size of the whole United States. Most of the Sahara is rock or gravel. About a quarter of it is sand dunes. Some dunes rise higher than 180 meters.\n\nMany people think the Sahara is just empty sand. Yet an oasis can bloom where water rises from under the ground. Date palms, corn and fruits grow there. Camels cross the hot desert in groups. A small fox hunts at night. An antelope can go nearly a year without a drink.\n\nLong ago, the Sahara was not a desert. About 4,000 years ago, it was a green grassland. Elephants and giraffes lived there. Rock art shows crocodiles and other river animals. Now the land is dry again. Scientists think the Sahara will turn green again in about 15,000 years.",
-  "scholarBody": "The Sahara is the largest hot desert on Earth and the third-largest desert overall, after Antarctica and the Arctic. It stretches across North Africa and covers about 9,200,000 square kilometers, or 31 percent of the African continent. Its surface is more varied than a plain field of sand. Sand sheets and dunes make up about 25 percent of the desert. The rest is rocky plateau, gravel plain, mountain and oasis. The highest peak, Emi Koussi in Chad, rises 3,415 meters. The lowest point, the Qattara Depression in Egypt, lies about 130 meters below sea level.\n\nThe Sahara has one of the harshest climates in the world. Most of the desert receives less than 20 millimeters of rain a year. Some central areas can go for years without rain. Summer daytime temperatures often pass 38 degrees Celsius, and sand can reach 80 degrees Celsius or more. Nights cool quickly and can drop to freezing in winter. The Nile and Niger rivers flow through the desert all year. In fertile oases fed by underground water, people grow dates, corn and fruits. About 4 million people live in the Sahara, and many are Sahrawi or Tuareg. Animals adapt to the dry conditions. A desert antelope can go nearly a year without drinking water, and a silver ant leaves its nest for only ten minutes each day.\n\nThe Sahara has not always been so dry. About 4,000 years ago it was a green grassland with elephants, giraffes and crocodiles. Rock art shows the river animals that lived there. Scientists think long-term changes in Earth's orbit change the North African monsoon. These changes shift the region between desert and green grassland over thousands of years. The last wet period ended as the monsoon moved south. The Sahara is now about as dry as it was 13,000 years ago. Scientists expect it to turn green again in about 15,000 years.",
+  "body": "The Sahara is the largest hot desert in the world. It covers much of North Africa. It is about the size of the whole United States. Most of the Sahara is rock or gravel. About a quarter of it is sand dunes. Some dunes rise higher than 180 meters.\n\nMany people think the Sahara is just empty sand. Yet an oasis can bloom where water rises from under the ground. Date palms, corn and fruits grow there. Camels cross the hot desert in groups. A small fox hunts at night. An antelope can go nearly a year without a drink.\n\nLong ago, the Sahara was not a desert. Thousands of years ago, it was a green grassland. Elephants and giraffes lived there. Rock art shows crocodiles and other river animals. Now the land is dry again. Scientists think the Sahara will turn green again in about 15,000 years.",
+  "scholarBody": "The Sahara is the largest hot desert on Earth and the third-largest desert overall, after Antarctica and the Arctic. It stretches across North Africa and covers about 9,200,000 square kilometers, or 31 percent of the African continent. Its surface is more varied than a plain field of sand. Sand sheets and dunes make up about 25 percent of the desert. The rest is rocky plateau, gravel plain, mountain and oasis. The highest peak, Emi Koussi in Chad, rises 3,415 meters. The lowest point, the Qattara Depression in Egypt, lies about 130 meters below sea level.\n\nThe Sahara has one of the harshest climates in the world. Most of the desert receives less than 20 millimeters of rain a year. Some central areas can go for years without rain. Summer daytime temperatures often pass 38 degrees Celsius, and sand can reach 80 degrees Celsius or more. Nights cool quickly and can drop to freezing in winter. The Nile and Niger rivers flow through the desert all year. In fertile oases fed by underground water, people grow dates, corn and fruits. About 4 million people live in the Sahara, and many are Sahrawi or Tuareg. Animals adapt to the dry conditions. A desert antelope can go nearly a year without drinking water.\n\nThe Sahara has not always been so dry. Thousands of years ago it was a green grassland with elephants, giraffes and crocodiles. Rock art shows the river animals that lived there. Scientists think long-term changes in Earth's orbit change the North African monsoon. These changes shift the region between desert and green grassland over thousands of years. The last wet period ended as the monsoon moved south. The Sahara is now about as dry as it was 13,000 years ago. Scientists expect it to turn green again in about 15,000 years.",
   "facts": [
     "The Sahara is the largest hot desert in the world.",
     "Oases in the desert grow dates, corn and fruits.",
@@ -62,18 +62,18 @@
       "because": "Oases grow dates, corn and fruits."
     },
     {
-      "prompt": "What was the Sahara like about 4,000 years ago?",
+      "prompt": "What was the Sahara like thousands of years ago?",
       "choices": [
         "A thick ice sheet",
         "A green grassland",
         "A deep ocean"
       ],
       "answer": 1,
-      "because": "About 4,000 years ago, the Sahara was a green grassland."
+      "because": "Thousands of years ago, the Sahara was a green grassland."
     }
   ],
   "size_it_up": "The Sahara is about 9,200,000 square kilometers, nearly as big as the whole United States.",
-  "weird_but_true": "Scientists expect the Sahara to turn green again in about 15,000 years.",
+  "weird_but_true": "A silver ant in the Sahara leaves its nest for only about ten minutes a day because of the heat.",
   "more_photos": [
     {
       "file": "sahara-desert-2.webp",
