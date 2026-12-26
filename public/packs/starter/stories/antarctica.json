@@ -8,7 +8,7 @@
   "body": "Antarctica is the coldest and driest continent on Earth. It sits at the bottom of the planet near the South Pole. Almost all of it is covered by ice. The ice is at least 1.6 kilometers thick in most places. Very little rain or snow falls there. That makes Antarctica the largest desert in the world.\n\nNo one lives in Antarctica all the time. Small teams of scientists stay at research stations. They study the ice, the weather and the animals. More than 4,000 scientists from many countries work there together. They learn about Earth's past from ice and rocks.\n\nPenguins, whales, seals and tiny krill live in and around Antarctica. Emperor penguins raise their chicks on the ice. Many whales swim in the Southern Ocean and eat krill. Only a few small plants grow on land.",
   "scholarBody": "Antarctica is Earth's southernmost continent, lying almost entirely south of the Antarctic Circle. It is the fifth-largest continent by area and the coldest, driest and windiest of them all. About 99 percent of its surface is covered by ice, which averages at least 1.6 kilometers thick. In some places the ice sheet is about four kilometers deep. Only 200 millimeters of precipitation falls near the sea each year, and far less falls inland, so Antarctica is the largest desert on Earth. No humans live there permanently, but between 1,000 and 5,000 people stay at science stations through the year.\n\nThe ice hides surprising features. Lake Vostok lies beneath the ice sheet and has been covered for at least 15 million years. It is 250 kilometers long and 50 kilometers wide. Radar has also revealed the Gamburtsev mountain range, which is about the size of the Alps. From 2010 to 2015, scientists found fossils of frogs, water lilies, and shark and ray teeth. These show that Antarctica was once warmer. It was part of Gondwana before the land drifted south.\n\nThe lowest natural air temperature on Earth, -89.2 degrees Celsius, was recorded at Vostok Station on 21 July 1983. In 1959, 21 countries signed the Antarctic Treaty. It bans military activity and mining and supports scientific research. Today 46 countries have signed, and more than 4,000 scientists work there. Life still thrives in the cold. Emperor penguins, seals, whales and tiny krill depend on the rich Southern Ocean, while only a few small plants grow on land.",
   "facts": [
-    "Antarctica is the coldest, driest and windiest continent on Earth.",
+    "The coldest air ever measured on Earth was -89.2 degrees Celsius in Antarctica.",
     "About 99 percent of Antarctica is covered by ice.",
     "The Antarctic Treaty was signed in 1959 and bans mining and military activity."
   ],
@@ -73,7 +73,7 @@
         "The Antarctic Circle"
       ],
       "answer": 0,
-      "because": "The Antarctic Treaty was signed in 1959 by 21 countries."
+      "because": "The treaty says Antarctica is only for science and peace, and it bans fighting and mining there."
     }
   ],
   "size_it_up": "The ice sheet in some places is about four kilometers thick.",

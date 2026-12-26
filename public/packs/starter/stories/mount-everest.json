@@ -9,7 +9,7 @@
   "scholarBody": "Mount Everest rises 8,848 meters above sea level in the Mahalangur Himal, a sub-range of the Himalayas. It lies on the border between Nepal and China. In 1856, British surveyors mapped India and measured the peak at 8,840 meters, calling it Peak XV. In 1865, the Royal Geographical Society named it Mount Everest. The summit stands so high that the air is too thin for people to stay long. Most climbers use bottled oxygen to help them breathe.\n\nThe Sherpa people live near the base of the mountain and call it Chomolungma, or mother of the earth. Some Sherpas work with climbing teams. In spring, they look for the safest paths through rock and ice and carry food, water and oxygen bottles up the mountain. In 1953, Tenzing Norgay, a Sherpa climber, and Edmund Hillary from New Zealand became the first people known to reach the summit. In 1978, Reinhold Messner climbed to the top without bottled oxygen. In 2024, Kami Rita Sherpa reached the summit for the 30th time.\n\nClimbers usually start from one of two base camps. The South Base Camp in Nepal sits at 5,364 meters, while the North Base Camp in Tibet, China, is at 5,150 meters. There are 18 routes to the top, but most teams use two. People rest at base camp for about a week to let their bodies adjust to the thin air. Yaks or Sherpas carry supplies to South Base Camp, and a road reaches North Base Camp in summer. Winds can reach 285 kilometers per hour. In January it can be as cold as -59 degrees C, and even July stays far below freezing. Because Earth is warming, scientists say glaciers around Everest may disappear by 2100.",
   "facts": [
     "Mount Everest is the highest mountain on Earth at 8,848 meters.",
-    "It is on the border between Nepal and China.",
+    "The South Base Camp is at 5,364 meters, and the North Base Camp is at 5,150 meters.",
     "Edmund Hillary and Tenzing Norgay first reached the top in 1953."
   ],
   "at_a_glance": [
@@ -73,7 +73,7 @@
         "17 kilometers"
       ],
       "answer": 1,
-      "because": "Mount Everest is 8,848 meters high."
+      "because": "Its top is so high that the air is very thin, so climbers carry extra oxygen."
     }
   ],
   "size_it_up": "Mount Everest is more than ten times as tall as the tallest building on Earth.",

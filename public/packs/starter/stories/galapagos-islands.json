@@ -53,7 +53,7 @@
         "In the Indian Ocean"
       ],
       "answer": 1,
-      "because": "The Galapagos Islands are in the Pacific Ocean."
+      "because": "They lie on the equator, far west of South America and near Ecuador."
     },
     {
       "prompt": "Which animals live only on the Galapagos Islands?",
@@ -73,7 +73,7 @@
         "Charles Darwin"
       ],
       "answer": 2,
-      "because": "Charles Darwin visited the Galapagos Islands in 1835."
+      "because": "He saw that the animals were not all the same, which helped him form his big idea about evolution."
     }
   ],
   "size_it_up": "The islands sit about 973 kilometers west of mainland Ecuador.",
