@@ -8475,7 +8475,7 @@
       "category": "body",
       "tier": "iconic",
       "title": "Your Beating Heart",
-      "hook": "How does your heart pump every single minute?",
+      "hook": "How does your heart keep beating all day and night?",
       "habitat": "In the chest",
       "photoAlt": "A cut-open model of a human heart shows its chambers",
       "photoFocus": "50% 50%",
@@ -8484,12 +8484,12 @@
         "Four rooms inside",
         "Its own spark"
       ],
-      "body": "Your heart is a strong muscle inside your chest. It sits between your two lungs. Every beat pushes liquid with oxygen and food through tubes to the rest of your body. These tubes are called vessels. The heart and vessels work together to move liquid all around your body.\n\nThe heart has four rooms called chambers. Two upper chambers collect the liquid. Two lower chambers pump it out again. Special flaps called valves open and close with each beat. They work like tiny one-way doors. They keep the liquid moving in one direction.\n\nThe heart makes its own electrical signal. A tiny group of cells starts the signal. It makes the heart squeeze, and then relax. When you rest, your heart beats about 72 times a minute. That keeps oxygen moving all through your body.",
-      "scholarBody": "The heart is a muscular pump about the size of a closed fist. It sits in the chest between the lungs. Each beat pushes liquid with oxygen and nutrients out through arteries. Veins bring the liquid back to the heart. The heart and vessels form the circulatory system. This network delivers fuel to tissues and carries carbon dioxide to the lungs. A tough sac called the pericardium surrounds the heart. It holds a little fluid so the muscle can move smoothly.\n\nThe heart has four chambers: two upper atria and two lower ventricles. The right chambers receive returning liquid and send it to the lungs. The left chambers receive oxygen-rich liquid from the lungs. They pump it to the rest of the body through the aorta. Four valves sit at the chamber exits and prevent backflow. The left ventricle has a thicker muscular wall. It must push liquid through the whole body.\n\nEach heartbeat begins with an electrical impulse from the sinoatrial node. This is a small group of pacemaker cells in the right atrium. The signal spreads through the atria and reaches the atrioventricular node. It then travels along pathways that tell the ventricles to squeeze. During systole the muscle contracts and pushes liquid out. During diastole it relaxes and the chambers refill. An adult heart beats close to 72 times per minute at rest. It weighs about 250 to 350 grams.",
+      "body": "Your heart is a strong muscle inside your chest. It sits between your two lungs. Every beat pushes blood through tubes called blood vessels. The blood carries oxygen and food to every part of your body. Then it comes back to the heart and goes around again.\n\nThe heart has four rooms called chambers. The two upper rooms collect the blood. The two lower rooms pump it out again. Special flaps called valves open and close with each beat. They work like tiny one-way doors. They keep the blood moving in one direction.\n\nThe heart makes its own electrical signal. A tiny group of cells starts it. The signal makes the heart squeeze, and then relax. When a grown-up rests, the heart beats about 72 times a minute. It does not wait for you to think about it. It just keeps going.",
+      "scholarBody": "The heart is a muscular pump about the size of a closed fist. It sits in the chest between the lungs. Each beat pushes blood with oxygen and nutrients out through arteries. Veins bring the blood back to the heart. The heart and vessels form the circulatory system. This network delivers fuel to tissues and carries carbon dioxide to the lungs. A tough sac called the pericardium surrounds the heart. It holds a little fluid so the muscle can move smoothly.\n\nThe heart has four chambers: two upper atria and two lower ventricles. The right chambers receive returning blood and send it to the lungs. The left chambers receive oxygen-rich blood from the lungs. They pump it to the rest of the body through the aorta. Four valves sit at the chamber exits and prevent backflow. The left ventricle has a thicker muscular wall. It must push blood through the whole body.\n\nEach heartbeat begins with an electrical impulse from the sinoatrial node. This is a small group of pacemaker cells in the right atrium. The signal spreads through the atria and reaches the atrioventricular node. It then travels along pathways that tell the ventricles to squeeze. During systole the muscle contracts and pushes blood out. During diastole it relaxes and the chambers refill. An adult heart beats close to 72 times per minute at rest. It weighs about 250 to 350 grams.",
       "facts": [
         "Your heart has four chambers.",
-        "Valves keep liquid moving in one direction.",
-        "A resting heart beats about 72 times a minute."
+        "Valves keep blood moving in one direction.",
+        "A resting adult heart beats about 72 times a minute."
       ],
       "at_a_glance": [
         {
@@ -8502,7 +8502,7 @@
         },
         {
           "label": "Resting beat",
-          "value": "About 72 times a minute"
+          "value": "About 72 a minute (adults)"
         },
         {
           "label": "Place",
@@ -8511,9 +8511,8 @@
       ],
       "word_to_know": {
         "word": "Valve",
-        "meaning": "A valve is a flap that opens and closes to keep liquid moving one way."
+        "meaning": "A valve is a flap that opens and closes to keep blood moving one way."
       },
-      "mystery": "Is your heart really the size of your fist? That common picture is still debated, because the heart is likely a little larger.",
       "quiz": [
         {
           "prompt": "How many chambers does a human heart have?",
@@ -8526,7 +8525,7 @@
           "because": "A human heart has four chambers."
         },
         {
-          "prompt": "What keeps liquid moving one way through the heart?",
+          "prompt": "What keeps blood moving one way through the heart?",
           "choices": [
             "Valves",
             "Lungs",
@@ -8536,18 +8535,18 @@
           "because": "Valves work like tiny one-way doors inside the heart."
         },
         {
-          "prompt": "About how many times does a resting heart beat in a minute?",
+          "prompt": "About how many times does a grown-up's resting heart beat in a minute?",
           "choices": [
             "About 12 times",
             "About 72 times",
             "About 200 times"
           ],
           "answer": 1,
-          "because": "A resting adult heart beats close to 72 times a minute."
+          "because": "When a grown-up rests, the heart beats about 72 times a minute."
         }
       ],
       "size_it_up": "Your heart is about the size of a closed fist.",
-      "weird_but_true": "The left lower chamber of your heart works six times harder than the right one.",
+      "weird_but_true": "The lower left room of your heart works six times harder than the lower right room.",
       "related_ids": [
         "blue-whale",
         "astronaut-life",
@@ -8574,8 +8573,8 @@
         },
         {
           "file": "beating-heart-3.webp",
-          "alt": "A gray drawing of a human heart with its main vessels",
-          "caption": "A drawing of the heart and vessels"
+          "alt": "A drawing of a human heart with blue and red blood vessels",
+          "caption": "A drawing of the heart and its blood vessels"
         }
       ]
     },
@@ -8584,17 +8583,17 @@
       "category": "body",
       "tier": "weird",
       "title": "Sneezes",
-      "hook": "Why does a sneeze burst out so fast?",
+      "hook": "Why does dust make you sneeze so suddenly?",
       "habitat": "Nose and mouth",
-      "photoAlt": "A close-up of round yellow pollen grains on pink moth wing scales",
-      "photoFocus": "50% 50%",
+      "photoAlt": "A man sneezes and a cloud of tiny drops sprays into the air",
+      "photoFocus": "50% 40%",
       "chunk_headings": [
         "A sudden burst",
         "Cleaning your nose",
         "Catch the drops"
       ],
-      "body": "A sneeze is a sudden burst of air. It starts when dust or tiny specks tickle your nose. Your body wants to clear them out. You take a deep breath, and your chest muscles squeeze. The air rushes out at about 150 kilometers per hour. You do not plan to sneeze. It is an automatic action called a reflex.\n\nSneezing helps clean your nose. It pushes out mucus and the tiny bits that bother you. Your eyes also squeeze shut when you sneeze. You do not tell them to. Some people sneeze when bright light hits their eyes. The whole sneeze may last only a moment.\n\nOne sneeze can send out many tiny drops of mucus and saliva. These drops can carry germs to other people. Cover your mouth and nose with a tissue or your elbow. That helps stop the drops from flying into the air. This simple step helps keep others safe.",
-      "scholarBody": "A sneeze is a sudden reflex that forces air, mucus, and saliva out through the nose and mouth. It usually begins when dust or other tiny irritants touch the lining of the nose. Nerves send signals to the brainstem. There, a control center starts a rapid response. First the diaphragm and chest muscles pull in a deep breath. Then the muscles of the chest and belly squeeze hard. The soft palate shifts so the burst rushes out.\n\nSneezing helps clear the nose of mucus and trapped particles. During the burst, the eyelids usually close at the same time. The common idea that people cannot sneeze with their eyes open is not completely true. Some people also sneeze after stepping into bright light. This response is called the photic sneeze reflex. It affects roughly 18 to 35% of people. A full stomach after a large meal is a much rarer trigger.\n\nA single sneeze can produce about 40,000 droplets. These droplets may carry viruses or bacteria. Health experts advise covering the mouth and nose with the inside of an elbow, a tissue, or a handkerchief. One measurement gives a sneeze speed of about 150 kilometers per hour or more. Other studies report a wide range. In 2020, researchers recorded sneeze plumes reaching as far as 8 meters.",
+      "body": "A sneeze is a sudden burst of air. It starts when dust or tiny specks tickle your nose. Your body wants to clear them out. You take a deep breath, and your chest muscles squeeze. Then the air rushes out of your nose and mouth. You do not plan to sneeze. It is an automatic action called a reflex.\n\nSneezing helps clean your nose. It pushes out mucus and the tiny bits that bother you. Your eyes also squeeze shut when you sneeze. You do not tell them to. Some people sneeze when bright light hits their eyes.\n\nOne sneeze can send out many tiny drops of mucus and saliva. In 2020, scientists saw a sneeze cloud travel up to 8 meters. The drops can carry germs to other people. Cover your mouth and nose with a tissue or your elbow. That helps stop the drops from flying into the air.",
+      "scholarBody": "A sneeze is a sudden reflex that forces air, mucus, and saliva out through the nose and mouth. It usually begins when dust or other tiny irritants touch the lining of the nose. Nerves send signals to the brainstem. There, a control center starts a rapid response. First the diaphragm and chest muscles pull in a deep breath. Then the muscles of the chest and belly squeeze hard. The soft palate shifts so the burst rushes out.\n\nSneezing helps clear the nose of mucus and trapped particles. During the burst, the eyelids usually close at the same time. The common idea that people cannot sneeze with their eyes open is not completely true. Some people also sneeze after stepping into bright light. This response is called the photic sneeze reflex. It affects roughly 18 to 35% of people. A full stomach after a large meal is a much rarer trigger.\n\nA single sneeze can produce about 40,000 droplets. These droplets may carry viruses or bacteria. Health experts advise covering the mouth and nose with the inside of an elbow, a tissue, or a handkerchief. People often say that a sneeze rushes out at about 150 kilometers per hour. One study worked out a top speed of only 4.5 meters per second, which is much slower. In 2020, researchers recorded sneeze plumes reaching as far as 8 meters.",
       "facts": [
         "A sneeze helps clean dust and mucus from your nose.",
         "One sneeze can send out about 40,000 tiny drops.",
@@ -8602,8 +8601,8 @@
       ],
       "at_a_glance": [
         {
-          "label": "Speed",
-          "value": "Up to about 150 km/h"
+          "label": "Distance",
+          "value": "Up to 8 meters"
         },
         {
           "label": "Drops",
@@ -8651,18 +8650,18 @@
           "because": "Most people's eyes squeeze shut during a sneeze."
         },
         {
-          "prompt": "How fast can air rush out of a sneeze?",
+          "prompt": "How far can a sneeze cloud travel?",
           "choices": [
-            "About 15 kilometers per hour",
-            "About 150 kilometers per hour",
-            "About 35 kilometers per hour"
+            "Up to 1 meter",
+            "Up to 8 meters",
+            "Up to 150 meters"
           ],
           "answer": 1,
-          "because": "The story says sneeze air can rush out at about 150 kilometers per hour."
+          "because": "In 2020, scientists saw a sneeze cloud travel up to 8 meters."
         }
       ],
-      "size_it_up": "A sneeze can blow air at about 150 kilometers per hour, faster than a car in town.",
-      "weird_but_true": "You cannot sneeze during sleep because your brain does not pass on the reflex.",
+      "size_it_up": "A sneeze cloud can travel up to 8 meters, about as far as two cars parked in a row.",
+      "weird_but_true": "You cannot sneeze while you are asleep, because the sneeze signals do not get through.",
       "related_ids": [
         "cats",
         "dogs",
@@ -8687,13 +8686,8 @@
       "more_photos": [
         {
           "file": "sneezes-2.webp",
-          "alt": "A close-up of many yellow pollen grains on red moth wing scales",
-          "caption": "Many pollen grains on red moth wing scales"
-        },
-        {
-          "file": "sneezes-3.webp",
           "alt": "A pale pink hibiscus flower with yellow pollen in its center",
-          "caption": "Yellow pollen in a pink hibiscus flower"
+          "caption": "Pollen dust from flowers makes some people sneeze"
         }
       ]
     }

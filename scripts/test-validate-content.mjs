@@ -13,6 +13,7 @@ import {
   checkTop10Data,
   countStoryWords,
   findMissingNumberComma,
+  findUnsafeWord,
   splitStorySentences,
   validateArticleForTest,
 } from './validate-content.mjs';
@@ -89,6 +90,33 @@ for (const name of BAD_FIXTURES) {
     failures += 1;
   } else {
     console.log(`${name}: OK (caught ${errors.length} error(s))`);
+  }
+}
+
+// My Body stories may say blood, no other shelf may, and scary words stay out.
+for (const [text, body, expected] of [
+  ['The heart pumps blood to your body', true, null],
+  ['Dead skin cells fall off', true, null],
+  ['The heart pumps blood', false, 'blood'],
+  ['A bloody nose', true, 'bloody'],
+  ['The dead king', true, 'dead'],
+]) {
+  const found = findUnsafeWord(text, { body })?.toLowerCase() ?? null;
+  if (found !== expected) {
+    console.error(`unsafe word in "${text}": expected ${expected}, got ${found}`);
+    failures += 1;
+  }
+}
+
+// Only the new shelves may leave out the mystery.
+for (const [category, allowed] of [['animals', false], ['body', true]]) {
+  const { mystery: _none, ...rest } = base;
+  const found = validateArticleForTest({ ...rest, category }, context).some((m) =>
+    m.includes('missing mystery'),
+  );
+  if (found === allowed) {
+    console.error(`missing mystery on ${category}: wrong result`);
+    failures += 1;
   }
 }
 

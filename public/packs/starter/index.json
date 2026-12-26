@@ -2092,7 +2092,7 @@
       "category": "body",
       "tier": "iconic",
       "title": "Your Beating Heart",
-      "hook": "How does your heart pump every single minute?",
+      "hook": "How does your heart keep beating all day and night?",
       "photoAlt": "A cut-open model of a human heart shows its chambers",
       "photoFocus": "50% 50%",
       "related_ids": [
@@ -2119,9 +2119,9 @@
       "category": "body",
       "tier": "weird",
       "title": "Sneezes",
-      "hook": "Why does a sneeze burst out so fast?",
-      "photoAlt": "A close-up of round yellow pollen grains on pink moth wing scales",
-      "photoFocus": "50% 50%",
+      "hook": "Why does dust make you sneeze so suddenly?",
+      "photoAlt": "A man sneezes and a cloud of tiny drops sprays into the air",
+      "photoFocus": "50% 40%",
       "related_ids": [
         "cats",
         "dogs",

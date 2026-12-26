@@ -102,7 +102,7 @@ const PREFERRED_FILES = {
   'jumping-spider': 'Maratus volans 152652557.jpg',
   'cats': 'Siam lilacpoint.jpg',
   'pirates': 'Pirate Ship (10257622805).jpg',
-  'sneezes': 'Detalle de escamas de ala de polilla con polen de girasol.jpg',
+  'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
 };
@@ -1603,22 +1603,17 @@ const EXTRA_PICKS = {
       caption: 'A stethoscope and a wooden heart',
     },
     {
-      fileTitle: 'Human Heart (NIH BioArt 228 - 630867).png',
-      alt: 'A gray drawing of a human heart with its main vessels',
-      caption: 'A drawing of the heart and vessels',
+      fileTitle: 'Human Heart (NIH BioArt 228 - 630872).png',
+      alt: 'A drawing of a human heart with blue and red blood vessels',
+      caption: 'A drawing of the heart and its blood vessels',
       drawing: true,
     },
   ],
   sneezes: [
     {
-      fileTitle: 'Escamas de ala de polilla con polen.jpg',
-      alt: 'A close-up of many yellow pollen grains on red moth wing scales',
-      caption: 'Many pollen grains on red moth wing scales',
-    },
-    {
       fileTitle: 'Hibiscus Pollen 05.jpg',
       alt: 'A pale pink hibiscus flower with yellow pollen in its center',
-      caption: 'Yellow pollen in a pink hibiscus flower',
+      caption: 'Pollen dust from flowers makes some people sneeze',
     },
   ],
 };

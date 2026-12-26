@@ -730,7 +730,16 @@ const LINK_PATTERNS = [
   { re: /<[a-z!/][^>]*>/i, label: 'raw HTML' },
 ];
 
-function scanKidText(scope, field, value) {
+/** Plain body words that are fine in My Body stories only, never a scary use. */
+const BODY_WORDS_RE = /\bblood\b(?! (?:everywhere|spill|spilled|loss))|\bdead(?= (?:skin|hair|cells?)\b)/gi;
+
+/** The first unsafe word in kid text, or null. My Body stories may say blood. */
+export function findUnsafeWord(value, { body = false } = {}) {
+  const text = body ? value.replace(BODY_WORDS_RE, ' ') : value;
+  return text.match(KID_SAFETY_RE)?.[1] ?? null;
+}
+
+function scanKidText(scope, field, value, options) {
   if (typeof value !== 'string') return;
   if (EM_DASH_RE.test(value)) {
     error(scope, `${field} contains an em dash (U+2014)`);
@@ -740,9 +749,9 @@ function scanKidText(scope, field, value) {
       error(scope, `${field} contains a ${label}; Kid Mode text must have no links`);
     }
   }
-  const safety = value.match(KID_SAFETY_RE);
-  if (safety) {
-    error(scope, `${field} contains kid-safety flagged word "${safety[1]}"`);
+  const unsafe = findUnsafeWord(value, options);
+  if (unsafe) {
+    error(scope, `${field} contains kid-safety flagged word "${unsafe}"`);
   }
 }
 
@@ -1622,7 +1631,8 @@ function validateArticle(article, index, context) {
 
   validateMorePhotos(scope, article, context);
 
-  if (!isNonEmptyString(article.mystery)) {
+  // New shelves leave it out when the sources name no open question.
+  if (!isNonEmptyString(article.mystery) && !NEW_SHELVES.has(article.category)) {
     error(scope, 'missing mystery');
   }
 
@@ -1834,7 +1844,7 @@ function validateArticle(article, index, context) {
   addText(kidText, 'photoAlt', article.photoAlt ?? '');
   addText(kidText, 'more_photos', article.more_photos ?? []);
   for (const [field, value] of kidText) {
-    scanKidText(scope, field, value);
+    scanKidText(scope, field, value, { body: article.category === 'body' });
     const numberIssue = findMissingNumberComma(value);
     if (numberIssue) {
       error(scope, `${field} ${numberIssue.message}`);

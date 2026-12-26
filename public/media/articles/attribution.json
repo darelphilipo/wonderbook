@@ -2340,11 +2340,11 @@
   {
     "file": "public/media/articles/sneezes.webp",
     "article": "sneezes",
-    "title": "Detalle de escamas de ala de polilla con polen de girasol.jpg",
-    "author": "Brandon Antonio Segura Torres & Priscilla Vieto Bonilla",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_escamas_de_ala_de_polilla_con_polen_de_girasol.jpg",
+    "title": "Sneeze.JPG",
+    "author": "James Gathany, CDC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Sneeze.JPG",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -2384,27 +2384,16 @@
   {
     "file": "public/media/articles/beating-heart-3.webp",
     "article": "beating-heart",
-    "title": "Human Heart (NIH BioArt 228 - 630867).png",
+    "title": "Human Heart (NIH BioArt 228 - 630872).png",
     "author": "Courtesy of NIAID Ryan Kissinger",
     "license": "Public domain",
     "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Human_Heart_(NIH_BioArt_228_-_630867).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_Heart_(NIH_BioArt_228_-_630872).png",
     "shot": "drawing",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Drawing, whole picture on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/sneezes-2.webp",
-    "article": "sneezes",
-    "title": "Escamas de ala de polilla con polen.jpg",
-    "author": "Brandon Antonio Segura Torres & Priscilla Vieto Bonilla",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Escamas_de_ala_de_polilla_con_polen.jpg",
-    "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/sneezes-3.webp",
     "article": "sneezes",
     "title": "Hibiscus Pollen 05.jpg",
     "author": "Craig Franklin",

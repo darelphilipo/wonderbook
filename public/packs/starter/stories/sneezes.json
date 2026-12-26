@@ -5,8 +5,8 @@
     "Cleaning your nose",
     "Catch the drops"
   ],
-  "body": "A sneeze is a sudden burst of air. It starts when dust or tiny specks tickle your nose. Your body wants to clear them out. You take a deep breath, and your chest muscles squeeze. The air rushes out at about 150 kilometers per hour. You do not plan to sneeze. It is an automatic action called a reflex.\n\nSneezing helps clean your nose. It pushes out mucus and the tiny bits that bother you. Your eyes also squeeze shut when you sneeze. You do not tell them to. Some people sneeze when bright light hits their eyes. The whole sneeze may last only a moment.\n\nOne sneeze can send out many tiny drops of mucus and saliva. These drops can carry germs to other people. Cover your mouth and nose with a tissue or your elbow. That helps stop the drops from flying into the air. This simple step helps keep others safe.",
-  "scholarBody": "A sneeze is a sudden reflex that forces air, mucus, and saliva out through the nose and mouth. It usually begins when dust or other tiny irritants touch the lining of the nose. Nerves send signals to the brainstem. There, a control center starts a rapid response. First the diaphragm and chest muscles pull in a deep breath. Then the muscles of the chest and belly squeeze hard. The soft palate shifts so the burst rushes out.\n\nSneezing helps clear the nose of mucus and trapped particles. During the burst, the eyelids usually close at the same time. The common idea that people cannot sneeze with their eyes open is not completely true. Some people also sneeze after stepping into bright light. This response is called the photic sneeze reflex. It affects roughly 18 to 35% of people. A full stomach after a large meal is a much rarer trigger.\n\nA single sneeze can produce about 40,000 droplets. These droplets may carry viruses or bacteria. Health experts advise covering the mouth and nose with the inside of an elbow, a tissue, or a handkerchief. One measurement gives a sneeze speed of about 150 kilometers per hour or more. Other studies report a wide range. In 2020, researchers recorded sneeze plumes reaching as far as 8 meters.",
+  "body": "A sneeze is a sudden burst of air. It starts when dust or tiny specks tickle your nose. Your body wants to clear them out. You take a deep breath, and your chest muscles squeeze. Then the air rushes out of your nose and mouth. You do not plan to sneeze. It is an automatic action called a reflex.\n\nSneezing helps clean your nose. It pushes out mucus and the tiny bits that bother you. Your eyes also squeeze shut when you sneeze. You do not tell them to. Some people sneeze when bright light hits their eyes.\n\nOne sneeze can send out many tiny drops of mucus and saliva. In 2020, scientists saw a sneeze cloud travel up to 8 meters. The drops can carry germs to other people. Cover your mouth and nose with a tissue or your elbow. That helps stop the drops from flying into the air.",
+  "scholarBody": "A sneeze is a sudden reflex that forces air, mucus, and saliva out through the nose and mouth. It usually begins when dust or other tiny irritants touch the lining of the nose. Nerves send signals to the brainstem. There, a control center starts a rapid response. First the diaphragm and chest muscles pull in a deep breath. Then the muscles of the chest and belly squeeze hard. The soft palate shifts so the burst rushes out.\n\nSneezing helps clear the nose of mucus and trapped particles. During the burst, the eyelids usually close at the same time. The common idea that people cannot sneeze with their eyes open is not completely true. Some people also sneeze after stepping into bright light. This response is called the photic sneeze reflex. It affects roughly 18 to 35% of people. A full stomach after a large meal is a much rarer trigger.\n\nA single sneeze can produce about 40,000 droplets. These droplets may carry viruses or bacteria. Health experts advise covering the mouth and nose with the inside of an elbow, a tissue, or a handkerchief. People often say that a sneeze rushes out at about 150 kilometers per hour. One study worked out a top speed of only 4.5 meters per second, which is much slower. In 2020, researchers recorded sneeze plumes reaching as far as 8 meters.",
   "facts": [
     "A sneeze helps clean dust and mucus from your nose.",
     "One sneeze can send out about 40,000 tiny drops.",
@@ -14,8 +14,8 @@
   ],
   "at_a_glance": [
     {
-      "label": "Speed",
-      "value": "Up to about 150 km/h"
+      "label": "Distance",
+      "value": "Up to 8 meters"
     },
     {
       "label": "Drops",
@@ -63,28 +63,23 @@
       "because": "Most people's eyes squeeze shut during a sneeze."
     },
     {
-      "prompt": "How fast can air rush out of a sneeze?",
+      "prompt": "How far can a sneeze cloud travel?",
       "choices": [
-        "About 15 kilometers per hour",
-        "About 150 kilometers per hour",
-        "About 35 kilometers per hour"
+        "Up to 1 meter",
+        "Up to 8 meters",
+        "Up to 150 meters"
       ],
       "answer": 1,
-      "because": "The story says sneeze air can rush out at about 150 kilometers per hour."
+      "because": "In 2020, scientists saw a sneeze cloud travel up to 8 meters."
     }
   ],
-  "size_it_up": "A sneeze can blow air at about 150 kilometers per hour, faster than a car in town.",
-  "weird_but_true": "You cannot sneeze during sleep because your brain does not pass on the reflex.",
+  "size_it_up": "A sneeze cloud can travel up to 8 meters, about as far as two cars parked in a row.",
+  "weird_but_true": "You cannot sneeze while you are asleep, because the sneeze signals do not get through.",
   "more_photos": [
     {
       "file": "sneezes-2.webp",
-      "alt": "A close-up of many yellow pollen grains on red moth wing scales",
-      "caption": "Many pollen grains on red moth wing scales"
-    },
-    {
-      "file": "sneezes-3.webp",
       "alt": "A pale pink hibiscus flower with yellow pollen in its center",
-      "caption": "Yellow pollen in a pink hibiscus flower"
+      "caption": "Pollen dust from flowers makes some people sneeze"
     }
   ]
 }
