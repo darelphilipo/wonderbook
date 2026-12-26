@@ -140,6 +140,11 @@ const PREFERRED_FILES = {
   'amazon-rainforest': 'Amazon CIAT (2).jpg',
   crystals: 'Citrine 1 (Russie).jpg',
   diamonds: 'HopeDiamondwithLighting2.JPG',
+  'grand-canyon': 'Grand Canyon NP-Arizona-USA.jpg',
+  'mount-everest': 'Close Up View of Mount Everest from Kala Patthar (5644 m) in 2023-IMG-3485.jpg',
+  antarctica: 'Fryxellsee Opt.jpg',
+  'galapagos-islands': 'Galapagos (47395199751).jpg',
+  'zombie-ant-fungi': 'Ophiocordyceps unilateralis - Denis Zabin - 407452035.jpeg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2136,6 +2141,61 @@ export const EXTRA_PICKS = {
       fileTitle: 'NWA869Meteorite.jpg',
       alt: 'A cut meteorite shows a speckled gray and rust interior on a white background',
       caption: 'Inside a stony meteorite full of tiny grains',
+    },
+  ],
+  'grand-canyon': [
+    {
+      fileTitle: 'Nankoweap.JPG',
+      alt: 'Old stone granaries sit high on a cliff above the winding Colorado River',
+      caption: 'Ancestral Puebloan granaries above the Colorado River',
+    },
+    {
+      fileTitle: 'Californian Condor 50 MC.jpg',
+      alt: 'A California condor with numbered wing tags spreads its dark wings in flight',
+      caption: 'A tagged California condor flying near the canyon',
+    },
+  ],
+  'mount-everest': [
+    {
+      fileTitle: 'Everest North Face toward Base Camp Tibet Luca Galuzzi 2006.jpg',
+      alt: 'The white snow-covered north face of Mount Everest rises above a brown rocky valley',
+      caption: 'The north face of Mount Everest from Tibet',
+    },
+    {
+      fileTitle: 'Everest Base Camp on a Stormy Day.jpg',
+      alt: 'Rows of tents stand on rocky ground under dark clouds below Mount Everest',
+      caption: 'Everest Base Camp on a cloudy day',
+    },
+  ],
+  antarctica: [
+    {
+      fileTitle: 'Wilhelmina Bay Antarctica Humpback Whale 6 (46421727295).jpg',
+      alt: 'A humpback whale lifts its dark tail flukes above blue water near snowy Antarctic mountains',
+      caption: 'A humpback whale tail near Antarctica',
+    },
+    {
+      fileTitle: 'Underwater mcmurdo sound.jpg',
+      alt: 'An underwater view shows sea urchins and scallops on the seafloor beside a tall blue ice wall',
+      caption: 'Sea life under the ice in McMurdo Sound',
+    },
+  ],
+  'galapagos-islands': [
+    {
+      fileTitle: 'Galapagos Tortoise Closeup.jpg',
+      alt: 'A large gray Galapagos giant tortoise stands on green grass with its long neck stretched up',
+      caption: 'A giant tortoise of the Galapagos Islands',
+    },
+    {
+      fileTitle: '20180808-Galápagos sea lion-2 at Santiago (9781).jpg',
+      alt: 'A close-up shows the face and long whiskers of a Galapagos sea lion',
+      caption: 'A close-up of a Galapagos sea lion',
+    },
+  ],
+  'zombie-ant-fungi': [
+    {
+      fileTitle: 'Casent0901895 p 1 high.jpg',
+      alt: 'A close-up shows dark carpenter ants with fuzzy gray hair on pale wood',
+      caption: 'Carpenter ants, the fungus host',
     },
   ],
 };

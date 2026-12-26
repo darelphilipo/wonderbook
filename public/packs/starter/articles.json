@@ -13947,6 +13947,611 @@
           "caption": "Inside a stony meteorite full of tiny grains"
         }
       ]
+    },
+    {
+      "id": "grand-canyon",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Grand Canyon",
+      "hook": "Why is the Grand Canyon so big and deep?",
+      "habitat": "Northern Arizona, United States",
+      "chunk_headings": [
+        "Carved by a river",
+        "Layers of rock",
+        "Visiting the canyon"
+      ],
+      "body": "The Grand Canyon is a huge canyon in Arizona. The Colorado River cut it through the rock. It is 446 kilometers long and up to 29 kilometers wide. In places it is about 1.83 kilometers deep. The river and smaller streams cut through many rock layers.\n\nThe canyon is about 5 to 6 million years old. The land was pushed up long ago. That made the river flow faster and cut deeper. Nearly two billion years of Earth's history show in its walls. The rock layers have many bright colors.\n\nThe North Rim and South Rim are high above the river. The North Rim is open from May to October. The South Rim is open all year. People hike, ride mules or float on the river. Bighorn sheep, elk and California condors live there too.",
+      "scholarBody": "The Grand Canyon is a steep-sided canyon in Arizona, United States. The Colorado River and its tributaries carved it through layer after layer of rock. It is 446 kilometers long and up to 29 kilometers wide. In places the canyon is 1.83 kilometers deep. Evidence suggests the river established its course through the area at least 17 million years ago. Most of the downward cutting happened in the last 2.5 million years.\n\nNearly 40 major sedimentary rock layers are exposed in the canyon. They range from the almost 2 billion year old Vishnu Schist at the bottom of the Inner Gorge to the 230 million year old Kaibab Limestone on the rim. Most layers formed in warm shallow seas or near ancient shorelines. A few preserve fossilized sand dunes. Uplift of the Colorado Plateau by 1,500 to 3,000 meters began about 65 million years ago. This steepened the river and made it cut faster. Stepped walls form where hard and soft layers erode at different rates. Between 3 million and 100,000 years ago, volcanic ash and lava covered parts of the area. These are the youngest rocks in the canyon.\n\nNative Americans have lived in the area for thousands of years. The Pueblo people considered the canyon a holy site. In 1540, a Spanish explorer became the first European known to see it. Today about five million people visit each year. The South Rim is open all year, and the North Rim is open from mid-May to mid-October. Trails lead down to Phantom Ranch, where hikers camp or stay in cabins. Visitors also float on the river, ride mules and take free shuttles between viewpoints. The park holds bighorn sheep, elk, mule deer and California condors.",
+      "facts": [
+        "The Grand Canyon is in Arizona and was cut by the Colorado River.",
+        "It is 446 kilometers long and up to 29 kilometers wide.",
+        "Nearly two billion years of Earth's history show in its rock layers."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Arizona, United States"
+        },
+        {
+          "label": "Length",
+          "value": "446 kilometers"
+        },
+        {
+          "label": "Width",
+          "value": "Up to 29 kilometers"
+        },
+        {
+          "label": "Main river",
+          "value": "The Colorado River"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Canyon",
+          "meaning": "A canyon is a deep valley with steep walls cut by a river."
+        },
+        {
+          "word": "Rim",
+          "meaning": "A rim is the top edge around a canyon."
+        },
+        {
+          "word": "Erosion",
+          "meaning": "Erosion is the wearing away of rock by water or wind."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which river cut the Grand Canyon?",
+          "choices": [
+            "The Amazon River",
+            "The Colorado River",
+            "The Nile River"
+          ],
+          "answer": 1,
+          "because": "The Colorado River cut the canyon through the rock."
+        },
+        {
+          "prompt": "What covers the tall canyon walls?",
+          "choices": [
+            "Thick sheets of ice",
+            "Dense green forest",
+            "Many layers of rock"
+          ],
+          "answer": 2,
+          "because": "The river cut through many layers of rock with bright colors."
+        },
+        {
+          "prompt": "What can visitors do at the Grand Canyon?",
+          "choices": [
+            "Hike, ride mules or float",
+            "Ride trains up to the rim",
+            "Swim in warm ocean water"
+          ],
+          "answer": 0,
+          "because": "People hike, ride mules or float on the river."
+        }
+      ],
+      "size_it_up": "Uplift raised the Colorado Plateau by as much as 3,000 meters.",
+      "weird_but_true": "A glass-bottomed Skywalk lets visitors look straight down into the Grand Canyon.",
+      "mystery": "Scientists still debate exactly when and how the Colorado River cut the Grand Canyon, and whether its separate segments formed at different times before joining.",
+      "related_ids": [
+        "inside-the-earth",
+        "amazon-rainforest",
+        "caves-and-stalactites",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "rivers",
+        "record-breakers",
+        "explorers"
+      ],
+      "search_words": [
+        "grand canyon",
+        "arizona",
+        "colorado river",
+        "canyon",
+        "rock layers",
+        "gorge",
+        "south rim",
+        "north rim"
+      ],
+      "photoAlt": "Orange sunset light glows across the deep layered walls of the Grand Canyon",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "grand-canyon-2.webp",
+          "alt": "Old stone granaries sit high on a cliff above the winding Colorado River",
+          "caption": "Ancestral Puebloan granaries above the Colorado River"
+        },
+        {
+          "file": "grand-canyon-3.webp",
+          "alt": "A California condor with numbered wing tags spreads its dark wings in flight",
+          "caption": "A tagged California condor flying near the canyon"
+        }
+      ]
+    },
+    {
+      "id": "mount-everest",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Mount Everest",
+      "hook": "How high is the highest mountain on Earth?",
+      "habitat": "The Himalayas, on the border of Nepal and China",
+      "chunk_headings": [
+        "The highest peak",
+        "Climbing to the top",
+        "Base camps and weather"
+      ],
+      "body": "Mount Everest is the highest mountain on Earth. It stands in the Himalayas in Asia. It is on the border between Nepal and China. The mountain is 8,848 meters high. The air near the top is very thin, so most climbers carry bottles of oxygen. Without extra oxygen, breathing there is very hard.\n\nThe first people to reach the summit were Edmund Hillary and Tenzing Norgay. They stood on top in 1953. The Sherpa people live near the mountain. They call it Chomolungma, which means mother of the earth. Some Sherpas help climbing teams by carrying food, water and oxygen up the mountain.\n\nThere are two base camps at the bottom. One is in Nepal and one is in China. People rest there for about a week to get used to the thin air. Yaks carry supplies to the South Base Camp. The mountain is very cold and windy all year.",
+      "scholarBody": "Mount Everest rises 8,848 meters above sea level in the Mahalangur Himal, a sub-range of the Himalayas. It lies on the border between Nepal and China. In 1856, British surveyors mapped India and measured the peak at 8,840 meters, calling it Peak XV. In 1865, the Royal Geographical Society named it Mount Everest. The summit stands so high that the air is too thin for people to stay long. Most climbers use bottled oxygen to help them breathe.\n\nThe Sherpa people live near the base of the mountain and call it Chomolungma, or mother of the earth. Some Sherpas work with climbing teams. In spring, they look for the safest paths through rock and ice and carry food, water and oxygen bottles up the mountain. In 1953, Tenzing Norgay, a Sherpa climber, and Edmund Hillary from New Zealand became the first people known to reach the summit. In 1978, Reinhold Messner climbed to the top without bottled oxygen. In 2024, Kami Rita Sherpa reached the summit for the 30th time.\n\nClimbers usually start from one of two base camps. The South Base Camp in Nepal sits at 5,364 meters, while the North Base Camp in Tibet, China, is at 5,150 meters. There are 18 routes to the top, but most teams use two. People rest at base camp for about a week to let their bodies adjust to the thin air. Yaks or Sherpas carry supplies to South Base Camp, and a road reaches North Base Camp in summer. Winds can reach 285 kilometers per hour. The coldest month is January, with a high of -59 degrees C, and July is warmest at -23 degrees C. Because Earth is warming, scientists say glaciers around Everest may disappear by 2100.",
+      "facts": [
+        "Mount Everest is the highest mountain on Earth at 8,848 meters.",
+        "It is on the border between Nepal and China.",
+        "Edmund Hillary and Tenzing Norgay first reached the top in 1953."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Height",
+          "value": "8,848 meters"
+        },
+        {
+          "label": "Where",
+          "value": "Border of Nepal and China"
+        },
+        {
+          "label": "First summit",
+          "value": "1953"
+        },
+        {
+          "label": "Mountain range",
+          "value": "The Himalayas"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Summit",
+          "meaning": "The summit is the very top of a mountain."
+        },
+        {
+          "word": "Base camp",
+          "meaning": "A base camp is a resting place near the bottom of a mountain."
+        },
+        {
+          "word": "Sherpa",
+          "meaning": "The Sherpa are people who live in the mountains of Nepal."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Where is Mount Everest?",
+          "choices": [
+            "In the Andes",
+            "In the Himalayas",
+            "In the Rockies"
+          ],
+          "answer": 1,
+          "because": "Mount Everest stands in the Himalayas in Asia."
+        },
+        {
+          "prompt": "Who were the first people to reach the top?",
+          "choices": [
+            "Tenzing Norgay and Edmund Hillary",
+            "Kami Rita and Phunjo Lama",
+            "Reinhold Messner and his team"
+          ],
+          "answer": 0,
+          "because": "Tenzing Norgay and Edmund Hillary reached the summit in 1953."
+        },
+        {
+          "prompt": "How high is Mount Everest?",
+          "choices": [
+            "4,169 meters",
+            "8,848 meters",
+            "17 kilometers"
+          ],
+          "answer": 1,
+          "because": "Mount Everest is 8,848 meters high."
+        }
+      ],
+      "size_it_up": "Winds near the top can blow at 285 kilometers per hour.",
+      "weird_but_true": "Climber Kami Rita Sherpa has stood on the summit 30 times.",
+      "related_ids": [
+        "glaciers",
+        "inside-the-earth",
+        "olympus-mons",
+        "planet-earth"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "ice-and-cold",
+        "explorers",
+        "record-breakers"
+      ],
+      "search_words": [
+        "everest",
+        "mount everest",
+        "himalayas",
+        "nepal",
+        "tibet",
+        "highest mountain",
+        "chomolungma",
+        "sagarmatha"
+      ],
+      "photoAlt": "Snow and dark rock cover the steep pointed summit of Mount Everest under a clear blue sky",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "mount-everest-2.webp",
+          "alt": "The white snow-covered north face of Mount Everest rises above a brown rocky valley",
+          "caption": "The north face of Mount Everest from Tibet"
+        },
+        {
+          "file": "mount-everest-3.webp",
+          "alt": "Rows of tents stand on rocky ground under dark clouds below Mount Everest",
+          "caption": "Everest Base Camp on a cloudy day"
+        }
+      ]
+    },
+    {
+      "id": "antarctica",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Antarctica",
+      "hook": "Why is Antarctica covered in thick ice all year?",
+      "habitat": "Around the South Pole",
+      "chunk_headings": [
+        "The coldest continent",
+        "Hidden under the ice",
+        "Science and wildlife"
+      ],
+      "body": "Antarctica is the coldest and driest continent on Earth. It sits at the bottom of the planet near the South Pole. Almost all of it is covered by ice. The ice is at least 1.6 kilometers thick in most places. Very little rain or snow falls there. That makes Antarctica the largest desert in the world.\n\nNo one lives in Antarctica all the time. Small teams of scientists stay at research stations. They study the ice, the weather and the animals. More than 4,000 scientists from many countries work there together. They learn about Earth's past from ice and rocks.\n\nPenguins, whales, seals and tiny krill live in and around Antarctica. Emperor penguins raise their chicks on the ice. Many whales swim in the Southern Ocean and eat krill. Only a few small plants grow on land.",
+      "scholarBody": "Antarctica is Earth's southernmost continent, lying almost entirely south of the Antarctic Circle. It is the fifth-largest continent by area and the coldest, driest and windiest of them all. About 99 percent of its surface is covered by ice, which averages at least 1.6 kilometers thick. In some places the ice sheet is about four kilometers deep. Only 200 millimeters of precipitation falls near the sea each year, and far less falls inland, so Antarctica is the largest desert on Earth. No humans live there permanently, but between 1,000 and 5,000 people stay at science stations through the year.\n\nThe ice hides surprising features. Lake Vostok lies beneath the ice sheet and has been covered for at least 15 million years. It is 250 kilometers long and 50 kilometers wide. Radar has also revealed the Gamburtsev mountain range, which is about the size of the Alps. From 2010 to 2015, scientists found fossils of frogs, water lilies, and shark and ray teeth. These show that Antarctica was once warmer. It was part of Gondwana before the land drifted south.\n\nThe lowest natural air temperature on Earth, -89.2 degrees Celsius, was recorded at Vostok Station on 21 July 1983. In 1959, 21 countries signed the Antarctic Treaty. It bans military activity and mining and supports scientific research. Today 46 countries have signed, and more than 4,000 scientists work there. Life still thrives in the cold. Emperor penguins, seals, whales and tiny krill depend on the rich Southern Ocean, while only a few small plants grow on land.",
+      "facts": [
+        "Antarctica is the coldest, driest and windiest continent on Earth.",
+        "About 99 percent of Antarctica is covered by ice.",
+        "The Antarctic Treaty was signed in 1959 and bans mining and military activity."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Around the South Pole"
+        },
+        {
+          "label": "Size",
+          "value": "Fifth-largest continent"
+        },
+        {
+          "label": "Ice cover",
+          "value": "About 99 percent"
+        },
+        {
+          "label": "People",
+          "value": "1,000 to 5,000 at science stations"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ice sheet",
+          "meaning": "An ice sheet is a thick blanket of ice that covers a large area of land."
+        },
+        {
+          "word": "Krill",
+          "meaning": "Krill are small shrimp-like sea animals that whales and penguins eat."
+        },
+        {
+          "word": "Antarctic Treaty",
+          "meaning": "The Antarctic Treaty is an agreement that keeps Antarctica for science and peace."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Where is Antarctica?",
+          "choices": [
+            "Around the South Pole",
+            "Around the North Pole",
+            "Near the equator"
+          ],
+          "answer": 0,
+          "because": "Antarctica sits at the bottom of the planet around the South Pole."
+        },
+        {
+          "prompt": "What covers almost all of Antarctica?",
+          "choices": [
+            "Thick green forests",
+            "A layer of ice",
+            "Warm ocean water"
+          ],
+          "answer": 1,
+          "because": "About 99 percent of Antarctica is covered by ice."
+        },
+        {
+          "prompt": "What did 21 countries sign in 1959?",
+          "choices": [
+            "The Antarctic Treaty",
+            "The Montreal Protocol",
+            "The Antarctic Circle"
+          ],
+          "answer": 0,
+          "because": "The Antarctic Treaty was signed in 1959 by 21 countries."
+        }
+      ],
+      "size_it_up": "The ice sheet in some places is about four kilometers thick.",
+      "weird_but_true": "The largest land animal in Antarctica is a tiny wingless midge.",
+      "related_ids": [
+        "emperor-penguin",
+        "blue-whale",
+        "glaciers",
+        "europa-ocean"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "water-life",
+        "explorers",
+        "ocean"
+      ],
+      "search_words": [
+        "antarctica",
+        "south pole",
+        "southern ocean",
+        "ice sheet",
+        "krill",
+        "penguins",
+        "antarctic treaty",
+        "science stations"
+      ],
+      "photoAlt": "Blue ice covers Lake Fryxell between snow and dark rocky mountains in Antarctica",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "antarctica-2.webp",
+          "alt": "A humpback whale lifts its dark tail flukes above blue water near snowy Antarctic mountains",
+          "caption": "A humpback whale tail near Antarctica"
+        },
+        {
+          "file": "antarctica-3.webp",
+          "alt": "An underwater view shows sea urchins and scallops on the seafloor beside a tall blue ice wall",
+          "caption": "Sea life under the ice in McMurdo Sound"
+        }
+      ]
+    },
+    {
+      "id": "galapagos-islands",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Galapagos Islands",
+      "hook": "Why do so many unusual animals live on the Galapagos Islands?",
+      "habitat": "Pacific Ocean, on the equator, west of Ecuador",
+      "chunk_headings": [
+        "Islands made by volcanoes",
+        "Special animals",
+        "Darwin and the park"
+      ],
+      "body": "These 19 islands sit in the sea near Ecuador. They lie on the equator. They are far west of South America. The islands came from volcanoes. Some still erupt today.\n\nMany strange animals live there. Giant tortoises live only on these islands. Marine iguanas feed in the sea. Blue-footed boobies have bright blue feet. Penguins and sea lions live there too. People come from far away to see them.\n\nCharles Darwin came in 1835. He saw that the animals were not all the same. This helped him form his big idea about evolution. Most of the land is a park now. People live on only 5 of the islands. The park helps keep the animals safe.",
+      "scholarBody": "The Galapagos Islands are an archipelago of volcanic islands in the eastern Pacific Ocean. They lie on the equator, about 973 kilometers west of Ecuador. The country of Ecuador owns the islands. The group has 19 main islands and a total land area of about 8,010 square kilometers. Isabela is the largest island. Volcán Wolf on Isabela is the highest point at 1,700 meters.\n\nThe islands sit over a hotspot in Earth's crust. Hot rock rises there and forms volcanoes. Fernandina and Isabela are still being built by eruptions. A Wolf Volcano eruption happened in January 2022. Each island formed on its own. So many animals changed in different ways from island to island. Giant tortoises, land iguanas and marine iguanas are endemic and live nowhere else on Earth. The marine iguana is the only iguana that feeds in the sea. The islands also have blue-footed boobies, Galapagos penguins, waved albatrosses and sea lions.\n\nCharles Darwin visited the islands in 1835. He came on the ship HMS Beagle. He saw that mockingbirds and tortoises were different on each island. These clues helped him form his theory of evolution by natural selection. People live on only 5 of the 19 islands. About 30,000 people lived there in 2012. The biggest town is Puerto Ayora on Santa Cruz Island. It has about 10,000 people. Galapagos National Park was started in 1959. About 97 percent of the land is protected. The islands became a UNESCO World Heritage Site in 1978.",
+      "facts": [
+        "The Galapagos Islands are a group of 19 islands in the Pacific Ocean.",
+        "The islands belong to Ecuador and sit on the equator.",
+        "Giant tortoises and marine iguanas live there and nowhere else on Earth."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Pacific Ocean, on the equator"
+        },
+        {
+          "label": "Country",
+          "value": "Ecuador"
+        },
+        {
+          "label": "Main islands",
+          "value": "19"
+        },
+        {
+          "label": "Famous animals",
+          "value": "Giant tortoises and marine iguanas"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Archipelago",
+          "meaning": "An archipelago is a group of islands."
+        },
+        {
+          "word": "Evolution",
+          "meaning": "Evolution is how living things slowly change over many generations."
+        },
+        {
+          "word": "Endemic",
+          "meaning": "An endemic animal or plant lives only in one place."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Where are the Galapagos Islands?",
+          "choices": [
+            "In the Atlantic Ocean",
+            "In the Pacific Ocean",
+            "In the Indian Ocean"
+          ],
+          "answer": 1,
+          "because": "The Galapagos Islands are in the Pacific Ocean."
+        },
+        {
+          "prompt": "Which animal lives only on the Galapagos Islands?",
+          "choices": [
+            "The giant tortoise",
+            "The polar bear",
+            "The kangaroo"
+          ],
+          "answer": 0,
+          "because": "Giant tortoises live on the Galapagos Islands and nowhere else on Earth."
+        },
+        {
+          "prompt": "Who visited the islands in 1835?",
+          "choices": [
+            "Leif Erikson",
+            "Captain James Cook",
+            "Charles Darwin"
+          ],
+          "answer": 2,
+          "because": "Charles Darwin visited the Galapagos Islands in 1835."
+        }
+      ],
+      "size_it_up": "The islands sit about 973 kilometers west of mainland Ecuador.",
+      "weird_but_true": "Marine iguanas are the only iguanas that feed in the sea.",
+      "related_ids": [
+        "emperor-penguin",
+        "volcanoes",
+        "coral-reefs",
+        "inside-the-earth"
+      ],
+      "tags": [
+        "islands",
+        "ocean",
+        "water-life",
+        "explorers"
+      ],
+      "search_words": [
+        "galapagos",
+        "galapagos islands",
+        "giant tortoise",
+        "marine iguana",
+        "blue-footed booby",
+        "charles darwin",
+        "ecuador",
+        "pacific ocean"
+      ],
+      "photoAlt": "A tall rock peak rises from a bay beside sandy beaches and green low hills",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "galapagos-islands-2.webp",
+          "alt": "A large gray Galapagos giant tortoise stands on green grass with its long neck stretched up",
+          "caption": "A giant tortoise of the Galapagos Islands"
+        },
+        {
+          "file": "galapagos-islands-3.webp",
+          "alt": "A close-up shows the face and long whiskers of a Galapagos sea lion",
+          "caption": "A close-up of a Galapagos sea lion"
+        }
+      ]
+    },
+    {
+      "id": "zombie-ant-fungi",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Zombie Ant Fungus",
+      "hook": "How does a tiny fungus make an ant climb a leaf?",
+      "habitat": "Warm, wet forests in South America, Asia and other regions",
+      "chunk_headings": [
+        "A tricky fungus",
+        "Climbing and holding on",
+        "New spores spread"
+      ],
+      "body": "The zombie-ant fungus is a tiny living thing that grows inside ants. It lives in warm, wet forests in Brazil, Thailand and other places.\n\nAn ant picks up tiny spores from the ground, and the spores get inside its body. Soon the ant shakes and falls from its nest high in a tree. The fungus makes the ant climb up a plant stem and bite a leaf vein with its jaws. The ant holds on tight and cannot let go.\n\nAfter a few days, the ant stops moving. A thin stalk grows from the ant's head and makes new spores. Other ants walk by and pick them up. Then the whole cycle starts again.",
+      "scholarBody": "A fungus called Ophiocordyceps grows inside insects. It is commonly called the zombie-ant fungus. The British naturalist Alfred Russel Wallace discovered it in 1859. It lives mostly in tropical rainforests, and also in some warm forests. Its main hosts are ants in the tribe Camponotini, including carpenter ants.\n\nThe fungus starts when an ant picks up spores from the forest floor. The spores attach to the ant's outer skeleton and break through. Yeast cells then spread through the ant's body. They make the ant shake and fall from its nest in the tree canopy. The ant then climbs up a plant stem and uses its jaws to hold tight to a leaf vein. In many cases it clamps onto the underside of a leaf about 26 centimeters above the ground. The ant holds on with great force. Once its jaws are locked, the ant cannot open them.\n\nThe process takes 4 to 10 days. After that, a thin stalk grows from the ant's head. It releases new spores that can infect other ants. The fungus stays in warm, humid places with 94 to 95 percent humidity. Infected ants often collect in groups called graveyards, sometimes more than 25 per square meter. In 2011, scientists suggested that the zombie-ant fungus is really a group of many species, each tied to its own host ant. A fossil leaf from Germany shows marks like the ant's bite from 48 million years ago.",
+      "facts": [
+        "The zombie-ant fungus grows inside carpenter ants.",
+        "It makes an ant bite a leaf vein and hold on tight.",
+        "A thin stalk grows from the ant and releases new spores."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where",
+          "value": "Warm, wet forests"
+        },
+        {
+          "label": "Host",
+          "value": "Carpenter ants"
+        },
+        {
+          "label": "Time to grow",
+          "value": "4 to 10 days"
+        },
+        {
+          "label": "Other name",
+          "value": "Zombie-ant fungus"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Fungus",
+          "meaning": "A fungus is a living thing such as a mushroom or mold."
+        },
+        {
+          "word": "Spore",
+          "meaning": "A spore is a tiny part that a fungus uses to make new fungi."
+        },
+        {
+          "word": "Vein",
+          "meaning": "A vein is a small tube that carries water through a leaf."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What kind of animal does the zombie-ant fungus infect?",
+          "choices": [
+            "Ants",
+            "Bees",
+            "Butterflies"
+          ],
+          "answer": 0,
+          "because": "The zombie-ant fungus grows inside carpenter ants and other ants."
+        },
+        {
+          "prompt": "Where does the ant bite and hold on?",
+          "choices": [
+            "A rock on the ground",
+            "A leaf vein on a plant",
+            "A tree trunk high up"
+          ],
+          "answer": 1,
+          "because": "The fungus makes the ant bite a leaf vein and hold on tight."
+        },
+        {
+          "prompt": "How long does the whole process take?",
+          "choices": [
+            "1 to 2 hours",
+            "1 to 2 days",
+            "4 to 10 days"
+          ],
+          "answer": 2,
+          "because": "The whole process takes 4 to 10 days."
+        }
+      ],
+      "size_it_up": "The fungus often makes the ant bite a leaf about 26 centimeters above the ground.",
+      "weird_but_true": "Scientists found bite marks from zombie ants on a fossil leaf that is 48 million years old.",
+      "related_ids": [
+        "amazon-rainforest",
+        "mantis-shrimp",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "tags": [
+        "tiny-wonders",
+        "forests",
+        "survivors",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "zombie ant fungus",
+        "zombie ants",
+        "carpenter ant",
+        "cordyceps",
+        "spores",
+        "rainforest fungus",
+        "ant fungus"
+      ],
+      "photoAlt": "A dark ant clings to a green stem while a thin tan fungus stalk grows from its body",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "zombie-ant-fungi-2.webp",
+          "alt": "A close-up shows dark carpenter ants with fuzzy gray hair on pale wood",
+          "caption": "Carpenter ants, the fungus host"
+        }
+      ]
     }
   ]
 }

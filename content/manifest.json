@@ -3404,6 +3404,146 @@
         "deep-mysteries",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "grand-canyon",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Grand Canyon",
+      "en_wiki": "Grand Canyon",
+      "simple_wiki": "Grand Canyon",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Grand Canyon view",
+      "has_existing_photo": false,
+      "related_ids": [
+        "inside-the-earth",
+        "amazon-rainforest",
+        "caves-and-stalactites",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the canyon's size, the Colorado River carving it, nearly two billion years of rock layers, the plateau uplift, the rims and trails, wildlife, visiting views and ancient people. No deaths, falls, heat illness, plane crashes or danger warnings.",
+      "tags": [
+        "rocks",
+        "rivers",
+        "record-breakers",
+        "explorers"
+      ]
+    },
+    {
+      "id": "mount-everest",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Mount Everest",
+      "en_wiki": "Mount Everest",
+      "simple_wiki": "Mount Everest",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Mount Everest summit",
+      "has_existing_photo": false,
+      "related_ids": [
+        "glaciers",
+        "inside-the-earth",
+        "olympus-mons",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the mountain's height and location, the thin air near the top, bottled oxygen, Edmund Hillary and Tenzing Norgay, Sherpa people and Chomolungma, base camps, routes, cold weather and changing glaciers. No deaths, missing climbers, body recovery, stranded climbers or danger warnings.",
+      "tags": [
+        "volcanoes-and-mountains",
+        "ice-and-cold",
+        "explorers",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "antarctica",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Antarctica",
+      "en_wiki": "Antarctica",
+      "simple_wiki": "Antarctica",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Antarctica iceberg landscape",
+      "has_existing_photo": false,
+      "related_ids": [
+        "emperor-penguin",
+        "blue-whale",
+        "glaciers",
+        "europa-ocean"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Antarctica as the coldest, driest, windiest continent, its ice sheet, Lake Vostok, fossils from warmer times, the Antarctic Treaty, science stations, penguins, whales, seals, krill and the few small plants. No deaths, freezing deaths, blizzards as danger, whaling violence or explorers dying.",
+      "tags": [
+        "ice-and-cold",
+        "water-life",
+        "explorers",
+        "ocean"
+      ]
+    },
+    {
+      "id": "galapagos-islands",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Galapagos Islands",
+      "en_wiki": "Galápagos Islands",
+      "simple_wiki": "Galápagos Islands",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Galapagos giant tortoise",
+      "has_existing_photo": false,
+      "related_ids": [
+        "emperor-penguin",
+        "volcanoes",
+        "coral-reefs",
+        "inside-the-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the volcanic islands on the equator west of Ecuador, giant tortoises, marine iguanas, blue-footed boobies, penguins, sea lions, Charles Darwin and evolution, national park protection and people living on five islands. No whaling, pests, invasive species harm, environmental battles, violent confrontations or population conflict.",
+      "tags": [
+        "islands",
+        "ocean",
+        "water-life",
+        "explorers"
+      ]
+    },
+    {
+      "id": "zombie-ant-fungi",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Zombie Ant Fungus",
+      "en_wiki": "Ophiocordyceps unilateralis",
+      "simple_wiki": "Ophiocordyceps unilateralis",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Ophiocordyceps unilateralis ant",
+      "has_existing_photo": false,
+      "related_ids": [
+        "amazon-rainforest",
+        "mantis-shrimp",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the fungus living in warm forests, how spores reach ants, the ant climbing and biting a leaf vein, the stalk growing and releasing spores, the 4 to 10 day process, graveyards, the fossil leaf and new research. No death, killing, death grip, gore, graphic parasite detail or medicines.",
+      "tags": [
+        "tiny-wonders",
+        "forests",
+        "survivors",
+        "strange-bodies"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -1,0 +1,94 @@
+{
+  "habitat": "Northern Arizona, United States",
+  "chunk_headings": [
+    "Carved by a river",
+    "Layers of rock",
+    "Visiting the canyon"
+  ],
+  "body": "The Grand Canyon is a huge canyon in Arizona. The Colorado River cut it through the rock. It is 446 kilometers long and up to 29 kilometers wide. In places it is about 1.83 kilometers deep. The river and smaller streams cut through many rock layers.\n\nThe canyon is about 5 to 6 million years old. The land was pushed up long ago. That made the river flow faster and cut deeper. Nearly two billion years of Earth's history show in its walls. The rock layers have many bright colors.\n\nThe North Rim and South Rim are high above the river. The North Rim is open from May to October. The South Rim is open all year. People hike, ride mules or float on the river. Bighorn sheep, elk and California condors live there too.",
+  "scholarBody": "The Grand Canyon is a steep-sided canyon in Arizona, United States. The Colorado River and its tributaries carved it through layer after layer of rock. It is 446 kilometers long and up to 29 kilometers wide. In places the canyon is 1.83 kilometers deep. Evidence suggests the river established its course through the area at least 17 million years ago. Most of the downward cutting happened in the last 2.5 million years.\n\nNearly 40 major sedimentary rock layers are exposed in the canyon. They range from the almost 2 billion year old Vishnu Schist at the bottom of the Inner Gorge to the 230 million year old Kaibab Limestone on the rim. Most layers formed in warm shallow seas or near ancient shorelines. A few preserve fossilized sand dunes. Uplift of the Colorado Plateau by 1,500 to 3,000 meters began about 65 million years ago. This steepened the river and made it cut faster. Stepped walls form where hard and soft layers erode at different rates. Between 3 million and 100,000 years ago, volcanic ash and lava covered parts of the area. These are the youngest rocks in the canyon.\n\nNative Americans have lived in the area for thousands of years. The Pueblo people considered the canyon a holy site. In 1540, a Spanish explorer became the first European known to see it. Today about five million people visit each year. The South Rim is open all year, and the North Rim is open from mid-May to mid-October. Trails lead down to Phantom Ranch, where hikers camp or stay in cabins. Visitors also float on the river, ride mules and take free shuttles between viewpoints. The park holds bighorn sheep, elk, mule deer and California condors.",
+  "facts": [
+    "The Grand Canyon is in Arizona and was cut by the Colorado River.",
+    "It is 446 kilometers long and up to 29 kilometers wide.",
+    "Nearly two billion years of Earth's history show in its rock layers."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where",
+      "value": "Arizona, United States"
+    },
+    {
+      "label": "Length",
+      "value": "446 kilometers"
+    },
+    {
+      "label": "Width",
+      "value": "Up to 29 kilometers"
+    },
+    {
+      "label": "Main river",
+      "value": "The Colorado River"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Canyon",
+      "meaning": "A canyon is a deep valley with steep walls cut by a river."
+    },
+    {
+      "word": "Rim",
+      "meaning": "A rim is the top edge around a canyon."
+    },
+    {
+      "word": "Erosion",
+      "meaning": "Erosion is the wearing away of rock by water or wind."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which river cut the Grand Canyon?",
+      "choices": [
+        "The Amazon River",
+        "The Colorado River",
+        "The Nile River"
+      ],
+      "answer": 1,
+      "because": "The Colorado River cut the canyon through the rock."
+    },
+    {
+      "prompt": "What covers the tall canyon walls?",
+      "choices": [
+        "Thick sheets of ice",
+        "Dense green forest",
+        "Many layers of rock"
+      ],
+      "answer": 2,
+      "because": "The river cut through many layers of rock with bright colors."
+    },
+    {
+      "prompt": "What can visitors do at the Grand Canyon?",
+      "choices": [
+        "Hike, ride mules or float",
+        "Ride trains up to the rim",
+        "Swim in warm ocean water"
+      ],
+      "answer": 0,
+      "because": "People hike, ride mules or float on the river."
+    }
+  ],
+  "size_it_up": "Uplift raised the Colorado Plateau by as much as 3,000 meters.",
+  "weird_but_true": "A glass-bottomed Skywalk lets visitors look straight down into the Grand Canyon.",
+  "mystery": "Scientists still debate exactly when and how the Colorado River cut the Grand Canyon, and whether its separate segments formed at different times before joining.",
+  "more_photos": [
+    {
+      "file": "grand-canyon-2.webp",
+      "alt": "Old stone granaries sit high on a cliff above the winding Colorado River",
+      "caption": "Ancestral Puebloan granaries above the Colorado River"
+    },
+    {
+      "file": "grand-canyon-3.webp",
+      "alt": "A California condor with numbered wing tags spreads its dark wings in flight",
+      "caption": "A tagged California condor flying near the canyon"
+    }
+  ]
+}

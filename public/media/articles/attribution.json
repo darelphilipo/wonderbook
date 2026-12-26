@@ -3755,5 +3755,159 @@
     "source": "https://commons.wikimedia.org/wiki/File:NWA869Meteorite.jpg",
     "shot": "space",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/grand-canyon.webp",
+    "article": "grand-canyon",
+    "title": "Grand Canyon NP-Arizona-USA.jpg",
+    "author": "Tobias Alt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_NP-Arizona-USA.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/grand-canyon-2.webp",
+    "article": "grand-canyon",
+    "title": "Nankoweap.JPG",
+    "author": "Drenaline",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nankoweap.JPG",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/grand-canyon-3.webp",
+    "article": "grand-canyon",
+    "title": "Californian Condor 50 MC.jpg",
+    "author": "Christian Mehlführer, User:Chmehl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Californian_Condor_50_MC.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/mount-everest.webp",
+    "article": "mount-everest",
+    "title": "Close Up View of Mount Everest from Kala Patthar (5644 m) in 2023-IMG-3485.jpg",
+    "author": "Bijay Chaurasia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close_Up_View_of_Mount_Everest_from_Kala_Patthar_(5644_m)_in_2023-IMG-3485.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/mount-everest-2.webp",
+    "article": "mount-everest",
+    "title": "Everest North Face toward Base Camp Tibet Luca Galuzzi 2006.jpg",
+    "author": "Luca Galuzzi ( Lucag )",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/mount-everest-3.webp",
+    "article": "mount-everest",
+    "title": "Everest Base Camp on a Stormy Day.jpg",
+    "author": "Daniel Oberhaus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Everest_Base_Camp_on_a_Stormy_Day.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/antarctica.webp",
+    "article": "antarctica",
+    "title": "Fryxellsee Opt.jpg",
+    "author": "Joe Mastroianni , National Science Foundation",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Fryxellsee_Opt.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/antarctica-2.webp",
+    "article": "antarctica",
+    "title": "Wilhelmina Bay Antarctica Humpback Whale 6 (46421727295).jpg",
+    "author": "Gary Bembridge from London, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wilhelmina_Bay_Antarctica_Humpback_Whale_6_(46421727295).jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/antarctica-3.webp",
+    "article": "antarctica",
+    "title": "Underwater mcmurdo sound.jpg",
+    "author": "NSF/USAP photo by Steve Clabuesch; uploaded by en:User:Fishdecoy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Underwater_mcmurdo_sound.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/galapagos-islands.webp",
+    "article": "galapagos-islands",
+    "title": "Galapagos (47395199751).jpg",
+    "author": "Pedro Szekely from Los Angeles, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galapagos_(47395199751).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/galapagos-islands-2.webp",
+    "article": "galapagos-islands",
+    "title": "Galapagos Tortoise Closeup.jpg",
+    "author": "Thecodemachine",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Galapagos_Tortoise_Closeup.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/galapagos-islands-3.webp",
+    "article": "galapagos-islands",
+    "title": "20180808-Galápagos sea lion-2 at Santiago (9781).jpg",
+    "author": "© Nicolas Völcker",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20180808-Gal%C3%A1pagos_sea_lion-2_at_Santiago_(9781).jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/zombie-ant-fungi.webp",
+    "article": "zombie-ant-fungi",
+    "title": "Ophiocordyceps unilateralis - Denis Zabin - 407452035.jpeg",
+    "author": "Denis Zabin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ophiocordyceps_unilateralis_-_Denis_Zabin_-_407452035.jpeg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/zombie-ant-fungi-2.webp",
+    "article": "zombie-ant-fungi",
+    "title": "Casent0901895 p 1 high.jpg",
+    "author": "Will Ericson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Casent0901895_p_1_high.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

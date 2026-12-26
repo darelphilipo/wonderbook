@@ -3468,6 +3468,160 @@
       ],
       "photoAlt": "A huge rusty dark Hoba meteorite sits on sand inside a low stone circle",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "grand-canyon",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Grand Canyon",
+      "hook": "Why is the Grand Canyon so big and deep?",
+      "related_ids": [
+        "inside-the-earth",
+        "amazon-rainforest",
+        "caves-and-stalactites",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "rivers",
+        "record-breakers",
+        "explorers"
+      ],
+      "search_words": [
+        "grand canyon",
+        "arizona",
+        "colorado river",
+        "canyon",
+        "rock layers",
+        "gorge",
+        "south rim",
+        "north rim"
+      ],
+      "photoAlt": "Orange sunset light glows across the deep layered walls of the Grand Canyon",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "mount-everest",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Mount Everest",
+      "hook": "How high is the highest mountain on Earth?",
+      "related_ids": [
+        "glaciers",
+        "inside-the-earth",
+        "olympus-mons",
+        "planet-earth"
+      ],
+      "tags": [
+        "volcanoes-and-mountains",
+        "ice-and-cold",
+        "explorers",
+        "record-breakers"
+      ],
+      "search_words": [
+        "everest",
+        "mount everest",
+        "himalayas",
+        "nepal",
+        "tibet",
+        "highest mountain",
+        "chomolungma",
+        "sagarmatha"
+      ],
+      "photoAlt": "Snow and dark rock cover the steep pointed summit of Mount Everest under a clear blue sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "antarctica",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Antarctica",
+      "hook": "Why is Antarctica covered in thick ice all year?",
+      "related_ids": [
+        "emperor-penguin",
+        "blue-whale",
+        "glaciers",
+        "europa-ocean"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "water-life",
+        "explorers",
+        "ocean"
+      ],
+      "search_words": [
+        "antarctica",
+        "south pole",
+        "southern ocean",
+        "ice sheet",
+        "krill",
+        "penguins",
+        "antarctic treaty",
+        "science stations"
+      ],
+      "photoAlt": "Blue ice covers Lake Fryxell between snow and dark rocky mountains in Antarctica",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "galapagos-islands",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Galapagos Islands",
+      "hook": "Why do so many unusual animals live on the Galapagos Islands?",
+      "related_ids": [
+        "emperor-penguin",
+        "volcanoes",
+        "coral-reefs",
+        "inside-the-earth"
+      ],
+      "tags": [
+        "islands",
+        "ocean",
+        "water-life",
+        "explorers"
+      ],
+      "search_words": [
+        "galapagos",
+        "galapagos islands",
+        "giant tortoise",
+        "marine iguana",
+        "blue-footed booby",
+        "charles darwin",
+        "ecuador",
+        "pacific ocean"
+      ],
+      "photoAlt": "A tall rock peak rises from a bay beside sandy beaches and green low hills",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "zombie-ant-fungi",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Zombie Ant Fungus",
+      "hook": "How does a tiny fungus make an ant climb a leaf?",
+      "related_ids": [
+        "amazon-rainforest",
+        "mantis-shrimp",
+        "inside-the-earth",
+        "planet-earth"
+      ],
+      "tags": [
+        "tiny-wonders",
+        "forests",
+        "survivors",
+        "strange-bodies"
+      ],
+      "search_words": [
+        "zombie ant fungus",
+        "zombie ants",
+        "carpenter ant",
+        "cordyceps",
+        "spores",
+        "rainforest fungus",
+        "ant fungus"
+      ],
+      "photoAlt": "A dark ant clings to a green stem while a thin tan fungus stalk grows from its body",
+      "photoFocus": "50% 50%"
     }
   ]
 }
