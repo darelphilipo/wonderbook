@@ -2688,5 +2688,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Molarsindevelopment11-24-05.jpg",
     "shot": "object",
     "notes": "Dental radiograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/gut-microbes.webp",
+    "article": "gut-microbes",
+    "title": "Lactobacillus (Gram+).jpg",
+    "author": "Yelen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lactobacillus_(Gram%2B).jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/gut-microbes-2.webp",
+    "article": "gut-microbes",
+    "title": "Lactobacillus spp Sauerkraut 2.jpg",
+    "author": "A doubt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lactobacillus_spp_Sauerkraut_2.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/gut-microbes-3.webp",
+    "article": "gut-microbes",
+    "title": "Bacteria growing in interesting structures 20200214 145246 01.jpg",
+    "author": "Korinna",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bacteria_growing_in_interesting_structures_20200214_145246_01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/germs-and-immune-system.webp",
+    "article": "germs-and-immune-system",
+    "title": "Human neutrophil ingesting MRSA.jpg",
+    "author": "National Institutes of Health (NIH)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_neutrophil_ingesting_MRSA.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/germs-and-immune-system-2.webp",
+    "article": "germs-and-immune-system",
+    "title": "SEM blood cells.jpg",
+    "author": "Bruce Wetzel (photographer). Harry Schaefer (photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:SEM_blood_cells.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/germs-and-immune-system-3.webp",
+    "article": "germs-and-immune-system",
+    "title": "Neutrophils.jpg",
+    "author": "Dr Graham Beards",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neutrophils.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

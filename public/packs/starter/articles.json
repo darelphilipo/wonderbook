@@ -1774,7 +1774,7 @@
         }
       ],
       "size_it_up": "A jumping spider can jump 16 centimeters, about as long as a pencil.",
-      "weird_but_true": "A jumping spider can see almost all the way around itself, with a near 360° view of the world.",
+      "weird_but_true": "A jumping spider can see almost all the way around itself, with a near 360\u00b0 view of the world.",
       "guess": {
         "question": "What do jumping spiders do at night?",
         "choices": [
@@ -4134,7 +4134,7 @@
         "Lost and found"
       ],
       "body": "Machu Picchu is an old Inca city in Peru. It sits on a high mountain 2,430 meters above sea level. The Incas built it in the 15th century. Clouds often cover the green peaks nearby.\n\nThe city has about 200 buildings. Workers cut stones to fit tightly. The walls did not need mortar. They built flat terraces on the hill. People grew corn and potatoes there. Narrow paths link the levels.\n\nThe Incas left Machu Picchu after the Spanish arrived in South America. Trees and plants slowly covered the buildings. In 1911, Hiram Bingham told the world about the ruins. Today, people can get there by train or by walking the Inca Trail.",
-      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agustín Lizárraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
+      "scholarBody": "Machu Picchu is a 15th-century Inca citadel in southern Peru. It sits on a narrow mountain ridge about 2,430 m above sea level, roughly 80 km northwest of Cusco. Many archaeologists believe it was built around 1450 as a royal estate for the Inca emperor Pachacuti. Radiocarbon dating suggests the site was occupied from about 1420 to 1530. At its height, an estimated 750 people lived there, most of them support workers who cared for the estate.\n\nInca builders created finely fitted stone walls from local granite. Large blocks were shaped to fit together without mortar, which helped the buildings stand through earthquakes. Doors and windows are trapezoidal, wider at the bottom and narrower at the top. The city includes about 200 buildings, including the Temple of the Sun, the Temple of the Three Windows, and the Intihuatana ritual stone. About 4.9 ha of terraces surround the city. These terraces drained heavy rain and protected the hillside from erosion. The area receives more than 1,800 mm of rain each year.\n\nMachu Picchu was abandoned in the mid-16th century, likely after the Spanish conquest. Local people knew of the ruins, and Agust\u00edn Liz\u00e1rraga reached them in 1902. In 1911, Hiram Bingham brought the site to international attention. Peru declared it a Historic Sanctuary in 1981, and UNESCO made it a World Heritage Site in 1983. In 2007 it was named one of the New 7 Wonders of the World. Today, more than 1.5 million visitors come each year.",
       "facts": [
         "Machu Picchu sits 2,430 meters above sea level.",
         "The Inca walls were built from stone without mortar.",
@@ -4167,7 +4167,7 @@
         {
           "prompt": "Who brought Machu Picchu to world attention?",
           "choices": [
-            "Agustín Lizárraga",
+            "Agust\u00edn Liz\u00e1rraga",
             "Hiram Bingham",
             "Pachacuti"
           ],
@@ -7043,7 +7043,7 @@
       "facts": [
         "The Chicxulub crater is about 200 kilometers wide.",
         "It was made by an asteroid about 10 kilometers wide.",
-        "The crater lies under the Yucatán Peninsula in Mexico."
+        "The crater lies under the Yucat\u00e1n Peninsula in Mexico."
       ],
       "at_a_glance": [
         {
@@ -7060,7 +7060,7 @@
         },
         {
           "label": "Location",
-          "value": "Yucatán Peninsula, Mexico"
+          "value": "Yucat\u00e1n Peninsula, Mexico"
         }
       ],
       "word_to_know": {
@@ -7071,12 +7071,12 @@
         {
           "prompt": "Where is the Chicxulub crater?",
           "choices": [
-            "Under the Yucatán Peninsula",
+            "Under the Yucat\u00e1n Peninsula",
             "Under the Sahara Desert",
             "Under the Antarctic ice"
           ],
           "answer": 0,
-          "because": "The Chicxulub crater is buried under the Yucatán Peninsula in Mexico."
+          "because": "The Chicxulub crater is buried under the Yucat\u00e1n Peninsula in Mexico."
         },
         {
           "prompt": "About how wide is the Chicxulub crater?",
@@ -7130,8 +7130,8 @@
         "dinosaurs"
       ],
       "hook": "How did scientists find a giant crater nobody could see?",
-      "body": "A huge crater hides under the Yucatán Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide. It is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth. But it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
-      "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucatán Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucatán in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
+      "body": "A huge crater hides under the Yucat\u00e1n Peninsula in Mexico. Part of it lies under the sea. Scientists think an asteroid made it about 66 million years ago. The asteroid was about 10 kilometers wide. The crater is about 200 kilometers wide. It is buried about 1 kilometer deep.\n\nScientists found clues in rocks. In Italy, they found thin clay. The clay had a rare metal called iridium. Iridium is rare on Earth. But it is common in asteroids. In 1980, a father and son team said an asteroid made that layer. Later, many experts agreed the crater in Mexico is the right age.\n\nTwo scientists found the crater in the late 1970s. They were looking for oil under the ground. They saw a strange ring in their maps. Later, drill samples showed signs of a big impact. Today, scientists still study the crater.",
+      "scholarBody": "The Chicxulub crater is a giant hole in the ground under the Yucat\u00e1n Peninsula in Mexico. A huge space rock made it a little over 66 million years ago. The rock was about 10 kilometers wide. The crater is about 200 kilometers across. It lies about 1 kilometer under younger rocks. It is one of the largest impact craters on Earth. It is the only one with a peak ring that is still whole and easy for scientists to reach.\n\nFor many years, scientists argued about what ended the age of dinosaurs. In the late 1970s, geologist Walter Alvarez and his father Luis studied a thin clay layer in Gubbio, Italy. The clay held iridium, a metal that is rare on Earth but common in space rocks. The metal was up to 160 times above the normal level. Their 1980 paper said a space rock caused it. Other clues soon turned up, like shocked quartz, gravity changes and glassy tektites.\n\nThe geophysicists Antonio Camargo and Glen Penfield had already seen a strange ring in oil survey data from Yucat\u00e1n in the late 1970s. In 1990, drill samples showed clear signs of an impact. In 2010, 41 experts from 33 institutions looked at 20 years of evidence. They agreed that the Chicxulub impact was the main cause of the extinction that ended the dinosaurs. New drill cores have shown the crater's peak ring and helped scientists piece the event together.",
       "mystery": "Did one asteroid end the dinosaurs, or did volcanoes help? Most scientists blame Chicxulub, but a few still point to huge eruptions in India.",
       "size_it_up": "The asteroid was about 10 kilometers wide, about a two-hour walk at walking speed.",
       "weird_but_true": "The giant crater took its name from a small town called Chicxulub Pueblo.",
@@ -9875,6 +9875,250 @@
           "file": "teeth-3.webp",
           "alt": "A dental X-ray shows tooth roots and a molar still inside the jaw",
           "caption": "A dental X-ray shows a molar forming in the jaw"
+        }
+      ]
+    },
+    {
+      "id": "gut-microbes",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Gut Microbes",
+      "hook": "How do tiny microbes help your body digest food?",
+      "habitat": "In your gut",
+      "chunk_headings": [
+        "Tiny gut helpers",
+        "Good things they do",
+        "Feeding your microbes"
+      ],
+      "body": "Your gut is the long tube where food is digested. It is full of tiny living things called microbes. Most of them are bacteria. They are too small to see. Your body holds about 10 to 100 trillion of them. Most live in your colon, the large intestine.\n\nGut microbes do many helpful jobs. They help break down food your body cannot digest alone. They make vitamin K and some B vitamins. They also train your immune system and help keep harmful germs away. Some microbes turn fiber into energy your body can use.\n\nThe microbes in your gut eat what you eat. Fiber from fruits, vegetables and beans feeds helpful microbes. Eating many kinds of food helps your gut stay healthy. A baby is born with almost no gut microbes. By about age two, the baby has a mix much like a grown-up. Your gut is like a tiny garden that changes with your food.",
+      "scholarBody": "Gut microbes, also called gut flora, are tiny organisms that live in the digestive tract. They include bacteria, fungi and viruses, but bacteria are the best studied. The colon holds the highest density. Between 300 and 1,000 different species live there. Most estimates sit near 500 species. About 99% of gut bacteria likely come from about 30 or 40 species. The human gut carries roughly 10 to 100 trillion of them. This community starts at birth and becomes adult-like by about age two. It carries around 100 times as many genes as the human genome.\n\nPeople and gut microbes help each other. People give microbes a home, and microbes help out. They ferment fiber into short-chain fatty acids. These acids feed the cells that line the gut. Gut bacteria also make vitamin K and several B vitamins. They help break down bile acids too. By taking up space and food, they block harmful species. They train the immune system and help keep the gut lining healthy. Diet and health keep shaping this community through life.\n\nBacteria make up about 55% of the dry mass of feces. Most gut bacteria live without oxygen. Antibiotics, stress and parasites can upset the balance. When helpful microbes are disturbed, harmful germs can take hold. Researchers study these microbes for links to digestion and immunity. Two major groups make up about 90% of the typical gut community.",
+      "facts": [
+        "Your gut holds about 10 to 100 trillion microbes.",
+        "Gut microbes help break down food and make vitamins.",
+        "Fiber from plants feeds helpful gut microbes."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Where they live",
+          "value": "Mostly in the colon"
+        },
+        {
+          "label": "Number in the gut",
+          "value": "10 to 100 trillion"
+        },
+        {
+          "label": "Kinds in the gut",
+          "value": "300 to 1,000 species"
+        },
+        {
+          "label": "Main job",
+          "value": "Break down food"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Microbes",
+          "meaning": "Microbes are tiny living things that can only be seen with a microscope."
+        },
+        {
+          "word": "Bacteria",
+          "meaning": "Bacteria are one-celled microbes that live all around us and inside our bodies."
+        },
+        {
+          "word": "Colon",
+          "meaning": "The colon is the large intestine, where most gut microbes live."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Where do most gut microbes live?",
+          "choices": [
+            "In the stomach",
+            "In the colon",
+            "In the mouth"
+          ],
+          "answer": 1,
+          "because": "The colon holds the highest density of gut microbes."
+        },
+        {
+          "prompt": "Which vitamin do gut microbes help make?",
+          "choices": [
+            "Vitamin A",
+            "Vitamin C",
+            "Vitamin K"
+          ],
+          "answer": 2,
+          "because": "Gut bacteria help make vitamin K and some B vitamins."
+        },
+        {
+          "prompt": "When does a baby get an adult-like mix of microbes?",
+          "choices": [
+            "Around age two",
+            "Around age ten",
+            "Before birth"
+          ],
+          "answer": 0,
+          "because": "By about age two, a baby's gut community looks like an adult's."
+        }
+      ],
+      "size_it_up": "Your gut microbes carry about 100 times as many genes as the human genome has.",
+      "weird_but_true": "Bacteria make up about 55% of the dry weight of human waste.",
+      "related_ids": [
+        "blood",
+        "teeth",
+        "sneezes",
+        "dogs"
+      ],
+      "tags": [
+        "food",
+        "strange-bodies",
+        "tiny-wonders",
+        "super-powers"
+      ],
+      "search_words": [
+        "gut microbes",
+        "gut bacteria",
+        "microbiome",
+        "gut flora",
+        "probiotics",
+        "digestion",
+        "bacteria",
+        "colon"
+      ],
+      "photoAlt": "A microscope image shows many pink and purple rod-shaped bacteria",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "gut-microbes-2.webp",
+          "alt": "A close-up photo shows small round bacterial colonies on lab gel",
+          "caption": "Small colonies grow on nutrient gel"
+        },
+        {
+          "file": "gut-microbes-3.webp",
+          "alt": "A microscope image shows colorful patterns made by growing bacterial colonies",
+          "caption": "Bacteria form wavy colonies as they grow"
+        }
+      ]
+    },
+    {
+      "id": "germs-and-immune-system",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Germs and the Immune System",
+      "hook": "How does your body fight off tiny germs?",
+      "habitat": "All through your body",
+      "chunk_headings": [
+        "Body guards",
+        "Germ eaters",
+        "Memory of germs"
+      ],
+      "body": "Your body has a team called the immune system. It protects you from germs like bacteria and viruses. First, your skin blocks most germs from getting in. Tiny hairs and sticky mucus in your nose also trap them. Tears and saliva help wash germs away too.\n\nIf a germ gets past these walls, white blood cells get to work. Some white blood cells gobble up germs. Others make tiny weapons called antibodies. Antibodies stick to germs and mark them for the body to remove. This fight can make a cut look red and feel warm.\n\nYour immune system also learns each germ it meets. It keeps memory cells that remember how to fight that germ. If the same germ comes back, your body fights it faster. Vaccines teach your immune system to remember a germ without making you sick. That is how your body stays ready.",
+      "scholarBody": "The immune system is a network of cells, tissues and organs that protects the body from infection. It recognizes germs such as viruses, bacteria and parasites and separates them from healthy tissue. The first line of defense is physical barriers. Skin, mucus, tears and stomach acid stop or trap many germs. If a germ gets past them, the innate immune system responds at once. This response is fast but not specific. Phagocytes engulf germs, and inflammation brings more immune cells to the area.\n\nVertebrates have a second layer called the adaptive immune system. It learns to recognize specific germs and keeps a memory of them. B cells make proteins called antibodies that stick to a germ and mark it for removal. Killer T cells find and destroy infected cells. Helper T cells send signals that guide other immune cells. Memory cells stay in the body for a long time. If the same germ returns, these cells respond faster and stronger. Vaccines use this memory by showing the body a harmless piece of a germ.\n\nWhite blood cells, also called leukocytes, carry out much of this work. Neutrophils are the most common phagocytes in blood and reach an injury within minutes. Macrophages live in tissues and also clear worn-out cells. Dendritic cells present pieces of germs to T cells and link the two systems. Natural killer cells patrol for cells infected by viruses. A swollen, warm, red spot is a sign of inflammation. Sleep and exercise also affect how well the immune system works.",
+      "facts": [
+        "Your immune system protects you from germs like bacteria and viruses.",
+        "White blood cells gobble up germs and make antibodies.",
+        "Memory cells help your body fight a germ faster next time."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First defense",
+          "value": "Skin and mucus"
+        },
+        {
+          "label": "Germ eaters",
+          "value": "White blood cells"
+        },
+        {
+          "label": "Germ fighters",
+          "value": "Antibodies"
+        },
+        {
+          "label": "Memory",
+          "value": "Vaccines teach it"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Immune system",
+          "meaning": "The immune system is your body's team of cells that fights germs."
+        },
+        {
+          "word": "Antibodies",
+          "meaning": "Antibodies are tiny proteins that stick to germs and mark them to remove."
+        },
+        {
+          "word": "Vaccines",
+          "meaning": "Vaccines teach your immune system to remember a germ before you meet it."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the first line of defense against germs?",
+          "choices": [
+            "Your skin",
+            "Your bones",
+            "Your lungs"
+          ],
+          "answer": 0,
+          "because": "Your skin blocks most germs from getting in."
+        },
+        {
+          "prompt": "What do white blood cells make to mark germs?",
+          "choices": [
+            "Red blood cells",
+            "Antibodies",
+            "Stomach acid"
+          ],
+          "answer": 1,
+          "because": "Some white blood cells make antibodies that stick to germs."
+        },
+        {
+          "prompt": "What do memory cells help your body do?",
+          "choices": [
+            "Make strong bones grow",
+            "Help your eyes see well",
+            "Fight germs faster later"
+          ],
+          "answer": 2,
+          "because": "Memory cells help your body fight a germ faster next time."
+        }
+      ],
+      "size_it_up": "A first immune response can take 2 days to 2 weeks to build.",
+      "weird_but_true": "Some white blood cells reach an injury within minutes to start eating germs.",
+      "related_ids": [
+        "gut-microbes",
+        "blood",
+        "sneezes",
+        "dogs"
+      ],
+      "tags": [
+        "super-powers",
+        "strange-bodies",
+        "skin",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "immune system",
+        "germs",
+        "white blood cells",
+        "antibodies",
+        "vaccines",
+        "neutrophils",
+        "macrophages",
+        "pathogens"
+      ],
+      "photoAlt": "A colorized microscope image shows purple round bacteria on a green white blood cell",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "germs-and-immune-system-2.webp",
+          "alt": "A microscope image in gray tones shows round blood cells of several kinds",
+          "caption": "Blood carries red and white blood cells"
+        },
+        {
+          "file": "germs-and-immune-system-3.webp",
+          "alt": "A stained microscope image shows several neutrophils with dark lobed centers",
+          "caption": "Neutrophils are a common kind of white blood cell"
         }
       ]
     }

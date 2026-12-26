@@ -1,0 +1,93 @@
+{
+  "habitat": "All through your body",
+  "chunk_headings": [
+    "Body guards",
+    "Germ eaters",
+    "Memory of germs"
+  ],
+  "body": "Your body has a team called the immune system. It protects you from germs like bacteria and viruses. First, your skin blocks most germs from getting in. Tiny hairs and sticky mucus in your nose also trap them. Tears and saliva help wash germs away too.\n\nIf a germ gets past these walls, white blood cells get to work. Some white blood cells gobble up germs. Others make tiny weapons called antibodies. Antibodies stick to germs and mark them for the body to remove. This fight can make a cut look red and feel warm.\n\nYour immune system also learns each germ it meets. It keeps memory cells that remember how to fight that germ. If the same germ comes back, your body fights it faster. Vaccines teach your immune system to remember a germ without making you sick. That is how your body stays ready.",
+  "scholarBody": "The immune system is a network of cells, tissues and organs that protects the body from infection. It recognizes germs such as viruses, bacteria and parasites and separates them from healthy tissue. The first line of defense is physical barriers. Skin, mucus, tears and stomach acid stop or trap many germs. If a germ gets past them, the innate immune system responds at once. This response is fast but not specific. Phagocytes engulf germs, and inflammation brings more immune cells to the area.\n\nVertebrates have a second layer called the adaptive immune system. It learns to recognize specific germs and keeps a memory of them. B cells make proteins called antibodies that stick to a germ and mark it for removal. Killer T cells find and destroy infected cells. Helper T cells send signals that guide other immune cells. Memory cells stay in the body for a long time. If the same germ returns, these cells respond faster and stronger. Vaccines use this memory by showing the body a harmless piece of a germ.\n\nWhite blood cells, also called leukocytes, carry out much of this work. Neutrophils are the most common phagocytes in blood and reach an injury within minutes. Macrophages live in tissues and also clear worn-out cells. Dendritic cells present pieces of germs to T cells and link the two systems. Natural killer cells patrol for cells infected by viruses. A swollen, warm, red spot is a sign of inflammation. Sleep and exercise also affect how well the immune system works.",
+  "facts": [
+    "Your immune system protects you from germs like bacteria and viruses.",
+    "White blood cells gobble up germs and make antibodies.",
+    "Memory cells help your body fight a germ faster next time."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First defense",
+      "value": "Skin and mucus"
+    },
+    {
+      "label": "Germ eaters",
+      "value": "White blood cells"
+    },
+    {
+      "label": "Germ fighters",
+      "value": "Antibodies"
+    },
+    {
+      "label": "Memory",
+      "value": "Vaccines teach it"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Immune system",
+      "meaning": "The immune system is your body's team of cells that fights germs."
+    },
+    {
+      "word": "Antibodies",
+      "meaning": "Antibodies are tiny proteins that stick to germs and mark them to remove."
+    },
+    {
+      "word": "Vaccines",
+      "meaning": "Vaccines teach your immune system to remember a germ before you meet it."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the first line of defense against germs?",
+      "choices": [
+        "Your skin",
+        "Your bones",
+        "Your lungs"
+      ],
+      "answer": 0,
+      "because": "Your skin blocks most germs from getting in."
+    },
+    {
+      "prompt": "What do white blood cells make to mark germs?",
+      "choices": [
+        "Red blood cells",
+        "Antibodies",
+        "Stomach acid"
+      ],
+      "answer": 1,
+      "because": "Some white blood cells make antibodies that stick to germs."
+    },
+    {
+      "prompt": "What do memory cells help your body do?",
+      "choices": [
+        "Make strong bones grow",
+        "Help your eyes see well",
+        "Fight germs faster later"
+      ],
+      "answer": 2,
+      "because": "Memory cells help your body fight a germ faster next time."
+    }
+  ],
+  "size_it_up": "A first immune response can take 2 days to 2 weeks to build.",
+  "weird_but_true": "Some white blood cells reach an injury within minutes to start eating germs.",
+  "more_photos": [
+    {
+      "file": "germs-and-immune-system-2.webp",
+      "alt": "A microscope image in gray tones shows round blood cells of several kinds",
+      "caption": "Blood carries red and white blood cells"
+    },
+    {
+      "file": "germs-and-immune-system-3.webp",
+      "alt": "A stained microscope image shows several neutrophils with dark lobed centers",
+      "caption": "Neutrophils are a common kind of white blood cell"
+    }
+  ]
+}

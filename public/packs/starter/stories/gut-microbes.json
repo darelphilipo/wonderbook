@@ -1,0 +1,93 @@
+{
+  "habitat": "In your gut",
+  "chunk_headings": [
+    "Tiny gut helpers",
+    "Good things they do",
+    "Feeding your microbes"
+  ],
+  "body": "Your gut is the long tube where food is digested. It is full of tiny living things called microbes. Most of them are bacteria. They are too small to see. Your body holds about 10 to 100 trillion of them. Most live in your colon, the large intestine.\n\nGut microbes do many helpful jobs. They help break down food your body cannot digest alone. They make vitamin K and some B vitamins. They also train your immune system and help keep harmful germs away. Some microbes turn fiber into energy your body can use.\n\nThe microbes in your gut eat what you eat. Fiber from fruits, vegetables and beans feeds helpful microbes. Eating many kinds of food helps your gut stay healthy. A baby is born with almost no gut microbes. By about age two, the baby has a mix much like a grown-up. Your gut is like a tiny garden that changes with your food.",
+  "scholarBody": "Gut microbes, also called gut flora, are tiny organisms that live in the digestive tract. They include bacteria, fungi and viruses, but bacteria are the best studied. The colon holds the highest density. Between 300 and 1,000 different species live there. Most estimates sit near 500 species. About 99% of gut bacteria likely come from about 30 or 40 species. The human gut carries roughly 10 to 100 trillion of them. This community starts at birth and becomes adult-like by about age two. It carries around 100 times as many genes as the human genome.\n\nPeople and gut microbes help each other. People give microbes a home, and microbes help out. They ferment fiber into short-chain fatty acids. These acids feed the cells that line the gut. Gut bacteria also make vitamin K and several B vitamins. They help break down bile acids too. By taking up space and food, they block harmful species. They train the immune system and help keep the gut lining healthy. Diet and health keep shaping this community through life.\n\nBacteria make up about 55% of the dry mass of feces. Most gut bacteria live without oxygen. Antibiotics, stress and parasites can upset the balance. When helpful microbes are disturbed, harmful germs can take hold. Researchers study these microbes for links to digestion and immunity. Two major groups make up about 90% of the typical gut community.",
+  "facts": [
+    "Your gut holds about 10 to 100 trillion microbes.",
+    "Gut microbes help break down food and make vitamins.",
+    "Fiber from plants feeds helpful gut microbes."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Where they live",
+      "value": "Mostly in the colon"
+    },
+    {
+      "label": "Number in the gut",
+      "value": "10 to 100 trillion"
+    },
+    {
+      "label": "Kinds in the gut",
+      "value": "300 to 1,000 species"
+    },
+    {
+      "label": "Main job",
+      "value": "Break down food"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Microbes",
+      "meaning": "Microbes are tiny living things that can only be seen with a microscope."
+    },
+    {
+      "word": "Bacteria",
+      "meaning": "Bacteria are one-celled microbes that live all around us and inside our bodies."
+    },
+    {
+      "word": "Colon",
+      "meaning": "The colon is the large intestine, where most gut microbes live."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Where do most gut microbes live?",
+      "choices": [
+        "In the stomach",
+        "In the colon",
+        "In the mouth"
+      ],
+      "answer": 1,
+      "because": "The colon holds the highest density of gut microbes."
+    },
+    {
+      "prompt": "Which vitamin do gut microbes help make?",
+      "choices": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin K"
+      ],
+      "answer": 2,
+      "because": "Gut bacteria help make vitamin K and some B vitamins."
+    },
+    {
+      "prompt": "When does a baby get an adult-like mix of microbes?",
+      "choices": [
+        "Around age two",
+        "Around age ten",
+        "Before birth"
+      ],
+      "answer": 0,
+      "because": "By about age two, a baby's gut community looks like an adult's."
+    }
+  ],
+  "size_it_up": "Your gut microbes carry about 100 times as many genes as the human genome has.",
+  "weird_but_true": "Bacteria make up about 55% of the dry weight of human waste.",
+  "more_photos": [
+    {
+      "file": "gut-microbes-2.webp",
+      "alt": "A close-up photo shows small round bacterial colonies on lab gel",
+      "caption": "Small colonies grow on nutrient gel"
+    },
+    {
+      "file": "gut-microbes-3.webp",
+      "alt": "A microscope image shows colorful patterns made by growing bacterial colonies",
+      "caption": "Bacteria form wavy colonies as they grow"
+    }
+  ]
+}

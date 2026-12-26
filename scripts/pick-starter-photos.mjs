@@ -115,6 +115,8 @@ const PREFERRED_FILES = {
   'ears-and-balance': "Close up of man's ear.jpg",
   'taste-and-tongue': 'Facies inferior linguae.JPG',
   teeth: '06-10-06smile.jpg',
+  'gut-microbes': 'Lactobacillus (Gram+).jpg',
+  'germs-and-immune-system': 'Human neutrophil ingesting MRSA.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1722,6 +1724,30 @@ export const EXTRA_PICKS = {
       fileTitle: 'Toothbrush 20050716 004.jpg',
       alt: 'A close-up photo shows the soft bristles of a blue toothbrush',
       caption: 'A toothbrush helps clean plaque off teeth',
+    },
+  ],
+  'gut-microbes': [
+    {
+      fileTitle: 'Lactobacillus spp Sauerkraut 2.jpg',
+      alt: 'A close-up photo shows small round bacterial colonies on lab gel',
+      caption: 'Small colonies grow on nutrient gel',
+    },
+    {
+      fileTitle: 'Bacteria growing in interesting structures 20200214 145246 01.jpg',
+      alt: 'A microscope image shows colorful patterns made by growing bacterial colonies',
+      caption: 'Bacteria form wavy colonies as they grow',
+    },
+  ],
+  'germs-and-immune-system': [
+    {
+      fileTitle: 'SEM blood cells.jpg',
+      alt: 'A microscope image in gray tones shows round blood cells of several kinds',
+      caption: 'Blood carries red and white blood cells',
+    },
+    {
+      fileTitle: 'Neutrophils.jpg',
+      alt: 'A stained microscope image shows several neutrophils with dark lobed centers',
+      caption: 'Neutrophils are a common kind of white blood cell',
     },
   ],
 };

@@ -2463,6 +2463,62 @@
         "senses",
         "food"
       ]
+    },
+    {
+      "id": "gut-microbes",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Gut Microbes",
+      "en_wiki": "Gut microbiota",
+      "simple_wiki": "Gut flora",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "gut bacteria electron microscope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "blood",
+        "teeth",
+        "sneezes",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the helpful microbes that live in the gut, what they do for digestion and the immune system, how many live there, and how diet affects them. No medical advice, gross-out illness close-ups, or scary imagery.",
+      "tags": [
+        "food",
+        "strange-bodies",
+        "tiny-wonders",
+        "super-powers"
+      ]
+    },
+    {
+      "id": "germs-and-immune-system",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Germs and the Immune System",
+      "en_wiki": "Immune system",
+      "simple_wiki": "Immune system",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "white blood cell electron microscope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "gut-microbes",
+        "blood",
+        "sneezes",
+        "dogs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how the body defends itself against germs: skin barriers, white blood cells, antibodies, immune memory and vaccines. No medical advice, illness close-ups, needles or scary imagery.",
+      "tags": [
+        "super-powers",
+        "strange-bodies",
+        "skin",
+        "tiny-wonders"
+      ]
     }
   ],
   "planned_expansion_packs": [

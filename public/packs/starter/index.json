@@ -2450,6 +2450,68 @@
         "incisors",
         "wisdom teeth"
       ]
+    },
+    {
+      "id": "gut-microbes",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Gut Microbes",
+      "hook": "How do tiny microbes help your body digest food?",
+      "related_ids": [
+        "blood",
+        "teeth",
+        "sneezes",
+        "dogs"
+      ],
+      "tags": [
+        "food",
+        "strange-bodies",
+        "tiny-wonders",
+        "super-powers"
+      ],
+      "search_words": [
+        "gut microbes",
+        "gut bacteria",
+        "microbiome",
+        "gut flora",
+        "probiotics",
+        "digestion",
+        "bacteria",
+        "colon"
+      ],
+      "photoAlt": "A microscope image shows many pink and purple rod-shaped bacteria",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "germs-and-immune-system",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Germs and the Immune System",
+      "hook": "How does your body fight off tiny germs?",
+      "related_ids": [
+        "gut-microbes",
+        "blood",
+        "sneezes",
+        "dogs"
+      ],
+      "tags": [
+        "super-powers",
+        "strange-bodies",
+        "skin",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "immune system",
+        "germs",
+        "white blood cells",
+        "antibodies",
+        "vaccines",
+        "neutrophils",
+        "macrophages",
+        "pathogens"
+      ],
+      "photoAlt": "A colorized microscope image shows purple round bacteria on a green white blood cell",
+      "photoFocus": "50% 50%"
     }
   ]
 }
