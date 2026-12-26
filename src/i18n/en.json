@@ -233,11 +233,6 @@
     "results": "{count} stories",
     "resultOne": "1 story",
     "showMore": "Show more",
-    "welcome": {
-      "title": "Welcome back!",
-      "storiesRead": "{count} stories read.",
-      "storyRead": "1 story read."
-    },
     "openStory": "Read story",
     "readStamp": "Read",
     "readStampSpoken": ", read",

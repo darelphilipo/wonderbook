@@ -28,14 +28,12 @@ import {
   BADGES_KEY,
   BADGE_RULES,
   SHELF_BADGE_GOAL,
-  WELCOME_KEY,
   calculateProgress,
   evaluateBadges,
   nextBadge,
   shelfBadgeGoal,
   uncelebratedBadges,
   visibleBadges,
-  welcomeForDay,
   type ProgressReport,
   type ProgressSnapshot,
 } from '../src/content/progress';
@@ -9781,245 +9779,68 @@ test.describe('WonderBook progress model', () => {
     expect(copy.progress.celebration.dismiss).not.toContain('—');
   });
 
-  test('welcome day helper marks first open, returning day and seen today', () => {
-    expect(welcomeForDay('', '2026-12-17')).toBe('first');
-    expect(welcomeForDay('2026-12-16', '2026-12-17')).toBe('show');
-    expect(welcomeForDay('2026-12-17', '2026-12-17')).toBe('seen');
-    expect(copy.explore.welcome.title).not.toContain('—');
-    expect(copy.explore.welcome.storiesRead).not.toContain('—');
-    expect(copy.explore.welcome.title.length).toBeLessThanOrEqual(20);
-  });
-
-  test('Welcome Back card shows once a day, dismisses and stays gone on phone and tablet', async ({
+  test('a returning kid sees picks and a story photo on the first screen', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
+    const readIds = EXPLORE_CATEGORIES.flatMap((category) =>
+      FULL_STORIES.filter((story) => story.category === category)
+        .slice(0, 2)
+        .map((story) => story.id),
+    );
+    await page.addInitScript((ids) => {
+      localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+      // Older versions saved this day and showed a greeting above the stories.
+      localStorage.setItem(
+        'wonderbook.welcome.v1',
+        JSON.stringify({ version: 1, seenDay: '2026-01-01' }),
+      );
+    }, readIds);
     await page.goto('/');
 
-    const dates = await page.evaluate(() => {
-      const pad = (value: number) => String(value).padStart(2, '0');
-      const key = (date: Date) =>
-        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
-          date.getDate(),
-        )}`;
-      const now = new Date();
-      const yesterday = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() - 1,
-      );
-      return { today: key(now), yesterday: key(yesterday) };
-    });
-
-    const readIds = [animals[0].id, animals[1].id];
-    await page.evaluate(
-      (seed) => {
-        localStorage.setItem(
-          'wonderbook.read.v1',
-          JSON.stringify(seed.readIds),
-        );
-        localStorage.removeItem('wonderbook.stars.v1');
-        localStorage.setItem(
-          'wonderbook.badges.v1',
-          JSON.stringify({
-            version: 1,
-            earned: { 'first-story': '2026-01-01' },
-            celebrated: ['first-story'],
-          }),
-        );
-        localStorage.setItem(
-          seed.welcomeKey,
-          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
-        );
-      },
-      { readIds, yesterday: dates.yesterday, welcomeKey: WELCOME_KEY },
-    );
-    await reloadSettled(page);
-
-    const card = page.locator('[data-shelf-welcome]');
-    await expect(card).toBeVisible();
-    await expect(card.getByText(copy.explore.welcome.title)).toBeVisible();
-    await expect(card.locator('[data-welcome-stories]')).toHaveText(
-      '2 stories read.',
-    );
-
-    const expectedNext = nextBadge(
-      evaluateBadges(
-        calculateProgress({
-          readIds,
-          starIds: [],
-          factCards: 0,
-          drawings: 0,
-          readingDays: [],
-        }),
-      ),
-    );
-    await expect(card.locator('[data-welcome-next]')).toHaveText(
-      expectedNext!.message,
-    );
-
-    // The card sits at the top, inside the viewport, above the search bar.
-    const cardBox = await card.boundingBox();
-    const searchBox = await page.locator('.shelf__search').boundingBox();
-    expect(cardBox).not.toBeNull();
-    expect(searchBox).not.toBeNull();
-    expect(cardBox!.y).toBeLessThan(searchBox!.y);
-    expect(cardBox!.x).toBeGreaterThanOrEqual(0);
-    expect(cardBox!.x + cardBox!.width).toBeLessThanOrEqual(
-      page.viewportSize()!.width,
-    );
-
-    const dismiss = card.locator('[data-welcome-dismiss]');
-    const dismissBox = await dismiss.boundingBox();
-    expect(dismissBox!.width).toBeGreaterThanOrEqual(56);
-    expect(dismissBox!.height).toBeGreaterThanOrEqual(56);
-
-    await dismiss.click();
-    await expect(card).toHaveCount(0);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-
-    // Same local day: no card again after a reload.
-    await reloadSettled(page);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
+    const isPhone = page.viewportSize()!.width < 900;
+    const pick = page.locator('.shelf-trail img').first();
+    const photo = page.locator('[data-article-card] img').first();
+    await expect(pick).toBeVisible();
+    await expect(photo).toBeVisible();
+    const sizes = isPhone ? [[360, 740], [390, 844]] : [[1024, 768]];
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      const floor = isPhone
+        ? (await page.locator('[data-tab="explore"]').last().boundingBox())!.y
+        : height;
+      const pickBox = (await pick.boundingBox())!;
+      if (isPhone) {
+        expect(pickBox.y + pickBox.height).toBeLessThan(floor);
+        const box = (await photo.boundingBox())!;
+        expect(floor - box.y).toBeGreaterThanOrEqual(100);
+      } else {
+        expect(floor - pickBox.y).toBeGreaterThanOrEqual(80);
+      }
+    }
   });
 
-  test('Welcome Back card refreshes its count and Next line after a story', async ({
-    page,
-  }) => {
-    await seedKidMode(page);
-    await page.goto('/');
-
-    const yesterday = await page.evaluate(() => {
-      const pad = (value: number) => String(value).padStart(2, '0');
-      const now = new Date();
-      const date = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() - 1,
-      );
-      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
-        date.getDate(),
-      )}`;
-    });
-    const readIds = FULL_STORIES.slice(0, 5).map((article) => article.id);
-    const target = FULL_STORIES[5];
-    await page.evaluate(
-      (seed) => {
-        localStorage.setItem('wonderbook.read.v1', JSON.stringify(seed.readIds));
-        localStorage.removeItem('wonderbook.stars.v1');
-        localStorage.removeItem('wonderbook.badges.v1');
-        localStorage.setItem(
-          seed.welcomeKey,
-          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
-        );
-      },
-      { readIds, yesterday, welcomeKey: WELCOME_KEY },
-    );
-    await reloadSettled(page);
-
-    const card = page.locator('[data-shelf-welcome]');
-    const shelf = page.locator('[data-explore-shelf]');
-    await expect(card).toBeVisible();
-    await expect(card.locator('[data-welcome-stories]')).toHaveText(
-      '5 stories read.',
-    );
-    await expect(card.locator('[data-welcome-next]')).toBeVisible();
-
-    // Reading a sixth story updates the card when the kid comes back.
-    await shelf
-      .locator(`[data-article-card="${target.id}"] [data-article-open]`)
-      .click();
-    const reader = page.getByRole('dialog', { name: target.title });
-    await expect(reader).toBeVisible();
-    await reader.locator('[data-read-it]').click();
-    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
-    await page.goBack();
-    await expect(reader).toBeHidden();
-
-    await expect(card).toBeVisible();
-    await expect(card.locator('[data-welcome-stories]')).toHaveText(
-      '6 stories read.',
-    );
-    const nextAfter = nextBadge(
-      evaluateBadges(
-        calculateProgress({
-          readIds: [...readIds, target.id],
-          starIds: [],
-          factCards: 0,
-          drawings: 0,
-          readingDays: [],
-        }),
-      ),
-    );
-    expect(nextAfter).not.toBeNull();
-    await expect(card.locator('[data-welcome-next]')).toHaveText(
-      nextAfter!.message,
-    );
-
-    // Dismissing still hides the card for the rest of the day.
-    await card.locator('[data-welcome-dismiss]').click();
-    await expect(card).toHaveCount(0);
-  });
-
-  test('typing a search tucks Today\'s Discovery and Welcome back away, then brings them back', async ({
+  test('typing a search tucks Today\'s Discovery away, then brings it back', async ({
     page,
   }) => {
     await seedSeenBadges(page);
     await seedKidMode(page);
     await page.goto('/');
 
-    const dates = await page.evaluate(() => {
-      const pad = (value: number) => String(value).padStart(2, '0');
-      const key = (date: Date) =>
-        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
-          date.getDate(),
-        )}`;
-      const now = new Date();
-      const yesterday = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() - 1,
-      );
-      return { yesterday: key(yesterday) };
-    });
-
-    // A returning kid with one read story sees both the hero and the card.
-    await page.evaluate(
-      (seed) => {
-        localStorage.setItem(
-          'wonderbook.read.v1',
-          JSON.stringify([seed.readId]),
-        );
-        localStorage.setItem(
-          seed.welcomeKey,
-          JSON.stringify({ version: 1, seenDay: seed.yesterday }),
-        );
-      },
-      {
-        readId: animals[0].id,
-        yesterday: dates.yesterday,
-        welcomeKey: WELCOME_KEY,
-      },
-    );
-    await reloadSettled(page);
-
     const hero = page.locator('[data-discovery-hero]');
-    const welcome = page.locator('[data-shelf-welcome]');
     const shelf = page.locator('[data-explore-shelf]');
     const searchBox = shelf.locator('.shelf__search');
     await expect(hero).toBeVisible();
-    await expect(welcome).toBeVisible();
 
     const heroBox = await hero.boundingBox();
     const beforeSearch = await searchBox.boundingBox();
     expect(heroBox).not.toBeNull();
     expect(beforeSearch).not.toBeNull();
 
-    // Typing hides both, so results start right under the search box.
+    // Typing hides it, so results start right under the search box.
     await shelf.getByRole('searchbox').fill('whale');
     await expect(hero).toHaveCount(0);
-    await expect(welcome).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
     const afterSearch = await searchBox.boundingBox();
     expect(afterSearch).not.toBeNull();
@@ -10027,41 +9848,12 @@ test.describe('WonderBook progress model', () => {
       heroBox!.height - 1,
     );
 
-    // Clearing the search brings Today's Discovery and the card right back.
+    // Clearing the search brings Today's Discovery right back.
     await shelf
       .getByRole('button', { name: copy.explore.clearSearch })
       .click();
     await expect(hero).toBeVisible();
-    await expect(welcome).toBeVisible();
     await expect(shelf.getByRole('searchbox')).toHaveValue('');
-  });
-
-  test('Welcome Back card stays hidden on a first ever open or with no stories', async ({
-    page,
-  }) => {
-    await seedKidMode(page);
-    await page.goto('/');
-
-    // Brand-new device: the first open saves today without showing a card.
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
-    const firstSeen = await page.evaluate((key) => {
-      const raw = localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as { seenDay?: string }).seenDay : '';
-    }, WELCOME_KEY);
-    expect(firstSeen).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-
-    // Returning kid with zero stories read sees no welcome card either.
-    await page.evaluate((key) => {
-      localStorage.setItem(
-        key,
-        JSON.stringify({ version: 1, seenDay: '2020-01-01' }),
-      );
-      localStorage.removeItem('wonderbook.read.v1');
-    }, WELCOME_KEY);
-    await reloadSettled(page);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(page.locator('[data-shelf-welcome]')).toHaveCount(0);
   });
 
   test('read stories keep full colour and show a Read stamp on every card', async ({

@@ -62,7 +62,6 @@ import {
   rememberStoryAnchor,
   restoreExploreScroll,
 } from './explorePlace';
-import { WelcomeCard } from './WelcomeCard';
 import { lazyPart } from '../platform/lazyPart';
 import type { ReadingLevel } from '../storage/preferences';
 
@@ -161,7 +160,6 @@ export function ExploreShelf({
   } | null>(null);
   const [orreryOpen, setOrreryOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const [welcomeRefreshKey, setWelcomeRefreshKey] = useState(0);
 
   // T-MOTION1: the story grid only glides while a kid un-hearts stories in
   // My favorites with no search typed. Shelf switches, search typing and
@@ -216,9 +214,6 @@ export function ExploreShelf({
   useEffect(() => {
     if (!restoreAfterCloseRef.current) return;
     restoreAfterCloseRef.current = false;
-    // T-FIX46: a story read since the card opened updates its count and Next
-    // line as soon as the kid comes back to Explore.
-    setWelcomeRefreshKey((key) => key + 1);
     // The story modal restores body scrolling in its own cleanup, so run once
     // more after it closes to be sure the shelf lands in place.
     restoreExploreScroll();
@@ -382,8 +377,8 @@ export function ExploreShelf({
   const hasFilter =
     query.trim().length > 0 || category !== 'all' || favoritesOnly;
 
-  // T-POLISH16b: while the search box has text, Today's Discovery and the
-  // Welcome Back card step aside so results start right under the search box.
+  // T-POLISH16b: while the search box has text, Today's Discovery steps
+  // aside so results start right under the search box.
   const searching = searchQueryOn;
   // T-SCALE2b-3c: wait for the index instead of flashing "Nothing found" when
   // the quick match has no hits yet.
@@ -588,8 +583,6 @@ export function ExploreShelf({
 
   return (
     <div className="shelf" data-explore-shelf>
-      <WelcomeCard hidden={searching} refreshKey={welcomeRefreshKey} />
-
       <ExploreControls
         isPhone={isPhone}
         searchRef={searchRef}

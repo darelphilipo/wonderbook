@@ -2,7 +2,7 @@
  * Local kid progress records (T-ARCH1a).
  *
  * Favorites, finished reads, Scholar reads, quiz stars, Surprise Me, reader
- * text size, Welcome Back day and badge dates all read and write here. Every
+ * text size and badge dates all read and write here. Every
  * access is guarded because private-mode WebViews can throw on localStorage,
  * so T4 can move these records into SQLite without touching content code.
  */
