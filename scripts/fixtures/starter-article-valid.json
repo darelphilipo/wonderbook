@@ -32,7 +32,7 @@
       "prompt": "How long is a blue whale?",
       "choices": ["About as long as a car", "Longer than three school buses", "About as long as a bike"],
       "answer": 1,
-      "because": "The story says it is longer than three school buses in a row."
+      "because": "The ocean holds up its heavy body, so it can grow this big."
     }
   ],
   "related_ids": ["giant-squid", "narwhal", "petra"],

@@ -16,6 +16,7 @@ import {
   findUnsafeWord,
   splitStorySentences,
   validateArticleForTest,
+  whyOnlyRepeats,
 } from './validate-content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -519,6 +520,22 @@ const wordCount = countStoryWords('It is about 1,500,000 km and 6.5 meters long.
 if (wordCount !== 9) {
   console.error(`story word count: expected 9 words, got ${wordCount}`);
   failures += 1;
+}
+const teeth = {
+  prompt: 'How many teeth does a great white shark have?',
+  choices: ['About 300', 'About 30', 'About 3'],
+  answer: 0,
+};
+const whyCases = [
+  ['A great white shark has about 300 teeth.', true],
+  ['The story says a great white shark has about 300 teeth.', true],
+  ['New teeth move forward when old ones fall out.', false],
+];
+for (const [because, expected] of whyCases) {
+  if (whyOnlyRepeats({ ...teeth, because }) !== expected) {
+    console.error(`quiz why check: wrong answer for "${because}"`);
+    failures += 1;
+  }
 }
 console.log(`sentence split checks: ${sentenceCases.length} cases checked.`);
 

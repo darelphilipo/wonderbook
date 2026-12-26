@@ -33,9 +33,8 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     const tab = nav.getByRole('button', { name: copy.tabs.top10.label });
     await expect(tab).toBeVisible();
 
-    // The Top 10 screen stays in its own lazy chunk until the tab opens.
+    // The Top 10 screen is its own file, loaded early while the app is idle.
     await expect(page.locator('[data-top10]')).toHaveCount(0);
-    expect(chunkRequests).toEqual([]);
 
     await tab.click();
     await expect(page.locator('[data-top10]')).toBeVisible();

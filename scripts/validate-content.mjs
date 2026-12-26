@@ -77,6 +77,8 @@ const I18N_PATH = path.join(ROOT, 'src', 'i18n', 'en.json');
 const WORDS_OK_PATH = path.join(ROOT, 'content', 'words-ok.txt');
 const WORDS_SCHOLAR_PATH = path.join(ROOT, 'content', 'words-scholar.txt');
 
+const QUIZ_WHY_TODO_PATH = path.join(ROOT, 'content', 'quiz-why-todo.txt');
+
 const errors = [];
 const stats = {
   manifestEntries: 0,
@@ -930,6 +932,43 @@ function normalizeAtAGlance(raw) {
   return null;
 }
 
+const SMALL_WORDS = new Set(
+  'a an the is are was were it its of to in on at by for and or but that this they their them there has have had can be do does did about with from as so very more most than what which why how when where who many much up you your story say says'.split(' '),
+);
+
+function mainWords(text) {
+  return (String(text).toLowerCase().match(/[a-z0-9]+/g) ?? [])
+    .filter((word) => !SMALL_WORDS.has(word))
+    .map((word) => word.replace(/s$/, ''));
+}
+
+/** True when the "why" line only says the question and its answer again. */
+export function whyOnlyRepeats(question) {
+  const why = question.because ?? question.explanation ?? '';
+  const known = new Set(
+    mainWords(`${question.prompt} ${question.choices?.[question.answer] ?? ''}`),
+  );
+  return new Set(mainWords(why).filter((word) => !known.has(word))).size < 2;
+}
+
+/** Older stories whose "why" lines still wait for a rewrite, one id a line. */
+const QUIZ_WHY_TODO = new Set(
+  fs.existsSync(QUIZ_WHY_TODO_PATH)
+    ? fs.readFileSync(QUIZ_WHY_TODO_PATH, 'utf8').split(/\r?\n/).filter(Boolean)
+    : [],
+);
+
+function validateQuizWhy(scope, article) {
+  if (QUIZ_WHY_TODO.has(article.id)) return;
+  quizQuestionList(article.quiz).forEach((question, index) => {
+    if (!question || !whyOnlyRepeats(question)) return;
+    error(
+      `${scope} quiz[${index}]`,
+      'because only says the answer again; add something new from the story, such as why it is so',
+    );
+  });
+}
+
 function validateQuiz(scope, quiz) {
   const questions = Array.isArray(quiz)
     ? quiz
@@ -1637,6 +1676,7 @@ function validateArticle(article, index, context) {
   }
 
   validateQuiz(scope, article.quiz);
+  if (isStarterPack) validateQuizWhy(scope, article);
   checkCopyRules(scope, article, body);
   validateQuizAnswerLengths(scope, article);
   if (isStarterPack) validateAnswerSpots(scope, article);

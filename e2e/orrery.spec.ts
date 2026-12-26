@@ -669,6 +669,35 @@ test.describe('Solar System Orrery', () => {
   });
 });
 
+test('every tab opens with no blank page once the app is idle', async ({ page }) => {
+  await seedKidMode(page);
+  const wanted = ['SoundLab', 'Top10', 'FieldNotebook'];
+  const loaded = Promise.all(
+    wanted.map((name) => page.waitForResponse(new RegExp(`/${name}\\.tsx`))),
+  );
+  await page.goto('/');
+  await loaded;
+  await page.waitForLoadState('networkidle');
+  for (const [tab, screen] of [
+    ['sounds', '[data-sound-lab]'],
+    ['top10', '[data-top10]'],
+    ['notebook', '[data-notebook]'],
+  ]) {
+    // In the same moment as the tap: a page that waits is empty for 300ms.
+    const shown = await page.evaluate(
+      async ([id, selector]) => {
+        document.querySelector<HTMLElement>(`[data-tab="${id}"]`)!.click();
+        for (let frame = 0; frame < 3; frame += 1) {
+          await new Promise((next) => requestAnimationFrame(next));
+        }
+        return document.querySelector(selector) !== null;
+      },
+      [tab, screen],
+    );
+    expect(shown, tab).toBe(true);
+  }
+});
+
 test.describe('A screen whose file does not load', () => {
   test.beforeEach(async ({ page }) => {
     await seedKidMode(page);
@@ -677,14 +706,14 @@ test.describe('A screen whose file does not load', () => {
   test('an old web page loads itself again once, then the tab opens', async ({
     page,
   }) => {
-    await page.route('**/src/components/SoundLab.tsx*', (route) => route.abort(), {
-      times: 1,
-    });
+    await page.route('**/src/components/SoundLab.tsx*', (route) => route.abort());
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     const soundTab = page.locator('[data-tab="sounds"]');
     const again = page.waitForEvent('load');
     await soundTab.click();
+    await expect(page.locator('[data-sound-lab]')).toHaveCount(0);
+    await page.unroute('**/src/components/SoundLab.tsx*');
     await again;
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await soundTab.click();

@@ -138,6 +138,7 @@
 
 ## 11. Fit & Alignment Rules (Every Size)
 - **Nothing Overlaps:** Text never runs under a button, badge, photo or Rex. If it does not fit, the layout changes; the text never gets covered.
+- **Buttons Stay Button Size:** On tablets a button inside a message box or empty screen is at most 320px wide and centered, never a bar across the whole page. A round icon button inside a field has no border of its own, so it never draws over the field's edge.
 - **Stack Before You Squeeze:** Below 400px wide, a row with text and a button stacks (text on top, full-width button below). Never shrink text or crush a photo to keep things side by side.
 - **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. The WonderBook name shows in full at 360px and wider, by tightening the header gaps, and hides below that. It is never clipped with dots and never runs under a button. `Find a story` also shows in full at 360px by tightening the search padding. A row that scrolls sideways gets a soft parchment fade only on an edge that has more chips past it, and none at the end. A word never splits in the middle: give it more room, or leave the label out of a small preview.
 - **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column.

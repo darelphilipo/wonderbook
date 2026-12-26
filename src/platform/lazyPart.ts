@@ -20,18 +20,31 @@ function mayReload(now: number): boolean {
   }
 }
 
+/** A lazy screen that can be loaded before the kid taps it. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type LazyPart<Part extends ComponentType<any>> = LazyExoticComponent<Part> & {
+  warm: () => void;
+};
+
 /**
  * `React.lazy` for the big Kid Mode screens. On the website, a new version
  * replaces the files an open page still asks for, so the first failure loads
  * the page again. If it fails again, or in the Android app, where every file
  * is bundled, the error boundary shows its calm message.
+ *
+ * `warm()` loads the file early. A warm screen is handed to React at once,
+ * with no waiting step, because React keeps an empty page up for 300ms after
+ * even the shortest wait.
  */
 // The same bound React.lazy uses, so each screen keeps its own props.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function lazyPart<Part extends ComponentType<any>>(
   load: () => Promise<{ default: Part }>,
-): LazyExoticComponent<Part> {
-  return lazy(async () => {
+): LazyPart<Part> {
+  type Loaded = { default: Part };
+  let ready: Loaded | null = null;
+
+  const open = async (): Promise<Loaded> => {
     try {
       return await load();
     } catch (error) {
@@ -39,5 +52,27 @@ export function lazyPart<Part extends ComponentType<any>>(
       window.setTimeout(() => window.location.reload(), SAVE_WAIT_MS);
       return new Promise<never>(() => {});
     }
+  };
+
+  const part = lazy(() => {
+    const loaded = ready;
+    if (!loaded) return open();
+    // React only calls `then`, and accepts an answer given right away.
+    return {
+      then: (done: (value: Loaded) => void) => done(loaded),
+    } as unknown as Promise<Loaded>;
+  });
+
+  return Object.assign(part, {
+    warm: () => {
+      load().then(
+        (loaded) => {
+          ready = loaded;
+        },
+        () => {
+          // A missing file shows its own calm line when the screen is opened.
+        },
+      );
+    },
   });
 }

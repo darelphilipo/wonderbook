@@ -404,15 +404,13 @@ export default function App() {
     preloadSounds();
   }, []);
 
-  // T9c-4b-1: warm the Notebook chunk once the app is idle so the tab opens at once.
+  // Warm every screen once the app is idle, so each one opens with no blank page.
   useEffect(() => {
     if (!preferences.setupComplete) return;
     let timer: number | null = null;
     let idleId: number | null = null;
     const warm = () => {
-      void loadFieldNotebook().catch(() => {
-        // T-FIX62: a missing part shows its own calm line when opened.
-      });
+      for (const part of [SoundLab, Top10, FieldNotebook, MyTrophies]) part.warm();
     };
     if (typeof window.requestIdleCallback === 'function') {
       idleId = window.requestIdleCallback(warm, { timeout: 2000 });

@@ -7,6 +7,7 @@
   - **Handoff:** Stories done: 26/30. Next: quicksand. zombie-ant-fungi has 1 good extra.
 
 ## Queue
+- [ ] **T-WHY1 (Quiz Answers That Teach):** After a quiz answer the app shows `Why:`, but many older stories only say the answer again (`A great white shark has about 300 teeth.`). Work through `content/quiz-why-todo.txt` from the top, 12 stories per run. For each story, rewrite only the `because` lines that repeat the answer (see `whyOnlyRepeats` in `scripts/validate-content.mjs`), following **Why Means Why** in `CONTENT_RULES.md`: one short sentence with a how, a why or a detail that comes from that story's `body` or `facts`, in Explorer words, with no new numbers and no em dashes. Never use a line another quiz question in the same story would give away. Then take the story id out of the list and run `npm run build`. Change nothing else in a story. Keep this task in In Progress with a Handoff line `Stories left: <n>.` until the list is empty, then move it to Done in the same run.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.

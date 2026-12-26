@@ -79,6 +79,7 @@
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0;
+  border-color: transparent;
   border-radius: 50%;
   background: transparent;
   box-shadow: none;
@@ -781,6 +782,16 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* On tablets these are normal buttons, not bars across the whole screen. */
+@media (min-width: 700px) {
+  .shelf__empty-surprise,
+  .shelf__empty-search-all {
+    align-self: center;
+    width: 100%;
+    max-width: 320px;
+  }
 }
 
 /* T-SCALE7: one calm 56px button under the 24-card page. */

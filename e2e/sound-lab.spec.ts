@@ -76,9 +76,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     });
     await expect(soundsTab).toBeVisible();
 
-    // The Sound Lab screen stays in its own lazy chunk until the tab opens.
+    // The Sound Lab screen is its own file, loaded early while the app is idle.
     await expect(page.locator('[data-sound-lab]')).toHaveCount(0);
-    expect(chunkRequests).toEqual([]);
 
     await soundsTab.click();
     await expect(page.locator('[data-sound-lab]')).toBeVisible();

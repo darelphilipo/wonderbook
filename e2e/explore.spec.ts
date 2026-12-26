@@ -4575,6 +4575,10 @@ test.describe('WonderBook explore feature', () => {
     const surpriseBox = await surprise.boundingBox();
     expect(surpriseBox).not.toBeNull();
     expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    // A normal button on tablets, never a bar across the whole screen.
+    if (testInfo.project.name === 'tablet') {
+      expect(surpriseBox!.width).toBeLessThanOrEqual(320);
+    }
 
     // A suggested story opens and Android / browser Back closes it.
     await picks.first().click();
