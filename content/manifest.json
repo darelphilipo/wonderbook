@@ -2771,6 +2771,34 @@
         "muscles",
         "super-powers"
       ]
+    },
+    {
+      "id": "body-water",
+      "category": "body",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Body Water",
+      "en_wiki": "Body water",
+      "simple_wiki": "Sweat",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "glass of water",
+      "has_existing_photo": false,
+      "related_ids": [
+        "blood",
+        "skin",
+        "beating-heart",
+        "roman-aqueducts"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Explain how water fills the body and helps cells, then how sweat cools the skin and why people need to drink. Keep it simple and friendly, with no medical conditions, illness talk or close-ups of people; use water, glass and fountain photos.",
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "water-life",
+        "super-powers"
+      ]
     }
   ],
   "planned_expansion_packs": [

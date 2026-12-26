@@ -36,6 +36,7 @@ heliopause
 hypodermis
 incus
 intercostal
+intracellular
 keratinocytes
 knarr
 lawsoni

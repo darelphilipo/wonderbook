@@ -127,6 +127,7 @@ const PREFERRED_FILES = {
     'Things About Me - Thinktank Birmingham Science Museum - lungs (8614750864).jpg',
   goosebumps: '2003-09-17 Goose bumps.jpg',
   'left-or-right-handed': 'Leftie crochet.jpg',
+  'body-water': 'DicWater.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1860,6 +1861,18 @@ export const EXTRA_PICKS = {
       fileTitle: 'Reißbrettbesen-246.jpg',
       alt: 'A wooden brush with pale bristles lies flat on a green cloth',
       caption: 'A brush made for left-handed artists',
+    },
+  ],
+  'body-water': [
+    {
+      fileTitle: 'Bubbles in glass of water.jpg',
+      alt: 'Tiny bubbles fill a clear glass of water in a close-up photo',
+      caption: 'Bubbles rising in a glass of water',
+    },
+    {
+      fileTitle: '20250702 Drinking water fountain Taborno 01.jpg',
+      alt: 'A stone drinking water fountain with a metal tap stands in a rocky garden',
+      caption: 'A drinking water fountain in Taborno, Tenerife',
     },
   ],
 };

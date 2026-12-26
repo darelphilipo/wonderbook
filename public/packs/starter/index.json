@@ -2781,6 +2781,36 @@
         "scissors",
         "leftie"
       ]
+    },
+    {
+      "id": "body-water",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Body Water",
+      "hook": "Why does your body need water to stay alive?",
+      "photoAlt": "Water pours from above into a clear glass with droplets on a dark surface",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "blood",
+        "skin",
+        "beating-heart",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "water-life",
+        "super-powers"
+      ],
+      "search_words": [
+        "water",
+        "sweat",
+        "perspiration",
+        "sweat glands",
+        "hydration",
+        "thirsty",
+        "cooling down"
+      ]
     }
   ]
 }

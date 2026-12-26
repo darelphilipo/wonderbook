@@ -11172,6 +11172,123 @@
           "caption": "A brush made for left-handed artists"
         }
       ]
+    },
+    {
+      "id": "body-water",
+      "category": "body",
+      "tier": "iconic",
+      "title": "Body Water",
+      "hook": "Why does your body need water to stay alive?",
+      "habitat": "All through your body",
+      "photoAlt": "Water pours from above into a clear glass with droplets on a dark surface",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Water inside you",
+        "How sweat cools you",
+        "Keeping balance"
+      ],
+      "body": "More than half of an adult's body is water. It sits inside your cells, your blood and your bones. Water helps move food and air around. It carries waste away too. Inside cells, water helps many tiny jobs happen. It helps cells keep their shape. Without water, you could not live.\n\nYour body makes sweat when you get hot. Sweat, or perspiration, is mostly water with salt. Tiny glands under your skin make it. It comes out through small holes called pores. When sweat turns into gas, it takes heat away. That cools your skin down. You have over 4 million sweat glands. Many are on your palms, feet and forehead.\n\nYou lose water when you sweat and breathe. That is why you get thirsty. Drinking water puts it back. Food has water too. Many fruits and vegetables are full of water. When you play hard or feel hot, drink often. That helps your body stay cool.",
+      "scholarBody": "Water is the main part of your body. It sits inside your cells, the blood and your bones. Water inside cells is intracellular fluid, about two thirds of body water. The rest is extracellular fluid outside cells. A small part of that is plasma, the watery part of blood. Body water carries nutrients and gases, removes waste and helps keep your body temperature steady. The average adult is about 65 percent water by weight. The average child is about 75 percent water. Other sources give a lower range of about 50 to 60 percent for adults. These numbers vary with age and body fat. Fat tissue holds about 10 percent water, while muscle tissue holds about 75 percent.\n\nYour skin has two types of sweat glands. Eccrine glands are spread over most of your body, on your palms, the soles of your feet and your forehead. Apocrine glands sit in the armpits. Eccrine glands make watery sweat that cools you. Heat or hard exercise makes the glands release sweat onto your skin. As sweat evaporates, it takes heat from your skin and cools you down. On a humid day, the air holds lots of water vapor, so sweat evaporates more slowly and you feel hotter. Sweat itself has no smell. Bacteria on your skin break down proteins and fatty acids in sweat and create an odor.\n\nYou lose water through sweat, breath and waste. You replace it by drinking and by eating foods that hold water, such as fruits and vegetables. Losing too much water and salt leads to dehydration, so people should drink fluids when they exercise or stay out in hot weather. An adult who is not used to hot weather can make about one liter of sweat per hour. After about six weeks in a hot climate, that person may make about two to three liters per hour. Their sweat also holds less salt after they adjust.",
+      "facts": [
+        "Water makes up more than half of an adult human's weight.",
+        "Tiny glands in the skin make sweat to cool the body.",
+        "Sweat has no smell until bacteria on the skin break it down."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Water in adults",
+          "value": "More than half by weight"
+        },
+        {
+          "label": "Water in kids",
+          "value": "About 75 percent by weight"
+        },
+        {
+          "label": "Sweat glands",
+          "value": "Over 4 million in the skin"
+        },
+        {
+          "label": "Main job",
+          "value": "Moves nutrients and cools the body"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Perspiration",
+          "meaning": "Perspiration is another word for sweat, the salty water your body makes."
+        },
+        {
+          "word": "Gland",
+          "meaning": "A gland is a tiny organ in your skin that makes and releases fluid."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "About how much of an adult human's body is water?",
+          "choices": [
+            "About 10 percent",
+            "About 25 percent",
+            "More than half"
+          ],
+          "answer": 2,
+          "because": "More than half of an adult human's body is water by weight."
+        },
+        {
+          "prompt": "What does water help your cells do?",
+          "choices": [
+            "Keep their shape",
+            "Take in more air",
+            "Make extra heat"
+          ],
+          "answer": 0,
+          "because": "Water helps cells keep their shape."
+        },
+        {
+          "prompt": "What happens when sweat turns into gas?",
+          "choices": [
+            "It makes more salt",
+            "It takes heat away",
+            "It makes more water"
+          ],
+          "answer": 1,
+          "because": "When sweat turns into gas, it takes heat away."
+        }
+      ],
+      "size_it_up": "An adult can make about one liter of sweat in an hour.",
+      "weird_but_true": "A person new to hot weather can make about two to three liters of sweat an hour within six weeks.",
+      "related_ids": [
+        "blood",
+        "skin",
+        "beating-heart",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "strange-bodies",
+        "skin",
+        "water-life",
+        "super-powers"
+      ],
+      "search_words": [
+        "water",
+        "sweat",
+        "perspiration",
+        "sweat glands",
+        "hydration",
+        "thirsty",
+        "cooling down"
+      ],
+      "more_photos": [
+        {
+          "file": "body-water-2.webp",
+          "alt": "A close-up shows many tiny bubbles inside a clear glass of water",
+          "caption": "Bubbles inside a glass of water"
+        },
+        {
+          "file": "body-water-3.webp",
+          "alt": "A stone drinking water fountain with a metal tap stands in a rocky garden",
+          "caption": "A drinking water fountain in Taborno, Tenerife"
+        }
+      ]
     }
   ]
 }

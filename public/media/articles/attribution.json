@@ -2996,5 +2996,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fbrettbesen-246.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/body-water.webp",
+    "article": "body-water",
+    "title": "DicWater.jpg",
+    "author": "Pakixa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DicWater.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/body-water-2.webp",
+    "article": "body-water",
+    "title": "Bubbles in glass of water.jpg",
+    "author": "Paolo Neo",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubbles_in_glass_of_water.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/body-water-3.webp",
+    "article": "body-water",
+    "title": "20250702 Drinking water fountain Taborno 01.jpg",
+    "author": "Flocci Nivis",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20250702_Drinking_water_fountain_Taborno_01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 62), EXIF stripped."
   }
 ]
