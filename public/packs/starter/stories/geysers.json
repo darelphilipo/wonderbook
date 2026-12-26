@@ -1,0 +1,94 @@
+{
+  "habitat": "Near volcanoes in Yellowstone and Iceland",
+  "chunk_headings": [
+    "What is a geyser?",
+    "How it erupts",
+    "Geysers on other worlds"
+  ],
+  "body": "A geyser is a hot spring that shoots out water and steam. It erupts when pressure builds up deep underground. There are about 1,000 geysers in the world. About half of them are in Yellowstone National Park in the United States.\n\nA geyser needs three things to work. It needs a lot of heat from hot rock called magma. It needs water that seeps down through cracks in the ground. And it needs a natural plumbing system to hold the hot water. Deep underground, the water gets so hot that it boils. Steam bubbles push the water up and out of the ground.\n\nSome geysers erupt on a regular schedule. Old Faithful in Yellowstone erupts about every 90 minutes. It can shoot water 30 to 55 meters into the air. A geyser in Iceland erupts every few minutes. Other worlds have geysers too. Icy moons of Saturn and Neptune shoot plumes of gas and ice. These are called cryogeysers.",
+  "scholarBody": "A geyser is a rare hot spring that erupts in bursts of hot water and steam. Three conditions must come together for a geyser to form. It needs heat from magma close to the surface. It needs water moving through deep cracks in the crust. It also needs a natural plumbing system to hold the water while it heats. Surface water seeps down about 2,000 meters and meets hot rock. The trapped water gets hotter than its normal boiling point and stays liquid. When boiling starts, steam bubbles rise and spray water out of the vent.\n\nOld Faithful is a cone-shaped geyser in Yellowstone National Park. It was named in 1870 and is one of the most predictable geysers on Earth. It erupts about every 90 minutes and shoots water 30 to 55 meters high. Each eruption lasts from 1.5 to 5 minutes. Steamboat Geyser, also in Yellowstone, is the tallest active geyser in the world. Another geyser in Iceland erupts every 5 to 8 minutes, reaching about 30 meters. Hot water from geysers also carries dissolved silica. As the water cools, the silica settles out as a mineral crust called geyserite around the vent.\n\nSome geysers can be found far from Yellowstone. The Valley of Geysers in Russia holds about 200 geysers. El Tatio in Chile has about 80 geysers high in the Andes. Iceland sits on a ridge where two plates pull apart, so magma lies close to the surface. Geysers do not last forever. Earthquakes can wake an old geyser or shut one down. People can also harm geysers by throwing rocks or trash into them. In space, icy moons such as Saturn's Enceladus shoot water vapor into space. Jupiter's moon Europa may do the same from beneath its icy shell.",
+  "facts": [
+    "A geyser is a hot spring that shoots out water and steam.",
+    "Geysers need heat, water and underground cracks to erupt.",
+    "About half of the world's geysers are in Yellowstone National Park."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A hot spring that shoots water and steam"
+    },
+    {
+      "label": "Needs",
+      "value": "Heat, water and underground cracks"
+    },
+    {
+      "label": "Best-known geyser",
+      "value": "Old Faithful in Yellowstone"
+    },
+    {
+      "label": "Eruption height",
+      "value": "30 to 55 meters for Old Faithful"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Geyser",
+      "meaning": "A geyser is a hot spring that bursts out hot water and steam."
+    },
+    {
+      "word": "Cryogeyser",
+      "meaning": "A cryogeyser is an ice or gas plume that bursts from an icy moon."
+    },
+    {
+      "word": "Geyserite",
+      "meaning": "Geyserite is a mineral crust that forms around a geyser vent."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which one is a geyser?",
+      "choices": [
+        "A hot spring that erupts",
+        "A cold mountain lake",
+        "A tunnel through ice"
+      ],
+      "answer": 0,
+      "because": "A geyser is a hot spring that shoots out water and steam."
+    },
+    {
+      "prompt": "What pushes hot water out of a geyser?",
+      "choices": [
+        "Cold rain",
+        "Strong wind",
+        "Steam pressure"
+      ],
+      "answer": 2,
+      "because": "Steam bubbles push the water up and out of the ground."
+    },
+    {
+      "prompt": "About how often does Old Faithful erupt?",
+      "choices": [
+        "Every 5 minutes",
+        "Every 90 minutes",
+        "Every day"
+      ],
+      "answer": 1,
+      "because": "Old Faithful in Yellowstone erupts about every 90 minutes."
+    }
+  ],
+  "size_it_up": "Old Faithful can shoot water 44 meters high, taller than most trees.",
+  "weird_but_true": "The Waimangu Geyser in New Zealand once blasted water up to 500 meters high.",
+  "mystery": "Scientists are still trying to learn what powers the water plumes on Saturn's moon Enceladus and what causes the gas jets on Mars.",
+  "more_photos": [
+    {
+      "file": "geysers-2.webp",
+      "alt": "A wide fan of white water sprays sideways from a steaming pool",
+      "caption": "Fountain Geyser sends water in a wide fan"
+    },
+    {
+      "file": "geysers-3.webp",
+      "alt": "White water jets and gray steam rise behind orange and gray mineral rock",
+      "caption": "Steamboat Geyser erupts beyond colorful mineral rock"
+    }
+  ]
+}

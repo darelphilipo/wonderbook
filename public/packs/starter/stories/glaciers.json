@@ -1,0 +1,94 @@
+{
+  "habitat": "Cold mountain valleys and polar ice sheets",
+  "chunk_headings": [
+    "What is a glacier?",
+    "How ice flows",
+    "Clues in the ice"
+  ],
+  "body": "A glacier is a huge body of ice and snow. It forms in places that stay cold enough for snow to pile up. Each winter brings more snow. Its weight presses the lower snow into solid ice. This can take many years.\n\nGravity pulls the heavy ice downhill very slowly. Most glaciers move about 1 meter per day. The ice near the bottom moves slower because of friction. The top of a glacier is hard and stiff, so it can crack. These deep cracks are called crevasses.\n\nGlaciers are the largest store of fresh water on Earth. In summer, they melt and release water into rivers. Many glaciers also look blue. Thick ice soaks up red light, and blue light shines back out. Scientists study ice cores to learn about ancient air and past climate.",
+  "scholarBody": "A glacier is a persistent body of ice that forms on land where snow piles up faster than it melts. Over many years, the weight of new snow squeezes out air and turns deeper layers into dense glacial ice. Ice needs to be at least 30 meters thick before it starts to flow under its own weight. Most glaciers move by internal deformation, and water at the base can help them slide. On Earth, 99% of glacial ice lies in the vast ice sheets of Antarctica and Greenland. Glaciers cover about 10% of Earth's land surface.\n\nGlacier ice looks blue because water absorbs red light more strongly than blue light. In thick ice, most of the red light is soaked up, and blue light escapes back to our eyes. The ice is also full of trapped air bubbles. The top 50 meters are rigid and crack under stress. These cracks, called crevasses, open where ice sections move at different speeds. Lower down, the ice flows like a thick liquid. As a glacier moves, it drags rocks across the bedrock. This process, called abrasion, scratches and polishes the rock like sandpaper.\n\nGlaciers are the largest reservoir of fresh water on Earth, holding about 69% of the world's fresh water along with ice sheets. In summer, melt water runs into rivers and can be important for plants, animals and people. When a glacier retreats, piles of rock and mud called moraines mark where its edge once sat. Scientists drill long ice cores to study bubbles of ancient air trapped in the ice. The cores help track how Earth's climate changed over hundreds of thousands of years. Since 1988, reference glaciers have lost ice every year.",
+  "facts": [
+    "A glacier is a huge, slow-moving body of ice and snow.",
+    "Glaciers form where snow piles up and gets pressed into ice.",
+    "Glaciers hold most of the fresh water on Earth."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A huge moving body of ice"
+    },
+    {
+      "label": "Usual speed",
+      "value": "About 1 meter per day"
+    },
+    {
+      "label": "How it moves",
+      "value": "Gravity pulls the ice downhill"
+    },
+    {
+      "label": "Where they are",
+      "value": "Cold mountains and polar regions"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Glacier",
+      "meaning": "A glacier is a huge body of ice and snow that flows slowly downhill under its own weight."
+    },
+    {
+      "word": "Crevasse",
+      "meaning": "A crevasse is a deep crack in the hard top layer of a glacier."
+    },
+    {
+      "word": "Ice core",
+      "meaning": "An ice core is a long sample of ice drilled from a glacier to study ancient air."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What pulls a glacier downhill?",
+      "choices": [
+        "Gravity",
+        "Strong wind",
+        "Ocean waves"
+      ],
+      "answer": 0,
+      "because": "Gravity pulls the heavy ice slowly downhill."
+    },
+    {
+      "prompt": "What is a deep crack in a glacier called?",
+      "choices": [
+        "A moraine",
+        "A crevasse",
+        "An iceberg"
+      ],
+      "answer": 1,
+      "because": "A crevasse is a deep crack in the hard top of a glacier."
+    },
+    {
+      "prompt": "Why does thick glacier ice look blue?",
+      "choices": [
+        "It copies the sky",
+        "It has blue rocks",
+        "It soaks up red light"
+      ],
+      "answer": 2,
+      "because": "Thick ice soaks up red light and blue light shines back out."
+    }
+  ],
+  "size_it_up": "Most glaciers move about 1 meter a day, slower than a person can walk.",
+  "weird_but_true": "99% of all glacial ice sits in the huge ice sheets near Earth's two poles.",
+  "mystery": "Scientists still study how smooth, canoe-shaped hills form under old glaciers. No one is sure exactly how the moving ice built them.",
+  "more_photos": [
+    {
+      "file": "glaciers-2.webp",
+      "alt": "Deep cracks cut through pale gray ice on a glacier",
+      "caption": "Cracks and ridges on the Titlis Glacier"
+    },
+    {
+      "file": "glaciers-3.webp",
+      "alt": "Piles of gray rock and gravel spread below steep snowy mountains",
+      "caption": "Rock piles left behind by a glacier"
+    }
+  ]
+}

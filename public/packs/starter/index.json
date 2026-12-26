@@ -3078,6 +3078,95 @@
       ],
       "photoAlt": "A gull flies past a soft rainbow over misty water and buildings",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "glaciers",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Glaciers",
+      "hook": "How does a giant river of ice move down a mountain?",
+      "related_ids": [
+        "planet-earth",
+        "emperor-penguin",
+        "rainbows",
+        "hailstones"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "water-life",
+        "rocks",
+        "rivers",
+        "colors"
+      ],
+      "search_words": [
+        "glacier",
+        "glaciers",
+        "ice",
+        "iceberg",
+        "crevasse",
+        "ice sheet",
+        "melt"
+      ],
+      "photoAlt": "A wide glacier winds between snowy mountain peaks under a clear blue sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "ice-caves",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Ice Caves",
+      "hook": "How can a cave stay filled with ice all summer?",
+      "related_ids": [
+        "planet-earth",
+        "glaciers",
+        "emperor-penguin",
+        "rainbows"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "rocks",
+        "explorers",
+        "water-life"
+      ],
+      "search_words": [
+        "ice cave",
+        "ice caves",
+        "glacier cave",
+        "ice tunnel",
+        "frozen cave",
+        "icicle",
+        "frost"
+      ],
+      "photoAlt": "Blue ice walls curve around a bright opening with hanging icicles in an ice cave",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "geysers",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Geysers",
+      "hook": "Why does a geyser shoot hot water high into the air?",
+      "related_ids": [
+        "volcanoes",
+        "glaciers",
+        "emperor-penguin",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "water-life",
+        "explorers"
+      ],
+      "search_words": [
+        "geyser",
+        "geysers",
+        "hot spring",
+        "steam",
+        "eruption",
+        "old faithful"
+      ],
+      "photoAlt": "A tall white plume of water and steam shoots up from a pale gray mound under a deep blue sky",
+      "photoFocus": "50% 50%"
     }
   ]
 }

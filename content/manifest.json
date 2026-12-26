@@ -3043,6 +3043,90 @@
         "colors",
         "glow-and-light"
       ]
+    },
+    {
+      "id": "glaciers",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Glaciers",
+      "en_wiki": "Glacier",
+      "simple_wiki": "Glacier",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "glacier",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "emperor-penguin",
+        "rainbows",
+        "hailstones"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a glacier is, how snow compresses into moving ice, why glacier ice looks blue, crevasses, moraines, meltwater and fresh water, and how ice cores record past climate. No glacier collapse disasters, floods, droughts or people in danger.",
+      "tags": [
+        "ice-and-cold",
+        "water-life",
+        "rocks",
+        "rivers",
+        "colors"
+      ]
+    },
+    {
+      "id": "ice-caves",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Ice Caves",
+      "en_wiki": "Ice cave",
+      "simple_wiki": "Ice cave",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "ice cave blue",
+      "has_existing_photo": false,
+      "related_ids": [
+        "planet-earth",
+        "glaciers",
+        "emperor-penguin",
+        "rainbows"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what an ice cave is, how cold air and frozen water stay inside caves, ice crystals and ice formations, glacier caves carved by melt water, how scientists study ice caves, and visiting with guides on safe paths. No collapses, trapped visitors, injuries or people in danger.",
+      "tags": [
+        "ice-and-cold",
+        "rocks",
+        "explorers",
+        "water-life"
+      ]
+    },
+    {
+      "id": "geysers",
+      "category": "earth",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Geysers",
+      "en_wiki": "Geyser",
+      "simple_wiki": "Geyser",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "geyser eruption",
+      "has_existing_photo": false,
+      "related_ids": [
+        "volcanoes",
+        "glaciers",
+        "emperor-penguin",
+        "planet-earth"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on what a geyser is, how heat and steam cause eruptions, why they are rare, familiar examples like Old Faithful and Strokkur, mineral deposits, and geysers on icy moons. No people getting burned, injuries or damaged buildings.",
+      "tags": [
+        "rocks",
+        "water-life",
+        "explorers"
+      ]
     }
   ],
   "planned_expansion_packs": [

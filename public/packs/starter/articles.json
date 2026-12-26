@@ -12380,6 +12380,370 @@
       ],
       "photoAlt": "A gull flies past a soft rainbow over misty water and buildings",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "glaciers",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Glaciers",
+      "hook": "How does a giant river of ice move down a mountain?",
+      "habitat": "Cold mountain valleys and polar ice sheets",
+      "chunk_headings": [
+        "What is a glacier?",
+        "How ice flows",
+        "Clues in the ice"
+      ],
+      "body": "A glacier is a huge body of ice and snow. It forms in places that stay cold enough for snow to pile up. Each winter brings more snow. Its weight presses the lower snow into solid ice. This can take many years.\n\nGravity pulls the heavy ice downhill very slowly. Most glaciers move about 1 meter per day. The ice near the bottom moves slower because of friction. The top of a glacier is hard and stiff, so it can crack. These deep cracks are called crevasses.\n\nGlaciers are the largest store of fresh water on Earth. In summer, they melt and release water into rivers. Many glaciers also look blue. Thick ice soaks up red light, and blue light shines back out. Scientists study ice cores to learn about ancient air and past climate.",
+      "scholarBody": "A glacier is a persistent body of ice that forms on land where snow piles up faster than it melts. Over many years, the weight of new snow squeezes out air and turns deeper layers into dense glacial ice. Ice needs to be at least 30 meters thick before it starts to flow under its own weight. Most glaciers move by internal deformation, and water at the base can help them slide. On Earth, 99% of glacial ice lies in the vast ice sheets of Antarctica and Greenland. Glaciers cover about 10% of Earth's land surface.\n\nGlacier ice looks blue because water absorbs red light more strongly than blue light. In thick ice, most of the red light is soaked up, and blue light escapes back to our eyes. The ice is also full of trapped air bubbles. The top 50 meters are rigid and crack under stress. These cracks, called crevasses, open where ice sections move at different speeds. Lower down, the ice flows like a thick liquid. As a glacier moves, it drags rocks across the bedrock. This process, called abrasion, scratches and polishes the rock like sandpaper.\n\nGlaciers are the largest reservoir of fresh water on Earth, holding about 69% of the world's fresh water along with ice sheets. In summer, melt water runs into rivers and can be important for plants, animals and people. When a glacier retreats, piles of rock and mud called moraines mark where its edge once sat. Scientists drill long ice cores to study bubbles of ancient air trapped in the ice. The cores help track how Earth's climate changed over hundreds of thousands of years. Since 1988, reference glaciers have lost ice every year.",
+      "facts": [
+        "A glacier is a huge, slow-moving body of ice and snow.",
+        "Glaciers form where snow piles up and gets pressed into ice.",
+        "Glaciers hold most of the fresh water on Earth."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A huge moving body of ice"
+        },
+        {
+          "label": "Usual speed",
+          "value": "About 1 meter per day"
+        },
+        {
+          "label": "How it moves",
+          "value": "Gravity pulls the ice downhill"
+        },
+        {
+          "label": "Where they are",
+          "value": "Cold mountains and polar regions"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Glacier",
+          "meaning": "A glacier is a huge body of ice and snow that flows slowly downhill under its own weight."
+        },
+        {
+          "word": "Crevasse",
+          "meaning": "A crevasse is a deep crack in the hard top layer of a glacier."
+        },
+        {
+          "word": "Ice core",
+          "meaning": "An ice core is a long sample of ice drilled from a glacier to study ancient air."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What pulls a glacier downhill?",
+          "choices": [
+            "Gravity",
+            "Strong wind",
+            "Ocean waves"
+          ],
+          "answer": 0,
+          "because": "Gravity pulls the heavy ice slowly downhill."
+        },
+        {
+          "prompt": "What is a deep crack in a glacier called?",
+          "choices": [
+            "A moraine",
+            "A crevasse",
+            "An iceberg"
+          ],
+          "answer": 1,
+          "because": "A crevasse is a deep crack in the hard top of a glacier."
+        },
+        {
+          "prompt": "Why does thick glacier ice look blue?",
+          "choices": [
+            "It copies the sky",
+            "It has blue rocks",
+            "It soaks up red light"
+          ],
+          "answer": 2,
+          "because": "Thick ice soaks up red light and blue light shines back out."
+        }
+      ],
+      "size_it_up": "Most glaciers move about 1 meter a day, slower than a person can walk.",
+      "weird_but_true": "99% of all glacial ice sits in the huge ice sheets near Earth's two poles.",
+      "mystery": "Scientists still study how smooth, canoe-shaped hills form under old glaciers. No one is sure exactly how the moving ice built them.",
+      "related_ids": [
+        "planet-earth",
+        "emperor-penguin",
+        "rainbows",
+        "hailstones"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "water-life",
+        "rocks",
+        "rivers",
+        "colors"
+      ],
+      "search_words": [
+        "glacier",
+        "glaciers",
+        "ice",
+        "iceberg",
+        "crevasse",
+        "ice sheet",
+        "melt"
+      ],
+      "photoAlt": "A wide glacier winds between snowy mountain peaks under a clear blue sky",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "glaciers-2.webp",
+          "alt": "Deep cracks cut through pale gray ice on a glacier",
+          "caption": "Cracks and ridges on the Titlis Glacier"
+        },
+        {
+          "file": "glaciers-3.webp",
+          "alt": "Piles of gray rock and gravel spread below steep snowy mountains",
+          "caption": "Rock piles left behind by a glacier"
+        }
+      ]
+    },
+    {
+      "id": "ice-caves",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Ice Caves",
+      "hook": "How can a cave stay filled with ice all summer?",
+      "habitat": "Cold caves in mountains and glaciers",
+      "chunk_headings": [
+        "Ice inside caves",
+        "How ice forms",
+        "Caves in glaciers"
+      ],
+      "body": "An ice cave is a natural cave that holds ice all year. It is often a cave in rock, such as limestone. The cave stays cold enough for ice even in summer. In winter, cold air sinks into the cave. In summer, the cold air stays inside while warm air waits outside.\n\nWater dripping into a cold cave can freeze. Drops make icicles, ice columns and frozen waterfalls. Soft frost can also grow on the walls. Some ice caves keep thick ice for hundreds of years. Light rock can help a cave stay cool all year.\n\nOther ice caves form inside a glacier. Melt water carves a tunnel through the ice. Warm water from hot springs can melt caves too. The ice walls often glow bright blue. Scientists visit ice caves to learn about old winters and ancient air.",
+      "scholarBody": "An ice cave is a natural cavity that contains ice throughout the year. Most are lava tubes or limestone caves. For ice to last through summer, part of the cave must stay below 0 degrees Celsius all year round. Cold air is heavier than warm air. In winter, cold air sinks through an entrance and pushes warm air out. In summer, the cold air stays inside because lighter warm air cannot enter. Water must also reach the cold zone for thick ice to form.\n\nMany ice caves hold ponds that froze slowly into clear, thick ice. Some ice masses are tens of meters thick and can slowly flow under their own weight. Dripping water forms icicles, ice columns and frozen waterfalls. Moisture in the air freezes into frost crystals and thin ice plates on the walls. In areas of permafrost, even a mild climate can keep rock below freezing all year. Scientists study these ice layers because they hold clues about old winters and ancient air. Some ice caves, such as Eisriesenwelt in Austria, change with the seasons.\n\nA glacier cave is different. It forms inside the ice of a glacier rather than in rock. Melt water runs through cracks and carves a tunnel as it goes. Warm spring water heated deep underground can also hollow out caves under the ice. Cold ice walls scatter light and often look bright blue. Scientists can enter glacier caves to see the inside of an ice sheet. The Englishman Edwin Swift Balch gave ice caves a formal description in 1900.",
+      "facts": [
+        "An ice cave is a cave that keeps ice all year, even in summer.",
+        "Cold air sinks into a cave in winter and stays inside through summer.",
+        "Glacier caves are tunnels carved into ice by melt water."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A cave that holds ice all year"
+        },
+        {
+          "label": "Cave rock",
+          "value": "Usually limestone or lava tubes"
+        },
+        {
+          "label": "Cold air",
+          "value": "Sinks in winter and stays inside"
+        },
+        {
+          "label": "Glacier caves",
+          "value": "Tunnels carved by melt water"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ice cave",
+          "meaning": "An ice cave is a natural cave that keeps ice all year round."
+        },
+        {
+          "word": "Glacier cave",
+          "meaning": "A glacier cave is a cave formed inside the ice of a glacier."
+        },
+        {
+          "word": "Permafrost",
+          "meaning": "Permafrost is ground that stays frozen all year."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What makes a cave an ice cave?",
+          "choices": [
+            "It keeps ice all year",
+            "It sits on a beach",
+            "It has warm sand"
+          ],
+          "answer": 0,
+          "because": "An ice cave keeps ice inside all year."
+        },
+        {
+          "prompt": "What happens to cold air in a cave in winter?",
+          "choices": [
+            "It floats away",
+            "It sinks inside",
+            "It turns to smoke"
+          ],
+          "answer": 1,
+          "because": "Cold air is heavier than warm air and sinks into the cave."
+        },
+        {
+          "prompt": "What carves a tunnel through a glacier?",
+          "choices": [
+            "Strong wind",
+            "Hot sunlight",
+            "Melt water"
+          ],
+          "answer": 2,
+          "because": "Melt water carves a tunnel through the glacier ice."
+        }
+      ],
+      "size_it_up": "Some ice inside caves is tens of meters thick, as tall as an apartment building.",
+      "weird_but_true": "The Kverkfjoll glacier cave in Iceland is 2.8 kilometers long, with a 525 meter vertical range.",
+      "related_ids": [
+        "planet-earth",
+        "glaciers",
+        "emperor-penguin",
+        "rainbows"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "rocks",
+        "explorers",
+        "water-life"
+      ],
+      "search_words": [
+        "ice cave",
+        "ice caves",
+        "glacier cave",
+        "ice tunnel",
+        "frozen cave",
+        "icicle",
+        "frost"
+      ],
+      "photoAlt": "Blue ice walls curve around a bright opening with hanging icicles in an ice cave",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "ice-caves-2.webp",
+          "alt": "White frost and ice cover the ceiling above wooden stairs inside an ice cave",
+          "caption": "Ice and frost above a cave stairway"
+        },
+        {
+          "file": "ice-caves-3.webp",
+          "alt": "A pale blue ice arch curves over fast meltwater from a glacier",
+          "caption": "An ice arch over meltwater at Athabasca Glacier"
+        }
+      ]
+    },
+    {
+      "id": "geysers",
+      "category": "earth",
+      "tier": "iconic",
+      "title": "Geysers",
+      "hook": "Why does a geyser shoot hot water high into the air?",
+      "habitat": "Near volcanoes in Yellowstone and Iceland",
+      "chunk_headings": [
+        "What is a geyser?",
+        "How it erupts",
+        "Geysers on other worlds"
+      ],
+      "body": "A geyser is a hot spring that shoots out water and steam. It erupts when pressure builds up deep underground. There are about 1,000 geysers in the world. About half of them are in Yellowstone National Park in the United States.\n\nA geyser needs three things to work. It needs a lot of heat from hot rock called magma. It needs water that seeps down through cracks in the ground. And it needs a natural plumbing system to hold the hot water. Deep underground, the water gets so hot that it boils. Steam bubbles push the water up and out of the ground.\n\nSome geysers erupt on a regular schedule. Old Faithful in Yellowstone erupts about every 90 minutes. It can shoot water 30 to 55 meters into the air. A geyser in Iceland erupts every few minutes. Other worlds have geysers too. Icy moons of Saturn and Neptune shoot plumes of gas and ice. These are called cryogeysers.",
+      "scholarBody": "A geyser is a rare hot spring that erupts in bursts of hot water and steam. Three conditions must come together for a geyser to form. It needs heat from magma close to the surface. It needs water moving through deep cracks in the crust. It also needs a natural plumbing system to hold the water while it heats. Surface water seeps down about 2,000 meters and meets hot rock. The trapped water gets hotter than its normal boiling point and stays liquid. When boiling starts, steam bubbles rise and spray water out of the vent.\n\nOld Faithful is a cone-shaped geyser in Yellowstone National Park. It was named in 1870 and is one of the most predictable geysers on Earth. It erupts about every 90 minutes and shoots water 30 to 55 meters high. Each eruption lasts from 1.5 to 5 minutes. Steamboat Geyser, also in Yellowstone, is the tallest active geyser in the world. Another geyser in Iceland erupts every 5 to 8 minutes, reaching about 30 meters. Hot water from geysers also carries dissolved silica. As the water cools, the silica settles out as a mineral crust called geyserite around the vent.\n\nSome geysers can be found far from Yellowstone. The Valley of Geysers in Russia holds about 200 geysers. El Tatio in Chile has about 80 geysers high in the Andes. Iceland sits on a ridge where two plates pull apart, so magma lies close to the surface. Geysers do not last forever. Earthquakes can wake an old geyser or shut one down. People can also harm geysers by throwing rocks or trash into them. In space, icy moons such as Saturn's Enceladus shoot water vapor into space. Jupiter's moon Europa may do the same from beneath its icy shell.",
+      "facts": [
+        "A geyser is a hot spring that shoots out water and steam.",
+        "Geysers need heat, water and underground cracks to erupt.",
+        "About half of the world's geysers are in Yellowstone National Park."
+      ],
+      "at_a_glance": [
+        {
+          "label": "What it is",
+          "value": "A hot spring that shoots water and steam"
+        },
+        {
+          "label": "Needs",
+          "value": "Heat, water and underground cracks"
+        },
+        {
+          "label": "Best-known geyser",
+          "value": "Old Faithful in Yellowstone"
+        },
+        {
+          "label": "Eruption height",
+          "value": "30 to 55 meters for Old Faithful"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Geyser",
+          "meaning": "A geyser is a hot spring that bursts out hot water and steam."
+        },
+        {
+          "word": "Cryogeyser",
+          "meaning": "A cryogeyser is an ice or gas plume that bursts from an icy moon."
+        },
+        {
+          "word": "Geyserite",
+          "meaning": "Geyserite is a mineral crust that forms around a geyser vent."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which one is a geyser?",
+          "choices": [
+            "A hot spring that erupts",
+            "A cold mountain lake",
+            "A tunnel through ice"
+          ],
+          "answer": 0,
+          "because": "A geyser is a hot spring that shoots out water and steam."
+        },
+        {
+          "prompt": "What pushes hot water out of a geyser?",
+          "choices": [
+            "Cold rain",
+            "Strong wind",
+            "Steam pressure"
+          ],
+          "answer": 2,
+          "because": "Steam bubbles push the water up and out of the ground."
+        },
+        {
+          "prompt": "About how often does Old Faithful erupt?",
+          "choices": [
+            "Every 5 minutes",
+            "Every 90 minutes",
+            "Every day"
+          ],
+          "answer": 1,
+          "because": "Old Faithful in Yellowstone erupts about every 90 minutes."
+        }
+      ],
+      "size_it_up": "Old Faithful can shoot water 44 meters high, taller than most trees.",
+      "weird_but_true": "The Waimangu Geyser in New Zealand once blasted water up to 500 meters high.",
+      "mystery": "Scientists are still trying to learn what powers the water plumes on Saturn's moon Enceladus and what causes the gas jets on Mars.",
+      "related_ids": [
+        "volcanoes",
+        "glaciers",
+        "emperor-penguin",
+        "planet-earth"
+      ],
+      "tags": [
+        "rocks",
+        "water-life",
+        "explorers"
+      ],
+      "search_words": [
+        "geyser",
+        "geysers",
+        "hot spring",
+        "steam",
+        "eruption",
+        "old faithful"
+      ],
+      "photoAlt": "A tall white plume of water and steam shoots up from a pale gray mound under a deep blue sky",
+      "photoFocus": "50% 50%",
+      "more_photos": [
+        {
+          "file": "geysers-2.webp",
+          "alt": "A wide fan of white water sprays sideways from a steaming pool",
+          "caption": "Fountain Geyser sends water in a wide fan"
+        },
+        {
+          "file": "geysers-3.webp",
+          "alt": "White water jets and gray steam rise behind orange and gray mineral rock",
+          "caption": "Steamboat Geyser erupts beyond colorful mineral rock"
+        }
+      ]
     }
   ]
 }

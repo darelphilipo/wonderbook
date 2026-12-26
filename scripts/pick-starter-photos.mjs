@@ -130,6 +130,7 @@ const PREFERRED_FILES = {
   'body-water': 'DicWater.jpg',
   'your-voice': 'Human Larynx Model (50692885828).jpg',
   earthquakes: 'Kluft-photo-Carrizo-Plain-Nov-2007-Img 0327.jpg',
+  'ice-caves': 'Inside an icecave (2005).jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1967,6 +1968,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Supernumerary-rainbows-jb.jpg',
       alt: 'A bright rainbow with faint pastel bands glows behind a dark tree',
       caption: 'Faint supernumerary bands inside a bright rainbow',
+    },
+  ],
+  glaciers: [
+    {
+      fileTitle: 'TitlisIceCracksDeep.jpg',
+      alt: 'Deep cracks cut through pale gray ice on a glacier',
+      caption: 'Cracks and ridges on the Titlis Glacier',
+    },
+    {
+      fileTitle: 'MorainesLakeLouise.JPG',
+      alt: 'Piles of gray rock and gravel spread below steep snowy mountains',
+      caption: 'Rock piles left behind by a glacier',
+    },
+  ],
+  'ice-caves': [
+    {
+      fileTitle: 'Wannian Ice Cave.JPG',
+      alt: 'White frost and ice cover the ceiling above wooden stairs inside an ice cave',
+      caption: 'Ice and frost above a cave stairway',
+    },
+    {
+      fileTitle: 'Ice Cave Arches Over the Meltwater of Athabasca Glacier.jpg',
+      alt: 'A pale blue ice arch curves over fast meltwater from a glacier',
+      caption: 'An ice arch over meltwater at Athabasca Glacier',
+    },
+  ],
+  geysers: [
+    {
+      fileTitle: 'Fountain geyser.jpg',
+      alt: 'A wide fan of white water sprays sideways from a steaming pool',
+      caption: 'Fountain Geyser sends water in a wide fan',
+    },
+    {
+      fileTitle: 'Steamboat Geyser in Yellowstone.jpg',
+      alt: 'White water jets and gray steam rise behind orange and gray mineral rock',
+      caption: 'Steamboat Geyser erupts beyond colorful mineral rock',
     },
   ],
 };

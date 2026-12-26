@@ -1,0 +1,93 @@
+{
+  "habitat": "Cold caves in mountains and glaciers",
+  "chunk_headings": [
+    "Ice inside caves",
+    "How ice forms",
+    "Caves in glaciers"
+  ],
+  "body": "An ice cave is a natural cave that holds ice all year. It is often a cave in rock, such as limestone. The cave stays cold enough for ice even in summer. In winter, cold air sinks into the cave. In summer, the cold air stays inside while warm air waits outside.\n\nWater dripping into a cold cave can freeze. Drops make icicles, ice columns and frozen waterfalls. Soft frost can also grow on the walls. Some ice caves keep thick ice for hundreds of years. Light rock can help a cave stay cool all year.\n\nOther ice caves form inside a glacier. Melt water carves a tunnel through the ice. Warm water from hot springs can melt caves too. The ice walls often glow bright blue. Scientists visit ice caves to learn about old winters and ancient air.",
+  "scholarBody": "An ice cave is a natural cavity that contains ice throughout the year. Most are lava tubes or limestone caves. For ice to last through summer, part of the cave must stay below 0 degrees Celsius all year round. Cold air is heavier than warm air. In winter, cold air sinks through an entrance and pushes warm air out. In summer, the cold air stays inside because lighter warm air cannot enter. Water must also reach the cold zone for thick ice to form.\n\nMany ice caves hold ponds that froze slowly into clear, thick ice. Some ice masses are tens of meters thick and can slowly flow under their own weight. Dripping water forms icicles, ice columns and frozen waterfalls. Moisture in the air freezes into frost crystals and thin ice plates on the walls. In areas of permafrost, even a mild climate can keep rock below freezing all year. Scientists study these ice layers because they hold clues about old winters and ancient air. Some ice caves, such as Eisriesenwelt in Austria, change with the seasons.\n\nA glacier cave is different. It forms inside the ice of a glacier rather than in rock. Melt water runs through cracks and carves a tunnel as it goes. Warm spring water heated deep underground can also hollow out caves under the ice. Cold ice walls scatter light and often look bright blue. Scientists can enter glacier caves to see the inside of an ice sheet. The Englishman Edwin Swift Balch gave ice caves a formal description in 1900.",
+  "facts": [
+    "An ice cave is a cave that keeps ice all year, even in summer.",
+    "Cold air sinks into a cave in winter and stays inside through summer.",
+    "Glacier caves are tunnels carved into ice by melt water."
+  ],
+  "at_a_glance": [
+    {
+      "label": "What it is",
+      "value": "A cave that holds ice all year"
+    },
+    {
+      "label": "Cave rock",
+      "value": "Usually limestone or lava tubes"
+    },
+    {
+      "label": "Cold air",
+      "value": "Sinks in winter and stays inside"
+    },
+    {
+      "label": "Glacier caves",
+      "value": "Tunnels carved by melt water"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Ice cave",
+      "meaning": "An ice cave is a natural cave that keeps ice all year round."
+    },
+    {
+      "word": "Glacier cave",
+      "meaning": "A glacier cave is a cave formed inside the ice of a glacier."
+    },
+    {
+      "word": "Permafrost",
+      "meaning": "Permafrost is ground that stays frozen all year."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes a cave an ice cave?",
+      "choices": [
+        "It keeps ice all year",
+        "It sits on a beach",
+        "It has warm sand"
+      ],
+      "answer": 0,
+      "because": "An ice cave keeps ice inside all year."
+    },
+    {
+      "prompt": "What happens to cold air in a cave in winter?",
+      "choices": [
+        "It floats away",
+        "It sinks inside",
+        "It turns to smoke"
+      ],
+      "answer": 1,
+      "because": "Cold air is heavier than warm air and sinks into the cave."
+    },
+    {
+      "prompt": "What carves a tunnel through a glacier?",
+      "choices": [
+        "Strong wind",
+        "Hot sunlight",
+        "Melt water"
+      ],
+      "answer": 2,
+      "because": "Melt water carves a tunnel through the glacier ice."
+    }
+  ],
+  "size_it_up": "Some ice inside caves is tens of meters thick, as tall as an apartment building.",
+  "weird_but_true": "The Kverkfjoll glacier cave in Iceland is 2.8 kilometers long, with a 525 meter vertical range.",
+  "more_photos": [
+    {
+      "file": "ice-caves-2.webp",
+      "alt": "White frost and ice cover the ceiling above wooden stairs inside an ice cave",
+      "caption": "Ice and frost above a cave stairway"
+    },
+    {
+      "file": "ice-caves-3.webp",
+      "alt": "A pale blue ice arch curves over fast meltwater from a glacier",
+      "caption": "An ice arch over meltwater at Athabasca Glacier"
+    }
+  ]
+}
