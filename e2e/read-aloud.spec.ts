@@ -651,6 +651,10 @@ test.describe('Read Aloud button', () => {
   });
 
   test('reader bar fits at 360x740 with Extra large text', async ({ page }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
     await seedPreferences(page, {
       readingLevel: 'explorer',

@@ -6,6 +6,7 @@ import {
   seedKidMode,
   SETUP_KEY,
   unlockParents,
+  seedSeenBadges,
 } from './helpers';
 
 /**
@@ -652,6 +653,7 @@ test.describe('WonderBook themes (T10b)', () => {
   test('old preferences without a theme open as Storybook with nothing lost', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     const oldPreferences = JSON.stringify({
       readingLevel: 'scholar',
       textSize: 'large',

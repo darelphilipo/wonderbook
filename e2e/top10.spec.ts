@@ -425,6 +425,10 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
   });
 
   test('all 4 tabs fit at 360x740 with Extra large text', async ({ page }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     await page.setViewportSize({ width: 360, height: 740 });
     await page.addInitScript((key) => {
       window.localStorage.setItem(

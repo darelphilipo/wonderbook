@@ -15,7 +15,7 @@ import {
   XP_PER_STAR,
 } from '../src/content/levels';
 import { BADGE_IDS } from '../src/content/progress';
-import { FULL_STORIES, copy, reloadSettled, seedKidMode, showAllCards } from './helpers';
+import { FULL_STORIES, copy, reloadSettled, seedKidMode, showAllCards, seedSeenBadges } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
 const ALL_STORY_XP = STORY_IDS.length * 20;
@@ -603,6 +603,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
   test('shows the seeded level, title and stories to next in one and many forms', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedLevelPage(page, {
       readIds: STORY_IDS.slice(0, 5),
       starIds: STORY_IDS.slice(0, 2),

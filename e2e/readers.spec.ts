@@ -879,6 +879,10 @@ for (const [width, textSize] of [
   test(`picture names never break in the middle of a word (${width} ${textSize})`, async ({
     page,
   }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
     await page.evaluate((size) => {

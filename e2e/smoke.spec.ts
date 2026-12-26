@@ -389,6 +389,10 @@ test.describe('WonderBook app shell', () => {
   test('fixed phone header keeps its place and content starts at 390, 383 and 360 widths', async ({
     page,
   }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     const viewports = [
       { width: 390, height: 844 },
       { width: 383, height: 716 },

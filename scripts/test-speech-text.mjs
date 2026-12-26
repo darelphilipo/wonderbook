@@ -66,12 +66,13 @@ for (const article of articles) {
     }
   }
 }
-check(articles.length === 69, `expected 69 stories, got ${articles.length}`);
+// No fixed totals here: stories are added all the time.
+check(articles.length > 0, 'no stories found');
 check(
-  sentenceCount === 2277,
-  `expected 2277 sentences from both levels, got ${sentenceCount}`,
+  sentenceCount > articles.length * 10,
+  `expected over 10 sentences a story, got ${sentenceCount}`,
 );
-check(longest === 164, `expected longest sentence 164, got ${longest}`);
+check(longest <= 300, `a sentence is ${longest} letters long, so a split was missed`);
 check(splitSentences('T. rex was big. It ate meat.').join('') === 'T. rex was big. It ate meat.');
 check(
   splitSentences('T. rex was big. It ate meat.').length === 2,
@@ -210,11 +211,28 @@ for (const article of articles) {
   }
 }
 
-check(titles === 138, `expected 138 title items, got ${titles}`);
-check(headings === 69 * 3 * 2, `expected 414 heading items, got ${headings}`);
+const expectedHeadings = articles.reduce(
+  (sum, article) =>
+    sum +
+    [article.body, article.scholarBody].reduce(
+      (count, text) =>
+        count +
+        sectionsFor(article, text).filter((section) => section.heading).length,
+      0,
+    ),
+  0,
+);
 check(
-  bodyItems === 2277,
-  `expected 2277 body items, got ${bodyItems}`,
+  titles === articles.length * 2,
+  `expected one title per story and level, got ${titles}`,
+);
+check(
+  headings === expectedHeadings,
+  `expected ${expectedHeadings} heading items, got ${headings}`,
+);
+check(
+  bodyItems === sentenceCount,
+  `expected ${sentenceCount} body items, got ${bodyItems}`,
 );
 
 const rex = articles.find((article) => article.id === 'tyrannosaurus-rex');

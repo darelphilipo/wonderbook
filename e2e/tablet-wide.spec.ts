@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { STARTER_ARTICLES } from '../src/content/explore';
+import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
 import { copy, seedKidMode } from './helpers';
 
 /** 1280x800 landscape Android tablet, run only by the `tablet-wide` project. */
@@ -110,8 +110,10 @@ test.describe('WonderBook wide tablet layout', () => {
       });
     expect(columns).toBeGreaterThanOrEqual(3);
 
-    // Subject tiles stay on one row so the first story card rides high.
-    await expect(page.locator('.shelf-cat')).toHaveCount(5);
+    // One tile per open shelf, plus All.
+    await expect(page.locator('.shelf-cat')).toHaveCount(
+      EXPLORE_CATEGORIES.length + 1,
+    );
   });
 
   test('opens a wide full-page story with uncropped heads and Back closes it', async ({

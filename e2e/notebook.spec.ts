@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fillRegion, type FillImage } from '../src/components/floodFill';
-import { copy, reloadSettled, seedKidMode } from './helpers';
+import { copy, reloadSettled, seedKidMode, seedSeenBadges } from './helpers';
 
 /**
  * Seed Kid Mode for the existing Notebook mechanics tests. First Drawing and
@@ -3478,6 +3478,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   test('Stamps picker lists only earned stamps newest first and remembers size and stamp', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedReadStories(page, ['cheetah', 'blue-whale']);
     await openNotebook(page);
 
@@ -4990,6 +4991,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   });
 
   test('short notebook copy fits at 360x740', async ({ page }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     await page.setViewportSize({ width: 360, height: 740 });
     await openNotebook(page);
 

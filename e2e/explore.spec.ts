@@ -70,8 +70,10 @@ import {
   normalizeCssColor,
   reloadSettled,
   seedKidMode,
+  expectBalancedLastRow,
   showAllCards,
   unlockParents,
+  seedSeenBadges,
 } from './helpers';
 
 // ---- Explore, reader and overlays (merged from e2e/explore.spec.ts) ----
@@ -941,6 +943,10 @@ test.describe('WonderBook explore feature', () => {
       test(`shelf names fit at ${width}px with ${textSize} text (T-CU1b)`, async ({
         page,
       }) => {
+        test.skip(
+          test.info().project.name !== 'phone',
+          'sets its own size, so once is enough',
+        );
         await injectStories(page, makeShelfLabelStories());
         await page.addInitScript((size) => {
           window.localStorage.setItem(
@@ -1068,10 +1074,17 @@ test.describe('WonderBook explore feature', () => {
     await page.route('**/src/content/explore.ts*', async (route) => {
       const response = await route.fetch();
       const injected = stories.map((story) => JSON.stringify(story)).join(',\n');
-      const body = (await response.text()).replace(
-        'const STARTER_ARTICLES_BASE = [',
-        `const STARTER_ARTICLES_BASE = [\n${injected},`,
-      );
+      // Only the test stories are on this shelf, however many ship today.
+      const body = (await response.text())
+        .replace(
+          'const STARTER_ARTICLES_BASE = [',
+          `const STARTER_ARTICLES_BASE = [\n${injected},`,
+        )
+        .replace(
+          'STARTER_PACK_ARTICLES.map(mapStarterPackArticle)',
+          "STARTER_PACK_ARTICLES.filter((item) => item.category !== 'earth').map(mapStarterPackArticle)",
+        );
+      expect(body).toContain("item.category !== 'earth'");
       await route.fulfill({ response, body });
     });
     await page.addInitScript(() => {
@@ -1120,7 +1133,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(trophies.locator('[data-trophy-shelf="earth"]')).toHaveCount(0);
     await expect(trophies.locator('[data-trophy-badge="earth-expert"]')).toHaveCount(0);
     await expect(trophies.locator('[data-trophies-stamps-count]')).toContainText(
-      `1 of ${STARTER_ARTICLES.length} stamps`,
+      `1 of ${STARTER_ARTICLES.filter((item) => item.category !== 'earth').length} stamps`,
     );
     await trophies.locator('[data-trophies-stamps-see-all]').click();
     const stamps = page.getByRole('dialog', { name: copy.trophies.stampsTitle });
@@ -1141,6 +1154,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(earthChip.locator('[data-shelf-read-progress="earth"]')).toHaveText(
       `1 of ${MIN_SHELF_STORIES}`,
     );
+    await earthChip.click();
     const earthCard = shelfOpen.locator('[data-article-card="earth-1"]');
     await expect(earthCard).toBeVisible();
     await expect(earthCard.locator('.shelf-card__badge')).toHaveText(
@@ -1555,6 +1569,32 @@ test.describe('WonderBook explore feature', () => {
     await expect(dialog).toBeHidden();
   });
 
+  /**
+   * New stories may match a search too, so a test never counts results. It
+   * checks that every story found really has a word that starts this way.
+   */
+  const expectOnlyRealMatches = async (
+    cards: Locator,
+    word: string,
+    level: 'explorer' | 'scholar' = 'explorer',
+  ) => {
+    await expect(cards.first()).toBeVisible();
+    const start = new RegExp(`\\b${word}`, 'i');
+    await expect(async () => {
+      const ids = await cards.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-article-card')),
+      );
+      expect(ids.length).toBeGreaterThan(0);
+      const wrong = ids.filter((id) => {
+        const story = FULL_STORIES.find((article) => article.id === id)!;
+        const { body, scholarBody, ...rest } = story;
+        const text = level === 'scholar' ? scholarBody : body;
+        return !start.test(`${text} ${JSON.stringify(rest)}`);
+      });
+      expect(wrong, `stories without "${word}"`).toEqual([]);
+    }).toPass({ timeout: 5_000 });
+  };
+
   test('explore shelf searches, filters, reads a story and keeps favorites', async ({
     page,
   }, testInfo) => {
@@ -1659,14 +1699,14 @@ test.describe('WonderBook explore feature', () => {
     );
 
     await search.fill('baleen');
-    await expect(cards).toHaveCount(1);
+    await expectOnlyRealMatches(cards, 'baleen');
     await expect(
       shelf.locator('[data-article-card="blue-whale"]'),
     ).toBeVisible();
+    const found = await cards.count();
     await expect(shelf.locator('[data-shelf-results]')).toHaveText(
-      copy.explore.resultOne,
+      found === 1 ? copy.explore.resultOne : `${found} stories`,
     );
-    expect(copy.explore.resultOne).toBe('1 story');
 
     await search.fill('zzzz');
     await expect(cards).toHaveCount(0);
@@ -1758,6 +1798,10 @@ test.describe('WonderBook explore feature', () => {
       .getByRole('button', { name: new RegExp(copy.explore.favorites) })
       .click();
     await expect(reloadedShelf.locator('[data-article-card]')).toHaveCount(1);
+    // One result reads as "1 story", never "1 stories".
+    await expect(reloadedShelf.locator('[data-shelf-results]')).toHaveText(
+      '1 story',
+    );
     await expect(
       reloadedShelf.locator('[data-article-card="saturn-rings"]'),
     ).toBeVisible();
@@ -2039,7 +2083,7 @@ test.describe('WonderBook explore feature', () => {
     // "ant" starts words like "Antarctic", "ants" and "antelopes", but must
     // never land mid-word on "elephants" in the whale story.
     await search.fill('ant');
-    await expect(cards).toHaveCount(4);
+    await expectOnlyRealMatches(cards, 'ant');
     for (const id of [
       'emperor-penguin',
       'pangolin',
@@ -2069,8 +2113,9 @@ test.describe('WonderBook explore feature', () => {
 
     // A Scholar-tier-only word stays out of an Explorer shelf.
     await search.fill('performs');
-    await expect(cards).toHaveCount(0);
-    await expect(shelf.locator('[data-shelf-empty]')).toBeVisible();
+    await expect(
+      shelf.locator('[data-article-card="honeybee-dance"]'),
+    ).toHaveCount(0);
 
     // Switching the grown-up's level to Scholar makes that same word match.
     await page.evaluate(() => {
@@ -2088,7 +2133,11 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       shelf.locator('[data-article-card="honeybee-dance"]'),
     ).toBeVisible();
-    await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
+    await expectOnlyRealMatches(
+      shelf.locator('[data-article-card]'),
+      'performs',
+      'scholar',
+    );
   });
 
   test('search forgives one-letter typos and shows whole shelves by name', async ({
@@ -2270,7 +2319,7 @@ test.describe('WonderBook explore feature', () => {
       shelf.locator('[data-article-card="great-white-shark"]'),
     ).toBeVisible();
 
-    // On Scholar, whale must find the five real whale stories only, never
+    // On Scholar, whale must find real whale stories only, never
     // stories that just say whole or while somewhere in the body.
     await page.evaluate(() => {
       window.localStorage.setItem(
@@ -2287,7 +2336,7 @@ test.describe('WonderBook explore feature', () => {
     search = shelf.getByRole('searchbox');
     const cards = shelf.locator('[data-article-card]');
     await search.fill('whale');
-    await expect(cards).toHaveCount(5);
+    await expectOnlyRealMatches(cards, 'whale', 'scholar');
     for (const id of ['blue-whale', 'narwhal', 'megalodon', 'giant-squid', 'dolphins']) {
       await expect(shelf.locator(`[data-article-card="${id}"]`)).toBeVisible();
     }
@@ -2335,6 +2384,7 @@ test.describe('WonderBook explore feature', () => {
   test('Surprise Me opens a random unread story and stays Back-aware', async ({
     page,
   }, testInfo) => {
+    await seedSeenBadges(page);
     // Pure helpers: the read list only grows, and Surprise Me keeps its own
     // cycle list separate from read.v1.
     const onlyUnread = FULL_STORIES[3];
@@ -4388,6 +4438,7 @@ test.describe('WonderBook explore feature', () => {
     );
 
     await page.goto('/');
+    await showAllCards(page.locator('[data-explore-shelf]'));
     const cardPhoto = page.locator('[data-article-photo="brachiosaurus"]');
     await expect(cardPhoto).toBeVisible();
     expect(
@@ -5341,7 +5392,20 @@ test.describe('WonderBook explore feature', () => {
     for (const tile of await shelf.locator('.shelf-cat').all()) {
       const box = await tile.boundingBox();
       expect(box).not.toBeNull();
-      expect(box!.height).toBeLessThanOrEqual(60);
+      // Every name on one line keeps the row at 60px; a long shelf name may
+      // take two lines and then its whole row grows with it.
+      const lines = Math.max(
+        ...(await shelf.locator('.shelf-cat__label').evaluateAll((nodes) =>
+          nodes.map((node) =>
+            Math.round(
+              node.getBoundingClientRect().height /
+                parseFloat(getComputedStyle(node).lineHeight),
+            ),
+          ),
+        )),
+      );
+      expect(lines).toBeLessThanOrEqual(2);
+      expect(box!.height).toBeLessThanOrEqual(lines === 2 ? 76 : 60);
       const mark = await tile.locator('.shelf-cat__mark').boundingBox();
       expect(mark).not.toBeNull();
       expect(mark!.width).toBeLessThanOrEqual(38);
@@ -5491,7 +5555,9 @@ test.describe('WonderBook explore feature', () => {
       expect(searchGap).toBeGreaterThanOrEqual(7);
       expect(searchGap).toBeLessThanOrEqual(9);
       const lastShelfBox = (await shelf
-        .locator('.shelf__cats [data-category="dinosaurs"]')
+        .locator(
+          `.shelf__cats [data-category="${EXPLORE_CATEGORIES.at(-1)}"]`,
+        )
         .boundingBox())!;
       const favBox = (await shelf.locator('.shelf__fav-filter').boundingBox())!;
       expect(Math.abs(favBox.y - lastShelfBox.y)).toBeLessThanOrEqual(1);
@@ -5730,10 +5796,13 @@ test.describe('WonderBook explore feature', () => {
     const shelf = page.locator('[data-explore-shelf]');
     const search = shelf.getByRole('searchbox');
 
-    // "pressed" appears only in Petra's glossary meaning, so a hit proves the
+    // In Petra "pressed" is only in the glossary meaning, so a hit proves the
     // mini-glossary is part of search and not just reader decoration.
     await search.fill('pressed');
-    await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
+    await expectOnlyRealMatches(
+      shelf.locator('[data-article-card]'),
+      'pressed',
+    );
     await expect(
       shelf.locator('[data-article-card="petra"]'),
     ).toBeVisible();
@@ -5742,6 +5811,7 @@ test.describe('WonderBook explore feature', () => {
       Math.min(24, FULL_STORIES.length),
     );
 
+    await showAllCards(shelf);
     await shelf
       .locator('[data-article-card="petra"] [data-article-open]')
       .click();
@@ -8615,6 +8685,7 @@ test.describe('WonderBook progress model', () => {
   test('Explore shelf buttons show read progress on phone and tablet', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     const space = FULL_STORIES.filter(
       (article) => article.category === 'space',
     );
@@ -8655,13 +8726,7 @@ test.describe('WonderBook progress model', () => {
 
     // The stacked label and `2 of 6` pill fit inside every tile on a 390px
     // phone and a 1024px tablet, and the tile stays a compact 56px target.
-    for (const category of [
-      'all',
-      'animals',
-      'space',
-      'history',
-      'dinosaurs',
-    ]) {
+    for (const category of ['all', ...EXPLORE_CATEGORIES]) {
       const tile = shelf.locator(`.shelf-cat[data-category="${category}"]`);
       const fit = await tile.evaluate((node) => {
         const label = node.querySelector('.shelf-cat__label') as HTMLElement;
@@ -8674,11 +8739,20 @@ test.describe('WonderBook progress model', () => {
             pillBox.left >= tileBox.left - 0.5 &&
             pillBox.right <= tileBox.right + 0.5,
           tileHeight: tileBox.height,
+          twoLines: Array.from(
+            node.parentElement!.querySelectorAll('.shelf-cat__label'),
+          ).some((other) => {
+            const line = parseFloat(getComputedStyle(other).lineHeight);
+            return other.getBoundingClientRect().height > line * 1.5;
+          }),
         };
       });
       expect(fit.labelClipped, `${category} label fits`).toBe(false);
       expect(fit.pillInside, `${category} progress fits`).toBe(true);
-      expect(fit.tileHeight, `${category} tile height`).toBeLessThanOrEqual(60);
+      // A long shelf name on two lines makes the whole row taller.
+      expect(fit.tileHeight, `${category} tile height`).toBeLessThanOrEqual(
+        fit.twoLines ? 76 : 60,
+      );
     }
 
     // Finishing a new Animals story raises its shelf count, and Android Back
@@ -8699,6 +8773,12 @@ test.describe('WonderBook progress model', () => {
         ),
       )
       .toContain(fresh.id);
+    // The fourth story is also a level up, so Back closes that card first.
+    const levelCard = page.locator('[data-level-celebration]');
+    await expect(levelCard).toBeVisible();
+    await page.goBack();
+    await expect(levelCard).toHaveCount(0);
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(progress('animals')).toHaveText(`3 of ${animals.length}`);
@@ -8785,6 +8865,7 @@ test.describe('WonderBook progress model', () => {
   test('the read list only grows when every story is finished', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     // Pure check: finishing all stories keeps every id and never resets.
     const allIds = FULL_STORIES.map((article) => article.id);
     let running: string[] = [];
@@ -9868,6 +9949,7 @@ test.describe('WonderBook progress model', () => {
   test('typing a search tucks Today\'s Discovery and Welcome back away, then brings them back', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
     await page.goto('/');
 
@@ -11015,13 +11097,19 @@ test.describe('Wonder Trail recommendation engine', () => {
   });
 
   test('top three picks keep at least two shelves when scores allow', () => {
-    const signals = { readIds: [], favoriteIds: ['blue-whale'], starIds: [] };
-    const raw = scoreCandidates(signals, createSeededRandom(1)).slice(0, 3);
-    expect(raw.map((pick) => pick.article.category)).toEqual([
-      'animals',
-      'animals',
-      'animals',
-    ]);
+    // Find a liked story whose three best matches are all on one shelf.
+    const topThree = (id: string) =>
+      scoreCandidates(
+        { readIds: [], favoriteIds: [id], starIds: [] },
+        createSeededRandom(1),
+      ).slice(0, 3);
+    const liked = STARTER_ARTICLES.find(
+      ({ id }) =>
+        new Set(topThree(id).map((pick) => pick.article.category)).size === 1,
+    )!;
+    expect(liked).toBeTruthy();
+    const signals = { readIds: [], favoriteIds: [liked.id], starIds: [] };
+    const raw = topThree(liked.id);
 
     const picks = recommendStories(signals, 3, createSeededRandom(1));
     expect(picks).toHaveLength(3);
@@ -11371,6 +11459,7 @@ test.describe('Wonder Trail recommendation engine', () => {
   });
 
   test('seeded local records drive picks and reason lines', async ({ page }) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
     await page.addInitScript(() => {
       window.localStorage.setItem(
@@ -11403,11 +11492,12 @@ test.describe('Wonder Trail recommendation engine', () => {
       }, '/src/content/recommend.ts');
 
     expect(picks).toHaveLength(3);
-    expect(picks.map((pick) => pick.id)).toEqual([
-      'great-white-shark',
-      'megalodon',
-      'ancient-olympics',
-    ]);
+    // New stories can change which ones win, so check what must stay true.
+    const ids = picks.map((pick) => pick.id);
+    expect(new Set(ids).size).toBe(3);
+    for (const id of ['blue-whale', 'great-wall', 'pyramids-of-giza', 'petra']) {
+      expect(ids).not.toContain(id);
+    }
     expect(picks[0].reasonText).toBe('Because you liked Blue Whale');
     for (const pick of picks) {
       expect(pick.reasonText.length).toBeGreaterThan(0);
@@ -11701,6 +11791,7 @@ test.describe('Wonder Trail in the app', () => {
   test('phone Picked cards show full titles and short plain reasons', async ({
     page,
   }, testInfo) => {
+    await seedSeenBadges(page);
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
     await seedKidMode(page);
     await page.addInitScript(() => {
@@ -12148,61 +12239,11 @@ test.describe('My Trophies (T-PROG2)', () => {
     expect(copy.progress.badges['deep-diver'].unitOne).toBe('long story');
     expect(copy.progress.badges['deep-diver'].unitMany).toBe('long stories');
 
-    // T-KID2: a lone last badge keeps the normal width and centers in its
-    // row on phone (2 across) and tablet (4 across). Check the current count,
-    // one fewer (even rows), and one more (two badges on the last row).
-    const badgeRow = await dialog
-      .locator('.trophies__grid')
-      .evaluate((node) => {
-        const grid = node as HTMLElement;
-        const columns = getComputedStyle(grid)
-          .gridTemplateColumns.split(' ').length;
-        const measure = () => {
-          const items = Array.from(grid.children) as HTMLElement[];
-          const first = items[0];
-          const last = items[items.length - 1];
-          const gridBox = grid.getBoundingClientRect();
-          const lastBox = last.getBoundingClientRect();
-          const ys = items.map((item) =>
-            Math.round(item.getBoundingClientRect().y),
-          );
-          const maxY = Math.max(...ys);
-          return {
-            rowCount: ys.filter((y) => y === maxY).length,
-            firstWidth: first.getBoundingClientRect().width,
-            lastWidth: lastBox.width,
-            leftGap: lastBox.left - gridBox.left,
-            rightGap: gridBox.right - lastBox.right,
-          };
-        };
-        const current = measure();
-        const original = grid.lastElementChild as HTMLElement;
-        original.remove();
-        const even = measure();
-        const clone = original.cloneNode(true) as HTMLElement;
-        grid.append(original, clone);
-        const more = measure();
-        clone.remove();
-        return { columns, current, even, more };
-      });
-    expect(badgeRow.columns).toBe(
+    // T-KID2: a lone last badge keeps the normal width and centers in its row.
+    await expectBalancedLastRow(
+      dialog.locator('.trophies__grid'),
       testInfo.project.name === 'phone' ? 2 : 4,
     );
-    expect(badgeRow.current.rowCount).toBe(1);
-    expect(
-      Math.abs(badgeRow.current.lastWidth - badgeRow.current.firstWidth),
-    ).toBeLessThanOrEqual(1);
-    expect(
-      Math.abs(badgeRow.current.leftGap - badgeRow.current.rightGap),
-    ).toBeLessThanOrEqual(2);
-    expect(badgeRow.even.rowCount).toBeGreaterThan(1);
-    expect(
-      Math.abs(badgeRow.even.lastWidth - badgeRow.even.firstWidth),
-    ).toBeLessThanOrEqual(1);
-    expect(badgeRow.more.rowCount).toBeGreaterThan(1);
-    expect(
-      Math.abs(badgeRow.more.lastWidth - badgeRow.more.firstWidth),
-    ).toBeLessThanOrEqual(1);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -12424,6 +12465,7 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('header level refreshes when reading progress changes', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
     await seedTrophies(page);
     await page.goto('/');
@@ -12510,6 +12552,10 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('short trophy copy fits at 360x740 without cut off words', async ({
     page,
   }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     await seedKidMode(page);
     await seedTrophies(page);
     await page.setViewportSize({ width: 360, height: 740 });
@@ -12559,32 +12605,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     });
     expect(cutOff).toEqual([]);
     // T-KID2: at 360px a lone last badge keeps its normal width and centers.
-    const badgeRow = await panel.locator('.trophies__grid').evaluate((node) => {
-      const grid = node as HTMLElement;
-      const items = Array.from(grid.children) as HTMLElement[];
-      const first = items[0];
-      const last = items[items.length - 1];
-      const gridBox = grid.getBoundingClientRect();
-      const lastBox = last.getBoundingClientRect();
-      const ys = items.map((item) =>
-        Math.round(item.getBoundingClientRect().y),
-      );
-      const maxY = Math.max(...ys);
-      return {
-        rowCount: ys.filter((y) => y === maxY).length,
-        firstWidth: first.getBoundingClientRect().width,
-        lastWidth: lastBox.width,
-        leftGap: lastBox.left - gridBox.left,
-        rightGap: gridBox.right - lastBox.right,
-      };
-    });
-    expect(badgeRow.rowCount).toBe(1);
-    expect(
-      Math.abs(badgeRow.lastWidth - badgeRow.firstWidth),
-    ).toBeLessThanOrEqual(1);
-    expect(
-      Math.abs(badgeRow.leftGap - badgeRow.rightGap),
-    ).toBeLessThanOrEqual(2);
+    await expectBalancedLastRow(panel.locator('.trophies__grid'));
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
@@ -12597,6 +12618,7 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('My stamps card sits under the level card and opens the full stamps page', async ({
     page,
   }, testInfo) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
@@ -12728,6 +12750,7 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('My stamps card shows four newest stamps in one row with See all at the heading (T-POLISH25b)', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
     const readIds = [
       'blue-whale',
@@ -12818,6 +12841,7 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('every stamp opens its story, earned or not, and closes My Trophies', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await seedKidMode(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
@@ -12937,6 +12961,7 @@ test.describe('My Trophies (T-PROG2)', () => {
   test('My stamps loads first-shelf photos at once and later shelves as they scroll', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     const openShelves = SHELVES.filter((shelf) =>
       EXPLORE_CATEGORIES.includes(shelf.id),
     );
@@ -13070,6 +13095,10 @@ test.describe('WonderBook Days Old activity', () => {
   test('short Days Old copy fits at 360x740 without sideways scroll', async ({
     page,
   }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     const fixedToday = new Date(2026, 11, 16, 12, 0, 0);
     await seedKidMode(page);
     await page.clock.setFixedTime(fixedToday);
@@ -13966,6 +13995,26 @@ const SHELF_COLORS: Record<
     dark: 'rgb(15, 118, 110)',
     lip: 'rgb(17, 94, 89)',
   },
+  body: {
+    light: 'rgb(139, 92, 246)',
+    dark: 'rgb(109, 40, 217)',
+    lip: 'rgb(76, 29, 149)',
+  },
+  earth: {
+    light: 'rgb(132, 204, 22)',
+    dark: 'rgb(77, 124, 15)',
+    lip: 'rgb(54, 83, 20)',
+  },
+  machines: {
+    light: 'rgb(148, 163, 184)',
+    dark: 'rgb(71, 85, 105)',
+    lip: 'rgb(30, 41, 59)',
+  },
+  world: {
+    light: 'rgb(217, 70, 239)',
+    dark: 'rgb(162, 28, 175)',
+    lip: 'rgb(112, 26, 117)',
+  },
 };
 
 test.describe('Shelf colors come from the shelf list', () => {
@@ -13979,13 +14028,7 @@ test.describe('Shelf colors come from the shelf list', () => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
 
-    for (const category of [
-      'all',
-      'animals',
-      'space',
-      'history',
-      'dinosaurs',
-    ]) {
+    for (const category of ['all', ...EXPLORE_CATEGORIES]) {
       const tile = shelf.locator(
         `.shelf-cat[data-category="${category}"]`,
       );
@@ -14011,7 +14054,7 @@ test.describe('Shelf colors come from the shelf list', () => {
       );
     }
 
-    for (const category of ['animals', 'space', 'history', 'dinosaurs']) {
+    for (const category of EXPLORE_CATEGORIES) {
       const card = shelf
         .locator(`[data-article-card][data-category="${category}"]`)
         .first();

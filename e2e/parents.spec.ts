@@ -26,6 +26,7 @@ import {
   seedKidMode,
   showAllCards,
   unlockParents,
+  seedSeenBadges,
 } from './helpers';
 
 /** Story tiers above the bundled 60 wait until enough stories ship, and hidden shelves wait for 10 stories (T-SCALE4a, T-CU1). */
@@ -610,6 +611,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('setup PIN labels and messages fit and scroll at 360x740 with Extra large text (T-PIN1b)', async ({
     page,
   }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/?setup=1');
     await page.locator('.setup__size[data-size="xlarge"]').click();
@@ -2117,6 +2122,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('reading log uses one-count labels at 1 (T-POLISH18)', async ({
     page,
   }) => {
+    await seedSeenBadges(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
       window.localStorage.setItem(

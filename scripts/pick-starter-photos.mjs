@@ -884,7 +884,7 @@ const REVIEW_ONLY = process.argv.includes('--review-only');
  */
 // A medical drawing (My Body only) also needs `drawing: true`, and an alt and
 // caption that say `drawing`.
-const EXTRA_PICKS = {
+export const EXTRA_PICKS = {
   velociraptor: [
     {
       fileTitle: 'Fighting dinosaurs (2).jpg',

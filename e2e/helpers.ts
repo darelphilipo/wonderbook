@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
 import { STARTER_ARTICLES, type ExploreArticle } from '../src/content/explore';
+import { BADGE_IDS } from '../src/content/progress';
 import {
   mapStoryBody,
   type StoryBodySource,
@@ -222,4 +223,64 @@ export async function barsAreQuiet(page: Page): Promise<void> {
         wait();
       }),
   );
+}
+
+/**
+ * Marks every badge card as already seen, before the app opens. Use it in a
+ * test that starts with stories read, so a late card never covers a button.
+ * Badges a test saved itself are left alone.
+ */
+export async function seedSeenBadges(page: Page): Promise<void> {
+  await page.addInitScript((ids) => {
+    const key = 'wonderbook.badges.v1';
+    if (window.localStorage.getItem(key) !== null) return;
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({ version: 1, earned: {}, celebrated: ids }),
+    );
+  }, [...BADGE_IDS]);
+}
+
+/**
+ * T-KID2: every number of badges ends in a tidy row. Takes badges away one by
+ * one, so each possible last row is checked whatever number ships today, then
+ * puts them back.
+ */
+export async function expectBalancedLastRow(
+  grid: Locator,
+  expectedColumns?: number,
+): Promise<void> {
+  const { columns, rows } = await grid.evaluate((node) => {
+    const root = node as HTMLElement;
+    const all = Array.from(root.children) as HTMLElement[];
+    const columnCount =
+      getComputedStyle(root).gridTemplateColumns.split(' ').length;
+    const measured = [];
+    for (let gone = 0; gone < columnCount; gone += 1) {
+      if (gone > 0) all[all.length - gone].remove();
+      const items = Array.from(root.children) as HTMLElement[];
+      const boxes = items.map((item) => item.getBoundingClientRect());
+      const last = boxes[boxes.length - 1];
+      const box = root.getBoundingClientRect();
+      measured.push({
+        count: items.length,
+        inLastRow: boxes.filter((b) => Math.abs(b.y - last.y) < 2).length,
+        widthGap: Math.abs(last.width - boxes[0].width),
+        offCenter: Math.abs(last.left - box.left - (box.right - last.right)),
+      });
+    }
+    root.append(...all);
+    return { columns: columnCount, rows: measured };
+  });
+  expect(columns).toBeGreaterThan(1);
+  if (expectedColumns) expect(columns).toBe(expectedColumns);
+  expect(rows.some((row) => row.inLastRow === 1)).toBe(true);
+  for (const row of rows) {
+    const label = `${row.count} badges`;
+    expect(row.inLastRow, label).toBe(row.count % columns || columns);
+    expect(row.widthGap, label).toBeLessThanOrEqual(1);
+    if (row.inLastRow === 1) {
+      expect(row.offCenter, label).toBeLessThanOrEqual(2);
+    }
+  }
 }

@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inspectRejectReason } from './pick-starter-photos.mjs';
+import { EXTRA_PICKS, inspectRejectReason } from './pick-starter-photos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -102,11 +102,23 @@ const attribution = JSON.parse(
     'utf8',
   ),
 );
+const plainTitle = (title) =>
+  String(title || '')
+    .replace(/^File:/i, '')
+    .replace(/\.[a-z0-9]{3,4}$/i, '')
+    .replaceAll('_', ' ')
+    .trim()
+    .toLowerCase();
 const attributionFlagged = [];
 for (const record of attribution) {
   if (!record?.article || !record?.file) continue;
   const stem = path.basename(record.file);
   if (stem === `${record.article}.webp`) continue;
+  // Files named in EXTRA_PICKS were opened and picked by hand.
+  const byHand = (EXTRA_PICKS[record.article] || []).some(
+    (pick) => plainTitle(pick.fileTitle) === plainTitle(record.title),
+  );
+  if (byHand) continue;
   const reason = inspectRejectReason(
     metaFor(record.title || '', { description: '', categories: [] }),
     { id: '__existing_extra__', category: categoryById.get(record.article) || '' },
