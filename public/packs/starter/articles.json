@@ -1594,7 +1594,7 @@
       "facts": [
         "Fireflies are beetles, not flies.",
         "Baby fireflies glow to warn predators that they taste bad.",
-        "Adult fireflies flash their lights to find a mate."
+        "Some female fireflies copy another kind's flashes to trick males and eat them."
       ],
       "at_a_glance": [
         {
@@ -1648,7 +1648,7 @@
             "It is lost in the dark"
           ],
           "answer": 0,
-          "because": "Firefly larvae glow to warn predators that they taste bad."
+          "because": "Baby fireflies glow, and their light tells hungry animals they taste bad."
         }
       ],
       "size_it_up": "Firefly eggs hatch in three to four weeks, almost a whole month.",
@@ -1714,7 +1714,7 @@
       "body": "A jumping spider is a small spider with a big talent. It leaps through the air to catch insects. Some can jump as far as 16 centimeters. That is about the length of a pencil. They live on every continent except Antarctica, from forests to mountain slopes.\n\nJumping spiders have eight eyes. Two big eyes in front give them sharp sight. They can spot tiny insects, and some can see colors, including ultraviolet light. When it jumps, a jumping spider trails a thin silk line behind it. If the jump goes wrong, the spider can climb back up the line.\n\nJumping spiders are hunters. Most jumping spiders do not spin webs to catch food. They stalk insects and then pounce. Tiny sticky hairs on their feet help them walk up glass. At night they rest in silk tents. They only bite for food or to keep safe. A jumping spider that lands on your hand will not bite.",
       "scholarBody": "Jumping spiders are spiders in the family Salticidae. They form the largest family of spiders, with around 7,000 described species, or about 13% of all spider species. They have eight eyes, including two very large front-middle eyes that give them some of the best vision among arthropods. Their faces are roughly flat and face forward, which helps them judge the distance to prey before they leap.\n\nJumping spiders are active daytime hunters that use sight to stalk prey. Before many jumps, a spider attaches a silk dragline to the surface beneath it. This safety line helps it brake and steady itself, and lets it climb back if the jump fails. Their silk also forms small tents where they rest at night, molt, lay eggs and spend the winter. Jumping spiders can walk on glass because sticky hairs called scopulae on their feet grip smooth surfaces.\n\nOne of the most striking features of many jumping spiders is their courtship display. Males of species such as peacock spiders have brightly colored hairs and fringed legs. They wave and shake these parts in a visual dance to attract females. Some males also make buzzes or drumming sounds. Jumping spiders live in many habitats, from tropical forests to mountain slopes, and have been found as high as Mount Everest. Their fossil record is sparse: the oldest known jumping spider fossils come from Baltic amber dating to 54 to 42 million years ago.",
       "facts": [
-        "Jumping spiders have eight eyes.",
+        "Jumping spiders jump by raising the pressure of body fluid in their legs.",
         "Some jumping spiders can jump 16 centimeters.",
         "Jumping spiders live on every continent except Antarctica."
       ],
@@ -1750,7 +1750,7 @@
             "Eight eyes"
           ],
           "answer": 2,
-          "because": "Jumping spiders have eight eyes."
+          "because": "Two big eyes in front give them sharp sight."
         },
         {
           "prompt": "Why does a jumping spider trail a silk line when it jumps?",
@@ -1835,7 +1835,7 @@
       "scholarBody": "Saturn has the most complex ring system of any planet in the Solar System. The rings circle the planet in its equatorial plane and are made almost entirely of water ice, with a small amount of rocky material. The ring particles range from specks of dust to chunks as large as a house. From Earth, the rings are not visible to the naked eye, but a telescope shows them easily.\n\nGalileo Galilei first saw the rings in 1610, though he could not tell what they were and called them handles. Christiaan Huygens described a thin, flat ring in 1655. In 1675, Giovanni Domenico Cassini found that the ring was made of many smaller rings with gaps between them. The largest gap, the Cassini Division, is 4,800 km wide and separates the A Ring from the B Ring. James Clerk Maxwell showed in 1859 that the rings must be made of many small particles, each on its own orbit.\n\nThe rings lie between 6,630 km and 120,700 km above Saturn's equator, yet most are only about 10 m thick. Saturn's axial tilt is 26.7 degrees, so our view of the rings changes as the planet moves around the Sun. Data from the Cassini spacecraft suggest the rings formed within the last 100 million years. They are slowly losing material and may disappear in 300 million years.",
       "facts": [
         "The rings are made mostly of water ice.",
-        "The biggest gap in the rings is 4,800 kilometers wide.",
+        "Saturn is the only planet in our Solar System that would float in water.",
         "Saturn has seven named rings."
       ],
       "at_a_glance": [
@@ -1955,7 +1955,7 @@
       "facts": [
         "Apollo 11 landed on the Moon on July 20, 1969.",
         "The astronauts brought back 21.5 kilograms of Moon rock and dust.",
-        "About 600 million people watched the moonwalk on TV."
+        "Armstrong and Aldrin stayed on the Moon for more than 21 hours."
       ],
       "at_a_glance": [
         {
@@ -2074,8 +2074,8 @@
       "scholarBody": "Olympus Mons is a shield volcano on Mars. It is the tallest volcano on any planet we know. By the usual measure it stands about 27 km high, roughly three times the height of Mount Everest. The exact number depends on where scientists start measuring. Its base is about 600 km wide and covers roughly 300,000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
       "facts": [
         "Olympus Mons is 27 kilometers high.",
-        "It is about three times taller than Mount Everest.",
-        "It is the tallest volcano in the Solar System."
+        "Olympus Mons is a shield volcano, like the big volcanoes of Hawaii.",
+        "A steep cliff up to 8 kilometers tall runs around the edge of Olympus Mons."
       ],
       "at_a_glance": [
         {
@@ -2109,7 +2109,7 @@
             "On Earth"
           ],
           "answer": 0,
-          "because": "Olympus Mons is a volcano on Mars."
+          "because": "It is a giant volcano that is about 600 kilometers wide."
         },
         {
           "prompt": "How tall is Olympus Mons?",
@@ -2119,7 +2119,7 @@
             "About 72 kilometers"
           ],
           "answer": 1,
-          "because": "Olympus Mons is 27 kilometers high."
+          "because": "It is about three times taller than Mount Everest."
         },
         {
           "prompt": "What sits at the top of the volcano?",
@@ -2313,9 +2313,9 @@
       "body": "A solar eclipse happens when the Moon moves between Earth and the Sun. The Moon blocks the Sun's light. The sky can turn dark in the middle of the day. This only happens when the Sun, the Moon, and Earth line up. Then the Moon's shadow falls on Earth.\n\nThe Sun is about 400 times wider than the Moon. It is also about 400 times farther away. That is why the Sun and the Moon look about the same size in our sky. When they line up just right, the Moon covers the whole Sun. This is called a total eclipse.\n\nA total eclipse does not last long. The sky goes dark for a few minutes. Then the Sun comes back. You can see the Sun's glowing crown, called the corona. The Sun's bright surface is called the photosphere. Never look at the Sun without special eclipse glasses. Your eyes can be hurt even when the Sun looks dim.",
       "scholarBody": "A solar eclipse happens when the Moon passes between Earth and the Sun and hides the Sun from part of Earth. The Moon's orbit is tilted about 5 degrees to Earth's orbit, so its shadow usually misses our planet. Eclipses therefore happen only during eclipse seasons, about every six months. There are at least two and up to five solar eclipses each year, and no more than two of them can be total.\n\nThe Sun is about 400 times wider than the Moon and about 400 times farther away, so both look about the same size from Earth. When the Moon is near its closest point to Earth, it can cover the whole Sun. This makes a total eclipse, and the Sun's faint corona becomes visible. When the Moon is farther away, it looks smaller and leaves a bright ring of sunlight, called an annular eclipse.\n\nA total eclipse can last up to about 7 minutes at any one place, and the Moon's shadow races east at more than 1,700 km/h. Total eclipses happen somewhere on Earth about every 18 months, but the same spot may wait 360 to 410 years for another one. Never look at the Sun without a proper solar filter. Eclipse glasses are safe, but sunglasses are not.",
       "facts": [
-        "A solar eclipse happens when the Moon blocks the Sun.",
-        "The Sun is about 400 times wider than the Moon.",
-        "Never look at the Sun without eclipse glasses."
+        "There are at least two solar eclipses somewhere on Earth each year.",
+        "In an annular eclipse, the Sun looks like a bright ring of light.",
+        "The Moon's shadow races across Earth at over 1,700 kilometers per hour."
       ],
       "at_a_glance": [
         {
@@ -2437,9 +2437,9 @@
       "body": "The Great Red Spot is a giant storm in the clouds of Jupiter. The storm is red and orange, and it is wider than our whole Earth.\n\nThe storm spins and spins. Its winds blow at up to 496 kilometers per hour. That is much faster than a car on a highway. People first recorded the spot in 1831. Since then, scientists have watched it with big telescopes and space cameras.\n\nThe Great Red Spot is slowly getting smaller. In 2004 it was about half as long as it was a century before. Scientists do not know why. They also do not know why the spot is red. So they keep watching it to find out.",
       "scholarBody": "The Great Red Spot is a giant high-pressure storm in Jupiter's atmosphere and the largest of its kind in the Solar System. It sits about 22 degrees south of Jupiter's equator, and its winds reach up to 496 km/h. The storm spins counterclockwise, taking about 4.5 Earth days for one turn. Its cloud tops rise about 8 km above the clouds around it. The red color may come from a sunburn effect, where sunlight hits chemicals high in the clouds.\n\nThe spot is wider than Earth: in 2017 it measured 16,350 km across, about 1.3 times Earth's diameter. It can last so long because Jupiter has no solid ground to slow the winds down, so the storm keeps spinning year after year. Voyager 1 sent the first detailed picture in 1979 from 9,200,000 km away, and the Juno spacecraft flew over the storm in 2017.\n\nThe storm is shrinking. A century before 2004 it was about 40,000 km long, three times the diameter of Earth, and scientists expect it to become round by 2040. People first recorded the spot in 1831, and more than 60 observations were logged by 1879. A study in 2024 suggested that a spot seen from 1665 to 1713 was a different storm from the one we see now.",
       "facts": [
-        "The Great Red Spot is a giant storm on Jupiter.",
-        "Its winds blow at up to 496 kilometers per hour.",
-        "It is wider than our whole Earth."
+        "The Voyager 1 spacecraft took the first detailed photo of the Great Red Spot in 1979.",
+        "The storm's cloud tops rise about 8 kilometers above the clouds around it.",
+        "The Great Red Spot takes about 4.5 Earth days to spin around once."
       ],
       "at_a_glance": [
         {
@@ -2473,7 +2473,7 @@
             "Neptune"
           ],
           "answer": 1,
-          "because": "The Great Red Spot is a storm on Jupiter."
+          "because": "The Great Red Spot is a giant storm in the clouds of Jupiter."
         },
         {
           "prompt": "How fast can the winds in the Great Red Spot blow?",
@@ -2483,7 +2483,7 @@
             "Up to 496 kilometers per hour"
           ],
           "answer": 2,
-          "because": "Its winds reach up to 496 kilometers per hour."
+          "because": "Its winds are much faster than a car on a highway."
         },
         {
           "prompt": "What is happening to the Great Red Spot?",
@@ -2558,7 +2558,7 @@
       "body": "Neptune is the farthest planet from the Sun. It is a big blue world made of gas and ice. The planet is very cold on the outside. It is the fourth largest planet, and it has many moons. Neptune is 17 times heavier than Earth, and its winds are the fastest of any planet.\n\nDeep inside Neptune it is very hot and squashed. Scientists think methane there breaks up into tiny diamonds. The diamonds fall down like hailstones. This is called diamond rain.\n\nNo one has seen this rain yet. Scientists work it out from what they know about the planet. Only one spacecraft has visited Neptune. It was Voyager 2, and it flew past in 1989.",
       "scholarBody": "Neptune is the eighth and farthest planet from the Sun, and the fourth largest. It is an ice giant about 17 times the mass of Earth. Its blue color comes from a little methane in its atmosphere. Winds on Neptune reach up to 2,100 km/h, the fastest measured on any planet. Neptune takes 164 years to travel once around the Sun, at an average distance of about 4.5 billion km.\n\nAt a depth of about 7,000 km the pressure and heat may be great enough to break methane apart into diamond crystals. These would fall like hailstones toward the center. Scientists think the same diamond rain may fall on Jupiter, Saturn and Uranus. Experiments with high pressure hint that the top of Neptune's mantle could be an ocean of liquid carbon with solid diamonds floating in it.\n\nNeptune was the first planet found by mathematics. In 1846 astronomers used the odd orbit of Uranus to work out where an unseen planet must be, and it was found that same year. Voyager 2 flew past on 25 August 1989 and is still the only spacecraft to visit. Neptune's surface is about -201 degrees C, making it the coldest planet. Its largest moon, Triton, orbits the other way and is the coldest object measured so far, at -235 degrees C.",
       "facts": [
-        "Neptune is the farthest planet from the Sun.",
+        "Neptune's biggest moon, Triton, orbits the opposite way from other big moons.",
         "Scientists think diamonds rain deep inside Neptune.",
         "Voyager 2 is the only spacecraft to visit Neptune."
       ],
@@ -2678,9 +2678,9 @@
       "body": "Astronauts are people who travel into space. NASA astronauts train for about 20 months before they fly. They learn how to live and work together in a small space. In space they float, because gravity pulls them only a little.\n\nFood comes in small packs, about 830 grams for each meal. Water is limited, so astronauts use only a little. Some of them find it hard to sleep up there.\n\nAstronauts must stay healthy in space. Space travel can make bones and muscles weak. They also do science and take spacewalks outside their station. Alexei Leonov made the first spacewalk in 1965. The station is a big home where people stay and work for a long time.",
       "scholarBody": "Astronauts are trained by space agencies to fly in spacecraft. Space agencies select candidates from many different countries and a wide variety of professional jobs. NASA astronauts go through about 20 months of training, which includes practice in a huge water tank and flights in fast jet aircraft. Training may also include brief periods of weightlessness during special flights in an aircraft. They must learn how their spacecraft works and how the space station is laid out.\n\nFood and water are planned in detail on the space station. Each astronaut needs about 830 g of food per meal, including the packaging. Water is carefully limited, so the crew uses only a small amount each day. Being in space can also cause sleep problems and make bones and muscles weak.\n\nMedical teams watch the health of astronauts closely during every mission. As of 2026, 781 people have flown in space, and more than 290 have visited the space station. Alexei Leonov made the first spacewalk in 1965. Oleg Kononenko has spent more than 1,100 days in space, the longest total. Peggy Whitson holds the record for a woman, at 695 days. The youngest person to reach space was 18 years and 11 months old. Long trips in space can also cause eye problems, and doctors continue to study these health risks.",
       "facts": [
-        "NASA astronauts train for about 20 months before they fly.",
+        "Yuri Gagarin was the first person to go into space, in 1961.",
         "An astronaut needs about 830 grams of food for each meal.",
-        "Space travel can make bones and muscles weak."
+        "Trainee astronauts can float for a short time in a plane called the Vomit Comet."
       ],
       "at_a_glance": [
         {
@@ -2801,7 +2801,7 @@
       "facts": [
         "Halley's Comet comes back about every 75 years.",
         "Its nucleus is only about 15 kilometers long.",
-        "It will return in 2061."
+        "A spacecraft called Giotto flew close to Halley's Comet in 1986."
       ],
       "at_a_glance": [
         {
@@ -2835,7 +2835,7 @@
             "Gas only"
           ],
           "answer": 1,
-          "because": "Halley's Comet is a ball of ice and dust."
+          "because": "The ice is frozen water, and the dust is tiny grains."
         },
         {
           "prompt": "When will Halley's Comet come back?",

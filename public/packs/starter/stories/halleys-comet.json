@@ -10,7 +10,7 @@
   "facts": [
     "Halley's Comet comes back about every 75 years.",
     "Its nucleus is only about 15 kilometers long.",
-    "It will return in 2061."
+    "A spacecraft called Giotto flew close to Halley's Comet in 1986."
   ],
   "at_a_glance": [
     {
@@ -44,7 +44,7 @@
         "Gas only"
       ],
       "answer": 1,
-      "because": "Halley's Comet is a ball of ice and dust."
+      "because": "The ice is frozen water, and the dust is tiny grains."
     },
     {
       "prompt": "When will Halley's Comet come back?",

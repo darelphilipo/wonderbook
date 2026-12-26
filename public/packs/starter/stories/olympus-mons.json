@@ -9,8 +9,8 @@
   "scholarBody": "Olympus Mons is a shield volcano on Mars. It is the tallest volcano on any planet we know. By the usual measure it stands about 27 km high, roughly three times the height of Mount Everest. The exact number depends on where scientists start measuring. Its base is about 600 km wide and covers roughly 300,000 sq km, an area about the size of Italy. It is the youngest of the large volcanoes on Mars.\n\nShield volcanoes form from many runny lava flows that spread out in thin sheets. Because Mars has no moving tectonic plates, the crust stays over the same hotspot, so lava kept piling up in one place. The average slope is only 5%, and the volcano has an outer cliff up to 8 km tall. At the summit, six nested calderas form a dip 60 km by 80 km across and up to 3.2 km deep.\n\nOlympus Mons last erupted about 25 million years ago, though some lava flows on its northwest flank may be only 2 million years old. Astronomers suspected it was a mountain long before space probes arrived. In 1971, Mariner 9 reached Mars during a global dust storm, and the tops of the Tharsis volcanoes rose above the dust. Later missions confirmed that Olympus Mons is a volcano.",
   "facts": [
     "Olympus Mons is 27 kilometers high.",
-    "It is about three times taller than Mount Everest.",
-    "It is the tallest volcano in the Solar System."
+    "Olympus Mons is a shield volcano, like the big volcanoes of Hawaii.",
+    "A steep cliff up to 8 kilometers tall runs around the edge of Olympus Mons."
   ],
   "at_a_glance": [
     {
@@ -44,7 +44,7 @@
         "On Earth"
       ],
       "answer": 0,
-      "because": "Olympus Mons is a volcano on Mars."
+      "because": "It is a giant volcano that is about 600 kilometers wide."
     },
     {
       "prompt": "How tall is Olympus Mons?",
@@ -54,7 +54,7 @@
         "About 72 kilometers"
       ],
       "answer": 1,
-      "because": "Olympus Mons is 27 kilometers high."
+      "because": "It is about three times taller than Mount Everest."
     },
     {
       "prompt": "What sits at the top of the volcano?",

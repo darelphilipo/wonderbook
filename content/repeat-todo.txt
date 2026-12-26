@@ -1,13 +1,3 @@
-firefly-glow
-jumping-spider
-saturn-rings
-moon-footprints
-olympus-mons
-solar-eclipse
-jupiter-red-spot
-neptune-diamond-rain
-astronaut-life
-halleys-comet
 northern-lights
 black-holes
 voyager-1

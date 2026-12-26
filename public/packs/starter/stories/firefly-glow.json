@@ -10,7 +10,7 @@
   "facts": [
     "Fireflies are beetles, not flies.",
     "Baby fireflies glow to warn predators that they taste bad.",
-    "Adult fireflies flash their lights to find a mate."
+    "Some female fireflies copy another kind's flashes to trick males and eat them."
   ],
   "at_a_glance": [
     {
@@ -64,7 +64,7 @@
         "It is lost in the dark"
       ],
       "answer": 0,
-      "because": "Firefly larvae glow to warn predators that they taste bad."
+      "because": "Baby fireflies glow, and their light tells hungry animals they taste bad."
     }
   ],
   "size_it_up": "Firefly eggs hatch in three to four weeks, almost a whole month.",
