@@ -1,10 +1,7 @@
-import { ArrowRight, CheckCircle, Heart } from '@phosphor-icons/react';
-import { photoFocusStyle } from '../content/articleText';
-import { articleThumbSrc } from '../content/explore';
 import { trailReasonText, type TrailPick } from '../content/recommend';
-import { shelfColorStyle } from '../content/shelves';
 import { useScrollFade } from '../hooks/useScrollFade';
-import { copy, format } from '../i18n';
+import { copy } from '../i18n';
+import { StoryCard } from './StoryCard';
 
 type ExploreTrailProps = {
   isPhone: boolean;
@@ -57,91 +54,26 @@ export function ExploreTrail({
         {pickedForYou.map((pick) => {
           const article = pick.article;
           const reasonText = trailReasonText(pick.reason);
-          const saved = favorites.includes(article.id);
 
           return (
-            <li
+            <StoryCard
               key={article.id}
-              className="shelf-trail-card"
-              style={shelfColorStyle(article.category)}
-              data-trail-card={article.id}
-              data-category={article.category}
-            >
-              <button
-                type="button"
-                className="shelf-trail-card__open"
-                data-trail-open={article.id}
-                aria-haspopup="dialog"
-                onClick={(event) =>
-                  onOpen(article.id, reasonText, event.currentTarget)
-                }
-              >
-                <span className="shelf-trail-card__media">
-                  <img
-                    className="shelf-trail-card__photo"
-                    src={articleThumbSrc(article)}
-                    alt=""
-                    width="400"
-                    height="267"
-                    loading="lazy"
-                    decoding="async"
-                    style={photoFocusStyle(article)}
-                    data-trail-photo={article.id}
-                  />
-                  {readIds.includes(article.id) && (
-                    <span
-                      className="shelf-read-stamp"
-                      data-read-stamp={article.id}
-                      aria-hidden="true"
-                    >
-                      <CheckCircle weight="fill" focusable="false" />
-                      <span>{copy.explore.readStamp}</span>
-                    </span>
-                  )}
-                </span>
-                <span className="shelf-trail-card__badge">
-                  {copy.explore.categories[article.category]}
-                </span>
-                <span className="shelf-trail-card__title">
-                  {article.title}
-                </span>
-                <span className="shelf-trail-card__reason" data-trail-reason>
-                  {reasonText}
-                </span>
-                <span className="shelf-trail-card__more" aria-hidden="true">
-                  {copy.explore.openStory}
-                  <ArrowRight weight="bold" focusable="false" />
-                </span>
-                {readIds.includes(article.id) && (
-                  <span className="sr-only">
-                    {copy.explore.readStampSpoken}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost shelf-card__fav"
-                data-trail-favorite={article.id}
-                aria-pressed={saved}
-                aria-label={
-                  saved
-                    ? format(copy.explore.removeFavorite, {
-                        title: article.title,
-                      })
-                    : format(copy.explore.saveFavorite, {
-                        title: article.title,
-                      })
-                }
-                onClick={() => onToggleFavorite(article.id)}
-              >
-                <Heart
-                  weight={saved ? 'fill' : 'duotone'}
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              </button>
-            </li>
+              article={article}
+              prefix="shelf-trail-card"
+              lineClassName="shelf-trail-card__reason"
+              line={reasonText}
+              dataNames={{
+                card: 'data-trail-card',
+                open: 'data-trail-open',
+                photo: 'data-trail-photo',
+                favorite: 'data-trail-favorite',
+                line: { name: 'data-trail-reason', value: true },
+              }}
+              saved={favorites.includes(article.id)}
+              read={readIds.includes(article.id)}
+              onOpen={(tapped) => onOpen(article.id, reasonText, tapped)}
+              onToggleFavorite={() => onToggleFavorite(article.id)}
+            />
           );
         })}
       </ul>

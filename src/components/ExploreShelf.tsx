@@ -8,16 +8,9 @@ import {
   useRef,
   useState,
 } from 'react';
-import {
-  ArrowRight,
-  CheckCircle,
-  Heart,
-  Planet,
-} from '@phosphor-icons/react';
-import { photoFocusStyle } from '../content/articleText';
+import { ArrowRight, Planet } from '@phosphor-icons/react';
 import {
   STARTER_ARTICLES,
-  articleThumbSrc,
   filterArticleMatches,
   loadFavorites,
   loadReadIds,
@@ -54,6 +47,7 @@ import { ArticleReader, StoryHistoryStep } from './ArticleReader';
 import { ExploreControls } from './ExploreControls';
 import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
+import { StoryCard } from './StoryCard';
 import {
   EXPLORE_PAGE_SIZE,
   clearStoryAnchor,
@@ -699,103 +693,38 @@ export function ExploreShelf({
         <>
           <ul className="shelf__grid" ref={gridRef}>
             {shownResults.map((article) => (
-            <li
+            <StoryCard
               key={article.id}
-              className="shelf-card"
-              style={shelfColorStyle(article.category)}
-              data-article-card={article.id}
-              data-category={article.category}
-            >
-              <button
-                type="button"
-                className="shelf-card__open"
-                data-article-open={article.id}
-                aria-haspopup="dialog"
-                onClick={(event) =>
-                  showArticle(
-                    article.id,
-                    undefined,
-                    false,
-                    false,
-                    event.currentTarget,
-                  )
-                }
-              >
-                <span className="shelf-card__media">
-                  <img
-                    className="shelf-card__photo"
-                    src={articleThumbSrc(article)}
-                    alt=""
-                    width="400"
-                    height="267"
-                    loading="lazy"
-                    decoding="async"
-                    style={photoFocusStyle(article)}
-                    data-article-photo={article.id}
-                  />
-                  {readIds.includes(article.id) && (
-                    <span
-                      className="shelf-read-stamp"
-                      data-read-stamp={article.id}
-                      aria-hidden="true"
-                    >
-                      <CheckCircle weight="fill" focusable="false" />
-                      <span>{copy.explore.readStamp}</span>
-                    </span>
-                  )}
-                </span>
-                <span className="shelf-card__badge">
-                  {copy.explore.categories[article.category]}
-                </span>
-                <span className="shelf-card__title">{article.title}</span>
-                {matchLines?.[article.id] ? (
-                  <span
-                    className="shelf-card__hook"
-                    data-search-match={article.id}
-                  >
+              article={article}
+              prefix="shelf-card"
+              lineClassName="shelf-card__hook"
+              line={
+                matchLines?.[article.id] ? (
+                  <>
                     {matchLines[article.id].before}
                     <strong>{matchLines[article.id].match}</strong>
                     {matchLines[article.id].after}
-                  </span>
+                  </>
                 ) : (
-                  <span className="shelf-card__hook">{article.hook}</span>
-                )}
-                <span className="shelf-card__more" aria-hidden="true">
-                  {copy.explore.openStory}
-                  <ArrowRight weight="bold" focusable="false" />
-                </span>
-                {readIds.includes(article.id) && (
-                  <span className="sr-only">
-                    {copy.explore.readStampSpoken}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost shelf-card__fav"
-                data-favorite-toggle={article.id}
-                aria-pressed={favorites.includes(article.id)}
-                aria-label={
-                  favorites.includes(article.id)
-                    ? format(copy.explore.removeFavorite, {
-                        title: article.title,
-                      })
-                    : format(copy.explore.saveFavorite, {
-                        title: article.title,
-                      })
-                }
-                onClick={() => toggleFavorite(article.id)}
-              >
-                <Heart
-                  weight={
-                    favorites.includes(article.id) ? 'fill' : 'duotone'
-                  }
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              </button>
-            </li>
+                  article.hook
+                )
+              }
+              dataNames={{
+                card: 'data-article-card',
+                open: 'data-article-open',
+                photo: 'data-article-photo',
+                favorite: 'data-favorite-toggle',
+                line: matchLines?.[article.id]
+                  ? { name: 'data-search-match', value: article.id }
+                  : undefined,
+              }}
+              saved={favorites.includes(article.id)}
+              read={readIds.includes(article.id)}
+              onOpen={(tapped) =>
+                showArticle(article.id, undefined, false, false, tapped)
+              }
+              onToggleFavorite={() => toggleFavorite(article.id)}
+            />
             ))}
           </ul>
           {hasMoreResults && (

@@ -17,7 +17,7 @@
 - **Budget:** JS <=190 KB, CSS <=28 KB gzip; build rejects story body in JS
 
 ## Active Architecture & State Keys
-- **New look:** T-PREP1 done (edge/press tokens, e2e helpers); see `design/redesign/` and DESIGN_SYSTEM 0.
+- **New look:** T-PREP1/T-PREP2 done (edge/press tokens, shared `StoryCard`/`FavoriteButton`, e2e helpers); see `design/redesign/`.
 - **Styles:** per-feature; tokens (Space navy, edge/press, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
 - **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`; theme applied pre-render.
