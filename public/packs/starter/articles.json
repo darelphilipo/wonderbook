@@ -15416,6 +15416,358 @@
           "caption": "A Venus flytrap shows tiny trigger hairs"
         }
       ]
+    },
+    {
+      "id": "how-planes-fly",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "How Planes Fly",
+      "hook": "How can a giant metal airplane lift into the sky?",
+      "habitat": "High above the ground",
+      "photoAlt": "A silver passenger jet with red and blue stripes flies above fluffy white clouds",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Wings push air down",
+        "Thrust and steering",
+        "From gliders to jets"
+      ],
+      "body": "A plane is a machine that flies through the air. Its wings are fixed on both sides of the body. The wings have a curved top. When the plane moves forward, air flows over the wings. The wing turns the air down. The air pushes back up. This upward push is called lift.\n\nA plane also needs thrust to go forward. A propeller or a jet engine pushes air backward. That push moves the plane ahead. As the plane goes faster, the wings make more lift. Planes have a tail and small flaps to steer. Pilots move these parts to climb, turn, and land.\n\nLong ago, people watched birds and gliders for ideas. In 1903, the Wright brothers flew a plane with a motor. Later, jet engines made planes much faster. Today, airliners carry billions of passengers every year. Engineers test wing shapes in wind tunnels before a plane is built.",
+      "scholarBody": "A fixed-wing airplane flies because its wings push air down. As the plane moves forward, air flows over the curved wing and is turned downward behind it. The air pushes back up with a force called lift. The top of the wing also speeds up the air above it, which lowers the pressure there. The higher pressure below the wing helps push it upward. The wing is an airfoil, a shape copied from the way a bird's wing works.\n\nThrust moves the plane forward. A propeller spins blades to push air backward, while a jet engine takes in air, burns fuel, and shoots hot gas out the back. A turbofan engine also drives a large fan that moves extra air around the hot core. Jet engines work well at high speeds and high altitudes. Most airliners use turbofan engines because they are fuel efficient. Pilots steer with movable parts on the tail and wings. These parts tilt the plane up or down, left or right, so it can climb, turn, and land safely.\n\nPeople watched birds and flew gliders long before motors were strong enough. In 1903, Orville and Wilbur Wright made the first sustained, controlled powered flight in the Wright Flyer. Their plane used a small motor and two propellers. The first jet aircraft flew in 1939, and the de Havilland Comet became the first jet airliner in 1952. Later planes, such as the Boeing 707 and the Concorde, carried passengers faster and farther. Today, commercial aviation carries more than four billion passengers each year. Engineers still test new wing shapes in wind tunnels before building a plane.",
+      "facts": [
+        "The wing shape of an airplane is called an airfoil.",
+        "The first jet airliner, the de Havilland Comet, arrived in 1952.",
+        "Statistics show that riding in a plane is safer than driving in a car."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Upward push",
+          "value": "Lift from the wings"
+        },
+        {
+          "label": "Forward push",
+          "value": "Thrust from propellers or jets"
+        },
+        {
+          "label": "First motor flight",
+          "value": "1903"
+        },
+        {
+          "label": "First jet airliner",
+          "value": "1952"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Lift",
+          "meaning": "Lift is the upward push from air that holds a plane in the sky."
+        },
+        {
+          "word": "Thrust",
+          "meaning": "Thrust is the forward push from an engine or propeller."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What pushes a plane up into the air?",
+          "choices": [
+            "Its wings",
+            "Its wheels",
+            "Its tail"
+          ],
+          "answer": 0,
+          "because": "The wings turn air downward, and the air pushes back up as lift."
+        },
+        {
+          "prompt": "What does a jet engine push backward to make a plane go?",
+          "choices": [
+            "Small rocks",
+            "Fast air",
+            "Hot water"
+          ],
+          "answer": 1,
+          "because": "It takes in air and speeds it up, and that backward push makes thrust."
+        },
+        {
+          "prompt": "Who flew the first motor plane in 1903?",
+          "choices": [
+            "The Wright sisters",
+            "A team of pilots",
+            "The Wright brothers"
+          ],
+          "answer": 2,
+          "because": "Orville and Wilbur Wright built the Wright Flyer and flew it that year."
+        }
+      ],
+      "size_it_up": "More than four billion passengers fly on airliners in a single year.",
+      "weird_but_true": "Wings work by pushing air down, so the air pushes the whole plane back up.",
+      "related_ids": [
+        "wright-flyer",
+        "international-space-station",
+        "quetzalcoatlus"
+      ],
+      "tags": [
+        "flight",
+        "inventions",
+        "wings",
+        "speed",
+        "explorers"
+      ],
+      "search_words": [
+        "airplane",
+        "plane",
+        "wings",
+        "lift",
+        "thrust",
+        "jet",
+        "flight",
+        "flying"
+      ],
+      "more_photos": [
+        {
+          "file": "how-planes-fly-2.webp",
+          "alt": "A green biplane with a spinning propeller flies through a blue sky",
+          "caption": "A propeller plane climbs through the clouds"
+        },
+        {
+          "file": "how-planes-fly-3.webp",
+          "alt": "An old sepia photograph shows Otto Lilienthal hanging below his glider",
+          "caption": "Otto Lilienthal tests a glider long ago"
+        }
+      ]
+    },
+    {
+      "id": "rockets",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Rockets",
+      "hook": "How can a rocket fly through space with no air?",
+      "habitat": "From launch pads into outer space",
+      "photoAlt": "A white space shuttle climbs into a dark blue sky with bright flames behind it",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Push from hot gas",
+        "Fuel for the engine",
+        "From fireworks to space"
+      ],
+      "body": "A rocket is a tall machine that can fly without air around it. A jet engine needs air from the sky. A rocket carries its own fuel and oxygen in tanks. It burns them to make very hot gas.\n\nThe gas shoots out of a bell-shaped nozzle at the back. This fast stream pushes the rocket forward. The push is called thrust. Because the gas leaves one way, the rocket moves the other way. Rockets can lift off from Earth and travel into space.\n\nSome rockets carry satellites or people. Early rockets came from China and used gunpowder. People also launched small rockets for fun as fireworks. Engineers still build new rockets with stronger engines and bigger tanks.",
+      "scholarBody": "A rocket is a flying vehicle driven by a rocket engine. Unlike a jet engine, it carries all of its fuel and oxygen, so it does not need air from outside. Inside the engine, burning fuel makes hot gas. A shaped nozzle speeds that gas up and sends it out the back. By Newton's third law, the fast exhaust pushes the rocket forward with a force called thrust. That is why a rocket can work in the vacuum of space.\n\nRockets may use solid fuel or liquid fuel. Solid fuel is simple and can be stored for a long time. Big liquid engines burn fuel with oxygen to make a hotter fire and more thrust, but handling liquid fuel safely is hard and costly. Many launch vehicles use stages. A stage burns its fuel and then drops away, so the rest of the rocket does not have to carry its empty tanks. This is how rockets reach low Earth orbit, where they can travel at about 30,000 kilometers per hour.\n\nPeople in China made the first gunpowder rockets by the 13th century. For centuries, rockets were mostly used for fireworks and signals. In 1926, Robert Goddard launched the first liquid-fuel rocket. During the 20th century, rockets became the way to reach space. On April 12, 1961, Yuri Gagarin became the first person to fly into outer space. In July 1969, a huge Saturn V rocket sent Neil Armstrong and Edwin Aldrin toward the Moon. Today, rockets launch satellites and crews for space exploration.",
+      "facts": [
+        "The name rocket comes from an old Italian word for a thread spool.",
+        "Model rockets can be built from paper, wood, and plastic.",
+        "A spray of water on the launch pad helps quiet a rocket's loud roar."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Main push",
+          "value": "Thrust from hot exhaust"
+        },
+        {
+          "label": "Fuel types",
+          "value": "Solid or liquid fuel"
+        },
+        {
+          "label": "Speed in low orbit",
+          "value": "About 30,000 kilometers per hour"
+        },
+        {
+          "label": "First Moon landing",
+          "value": "Saturn V rocket in 1969"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Thrust",
+          "meaning": "Thrust is the forward push made by hot gas rushing out the back."
+        },
+        {
+          "word": "Nozzle",
+          "meaning": "A nozzle is the shaped opening that speeds up the hot gas."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does a rocket carry so it can burn fuel in space?",
+          "choices": [
+            "Air from clouds",
+            "Its own oxygen",
+            "Water from rain"
+          ],
+          "answer": 1,
+          "because": "A rocket brings its own oxygen along, so it can burn fuel where there is no air."
+        },
+        {
+          "prompt": "What pushes a rocket forward as hot gas rushes out?",
+          "choices": [
+            "A bell-shaped nozzle",
+            "A pair of wings",
+            "A heavy anchor"
+          ],
+          "answer": 0,
+          "because": "The shaped nozzle makes the gas speed up, and the fast stream pushes the rocket."
+        },
+        {
+          "prompt": "Which rocket carried the first astronauts to land on the Moon?",
+          "choices": [
+            "The R-7",
+            "The Soyuz",
+            "The Saturn V"
+          ],
+          "answer": 2,
+          "because": "The giant Saturn V launched Neil Armstrong and Edwin Aldrin toward the Moon in 1969."
+        }
+      ],
+      "size_it_up": "Some rockets zoom at about 30,000 kilometers per hour, far faster than a family car.",
+      "weird_but_true": "Tiny fireworks and giant space rockets both move by pushing hot gas out the back.",
+      "related_ids": [
+        "how-planes-fly",
+        "international-space-station",
+        "astronaut-life"
+      ],
+      "tags": [
+        "rockets",
+        "spacecraft",
+        "inventions",
+        "speed",
+        "explorers"
+      ],
+      "search_words": [
+        "rocket",
+        "rockets",
+        "space",
+        "thrust",
+        "fuel",
+        "engine",
+        "launch"
+      ],
+      "more_photos": [
+        {
+          "file": "rockets-2.webp",
+          "alt": "A silver rocket booster lowers itself with a bright flame above a floating platform",
+          "caption": "A rocket booster lands on a floating platform at sea"
+        }
+      ]
+    },
+    {
+      "id": "submarines",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Submarines",
+      "hook": "How can a heavy submarine dive deep under the sea?",
+      "habitat": "Under the surface of the ocean",
+      "photoAlt": "A white tourist submarine floats on deep blue water under a clear sky",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Diving and floating",
+        "Seeing under water",
+        "Peaceful ocean jobs"
+      ],
+      "body": "A submarine is a boat that can travel under water. It has a strong metal hull shaped like a long tube. To go down, the crew lets water into big tanks called ballast tanks. The extra water makes the boat heavy, so it sinks. To float up, air pushes the water out.\n\nSmall fins called diving planes help it steer up and down. A propeller at the back pushes it forward. A periscope is a tall tube that rises above the water so people inside can look around. Submarines also use sonar. Sonar sends out sound and listens for the echo to find things under the sea.\n\nSubmarines can do peaceful jobs too. Some carry tourists to see reefs and fish. Others help scientists study the ocean or fix cables. In 1960, a deep boat called Trieste took two people to the deepest part of the ocean. Today, small submarines and robots still explore the deep sea.",
+      "scholarBody": "A submarine is a watercraft that can travel under water. Sailors call it a boat rather than a ship, whatever its size. Most large submarines have a long cylindrical body with rounded ends. A tall structure called the sail holds the periscopes and masts. A propeller at the rear pushes the boat forward, and movable fins called diving planes help it turn and change depth.\n\nSubmarines dive by changing their buoyancy. They take water into main ballast tanks to become heavier than the water around them. To surface, they pump air into the tanks and push the water out. Smaller depth control tanks make fine changes. Diving planes create forces as the submarine moves forward, tilting the bow up or down. A periscope is a retractable tube with a prism that lets the crew see the surface while the hull stays hidden. Sonar works by sending out sound and listening for echoes. Sound travels much better in water than in air, so sonar can spot objects far away.\n\nSubmarines also do many civilian jobs. Tourist submarines carry visitors to see natural or artificial reefs. Others help scientists study the ocean, inspect undersea pipes, or repair cables. Deep-diving submersibles go much deeper than ordinary submarines. On January 23, 1960, the Trieste reached the Challenger Deep in the Mariana Trench with Jacques Piccard and Don Walsh aboard.",
+      "facts": [
+        "The word submarine means underwater.",
+        "The first known ballast tank for a submarine was built in 1747.",
+        "By 1997, there were 45 tourist submarines working around the world."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Hull shape",
+          "value": "Long metal tube"
+        },
+        {
+          "label": "Dive control",
+          "value": "Ballast tanks and diving planes"
+        },
+        {
+          "label": "Underwater tools",
+          "value": "Periscope and sonar"
+        },
+        {
+          "label": "Deepest dive",
+          "value": "Trieste in 1960"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ballast tank",
+          "meaning": "A ballast tank is a tank that takes in water or air to help a submarine dive or float back up."
+        },
+        {
+          "word": "Periscope",
+          "meaning": "A periscope is a tall tube that lets people see above the water from inside a submarine."
+        },
+        {
+          "word": "Sonar",
+          "meaning": "Sonar uses sound and echoes to find objects under the water."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What makes a submarine heavy enough to sink under water?",
+          "choices": [
+            "Air fills its tanks",
+            "Sand fills its tanks",
+            "Water fills its tanks"
+          ],
+          "answer": 2,
+          "because": "Water in the ballast tanks makes the boat heavier, so it sinks beneath the waves."
+        },
+        {
+          "prompt": "What does a periscope let the crew see?",
+          "choices": [
+            "The ocean floor",
+            "The water surface",
+            "The engine room"
+          ],
+          "answer": 1,
+          "because": "A periscope is a tall tube that reaches above the waves so the crew can look around."
+        },
+        {
+          "prompt": "Which special boat took two people to the deepest ocean spot?",
+          "choices": [
+            "The Trieste",
+            "The Nautilus",
+            "The Holland"
+          ],
+          "answer": 0,
+          "because": "The Trieste reached the Challenger Deep with Jacques Piccard and Don Walsh in 1960."
+        }
+      ],
+      "size_it_up": "The Trieste dived about 10,911 meters down, much deeper than a tall mountain.",
+      "weird_but_true": "Water carries sound very well, so a submarine can hear another ship far away.",
+      "related_ids": [
+        "rockets",
+        "mariana-trench",
+        "giant-squid"
+      ],
+      "tags": [
+        "underwater",
+        "ocean",
+        "explorers",
+        "inventions",
+        "record-breakers"
+      ],
+      "search_words": [
+        "submarine",
+        "submarines",
+        "diving",
+        "ballast",
+        "periscope",
+        "sonar",
+        "underwater",
+        "ocean"
+      ],
+      "more_photos": [
+        {
+          "file": "submarines-2.webp",
+          "alt": "People look out of big round windows inside a blue-lit tourist submarine",
+          "caption": "Inside a tourist submarine under the sea"
+        },
+        {
+          "file": "submarines-3.webp",
+          "alt": "An old black and white photo shows a man standing on an early submarine",
+          "caption": "A man stands on an early submarine"
+        }
+      ]
     }
   ]
 }

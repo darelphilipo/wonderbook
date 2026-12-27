@@ -3830,6 +3830,98 @@
         "enzymes",
         "chew"
       ]
+    },
+    {
+      "id": "how-planes-fly",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "How Planes Fly",
+      "hook": "How can a giant metal airplane lift into the sky?",
+      "photoAlt": "A silver passenger jet with red and blue stripes flies above fluffy white clouds",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "wright-flyer",
+        "international-space-station",
+        "quetzalcoatlus"
+      ],
+      "tags": [
+        "flight",
+        "inventions",
+        "wings",
+        "speed",
+        "explorers"
+      ],
+      "search_words": [
+        "airplane",
+        "plane",
+        "wings",
+        "lift",
+        "thrust",
+        "jet",
+        "flight",
+        "flying"
+      ]
+    },
+    {
+      "id": "rockets",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Rockets",
+      "hook": "How can a rocket fly through space with no air?",
+      "photoAlt": "A white space shuttle climbs into a dark blue sky with bright flames behind it",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "how-planes-fly",
+        "international-space-station",
+        "astronaut-life"
+      ],
+      "tags": [
+        "rockets",
+        "spacecraft",
+        "inventions",
+        "speed",
+        "explorers"
+      ],
+      "search_words": [
+        "rocket",
+        "rockets",
+        "space",
+        "thrust",
+        "fuel",
+        "engine",
+        "launch"
+      ]
+    },
+    {
+      "id": "submarines",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Submarines",
+      "hook": "How can a heavy submarine dive deep under the sea?",
+      "photoAlt": "A white tourist submarine floats on deep blue water under a clear sky",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "rockets",
+        "mariana-trench",
+        "giant-squid"
+      ],
+      "tags": [
+        "underwater",
+        "ocean",
+        "explorers",
+        "inventions",
+        "record-breakers"
+      ],
+      "search_words": [
+        "submarine",
+        "submarines",
+        "diving",
+        "ballast",
+        "periscope",
+        "sonar",
+        "underwater",
+        "ocean"
+      ]
     }
   ]
 }

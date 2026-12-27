@@ -1,0 +1,89 @@
+{
+  "habitat": "High above the ground",
+  "chunk_headings": [
+    "Wings push air down",
+    "Thrust and steering",
+    "From gliders to jets"
+  ],
+  "body": "A plane is a machine that flies through the air. Its wings are fixed on both sides of the body. The wings have a curved top. When the plane moves forward, air flows over the wings. The wing turns the air down. The air pushes back up. This upward push is called lift.\n\nA plane also needs thrust to go forward. A propeller or a jet engine pushes air backward. That push moves the plane ahead. As the plane goes faster, the wings make more lift. Planes have a tail and small flaps to steer. Pilots move these parts to climb, turn, and land.\n\nLong ago, people watched birds and gliders for ideas. In 1903, the Wright brothers flew a plane with a motor. Later, jet engines made planes much faster. Today, airliners carry billions of passengers every year. Engineers test wing shapes in wind tunnels before a plane is built.",
+  "scholarBody": "A fixed-wing airplane flies because its wings push air down. As the plane moves forward, air flows over the curved wing and is turned downward behind it. The air pushes back up with a force called lift. The top of the wing also speeds up the air above it, which lowers the pressure there. The higher pressure below the wing helps push it upward. The wing is an airfoil, a shape copied from the way a bird's wing works.\n\nThrust moves the plane forward. A propeller spins blades to push air backward, while a jet engine takes in air, burns fuel, and shoots hot gas out the back. A turbofan engine also drives a large fan that moves extra air around the hot core. Jet engines work well at high speeds and high altitudes. Most airliners use turbofan engines because they are fuel efficient. Pilots steer with movable parts on the tail and wings. These parts tilt the plane up or down, left or right, so it can climb, turn, and land safely.\n\nPeople watched birds and flew gliders long before motors were strong enough. In 1903, Orville and Wilbur Wright made the first sustained, controlled powered flight in the Wright Flyer. Their plane used a small motor and two propellers. The first jet aircraft flew in 1939, and the de Havilland Comet became the first jet airliner in 1952. Later planes, such as the Boeing 707 and the Concorde, carried passengers faster and farther. Today, commercial aviation carries more than four billion passengers each year. Engineers still test new wing shapes in wind tunnels before building a plane.",
+  "facts": [
+    "The wing shape of an airplane is called an airfoil.",
+    "The first jet airliner, the de Havilland Comet, arrived in 1952.",
+    "Statistics show that riding in a plane is safer than driving in a car."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Upward push",
+      "value": "Lift from the wings"
+    },
+    {
+      "label": "Forward push",
+      "value": "Thrust from propellers or jets"
+    },
+    {
+      "label": "First motor flight",
+      "value": "1903"
+    },
+    {
+      "label": "First jet airliner",
+      "value": "1952"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Lift",
+      "meaning": "Lift is the upward push from air that holds a plane in the sky."
+    },
+    {
+      "word": "Thrust",
+      "meaning": "Thrust is the forward push from an engine or propeller."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What pushes a plane up into the air?",
+      "choices": [
+        "Its wings",
+        "Its wheels",
+        "Its tail"
+      ],
+      "answer": 0,
+      "because": "The wings turn air downward, and the air pushes back up as lift."
+    },
+    {
+      "prompt": "What does a jet engine push backward to make a plane go?",
+      "choices": [
+        "Small rocks",
+        "Fast air",
+        "Hot water"
+      ],
+      "answer": 1,
+      "because": "It takes in air and speeds it up, and that backward push makes thrust."
+    },
+    {
+      "prompt": "Who flew the first motor plane in 1903?",
+      "choices": [
+        "The Wright sisters",
+        "A team of pilots",
+        "The Wright brothers"
+      ],
+      "answer": 2,
+      "because": "Orville and Wilbur Wright built the Wright Flyer and flew it that year."
+    }
+  ],
+  "size_it_up": "More than four billion passengers fly on airliners in a single year.",
+  "weird_but_true": "Wings work by pushing air down, so the air pushes the whole plane back up.",
+  "more_photos": [
+    {
+      "file": "how-planes-fly-2.webp",
+      "alt": "A green biplane with a spinning propeller flies through a blue sky",
+      "caption": "A propeller plane climbs through the clouds"
+    },
+    {
+      "file": "how-planes-fly-3.webp",
+      "alt": "An old sepia photograph shows Otto Lilienthal hanging below his glider",
+      "caption": "Otto Lilienthal tests a glider long ago"
+    }
+  ]
+}

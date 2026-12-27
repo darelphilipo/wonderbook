@@ -1,0 +1,93 @@
+{
+  "habitat": "Under the surface of the ocean",
+  "chunk_headings": [
+    "Diving and floating",
+    "Seeing under water",
+    "Peaceful ocean jobs"
+  ],
+  "body": "A submarine is a boat that can travel under water. It has a strong metal hull shaped like a long tube. To go down, the crew lets water into big tanks called ballast tanks. The extra water makes the boat heavy, so it sinks. To float up, air pushes the water out.\n\nSmall fins called diving planes help it steer up and down. A propeller at the back pushes it forward. A periscope is a tall tube that rises above the water so people inside can look around. Submarines also use sonar. Sonar sends out sound and listens for the echo to find things under the sea.\n\nSubmarines can do peaceful jobs too. Some carry tourists to see reefs and fish. Others help scientists study the ocean or fix cables. In 1960, a deep boat called Trieste took two people to the deepest part of the ocean. Today, small submarines and robots still explore the deep sea.",
+  "scholarBody": "A submarine is a watercraft that can travel under water. Sailors call it a boat rather than a ship, whatever its size. Most large submarines have a long cylindrical body with rounded ends. A tall structure called the sail holds the periscopes and masts. A propeller at the rear pushes the boat forward, and movable fins called diving planes help it turn and change depth.\n\nSubmarines dive by changing their buoyancy. They take water into main ballast tanks to become heavier than the water around them. To surface, they pump air into the tanks and push the water out. Smaller depth control tanks make fine changes. Diving planes create forces as the submarine moves forward, tilting the bow up or down. A periscope is a retractable tube with a prism that lets the crew see the surface while the hull stays hidden. Sonar works by sending out sound and listening for echoes. Sound travels much better in water than in air, so sonar can spot objects far away.\n\nSubmarines also do many civilian jobs. Tourist submarines carry visitors to see natural or artificial reefs. Others help scientists study the ocean, inspect undersea pipes, or repair cables. Deep-diving submersibles go much deeper than ordinary submarines. On January 23, 1960, the Trieste reached the Challenger Deep in the Mariana Trench with Jacques Piccard and Don Walsh aboard.",
+  "facts": [
+    "The word submarine means underwater.",
+    "The first known ballast tank for a submarine was built in 1747.",
+    "By 1997, there were 45 tourist submarines working around the world."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Hull shape",
+      "value": "Long metal tube"
+    },
+    {
+      "label": "Dive control",
+      "value": "Ballast tanks and diving planes"
+    },
+    {
+      "label": "Underwater tools",
+      "value": "Periscope and sonar"
+    },
+    {
+      "label": "Deepest dive",
+      "value": "Trieste in 1960"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Ballast tank",
+      "meaning": "A ballast tank is a tank that takes in water or air to help a submarine dive or float back up."
+    },
+    {
+      "word": "Periscope",
+      "meaning": "A periscope is a tall tube that lets people see above the water from inside a submarine."
+    },
+    {
+      "word": "Sonar",
+      "meaning": "Sonar uses sound and echoes to find objects under the water."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes a submarine heavy enough to sink under water?",
+      "choices": [
+        "Air fills its tanks",
+        "Sand fills its tanks",
+        "Water fills its tanks"
+      ],
+      "answer": 2,
+      "because": "Water in the ballast tanks makes the boat heavier, so it sinks beneath the waves."
+    },
+    {
+      "prompt": "What does a periscope let the crew see?",
+      "choices": [
+        "The ocean floor",
+        "The water surface",
+        "The engine room"
+      ],
+      "answer": 1,
+      "because": "A periscope is a tall tube that reaches above the waves so the crew can look around."
+    },
+    {
+      "prompt": "Which special boat took two people to the deepest ocean spot?",
+      "choices": [
+        "The Trieste",
+        "The Nautilus",
+        "The Holland"
+      ],
+      "answer": 0,
+      "because": "The Trieste reached the Challenger Deep with Jacques Piccard and Don Walsh in 1960."
+    }
+  ],
+  "size_it_up": "The Trieste dived about 10,911 meters down, much deeper than a tall mountain.",
+  "weird_but_true": "Water carries sound very well, so a submarine can hear another ship far away.",
+  "more_photos": [
+    {
+      "file": "submarines-2.webp",
+      "alt": "People look out of big round windows inside a blue-lit tourist submarine",
+      "caption": "Inside a tourist submarine under the sea"
+    },
+    {
+      "file": "submarines-3.webp",
+      "alt": "An old black and white photo shows a man standing on an early submarine",
+      "caption": "A man stands on an early submarine"
+    }
+  ]
+}

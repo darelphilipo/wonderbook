@@ -1,0 +1,84 @@
+{
+  "habitat": "From launch pads into outer space",
+  "chunk_headings": [
+    "Push from hot gas",
+    "Fuel for the engine",
+    "From fireworks to space"
+  ],
+  "body": "A rocket is a tall machine that can fly without air around it. A jet engine needs air from the sky. A rocket carries its own fuel and oxygen in tanks. It burns them to make very hot gas.\n\nThe gas shoots out of a bell-shaped nozzle at the back. This fast stream pushes the rocket forward. The push is called thrust. Because the gas leaves one way, the rocket moves the other way. Rockets can lift off from Earth and travel into space.\n\nSome rockets carry satellites or people. Early rockets came from China and used gunpowder. People also launched small rockets for fun as fireworks. Engineers still build new rockets with stronger engines and bigger tanks.",
+  "scholarBody": "A rocket is a flying vehicle driven by a rocket engine. Unlike a jet engine, it carries all of its fuel and oxygen, so it does not need air from outside. Inside the engine, burning fuel makes hot gas. A shaped nozzle speeds that gas up and sends it out the back. By Newton's third law, the fast exhaust pushes the rocket forward with a force called thrust. That is why a rocket can work in the vacuum of space.\n\nRockets may use solid fuel or liquid fuel. Solid fuel is simple and can be stored for a long time. Big liquid engines burn fuel with oxygen to make a hotter fire and more thrust, but handling liquid fuel safely is hard and costly. Many launch vehicles use stages. A stage burns its fuel and then drops away, so the rest of the rocket does not have to carry its empty tanks. This is how rockets reach low Earth orbit, where they can travel at about 30,000 kilometers per hour.\n\nPeople in China made the first gunpowder rockets by the 13th century. For centuries, rockets were mostly used for fireworks and signals. In 1926, Robert Goddard launched the first liquid-fuel rocket. During the 20th century, rockets became the way to reach space. On April 12, 1961, Yuri Gagarin became the first person to fly into outer space. In July 1969, a huge Saturn V rocket sent Neil Armstrong and Edwin Aldrin toward the Moon. Today, rockets launch satellites and crews for space exploration.",
+  "facts": [
+    "The name rocket comes from an old Italian word for a thread spool.",
+    "Model rockets can be built from paper, wood, and plastic.",
+    "A spray of water on the launch pad helps quiet a rocket's loud roar."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Main push",
+      "value": "Thrust from hot exhaust"
+    },
+    {
+      "label": "Fuel types",
+      "value": "Solid or liquid fuel"
+    },
+    {
+      "label": "Speed in low orbit",
+      "value": "About 30,000 kilometers per hour"
+    },
+    {
+      "label": "First Moon landing",
+      "value": "Saturn V rocket in 1969"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Thrust",
+      "meaning": "Thrust is the forward push made by hot gas rushing out the back."
+    },
+    {
+      "word": "Nozzle",
+      "meaning": "A nozzle is the shaped opening that speeds up the hot gas."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What does a rocket carry so it can burn fuel in space?",
+      "choices": [
+        "Air from clouds",
+        "Its own oxygen",
+        "Water from rain"
+      ],
+      "answer": 1,
+      "because": "A rocket brings its own oxygen along, so it can burn fuel where there is no air."
+    },
+    {
+      "prompt": "What pushes a rocket forward as hot gas rushes out?",
+      "choices": [
+        "A bell-shaped nozzle",
+        "A pair of wings",
+        "A heavy anchor"
+      ],
+      "answer": 0,
+      "because": "The shaped nozzle makes the gas speed up, and the fast stream pushes the rocket."
+    },
+    {
+      "prompt": "Which rocket carried the first astronauts to land on the Moon?",
+      "choices": [
+        "The R-7",
+        "The Soyuz",
+        "The Saturn V"
+      ],
+      "answer": 2,
+      "because": "The giant Saturn V launched Neil Armstrong and Edwin Aldrin toward the Moon in 1969."
+    }
+  ],
+  "size_it_up": "Some rockets zoom at about 30,000 kilometers per hour, far faster than a family car.",
+  "weird_but_true": "Tiny fireworks and giant space rockets both move by pushing hot gas out the back.",
+  "more_photos": [
+    {
+      "file": "rockets-2.webp",
+      "alt": "A silver rocket booster lowers itself with a bright flame above a floating platform",
+      "caption": "A rocket booster lands on a floating platform at sea"
+    }
+  ]
+}

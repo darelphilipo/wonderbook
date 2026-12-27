@@ -96,6 +96,9 @@ const PREFERRED_FILES = {
   'chicxulub-asteroid': 'Meteor Crater (153703723).jpeg',
   'giant-squid': 'Giant squid model, Muséum de Toulouse 02.jpg',
   'mars-rovers': "PIA24836 Perseverance's Selfie at Rochette.jpg",
+  'how-planes-fly': 'American Boeing 737-800 N923NN DCA VA1.jpg',
+  rockets: 'Atlantis taking off on STS-27.jpg',
+  submarines: 'AtlantisVIISubmarineClip3494.jpg',
   'microraptor': 'ROM green Microraptor gui model 3491.jpg',
   'voyager-1': 'Voyager.jpg',
   'pangolin': 'Philippine Pangolins by Gregg Yan.jpg',
@@ -952,6 +955,32 @@ export const EXTRA_PICKS = {
       fileTitle: '1903 Wright Flyer engine section.jpg',
       alt: 'A close look at the engine and chain drive of the Wright Flyer',
       caption: 'The engine that powered the first flight',
+    },
+  ],
+  'how-planes-fly': [
+    {
+      fileTitle: 'Antonov An-2 in Vitebsk.jpg',
+      alt: 'A green biplane with a spinning propeller flies through a blue sky',
+      caption: 'A propeller plane climbs through the clouds',
+    },
+    {
+      fileTitle: 'Otto Lilienthal gliding experiment ppmsca.02546.jpg',
+      alt: 'An old sepia photograph shows Otto Lilienthal hanging below his glider',
+      caption: 'Otto Lilienthal tests a glider long ago',
+    },
+  ],
+  submarines: [
+    {
+      fileTitle: 'AtlantisSubInterior3497.JPG',
+      alt: 'People look out of big round windows inside a blue-lit tourist submarine',
+      caption: 'Inside a tourist submarine under the sea',
+    },
+  ],
+  rockets: [
+    {
+      fileTitle: 'CRS-8 first stage landing (25787998624).jpg',
+      alt: 'A silver rocket booster lowers itself with a bright flame above a floating platform',
+      caption: 'A rocket booster lands on a floating platform at sea',
     },
   ],
   'knights-and-castles': [

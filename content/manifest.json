@@ -8,7 +8,8 @@
     "history",
     "dinosaurs",
     "body",
-    "earth"
+    "earth",
+    "machines"
   ],
   "tags": [
     "ocean",
@@ -3739,6 +3740,93 @@
         "teeth",
         "smell",
         "strange-bodies"
+      ]
+    },
+    {
+      "id": "how-planes-fly",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "How Planes Fly",
+      "en_wiki": "Airplane",
+      "simple_wiki": "Airplane",
+      "media_priority": [
+        "wikimedia",
+        "nasa"
+      ],
+      "media_query": "airliner in flight",
+      "has_existing_photo": false,
+      "related_ids": [
+        "wright-flyer",
+        "international-space-station",
+        "quetzalcoatlus"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on wings, lift and thrust with calm in-flight and runway photos. No crashes, war planes or brand logos as the subject.",
+      "tags": [
+        "flight",
+        "inventions",
+        "wings",
+        "speed",
+        "explorers"
+      ]
+    },
+    {
+      "id": "rockets",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Rockets",
+      "en_wiki": "Rocket",
+      "simple_wiki": "Rocket",
+      "media_priority": [
+        "wikimedia",
+        "nasa"
+      ],
+      "media_query": "rocket launch",
+      "has_existing_photo": false,
+      "related_ids": [
+        "how-planes-fly",
+        "international-space-station",
+        "astronaut-life"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how rockets push themselves with hot exhaust, carry their own fuel, and launch spacecraft and people to space. No weapons, explosions, war or accident imagery.",
+      "tags": [
+        "rockets",
+        "spacecraft",
+        "inventions",
+        "speed",
+        "explorers"
+      ]
+    },
+    {
+      "id": "submarines",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Submarines",
+      "en_wiki": "Submarine",
+      "simple_wiki": "Submarine",
+      "media_priority": [
+        "wikimedia",
+        "noaa"
+      ],
+      "media_query": "submarine surface sea",
+      "has_existing_photo": false,
+      "related_ids": [
+        "rockets",
+        "mariana-trench",
+        "giant-squid"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on buoyancy and ballast tanks, periscopes and sonar, and civilian science and tourism. No weapons, war stories or accidents.",
+      "tags": [
+        "underwater",
+        "ocean",
+        "explorers",
+        "inventions",
+        "record-breakers"
       ]
     }
   ],
