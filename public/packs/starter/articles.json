@@ -18209,6 +18209,122 @@
           "caption": "A bulb with a bayonet base and two metal pins"
         }
       ]
+    },
+    {
+      "id": "batteries",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Batteries",
+      "hook": "How does a battery hold electric power?",
+      "habitat": "Flashlights, phones, cars and big backup power stores",
+      "photoAlt": "A wooden frame holds a tall stack of metal disks in the first battery",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Power in a cell",
+        "Volta's first pile",
+        "Kinds and safety"
+      ],
+      "body": "A battery stores energy. It turns that energy into electric power. Inside each cell are two metal parts. A wet or soft layer sits between them. A wire joins the two ends. Then tiny electrons flow through the wire. This gives power to a flashlight or phone. A battery can be one cell or many cells.\n\nIn 1800, Alessandro Volta made the first battery. He stacked round disks of copper and zinc. Wet cloth or cardboard sat between the disks. His stack was called a voltaic pile. It made a steady flow of current. Before that, people could only make static electricity.\n\nSome batteries are used once and thrown away. Others can be recharged and used again. Small batteries keep their inside stuff in a paste. Never open a battery. Never put one in fire. Never try to charge a one-use battery. Ask an adult to recycle old batteries.",
+      "scholarBody": "A battery changes chemical energy into electrical energy. Inside each cell are two electrodes. They are called the anode and the cathode. An electrolyte sits between them. It may be a liquid, a paste, or a gel. At the anode, a chemical reaction releases electrons. A wire connects the two terminals. Electrons travel through the wire toward the cathode. This flow is an electric current. A battery does not store electricity on its own. The energy is held in the chemicals until the reaction starts.\n\nAlessandro Volta built the first battery in 1800. He stacked copper and zinc disks. Cloth or cardboard soaked in salt water sat between them. Each cell in his voltaic pile made a small voltage. Joining cells in series added their voltages together. Volta's pile gave the first steady electric current. It also helped Humphry Davy isolate new chemical elements. Earlier, Luigi Galvani saw that two different metals made a frog's leg twitch. Volta said the electricity came from the metals and the wet material between them.\n\nModern batteries come in two main groups. Primary batteries are used once. Their chemical reactions are hard to undo. Secondary batteries are rechargeable. Running electric current backward can restore their chemicals. Their capacity still drops over many cycles. Alkaline cells make about 1.5 volts. Lithium cells can make 3 volts or more. Large batteries may hold liquid acid. They can make hydrogen gas when overcharged. Keep them safe and never open them. Some batteries hold harmful chemicals that need careful recycling. A short circuit or too much heat can cause a fire or an explosion.",
+      "facts": [
+        "Charging a one-use battery can make harmful material leak out.",
+        "Two 6-volt batteries joined in series make 12 volts.",
+        "In 1802, Vasily Petrov used voltaic piles to study electric arcs."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First battery",
+          "value": "1800"
+        },
+        {
+          "label": "AA battery",
+          "value": "About 1.5 volts"
+        },
+        {
+          "label": "Car battery peak",
+          "value": "450 amperes"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Voltaic pile",
+          "meaning": "A voltaic pile is a stack of metal disks that made the first steady electric current."
+        },
+        {
+          "word": "Electrons",
+          "meaning": "Electrons are tiny bits of matter that carry electric charge."
+        },
+        {
+          "word": "Electrolyte",
+          "meaning": "An electrolyte is the wet or pasty material inside a battery that lets charged bits move."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What happens when a wire joins the two ends of a battery?",
+          "choices": [
+            "Electrons flow through the wire",
+            "Water freezes inside the cell",
+            "The metal turns into glass"
+          ],
+          "answer": 0,
+          "because": "The wire gives the electrons a path to move from one end to the other, which makes an electric current."
+        },
+        {
+          "prompt": "What did Alessandro Volta stack to make the first battery?",
+          "choices": [
+            "Flat sheets of glass and wood",
+            "Round disks of copper and zinc",
+            "Thin wires of iron and gold"
+          ],
+          "answer": 1,
+          "because": "Volta put wet cloth or cardboard between the metal disks so a steady current could flow."
+        },
+        {
+          "prompt": "Why should you never charge a one-use battery?",
+          "choices": [
+            "The battery will grow larger",
+            "The battery will turn to ice",
+            "Harmful material may leak out"
+          ],
+          "answer": 2,
+          "because": "The chemicals inside are not made to be reversed, so charging it can damage the battery and release dangerous substances."
+        }
+      ],
+      "size_it_up": "In 2024, a test car battery charged from 10% to 80% in five minutes.",
+      "weird_but_true": "The Oxford Electric Bell has been ringing since 1840 on its original pair of batteries.",
+      "related_ids": [
+        "light-bulbs",
+        "lightning",
+        "submarines"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "battery",
+        "batteries",
+        "voltaic pile",
+        "volta",
+        "rechargeable",
+        "electricity",
+        "aa battery",
+        "power cell"
+      ],
+      "more_photos": [
+        {
+          "file": "batteries-2.webp",
+          "alt": "Six AA batteries sit in a black holder with red and black wires",
+          "caption": "A battery holder joins six AA cells together"
+        },
+        {
+          "file": "batteries-3.webp",
+          "alt": "Four AA batteries in different colors lie on a white surface",
+          "caption": "AA batteries are a common size for small devices"
+        }
+      ]
     }
   ]
 }

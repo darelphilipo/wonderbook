@@ -4533,6 +4533,35 @@
         "led bulb",
         "electric light"
       ]
+    },
+    {
+      "id": "batteries",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Batteries",
+      "hook": "How does a battery hold electric power?",
+      "photoAlt": "A wooden frame holds a tall stack of metal disks in the first battery",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "light-bulbs",
+        "lightning",
+        "submarines"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "battery",
+        "batteries",
+        "voltaic pile",
+        "volta",
+        "rechargeable",
+        "electricity",
+        "aa battery",
+        "power cell"
+      ]
     }
   ]
 }

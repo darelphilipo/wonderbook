@@ -166,6 +166,7 @@ const PREFERRED_FILES = {
   earmuffs: 'Velvet mink earmuffs (1).jpg',
   trampoline: 'Trampoline with enclosure.jpg',
   'light-bulbs': 'Carbonfilament.jpg',
+  batteries: 'Pila di Volta.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2535,6 +2536,18 @@ export const EXTRA_PICKS = {
       fileTitle: 'Light bulb with bayonet base.JPG',
       alt: 'A frosted white light bulb shows two metal pins on its base',
       caption: 'A bulb with a bayonet base and two metal pins',
+    },
+  ],
+  batteries: [
+    {
+      fileTitle: '6x AA battery holder with DC plug.jpg',
+      alt: 'Six AA batteries sit in a black holder with red and black wires',
+      caption: 'A battery holder joins six AA cells together',
+    },
+    {
+      fileTitle: 'AA batteries.JPG',
+      alt: 'Four AA batteries in different colors lie on a white surface',
+      caption: 'AA batteries are a common size for small devices',
     },
   ],
 };

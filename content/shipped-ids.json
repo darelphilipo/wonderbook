@@ -1,6 +1,4 @@
 {
-  "schema_version": 1,
-  "note": "Every story id ever shipped. Saved kid progress is keyed by id, so append new ids only and never edit or remove an old one.",
   "ids": [
     "blue-whale",
     "emperor-penguin",
@@ -153,6 +151,7 @@
     "braille",
     "earmuffs",
     "trampoline",
-    "light-bulbs"
+    "light-bulbs",
+    "batteries"
   ]
 }

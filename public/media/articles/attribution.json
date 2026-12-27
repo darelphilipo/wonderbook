@@ -4921,5 +4921,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Light_bulb_with_bayonet_base.JPG",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/batteries.webp",
+    "article": "batteries",
+    "title": "Pila di Volta.jpg",
+    "author": "Luigi Chiesa",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pila_di_Volta.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/batteries-2.webp",
+    "article": "batteries",
+    "title": "6x AA battery holder with DC plug.jpg",
+    "author": "Limor from New York CIty, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:6x_AA_battery_holder_with_DC_plug.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/batteries-3.webp",
+    "article": "batteries",
+    "title": "AA batteries.JPG",
+    "author": "Dmitry G",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AA_batteries.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

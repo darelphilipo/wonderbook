@@ -4386,6 +4386,32 @@
         "glow-and-light",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "batteries",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Batteries",
+      "en_wiki": "Electric battery",
+      "simple_wiki": "Battery",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "voltaic pile battery",
+      "has_existing_photo": false,
+      "related_ids": [
+        "light-bulbs",
+        "lightning",
+        "submarines"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how a battery turns chemical energy into electricity, Alessandro Volta's voltaic pile in 1800, single-use and rechargeable batteries, and simple battery safety such as never opening, burning or swallowing a battery.",
+      "tags": [
+        "inventions",
+        "homes",
+        "tiny-wonders"
+      ]
     }
   ],
   "planned_expansion_packs": [
