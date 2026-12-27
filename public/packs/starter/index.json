@@ -5880,6 +5880,35 @@
       ],
       "photoAlt": "Three small budgies with yellow, blue, and green feathers perch together",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "kids-day-celebrations",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Kids' Day Celebrations",
+      "hook": "How do kids celebrate their own special day?",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-turkey",
+        "samurai-armor"
+      ],
+      "tags": [
+        "homes",
+        "food",
+        "colors"
+      ],
+      "search_words": [
+        "children day",
+        "kids day",
+        "koinobori",
+        "carp streamer",
+        "japan",
+        "childrens",
+        "world children",
+        "turkey"
+      ],
+      "photoAlt": "Four colorful carp streamers hang on tall poles against a clear blue sky",
+      "photoFocus": "50% 50%"
     }
   ]
 }

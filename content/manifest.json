@@ -5606,6 +5606,32 @@
         "homes",
         "farming"
       ]
+    },
+    {
+      "id": "kids-day-celebrations",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Kids' Day Celebrations",
+      "en_wiki": "Children's Day",
+      "simple_wiki": "Children's Day",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "koinobori carp streamers",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-turkey",
+        "samurai-armor"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe kids' day celebrations around the world from the cached sources: Japan's Children's Day on May 5 with koinobori carp streamers, samurai dolls and kashiwa mochi, World Children's Day on November 20, India's November 14 day honoring Jawaharlal Nehru, Mexico's April 30 games and pinatas, and Turkey's April 23 festival that invites kids from other countries.",
+      "tags": [
+        "homes",
+        "food",
+        "colors"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -1,0 +1,93 @@
+{
+  "habitat": "Schools, homes, and parks around the world",
+  "chunk_headings": [
+    "A day for kids",
+    "If you were a kid in Japan",
+    "Games and treats"
+  ],
+  "body": "Many countries have a special day to celebrate kids. People call it Children's Day. The date changes from place to place. World Children's Day is on November 20. In India, Children's Day is on November 14. It honors India's first prime minister, Jawaharlal Nehru.\n\nIf you were a kid in Japan, Children's Day is on May 5. Families fly koinobori, or carp streamers. These are fish-shaped windsocks that flap in the wind. A black carp is for the father and a red carp is for the mother. Smaller carp are for each child. Families also eat kashiwa mochi and chimaki.\n\nOn this day, kids play games and share food. In Mexico, Children's Day is on April 30. Schools plan games, music, and pinatas. In Turkey, April 23 is a big festival for kids. Children from many countries visit to join the fun. Kids also spend time with family and friends.",
+  "scholarBody": "Children's Day is a holiday that honors children and celebrates their happiness and rights. Its date and customs vary around the world. International Children's Day was first proclaimed in Geneva in 1925. Since 1950, many countries have celebrated it on June 1. World Children's Day falls on November 20. The United Nations chose that date because the Declaration of the Rights of the Child was adopted on November 20, 1959. In India, Children's Day is celebrated on November 14, the birthday of Jawaharlal Nehru, the country's first prime minister.\n\nIf you were a kid in Japan, you would celebrate Children's Day on May 5. It is a national holiday and the final celebration of Golden Week. Families fly koinobori, carp-shaped windsocks made from paper, cloth, or fabric. Historically, a black carp stood for the father and a red carp for the eldest son. Today, the biggest black carp often stands for the father, a red or pink carp for the mother, and smaller carp for each child. The streamers recall an old Chinese legend about a carp that swam upstream a waterfall and became a dragon. Families may also display miniature armor and helmets called kabuto. On this day, many families eat kashiwa mochi, sticky rice cakes wrapped in oak leaves, and chimaki, sweet rice wrapped in a leaf.\n\nAround the world, kids celebrate with games, food, and family time. In Mexico, Children's Day is on April 30. Schools often plan games, music, and pinatas. In Turkey, April 23 is both a national holiday and Children's Day. Since 1979, children from other countries have been invited to take part in festivals and stay with Turkish families. In China, schools hold performances or free movies on June 1. No matter the date, the day is meant to make children feel valued.",
+  "facts": [
+    "Children's Day in Japan is the last day of Golden Week, a long spring break.",
+    "In 1932, a famous Children's Day song was published in Japan for families to sing.",
+    "In Thailand, children can enter zoos or ride buses for free on Children's Day."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Japan",
+      "value": "May 5"
+    },
+    {
+      "label": "World Children's Day",
+      "value": "November 20"
+    },
+    {
+      "label": "India",
+      "value": "November 14"
+    },
+    {
+      "label": "Turkey",
+      "value": "April 23"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Koinobori",
+      "meaning": "Koinobori are carp-shaped streamers that families in Japan fly for Children's Day."
+    },
+    {
+      "word": "Kashiwa mochi",
+      "meaning": "Kashiwa mochi are sticky rice cakes wrapped in oak leaves for Children's Day."
+    },
+    {
+      "word": "Chimaki",
+      "meaning": "Chimaki is a sweet rice treat wrapped in a leaf that families eat on Children's Day."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "When is Children's Day in Japan?",
+      "choices": [
+        "June 1",
+        "May 5",
+        "November 20"
+      ],
+      "answer": 1,
+      "because": "It is the last day of Golden Week, a long spring break in Japan."
+    },
+    {
+      "prompt": "What do Japanese families fly for Children's Day?",
+      "choices": [
+        "Carp streamers",
+        "Paper lanterns",
+        "Kite strings"
+      ],
+      "answer": 0,
+      "because": "The fish-shaped windsocks catch the wind and look like swimming fish."
+    },
+    {
+      "prompt": "Which country celebrates Children's Day on November 14?",
+      "choices": [
+        "Mexico",
+        "Turkey",
+        "India"
+      ],
+      "answer": 2,
+      "because": "India honors Jawaharlal Nehru, its first prime minister, on this day."
+    }
+  ],
+  "size_it_up": "A giant carp streamer in Japan reached 100 meters, about as long as 8 school buses parked in a row.",
+  "weird_but_true": "In Japan, some families take a warm bath with floating iris flowers on Children's Day.",
+  "more_photos": [
+    {
+      "file": "kids-day-celebrations-2.webp",
+      "alt": "Two white rice cakes wrapped in leaves sit on a blue striped plate",
+      "caption": "Kashiwa mochi with red bean filling"
+    },
+    {
+      "file": "kids-day-celebrations-3.webp",
+      "alt": "Samurai dolls and miniature armor stand in front of a painted screen",
+      "caption": "Samurai dolls displayed for Children's Day"
+    }
+  ]
+}

@@ -138,6 +138,7 @@ const PREFERRED_FILES = {
   'money-around-the-world': 'Frankfurt, Geldmuseum, Rai stone.jpg',
   'breakfasts-around-the-world': 'Waffles with Strawberries.jpg',
   'pets-around-the-world': 'Melopsittacus undulatus - English Budgie and American Parakeets.jpg',
+  'kids-day-celebrations': '150425 Koinobori Chizu Tottori pref Japan01bs.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -1172,6 +1173,18 @@ export const EXTRA_PICKS = {
       fileTitle: 'Black Labrador Retriever - Male IMG 3323 (cropped).jpg',
       alt: 'A black Labrador Retriever stands in grass and looks to the side',
       caption: 'A black Labrador Retriever, a pet dog',
+    },
+  ],
+  'kids-day-celebrations': [
+    {
+      fileTitle: 'Kashiwa-mochi 001.jpg',
+      alt: 'Two white rice cakes wrapped in leaves sit on a blue striped plate',
+      caption: 'Kashiwa mochi with red bean filling',
+    },
+    {
+      fileTitle: "Children's Festival Dolls.jpg",
+      alt: 'Samurai dolls and miniature armor stand in front of a painted screen',
+      caption: 'Samurai dolls displayed for Children\'s Day',
     },
   ],
   'breakfasts-around-the-world': [

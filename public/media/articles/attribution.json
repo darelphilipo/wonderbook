@@ -6406,5 +6406,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Black_Labrador_Retriever_-_Male_IMG_3323_(cropped).jpg",
     "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-day-celebrations.webp",
+    "article": "kids-day-celebrations",
+    "title": "150425 Koinobori Chizu Tottori pref Japan01bs.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:150425_Koinobori_Chizu_Tottori_pref_Japan01bs.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-day-celebrations-2.webp",
+    "article": "kids-day-celebrations",
+    "title": "Kashiwa-mochi 001.jpg",
+    "author": "Ocdp",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashiwa-mochi_001.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-day-celebrations-3.webp",
+    "article": "kids-day-celebrations",
+    "title": "Children's Festival Dolls.jpg",
+    "author": "東京国立博物館",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Children%27s_Festival_Dolls.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
