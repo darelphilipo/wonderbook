@@ -1,0 +1,93 @@
+{
+  "habitat": "The world's largest island in the Arctic",
+  "chunk_headings": [
+    "A giant icy island",
+    "If you were a kid in Greenland",
+    "Soup, berries and fun"
+  ],
+  "body": "Greenland is the biggest island in the world. It is a self-governing part of Denmark. Most of the island is covered by a thick sheet of ice. People live on the coast, where there are mountains and fjords. The capital city is Nuuk. About 50,000 people live in Greenland.\n\nIf you were a kid in Greenland, you would start school at age 6. Primary school lasts ten years. You would learn Greenlandic, Danish and English. Danish starts in first grade, and English starts in the first year too. After primary school, kids can go to more school or learn a job. Some study in Denmark.\n\nFamilies eat a lot of fish and meat. A favorite is suaasat, a warm soup made with seal or seabirds. Kids snack on dried fish called ammassat. In autumn, families pick blueberries and crowberries. When summer comes, many meals are eaten outdoors. Some kids watch dog-sled races, and many learn to kayak.",
+  "scholarBody": "Greenland is the world's largest island and a self-governing territory of the kingdom of Denmark. It lies between the Arctic and Atlantic oceans, near Iceland to the east and Canada to the west. Geographically, it is part of North America. Its culture is closely tied to Denmark. About 50,000 people live on the coast, mostly in the south, because the interior is covered by a huge ice sheet. The capital is Nuuk. Greenland has no forests, only a few dwarf trees in the south. The island is the least densely populated country in the world.\n\nChildren in Greenland must attend school from age 6 to 16. Primary school lasts ten years and is compulsory. Danish is taught as a second language from the first grade, and English is introduced in the first year. After primary school, students may choose a gymnasium or a vocational education. Some continue their studies in Denmark. There they have the same rights as Danish citizens. Others stay and attend the University of Greenland in Nuuk.\n\nGreenlandic cuisine has long relied on meat and fish from the sea and land. The national dish is suaasat, a soup often made with seal, whale, reindeer or seabirds, thickened with rice or barley. Families also eat dried capelin called ammassat and mattak, the raw hide of narwhal or white whale. Crowberries and blueberries are picked in autumn and used in cakes and desserts. In summer, meals are often eaten outdoors. Hunting remains an important part of Inuit culture, and many families still take part in annual dog-sled races.",
+  "facts": [
+    "Greenland is the least densely populated country in the world.",
+    "Gunnbjorn Fjeld is the tallest mountain in Greenland.",
+    "The ice sheet may hide three separate islands joined by glaciers."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Nuuk"
+    },
+    {
+      "label": "Population",
+      "value": "50,000"
+    },
+    {
+      "label": "Language",
+      "value": "Greenlandic"
+    },
+    {
+      "label": "Popular dish",
+      "value": "Suaasat"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Suaasat",
+      "meaning": "Suaasat is a traditional Greenlandic soup often made with seal or seabirds."
+    },
+    {
+      "word": "Ammassat",
+      "meaning": "Ammassat is a small dried fish that kids eat as a snack in Greenland."
+    },
+    {
+      "word": "Greenlandic",
+      "meaning": "Greenlandic is the language most people speak in Greenland."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which city is the capital of Greenland?",
+      "choices": [
+        "Nuuk",
+        "Ilulissat",
+        "Qaqortoq"
+      ],
+      "answer": 0,
+      "because": "Many towns sit on the coast, but Nuuk is the center of government."
+    },
+    {
+      "prompt": "At what age do kids in Greenland start primary school?",
+      "choices": [
+        "Four years old",
+        "Six years old",
+        "Ten years old"
+      ],
+      "answer": 1,
+      "because": "Primary school lasts ten years, so most children finish at age 16."
+    },
+    {
+      "prompt": "Which dish is a warm soup that people in Greenland eat?",
+      "choices": [
+        "Ammassat",
+        "Mattak",
+        "Suaasat"
+      ],
+      "answer": 2,
+      "because": "It is often thickened with rice or barley and can be made with seal or seabirds."
+    }
+  ],
+  "size_it_up": "Only 50,000 people live in Greenland, fewer than in many single cities.",
+  "weird_but_true": "One Greenland village, Siorapaluk, sits only 1,360 kilometers from the North Pole.",
+  "more_photos": [
+    {
+      "file": "kids-life-greenland-2.webp",
+      "alt": "A pile of dried silver fish lies on a black plate beside crispy snacks",
+      "caption": "Dried capelin, called ammassat"
+    },
+    {
+      "file": "kids-life-greenland-3.webp",
+      "alt": "A steep rocky mountain rises above blue-green water with a glacier behind",
+      "caption": "A glacier above the Nuuk fjord"
+    }
+  ]
+}

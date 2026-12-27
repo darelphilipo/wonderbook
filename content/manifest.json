@@ -5010,6 +5010,87 @@
         "cities",
         "clothes"
       ]
+    },
+    {
+      "id": "kids-life-greenland",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Greenland",
+      "en_wiki": "Culture of Greenland",
+      "simple_wiki": "Greenland",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Greenlandic food festival Greenland",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-norway",
+        "glaciers",
+        "northern-lights"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Greenland from the cached sources: the huge ice sheet and coast, Nuuk, free compulsory school from age 6 to 16 in Greenlandic, Danish and English, suaasat soup, dried ammassat fish, berries, dog-sled races and kayaks.",
+      "tags": [
+        "ice-and-cold",
+        "food",
+        "islands"
+      ]
+    },
+    {
+      "id": "kids-life-new-zealand",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in New Zealand",
+      "en_wiki": "Culture of New Zealand",
+      "simple_wiki": "New Zealand",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "New Zealand food festival New Zealand",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-australia",
+        "volcanoes",
+        "glaciers",
+        "earthquakes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in New Zealand from the cached sources: two big islands, Wellington and Auckland, English, Maori and sign language, free school with four terms, rugby and the haka, hangi earth ovens, fish and chips, pavlova and sheep.",
+      "tags": [
+        "islands",
+        "food",
+        "sailing"
+      ]
+    },
+    {
+      "id": "kids-life-vietnam",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Vietnam",
+      "en_wiki": "Culture of Vietnam",
+      "simple_wiki": "Vietnam",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Vietnamese food festival Vietnam",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-indonesia",
+        "rainbows",
+        "amazon-rainforest"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Vietnam from the cached sources: a long narrow country, Hanoi and Ho Chi Minh City, school from age 6, ao dai uniforms, pho, banh mi, shared family meals, Tet feasts and ancestor offerings.",
+      "tags": [
+        "rivers",
+        "food",
+        "cities"
+      ]
     }
   ],
   "planned_expansion_packs": [

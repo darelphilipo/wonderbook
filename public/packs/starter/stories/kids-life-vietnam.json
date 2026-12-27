@@ -1,0 +1,93 @@
+{
+  "habitat": "A long, narrow country in Southeast Asia",
+  "chunk_headings": [
+    "A long, busy country",
+    "If you were a kid in Vietnam",
+    "Noodle soup and Tet"
+  ],
+  "body": "Vietnam is a long, narrow country in Southeast Asia. It is about 1,650 kilometers long. The capital is Hanoi. The biggest city is Ho Chi Minh City. About 102 million people live there. Most speak Vietnamese, and more than 100 languages are spoken there.\n\nIf you were a kid in Vietnam, you would start primary school at age 6. Primary school lasts five years. The school year runs from September to May. You would learn Vietnamese, math, art and a foreign language. Many schoolgirls wear an ao dai, a long tunic over trousers.\n\nFamilies eat rice, fish sauce, fresh herbs and vegetables. Pho is a warm noodle soup with beef or chicken. Banh mi is a crusty bread roll with meat and pickled carrots. At Tet, the Lunar New Year, families share spring rolls, sticky rice and boiled chicken. Kids wait for elders to eat first. Families also offer food to their ancestors.",
+  "scholarBody": "Vietnam is a long, narrow country in Southeast Asia. It shares borders with Cambodia, China and Laos. The country runs about 1,650 kilometers from north to south. At its narrowest point it is only 48 kilometers wide. The capital is Hanoi. The largest city is Ho Chi Minh City. About 102 million people lived there in 2026. Vietnamese is the official language. More than 100 spoken languages are used across five language families. The north has four seasons and a humid climate. The south stays hot all year.\n\nVietnam's state school system is run by the Ministry of Education and Training. It has five levels. These are preschool, primary school, secondary school, high school and higher education. Basic education lasts twelve years. It includes five years of primary school, four years of lower secondary school and three years of high school. Primary school starts at age 6 and is required for all children. More than 90 percent of people can read and write. The school year has two terms. It runs from early September to late May. Primary pupils study Vietnamese, math, science, art, physical education and a foreign language. Some girls in Ho Chi Minh City wear an ao dai as their school uniform.\n\nVietnamese food uses rice, fish sauce, fresh herbs and vegetables. It uses very little oil or milk. Pho is a noodle soup from North Vietnam. It has rice noodles, beef or chicken broth, bean sprouts and scallions. Banh mi is a sandwich. It pairs a French baguette with meat and vegetables. Families share dishes from the middle of the table. Younger people often wait for elders to eat first. Tet is the Lunar New Year. At Tet, families cook spring rolls, sticky rice, boiled chicken and noodle soup. People also place food on an altar for their ancestors. Five-color sticky rice gets its colors from plants.",
+  "facts": [
+    "Vietnam is only 48 kilometers wide at its narrowest point.",
+    "Northern Vietnam has four seasons, while southern Vietnam is hot all year.",
+    "The Trung Sisters led a rebellion in A.D. 40 and are remembered as national heroines."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Hanoi"
+    },
+    {
+      "label": "Population",
+      "value": "102 million"
+    },
+    {
+      "label": "Language",
+      "value": "Vietnamese"
+    },
+    {
+      "label": "Popular dish",
+      "value": "Pho"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Pho",
+      "meaning": "Pho is a warm Vietnamese noodle soup made with rice noodles and beef or chicken broth."
+    },
+    {
+      "word": "Banh mi",
+      "meaning": "Banh mi is a Vietnamese sandwich made with a crusty baguette, meat and vegetables."
+    },
+    {
+      "word": "Tet",
+      "meaning": "Tet is the Vietnamese Lunar New Year, a time for family feasts and honoring ancestors."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital of Vietnam?",
+      "choices": [
+        "Hanoi",
+        "Hue",
+        "Da Nang"
+      ],
+      "answer": 0,
+      "because": "Hanoi sits in the north, while Ho Chi Minh City is the most populous city."
+    },
+    {
+      "prompt": "At what age do most children start primary school in Vietnam?",
+      "choices": [
+        "Age 4",
+        "Age 6",
+        "Age 8"
+      ],
+      "answer": 1,
+      "because": "Primary school lasts five years and is compulsory for all children."
+    },
+    {
+      "prompt": "Which warm noodle soup comes from northern Vietnam?",
+      "choices": [
+        "Banh mi",
+        "Fried rice",
+        "Pho"
+      ],
+      "answer": 2,
+      "because": "It is served with rice noodles, bean sprouts and scallions in a hot broth."
+    }
+  ],
+  "size_it_up": "Vietnam stretches 1,650 kilometers north to south, yet is only 48 kilometers wide at its narrowest.",
+  "weird_but_true": "In 2024, CNN included pho on its list of the 20 Best Soups in the World.",
+  "more_photos": [
+    {
+      "file": "kids-life-vietnam-2.webp",
+      "alt": "A white bowl of wide noodles topped with meat, peanuts, herbs and a slice of egg",
+      "caption": "A bowl of noodles in Da Nang"
+    },
+    {
+      "file": "kids-life-vietnam-3.webp",
+      "alt": "A round cake of sticky rice shows patches of yellow, pink, purple and white rice on a green leaf",
+      "caption": "Five-color sticky rice"
+    }
+  ]
+}

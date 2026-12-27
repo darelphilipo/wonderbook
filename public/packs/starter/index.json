@@ -5225,6 +5225,95 @@
         "nollywood",
         "ayo"
       ]
+    },
+    {
+      "id": "kids-life-greenland",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Greenland",
+      "hook": "How do kids learn, eat and play in Greenland?",
+      "photoAlt": "Colorful houses sit on a rocky shoreline beside calm blue water under a cloudy sky",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-norway",
+        "glaciers",
+        "northern-lights"
+      ],
+      "tags": [
+        "ice-and-cold",
+        "food",
+        "islands"
+      ],
+      "search_words": [
+        "greenland",
+        "nuuk",
+        "inuit",
+        "ice sheet",
+        "suaasat",
+        "ammassat",
+        "arctic"
+      ]
+    },
+    {
+      "id": "kids-life-new-zealand",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in New Zealand",
+      "hook": "How do kids learn, eat and play in New Zealand?",
+      "photoAlt": "A crisp white pavlova topped with whipped cream, sliced strawberries and powdered sugar sits on a plate",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-australia",
+        "volcanoes",
+        "glaciers",
+        "earthquakes"
+      ],
+      "tags": [
+        "islands",
+        "food",
+        "sailing"
+      ],
+      "search_words": [
+        "new zealand",
+        "kiwi",
+        "maori",
+        "auckland",
+        "wellington",
+        "hangi",
+        "pavlova",
+        "rugby"
+      ]
+    },
+    {
+      "id": "kids-life-vietnam",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Vietnam",
+      "hook": "How do kids learn, eat and celebrate in Vietnam?",
+      "photoAlt": "A round metal tray holds bowls of soup, braised meat, tofu and vegetables with chopsticks beside them",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-indonesia",
+        "rainbows",
+        "amazon-rainforest"
+      ],
+      "tags": [
+        "rivers",
+        "food",
+        "cities"
+      ],
+      "search_words": [
+        "vietnam",
+        "vietnamese",
+        "hanoi",
+        "ho chi minh city",
+        "pho",
+        "banh mi",
+        "tet",
+        "ao dai"
+      ]
     }
   ]
 }

@@ -118,6 +118,9 @@ const PREFERRED_FILES = {
   'kids-life-indonesia': 'Bali fruit stall 2.JPG',
   'kids-life-italy': 'Championship Gelato.jpg',
   'kids-life-nigeria': 'Jollof rice and Dodo.jpg',
+  'kids-life-greenland': 'Nuuk, Greenland (P-070650-00-07).jpg',
+  'kids-life-new-zealand': 'Pavlova garnished with cream and strawberries.jpg',
+  'kids-life-vietnam': 'Vietnamese family daily meal.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -967,6 +970,42 @@ const REVIEW_ONLY = process.argv.includes('--review-only');
 // A medical drawing (My Body only) also needs `drawing: true`, and an alt and
 // caption that say `drawing`.
 export const EXTRA_PICKS = {
+  'kids-life-vietnam': [
+    {
+      fileTitle: 'Mì Quảng, Da Nang, Vietnam.jpg',
+      alt: 'A white bowl of wide noodles topped with meat, peanuts, herbs and a slice of egg',
+      caption: 'A bowl of noodles in Da Nang',
+    },
+    {
+      fileTitle: 'Xôi ngũ sắc.JPG',
+      alt: 'A round cake of sticky rice shows patches of yellow, pink, purple and white rice on a green leaf',
+      caption: 'Five-color sticky rice',
+    },
+  ],
+  'kids-life-new-zealand': [
+    {
+      fileTitle: 'Whitecliffs Sheep.jpg',
+      alt: 'A flock of white sheep grazes on green hills with tall mountains behind',
+      caption: 'Sheep grazing near Whitecliffs',
+    },
+    {
+      fileTitle: 'Hāngi dinner.jpg',
+      alt: 'A plate of meat, potatoes, carrots and salad sits on a woven mat',
+      caption: 'A hangi meal on a plate',
+    },
+  ],
+  'kids-life-greenland': [
+    {
+      fileTitle: 'Dried ammasat upernavik 2007-07-08.jpg',
+      alt: 'A pile of dried silver fish lies on a black plate beside crispy snacks',
+      caption: 'Dried capelin, called ammassat',
+    },
+    {
+      fileTitle: 'Nuuk, Greenland (P-070650-00-21).jpg',
+      alt: 'A steep rocky mountain rises above blue-green water with a glacier behind',
+      caption: 'A glacier above the Nuuk fjord',
+    },
+  ],
   'kids-life-nigeria': [
     {
       fileTitle: 'A Plate of Pounded Yam (Iyan) served in Birmingham UK.JPG',

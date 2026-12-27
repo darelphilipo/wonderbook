@@ -5691,5 +5691,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Akamu_and_Akara_01.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-greenland.webp",
+    "article": "kids-life-greenland",
+    "title": "Nuuk, Greenland (P-070650-00-07).jpg",
+    "author": "Aurore Martignoni",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuuk,_Greenland_(P-070650-00-07).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-greenland-2.webp",
+    "article": "kids-life-greenland",
+    "title": "Dried ammasat upernavik 2007-07-08.jpg",
+    "author": "Kim Hansen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dried_ammasat_upernavik_2007-07-08.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-greenland-3.webp",
+    "article": "kids-life-greenland",
+    "title": "Nuuk, Greenland (P-070650-00-21).jpg",
+    "author": "Nuuk, Greenland",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuuk,_Greenland_(P-070650-00-21).jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-new-zealand.webp",
+    "article": "kids-life-new-zealand",
+    "title": "Pavlova garnished with cream and strawberries.jpg",
+    "author": "brett jordan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pavlova_garnished_with_cream_and_strawberries.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-new-zealand-2.webp",
+    "article": "kids-life-new-zealand",
+    "title": "Whitecliffs Sheep.jpg",
+    "author": "Phillip Capper",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Whitecliffs_Sheep.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-new-zealand-3.webp",
+    "article": "kids-life-new-zealand",
+    "title": "Hāngi dinner.jpg",
+    "author": "einalem",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:H%C4%81ngi_dinner.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-vietnam.webp",
+    "article": "kids-life-vietnam",
+    "title": "Vietnamese family daily meal.jpg",
+    "author": "Hoangkid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_family_daily_meal.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-vietnam-2.webp",
+    "article": "kids-life-vietnam",
+    "title": "Mì Quảng, Da Nang, Vietnam.jpg",
+    "author": "Christopher Crouzet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-vietnam-3.webp",
+    "article": "kids-life-vietnam",
+    "title": "Xôi ngũ sắc.JPG",
+    "author": "Khương Việt Hà",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:X%C3%B4i_ng%C5%A9_s%E1%BA%AFc.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
