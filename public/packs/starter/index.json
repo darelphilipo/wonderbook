@@ -5135,6 +5135,96 @@
         "berber",
         "jellaba"
       ]
+    },
+    {
+      "id": "kids-life-indonesia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Indonesia",
+      "hook": "How do kids learn, eat and play in Indonesia?",
+      "photoAlt": "Baskets piled high with bananas, pineapples, oranges and other fruit at a stall",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-australia",
+        "volcanoes",
+        "coral-reefs"
+      ],
+      "tags": [
+        "food",
+        "islands",
+        "clothes"
+      ],
+      "search_words": [
+        "indonesia",
+        "jakarta",
+        "java",
+        "bali",
+        "nasi goreng",
+        "wayang",
+        "angklung",
+        "gamelan"
+      ]
+    },
+    {
+      "id": "kids-life-italy",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Italy",
+      "hook": "How do kids learn, eat and play in Italy?",
+      "photoAlt": "Three colorful scoops of pink, yellow and white gelato fill the frame",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-morocco",
+        "roman-aqueducts",
+        "pompeii",
+        "ancient-olympics"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "ancient-wonders"
+      ],
+      "search_words": [
+        "italy",
+        "rome",
+        "venice",
+        "pizza",
+        "pasta",
+        "gelato",
+        "colosseum",
+        "gondola"
+      ]
+    },
+    {
+      "id": "kids-life-nigeria",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Nigeria",
+      "hook": "How do kids learn, eat and play in Nigeria?",
+      "photoAlt": "A plate of orange jollof rice ringed with fried plantain slices and red stew",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-kenya",
+        "kids-life-morocco",
+        "kids-life-egypt",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "clothes"
+      ],
+      "search_words": [
+        "nigeria",
+        "abuja",
+        "lagos",
+        "jollof",
+        "suya",
+        "football",
+        "nollywood",
+        "ayo"
+      ]
     }
   ]
 }

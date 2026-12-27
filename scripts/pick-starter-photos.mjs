@@ -115,6 +115,9 @@ const PREFERRED_FILES = {
   'kids-life-norway': 'Får i kål.jpg',
   'kids-life-mongolia': 'Buuz.jpg',
   'kids-life-morocco': 'Moroccan tajine with meat.jpg',
+  'kids-life-indonesia': 'Bali fruit stall 2.JPG',
+  'kids-life-italy': 'Championship Gelato.jpg',
+  'kids-life-nigeria': 'Jollof rice and Dodo.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -964,6 +967,42 @@ const REVIEW_ONLY = process.argv.includes('--review-only');
 // A medical drawing (My Body only) also needs `drawing: true`, and an alt and
 // caption that say `drawing`.
 export const EXTRA_PICKS = {
+  'kids-life-nigeria': [
+    {
+      fileTitle: 'A Plate of Pounded Yam (Iyan) served in Birmingham UK.JPG',
+      alt: 'A smooth white mound of pounded yam sits beside red stew and leafy greens',
+      caption: 'Pounded yam served with stew',
+    },
+    {
+      fileTitle: 'Akamu and Akara 01.jpg',
+      alt: 'Golden fried bean cakes sit beside a bowl of pale pap porridge',
+      caption: 'Akara and pap for breakfast',
+    },
+  ],
+  'kids-life-italy': [
+    {
+      fileTitle: '(Pasta) by David Adam Kess (pic.2).jpg',
+      alt: 'Nests of yellow, green and gray fresh pasta fill a dark basket',
+      caption: 'Different shapes of fresh Italian pasta',
+    },
+    {
+      fileTitle: 'Bucatini allamatriciana.jpg',
+      alt: 'A white bowl holds curly pasta in red tomato sauce with a cherry tomato',
+      caption: 'Pasta with tomato sauce and cheese',
+    },
+  ],
+  'kids-life-indonesia': [
+    {
+      fileTitle: 'Bumbu dan Rempah - rempah.jpg',
+      alt: 'Fresh red chilies, ginger, garlic and pale seeds fill a dark table',
+      caption: 'Spices used in Indonesian cooking',
+    },
+    {
+      fileTitle: 'Food Sundanese Restaurant, Jakarta.jpg',
+      alt: 'A table spread of grilled fish, fried snacks, rice and bowls of sauce',
+      caption: 'A Sundanese meal from Jakarta',
+    },
+  ],
   velociraptor: [
     {
       fileTitle: 'Fighting dinosaurs (2).jpg',

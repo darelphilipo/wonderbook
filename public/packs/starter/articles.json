@@ -20630,6 +20630,369 @@
           "caption": "Place El Haouta in Chefchaouen"
         }
       ]
+    },
+    {
+      "id": "kids-life-indonesia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Indonesia",
+      "hook": "How do kids learn, eat and play in Indonesia?",
+      "habitat": "17,504 islands in Southeast Asia",
+      "photoAlt": "Baskets piled high with bananas, pineapples, oranges and other fruit at a stall",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Islands and language",
+        "If you were a kid in Indonesia",
+        "Rice, music and fun"
+      ],
+      "body": "Indonesia is a country in Southeast Asia. It is the biggest archipelago in the world. An archipelago is a group of islands. It has 17,504 islands. The biggest are Java, Sumatra, Kalimantan, Sulawesi and Bali. Most people speak Indonesian. Kids also hear local languages at home.\n\nIf you were a kid in Indonesia, you would start school at age 6. Primary school is called Sekolah Dasar. Kids stay six years. Most lessons are in Indonesian. The school year starts in July. Many kids wear a scout uniform one day a week. After that, kids go to junior high school. Both are free.\n\nRice is the main food at most meals. A popular dish is nasi goreng, or fried rice. Families share food from big plates. Most people eat with a spoon and fork. Some eat with their hands. Kids watch wayang shadow puppet shows. They hear gamelan music with drums and gongs. They can play the bamboo angklung.",
+      "scholarBody": "Indonesia is a country in Southeast Asia and Oceania. It is the world's largest group of islands, with 17,504 islands. The most important islands are Java, Bali, Kalimantan, Sulawesi and Sumatra. About half of the people live on Java. The capital is Jakarta. The country plans to move its capital to Nusantara. The official language is Indonesian, but 749 native languages are spoken across the islands. Indonesia has more than 700 ethnic groups and over 3,000 different dances. It declared independence on 17 August 1945.\n\nIn Indonesia, all citizens must complete twelve years of compulsory education. Children attend playgroup at age two and kindergarten at age four. Primary school is called Sekolah Dasar. It begins at age six and lasts six years. Nearly all lessons are taught in Indonesian by the third year. The school year has two semesters. The first starts in July and ends in December. The second runs from January to June. Primary and junior high school are free. Some children in rural areas attend Islamic boarding schools.\n\nIndonesian meals center on steamed rice, served with vegetables, soup and fish or meat. Families gather around the table. Each person fills a plate with rice and takes dishes from shared bowls with serving spoons. Most people eat with a spoon in the right hand and a fork in the left hand. Some families in West Java and West Sumatra eat with their hands. Popular dishes include nasi goreng, satay and rendang. Tempeh is made from fermented soybeans. For fun, families watch wayang shadow puppet shows. A puppet master tells stories from the Ramayana and Mahabharata. Gamelan orchestras play gongs and drums. The angklung from West Java is made from bamboo.",
+      "facts": [
+        "Indonesia sits near fault lines and has the most active volcanoes of any country.",
+        "The official national dish of Indonesia is tumpeng, a tall cone of rice.",
+        "Indonesia holds sixteen UNESCO Intangible Cultural Heritage items, including wayang and batik."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Jakarta"
+        },
+        {
+          "label": "Islands",
+          "value": "17,504"
+        },
+        {
+          "label": "Main food",
+          "value": "Rice"
+        },
+        {
+          "label": "Popular dish",
+          "value": "Nasi goreng"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Archipelago",
+          "meaning": "An archipelago is a large group of islands."
+        },
+        {
+          "word": "Nasi goreng",
+          "meaning": "Nasi goreng is Indonesian fried rice."
+        },
+        {
+          "word": "Angklung",
+          "meaning": "An angklung is a bamboo musical instrument from West Java."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the main food at most meals in Indonesia?",
+          "choices": [
+            "Bread",
+            "Rice",
+            "Potatoes"
+          ],
+          "answer": 1,
+          "because": "Indonesia is the world's third largest paddy rice producer."
+        },
+        {
+          "prompt": "Which shadow puppet show do families watch?",
+          "choices": [
+            "Wayang",
+            "Saman",
+            "Angklung"
+          ],
+          "answer": 0,
+          "because": "A puppet master tells old stories like the Ramayana behind a lit screen."
+        },
+        {
+          "prompt": "Which instrument is made from bamboo?",
+          "choices": [
+            "Gamelan",
+            "Gong",
+            "Angklung"
+          ],
+          "answer": 2,
+          "because": "It comes from West Java and is listed by UNESCO as a cultural treasure."
+        }
+      ],
+      "size_it_up": "Indonesia's land area is slightly smaller than Mexico, yet it spreads over 17,504 islands.",
+      "weird_but_true": "In Java and Kalimantan, people fry grasshoppers and crickets in palm oil as crispy snacks.",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-australia",
+        "volcanoes",
+        "coral-reefs"
+      ],
+      "tags": [
+        "food",
+        "islands",
+        "clothes"
+      ],
+      "search_words": [
+        "indonesia",
+        "jakarta",
+        "java",
+        "bali",
+        "nasi goreng",
+        "wayang",
+        "angklung",
+        "gamelan"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-indonesia-2.webp",
+          "alt": "Fresh red chilies, ginger, garlic and pale seeds fill a dark table",
+          "caption": "Spices used in Indonesian cooking"
+        },
+        {
+          "file": "kids-life-indonesia-3.webp",
+          "alt": "A table spread of grilled fish, fried snacks, rice and bowls of sauce",
+          "caption": "A Sundanese meal from Jakarta"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-italy",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Italy",
+      "hook": "How do kids learn, eat and play in Italy?",
+      "habitat": "A peninsula in Southern Europe",
+      "photoAlt": "Three colorful scoops of pink, yellow and white gelato fill the frame",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land in the sea",
+        "If you were a kid in Italy",
+        "Pizza, gelato and gondolas"
+      ],
+      "body": "Italy is a country in Southern Europe. It is land with sea on most sides. The Alps mountains are in the north. The capital is Rome. Big cities are Milan, Naples, Venice and Florence. People speak Italian. About 60 million people live there.\n\nKids in Italy start school at age 6. Primary school lasts five years. Kids learn Italian, English, math, history and science. Some kids go on Saturday morning. Schools do not serve lunch, so kids go home to eat. School is free for children who live in Italy.\n\nFamilies eat pasta, pizza and risotto. Naples is famous for its pizza. Gelato is a cold, sweet treat. Kids read comics like Topolino. In Venice, people ride long boats called gondolas. Families can see the Colosseum in Rome and the Leaning Tower of Pisa. Italy has 62 World Heritage Sites, more than any other country.",
+      "scholarBody": "Italy is a country in Southern Europe, with small islands in North Africa. It is a peninsula with sea on every side except the north. The Alps separate it from France, Switzerland and Austria. The Po River is the longest river in Italy. It flows through five cities. The capital is Rome, which was founded in 753 BC. About 60 million people live in Italy. About 3 million of them live in Rome. The official language is Italian. German, Slovenian, French and several dialects are also spoken. Italy has 20 regions, and five have special status. It has 62 World Heritage Sites, more than any other country.\n\nEducation in Italy is compulsory from age 6 to age 16. It is free. Children may attend three years of nursery school before primary school. Primary school lasts five years. Middle school lasts three years. Middle school pupils go to school from Monday to Saturday. They start at 8:00 in the morning and finish at 1:00 in the afternoon. Some schools follow a Monday to Friday schedule. Students stay in one classroom for most of the day. Teachers move from room to room instead. Students study Italian, English, mathematics, natural sciences, history, geography, social studies and physical education. Schools usually do not provide lunch. Many students go home to eat.\n\nItalian meals are based on the Mediterranean diet. They include pasta, fish, fruits and vegetables. Pizza and gelato are famous Italian foods. Naples is known for its pizzas. Pizza Margherita uses tomatoes, mozzarella and basil in the colors of the Italian flag. Pasta comes in hundreds of shapes, such as spaghetti, tubes and swirls. Gelato is a well-known Italian dessert. In Venice, people use boats called gondolas to get around. Italian culture includes folk dance and music. Kids read comics such as Topolino. Famous buildings include the Colosseum and the Leaning Tower of Pisa.",
+      "facts": [
+        "The Po River is the longest river in Italy and flows through five cities.",
+        "Italy has 20 regions, and five of them have special status.",
+        "Pizza Margherita uses tomato, mozzarella and basil in the colors of the Italian flag."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Rome"
+        },
+        {
+          "label": "Language",
+          "value": "Italian"
+        },
+        {
+          "label": "Popular food",
+          "value": "Pizza"
+        },
+        {
+          "label": "Famous city",
+          "value": "Venice"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Risotto",
+          "meaning": "Risotto is a creamy rice dish from Italy."
+        },
+        {
+          "word": "Gelato",
+          "meaning": "Gelato is a smooth frozen Italian dessert."
+        },
+        {
+          "word": "Gondola",
+          "meaning": "A gondola is a long boat people use to get around Venice."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital of Italy?",
+          "choices": [
+            "Milan",
+            "Rome",
+            "Venice"
+          ],
+          "answer": 1,
+          "because": "It was founded in 753 BC and became the center of the Roman Empire."
+        },
+        {
+          "prompt": "Which food is Naples famous for?",
+          "choices": [
+            "Pizza",
+            "Gelato",
+            "Risotto"
+          ],
+          "answer": 0,
+          "because": "Pizza Margherita uses tomato, mozzarella and basil in the colors of the Italian flag."
+        },
+        {
+          "prompt": "How many years does primary school last in Italy?",
+          "choices": [
+            "Three years",
+            "Five years",
+            "Eight years"
+          ],
+          "answer": 1,
+          "because": "Children start at age 6 and usually move to middle school at age 11."
+        }
+      ],
+      "size_it_up": "Italy's railway tracks stretch 16,627 kilometers, hundreds of times longer than a marathon.",
+      "weird_but_true": "About 60% of the world's works of art are found in Italy.",
+      "related_ids": [
+        "kids-life-morocco",
+        "roman-aqueducts",
+        "pompeii",
+        "ancient-olympics"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "ancient-wonders"
+      ],
+      "search_words": [
+        "italy",
+        "rome",
+        "venice",
+        "pizza",
+        "pasta",
+        "gelato",
+        "colosseum",
+        "gondola"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-italy-2.webp",
+          "alt": "Nests of yellow, green and gray fresh pasta fill a dark basket",
+          "caption": "Different shapes of fresh Italian pasta"
+        },
+        {
+          "file": "kids-life-italy-3.webp",
+          "alt": "A white bowl holds curly pasta in red tomato sauce with a cherry tomato",
+          "caption": "Pasta with tomato sauce and cheese"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-nigeria",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Nigeria",
+      "hook": "How do kids learn, eat and play in Nigeria?",
+      "habitat": "A country in West Africa",
+      "photoAlt": "A plate of orange jollof rice ringed with fried plantain slices and red stew",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Many people, many languages",
+        "If you were a kid in Nigeria",
+        "Rice, football and films"
+      ],
+      "body": "Nigeria is a country in West Africa. It has more people than any other country in Africa. The capital is Abuja. The biggest city is Lagos. People speak English and many local languages.\n\nIf you were a kid in Nigeria, you could start primary school at age 5. Primary school lasts six years. You would learn math, English, science and one local language. Many kids wear a school uniform. After primary school, kids go to junior secondary school for three years. The first nine years of school are free.\n\nFamilies eat rice, yams and beans. Jollof rice is a favorite dish. It is cooked with tomatoes and peppers. Suya is grilled meat with spices. Football is the national sport. Kids also play games like ayo. They watch Nollywood films and dance to drums. Many kids wear bright clothes.",
+      "scholarBody": "Nigeria is a country in West Africa, with 36 states and a federal capital territory. Its official name is the Federal Republic of Nigeria. It became independent on 1 October 1960. It is the most populated country in Africa, with over 232,679,478 people. The capital city is Abuja. The largest city and economic center is Lagos. The country covers 923,768 square kilometers of land. The Niger and Benue Rivers join in Nigeria and flow into the Niger Delta, one of the world's largest river deltas.\n\nEducation is shared by the federal, state and local governments. Children usually start primary school around age 5 and spend six years there. A law says the first nine years of school are free, compulsory and a right of every child. Secondary school has three years of junior study and three years of senior study. Lessons are in English. Subjects include mathematics, English, agricultural science, home economics and one of the three main languages, Hausa, Yoruba or Igbo. Students take exams to enter secondary school. They take exams again at the end of senior school.\n\nNigerian meals use rice, yams, cassava, beans and vegetables. Jollof rice is made with tomato and hot pepper sauce. Suya is grilled meat with spices. Akara is a fried bean cake. Many snacks are cooked on grills or fried in oil. Football is the national sport. Nigeria's team is called the Super Eagles. It has won the African Cup of Nations three times. Nigerian music includes drums such as the gongon drum. Nollywood, Nigeria's film industry, is the second-largest in the world by output.",
+      "facts": [
+        "The Niger and Benue Rivers join and flow into the Niger Delta, one of the world's largest river deltas.",
+        "Nigeria has 36 states and a federal capital territory.",
+        "Nigeria's film industry, Nollywood, is the second-largest in the world by output."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Abuja"
+        },
+        {
+          "label": "Largest city",
+          "value": "Lagos"
+        },
+        {
+          "label": "National sport",
+          "value": "Football"
+        },
+        {
+          "label": "Popular dish",
+          "value": "Jollof rice"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Jollof rice",
+          "meaning": "Jollof rice is a spicy rice dish cooked with tomatoes and peppers."
+        },
+        {
+          "word": "Suya",
+          "meaning": "Suya is grilled meat coated in spices."
+        },
+        {
+          "word": "Nollywood",
+          "meaning": "Nollywood is the name for Nigeria's film industry."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital of Nigeria?",
+          "choices": [
+            "Lagos",
+            "Abuja",
+            "Kano"
+          ],
+          "answer": 1,
+          "because": "Abuja is the capital, while Lagos is the largest city and economic center."
+        },
+        {
+          "prompt": "Which dish is cooked with tomatoes and hot peppers?",
+          "choices": [
+            "Jollof rice",
+            "Suya",
+            "Akara"
+          ],
+          "answer": 0,
+          "because": "It is a rice dish made with tomato and Scotch bonnet sauce."
+        },
+        {
+          "prompt": "What is the national sport of Nigeria?",
+          "choices": [
+            "Cricket",
+            "Swimming",
+            "Football"
+          ],
+          "answer": 2,
+          "because": "The national team, the Super Eagles, has won the African Cup of Nations three times."
+        }
+      ],
+      "size_it_up": "Nigeria covers 923,768 square kilometers, about four times the size of the United Kingdom.",
+      "weird_but_true": "Nigeria's film industry makes so many movies that it ranks second in the world by output.",
+      "related_ids": [
+        "kids-life-kenya",
+        "kids-life-morocco",
+        "kids-life-egypt",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "clothes"
+      ],
+      "search_words": [
+        "nigeria",
+        "abuja",
+        "lagos",
+        "jollof",
+        "suya",
+        "football",
+        "nollywood",
+        "ayo"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-nigeria-2.webp",
+          "alt": "A smooth white mound of pounded yam sits beside red stew and leafy greens",
+          "caption": "Pounded yam served with stew"
+        },
+        {
+          "file": "kids-life-nigeria-3.webp",
+          "alt": "Golden fried bean cakes sit beside a bowl of pale pap porridge",
+          "caption": "Akara and pap for breakfast"
+        }
+      ]
     }
   ]
 }

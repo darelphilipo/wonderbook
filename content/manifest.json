@@ -4929,6 +4929,87 @@
         "clothes",
         "homes"
       ]
+    },
+    {
+      "id": "kids-life-indonesia",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Indonesia",
+      "en_wiki": "Culture of Indonesia",
+      "simple_wiki": "Indonesia",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Indonesian food festival Indonesia",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-australia",
+        "volcanoes",
+        "coral-reefs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Indonesia from the cached sources: islands and languages, free primary school from age 6, Islam and many faiths, rice meals and nasi goreng, wayang shadow puppets and gamelan music.",
+      "tags": [
+        "food",
+        "islands",
+        "clothes"
+      ]
+    },
+    {
+      "id": "kids-life-italy",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Italy",
+      "en_wiki": "Culture of Italy",
+      "simple_wiki": "Italy",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Italian food festival Italy",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-morocco",
+        "roman-aqueducts",
+        "pompeii",
+        "ancient-olympics"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Italy from the cached sources: peninsula geography, free school from age 6, school days and lunch, pasta and pizza, gelato, gondolas in Venice, art and World Heritage Sites.",
+      "tags": [
+        "food",
+        "cities",
+        "ancient-wonders"
+      ]
+    },
+    {
+      "id": "kids-life-nigeria",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Nigeria",
+      "en_wiki": "Culture of Nigeria",
+      "simple_wiki": "Nigeria",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Nigerian food festival Nigeria",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-kenya",
+        "kids-life-morocco",
+        "kids-life-egypt",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Nigeria from the cached sources: geography, languages, primary and secondary school, jollof rice and other foods, football, ayo, music and Nollywood.",
+      "tags": [
+        "food",
+        "cities",
+        "clothes"
+      ]
     }
   ],
   "planned_expansion_packs": [
