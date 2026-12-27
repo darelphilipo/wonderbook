@@ -5790,5 +5790,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:X%C3%B4i_ng%C5%A9_s%E1%BA%AFc.JPG",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-south-korea.webp",
+    "article": "kids-life-south-korea",
+    "title": "Korean.food-Tteok.mandu.guk-01.jpg",
+    "author": "stuart_spivack (a flickr user)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Tteok.mandu.guk-01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-south-korea-2.webp",
+    "article": "kids-life-south-korea",
+    "title": "Korean.tea-Daechucha-01.jpg",
+    "author": "by LWY",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean.tea-Daechucha-01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-south-korea-3.webp",
+    "article": "kids-life-south-korea",
+    "title": "Korean noodles-Kongguksu-01.jpg",
+    "author": "egg (Hong, Yun Seon)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_noodles-Kongguksu-01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

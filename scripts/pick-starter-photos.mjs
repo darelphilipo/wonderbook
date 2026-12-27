@@ -982,6 +982,18 @@ export const EXTRA_PICKS = {
       caption: 'Five-color sticky rice',
     },
   ],
+  'kids-life-south-korea': [
+    {
+      fileTitle: 'Korean.tea-Daechucha-01.jpg',
+      alt: 'Two pale green cups of dark tea with floating jujube slices sit on matching saucers',
+      caption: 'Daechucha, a warm Korean tea',
+    },
+    {
+      fileTitle: 'Korean noodles-Kongguksu-01.jpg',
+      alt: 'A silver bowl holds thin white noodles in pale broth with carrot and cucumber strips',
+      caption: 'Kongguksu, a cold noodle soup',
+    },
+  ],
   'kids-life-new-zealand': [
     {
       fileTitle: 'Whitecliffs Sheep.jpg',

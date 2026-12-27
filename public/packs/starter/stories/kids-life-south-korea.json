@@ -1,0 +1,93 @@
+{
+  "habitat": "A mountainous country on the Korean peninsula",
+  "chunk_headings": [
+    "A peninsula in Asia",
+    "If you were a kid in South Korea",
+    "Kimchi and Chuseok"
+  ],
+  "body": "South Korea is a country in East Asia. It is on the south half of the Korean peninsula. The capital is Seoul. About half of the people live in Seoul or near it. About 52 million people live in South Korea. The land is mostly hills and mountains. Jeju Island lies off the south coast.\n\nIf you were a kid in South Korea, you would go to primary school for six years. Children study Korean, math, science and art. Since 2023, students cannot use mobile phones during class. After school, many kids go to private lessons. At the New Year, families play a game called Yut Nori.\n\nFamilies eat rice, soup and Kimchi. Kimchi is a spicy side dish made from cabbage. Bibimbap is rice with egg and vegetables. At Seollal, families eat rice cake soup called Tteokguk. At Chuseok, they share small rice cakes called Songpyeon. K-pop bands like BTS are famous around the world.",
+  "scholarBody": "South Korea lies on the southern part of the Korean peninsula in East Asia. It borders North Korea. Water surrounds it on three sides. A line called the 38th parallel divides the two Koreas. The capital, Seoul, sits close to the border. About 52 million people live in South Korea. About half live in or near Seoul. Jeju Island is the largest island. Hallasan, on Jeju, is the highest mountain. Hills and mountains cover about 70 percent of the country. King Sejong published Hangul, the Korean alphabet, in 1446.\n\nChildren in South Korea go to elementary school for six years. The grades run from one through six. Both public and private schools exist. Families value education a lot. One main teacher covers most subjects. Special teachers lead gym and foreign languages. Since 2023, students may not use mobile phones during class, except in an emergency. Many families also pay for private tutoring after school. Some students later go to vocational high schools. These schools teach skills like technology, farming or business.\n\nKorean meals usually include rice, soup, Kimchi and other side dishes called Banchan. Kimchi is a spicy dish made from fermented cabbage. Families flavor food with sesame oil, soy sauce, garlic and Gochujang. Gochujang is a red chili paste made from fermented soybeans. Popular dishes include Bibimbap, grilled Bulgogi and Tteokbokki rice cakes. Families also drink warm tea or a cold noodle soup called Kongguksu. At Seollal, the Lunar New Year in January or February, families eat Tteokguk and play Yut Nori. Chuseok falls on the 15th day of the 8th lunar month. It lasts three days. Families share Songpyeon rice cakes and honor their ancestors.",
+  "facts": [
+    "The Seoul metropolitan area is one of the most populous in the world.",
+    "Kimjang, the process of making kimchi, is on the UNESCO Intangible Heritage List.",
+    "Chuseok lasts three days and falls on the 15th day of the eighth lunar month."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Seoul"
+    },
+    {
+      "label": "Population",
+      "value": "52 million"
+    },
+    {
+      "label": "Language",
+      "value": "Korean"
+    },
+    {
+      "label": "Famous food",
+      "value": "Kimchi"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Kimchi",
+      "meaning": "Kimchi is a spicy Korean side dish made from salty, fermented cabbage."
+    },
+    {
+      "word": "Seollal",
+      "meaning": "Seollal is the Korean Lunar New Year, when families eat Tteokguk soup and play games."
+    },
+    {
+      "word": "Hangul",
+      "meaning": "Hangul is the Korean alphabet, published by King Sejong in 1446."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital of South Korea?",
+      "choices": [
+        "Seoul",
+        "Busan",
+        "Incheon"
+      ],
+      "answer": 0,
+      "because": "Seoul lies close to the border with North Korea and holds about half the country's people."
+    },
+    {
+      "prompt": "How many years do children attend elementary school in South Korea?",
+      "choices": [
+        "Four years",
+        "Six years",
+        "Ten years"
+      ],
+      "answer": 1,
+      "because": "Elementary school covers grades one through six, and one main teacher covers most subjects."
+    },
+    {
+      "prompt": "Which food do families eat at Seollal to mark the Lunar New Year?",
+      "choices": [
+        "Tteokguk",
+        "Songpyeon",
+        "Bulgogi"
+      ],
+      "answer": 0,
+      "because": "Tteokguk is a rice cake soup, and people believe eating it makes a person one year older."
+    }
+  ],
+  "size_it_up": "Hills and mountains cover 70 percent of South Korea, like seven of ten slices of a pie.",
+  "weird_but_true": "Hangul is the only alphabet in the world whose creator, creation day and rules are all known.",
+  "more_photos": [
+    {
+      "file": "kids-life-south-korea-2.webp",
+      "alt": "Two pale green cups of dark tea with floating jujube slices sit on matching saucers",
+      "caption": "Daechucha, a warm Korean tea"
+    },
+    {
+      "file": "kids-life-south-korea-3.webp",
+      "alt": "A silver bowl holds thin white noodles in pale broth with carrot and cucumber strips",
+      "caption": "Kongguksu, a cold noodle soup"
+    }
+  ]
+}

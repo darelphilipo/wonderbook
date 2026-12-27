@@ -5314,6 +5314,36 @@
         "tet",
         "ao dai"
       ]
+    },
+    {
+      "id": "kids-life-south-korea",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in South Korea",
+      "hook": "How do kids learn, eat and celebrate in South Korea?",
+      "photoAlt": "A white bowl of cloudy soup holds rice cakes, yellow egg strips, green onions and dark seaweed",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-japan",
+        "printing-press",
+        "batteries"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "writing"
+      ],
+      "search_words": [
+        "south korea",
+        "korea",
+        "korean",
+        "seoul",
+        "hangul",
+        "kimchi",
+        "chuseok",
+        "k-pop"
+      ]
     }
   ]
 }

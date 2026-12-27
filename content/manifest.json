@@ -5091,6 +5091,33 @@
         "food",
         "cities"
       ]
+    },
+    {
+      "id": "kids-life-south-korea",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in South Korea",
+      "en_wiki": "Culture of South Korea",
+      "simple_wiki": "South Korea",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Korean food festival South Korea",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-japan",
+        "printing-press",
+        "batteries"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in South Korea from the cached sources: the southern Korean peninsula, Seoul, elementary school, the 2023 classroom phone rule, Kimchi and Bibimbap, Seollal Tteokguk, Chuseok Songpyeon, Yut Nori, Hangul and K-pop.",
+      "tags": [
+        "food",
+        "cities",
+        "writing"
+      ]
     }
   ],
   "planned_expansion_packs": [
