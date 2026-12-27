@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Small fixture test for the Top 10 records loader (T8a).
- * Checks the bundled lists load 5 by 10, and that a broken record or a record
- * whose story does not exist is skipped instead of breaking the tab.
+ * Small fixture test for the Top 10 records loader (T8a, T-TOP2).
+ * Checks the bundled lists load 5 to 9 lists of 10, and that a broken record
+ * or a record whose story does not exist is skipped instead of breaking the tab.
  */
 import { loadTop10Lists, parseTop10Lists } from '../src/content/records.ts';
 
 let failures = 0;
 
 const lists = loadTop10Lists();
-if (lists.length !== 5) {
-  console.error(`expected 5 lists, got ${lists.length}`);
+if (lists.length < 5 || lists.length > 9) {
+  console.error(`expected 5 to 9 lists, got ${lists.length}`);
   failures += 1;
 }
 for (const list of lists) {
@@ -51,4 +51,6 @@ if (parseTop10Lists(null, ['sun']).length !== 0) {
 }
 
 if (failures > 0) process.exit(1);
-console.log('records loader: 5 x 10 lists load, broken and unknown-story records skipped.');
+console.log(
+  `records loader: ${lists.length} x 10 lists load, broken and unknown-story records skipped.`,
+);

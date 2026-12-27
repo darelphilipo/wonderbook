@@ -478,7 +478,7 @@ if (validRecordsErrors.length > 0) {
 }
 const brokenRecords = structuredClone(recordsData);
 brokenRecords.lists[0].records[0].story = 'not-a-real-story';
-brokenRecords.lists[0].records[1].amount = 99999999;
+brokenRecords.lists[0].records[1].amount = 99999999999;
 brokenRecords.lists[1].records[2].story = brokenRecords.lists[1].records[1].story;
 brokenRecords.lists[2].records[0].from = 'not in any story';
 brokenRecords.lists[3].title = '10 Long Things \u2014 wow';
@@ -492,6 +492,25 @@ const expectedRecordErrors = [
   'title contains an em dash',
   'expected 10 records, found 9',
 ];
+const tooFewLists = structuredClone(recordsData);
+tooFewLists.lists = tooFewLists.lists.slice(0, 4);
+const tooManyLists = {
+  lists: [
+    ...recordsData.lists,
+    ...structuredClone(recordsData.lists).slice(0, 4),
+  ].map((list, index) => ({ ...list, id: `${list.id}-copy-${index}` })),
+};
+for (const [label, data, count] of [
+  ['few', tooFewLists, 4],
+  ['many', tooManyLists, 10],
+]) {
+  const listCountErrors = checkTop10Data(data, recordsOptions);
+  if (!listCountErrors.some((message) => message.includes(`expected 5 to 9 lists, found ${count}`))) {
+    console.error(`top 10 ${label} lists: expected a list count error, got:`);
+    for (const message of listCountErrors) console.error(`  - ${message}`);
+    failures += 1;
+  }
+}
 for (const needle of expectedRecordErrors) {
   if (!brokenRecordsErrors.some((message) => message.includes(needle))) {
     console.error(`top 10 broken copy: expected "${needle}", got:`);

@@ -221,13 +221,6 @@
     gap: 16px;
   }
 
-  .top10__lists {
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-  }
-
   .top10__grid {
     display: flex;
     flex-wrap: nowrap;

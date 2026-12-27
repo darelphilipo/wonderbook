@@ -1299,14 +1299,15 @@ export function checkShippedIds(shippedIds, packIds, scope = 'shipped-ids') {
   return messages;
 }
 
-const TOP10_LIST_COUNT = 5;
+const TOP10_MIN_LISTS = 5;
+const TOP10_MAX_LISTS = 9;
 const TOP10_RECORDS_PER_LIST = 10;
 
 /**
- * Top 10 records gate (T8a): 5 lists of 10, no story twice in one list,
- * amounts go from biggest to smallest, every story exists, every `from` proof
- * text is found in that story's JSON or its source text, and no em dashes.
- * Exported so scripts/test-validate-content.mjs can try a broken copy.
+ * Top 10 records gate (T8a, T-TOP2): 5 to 9 lists of 10, no story twice in one
+ * list, amounts go from biggest to smallest, every story exists, every `from`
+ * proof text is found in that story's JSON or its source text, and no em
+ * dashes. Exported so scripts/test-validate-content.mjs can try broken copies.
  */
 export function checkTop10Data(data, options = {}) {
   const messages = [];
@@ -1328,9 +1329,12 @@ export function checkTop10Data(data, options = {}) {
     messages.push(`[${scope}] missing lists array`);
     return messages;
   }
-  if (data.lists.length !== TOP10_LIST_COUNT) {
+  if (
+    data.lists.length < TOP10_MIN_LISTS ||
+    data.lists.length > TOP10_MAX_LISTS
+  ) {
     messages.push(
-      `[${scope}] expected ${TOP10_LIST_COUNT} lists, found ${data.lists.length}`,
+      `[${scope}] expected ${TOP10_MIN_LISTS} to ${TOP10_MAX_LISTS} lists, found ${data.lists.length}`,
     );
   }
 

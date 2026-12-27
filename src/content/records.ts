@@ -1,7 +1,7 @@
 /**
  * Top 10 data loader (T8a).
  *
- * `records.json` ships 5 hand-picked lists of 10 records. `scripts/validate-content.mjs`
+ * `records.json` ships 5 to 9 hand-picked lists of 10 records. `scripts/validate-content.mjs`
  * checks the file at build time, and this loader checks it again before use so a
  * broken record or a record whose story no longer exists is skipped instead of
  * crashing the tab. Story text stays in the pack files; only these small rows

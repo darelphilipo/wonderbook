@@ -55,7 +55,7 @@
 - **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` floor+card; header Medal; `LevelCard` first; goal/done bar.
 - **Content:** 198 stories + Orrery; My Body 30, Wild Earth 29, How It Works 30, World 40; no repeat-todo; grounding/quiz/photo/sound/Top10 gates; 82 tags.
 - **Prefetch:** 4m T-CU2 photos (5 topics, 8 choices); picker 1 req, Retry-After, 1920w, safe wait.
-- **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-list tab, 10 cards (phone stack; tablet row); scroll back, Back.
+- **Top 10 (`Top10.tsx`, `top10Place.ts`, `records.ts`):** lazy 5-9 lists (6 now), 10 cards (phone stack; tablet row); scroll back, Back.
 - **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.
 - **Story files:** `index.json` for cards/search; cached loaders; `useStory`; `FULL_STORIES`.
 - **Photos:** extra 0-2 `{file,alt,caption}`; gate title/desc; paleoart alt; wide whole/blur; space black; clear PNG on white.

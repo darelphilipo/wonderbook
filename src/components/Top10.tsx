@@ -51,8 +51,8 @@ type Top10Props = {
 };
 
 /**
- * T8b: the Top 10 tab, loaded in its own JS and CSS chunk. Five bundled lists
- * sit in one row of buttons; picking one shows its 10 ranked story cards.
+ * T8b: the Top 10 tab, loaded in its own JS and CSS chunk. Bundled lists sit
+ * in one scrollable row of buttons; picking one shows its 10 ranked story cards.
  * Tapping a card opens the full story reader and closing returns to the same
  * list and scroll place.
  */

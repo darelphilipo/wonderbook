@@ -18,7 +18,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await seedKidMode(page);
   });
 
-  test('loads its own chunk, shows 5 lists and 10 ranked photo cards in data order, and switches lists', async ({
+  test('loads its own chunk, shows 5 to 9 lists and 10 ranked photo cards in data order, and switches lists', async ({
     page,
   }, testInfo) => {
     const chunkRequests: string[] = [];
@@ -55,9 +55,10 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
       await expect(page.getByText(oldText)).toHaveCount(0);
     }
 
-    expect(LISTS).toHaveLength(5);
+    expect(LISTS.length).toBeGreaterThanOrEqual(5);
+    expect(LISTS.length).toBeLessThanOrEqual(9);
     const pickButtons = page.locator('[data-top10-pick]');
-    await expect(pickButtons).toHaveCount(5);
+    await expect(pickButtons).toHaveCount(LISTS.length);
     expect(
       await pickButtons.evaluateAll((nodes) =>
         nodes.map((node) => node.textContent?.trim()),
@@ -76,7 +77,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
         index === 0 ? 'true' : 'false',
       );
     }
-    // All five list buttons share one row at the default size.
+    // All list buttons share one sideways row at the default size.
     for (const top of pickRowTops) {
       expect(Math.abs(top - pickRowTops[0])).toBeLessThanOrEqual(2);
     }
@@ -137,7 +138,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     }
 
     // Picking every other list swaps all 10 cards in data order.
-    for (const listIndex of [1, 2, 3, 4]) {
+    for (let listIndex = 1; listIndex < LISTS.length; listIndex += 1) {
       const list = LISTS[listIndex];
       await page.locator(`[data-top10-pick="${list.id}"]`).click();
       await expectListCards(listIndex);
@@ -160,12 +161,12 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await openTop10(page);
     const row = page.locator('[data-top10-grid]');
 
-    const tall = LISTS[1];
-    await page.locator(`[data-top10-pick="${tall.id}"]`).click();
+    const pickedList = LISTS[LISTS.length - 1];
+    await page.locator(`[data-top10-pick="${pickedList.id}"]`).click();
     await expect(page.locator('[data-top10-card]')).toHaveCount(10);
 
     // Scroll to a card low on the screen (or off the sideways row) and open it.
-    const targetRecord = tall.records[7];
+    const targetRecord = pickedList.records[7];
     const targetCard = page.locator(
       `[data-top10-card="${targetRecord.story}"]`,
     );
@@ -204,14 +205,14 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await expect(dialog).toBeHidden();
     await expect(page.locator('[data-top10]')).toBeVisible();
     await expect(
-      page.locator(`[data-top10-pick="${tall.id}"]`),
+      page.locator(`[data-top10-pick="${pickedList.id}"]`),
     ).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-top10-card]')).toHaveCount(10);
     expect(
       await page.locator('[data-top10-card]').evaluateAll((nodes) =>
         nodes.map((node) => node.getAttribute('data-top10-card')),
       ),
-    ).toEqual(tall.records.map((record) => record.story));
+    ).toEqual(pickedList.records.map((record) => record.story));
     if (testInfo.project.name === 'phone') {
       await expect
         .poll(() => page.evaluate(() => window.scrollY))
@@ -234,7 +235,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await openTop10(page);
     await expect(
-      page.locator(`[data-top10-pick="${tall.id}"]`),
+      page.locator(`[data-top10-pick="${pickedList.id}"]`),
     ).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-top10-card]')).toHaveCount(10);
   });
@@ -495,7 +496,20 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
-    // Every list button scrolls into view in the sideways row and can be tapped.
+    // The list row fits or scrolls sideways without pushing the page wider.
+    const listRow = await page.locator('.top10__lists').evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        overflowX: style.overflowX,
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      };
+    });
+    if (listRow.scrollWidth > listRow.clientWidth + 1) {
+      expect(['auto', 'scroll']).toContain(listRow.overflowX);
+    }
+    // Every list button scrolls into view in the sideways row, keeps every
+    // word whole and can be tapped.
     const xlargeLists = LISTS.map((list) => list.id);
     for (const id of xlargeLists) {
       const button = page.locator(`[data-top10-pick="${id}"]`);
@@ -505,6 +519,39 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
       expect(box.height).toBeGreaterThanOrEqual(56);
       expect(box.x).toBeGreaterThanOrEqual(-1);
       expect(box.x + box.width).toBeLessThanOrEqual(361);
+      const buttonText = await button.evaluate((node) => {
+        const style = getComputedStyle(node);
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rects = [...range.getClientRects()];
+        const boxRect = node.getBoundingClientRect();
+        return {
+          fontSize: parseFloat(style.fontSize),
+          scrollWidth: node.scrollWidth,
+          clientWidth: node.clientWidth,
+          scrollHeight: node.scrollHeight,
+          clientHeight: node.clientHeight,
+          lines: rects.length,
+          boxLeft: boxRect.left,
+          boxRight: boxRect.right,
+          textLeft: Math.min(...rects.map((rect) => rect.left)),
+          textRight: Math.max(...rects.map((rect) => rect.right)),
+        };
+      });
+      expect(buttonText.fontSize).toBeGreaterThanOrEqual(14);
+      expect(buttonText.lines).toBe(1);
+      expect(buttonText.scrollWidth).toBeLessThanOrEqual(
+        buttonText.clientWidth + 1,
+      );
+      expect(buttonText.scrollHeight).toBeLessThanOrEqual(
+        buttonText.clientHeight + 1,
+      );
+      expect(buttonText.textLeft).toBeGreaterThanOrEqual(
+        buttonText.boxLeft - 1,
+      );
+      expect(buttonText.textRight).toBeLessThanOrEqual(
+        buttonText.boxRight + 1,
+      );
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', 'true');
     }

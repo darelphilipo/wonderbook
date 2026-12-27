@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #491
-- **Timestamp (UTC):** 2026-12-27T14:37:44.004Z
-- **Outcome:** `main` | **Duration:** 281s | **Exit:** 0
+# WonderBook Last Run Digest — Run #492
+- **Timestamp (UTC):** 2026-12-27T17:15:52.369Z
+- **Outcome:** `main` | **Duration:** 782s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -10,21 +10,14 @@ M .autopilot/state.json
  M CONTEXT.md
  M README.md
  M TASKS.md
- M content/manifest.json
- M content/review/starter-photos.html
- M content/shipped-ids.json
- M content/words-ok.txt
- M public/media/articles/attribution.json
- M public/packs/starter/articles.json
- M public/packs/starter/index.json
+ M e2e/top10.spec.ts
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
- M scripts/pick-starter-photos.mjs
-?? public/media/articles/kids-day-celebrations-2-thumb.webp
-?? public/media/articles/kids-day-celebrations-2.webp
-?? public/media/articles/kids-day-celebrations-3-thumb.webp
-?? public/media/articles/kids-day-celebrations-3.webp
-?? public/media/articles/kids-day-celebrations-thumb.webp
-?? public/media/articles/kids-day-celebrations.webp
-?? public/packs/starter/stories/kids-day-celebrations.json
+ M scripts/test-records.mjs
+ M scripts/test-validate-content.mjs
+ M scripts/validate-content.mjs
+ M src/components/Top10.tsx
+ M src/content/records.json
+ M src/content/records.ts
+ M src/styles/top10.css
 ```
