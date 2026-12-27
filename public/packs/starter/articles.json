@@ -18325,6 +18325,362 @@
           "caption": "AA batteries are a common size for small devices"
         }
       ]
+    },
+    {
+      "id": "fridges",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Fridges",
+      "hook": "How does a fridge keep food cold?",
+      "habitat": "Kitchens, grocery stores, ice cream shops and delivery trucks",
+      "photoAlt": "An open fridge at night is filled with bottles, fruit and fresh food",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Move the heat",
+        "From ice to fridge",
+        "Freezers and safety"
+      ],
+      "body": "Your fridge keeps food cold. It does not make cold. It moves heat out. A heat pump and a motor do this job. The warmth leaves through coils on the back. Cold air stays inside. This slows down germs, so food spoils more slowly.\n\nLong ago, people kept food in ice houses and iceboxes filled with blocks of ice. In 1834, Jacob Perkins built a machine that used a pump and gas to make cold. In 1854, James Harrison built a machine to make ice. In 1913, electric fridges were made for homes. By 1927, a General Electric fridge had sold over a million units.\n\nA freezer keeps food frozen at about minus 18 degrees Celsius. Today, fridges have a magnet in the door seal. The door can push open from the inside. That keeps a person safe. Never climb inside an old fridge or freezer. Ask an adult to take the door off one that is not used.",
+      "scholarBody": "A refrigerator keeps food cold by moving heat from the inside to the room outside. Most home fridges use a vapor compression cycle. A cooling gas is squeezed by a compressor to high pressure. It then flows through coils on the back and gives off heat as it turns into a liquid. Next it passes through a tiny valve into an evaporator coil inside the cabinet. The sudden drop in pressure makes part of the liquid evaporate, and that takes heat from the air around it. A fan blows the chilled air over the shelves. The gas then returns to the compressor and the cycle repeats.\n\nPeople cooled food with ice long before electric fridges. Ancient engineers in Iran built thick domed coolers that stored winter ice and used moving air to stay cool. In 1755, William Cullen showed that a pump could make a little ice. In 1834, Jacob Perkins built the first working vapor compression system. James Harrison built a commercial ice-making machine in 1854 and later sold cooling systems to breweries and meat packers. In 1913, Frederick William Wolf Jr. made electric refrigerators for homes. Frigidaire introduced the first self-contained unit in 1923. General Electric's Monitor-Top, with its compressor on top, reached over a million units.\n\nFreezers keep food at minus 18 degrees Celsius or colder. Early fridges used gases that could leak and harm people. Freon made home units safer in the 1920s, but scientists later found that CFC gases damage the ozone layer. Newer refrigerants replaced them, and today's efficient fridges use much less energy than models from the 1970s. Safety also changed how doors work. An old latch could trap a person inside, so modern fridges use a magnetic gasket that lets the door push open from the inside. Never play inside any old fridge or freezer. About 99.5% of households in the United States own a refrigerator.",
+      "facts": [
+        "A 1922 home fridge with its cooling unit cost about $714.",
+        "In 1955, deep freezers that let families freeze fresh food went on sale.",
+        "An Energy Star fridge uses 50% less energy than a 1974 model."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Fridge temperature",
+          "value": "4 to 5 degrees C"
+        },
+        {
+          "label": "Freezer",
+          "value": "Minus 18 degrees C"
+        },
+        {
+          "label": "First home electric fridge",
+          "value": "1913"
+        },
+        {
+          "label": "US homes with a fridge",
+          "value": "99.5%"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Heat pump",
+          "meaning": "A heat pump is a machine that moves heat from a cooler place to a warmer one."
+        },
+        {
+          "word": "Icebox",
+          "meaning": "An icebox is a cabinet that kept food cold with blocks of ice."
+        },
+        {
+          "word": "Coils",
+          "meaning": "Coils are loops of metal tube that carry gas and give off heat."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "How does a fridge keep food cold?",
+          "choices": [
+            "It moves heat outside",
+            "It makes ice inside",
+            "It stops air from moving"
+          ],
+          "answer": 0,
+          "because": "The heat pump pulls warmth from the food space and lets it leave through coils on the back."
+        },
+        {
+          "prompt": "What did Jacob Perkins build in 1834?",
+          "choices": [
+            "A box filled with winter ice",
+            "A machine that made cold",
+            "A lamp that used gas"
+          ],
+          "answer": 1,
+          "because": "Perkins built a closed loop with a pump and gas, so heat could be carried out again and again."
+        },
+        {
+          "prompt": "Why can a modern fridge door push open from inside?",
+          "choices": [
+            "Its latch is very loose",
+            "Its glass is very light",
+            "Its magnet seal pulls free"
+          ],
+          "answer": 2,
+          "because": "The door gasket is held shut by a magnet, so a firm push from inside lets it come loose."
+        }
+      ],
+      "size_it_up": "A large home refrigerator may stand as tall as a person and hold 600 liters.",
+      "weird_but_true": "The first recorded ice house was built in 1775 BC in the city of Terqa.",
+      "related_ids": [
+        "batteries",
+        "microwave-oven",
+        "antarctica"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "food",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "fridge",
+        "refrigerator",
+        "freezer",
+        "icebox",
+        "cold food",
+        "refrigeration",
+        "kitchen",
+        "ice box"
+      ],
+      "more_photos": [
+        {
+          "file": "fridges-2.webp",
+          "alt": "A white antique refrigerator with a round cooling unit on top",
+          "caption": "An old refrigerator with a round top unit"
+        }
+      ]
+    },
+    {
+      "id": "zippers",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Zippers",
+      "hook": "How do tiny teeth join a jacket with one pull?",
+      "habitat": "Jackets, jeans, backpacks, sleeping bags and boots",
+      "photoAlt": "A metal two-way zipper with two sliders lies flat on pale blue fabric",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Teeth and slider",
+        "How the zip began",
+        "Zippers today"
+      ],
+      "body": "A zipper joins two edges of cloth. Two strips of tape hold rows of small teeth. A slider moves up and down between them. Inside the slider is a Y-shaped path. It pushes the teeth together to close, or pulls them apart to open. Rubbing teeth make a buzzing zip sound.\n\nIn 1851, Elias Howe got a patent for a fastener. Later, Whitcomb Judson made a clasp locker for shoes and showed it at a fair in 1893. In 1913, Gideon Sundback made a better design with many teeth. It was patented in 1917. In 1923, a boot company used it and called it the zipper.\n\nToday zippers are on coats, jeans, backpacks and sleeping bags. Some have two sliders so a coat opens from the bottom. Watertight zippers keep air and water out of space suits. If a zipper sticks, ask an adult to help. Do not pull hard, or it may break.",
+      "scholarBody": "A zipper is a slide fastener that joins two flexible strips of tape. Each tape carries a row of metal or plastic teeth. The slider's Y-shaped channel presses the teeth together or pries them apart. Each tooth has a small projection and a recess. The projection of one tooth slips into the recess of the tooth opposite it. The fit is snug enough to resist pulling and twisting. Because the teeth lock one by one, the slider can close a long seam with a single pull. The word zipper copies the buzzing sound of teeth rubbing past the slider.\n\nEarly fasteners used hooks and eyes or strings. In 1851, Elias Howe patented an automatic clothing closure, but it was never made in large numbers. In 1893, Whitcomb Judson patented a clasp locker for shoes and displayed it at the Chicago World's Fair. His company hired Swedish-American engineer Gideon Sundback in 1906. Sundback redesigned the fastener with facing rows of interlocking scoops. His separable fastener was patented in 1917. In 1923, the B. F. Goodrich Company put it on rubber boots and called it the zipper. Soon zippers closed pouches, boots and jackets, and by the 1930s they were common on children's clothes.\n\nCoil zippers use spirals of polyester plastic sewn to the tape, and they make up most sales today. Metal zippers have individual brass or aluminum teeth. Open-ended zippers have a pin and box so the two halves separate, as on a jacket. Two-way zippers have a slider at each end. Airtight zippers were developed by NASA for pressure suits. They add a rubbery seal beside the teeth so air cannot pass through. Zippers can fail when a worn slider cannot push the teeth together. Grit, salt or rust can also make a slider stick. Never force a jammed zipper; ask an adult to help clean or fix it.",
+      "facts": [
+        "Gideon Sundback's 1917 design had 10 or 11 teeth in every inch.",
+        "In 1906, Sundback was hired to improve Judson's fastener.",
+        "A NASA pressure suit zipper has a rubbery seal that keeps air from leaking."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First patent",
+          "value": "1851"
+        },
+        {
+          "label": "Sundback patent",
+          "value": "1917"
+        },
+        {
+          "label": "Named zipper",
+          "value": "1923"
+        },
+        {
+          "label": "Teeth per inch",
+          "value": "10 or 11"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Slider",
+          "meaning": "A slider is the small piece you pull to open or close a zipper."
+        },
+        {
+          "word": "Fastener",
+          "meaning": "A fastener is a thing that holds two parts together, like a button or a zipper."
+        },
+        {
+          "word": "Watertight",
+          "meaning": "Watertight means water cannot get in or out."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What pushes a zipper's teeth together when you close it?",
+          "choices": [
+            "A spring inside the tape",
+            "The slider's Y-shaped path",
+            "A magnet in each tooth"
+          ],
+          "answer": 1,
+          "because": "As the slider moves, its angled channel squeezes the two rows of teeth into each other."
+        },
+        {
+          "prompt": "Why did the new fastener get the name zipper?",
+          "choices": [
+            "It was named after a town",
+            "It was named after its inventor",
+            "It made a buzzing zip sound"
+          ],
+          "answer": 2,
+          "because": "The teeth rubbed against the slider with a sharp zing, and the rubber boot company turned that sound into a name."
+        },
+        {
+          "prompt": "How did Gideon Sundback improve Judson's fastener?",
+          "choices": [
+            "He added many interlocking teeth",
+            "He removed the cloth tape strip",
+            "He made it open with a button"
+          ],
+          "answer": 0,
+          "because": "Sundback redesigned the teeth to lock in facing rows, so the zipper stayed closed under pull."
+        }
+      ],
+      "size_it_up": "Sundback's first zipper machine made a few hundred feet of fastener each day.",
+      "weird_but_true": "In the 1930s, ads said zippers helped young children dress themselves.",
+      "related_ids": [
+        "velcro",
+        "braille",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "clothes",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "zipper",
+        "zip",
+        "zip fastener",
+        "velcro",
+        "slider",
+        "teeth",
+        "gideon sundback",
+        "jacket"
+      ],
+      "more_photos": [
+        {
+          "file": "zippers-2.webp",
+          "alt": "A close-up shows two rows of metal zipper teeth locking with cloth on each side",
+          "caption": "A close look at zipper teeth locking"
+        },
+        {
+          "file": "zippers-3.webp",
+          "alt": "A close-up shows thick zipper teeth and a dark rubber seal under blue light",
+          "caption": "A watertight zipper seal for a dry suit"
+        }
+      ]
+    },
+    {
+      "id": "printing-press",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Printing Press",
+      "hook": "How did a wooden press make books for everyone?",
+      "habitat": "Print shops, libraries, schools and newspaper offices",
+      "photoAlt": "A wooden replica of Gutenberg's printing press with a long handle and tilted paper frame",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Press and letters",
+        "Gutenberg's big idea",
+        "Faster presses"
+      ],
+      "body": "A printing press puts ink on paper with pressure. Raised metal letters hold ink on their tops. A worker spreads ink on the letters. Paper lies on top. The press pushes them together. The letters leave clean black marks on the page.\n\nLong ago, people copied books by hand with a pen. It took months to make one book. Around 1440, a German metal worker named Johannes Gutenberg built a better press. He made letters from a mix of lead, tin and antimony. He could move the letters to make any page. He also used an oil-based ink.\n\nIn 1455, Gutenberg finished a famous Bible. It had 42 lines on each page. Later, steam power and round rollers made presses much faster. Today, computers and big machines print books, newspapers and posters by the millions.",
+      "scholarBody": "A printing press is a machine that pushes ink from raised letters onto paper. A worker sets small metal letters into lines. These letters are locked in a flat metal frame. Two round leather ink balls spread sticky ink over the letters. Then a sheet of damp paper is placed on top. A long wooden handle turns a heavy screw. The screw drives a flat plate down onto the paper. After one strong pull, the letters leave sharp black words on the page. That method is called letterpress printing.\n\nPeople had printed from carved wooden blocks for centuries before Gutenberg. In China, Bi Sheng made letters from baked clay in the 11th century. Korean printers were using metal letters by 1377. Gutenberg began working on his press around 1440 in Mainz. He was a goldsmith, so he knew how to shape metal. He made a hand mold to cast many identical letters from an alloy of lead, tin and antimony. He also used an oil-based ink that stuck well to metal. Between 1450 and 1455, his shop printed the Gutenberg Bible. Each page had 42 lines, and about 180 copies were made. Some copies were on paper and some on vellum. Gutenberg fell into debt and lost control of his workshop to his partner Johann Fust.\n\nPrinting spread quickly across Europe after 1450. By 1500, presses in many cities had printed more than 20 million copies. Printed books became cheaper, and more people learned to read. In 1800, Lord Stanhope built an iron press that printed a sheet with one pull. In 1814, The Times in London used Friedrich Koenig's steam-powered press. Steam and round rollers made much faster printing possible. By the 20th century, letterpress gave way to offset printing and later computer printing. Modern printing presses still use the same basic idea: ink is pressed onto paper from a prepared image.",
+      "facts": [
+        "The Gutenberg Bible sold for about three years of pay for a clerk.",
+        "By 1500, presses in Western Europe had printed more than 20 million copies.",
+        "The oldest surviving book printed with metal letters is the Korean Jikji from 1377."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Gutenberg's press",
+          "value": "Around 1440"
+        },
+        {
+          "label": "Gutenberg Bible",
+          "value": "1455"
+        },
+        {
+          "label": "Lines on each page",
+          "value": "42"
+        },
+        {
+          "label": "Copies of the Bible",
+          "value": "About 180"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Printing press",
+          "meaning": "A printing press is a machine that pushes inked letters onto paper to make copies."
+        },
+        {
+          "word": "Movable type",
+          "meaning": "Movable type is a set of separate letters that can be moved and used again."
+        },
+        {
+          "word": "Letterpress",
+          "meaning": "Letterpress is printing by pressing paper onto raised, inked letters."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does a printing press do to make a page?",
+          "choices": [
+            "Sprays ink from a small tube",
+            "Presses inked letters onto paper",
+            "Draws each letter with a pen"
+          ],
+          "answer": 1,
+          "because": "A long lever turns a screw that pushes a flat plate, so every letter prints at once."
+        },
+        {
+          "prompt": "Why did Gutenberg's metal letters make printing faster?",
+          "choices": [
+            "They were soft like clay",
+            "They could be used again",
+            "They held more ink than wood"
+          ],
+          "answer": 1,
+          "because": "Each letter came from a hand mold, so a worker could cast many copies and set new pages quickly."
+        },
+        {
+          "prompt": "What new power made presses faster in 1814?",
+          "choices": [
+            "Steam",
+            "Wind",
+            "Horse"
+          ],
+          "answer": 0,
+          "because": "Friedrich Koenig linked his press to a steam engine, and The Times in London used it to print papers."
+        }
+      ],
+      "size_it_up": "By 1500, European presses had printed over 20 million copies, far more than hand copying could make.",
+      "weird_but_true": "The oldest surviving book printed with metal movable type is the Korean Jikji from 1377.",
+      "related_ids": [
+        "braille",
+        "3d-printers",
+        "james-webb-telescope"
+      ],
+      "tags": [
+        "inventions",
+        "writing",
+        "trade"
+      ],
+      "search_words": [
+        "printing press",
+        "gutenberg",
+        "movable type",
+        "letterpress",
+        "ink",
+        "book",
+        "bible",
+        "printer"
+      ],
+      "more_photos": [
+        {
+          "file": "printing-press-2.webp",
+          "alt": "Metal type sits locked in a press form above a red ink roller",
+          "caption": "Metal letters are locked in a form ready to print"
+        },
+        {
+          "file": "printing-press-3.webp",
+          "alt": "A worker stands beside a huge old newspaper press with a roll of paper",
+          "caption": "A huge newspaper press prints a long roll of paper"
+        }
+      ]
     }
   ]
 }

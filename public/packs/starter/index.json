@@ -4562,6 +4562,94 @@
         "aa battery",
         "power cell"
       ]
+    },
+    {
+      "id": "fridges",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Fridges",
+      "hook": "How does a fridge keep food cold?",
+      "photoAlt": "An open fridge at night is filled with bottles, fruit and fresh food",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "batteries",
+        "microwave-oven",
+        "antarctica"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "food",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "fridge",
+        "refrigerator",
+        "freezer",
+        "icebox",
+        "cold food",
+        "refrigeration",
+        "kitchen",
+        "ice box"
+      ]
+    },
+    {
+      "id": "zippers",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Zippers",
+      "hook": "How do tiny teeth join a jacket with one pull?",
+      "photoAlt": "A metal two-way zipper with two sliders lies flat on pale blue fabric",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "velcro",
+        "braille",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "clothes",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "zipper",
+        "zip",
+        "zip fastener",
+        "velcro",
+        "slider",
+        "teeth",
+        "gideon sundback",
+        "jacket"
+      ]
+    },
+    {
+      "id": "printing-press",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Printing Press",
+      "hook": "How did a wooden press make books for everyone?",
+      "photoAlt": "A wooden replica of Gutenberg's printing press with a long handle and tilted paper frame",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "braille",
+        "3d-printers",
+        "james-webb-telescope"
+      ],
+      "tags": [
+        "inventions",
+        "writing",
+        "trade"
+      ],
+      "search_words": [
+        "printing press",
+        "gutenberg",
+        "movable type",
+        "letterpress",
+        "ink",
+        "book",
+        "bible",
+        "printer"
+      ]
     }
   ]
 }

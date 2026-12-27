@@ -1,0 +1,93 @@
+{
+  "habitat": "Print shops, libraries, schools and newspaper offices",
+  "chunk_headings": [
+    "Press and letters",
+    "Gutenberg's big idea",
+    "Faster presses"
+  ],
+  "body": "A printing press puts ink on paper with pressure. Raised metal letters hold ink on their tops. A worker spreads ink on the letters. Paper lies on top. The press pushes them together. The letters leave clean black marks on the page.\n\nLong ago, people copied books by hand with a pen. It took months to make one book. Around 1440, a German metal worker named Johannes Gutenberg built a better press. He made letters from a mix of lead, tin and antimony. He could move the letters to make any page. He also used an oil-based ink.\n\nIn 1455, Gutenberg finished a famous Bible. It had 42 lines on each page. Later, steam power and round rollers made presses much faster. Today, computers and big machines print books, newspapers and posters by the millions.",
+  "scholarBody": "A printing press is a machine that pushes ink from raised letters onto paper. A worker sets small metal letters into lines. These letters are locked in a flat metal frame. Two round leather ink balls spread sticky ink over the letters. Then a sheet of damp paper is placed on top. A long wooden handle turns a heavy screw. The screw drives a flat plate down onto the paper. After one strong pull, the letters leave sharp black words on the page. That method is called letterpress printing.\n\nPeople had printed from carved wooden blocks for centuries before Gutenberg. In China, Bi Sheng made letters from baked clay in the 11th century. Korean printers were using metal letters by 1377. Gutenberg began working on his press around 1440 in Mainz. He was a goldsmith, so he knew how to shape metal. He made a hand mold to cast many identical letters from an alloy of lead, tin and antimony. He also used an oil-based ink that stuck well to metal. Between 1450 and 1455, his shop printed the Gutenberg Bible. Each page had 42 lines, and about 180 copies were made. Some copies were on paper and some on vellum. Gutenberg fell into debt and lost control of his workshop to his partner Johann Fust.\n\nPrinting spread quickly across Europe after 1450. By 1500, presses in many cities had printed more than 20 million copies. Printed books became cheaper, and more people learned to read. In 1800, Lord Stanhope built an iron press that printed a sheet with one pull. In 1814, The Times in London used Friedrich Koenig's steam-powered press. Steam and round rollers made much faster printing possible. By the 20th century, letterpress gave way to offset printing and later computer printing. Modern printing presses still use the same basic idea: ink is pressed onto paper from a prepared image.",
+  "facts": [
+    "The Gutenberg Bible sold for about three years of pay for a clerk.",
+    "By 1500, presses in Western Europe had printed more than 20 million copies.",
+    "The oldest surviving book printed with metal letters is the Korean Jikji from 1377."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Gutenberg's press",
+      "value": "Around 1440"
+    },
+    {
+      "label": "Gutenberg Bible",
+      "value": "1455"
+    },
+    {
+      "label": "Lines on each page",
+      "value": "42"
+    },
+    {
+      "label": "Copies of the Bible",
+      "value": "About 180"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Printing press",
+      "meaning": "A printing press is a machine that pushes inked letters onto paper to make copies."
+    },
+    {
+      "word": "Movable type",
+      "meaning": "Movable type is a set of separate letters that can be moved and used again."
+    },
+    {
+      "word": "Letterpress",
+      "meaning": "Letterpress is printing by pressing paper onto raised, inked letters."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What does a printing press do to make a page?",
+      "choices": [
+        "Sprays ink from a small tube",
+        "Presses inked letters onto paper",
+        "Draws each letter with a pen"
+      ],
+      "answer": 1,
+      "because": "A long lever turns a screw that pushes a flat plate, so every letter prints at once."
+    },
+    {
+      "prompt": "Why did Gutenberg's metal letters make printing faster?",
+      "choices": [
+        "They were soft like clay",
+        "They could be used again",
+        "They held more ink than wood"
+      ],
+      "answer": 1,
+      "because": "Each letter came from a hand mold, so a worker could cast many copies and set new pages quickly."
+    },
+    {
+      "prompt": "What new power made presses faster in 1814?",
+      "choices": [
+        "Steam",
+        "Wind",
+        "Horse"
+      ],
+      "answer": 0,
+      "because": "Friedrich Koenig linked his press to a steam engine, and The Times in London used it to print papers."
+    }
+  ],
+  "size_it_up": "By 1500, European presses had printed over 20 million copies, far more than hand copying could make.",
+  "weird_but_true": "The oldest surviving book printed with metal movable type is the Korean Jikji from 1377.",
+  "more_photos": [
+    {
+      "file": "printing-press-2.webp",
+      "alt": "Metal type sits locked in a press form above a red ink roller",
+      "caption": "Metal letters are locked in a form ready to print"
+    },
+    {
+      "file": "printing-press-3.webp",
+      "alt": "A worker stands beside a huge old newspaper press with a roll of paper",
+      "caption": "A huge newspaper press prints a long roll of paper"
+    }
+  ]
+}

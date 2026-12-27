@@ -4954,5 +4954,93 @@
     "source": "https://commons.wikimedia.org/wiki/File:AA_batteries.JPG",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/fridges.webp",
+    "article": "fridges",
+    "title": "Open refrigerator with food at night.jpg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Open_refrigerator_with_food_at_night.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/fridges-2.webp",
+    "article": "fridges",
+    "title": "Antique refrigerator - Hemingway House.jpg",
+    "author": "Cullen328",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antique_refrigerator_-_Hemingway_House.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/zippers.webp",
+    "article": "zippers",
+    "title": "Two Way Open Ended Zipper.jpg",
+    "author": "Woodbine9",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_Way_Open_Ended_Zipper.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/zippers-2.webp",
+    "article": "zippers",
+    "title": "Reissverschluss Helix.jpg",
+    "author": "Rabensteiner",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reissverschluss_Helix.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/zippers-3.webp",
+    "article": "zippers",
+    "title": "Plastic watertight drysuit zipper tooth and seal edge detail P8110020.jpg",
+    "author": "Peter Southwood",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plastic_watertight_drysuit_zipper_tooth_and_seal_edge_detail_P8110020.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/printing-press.webp",
+    "article": "printing-press",
+    "title": "Gutenberg press.png",
+    "author": "International Printing Museum",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_press.png",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/printing-press-2.webp",
+    "article": "printing-press",
+    "title": "Letter Press all ready for printing (Flickr 2969a281)",
+    "author": "briansuda",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/78506020@N00/8272446049",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/printing-press-3.webp",
+    "article": "printing-press",
+    "title": "One of Toledo Blade's Big Presses, Toledo, Ohio - DPLA - ac45dd72060a183713cbf7f487305972 (page 1) (cropped).jpg",
+    "author": "Published by The Toledo Blade",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:One_of_Toledo_Blade%27s_Big_Presses,_Toledo,_Ohio_-_DPLA_-_ac45dd72060a183713cbf7f487305972_(page_1)_(cropped).jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 70), EXIF stripped."
   }
 ]

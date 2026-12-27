@@ -4412,6 +4412,85 @@
         "homes",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "fridges",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Fridges",
+      "en_wiki": "Refrigerator",
+      "simple_wiki": "Refrigerator",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "vintage refrigerator",
+      "has_existing_photo": false,
+      "related_ids": [
+        "batteries",
+        "microwave-oven",
+        "antarctica"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how a fridge moves heat out to keep food cold, the move from iceboxes and ice houses to electric refrigerators, early home units and freezers, and door safety rules such as never climbing inside an old fridge.",
+      "tags": [
+        "inventions",
+        "homes",
+        "food",
+        "ice-and-cold"
+      ]
+    },
+    {
+      "id": "zippers",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Zippers",
+      "en_wiki": "Zipper",
+      "simple_wiki": "Zipper",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "zipper macro",
+      "has_existing_photo": false,
+      "related_ids": [
+        "velcro",
+        "braille",
+        "astronaut-life"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how zipper teeth and a slider lock together, early patents by Howe, Judson and Sundback, the 1923 zipper name, coil and metal types, airtight NASA zippers, and not forcing a stuck zipper.",
+      "tags": [
+        "inventions",
+        "clothes",
+        "tiny-wonders"
+      ]
+    },
+    {
+      "id": "printing-press",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Printing Press",
+      "en_wiki": "Printing press",
+      "simple_wiki": "Printing press",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Gutenberg printing press",
+      "has_existing_photo": false,
+      "related_ids": [
+        "braille",
+        "3d-printers",
+        "james-webb-telescope"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how a press pushes inked raised letters onto paper, Gutenberg's movable type and oil-based ink around 1440, the 1455 Bible, earlier printing in China and Korea, and later steam, rotary and computer presses.",
+      "tags": [
+        "inventions",
+        "writing",
+        "trade"
+      ]
     }
   ],
   "planned_expansion_packs": [

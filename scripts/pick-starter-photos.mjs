@@ -167,6 +167,9 @@ const PREFERRED_FILES = {
   trampoline: 'Trampoline with enclosure.jpg',
   'light-bulbs': 'Carbonfilament.jpg',
   batteries: 'Pila di Volta.jpg',
+  fridges: 'Open refrigerator with food at night.jpg',
+  zippers: 'Two Way Open Ended Zipper.jpg',
+  'printing-press': 'Gutenberg press.png',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2548,6 +2551,37 @@ export const EXTRA_PICKS = {
       fileTitle: 'AA batteries.JPG',
       alt: 'Four AA batteries in different colors lie on a white surface',
       caption: 'AA batteries are a common size for small devices',
+    },
+  ],
+  fridges: [
+    {
+      fileTitle: 'Antique refrigerator - Hemingway House.jpg',
+      alt: 'A white antique refrigerator with a round cooling unit on top',
+      caption: 'An old refrigerator with a round top unit',
+    },
+  ],
+  zippers: [
+    {
+      fileTitle: 'Reissverschluss Helix.jpg',
+      alt: 'A black and white close-up shows metal zipper teeth closing together',
+      caption: 'A close look at zipper teeth locking',
+    },
+    {
+      fileTitle: 'Plastic watertight drysuit zipper tooth and seal edge detail P8110020.jpg',
+      alt: 'A close-up shows thick black zipper teeth beside a rubber seal',
+      caption: 'A watertight zipper seal for a dry suit',
+    },
+  ],
+  'printing-press': [
+    {
+      fileTitle: 'Letter Press all ready for printing (Flickr 2969a281)',
+      alt: 'Metal type sits locked in a press form above a red ink roller',
+      caption: 'Metal letters are locked in a form ready to print',
+    },
+    {
+      fileTitle: "One of Toledo Blade's Big Presses, Toledo, Ohio - DPLA - ac45dd72060a183713cbf7f487305972 (page 1) (cropped).jpg",
+      alt: 'A worker stands beside a huge old newspaper press with a roll of paper',
+      caption: 'A huge newspaper press prints a long roll of paper',
     },
   ],
 };
