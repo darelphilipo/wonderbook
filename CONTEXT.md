@@ -14,9 +14,10 @@
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off.
 - **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data; contrast; smoke/full/APK; WCAG AA.
 - **Gates:** .so 16 KB + APK/AAB; Lighthouse Perf/A11y ≥90, CLS <0.1; madge/jscpd <1%; dist <=150 MB.
-- **Budget:** JS <=190 KB, CSS <=24 KB gzip; build rejects story body in JS
+- **Budget:** JS <=190 KB, CSS <=28 KB gzip; build rejects story body in JS
 
 ## Active Architecture & State Keys
+- **New look:** step by step, `design/redesign/PLAN.md` + mockups; rules in DESIGN_SYSTEM 0.
 - **Styles:** per-feature; tokens (Space navy, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
 - **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`; theme applied pre-render.

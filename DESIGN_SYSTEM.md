@@ -2,6 +2,20 @@
 
 > **Goal:** Feel like a treasured, richly illustrated museum encyclopedia (classic Encarta / DK Eyewitness / NatGeo Kids), **never** a flat AI-generated SaaS template or a toddler cartoon app.
 
+## 0. The New Look (Read First)
+The app is moving to a new look, one small task at a time. The plan, the order and the mockups are in `design/redesign/PLAN.md` and `design/redesign/screens/`.
+- **Which rules count:** a screen or part that has moved follows this section and its mockup. The look changes, the lessons stay: sections 5 to 11 still count for a moved part, except the lines listed under `Old rules that change` in the plan. Read `Lessons we keep` and `Android rules we follow` there before you touch a bar, a Back button or a full page. A part that has not moved keeps every old line. Each T-NEW task updates the lines below that spoke about the old look of its part.
+- **Never half a part:** one part (all story cards, both bars, one whole screen) moves in one task on phone and tablet and in both looks. No screen ever shows two styles of the same thing.
+- **Photos lead:** real photos go edge to edge at the top of a screen and fill story cards. Text on a photo sits on a dark fade and passes 4.5 to 1 against the real pixels.
+- **One flat color per shelf:** shelf color with white text on tiles and page tops. No gloss, 3D lips, brown wood, parchment or gold frames.
+- **One main button color:** yellow with dark blue text, round ends, flat, shrinks a little when pressed. Other buttons are white or pale blue. Dark blue is only for a button on yellow or a bar over the page.
+- **Rings mean progress:** a yellow ring around a round photo shows how much is done. Never use a ring as decoration.
+- **Movement is small and has a reason:** it answers a tap or shows something earned. Only the moves listed under `Movement` in the plan, plain CSS, 120 to 600ms, never on a bar or a parent of a bar, and none under reduced motion.
+- **Sounds are soft and mean something:** follow `Sounds` in the plan. Clapping only for a badge or a level, one sound per moment, nothing loops, and the reading voice always comes first.
+- **Two fonts:** `--font-head` (Lexend) for titles, buttons, labels and big numbers. `--font-body` (Atkinson Hyperlegible with the plain 0) for everything a kid reads as sentences.
+- **What never changes:** section 5, the text sizes in section 6, section 10, 56px touch size, one exit, Back closes one level, nothing cut or overlapping at 360px with Extra large text, drawings keep their colors.
+- **Names:** the two looks are called `Day` and `Space`. The saved id of Day stays `storybook`, so nobody loses their choice.
+
 ## 1. Core Visual Grammar
 - **Zero Parent Copy in Kid Mode:** Never display parent-facing claims on kid screens: marketing ("100% offline", "No ads, no accounts", "Offline Field Guide", "Shelf being stocked") and privacy or storage reassurance ("Saved on this device", "Your page stays on this device", "Nothing is saved"). Those belong in Parent Setup, Parents' Corner and the Play Store listing only.
 - **Discovery-of-the-Day Hero (Top of Explore):** Lead with a framed circular real photograph (gilded/brass double border + soft drop shadow) paired with a short *"Today's Discovery"* curiosity hook and a tactile *"Read story"* primary button (the one primary button on that card, see section 7).
