@@ -412,18 +412,100 @@ async function checkVisibleTextContrast(
   return { checked: targets.length, failures };
 }
 
-async function expectSpaceContrast(page: Page, screen: string): Promise<void> {
+async function expectThemeContrast(
+  page: Page,
+  theme: string,
+  screen: string,
+): Promise<void> {
   const { checked, failures } = await checkVisibleTextContrast(page, screen);
   expect(checked, `${screen} checked too few text boxes`).toBeGreaterThan(5);
   expect(
     failures,
-    `${screen} low contrast text in Space:\n${failures
+    `${screen} low contrast text in ${theme}:\n${failures
       .map(
         (failure) =>
           `- "${failure.text}" ${failure.label} color ${failure.color} on ${failure.background} = ${failure.ratio}:1 (needs ${failure.required}:1)`,
       )
       .join('\n')}`,
   ).toEqual([]);
+}
+
+async function checkMainScreenContrast(
+  page: Page,
+  look: 'day' | 'space',
+): Promise<void> {
+  const theme = look === 'space' ? 'Space' : 'Day';
+  await page.goto('/');
+  if (look === 'space') {
+    await page.evaluate(() =>
+      document.documentElement.setAttribute('data-theme', 'space'),
+    );
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+  } else {
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
+  }
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+  await expect(page.locator('.shelf__fav-count').first()).toHaveText('1');
+  await expectThemeContrast(page, theme, 'Explore');
+
+  // A story, including the active Read Aloud sentence highlight.
+  await page.locator('[data-discovery-trigger]').click();
+  const reader = page.getByRole('dialog');
+  await expect(reader).toBeVisible();
+  await expect(page.locator('[data-reader-text]')).toBeVisible();
+  await expect(page.locator('[data-reader-text] p').first()).toBeVisible();
+  await expectThemeContrast(page, theme, 'Story');
+
+  await page.evaluate(() => {
+    const root = document.querySelector('[data-reader-text]');
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node && !(node.textContent ?? '').trim()) node = walker.nextNode();
+    if (!node || !node.parentElement) return;
+    const span = document.createElement('span');
+    span.className = 'reader__sentence reader__sentence--active';
+    span.setAttribute('data-reader-sentence-active', 'true');
+    node.parentElement.insertBefore(span, node);
+    span.appendChild(node);
+  });
+  const activeSentence = page.locator(
+    '[data-reader-sentence-active="true"]',
+  );
+  await activeSentence.scrollIntoViewIfNeeded();
+  await expect(activeSentence).toBeVisible();
+  await expectThemeContrast(page, theme, 'Story highlight');
+
+  await page.locator('[data-reader-back]').click();
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+  // Notebook tools and colors.
+  const nav = page.getByRole('navigation', { name: copy.tabs.label });
+  await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
+  await expect(page.locator('[data-notebook]')).toBeVisible();
+  await expectThemeContrast(page, theme, 'Notebook');
+  await page.locator('[data-notebook-brushes]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-notebook-brushes]')).toBeVisible();
+  await expectThemeContrast(page, theme, 'Notebook tools');
+
+  // Sound Lab cards and their Play labels.
+  await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
+  await expect(page.locator('[data-sound-lab]')).toBeVisible();
+  await expect(page.locator('[data-sound-tile]').first()).toBeVisible();
+  await expectThemeContrast(page, theme, 'Sound Lab');
+  await page.locator('[data-sound-tile]').first().scrollIntoViewIfNeeded();
+  await expectThemeContrast(page, theme, 'Sound Lab cards');
+
+  // Top 10 list buttons, ranks and values.
+  await nav.getByRole('button', { name: copy.tabs.top10.label }).click();
+  await expect(page.locator('[data-top10]')).toBeVisible();
+  const topCards = page.locator('[data-top10-card]');
+  await expect(topCards).toHaveCount(10);
+  await expectThemeContrast(page, theme, 'Top 10');
+  await topCards.first().scrollIntoViewIfNeeded();
+  await expect(topCards.first()).toBeVisible();
+  await expectThemeContrast(page, theme, 'Top 10 cards');
 }
 
 /** Exact canvas bitmap fingerprint so two paints can be compared. */
@@ -482,76 +564,16 @@ test.describe('WonderBook themes (T10b)', () => {
     });
   });
 
+  test('Day theme text has real-pixel contrast on all main screens', async ({
+    page,
+  }) => {
+    await checkMainScreenContrast(page, 'day');
+  });
+
   test('Space theme text has real-pixel contrast on all main screens', async ({
     page,
   }) => {
-    await page.goto('/');
-    await page.evaluate(() =>
-      document.documentElement.setAttribute('data-theme', 'space'),
-    );
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
-    await expect(page.locator('.shelf__fav-count').first()).toHaveText('1');
-    await expectSpaceContrast(page, 'Explore');
-
-    // A story, including the active Read Aloud sentence highlight.
-    await page.locator('[data-discovery-trigger]').click();
-    const reader = page.getByRole('dialog');
-    await expect(reader).toBeVisible();
-    await expect(page.locator('[data-reader-text]')).toBeVisible();
-    await expect(page.locator('[data-reader-text] p').first()).toBeVisible();
-    await expectSpaceContrast(page, 'Story');
-
-    await page.evaluate(() => {
-      const root = document.querySelector('[data-reader-text]');
-      if (!root) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node = walker.nextNode();
-      while (node && !(node.textContent ?? '').trim()) node = walker.nextNode();
-      if (!node || !node.parentElement) return;
-      const span = document.createElement('span');
-      span.className = 'reader__sentence reader__sentence--active';
-      span.setAttribute('data-reader-sentence-active', 'true');
-      node.parentElement.insertBefore(span, node);
-      span.appendChild(node);
-    });
-    const activeSentence = page.locator(
-      '[data-reader-sentence-active="true"]',
-    );
-    await activeSentence.scrollIntoViewIfNeeded();
-    await expect(activeSentence).toBeVisible();
-    await expectSpaceContrast(page, 'Story highlight');
-
-    await page.locator('[data-reader-back]').click();
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-
-    // Notebook tools and colors.
-    const nav = page.getByRole('navigation', { name: copy.tabs.label });
-    await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
-    await expect(page.locator('[data-notebook]')).toBeVisible();
-    await expectSpaceContrast(page, 'Notebook');
-    await page.locator('[data-notebook-brushes]').scrollIntoViewIfNeeded();
-    await expect(page.locator('[data-notebook-brushes]')).toBeVisible();
-    await expectSpaceContrast(page, 'Notebook tools');
-
-    // Sound Lab cards and their Play labels.
-    await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
-    await expect(page.locator('[data-sound-lab]')).toBeVisible();
-    await expect(page.locator('[data-sound-tile]').first()).toBeVisible();
-    await expectSpaceContrast(page, 'Sound Lab');
-    await page.locator('[data-sound-tile]').first().scrollIntoViewIfNeeded();
-    await expectSpaceContrast(page, 'Sound Lab cards');
-
-    // Top 10 list buttons, ranks and values.
-    await nav.getByRole('button', { name: copy.tabs.top10.label }).click();
-    await expect(page.locator('[data-top10]')).toBeVisible();
-    const topCards = page.locator('[data-top10-card]');
-    await expect(topCards).toHaveCount(10);
-    await expectSpaceContrast(page, 'Top 10');
-    await topCards.first().scrollIntoViewIfNeeded();
-    await expect(topCards.first()).toBeVisible();
-    await expectSpaceContrast(page, 'Top 10 cards');
+    await checkMainScreenContrast(page, 'space');
   });
 
   test('Pick a look switches the app at once, saves, and keeps Space after reload and text size change', async ({
@@ -596,7 +618,7 @@ test.describe('WonderBook themes (T10b)', () => {
       await computedToken(page, '--look-storybook-canvas'),
       await computedToken(page, '--look-space-canvas'),
     ]);
-    await expectSpaceContrast(page, 'My Trophies Storybook');
+    await expectThemeContrast(page, 'Day', 'My Trophies');
 
     await space.click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
@@ -613,7 +635,7 @@ test.describe('WonderBook themes (T10b)', () => {
       await computedToken(page, '--look-storybook-canvas'),
       await computedToken(page, '--look-space-canvas'),
     ]);
-    await expectSpaceContrast(page, 'My Trophies Space');
+    await expectThemeContrast(page, 'Space', 'My Trophies');
 
     const savedAfterPick = await page.evaluate(
       (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}'),

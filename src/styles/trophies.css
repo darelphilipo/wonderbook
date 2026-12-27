@@ -101,7 +101,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 50% 0%, rgba(244, 185, 66, 0.18), transparent 62%),
+    radial-gradient(circle at 50% 0%, rgba(255, 199, 46, 0.18), transparent 62%),
     var(--surface-card);
   box-shadow:
     0 var(--edge) 0 var(--lip-card),
@@ -205,7 +205,7 @@
   color: var(--ink-on-gold);
   box-shadow:
     0 var(--edge) 0 var(--jewel-brass-lip),
-    0 6px 12px rgba(120, 53, 15, 0.25);
+    0 6px 12px rgba(16, 32, 63, 0.25);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -218,7 +218,7 @@
   transform: var(--press);
   box-shadow:
     0 var(--edge-pressed) 0 var(--jewel-brass-lip),
-    0 2px 4px rgba(120, 53, 15, 0.2);
+    0 2px 4px rgba(16, 32, 63, 0.2);
 }
 
 .trophies-trigger svg {
@@ -825,7 +825,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 12% 10%, rgba(244, 185, 66, 0.22), transparent 45%),
+    radial-gradient(circle at 12% 10%, rgba(255, 199, 46, 0.22), transparent 45%),
     var(--surface-card);
   box-shadow:
     0 var(--edge) 0 var(--lip-card),
@@ -1095,7 +1095,7 @@
   background: var(--surface-sunk);
   box-shadow:
     0 0 0 2px var(--accent-gold),
-    0 4px 8px rgba(31, 26, 23, 0.18);
+    0 4px 8px rgba(16, 32, 63, 0.18);
 }
 
 .stamps__item[data-stamp-earned='false'] .stamps__ring {

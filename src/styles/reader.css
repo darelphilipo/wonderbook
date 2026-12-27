@@ -283,7 +283,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
-  box-shadow: 0 8px 18px rgba(31, 26, 23, 0.18);
+  box-shadow: 0 8px 18px rgba(16, 32, 63, 0.18);
 }
 
 .reader__font-btn {
@@ -492,7 +492,7 @@
   user-select: none;
   -webkit-user-drag: none;
   animation: rex-pop-in 350ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
-  filter: drop-shadow(0 6px 10px rgba(31, 26, 23, 0.14));
+  filter: drop-shadow(0 6px 10px rgba(16, 32, 63, 0.14));
 }
 
 @keyframes rex-pop-in {

@@ -1,11 +1,11 @@
 /**
- * T10b-2: the one list of Kid Mode looks. Storybook is the warm parchment
- * default; Space is the free cosmic navy theme. Both are free, never earned
- * or locked, and no other theme exists.
+ * T10b-2: the one list of Kid Mode looks. Day (saved id `storybook`) is the
+ * pale blue default; Space is the free cosmic navy theme. Both are free,
+ * never earned or locked, and no other theme exists.
  */
 export const THEMES = [
-  { id: 'storybook', nameKey: 'storybook', themeColor: '#FAF3E0' },
-  { id: 'space', nameKey: 'space', themeColor: '#0D1B38' },
+  { id: 'storybook', nameKey: 'storybook', themeColor: '#EEF2FA' },
+  { id: 'space', nameKey: 'space', themeColor: '#0C1233' },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]['id'];

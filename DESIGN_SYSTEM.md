@@ -24,38 +24,39 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 
 ## 2. Color Tokens (src/styles/tokens.css)
 
-### Default Theme: Storybook Library (Warm Parchment + Brass/Wood Accents)
-- `--bg-canvas`: `#FAF3E0` (warm antique parchment with subtle radial vignette)
-- `--bg-header`: `#2C221E` (rich walnut library header bar with warm cream text `#FFFDF7` and gold accent `#F4B942`)
-- `--surface-card`: `#FFFDF7` with `2px solid #DFD3B8` border and `0 4px 0 #D4C4A1` tactile lip
-- `--ink-primary`: `#1F1A17` | `--ink-secondary`: `#5A4E42`
-- `--accent-gold`: `#D99B26` (section eyebrows, quick-fact labels, gilded photo frame ring)
+### Default Theme: Day (Pale Blue Page + White Cards + Dark Blue Ink)
+- `--bg-canvas`: `#EEF2FA` (pale blue page, solid with no radial vignette)
+- `--bg-header`: `#10203F` (dark blue Day header with white text `#FFFFFF`, soft `#C9D2F2` and yellow accent `#FFC72E`)
+- `--surface-card`: `#FFFFFF` with `#CDD6E6` border and `#B9C5DA` lip
+- `--surface-raised`: `#F7F9FD` | `--surface-sunk`: `#E4EAF5` | `--border-card`: `#CDD6E6` | `--lip-card`: `#B9C5DA`
+- `--ink-primary`: `#10203F` | `--ink-secondary`: `#43516F` | `--ink-faint`: `#5A6785`
+- `--accent-gold`: `#FFC72E` (section eyebrows, quick-fact labels, main button fill with dark blue ink `#10203F`)
 
 ### Space Theme (Cosmic Navy, free for every kid)
-- `--bg-canvas`: `#0D1B38` | `--bg-header`: `#081124` (navy header, same cream text and gold line)
-- `--surface-card`: `#132448` with a `#35507F` border. Cards and bars are solid, never see-through.
-- `--ink-primary`: `#F8FAFC` | `--ink-secondary`: `#CBD5E1` | `--accent-gold`: `#FBBF24`
+- `--bg-canvas`: `#0C1233` | `--bg-header`: `#070B22` (navy header, white text and yellow line)
+- `--surface-card`: `#1A2350` with a `#3C4A8C` border. Cards and bars are solid, never see-through.
+- `--ink-primary`: `#FFFFFF` | `--ink-secondary`: `#C9D2F2` | `--ink-faint`: `#AAB5DC` | `--accent-gold`: `#FFC72E`
 
 ### Theme Rules (Every Theme)
 - **Readers:** With one reader the header shows the brass book. With 2 to 4, that spot is this reader's picture and opens "Who is reading?". Every reader has a different picture, and the one reading now is marked with a check and words. Kids only switch. Add, Edit and Delete are in Parents' Corner.
-- **Two Themes:** Storybook (default) and Space. Both are free and picked by the kid in My Trophies, never locked or earned. No other theme is named or hinted at in the app.
-- **Only Colors Change:** A theme never moves, resizes or hides anything. Gold stays the main button color.
+- **Two Themes:** Day (default, saved id `storybook`) and Space. Both are free and picked by the kid in My Trophies, never locked or earned. No other theme is named or hinted at in the app.
+- **Only Colors Change:** A theme never moves, resizes or hides anything. Yellow stays the main button color.
 - **Drawings Never Change:** The drawing page, paints, papers and stamp rings keep the same colors in every theme. Brush dots and paints sit on light paper (`--paper-well`), picked or not.
 - **Colored Text Uses the Lift:** Text in a shelf or tab color is mixed with `--ink-lift`, never a plain `-dark` or `-lip` token. Text and icons on a jewel color use `--ink-on-jewel`, never `--surface-card`.
-- **Check Both Themes:** Every new or changed screen is checked in Storybook and Space on phone and tablet. Text is 4.5 to 1 against the real pixels behind it (3 to 1 for large text). The axe check alone is not enough.
+- **Check Both Themes:** Every new or changed screen is checked in Day and Space on phone and tablet. Text is 4.5 to 1 against the real pixels behind it (3 to 1 for large text). The axe check alone is not enough.
 - **Reading Page Stays Calm:** Any later theme with a light page keeps warm cream story cards and puts its color in the header and edges.
 
 ### Category & Tab Jewel Accents (Used Consistently Everywhere)
-1. **Wild Animals & Ocean / Explore:** `#15803D` -> `#22C55E` (lip `#14532D`)
-2. **Wild Sound Lab / Amber:** `#C2410C` -> `#F97316` (lip `#9A3412`)
-3. **Top 10 / Royal Gold:** `#B45309` -> `#F59E0B` (lip `#78350F`)
-4. **Space & Earth / Field Notebook:** `#1D4ED8` -> `#3B82F6` (lip `#1E3A8A`)
-5. **Dinosaurs & Prehistoric:** `#0F766E` -> `#14B8A6` (lip `#115E59`)
-6. **World Wonders & Inventions:** `#BE123C` -> `#F43F5E` (lip `#881337`)
-7. **My Body:** `#6D28D9` -> `#8B5CF6` (lip `#4C1D95`, at least 6.9:1 for dark text on cream)
-8. **Wild Earth:** `#4D7C0F` -> `#84CC16` (lip `#365314`, dark text at least 4.9:1 on cream)
-9. **How It Works:** `#475569` -> `#94A3B8` (lip `#1E293B`, dark text at least 7.4:1 on cream)
-10. **Kids Around the World:** `#A21CAF` -> `#D946EF` (lip `#701A75`, dark text at least 6.2:1 on cream)
+1. **Wild Animals & Ocean / Explore:** `#157347` -> `#22915F` (lip `#0D4F30`)
+2. **Wild Sound Lab / Amber:** `#A94B08` -> `#CF6418` (lip `#773405`)
+3. **Top 10 / Royal Gold:** `#8F5A00` -> `#B87A08` (lip `#633E00`)
+4. **Space & Earth / Field Notebook:** `#3A41C6` -> `#5A61E0` (lip `#262B8C`)
+5. **Dinosaurs & Prehistoric:** `#0A7470` -> `#12948E` (lip `#07524F`)
+6. **World Wonders & Inventions:** `#B8372D` -> `#D6554A` (lip `#82241C`)
+7. **My Body:** `#7440C4` -> `#935FE0` (lip `#50298C`)
+8. **Wild Earth:** `#A94B08` -> `#CF6418` (lip `#773405`)
+9. **How It Works:** `#3B566E` -> `#5A7A96` (lip `#273A4B`)
+10. **Kids Around the World:** `#B52A79` -> `#D24A96` (lip `#7F1B54`)
 
 ## 3. Medallion & Framed Photo CSS Pattern
 

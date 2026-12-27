@@ -62,7 +62,7 @@
   border-color: var(--brand);
   outline: none;
   box-shadow:
-    0 0 0 3px rgba(31, 111, 92, 0.18),
+    0 0 0 3px rgba(36, 70, 127, 0.18),
     0 var(--edge-mid) 0 var(--lip-card);
 }
 
@@ -949,7 +949,7 @@
   background: var(--surface-card);
   box-shadow:
     0 var(--edge) 0 var(--lip-card),
-    0 6px 14px rgba(31, 26, 23, 0.25);
+    0 6px 14px rgba(16, 32, 63, 0.25);
   color: var(--ink-secondary);
   cursor: pointer;
   transition:

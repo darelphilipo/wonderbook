@@ -267,7 +267,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 12% 0%, rgba(244, 185, 66, 0.16), transparent 60%),
+    radial-gradient(circle at 12% 0%, rgba(255, 199, 46, 0.16), transparent 60%),
     var(--surface-card);
   box-shadow:
     0 var(--edge) 0 var(--lip-card),
@@ -499,7 +499,7 @@
   height: 30px;
   border: 2px solid var(--surface-card);
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(31, 26, 23, 0.18);
+  box-shadow: 0 2px 4px rgba(16, 32, 63, 0.18);
 }
 
 .guess-choice__mark svg {
