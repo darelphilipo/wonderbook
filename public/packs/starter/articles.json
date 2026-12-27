@@ -16485,6 +16485,601 @@
           "caption": "A golden lion face made by a 3D printer"
         }
       ]
+    },
+    {
+      "id": "elevators",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Elevators",
+      "hook": "How does a small room carry people up a tall building?",
+      "habitat": "Tall buildings, towers and subway stations",
+      "photoAlt": "A stainless steel elevator cab has dark wood wall panels and a button panel",
+      "photoFocus": "50% 45%",
+      "chunk_headings": [
+        "A room that moves",
+        "Ropes and brakes",
+        "Lifts today"
+      ],
+      "body": "An elevator is a small room that moves up and down a building. Some people call it a lift. The room is called a cab. It rides inside a tall, narrow shaft. People step in and press a floor button.\n\nMost elevators hang from strong steel ropes. The ropes loop over a big wheel. They also hold a heavy block called a counterweight. When the cab goes up, the counterweight goes down. This helps the motor lift the cab with less work. Elisha Otis made elevators much safer in 1852. He added a brake that stops the cab if a rope breaks.\n\nLong ago, people and animals pulled lifts with ropes. In 1880, Werner von Siemens built the first electric elevator. Some lifts use water or oil to push a piston up. These are called hydraulic lifts. Today elevators carry people to the top of tall towers. They also help people who use wheelchairs reach every floor.",
+      "scholarBody": "An elevator, also called a lift, moves people and goods up and down inside a building. Its main parts are the cab, the shaft, and a motor. In a traction elevator, steel ropes attach to the cab, loop over a grooved wheel called a sheave, and connect to a heavy counterweight. When the motor turns it, the cab rises and the counterweight sinks. The counterweight usually equals the weight of the cab plus about half of its full load. This balance means the motor lifts only the difference. Gearless machines can reach speeds of about 10 meters per second. For travel over 30 meters, extra compensation ropes or chains balance the long cables.\n\nBuilders used rope hoists for centuries. The Roman writer Vitruvius credited Archimedes with a lift around 236 BC. The Colosseum, finished in 80 AD, had about 25 lifts that raised animals to the arena floor. In 1852 Elisha Otis introduced a safety elevator that stopped the cab if its rope broke. He showed it in 1854, and the first passenger elevator opened in New York in 1857. Werner von Siemens built the first electric elevator in 1880. Frank Sprague later added automatic controls, and in 1996 Kone introduced an elevator without a separate machine room.\n\nModern elevators are among the safest vehicles. A cab usually hangs from six or eight steel cables, and each cable alone can hold the full load plus 25 percent more. If the cab moves too fast, a governor trips brake shoes that clamp onto the guide rails. Hydraulic buffers at the bottom cushion any bump. In 1998, about 1 in 12 million rides had an anomaly, mostly minor. Hydraulic elevators push a piston with fluid and suit buildings of two to seven floors. Today computers group elevators and choose which car answers a call. Destination systems, first shown by Schindler in 1992, can cut average travel time by up to 30 percent.",
+      "facts": [
+        "The first passenger elevator began carrying people in New York City in 1857.",
+        "The Roman Colosseum had about 25 lifts that raised animals up to the arena floor.",
+        "Some elevators have glass walls, so riders can watch the ropes and wheels move."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First safety elevator",
+          "value": "1852"
+        },
+        {
+          "label": "First passenger elevator",
+          "value": "1857"
+        },
+        {
+          "label": "First electric elevator",
+          "value": "1880"
+        },
+        {
+          "label": "Fast elevator speed",
+          "value": "10 meters per second"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Cab",
+          "meaning": "The cab is the room inside an elevator that carries people."
+        },
+        {
+          "word": "Shaft",
+          "meaning": "A shaft is the tall, narrow space an elevator moves up and down inside."
+        },
+        {
+          "word": "Counterweight",
+          "meaning": "A counterweight is a heavy block that balances the elevator cab."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does the counterweight do?",
+          "choices": [
+            "Pushes the doors open",
+            "Balances the cab as it moves",
+            "Lights the floor buttons"
+          ],
+          "answer": 1,
+          "because": "It rides down when the cab goes up, so the motor has less weight to lift."
+        },
+        {
+          "prompt": "Who built the first electric elevator?",
+          "choices": [
+            "Elisha Otis",
+            "Werner von Siemens",
+            "Archimedes"
+          ],
+          "answer": 1,
+          "because": "He built it in Germany in 1880, many years after Otis made lifts safer."
+        },
+        {
+          "prompt": "Which kind of lift pushes a piston with fluid?",
+          "choices": [
+            "Hydraulic lifts",
+            "Rope lifts",
+            "Glass lifts"
+          ],
+          "answer": 0,
+          "because": "They are common in low buildings of two to seven floors."
+        }
+      ],
+      "size_it_up": "A very tall building adds extra ropes once an elevator travels more than 30 meters.",
+      "weird_but_true": "In 1998, about one in 12 million elevator rides had a small problem, such as a door that failed to open.",
+      "related_ids": [
+        "suspension-bridges",
+        "maglev-trains",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "inventions",
+        "builders",
+        "cities",
+        "homes"
+      ],
+      "search_words": [
+        "elevator",
+        "lift",
+        "floor",
+        "building",
+        "rope",
+        "button",
+        "shaft"
+      ],
+      "more_photos": [
+        {
+          "file": "elevators-2.webp",
+          "alt": "A giant yellow pulley wheel sits high inside the iron beams of the Eiffel Tower",
+          "caption": "The pulley wheel that lifts an Eiffel Tower elevator"
+        },
+        {
+          "file": "elevators-3.webp",
+          "alt": "A big green elevator motor spins a drive wheel inside a shaft with steel ropes",
+          "caption": "A compact motor that lifts an elevator without a machine room"
+        }
+      ]
+    },
+    {
+      "id": "undersea-tunnels",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Tunnels Under the Sea",
+      "hook": "How does a train ride under the sea?",
+      "habitat": "Under the sea floor and beneath busy rivers",
+      "photoAlt": "A sleek gray and yellow train comes out of a tunnel portal in a green hillside",
+      "photoFocus": "50% 60%",
+      "chunk_headings": [
+        "A path under water",
+        "Giant digging machines",
+        "The Channel Tunnel"
+      ],
+      "body": "A tunnel is a long passage dug under the ground. Some tunnels run under the sea or a river. Trains or cars travel through them. Builders choose a tunnel when waves or weather make a bridge too hard. A tunnel keeps travelers dry and safe below the water.\n\nBig machines called tunnel boring machines dig most long tunnels. Each machine has a huge round cutter head at the front. It turns and grinds through rock or soft chalk. The machine pushes itself forward as it digs. Workers line the new walls with concrete pieces. A conveyor carries the loose rock out.\n\nThe Channel Tunnel links England and France under the sea. It is about 50 kilometers long and opened in 1994. Trains carry people, cars and trucks through it. The tunnel is 75 meters deep at its lowest point. Machines dug from both sides until they met in the middle.",
+      "scholarBody": "An undersea tunnel is a passage dug below the seabed or a riverbed. Engineers build one when waves, tides or a wide channel make a bridge hard. A tunnel is also quicker than a ferry. Long tunnels are usually bored by a tunnel boring machine, or TBM. Its front is a rotating cutter head set with disc cutters that chip rock or soft soil. Hydraulic jacks push the machine forward. Behind the cutter head, concrete segments are placed to form a ring, and a conveyor carries the spoil away. The Channel Tunnel mainly passes through chalk marl, a soft rock that slows water.\n\nThe Channel Tunnel links Folkestone in England with Coquelles in France. It runs 50.46 kilometers, with 37.9 kilometers under the sea. Its lowest point lies 75 meters below sea level, 45 meters under the seabed. Eleven TBMs started digging in 1988: six from the English side and five from France. They bored two rail tunnels 7.6 meters wide and a 4.8-meter service tunnel between them. The service tunnel was used to test the ground ahead. In 1990 the teams met through a 50-millimeter hole, off by only 30 centimeters sideways and 8 centimeters vertically. The tunnel opened in 1994.\n\nTBM diameters range from 1 meter to more than 17 meters. Some machines cut a tunnel wide enough for a subway or highway. The machine named Martina was 130 meters long and cut a circle 15.62 meters wide. Bertha, built in 2013, had a bore diameter of 17.45 meters. Because a TBM leaves smooth walls, engineers need less lining. It also disturbs less ground than drilling and blasting. Undersea work remains risky: high water pressure can flood a tunnel if the lining leaks. Japan's Seikan Tunnel, which opened in 1988, was the first major undersea railway tunnel. Norway's Rogfast tunnel is planned to be 27 kilometers long and 392 meters deep.",
+      "facts": [
+        "The two digging teams were only 30 centimeters off sideways when they met.",
+        "Japan's Seikan Tunnel opened in 1988 and showed that undersea rail tunnels could work.",
+        "A giant machine named Martina was 130 meters long and cut a circle 15.62 meters wide."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Channel Tunnel length",
+          "value": "50 kilometers"
+        },
+        {
+          "label": "Channel Tunnel opened",
+          "value": "1994"
+        },
+        {
+          "label": "Deepest point",
+          "value": "75 meters"
+        },
+        {
+          "label": "Underwater section",
+          "value": "37.9 kilometers"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tunnel",
+          "meaning": "A tunnel is a long passage dug under the ground or water."
+        },
+        {
+          "word": "Tunnel boring machine",
+          "meaning": "A tunnel boring machine is a big machine with a turning cutter head that digs tunnels."
+        },
+        {
+          "word": "Cutter head",
+          "meaning": "A cutter head is the round front of a tunnel machine that grinds rock and soil."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does a tunnel boring machine use to cut rock?",
+          "choices": [
+            "A huge turning cutter head",
+            "A line of small shovels",
+            "A river of warm water"
+          ],
+          "answer": 0,
+          "because": "The cutter head spins at the front while the machine pushes behind it."
+        },
+        {
+          "prompt": "What links England and France under the sea?",
+          "choices": [
+            "The Panama Canal",
+            "The Channel Tunnel",
+            "The Golden Gate Bridge"
+          ],
+          "answer": 1,
+          "because": "Trains carry people, cars and trucks through it under the English Channel."
+        },
+        {
+          "prompt": "When did the Channel Tunnel open?",
+          "choices": [
+            "1988",
+            "1994",
+            "2026"
+          ],
+          "answer": 1,
+          "because": "Workers began digging in 1988, and the two sides met under the sea in 1990."
+        }
+      ],
+      "size_it_up": "Eleven tunnel boring machines dug the Channel Tunnel from both sides.",
+      "weird_but_true": "The two halves of the Channel Tunnel met so well that the whole tunnel was 2 centimeters shorter than planned.",
+      "related_ids": [
+        "suspension-bridges",
+        "elevators",
+        "mariana-trench"
+      ],
+      "tags": [
+        "builders",
+        "inventions",
+        "underwater",
+        "cities"
+      ],
+      "search_words": [
+        "tunnel",
+        "train",
+        "dig",
+        "machine",
+        "sea",
+        "channel",
+        "cutting"
+      ],
+      "more_photos": [
+        {
+          "file": "undersea-tunnels-2.webp",
+          "alt": "A worker stands beside the huge round cutter head of a tunnel boring machine",
+          "caption": "The giant cutter head of a tunnel boring machine"
+        },
+        {
+          "file": "undersea-tunnels-3.webp",
+          "alt": "A train streaks past a service road inside a long concrete tunnel",
+          "caption": "Inside the service tunnel of the Channel Tunnel"
+        }
+      ]
+    },
+    {
+      "id": "bicycles",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Bicycles",
+      "hook": "How does pushing pedals make a bike go?",
+      "habitat": "Roads, trails and city streets all over the world",
+      "photoAlt": "A black touring bicycle loaded with bags stands on a mountain road",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Pedals turn the wheels",
+        "Bikes shaped history",
+        "Riding and fixing"
+      ],
+      "body": "A bicycle is a machine with two wheels, a seat and two pedals. A rider pushes the pedals with their feet. The pedals turn a gear called a chainring. A metal chain carries the turning to the back wheel. The back wheel spins and pushes the bike forward. The rider steers with handlebars and slows with brakes.\n\nPeople have built bikes for a long time. In 1817, Karl von Drais made a wooden bike with no pedals. Riders pushed it along with their feet. Later bikes had pedals on a huge front wheel. In 1885, John Kemp Starley made the safety bicycle. It had two equal wheels, a chain and a lower seat.\n\nAir-filled tires made bikes much smoother in 1888. Today bikes carry people to school and work. Some bikes fold small, and some have electric motors. Racing bikes can go very fast. A bike uses less energy than walking the same distance.",
+      "scholarBody": "A bicycle is a human-powered vehicle with two wheels set one behind the other in a frame. The rider pushes two pedals, which turn cranks attached to a chainring. A chain carries the force back to a cog on the rear wheel. Different gears let a rider keep a comfortable pedaling speed on hills and flat ground. A bicycle stays upright while moving when the rider steers to keep the center of mass over the wheels. Most bikes also have brakes that press pads on the rim or a disc at the hub. Hand levers pull cables that squeeze the pads and slow the turn.\n\nThe first two-wheeled machine came from Baron Karl von Drais in 1817. His wooden running machine had no pedals, so riders pushed along with their feet. In the 1860s French builders added pedals directly to the front wheel. Later, makers enlarged the front wheel to gain speed, creating the penny-farthing. Its name came from two British coins: a large penny and a small farthing. A rider sat high above the ground and could take a dangerous fall headfirst. In 1885 John Kemp Starley launched the Rover safety bicycle. It used two equal wheels, a chain drive and a seat set lower.\n\nIn 1888 John Boyd Dunlop re-invented the air-filled tire for his son's tricycle. Pneumatic tires gave a much smoother ride than solid rubber. By the early 21st century there were more than 1 billion bicycles in the world. The bicycle is the most efficient human-powered transport in energy used per distance. A person riding at low to medium speeds uses about the same power as walking. Millions of people use bikes to commute, carry goods or race. Electric bikes add a small motor for help. Wilbur and Orville Wright ran a bicycle shop before they built their first airplane.",
+      "facts": [
+        "The penny-farthing got its name from two old British coins, one big and one small.",
+        "In 1888, John Dunlop brought back air-filled tires for his young son's tricycle.",
+        "Wilbur and Orville Wright ran a bicycle shop before they built the first airplane."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First wooden bike",
+          "value": "1817"
+        },
+        {
+          "label": "Pedals added",
+          "value": "1860s"
+        },
+        {
+          "label": "Safety bicycle",
+          "value": "1885"
+        },
+        {
+          "label": "Air-filled tires",
+          "value": "1888"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Chainring",
+          "meaning": "A chainring is a toothed wheel that turns when a rider pushes the pedals."
+        },
+        {
+          "word": "Penny-farthing",
+          "meaning": "A penny-farthing is an old bike with one very large front wheel and one small back wheel."
+        },
+        {
+          "word": "Tire",
+          "meaning": "A tire is the rubber ring around a wheel that touches the ground."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "How does the chain help a bicycle move?",
+          "choices": [
+            "It spins the back wheel",
+            "It pumps air into tires",
+            "It rings a loud bell"
+          ],
+          "answer": 0,
+          "because": "The chain links the front chainring to a small cog on the back wheel."
+        },
+        {
+          "prompt": "Why was the safety bicycle called safe?",
+          "choices": [
+            "It had a giant front wheel",
+            "It sat lower and had two equal wheels",
+            "It had no brakes"
+          ],
+          "answer": 1,
+          "because": "A rider could put a foot down easily and was less likely to tip over the front."
+        },
+        {
+          "prompt": "What did John Dunlop put inside bike tires in 1888?",
+          "choices": [
+            "Water",
+            "Air",
+            "Sand"
+          ],
+          "answer": 1,
+          "because": "Air made the ride much smoother than solid rubber tires."
+        }
+      ],
+      "size_it_up": "By the early 2000s, there were more than 1 billion bicycles in the world.",
+      "weird_but_true": "In 1884, Thomas Stevens rode and walked a penny-farthing across the United States in 103 days.",
+      "related_ids": [
+        "how-planes-fly",
+        "wright-flyer",
+        "maglev-trains"
+      ],
+      "tags": [
+        "inventions",
+        "builders",
+        "speed",
+        "record-breakers"
+      ],
+      "search_words": [
+        "bicycle",
+        "bike",
+        "pedal",
+        "wheel",
+        "chain",
+        "tire",
+        "ride"
+      ],
+      "more_photos": [
+        {
+          "file": "bicycles-2.webp",
+          "alt": "A yellow wooden running machine has two wheels, a seat and no pedals",
+          "caption": "The wooden running machine from around 1820"
+        },
+        {
+          "file": "bicycles-3.webp",
+          "alt": "An old high-wheel bicycle has one giant front wheel and one tiny back wheel",
+          "caption": "A penny-farthing made in 1885"
+        }
+      ]
+    },
+    {
+      "id": "x-rays",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "X-rays",
+      "hook": "How can a camera see the bones inside your hand?",
+      "habitat": "Hospitals, science labs and airport security gates",
+      "photoAlt": "An X-ray picture shows a curved needlefish skeleton with its long jaw",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Seeing inside your body",
+        "Finding the first X-ray",
+        "Safe X-ray pictures"
+      ],
+      "body": "An X-ray is a kind of invisible light with lots of energy. It can pass through soft skin and muscle. Hard bones stop more of the X-rays. A special camera catches the X-rays that pass through. This makes a picture that shows bones inside. Doctors use X-rays to check broken bones and other problems.\n\nA German scientist named Wilhelm Roentgen found X-rays in 1895. He was testing a glass tube in a dark room. The tube made a screen glow. He put his wife's hand in front of the tube. The picture showed her bones and her rings. He did not know what the new rays were. So he called them X-rays.\n\nX-ray machines make these rays with fast-moving electrons. The electrons hit a metal target inside the machine. The machine only stays on for a moment. Too much X-ray energy can harm living cells. Doctors cover the rest of the body and stand safely away.",
+      "scholarBody": "An X-ray is a form of high-energy electromagnetic radiation. Its waves are shorter than ultraviolet light and longer than gamma rays. Most X-rays have a wavelength between 0.01 and 10 nanometers. Because they carry so much energy, X-rays can pass through many solid materials. Hard, dense bone blocks more X-rays than soft skin and muscle. A detector on the other side records the rays that pass through.\n\nWilhelm Conrad Roentgen discovered X-rays on 8 November 1895 in Germany. He was studying a glass tube called a Crookes tube. The tube was wrapped in black cardboard so its light could not escape. A screen across the room began to glow. Roentgen realized that invisible rays were passing through the cardboard. He soon found that the rays could pass through books and papers too. On 22 December 1895, he made a picture of his wife's hand. The image showed her bones and rings.\n\nModern X-ray machines make the rays inside a vacuum tube. A hot cathode releases electrons, and a high voltage pushes them toward a metal target. When the fast electrons strike the metal, some of their energy becomes X-rays. Only about one percent of the electrical energy becomes X-rays, while the rest becomes heat. The tube in a scanner may use a rotating target to spread that heat. X-rays are ionizing radiation, so a high dose can damage living cells. Hospitals take pictures quickly and shield the rest of the body where they can. X-rays are used for more than medicine. Airport scanners look inside luggage. A computed tomography scanner combines X-rays with a computer to make 3D pictures. X-ray telescopes in space also study hot gas and exploding stars. Roentgen won the first Nobel Prize in Physics in 1901 for his discovery.",
+      "facts": [
+        "Roentgen won the first Nobel Prize in Physics in 1901.",
+        "Airport security scanners use X-rays to look inside bags.",
+        "A computed tomography scanner uses X-rays and a computer to build a 3D picture."
+      ],
+      "at_a_glance": [
+        {
+          "label": "X-rays discovered",
+          "value": "1895"
+        },
+        {
+          "label": "First Nobel Prize",
+          "value": "1901"
+        },
+        {
+          "label": "First medical X-ray",
+          "value": "22 December 1895"
+        },
+        {
+          "label": "Typical wavelength",
+          "value": "0.01 to 10 nanometers"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "X-ray",
+          "meaning": "An X-ray is a high-energy wave that can pass through soft body parts and show bones on a picture."
+        },
+        {
+          "word": "Electron",
+          "meaning": "An electron is a tiny particle with an electric charge that helps make X-rays."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What do X-rays pass through more easily?",
+          "choices": [
+            "Soft skin and muscle",
+            "Hard teeth and bones",
+            "Thick metal plates"
+          ],
+          "answer": 0,
+          "because": "Dense bone blocks more X-rays because it absorbs more of them."
+        },
+        {
+          "prompt": "Which scientist found X-rays in 1895?",
+          "choices": [
+            "Michael Faraday",
+            "Wilhelm Roentgen",
+            "Albert Einstein"
+          ],
+          "answer": 1,
+          "because": "He named the mysterious rays X-rays because he did not know what they were."
+        },
+        {
+          "prompt": "Why do doctors step away during an X-ray?",
+          "choices": [
+            "To keep the room tidy",
+            "To make the picture dark",
+            "To stay safe from X-rays"
+          ],
+          "answer": 2,
+          "because": "High doses of X-rays can hurt living cells, so doctors keep the dose small."
+        }
+      ],
+      "size_it_up": "Most X-rays have a wavelength between 0.01 and 10 nanometers, much shorter than visible light.",
+      "weird_but_true": "From the 1920s to the 1950s, some shoe shops used X-ray machines to check how shoes fit.",
+      "related_ids": [
+        "elevators",
+        "bones-and-skeleton",
+        "eyes-and-color"
+      ],
+      "tags": [
+        "inventions",
+        "bones",
+        "cameras",
+        "glow-and-light"
+      ],
+      "search_words": [
+        "x-ray",
+        "xray",
+        "bone",
+        "doctor",
+        "picture",
+        "electron",
+        "camera"
+      ],
+      "more_photos": [
+        {
+          "file": "x-rays-2.webp",
+          "alt": "A colorful X-ray still life shows a wine bottle, glass, flower vase and candle",
+          "caption": "An X-ray picture can show hidden parts of everyday objects"
+        },
+        {
+          "file": "x-rays-3.webp",
+          "alt": "A tall clear glass Crookes tube has two glass arms and metal caps",
+          "caption": "A Crookes tube used in early X-ray experiments"
+        }
+      ]
+    },
+    {
+      "id": "penicillin",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Penicillin",
+      "hook": "How did a fuzzy mold help save millions of lives?",
+      "habitat": "Lab dishes, hospitals and homes around the world",
+      "photoAlt": "A round blue-green mold colony has shiny red droplets on a pale yellow dish",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Mold that stopped germs",
+        "Making a medicine",
+        "How penicillin works"
+      ],
+      "body": "Penicillin is a medicine that stops bacteria. It comes from a fuzzy mold. In 1928, Alexander Fleming saw the mold on a dish of germs. The germs near it stopped growing. The mold made a medicine that stopped them. He called it penicillin.\n\nFleming could not make pure penicillin in large amounts. In 1940, two helpers found a way to make it stronger. Factories then made lots of it. It saved many sick soldiers in the 1940s.\n\nPenicillin stops bacteria from making strong walls. Our own cells do not have these walls. So the medicine hurts germs but not our cells. Some bacteria can now stand up to penicillin. Scientists keep changing the medicine to fight them.",
+      "scholarBody": "Penicillin is a group of antibiotics made by mold fungi called Penicillium. It was one of the first medicines that could cure bacterial infections. Penicillin stops bacteria from building their cell walls. As a bacterium grows, its wall is constantly broken down and rebuilt. When penicillin blocks the links in that wall, the wall becomes weak. Water then flows into the bacterium, and the cell bursts. Human cells do not have cell walls, so the medicine does not attack them in the same way.\n\nIn 1928, Scottish doctor Alexander Fleming was studying bacteria at St Mary's Hospital in London. He had left some culture plates in his lab while on vacation. When he returned, one plate was covered in a fuzzy blue-green mold. Around the mold, the bacteria had disappeared. Fleming found that the mold released a substance that stopped the bacteria growing. He named this substance penicillin after the mold's genus, Penicillium. He published his findings in 1929. Fleming's notes do not prove how the mold got in. Spores may have drifted through an open window, but no one knows for sure.\n\nIn 1940, Howard Florey and Ernst Chain led a team at Oxford University. They purified penicillin and tested it in animals. Norman Heatley developed a way to measure its strength. The team could only make tiny amounts. Florey and Heatley flew to the United States with mold samples. Factories there learned to grow the mold in huge tanks. They made penicillin in time to help many soldiers. In 1945, Fleming, Florey and Chain shared the Nobel Prize in Physiology or Medicine. Today, penicillin is still used for some infections, but many bacteria now resist it. Some bacteria make enzymes called beta-lactamases that break the penicillin ring.",
+      "facts": [
+        "Fleming shared the 1945 Nobel Prize with Howard Florey and Ernst Chain.",
+        "Pure penicillin first cured a serious infection in 1942.",
+        "Penicillin G must be injected because stomach acid destroys it."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Penicillin discovered",
+          "value": "1928"
+        },
+        {
+          "label": "Penicillin named",
+          "value": "1929"
+        },
+        {
+          "label": "First pure cure",
+          "value": "1942"
+        },
+        {
+          "label": "Nobel Prize",
+          "value": "1945"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Penicillin",
+          "meaning": "Penicillin is a medicine made by a mold that stops many kinds of bacteria from growing."
+        },
+        {
+          "word": "Bacteria",
+          "meaning": "Bacteria are tiny living things, and some of them can make people sick."
+        },
+        {
+          "word": "Mold",
+          "meaning": "A mold is a tiny fungus that grows in soft threads and can look fuzzy."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What did Alexander Fleming see growing on his bacteria dish?",
+          "choices": [
+            "A patch of fuzzy mold",
+            "A drop of clear water",
+            "A pile of white salt"
+          ],
+          "answer": 0,
+          "because": "The mold was releasing a substance that stopped nearby bacteria from growing."
+        },
+        {
+          "prompt": "Which scientist first noticed penicillin in 1928?",
+          "choices": [
+            "Edward Jenner",
+            "Alexander Fleming",
+            "Joseph Lister"
+          ],
+          "answer": 1,
+          "because": "Fleming was studying bacteria at a London hospital when he saw the mold."
+        },
+        {
+          "prompt": "Why does penicillin hurt bacteria but not human cells?",
+          "choices": [
+            "Removes oxygen from the air",
+            "Turns water into stomach acid",
+            "Breaks the walls of bacteria"
+          ],
+          "answer": 2,
+          "because": "Bacteria need their cell walls to survive, while human cells have soft outer membranes."
+        }
+      ],
+      "size_it_up": "By 1944, factories were mass-producing penicillin in large amounts for the first time.",
+      "weird_but_true": "In 1942, half of all the penicillin made in the United States went to one patient.",
+      "related_ids": [
+        "x-rays",
+        "germs-and-immune-system",
+        "blood"
+      ],
+      "tags": [
+        "inventions",
+        "tiny-wonders",
+        "super-powers"
+      ],
+      "search_words": [
+        "penicillin",
+        "mold",
+        "bacteria",
+        "medicine",
+        "germ",
+        "dish",
+        "antibiotic"
+      ],
+      "more_photos": [
+        {
+          "file": "penicillin-2.webp",
+          "alt": "Tiny pink brush-like stalks of Penicillium mold are shown under a microscope",
+          "caption": "A microscope shows the brush-like stalks of Penicillium mold"
+        },
+        {
+          "file": "penicillin-3.webp",
+          "alt": "Blue-green mold covers most of the orange peel in a close-up",
+          "caption": "Penicillium mold growing on an orange"
+        }
+      ]
     }
   ]
 }

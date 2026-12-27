@@ -96,3 +96,4 @@ utricle
 vestibular
 vestibulocochlear
 zhaoianus
+lactamases

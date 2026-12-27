@@ -154,6 +154,11 @@ const PREFERRED_FILES = {
   'suspension-bridges': 'Golden Gate Bridge as seen from Battery East.jpg',
   'maglev-trains': 'A maglev train coming out, Pudong International Airport, Shanghai.jpg',
   'how-gps-works': 'GPS-0012 San Diego Air & Space Museum.jpg',
+  elevators: 'Schindler 330A hydraulic elevator interior with cascading doors.jpg',
+  'undersea-tunnels': 'TGV TMST 3011-2 - Sortie Tunnel sous la Manche à Coquelles.jpg',
+  bicycles: 'Loaded touring bicycle.JPG',
+  'x-rays': 'X-RayOfNeedlefish-1.jpg',
+  penicillin: 'Il Penicillium in piastra.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -1056,6 +1061,66 @@ export const EXTRA_PICKS = {
       fileTitle: '3D Print of Lion Face 1.jpg',
       alt: 'A golden 3D-printed lion face with a curly mane sits on a table',
       caption: 'A golden lion face made by a 3D printer',
+    },
+  ],
+  elevators: [
+    {
+      fileTitle: 'Etowerpulley.jpg',
+      alt: 'A giant yellow pulley wheel sits high inside the iron beams of the Eiffel Tower',
+      caption: 'The pulley wheel that lifts an Eiffel Tower elevator',
+    },
+    {
+      fileTitle: 'Kone EcoDisc.jpg',
+      alt: 'A big green elevator motor spins a drive wheel inside a shaft with steel ropes',
+      caption: 'A compact motor that lifts an elevator without a machine room',
+    },
+  ],
+  'undersea-tunnels': [
+    {
+      fileTitle: 'TBM S-210 Alptransit Faido East.jpg',
+      alt: 'A worker stands beside the huge round cutter head of a tunnel boring machine',
+      caption: 'The giant cutter head of a tunnel boring machine',
+    },
+    {
+      fileTitle: 'Channel Tunnel service road midpoint.jpg',
+      alt: 'A train streaks past a service road inside a long concrete tunnel',
+      caption: 'Inside the service tunnel of the Channel Tunnel',
+    },
+  ],
+  bicycles: [
+    {
+      fileTitle: 'Draisine or Laufmaschine, around 1820. Archetype of the Bicycle. Pic 01.jpg',
+      alt: 'A yellow wooden running machine has two wheels, a seat and no pedals',
+      caption: 'The wooden running machine from around 1820',
+    },
+    {
+      fileTitle: 'American Star, 51 inch, HB Smith Machine Company, Smithfield, NJ, 1885.JPG',
+      alt: 'An old high-wheel bicycle has one giant front wheel and one tiny back wheel',
+      caption: 'A penny-farthing made in 1885',
+    },
+  ],
+  'x-rays': [
+    {
+      fileTitle: 'Color X-ray photogram.jpg',
+      alt: 'A colorful X-ray still life shows a wine bottle, glass, flower vase and candle',
+      caption: 'An X-ray picture can show hidden parts of everyday objects',
+    },
+    {
+      fileTitle: "Crookes' type discharge tubes Wellcome M0015832EA.jpg",
+      alt: 'A tall clear glass Crookes tube has two glass arms and metal caps',
+      caption: 'A Crookes tube used in early X-ray experiments',
+    },
+  ],
+  penicillin: [
+    {
+      fileTitle: '9A 400x.jpg',
+      alt: 'Tiny pink brush-like stalks of Penicillium mold are shown under a microscope',
+      caption: 'A microscope shows the brush-like stalks of Penicillium mold',
+    },
+    {
+      fileTitle: 'Penicillium 20200526a.jpg',
+      alt: 'Blue-green mold covers most of the orange peel in a close-up',
+      caption: 'Penicillium mold growing on an orange',
     },
   ],
   'knights-and-castles': [

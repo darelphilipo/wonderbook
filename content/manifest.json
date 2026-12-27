@@ -3990,6 +3990,140 @@
         "explorers",
         "robots"
       ]
+    },
+    {
+      "id": "elevators",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Elevators",
+      "en_wiki": "Elevator",
+      "simple_wiki": "Elevator",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "elevator shaft glass",
+      "has_existing_photo": false,
+      "related_ids": [
+        "suspension-bridges",
+        "maglev-trains",
+        "roman-aqueducts"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how ropes, counterweights, brakes and hydraulic pistons move elevators safely, their history from ancient hoists to Otis and Siemens, and how they help people reach every floor. No falling-cab scares or maintenance deaths.",
+      "tags": [
+        "inventions",
+        "builders",
+        "cities",
+        "homes"
+      ]
+    },
+    {
+      "id": "undersea-tunnels",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Tunnels Under the Sea",
+      "en_wiki": "Channel Tunnel",
+      "simple_wiki": "Channel Tunnel",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "tunnel boring machine",
+      "has_existing_photo": false,
+      "related_ids": [
+        "suspension-bridges",
+        "elevators",
+        "mariana-trench"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how tunnel boring machines dig under water, how the Channel Tunnel was built and how trains use it, and other undersea tunnels. No construction deaths, floods or military tunnel plans.",
+      "tags": [
+        "builders",
+        "inventions",
+        "underwater",
+        "cities"
+      ]
+    },
+    {
+      "id": "bicycles",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Bicycles",
+      "en_wiki": "Bicycle",
+      "simple_wiki": "Bicycle",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "penny farthing bicycle",
+      "has_existing_photo": false,
+      "related_ids": [
+        "how-planes-fly",
+        "wright-flyer",
+        "maglev-trains"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how pedals, chains, gears and brakes work, the step from wooden running machines to safety bicycles, and bikes today. No crashes, helmets debate or riding-safety scare stories.",
+      "tags": [
+        "inventions",
+        "builders",
+        "speed",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "x-rays",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "X-rays",
+      "en_wiki": "X-ray",
+      "simple_wiki": "X-ray",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "X-ray hand",
+      "has_existing_photo": false,
+      "related_ids": [
+        "elevators",
+        "bones-and-skeleton",
+        "eyes-and-color"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how X-rays are made, how they show bones safely, Röntgen's discovery and everyday uses. No radiation scares or detailed cancer risks.",
+      "tags": [
+        "inventions",
+        "bones",
+        "cameras",
+        "glow-and-light"
+      ]
+    },
+    {
+      "id": "penicillin",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Penicillin",
+      "en_wiki": "Penicillin",
+      "simple_wiki": "Penicillin",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "penicillium mould petri dish",
+      "has_existing_photo": false,
+      "related_ids": [
+        "x-rays",
+        "germs-and-immune-system",
+        "blood"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Fleming's discovery, how the mold makes a germ-fighting medicine, how penicillin kills bacteria and why resistance matters. No scary illness details or allergy scare stories.",
+      "tags": [
+        "inventions",
+        "tiny-wonders",
+        "super-powers"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -1,0 +1,93 @@
+{
+  "habitat": "Roads, trails and city streets all over the world",
+  "chunk_headings": [
+    "Pedals turn the wheels",
+    "Bikes shaped history",
+    "Riding and fixing"
+  ],
+  "body": "A bicycle is a machine with two wheels, a seat and two pedals. A rider pushes the pedals with their feet. The pedals turn a gear called a chainring. A metal chain carries the turning to the back wheel. The back wheel spins and pushes the bike forward. The rider steers with handlebars and slows with brakes.\n\nPeople have built bikes for a long time. In 1817, Karl von Drais made a wooden bike with no pedals. Riders pushed it along with their feet. Later bikes had pedals on a huge front wheel. In 1885, John Kemp Starley made the safety bicycle. It had two equal wheels, a chain and a lower seat.\n\nAir-filled tires made bikes much smoother in 1888. Today bikes carry people to school and work. Some bikes fold small, and some have electric motors. Racing bikes can go very fast. A bike uses less energy than walking the same distance.",
+  "scholarBody": "A bicycle is a human-powered vehicle with two wheels set one behind the other in a frame. The rider pushes two pedals, which turn cranks attached to a chainring. A chain carries the force back to a cog on the rear wheel. Different gears let a rider keep a comfortable pedaling speed on hills and flat ground. A bicycle stays upright while moving when the rider steers to keep the center of mass over the wheels. Most bikes also have brakes that press pads on the rim or a disc at the hub. Hand levers pull cables that squeeze the pads and slow the turn.\n\nThe first two-wheeled machine came from Baron Karl von Drais in 1817. His wooden running machine had no pedals, so riders pushed along with their feet. In the 1860s French builders added pedals directly to the front wheel. Later, makers enlarged the front wheel to gain speed, creating the penny-farthing. Its name came from two British coins: a large penny and a small farthing. A rider sat high above the ground and could take a dangerous fall headfirst. In 1885 John Kemp Starley launched the Rover safety bicycle. It used two equal wheels, a chain drive and a seat set lower.\n\nIn 1888 John Boyd Dunlop re-invented the air-filled tire for his son's tricycle. Pneumatic tires gave a much smoother ride than solid rubber. By the early 21st century there were more than 1 billion bicycles in the world. The bicycle is the most efficient human-powered transport in energy used per distance. A person riding at low to medium speeds uses about the same power as walking. Millions of people use bikes to commute, carry goods or race. Electric bikes add a small motor for help. Wilbur and Orville Wright ran a bicycle shop before they built their first airplane.",
+  "facts": [
+    "The penny-farthing got its name from two old British coins, one big and one small.",
+    "In 1888, John Dunlop brought back air-filled tires for his young son's tricycle.",
+    "Wilbur and Orville Wright ran a bicycle shop before they built the first airplane."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First wooden bike",
+      "value": "1817"
+    },
+    {
+      "label": "Pedals added",
+      "value": "1860s"
+    },
+    {
+      "label": "Safety bicycle",
+      "value": "1885"
+    },
+    {
+      "label": "Air-filled tires",
+      "value": "1888"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Chainring",
+      "meaning": "A chainring is a toothed wheel that turns when a rider pushes the pedals."
+    },
+    {
+      "word": "Penny-farthing",
+      "meaning": "A penny-farthing is an old bike with one very large front wheel and one small back wheel."
+    },
+    {
+      "word": "Tire",
+      "meaning": "A tire is the rubber ring around a wheel that touches the ground."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "How does the chain help a bicycle move?",
+      "choices": [
+        "It spins the back wheel",
+        "It pumps air into tires",
+        "It rings a loud bell"
+      ],
+      "answer": 0,
+      "because": "The chain links the front chainring to a small cog on the back wheel."
+    },
+    {
+      "prompt": "Why was the safety bicycle called safe?",
+      "choices": [
+        "It had a giant front wheel",
+        "It sat lower and had two equal wheels",
+        "It had no brakes"
+      ],
+      "answer": 1,
+      "because": "A rider could put a foot down easily and was less likely to tip over the front."
+    },
+    {
+      "prompt": "What did John Dunlop put inside bike tires in 1888?",
+      "choices": [
+        "Water",
+        "Air",
+        "Sand"
+      ],
+      "answer": 1,
+      "because": "Air made the ride much smoother than solid rubber tires."
+    }
+  ],
+  "size_it_up": "By the early 2000s, there were more than 1 billion bicycles in the world.",
+  "weird_but_true": "In 1884, Thomas Stevens rode and walked a penny-farthing across the United States in 103 days.",
+  "more_photos": [
+    {
+      "file": "bicycles-2.webp",
+      "alt": "A yellow wooden running machine has two wheels, a seat and no pedals",
+      "caption": "The wooden running machine from around 1820"
+    },
+    {
+      "file": "bicycles-3.webp",
+      "alt": "An old high-wheel bicycle has one giant front wheel and one tiny back wheel",
+      "caption": "A penny-farthing made in 1885"
+    }
+  ]
+}

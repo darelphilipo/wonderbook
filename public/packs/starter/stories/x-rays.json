@@ -1,0 +1,89 @@
+{
+  "habitat": "Hospitals, science labs and airport security gates",
+  "chunk_headings": [
+    "Seeing inside your body",
+    "Finding the first X-ray",
+    "Safe X-ray pictures"
+  ],
+  "body": "An X-ray is a kind of invisible light with lots of energy. It can pass through soft skin and muscle. Hard bones stop more of the X-rays. A special camera catches the X-rays that pass through. This makes a picture that shows bones inside. Doctors use X-rays to check broken bones and other problems.\n\nA German scientist named Wilhelm Roentgen found X-rays in 1895. He was testing a glass tube in a dark room. The tube made a screen glow. He put his wife's hand in front of the tube. The picture showed her bones and her rings. He did not know what the new rays were. So he called them X-rays.\n\nX-ray machines make these rays with fast-moving electrons. The electrons hit a metal target inside the machine. The machine only stays on for a moment. Too much X-ray energy can harm living cells. Doctors cover the rest of the body and stand safely away.",
+  "scholarBody": "An X-ray is a form of high-energy electromagnetic radiation. Its waves are shorter than ultraviolet light and longer than gamma rays. Most X-rays have a wavelength between 0.01 and 10 nanometers. Because they carry so much energy, X-rays can pass through many solid materials. Hard, dense bone blocks more X-rays than soft skin and muscle. A detector on the other side records the rays that pass through.\n\nWilhelm Conrad Roentgen discovered X-rays on 8 November 1895 in Germany. He was studying a glass tube called a Crookes tube. The tube was wrapped in black cardboard so its light could not escape. A screen across the room began to glow. Roentgen realized that invisible rays were passing through the cardboard. He soon found that the rays could pass through books and papers too. On 22 December 1895, he made a picture of his wife's hand. The image showed her bones and rings.\n\nModern X-ray machines make the rays inside a vacuum tube. A hot cathode releases electrons, and a high voltage pushes them toward a metal target. When the fast electrons strike the metal, some of their energy becomes X-rays. Only about one percent of the electrical energy becomes X-rays, while the rest becomes heat. The tube in a scanner may use a rotating target to spread that heat. X-rays are ionizing radiation, so a high dose can damage living cells. Hospitals take pictures quickly and shield the rest of the body where they can. X-rays are used for more than medicine. Airport scanners look inside luggage. A computed tomography scanner combines X-rays with a computer to make 3D pictures. X-ray telescopes in space also study hot gas and exploding stars. Roentgen won the first Nobel Prize in Physics in 1901 for his discovery.",
+  "facts": [
+    "Roentgen won the first Nobel Prize in Physics in 1901.",
+    "Airport security scanners use X-rays to look inside bags.",
+    "A computed tomography scanner uses X-rays and a computer to build a 3D picture."
+  ],
+  "at_a_glance": [
+    {
+      "label": "X-rays discovered",
+      "value": "1895"
+    },
+    {
+      "label": "First Nobel Prize",
+      "value": "1901"
+    },
+    {
+      "label": "First medical X-ray",
+      "value": "22 December 1895"
+    },
+    {
+      "label": "Typical wavelength",
+      "value": "0.01 to 10 nanometers"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "X-ray",
+      "meaning": "An X-ray is a high-energy wave that can pass through soft body parts and show bones on a picture."
+    },
+    {
+      "word": "Electron",
+      "meaning": "An electron is a tiny particle with an electric charge that helps make X-rays."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What do X-rays pass through more easily?",
+      "choices": [
+        "Soft skin and muscle",
+        "Hard teeth and bones",
+        "Thick metal plates"
+      ],
+      "answer": 0,
+      "because": "Dense bone blocks more X-rays because it absorbs more of them."
+    },
+    {
+      "prompt": "Which scientist found X-rays in 1895?",
+      "choices": [
+        "Michael Faraday",
+        "Wilhelm Roentgen",
+        "Albert Einstein"
+      ],
+      "answer": 1,
+      "because": "He named the mysterious rays X-rays because he did not know what they were."
+    },
+    {
+      "prompt": "Why do doctors step away during an X-ray?",
+      "choices": [
+        "To keep the room tidy",
+        "To make the picture dark",
+        "To stay safe from X-rays"
+      ],
+      "answer": 2,
+      "because": "High doses of X-rays can hurt living cells, so doctors keep the dose small."
+    }
+  ],
+  "size_it_up": "Most X-rays have a wavelength between 0.01 and 10 nanometers, much shorter than visible light.",
+  "weird_but_true": "From the 1920s to the 1950s, some shoe shops used X-ray machines to check how shoes fit.",
+  "more_photos": [
+    {
+      "file": "x-rays-2.webp",
+      "alt": "A colorful X-ray still life shows a wine bottle, glass, flower vase and candle",
+      "caption": "An X-ray picture can show hidden parts of everyday objects"
+    },
+    {
+      "file": "x-rays-3.webp",
+      "alt": "A tall clear glass Crookes tube has two glass arms and metal caps",
+      "caption": "A Crookes tube used in early X-ray experiments"
+    }
+  ]
+}

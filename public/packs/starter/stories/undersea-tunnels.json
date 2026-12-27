@@ -1,0 +1,93 @@
+{
+  "habitat": "Under the sea floor and beneath busy rivers",
+  "chunk_headings": [
+    "A path under water",
+    "Giant digging machines",
+    "The Channel Tunnel"
+  ],
+  "body": "A tunnel is a long passage dug under the ground. Some tunnels run under the sea or a river. Trains or cars travel through them. Builders choose a tunnel when waves or weather make a bridge too hard. A tunnel keeps travelers dry and safe below the water.\n\nBig machines called tunnel boring machines dig most long tunnels. Each machine has a huge round cutter head at the front. It turns and grinds through rock or soft chalk. The machine pushes itself forward as it digs. Workers line the new walls with concrete pieces. A conveyor carries the loose rock out.\n\nThe Channel Tunnel links England and France under the sea. It is about 50 kilometers long and opened in 1994. Trains carry people, cars and trucks through it. The tunnel is 75 meters deep at its lowest point. Machines dug from both sides until they met in the middle.",
+  "scholarBody": "An undersea tunnel is a passage dug below the seabed or a riverbed. Engineers build one when waves, tides or a wide channel make a bridge hard. A tunnel is also quicker than a ferry. Long tunnels are usually bored by a tunnel boring machine, or TBM. Its front is a rotating cutter head set with disc cutters that chip rock or soft soil. Hydraulic jacks push the machine forward. Behind the cutter head, concrete segments are placed to form a ring, and a conveyor carries the spoil away. The Channel Tunnel mainly passes through chalk marl, a soft rock that slows water.\n\nThe Channel Tunnel links Folkestone in England with Coquelles in France. It runs 50.46 kilometers, with 37.9 kilometers under the sea. Its lowest point lies 75 meters below sea level, 45 meters under the seabed. Eleven TBMs started digging in 1988: six from the English side and five from France. They bored two rail tunnels 7.6 meters wide and a 4.8-meter service tunnel between them. The service tunnel was used to test the ground ahead. In 1990 the teams met through a 50-millimeter hole, off by only 30 centimeters sideways and 8 centimeters vertically. The tunnel opened in 1994.\n\nTBM diameters range from 1 meter to more than 17 meters. Some machines cut a tunnel wide enough for a subway or highway. The machine named Martina was 130 meters long and cut a circle 15.62 meters wide. Bertha, built in 2013, had a bore diameter of 17.45 meters. Because a TBM leaves smooth walls, engineers need less lining. It also disturbs less ground than drilling and blasting. Undersea work remains risky: high water pressure can flood a tunnel if the lining leaks. Japan's Seikan Tunnel, which opened in 1988, was the first major undersea railway tunnel. Norway's Rogfast tunnel is planned to be 27 kilometers long and 392 meters deep.",
+  "facts": [
+    "The two digging teams were only 30 centimeters off sideways when they met.",
+    "Japan's Seikan Tunnel opened in 1988 and showed that undersea rail tunnels could work.",
+    "A giant machine named Martina was 130 meters long and cut a circle 15.62 meters wide."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Channel Tunnel length",
+      "value": "50 kilometers"
+    },
+    {
+      "label": "Channel Tunnel opened",
+      "value": "1994"
+    },
+    {
+      "label": "Deepest point",
+      "value": "75 meters"
+    },
+    {
+      "label": "Underwater section",
+      "value": "37.9 kilometers"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Tunnel",
+      "meaning": "A tunnel is a long passage dug under the ground or water."
+    },
+    {
+      "word": "Tunnel boring machine",
+      "meaning": "A tunnel boring machine is a big machine with a turning cutter head that digs tunnels."
+    },
+    {
+      "word": "Cutter head",
+      "meaning": "A cutter head is the round front of a tunnel machine that grinds rock and soil."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What does a tunnel boring machine use to cut rock?",
+      "choices": [
+        "A huge turning cutter head",
+        "A line of small shovels",
+        "A river of warm water"
+      ],
+      "answer": 0,
+      "because": "The cutter head spins at the front while the machine pushes behind it."
+    },
+    {
+      "prompt": "What links England and France under the sea?",
+      "choices": [
+        "The Panama Canal",
+        "The Channel Tunnel",
+        "The Golden Gate Bridge"
+      ],
+      "answer": 1,
+      "because": "Trains carry people, cars and trucks through it under the English Channel."
+    },
+    {
+      "prompt": "When did the Channel Tunnel open?",
+      "choices": [
+        "1988",
+        "1994",
+        "2026"
+      ],
+      "answer": 1,
+      "because": "Workers began digging in 1988, and the two sides met under the sea in 1990."
+    }
+  ],
+  "size_it_up": "Eleven tunnel boring machines dug the Channel Tunnel from both sides.",
+  "weird_but_true": "The two halves of the Channel Tunnel met so well that the whole tunnel was 2 centimeters shorter than planned.",
+  "more_photos": [
+    {
+      "file": "undersea-tunnels-2.webp",
+      "alt": "A worker stands beside the huge round cutter head of a tunnel boring machine",
+      "caption": "The giant cutter head of a tunnel boring machine"
+    },
+    {
+      "file": "undersea-tunnels-3.webp",
+      "alt": "A train streaks past a service road inside a long concrete tunnel",
+      "caption": "Inside the service tunnel of the Channel Tunnel"
+    }
+  ]
+}

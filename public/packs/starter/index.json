@@ -4097,6 +4097,150 @@
         "model",
         "toy"
       ]
+    },
+    {
+      "id": "elevators",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Elevators",
+      "hook": "How does a small room carry people up a tall building?",
+      "photoAlt": "A stainless steel elevator cab has dark wood wall panels and a button panel",
+      "photoFocus": "50% 45%",
+      "related_ids": [
+        "suspension-bridges",
+        "maglev-trains",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "inventions",
+        "builders",
+        "cities",
+        "homes"
+      ],
+      "search_words": [
+        "elevator",
+        "lift",
+        "floor",
+        "building",
+        "rope",
+        "button",
+        "shaft"
+      ]
+    },
+    {
+      "id": "undersea-tunnels",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Tunnels Under the Sea",
+      "hook": "How does a train ride under the sea?",
+      "photoAlt": "A sleek gray and yellow train comes out of a tunnel portal in a green hillside",
+      "photoFocus": "50% 60%",
+      "related_ids": [
+        "suspension-bridges",
+        "elevators",
+        "mariana-trench"
+      ],
+      "tags": [
+        "builders",
+        "inventions",
+        "underwater",
+        "cities"
+      ],
+      "search_words": [
+        "tunnel",
+        "train",
+        "dig",
+        "machine",
+        "sea",
+        "channel",
+        "cutting"
+      ]
+    },
+    {
+      "id": "bicycles",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Bicycles",
+      "hook": "How does pushing pedals make a bike go?",
+      "photoAlt": "A black touring bicycle loaded with bags stands on a mountain road",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "how-planes-fly",
+        "wright-flyer",
+        "maglev-trains"
+      ],
+      "tags": [
+        "inventions",
+        "builders",
+        "speed",
+        "record-breakers"
+      ],
+      "search_words": [
+        "bicycle",
+        "bike",
+        "pedal",
+        "wheel",
+        "chain",
+        "tire",
+        "ride"
+      ]
+    },
+    {
+      "id": "x-rays",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "X-rays",
+      "hook": "How can a camera see the bones inside your hand?",
+      "photoAlt": "An X-ray picture shows a curved needlefish skeleton with its long jaw",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "elevators",
+        "bones-and-skeleton",
+        "eyes-and-color"
+      ],
+      "tags": [
+        "inventions",
+        "bones",
+        "cameras",
+        "glow-and-light"
+      ],
+      "search_words": [
+        "x-ray",
+        "xray",
+        "bone",
+        "doctor",
+        "picture",
+        "electron",
+        "camera"
+      ]
+    },
+    {
+      "id": "penicillin",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Penicillin",
+      "hook": "How did a fuzzy mold help save millions of lives?",
+      "photoAlt": "A round blue-green mold colony has shiny red droplets on a pale yellow dish",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "x-rays",
+        "germs-and-immune-system",
+        "blood"
+      ],
+      "tags": [
+        "inventions",
+        "tiny-wonders",
+        "super-powers"
+      ],
+      "search_words": [
+        "penicillin",
+        "mold",
+        "bacteria",
+        "medicine",
+        "germ",
+        "dish",
+        "antibiotic"
+      ]
     }
   ]
 }

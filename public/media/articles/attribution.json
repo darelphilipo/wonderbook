@@ -4470,5 +4470,170 @@
     "source": "https://commons.wikimedia.org/wiki/File:3D_Print_of_Lion_Face_1.jpg",
     "shot": "alive",
     "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/elevators.webp",
+    "article": "elevators",
+    "title": "Schindler 330A hydraulic elevator interior with cascading doors.jpg",
+    "author": "Baron Maddock",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Schindler_330A_hydraulic_elevator_interior_with_cascading_doors.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/elevators-2.webp",
+    "article": "elevators",
+    "title": "Etowerpulley.jpg",
+    "author": "Levj at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Etowerpulley.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/elevators-3.webp",
+    "article": "elevators",
+    "title": "Kone EcoDisc.jpg",
+    "author": "Dieselducy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kone_EcoDisc.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/undersea-tunnels.webp",
+    "article": "undersea-tunnels",
+    "title": "TGV TMST 3011-2 - Sortie Tunnel sous la Manche à Coquelles.jpg",
+    "author": "Billy69150 (voir les conditions d'utilisation / see licensing below)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TGV_TMST_3011-2_-_Sortie_Tunnel_sous_la_Manche_%C3%A0_Coquelles.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/undersea-tunnels-2.webp",
+    "article": "undersea-tunnels",
+    "title": "TBM S-210 Alptransit Faido East.jpg",
+    "author": "Cooper.ch 16:58, 19 September 2006 (UTC)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:TBM_S-210_Alptransit_Faido_East.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/undersea-tunnels-3.webp",
+    "article": "undersea-tunnels",
+    "title": "Channel Tunnel service road midpoint.jpg",
+    "author": "This file comes from Jaguar Cars Middle East and North Africa official Flickr . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Comm",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Channel_Tunnel_service_road_midpoint.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/bicycles.webp",
+    "article": "bicycles",
+    "title": "Loaded touring bicycle.JPG",
+    "author": "Keithonearth",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Loaded_touring_bicycle.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/bicycles-2.webp",
+    "article": "bicycles",
+    "title": "Draisine or Laufmaschine, around 1820. Archetype of the Bicycle. Pic 01.jpg",
+    "author": "Gun Powder Ma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Draisine_or_Laufmaschine,_around_1820._Archetype_of_the_Bicycle._Pic_01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/bicycles-3.webp",
+    "article": "bicycles",
+    "title": "American Star, 51 inch, HB Smith Machine Company, Smithfield, NJ, 1885.JPG",
+    "author": "Daderot",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Star,_51_inch,_HB_Smith_Machine_Company,_Smithfield,_NJ,_1885.JPG",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/x-rays.webp",
+    "article": "x-rays",
+    "title": "X-RayOfNeedlefish-1.jpg",
+    "author": "Dazeley at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:X-RayOfNeedlefish-1.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/x-rays-2.webp",
+    "article": "x-rays",
+    "title": "Color X-ray photogram.jpg",
+    "author": "NickSpiker",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Color_X-ray_photogram.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/x-rays-3.webp",
+    "article": "x-rays",
+    "title": "Crookes' type discharge tubes Wellcome M0015832EA.jpg",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/62/09/d7e20b5e13b4530872f10ac2b6f1.jpg Gallery: https://wellcomeimages.org/indexplus/image/M0015832EA.html Wellcome Collection gallery (2018-03-28): htt",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crookes%27_type_discharge_tubes_Wellcome_M0015832EA.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/penicillin.webp",
+    "article": "penicillin",
+    "title": "Il Penicillium in piastra.jpg",
+    "author": "Milo Manica",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Il_Penicillium_in_piastra.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/penicillin-2.webp",
+    "article": "penicillin",
+    "title": "9A 400x.jpg",
+    "author": "Milo Manica",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:9A_400x.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/penicillin-3.webp",
+    "article": "penicillin",
+    "title": "Penicillium 20200526a.jpg",
+    "author": "Luis Fernández García",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Penicillium_20200526a.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

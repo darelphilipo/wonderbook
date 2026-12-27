@@ -1,0 +1,93 @@
+{
+  "habitat": "Tall buildings, towers and subway stations",
+  "chunk_headings": [
+    "A room that moves",
+    "Ropes and brakes",
+    "Lifts today"
+  ],
+  "body": "An elevator is a small room that moves up and down a building. Some people call it a lift. The room is called a cab. It rides inside a tall, narrow shaft. People step in and press a floor button.\n\nMost elevators hang from strong steel ropes. The ropes loop over a big wheel. They also hold a heavy block called a counterweight. When the cab goes up, the counterweight goes down. This helps the motor lift the cab with less work. Elisha Otis made elevators much safer in 1852. He added a brake that stops the cab if a rope breaks.\n\nLong ago, people and animals pulled lifts with ropes. In 1880, Werner von Siemens built the first electric elevator. Some lifts use water or oil to push a piston up. These are called hydraulic lifts. Today elevators carry people to the top of tall towers. They also help people who use wheelchairs reach every floor.",
+  "scholarBody": "An elevator, also called a lift, moves people and goods up and down inside a building. Its main parts are the cab, the shaft, and a motor. In a traction elevator, steel ropes attach to the cab, loop over a grooved wheel called a sheave, and connect to a heavy counterweight. When the motor turns it, the cab rises and the counterweight sinks. The counterweight usually equals the weight of the cab plus about half of its full load. This balance means the motor lifts only the difference. Gearless machines can reach speeds of about 10 meters per second. For travel over 30 meters, extra compensation ropes or chains balance the long cables.\n\nBuilders used rope hoists for centuries. The Roman writer Vitruvius credited Archimedes with a lift around 236 BC. The Colosseum, finished in 80 AD, had about 25 lifts that raised animals to the arena floor. In 1852 Elisha Otis introduced a safety elevator that stopped the cab if its rope broke. He showed it in 1854, and the first passenger elevator opened in New York in 1857. Werner von Siemens built the first electric elevator in 1880. Frank Sprague later added automatic controls, and in 1996 Kone introduced an elevator without a separate machine room.\n\nModern elevators are among the safest vehicles. A cab usually hangs from six or eight steel cables, and each cable alone can hold the full load plus 25 percent more. If the cab moves too fast, a governor trips brake shoes that clamp onto the guide rails. Hydraulic buffers at the bottom cushion any bump. In 1998, about 1 in 12 million rides had an anomaly, mostly minor. Hydraulic elevators push a piston with fluid and suit buildings of two to seven floors. Today computers group elevators and choose which car answers a call. Destination systems, first shown by Schindler in 1992, can cut average travel time by up to 30 percent.",
+  "facts": [
+    "The first passenger elevator began carrying people in New York City in 1857.",
+    "The Roman Colosseum had about 25 lifts that raised animals up to the arena floor.",
+    "Some elevators have glass walls, so riders can watch the ropes and wheels move."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First safety elevator",
+      "value": "1852"
+    },
+    {
+      "label": "First passenger elevator",
+      "value": "1857"
+    },
+    {
+      "label": "First electric elevator",
+      "value": "1880"
+    },
+    {
+      "label": "Fast elevator speed",
+      "value": "10 meters per second"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Cab",
+      "meaning": "The cab is the room inside an elevator that carries people."
+    },
+    {
+      "word": "Shaft",
+      "meaning": "A shaft is the tall, narrow space an elevator moves up and down inside."
+    },
+    {
+      "word": "Counterweight",
+      "meaning": "A counterweight is a heavy block that balances the elevator cab."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What does the counterweight do?",
+      "choices": [
+        "Pushes the doors open",
+        "Balances the cab as it moves",
+        "Lights the floor buttons"
+      ],
+      "answer": 1,
+      "because": "It rides down when the cab goes up, so the motor has less weight to lift."
+    },
+    {
+      "prompt": "Who built the first electric elevator?",
+      "choices": [
+        "Elisha Otis",
+        "Werner von Siemens",
+        "Archimedes"
+      ],
+      "answer": 1,
+      "because": "He built it in Germany in 1880, many years after Otis made lifts safer."
+    },
+    {
+      "prompt": "Which kind of lift pushes a piston with fluid?",
+      "choices": [
+        "Hydraulic lifts",
+        "Rope lifts",
+        "Glass lifts"
+      ],
+      "answer": 0,
+      "because": "They are common in low buildings of two to seven floors."
+    }
+  ],
+  "size_it_up": "A very tall building adds extra ropes once an elevator travels more than 30 meters.",
+  "weird_but_true": "In 1998, about one in 12 million elevator rides had a small problem, such as a door that failed to open.",
+  "more_photos": [
+    {
+      "file": "elevators-2.webp",
+      "alt": "A giant yellow pulley wheel sits high inside the iron beams of the Eiffel Tower",
+      "caption": "The pulley wheel that lifts an Eiffel Tower elevator"
+    },
+    {
+      "file": "elevators-3.webp",
+      "alt": "A big green elevator motor spins a drive wheel inside a shaft with steel ropes",
+      "caption": "A compact motor that lifts an elevator without a machine room"
+    }
+  ]
+}
