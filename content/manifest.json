@@ -4710,6 +4710,141 @@
         "food",
         "cities"
       ]
+    },
+    {
+      "id": "kids-life-peru",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Peru",
+      "en_wiki": "Culture of Peru",
+      "simple_wiki": "Peru",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Peruvian food festival Peru",
+      "has_existing_photo": false,
+      "related_ids": [
+        "machu-picchu",
+        "amazon-rainforest",
+        "salt-flats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Peru from the cached sources: coast, Andes and Amazon regions, potatoes and home foods, school and bilingual learning, markets, festivals, music and football.",
+      "tags": [
+        "rivers",
+        "food",
+        "cities",
+        "farming"
+      ]
+    },
+    {
+      "id": "kids-life-kenya",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Kenya",
+      "en_wiki": "Culture of Kenya",
+      "simple_wiki": "Kenya",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Kenyan food festival Kenya",
+      "has_existing_photo": false,
+      "related_ids": [
+        "lions",
+        "elephants",
+        "cheetah"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Kenya from the cached sources: East Africa and savanna, wildlife parks, free primary school and languages, ugali and other home foods, music, kanga cloth and Christmas.",
+      "tags": [
+        "food",
+        "homes",
+        "farming",
+        "clothes"
+      ]
+    },
+    {
+      "id": "kids-life-mexico",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Mexico",
+      "en_wiki": "Culture of Mexico",
+      "simple_wiki": "Mexico",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Mexican food festival Mexico",
+      "has_existing_photo": false,
+      "related_ids": [
+        "volcanoes",
+        "amazon-rainforest",
+        "pyramids-of-giza"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Mexico from the cached sources: geography, Mexico City, primary school and languages, corn and home foods, hot chocolate and pinatas, music and soccer.",
+      "tags": [
+        "food",
+        "cities",
+        "farming",
+        "deserts"
+      ]
+    },
+    {
+      "id": "kids-life-china",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in China",
+      "en_wiki": "Culture of China",
+      "simple_wiki": "China",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Chinese food festival China",
+      "has_existing_photo": false,
+      "related_ids": [
+        "great-wall",
+        "giant-pandas",
+        "printing-press"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in China from the cached sources: deserts, rivers and big cities, nine years of schooling and Mandarin, home foods like rice, noodles and tofu, Chinese New Year, moon cakes and dragon boats.",
+      "tags": [
+        "food",
+        "rivers",
+        "cities",
+        "farming"
+      ]
+    },
+    {
+      "id": "kids-life-canada",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Canada",
+      "en_wiki": "Culture of Canada",
+      "simple_wiki": "Canada",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Canadian food festival Canada",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-iceland",
+        "northern-lights",
+        "glaciers"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Canada from the cached sources: three oceans, ten provinces and three territories, cold winters, English and French schools, winter sports, maple syrup, bannock and community life.",
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "cities",
+        "weather"
+      ]
     }
   ],
   "planned_expansion_packs": [

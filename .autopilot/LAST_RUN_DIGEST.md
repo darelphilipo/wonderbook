@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #480
-- **Timestamp (UTC):** 2026-12-27T09:18:26.108Z
-- **Outcome:** `main` | **Duration:** 866s | **Exit:** 0
+# WonderBook Last Run Digest — Run #481
+- **Timestamp (UTC):** 2026-12-27T09:52:59.410Z
+- **Outcome:** `main` | **Duration:** 1125s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -19,16 +19,16 @@ M .autopilot/state.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
  M scripts/pick-starter-photos.mjs
-?? public/media/articles/kids-life-australia-2-thumb.webp
-?? public/media/articles/kids-life-australia-2.webp
-?? public/media/articles/kids-life-australia-3-thumb.webp
-?? public/media/articles/kids-life-australia-3.webp
-?? public/media/articles/kids-life-australia-thumb.webp
-?? public/media/articles/kids-life-australia.webp
-?? public/media/articles/kids-life-iceland-2-thumb.webp
-?? public/media/articles/kids-life-iceland-2.webp
-?? public/media/articles/kids-life-iceland-3-thumb.webp
-?? public/media/articles/kids-life-iceland-3.webp
-?? public/media/articles/kids-life-iceland-thumb.webp
-?? public/media/articles/kids-life-iceland.webp
+?? public/media/articles/kids-life-canada-2-thumb.webp
+?? public/media/articles/kids-life-canada-2.webp
+?? public/media/articles/kids-life-canada-3-thumb.webp
+?? public/media/articles/kids-life-canada-3.webp
+?? public/media/articles/kids-life-canada-thumb.webp
+?? public/media/articles/kids-life-canada.webp
+?? public/media/articles/kids-life-china-2-thumb.webp
+?? public/media/articles/kids-life-china-2.webp
+?? public/media/articles/kids-life-china-3-thumb.webp
+?? public/media/articles/kids-life-china-3.webp
+?? public/media/articles/kids-life-china-thumb.webp
+?? public/media/articles/kids-life-china.webp
 ```

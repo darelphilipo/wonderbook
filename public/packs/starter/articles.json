@@ -19659,6 +19659,611 @@
           "caption": "Fairy bread, a favorite party treat"
         }
       ]
+    },
+    {
+      "id": "kids-life-peru",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Peru",
+      "hook": "How do kids in Peru learn, eat and play?",
+      "habitat": "Coast, Andes mountains and Amazon rainforest in Peru",
+      "photoAlt": "Many ears of corn in purple, red, yellow and white lie in a basket",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land and regions",
+        "If you were a kid in Peru",
+        "Food, sport and festivals"
+      ],
+      "body": "Peru is a country in South America. It has three main regions. The coast is dry and meets the Pacific Ocean. The Andes are tall mountains. The Amazon is a warm rainforest with many rivers. Lima is the capital city. About 33 million people live in Peru.\n\nIf you were a kid in Peru, you would go to school from age 6. Public school is free. You would learn Spanish. Many kids also speak Quechua at home. Some kids live far from cities and walk a long way to school. At home, families eat potatoes at almost every meal.\n\nPeru grows more kinds of potatoes than any other country. Families eat ceviche, a fish dish with lime juice. Some meals mix beef, rice and fried potatoes. Kids love alfajores, sweet pastries filled with caramel. Football is the most popular sport. Families also dance to music at festivals.",
+      "scholarBody": "Peru is a country on the west coast of South America. It borders Ecuador, Colombia, Brazil, Bolivia and Chile. The Pacific Ocean lies to its west. Peru has three main regions: the dry coast, the tall Andes mountains and the Amazon rainforest. Lima is the capital and largest city. The country is divided into 25 regions. About 33 million people live in Peru. The Andes run through the country. The Amazon River begins in its mountains. Machu Picchu is an Inca city high in the Andes that still stands today.\n\nPublic school in Peru is free for children from age six through secondary school. Primary school runs through sixth grade. Students study math, language, science and history. Spanish is the main language of school. Many children also speak Quechua or another native language at home. Some schools now teach in both Spanish and Quechua. In rural areas, some children travel three hours to reach school. Some walk eight hours a day. Families in the Andes grow potatoes and corn and raise guinea pigs and alpacas.\n\nPeruvian food mixes traditions from native Andean people, Spain, Africa and Asia. Potatoes, corn, quinoa and chili peppers are important foods. Ceviche is fish marinated in lime juice. It often comes with sweet potato and toasted corn. Families also eat alfajores, sweet pastries filled with a caramel spread. Families eat beef, rice and fried potatoes too. Football is the most popular sport in Peru. Music and dance are important at festivals. People play drums, flutes and harps. The Inca built roads and cities high in the mountains.",
+      "facts": [
+        "June 28 is National Ceviche Day in Peru.",
+        "The Inca kept records on knotted ropes instead of writing.",
+        "Peru has about 4,000 kinds of potatoes."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Lima"
+        },
+        {
+          "label": "Languages",
+          "value": "Spanish and Quechua"
+        },
+        {
+          "label": "Long mountains",
+          "value": "The Andes"
+        },
+        {
+          "label": "Popular sport",
+          "value": "Football"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ceviche",
+          "meaning": "Ceviche is a cold fish dish made with lime juice."
+        },
+        {
+          "word": "Alfajores",
+          "meaning": "Alfajores are sweet pastries filled with caramel."
+        },
+        {
+          "word": "Quechua",
+          "meaning": "Quechua is a language that many families speak in Peru."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital city of Peru?",
+          "choices": [
+            "Cusco",
+            "Lima",
+            "Arequipa"
+          ],
+          "answer": 1,
+          "because": "Lima sits on the dry coast and is the biggest city in the country."
+        },
+        {
+          "prompt": "Which dish is made from fish and lime juice?",
+          "choices": [
+            "Ceviche",
+            "Potato soup",
+            "Caramel cookie"
+          ],
+          "answer": 0,
+          "because": "Cooks along the coast soak bite-size fish in fresh lime juice with onions and chili."
+        },
+        {
+          "prompt": "What is the most popular sport in Peru?",
+          "choices": [
+            "Cricket",
+            "Tennis",
+            "Football"
+          ],
+          "answer": 2,
+          "because": "Peru played in the World Cup in 1930 and 1970."
+        }
+      ],
+      "size_it_up": "Peru has about 4,000 kinds of potatoes, so a kid could try a new kind every day.",
+      "weird_but_true": "Machu Picchu is an ancient Inca city high in the Andes that still stands today.",
+      "related_ids": [
+        "machu-picchu",
+        "amazon-rainforest",
+        "salt-flats"
+      ],
+      "tags": [
+        "rivers",
+        "food",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "peru",
+        "lima",
+        "inca",
+        "potatoes",
+        "school",
+        "ceviche",
+        "andes",
+        "football"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-peru-2.webp",
+          "alt": "Round golden sandwich cookies dusted with powdered sugar fill a red and gold plate",
+          "caption": "Sweet alfajores filled with caramel"
+        },
+        {
+          "file": "kids-life-peru-3.webp",
+          "alt": "A plate of white fish ceviche with red onion, sweet potato and yellow corn on a blue cloth",
+          "caption": "Ceviche with onion, sweet potato and corn"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-kenya",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Kenya",
+      "hook": "How do kids in Kenya learn, eat and celebrate?",
+      "habitat": "Savanna, highlands, coast and wildlife parks in Kenya",
+      "photoAlt": "A metal platter of spiced rice, grilled meat, flatbread, fries and stew sits on a table",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land and wildlife",
+        "If you were a kid in Kenya",
+        "Food and celebrations"
+      ],
+      "body": "Kenya is a country in East Africa. The Indian Ocean lies to its east. Much of the land is dry grassland called savanna. It has a wet season and a dry season. Mount Kenya is the tallest mountain there. Lions, giraffes and zebras live in wild parks.\n\nIf you were a kid in Kenya, you would go to school for free. Nairobi is the capital city. School starts in January and ends in November. You would learn English and Swahili. Many kids speak another language at home. Many people eat ugali, a corn dish. Many kids visit their home village at Christmas.\n\nPeople eat sukuma wiki, a dish of green leaves. Nyama choma is meat cooked over a fire. It is a big meal on Christmas Day. Kids love to sing and dance. People also eat flatbread with stew.",
+      "scholarBody": "Kenya is a country in East Africa. It sits on the Indian Ocean. It borders Ethiopia, South Sudan, Uganda, Tanzania and Somalia. Kenya is about the size of France and almost as large as Texas. Three-fourths of the country is covered with grassy plains called savanna. The savanna has a wet season and a dry season. Mount Kenya is the highest mountain in the country at 5,199 meters. Lions, elephants, giraffes and cheetahs live in Kenya's wildlife parks. The capital is Nairobi. Kenya is divided into 47 counties.\n\nIf you were a kid in Kenya, you would likely go to a free public primary school. The country's laws say every child has the right to free basic schooling. Primary school begins around age six and runs through Standard 8. The school year starts in January and ends in November. Breaks fall in April, August and December. Pupils learn English, Kiswahili and local languages. English and Kiswahili are the two official languages. At least 44 living languages are spoken in the country. About 85% of children go to primary school. Many primary schools are day schools, so most pupils go home after class.\n\nKenyan food changes from one place to another, but some dishes are eaten across the country. Ugali is a maize staple served with greens such as sukuma wiki. Nyama choma is grilled goat or sheep cooked over an open fire. It is a favorite meal on Christmas Day. Families eat flatbread with stew too. Music and dance are part of daily life. The guitar is the most popular instrument in Kenyan music. Families often travel to their rural hometowns for Christmas.",
+      "facts": [
+        "Kenya is about the size of France.",
+        "Kenya has at least 44 living languages.",
+        "Kenya is divided into 47 counties."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Nairobi"
+        },
+        {
+          "label": "Official languages",
+          "value": "English and Kiswahili"
+        },
+        {
+          "label": "Tall mountain",
+          "value": "Mount Kenya"
+        },
+        {
+          "label": "Popular food",
+          "value": "Ugali"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ugali",
+          "meaning": "Ugali is a corn dish that many families eat in Kenya."
+        },
+        {
+          "word": "Sukuma wiki",
+          "meaning": "Sukuma wiki is a dish made from green leaves."
+        },
+        {
+          "word": "Nyama choma",
+          "meaning": "Nyama choma is grilled meat cooked over an open fire."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital city of Kenya?",
+          "choices": [
+            "Mombasa",
+            "Nairobi",
+            "Kisumu"
+          ],
+          "answer": 1,
+          "because": "Nairobi is the largest city in Kenya and one of Africa's biggest cities."
+        },
+        {
+          "prompt": "Which dish is grilled meat cooked over an open fire?",
+          "choices": [
+            "Ugali",
+            "Sukuma wiki",
+            "Nyama choma"
+          ],
+          "answer": 2,
+          "because": "Families often serve it with ugali and a bean stew on Christmas Day."
+        },
+        {
+          "prompt": "Which mountain is the tallest in Kenya?",
+          "choices": [
+            "Mount Kenya",
+            "Mount Kilimanjaro",
+            "Mount Everest"
+          ],
+          "answer": 0,
+          "because": "Mount Kilimanjaro crosses the south border, but its highest part is in Tanzania."
+        }
+      ],
+      "size_it_up": "Mount Kenya is 5,199 meters tall, higher than the clouds on a rainy day.",
+      "weird_but_true": "The guitar is the most popular instrument in Kenyan music today.",
+      "related_ids": [
+        "lions",
+        "elephants",
+        "cheetah"
+      ],
+      "tags": [
+        "food",
+        "homes",
+        "farming",
+        "clothes"
+      ],
+      "search_words": [
+        "kenya",
+        "nairobi",
+        "safari",
+        "ugali",
+        "swahili",
+        "school",
+        "savanna",
+        "christmas"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-kenya-2.webp",
+          "alt": "Plates of beans, bread and diced food sit on a wooden table with mugs of tea",
+          "caption": "A Kenyan breakfast shared around a table"
+        },
+        {
+          "file": "kids-life-kenya-3.webp",
+          "alt": "A bowl of white ugali sits beside a bowl of meat stew and greens",
+          "caption": "Ugali served with meat stew and greens"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-mexico",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Mexico",
+      "hook": "How do kids in Mexico learn, eat and play?",
+      "habitat": "Mountains, deserts, rainforests and big cities in Mexico",
+      "photoAlt": "A plate of three tacos topped with onions and cilantro sits beside lime and radish",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land and people",
+        "If you were a kid in Mexico",
+        "Food and festivals"
+      ],
+      "body": "Mexico is a country in North America. It is a big country. It sits between the Pacific Ocean and the Gulf of Mexico. It has tall mountains, dry deserts and warm rainforests. Mexico City is the capital. About 130 million people live there.\n\nIf you were a kid in Mexico, you would start school at age 6. You would stay in grade school through grade 6. Some kids learn in Spanish and another language. Most people speak Spanish. Some kids speak Maya or Nahuatl too. Families eat corn, beans and tortillas every day.\n\nTacos, tamales and mole are popular foods. Kids love hot chocolate and sweet bread. At parties, kids hit a pinata with a stick. Candy falls out and everyone shares. Soccer is the most popular sport. Music and dance fill the streets at festivals.",
+      "scholarBody": "Mexico is a country in North America. It borders the United States to the north and Guatemala and Belize to the southeast. The Pacific Ocean lies to the west. The Gulf of Mexico and the Caribbean Sea lie to the east. Mexico is about 3,000 kilometers long from northwest to southeast. Tall mountains called the Sierra Madre run through the country. The north is dry desert, while the south has tropical rainforests. Mexico City is the capital and one of the largest cities in the world. About 130 million people live in Mexico, making it the most populous Spanish-speaking country.\n\nChildren in Mexico usually start primary school at age 6. Primary school covers grades 1 through 6, and junior high covers grades 7 through 9. Both are required by law. The school year includes breaks at Easter and Christmas. Most people speak Spanish, but the government recognizes 62 local languages as national languages. About 10% of Mexicans speak a native language such as Nahuatl, Maya or Zapotec. In some bilingual schools, half the day is taught in Spanish and half in another language. Soccer is the most popular sport, and families gather to watch and play.\n\nMexican food blends native and Spanish traditions. Corn, beans, tomatoes, avocados and chili peppers are common foods. Families eat tacos, tamales and rice. Chocolate and vanilla both came from Mexico. Hot chocolate is stirred until it becomes foamy. At parties, a pinata is filled with candy or small toys. Children take turns hitting it until the treats fall out. Music and dance are part of local festivals.",
+      "facts": [
+        "Mexico has 34 UNESCO World Heritage sites, more than any other country in the Americas.",
+        "The words tomato, chocolate, coyote and avocado come from Nahuatl.",
+        "The Totonac people of Mexico's east coast first grew vanilla."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Mexico City"
+        },
+        {
+          "label": "Languages",
+          "value": "Spanish and Maya"
+        },
+        {
+          "label": "Popular food",
+          "value": "Tacos"
+        },
+        {
+          "label": "Popular sport",
+          "value": "Soccer"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tortillas",
+          "meaning": "Tortillas are thin, flat breads made from corn."
+        },
+        {
+          "word": "Tamales",
+          "meaning": "Tamales are a popular Mexican food made from corn."
+        },
+        {
+          "word": "Pinata",
+          "meaning": "A pinata is a painted container filled with candy or small toys."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which city is the capital of Mexico?",
+          "choices": [
+            "Puebla",
+            "Monterrey",
+            "Mexico City"
+          ],
+          "answer": 2,
+          "because": "It is the largest city in the country and one of the biggest metro areas in the world."
+        },
+        {
+          "prompt": "What do children hit with a stick at a party?",
+          "choices": [
+            "A pinata",
+            "A drum",
+            "A ball"
+          ],
+          "answer": 0,
+          "because": "It is covered in bright paper and holds candy or small toys inside."
+        },
+        {
+          "prompt": "Which sport is the most popular in Mexico?",
+          "choices": [
+            "Baseball",
+            "Soccer",
+            "Tennis"
+          ],
+          "answer": 1,
+          "because": "Families and friends gather to watch matches and cheer for their teams."
+        }
+      ],
+      "size_it_up": "Mexico is a huge country, so it could hold many smaller countries inside its borders.",
+      "weird_but_true": "Chocolate was first made in Mexico, where the Aztecs prized it.",
+      "related_ids": [
+        "volcanoes",
+        "amazon-rainforest",
+        "pyramids-of-giza"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming",
+        "deserts"
+      ],
+      "search_words": [
+        "mexico",
+        "spanish",
+        "tacos",
+        "tamales",
+        "pinata",
+        "chocolate",
+        "soccer",
+        "school"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-mexico-2.webp",
+          "alt": "A colorful doll-shaped pinata with braided yarn hair and a pink flowered dress hangs on display",
+          "caption": "A bright doll-shaped pinata on display"
+        },
+        {
+          "file": "kids-life-mexico-3.webp",
+          "alt": "A round golden sweet bread roll with a crackled sugar crust sits on a patterned plate",
+          "caption": "A concha sweet bread roll"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-china",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in China",
+      "hook": "How do kids in China learn, eat and celebrate festivals?",
+      "habitat": "Deserts, mountains, forests, rivers and big cities in China",
+      "photoAlt": "Many soft white steamed buns with pleated tops fill the frame in a close-up",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land and rivers",
+        "If you were a kid in China",
+        "Food and festivals"
+      ],
+      "body": "China is a huge country in East Asia. The Pacific Ocean lies to its east. It has dry deserts in the north and green forests in the south. Two long rivers, the Yangtze and Yellow, cross the land. Beijing is the capital. More than 1.3 billion people live there.\n\nIf you were a kid in China, you would start school at age 6. Primary school lasts six years, then junior high lasts three. You would learn Mandarin and read Chinese characters. Kids in first and second grade have no homework. Families eat rice, noodles and tofu. Many people eat with chopsticks.\n\nFamilies celebrate Chinese New Year with fish, rice cakes and red envelopes. They hang red lanterns to bring good luck. At the Mid-Autumn Festival, families eat moon cakes and look at the full moon. The Dragon Boat Festival has boat races and rice dumplings. Kids also learn Kung Fu and play outside at school.",
+      "scholarBody": "China is a huge country in East Asia. It faces the Pacific Ocean to the east. The land ranges from the Gobi and Taklamakan Deserts in the north to tropical forests in the south. The Himalaya and other mountain ranges rise in the west. The Yangtze River is the longest river in Asia and the third-longest in the world. It flows about 6,300 kilometers from the Tibetan Plateau to the East China Sea. The Yellow River is the sixth-longest river in the world. Beijing is the capital, and more than 1.3 billion people live in China. Most people belong to the Han ethnic group, and 56 ethnic groups are recognized.\n\nChildren in China usually start primary school at age 6. The country has nine years of compulsory education: six years of primary school and three years of junior high school. Most children learn Mandarin, the common spoken language, and they learn to read and write Chinese characters. Because China is so large, many families also speak local dialects such as Cantonese or Wu. Schools require outdoor physical education every day and eye checks twice a term. Under rules from 2021, first and second graders have no homework. Students in grades three through six have no more than 60 minutes of homework a day.\n\nChinese food changes from north to south. In the north, families eat wheat foods such as noodles and steamed buns. In the south, rice is the main staple. Soy sauce, tofu, tea and chili oil are common across the country, and many people eat with chopsticks. Families celebrate Chinese New Year with fish, rice cakes, red lanterns and red envelopes. The Mid-Autumn Festival brings moon cakes and full-moon viewing, while the Dragon Boat Festival features rice dumplings and dragon boat races. Noodles were invented in China over 4,000 years ago. Chinese calligraphy uses a brush, ink, paper and an ink stone.",
+      "facts": [
+        "Noodles were invented in China more than 4,000 years ago.",
+        "Papermaking, printing, the compass and gunpowder are called the Four Great Inventions of ancient China.",
+        "China has 56 official ethnic groups."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Beijing"
+        },
+        {
+          "label": "Languages",
+          "value": "Mandarin and local dialects"
+        },
+        {
+          "label": "Popular food",
+          "value": "Noodles"
+        },
+        {
+          "label": "Long river",
+          "value": "Yangtze"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tofu",
+          "meaning": "Tofu is a common food in China made from soybeans."
+        },
+        {
+          "word": "Chopsticks",
+          "meaning": "Chopsticks are thin sticks people use to pick up food."
+        },
+        {
+          "word": "Moon cakes",
+          "meaning": "Moon cakes are sweet pastries eaten at the Mid-Autumn Festival."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital of China?",
+          "choices": [
+            "Beijing",
+            "Shanghai",
+            "Hong Kong"
+          ],
+          "answer": 0,
+          "because": "It became the capital when the People's Republic of China was founded."
+        },
+        {
+          "prompt": "Which river is the longest in Asia?",
+          "choices": [
+            "The Yellow River",
+            "The Nile River",
+            "The Yangtze River"
+          ],
+          "answer": 2,
+          "because": "It flows about 6,300 kilometers from the mountains to the East China Sea."
+        },
+        {
+          "prompt": "When do families eat moon cakes and watch the full moon?",
+          "choices": [
+            "At the Spring Festival",
+            "At the Mid-Autumn Festival",
+            "At the Dragon Boat Festival"
+          ],
+          "answer": 1,
+          "because": "Families gather under the bright moon to celebrate the harvest and being together."
+        }
+      ],
+      "size_it_up": "China's Yangtze River runs about 6,300 kilometers, which is like taking a very long boat trip across Asia.",
+      "weird_but_true": "In China, calligraphy uses a brush, ink, paper and an ink stone to make writing into art.",
+      "related_ids": [
+        "great-wall",
+        "giant-pandas",
+        "printing-press"
+      ],
+      "tags": [
+        "food",
+        "rivers",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "china",
+        "beijing",
+        "mandarin",
+        "noodles",
+        "dumplings",
+        "tofu",
+        "school",
+        "festival"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-china-2.webp",
+          "alt": "A fluffy yellow and red lion dance costume stands on a city street",
+          "caption": "A bright lion dance costume"
+        },
+        {
+          "file": "kids-life-china-3.webp",
+          "alt": "A white bowl holds a mound of soft plain wheat noodles",
+          "caption": "A bowl of soft wheat noodles"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-canada",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Canada",
+      "hook": "How do kids in Canada learn, play and eat?",
+      "habitat": "Oceans, forests, lakes and big cities in Canada",
+      "photoAlt": "Golden maple syrup pours from a metal ladle at a sugar shack",
+      "photoFocus": "60% 50%",
+      "chunk_headings": [
+        "A big land",
+        "If you were a kid in Canada",
+        "Food and seasons"
+      ],
+      "body": "Canada is a big country in North America. It touches three oceans. They are the Atlantic, Pacific and Arctic. It has ten provinces and three territories. Ottawa is the capital. Most people live in the south. They live near the United States.\n\nIf you were a kid in Canada, you would learn English or French in school. Many kids learn both. In winter, you could skate, ski or snowboard. In summer, you could hike, camp, swim or fish.\n\nFamilies eat pancakes with maple syrup. Maple syrup comes from maple trees. Some families also eat bannock. Bannock is a flat bread. First Nations, Inuit and Metis people have lived there for a long time. Kids play outside in every season.",
+      "scholarBody": "Canada is a very large country in North America. It is the second-largest country in the world, after Russia. It reaches from the Atlantic Ocean to the Pacific Ocean. The Arctic Ocean lies to the north. Canada has the longest coastline of any country. It has ten provinces and three territories. It also has more lakes than any other country. Much of the north is cold, with long winters and short summers. Most people live in the south, near the United States border. Toronto, Montreal and Vancouver are large cities there. Ottawa is the capital.\n\nChildren in Canada often start kindergarten at age five. They finish high school at about age 17. Each province runs its own schools, so rules differ a little from place to place. English and French are the two official languages. Many children learn both. Some families speak Indigenous or immigrant languages at home. The country is diverse: about 23 percent of people in the 2021 Census were or had been immigrants.\n\nThe weather shapes daily life. In winter, families enjoy ice hockey, skiing and snowboarding. In warmer months, they hike, camp, swim and fish. Food is different from region to region. Maple syrup was first collected by Indigenous peoples, and Canada is still the world's largest producer. Indigenous foods include bannock, moose, bison and salmon. Families also eat pancakes, meat pie and bagels. Oatcakes came to Atlantic Canada from Scotland in 1773. Many people volunteer and help their neighbors.",
+      "facts": [
+        "Canada has the longest coastline of any country.",
+        "Canada has more lakes than any other country.",
+        "The name Canada comes from the word Kanata, which means village."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Ottawa"
+        },
+        {
+          "label": "Official languages",
+          "value": "English and French"
+        },
+        {
+          "label": "Popular food",
+          "value": "Maple syrup"
+        },
+        {
+          "label": "Winter sport",
+          "value": "Ice hockey"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Maple syrup",
+          "meaning": "Maple syrup is a sweet syrup made from the sap of maple trees."
+        },
+        {
+          "word": "Bannock",
+          "meaning": "Bannock is a flat bread that many Indigenous families in Canada eat."
+        },
+        {
+          "word": "Indigenous",
+          "meaning": "Indigenous peoples are the first people who lived in a place, such as First Nations and Inuit families in Canada."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital of Canada?",
+          "choices": [
+            "Toronto",
+            "Ottawa",
+            "Vancouver"
+          ],
+          "answer": 1,
+          "because": "Ottawa is in Ontario and is home to Parliament Hill."
+        },
+        {
+          "prompt": "What do many kids in Canada learn at school?",
+          "choices": [
+            "English and French",
+            "English and Spanish",
+            "French and German"
+          ],
+          "answer": 0,
+          "because": "People can use either language when they talk to the federal government."
+        },
+        {
+          "prompt": "What do families often eat with maple syrup?",
+          "choices": [
+            "In soup",
+            "On pancakes",
+            "On rice"
+          ],
+          "answer": 1,
+          "because": "Maple syrup was first collected by Indigenous peoples in eastern Canada."
+        }
+      ],
+      "size_it_up": "Canada is so wide that telling time across it needs six main time zones.",
+      "weird_but_true": "Long ago, Viking sailors reached Canada and landed in what is now Newfoundland.",
+      "related_ids": [
+        "kids-life-iceland",
+        "northern-lights",
+        "glaciers"
+      ],
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "cities",
+        "weather"
+      ],
+      "search_words": [
+        "canada",
+        "ottawa",
+        "maple syrup",
+        "hockey",
+        "bannock",
+        "french",
+        "english",
+        "inuit"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-canada-2.webp",
+          "alt": "A round golden bannock flat bread sits on a white plate with a smaller piece on top",
+          "caption": "Fresh baked bannock bread"
+        },
+        {
+          "file": "kids-life-canada-3.webp",
+          "alt": "Three crumbly oat topped date square bars sit on a white plate",
+          "caption": "Sweet date square bars"
+        }
+      ]
     }
   ]
 }

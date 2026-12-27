@@ -1,0 +1,93 @@
+{
+  "habitat": "Oceans, forests, lakes and big cities in Canada",
+  "chunk_headings": [
+    "A big land",
+    "If you were a kid in Canada",
+    "Food and seasons"
+  ],
+  "body": "Canada is a big country in North America. It touches three oceans. They are the Atlantic, Pacific and Arctic. It has ten provinces and three territories. Ottawa is the capital. Most people live in the south. They live near the United States.\n\nIf you were a kid in Canada, you would learn English or French in school. Many kids learn both. In winter, you could skate, ski or snowboard. In summer, you could hike, camp, swim or fish.\n\nFamilies eat pancakes with maple syrup. Maple syrup comes from maple trees. Some families also eat bannock. Bannock is a flat bread. First Nations, Inuit and Metis people have lived there for a long time. Kids play outside in every season.",
+  "scholarBody": "Canada is a very large country in North America. It is the second-largest country in the world, after Russia. It reaches from the Atlantic Ocean to the Pacific Ocean. The Arctic Ocean lies to the north. Canada has the longest coastline of any country. It has ten provinces and three territories. It also has more lakes than any other country. Much of the north is cold, with long winters and short summers. Most people live in the south, near the United States border. Toronto, Montreal and Vancouver are large cities there. Ottawa is the capital.\n\nChildren in Canada often start kindergarten at age five. They finish high school at about age 17. Each province runs its own schools, so rules differ a little from place to place. English and French are the two official languages. Many children learn both. Some families speak Indigenous or immigrant languages at home. The country is diverse: about 23 percent of people in the 2021 Census were or had been immigrants.\n\nThe weather shapes daily life. In winter, families enjoy ice hockey, skiing and snowboarding. In warmer months, they hike, camp, swim and fish. Food is different from region to region. Maple syrup was first collected by Indigenous peoples, and Canada is still the world's largest producer. Indigenous foods include bannock, moose, bison and salmon. Families also eat pancakes, meat pie and bagels. Oatcakes came to Atlantic Canada from Scotland in 1773. Many people volunteer and help their neighbors.",
+  "facts": [
+    "Canada has the longest coastline of any country.",
+    "Canada has more lakes than any other country.",
+    "The name Canada comes from the word Kanata, which means village."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Ottawa"
+    },
+    {
+      "label": "Official languages",
+      "value": "English and French"
+    },
+    {
+      "label": "Popular food",
+      "value": "Maple syrup"
+    },
+    {
+      "label": "Winter sport",
+      "value": "Ice hockey"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Maple syrup",
+      "meaning": "Maple syrup is a sweet syrup made from the sap of maple trees."
+    },
+    {
+      "word": "Bannock",
+      "meaning": "Bannock is a flat bread that many Indigenous families in Canada eat."
+    },
+    {
+      "word": "Indigenous",
+      "meaning": "Indigenous peoples are the first people who lived in a place, such as First Nations and Inuit families in Canada."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital of Canada?",
+      "choices": [
+        "Toronto",
+        "Ottawa",
+        "Vancouver"
+      ],
+      "answer": 1,
+      "because": "Ottawa is in Ontario and is home to Parliament Hill."
+    },
+    {
+      "prompt": "What do many kids in Canada learn at school?",
+      "choices": [
+        "English and French",
+        "English and Spanish",
+        "French and German"
+      ],
+      "answer": 0,
+      "because": "People can use either language when they talk to the federal government."
+    },
+    {
+      "prompt": "What do families often eat with maple syrup?",
+      "choices": [
+        "In soup",
+        "On pancakes",
+        "On rice"
+      ],
+      "answer": 1,
+      "because": "Maple syrup was first collected by Indigenous peoples in eastern Canada."
+    }
+  ],
+  "size_it_up": "Canada is so wide that telling time across it needs six main time zones.",
+  "weird_but_true": "Long ago, Viking sailors reached Canada and landed in what is now Newfoundland.",
+  "more_photos": [
+    {
+      "file": "kids-life-canada-2.webp",
+      "alt": "A round golden bannock flat bread sits on a white plate with a smaller piece on top",
+      "caption": "Fresh baked bannock bread"
+    },
+    {
+      "file": "kids-life-canada-3.webp",
+      "alt": "Three crumbly oat topped date square bars sit on a white plate",
+      "caption": "Sweet date square bars"
+    }
+  ]
+}

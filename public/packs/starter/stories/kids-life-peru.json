@@ -1,0 +1,93 @@
+{
+  "habitat": "Coast, Andes mountains and Amazon rainforest in Peru",
+  "chunk_headings": [
+    "Land and regions",
+    "If you were a kid in Peru",
+    "Food, sport and festivals"
+  ],
+  "body": "Peru is a country in South America. It has three main regions. The coast is dry and meets the Pacific Ocean. The Andes are tall mountains. The Amazon is a warm rainforest with many rivers. Lima is the capital city. About 33 million people live in Peru.\n\nIf you were a kid in Peru, you would go to school from age 6. Public school is free. You would learn Spanish. Many kids also speak Quechua at home. Some kids live far from cities and walk a long way to school. At home, families eat potatoes at almost every meal.\n\nPeru grows more kinds of potatoes than any other country. Families eat ceviche, a fish dish with lime juice. Some meals mix beef, rice and fried potatoes. Kids love alfajores, sweet pastries filled with caramel. Football is the most popular sport. Families also dance to music at festivals.",
+  "scholarBody": "Peru is a country on the west coast of South America. It borders Ecuador, Colombia, Brazil, Bolivia and Chile. The Pacific Ocean lies to its west. Peru has three main regions: the dry coast, the tall Andes mountains and the Amazon rainforest. Lima is the capital and largest city. The country is divided into 25 regions. About 33 million people live in Peru. The Andes run through the country. The Amazon River begins in its mountains. Machu Picchu is an Inca city high in the Andes that still stands today.\n\nPublic school in Peru is free for children from age six through secondary school. Primary school runs through sixth grade. Students study math, language, science and history. Spanish is the main language of school. Many children also speak Quechua or another native language at home. Some schools now teach in both Spanish and Quechua. In rural areas, some children travel three hours to reach school. Some walk eight hours a day. Families in the Andes grow potatoes and corn and raise guinea pigs and alpacas.\n\nPeruvian food mixes traditions from native Andean people, Spain, Africa and Asia. Potatoes, corn, quinoa and chili peppers are important foods. Ceviche is fish marinated in lime juice. It often comes with sweet potato and toasted corn. Families also eat alfajores, sweet pastries filled with a caramel spread. Families eat beef, rice and fried potatoes too. Football is the most popular sport in Peru. Music and dance are important at festivals. People play drums, flutes and harps. The Inca built roads and cities high in the mountains.",
+  "facts": [
+    "June 28 is National Ceviche Day in Peru.",
+    "The Inca kept records on knotted ropes instead of writing.",
+    "Peru has about 4,000 kinds of potatoes."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Lima"
+    },
+    {
+      "label": "Languages",
+      "value": "Spanish and Quechua"
+    },
+    {
+      "label": "Long mountains",
+      "value": "The Andes"
+    },
+    {
+      "label": "Popular sport",
+      "value": "Football"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Ceviche",
+      "meaning": "Ceviche is a cold fish dish made with lime juice."
+    },
+    {
+      "word": "Alfajores",
+      "meaning": "Alfajores are sweet pastries filled with caramel."
+    },
+    {
+      "word": "Quechua",
+      "meaning": "Quechua is a language that many families speak in Peru."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital city of Peru?",
+      "choices": [
+        "Cusco",
+        "Lima",
+        "Arequipa"
+      ],
+      "answer": 1,
+      "because": "Lima sits on the dry coast and is the biggest city in the country."
+    },
+    {
+      "prompt": "Which dish is made from fish and lime juice?",
+      "choices": [
+        "Ceviche",
+        "Potato soup",
+        "Caramel cookie"
+      ],
+      "answer": 0,
+      "because": "Cooks along the coast soak bite-size fish in fresh lime juice with onions and chili."
+    },
+    {
+      "prompt": "What is the most popular sport in Peru?",
+      "choices": [
+        "Cricket",
+        "Tennis",
+        "Football"
+      ],
+      "answer": 2,
+      "because": "Peru played in the World Cup in 1930 and 1970."
+    }
+  ],
+  "size_it_up": "Peru has about 4,000 kinds of potatoes, so a kid could try a new kind every day.",
+  "weird_but_true": "Machu Picchu is an ancient Inca city high in the Andes that still stands today.",
+  "more_photos": [
+    {
+      "file": "kids-life-peru-2.webp",
+      "alt": "Round golden sandwich cookies dusted with powdered sugar fill a red and gold plate",
+      "caption": "Sweet alfajores filled with caramel"
+    },
+    {
+      "file": "kids-life-peru-3.webp",
+      "alt": "A plate of white fish ceviche with red onion, sweet potato and yellow corn on a blue cloth",
+      "caption": "Ceviche with onion, sweet potato and corn"
+    }
+  ]
+}

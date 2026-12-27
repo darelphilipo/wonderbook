@@ -108,6 +108,10 @@ const PREFERRED_FILES = {
   'kids-life-india': 'Dosa Classic.jpg',
   'kids-life-iceland': 'Islandská kuchyně.jpg',
   'kids-life-australia': 'Fish and Chips Ocean Foods Drummoyne.jpg',
+  'kids-life-kenya': 'Kenyan swahili dish.jpg',
+  'kids-life-mexico': '001 Tacos de carnitas, carne asada y al pastor.jpg',
+  'kids-life-china': 'Baozi Chengdu.JPG',
+  'kids-life-canada': 'MapleSyrupProduction.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -2683,6 +2687,66 @@ export const EXTRA_PICKS = {
       fileTitle: 'Fairy Bread.jpg',
       alt: 'Triangles of white bread covered with colorful sprinkles sit on a plate',
       caption: 'Fairy bread, a favorite party treat',
+    },
+  ],
+  'kids-life-peru': [
+    {
+      fileTitle: 'Alfajores.JPG',
+      alt: 'Round golden cookies filled with caramel and dusted with powdered sugar',
+      caption: 'Sweet alfajores filled with caramel',
+    },
+    {
+      fileTitle: 'Ceviche del Perú.jpg',
+      alt: 'A plate of white fish ceviche with red onion and lime',
+      caption: 'Ceviche with onion and lime',
+    },
+  ],
+  'kids-life-kenya': [
+    {
+      fileTitle: 'Kenyan breakfast 2.jpg',
+      alt: 'A wooden table holds plates of bread, beans and fruit beside cups of tea',
+      caption: 'A Kenyan breakfast with tea and fruit',
+    },
+    {
+      fileTitle: 'Tanzania Food Ugali and Mlenda.jpg',
+      alt: 'A plate of white ugali beside green mlenda leaves',
+      caption: 'Ugali served with green leaves',
+    },
+  ],
+  'kids-life-mexico': [
+    {
+      fileTitle: 'Museo de Arte Popular- pinata of traditional doll.jpg',
+      alt: 'A brightly painted traditional doll pinata hangs in a museum display',
+      caption: 'A colorful traditional pinata doll',
+    },
+    {
+      fileTitle: 'Concha (pan dulce mexicano) 02.JPG',
+      alt: 'Round golden Mexican sweet bread rolls with patterned sugar toppings',
+      caption: 'Concha sweet bread rolls',
+    },
+  ],
+  'kids-life-china': [
+    {
+      fileTitle: 'Egg custard tarts.jpg',
+      alt: 'Small golden egg custard tarts with shiny yellow centers sit on paper liners',
+      caption: 'Sweet egg custard tarts',
+    },
+    {
+      fileTitle: 'Chinese New Year Lion Dance.jpg',
+      alt: 'A colorful lion dance costume with bright red and gold details fills the frame',
+      caption: 'A bright lion dance costume',
+    },
+  ],
+  'kids-life-canada': [
+    {
+      fileTitle: 'Inuit bannock.JPG',
+      alt: 'A round golden bannock flat bread sits on a white plate with a smaller piece on top',
+      caption: 'Fresh baked bannock bread',
+    },
+    {
+      fileTitle: 'Date Squares.jpg',
+      alt: 'Three crumbly oat topped date square bars sit on a white plate',
+      caption: 'Sweet date square bars',
     },
   ],
 };

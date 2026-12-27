@@ -4892,6 +4892,156 @@
         "school",
         "anzac"
       ]
+    },
+    {
+      "id": "kids-life-peru",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Peru",
+      "hook": "How do kids in Peru learn, eat and play?",
+      "photoAlt": "Many ears of corn in purple, red, yellow and white lie in a basket",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "machu-picchu",
+        "amazon-rainforest",
+        "salt-flats"
+      ],
+      "tags": [
+        "rivers",
+        "food",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "peru",
+        "lima",
+        "inca",
+        "potatoes",
+        "school",
+        "ceviche",
+        "andes",
+        "football"
+      ]
+    },
+    {
+      "id": "kids-life-kenya",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Kenya",
+      "hook": "How do kids in Kenya learn, eat and celebrate?",
+      "photoAlt": "A metal platter of spiced rice, grilled meat, flatbread, fries and stew sits on a table",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "lions",
+        "elephants",
+        "cheetah"
+      ],
+      "tags": [
+        "food",
+        "homes",
+        "farming",
+        "clothes"
+      ],
+      "search_words": [
+        "kenya",
+        "nairobi",
+        "safari",
+        "ugali",
+        "swahili",
+        "school",
+        "savanna",
+        "christmas"
+      ]
+    },
+    {
+      "id": "kids-life-mexico",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Mexico",
+      "hook": "How do kids in Mexico learn, eat and play?",
+      "photoAlt": "A plate of three tacos topped with onions and cilantro sits beside lime and radish",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "volcanoes",
+        "amazon-rainforest",
+        "pyramids-of-giza"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming",
+        "deserts"
+      ],
+      "search_words": [
+        "mexico",
+        "spanish",
+        "tacos",
+        "tamales",
+        "pinata",
+        "chocolate",
+        "soccer",
+        "school"
+      ]
+    },
+    {
+      "id": "kids-life-china",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in China",
+      "hook": "How do kids in China learn, eat and celebrate festivals?",
+      "photoAlt": "Many soft white steamed buns with pleated tops fill the frame in a close-up",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "great-wall",
+        "giant-pandas",
+        "printing-press"
+      ],
+      "tags": [
+        "food",
+        "rivers",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "china",
+        "beijing",
+        "mandarin",
+        "noodles",
+        "dumplings",
+        "tofu",
+        "school",
+        "festival"
+      ]
+    },
+    {
+      "id": "kids-life-canada",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Canada",
+      "hook": "How do kids in Canada learn, play and eat?",
+      "photoAlt": "Golden maple syrup pours from a metal ladle at a sugar shack",
+      "photoFocus": "60% 50%",
+      "related_ids": [
+        "kids-life-iceland",
+        "northern-lights",
+        "glaciers"
+      ],
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "cities",
+        "weather"
+      ],
+      "search_words": [
+        "canada",
+        "ottawa",
+        "maple syrup",
+        "hockey",
+        "bannock",
+        "french",
+        "english",
+        "inuit"
+      ]
     }
   ]
 }

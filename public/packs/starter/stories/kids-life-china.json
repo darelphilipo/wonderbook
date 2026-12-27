@@ -1,0 +1,93 @@
+{
+  "habitat": "Deserts, mountains, forests, rivers and big cities in China",
+  "chunk_headings": [
+    "Land and rivers",
+    "If you were a kid in China",
+    "Food and festivals"
+  ],
+  "body": "China is a huge country in East Asia. The Pacific Ocean lies to its east. It has dry deserts in the north and green forests in the south. Two long rivers, the Yangtze and Yellow, cross the land. Beijing is the capital. More than 1.3 billion people live there.\n\nIf you were a kid in China, you would start school at age 6. Primary school lasts six years, then junior high lasts three. You would learn Mandarin and read Chinese characters. Kids in first and second grade have no homework. Families eat rice, noodles and tofu. Many people eat with chopsticks.\n\nFamilies celebrate Chinese New Year with fish, rice cakes and red envelopes. They hang red lanterns to bring good luck. At the Mid-Autumn Festival, families eat moon cakes and look at the full moon. The Dragon Boat Festival has boat races and rice dumplings. Kids also learn Kung Fu and play outside at school.",
+  "scholarBody": "China is a huge country in East Asia. It faces the Pacific Ocean to the east. The land ranges from the Gobi and Taklamakan Deserts in the north to tropical forests in the south. The Himalaya and other mountain ranges rise in the west. The Yangtze River is the longest river in Asia and the third-longest in the world. It flows about 6,300 kilometers from the Tibetan Plateau to the East China Sea. The Yellow River is the sixth-longest river in the world. Beijing is the capital, and more than 1.3 billion people live in China. Most people belong to the Han ethnic group, and 56 ethnic groups are recognized.\n\nChildren in China usually start primary school at age 6. The country has nine years of compulsory education: six years of primary school and three years of junior high school. Most children learn Mandarin, the common spoken language, and they learn to read and write Chinese characters. Because China is so large, many families also speak local dialects such as Cantonese or Wu. Schools require outdoor physical education every day and eye checks twice a term. Under rules from 2021, first and second graders have no homework. Students in grades three through six have no more than 60 minutes of homework a day.\n\nChinese food changes from north to south. In the north, families eat wheat foods such as noodles and steamed buns. In the south, rice is the main staple. Soy sauce, tofu, tea and chili oil are common across the country, and many people eat with chopsticks. Families celebrate Chinese New Year with fish, rice cakes, red lanterns and red envelopes. The Mid-Autumn Festival brings moon cakes and full-moon viewing, while the Dragon Boat Festival features rice dumplings and dragon boat races. Noodles were invented in China over 4,000 years ago. Chinese calligraphy uses a brush, ink, paper and an ink stone.",
+  "facts": [
+    "Noodles were invented in China more than 4,000 years ago.",
+    "Papermaking, printing, the compass and gunpowder are called the Four Great Inventions of ancient China.",
+    "China has 56 official ethnic groups."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Beijing"
+    },
+    {
+      "label": "Languages",
+      "value": "Mandarin and local dialects"
+    },
+    {
+      "label": "Popular food",
+      "value": "Noodles"
+    },
+    {
+      "label": "Long river",
+      "value": "Yangtze"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Tofu",
+      "meaning": "Tofu is a common food in China made from soybeans."
+    },
+    {
+      "word": "Chopsticks",
+      "meaning": "Chopsticks are thin sticks people use to pick up food."
+    },
+    {
+      "word": "Moon cakes",
+      "meaning": "Moon cakes are sweet pastries eaten at the Mid-Autumn Festival."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital of China?",
+      "choices": [
+        "Beijing",
+        "Shanghai",
+        "Hong Kong"
+      ],
+      "answer": 0,
+      "because": "It became the capital when the People's Republic of China was founded."
+    },
+    {
+      "prompt": "Which river is the longest in Asia?",
+      "choices": [
+        "The Yellow River",
+        "The Nile River",
+        "The Yangtze River"
+      ],
+      "answer": 2,
+      "because": "It flows about 6,300 kilometers from the mountains to the East China Sea."
+    },
+    {
+      "prompt": "When do families eat moon cakes and watch the full moon?",
+      "choices": [
+        "At the Spring Festival",
+        "At the Mid-Autumn Festival",
+        "At the Dragon Boat Festival"
+      ],
+      "answer": 1,
+      "because": "Families gather under the bright moon to celebrate the harvest and being together."
+    }
+  ],
+  "size_it_up": "China's Yangtze River runs about 6,300 kilometers, which is like taking a very long boat trip across Asia.",
+  "weird_but_true": "In China, calligraphy uses a brush, ink, paper and an ink stone to make writing into art.",
+  "more_photos": [
+    {
+      "file": "kids-life-china-2.webp",
+      "alt": "A fluffy yellow and red lion dance costume stands on a city street",
+      "caption": "A bright lion dance costume"
+    },
+    {
+      "file": "kids-life-china-3.webp",
+      "alt": "A white bowl holds a mound of soft plain wheat noodles",
+      "caption": "A bowl of soft wheat noodles"
+    }
+  ]
+}
