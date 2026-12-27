@@ -111,6 +111,22 @@
         {"story": "antarctica", "what": "Coldest air measured on Earth", "value": "-89.2 °C", "amount": -89.2, "from": "-89.2 degrees Celsius"},
         {"story": "neptune-diamond-rain", "what": "Surface of Neptune", "value": "About -201 °C", "amount": -201, "from": "-201 degrees C"}
       ]
+    },
+    {
+      "id": "deepest",
+      "title": "10 Deep Things",
+      "records": [
+        {"story": "neptune-diamond-rain", "what": "Far inside Neptune", "value": "About 7,000 km", "amount": 7000000, "from": "At a depth of about 7,000 km"},
+        {"story": "diamonds", "what": "Where natural diamonds form", "value": "150 to 250 km", "amount": 250000, "from": "They grew 150 to 250 kilometers deep in Earth's mantle"},
+        {"story": "europa-ocean", "what": "The hidden ocean under Europa's ice", "value": "About 100 km", "amount": 100000, "from": "about 100 km deep"},
+        {"story": "inside-the-earth", "what": "The deepest hole ever dug", "value": "12,260 m", "amount": 12260, "from": "The deepest hole ever dug reached only 12,260 meters"},
+        {"story": "mariana-trench", "what": "The floor of the Mariana Trench", "value": "About 10,935 m", "amount": 10935, "from": "The ocean floor there lies about 10,935 meters below sea level"},
+        {"story": "antarctica", "what": "The ice sheet over Antarctica", "value": "About 4 km", "amount": 4000, "from": "In some places the ice sheet is about four kilometers deep"},
+        {"story": "geysers", "what": "Water seeping under a geyser", "value": "About 2,000 m", "amount": 2000, "from": "Surface water seeps down about 2,000 meters and meets hot rock"},
+        {"story": "grand-canyon", "what": "The Grand Canyon", "value": "About 1.83 km", "amount": 1830, "from": "In places it is about 1.83 kilometers deep"},
+        {"story": "chicxulub-asteroid", "what": "The buried Chicxulub crater", "value": "About 1 km", "amount": 1000, "from": "It is buried about 1 kilometer deep"},
+        {"story": "narwhal", "what": "A narwhal diving for food", "value": "At least 800 m", "amount": 800, "from": "A narwhal can dive at least 800 meters down to hunt"}
+      ]
     }
   ]
 }
