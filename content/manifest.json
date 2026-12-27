@@ -4308,6 +4308,84 @@
         "writing",
         "tiny-wonders"
       ]
+    },
+    {
+      "id": "earmuffs",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Earmuffs",
+      "en_wiki": "Earmuffs",
+      "simple_wiki": "Earmuffs",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "earmuffs",
+      "has_existing_photo": false,
+      "related_ids": [
+        "velcro",
+        "ears-and-balance",
+        "goosebumps"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Chester Greenwood making earmuffs at age 15 in Farmington, Maine after his ears hurt while ice skating, his grandmother sewing fur and velvet on wire loops, his factory, and how thermal earmuffs warm ears while ear defenders block loud sound. Keep childhood details brief and not graphic.",
+      "tags": [
+        "inventions",
+        "clothes",
+        "hearing"
+      ]
+    },
+    {
+      "id": "trampoline",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Trampoline",
+      "en_wiki": "Trampoline",
+      "simple_wiki": "Trampoline",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "trampoline",
+      "has_existing_photo": false,
+      "related_ids": [
+        "slinky",
+        "astronaut-life",
+        "ears-and-balance"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on George Nissen and Larry Griswold making the first modern trampoline from a canvas bed and springs, how springs store energy, Nissen naming it from trampolin, and safe jumping rules. Keep injury details general and say plainly how to stay safe.",
+      "tags": [
+        "inventions",
+        "gravity",
+        "flight"
+      ]
+    },
+    {
+      "id": "light-bulbs",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Light Bulbs",
+      "en_wiki": "Incandescent light bulb",
+      "simple_wiki": "Light bulb",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "light bulb filament",
+      "has_existing_photo": false,
+      "related_ids": [
+        "x-rays",
+        "firefly-glow",
+        "lightning"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how a thin filament glows when electricity heats it, the many inventors who made practical bulbs including Swan and Edison, tungsten filaments, LED bulbs, and simple bulb safety. Say many inventors shared the work instead of crediting one person alone.",
+      "tags": [
+        "inventions",
+        "glow-and-light",
+        "tiny-wonders"
+      ]
     }
   ],
   "planned_expansion_packs": [

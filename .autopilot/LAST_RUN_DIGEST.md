@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #474
-- **Timestamp (UTC):** 2026-12-27T02:42:47.308Z
-- **Outcome:** `main` | **Duration:** 505s | **Exit:** 0
+# WonderBook Last Run Digest — Run #475
+- **Timestamp (UTC):** 2026-12-27T03:10:37.354Z
+- **Outcome:** `main` | **Duration:** 437s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -18,17 +18,17 @@ M .autopilot/state.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
  M scripts/pick-starter-photos.mjs
-?? public/media/articles/braille-2-thumb.webp
-?? public/media/articles/braille-2.webp
-?? public/media/articles/braille-thumb.webp
-?? public/media/articles/braille.webp
-?? public/media/articles/popsicle-2-thumb.webp
-?? public/media/articles/popsicle-2.webp
-?? public/media/articles/popsicle-3-thumb.webp
-?? public/media/articles/popsicle-3.webp
-?? public/media/articles/popsicle-thumb.webp
-?? public/media/articles/popsicle.webp
-?? public/media/articles/velcro-2-thumb.webp
-?? public/media/articles/velcro-2.webp
-?? public/media/articles/velcro-3-thumb.webp
+?? public/media/articles/earmuffs-thumb.webp
+?? public/media/articles/earmuffs.webp
+?? public/media/articles/light-bulbs-2-thumb.webp
+?? public/media/articles/light-bulbs-2.webp
+?? public/media/articles/light-bulbs-3-thumb.webp
+?? public/media/articles/light-bulbs-3.webp
+?? public/media/articles/light-bulbs-thumb.webp
+?? public/media/articles/light-bulbs.webp
+?? public/media/articles/trampoline-2-thumb.webp
+?? public/media/articles/trampoline-2.webp
+?? public/media/articles/trampoline-3-thumb.webp
+?? public/media/articles/trampoline-3.webp
+?? public/media/articles/trampoline-thumb.webp
 ```

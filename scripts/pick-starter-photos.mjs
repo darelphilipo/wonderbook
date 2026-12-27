@@ -163,6 +163,9 @@ const PREFERRED_FILES = {
   'sticky-notes': 'Postitmosiac.jpg',
   'silly-putty': 'Big dsc05433.jpg',
   braille: 'Reading Braille.jpg',
+  earmuffs: 'Velvet mink earmuffs (1).jpg',
+  trampoline: 'Trampoline with enclosure.jpg',
+  'light-bulbs': 'Carbonfilament.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2508,6 +2511,30 @@ export const EXTRA_PICKS = {
       fileTitle: 'Hall-Braille writer (Martin Howard Collection).jpg',
       alt: 'A black and silver braille writer machine with wooden keys on white',
       caption: 'A braille writer lets a person type raised dots',
+    },
+  ],
+  trampoline: [
+    {
+      fileTitle: 'Minitrampoline.jpg',
+      alt: 'A small round black exercise trampoline on short metal legs indoors',
+      caption: 'A mini trampoline for gentle exercise at home',
+    },
+    {
+      fileTitle: 'Water trampoline.jpg',
+      alt: 'A round blue and white floating trampoline rests on a calm lake',
+      caption: 'A floating trampoline for bouncing on the water',
+    },
+  ],
+  'light-bulbs': [
+    {
+      fileTitle: 'Tungsten filament in halogen lamp.JPG',
+      alt: 'A coiled metal filament runs through a clear glass halogen bulb',
+      caption: 'The coiled tungsten filament inside a halogen bulb',
+    },
+    {
+      fileTitle: 'Light bulb with bayonet base.JPG',
+      alt: 'A frosted white light bulb shows two metal pins on its base',
+      caption: 'A bulb with a bayonet base and two metal pins',
     },
   ],
 };

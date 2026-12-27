@@ -4844,5 +4844,82 @@
     "source": "https://commons.wikimedia.org/wiki/File:Hall-Braille_writer_(Martin_Howard_Collection).jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/earmuffs.webp",
+    "article": "earmuffs",
+    "title": "Velvet mink earmuffs (1).jpg",
+    "author": "Kürschner",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Velvet_mink_earmuffs_(1).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/trampoline.webp",
+    "article": "trampoline",
+    "title": "Trampoline with enclosure.jpg",
+    "author": "Nayand",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trampoline_with_enclosure.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/trampoline-2.webp",
+    "article": "trampoline",
+    "title": "Minitrampoline.jpg",
+    "author": "Julietwhite42",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Minitrampoline.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/trampoline-3.webp",
+    "article": "trampoline",
+    "title": "Water trampoline.jpg",
+    "author": "Wikideas1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_trampoline.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/light-bulbs.webp",
+    "article": "light-bulbs",
+    "title": "Carbonfilament.jpg",
+    "author": "Ulfbastel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Carbonfilament.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/light-bulbs-2.webp",
+    "article": "light-bulbs",
+    "title": "Tungsten filament in halogen lamp.JPG",
+    "author": "w:User:Planemad",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tungsten_filament_in_halogen_lamp.JPG",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/light-bulbs-3.webp",
+    "article": "light-bulbs",
+    "title": "Light bulb with bayonet base.JPG",
+    "author": "Mk2010",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Light_bulb_with_bayonet_base.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

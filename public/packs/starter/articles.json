@@ -17880,6 +17880,335 @@
           "caption": "A braille writer lets a person type raised dots"
         }
       ]
+    },
+    {
+      "id": "earmuffs",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Earmuffs",
+      "hook": "Why do your ears feel cold first on winter days?",
+      "habitat": "Winter hats, factory floors, concerts and windy school yards",
+      "photoAlt": "A pair of fluffy gray earmuffs joined by a soft fuzzy band",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What are earmuffs?",
+        "A cold skate",
+        "Warm and quiet"
+      ],
+      "body": "Earmuffs are a pair of soft pads joined by a band that rests over your head. The pads cover both of your ears and keep them warm on cold winter days.\n\nChester Greenwood was a 15-year-old boy who lived in Maine. He tried to skate on ice, but his ears began to hurt in the cold. A scarf felt too thick and itchy, so he bent a piece of wire into two loops. His grandmother sewed soft velvet and warm fur onto each loop to make pads for his ears.\n\nPeople in his town wanted earmuffs too, so Chester opened a factory when he was 19. Some earmuffs today are made to warm ears, while ear defenders block loud sounds. Workers wear ear defenders near loud machines and at loud shows.",
+      "scholarBody": "Earmuffs are pads that cover the ears, held on by a band that goes over the top or behind the head. Thermal earmuffs are made to keep the ears warm. The ears stick out from the sides of the head and have very little muscle, so they can become cold long before the rest of the body. Wind makes them feel even colder. Warming only the ears with earmuffs can be more comfortable than a thick hat that makes the whole head hot.\n\nThermal earmuffs were invented by Chester Greenwood of Farmington, Maine, in 1873, when he was 15. The story says he had trouble ice skating because his ears hurt in the cold. After wrapping wire into ear loops, he asked his grandmother to sew tufts of fur between them. He later added a steel band and patented his improved ear protectors. He and local workers made them in the Farmington area for nearly 60 years.\n\nAcoustic earmuffs, also called ear defenders, protect hearing instead of warming ears. They are thought to have begun with leather flaps that aircraft pilots wore over their ears long ago, and in 1954 a more comfortable cushion design was made. Inside each hard cup, sound-deadening foam absorbs sound waves and turns their energy into heat. In a lab, a typical earmuff lowers noise by about 23 dB. Loud noise can damage the tiny hair cells in the inner ear, so workers wear defenders around loud machines. Some modern earmuffs use microphones and speakers to cancel steady low sounds.",
+      "facts": [
+        "Maine named December 21 Chester Greenwood Day in 1977.",
+        "Chester Greenwood also patented a tea kettle and a machine that made wooden spools.",
+        "A typical pair of earmuffs lowers noise by about 23 decibels in a lab test."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Invented",
+          "value": "1873"
+        },
+        {
+          "label": "Age when made",
+          "value": "15"
+        },
+        {
+          "label": "Factory at age",
+          "value": "19"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Velvet",
+          "meaning": "Velvet is a soft cloth with a thick, fuzzy surface."
+        },
+        {
+          "word": "Ear defenders",
+          "meaning": "Ear defenders are earmuffs worn to block loud sounds and keep ears safe."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What do earmuffs keep warm on a cold day?",
+          "choices": [
+            "Your hands",
+            "Your ears",
+            "Your feet"
+          ],
+          "answer": 1,
+          "because": "The pads sit on both sides of the head and warm the ears while the rest of the body stays cool."
+        },
+        {
+          "prompt": "Who sewed fur and velvet onto Chester's wire loops?",
+          "choices": [
+            "A town doctor",
+            "A factory boss",
+            "His grandmother"
+          ],
+          "answer": 2,
+          "because": "Chester asked his grandmother to sew tufts of fur between the wire loops he had bent for his ears."
+        },
+        {
+          "prompt": "What do ear defenders do for workers near loud machines?",
+          "choices": [
+            "Block loud sounds",
+            "Warm their necks",
+            "Hold their hair"
+          ],
+          "answer": 0,
+          "because": "Inside the cups, soft foam soaks up sound waves so loud noise cannot damage the tiny hair cells in the ear."
+        }
+      ],
+      "size_it_up": "Chester Greenwood made earmuffs in his town for nearly 60 years.",
+      "weird_but_true": "Chester Greenwood invented an umbrella holder for mail carriers, but he never patented it.",
+      "related_ids": [
+        "velcro",
+        "ears-and-balance",
+        "goosebumps"
+      ],
+      "tags": [
+        "inventions",
+        "clothes",
+        "hearing"
+      ],
+      "search_words": [
+        "earmuffs",
+        "ear muffs",
+        "ear warmers",
+        "chester greenwood",
+        "ear defenders",
+        "hearing protection",
+        "cold ears",
+        "farmington"
+      ],
+      "more_photos": []
+    },
+    {
+      "id": "trampoline",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Trampoline",
+      "hook": "How do springs on a trampoline launch a jumper so high?",
+      "habitat": "Backyards, gyms, trampoline parks and astronaut training rooms",
+      "photoAlt": "A round red and black trampoline with a tall safety net on green grass",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What is a trampoline?",
+        "Nissen's bouncing net",
+        "Jump safe and high"
+      ],
+      "body": "A trampoline is a strong sheet of fabric stretched inside a metal frame. Coiled springs join the fabric to the frame. When you jump onto the fabric, the springs stretch and store energy. Then they pull back and push you up into the air. The fabric itself does not stretch much.\n\nGeorge Nissen and Larry Griswold built the first modern trampoline. Nissen was a gymnast. He watched trapeze artists drop into a net. He and Griswold stretched canvas on a steel frame. They used springs to hold it. Nissen heard a Spanish word for diving board in Mexico. He used a form of that word as the name.\n\nPeople soon used trampolines for fun and for sport. Pilots and astronauts trained on them to practice turning in the air. Trampolining became an Olympic sport. A trampoline can be dangerous if you land on your head or neck. Jump one at a time, and learn new flips with a trained coach.",
+      "scholarBody": "A trampoline is a device with a strong fabric bed stretched across a steel frame by many coiled springs. The bed itself is not elastic. When a jumper lands, the springs stretch and store energy. Then they shrink back and push the bed up. This launches the jumper into the air. The bed is usually made of strong fabric like woven polypropylene or canvas. A competitive frame can hold the bed with around 110 steel springs.\n\nGeorge Nissen and Larry Griswold were gymnasts at the University of Iowa. They built the first modern trampoline. Most accounts give the year 1936. They stretched canvas with metal rings around its edges across a steel frame using coiled springs. Nissen's own story says they made a prototype in 1934. Simple English sources give 1920 to 1922. The two had watched trapeze artists drop into safety nets. They wanted a tool to train tumblers. Nissen heard a Spanish word for diving board on a trip to Mexico in the late 1930s. He used an English form of it as a trademark. Later, the name became a common word for the device. The sport began as rebound tumbling.\n\nTrampolining became an Olympic medal sport in 2000. Skilled athletes can bounce up to 10 meters high and do twists and somersaults. Flight and space programs used trampolines to train pilots, navigators and astronauts. They practiced controlling their bodies in the air. Nissen also helped create Spaceball, a trampoline game used in NASA training. Safety matters a lot. Most injuries happen when more than one person jumps. Others happen when someone tries flips without training. Gyms use thick pads, trained spotters and strict rules. Safety nets can keep a single jumper from falling off.",
+      "facts": [
+        "George Nissen was 86 years old when trampolining became an Olympic sport in 2000.",
+        "A competitive trampoline bed can be held up by around 110 steel springs.",
+        "Nissen and Griswold first called their sport rebound tumbling."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Bed",
+          "value": "Strong fabric"
+        },
+        {
+          "label": "Springs",
+          "value": "Coiled steel"
+        },
+        {
+          "label": "First world meet",
+          "value": "1964"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Gymnast",
+          "meaning": "A gymnast is an athlete who trains to jump, flip and balance."
+        },
+        {
+          "word": "Energy",
+          "meaning": "Energy is the power something has to push or move, like a stretched spring."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What gives a trampoline the power to push a jumper up?",
+          "choices": [
+            "Strong magnetic plates",
+            "Stretched metal springs",
+            "Soft rubber mats"
+          ],
+          "answer": 1,
+          "because": "As a jumper lands, the coiled springs stretch and store energy, then pull back to launch the jumper upward."
+        },
+        {
+          "prompt": "Where did George Nissen hear the word that gave the trampoline its name?",
+          "choices": [
+            "In Mexico",
+            "In Canada",
+            "In France"
+          ],
+          "answer": 0,
+          "because": "Nissen heard a Spanish word for diving board on a trip to Mexico, and he used an English form of it as a name."
+        },
+        {
+          "prompt": "What is a safer way to learn a new flip on a trampoline?",
+          "choices": [
+            "Jump beside three friends",
+            "Bounce right on springs",
+            "Learn from a trained coach"
+          ],
+          "answer": 2,
+          "because": "Flips without training can end in a bad landing on the head or neck, so coaches teach tricks with pads and spotters."
+        }
+      ],
+      "size_it_up": "By 2014, at least 345 trampoline parks were open in the United States.",
+      "weird_but_true": "A blanket toss game like bouncing on a trampoline was played by Inuit people on a stretched walrus skin.",
+      "related_ids": [
+        "slinky",
+        "astronaut-life",
+        "ears-and-balance"
+      ],
+      "tags": [
+        "inventions",
+        "gravity",
+        "flight"
+      ],
+      "search_words": [
+        "trampoline",
+        "bounce",
+        "rebounder",
+        "mini trampoline",
+        "george nissen",
+        "trampolining",
+        "springs",
+        "safety net"
+      ],
+      "more_photos": [
+        {
+          "file": "trampoline-2.webp",
+          "alt": "A small round black exercise trampoline on short metal legs indoors",
+          "caption": "A mini trampoline for gentle exercise at home"
+        },
+        {
+          "file": "trampoline-3.webp",
+          "alt": "A round blue and white floating trampoline rests on a calm lake",
+          "caption": "A floating trampoline for bouncing on the water"
+        }
+      ]
+    },
+    {
+      "id": "light-bulbs",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Light Bulbs",
+      "hook": "How does a tiny wire inside glass make light?",
+      "habitat": "Ceiling lamps, desk lamps, streetlights and flashlights",
+      "photoAlt": "Two clear glass light bulbs on white, one glowing with an orange filament",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Tiny wire, big light",
+        "From fire to bulb",
+        "Kinds and safety"
+      ],
+      "body": "A light bulb turns electricity into light. Inside the glass is a thin wire called a filament. When current flows through the wire, it gets very hot. It glows white or yellow and gives off light. The glass holds a gas or a vacuum to keep the wire safe from air.\n\nEarly people lit candles and oil lamps. In the 1800s, many inventors tried to make a steady electric light. Humphry Davy made an arc light with a battery. Joseph Swan and Thomas Edison made bulbs that worked well in homes. Their bulbs used a carbon filament at first. Later, tungsten wire made bulbs brighter and longer lasting.\n\nToday there are many kinds of bulbs. Compact bulbs use a glass tube and less power. LEDs use tiny chips and last a long time. Bulbs can get very hot, and glass can break. Let a hot bulb cool before you touch it. Never put your fingers or toys in a socket.",
+      "scholarBody": "An incandescent bulb makes light by passing electric current through a thin tungsten filament. The filament sits inside a glass bulb filled with an inert gas such as argon, or with a vacuum. The current heats the filament to about 2000 degrees, well below tungsten's melting point of 3695 kelvins. The hot metal glows and gives off light. Most of the energy becomes heat instead of light. Less than 5 percent is visible light, so a bulb with higher efficacy makes more light per watt.\n\nIn 1802, Humphry Davy heated a thin strip of platinum with a huge battery until it glowed. He also showed an electric arc. Heating a wire in air made it burn quickly, so inventors tried sealed glass tubes. In 1840, Warren De la Rue coiled a platinum filament inside a vacuum tube. In 1878 and 1879, Joseph Swan and Thomas Edison developed practical carbon-filament bulbs. Swan lit his house in 1880 and the Savoy Theater in 1881. Edison's first long test in 1879 lasted 13.5 hours. His team later found that carbonized bamboo lasted more than 1200 hours. Tungsten filaments, sold around 1904 and improved by 1911, lasted longer and shone brighter.\n\nOther bulbs work in different ways. Fluorescent lamps send current through a glass tube holding argon and a little mercury. The gas makes ultraviolet light, which hits a phosphor coating on the glass and becomes visible light. LEDs are chips of semiconducting material that make light with much less heat, and they do not contain mercury. Compact fluorescent lamps and white LEDs are more efficient than older incandescent bulbs. Safety matters too. An empty socket can still shock you if the switch is on, and hot bulbs can burn skin. Glass bulbs can break, and a broken fluorescent tube can release mercury vapor. Never touch a bulb or socket with wet hands, and ask an adult to clean up broken glass.",
+      "facts": [
+        "Edison's first successful bulb test in 1879 lasted 13.5 hours.",
+        "A carbonized bamboo filament lasted more than 1200 hours.",
+        "Fluorescent bulbs contain a little mercury, but LEDs do not."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Edison test",
+          "value": "1879"
+        },
+        {
+          "label": "Tungsten melts at",
+          "value": "3695 K"
+        },
+        {
+          "label": "Light from power",
+          "value": "Under 5%"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Filament",
+          "meaning": "A filament is the thin wire inside a bulb that glows when electricity heats it."
+        },
+        {
+          "word": "Vacuum",
+          "meaning": "A vacuum is a space with almost all of the air taken out."
+        },
+        {
+          "word": "LED",
+          "meaning": "An LED is a tiny light chip that uses very little power."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What makes the filament inside a light bulb glow?",
+          "choices": [
+            "Electric current heats it",
+            "Cold water cools it",
+            "A magnet spins it"
+          ],
+          "answer": 0,
+          "because": "When current flows through the thin wire, its resistance turns the electricity into heat until the metal glows."
+        },
+        {
+          "prompt": "Which two inventors made practical bulbs that used carbon filaments?",
+          "choices": [
+            "Davy and Faraday",
+            "Swan and Edison",
+            "Volta and Morse"
+          ],
+          "answer": 1,
+          "because": "Joseph Swan and Thomas Edison both built working carbon-filament bulbs in the late 1870s, and Swan's bulbs lit a London theater in 1881."
+        },
+        {
+          "prompt": "Why should you wait before touching a hot light bulb?",
+          "choices": [
+            "It will start to spin",
+            "It may soon grow small",
+            "It can still burn skin"
+          ],
+          "answer": 2,
+          "because": "Bulbs get very hot while they are on and take time to cool, so touching the glass too soon can burn you."
+        }
+      ],
+      "size_it_up": "By 1945, about 795 million light bulbs were sold in the United States each year.",
+      "weird_but_true": "A machine built in 1939 could blow 1,000 glass light bulbs every minute.",
+      "related_ids": [
+        "x-rays",
+        "firefly-glow",
+        "lightning"
+      ],
+      "tags": [
+        "inventions",
+        "glow-and-light",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "light bulb",
+        "lightbulb",
+        "lamp",
+        "filament",
+        "incandescent",
+        "edison",
+        "led bulb",
+        "electric light"
+      ],
+      "more_photos": [
+        {
+          "file": "light-bulbs-2.webp",
+          "alt": "A coiled metal filament runs through a clear glass halogen bulb",
+          "caption": "The coiled tungsten filament inside a halogen bulb"
+        },
+        {
+          "file": "light-bulbs-3.webp",
+          "alt": "A frosted white light bulb shows two metal pins on its base",
+          "caption": "A bulb with a bayonet base and two metal pins"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "habitat": "Ceiling lamps, desk lamps, streetlights and flashlights",
+  "chunk_headings": [
+    "Tiny wire, big light",
+    "From fire to bulb",
+    "Kinds and safety"
+  ],
+  "body": "A light bulb turns electricity into light. Inside the glass is a thin wire called a filament. When current flows through the wire, it gets very hot. It glows white or yellow and gives off light. The glass holds a gas or a vacuum to keep the wire safe from air.\n\nEarly people lit candles and oil lamps. In the 1800s, many inventors tried to make a steady electric light. Humphry Davy made an arc light with a battery. Joseph Swan and Thomas Edison made bulbs that worked well in homes. Their bulbs used a carbon filament at first. Later, tungsten wire made bulbs brighter and longer lasting.\n\nToday there are many kinds of bulbs. Compact bulbs use a glass tube and less power. LEDs use tiny chips and last a long time. Bulbs can get very hot, and glass can break. Let a hot bulb cool before you touch it. Never put your fingers or toys in a socket.",
+  "scholarBody": "An incandescent bulb makes light by passing electric current through a thin tungsten filament. The filament sits inside a glass bulb filled with an inert gas such as argon, or with a vacuum. The current heats the filament to about 2000 degrees, well below tungsten's melting point of 3695 kelvins. The hot metal glows and gives off light. Most of the energy becomes heat instead of light. Less than 5 percent is visible light, so a bulb with higher efficacy makes more light per watt.\n\nIn 1802, Humphry Davy heated a thin strip of platinum with a huge battery until it glowed. He also showed an electric arc. Heating a wire in air made it burn quickly, so inventors tried sealed glass tubes. In 1840, Warren De la Rue coiled a platinum filament inside a vacuum tube. In 1878 and 1879, Joseph Swan and Thomas Edison developed practical carbon-filament bulbs. Swan lit his house in 1880 and the Savoy Theater in 1881. Edison's first long test in 1879 lasted 13.5 hours. His team later found that carbonized bamboo lasted more than 1200 hours. Tungsten filaments, sold around 1904 and improved by 1911, lasted longer and shone brighter.\n\nOther bulbs work in different ways. Fluorescent lamps send current through a glass tube holding argon and a little mercury. The gas makes ultraviolet light, which hits a phosphor coating on the glass and becomes visible light. LEDs are chips of semiconducting material that make light with much less heat, and they do not contain mercury. Compact fluorescent lamps and white LEDs are more efficient than older incandescent bulbs. Safety matters too. An empty socket can still shock you if the switch is on, and hot bulbs can burn skin. Glass bulbs can break, and a broken fluorescent tube can release mercury vapor. Never touch a bulb or socket with wet hands, and ask an adult to clean up broken glass.",
+  "facts": [
+    "Edison's first successful bulb test in 1879 lasted 13.5 hours.",
+    "A carbonized bamboo filament lasted more than 1200 hours.",
+    "Fluorescent bulbs contain a little mercury, but LEDs do not."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Edison test",
+      "value": "1879"
+    },
+    {
+      "label": "Tungsten melts at",
+      "value": "3695 K"
+    },
+    {
+      "label": "Light from power",
+      "value": "Under 5%"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Filament",
+      "meaning": "A filament is the thin wire inside a bulb that glows when electricity heats it."
+    },
+    {
+      "word": "Vacuum",
+      "meaning": "A vacuum is a space with almost all of the air taken out."
+    },
+    {
+      "word": "LED",
+      "meaning": "An LED is a tiny light chip that uses very little power."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes the filament inside a light bulb glow?",
+      "choices": [
+        "Electric current heats it",
+        "Cold water cools it",
+        "A magnet spins it"
+      ],
+      "answer": 0,
+      "because": "When current flows through the thin wire, its resistance turns the electricity into heat until the metal glows."
+    },
+    {
+      "prompt": "Which two inventors made practical bulbs that used carbon filaments?",
+      "choices": [
+        "Davy and Faraday",
+        "Swan and Edison",
+        "Volta and Morse"
+      ],
+      "answer": 1,
+      "because": "Joseph Swan and Thomas Edison both built working carbon-filament bulbs in the late 1870s, and Swan's bulbs lit a London theater in 1881."
+    },
+    {
+      "prompt": "Why should you wait before touching a hot light bulb?",
+      "choices": [
+        "It will start to spin",
+        "It may soon grow small",
+        "It can still burn skin"
+      ],
+      "answer": 2,
+      "because": "Bulbs get very hot while they are on and take time to cool, so touching the glass too soon can burn you."
+    }
+  ],
+  "size_it_up": "By 1945, about 795 million light bulbs were sold in the United States each year.",
+  "weird_but_true": "A machine built in 1939 could blow 1,000 glass light bulbs every minute.",
+  "more_photos": [
+    {
+      "file": "light-bulbs-2.webp",
+      "alt": "A coiled metal filament runs through a clear glass halogen bulb",
+      "caption": "The coiled tungsten filament inside a halogen bulb"
+    },
+    {
+      "file": "light-bulbs-3.webp",
+      "alt": "A frosted white light bulb shows two metal pins on its base",
+      "caption": "A bulb with a bayonet base and two metal pins"
+    }
+  ]
+}

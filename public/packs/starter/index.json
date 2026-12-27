@@ -4446,6 +4446,93 @@
         "touch reading",
         "six dot cell"
       ]
+    },
+    {
+      "id": "earmuffs",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Earmuffs",
+      "hook": "Why do your ears feel cold first on winter days?",
+      "photoAlt": "A pair of fluffy gray earmuffs joined by a soft fuzzy band",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "velcro",
+        "ears-and-balance",
+        "goosebumps"
+      ],
+      "tags": [
+        "inventions",
+        "clothes",
+        "hearing"
+      ],
+      "search_words": [
+        "earmuffs",
+        "ear muffs",
+        "ear warmers",
+        "chester greenwood",
+        "ear defenders",
+        "hearing protection",
+        "cold ears",
+        "farmington"
+      ]
+    },
+    {
+      "id": "trampoline",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Trampoline",
+      "hook": "How do springs on a trampoline launch a jumper so high?",
+      "photoAlt": "A round red and black trampoline with a tall safety net on green grass",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "slinky",
+        "astronaut-life",
+        "ears-and-balance"
+      ],
+      "tags": [
+        "inventions",
+        "gravity",
+        "flight"
+      ],
+      "search_words": [
+        "trampoline",
+        "bounce",
+        "rebounder",
+        "mini trampoline",
+        "george nissen",
+        "trampolining",
+        "springs",
+        "safety net"
+      ]
+    },
+    {
+      "id": "light-bulbs",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Light Bulbs",
+      "hook": "How does a tiny wire inside glass make light?",
+      "photoAlt": "Two clear glass light bulbs on white, one glowing with an orange filament",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "x-rays",
+        "firefly-glow",
+        "lightning"
+      ],
+      "tags": [
+        "inventions",
+        "glow-and-light",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "light bulb",
+        "lightbulb",
+        "lamp",
+        "filament",
+        "incandescent",
+        "edison",
+        "led bulb",
+        "electric light"
+      ]
     }
   ]
 }
