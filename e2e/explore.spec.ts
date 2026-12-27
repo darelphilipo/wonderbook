@@ -73,6 +73,11 @@ import {
   showAllCards,
   unlockParents,
   seedSeenBadges,
+  trophiesButton,
+  goToTrophies,
+  soundButton,
+  parentsButton,
+  pickShelf,
 } from './helpers';
 
 // ---- Explore, reader and overlays (merged from e2e/explore.spec.ts) ----
@@ -368,7 +373,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // The header star shows the reading level number from the start.
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '1');
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
@@ -617,7 +622,7 @@ test.describe('WonderBook explore feature', () => {
 
     // Search knows the shelf name too, so typing `dinosaur` shows the shelf.
     const search = shelf.getByRole('searchbox');
-    await shelf.locator('.shelf-cat[data-category="all"]').click();
+    await pickShelf(page, 'all');
     await search.fill('dinosaur');
     await expect(shelf.locator('[data-shelf-results]')).toHaveText(
       dinoResultsLabel,
@@ -838,7 +843,7 @@ test.describe('WonderBook explore feature', () => {
 
     // Back on All: first 24 cards, then 24 more with Show more while the
     // page scroll place stays exactly where it was.
-    await shelf.locator('.shelf__cats [data-category="all"]').click();
+    await pickShelf(page, 'all');
     await expect(cards).toHaveCount(24);
     await expect(showMore).toBeVisible();
     await expect(showMore).toHaveText(copy.explore.showMore);
@@ -869,7 +874,7 @@ test.describe('WonderBook explore feature', () => {
       .toBe(storyScroll);
 
     // The picked shelf also shows 24 cards, then 48 after Show more.
-    await shelf.locator('.shelf__cats [data-category="animals"]').click();
+    await pickShelf(page, 'animals');
     await expect(cards).toHaveCount(24);
     await expect(showMore).toBeVisible();
     await showMore.scrollIntoViewIfNeeded();
@@ -1124,7 +1129,7 @@ test.describe('WonderBook explore feature', () => {
       ),
     );
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(trophies).toBeVisible();
     await expect(trophies.locator('[data-trophy-stat="stories"]')).toContainText('1');
@@ -1172,7 +1177,7 @@ test.describe('WonderBook explore feature', () => {
     );
     expect(savedAfter).toEqual(savedBefore);
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const openTrophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(openTrophies).toBeVisible();
     await expect(openTrophies.locator('[data-trophy-stat="stories"]')).toContainText('2');
@@ -1233,7 +1238,7 @@ test.describe('WonderBook explore feature', () => {
       );
     }, SHELVES.map((shelf) => `${shelf.id}-expert`));
     await page.goto('/');
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const icons: string[] = [];
@@ -1729,7 +1734,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Subject tiles filter the shelves.
-    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     await expect(
       shelf.locator('.shelf-cat[data-category="space"]'),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -1740,11 +1745,11 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       shelf.locator('[data-article-card="honeybee-dance"]'),
     ).toHaveCount(0);
-    await shelf.locator('.shelf-cat[data-category="animals"]').click();
+    await pickShelf(page, 'animals');
     await expect(
       shelf.locator('[data-article-card="honeybee-dance"]'),
     ).toBeVisible();
-    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
 
     // Reading a story opens a Back-aware overlay.
     const saturn = FULL_STORIES.find(
@@ -1920,7 +1925,7 @@ test.describe('WonderBook explore feature', () => {
     expect(firstCategories).toEqual([...EXPLORE_CATEGORIES]);
 
     // One shelf also keeps all unread stories before the read ones.
-    await shelf.locator('.shelf-cat[data-category="animals"]').click();
+    await pickShelf(page, 'animals');
     const animalShown = await cardIds();
     const animalExpected = orderExploreArticles(FULL_STORIES, readIds)
       .filter((article) => article.category === 'animals')
@@ -2341,7 +2346,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // The empty message names the shelf as the chip spells it.
-    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
@@ -2691,7 +2696,10 @@ test.describe('WonderBook explore feature', () => {
       };
     });
     // Polls, because a bar redraw tints it for a moment.
-    await expect(modalBar).toHaveCSS('background-color', 'rgb(255, 253, 247)');
+    await expect(modalBar).toHaveCSS(
+      'background-color',
+      await computedToken(page, '--surface-card'),
+    );
     expect(barChrome.borderBottomWidth).toBe('1px');
     expect(barChrome.borderBottomStyle).toBe('solid');
     const modalBarBox = await modalBar.boundingBox();
@@ -4023,21 +4031,21 @@ test.describe('WonderBook explore feature', () => {
     ).toBe(false);
 
     // Sound toggles on a story page and the story stays open.
-    const sound = page.locator('[data-sound-toggle]');
+    const sound = soundButton(page);
     const soundBefore = await sound.getAttribute('data-sound-state');
     await sound.click();
     await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
     await expect(reader).toBeVisible();
 
     // The star opens My Trophies on top of the story; Back returns to it.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     await page.goBack();
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
     await expect(reader).toBeVisible();
 
     // The lock opens the parent gate on top; Back returns to the story.
-    await page.locator('[data-parents-trigger]').click();
+    await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
     await page.goBack();
@@ -5038,7 +5046,7 @@ test.describe('WonderBook explore feature', () => {
         background: getComputedStyle(node).backgroundColor,
       }));
     expect(placeholder.background).toBe(surfaceCard);
-    expect(placeholder.color).toBe('rgb(118, 109, 96)');
+    expect(placeholder.color).toBe(await computedToken(page, '--ink-faint'));
     const faintInfo = contrastRatio(placeholder.color, placeholder.background);
     expect(faintInfo).toBeGreaterThanOrEqual(4.8);
 
@@ -5145,7 +5153,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(reader).toBeHidden();
 
     // Days Old Month / Day / Year labels and hint copy (opens from My Trophies).
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(trophies).toBeVisible();
     await trophies.locator('[data-days-old-open]').click();
@@ -5414,7 +5422,7 @@ test.describe('WonderBook explore feature', () => {
     const spaceCount = FULL_STORIES.filter(
       (article) => article.category === 'space',
     ).length;
-    await shelf.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     await expect(results).toBeVisible();
     await expect(results).toHaveText(`${spaceCount} stories`);
     const filteredOrder = await readResults();
@@ -6431,7 +6439,7 @@ test.describe('WonderBook explore feature', () => {
       .toBe(spaceScroll);
 
     // My favorites switch comes back too.
-    await shelf.locator('.shelf__cats [data-category="all"]').click();
+    await pickShelf(page, 'all');
     await shelf.locator('[data-favorite-toggle]').first().click();
     const favoritesFilter = shelf.locator('.shelf__fav-filter');
     await favoritesFilter.click();
@@ -6447,7 +6455,7 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf.locator('[data-article-card]')).toHaveCount(1);
 
     // Search words come back with the full result list and scroll place.
-    await shelf.locator('.shelf__cats [data-category="all"]').click();
+    await pickShelf(page, 'all');
     await expect(shelf.locator('.shelf__fav-filter')).toHaveAttribute(
       'aria-pressed',
       'false',
@@ -6699,7 +6707,7 @@ test.describe('WonderBook explore feature', () => {
       }
 
       // Space Expert in My Trophies reopens Explore on the Space shelf.
-      await page.locator('[data-trophies-trigger]').click();
+      await goToTrophies(page);
       const trophies = page.getByRole('dialog', { name: copy.trophies.title });
       await expect(trophies).toBeVisible();
       await trophies.locator('[data-trophy-open="space-expert"]').click();
@@ -8377,7 +8385,7 @@ test.describe('WonderBook progress model', () => {
     }, '2026-12-19T12:00:00');
     await reloadSettled(page);
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     const daysStat = dialog.locator('[data-trophy-stat="days"]');
     await trigger.click();
@@ -9072,7 +9080,7 @@ test.describe('WonderBook progress model', () => {
 
     // T-ARCH5: a real blocking dialog marks the card inert from Modal's open
     // stack, and closing it restores the card without using up its Back step.
-    await page.locator('[data-parents-trigger]').click();
+    await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
     await expect(card).toHaveAttribute('inert', '');
@@ -10447,7 +10455,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       );
     });
     await page.goto('/');
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '1');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
 
@@ -11841,7 +11849,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await seedTrophies(page);
     await page.goto('/');
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toBeVisible();
     await expect(trigger).toHaveAttribute('data-level', '3');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
@@ -11850,7 +11858,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     const triggerBox = (await trigger.boundingBox())!;
     expect(triggerBox.width).toBeGreaterThanOrEqual(56);
     expect(triggerBox.height).toBeGreaterThanOrEqual(56);
-    const lockBox = (await page.locator('[data-parents-trigger]').boundingBox())!;
+    const lockBox = (await parentsButton(page).boundingBox())!;
     expect(Math.abs(lockBox.y - triggerBox.y)).toBeLessThan(4);
     expect(triggerBox.x + triggerBox.width).toBeLessThanOrEqual(
       page.viewportSize()!.width,
@@ -12009,7 +12017,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
 
@@ -12092,7 +12100,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     }, seededRead);
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
 
@@ -12171,7 +12179,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await seedKidMode(page);
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
 
@@ -12232,7 +12240,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     const reader = page.locator('.reader');
     await expect(reader).toBeVisible();
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     await trophies.locator('[data-days-old-open]').click();
@@ -12270,7 +12278,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await seedTrophies(page);
     await page.goto('/');
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '3');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
 
@@ -12302,7 +12310,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await seedKidMode(page);
     await page.goto('/');
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '1');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
     await trigger.click();
@@ -12361,7 +12369,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
 
@@ -12429,7 +12437,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(trophies).toBeVisible();
 
@@ -12563,7 +12571,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
     }, readIds);
     await page.goto('/');
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     const card = trophies.locator('[data-trophies-stamps]');
@@ -12655,7 +12663,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     const axolotl = STARTER_ARTICLES.find((article) => article.id === 'axolotl')!;
 
     // A newest-stamp button on the Trophies card opens its story.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     await page.locator('[data-trophies-stamp="blue-whale"]').click();
@@ -12670,7 +12678,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       ['blue-whale', whale.title],
       ['axolotl', axolotl.title],
     ] as const) {
-      await page.locator('[data-trophies-trigger]').click();
+      await goToTrophies(page);
       await expect(trophies).toBeVisible();
       await page.locator('[data-trophies-stamps-see-all]').click();
       const stamps = page.getByRole('dialog', {
@@ -12702,7 +12710,7 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     const badge = page.locator('[data-badge-celebration="first-story"]');
     await expect(badge).toBeVisible();
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     await page.locator('[data-trophies-stamps-see-all]').click();
@@ -12730,7 +12738,7 @@ test.describe('My Trophies (T-PROG2)', () => {
   }) => {
     await seedKidMode(page);
     await page.goto('/');
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     await expect(trophies.locator('[data-trophies-stamps-empty]')).toHaveText(
@@ -12778,7 +12786,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
     }, onePerShelf);
     await page.goto('/');
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     await page.locator('[data-trophies-stamps-see-all]').click();
     const dialog = page.getByRole('dialog', {
@@ -12910,7 +12918,7 @@ test.describe('WonderBook Days Old activity', () => {
     expect(copy.daysOld.future).toBe('That day has not come yet.');
     expect(copy.daysOld.close).toBe('Back');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await page.locator('[data-days-old-open]').click();
     const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
     await expect(dialog).toBeVisible();
@@ -12967,7 +12975,7 @@ test.describe('WonderBook Days Old activity', () => {
     await page.goto('/');
 
     // Days Old now opens from the All about me card in My Trophies.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(trophies).toBeVisible();
     await expect(trophies.locator('[data-level-card]')).toBeVisible();
@@ -13115,7 +13123,7 @@ test.describe('WonderBook Days Old activity', () => {
     await page.clock.setFixedTime(fixedToday);
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await page.locator('[data-days-old-open]').click();
     const dialog = page.getByRole('dialog', { name: copy.daysOld.title });
     await expect(dialog).toBeVisible();
@@ -13766,56 +13774,21 @@ test.describe('Search loads its index on first use', () => {
 
 // ---- Shelf colors come from the shelf list (T-SCALE3b) ----
 {
-const SHELF_COLORS: Record<
-  string,
-  { light: string; dark: string; lip: string }
-> = {
-  all: {
-    light: 'rgb(20, 184, 166)',
-    dark: 'rgb(15, 118, 110)',
-    lip: 'rgb(17, 94, 89)',
-  },
-  animals: {
-    light: 'rgb(34, 197, 94)',
-    dark: 'rgb(21, 128, 61)',
-    lip: 'rgb(20, 83, 45)',
-  },
-  space: {
-    light: 'rgb(59, 130, 246)',
-    dark: 'rgb(29, 78, 216)',
-    lip: 'rgb(30, 58, 138)',
-  },
-  history: {
-    light: 'rgb(244, 63, 94)',
-    dark: 'rgb(190, 18, 60)',
-    lip: 'rgb(136, 19, 55)',
-  },
-  dinosaurs: {
-    light: 'rgb(20, 184, 166)',
-    dark: 'rgb(15, 118, 110)',
-    lip: 'rgb(17, 94, 89)',
-  },
-  body: {
-    light: 'rgb(139, 92, 246)',
-    dark: 'rgb(109, 40, 217)',
-    lip: 'rgb(76, 29, 149)',
-  },
-  earth: {
-    light: 'rgb(132, 204, 22)',
-    dark: 'rgb(77, 124, 15)',
-    lip: 'rgb(54, 83, 20)',
-  },
-  machines: {
-    light: 'rgb(148, 163, 184)',
-    dark: 'rgb(71, 85, 105)',
-    lip: 'rgb(30, 41, 59)',
-  },
-  world: {
-    light: 'rgb(217, 70, 239)',
-    dark: 'rgb(162, 28, 175)',
-    lip: 'rgb(112, 26, 117)',
-  },
-};
+type ShelfColors = Record<string, { light: string; dark: string; lip: string }>;
+
+/** Every shelf's colors, read from its token so a new color needs no new test. */
+async function readShelfColors(page: Page): Promise<ShelfColors> {
+  const colors: ShelfColors = {};
+  const tokens = [['all', 'jewel-dino'], ...SHELVES.map((shelf) => [shelf.id, shelf.colorToken])];
+  for (const [id, token] of tokens) {
+    colors[id] = {
+      light: await computedToken(page, `--${token}-light`),
+      dark: await computedToken(page, `--${token}-dark`),
+      lip: await computedToken(page, `--${token}-lip`),
+    };
+  }
+  return colors;
+}
 
 test.describe('Shelf colors come from the shelf list', () => {
   test.beforeEach(async ({ page }) => {
@@ -13826,6 +13799,10 @@ test.describe('Shelf colors come from the shelf list', () => {
     page,
   }) => {
     await page.goto('/');
+    const SHELF_COLORS = await readShelfColors(page);
+    const usedColors = Object.values(SHELF_COLORS).map((color) => color.dark);
+    // `All` shares the Dinosaurs color, every other shelf has its own.
+    expect(new Set(usedColors).size).toBe(usedColors.length - 1);
     const shelf = page.locator('[data-explore-shelf]');
 
     for (const category of ['all', ...EXPLORE_CATEGORIES]) {

@@ -17,7 +17,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-sunk);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__photo {
@@ -58,7 +58,7 @@
   border: 2px solid var(--border-card);
   border-radius: 50%;
   background: var(--surface-card);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   pointer-events: none;
 }
@@ -170,7 +170,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -192,8 +192,8 @@
 }
 
 .reader__tool:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press-small);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__tool:focus-visible {
@@ -211,7 +211,7 @@
 .reader__tool[data-muted='true'] {
   opacity: 0.45;
   background: var(--surface-sunk);
-  box-shadow: 0 1px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 /* T5b-3a-2: sentence wraps only appear while Read Aloud is playing or paused,
@@ -250,7 +250,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__voice-end-title {
@@ -294,7 +294,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -306,8 +306,8 @@
 }
 
 .reader__font-btn:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press-small);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__font-btn:focus-visible {
@@ -448,7 +448,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-sm);
   background: var(--surface-sunk);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   cursor: zoom-in;
   transition:
     transform 120ms ease,
@@ -456,8 +456,8 @@
 }
 
 .reader__more-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press-small);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__more-btn:focus-visible {
@@ -836,7 +836,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-sm);
   background: var(--surface-card);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__weird-mark {
@@ -888,7 +888,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-sm);
   background: var(--surface-card);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__mystery-mark {
@@ -972,7 +972,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
-  box-shadow: 0 4px 0 var(--lip-card);
+  box-shadow: 0 var(--edge) 0 var(--lip-card);
   color: var(--ink-primary);
   font: inherit;
   text-align: left;
@@ -1011,8 +1011,8 @@
 }
 
 .reader__next-card:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__next-card:focus-visible {

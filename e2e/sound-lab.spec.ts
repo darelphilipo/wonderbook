@@ -1,6 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' };
-import { copy, seedKidMode } from './helpers';
+import {
+  copy,
+  seedKidMode,
+  soundButton,
+} from './helpers';
 import { format } from '../src/i18n';
 import {
   createGuessPicker,
@@ -272,8 +276,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
 
     // Turning sound off while a clip plays stops it and disables the tiles
     // with a plain hint about where the Sound button lives.
-    await page.locator('[data-sound-toggle]').click();
-    await expect(page.locator('[data-sound-toggle]')).toHaveAttribute(
+    await soundButton(page).click();
+    await expect(soundButton(page)).toHaveAttribute(
       'data-sound-state',
       'muted',
     );
@@ -308,8 +312,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect((await labAudio(page)).plays.length).toBe(playsWhileMuted);
 
     // Turning sound back on enables the cards and plays again.
-    await page.locator('[data-sound-toggle]').click();
-    await expect(page.locator('[data-sound-toggle]')).toHaveAttribute(
+    await soundButton(page).click();
+    await expect(soundButton(page)).toHaveAttribute(
       'data-sound-state',
       'on',
     );
@@ -577,7 +581,7 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
 
     // Turning sound off shows the plain mute hint inside the small screen.
-    await page.locator('[data-sound-toggle]').click();
+    await soundButton(page).click();
     const muted = page.locator('[data-sound-muted]');
     await expect(muted).toBeVisible();
     await expect(muted).toHaveText(copy.soundsLab.muted);
@@ -1036,7 +1040,7 @@ test.describe('Guess the Sound game (T7c)', () => {
     await expect(page.locator('[data-sound-lab]')).toBeVisible();
 
     // Muted Sound Lab blocks opening the game with the calm mute hint.
-    const soundToggle = page.locator('[data-sound-toggle]');
+    const soundToggle = soundButton(page);
     await soundToggle.click();
     await expect(page.locator('[data-sound-muted]')).toHaveText(
       copy.soundsLab.muted,

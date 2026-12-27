@@ -284,3 +284,27 @@ export async function expectBalancedLastRow(
     }
   }
 }
+
+/** Where each thing sits today. When a button moves, change it only here. */
+export function trophiesButton(page: Page): Locator {
+  return page.locator('[data-trophies-trigger]');
+}
+
+export async function goToTrophies(page: Page): Promise<void> {
+  await trophiesButton(page).click();
+}
+
+export function soundButton(page: Page): Locator {
+  return page.locator('[data-sound-toggle]');
+}
+
+export function parentsButton(page: Page): Locator {
+  return page.locator('[data-parents-trigger]');
+}
+
+/** Show one shelf on Explore, or `all`. */
+export async function pickShelf(page: Page, shelf: string): Promise<void> {
+  await page
+    .locator(`[data-explore-shelf] .shelf-cat[data-category="${shelf}"]`)
+    .click();
+}

@@ -17,8 +17,8 @@
 - **Budget:** JS <=190 KB, CSS <=28 KB gzip; build rejects story body in JS
 
 ## Active Architecture & State Keys
-- **New look:** step by step, `design/redesign/PLAN.md` + mockups; rules in DESIGN_SYSTEM 0.
-- **Styles:** per-feature; tokens (Space navy, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
+- **New look:** T-PREP1 done (edge/press tokens, e2e helpers); see `design/redesign/` and DESIGN_SYSTEM 0.
+- **Styles:** per-feature; tokens (Space navy, edge/press, `--ink-lift`, ink-on-jewel/paper-well/stamp-ring); 56px; 0s reduced motion.
 - **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`; theme applied pre-render.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.

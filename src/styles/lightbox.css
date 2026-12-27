@@ -137,7 +137,7 @@
   border: 2px solid var(--border-card);
   border-radius: 50%;
   background: var(--surface-card);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   cursor: pointer;
   transition:
@@ -151,8 +151,8 @@
 }
 
 .lightbox__arrow:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press-small);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .lightbox__arrow:focus-visible {

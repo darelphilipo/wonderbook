@@ -21,7 +21,7 @@
   border: 2px solid rgb(53, 80, 127);
   border-radius: var(--radius-lg);
   background: radial-gradient(circle at 50% 50%, rgb(28, 52, 98), rgb(8, 16, 36) 76%);
-  box-shadow: 0 4px 0 rgb(10, 21, 48);
+  box-shadow: 0 var(--edge) 0 rgb(10, 21, 48);
 }
 
 .orrery__orbits {
@@ -125,7 +125,7 @@
 .orrery__speed[data-active='true'] {
   border-color: var(--accent-gold-ink);
   background: var(--surface-sunk);
-  box-shadow: 0 4px 0 var(--accent-gold-ink);
+  box-shadow: 0 var(--edge) 0 var(--accent-gold-ink);
   color: var(--accent-gold-ink);
 }
 

@@ -139,6 +139,13 @@
   --root-text-large: 18px;
   --root-text-xlarge: 20px;
   --font-body: 'WonderBook Zero', 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Raised edge under buttons and cards, and the move when pressed. */
+  --edge: 4px;
+  --edge-mid: 3px;
+  --edge-small: 2px;
+  --edge-pressed: 1px;
+  --press: translateY(3px);
+  --press-small: translateY(2px);
   --shadow-card: 0 12px 28px rgba(58, 46, 24, 0.08);
   --shadow-float: 0 18px 42px rgba(31, 26, 23, 0.24);
 }

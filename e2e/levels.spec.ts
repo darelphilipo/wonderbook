@@ -15,7 +15,16 @@ import {
   XP_PER_STAR,
 } from '../src/content/levels';
 import { BADGE_IDS } from '../src/content/progress';
-import { FULL_STORIES, copy, reloadSettled, seedKidMode, showAllCards, seedSeenBadges } from './helpers';
+import {
+  FULL_STORIES,
+  copy,
+  reloadSettled,
+  seedKidMode,
+  showAllCards,
+  seedSeenBadges,
+  trophiesButton,
+  goToTrophies,
+} from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
 const ALL_STORY_XP = STORY_IDS.length * 20;
@@ -490,7 +499,7 @@ test.describe('Badges show the way (T-LEVEL1d)', () => {
         )
         .toBe(false);
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
@@ -610,7 +619,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const card = dialog.locator('[data-level-card]');
@@ -647,7 +656,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       window.localStorage.removeItem('wonderbook.level.v1');
     }, STORY_IDS.slice(0, 2));
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const reopened = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(reopened).toBeVisible();
     await expect(reopened.locator('[data-level-number]')).toHaveText('2');
@@ -673,7 +682,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await seedLevelPage(page, { readIds: STORY_IDS.slice(0, 2) });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const before = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(before).toBeVisible();
     await expect(before.locator('[data-level-next]')).toHaveText(
@@ -694,7 +703,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const after = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(after).toBeVisible();
     await expect(after.locator('[data-level-number]')).toHaveText('2');
@@ -725,7 +734,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const fill = dialog.locator('[data-level-bar]');
@@ -751,7 +760,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await seedLevelPage(page, { readIds: STORY_IDS });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const card = dialog.locator('[data-level-card]');
@@ -785,7 +794,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const card = dialog.locator('[data-level-card]');
@@ -818,7 +827,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     });
     await page.goto('/');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const card = dialog.locator('[data-level-card]');
@@ -853,7 +862,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     });
     await page.goto('/');
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '3');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
     await expect(trigger).toHaveAccessibleName('Level 3');
@@ -882,7 +891,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await page.goto('/');
 
     // The header level button uses a Medal icon, not a quiz Star.
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('3');
     const headerIcon = trigger.locator('svg');
@@ -939,7 +948,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     });
     await page.goto('/');
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '1');
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);

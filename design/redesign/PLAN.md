@@ -203,4 +203,4 @@ The owner checks the app on a real phone at each STOP before the next group move
 ## Going back
 Before T-PREP1 changes anything it writes the current commit here. The app as it was is that commit.
 
-- Last commit with the old look: (T-PREP1 fills this in)
+- Last commit with the old look: a4b49b6

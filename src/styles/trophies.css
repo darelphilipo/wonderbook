@@ -44,7 +44,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .days-old__unit-label {
@@ -104,7 +104,7 @@
     radial-gradient(circle at 50% 0%, rgba(244, 185, 66, 0.18), transparent 62%),
     var(--surface-card);
   box-shadow:
-    0 4px 0 var(--lip-card),
+    0 var(--edge) 0 var(--lip-card),
     var(--shadow-card);
   text-align: center;
 }
@@ -204,7 +204,7 @@
   );
   color: var(--ink-on-gold);
   box-shadow:
-    0 4px 0 var(--jewel-brass-lip),
+    0 var(--edge) 0 var(--jewel-brass-lip),
     0 6px 12px rgba(120, 53, 15, 0.25);
 }
 
@@ -215,9 +215,9 @@
 }
 
 .trophies-trigger:active {
-  transform: translateY(3px);
+  transform: var(--press);
   box-shadow:
-    0 1px 0 var(--jewel-brass-lip),
+    0 var(--edge-pressed) 0 var(--jewel-brass-lip),
     0 2px 4px rgba(120, 53, 15, 0.2);
 }
 
@@ -290,7 +290,7 @@
     var(--surface-sunk)
   );
   box-shadow:
-    0 4px 0 var(--lip-card),
+    0 var(--edge) 0 var(--lip-card),
     var(--shadow-float);
 }
 
@@ -380,7 +380,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .trophies__about-head {
@@ -450,7 +450,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
-  box-shadow: 0 4px 0 var(--lip-card);
+  box-shadow: 0 var(--edge) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-sm);
@@ -464,8 +464,8 @@
 }
 
 .trophies__look-option:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .trophies__look-option:focus-visible {
@@ -476,13 +476,13 @@
 .trophies__look-option[aria-pressed='true'] {
   border-color: var(--accent-gold);
   box-shadow:
-    0 4px 0 var(--lip-card),
+    0 var(--edge) 0 var(--lip-card),
     0 0 0 3px var(--accent-gold);
 }
 
 .trophies__look-option[aria-pressed='true']:active {
   box-shadow:
-    0 1px 0 var(--lip-card),
+    0 var(--edge-pressed) 0 var(--lip-card),
     0 0 0 3px var(--accent-gold);
 }
 
@@ -564,7 +564,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 4px 0 var(--lip-card);
+  box-shadow: 0 var(--edge) 0 var(--lip-card);
   text-align: center;
 }
 
@@ -702,19 +702,19 @@
 
 .trophies__badge-cell[data-earned='true'] .trophies__badge {
   background: var(--surface-card);
-  box-shadow: 0 4px 0 var(--lip-card);
+  box-shadow: 0 var(--edge) 0 var(--lip-card);
 }
 
 /* T-LEVEL1d: only a not-yet badge that leads somewhere presses like a card. */
 .trophies__badge--target {
   position: relative;
   cursor: pointer;
-  box-shadow: 0 4px 0 var(--lip-card);
+  box-shadow: 0 var(--edge) 0 var(--lip-card);
 }
 
 .trophies__badge--target:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .trophies__badge-go {
@@ -828,7 +828,7 @@
     radial-gradient(circle at 12% 10%, rgba(244, 185, 66, 0.22), transparent 45%),
     var(--surface-card);
   box-shadow:
-    0 4px 0 var(--lip-card),
+    0 var(--edge) 0 var(--lip-card),
     var(--shadow-card);
 }
 
@@ -1074,7 +1074,7 @@
 }
 
 .stamps__open:active .stamps__ring {
-  transform: translateY(2px);
+  transform: var(--press-small);
 }
 
 .stamps__open:focus-visible {
@@ -1151,7 +1151,7 @@
   border-radius: var(--radius-lg);
   background: var(--surface-card);
   box-shadow:
-    0 4px 0 var(--lip-card),
+    0 var(--edge) 0 var(--lip-card),
     var(--shadow-card);
 }
 
@@ -1213,7 +1213,7 @@
 }
 
 .trophies__stamp:active .stamps__ring {
-  transform: translateY(2px);
+  transform: var(--press-small);
 }
 
 .trophies__stamp:focus-visible {

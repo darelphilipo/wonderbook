@@ -8,6 +8,10 @@ import {
   seedKidMode,
   showAllCards,
   unlockParents,
+  trophiesButton,
+  goToTrophies,
+  soundButton,
+  pickShelf,
 } from './helpers';
 
 /**
@@ -514,7 +518,7 @@ async function checkReaderSwitcherRules(page: Page): Promise<Scan> {
 }
 
 async function checkTrophiesRules(page: Page): Promise<Scan> {
-  await page.locator('[data-trophies-trigger]').click();
+  await goToTrophies(page);
   const panel = page.locator('[data-trophies-panel]');
   await expect(panel).toBeVisible();
   await expect(panel.locator('[data-level-card]')).toBeVisible();
@@ -818,7 +822,7 @@ async function visitMainScreens(
   await page.goBack();
   await expect(page.locator('[data-notebook-stamps-panel]')).toBeHidden();
 
-  await page.locator('[data-trophies-trigger]').click();
+  await goToTrophies(page);
   await expect(page.locator('[data-trophies-panel]')).toBeVisible();
   await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
   await visit(`My Trophies ${tag}`);
@@ -869,14 +873,14 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(nameBox.height).toBeLessThanOrEqual(28);
     expect(await page.locator('.wordmark__tagline').count()).toBe(0);
     expect(await page.getByText('A guide for curious kids').count()).toBe(0);
-    const star = page.locator('[data-trophies-trigger]');
+    const star = trophiesButton(page);
     const starBox = (await star.boundingBox())!;
     expect(starBox.x - (nameBox.x + nameBox.width)).toBeGreaterThanOrEqual(6);
 
     // Star, sound and lock stay 56px controls on one row.
     const controls = [
-      page.locator('[data-trophies-trigger]'),
-      page.locator('[data-sound-toggle]'),
+      trophiesButton(page),
+      soundButton(page),
       page.getByRole('button', { name: copy.parents.open }),
     ];
     for (const control of controls) {
@@ -1428,7 +1432,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(reader).toBeHidden();
 
     // My Trophies Back is the same pill.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     const trophiesBack = await styles('[data-trophies-back]');
     expect(parseFloat(trophiesBack.radius)).toBeGreaterThanOrEqual(999);
@@ -1489,7 +1493,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   test('Solar System Orrery follows the rules with one exit and a centered planet card', async ({
     page,
   }) => {
-    await page.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     const entry = page.locator('[data-orrery-entry]');
     await expect(entry).toBeVisible();
     const entryScan = await scan(page, '.app-shell');
@@ -1684,7 +1688,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   });
 
   test('Days Old activity follows the rules with one exit', async ({ page }) => {
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     await page.locator('[data-trophies-panel] [data-days-old-open]').click();
     await expect(page.locator('[data-days-old]')).toBeVisible();
@@ -1816,7 +1820,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(backBox.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
 
     // The header stays live while the story error page is open.
-    const sound = page.locator('[data-sound-toggle]');
+    const sound = soundButton(page);
     await expect(sound).toHaveAttribute('data-sound-state', 'on');
     await sound.click();
     await expect(sound).toHaveAttribute('data-sound-state', 'muted');
@@ -2063,7 +2067,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(reader).toBeHidden();
 
     // My Trophies full-screen page.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     await expect(page.locator('[data-trophy-badge]').first()).toBeVisible();
     expect(await lowestAtEnd('[data-trophies-panel]')).toBeLessThan(limit);
@@ -2124,7 +2128,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     // My stamps now opens from My Trophies: one Back exit and every visible
     // control is tappable. Back closes one layer at a time.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     await page.locator('[data-trophies-stamps-see-all]').click();
@@ -2422,7 +2426,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     if (testInfo.project.name === 'phone') {
       await page.setViewportSize({ width: 360, height: 740 });
     }
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     await page.locator('[data-trophies-panel] [data-days-old-open]').click();
     const days = page.getByRole('dialog', { name: copy.daysOld.title });

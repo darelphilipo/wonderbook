@@ -8,6 +8,7 @@ import {
   reloadSettled,
   seedKidMode,
   unlockParents,
+  soundButton,
 } from './helpers';
 
 type FakeVoice = {
@@ -610,7 +611,7 @@ test.describe('Read Aloud button', () => {
     await seedKidMode(page);
     const { reader } = await openWhale(page);
     const button = reader.locator('[data-read-aloud]');
-    const soundToggle = page.locator('[data-sound-toggle]');
+    const soundToggle = soundButton(page);
 
     await button.click();
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
@@ -1693,7 +1694,7 @@ test.describe('Read One Section (T5b-3b)', () => {
     await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
     await seedKidMode(page);
     const { reader } = await openWhale(page);
-    const soundToggle = page.locator('[data-sound-toggle]');
+    const soundToggle = soundButton(page);
     await soundToggle.click();
     await expect(soundToggle).toHaveAttribute('data-sound-state', 'muted');
 

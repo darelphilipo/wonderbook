@@ -6,7 +6,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__quiz-head {
@@ -75,7 +75,7 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
-  box-shadow: 0 4px 0 var(--lip-card);
+  box-shadow: 0 var(--edge) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -90,8 +90,8 @@
 }
 
 .reader__quiz-choice:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--lip-card);
+  transform: var(--press);
+  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__quiz-choice:focus-visible {
@@ -103,7 +103,7 @@
   opacity: 1;
   cursor: default;
   transform: none;
-  box-shadow: 0 2px 0 var(--lip-card);
+  box-shadow: 0 var(--edge-small) 0 var(--lip-card);
 }
 
 .reader__quiz-choice svg {
@@ -115,14 +115,14 @@
 .reader__quiz-choice[data-choice-state='correct'] {
   border-color: var(--jewel-explore-dark);
   background: var(--surface-card);
-  box-shadow: 0 2px 0 var(--jewel-explore-lip);
+  box-shadow: 0 var(--edge-small) 0 var(--jewel-explore-lip);
   color: color-mix(in srgb, var(--jewel-explore-lip), var(--ink-on-jewel) var(--ink-lift));
 }
 
 .reader__quiz-choice[data-choice-state='wrong'] {
   border-color: var(--jewel-wonders-dark);
   background: var(--surface-card);
-  box-shadow: 0 2px 0 var(--jewel-wonders-lip);
+  box-shadow: 0 var(--edge-small) 0 var(--jewel-wonders-lip);
   color: color-mix(in srgb, var(--jewel-wonders-lip), var(--ink-on-jewel) var(--ink-lift));
 }
 
@@ -130,7 +130,7 @@
    one and the right answer stay full. Ink-secondary keeps 4.5:1 on cards. */
 .reader__quiz-choice[data-choice-faded] {
   border-color: color-mix(in srgb, var(--border-card) 55%, var(--surface-card));
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--lip-card) 45%, var(--surface-card));
+  box-shadow: 0 var(--edge-small) 0 color-mix(in srgb, var(--lip-card) 45%, var(--surface-card));
   color: var(--ink-secondary);
 }
 

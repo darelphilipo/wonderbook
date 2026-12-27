@@ -1,6 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import savedData from './fixtures/saved-data.json' with { type: 'json' };
-import { reloadSettled, showAllCards } from './helpers';
+import {
+  reloadSettled,
+  showAllCards,
+  goToTrophies,
+} from './helpers';
 
 /** T10a: siblings share one device and never see or change each other's things. */
 const OLD = savedData.localStorage as Record<string, string>;
@@ -133,12 +137,12 @@ test('Back still asks once after a switch made from an open pop-up', async ({
   page,
 }) => {
   await profiles(page, (api) => api.addProfile('', '', 'explorer'));
-  await page.locator('[data-trophies-trigger]').click();
+  await goToTrophies(page);
   await expect(page.locator('[role="dialog"]').first()).toBeVisible();
   await profiles(page, (api) => api.chooseProfile('p2'));
   await reloadSettled(page);
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-  await page.locator('[data-trophies-trigger]').click();
+  await goToTrophies(page);
   await expect(page.locator('[role="dialog"]').first()).toBeVisible();
   await page.goBack();
   await expect(page.locator('[role="dialog"]')).toHaveCount(0);

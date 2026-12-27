@@ -4,7 +4,11 @@ import {
   nearestPlanet,
   orbitPosition,
 } from '../src/content/orrery';
-import { copy, seedKidMode } from './helpers';
+import {
+  copy,
+  seedKidMode,
+  pickShelf,
+} from './helpers';
 
 /** Pretend the page already loaded itself again, so the message shows. */
 async function skipReload(page: Page): Promise<void> {
@@ -16,7 +20,7 @@ async function skipReload(page: Page): Promise<void> {
 const ORRERY_REQUEST_RE = /Orrery|orrery\.ts/;
 
 async function openOrrery(page: Page): Promise<void> {
-  await page.locator('.shelf-cat[data-category="space"]').click();
+  await pickShelf(page, 'space');
   const entry = page.locator('[data-orrery-entry]');
   await expect(entry).toBeVisible();
   await page.locator('[data-orrery-open]').click();
@@ -66,7 +70,7 @@ test.describe('Solar System Orrery', () => {
     await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
     expect(requested.filter((url) => ORRERY_REQUEST_RE.test(url))).toEqual([]);
 
-    await page.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     const entry = page.locator('[data-orrery-entry]');
     await expect(entry).toBeVisible();
     await expect(entry.locator('.orrery-entry__title')).toHaveText(
@@ -101,9 +105,9 @@ test.describe('Solar System Orrery', () => {
     expect(openBox.height).toBeGreaterThanOrEqual(56);
 
     // Only the Space shelf shows the doorway.
-    await page.locator('.shelf-cat[data-category="animals"]').click();
+    await pickShelf(page, 'animals');
     await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
-    await page.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     await expect(entry).toBeVisible();
     await page.getByRole('searchbox').fill('saturn');
     await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
@@ -562,7 +566,7 @@ test.describe('Solar System Orrery', () => {
       'data-text-size',
       'xlarge',
     );
-    await page.locator('.shelf-cat[data-category="space"]').click();
+    await pickShelf(page, 'space');
     const entry = page.locator('[data-orrery-entry]');
     await expect(entry).toBeVisible();
 
@@ -745,7 +749,7 @@ test.describe('A screen whose file does not load', () => {
         part === 'Orrery' ? '[data-orrery-open]' : '[data-trophies-trigger]',
       );
       if (part === 'Orrery') {
-        await page.locator('.shelf-cat[data-category="space"]').click();
+        await pickShelf(page, 'space');
       }
       await opener.click();
       const sheet = page.getByRole('dialog', { name: copy.error.partMessage });

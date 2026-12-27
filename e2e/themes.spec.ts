@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
+import { THEMES } from '../src/content/themes';
 import {
   copy,
   reloadSettled,
@@ -7,6 +8,8 @@ import {
   SETUP_KEY,
   unlockParents,
   seedSeenBadges,
+  computedToken,
+  goToTrophies,
 } from './helpers';
 
 /**
@@ -17,6 +20,12 @@ import {
  * transparent, a screenshot is taken, and every text box compares its CSS
  * color with the median pixel color of that same box.
  */
+
+/** The page color of each look, as it is written and as the browser says it. */
+const [DAY, SPACE] = THEMES.map(({ themeColor }) => ({
+  hex: themeColor,
+  rgb: `rgb(${[1, 3, 5].map((at) => parseInt(themeColor.slice(at, at + 2), 16)).join(', ')})`,
+}));
 
 type Box = {
   left: number;
@@ -551,9 +560,9 @@ test.describe('WonderBook themes (T10b)', () => {
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
-    expect(await themeColorMeta(page)).toBe('#FAF3E0');
+    expect(await themeColorMeta(page)).toBe(DAY.hex);
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const panel = page.locator('[data-trophies-panel]');
     await expect(panel).toBeVisible();
     const about = panel.locator('[data-trophies-about]');
@@ -584,8 +593,8 @@ test.describe('WonderBook themes (T10b)', () => {
           nodes.map((node) => getComputedStyle(node).backgroundColor),
         );
     expect(await previewColors()).toEqual([
-      'rgb(250, 243, 224)',
-      'rgb(13, 27, 56)',
+      await computedToken(page, '--look-storybook-canvas'),
+      await computedToken(page, '--look-space-canvas'),
     ]);
     await expectSpaceContrast(page, 'My Trophies Storybook');
 
@@ -595,14 +604,14 @@ test.describe('WonderBook themes (T10b)', () => {
     await expect(storybook).toHaveAttribute('aria-pressed', 'false');
     await expect(space.locator('[data-theme-check]')).toBeVisible();
     await expect(storybook.locator('[data-theme-check]')).toHaveCount(0);
-    expect(await themeColorMeta(page)).toBe('#0D1B38');
+    expect(await themeColorMeta(page)).toBe(SPACE.hex);
     await expect(page.locator('body')).toHaveCSS(
       'background-color',
-      'rgb(13, 27, 56)',
+      SPACE.rgb,
     );
     expect(await previewColors()).toEqual([
-      'rgb(250, 243, 224)',
-      'rgb(13, 27, 56)',
+      await computedToken(page, '--look-storybook-canvas'),
+      await computedToken(page, '--look-space-canvas'),
     ]);
     await expectSpaceContrast(page, 'My Trophies Space');
 
@@ -624,7 +633,7 @@ test.describe('WonderBook themes (T10b)', () => {
     // A cold start keeps Space with no flash of the default theme.
     await reloadSettled(page);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
-    expect(await themeColorMeta(page)).toBe('#0D1B38');
+    expect(await themeColorMeta(page)).toBe(SPACE.hex);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
     // Changing text size in Parents' Corner keeps Space.
@@ -676,11 +685,11 @@ test.describe('WonderBook themes (T10b)', () => {
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
-    expect(await themeColorMeta(page)).toBe('#FAF3E0');
+    expect(await themeColorMeta(page)).toBe(DAY.hex);
     await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
     await expect(page.locator('.shelf__fav-count').first()).toHaveText('1');
 
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const panel = page.locator('[data-trophies-panel]');
     await expect(panel).toBeVisible();
     await expect(panel.locator('[data-trophies-stamps-count]')).toHaveText(
@@ -738,7 +747,7 @@ test.describe('WonderBook themes (T10b)', () => {
     }
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge');
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const panel = page.locator('[data-trophies-panel]');
     await expect(panel).toBeVisible();
     const picker = panel.locator('[data-theme-picker]');
@@ -856,7 +865,7 @@ test.describe('WonderBook themes (T10b)', () => {
     const storybookPaint = await canvasSignature(page);
 
     // Switch to Space, leave My Trophies with Back, then reload and redraw.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
     await trophies.locator('[data-theme-option="space"]').click();

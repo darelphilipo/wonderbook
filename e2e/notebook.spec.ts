@@ -1,6 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fillRegion, type FillImage } from '../src/components/floodFill';
-import { copy, reloadSettled, seedKidMode, seedSeenBadges } from './helpers';
+import {
+  copy,
+  reloadSettled,
+  seedKidMode,
+  seedSeenBadges,
+  computedToken,
+} from './helpers';
 
 /**
  * Seed Kid Mode for the existing Notebook mechanics tests. First Drawing and
@@ -1671,7 +1677,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       });
     const darkOutline = await outline();
     expect(darkOutline.width).toBeGreaterThanOrEqual(2);
-    expect(darkOutline.color).toBe('rgb(31, 26, 23)');
+    expect(darkOutline.color).toBe(await computedToken(page, '--ink-primary'));
     for (const paper of ['sand', 'sky', 'mint', 'cream']) {
       await page.locator(`[data-notebook-paper-swatch="${paper}"]`).click();
       expect(await outline(), paper).toEqual(darkOutline);

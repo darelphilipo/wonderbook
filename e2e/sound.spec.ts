@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { SOUND_IDS } from '../src/platform/sound';
-import { copy, reloadSettled, seedKidMode } from './helpers';
+import {
+  copy,
+  reloadSettled,
+  seedKidMode,
+  soundButton,
+} from './helpers';
 
 type SoundProbe = {
   __soundPlays: string[];
@@ -85,7 +90,7 @@ test.describe('WonderBook bundled earcons', () => {
     }
 
     // Sound starts on and the header button reads as pressed with one label.
-    const mute = page.locator('[data-sound-toggle]');
+    const mute = soundButton(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
     await expect(mute).toHaveAttribute('aria-pressed', 'true');
     await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
@@ -216,7 +221,7 @@ test.describe('WonderBook bundled earcons', () => {
     await seedKidMode(page);
     await page.goto('/');
 
-    const mute = page.locator('[data-sound-toggle]');
+    const mute = soundButton(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
 

@@ -27,6 +27,10 @@ import {
   showAllCards,
   unlockParents,
   seedSeenBadges,
+  trophiesButton,
+  goToTrophies,
+  soundButton,
+  parentsButton,
 } from './helpers';
 
 /** Story tiers above the bundled 60 wait until enough stories ship, and hidden shelves wait for 10 stories (T-SCALE4a, T-CU1). */
@@ -348,7 +352,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
 
     // Kid Mode opens with the same muted state, saved under the sound key.
-    const mute = page.locator('[data-sound-toggle]');
+    const mute = soundButton(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
     await expect(mute).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
@@ -369,7 +373,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     page,
   }) => {
     await page.goto('/');
-    const mute = page.locator('[data-sound-toggle]');
+    const mute = soundButton(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
 
@@ -708,7 +712,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const story = page.getByRole('dialog', { name: todaysDiscovery().title });
     await expect(story).toBeVisible();
 
-    await page.locator('[data-parents-trigger]').evaluate((node) => {
+    await parentsButton(page).evaluate((node) => {
       (node as HTMLButtonElement).click();
     });
     const gate = page.getByRole('dialog', { name: copy.parents.title });
@@ -738,7 +742,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     const badge = page.locator('[data-badge-celebration="first-story"]');
     await expect(badge).toBeVisible();
-    await page.locator('[data-parents-trigger]').click();
+    await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
 
@@ -2187,7 +2191,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/');
 
     // Earned badge on the kid's My Trophies screen.
-    await page.locator('[data-trophies-trigger]').click();
+    await goToTrophies(page);
     const trophies = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(trophies).toBeVisible();
     const trophyCount = trophies.locator('[data-trophy-earned-count]');
@@ -3424,7 +3428,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       parseFloat(getComputedStyle(document.body).fontSize),
     );
     expect(bodyFontSize).toBeGreaterThanOrEqual(20);
-    await expect(page.locator('[data-sound-toggle]')).toHaveAttribute(
+    await expect(soundButton(page)).toHaveAttribute(
       'data-sound-state',
       'muted',
     );
@@ -3489,7 +3493,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       shelf.locator('[data-article-card="axolotl"] [data-favorite-toggle]'),
     ).toHaveAttribute('aria-pressed', 'false');
 
-    const trigger = page.locator('[data-trophies-trigger]');
+    const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', String(level));
     await expect(trigger).toHaveAttribute(
       'aria-label',

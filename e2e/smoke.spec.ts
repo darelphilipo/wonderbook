@@ -14,6 +14,7 @@ import {
   relativeLuminance,
   seedKidMode,
   barsAreQuiet,
+  soundButton,
 } from './helpers';
 
 test.describe('WonderBook app shell', () => {
@@ -469,7 +470,7 @@ test.describe('WonderBook app shell', () => {
   }) => {
     await page.goto('/');
 
-    const mute = page.locator('[data-sound-toggle]');
+    const mute = soundButton(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
 
     const fill = await mute.evaluate(
@@ -478,15 +479,15 @@ test.describe('WonderBook app shell', () => {
     // Softened brass fill, not the old bright yellow-gold wash.
     const softBrass = await computedToken(page, '--sound-brass-light');
     const softBrassDeep = await computedToken(page, '--sound-brass-dark');
-    expect(fill).toContain('rgb(217, 180, 106)');
-    expect(fill).toContain('rgb(184, 138, 62)');
-    expect(fill).not.toContain('rgb(247, 200, 92)');
+    expect(fill).toContain(softBrass);
+    expect(fill).toContain(softBrassDeep);
+    expect(fill).not.toContain(await computedToken(page, '--gold-btn-light'));
 
     const iconColor = await mute.evaluate(
       (button) => getComputedStyle(button).color,
     );
     // Dark ink instead of light brass on gold.
-    expect(iconColor).toBe('rgb(31, 25, 18)');
+    expect(iconColor).toBe(await computedToken(page, '--ink-on-gold'));
     expect(contrastRatio(iconColor, softBrass)).toBeGreaterThanOrEqual(7);
     expect(
       contrastRatio(iconColor, softBrassDeep),
@@ -498,7 +499,8 @@ test.describe('WonderBook app shell', () => {
     const mutedColor = await mute.evaluate(
       (button) => getComputedStyle(button).color,
     );
-    expect(mutedColor).toContain('255, 253, 247');
+    const mutedInk = await computedToken(page, '--ink-on-jewel');
+    expect(mutedColor).toContain(mutedInk.replace(/^rgb\(|\)$/g, ''));
   });
 
   test('primary gold button stays brighter than the calm header sound switch', async ({
@@ -512,7 +514,7 @@ test.describe('WonderBook app shell', () => {
       return { color: style.color, background: style.backgroundImage };
     });
     // Dark ink on bright gold stops clears 7:1 across the whole fill.
-    expect(ctaStyle.color).toBe('rgb(31, 25, 18)');
+    expect(ctaStyle.color).toBe(await computedToken(page, '--ink-on-gold'));
     const stops = ctaStyle.background.match(/rgb\([^)]+\)/g) ?? [];
     expect(stops).toHaveLength(2);
     for (const stop of stops) {
@@ -697,7 +699,7 @@ test.describe('WonderBook app shell', () => {
   }) => {
     await page.goto('/');
 
-    const mute = page.locator('[data-sound-toggle]');
+    const mute = soundButton(page);
     const parentsLock = page.getByRole('button', { name: copy.parents.open });
     await expect(mute).toBeVisible();
     await expect(mute).toHaveAttribute('aria-label', copy.sound.label);

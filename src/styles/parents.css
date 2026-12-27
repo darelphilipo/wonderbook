@@ -246,7 +246,7 @@
   color: var(--ink-primary);
   box-shadow:
     inset 0 0 0 2px rgba(31, 111, 92, 0.25),
-    0 3px 0 var(--lip-card);
+    0 var(--edge-mid) 0 var(--lip-card);
 }
 
 /* ---------- Parents' Corner: Read Aloud settings ---------- */
