@@ -1,10 +1,19 @@
 /**
- * T7c: Guess the Sound round picker, kept free of React and Vite globals so
- * the no-repeat rules can be checked alone. Each shuffle cycle plays every
- * sound once before any repeat, and a fresh cycle never starts with the sound
- * that just played.
+ * T7c / T-SOUND2a: Guess the Sound round picker, kept free of React and Vite
+ * globals so the no-repeat and fairness rules can be checked alone.
+ *
+ * Each shuffle cycle plays every eligible sound once before any repeat, and a
+ * fresh cycle never starts with the sound that just played. A sound is eligible
+ * only when it has at least 2 fair wrong choices: same `kind`, and not alike in
+ * either direction.
  */
 export const GUESS_CHOICE_COUNT = 3;
+
+export type GuessSoundInfo = {
+  id: string;
+  kind: string;
+  alike?: readonly string[];
+};
 
 export type GuessRound = {
   answerId: string;
@@ -32,23 +41,71 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
   return copy;
 }
 
+function uniqueSounds(
+  sounds: readonly GuessSoundInfo[],
+): Map<string, GuessSoundInfo> {
+  const byId = new Map<string, GuessSoundInfo>();
+  for (const sound of sounds) {
+    if (!sound || typeof sound.id !== 'string') continue;
+    if (!byId.has(sound.id)) byId.set(sound.id, sound);
+  }
+  return byId;
+}
+
+/**
+ * Fair wrong choices for an answer: same kind and never alike in either
+ * direction, so an alike pair never meets in one round.
+ */
+export function fairWrongChoices(
+  answer: GuessSoundInfo,
+  sounds: readonly GuessSoundInfo[],
+): GuessSoundInfo[] {
+  const answerAlike = new Set(answer.alike ?? []);
+  return sounds.filter((other) => {
+    if (other.id === answer.id) return false;
+    if (other.kind !== answer.kind) return false;
+    if (answerAlike.has(other.id)) return false;
+    if ((other.alike ?? []).includes(answer.id)) return false;
+    return true;
+  });
+}
+
+/** True when at least one sound has 2 fair wrong choices to play a round. */
+export function hasGuessRound(sounds: readonly GuessSoundInfo[]): boolean {
+  const unique = [...uniqueSounds(sounds).values()];
+  return unique.some(
+    (sound) => fairWrongChoices(sound, unique).length >= GUESS_CHOICE_COUNT - 1,
+  );
+}
+
 /**
  * Draw the next mystery sound and 3 distinct choices that include it.
- * Returns null when the library has fewer than 3 sounds, so broken or tiny
- * data never renders a broken round.
+ * Returns null when no sound has at least 2 fair wrong choices, so broken or
+ * tiny data never renders a broken round.
  */
 export function nextGuessRound(
-  soundIds: readonly string[],
+  sounds: readonly GuessSoundInfo[],
   state: GuessPickerState,
   random: () => number = Math.random,
 ): { round: GuessRound; next: GuessPickerState } | null {
-  const unique = [...new Set(soundIds)];
+  const unique = [...uniqueSounds(sounds).values()];
   if (unique.length < GUESS_CHOICE_COUNT) return null;
-  const known = new Set(unique);
 
-  let queue = [...new Set(state.queue.filter((id) => known.has(id)))];
+  const fairByAnswer = new Map<string, GuessSoundInfo[]>();
+  const eligible: string[] = [];
+  for (const sound of unique) {
+    const fair = fairWrongChoices(sound, unique);
+    fairByAnswer.set(sound.id, fair);
+    if (fair.length >= GUESS_CHOICE_COUNT - 1) eligible.push(sound.id);
+  }
+  if (eligible.length === 0) return null;
+
+  const eligibleSet = new Set(eligible);
+  let queue = [
+    ...new Set(state.queue.filter((id) => eligibleSet.has(id))),
+  ];
   if (queue.length === 0) {
-    queue = shuffle(unique, random);
+    queue = shuffle(eligible, random);
     if (queue.length > 1 && queue[0] === state.lastId) {
       const roll = Math.min(0.999999999, Math.max(0, random()));
       const swapAt = 1 + Math.floor(roll * (queue.length - 1));
@@ -58,14 +115,11 @@ export function nextGuessRound(
 
   const answerId = queue[0];
   const rest = queue.slice(1);
-  const wrongPool = shuffle(
-    unique.filter((id) => id !== answerId),
-    random,
-  );
-  const choiceIds = shuffle(
-    [answerId, ...wrongPool.slice(0, GUESS_CHOICE_COUNT - 1)],
-    random,
-  );
+  const wrongPool = shuffle(fairByAnswer.get(answerId) ?? [], random);
+  const wrongIds = wrongPool
+    .slice(0, GUESS_CHOICE_COUNT - 1)
+    .map((sound) => sound.id);
+  const choiceIds = shuffle([answerId, ...wrongIds], random);
 
   return {
     round: { answerId, choiceIds },

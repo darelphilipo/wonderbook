@@ -114,7 +114,7 @@ export function CreditsPanel() {
           loadSounds().catch((): SoundCard[] => []),
         ]);
         const names = new Map(
-          sounds.map((sound) => [sound.id, sound.animal]),
+          sounds.map((sound) => [sound.id, sound.name]),
         );
         const parsed = rawCredits.map((credit) => ({
           key: credit.key,
@@ -242,7 +242,7 @@ export function CreditsPanel() {
                       credit.kind === 'audio'
                         ? copy.parents.soundCreditsAudio
                         : copy.parents.soundCreditsPhoto,
-                      { animal: credit.name },
+                      { name: credit.name },
                     )}
                   </span>
                   <span className="parents-credits__meta">

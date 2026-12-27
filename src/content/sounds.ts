@@ -1,10 +1,14 @@
 /**
- * Bundled Sound Lab data (T7b).
+ * Bundled Sound Lab data (T7b, T-SOUND2a).
  *
- * `sounds.json` holds the animal clips, photos and facts, and
- * `attribution.json` lists every sound clip and photo credit. Both live under
- * `public/media/sounds/` and load once per app run. Each row is checked
- * before use, so one bad entry is skipped instead of breaking the tab.
+ * `sounds.json` holds sound clips, photos and facts, and `attribution.json`
+ * lists every sound clip and photo credit. Both live under
+ * `public/media/sounds/` and load once per app run. Each row is checked before
+ * use, so one bad entry is skipped instead of breaking the tab.
+ *
+ * Old animal rows use `animal` + `habitat`. Other rows may use `name` + `shelf`
+ * (`body`, `earth` or `machines`), plus an optional `story` id and `alike`
+ * sound ids. Every checked card has one `name`, one `group` and one `kind`.
  */
 const SOUNDS_URL = `${import.meta.env.BASE_URL || './'}media/sounds/sounds.json`;
 const SOUND_CREDITS_URL = `${import.meta.env.BASE_URL || './'}media/sounds/attribution.json`;
@@ -16,17 +20,31 @@ export const SOUND_HABITATS = [
   'Woodland',
 ] as const;
 
+export const SOUND_SHELVES = ['body', 'earth', 'machines'] as const;
+
 export type SoundHabitat = (typeof SOUND_HABITATS)[number];
+export type SoundShelf = (typeof SOUND_SHELVES)[number];
+export type SoundGroup = SoundHabitat | SoundShelf;
+export type SoundKind = 'animal' | SoundShelf;
+
+/** Every Sound Lab group in display order: habitats first, then shelves. */
+export const SOUND_GROUPS: readonly SoundGroup[] = [
+  ...SOUND_HABITATS,
+  ...SOUND_SHELVES,
+];
 
 export type SoundCard = {
   id: string;
-  animal: string;
-  habitat: SoundHabitat;
+  name: string;
+  group: SoundGroup;
+  kind: SoundKind;
   photo: string;
   photoAlt: string;
   audio: string;
   durationSec: number;
   fact: string;
+  story?: string;
+  alike?: string[];
 };
 
 export type SoundCredit = {
@@ -57,18 +75,47 @@ function isCleanText(value: unknown): value is string {
 function toSoundCard(raw: unknown): SoundCard | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const record = raw as Record<string, unknown>;
-  const { id, animal, habitat, photo, photoAlt, audio, durationSec, fact } =
+  const { animal, name, habitat, shelf, photo, photoAlt, audio, durationSec, fact } =
     record;
-  if (!isCleanText(id) || !ID_RE.test(id)) return null;
-  if (!isCleanText(animal) || !isCleanText(photoAlt) || !isCleanText(fact)) {
+
+  // A row must pick exactly one of each pair, or it is skipped.
+  const hasAnimal = animal !== undefined;
+  const hasName = name !== undefined;
+  if (hasAnimal === hasName) return null;
+  const hasHabitat = habitat !== undefined;
+  const hasShelf = shelf !== undefined;
+  if (hasHabitat === hasShelf) return null;
+
+  const cardName = hasName ? name : animal;
+  if (!isCleanText(record.id) || !ID_RE.test(record.id)) {
     return null;
   }
-  if (
-    typeof habitat !== 'string' ||
-    !SOUND_HABITATS.includes(habitat as SoundHabitat)
-  ) {
+  if (!isCleanText(cardName) || !isCleanText(photoAlt) || !isCleanText(fact)) {
     return null;
   }
+
+  let group: SoundGroup;
+  let kind: SoundKind;
+  if (hasShelf) {
+    if (
+      typeof shelf !== 'string' ||
+      !SOUND_SHELVES.includes(shelf as SoundShelf)
+    ) {
+      return null;
+    }
+    group = shelf as SoundShelf;
+    kind = group;
+  } else {
+    if (
+      typeof habitat !== 'string' ||
+      !SOUND_HABITATS.includes(habitat as SoundHabitat)
+    ) {
+      return null;
+    }
+    group = habitat as SoundHabitat;
+    kind = 'animal';
+  }
+
   if (!isCleanText(photo) || !PHOTO_PATH_RE.test(photo)) return null;
   if (!isCleanText(audio) || !AUDIO_PATH_RE.test(audio)) return null;
   if (
@@ -78,15 +125,36 @@ function toSoundCard(raw: unknown): SoundCard | null {
   ) {
     return null;
   }
+
+  let story: string | undefined;
+  if (record.story !== undefined) {
+    if (!isCleanText(record.story) || !ID_RE.test(record.story)) return null;
+    story = record.story;
+  }
+
+  let alike: string[] | undefined;
+  if (record.alike !== undefined) {
+    if (!Array.isArray(record.alike)) return null;
+    const cleaned: string[] = [];
+    for (const item of record.alike) {
+      if (!isCleanText(item) || !ID_RE.test(item)) return null;
+      if (!cleaned.includes(item)) cleaned.push(item);
+    }
+    alike = cleaned;
+  }
+
   return {
-    id,
-    animal,
-    habitat: habitat as SoundHabitat,
+    id: record.id,
+    name: cardName,
+    group,
+    kind,
     photo,
     photoAlt,
     audio,
     durationSec,
     fact,
+    ...(story !== undefined ? { story } : {}),
+    ...(alike !== undefined ? { alike } : {}),
   };
 }
 
@@ -185,4 +253,3 @@ export function loadSoundCredits(): Promise<SoundCredit[]> {
 export function soundMediaSrc(path: string): string {
   return `${import.meta.env.BASE_URL || './'}${path.replace(/^\/+/, '')}`;
 }
-

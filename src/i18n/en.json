@@ -69,12 +69,12 @@
   "soundsLab": {
     "play": "Play",
     "stop": "Stop",
-    "playLabel": "Play {animal} sound",
-    "stopLabel": "Stop {animal} sound",
-    "loading": "Loading animal sounds...",
-    "error": "The animal sounds could not be loaded right now.",
+    "playLabel": "Play {name} sound",
+    "stopLabel": "Stop {name} sound",
+    "loading": "Loading sounds...",
+    "error": "The sounds could not be loaded right now.",
     "retry": "Try again",
-    "muted": "Sound is off. Tap the Sound button at the top to hear animal calls.",
+    "muted": "Sound is off. Tap the Sound button at the top to hear sounds.",
     "habitats": {
       "Ocean": "Ocean",
       "Jungle": "Jungle",
@@ -85,15 +85,15 @@
   "soundsGame": {
     "title": "Guess the Sound",
     "start": "Play",
-    "blurb": "Listen to a call. Pick the animal.",
-    "intro": "Listen to the call. Then pick the animal.",
-    "choicesLabel": "Pick the animal",
-    "pickLabel": "Pick {animal}",
+    "blurb": "Listen. Pick what made it.",
+    "intro": "Listen to the sound. Then pick what made it.",
+    "choicesLabel": "Pick what made it",
+    "pickLabel": "Pick {name}",
     "listen": "Listen",
     "listenLabel": "Listen to the sound",
     "timeLabel": "Time",
     "wrong": "Not that one. Listen again and try.",
-    "correct": "Yes! It is the {animal}.",
+    "correct": "Yes! It is this one: {name}.",
     "next": "Next sound",
     "back": "Back",
     "muted": "Sound is off."
@@ -161,11 +161,11 @@
       "shortLabel": "Sound Lab",
       "title": "Wild Sound Lab",
       "kicker": "Sound Room",
-      "blurb": "Tap a card to hear a real animal call. Tap it again to stop.",
+      "blurb": "Tap a card to hear a real sound. Tap it again to stop.",
       "chips": ["Ocean", "Jungle", "Savanna", "Woodland"],
       "card": {
-        "badge": "Animal calls",
-        "note": "Tap a card to hear a real animal call."
+        "badge": "Real sounds",
+        "note": "Tap a card to hear a real sound."
       }
     },
     "top10": {
@@ -843,9 +843,9 @@
     "storyCreditsBody": "Text adapted from Simple English Wikipedia articles by Wikipedia contributors, CC BY-SA 4.0. Shortened and rewritten for kids.",
     "storyCreditsMeta": "from {article}",
     "soundCreditsTitle": "Sound Lab media",
-    "soundCreditsBody": "Animal calls and photos from Wikimedia Commons, used under CC0, Public Domain, CC BY or CC BY-SA.",
-    "soundCreditsAudio": "{animal} call",
-    "soundCreditsPhoto": "{animal} photo",
+    "soundCreditsBody": "Sounds and photos from Wikimedia Commons, used under CC0, Public Domain, CC BY or CC BY-SA.",
+    "soundCreditsAudio": "Sound: {name}",
+    "soundCreditsPhoto": "Photo: {name}",
     "soundCreditsLoading": "Loading sound credits...",
     "soundCreditsError": "Sound Lab credits could not be loaded right now.",
     "attributionTitle": "Attribution & Licenses",
@@ -864,8 +864,8 @@
       {
         "title": "Photos and media",
         "points": [
-          "Photos and animal sounds come from Wikimedia Commons, NASA, NOAA and Smithsonian Open Access.",
-          "Every photo and animal sound uses CC0, Public Domain, CC BY or CC BY-SA. Media with NC or ND licenses is never used.",
+          "Photos and sounds come from Wikimedia Commons, NASA, NOAA and Smithsonian Open Access.",
+          "Every photo and sound uses CC0, Public Domain, CC BY or CC BY-SA. Media with NC or ND licenses is never used.",
           "Photos are real, and a few stories use drawings made by people, never AI.",
           "All sounds are real recordings. Each license is listed in Photo & Media Credits above."
         ]

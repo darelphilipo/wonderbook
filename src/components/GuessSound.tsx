@@ -43,10 +43,10 @@ type GameState = {
 
 type GameAction =
   | { type: 'pick'; id: string }
-  | { type: 'next'; soundIds: readonly string[] };
+  | { type: 'next'; sounds: readonly SoundCard[] };
 
-function startGame(soundIds: readonly string[]): GameState {
-  const draw = nextGuessRound(soundIds, createGuessPicker());
+function startGame(sounds: readonly SoundCard[]): GameState {
+  const draw = nextGuessRound(sounds, createGuessPicker());
   return {
     picker: draw?.next ?? createGuessPicker(),
     round: draw?.round ?? null,
@@ -71,7 +71,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
     return { ...state, wrongIds: [...state.wrongIds, action.id] };
   }
 
-  const draw = nextGuessRound(action.soundIds, state.picker);
+  const draw = nextGuessRound(action.sounds, state.picker);
   if (!draw) return state;
   return {
     picker: draw.next,
@@ -99,12 +99,11 @@ export function GuessSound({
   soundMuted,
   onClose,
 }: GuessSoundProps) {
-  const soundIds = useMemo(() => sounds.map((sound) => sound.id), [sounds]);
   const byId = useMemo(
     () => new Map(sounds.map((sound) => [sound.id, sound])),
     [sounds],
   );
-  const [state, dispatch] = useReducer(gameReducer, soundIds, startGame);
+  const [state, dispatch] = useReducer(gameReducer, sounds, startGame);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const roundStartRef = useRef(Date.now());
   const feedbackRef = useRef<HTMLDivElement>(null);
@@ -208,11 +207,11 @@ export function GuessSound({
   const nextRound = () => {
     playSound('tap');
     void hapticTap();
-    dispatch({ type: 'next', soundIds });
+    dispatch({ type: 'next', sounds });
   };
 
   const spoken = state.solved
-    ? format(copy.soundsGame.correct, { animal: answer.animal })
+    ? format(copy.soundsGame.correct, { name: answer.name })
     : state.wrongIds.length > 0
       ? copy.soundsGame.wrong
       : '';
@@ -307,7 +306,7 @@ export function GuessSound({
                       isCorrect ? 'correct' : isWrong ? 'wrong' : 'open'
                     }
                     aria-label={format(copy.soundsGame.pickLabel, {
-                      animal: sound.animal,
+                      name: sound.name,
                     })}
                     disabled={soundMuted || state.solved || isWrong}
                     onClick={() => pick(sound)}
@@ -364,7 +363,7 @@ export function GuessSound({
             {state.solved ? (
               <>
                 <p className="guess-sound__correct" data-guess-correct>
-                  {format(copy.soundsGame.correct, { animal: answer.animal })}
+                  {format(copy.soundsGame.correct, { name: answer.name })}
                 </p>
                 <p className="guess-sound__fact">{answer.fact}</p>
                 <button

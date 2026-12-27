@@ -390,7 +390,9 @@ function checkSoundCredit(scope, credit) {
   }
 }
 
-function validateSoundLibrary(articleAttributionByFile) {
+const SOUND_SHELVES = ['body', 'earth', 'machines'];
+
+function validateSoundLibrary(articleAttributionByFile, knownStoryIds) {
   const soundsData = readJson(SOUNDS_DATA_PATH, 'sounds');
   const soundAttribution = readJson(SOUNDS_ATTRIBUTION_PATH, 'sounds-attribution');
   const soundAttributionByFile = new Map();
@@ -427,6 +429,7 @@ function validateSoundLibrary(articleAttributionByFile) {
   }
 
   const seenIds = new Set();
+  const alikeChecks = [];
   soundsData.sounds.forEach((entry, index) => {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
       error(`sounds[${index}]`, 'entry must be an object');
@@ -442,9 +445,41 @@ function validateSoundLibrary(articleAttributionByFile) {
     } else {
       seenIds.add(entry.id);
     }
+    // T-SOUND2a: each sound has one home and one name, either the old
+    // animal/habitat pair or the new name/shelf pair.
+    const hasAnimal = entry.animal !== undefined;
+    const hasName = entry.name !== undefined;
+    if (hasAnimal && hasName) {
+      error(scope, 'must use animal or name, not both');
+    } else if (!hasAnimal && !hasName) {
+      error(scope, 'must have either animal or name');
+    }
+    const nameField = hasName ? 'name' : 'animal';
+    if ((hasAnimal || hasName) && !isNonEmptyString(entry[nameField])) {
+      error(scope, `missing ${nameField}`);
+    }
+
+    const hasHabitat = entry.habitat !== undefined;
+    const hasShelf = entry.shelf !== undefined;
+    if (hasHabitat && hasShelf) {
+      error(scope, 'must use habitat or shelf, not both');
+    } else if (!hasHabitat && !hasShelf) {
+      error(scope, 'must have either habitat or shelf');
+    }
+    if (hasHabitat && !isNonEmptyString(entry.habitat)) {
+      error(scope, 'missing habitat');
+    }
+    if (
+      hasShelf &&
+      (!isNonEmptyString(entry.shelf) || !SOUND_SHELVES.includes(entry.shelf))
+    ) {
+      error(
+        scope,
+        `shelf must be one of ${SOUND_SHELVES.join(', ')}`,
+      );
+    }
+
     for (const field of [
-      'animal',
-      'habitat',
       'photo',
       'photoAlt',
       'audio',
@@ -453,7 +488,7 @@ function validateSoundLibrary(articleAttributionByFile) {
     ]) {
       if (!isNonEmptyString(entry[field])) error(scope, `missing ${field}`);
     }
-    for (const field of ['animal', 'habitat', 'photoAlt', 'fact']) {
+    for (const field of ['animal', 'name', 'habitat', 'photoAlt', 'fact']) {
       if (!isNonEmptyString(entry[field])) continue;
       if (EM_DASH_RE.test(entry[field])) {
         error(scope, `${field} contains an em dash (U+2014)`);
@@ -461,6 +496,21 @@ function validateSoundLibrary(articleAttributionByFile) {
       if (/https?:\/\/|<\/?[a-z][^>]*>/i.test(entry[field])) {
         error(scope, `${field} must not contain links or HTML`);
       }
+    }
+
+    if (entry.story !== undefined) {
+      if (
+        !isNonEmptyString(entry.story) ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.story)
+      ) {
+        error(scope, 'story must be a lowercase story id');
+      } else if (!knownStoryIds.has(entry.story)) {
+        error(scope, `story id "${entry.story}" does not exist`);
+      }
+    }
+
+    if (entry.alike !== undefined) {
+      alikeChecks.push({ scope, alike: entry.alike });
     }
     if (
       isNonEmptyString(entry.factSource) &&
@@ -575,6 +625,23 @@ function validateSoundLibrary(articleAttributionByFile) {
       }
     }
   });
+
+  // Every alike id must name another sound in this library.
+  for (const { scope, alike } of alikeChecks) {
+    if (!Array.isArray(alike)) {
+      error(scope, 'alike must be an array of sound ids');
+      continue;
+    }
+    for (const ref of alike) {
+      if (!isNonEmptyString(ref)) {
+        error(scope, 'alike must contain sound ids');
+        continue;
+      }
+      if (!seenIds.has(ref)) {
+        error(scope, `alike references unknown sound id "${ref}"`);
+      }
+    }
+  }
 
   // Every bundled audio/photo file in the folder must be credited.
   if (fs.existsSync(SOUNDS_MEDIA_DIR)) {
@@ -2295,7 +2362,7 @@ function main() {
   }
 
   // 3b. Sound Lab clips, data and credits (T7a)
-  validateSoundLibrary(attributionByFile);
+  validateSoundLibrary(attributionByFile, knownIds);
 
   // 4. Pack article field checks (public/packs/<pack>/articles.json)
   const categoryById = new Map();

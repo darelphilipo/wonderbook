@@ -14,6 +14,10 @@ type LabProbe = {
 
 const SOUNDS = soundsData.sounds;
 
+function soundName(sound: { animal?: string; name?: string }): string {
+  return sound.name ?? sound.animal ?? '';
+}
+
 async function installAudioProbe(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const probe = window as unknown as LabProbe;
@@ -125,12 +129,12 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     for (const sound of SOUNDS) {
       const tile = page.locator(`[data-sound-tile="${sound.id}"]`);
       await expect(tile).toBeVisible();
-      await expect(tile).toContainText(sound.animal);
+      await expect(tile).toContainText(soundName(sound));
       await expect(tile).toContainText(sound.fact);
       await expect(tile).toHaveAttribute('aria-pressed', 'false');
       await expect(tile).toHaveAttribute(
         'aria-label',
-        format(copy.soundsLab.playLabel, { animal: sound.animal }),
+        format(copy.soundsLab.playLabel, { name: soundName(sound) }),
       );
       const img = tile.locator('img');
       await expect(img).toHaveAttribute('alt', sound.photoAlt);
@@ -193,7 +197,7 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     await expect(blueTile).toHaveAttribute('data-sound-playing', 'true');
     await expect(blueTile).toHaveAttribute(
       'aria-label',
-      format(copy.soundsLab.stopLabel, { animal: 'Blue Whale' }),
+      format(copy.soundsLab.stopLabel, { name: 'Blue Whale' }),
     );
     await expect(blueTile).toContainText(copy.soundsLab.stop);
     await expect(page.locator('[data-sound-lab]')).toHaveAttribute(
@@ -335,6 +339,153 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     ).toHaveCount(0);
     await expect(page.locator('[data-sound-wave]')).toHaveCount(0);
     expect((await labAudio(page)).plays.length).toBe(playsBeforeReturn);
+  });
+
+  test('adds shelf groups after habitats from the sound data route', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    const added = [
+      {
+        id: 'heartbeat',
+        name: 'Heartbeat',
+        shelf: 'body',
+        photo: 'media/sounds/orca.webp',
+        photoAlt: 'Two orcas leap out of the sea.',
+        audio: 'media/sounds/blue-whale.ogg',
+        durationSec: 5.61,
+        fact: 'A heart beats about 100,000 times a day.',
+        story: 'beating-heart',
+        alike: ['breathing'],
+      },
+      {
+        id: 'breathing',
+        name: 'Breathing',
+        shelf: 'body',
+        photo: 'media/sounds/owl.webp',
+        photoAlt: 'A small owl sits on a branch.',
+        audio: 'media/sounds/orca.ogg',
+        durationSec: 5.01,
+        fact: 'You breathe in and out all day long.',
+        alike: ['heartbeat'],
+      },
+      {
+        id: 'rain',
+        name: 'Rain',
+        shelf: 'earth',
+        photo: 'media/sounds/tiger.webp',
+        photoAlt: 'A tiger walks through tall grass.',
+        audio: 'media/sounds/tiger.ogg',
+        durationSec: 7.01,
+        fact: 'Rain falls from clouds made of tiny water drops.',
+      },
+      {
+        id: 'both-pairs',
+        animal: 'Bad Cat',
+        name: 'Bad Name',
+        habitat: 'Ocean',
+        photo: 'media/sounds/orca.webp',
+        photoAlt: 'Two orcas leap out of the sea.',
+        audio: 'media/sounds/orca.ogg',
+        durationSec: 5.01,
+        fact: 'This row should never show.',
+      },
+      {
+        id: 'no-pairs',
+        photo: 'media/sounds/orca.webp',
+        photoAlt: 'Two orcas leap out of the sea.',
+        audio: 'media/sounds/orca.ogg',
+        durationSec: 5.01,
+        fact: 'This row should never show.',
+      },
+      {
+        id: 'both-homes',
+        name: 'Bad Home',
+        habitat: 'Ocean',
+        shelf: 'body',
+        photo: 'media/sounds/orca.webp',
+        photoAlt: 'Two orcas leap out of the sea.',
+        audio: 'media/sounds/orca.ogg',
+        durationSec: 5.01,
+        fact: 'This row should never show.',
+      },
+      {
+        id: 'no-home',
+        name: 'No Home',
+        photo: 'media/sounds/orca.webp',
+        photoAlt: 'Two orcas leap out of the sea.',
+        audio: 'media/sounds/orca.ogg',
+        durationSec: 5.01,
+        fact: 'This row should never show.',
+      },
+    ];
+    await page.route('**/media/sounds/sounds.json', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ...soundsData,
+          sounds: [...soundsData.sounds, ...added],
+        }),
+      }),
+    );
+
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-tile]')).toHaveCount(
+      SOUNDS.length + 3,
+    );
+
+    const groups = page.locator('[data-sound-group]');
+    await expect(groups).toHaveCount(6);
+    expect(
+      await groups.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-sound-group')),
+      ),
+    ).toEqual(['Ocean', 'Jungle', 'Savanna', 'Woodland', 'body', 'earth']);
+    for (const shelf of ['body', 'earth'] as const) {
+      const group = page.locator(`[data-sound-group="${shelf}"]`);
+      await expect(
+        group.getByRole('heading', {
+          level: 2,
+          name: copy.explore.categories[shelf],
+        }),
+      ).toBeVisible();
+    }
+    await expect(page.locator('[data-sound-group="machines"]')).toHaveCount(0);
+
+    const heartbeat = page.locator('[data-sound-tile="heartbeat"]');
+    await expect(heartbeat).toBeVisible();
+    await expect(heartbeat).toContainText('Heartbeat');
+    await expect(heartbeat).toContainText('A heart beats about 100,000 times a day.');
+    await expect(heartbeat).toHaveAttribute(
+      'aria-label',
+      format(copy.soundsLab.playLabel, { name: 'Heartbeat' }),
+    );
+    for (const badId of [
+      'both-pairs',
+      'no-pairs',
+      'both-homes',
+      'no-home',
+    ]) {
+      await expect(page.locator(`[data-sound-tile="${badId}"]`)).toHaveCount(0);
+    }
+    const bodyBox = (await page
+      .locator('[data-sound-group="body"]')
+      .boundingBox())!;
+    const woodlandBox = (await page
+      .locator('[data-sound-group="Woodland"]')
+      .boundingBox())!;
+    expect(bodyBox.y).toBeGreaterThan(woodlandBox.y);
+
+    const overflow = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      width: window.innerWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
   });
 
   test('tiles, labels and hints fit at 360x740 with Extra large text', async ({
@@ -522,7 +673,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
 
 test.describe('Guess the Sound game (T7c)', () => {
   test('plays every sound once per cycle and never repeats early', () => {
-    const ids = SOUNDS.map((sound) => sound.id);
+    const guessSounds = SOUNDS.map((sound) => ({ id: sound.id, kind: 'animal' }));
+    const ids = guessSounds.map((sound) => sound.id);
     const seeded = (seed: number) => {
       let value = seed >>> 0;
       return () => {
@@ -539,7 +691,7 @@ test.describe('Guess the Sound game (T7c)', () => {
       const picks = ids.length * 3 + 5;
 
       for (let index = 0; index < picks; index += 1) {
-        const draw = nextGuessRound(ids, picker, random);
+        const draw = nextGuessRound(guessSounds, picker, random);
         expect(draw).not.toBeNull();
         const { round, next } = draw!;
         expect(round.choiceIds).toHaveLength(3);
@@ -563,8 +715,100 @@ test.describe('Guess the Sound game (T7c)', () => {
       expect(seenChoices.size).toBe(ids.length);
     }
 
-    expect(nextGuessRound(['a', 'b'], createGuessPicker())).toBeNull();
+    expect(
+      nextGuessRound(
+        [
+          { id: 'a', kind: 'animal' },
+          { id: 'b', kind: 'animal' },
+        ],
+        createGuessPicker(),
+      ),
+    ).toBeNull();
     expect(nextGuessRound([], createGuessPicker())).toBeNull();
+  });
+
+  test('never mixes kinds or alike pairs over 240 seeded rounds', () => {
+    const pickerSounds: Array<{
+      id: string;
+      kind: string;
+      alike?: string[];
+    }> = [
+      { id: 'a1', kind: 'animal' },
+      { id: 'a2', kind: 'animal' },
+      { id: 'a3', kind: 'animal' },
+      { id: 'a4', kind: 'animal' },
+      { id: 'b1', kind: 'body', alike: ['b2'] },
+      { id: 'b2', kind: 'body', alike: ['b3'] },
+      { id: 'b3', kind: 'body' },
+      { id: 'b4', kind: 'body' },
+      { id: 'b5', kind: 'body', alike: ['b1'] },
+      { id: 'm1', kind: 'machines' },
+      { id: 'm2', kind: 'machines' },
+      { id: 'm3', kind: 'machines' },
+      { id: 'm4', kind: 'machines', alike: ['m1', 'm2'] },
+      { id: 'e1', kind: 'earth' },
+      { id: 'e2', kind: 'earth' },
+      { id: 'e3', kind: 'earth', alike: ['e1', 'e2'] },
+      { id: 'solo', kind: 'solo' },
+    ];
+    const eligible = [
+      'a1', 'a2', 'a3', 'a4',
+      'b1', 'b2', 'b3', 'b4', 'b5',
+      'm1', 'm2', 'm3',
+    ];
+    const ineligible = ['m4', 'e1', 'e2', 'e3', 'solo'];
+    const byId = new Map(pickerSounds.map((sound) => [sound.id, sound]));
+    let value = 2026 >>> 0;
+    const random = () => {
+      value = (value * 1664525 + 1013904223) >>> 0;
+      return value / 0x100000000;
+    };
+    let picker = createGuessPicker();
+    const answers: string[] = [];
+
+    for (let index = 0; index < 240; index += 1) {
+      const draw = nextGuessRound(pickerSounds, picker, random);
+      expect(draw).not.toBeNull();
+      const { round, next } = draw!;
+      expect(round.choiceIds).toHaveLength(3);
+      expect(new Set(round.choiceIds).size).toBe(3);
+      expect(round.choiceIds).toContain(round.answerId);
+      expect(eligible).toContain(round.answerId);
+      const answer = byId.get(round.answerId)!;
+      for (const wrongId of round.choiceIds.filter(
+        (id) => id !== round.answerId,
+      )) {
+        const wrong = byId.get(wrongId)!;
+        expect(wrong.kind).toBe(answer.kind);
+        expect(answer.alike ?? []).not.toContain(wrongId);
+        expect(wrong.alike ?? []).not.toContain(answer.id);
+      }
+      answers.push(round.answerId);
+      picker = next;
+    }
+
+    for (const id of ineligible) expect(answers).not.toContain(id);
+    const cycleSize = eligible.length;
+    for (let start = 0; start + cycleSize <= answers.length; start += cycleSize) {
+      const cycle = answers.slice(start, start + cycleSize);
+      expect(new Set(cycle).size).toBe(cycleSize);
+      expect([...cycle].sort()).toEqual([...eligible].sort());
+    }
+    for (let index = 1; index < answers.length; index += 1) {
+      expect(answers[index]).not.toBe(answers[index - 1]);
+    }
+
+    // Every sound in this small library has fewer than 2 fair wrong choices.
+    expect(
+      nextGuessRound(
+        [
+          { id: 'e1', kind: 'earth' },
+          { id: 'e2', kind: 'earth' },
+          { id: 'e3', kind: 'earth', alike: ['e1', 'e2'] },
+        ],
+        createGuessPicker(),
+      ),
+    ).toBeNull();
   });
 
   test.beforeEach(async ({ page }) => {
@@ -619,7 +863,7 @@ test.describe('Guess the Sound game (T7c)', () => {
       const sound = SOUNDS.find((item) => item.id === choiceId)!;
       const tile = page.locator(`[data-guess-choice="${choiceId}"]`);
       await expect(tile).toHaveAccessibleName(
-        format(copy.soundsGame.pickLabel, { animal: sound.animal }),
+        format(copy.soundsGame.pickLabel, { name: soundName(sound) }),
       );
       const image = tile.locator('img');
       await expect(image).toHaveAttribute('alt', sound.photoAlt);
@@ -724,7 +968,7 @@ test.describe('Guess the Sound game (T7c)', () => {
     await expect(answerTile).toBeDisabled();
     const answerSound = SOUNDS.find((sound) => sound.id === answerId)!;
     await expect(page.locator('[data-guess-correct]')).toHaveText(
-      format(copy.soundsGame.correct, { animal: answerSound.animal }),
+      format(copy.soundsGame.correct, { name: soundName(answerSound) }),
     );
     await expect(feedback).toContainText(answerSound.fact);
     await expect(page.locator('[data-guess-wrong]')).toHaveCount(0);

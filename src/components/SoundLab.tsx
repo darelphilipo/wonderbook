@@ -3,12 +3,16 @@ import { Ear, Play, Stop } from '@phosphor-icons/react';
 import '../styles/sounds.css';
 import { copy, format } from '../i18n';
 import {
+  SOUND_GROUPS,
   SOUND_HABITATS,
   loadSounds,
   soundMediaSrc,
   type SoundCard,
+  type SoundGroup,
+  type SoundHabitat,
+  type SoundShelf,
 } from '../content/sounds';
-import { GUESS_CHOICE_COUNT } from '../content/soundGame';
+import { GUESS_CHOICE_COUNT, hasGuessRound } from '../content/soundGame';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { loadOfflineVoices } from '../platform/readAloud';
@@ -27,10 +31,18 @@ type SoundLabProps = {
   onReady?: () => void;
 };
 
+function groupLabel(group: SoundGroup): string {
+  if ((SOUND_HABITATS as readonly string[]).includes(group)) {
+    return copy.soundsLab.habitats[group as SoundHabitat];
+  }
+  return copy.explore.categories[group as SoundShelf];
+}
+
 /**
- * T7b: the Sound Lab tab. Bundled animal calls sit in habitat groups with a
- * real photo, name and fact. One clip plays at a time, a second tap stops it,
- * and leaving the tab stops all audio.
+ * T7b / T-SOUND2a: the Sound Lab tab. Bundled sounds sit in four habitat
+ * groups first, then shelf groups (My Body, Wild Earth, How It Works) when they
+ * have sounds. One clip plays at a time, a second tap stops it, and leaving
+ * the tab stops all audio.
  */
 export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
   useEffect(() => {
@@ -46,7 +58,11 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
     getActiveSoundLabWithNameId,
   );
   const playingId = soundMuted ? null : activeId;
-  const canGuess = Boolean(sounds && sounds.length >= GUESS_CHOICE_COUNT);
+  const canGuess = Boolean(
+    sounds &&
+      sounds.length >= GUESS_CHOICE_COUNT &&
+      hasGuessRound(sounds),
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -152,21 +168,22 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
       )}
 
       {sounds &&
-        SOUND_HABITATS.map((habitat) => {
-          const cards = sounds.filter((sound) => sound.habitat === habitat);
+        SOUND_GROUPS.map((group) => {
+          const cards = sounds.filter((sound) => sound.group === group);
           if (cards.length === 0) return null;
+          const label = groupLabel(group);
           return (
             <section
-              key={habitat}
+              key={group}
               className="sound-lab__habitat"
-              data-sound-group={habitat}
-              aria-labelledby={`sound-group-${habitat}`}
+              data-sound-group={group}
+              aria-labelledby={`sound-group-${group}`}
             >
               <h2
                 className="sound-lab__habitat-title"
-                id={`sound-group-${habitat}`}
+                id={`sound-group-${group}`}
               >
-                {copy.soundsLab.habitats[habitat]}
+                {label}
               </h2>
               <ul className="sound-lab__grid">
                 {cards.map((sound) => {
@@ -182,10 +199,10 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
                         aria-label={
                           isPlaying
                             ? format(copy.soundsLab.stopLabel, {
-                                animal: sound.animal,
+                                name: sound.name,
                               })
                             : format(copy.soundsLab.playLabel, {
-                                animal: sound.animal,
+                                name: sound.name,
                               })
                         }
                         aria-describedby={`sound-fact-${sound.id}`}
@@ -194,7 +211,7 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
                           toggleSoundLabWithName(
                             sound.id,
                             soundMediaSrc(sound.audio),
-                            sound.animal,
+                            sound.name,
                           )
                         }
                       >
@@ -219,7 +236,7 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
                         <span className="sound-tile__body">
                           <span className="sound-tile__top">
                             <span className="sound-tile__name">
-                              {sound.animal}
+                              {sound.name}
                             </span>
                             <span className="sound-tile__action">
                               {isPlaying ? (
