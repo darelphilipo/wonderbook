@@ -488,3 +488,4 @@
 | 2026-12-27 21:56 | #502 | 519s | no | no | 87 tokens | OFF | pass | pass | main |
 | 2026-12-27 22:22 | #503 | 265s | no | no | 87 tokens | OFF | pass | pass | main |
 | 2026-12-27 22:41 | #504 | 466s | no | no | 65 tokens | OFF | pass | pass | main |
+| 2026-12-27 23:26 | #505 | 1320s | yes | no | 65 tokens | OFF | pass | pass | checkpoint |
