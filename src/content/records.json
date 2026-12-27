@@ -95,6 +95,22 @@
         {"story": "hair-and-nails", "what": "Hairs on a head", "value": "90,000 to 130,000", "amount": 130000, "from": "90,000 to 130,000 hairs"},
         {"story": "sneezes", "what": "Droplets in one sneeze", "value": "About 40,000", "amount": 40000, "from": "40,000 droplets"}
       ]
+    },
+    {
+      "id": "hot-cold",
+      "title": "10 Hot and Cold Things",
+      "records": [
+        {"story": "lightning", "what": "Air around a lightning flash", "value": "About 30,000 °C", "amount": 30000, "from": "About 30,000 degrees Celsius"},
+        {"story": "volcanoes", "what": "Lava from a volcano", "value": "1,100 to 1,200 °C", "amount": 1200, "from": "1100 to 1200 °C"},
+        {"story": "body-water", "what": "Boiling water", "value": "100 °C", "amount": 100, "from": "boiling point of 100 °C"},
+        {"story": "sahara-desert", "what": "Sand in the Sahara Desert", "value": "80 °C or more", "amount": 80, "from": "80 degrees Celsius or more"},
+        {"story": "hurricanes", "what": "Sea water where a hurricane forms", "value": "About 27 °C or warmer", "amount": 27, "from": "about 27 degrees Celsius or warmer"},
+        {"story": "planet-earth", "what": "Average surface of Earth", "value": "About 15 °C", "amount": 15, "from": "around 15 degrees C"},
+        {"story": "fridges", "what": "Inside a home freezer", "value": "About -18 °C", "amount": -18, "from": "minus 18 degrees Celsius"},
+        {"story": "mount-everest", "what": "Mount Everest in January", "value": "As low as -59 °C", "amount": -59, "from": "-59 degrees C"},
+        {"story": "antarctica", "what": "Coldest air measured on Earth", "value": "-89.2 °C", "amount": -89.2, "from": "-89.2 degrees Celsius"},
+        {"story": "neptune-diamond-rain", "what": "Surface of Neptune", "value": "About -201 °C", "amount": -201, "from": "-201 degrees C"}
+      ]
     }
   ]
 }

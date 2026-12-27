@@ -494,15 +494,16 @@ const expectedRecordErrors = [
 ];
 const tooFewLists = structuredClone(recordsData);
 tooFewLists.lists = tooFewLists.lists.slice(0, 4);
+const extraLists = structuredClone(recordsData.lists).slice(0, 4);
 const tooManyLists = {
-  lists: [
-    ...recordsData.lists,
-    ...structuredClone(recordsData.lists).slice(0, 4),
-  ].map((list, index) => ({ ...list, id: `${list.id}-copy-${index}` })),
+  lists: [...recordsData.lists, ...extraLists].map((list, index) => ({
+    ...list,
+    id: `${list.id}-copy-${index}`,
+  })),
 };
 for (const [label, data, count] of [
   ['few', tooFewLists, 4],
-  ['many', tooManyLists, 10],
+  ['many', tooManyLists, recordsData.lists.length + extraLists.length],
 ]) {
   const listCountErrors = checkTop10Data(data, recordsOptions);
   if (!listCountErrors.some((message) => message.includes(`expected 5 to 9 lists, found ${count}`))) {
