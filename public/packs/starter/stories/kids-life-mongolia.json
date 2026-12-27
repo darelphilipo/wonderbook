@@ -5,8 +5,8 @@
     "If you were a kid in Mongolia",
     "Food, games and festivals"
   ],
-  "body": "Mongolia is a country in East Asia. It has no sea coast. Russia is to the north, and China is to the south. Much of the land is open grassland called steppe. The Gobi Desert lies in the south. The capital is Ulaanbaatar. About half of the people live there.\n\nIf you were a kid in Mongolia, you would start school at age 6. The school year begins on 1 September. Many kids learn to read and write in Mongolian. Some families live in round tents called gers. They move with their animals to fresh grass.\n\nFamilies eat lots of meat and milk. A favorite food is buuz, a steamed dumpling filled with meat. Kids also enjoy fried meat pastries. In summer, families go to the Naadam festival. They watch horse races, wrestling and archery. Kids play with sheep anklebones as game pieces.",
-  "scholarBody": "Mongolia is a landlocked country in East Asia. Russia lies to its north, and China lies to its south and southeast. It is the 18th biggest country in the world. About 2,791,272 people live there, and it has the lowest population density of any independent country. Much of the land is grassy steppe. Mountains rise in the north and west, while the Gobi Desert covers the south. The capital is Ulaanbaatar, where about half of all people live. The climate has long, very cold winters and mild summers. Mongolia is called the Land of the Eternal Blue Sky because it has over 250 sunny days a year.\n\nChildren in Mongolia usually begin school at age 6. General education lasts 12 years, and nine years are compulsory. The school year starts on 1 September. Some children from the countryside stay at boarding schools in district centers during the week. Most people speak Mongolian, written today with the Cyrillic alphabet. Schools are slowly bringing back the traditional Mongolian script. Many families still live in a ger, a round tent with a wooden frame and felt cover. About 30 percent of people are nomadic or semi-nomadic, moving with their herds of sheep, goats, cattle, horses and camels. Kids play chess, checkers and games with small sheep anklebones.\n\nMongolian food is built on meat and dairy products from herds. Families eat mutton, cheese, dried curds and noodles. Buuz are steamed dumplings filled with meat, and Khuushuur are fried meat pastries. Boortsog are sweet fried biscuits eaten on special days. The biggest festival is Naadam, held each year from July 11 to 13. People watch horse racing, wrestling and archery. Families also celebrate Tsagaan Sar, the lunar new year, by visiting relatives, sharing gifts and eating many buuz. A child reaches a big milestone at the first haircut, usually between ages three and five.",
+  "body": "Mongolia is a country in East Asia. It has no sea coast. Russia is to the north, and China is to the south. Much of the land is open grassland called steppe. The Gobi Desert lies in the south. The capital is Ulaanbaatar. About half of the people live there.\n\nIf you were a kid in Mongolia, you would start school at age 6. The school year begins on 1 September. Many kids learn to read and write in Mongolian. Some families live in round tents called gers. A ger is easy to pack up. Then they can move with their animals to fresh grass.\n\nFamilies eat lots of meat and milk. A favorite food is buuz, a steamed dumpling filled with meat. Kids also enjoy fried meat pastries. In summer, families go to the Naadam festival. They watch horse races, wrestling and archery. Kids play with sheep anklebones as game pieces.",
+  "scholarBody": "Mongolia is a landlocked country in East Asia. Russia lies to its north, and China lies to its south and southeast. It is the 18th biggest country in the world. Few people live there for its size, and it has the lowest population density of any independent country. Much of the land is grassy steppe. Mountains rise in the north and west, while the Gobi Desert covers the south. The capital is Ulaanbaatar, where about half of all people live. The climate has long, very cold winters and mild summers. Mongolia is called the Land of the Eternal Blue Sky because it has over 250 sunny days a year.\n\nChildren in Mongolia usually begin school at age 6. General education lasts 12 years, and nine years are compulsory. The school year starts on 1 September. Some children from the countryside stay at boarding schools in district centers during the week. Most people speak Mongolian, written today with the Cyrillic alphabet. Schools are slowly bringing back the traditional Mongolian script. Many families still live in a ger, a round tent with a wooden frame and felt cover. About 30 percent of people are nomadic or semi-nomadic, moving with their herds of sheep, goats, cattle, horses and camels. Kids play chess, checkers and games with small sheep anklebones.\n\nMongolian food is built on meat and dairy products from herds. Families eat mutton, cheese, dried curds and noodles. Buuz are steamed dumplings filled with meat, and Khuushuur are fried meat pastries. Boortsog are sweet fried biscuits eaten on special days. The biggest festival is Naadam, held each year from July 11 to 13. People watch horse racing, wrestling and archery. Families also celebrate Tsagaan Sar, the lunar new year, by visiting relatives, sharing gifts and eating many buuz. A child reaches a big milestone at the first haircut, usually between ages three and five.",
   "facts": [
     "Mongolia is the 18th biggest country in the world.",
     "The Naadam festival runs from July 11 to 13 each year.",
@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of Mongolia?",
+      "prompt": "Why do some families in Mongolia move from place to place?",
       "choices": [
-        "Darkhan",
-        "Ulaanbaatar",
-        "Erdenet"
+        "To look for seashells",
+        "To find fresh grass for animals",
+        "To live close to the sea"
       ],
       "answer": 1,
-      "because": "Its name means red hero, and about half of all Mongolians live there."
+      "because": "Herds of sheep, goats, horses and camels soon eat all the grass in one spot."
     },
     {
       "prompt": "What is a ger?",
@@ -76,7 +76,7 @@
       "because": "Families in the city often eat them, and they are popular at Tsagaan Sar."
     }
   ],
-  "size_it_up": "Mongolia's western tip comes within 38 kilometers of Kazakhstan, even though the two countries do not touch.",
+  "size_it_up": "About 30% of people in Mongolia move with their animals, like three kids in every group of ten.",
   "weird_but_true": "Mongolian children once played an ice game on frozen rivers that is like curling.",
   "more_photos": [
     {
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-mongolia-3.webp",
-      "alt": "A colorful wooden temple with a red roof stands on a grassy hill under a bright sky",
-      "caption": "Amarbayasgalant monastery temple"
+      "alt": "A round bamboo steamer holds white steamed dumplings on a red table",
+      "caption": "Buuz, steamed dumplings filled with meat"
     }
   ]
 }

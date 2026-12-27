@@ -5,12 +5,12 @@
     "If you were a kid in Norway",
     "Food and outdoor fun"
   ],
-  "body": "Norway is a long country in the north of Europe. It is the western part of the Scandinavian peninsula. The sea meets its coast in deep, narrow fjords. The capital city is Oslo. About 5 million people live in Norway.\n\nIf you were a kid in Norway, you would start school at age 6. Most kids go to a free local school until age 16. The school year starts in mid-August and ends in late June. Kids learn math, English, science, music and art.\n\nFamilies eat open sandwiches called smørbrød. Many kids bring a matpakke lunch to school. At home, families enjoy fish, potatoes and cabbage stew. Many Norwegians love the outdoors. They hike in the forests and ski in the snow.",
+  "body": "Norway is a long country in the north of Europe. It is the western part of the Scandinavian peninsula. The sea meets its coast in deep, narrow fjords. The capital city is Oslo. About 5 million people live in Norway.\n\nIf you were a kid in Norway, you would start school at age 6. Most kids go to a free local school until age 16. The school year starts in mid-August and ends in late June. Kids learn math, English, science, music and art.\n\nFamilies eat open sandwiches called smørbrød. Many kids bring a matpakke lunch to school. At home, families enjoy fish, potatoes and cabbage stew. On 17 May, kids march in big parades through the towns. Many people wear old-style costumes. Many Norwegians love the outdoors. They hike in the forests and ski in the snow.",
   "scholarBody": "Norway is a country in northern Europe. It forms the western part of the Scandinavian peninsula. The North Sea and the Atlantic Ocean lie to the west. Sweden, Finland and Russia border it to the east. Its coast is famous for fjords, deep and narrow strips of sea between steep cliffs. About 5 million people live in Norway. The capital is Oslo. Bergen and Trondheim are other large cities. The country is known for its wooden buildings, such as Bryggen, a row of narrow wooden wharf buildings in Bergen. The Urnes Stave Church is on the UNESCO World Heritage List.\n\nChildren in Norway must go to school from age 6 to 16. Primary and lower secondary school are free. Most schools are run by local governments. The school year runs from mid-August to late June, with a long summer holiday and a Christmas break. In the first year, children spend much time playing educational games and learning the alphabet, basic math and English. Norwegian has two official written forms, Bokmål and Nynorsk. In the north, Sami children learn Sami as their first language. Many classes take a trip to a camp school for at least three nights.\n\nNorwegian food has long relied on fish and farm food. Families eat cod, salmon, herring, cheese, bread and porridge. Smørbrød are open-faced sandwiches. Many kids bring matpakke, a packed lunch of simple sandwiches wrapped in paper. Mutton and cabbage stew is the national dish, and steamed mutton ribs are a Christmas favorite. Krumkaker are thin rolled cookies. Norway has a strong outdoor life. Many people own skis and go hiking in the mountains. On 17 May, children march in Constitution Day parades. Families also light bonfires for midsummer.",
   "facts": [
     "The Gokstad ship from the Viking Age is shown in a Norwegian museum.",
     "Norway's constitution was signed on 17 May 1814.",
-    "The city of Bergen has about 272,000 people."
+    "Skis with a curved shape, like the ones used today, were invented in Norway."
   ],
   "at_a_glance": [
     {
@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "Which city is the capital of Norway?",
+      "prompt": "What do kids do on Norway's national day?",
       "choices": [
-        "Oslo",
-        "Bergen",
-        "Trondheim"
+        "March in parades",
+        "Paint eggs",
+        "Build snow forts"
       ],
       "answer": 0,
-      "because": "Oslo is the city with the most people, and it became the capital in 1814."
+      "because": "Most of the people in the parades are children, and crowds come out to watch."
     },
     {
       "prompt": "At what age do kids in Norway start school?",
@@ -76,8 +76,8 @@
       "because": "Each sandwich is often wrapped in small sheets of wax paper."
     }
   ],
-  "size_it_up": "The Norwegian school summer holiday lasts about eight weeks, like a whole extra season.",
-  "weird_but_true": "The oldest known photograph in Norway was taken back in 1840.",
+  "size_it_up": "The summer holiday in Norway lasts about eight weeks, almost two whole months without school.",
+  "weird_but_true": "A favorite cheese in Norway is brown and sweet, and it is often made from goat milk.",
   "more_photos": [
     {
       "file": "kids-life-norway-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-norway-3.webp",
-      "alt": "Colorful wooden wharf buildings stand behind boats in a harbor under a blue sky",
-      "caption": "Bryggen wharf in Bergen"
+      "alt": "A white plate holds potatoes, cabbage and braised mutton in golden broth",
+      "caption": "Mutton and cabbage stew with potatoes"
     }
   ]
 }

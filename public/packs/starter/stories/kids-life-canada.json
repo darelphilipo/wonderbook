@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of Canada?",
+      "prompt": "What can kids in Canada do in summer?",
       "choices": [
-        "Toronto",
-        "Ottawa",
-        "Vancouver"
+        "Skate on frozen lakes",
+        "Camp and swim",
+        "Ski down snowy hills"
       ],
       "answer": 1,
-      "because": "Ottawa is in Ontario and is home to Parliament Hill."
+      "because": "Summers are short in much of the north, so warm days are special."
     },
     {
       "prompt": "What do many kids in Canada learn at school?",
@@ -76,7 +76,7 @@
       "because": "Maple syrup was first collected by Indigenous peoples in eastern Canada."
     }
   ],
-  "size_it_up": "Canada is so wide that telling time across it needs six main time zones.",
+  "size_it_up": "Canada is so wide that when kids in the east eat lunch, kids in the west eat breakfast.",
   "weird_but_true": "Long ago, Viking sailors reached Canada and landed in what is now Newfoundland.",
   "more_photos": [
     {
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-canada-3.webp",
-      "alt": "Three crumbly oat topped date square bars sit on a white plate",
-      "caption": "Sweet date square bars"
+      "alt": "Golden maple syrup pours from a metal ladle at a sugar shack",
+      "caption": "Maple syrup pours from a ladle"
     }
   ]
 }

@@ -13,5 +13,10 @@ assert.equal(
 );
 const empty = '## In Progress\n\n## Queue\n\n## Waiting (Do Not Pick)\n- [ ] **T-TWO:** Later.\n';
 assert.equal(tidyTasks(empty), empty, 'an empty section keeps its blank line');
+assert.equal(
+  tidyTasks(empty.replace('Progress\n\n', 'Progress\n').replace('Queue\n\n', 'Queue\n')),
+  empty,
+  'two headings that touch get their blank line back',
+);
 
 console.log('tidy-tasks: all checks passed.');

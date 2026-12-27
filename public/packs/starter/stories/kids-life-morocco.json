@@ -5,11 +5,11 @@
     "If you were a kid in Morocco",
     "Food, family and festivals"
   ],
-  "body": "Morocco is a country in North Africa. The Atlantic Ocean is on its west. The sea is on its north. The capital city is Rabat. The biggest city is Casablanca. Many people live near the coast or on farms. Other parts have mountains and deserts.\n\nIf you were a kid in Morocco, you would start school at 6. Kids stay in school until age 13. Kids learn in Arabic and French. Many families also speak Berber.\n\nFamilies eat couscous on Fridays. A tajine is a stew of meat and vegetables. Kids dip bread in a tomato soup called harira. Families drink sweet mint tea called atay. At Ramadan and Eid, families share big meals. At the Amazigh New Year, a dish hides a lucky charm.",
-  "scholarBody": "Morocco is a country in the Maghreb region of North Africa. The Mediterranean Sea lies to its north, and the Atlantic Ocean lies to its west. Algeria is to the east and Mauritania to the south. The land has fertile plains, forests, cold mountains, dry areas and deserts. Morocco covers 446,550 square kilometers. About 34 million people live there, most near the coast or on fertile farms. The capital is Rabat, home to about 1.2 million people. Casablanca is the biggest city, with nearly 4 million people. School is compulsory for Moroccan children up to age 13. In 1963, education was made compulsory for children aged 6 to 13. Public schools teach in Arabic and French, and English is being added in more schools. The official languages are Arabic and Berber. Most Moroccans speak Moroccan Arabic, and about a quarter speak a Berber language. French is used in companies, universities and some TV channels.\n\nMoroccan food mixes Arab, Berber and Mediterranean cooking. Couscous is a staple, often served on Friday with vegetables and chickpeas. Tajine is a slow-cooked stew of meat, vegetables and spices. Pastilla is a pie that can be sweet or salty. Families drink mint tea, called atay, from small glasses. Harira is a tomato soup, and chebakia are sweet sesame cookies dipped in it.\n\nMany Moroccans wear a jellaba, a long loose hooded robe, and soft yellow leather slippers called balgha. Homes often have tiled patios and fountains that keep rooms cool. Zellige mosaic tiles cover walls and fountains. During Ramadan and Eid, families gather for big meals. At Yennayer, families share couscous or barley porridge with a lucky charm hidden inside.",
+  "body": "Morocco is a country in North Africa. The Atlantic Ocean is on its west. The sea is on its north. The capital city is Rabat. The biggest city is Casablanca. Many people live near the coast or on farms. Other parts have mountains and deserts.\n\nIf you were a kid in Morocco, you would start school at 6. Primary school comes first. Kids learn in Arabic and French. Many families also speak Berber.\n\nFamilies eat couscous on Fridays. A tajine is a stew of meat and vegetables. Kids dip bread in a tomato soup called harira. Families drink sweet mint tea called atay. At Ramadan and Eid, families share big meals. At the Amazigh New Year, families hide a small charm in a shared dish. The person who finds it is lucky all year.",
+  "scholarBody": "Morocco is a country in the Maghreb region of North Africa. The Mediterranean Sea lies to its north, and the Atlantic Ocean lies to its west. Algeria is to the east and Mauritania to the south. The land has fertile plains, forests, cold mountains, dry areas and deserts. Morocco covers 446,550 square kilometers. About 34 million people live there, most near the coast or on fertile farms. The capital is Rabat, home to about 1.2 million people. Casablanca is the biggest city, with nearly 4 million people. In 1963, a law made school compulsory for children aged 6 to 13. Public schools teach in Arabic and French, and English is being added in more schools. The official languages are Arabic and Berber. Most Moroccans speak Moroccan Arabic, and about a quarter speak a Berber language. French is used in companies, universities and some TV channels.\n\nMoroccan food mixes Arab, Berber and Mediterranean cooking. Couscous is a staple, often served on Friday with vegetables and chickpeas. Tajine is a slow-cooked stew of meat, vegetables and spices. Pastilla is a pie that can be sweet or salty. Families drink mint tea, called atay, from small glasses. Harira is a tomato soup, and chebakia are sweet sesame cookies dipped in it.\n\nMany Moroccans wear a jellaba, a long loose hooded robe, and soft yellow leather slippers called balgha. Homes often have tiled patios and fountains that keep rooms cool. Zellige mosaic tiles cover walls and fountains. During Ramadan and Eid, families gather for big meals. At Yennayer, families share couscous or barley porridge with a lucky charm hidden inside.",
   "facts": [
     "The oldest university in the world is in Fes, Morocco.",
-    "Children in Morocco must attend school until age 13.",
+    "Many homes in Morocco have tiled patios with fountains that help keep the rooms cool.",
     "Mint tea, called atay, is widely seen as Morocco's national drink."
   ],
   "at_a_glance": [
@@ -46,24 +46,24 @@
   ],
   "quiz": [
     {
-      "prompt": "Which city is the capital of Morocco?",
+      "prompt": "What might a person find in a New Year dish in Morocco?",
       "choices": [
-        "Casablanca",
-        "Rabat",
-        "Marrakesh"
+        "A gold ring",
+        "A lucky charm",
+        "A tiny book"
       ],
       "answer": 1,
-      "because": "Rabat is the capital, while Casablanca is the biggest city."
+      "because": "Everyone eats from the same big dish, so anyone could be the lucky one."
     },
     {
-      "prompt": "Until what age must kids in Morocco go to school?",
+      "prompt": "What do many families in Morocco eat on Fridays?",
       "choices": [
-        "Age 10",
-        "Age 13",
-        "Age 16"
+        "Fish and chips",
+        "Couscous",
+        "Pancakes"
       ],
       "answer": 1,
-      "because": "In 1963, school was made compulsory for children aged 6 to 13."
+      "because": "It is made of tiny steamed grains and is often served with vegetables and chickpeas."
     },
     {
       "prompt": "Which drink is called atay in Morocco?",
@@ -76,8 +76,8 @@
       "because": "Families drink mint tea from small glasses at home and at celebrations."
     }
   ],
-  "size_it_up": "Casablanca has nearly 4 million people, but the capital Rabat has only about 1.2 million.",
-  "weird_but_true": "At the Amazigh New Year, families hide a lucky charm inside a shared dish.",
+  "size_it_up": "Casablanca has nearly 4 million people, about three times as many as Rabat, the capital.",
+  "weird_but_true": "In Morocco, people dip sweet sesame cookies in tomato soup.",
   "more_photos": [
     {
       "file": "kids-life-morocco-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-morocco-3.webp",
-      "alt": "A white and bright blue fountain stands in a sunny stone square with blue houses and green mountains behind",
-      "caption": "Place El Haouta in Chefchaouen"
+      "alt": "A brown clay tagine holds meat with dark prunes, almonds and sesame seeds",
+      "caption": "A tagine with meat, prunes and almonds"
     }
   ]
 }

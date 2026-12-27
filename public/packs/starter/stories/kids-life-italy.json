@@ -5,7 +5,7 @@
     "If you were a kid in Italy",
     "Pizza, gelato and gondolas"
   ],
-  "body": "Italy is a country in Southern Europe. It is land with sea on most sides. The Alps mountains are in the north. The capital is Rome. Big cities are Milan, Naples, Venice and Florence. People speak Italian. About 60 million people live there.\n\nKids in Italy start school at age 6. Primary school lasts five years. Kids learn Italian, English, math, history and science. Some kids go on Saturday morning. Schools do not serve lunch, so kids go home to eat. School is free for children who live in Italy.\n\nFamilies eat pasta, pizza and risotto. Naples is famous for its pizza. Gelato is a cold, sweet treat. Kids read comics like Topolino. In Venice, people ride long boats called gondolas. Families can see the Colosseum in Rome and the Leaning Tower of Pisa. Italy has 62 World Heritage Sites, more than any other country.",
+  "body": "Italy is a country in Southern Europe. It is land with sea on most sides. The Alps mountains are in the north. The capital is Rome. Big cities are Milan, Naples, Venice and Florence. People speak Italian. About 60 million people live there.\n\nKids in Italy start school at age 6. Primary school lasts five years. Kids learn Italian, English, math, history and science. Some kids go on Saturday morning. Many schools end early. Then kids go home to eat. School is free for children who live in Italy.\n\nFamilies eat pasta, pizza and risotto. Naples is famous for its pizza. Gelato is a cold, sweet treat. Kids read comics like Topolino. In Venice, people ride long boats called gondolas. Families can see the Colosseum in Rome and the Leaning Tower of Pisa.",
   "scholarBody": "Italy is a country in Southern Europe, with small islands in North Africa. It is a peninsula with sea on every side except the north. The Alps separate it from France, Switzerland and Austria. The Po River is the longest river in Italy. It flows through five cities. The capital is Rome, which was founded in 753 BC. About 60 million people live in Italy. About 3 million of them live in Rome. The official language is Italian. German, Slovenian, French and several dialects are also spoken. Italy has 20 regions, and five have special status. It has 62 World Heritage Sites, more than any other country.\n\nEducation in Italy is compulsory from age 6 to age 16. It is free. Children may attend three years of nursery school before primary school. Primary school lasts five years. Middle school lasts three years. Middle school pupils go to school from Monday to Saturday. They start at 8:00 in the morning and finish at 1:00 in the afternoon. Some schools follow a Monday to Friday schedule. Students stay in one classroom for most of the day. Teachers move from room to room instead. Students study Italian, English, mathematics, natural sciences, history, geography, social studies and physical education. Schools usually do not provide lunch. Many students go home to eat.\n\nItalian meals are based on the Mediterranean diet. They include pasta, fish, fruits and vegetables. Pizza and gelato are famous Italian foods. Naples is known for its pizzas. Pizza Margherita uses tomatoes, mozzarella and basil in the colors of the Italian flag. Pasta comes in hundreds of shapes, such as spaghetti, tubes and swirls. Gelato is a well-known Italian dessert. In Venice, people use boats called gondolas to get around. Italian culture includes folk dance and music. Kids read comics such as Topolino. Famous buildings include the Colosseum and the Leaning Tower of Pisa.",
   "facts": [
     "The Po River is the longest river in Italy and flows through five cities.",
@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of Italy?",
+      "prompt": "Why do many kids in Italy go home to eat lunch?",
       "choices": [
-        "Milan",
-        "Rome",
-        "Venice"
+        "School has no tables",
+        "School ends early",
+        "Lunch is at night"
       ],
       "answer": 1,
-      "because": "It was founded in 753 BC and became the center of the Roman Empire."
+      "because": "Some middle schools start at 8:00 in the morning and finish at 1:00 in the afternoon."
     },
     {
       "prompt": "Which food is Naples famous for?",
@@ -76,8 +76,8 @@
       "because": "Children start at age 6 and usually move to middle school at age 11."
     }
   ],
-  "size_it_up": "Italy's railway tracks stretch 16,627 kilometers, hundreds of times longer than a marathon.",
-  "weird_but_true": "About 60% of the world's works of art are found in Italy.",
+  "size_it_up": "Italy's railway tracks stretch 16,627 kilometers, more than a third of the way around the Earth.",
+  "weird_but_true": "In one valley in Italy, people drew pictures on the rocks about ten thousand years ago.",
   "more_photos": [
     {
       "file": "kids-life-italy-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-italy-3.webp",
-      "alt": "A white bowl holds curly pasta in red tomato sauce with a cherry tomato",
-      "caption": "Pasta with tomato sauce and cheese"
+      "alt": "Three colorful scoops of pink, yellow and white gelato fill the frame",
+      "caption": "Three scoops of gelato"
     }
   ]
 }

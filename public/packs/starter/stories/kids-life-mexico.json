@@ -5,10 +5,10 @@
     "If you were a kid in Mexico",
     "Food and festivals"
   ],
-  "body": "Mexico is a country in North America. It is a big country. It sits between the Pacific Ocean and the Gulf of Mexico. It has tall mountains, dry deserts and warm rainforests. Mexico City is the capital. About 130 million people live there.\n\nIf you were a kid in Mexico, you would start school at age 6. You would stay in grade school through grade 6. Some kids learn in Spanish and another language. Most people speak Spanish. Some kids speak Maya or Nahuatl too. Families eat corn, beans and tortillas every day.\n\nTacos, tamales and mole are popular foods. Kids love hot chocolate and sweet bread. At parties, kids hit a pinata with a stick. Candy falls out and everyone shares. Soccer is the most popular sport. Music and dance fill the streets at festivals.",
+  "body": "Mexico is a country in North America. It is a big country. It sits between the Pacific Ocean and the Gulf of Mexico. It has tall mountains, dry deserts and warm rainforests. Mexico City is the capital. About 130 million people live there.\n\nIf you were a kid in Mexico, you would start school at age 6. You would stay in grade school through grade 6. Some kids learn in Spanish and another language. Most people speak Spanish. Some kids speak Maya or Nahuatl too. Families eat corn, beans and tortillas every day.\n\nTacos, tamales and mole are popular foods. Kids love hot chocolate and sweet bread. At parties, kids cover their eyes and take turns. They hit a pinata with a stick. Candy falls out and everyone shares. Soccer is the most popular sport. Music and dance fill the streets at festivals.",
   "scholarBody": "Mexico is a country in North America. It borders the United States to the north and Guatemala and Belize to the southeast. The Pacific Ocean lies to the west. The Gulf of Mexico and the Caribbean Sea lie to the east. Mexico is about 3,000 kilometers long from northwest to southeast. Tall mountains called the Sierra Madre run through the country. The north is dry desert, while the south has tropical rainforests. Mexico City is the capital and one of the largest cities in the world. About 130 million people live in Mexico, making it the most populous Spanish-speaking country.\n\nChildren in Mexico usually start primary school at age 6. Primary school covers grades 1 through 6, and junior high covers grades 7 through 9. Both are required by law. The school year includes breaks at Easter and Christmas. Most people speak Spanish, but the government recognizes 62 local languages as national languages. About 10% of Mexicans speak a native language such as Nahuatl, Maya or Zapotec. In some bilingual schools, half the day is taught in Spanish and half in another language. Soccer is the most popular sport, and families gather to watch and play.\n\nMexican food blends native and Spanish traditions. Corn, beans, tomatoes, avocados and chili peppers are common foods. Families eat tacos, tamales and rice. Chocolate and vanilla both came from Mexico. Hot chocolate is stirred until it becomes foamy. At parties, a pinata is filled with candy or small toys. Children take turns hitting it until the treats fall out. Music and dance are part of local festivals.",
   "facts": [
-    "Mexico has 34 UNESCO World Heritage sites, more than any other country in the Americas.",
+    "Hot chocolate in Mexico is stirred with a special wooden tool until it is full of foam.",
     "The words tomato, chocolate, coyote and avocado come from Nahuatl.",
     "The Totonac people of Mexico's east coast first grew vanilla."
   ],
@@ -46,24 +46,24 @@
   ],
   "quiz": [
     {
-      "prompt": "Which city is the capital of Mexico?",
+      "prompt": "Which food do families in Mexico eat every day?",
       "choices": [
-        "Puebla",
-        "Monterrey",
-        "Mexico City"
+        "Rye bread",
+        "Rice noodles",
+        "Corn tortillas"
       ],
       "answer": 2,
-      "because": "It is the largest city in the country and one of the biggest metro areas in the world."
+      "because": "Corn has grown in Mexico for a very long time, just like beans and avocados."
     },
     {
-      "prompt": "What do children hit with a stick at a party?",
+      "prompt": "What falls out when a pinata breaks open?",
       "choices": [
-        "A pinata",
-        "A drum",
-        "A ball"
+        "Candy",
+        "Water",
+        "Feathers"
       ],
       "answer": 0,
-      "because": "It is covered in bright paper and holds candy or small toys inside."
+      "because": "Some pinatas hold small toys too, and everyone runs to pick them up."
     },
     {
       "prompt": "Which sport is the most popular in Mexico?",
@@ -76,13 +76,13 @@
       "because": "Families and friends gather to watch matches and cheer for their teams."
     }
   ],
-  "size_it_up": "Mexico is a huge country, so it could hold many smaller countries inside its borders.",
+  "size_it_up": "Mexico is about 3,000 kilometers long, so driving from end to end would take about four days.",
   "weird_but_true": "Chocolate was first made in Mexico, where the Aztecs prized it.",
   "more_photos": [
     {
       "file": "kids-life-mexico-2.webp",
-      "alt": "A colorful doll-shaped pinata with braided yarn hair and a pink flowered dress hangs on display",
-      "caption": "A bright doll-shaped pinata on display"
+      "alt": "A plate of three tacos topped with onions and cilantro sits beside lime and radish",
+      "caption": "Three tacos with onion, lime and radish"
     },
     {
       "file": "kids-life-mexico-3.webp",

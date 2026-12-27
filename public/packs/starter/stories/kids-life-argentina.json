@@ -5,7 +5,7 @@
     "If you were a kid in Argentina",
     "Mate, empanadas and football"
   ],
-  "body": "Argentina is a big country in South America. The Andes Mountains are on its west side. The Pampas are flat grassy plains. Patagonia is in the south. The capital city is Buenos Aires. Most people speak Spanish.\n\nIf you were a kid in Argentina, you would go to free school. Primary school has six grades. Secondary school has six more. You would learn Spanish and other subjects. Some kids also speak Italian, English or Welsh. After school, you could play football or field hockey.\n\nFamilies eat grilled meat called asado on Sundays. Empanadas are small pastries with meat or cheese. Locro is a thick corn and bean stew. Dulce de leche is a sweet milk spread. People put it in cakes and cookies. Many people drink mate from a gourd with a metal straw. Tango is famous music and dance from Argentina.",
+  "body": "Argentina is a big country in South America. The Andes Mountains are on its west side. The Pampas are flat grassy plains. Patagonia is in the south. The capital city is Buenos Aires. Most people speak Spanish.\n\nIf you were a kid in Argentina, you would go to free school. Primary school has six grades. Secondary school has six more. You would learn Spanish and other subjects. Some kids also speak Italian, English or Welsh. After school, you could play football or field hockey.\n\nFamilies eat grilled meat called asado on Sundays. Empanadas are small pastries with meat or cheese. Locro is a thick corn and bean stew. Dulce de leche is a sweet milk spread. People put it in cakes and cookies. Many people drink mate from a gourd with a metal straw. Friends pass one cup around. Tango is famous music and dance from Argentina.",
   "scholarBody": "Argentina is a large country in South America. It is almost 3,700 kilometers long from north to south. The Andes Mountains run along its west border, and Aconcagua rises 6,960 meters. The Pampas are flat plains in the center. Patagonia lies in the south, down to Tierra del Fuego. The capital, Buenos Aires, sits in the east. Spanish is the main language, but people also speak Italian, German, English, Quechua and Welsh. Argentina declared independence from Spain in 1816.\n\nSchools in Argentina are free, including public universities. Children start with kindergarten and primary school. Primary school has six grades, and secondary school has six more. Since 2006, education has been compulsory for 12 years. Students learn in Spanish. Kids also hear Italian, German, English and Welsh in some places. The country has many public schools and private schools. Teacher's Day is on September 11. Argentina has a low illiteracy rate, about 1.9 percent.\n\nArgentine families often gather for a big Sunday lunch. Asado is grilled meat, and pasta is another favorite. Empanadas are stuffed pastries, while locro is a thick stew of corn, beans and meat. Dulce de leche is a sweet milk spread used in cakes, toast and ice cream. Alfajores are shortbread cookies filled with dulce de leche. Mate is the national drink. People sip it through a metal straw called a bombilla and pass it around. Football is the most popular sport. Argentina has won three FIFA World Cups. Pato is the national sport, played on horseback with a ball with six handles. Many people also dance tango.",
   "facts": [
     "Argentina is divided into 23 provinces and 1 city.",
@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital city of Argentina?",
+      "prompt": "When do many families in Argentina eat asado?",
       "choices": [
-        "Buenos Aires",
-        "Rosario",
-        "Mendoza"
+        "On Sundays",
+        "On Mondays",
+        "At breakfast"
       ],
       "answer": 0,
-      "because": "Buenos Aires lies beside the River Plate and is one of the largest cities in the world."
+      "because": "Sunday lunch is a big meal when the whole family gets together."
     },
     {
       "prompt": "Which food is a sweet milk spread used in cakes and cookies?",
@@ -76,7 +76,7 @@
       "because": "Mate is the national drink, and friends pass one cup around to share."
     }
   ],
-  "size_it_up": "Aconcagua rises 6,960 meters, higher than any other mountain in the Americas.",
+  "size_it_up": "Aconcagua rises 6,960 meters, more than three quarters as high as Mount Everest.",
   "weird_but_true": "The world's first animated feature films were made in Argentina in 1917 and 1918.",
   "more_photos": [
     {
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-argentina-3.webp",
-      "alt": "A white plate holds a golden custard topped with caramel sauce",
-      "caption": "Flan with dulce de leche"
+      "alt": "A dark plate holds golden baked half-moon empanadas on a red tablecloth",
+      "caption": "Baked empanadas on a dark plate"
     }
   ]
 }

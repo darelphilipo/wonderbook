@@ -5,7 +5,7 @@
     "If you were a kid in New Zealand",
     "Rugby, sheep and pavlova"
   ],
-  "body": "New Zealand is an island country in the Pacific Ocean. It has two big islands, the North Island and the South Island. The capital is Wellington. The biggest city is Auckland. People call themselves Kiwis. There are about 20 sheep for every person.\n\nIf you were a kid in New Zealand, you would start school at age 5. Most children must be in school from age 6 to 16. The school year has four terms with short breaks. Kids learn English, math, science, art and technology. Many kids play rugby and cricket. Some learn Maori, one of the official languages.\n\nFamilies eat hangi, food cooked in a pit in the ground with hot stones. Kids love fish and chips and meat pies. A favorite sweet is pavlova, a crisp meringue topped with cream and fruit. Families go sailing and rowing on the water. The All Blacks rugby team does a Maori dance called haka before matches.",
+  "body": "New Zealand is an island country in the Pacific Ocean. It has two big islands, the North Island and the South Island. The capital is Wellington. The biggest city is Auckland. People call themselves Kiwis. There are many more sheep than people.\n\nIf you were a kid in New Zealand, you would start school at age 5. Most children must be in school from age 6 to 16. The school year has four terms with short breaks. Kids learn English, math, science, art and technology. Many kids play rugby and cricket. Some learn Maori, one of the official languages.\n\nFamilies eat hangi, food cooked in a pit in the ground with hot stones. Kids love fish and chips and meat pies. A favorite sweet is pavlova, a crisp meringue topped with cream and fruit. Families go sailing and rowing on the water. The All Blacks rugby team does a Maori dance called haka before matches.",
   "scholarBody": "New Zealand is an island country in the south-western Pacific Ocean. It is made up of two large islands, the North Island and the South Island, and many smaller islands. The capital is Wellington, and the largest city is Auckland. Both are on the North Island. The largest city on the South Island is Christchurch. English, Maori and New Zealand Sign Language are the country's official languages. In 2018 the population was 4,699,755, and most people live in cities and towns. People often call themselves Kiwis, after the flightless kiwi bird.\n\nChildren in New Zealand can attend free state schooling from their fifth birthday. Education is compulsory from age 6 to 16. Most children start primary school at about age 5. Primary education lasts eight years, and the last two years are often called intermediate school. Secondary school lasts five years, from Year 9 to Year 13. The school year runs from late January to mid-December. It is divided into four terms with two-week breaks. The national curriculum covers several subjects. These include English or Maori, math, science, the arts and technology. Around 85% of students attend state schools.\n\nNew Zealand food mixes British and Maori traditions. A hangi is a Maori earth oven. Red-hot stones heat food packed in leaves and buried in a pit for several hours. Families and communities gather to share a hangi meal. Fish and chips and meat pies are popular takeaway foods. A famous dessert is the pavlova, a meringue cake topped with cream and fruit. Rugby is usually called the national sport. The national team, the All Blacks, performs a haka before matches. Other popular sports include cricket, netball, football and sailing. People also share Pacific cultures at events like the Pasifika Festival in Auckland.",
   "facts": [
     "New Zealand Sign Language became an official language in April 2006.",
@@ -46,24 +46,24 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of New Zealand?",
+      "prompt": "What does the All Blacks team do before a match?",
       "choices": [
-        "Auckland",
-        "Wellington",
-        "Christchurch"
+        "A long nap",
+        "A Maori dance",
+        "A boat race"
       ],
       "answer": 1,
-      "because": "Both cities are on the North Island, and Auckland has around 1 million people."
+      "because": "The dance is called a haka, and the players shout and stamp their feet."
     },
     {
-      "prompt": "How many sheep are there for every person in New Zealand?",
+      "prompt": "Which animal is there more of than people in New Zealand?",
       "choices": [
-        "Two sheep",
-        "Ten sheep",
-        "Twenty sheep"
+        "Camels",
+        "Tigers",
+        "Sheep"
       ],
       "answer": 2,
-      "because": "Sheep farming is a big part of the countryside, so there are far more sheep than people."
+      "because": "Many farmers raise them on wide green hills."
     },
     {
       "prompt": "Which Maori earth oven uses hot stones to cook food?",
@@ -76,13 +76,13 @@
       "because": "Food is wrapped in leaves and buried in a pit for several hours."
     }
   ],
-  "size_it_up": "New Zealand has 20 sheep for every person, far more sheep than people.",
+  "size_it_up": "A hangi meal cooks under the ground for several hours, longer than most movies last.",
   "weird_but_true": "In the Maori language, New Zealand is called Aotearoa, which means Land of the Long White Cloud.",
   "more_photos": [
     {
       "file": "kids-life-new-zealand-2.webp",
-      "alt": "A flock of white sheep grazes on green hills with tall mountains behind",
-      "caption": "Sheep grazing near Whitecliffs"
+      "alt": "A crisp white pavlova topped with whipped cream, sliced strawberries and powdered sugar sits on a plate",
+      "caption": "Pavlova with cream and strawberries"
     },
     {
       "file": "kids-life-new-zealand-3.webp",

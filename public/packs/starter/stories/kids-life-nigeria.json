@@ -6,7 +6,7 @@
     "Rice, football and films"
   ],
   "body": "Nigeria is a country in West Africa. It has more people than any other country in Africa. The capital is Abuja. The biggest city is Lagos. People speak English and many local languages.\n\nIf you were a kid in Nigeria, you could start primary school at age 5. Primary school lasts six years. You would learn math, English, science and one local language. Many kids wear a school uniform. After primary school, kids go to junior secondary school for three years. The first nine years of school are free.\n\nFamilies eat rice, yams and beans. Jollof rice is a favorite dish. It is cooked with tomatoes and peppers. Suya is grilled meat with spices. Football is the national sport. Kids also play games like ayo. They watch Nollywood films and dance to drums. Many kids wear bright clothes.",
-  "scholarBody": "Nigeria is a country in West Africa, with 36 states and a federal capital territory. Its official name is the Federal Republic of Nigeria. It became independent on 1 October 1960. It is the most populated country in Africa, with over 232,679,478 people. The capital city is Abuja. The largest city and economic center is Lagos. The country covers 923,768 square kilometers of land. The Niger and Benue Rivers join in Nigeria and flow into the Niger Delta, one of the world's largest river deltas.\n\nEducation is shared by the federal, state and local governments. Children usually start primary school around age 5 and spend six years there. A law says the first nine years of school are free, compulsory and a right of every child. Secondary school has three years of junior study and three years of senior study. Lessons are in English. Subjects include mathematics, English, agricultural science, home economics and one of the three main languages, Hausa, Yoruba or Igbo. Students take exams to enter secondary school. They take exams again at the end of senior school.\n\nNigerian meals use rice, yams, cassava, beans and vegetables. Jollof rice is made with tomato and hot pepper sauce. Suya is grilled meat with spices. Akara is a fried bean cake. Many snacks are cooked on grills or fried in oil. Football is the national sport. Nigeria's team is called the Super Eagles. It has won the African Cup of Nations three times. Nigerian music includes drums such as the gongon drum. Nollywood, Nigeria's film industry, is the second-largest in the world by output.",
+  "scholarBody": "Nigeria is a country in West Africa, with 36 states and a federal capital territory. Its official name is the Federal Republic of Nigeria. It became independent on 1 October 1960. It is the most populated country in Africa, with well over 200 million people. The capital city is Abuja. The largest city and economic center is Lagos. The country covers 923,768 square kilometers of land. The Niger and Benue Rivers join in Nigeria and flow into the Niger Delta, one of the world's largest river deltas.\n\nEducation is shared by the federal, state and local governments. Children usually start primary school around age 5 and spend six years there. A law says the first nine years of school are free, compulsory and a right of every child. Secondary school has three years of junior study and three years of senior study. Lessons are in English. Subjects include mathematics, English, agricultural science, home economics and one of the three main languages, Hausa, Yoruba or Igbo. Students take exams to enter secondary school. They take exams again at the end of senior school.\n\nNigerian meals use rice, yams, cassava, beans and vegetables. Jollof rice is made with tomato and hot pepper sauce. Suya is grilled meat with spices. Akara is a fried bean cake. Many snacks are cooked on grills or fried in oil. Football is the national sport. Nigeria's team is called the Super Eagles. It has won the African Cup of Nations three times. Nigerian music includes drums such as the gongon drum. Nollywood, Nigeria's film industry, is the second-largest in the world by output.",
   "facts": [
     "The Niger and Benue Rivers join and flow into the Niger Delta, one of the world's largest river deltas.",
     "Nigeria has 36 states and a federal capital territory.",
@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of Nigeria?",
+      "prompt": "What do people watch at a Nollywood show?",
       "choices": [
-        "Lagos",
-        "Abuja",
-        "Kano"
+        "Football games",
+        "Films",
+        "Horse races"
       ],
       "answer": 1,
-      "because": "Abuja is the capital, while Lagos is the largest city and economic center."
+      "because": "Nigeria makes so many movies that its film business got its own name."
     },
     {
       "prompt": "Which dish is cooked with tomatoes and hot peppers?",
@@ -77,7 +77,7 @@
     }
   ],
   "size_it_up": "Nigeria covers 923,768 square kilometers, about four times the size of the United Kingdom.",
-  "weird_but_true": "Nigeria's film industry makes so many movies that it ranks second in the world by output.",
+  "weird_but_true": "People in Nigeria speak 527 languages, more than there are days in a year.",
   "more_photos": [
     {
       "file": "kids-life-nigeria-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-nigeria-3.webp",
-      "alt": "Golden fried bean cakes sit beside a bowl of pale pap porridge",
-      "caption": "Akara and pap for breakfast"
+      "alt": "A plate of orange jollof rice ringed with fried plantain slices and red stew",
+      "caption": "Jollof rice with fried plantain"
     }
   ]
 }

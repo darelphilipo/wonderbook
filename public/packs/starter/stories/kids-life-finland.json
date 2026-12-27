@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital city of Finland?",
+      "prompt": "What do kids in Finland get free every school day?",
       "choices": [
-        "Helsinki",
-        "Tampere",
-        "Turku"
+        "A hot lunch",
+        "A new book",
+        "A pair of skis"
       ],
       "answer": 0,
-      "because": "Helsinki is the capital, and Tampere is the second largest city."
+      "because": "School trips and school books are free too."
     },
     {
       "prompt": "How many years does comprehensive school last in Finland?",
@@ -77,7 +77,7 @@
     }
   ],
   "size_it_up": "Winter in Finland can drop to -40 °C, much colder than a home freezer.",
-  "weird_but_true": "Finland publishes more children's books than any other country in the world.",
+  "weird_but_true": "In a Finnish sauna, some people tap their skin with leafy birch branches.",
   "more_photos": [
     {
       "file": "kids-life-finland-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-finland-3.webp",
-      "alt": "A round cheese with toasted brown spots sits on a dark plate with orange jam",
-      "caption": "Cloudberry jam with bread cheese"
+      "alt": "A bowl of creamy salmon soup holds pink salmon chunks, carrots and leeks",
+      "caption": "Creamy salmon soup with carrots"
     }
   ]
 }

@@ -6,7 +6,7 @@
     "Food and celebrations"
   ],
   "body": "Kenya is a country in East Africa. The Indian Ocean lies to its east. Much of the land is dry grassland called savanna. It has a wet season and a dry season. Mount Kenya is the tallest mountain there. Lions, giraffes and zebras live in wild parks.\n\nIf you were a kid in Kenya, you would go to school for free. Nairobi is the capital city. School starts in January and ends in November. You would learn English and Swahili. Many kids speak another language at home. Many people eat ugali, a corn dish. Many kids visit their home village at Christmas.\n\nPeople eat sukuma wiki, a dish of green leaves. Nyama choma is meat cooked over a fire. It is a big meal on Christmas Day. Kids love to sing and dance. People also eat flatbread with stew.",
-  "scholarBody": "Kenya is a country in East Africa. It sits on the Indian Ocean. It borders Ethiopia, South Sudan, Uganda, Tanzania and Somalia. Kenya is about the size of France and almost as large as Texas. Three-fourths of the country is covered with grassy plains called savanna. The savanna has a wet season and a dry season. Mount Kenya is the highest mountain in the country at 5,199 meters. Lions, elephants, giraffes and cheetahs live in Kenya's wildlife parks. The capital is Nairobi. Kenya is divided into 47 counties.\n\nIf you were a kid in Kenya, you would likely go to a free public primary school. The country's laws say every child has the right to free basic schooling. Primary school begins around age six and runs through Standard 8. The school year starts in January and ends in November. Breaks fall in April, August and December. Pupils learn English, Kiswahili and local languages. English and Kiswahili are the two official languages. At least 44 living languages are spoken in the country. About 85% of children go to primary school. Many primary schools are day schools, so most pupils go home after class.\n\nKenyan food changes from one place to another, but some dishes are eaten across the country. Ugali is a maize staple served with greens such as sukuma wiki. Nyama choma is grilled goat or sheep cooked over an open fire. It is a favorite meal on Christmas Day. Families eat flatbread with stew too. Music and dance are part of daily life. The guitar is the most popular instrument in Kenyan music. Families often travel to their rural hometowns for Christmas.",
+  "scholarBody": "Kenya is a country in East Africa. It sits on the Indian Ocean. It borders Ethiopia, South Sudan, Uganda, Tanzania and Somalia. Kenya is about the size of France and almost as large as Texas. Three-fourths of the country is covered with grassy plains called savanna. The savanna has a wet season and a dry season. Mount Kenya is the highest mountain in the country at 5,199 meters. Lions, elephants, giraffes and cheetahs live in Kenya's wildlife parks. The capital is Nairobi. Kenya is divided into 47 counties.\n\nIf you were a kid in Kenya, you would likely go to a free public primary school. The country's laws say every child has the right to free basic schooling. Primary school begins around age six and lasts six years, and then kids go to junior school. The school year starts in January and ends in November. Breaks fall in April, August and December. Pupils learn English, Kiswahili and local languages. English and Kiswahili are the two official languages. At least 44 living languages are spoken in the country. About 85% of children go to primary school. Many primary schools are day schools, so most pupils go home after class.\n\nKenyan food changes from one place to another, but some dishes are eaten across the country. Ugali is a maize staple served with greens such as sukuma wiki. Nyama choma is grilled goat or sheep cooked over an open fire. It is a favorite meal on Christmas Day. Families eat flatbread with stew too. Music and dance are part of daily life. The guitar is the most popular instrument in Kenyan music. Families often travel to their rural hometowns for Christmas.",
   "facts": [
     "Kenya is about the size of France.",
     "Kenya has at least 44 living languages.",
@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital city of Kenya?",
+      "prompt": "Which language do kids in Kenya learn along with English?",
       "choices": [
-        "Mombasa",
-        "Nairobi",
-        "Kisumu"
+        "Spanish",
+        "Swahili",
+        "Chinese"
       ],
       "answer": 1,
-      "because": "Nairobi is the largest city in Kenya and one of Africa's biggest cities."
+      "because": "It is also called Kiswahili, and people across East Africa use it to talk to each other."
     },
     {
       "prompt": "Which dish is grilled meat cooked over an open fire?",
@@ -76,8 +76,8 @@
       "because": "Mount Kilimanjaro crosses the south border, but its highest part is in Tanzania."
     }
   ],
-  "size_it_up": "Mount Kenya is 5,199 meters tall, higher than the clouds on a rainy day.",
-  "weird_but_true": "The guitar is the most popular instrument in Kenyan music today.",
+  "size_it_up": "Mount Kenya is 5,199 meters tall, more than half as high as Mount Everest.",
+  "weird_but_true": "The Great Rift Valley is a giant crack in the land that cuts Kenya from north to south.",
   "more_photos": [
     {
       "file": "kids-life-kenya-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-kenya-3.webp",
-      "alt": "A bowl of white ugali sits beside a bowl of meat stew and greens",
-      "caption": "Ugali served with meat stew and greens"
+      "alt": "A mound of white ugali sits on chopped greens with tomato and onion",
+      "caption": "Ugali with sukuma wiki greens"
     }
   ]
 }

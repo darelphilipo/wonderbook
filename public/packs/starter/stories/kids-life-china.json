@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of China?",
+      "prompt": "What do families hang up for good luck at Chinese New Year?",
       "choices": [
-        "Beijing",
-        "Shanghai",
-        "Hong Kong"
+        "Red lanterns",
+        "Blue flags",
+        "Green hats"
       ],
       "answer": 0,
-      "because": "It became the capital when the People's Republic of China was founded."
+      "because": "Red is the color of good luck, so gift envelopes are red too."
     },
     {
       "prompt": "Which river is the longest in Asia?",
@@ -76,8 +76,8 @@
       "because": "Families gather under the bright moon to celebrate the harvest and being together."
     }
   ],
-  "size_it_up": "China's Yangtze River runs about 6,300 kilometers, which is like taking a very long boat trip across Asia.",
-  "weird_but_true": "In China, calligraphy uses a brush, ink, paper and an ink stone to make writing into art.",
+  "size_it_up": "China's Yangtze River is about 6,300 kilometers long, farther than a flight from London to New York.",
+  "weird_but_true": "Schools in China check every kid's eyes twice each term.",
   "more_photos": [
     {
       "file": "kids-life-china-2.webp",
@@ -86,8 +86,8 @@
     },
     {
       "file": "kids-life-china-3.webp",
-      "alt": "A white bowl holds a mound of soft plain wheat noodles",
-      "caption": "A bowl of soft wheat noodles"
+      "alt": "A wooden temple hangs on the side of a steep rock cliff",
+      "caption": "The Hanging Temple, built on a cliff"
     }
   ]
 }

@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital city of Ghana?",
+      "prompt": "When do people in Ghana dance the Gome?",
       "choices": [
-        "Accra",
-        "Cape Coast",
-        "Tamale"
+        "At the Homowo festival",
+        "At every school lunch",
+        "On the first day of school"
       ],
       "answer": 0,
-      "because": "Accra is the capital city, and the Ga-Adangbe people live in the Greater Accra Region."
+      "because": "It is a festival of the Ga people, who live around the city of Accra."
     },
     {
       "prompt": "How many years does primary school last in Ghana?",
@@ -76,13 +76,13 @@
       "because": "Fufu is always served with a Ghanaian soup, and it can be made from yam too."
     }
   ],
-  "size_it_up": "Basic education in Ghana is free and lasts 12 years, from kindergarten to junior high school.",
+  "size_it_up": "Primary schools in Ghana are open 40 weeks a year, so kids get about 12 weeks off.",
   "weird_but_true": "Ghana became the first African nation to win the FIFA U-20 World Cup in 2009.",
   "more_photos": [
     {
       "file": "kids-life-ghana-2.webp",
-      "alt": "A leaf holds rice and beans with spaghetti, sauce and a boiled egg",
-      "caption": "Waakye, rice cooked with beans"
+      "alt": "A silver bowl of orange mashed yam holds red peanuts and two white boiled eggs",
+      "caption": "Etor, mashed yam with peanuts and eggs"
     },
     {
       "file": "kids-life-ghana-3.webp",

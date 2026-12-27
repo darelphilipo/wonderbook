@@ -46,14 +46,14 @@
   ],
   "quiz": [
     {
-      "prompt": "What is the capital of Vietnam?",
+      "prompt": "Who starts to eat first at a family meal in Vietnam?",
       "choices": [
-        "Hanoi",
-        "Hue",
-        "Da Nang"
+        "The elders",
+        "The youngest child",
+        "The cook"
       ],
       "answer": 0,
-      "because": "Hanoi sits in the north, while Ho Chi Minh City is the most populous city."
+      "because": "Everyone shares dishes from the middle of the table and picks up food for each other."
     },
     {
       "prompt": "At what age do most children start primary school in Vietnam?",
@@ -77,12 +77,12 @@
     }
   ],
   "size_it_up": "Vietnam stretches 1,650 kilometers north to south, yet is only 48 kilometers wide at its narrowest.",
-  "weird_but_true": "In 2024, CNN included pho on its list of the 20 Best Soups in the World.",
+  "weird_but_true": "One kind of sticky rice in Vietnam has five colors, and they all come from plants.",
   "more_photos": [
     {
       "file": "kids-life-vietnam-2.webp",
-      "alt": "A white bowl of wide noodles topped with meat, peanuts, herbs and a slice of egg",
-      "caption": "A bowl of noodles in Da Nang"
+      "alt": "A round metal tray holds bowls of soup, braised meat, tofu and vegetables with chopsticks beside them",
+      "caption": "A family meal on a round tray"
     },
     {
       "file": "kids-life-vietnam-3.webp",

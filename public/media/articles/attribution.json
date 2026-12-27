@@ -5134,23 +5134,23 @@
   {
     "file": "public/media/articles/kids-life-japan.webp",
     "article": "kids-life-japan",
-    "title": "Breakfast at Tamahan Ryokan, Kyoto.jpg",
-    "author": "MichaelMaggs",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_at_Tamahan_Ryokan,_Kyoto.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-japan-2.webp",
-    "article": "kids-life-japan",
     "title": "Lake Kawaguchiko Sakura Mount Fuji 3.JPG",
     "author": "Midori",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_3.JPG",
     "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-japan-2.webp",
+    "article": "kids-life-japan",
+    "title": "Breakfast at Tamahan Ryokan, Kyoto.jpg",
+    "author": "MichaelMaggs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_at_Tamahan_Ryokan,_Kyoto.jpg",
+    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5233,22 +5233,22 @@
   {
     "file": "public/media/articles/kids-life-india.webp",
     "article": "kids-life-india",
+    "title": "Amer Fort Entrance.jpg",
+    "author": "Firoze Edassery",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amer_Fort_Entrance.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-india-2.webp",
+    "article": "kids-life-india",
     "title": "Dosa Classic.jpg",
     "author": "Prakrutim",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Dosa_Classic.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-india-2.webp",
-    "article": "kids-life-india",
-    "title": "Kheer.jpg",
-    "author": "stu spivack",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kheer.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -5266,23 +5266,23 @@
   {
     "file": "public/media/articles/kids-life-iceland.webp",
     "article": "kids-life-iceland",
-    "title": "Islandská kuchyně.jpg",
-    "author": "Bedinek",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Islandsk%C3%A1_kuchyn%C4%9B.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-iceland-2.webp",
-    "article": "kids-life-iceland",
     "title": "IcelandicHorseInWinter.jpg",
     "author": "Andreas Tille",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:IcelandicHorseInWinter.jpg",
     "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-iceland-2.webp",
+    "article": "kids-life-iceland",
+    "title": "Islandská kuchyně.jpg",
+    "author": "Bedinek",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Islandsk%C3%A1_kuchyn%C4%9B.jpg",
+    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5299,13 +5299,13 @@
   {
     "file": "public/media/articles/kids-life-australia.webp",
     "article": "kids-life-australia",
-    "title": "Fish and Chips Ocean Foods Drummoyne.jpg",
-    "author": "Mw12310",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Fish_and_Chips_Ocean_Foods_Drummoyne.jpg",
-    "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "Sydney Opera House mid-morning b.jpg",
+    "author": "Cabrils",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_mid-morning_b.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-australia-2.webp",
@@ -5332,23 +5332,23 @@
   {
     "file": "public/media/articles/kids-life-peru.webp",
     "article": "kids-life-peru",
+    "title": "Lima Convento de San Francisco.jpg",
+    "author": "Uighjot120",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lima_Convento_de_San_Francisco.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-peru-2.webp",
+    "article": "kids-life-peru",
     "title": "Peruvian corn.jpg",
     "author": "Jenny Mealing",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Peruvian_corn.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-peru-2.webp",
-    "article": "kids-life-peru",
-    "title": "Alfajores.JPG",
-    "author": "No machine-readable author provided. Manuel González Olaechea assumed (based on copyright claims).",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Alfajores.JPG",
-    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5365,13 +5365,13 @@
   {
     "file": "public/media/articles/kids-life-kenya.webp",
     "article": "kids-life-kenya",
-    "title": "Kenyan swahili dish.jpg",
-    "author": "Kadi muson",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Kenyan_swahili_dish.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "A lone giraffe in Nairobi National Park.jpg",
+    "author": "Mkimemia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_lone_giraffe_in_Nairobi_National_Park.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-kenya-2.webp",
@@ -5387,27 +5387,16 @@
   {
     "file": "public/media/articles/kids-life-kenya-3.webp",
     "article": "kids-life-kenya",
-    "title": "Tanzania Food Ugali and Mlenda.jpg",
-    "author": "MWANI",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tanzania_Food_Ugali_and_Mlenda.jpg",
+    "title": "Ugali & Sukuma Wiki.jpg",
+    "author": "Paresh Jai",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-mexico.webp",
-    "article": "kids-life-mexico",
-    "title": "001 Tacos de carnitas, carne asada y al pastor.jpg",
-    "author": "Larry Miller",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-mexico-2.webp",
     "article": "kids-life-mexico",
     "title": "Museo de Arte Popular- pinata of traditional doll.jpg",
     "author": "Thayne Tuason",
@@ -5415,6 +5404,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Museo_de_Arte_Popular-_pinata_of_traditional_doll.jpg",
     "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-mexico-2.webp",
+    "article": "kids-life-mexico",
+    "title": "001 Tacos de carnitas, carne asada y al pastor.jpg",
+    "author": "Larry Miller",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5431,13 +5431,13 @@
   {
     "file": "public/media/articles/kids-life-china.webp",
     "article": "kids-life-china",
-    "title": "Baozi Chengdu.JPG",
-    "author": "Popo le Chien",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Baozi_Chengdu.JPG",
-    "shot": "place",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "Fenghuang old town.JPG",
+    "author": "韩笃一",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fenghuang_old_town.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-china-2.webp",
@@ -5453,24 +5453,24 @@
   {
     "file": "public/media/articles/kids-life-china-3.webp",
     "article": "kids-life-china",
-    "title": "Chinese Noodles.jpg",
-    "author": "ProjectManhattan",
+    "title": "Hanging Monastery 02.JPG",
+    "author": "Nicor",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Chinese_Noodles.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hanging_Monastery_02.JPG",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-canada.webp",
     "article": "kids-life-canada",
-    "title": "MapleSyrupProduction.jpg",
-    "author": "M. Rehemtulla",
+    "title": "Parliament-Ottawa.jpg",
+    "author": "Arctic.gnome",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:MapleSyrupProduction.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Parliament-Ottawa.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-canada-2.webp",
@@ -5486,22 +5486,22 @@
   {
     "file": "public/media/articles/kids-life-canada-3.webp",
     "article": "kids-life-canada",
-    "title": "Date Squares.jpg",
-    "author": "Marchije",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Date_Squares.jpg",
+    "title": "MapleSyrupProduction.jpg",
+    "author": "M. Rehemtulla",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MapleSyrupProduction.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-norway.webp",
     "article": "kids-life-norway",
-    "title": "Får i kål.jpg",
-    "author": "Jarvin",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:F%C3%A5r_i_k%C3%A5l.jpg",
+    "title": "Bryggen (6-2007).jpg",
+    "author": "Frédéric de Goldschmidt www.frederic.net",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Bryggen_(6-2007).jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -5519,23 +5519,23 @@
   {
     "file": "public/media/articles/kids-life-norway-3.webp",
     "article": "kids-life-norway",
-    "title": "Bryggen (6-2007).jpg",
-    "author": "Frédéric de Goldschmidt www.frederic.net",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Bryggen_(6-2007).jpg",
+    "title": "Får i kål.jpg",
+    "author": "Jarvin",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:F%C3%A5r_i_k%C3%A5l.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-mongolia.webp",
     "article": "kids-life-mongolia",
-    "title": "Buuz.jpg",
-    "author": "Mizu_Basyo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Buuz.jpg",
-    "shot": "object",
+    "title": "Amarbayasgalant monastery temple 01.JPG",
+    "author": "Bogomolov.PL",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Amarbayasgalant_monastery_temple_01.JPG",
+    "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5552,23 +5552,23 @@
   {
     "file": "public/media/articles/kids-life-mongolia-3.webp",
     "article": "kids-life-mongolia",
-    "title": "Amarbayasgalant monastery temple 01.JPG",
-    "author": "Bogomolov.PL",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Amarbayasgalant_monastery_temple_01.JPG",
-    "shot": "place",
+    "title": "Buuz.jpg",
+    "author": "Mizu_Basyo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buuz.jpg",
+    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-morocco.webp",
     "article": "kids-life-morocco",
-    "title": "Moroccan tajine with meat.jpg",
-    "author": "Marco Almbauer",
+    "title": "Place-el-haouta-fountain-chefchaouen-morocco.jpg",
+    "author": "Badr Rachadi",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_tajine_with_meat.jpg",
-    "shot": "object",
+    "source": "https://commons.wikimedia.org/wiki/File:Place-el-haouta-fountain-chefchaouen-morocco.jpg",
+    "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5585,33 +5585,33 @@
   {
     "file": "public/media/articles/kids-life-morocco-3.webp",
     "article": "kids-life-morocco",
-    "title": "Place-el-haouta-fountain-chefchaouen-morocco.jpg",
-    "author": "Badr Rachadi",
+    "title": "Moroccan tajine with meat.jpg",
+    "author": "Marco Almbauer",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Place-el-haouta-fountain-chefchaouen-morocco.jpg",
-    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_tajine_with_meat.jpg",
+    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-indonesia.webp",
+    "article": "kids-life-indonesia",
+    "title": "Besakih Bali Indonesia Pura-Besakih-02.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Besakih_Bali_Indonesia_Pura-Besakih-02.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-indonesia-2.webp",
     "article": "kids-life-indonesia",
     "title": "Bali fruit stall 2.JPG",
     "author": "Midori",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bali_fruit_stall_2.JPG",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-indonesia-2.webp",
-    "article": "kids-life-indonesia",
-    "title": "Bumbu dan Rempah - rempah.jpg",
-    "author": "Galeri ega",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -5629,13 +5629,13 @@
   {
     "file": "public/media/articles/kids-life-italy.webp",
     "article": "kids-life-italy",
-    "title": "Championship Gelato.jpg",
-    "author": "Filipe Fortes from New York, United States",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Championship_Gelato.jpg",
+    "title": "View of the Grand Canal from Rialto to Ca'Foscari.jpg",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca'Foscari.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-italy-2.webp",
@@ -5651,24 +5651,24 @@
   {
     "file": "public/media/articles/kids-life-italy-3.webp",
     "article": "kids-life-italy",
-    "title": "Bucatini allamatriciana.jpg",
-    "author": "Popo le Chien",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Bucatini_allamatriciana.jpg",
+    "title": "Championship Gelato.jpg",
+    "author": "Filipe Fortes from New York, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Championship_Gelato.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-nigeria.webp",
     "article": "kids-life-nigeria",
-    "title": "Jollof rice and Dodo.jpg",
-    "author": "Skarfmacaronne",
+    "title": "The Emir's palace Bida.jpg",
+    "author": "Bigwilly201",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jollof_rice_and_Dodo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Emir's_palace_Bida.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-nigeria-2.webp",
@@ -5684,13 +5684,13 @@
   {
     "file": "public/media/articles/kids-life-nigeria-3.webp",
     "article": "kids-life-nigeria",
-    "title": "Akamu and Akara 01.jpg",
-    "author": "Umasoyee",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Akamu_and_Akara_01.jpg",
+    "title": "Jollof rice and Dodo.jpg",
+    "author": "Skarfmacaronne",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jollof_rice_and_Dodo.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-greenland.webp",
@@ -5717,27 +5717,16 @@
   {
     "file": "public/media/articles/kids-life-greenland-3.webp",
     "article": "kids-life-greenland",
-    "title": "Nuuk, Greenland (P-070650-00-21).jpg",
-    "author": "Nuuk, Greenland",
+    "title": "View of Nuuk from the top of Ukkusissat.jpg",
+    "author": "Quintin Soloviev",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nuuk,_Greenland_(P-070650-00-21).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Nuuk_from_the_top_of_Ukkusissat.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-new-zealand.webp",
-    "article": "kids-life-new-zealand",
-    "title": "Pavlova garnished with cream and strawberries.jpg",
-    "author": "brett jordan",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pavlova_garnished_with_cream_and_strawberries.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-new-zealand-2.webp",
     "article": "kids-life-new-zealand",
     "title": "Whitecliffs Sheep.jpg",
     "author": "Phillip Capper",
@@ -5745,6 +5734,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Whitecliffs_Sheep.jpg",
     "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-new-zealand-2.webp",
+    "article": "kids-life-new-zealand",
+    "title": "Pavlova garnished with cream and strawberries.jpg",
+    "author": "brett jordan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pavlova_garnished_with_cream_and_strawberries.jpg",
+    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5761,23 +5761,23 @@
   {
     "file": "public/media/articles/kids-life-vietnam.webp",
     "article": "kids-life-vietnam",
+    "title": "Halong Bay in Vietnam.jpg",
+    "author": "Ravn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-vietnam-2.webp",
+    "article": "kids-life-vietnam",
     "title": "Vietnamese family daily meal.jpg",
     "author": "Hoangkid",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_family_daily_meal.jpg",
     "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-vietnam-2.webp",
-    "article": "kids-life-vietnam",
-    "title": "Mì Quảng, Da Nang, Vietnam.jpg",
-    "author": "Christopher Crouzet",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg",
-    "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
@@ -5794,22 +5794,22 @@
   {
     "file": "public/media/articles/kids-life-south-korea.webp",
     "article": "kids-life-south-korea",
+    "title": "Gyeongbok Palace Lake.jpg",
+    "author": "Huntsmanleader",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyeongbok_Palace_Lake.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-south-korea-2.webp",
+    "article": "kids-life-south-korea",
     "title": "Korean.food-Tteok.mandu.guk-01.jpg",
     "author": "stuart_spivack (a flickr user)",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Tteok.mandu.guk-01.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-south-korea-2.webp",
-    "article": "kids-life-south-korea",
-    "title": "Korean.tea-Daechucha-01.jpg",
-    "author": "by LWY",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Korean.tea-Daechucha-01.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -5827,6 +5827,17 @@
   {
     "file": "public/media/articles/kids-life-ghana.webp",
     "article": "kids-life-ghana",
+    "title": "Larabanga Mosque Ghana.jpg",
+    "author": "Sathyan Velumani",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Larabanga_Mosque_Ghana.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ghana-2.webp",
+    "article": "kids-life-ghana",
     "title": "Ghanaian Delicacy- Etor.jpg",
     "author": "Green Coast Foods GH",
     "license": "CC BY-SA 3.0",
@@ -5834,17 +5845,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Ghanaian_Delicacy-_Etor.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-ghana-2.webp",
-    "article": "kids-life-ghana",
-    "title": "Waakye 2.jpg",
-    "author": "M_nunoo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Waakye_2.jpg",
-    "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-ghana-3.webp",
@@ -5860,13 +5860,13 @@
   {
     "file": "public/media/articles/kids-life-argentina.webp",
     "article": "kids-life-argentina",
-    "title": "Empanadas argentinas de carne cortada a cuchillo y al horno.jpg",
-    "author": "Horacio Cambeiro",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_de_carne_cortada_a_cuchillo_y_al_horno.jpg",
+    "title": "Casa Rosada, Buenos Aires, Argentina.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada%2C_Buenos_Aires%2C_Argentina.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-argentina-2.webp",
@@ -5882,24 +5882,24 @@
   {
     "file": "public/media/articles/kids-life-argentina-3.webp",
     "article": "kids-life-argentina",
-    "title": "Flan casero con dulce de leche.JPG",
-    "author": "Ganímedes",
+    "title": "Empanadas argentinas de carne cortada a cuchillo y al horno.jpg",
+    "author": "Horacio Cambeiro",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Flan_casero_con_dulce_de_leche.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_de_carne_cortada_a_cuchillo_y_al_horno.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-finland.webp",
     "article": "kids-life-finland",
-    "title": "Lohikeitto.jpg",
-    "author": "Tuijasal",
+    "title": "Moekki.jpg",
+    "author": "Plenz",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lohikeitto.jpg",
-    "shot": "alive",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "source": "https://commons.wikimedia.org/wiki/File:Moekki.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-finland-2.webp",
@@ -5915,33 +5915,33 @@
   {
     "file": "public/media/articles/kids-life-finland-3.webp",
     "article": "kids-life-finland",
-    "title": "Leipäjuusto cheese with cloudberry jam.jpg",
-    "author": "Teemu Rajala",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Leip%C3%A4juusto_cheese_with_cloudberry_jam.jpg",
-    "shot": "object",
+    "title": "Lohikeitto.jpg",
+    "author": "Tuijasal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lohikeitto.jpg",
+    "shot": "alive",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-nepal.webp",
+    "article": "kids-life-nepal",
+    "title": "Boudhanath-2018.jpg",
+    "author": "Bb8-bosco",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boudhanath-2018.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-nepal-2.webp",
     "article": "kids-life-nepal",
     "title": "Plateful of Momo in Nepal.jpg",
     "author": "Ritesh Man Tamrakar",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Plateful_of_Momo_in_Nepal.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-nepal-2.webp",
-    "article": "kids-life-nepal",
-    "title": "Nepali dal-bhat-tarkari.jpg",
-    "author": "Subhashish Panigrahi",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -5959,13 +5959,13 @@
   {
     "file": "public/media/articles/kids-life-philippines.webp",
     "article": "kids-life-philippines",
-    "title": "Pansit canton.jpg",
-    "author": "dbgg1979",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pansit_canton.jpg",
+    "title": "Jeepney in Libmanan, Camarines Sur.jpg",
+    "author": "Filipinayzd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeepney_in_Libmanan%2C_Camarines_Sur.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-philippines-2.webp",
@@ -5981,16 +5981,27 @@
   {
     "file": "public/media/articles/kids-life-philippines-3.webp",
     "article": "kids-life-philippines",
-    "title": "Adobong Sitaw and garlic 01.jpg",
-    "author": "FBenjr123",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Adobong_Sitaw_and_garlic_01.jpg",
+    "title": "Pansit canton.jpg",
+    "author": "dbgg1979",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pansit_canton.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-ethiopia.webp",
+    "article": "kids-life-ethiopia",
+    "title": "Bete Giyorgis 01.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bete_Giyorgis_01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ethiopia-2.webp",
     "article": "kids-life-ethiopia",
     "title": "Injera with eight kinds of stew.jpg",
     "author": "Artem.G",
@@ -5999,17 +6010,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Injera_with_eight_kinds_of_stew.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-ethiopia-2.webp",
-    "article": "kids-life-ethiopia",
-    "title": "Ethiopian wat.jpg",
-    "author": "stu_spivack",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ethiopian_wat.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-ethiopia-3.webp",
@@ -6025,6 +6025,17 @@
   {
     "file": "public/media/articles/kids-life-chile.webp",
     "article": "kids-life-chile",
+    "title": "Coloured Fronts (3927272807).jpg",
+    "author": "Alex Proimos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coloured_Fronts_(3927272807).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-chile-2.webp",
+    "article": "kids-life-chile",
     "title": "Empanada de pino.jpg",
     "author": "J B from Champaign, IL, USA",
     "license": "CC BY 2.0",
@@ -6032,17 +6043,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Empanada_de_pino.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-chile-2.webp",
-    "article": "kids-life-chile",
-    "title": "Mote con huesillo.jpg",
-    "author": "Nellu Mazilu from Mobile, Terra, Sol, Milky Way",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mote_con_huesillo.jpg",
-    "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-chile-3.webp",
@@ -6058,13 +6058,13 @@
   {
     "file": "public/media/articles/kids-life-turkey.webp",
     "article": "kids-life-turkey",
-    "title": "Manti of Kayseri.jpg",
-    "author": "E4024",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Manti_of_Kayseri.jpg",
+    "title": "Safranbolu Evleri 2014-17.jpg",
+    "author": "Hamdigumus",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Safranbolu_Evleri_2014-17.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-turkey-2.webp",
@@ -6091,6 +6091,17 @@
   {
     "file": "public/media/articles/kids-life-ireland.webp",
     "article": "kids-life-ireland",
+    "title": "Cliffs of Moher, County Clare, Ireland.jpg",
+    "author": "Barney Murphy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher%2C_County_Clare%2C_Ireland.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ireland-2.webp",
+    "article": "kids-life-ireland",
     "title": "Irish Beef Stew (34046928633).jpg",
     "author": "A Healthier Michigan from Detroit, United States",
     "license": "CC BY-SA 2.0",
@@ -6098,17 +6109,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Irish_Beef_Stew_(34046928633).jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/kids-life-ireland-2.webp",
-    "article": "kids-life-ireland",
-    "title": "Brown Bread and Irish Butter.JPG",
-    "author": "Benreis",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Brown_Bread_and_Irish_Butter.JPG",
-    "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/kids-life-ireland-3.webp",
@@ -6201,13 +6201,13 @@
   {
     "file": "public/media/articles/games-kids-play-2.webp",
     "article": "games-kids-play",
-    "title": "Amarelinhacefet.jpg",
-    "author": "Andrevruas",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Amarelinhacefet.jpg",
+    "title": "Hopscotch.jpg",
+    "author": "FranHogan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hopscotch.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/games-kids-play-3.webp",
