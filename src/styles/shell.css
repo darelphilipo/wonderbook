@@ -28,8 +28,8 @@
   min-height: 100dvh;
   /* The fixed phone header still takes its own row in the layout. */
   padding-top: var(--topbar-height);
-  /* 64px slim header + 71px bottom bar + breathing room; safe-area is extra. */
-  padding-bottom: calc(95px + var(--wb-safe-bottom));
+  /* 64px slim header + ~66px bottom bar + breathing room; safe-area is extra. */
+  padding-bottom: calc(94px + var(--wb-safe-bottom));
 }
 
 /* ---------- Rich walnut & brass library header ---------- */
@@ -513,7 +513,7 @@
   color: var(--ink-secondary);
 }
 
-/* ---------- Chunky bottom navigation with jewel medallions ---------- */
+/* ---------- Flat bottom navigation and tablet rail ---------- */
 
 .tabbar {
   position: fixed;
@@ -524,17 +524,17 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
-  /* A slim ~70px bar keeps one more story row on a 390x844 phone. */
+  /* A slim bar keeps one more story row on a 390x844 phone. */
   padding: 4px calc(8px + var(--wb-safe-right))
     calc(4px + var(--wb-safe-bottom))
     calc(8px + var(--wb-safe-left));
-  border-top: 2px solid var(--border-card);
-  background: var(--surface-raised);
-  box-shadow: 0 -10px 26px rgba(16, 32, 63, 0.12);
+  border-top: 1px solid var(--border-card);
+  background: var(--surface-card);
+  box-shadow: none;
 }
 
 .tabbar[data-repaint='b'] {
-  background: color-mix(in srgb, var(--surface-raised) 99%, var(--ink-primary));
+  background: color-mix(in srgb, var(--surface-card) 99%, var(--ink-primary));
 }
 
 .tabbar__button {
@@ -545,84 +545,60 @@
   gap: 2px;
   min-width: var(--tap);
   min-height: var(--tap);
-  padding: 3px 2px;
-  border: 2px solid transparent;
-  border-radius: var(--radius-md);
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
   cursor: pointer;
-  /* The selected pill snaps instantly so the old tab never looks highlighted
-     while the next one fades in. Only the press itself animates. */
-  transition: transform 120ms ease;
+  transition: transform var(--move-fast) ease;
 }
 
-.tabbar__button[data-tab='explore'] {
-  --medallion-light: var(--jewel-explore-light);
-  --medallion-dark: var(--jewel-explore-dark);
-  --medallion-lip: var(--jewel-explore-lip);
-}
-
-.tabbar__button[data-tab='sounds'] {
-  --medallion-light: var(--jewel-sounds-light);
-  --medallion-dark: var(--jewel-sounds-dark);
-  --medallion-lip: var(--jewel-sounds-lip);
-}
-
-.tabbar__button[data-tab='top10'] {
-  --medallion-light: var(--jewel-top10-light);
-  --medallion-dark: var(--jewel-top10-dark);
-  --medallion-lip: var(--jewel-top10-lip);
-}
-
-.tabbar__button[data-tab='notebook'] {
-  --medallion-light: var(--jewel-notebook-light);
-  --medallion-dark: var(--jewel-notebook-dark);
-  --medallion-lip: var(--jewel-notebook-lip);
-}
-
-/* Compact medallions keep the phone bar short while every button still
-   holds a 56x56 target; the tablet rail restores the full 56px medallion. */
+/* The yellow pill sits behind the picked tab's filled icon. Other tabs keep
+   the same 64x34 slot with no fill, so the label never jumps. */
 .tabbar__button .wb-medallion {
-  width: 34px;
+  width: 64px;
   height: 34px;
-  border-width: 2px;
-  box-shadow:
-    0 var(--edge-mid) 0 var(--medallion-lip),
-    0 4px 9px rgba(0, 0, 0, 0.16);
-  transition: transform 120ms ease;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-primary);
+  box-shadow: none;
 }
 
 .tabbar__button .wb-medallion svg {
-  width: 20px;
-  height: 20px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  filter: none;
 }
 
 .tabbar__button:active {
   transform: var(--press-small);
 }
 
-.tabbar__button:active .wb-medallion {
-  transform: var(--press);
-  box-shadow:
-    0 var(--edge-pressed) 0 var(--medallion-lip),
-    0 2px 4px rgba(0, 0, 0, 0.14);
-}
-
-.tabbar__button.is-active {
-  border-color: color-mix(in srgb, var(--medallion-dark) 30%, var(--border-card));
-  background: color-mix(in srgb, var(--medallion-light) 12%, var(--surface-card));
-  color: var(--ink-primary);
+@keyframes tabbar-pill-grow {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .tabbar__button.is-active .wb-medallion {
-  box-shadow:
-    0 var(--edge) 0 var(--medallion-lip),
-    0 0 0 3px color-mix(in srgb, var(--medallion-light) 28%, transparent),
-    0 6px 12px rgba(0, 0, 0, 0.18);
+  background: var(--accent-gold);
+  color: var(--ink-on-gold);
+  animation: tabbar-pill-grow var(--move) ease-out;
+}
+
+/* T-PREP: the tab bar's transition snaps off under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .tabbar__button.is-active .wb-medallion {
+    animation: none;
+  }
 }
 
 .tabbar__button.is-active .tabbar__label {
-  color: color-mix(in srgb, var(--medallion-lip), var(--ink-on-jewel) var(--ink-lift));
+  color: var(--ink-primary);
 }
 
 .tabbar__label {
@@ -632,6 +608,7 @@
   letter-spacing: 0.01em;
   text-align: center;
   white-space: nowrap;
+  color: var(--ink-primary);
 }
 
 /* T-NEW2: Lexend is wider, so at Extra large text on small phones the four
@@ -1083,29 +1060,22 @@
       calc(18px + var(--wb-safe-bottom))
       calc(10px + var(--wb-safe-left));
     border-top: 0;
-    border-right: 2px solid var(--border-card);
-    box-shadow: 8px 0 24px rgba(16, 32, 63, 0.08);
+    border-right: 1px solid var(--border-card);
+    box-shadow: none;
   }
 
   .tabbar__button {
     width: 100%;
     min-height: 96px;
     padding: 8px 4px;
+    gap: 6px;
   }
 
-  /* The rail has room, so tabs get the full 56px jewel medallion back. */
+  /* The rail keeps the 148px column and gives the picked pill a little more
+     height than the phone bar. */
   .tabbar__button .wb-medallion {
-    width: 56px;
-    height: 56px;
-    border-width: 2.5px;
-    box-shadow:
-      0 var(--edge) 0 var(--medallion-lip),
-      0 6px 12px rgba(0, 0, 0, 0.18);
-  }
-
-  .tabbar__button .wb-medallion svg {
-    width: 30px;
-    height: 30px;
+    width: 68px;
+    height: 44px;
   }
 
   .tabbar__label {

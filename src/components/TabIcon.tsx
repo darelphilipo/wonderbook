@@ -8,12 +8,22 @@ const ICONS = {
   notebook: Notebook,
 } as const;
 
-export function TabIcon({ tab }: { tab: TabId }) {
+export function TabIcon({
+  tab,
+  active = false,
+}: {
+  tab: TabId;
+  active?: boolean;
+}) {
   const Icon = ICONS[tab];
 
   return (
-    <span className="wb-medallion" aria-hidden="true">
-      <Icon weight="duotone" focusable="false" />
+    <span
+      className="wb-medallion tabbar__pill"
+      data-weight={active ? 'fill' : 'bold'}
+      aria-hidden="true"
+    >
+      <Icon weight={active ? 'fill' : 'bold'} focusable="false" />
     </span>
   );
 }

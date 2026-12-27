@@ -19,7 +19,7 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 ## 1. Core Visual Grammar
 - **Zero Parent Copy in Kid Mode:** Never display parent-facing claims on kid screens: marketing ("100% offline", "No ads, no accounts", "Offline Field Guide", "Shelf being stocked") and privacy or storage reassurance ("Saved on this device", "Your page stays on this device", "Nothing is saved"). Those belong in Parent Setup, Parents' Corner and the Play Store listing only.
 - **Discovery-of-the-Day Hero (Top of Explore):** Lead with a framed circular real photograph (gilded/brass double border + soft drop shadow) paired with a short *"Today's Discovery"* curiosity hook and a tactile *"Read story"* primary button (the one primary button on that card, see section 7).
-- **Flat Jewel Medallions:** Primary category cards and navigation icons sit inside circular medallions with one flat jewel fill, no gloss highlight, ring border or drop shadow, never thin monochrome wireframes.
+- **Flat Jewel Medallions:** Primary category cards sit inside circular medallions with one flat jewel fill, no gloss highlight, ring border or drop shadow, never thin monochrome wireframes. Bottom and side navigation tabs use flat bold icons with a yellow round-ended pill behind the picked tab.
 - **Flat Round Press States (.wb-btn):** Primary kid buttons and cards use a solid fill or 1px `--border-card` line, `border-radius: var(--radius-pill)`, no bottom lip or shadow, `>= 56x56 px` touch targets, and shrink a little (`scale(0.97)`) on `:active`. Disabled buttons still fade to 55% and stay flat; picked chips keep their own fill or 2px jewel border in both looks.
 
 ## 2. Color Tokens (src/styles/tokens.css)
@@ -123,7 +123,7 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Pictures Open Things:** When a card has a photo, a title and one button, tapping the photo or title does the same as the button.
 - **Every Switch Goes Both Ways:** When a kid changes how something looks or reads (longer story, filter, paper), the way back is in the same place and easy to see.
 - **Say Why:** A search result, pick or suggestion shows a short reason a kid can understand, and the reason never names the story that is already open.
-- **Chrome Is Quieter Than Content:** The header, rail, sound and lock buttons never use the brightest color on the screen. Bright gold is reserved for the primary button.
+- **Chrome Is Quieter Than Content:** The header, rail, sound and lock buttons never use the brightest color on the screen. Bright gold is reserved for the primary button, the picked tab pill and progress rings.
 - **One Rex Per Screen:** At most one mascot per screen, only at moments that matter (empty states, celebrations, one teaching moment per story).
 
 ## 8. Tablet Layout Rules (1024x768 and Wider)
@@ -167,7 +167,7 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Slim Chrome:** The header stays at most 64px tall plus the status bar, so the content gets the space.
 - **One Home for Each Tool:** The Explore home holds only Discovery, search, shelves and stories. Small tools (like `Days Old`) live on their own page, never as a lone card on the home screen.
 - **Tools Get the Room:** On a drawing or tool page, the tool fills the space left on screen. No 3-line page heading above a canvas.
-- **Labels Fit on One Line:** Nav labels fit on one line in the 148px tablet rail and the phone bar. Use a short label (and keep the full name in `aria-label`). Icons in one row share the same weight and size.
+- **Labels Fit on One Line:** Nav labels fit on one line in the 148px tablet rail and the phone bar. Use a short label (and keep the full name in `aria-label`). Icons in one row share the same size; the picked tab shows a filled icon on its yellow pill and the others show bold icons.
 - **One Story Page:** Every way into a story (card, Today's Discovery, Picked for you, Surprise Me, search) opens the same story page with `I read it!`. Never a second, shorter reader.
 - **Stories on the First Screen:** On a phone, the first screen of Explore shows at least one full row of story cards above the bottom bar. Controls never push every story off the first screen: search and Surprise Me share one row, My favorites is a shelf chip right after All (last in the row until the first heart is saved), the results line hides when no search or filter is on, and shelf card photos are 16:9. At 390x844 the whole first card shows. At 360x740 its photo and title show. For a returning kid, one Picked for you row comes first, all of it shows, and the first card's photo starts above the bar. Nothing else goes above the stories: a greeting, count or tip belongs in My Trophies, never as a new card here. Tablets keep the full-width search, 5-up shelf grid, 3:2 photos and separate My favorites + Surprise Me row.
 - **Main Tools on the First Phone Screen:** The buttons a kid needs most on a screen (Undo, New page, Save) show without scrolling at 390x844, above the bottom bar. If space is short, the picture or page gets smaller, not the buttons. The next main step shows where the kid just finished (`I read it!` at the end of the quiz), never hidden under the bar.

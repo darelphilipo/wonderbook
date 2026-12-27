@@ -113,6 +113,10 @@
   --sound-brass-dark: #98a9dc;
   --sound-brass-lip: #5b6ca6;
 
+  /* Shared movement times (design/redesign PLAN.md). */
+  --move-fast: 120ms;
+  --move: 200ms;
+
   /* Shape, touch & type */
   --radius-xs: 4px;
   --radius-mark: 6px;

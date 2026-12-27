@@ -17,8 +17,8 @@
 - **Budget:** JS <=190 KB, CSS <=28 KB gzip; build rejects story body in JS
 
 ## Active Architecture & State Keys
-- **New look:** T-PREP1/2 + T-NEW1/1b/2/3 (palettes, bars, Lexend, flat pills/medallions); see `design/redesign/`.
-- **Styles:** Day pale blue/white + Space navy, flat pills, 0 edge, scale press; 56px; 0s reduced motion.
+- **New look:** T-PREP1/2 + T-NEW1/1b/2/3/4 (palettes, bars, Lexend, flat pills, yellow-pill tabs); see `design/redesign/`.
+- **Styles:** Day pale blue/white + Space navy, flat pills, 0 edge, scale press; 56px; tabs 64x34 phone / 68x44 rail yellow pill, 200ms grow, 0s reduced motion.
 - **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`; theme applied pre-render.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.

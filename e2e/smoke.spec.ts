@@ -80,13 +80,24 @@ test.describe('WonderBook app shell', () => {
       nav.getByRole('button', { name: copy.tabs.explore.label }),
     ).toHaveAttribute('aria-current', 'page');
 
-    // The active pill is a real tinted surface, never a transparent button.
-    const style = await active.evaluate((button) => {
-      const css = getComputedStyle(button);
-      return { background: css.backgroundColor, border: css.borderTopColor };
+    // The picked tab shows a real yellow pill with dark blue ink.
+    const activePill = active.locator('.tabbar__pill');
+    await expect(activePill).toHaveAttribute('data-weight', 'fill');
+    const style = await activePill.evaluate((pill) => {
+      const css = getComputedStyle(pill);
+      return { background: css.backgroundColor, color: css.color };
     });
-    expect(style.background).not.toBe('rgba(0, 0, 0, 0)');
-    expect(style.border).not.toBe('rgba(0, 0, 0, 0)');
+    expect(style.background).toBe(await computedToken(page, '--accent-gold'));
+    expect(style.color).toBe(await computedToken(page, '--ink-on-gold'));
+    for (const other of await page
+      .locator('.tabbar__button:not(.is-active) .tabbar__pill')
+      .all()) {
+      await expect(other).toHaveAttribute('data-weight', 'bold');
+      const background = await other.evaluate(
+        (pill) => getComputedStyle(pill).backgroundColor,
+      );
+      expect(background).toBe('rgba(0, 0, 0, 0)');
+    }
 
     // Tapping it again keeps the same single highlight and adds no history
     // entry, so Android Back still leaves the app in one press pair.

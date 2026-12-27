@@ -30,7 +30,7 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
             aria-current={isActive ? 'page' : undefined}
             onClick={() => onChange(tabId)}
           >
-            <TabIcon tab={tabId} />
+            <TabIcon tab={tabId} active={isActive} />
             <span className="tabbar__label">{tab.shortLabel}</span>
           </button>
         );
