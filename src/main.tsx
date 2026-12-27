@@ -22,6 +22,7 @@ import { onSavedChange, savedCopyStorage } from './storage/localStore';
 import { startActiveProfile } from './storage/profiles';
 import { loadPreferences } from './storage/preferences';
 import { applyTheme } from './content/themes';
+import { matchSystemBars } from './platform/systemBars';
 import {
   notebookCopyPages,
   onNotebookPageChange,
@@ -53,7 +54,9 @@ function renderApp(): void {
   startActiveProfile();
   // T10b-2: paint the saved theme before the first React render, so Kid Mode
   // never flashes parchment before Space has a chance to load.
-  applyTheme(loadPreferences().theme);
+  const savedTheme = loadPreferences().theme;
+  applyTheme(savedTheme);
+  void matchSystemBars(savedTheme);
   createRoot(rootElement).render(
     <ErrorBoundary variant="app">
       <App />

@@ -62,6 +62,7 @@ import {
   markLevelCelebrated,
 } from './storage/levels';
 import { applyTheme, type ThemeId } from './content/themes';
+import { matchSystemBars } from './platform/systemBars';
 import {
   DEFAULT_PREFERENCES,
   applyTextSize,
@@ -556,6 +557,7 @@ export default function App() {
   // T10b-2: a theme picked in My Trophies repaints the whole app at once.
   useEffect(() => {
     applyTheme(preferences.theme);
+    void matchSystemBars(preferences.theme);
   }, [preferences.theme]);
 
   const changeTheme = useCallback(

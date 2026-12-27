@@ -905,4 +905,169 @@ test.describe('WonderBook themes (T10b)', () => {
     await expect.poll(() => stampDifference(page)).toBeGreaterThan(12);
     expect(await canvasSignature(page)).toBe(storybookPaint);
   });
+
+  test('Android system bar icons match Day and Space looks', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      type NativeCall = {
+        plugin: string;
+        method: string;
+        options: unknown;
+      };
+      const calls: NativeCall[] = [];
+      (
+        window as unknown as { __systemBarCalls: NativeCall[] }
+      ).__systemBarCalls = calls;
+      (
+        window as unknown as { androidBridge: { postMessage: () => void } }
+      ).androidBridge = { postMessage() {} };
+      (window as unknown as { Capacitor: unknown }).Capacitor = {
+        PluginHeaders: [
+          {
+            name: 'SystemBars',
+            methods: [{ name: 'setStyle', rtype: 'promise' }],
+          },
+          { name: 'App', methods: [{ name: 'addListener', rtype: 'promise' }] },
+        ],
+        nativePromise: (plugin: string, method: string, options: unknown) => {
+          calls.push({ plugin, method, options });
+          return Promise.resolve('callback-id');
+        },
+      };
+    });
+
+    const styles = () =>
+      page.evaluate(() =>
+        (
+          window as unknown as {
+            __systemBarCalls: Array<{ plugin: string; options: unknown }>;
+          }
+        ).__systemBarCalls
+          .filter((call) => call.plugin === 'SystemBars')
+          .map((call) => call.options),
+      );
+    const clearCalls = () =>
+      page.evaluate(() => {
+        (
+          window as unknown as { __systemBarCalls: Array<unknown> }
+        ).__systemBarCalls.length = 0;
+      });
+    const dayStyles = [
+      { bar: 'StatusBar', style: 'DARK' },
+      { bar: 'NavigationBar', style: 'LIGHT' },
+    ];
+    const spaceStyles = [
+      { bar: 'StatusBar', style: 'DARK' },
+      { bar: 'NavigationBar', style: 'DARK' },
+    ];
+
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect
+      .poll(async () => (await styles()).length)
+      .toBeGreaterThanOrEqual(2);
+    expect((await styles()).slice(0, 2)).toEqual(dayStyles);
+
+    // Picking Space turns the navigation bar icons light with the bottom bar.
+    await goToTrophies(page);
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible();
+    await clearCalls();
+    await panel.locator('[data-theme-option="space"]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await expect.poll(async () => (await styles()).length).toBe(2);
+    expect(await styles()).toEqual(spaceStyles);
+
+    // Coming back to the screen re-applies the current look.
+    await clearCalls();
+    await page.evaluate(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expect.poll(async () => (await styles()).length).toBe(2);
+    expect(await styles()).toEqual(spaceStyles);
+
+    // A cold start in Space sets the same two styles from the boot call.
+    await page.goBack();
+    await expect(panel).toBeHidden();
+    await reloadSettled(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await expect
+      .poll(async () => (await styles()).length)
+      .toBeGreaterThanOrEqual(2);
+    expect((await styles()).slice(0, 2)).toEqual(spaceStyles);
+  });
+
+  test('web sends no Android system bar styles', async ({ page }) => {
+    await page.addInitScript(() => {
+      const calls: unknown[] = [];
+      (
+        window as unknown as { __systemBarCalls: unknown[] }
+      ).__systemBarCalls = calls;
+      (window as unknown as { Capacitor: unknown }).Capacitor = {
+        PluginHeaders: [
+          {
+            name: 'SystemBars',
+            methods: [{ name: 'setStyle', rtype: 'promise' }],
+          },
+        ],
+        nativePromise: (plugin: string, method: string, options: unknown) => {
+          calls.push({ plugin, method, options });
+          return Promise.resolve();
+        },
+      };
+    });
+
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await page.evaluate(async (modulePath) => {
+      const mod = await import(modulePath);
+      await mod.matchSystemBars('storybook');
+      await mod.matchSystemBars('space');
+    }, '/src/platform/systemBars.ts');
+    expect(
+      await page.evaluate(
+        () =>
+          (
+            window as unknown as { __systemBarCalls: unknown[] }
+          ).__systemBarCalls,
+      ),
+    ).toEqual([]);
+  });
+
+  test('Android system bar errors never break boot or a theme change', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const calls: unknown[] = [];
+      (
+        window as unknown as { __systemBarCalls: unknown[] }
+      ).__systemBarCalls = calls;
+      (
+        window as unknown as { androidBridge: { postMessage: () => void } }
+      ).androidBridge = { postMessage() {} };
+      (window as unknown as { Capacitor: unknown }).Capacitor = {
+        PluginHeaders: [
+          {
+            name: 'SystemBars',
+            methods: [{ name: 'setStyle', rtype: 'promise' }],
+          },
+          { name: 'App', methods: [{ name: 'addListener', rtype: 'promise' }] },
+        ],
+        nativePromise: (plugin: string, method: string, options: unknown) => {
+          calls.push({ plugin, method, options });
+          return Promise.reject(new Error('system bars unavailable'));
+        },
+      };
+    });
+
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    const resolved = await page.evaluate(async (modulePath) => {
+      const mod = await import(modulePath);
+      await mod.matchSystemBars('space');
+      return true;
+    }, '/src/platform/systemBars.ts');
+    expect(resolved).toBe(true);
+  });
 });
