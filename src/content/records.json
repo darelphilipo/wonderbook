@@ -127,6 +127,22 @@
         {"story": "chicxulub-asteroid", "what": "The buried Chicxulub crater", "value": "About 1 km", "amount": 1000, "from": "It is buried about 1 kilometer deep"},
         {"story": "narwhal", "what": "A narwhal diving for food", "value": "At least 800 m", "amount": 800, "from": "A narwhal can dive at least 800 meters down to hunt"}
       ]
+    },
+    {
+      "id": "inventions",
+      "title": "10 Inventions, Oldest First",
+      "records": [
+        {"story": "clocks", "what": "Mechanical clocks in Europe", "value": "Around 1300 (726 years ago)", "amount": 726, "from": "In Europe, the first mechanical clocks appeared around 1300"},
+        {"story": "printing-press", "what": "Gutenberg's printing press", "value": "Around 1440 (586 years ago)", "amount": 586, "from": "Around 1440, a German metal worker named Johannes Gutenberg built a better press"},
+        {"story": "telescopes", "what": "The first telescope", "value": "1608 (418 years ago)", "amount": 418, "from": "The first telescope was invented in the Netherlands in 1608"},
+        {"story": "bicycles", "what": "The first wooden bike with no pedals", "value": "1817 (209 years ago)", "amount": 209, "from": "In 1817, Karl von Drais made a wooden bike with no pedals"},
+        {"story": "braille", "what": "The six-dot braille cell", "value": "1824 (202 years ago)", "amount": 202, "from": "In 1824, when he was 15, he made the six-dot cell"},
+        {"story": "elevators", "what": "The safety brake for elevators", "value": "1852 (174 years ago)", "amount": 174, "from": "Elisha Otis made elevators much safer in 1852"},
+        {"story": "earmuffs", "what": "Thermal earmuffs", "value": "1873 (153 years ago)", "amount": 153, "from": "Thermal earmuffs were invented by Chester Greenwood of Farmington, Maine, in 1873"},
+        {"story": "wind-turbines", "what": "The first wind turbine that made electricity", "value": "1883 (143 years ago)", "amount": 143, "from": "The first wind turbine that made electricity was shown in 1883"},
+        {"story": "wright-flyer", "what": "The Wright brothers' first plane", "value": "1903 (123 years ago)", "amount": 123, "from": "On December 17, 1903, their plane took off in North Carolina"},
+        {"story": "zippers", "what": "The modern zipper", "value": "1913 (113 years ago)", "amount": 113, "from": "In 1913, Gideon Sundback made a better design with many teeth"}
+      ]
     }
   ]
 }
