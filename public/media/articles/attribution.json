@@ -4723,5 +4723,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Silly_putty_dripping.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/slinky.webp",
+    "article": "slinky",
+    "title": "2006-02-04 Metal spiral.jpg",
+    "author": "Roger McLassus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2006-02-04_Metal_spiral.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/slinky-2.webp",
+    "article": "slinky",
+    "title": "It is a Wonderful Wonderful Toy (5113040257).jpg",
+    "author": "cogdogblog",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:It_is_a_Wonderful_Wonderful_Toy_(5113040257).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/slinky-3.webp",
+    "article": "slinky",
+    "title": "Silver Slinky Toy.jpg",
+    "author": "Gotfryd, Bernard, photographer",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Silver_Slinky_Toy.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

@@ -4204,6 +4204,32 @@
         "colors",
         "spacecraft"
       ]
+    },
+    {
+      "id": "slinky",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Slinky",
+      "en_wiki": "Slinky",
+      "simple_wiki": "Slinky",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "metal spring toy stairs",
+      "has_existing_photo": false,
+      "related_ids": [
+        "sticky-notes",
+        "silly-putty",
+        "astronaut-life"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Richard James's accidental walking spring, how a helical spring stores and releases energy to walk down stairs, Betty James naming it and keeping it affordable, the 1945 Gimbels store demo and how kids and scientists have used it. No company finances, divorces or religious details.",
+      "tags": [
+        "inventions",
+        "gravity",
+        "spacecraft"
+      ]
     }
   ],
   "planned_expansion_packs": [

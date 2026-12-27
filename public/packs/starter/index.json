@@ -4330,6 +4330,35 @@
         "stretch",
         "apollo"
       ]
+    },
+    {
+      "id": "slinky",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Slinky",
+      "hook": "How does a metal spring walk down stairs by itself?",
+      "photoAlt": "A shining silver metal spring curves up into an arch on white",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "sticky-notes",
+        "silly-putty",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "gravity",
+        "spacecraft"
+      ],
+      "search_words": [
+        "slinky",
+        "spring toy",
+        "walking spring",
+        "metal spring",
+        "coil toy",
+        "slinky dog",
+        "betty james",
+        "richard james"
+      ]
     }
   ]
 }

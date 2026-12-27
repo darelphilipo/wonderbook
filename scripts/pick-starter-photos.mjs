@@ -2466,6 +2466,18 @@ export const EXTRA_PICKS = {
       caption: 'Silly Putty slowly flows like a thick liquid',
     },
   ],
+  slinky: [
+    {
+      fileTitle: 'It is a Wonderful Wonderful Toy (5113040257).jpg',
+      alt: 'A silver metal Slinky hangs stretched downward against a pale wall and blue trim',
+      caption: 'A stretched Slinky hangs with its shadow behind it',
+    },
+    {
+      fileTitle: 'Silver Slinky Toy.jpg',
+      alt: 'A silver metal Slinky arches beside its purple Original Slinky box',
+      caption: 'An original Slinky arch beside its purple box',
+    },
+  ],
 };
 
 /**
