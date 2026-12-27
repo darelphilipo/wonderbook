@@ -5922,5 +5922,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Leip%C3%A4juusto_cheese_with_cloudberry_jam.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-nepal.webp",
+    "article": "kids-life-nepal",
+    "title": "Plateful of Momo in Nepal.jpg",
+    "author": "Ritesh Man Tamrakar",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plateful_of_Momo_in_Nepal.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-nepal-2.webp",
+    "article": "kids-life-nepal",
+    "title": "Nepali dal-bhat-tarkari.jpg",
+    "author": "Subhashish Panigrahi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-nepal-3.webp",
+    "article": "kids-life-nepal",
+    "title": "Sel Roti.jpg",
+    "author": "Swapnil Acharya",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sel_Roti.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-philippines.webp",
+    "article": "kids-life-philippines",
+    "title": "Pansit canton.jpg",
+    "author": "dbgg1979",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pansit_canton.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-philippines-2.webp",
+    "article": "kids-life-philippines",
+    "title": "All-In-One Filipino Merienda.jpg",
+    "author": "DeinnahB",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:All-In-One_Filipino_Merienda.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-philippines-3.webp",
+    "article": "kids-life-philippines",
+    "title": "Adobong Sitaw and garlic 01.jpg",
+    "author": "FBenjr123",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adobong_Sitaw_and_garlic_01.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ethiopia.webp",
+    "article": "kids-life-ethiopia",
+    "title": "Injera with eight kinds of stew.jpg",
+    "author": "Artem.G",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Injera_with_eight_kinds_of_stew.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ethiopia-2.webp",
+    "article": "kids-life-ethiopia",
+    "title": "Ethiopian wat.jpg",
+    "author": "stu_spivack",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ethiopian_wat.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ethiopia-3.webp",
+    "article": "kids-life-ethiopia",
+    "title": "Gomen besiga.jpg",
+    "author": "Traininteriorguy",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gomen_besiga.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

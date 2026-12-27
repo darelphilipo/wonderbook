@@ -123,6 +123,9 @@ const PREFERRED_FILES = {
   'kids-life-vietnam': 'Vietnamese family daily meal.jpg',
   'kids-life-argentina': 'Empanadas argentinas de carne cortada a cuchillo y al horno.jpg',
   'kids-life-finland': 'Lohikeitto.jpg',
+  'kids-life-nepal': 'Plateful of Momo in Nepal.jpg',
+  'kids-life-philippines': 'Pansit canton.jpg',
+  'kids-life-ethiopia': 'Injera with eight kinds of stew.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -1030,6 +1033,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Leipäjuusto cheese with cloudberry jam.jpg',
       alt: 'A round cheese with toasted brown spots sits on a dark plate with orange jam',
       caption: 'Cloudberry jam with bread cheese',
+    },
+  ],
+  'kids-life-nepal': [
+    {
+      fileTitle: 'Nepali dal-bhat-tarkari.jpg',
+      alt: 'A brass plate holds rice, lentil soup, vegetable curry, greens and yogurt',
+      caption: 'A dal bhat tarkari meal',
+    },
+    {
+      fileTitle: 'Sel Roti.jpg',
+      alt: 'Golden ring-shaped rice breads are stacked on a metal plate',
+      caption: 'Sel roti rings stacked on a plate',
+    },
+  ],
+  'kids-life-philippines': [
+    {
+      fileTitle: 'All-In-One Filipino Merienda.jpg',
+      alt: 'A banana leaf holds an assortment of Filipino rice cakes and fried snacks with a cup of sweet coconut dessert',
+      caption: 'A spread of Filipino merienda treats',
+    },
+    {
+      fileTitle: 'Adobong Sitaw and garlic 01.jpg',
+      alt: 'A plate of green beans cooked in adobo sauce with garlic',
+      caption: 'Adobong sitaw, a green bean adobo',
+    },
+  ],
+  'kids-life-ethiopia': [
+    {
+      fileTitle: 'Ethiopian wat.jpg',
+      alt: 'A bowl of red Ethiopian stew with a boiled egg on top sits on injera',
+      caption: 'A bowl of spicy wat with a boiled egg',
+    },
+    {
+      fileTitle: 'Gomen besiga.jpg',
+      alt: 'Chopped greens and pieces of meat with carrots and onions fill a platter ringed by rolled injera',
+      caption: 'Gomen besiga, a greens and beef dish with injera',
     },
   ],
   'kids-life-new-zealand': [

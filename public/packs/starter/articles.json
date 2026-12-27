@@ -21839,6 +21839,369 @@
           "caption": "Cloudberry jam with bread cheese"
         }
       ]
+    },
+    {
+      "id": "kids-life-nepal",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Nepal",
+      "hook": "How do kids learn and eat in the Himalayan country of Nepal?",
+      "habitat": "A landlocked country in South Asia between India and China",
+      "photoAlt": "A plate of steamed momo dumplings beside a small cup of orange dipping sauce",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A Himalayan country",
+        "If you were a kid in Nepal",
+        "Food and festivals"
+      ],
+      "body": "Nepal sits in South Asia between India and China. It has no coast. The Himalayas cover much of the land. Eight of the ten tallest mountains in the world are in Nepal. Mount Everest is one of them. The capital is Kathmandu. People speak Nepali there.\n\nIf you were a kid in Nepal, you would start school at age five. Grades one to eight are primary school. Grades nine to twelve are high school. You would learn Nepali and more. After school, you could play football. Volleyball is the national game.\n\nFamilies often eat dal bhat tarkari. It is lentil soup, rice and a curry. Momo are steamed dumplings with meat or greens. Sel roti is a sweet rice bread ring for Tihar. Dashain is the longest festival. It comes in fall. Families enjoy music, dance and good food.",
+      "scholarBody": "Nepal is a landlocked country in South Asia. It shares borders with China to the north and India to the south, east and west. The lowland Terai region lies in the south, while the high Himalayas rise across the north. Eight of the world's ten tallest mountain peaks are in Nepal. Mount Everest sits on the border with China. The capital city is Kathmandu, which lies in a valley in the center of the country. Nepali is the official language. According to the 2021 census, 124 languages are spoken in Nepal. Most people are Hindu, and Buddhism also has deep roots here.\n\nEducation in Nepal has changed a lot. The first formal school opened in 1854 for elite families only. After democracy began in 1951, schools opened to more children. As of 2010, Nepal had about 49,000 schools and 301,000 teachers. Young students usually start grade one at age five. Primary education runs from grade one through grade eight, and secondary school runs from grade nine through grade twelve. Students take the Basic Level Examination in grade eight. Some children in remote villages still cannot go to school past primary level.\n\nNepali food changes from region to region. Dal bhat tarkari is a common meal eaten twice a day by many families. It includes lentil soup, rice or another grain, and cooked vegetables. In the hills, people also eat maize, millet, buckwheat and potatoes. Momo are steamed dumplings that have become very popular across the country. Sel roti is a sweet, ring-shaped rice bread often made for Tihar. At Dashain, families gather for music, dance and special meals. Football is the most popular sport, while volleyball is the national game.",
+      "facts": [
+        "Nepal is home to 125 distinct ethnic groups and 124 different languages.",
+        "Nepal has seven provinces, and each one has 8 to 14 districts.",
+        "In 2008, Nepal became a republic and ended its Hindu monarchy."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Kathmandu"
+        },
+        {
+          "label": "Official language",
+          "value": "Nepali"
+        },
+        {
+          "label": "Tall peak",
+          "value": "Mount Everest"
+        },
+        {
+          "label": "National sport",
+          "value": "Volleyball"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Momo",
+          "meaning": "Momo are soft dumplings filled with meat or vegetables and cooked with steam."
+        },
+        {
+          "word": "Sel roti",
+          "meaning": "Sel roti is a sweet ring of fried rice bread that families make for festivals."
+        },
+        {
+          "word": "Dashain",
+          "meaning": "Dashain is the longest festival in Nepal, held in early autumn."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which mountain sits on the border between Nepal and China?",
+          "choices": [
+            "Mount Everest",
+            "Mount Fuji",
+            "Mount Etna"
+          ],
+          "answer": 0,
+          "because": "The peak stands in the Himalayas, where eight of the world's ten tallest mountains lie."
+        },
+        {
+          "prompt": "What is the national game of Nepal?",
+          "choices": [
+            "Cricket",
+            "Volleyball",
+            "Football"
+          ],
+          "answer": 1,
+          "because": "The government declared volleyball the national game because people play it in all 75 districts."
+        },
+        {
+          "prompt": "Which festival is the longest and most important in Nepal?",
+          "choices": [
+            "Tihar",
+            "Holi",
+            "Dashain"
+          ],
+          "answer": 2,
+          "because": "It falls in late September or October, right after the monsoon season ends."
+        }
+      ],
+      "size_it_up": "Eight of the ten tallest mountains in the world stand in Nepal, including Mount Everest.",
+      "weird_but_true": "Nepal has 36 public holidays every year, giving it more than any other country.",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-china",
+        "mount-everest",
+        "kids-life-japan"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming",
+        "volcanoes-and-mountains"
+      ],
+      "search_words": [
+        "nepal",
+        "kathmandu",
+        "himalayas",
+        "momo",
+        "everest",
+        "nepali",
+        "dashain"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-nepal-2.webp",
+          "alt": "A brass plate holds rice, lentil soup, vegetable curry, greens and yogurt",
+          "caption": "A dal bhat tarkari meal"
+        },
+        {
+          "file": "kids-life-nepal-3.webp",
+          "alt": "Golden ring-shaped rice breads are stacked on a metal plate",
+          "caption": "Sel roti rings stacked on a plate"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-philippines",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in the Philippines",
+      "hook": "How do kids learn and eat in the Philippines?",
+      "habitat": "An island country in Southeast Asia in the Pacific Ocean",
+      "photoAlt": "A plate of stir-fried pancit canton noodles with cabbage, carrots and sliced meat",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "An island country",
+        "If you were a kid in the Philippines",
+        "Food and fiestas"
+      ],
+      "body": "The Philippines is an island country. It is in Southeast Asia. It has 7,641 islands. They form three groups: Luzon, Visayas and Mindanao. The capital, Manila, is on Luzon. Filipino and English are the official languages. Filipino is based on Tagalog. The weather is hot and humid.\n\nIf you were a kid in the Philippines, you would start school in kindergarten. Elementary school covers grades 1 to 6. Junior high covers grades 7 to 10. Senior high covers grades 11 and 12. You would learn in Filipino and English. The national government pays for public schools.\n\nFamilies eat rice with almost every meal. Adobo is meat cooked in vinegar and soy sauce. Sinigang is a sour soup. Pancit is a noodle dish, and lumpia are spring rolls. Some families eat with their hands. This is called kamayan. Towns hold a fiesta each year with parades and feasts. Many serve a whole roasted pig called lechon.",
+      "scholarBody": "The Philippines is an archipelago, or chain of islands, in Southeast Asia. Its 7,641 islands lie in the Pacific Ocean and cover about 300,000 square kilometers of land. The islands form three groups: Luzon, the Visayas and Mindanao. Manila, the capital, is on Luzon. Filipino and English are the official languages, and Filipino is based on Tagalog. The climate is hot and humid, averaging about 26.5 degrees Celsius. Filipinos name three seasons: a hot dry season from March to May, a rainy season from June to November, and a cooler season from December to February. The mountains include active volcanoes such as Mount Mayon.\n\nBasic education is compulsory and follows the K to 12 program. Kindergarten comes first, then elementary school for grades 1 to 6, junior high for grades 7 to 10, and senior high for grades 11 and 12. Public schools are funded by the national government. In the 2022 to 2023 school year, more than 28 million students were enrolled. Still, 1.6 million children aged 5 to 17 were out of school in 2023. Some children learn through the Alternative Learning System. In the south, many families are Muslim, and some students learn Arabic as a second language.\n\nFilipino food blends Malay, Chinese, Spanish and American influences. Rice is the staple and is served at almost every meal. Adobo is meat or vegetables stewed in vinegar and soy sauce. Sinigang is a sour soup made with tamarind, while pancit are noodles brought by Chinese traders. Lumpia are spring rolls, and lechon is a whole roasted pig served at celebrations. Families often use spoons and forks, but on special trips they eat with their hands, called kamayan. A feast laid out on banana leaves is called a boodle fight. Each town holds a yearly fiesta with parades, fireworks, music and shared meals. For merienda, an afternoon snack, kids may eat rice cakes or pastries.",
+      "facts": [
+        "The highest mountain in the Philippines is Mount Apo on Mindanao, at 2,954 meters.",
+        "Spain ruled the islands from 1565 to 1898, and the country became independent in 1946.",
+        "About 92 percent of people in the Philippines are Christian, and most are Roman Catholic."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Manila"
+        },
+        {
+          "label": "Official languages",
+          "value": "Filipino and English"
+        },
+        {
+          "label": "Number of islands",
+          "value": "7,641"
+        },
+        {
+          "label": "Highest mountain",
+          "value": "Mount Apo"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Adobo",
+          "meaning": "Adobo is a Filipino dish of meat or vegetables cooked in vinegar and soy sauce."
+        },
+        {
+          "word": "Fiesta",
+          "meaning": "A fiesta is a town festival held each year with parades, music, food and church services."
+        },
+        {
+          "word": "Kamayan",
+          "meaning": "Kamayan is the Filipino custom of eating a meal with your hands."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which language is based mainly on Tagalog?",
+          "choices": [
+            "Filipino",
+            "Cebuano",
+            "Ilocano"
+          ],
+          "answer": 0,
+          "because": "It is one of two official languages and is used alongside English in schools and government."
+        },
+        {
+          "prompt": "Which dish is a whole roasted pig served at celebrations?",
+          "choices": [
+            "Pancit",
+            "Lechon",
+            "Lumpia"
+          ],
+          "answer": 1,
+          "because": "Families often make it the centerpiece of a feast and serve it with a sauce made from the pig liver."
+        },
+        {
+          "prompt": "What is the name for eating a meal with your hands?",
+          "choices": [
+            "Fiesta",
+            "Merienda",
+            "Kamayan"
+          ],
+          "answer": 2,
+          "because": "At a boodle fight, rice and dishes are spread on banana leaves and everyone picks up bites."
+        }
+      ],
+      "size_it_up": "The Philippines gets about 19 typhoons a year, more than one for every month.",
+      "weird_but_true": "Taal Volcano is an island in a lake, and that lake sits inside a huge old crater.",
+      "related_ids": [
+        "kids-life-indonesia",
+        "kids-life-vietnam",
+        "volcanoes",
+        "earthquakes"
+      ],
+      "tags": [
+        "islands",
+        "food",
+        "cities",
+        "weather"
+      ],
+      "search_words": [
+        "philippines",
+        "manila",
+        "filipino",
+        "adobo",
+        "fiesta",
+        "lumpia",
+        "pancit",
+        "tagalog"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-philippines-2.webp",
+          "alt": "A banana leaf holds an assortment of Filipino rice cakes and fried snacks with a cup of sweet coconut dessert",
+          "caption": "A spread of Filipino merienda treats"
+        },
+        {
+          "file": "kids-life-philippines-3.webp",
+          "alt": "A plate of green beans cooked in adobo sauce with garlic",
+          "caption": "Adobong sitaw, a green bean adobo"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-ethiopia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ethiopia",
+      "hook": "How do kids learn, eat and celebrate in Ethiopia?",
+      "habitat": "A landlocked country in Africa with highlands and a long history",
+      "photoAlt": "A round platter of injera with small bowls of colorful Ethiopian stews",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A landlocked country",
+        "If you were a kid in Ethiopia",
+        "Food, coffee and festivals"
+      ],
+      "body": "Ethiopia is a landlocked country in Africa. More than 80 ethnic groups live there. The Oromo and Amhara are the largest groups. Most people speak Amharic or Oromo.\n\nIf you were a kid in Ethiopia, you would start primary school at age 7. Grades 1 to 4 are the first cycle. Grades 5 to 8 are the second cycle. High school has grades 9 to 12. You might learn in a local language first. Later, you would learn in English. Some kids take flexible classes if they cannot go to school.\n\nFamilies eat injera. It is a big flatbread made from teff. They tear off pieces and scoop up stews called wat. After meals, families make coffee. They serve it with popcorn. Many kids play football. It is the most popular sport. During Meskel, some families make gomen kitfo. It is a greens dish with spices.",
+      "scholarBody": "Ethiopia is a landlocked country in the Horn of Africa. It lost its Red Sea ports when Eritrea became independent in 1993. More than 80 ethnic groups live there. The Oromo, Amhara, Somali and Tigrayan peoples make up more than three-quarters of the people. Most people speak a Semitic or Cushitic language. Others speak Nilo-Saharan languages. Amharic is the official working language of the federal government. English is the language of instruction in secondary schools. Italy occupied Ethiopia from 1936 to 1941.\n\nSome children attend preschool classes from ages 4 to 6. Primary school has two cycles. Grades 1 to 4 are for children aged 7 to 10. Grades 5 to 8 are for children aged 11 to 14. Secondary school also has two cycles. Grades 9 and 10 are for ages 15 and 16. Grades 11 and 12 are for ages 17 and 18. Students take national exams at the end of grades 10 and 12. Primary schools enrolled over 90 percent of 7-year-olds, but only about half complete both primary cycles. Alternative Basic Education offers flexible classes for children not in regular school. In rural areas, attendance is lower because schools are scarce and children may work instead.\n\nEthiopian meals center on injera, a sourdough flatbread made from fermented teff flour. Families place stews called wat on top of the injera. They eat with their right hands and use pieces of bread to scoop up bites. Doro wot is the national dish, a spicy chicken stew with boiled eggs. Berbere spice gives many dishes their heat. On fasting days, many Orthodox Christians eat no meat or dairy, so many dishes are vegan. After a meal comes a coffee ceremony. A host roasts coffee beans and boils them in a clay pot called a jebena. The host serves three rounds in small cups, with popcorn or toasted barley on the side.",
+      "facts": [
+        "Ethiopia is the most populous landlocked country in the world, and Eritrea became independent in 1993.",
+        "Doro wot is the national dish of Ethiopia, a spicy chicken stew with boiled eggs.",
+        "Many Ethiopian Orthodox Christians fast on Wednesdays and Fridays and during Lent, so many dishes are vegan."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Continent",
+          "value": "Africa"
+        },
+        {
+          "label": "Official working language",
+          "value": "Amharic"
+        },
+        {
+          "label": "National dish",
+          "value": "Doro wot"
+        },
+        {
+          "label": "Most popular sport",
+          "value": "Football"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Injera",
+          "meaning": "Injera is a large flatbread made from teff flour and used to scoop up stews."
+        },
+        {
+          "word": "Wat",
+          "meaning": "Wat is a thick Ethiopian stew served on top of injera."
+        },
+        {
+          "word": "Meskel",
+          "meaning": "Meskel is an Ethiopian holiday that marks the discovery of the True Cross."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which flatbread is made from teff and served with Ethiopian stews?",
+          "choices": [
+            "Injera",
+            "Naan",
+            "Pita"
+          ],
+          "answer": 0,
+          "because": "Families tear pieces of the flatbread and use them to scoop up bites of wat."
+        },
+        {
+          "prompt": "Which sport is the most popular in Ethiopia?",
+          "choices": [
+            "Swimming",
+            "Football",
+            "Tennis"
+          ],
+          "answer": 1,
+          "because": "The national team is supported by a large part of the population, and track and field wins many medals."
+        },
+        {
+          "prompt": "Which drink is roasted and served in small cups after meals?",
+          "choices": [
+            "Tea",
+            "Milk",
+            "Coffee"
+          ],
+          "answer": 2,
+          "because": "A host boils the beans in a clay pot called a jebena, and a ceremony has three rounds."
+        }
+      ],
+      "size_it_up": "A round injera flatbread is 50 centimeters across, about as wide as a school desk.",
+      "weird_but_true": "The Ethiopian alphabet has 26 base characters, and each one has seven vowel forms.",
+      "related_ids": [
+        "kids-life-kenya",
+        "kids-life-egypt",
+        "kids-life-morocco",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "ethiopia",
+        "injera",
+        "amharic",
+        "oromo",
+        "coffee",
+        "teff",
+        "meskel"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-ethiopia-2.webp",
+          "alt": "A bowl of red Ethiopian stew with a boiled egg on top sits on injera",
+          "caption": "A bowl of spicy wat with a boiled egg"
+        },
+        {
+          "file": "kids-life-ethiopia-3.webp",
+          "alt": "Chopped greens and pieces of meat with carrots and onions fill a platter ringed by rolled injera",
+          "caption": "Gomen besiga, a greens and beef dish with injera"
+        }
+      ]
     }
   ]
 }

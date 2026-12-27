@@ -5434,6 +5434,96 @@
         "ice hockey",
         "lapland"
       ]
+    },
+    {
+      "id": "kids-life-nepal",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Nepal",
+      "hook": "How do kids learn and eat in the Himalayan country of Nepal?",
+      "photoAlt": "A plate of steamed momo dumplings beside a small cup of orange dipping sauce",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-china",
+        "mount-everest",
+        "kids-life-japan"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming",
+        "volcanoes-and-mountains"
+      ],
+      "search_words": [
+        "nepal",
+        "kathmandu",
+        "himalayas",
+        "momo",
+        "everest",
+        "nepali",
+        "dashain"
+      ]
+    },
+    {
+      "id": "kids-life-philippines",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in the Philippines",
+      "hook": "How do kids learn and eat in the Philippines?",
+      "photoAlt": "A plate of stir-fried pancit canton noodles with cabbage, carrots and sliced meat",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-indonesia",
+        "kids-life-vietnam",
+        "volcanoes",
+        "earthquakes"
+      ],
+      "tags": [
+        "islands",
+        "food",
+        "cities",
+        "weather"
+      ],
+      "search_words": [
+        "philippines",
+        "manila",
+        "filipino",
+        "adobo",
+        "fiesta",
+        "lumpia",
+        "pancit",
+        "tagalog"
+      ]
+    },
+    {
+      "id": "kids-life-ethiopia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ethiopia",
+      "hook": "How do kids learn, eat and celebrate in Ethiopia?",
+      "photoAlt": "A round platter of injera with small bowls of colorful Ethiopian stews",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-kenya",
+        "kids-life-egypt",
+        "kids-life-morocco",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "ethiopia",
+        "injera",
+        "amharic",
+        "oromo",
+        "coffee",
+        "teff",
+        "meskel"
+      ]
     }
   ]
 }

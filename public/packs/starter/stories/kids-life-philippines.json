@@ -1,0 +1,93 @@
+{
+  "habitat": "An island country in Southeast Asia in the Pacific Ocean",
+  "chunk_headings": [
+    "An island country",
+    "If you were a kid in the Philippines",
+    "Food and fiestas"
+  ],
+  "body": "The Philippines is an island country. It is in Southeast Asia. It has 7,641 islands. They form three groups: Luzon, Visayas and Mindanao. The capital, Manila, is on Luzon. Filipino and English are the official languages. Filipino is based on Tagalog. The weather is hot and humid.\n\nIf you were a kid in the Philippines, you would start school in kindergarten. Elementary school covers grades 1 to 6. Junior high covers grades 7 to 10. Senior high covers grades 11 and 12. You would learn in Filipino and English. The national government pays for public schools.\n\nFamilies eat rice with almost every meal. Adobo is meat cooked in vinegar and soy sauce. Sinigang is a sour soup. Pancit is a noodle dish, and lumpia are spring rolls. Some families eat with their hands. This is called kamayan. Towns hold a fiesta each year with parades and feasts. Many serve a whole roasted pig called lechon.",
+  "scholarBody": "The Philippines is an archipelago, or chain of islands, in Southeast Asia. Its 7,641 islands lie in the Pacific Ocean and cover about 300,000 square kilometers of land. The islands form three groups: Luzon, the Visayas and Mindanao. Manila, the capital, is on Luzon. Filipino and English are the official languages, and Filipino is based on Tagalog. The climate is hot and humid, averaging about 26.5 degrees Celsius. Filipinos name three seasons: a hot dry season from March to May, a rainy season from June to November, and a cooler season from December to February. The mountains include active volcanoes such as Mount Mayon.\n\nBasic education is compulsory and follows the K to 12 program. Kindergarten comes first, then elementary school for grades 1 to 6, junior high for grades 7 to 10, and senior high for grades 11 and 12. Public schools are funded by the national government. In the 2022 to 2023 school year, more than 28 million students were enrolled. Still, 1.6 million children aged 5 to 17 were out of school in 2023. Some children learn through the Alternative Learning System. In the south, many families are Muslim, and some students learn Arabic as a second language.\n\nFilipino food blends Malay, Chinese, Spanish and American influences. Rice is the staple and is served at almost every meal. Adobo is meat or vegetables stewed in vinegar and soy sauce. Sinigang is a sour soup made with tamarind, while pancit are noodles brought by Chinese traders. Lumpia are spring rolls, and lechon is a whole roasted pig served at celebrations. Families often use spoons and forks, but on special trips they eat with their hands, called kamayan. A feast laid out on banana leaves is called a boodle fight. Each town holds a yearly fiesta with parades, fireworks, music and shared meals. For merienda, an afternoon snack, kids may eat rice cakes or pastries.",
+  "facts": [
+    "The highest mountain in the Philippines is Mount Apo on Mindanao, at 2,954 meters.",
+    "Spain ruled the islands from 1565 to 1898, and the country became independent in 1946.",
+    "About 92 percent of people in the Philippines are Christian, and most are Roman Catholic."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Manila"
+    },
+    {
+      "label": "Official languages",
+      "value": "Filipino and English"
+    },
+    {
+      "label": "Number of islands",
+      "value": "7,641"
+    },
+    {
+      "label": "Highest mountain",
+      "value": "Mount Apo"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Adobo",
+      "meaning": "Adobo is a Filipino dish of meat or vegetables cooked in vinegar and soy sauce."
+    },
+    {
+      "word": "Fiesta",
+      "meaning": "A fiesta is a town festival held each year with parades, music, food and church services."
+    },
+    {
+      "word": "Kamayan",
+      "meaning": "Kamayan is the Filipino custom of eating a meal with your hands."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which language is based mainly on Tagalog?",
+      "choices": [
+        "Filipino",
+        "Cebuano",
+        "Ilocano"
+      ],
+      "answer": 0,
+      "because": "It is one of two official languages and is used alongside English in schools and government."
+    },
+    {
+      "prompt": "Which dish is a whole roasted pig served at celebrations?",
+      "choices": [
+        "Pancit",
+        "Lechon",
+        "Lumpia"
+      ],
+      "answer": 1,
+      "because": "Families often make it the centerpiece of a feast and serve it with a sauce made from the pig liver."
+    },
+    {
+      "prompt": "What is the name for eating a meal with your hands?",
+      "choices": [
+        "Fiesta",
+        "Merienda",
+        "Kamayan"
+      ],
+      "answer": 2,
+      "because": "At a boodle fight, rice and dishes are spread on banana leaves and everyone picks up bites."
+    }
+  ],
+  "size_it_up": "The Philippines gets about 19 typhoons a year, more than one for every month.",
+  "weird_but_true": "Taal Volcano is an island in a lake, and that lake sits inside a huge old crater.",
+  "more_photos": [
+    {
+      "file": "kids-life-philippines-2.webp",
+      "alt": "A banana leaf holds an assortment of Filipino rice cakes and fried snacks with a cup of sweet coconut dessert",
+      "caption": "A spread of Filipino merienda treats"
+    },
+    {
+      "file": "kids-life-philippines-3.webp",
+      "alt": "A plate of green beans cooked in adobo sauce with garlic",
+      "caption": "Adobong sitaw, a green bean adobo"
+    }
+  ]
+}

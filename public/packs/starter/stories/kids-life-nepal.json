@@ -1,0 +1,93 @@
+{
+  "habitat": "A landlocked country in South Asia between India and China",
+  "chunk_headings": [
+    "A Himalayan country",
+    "If you were a kid in Nepal",
+    "Food and festivals"
+  ],
+  "body": "Nepal sits in South Asia between India and China. It has no coast. The Himalayas cover much of the land. Eight of the ten tallest mountains in the world are in Nepal. Mount Everest is one of them. The capital is Kathmandu. People speak Nepali there.\n\nIf you were a kid in Nepal, you would start school at age five. Grades one to eight are primary school. Grades nine to twelve are high school. You would learn Nepali and more. After school, you could play football. Volleyball is the national game.\n\nFamilies often eat dal bhat tarkari. It is lentil soup, rice and a curry. Momo are steamed dumplings with meat or greens. Sel roti is a sweet rice bread ring for Tihar. Dashain is the longest festival. It comes in fall. Families enjoy music, dance and good food.",
+  "scholarBody": "Nepal is a landlocked country in South Asia. It shares borders with China to the north and India to the south, east and west. The lowland Terai region lies in the south, while the high Himalayas rise across the north. Eight of the world's ten tallest mountain peaks are in Nepal. Mount Everest sits on the border with China. The capital city is Kathmandu, which lies in a valley in the center of the country. Nepali is the official language. According to the 2021 census, 124 languages are spoken in Nepal. Most people are Hindu, and Buddhism also has deep roots here.\n\nEducation in Nepal has changed a lot. The first formal school opened in 1854 for elite families only. After democracy began in 1951, schools opened to more children. As of 2010, Nepal had about 49,000 schools and 301,000 teachers. Young students usually start grade one at age five. Primary education runs from grade one through grade eight, and secondary school runs from grade nine through grade twelve. Students take the Basic Level Examination in grade eight. Some children in remote villages still cannot go to school past primary level.\n\nNepali food changes from region to region. Dal bhat tarkari is a common meal eaten twice a day by many families. It includes lentil soup, rice or another grain, and cooked vegetables. In the hills, people also eat maize, millet, buckwheat and potatoes. Momo are steamed dumplings that have become very popular across the country. Sel roti is a sweet, ring-shaped rice bread often made for Tihar. At Dashain, families gather for music, dance and special meals. Football is the most popular sport, while volleyball is the national game.",
+  "facts": [
+    "Nepal is home to 125 distinct ethnic groups and 124 different languages.",
+    "Nepal has seven provinces, and each one has 8 to 14 districts.",
+    "In 2008, Nepal became a republic and ended its Hindu monarchy."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Kathmandu"
+    },
+    {
+      "label": "Official language",
+      "value": "Nepali"
+    },
+    {
+      "label": "Tall peak",
+      "value": "Mount Everest"
+    },
+    {
+      "label": "National sport",
+      "value": "Volleyball"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Momo",
+      "meaning": "Momo are soft dumplings filled with meat or vegetables and cooked with steam."
+    },
+    {
+      "word": "Sel roti",
+      "meaning": "Sel roti is a sweet ring of fried rice bread that families make for festivals."
+    },
+    {
+      "word": "Dashain",
+      "meaning": "Dashain is the longest festival in Nepal, held in early autumn."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which mountain sits on the border between Nepal and China?",
+      "choices": [
+        "Mount Everest",
+        "Mount Fuji",
+        "Mount Etna"
+      ],
+      "answer": 0,
+      "because": "The peak stands in the Himalayas, where eight of the world's ten tallest mountains lie."
+    },
+    {
+      "prompt": "What is the national game of Nepal?",
+      "choices": [
+        "Cricket",
+        "Volleyball",
+        "Football"
+      ],
+      "answer": 1,
+      "because": "The government declared volleyball the national game because people play it in all 75 districts."
+    },
+    {
+      "prompt": "Which festival is the longest and most important in Nepal?",
+      "choices": [
+        "Tihar",
+        "Holi",
+        "Dashain"
+      ],
+      "answer": 2,
+      "because": "It falls in late September or October, right after the monsoon season ends."
+    }
+  ],
+  "size_it_up": "Eight of the ten tallest mountains in the world stand in Nepal, including Mount Everest.",
+  "weird_but_true": "Nepal has 36 public holidays every year, giving it more than any other country.",
+  "more_photos": [
+    {
+      "file": "kids-life-nepal-2.webp",
+      "alt": "A brass plate holds rice, lentil soup, vegetable curry, greens and yogurt",
+      "caption": "A dal bhat tarkari meal"
+    },
+    {
+      "file": "kids-life-nepal-3.webp",
+      "alt": "Golden ring-shaped rice breads are stacked on a metal plate",
+      "caption": "Sel roti rings stacked on a plate"
+    }
+  ]
+}

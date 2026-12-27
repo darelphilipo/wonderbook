@@ -5199,6 +5199,89 @@
         "ice-and-cold",
         "homes"
       ]
+    },
+    {
+      "id": "kids-life-nepal",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Nepal",
+      "en_wiki": "Culture of Nepal",
+      "simple_wiki": "Nepal",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Nepalese food festival Nepal",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-china",
+        "mount-everest",
+        "kids-life-japan"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Nepal from the cached sources: a landlocked Himalayan country between India and China, Kathmandu, Nepali and 124 languages, school from age five with primary grades one to eight, dal bhat tarkari, momo, sel roti, Dashain, Tihar, football and volleyball.",
+      "tags": [
+        "food",
+        "cities",
+        "farming",
+        "volcanoes-and-mountains"
+      ]
+    },
+    {
+      "id": "kids-life-philippines",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in the Philippines",
+      "en_wiki": "Culture of the Philippines",
+      "simple_wiki": "Philippines",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Filipino food festival Philippines",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-indonesia",
+        "kids-life-vietnam",
+        "volcanoes",
+        "earthquakes"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in the Philippines from the cached sources: 7,641 islands, Manila, Filipino and English, kindergarten to grade 12, rice, adobo, sinigang, pancit, lumpia, lechon, kamayan, fiesta and merienda.",
+      "tags": [
+        "islands",
+        "food",
+        "cities",
+        "weather"
+      ]
+    },
+    {
+      "id": "kids-life-ethiopia",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ethiopia",
+      "en_wiki": "Culture of Ethiopia",
+      "simple_wiki": "Ethiopia",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Ethiopian food festival Ethiopia",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-kenya",
+        "kids-life-egypt",
+        "kids-life-morocco",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Ethiopia from the cached sources: a landlocked country in Africa with more than 80 ethnic groups, Amharic and local languages, grades 1 to 12, injera and wat, coffee ceremonies, popcorn, football, Meskel and gomen kitfo.",
+      "tags": [
+        "food",
+        "cities",
+        "farming"
+      ]
     }
   ],
   "planned_expansion_packs": [
