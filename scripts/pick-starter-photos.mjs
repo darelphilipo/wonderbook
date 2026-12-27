@@ -133,6 +133,11 @@ const PREFERRED_FILES = {
   'school-lunches': 'Home made Bento.jpg',
   'games-kids-play': 'DeltaKite.JPG',
   'how-kids-get-to-school': 'Blue Bird TC2000RE.jpg',
+  'saying-hello': '1 namaste greeting statue in Bali Indonesia.jpg',
+  'festivals-of-light': 'Yi peng sky lantern festival San Sai Thailand.jpg',
+  'money-around-the-world': 'Frankfurt, Geldmuseum, Rai stone.jpg',
+  'breakfasts-around-the-world': 'Waffles with Strawberries.jpg',
+  'pets-around-the-world': 'Melopsittacus undulatus - English Budgie and American Parakeets.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -1148,6 +1153,61 @@ export const EXTRA_PICKS = {
       fileTitle: 'Lachender Drachen in Sternform.JPG',
       alt: 'A teal star-shaped kite with a smiling face floats in a pale blue sky',
       caption: 'A smiling star-shaped kite in the sky',
+    },
+  ],
+  'saying-hello': [
+    {
+      fileTitle: 'WELCOME (Flickr d689b50f)',
+      alt: 'Dark letters spell the word welcome in many languages on glass',
+      caption: 'A welcome wall in many languages',
+    },
+  ],
+  'pets-around-the-world': [
+    {
+      fileTitle: 'Cocoa the Hedgehog.jpg',
+      alt: 'A small brown and white pet hedgehog rests on a person hand',
+      caption: 'A pet hedgehog held in a hand',
+    },
+    {
+      fileTitle: 'Black Labrador Retriever - Male IMG 3323 (cropped).jpg',
+      alt: 'A black Labrador Retriever stands in grass and looks to the side',
+      caption: 'A black Labrador Retriever, a pet dog',
+    },
+  ],
+  'breakfasts-around-the-world': [
+    {
+      fileTitle: 'Englishbreakfast.jpg',
+      alt: 'A full English breakfast plate holds eggs, sausage, bacon, beans, and toast',
+      caption: 'A full English breakfast',
+    },
+    {
+      fileTitle: 'Tamagokake-gohan.JPG',
+      alt: 'A bowl of white rice is topped with a raw egg and soy sauce',
+      caption: 'Rice with egg, a Japanese breakfast dish',
+    },
+  ],
+  'money-around-the-world': [
+    {
+      fileTitle: 'SOLS0344 (10722050956).jpg',
+      alt: 'Small shell rings and shell money lie arranged on a mat',
+      caption: 'Shell money from the Solomon Islands',
+    },
+    {
+      fileTitle: 'Euro coins and banknotes (cropped).jpg',
+      alt: 'Euro coins and paper banknotes lie spread on a white surface',
+      caption: 'Euro coins and banknotes used in Europe',
+    },
+  ],
+  'festivals-of-light': [
+    {
+      fileTitle: 'DiwaliOilLampCrop.JPG',
+      alt: 'A small clay oil lamp glows with a bright flame on a dark surface',
+      caption: 'A clay diya lamp lit for Diwali',
+    },
+    {
+      fileTitle: 'Classic Hanukkah sufganiyot.JPG',
+      alt: 'Powdered jelly doughnuts sit in a row on a white plate',
+      caption: 'Sufganiyot jelly doughnuts for Hanukkah',
     },
   ],
   'school-lunches': [

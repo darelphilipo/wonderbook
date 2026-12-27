@@ -1,0 +1,93 @@
+{
+  "habitat": "Homes, parks, and backyards around the world",
+  "chunk_headings": [
+    "Common pets",
+    "If you were a kid in Peru",
+    "Caring for pets"
+  ],
+  "body": "A pet is a companion animal that lives with people for company. Dogs and cats are the most common pets. Some families also keep birds, fish, rabbits, or hamsters. Every pet needs food, fresh water, and a safe place to live. Many kids help feed their pets and clean their cages or bowls.\n\nIf you were a kid in Peru, you might keep a guinea pig as a pet. People in Peru call them cuyes. Guinea pigs are small and furry. They like to live with a friend. Some families in Peru also raise guinea pigs for food.\n\nSome pets are big, like dogs. Some are tiny, like fish. Many kids walk their dogs. Some kids watch goldfish swim in a tank. Others play with their cats. Some kids keep a budgie as a pet. A pet can be a good friend.",
+  "scholarBody": "A pet, or companion animal, is a domesticated animal kept for companionship rather than for work. Two of the most common pets are dogs and cats. Families also keep rabbits, hamsters, guinea pigs, mice, rats, birds, turtles, fish, and many other small animals. Pets require care every day. They need food, water, and a safe place to live. Dogs need walks and exercise, while some pets, such as guinea pigs, need friends of their own kind.\n\nIf you were a kid in Peru, you might know guinea pigs as cuyes. Guinea pigs are rodents that originated in the Andes mountains. They are not pigs, and they do not come from the country of Guinea. In Peru, Bolivia, and Ecuador, some families raise them for food. In many other places, people keep them as pets. Guinea pigs are social animals, so they should live with at least one companion. Their diet includes grass hay and fresh vegetables.\n\nPeople keep pets for many reasons. Some people want a friendly companion, and others want an animal to protect their home. Walking a dog provides exercise and fresh air for both the person and the dog. Pets can also help people connect with one another. In China, people owned 51 million dogs and 41 million cats in 2018. Some pets need special care because certain foods are dangerous for them. For example, chocolate and grapes can harm dogs. A responsible pet owner learns what each animal needs and provides care every day.",
+  "facts": [
+    "The name guinea pig is confusing because the animals are rodents from the Andes.",
+    "In the United Kingdom, the minimum age to own a pet is 16.",
+    "Chocolate and grapes can be dangerous for dogs to eat."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Most common pets",
+      "value": "Dogs and cats"
+    },
+    {
+      "label": "Guinea pig name in Peru",
+      "value": "Cuy"
+    },
+    {
+      "label": "Pet birds",
+      "value": "Parrots and budgies"
+    },
+    {
+      "label": "Pet age rule in the UK",
+      "value": "16 years old"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Pet",
+      "meaning": "A pet is an animal that lives with people for company."
+    },
+    {
+      "word": "Budgie",
+      "meaning": "A budgie is a small pet bird, also called a parakeet."
+    },
+    {
+      "word": "Cuy",
+      "meaning": "Cuy is the Spanish name for guinea pigs in Peru."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What are two of the most common pets?",
+      "choices": [
+        "Dogs and cats",
+        "Horses and donkeys",
+        "Cows and sheep"
+      ],
+      "answer": 0,
+      "because": "Walking a dog gives people and dogs exercise and fresh air."
+    },
+    {
+      "prompt": "Which country has families who call guinea pigs cuyes?",
+      "choices": [
+        "China",
+        "Peru",
+        "Italy"
+      ],
+      "answer": 1,
+      "because": "Guinea pigs first came from the Andes mountains."
+    },
+    {
+      "prompt": "What bird is often kept as a pet?",
+      "choices": [
+        "Goldfish",
+        "Budgie",
+        "Hedgehog"
+      ],
+      "answer": 1,
+      "because": "Budgies are also called parakeets."
+    }
+  ],
+  "size_it_up": "A guinea pig is small enough to hold in two hands and likes to live with a friend.",
+  "weird_but_true": "Guinea pigs are not pigs and do not come from Guinea.",
+  "more_photos": [
+    {
+      "file": "pets-around-the-world-2.webp",
+      "alt": "A small brown and white pet hedgehog rests in a person's hand",
+      "caption": "A pet hedgehog held in a hand"
+    },
+    {
+      "file": "pets-around-the-world-3.webp",
+      "alt": "A black Labrador Retriever stands in snow and looks to the side",
+      "caption": "A black Labrador Retriever, a pet dog"
+    }
+  ]
+}

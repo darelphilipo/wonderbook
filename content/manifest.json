@@ -5476,6 +5476,136 @@
         "inventions",
         "speed"
       ]
+    },
+    {
+      "id": "saying-hello",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Saying Hello in Many Languages",
+      "en_wiki": "Greeting",
+      "simple_wiki": "Greeting",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "welcome sign many languages",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-japan",
+        "braille"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe how kids greet each other around the world from the cached sources: English hellos, hello history, namaste in India, wai in Thailand, bows in East Asia, handshakes, waves, and high fives.",
+      "tags": [
+        "writing",
+        "inventions",
+        "cities"
+      ]
+    },
+    {
+      "id": "festivals-of-light",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Festivals of Light",
+      "en_wiki": "Diwali",
+      "simple_wiki": "Diwali",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "lantern festival lights",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-china",
+        "light-bulbs"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe festivals of light around the world from the cached sources: Diwali lamps and rangoli, Hanukkah candles and dreidel, the Chinese Lantern Festival with paper lanterns and tangyuan, and Thai Loy Krathong and Yi Peng sky lanterns.",
+      "tags": [
+        "glow-and-light",
+        "colors",
+        "food"
+      ]
+    },
+    {
+      "id": "money-around-the-world",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Money Around the World",
+      "en_wiki": "Money",
+      "simple_wiki": "Money",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "rai stone Yap",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-turkey",
+        "petra"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe money around the world from the cached sources: barter, the first coins in Lydia, cowry shell money, rai stones on Yap, paper money in China, and modern cards and phones.",
+      "tags": [
+        "trade",
+        "islands",
+        "ancient-wonders"
+      ]
+    },
+    {
+      "id": "breakfasts-around-the-world",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Breakfasts Around the World",
+      "en_wiki": "Breakfast",
+      "simple_wiki": "Breakfast",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "breakfast table food",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-mexico",
+        "honeybee-dance"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe breakfast foods around the world from the cached sources: cereal and pancakes in the United States, bread and croissants in France, miso soup and rice porridge in Japan, ful in Egypt, Mexican eggs and chilaquiles, sweet bread toppings in the Netherlands, and full breakfasts in Britain.",
+      "tags": [
+        "food",
+        "farming",
+        "homes"
+      ]
+    },
+    {
+      "id": "pets-around-the-world",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Pets Around the World",
+      "en_wiki": "Pet",
+      "simple_wiki": "Pet",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "budgerigar",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-peru",
+        "dogs",
+        "cats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe common pets around the world from the cached sources: dogs and cats, small pets such as guinea pigs, fish, birds, and the way kids in Peru call guinea pigs cuyes and care for pets.",
+      "tags": [
+        "animal-talk",
+        "homes",
+        "farming"
+      ]
     }
   ],
   "planned_expansion_packs": [

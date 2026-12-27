@@ -1,0 +1,93 @@
+{
+  "habitat": "Markets, shops, and homes around the world",
+  "chunk_headings": [
+    "Coins and trade",
+    "If you were a kid in Yap",
+    "Paper money today"
+  ],
+  "body": "People in different countries use different money. In the United States, people use dollars. In Iran, they use rials. Long ago, people did not use coins or bills. They traded one thing for another. A farmer might trade wheat for a cow. Later, people made small metal coins. The first coins were made in Lydia long ago. They were stamped with a lion.\n\nIf you were a kid in Yap, you would know about giant stone money. The stones are round disks with a hole in the middle. Some are taller than a grown-up. People did not move them often. Everyone agreed who owned each stone. Some stones were so heavy they stayed in one place.\n\nIn China, people used paper money about a thousand years ago. Today, many people pay with cards or phones. Kids around the world also save coins in jars or piggy banks. Money helps people trade and save.",
+  "scholarBody": "Money is anything people agree to use to buy goods and services. Most countries have their own kind of money, called currency. The United States uses the dollar, Iran uses the rial, and many European countries use the euro. Long ago, people used barter. They traded one thing for another, such as wheat for a cow. Barter can be hard because one person may not want what the other has. Money makes trading easier. The first metal coins were made in Lydia, in what is now Turkey, during the seventh century BC. They were made of electrum and stamped with a lion. Around the world, people have also used cowry shells, blocks of salt, and other goods as money. In China, the first true paper money was used in the tenth century.\n\nIf you were a kid in Yap, you would know about rai stones. These huge limestone disks have a hole in the center. The largest is about 3.6 meters across and weighs about 4,000 kilograms. The stones were carved in Palau and brought to Yap by canoe and raft. Because they were so hard to move, ownership was recorded in stories and shared memory. One stone even sank at sea, but people still agreed it had value.\n\nToday many people pay with cards or phones instead of cash. Digital money is stored as numbers in bank computers. Even so, coins and paper bills remain popular, and kids often save coins in piggy banks to buy something special later.",
+  "facts": [
+    "Rai stones were quarried mainly on the island of Palau and then carried to Yap.",
+    "The first Lydian coins were made from electrum, a mix of gold and silver found in riverbeds.",
+    "The word money comes from a temple to the goddess Juno Moneta in ancient Rome."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Currency examples",
+      "value": "Dollars, rials, and euros"
+    },
+    {
+      "label": "First metal coins",
+      "value": "Made in Lydia long ago"
+    },
+    {
+      "label": "Yap stone money",
+      "value": "Big round disks with a hole"
+    },
+    {
+      "label": "First paper money",
+      "value": "Used in China about a thousand years ago"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Currency",
+      "meaning": "Currency is the money a country uses, such as dollars or euros."
+    },
+    {
+      "word": "Barter",
+      "meaning": "Barter means trading one thing for another without using money."
+    },
+    {
+      "word": "Rai stone",
+      "meaning": "A rai stone is a huge stone disk that people on Yap used as money."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Where were the first metal coins made?",
+      "choices": [
+        "China",
+        "Lydia",
+        "Yap"
+      ],
+      "answer": 1,
+      "because": "Today the old land of Lydia lies in western Turkey."
+    },
+    {
+      "prompt": "What did people on Yap use as money?",
+      "choices": [
+        "Rai stones",
+        "Cowry shells",
+        "Paper bills"
+      ],
+      "answer": 0,
+      "because": "Palau lies about 400 kilometers west of Yap, where the stones were carved."
+    },
+    {
+      "prompt": "Which country used the first true paper money?",
+      "choices": [
+        "Sweden",
+        "The United States",
+        "China"
+      ],
+      "answer": 2,
+      "because": "Paper money was also printed in Sweden between 1660 and 1664."
+    }
+  ],
+  "size_it_up": "The largest rai stone is 3.6 meters across, wider than a small car.",
+  "weird_but_true": "One Yap rai stone sank to the sea floor, yet people kept treating it as valuable money.",
+  "more_photos": [
+    {
+      "file": "money-around-the-world-2.webp",
+      "alt": "Long strands of shell rings and beads lie coiled on a table",
+      "caption": "Shell money from the Solomon Islands"
+    },
+    {
+      "file": "money-around-the-world-3.webp",
+      "alt": "Euro coins rest on colorful banknotes from several European countries",
+      "caption": "Euro coins and banknotes"
+    }
+  ]
+}

@@ -23042,6 +23042,601 @@
       ],
       "photoAlt": "A yellow school bus is parked beside a white school building",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "saying-hello",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Saying Hello in Many Languages",
+      "hook": "How do kids say hello around the world?",
+      "habitat": "Places where people meet and greet each other",
+      "chunk_headings": [
+        "Ways to say hello",
+        "If you were a kid in India",
+        "Bows and handshakes"
+      ],
+      "body": "People say hello in many ways. In English, kids say \"hello\" or \"hi\". In Australia, many people say \"G'day\". In the countryside of the United States, people say \"Howdy\". People in the Muslim world say \"As-salamu alaykum\". These words mean that you are happy to see someone.\n\nIf you were a kid in India, you would greet people with namaste. You press your two hands together. You hold them near your heart and bow your head a little. You can say namaste with or without the hand gesture. Many people in Nepal and South Asia also use it.\n\nKids in Japan and Korea often bow when they meet someone. In Thailand, people put their hands together near their nose and bow. This is called a wai. In many countries, people shake hands. Friends may wave, give a high five, or bump fists. A smile and a wave work in many places.",
+      "scholarBody": "A greeting is an act of communication that people use to make their presence known and to show attention to one another. Greetings exist in every known human culture, and they can be spoken, physical, or both. In English, \"hello\" and \"hi\" are common verbal greetings, while \"good morning\" and \"good evening\" change with the time of day. \"G'day\" is widely used in Australia, and \"Howdy\" is common in rural parts of the United States. The word \"hello\" was first used in writing about 1833. It likely came from older words such as \"hallo\" and \"hollo\". Thomas Edison helped make \"hello\" popular as a telephone greeting, and by the 1920s \"hi\" had become popular too.\n\nIf you were a kid in India, you would use the namaste greeting. You press your palms together and hold them near your chest or face, with a slight bow. Namaste comes from Sanskrit and literally means \"bowing to you\". It is used by people in Hindu, Buddhist, and Jain traditions. It can be spoken with or without the hand gesture, and people also use it to say goodbye.\n\nBowing is a traditional greeting in many parts of Asia, including Japan, Korea, and China. The depth of a bow can show respect. In Thailand, a wai places the palms together at about nose level while bowing, and the speaker says \"Sawadee ka\" or \"Sawadee krap\". In China, the gongshou greeting places the right fist in the palm of the left hand and shakes it two or three times. Elsewhere, people shake hands, wave, kiss cheeks, or touch noses. Cheek kissing is common in parts of Europe and Latin America. Two kisses are most common in France, though some regions use three or four.",
+      "facts": [
+        "Thomas Edison suggested \"Hello!\" as a telephone greeting in a letter on August 15, 1877.",
+        "Alexander Graham Bell answered early telephone calls by saying \"ahoy ahoy\".",
+        "The word \"hullo\", a cousin of hello, was written as early as 1803."
+      ],
+      "at_a_glance": [
+        {
+          "label": "English hellos",
+          "value": "Hello, hi, and hey"
+        },
+        {
+          "label": "Namaste",
+          "value": "Palms together near the chest"
+        },
+        {
+          "label": "Thai greeting",
+          "value": "A wai with a bow"
+        },
+        {
+          "label": "First written hello",
+          "value": "About 1833"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Greeting",
+          "meaning": "A greeting is a word or action that shows you are happy to see someone."
+        },
+        {
+          "word": "Namaste",
+          "meaning": "Namaste is a greeting from India where the palms are pressed together with a slight bow."
+        },
+        {
+          "word": "Wai",
+          "meaning": "A wai is a Thai greeting where the hands are pressed together near the nose while bowing."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is another way to say hello in Australia?",
+          "choices": [
+            "G'day",
+            "Howdy",
+            "Namaste"
+          ],
+          "answer": 0,
+          "because": "In the United States, people in the countryside often say \"Howdy\"."
+        },
+        {
+          "prompt": "Where is namaste a common greeting?",
+          "choices": [
+            "France",
+            "India",
+            "Japan"
+          ],
+          "answer": 1,
+          "because": "In Thailand, people greet with a wai, and in Japan many people bow."
+        },
+        {
+          "prompt": "What do kids in Japan and Korea often do when they meet?",
+          "choices": [
+            "Touch noses",
+            "Shake hands",
+            "Bow"
+          ],
+          "answer": 2,
+          "because": "A deep bow can show respect, while a small nod is a simple hello."
+        }
+      ],
+      "size_it_up": "The word \"Hello\" was first written about 1833, long before the telephone existed.",
+      "weird_but_true": "In rural Burundi, women greet each other with a complex interlocking vocal rhythm called akazehe.",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-japan",
+        "braille"
+      ],
+      "tags": [
+        "writing",
+        "inventions",
+        "cities"
+      ],
+      "search_words": [
+        "hello",
+        "greeting",
+        "greetings",
+        "namaste",
+        "wai",
+        "bow",
+        "wave",
+        "languages"
+      ],
+      "more_photos": [
+        {
+          "file": "saying-hello-2.webp",
+          "alt": "Dark letters spell the word welcome in many languages on glass",
+          "caption": "A welcome wall in many languages"
+        }
+      ],
+      "photoAlt": "A carved stone statue holds its palms together in a greeting by the sea",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "festivals-of-light",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Festivals of Light",
+      "hook": "How do light festivals brighten the world?",
+      "habitat": "Homes, rivers, and night skies during festivals of light",
+      "chunk_headings": [
+        "Lamps for Diwali",
+        "If you were a kid in China",
+        "Candles and lanterns"
+      ],
+      "body": "Diwali is a big festival of lights in India. People clean and decorate their homes. They light small clay lamps called diyas. They make rangoli art on the floor. They use rice and flowers. Families wear new clothes. They share sweets and set off fireworks. People leave the lamps on all night. Hindus, Jains, and Sikhs all celebrate Diwali.\n\nIf you were a kid in China, you would celebrate the Lantern Festival. You would carry a paper lantern at night. You might solve riddles on the lanterns. Families eat sweet rice balls called tangyuan.\n\nJewish families celebrate Hanukkah for eight nights. Each night, they light one more candle on a special menorah. Kids spin a four-sided top called a dreidel. They eat potato pancakes. In Thailand, people float small baskets called krathong on the water. They also send sky lanterns into the sky. These festivals all use light to bring hope.",
+      "scholarBody": "A festival of lights is a time when people use lamps, candles, or lanterns to celebrate. Diwali is a Hindu festival of lights. It is also celebrated by Jains and Sikhs. The word Deepawali means rows of lighted lamps. The festival can last five or six days and usually falls in October or November. Families clean and decorate their homes with small oil lamps called diyas. They make rangoli, colorful floor patterns made from rice flour, flower petals, or colored sand. People wear new clothes, share sweets called mithai, set off fireworks, and gather for feasts.\n\nIf you were a kid in China, you would celebrate the Lantern Festival on the fifteenth day of the first month of the Chinese calendar. It comes with a full moon in February or early March and marks the end of the Chinese New Year season. Children go out at night carrying paper lanterns and solving riddles written on them. Lanterns are often shaped like animals and are almost always red for good luck. Families also eat tangyuan, sweet rice balls that stand for togetherness.\n\nHanukkah is an eight-day Jewish holiday that starts on the twenty-fifth day of Kislev on the Hebrew calendar. A Hanukkah menorah has nine branches. People light one candle on the first night, two on the second night, and so on until all eight are lit. A helper candle, called the shamash, lights the others. Kids play a four-sided top called a dreidel and eat fried foods such as latkes and jelly doughnuts called sufganiyot. In Thailand, Loy Krathong falls on the full moon of the twelfth lunar month, usually in November. People float small decorated baskets called krathong on rivers and ponds with candles and incense. In Chiang Mai, Loy Krathong is celebrated with Yi Peng, when sky lanterns float into the night.",
+      "facts": [
+        "Diwali celebrations can last five or six days, and the festival usually falls in October or November.",
+        "A Hanukkah menorah has one extra helper candle called the shamash.",
+        "Yi Peng sky lanterns are made from rice paper stretched over a bamboo frame."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Diwali lamps",
+          "value": "Small clay lamps called diyas"
+        },
+        {
+          "label": "Hanukkah nights",
+          "value": "Eight nights"
+        },
+        {
+          "label": "Lantern Festival",
+          "value": "Fifteenth day of the first month"
+        },
+        {
+          "label": "Thai floating lights",
+          "value": "Krathong baskets"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Diya",
+          "meaning": "A diya is a small clay oil lamp lit during Diwali."
+        },
+        {
+          "word": "Menorah",
+          "meaning": "A menorah is a candle holder with branches used during Hanukkah."
+        },
+        {
+          "word": "Krathong",
+          "meaning": "A krathong is a small floating basket with a candle used in Thailand."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which festival uses small clay lamps called diyas?",
+          "choices": [
+            "Hanukkah",
+            "Diwali",
+            "Loy Krathong"
+          ],
+          "answer": 1,
+          "because": "Diwali celebrations can last five or six days, and families share sweets."
+        },
+        {
+          "prompt": "How many nights does Hanukkah last?",
+          "choices": [
+            "Four nights",
+            "Eight nights",
+            "Ten nights"
+          ],
+          "answer": 1,
+          "because": "Each night, families light one more candle on a menorah."
+        },
+        {
+          "prompt": "What do children carry at the Lantern Festival?",
+          "choices": [
+            "Paper lanterns",
+            "Clay lamps",
+            "Sky lanterns"
+          ],
+          "answer": 0,
+          "because": "The lanterns are often red and shaped like animals for good luck."
+        }
+      ],
+      "size_it_up": "Hanukkah lasts eight nights, a little longer than a whole school week.",
+      "weird_but_true": "In Chengdu, a giant dragon lantern spirals up a 38-meter pole and breathes fireworks.",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-china",
+        "light-bulbs"
+      ],
+      "tags": [
+        "glow-and-light",
+        "colors",
+        "food"
+      ],
+      "search_words": [
+        "diwali",
+        "hanukkah",
+        "lantern",
+        "lanterns",
+        "festival",
+        "lights",
+        "krathong",
+        "dreidel"
+      ],
+      "more_photos": [
+        {
+          "file": "festivals-of-light-2.webp",
+          "alt": "A small clay oil lamp glows with a tall bright flame",
+          "caption": "A clay diya lamp lit for Diwali"
+        },
+        {
+          "file": "festivals-of-light-3.webp",
+          "alt": "Powdered jelly doughnuts are piled on a white plate, one cut open",
+          "caption": "Sufganiyot jelly doughnuts for Hanukkah"
+        }
+      ],
+      "photoAlt": "Many glowing sky lanterns float into the dark night sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "money-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Money Around the World",
+      "hook": "Why do people use different kinds of money?",
+      "habitat": "Markets, shops, and homes around the world",
+      "chunk_headings": [
+        "Coins and trade",
+        "If you were a kid in Yap",
+        "Paper money today"
+      ],
+      "body": "People in different countries use different money. In the United States, people use dollars. In Iran, they use rials. Long ago, people did not use coins or bills. They traded one thing for another. A farmer might trade wheat for a cow. Later, people made small metal coins. The first coins were made in Lydia long ago. They were stamped with a lion.\n\nIf you were a kid in Yap, you would know about giant stone money. The stones are round disks with a hole in the middle. Some are taller than a grown-up. People did not move them often. Everyone agreed who owned each stone. Some stones were so heavy they stayed in one place.\n\nIn China, people used paper money about a thousand years ago. Today, many people pay with cards or phones. Kids around the world also save coins in jars or piggy banks. Money helps people trade and save.",
+      "scholarBody": "Money is anything people agree to use to buy goods and services. Most countries have their own kind of money, called currency. The United States uses the dollar, Iran uses the rial, and many European countries use the euro. Long ago, people used barter. They traded one thing for another, such as wheat for a cow. Barter can be hard because one person may not want what the other has. Money makes trading easier. The first metal coins were made in Lydia, in what is now Turkey, during the seventh century BC. They were made of electrum and stamped with a lion. Around the world, people have also used cowry shells, blocks of salt, and other goods as money. In China, the first true paper money was used in the tenth century.\n\nIf you were a kid in Yap, you would know about rai stones. These huge limestone disks have a hole in the center. The largest is about 3.6 meters across and weighs about 4,000 kilograms. The stones were carved in Palau and brought to Yap by canoe and raft. Because they were so hard to move, ownership was recorded in stories and shared memory. One stone even sank at sea, but people still agreed it had value.\n\nToday many people pay with cards or phones instead of cash. Digital money is stored as numbers in bank computers. Even so, coins and paper bills remain popular, and kids often save coins in piggy banks to buy something special later.",
+      "facts": [
+        "Rai stones were quarried mainly on the island of Palau and then carried to Yap.",
+        "The first Lydian coins were made from electrum, a mix of gold and silver found in riverbeds.",
+        "The word money comes from a temple to the goddess Juno Moneta in ancient Rome."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Currency examples",
+          "value": "Dollars, rials, and euros"
+        },
+        {
+          "label": "First metal coins",
+          "value": "Made in Lydia long ago"
+        },
+        {
+          "label": "Yap stone money",
+          "value": "Big round disks with a hole"
+        },
+        {
+          "label": "First paper money",
+          "value": "Used in China about a thousand years ago"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Currency",
+          "meaning": "Currency is the money a country uses, such as dollars or euros."
+        },
+        {
+          "word": "Barter",
+          "meaning": "Barter means trading one thing for another without using money."
+        },
+        {
+          "word": "Rai stone",
+          "meaning": "A rai stone is a huge stone disk that people on Yap used as money."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Where were the first metal coins made?",
+          "choices": [
+            "China",
+            "Lydia",
+            "Yap"
+          ],
+          "answer": 1,
+          "because": "Today the old land of Lydia lies in western Turkey."
+        },
+        {
+          "prompt": "What did people on Yap use as money?",
+          "choices": [
+            "Rai stones",
+            "Cowry shells",
+            "Paper bills"
+          ],
+          "answer": 0,
+          "because": "Palau lies about 400 kilometers west of Yap, where the stones were carved."
+        },
+        {
+          "prompt": "Which country used the first true paper money?",
+          "choices": [
+            "Sweden",
+            "The United States",
+            "China"
+          ],
+          "answer": 2,
+          "because": "Paper money was also printed in Sweden between 1660 and 1664."
+        }
+      ],
+      "size_it_up": "The largest rai stone is 3.6 meters across, wider than a small car.",
+      "weird_but_true": "One Yap rai stone sank to the sea floor, yet people kept treating it as valuable money.",
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-turkey",
+        "petra"
+      ],
+      "tags": [
+        "trade",
+        "islands",
+        "ancient-wonders"
+      ],
+      "search_words": [
+        "money",
+        "coin",
+        "coins",
+        "currency",
+        "barter",
+        "rai",
+        "dollar",
+        "paper"
+      ],
+      "more_photos": [
+        {
+          "file": "money-around-the-world-2.webp",
+          "alt": "Long strands of shell rings and beads lie coiled on a table",
+          "caption": "Shell money from the Solomon Islands"
+        },
+        {
+          "file": "money-around-the-world-3.webp",
+          "alt": "Euro coins rest on colorful banknotes from several European countries",
+          "caption": "Euro coins and banknotes"
+        }
+      ],
+      "photoAlt": "A huge round rai stone with a hole in the middle stands on display",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "breakfasts-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Breakfasts Around the World",
+      "hook": "Why do kids eat different breakfasts around the world?",
+      "habitat": "Kitchen tables and morning meals around the world",
+      "chunk_headings": [
+        "Morning meals",
+        "If you were a kid in Mexico",
+        "Light and big"
+      ],
+      "body": "Breakfast is the first meal of the day. It comes after a long night without food. Kids around the world eat many foods in the morning. In the United States, many kids eat cereal, toast, or pancakes. In France, many families eat bread or a croissant. In Japan, some kids eat rice porridge and miso soup. In Egypt, some families eat fava beans called ful.\n\nIf you were a kid in Mexico, you might eat eggs with tortillas, salsa, and beans. Some kids eat chilaquiles, fried tortilla pieces covered in salsa. Others eat cereal with milk. In the Netherlands, many kids eat bread with sweet toppings. In Canada, families may eat pancakes with maple syrup or a bowl of oatmeal.\n\nSome kids drink milk or juice. Some drink hot tea or cocoa. In the United Kingdom, a full breakfast can be big. It has eggs, bacon, and beans. A good breakfast gives kids energy for the day.",
+      "scholarBody": "Breakfast is the first meal of the day. People eat it in the morning after the long fast of sleep. The English word comes from \"break\" and \"fast\". It means to end the time without eating. Around the world, breakfast foods depend on local crops and customs. In the United States, common breakfasts include cold cereal with milk, toast, eggs, pancakes, waffles, and bagels. In Canada, families often eat oatmeal, eggs, maple bacon, or pancakes with maple syrup.\n\nIf you were a kid in Mexico, you would find tortillas, beans, and salsa on many breakfast tables. Eggs are often cooked with tomatoes and onions and served with tortillas and beans. This dish is called huevos rancheros. Another popular breakfast is chilaquiles. It is made of fried tortilla pieces covered in salsa and often topped with cheese, cream, or eggs. Some Mexican kids also eat cold cereal with milk.\n\nIn Japan, it is common to eat miso soup and rice porridge for breakfast. In Egypt, many people eat ful medames. This is a warm dish of cooked fava beans with olive oil, lemon, and bread. In the Netherlands, children often eat bread with hagelslag, small chocolate sprinkles, or peanut butter. In the United Kingdom, a full breakfast may have eggs, bacon, sausage, beans, mushrooms, and toast. French breakfasts tend to be lighter, often with a croissant, bread, or pain au chocolat.",
+      "facts": [
+        "Maple syrup was being made by Indigenous peoples in northeastern North America long before Europeans arrived.",
+        "The first breakfast sandwich recipe was published in a cookbook in 1897.",
+        "Tea eventually became more popular than chocolate as a breakfast drink in Britain."
+      ],
+      "at_a_glance": [
+        {
+          "label": "United States",
+          "value": "Cereal, toast, or pancakes"
+        },
+        {
+          "label": "Mexico",
+          "value": "Eggs with tortillas and salsa"
+        },
+        {
+          "label": "Japan",
+          "value": "Miso soup and rice porridge"
+        },
+        {
+          "label": "Netherlands",
+          "value": "Bread with sweet toppings"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Miso",
+          "meaning": "Miso soup is a warm soup that many people in Japan eat for breakfast."
+        },
+        {
+          "word": "Ful",
+          "meaning": "Ful is a dish of cooked fava beans eaten for breakfast in Egypt."
+        },
+        {
+          "word": "Hagelslag",
+          "meaning": "Hagelslag are sweet toppings that kids in the Netherlands sprinkle on bread."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a common breakfast in Japan?",
+          "choices": [
+            "Croissants and brioche",
+            "Miso soup and rice porridge",
+            "Chilaquiles and salsa"
+          ],
+          "answer": 1,
+          "because": "French breakfasts often include a croissant, bread, or pain au chocolat."
+        },
+        {
+          "prompt": "Which country has chilaquiles for breakfast?",
+          "choices": [
+            "Canada",
+            "The United Kingdom",
+            "Mexico"
+          ],
+          "answer": 2,
+          "because": "Chilaquiles date back to the times of the Aztecs."
+        },
+        {
+          "prompt": "What sweet topping do some kids in the Netherlands put on bread?",
+          "choices": [
+            "Hagelslag",
+            "Maple syrup",
+            "Miso"
+          ],
+          "answer": 0,
+          "because": "Dutch breakfasts can also include cheese, cold cuts, or peanut butter."
+        }
+      ],
+      "size_it_up": "A full English breakfast fills a whole plate with eggs, sausage, beans, and toast.",
+      "weird_but_true": "In the Netherlands, many kids sprinkle sweet hagelslag topping on buttered bread for breakfast.",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-mexico",
+        "honeybee-dance"
+      ],
+      "tags": [
+        "food",
+        "farming",
+        "homes"
+      ],
+      "search_words": [
+        "breakfast",
+        "cereal",
+        "pancakes",
+        "croissant",
+        "miso",
+        "tortilla",
+        "eggs",
+        "oatmeal"
+      ],
+      "more_photos": [
+        {
+          "file": "breakfasts-around-the-world-2.webp",
+          "alt": "A full English breakfast plate holds eggs, sausage, bacon, beans, and toast",
+          "caption": "A full English breakfast"
+        },
+        {
+          "file": "breakfasts-around-the-world-3.webp",
+          "alt": "A bowl of cereal with raspberries sits beside orange juice and hot tea",
+          "caption": "Cereal with milk and berries"
+        }
+      ],
+      "photoAlt": "Golden waffles are stacked on a white plate beside sliced strawberries",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "pets-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Pets Around the World",
+      "hook": "Why do kids keep pets around the world?",
+      "habitat": "Homes, parks, and backyards around the world",
+      "chunk_headings": [
+        "Common pets",
+        "If you were a kid in Peru",
+        "Caring for pets"
+      ],
+      "body": "A pet is a companion animal that lives with people for company. Dogs and cats are the most common pets. Some families also keep birds, fish, rabbits, or hamsters. Every pet needs food, fresh water, and a safe place to live. Many kids help feed their pets and clean their cages or bowls.\n\nIf you were a kid in Peru, you might keep a guinea pig as a pet. People in Peru call them cuyes. Guinea pigs are small and furry. They like to live with a friend. Some families in Peru also raise guinea pigs for food.\n\nSome pets are big, like dogs. Some are tiny, like fish. Many kids walk their dogs. Some kids watch goldfish swim in a tank. Others play with their cats. Some kids keep a budgie as a pet. A pet can be a good friend.",
+      "scholarBody": "A pet, or companion animal, is a domesticated animal kept for companionship rather than for work. Two of the most common pets are dogs and cats. Families also keep rabbits, hamsters, guinea pigs, mice, rats, birds, turtles, fish, and many other small animals. Pets require care every day. They need food, water, and a safe place to live. Dogs need walks and exercise, while some pets, such as guinea pigs, need friends of their own kind.\n\nIf you were a kid in Peru, you might know guinea pigs as cuyes. Guinea pigs are rodents that originated in the Andes mountains. They are not pigs, and they do not come from the country of Guinea. In Peru, Bolivia, and Ecuador, some families raise them for food. In many other places, people keep them as pets. Guinea pigs are social animals, so they should live with at least one companion. Their diet includes grass hay and fresh vegetables.\n\nPeople keep pets for many reasons. Some people want a friendly companion, and others want an animal to protect their home. Walking a dog provides exercise and fresh air for both the person and the dog. Pets can also help people connect with one another. In China, people owned 51 million dogs and 41 million cats in 2018. Some pets need special care because certain foods are dangerous for them. For example, chocolate and grapes can harm dogs. A responsible pet owner learns what each animal needs and provides care every day.",
+      "facts": [
+        "The name guinea pig is confusing because the animals are rodents from the Andes.",
+        "In the United Kingdom, the minimum age to own a pet is 16.",
+        "Chocolate and grapes can be dangerous for dogs to eat."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Most common pets",
+          "value": "Dogs and cats"
+        },
+        {
+          "label": "Guinea pig name in Peru",
+          "value": "Cuy"
+        },
+        {
+          "label": "Pet birds",
+          "value": "Parrots and budgies"
+        },
+        {
+          "label": "Pet age rule in the UK",
+          "value": "16 years old"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Pet",
+          "meaning": "A pet is an animal that lives with people for company."
+        },
+        {
+          "word": "Budgie",
+          "meaning": "A budgie is a small pet bird, also called a parakeet."
+        },
+        {
+          "word": "Cuy",
+          "meaning": "Cuy is the Spanish name for guinea pigs in Peru."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What are two of the most common pets?",
+          "choices": [
+            "Dogs and cats",
+            "Horses and donkeys",
+            "Cows and sheep"
+          ],
+          "answer": 0,
+          "because": "Walking a dog gives people and dogs exercise and fresh air."
+        },
+        {
+          "prompt": "Which country has families who call guinea pigs cuyes?",
+          "choices": [
+            "China",
+            "Peru",
+            "Italy"
+          ],
+          "answer": 1,
+          "because": "Guinea pigs first came from the Andes mountains."
+        },
+        {
+          "prompt": "What bird is often kept as a pet?",
+          "choices": [
+            "Goldfish",
+            "Budgie",
+            "Hedgehog"
+          ],
+          "answer": 1,
+          "because": "Budgies are also called parakeets."
+        }
+      ],
+      "size_it_up": "A guinea pig is small enough to hold in two hands and likes to live with a friend.",
+      "weird_but_true": "Guinea pigs are not pigs and do not come from Guinea.",
+      "related_ids": [
+        "kids-life-peru",
+        "dogs",
+        "cats"
+      ],
+      "tags": [
+        "animal-talk",
+        "homes",
+        "farming"
+      ],
+      "search_words": [
+        "pet",
+        "pets",
+        "dog",
+        "cat",
+        "bird",
+        "fish",
+        "guinea",
+        "budgie"
+      ],
+      "more_photos": [
+        {
+          "file": "pets-around-the-world-2.webp",
+          "alt": "A small brown and white pet hedgehog rests in a person's hand",
+          "caption": "A pet hedgehog held in a hand"
+        },
+        {
+          "file": "pets-around-the-world-3.webp",
+          "alt": "A black Labrador Retriever stands in snow and looks to the side",
+          "caption": "A black Labrador Retriever, a pet dog"
+        }
+      ],
+      "photoAlt": "Three small budgies with yellow, blue, and green feathers perch together",
+      "photoFocus": "50% 50%"
     }
   ]
 }

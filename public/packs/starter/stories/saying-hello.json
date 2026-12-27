@@ -1,0 +1,88 @@
+{
+  "habitat": "Places where people meet and greet each other",
+  "chunk_headings": [
+    "Ways to say hello",
+    "If you were a kid in India",
+    "Bows and handshakes"
+  ],
+  "body": "People say hello in many ways. In English, kids say \"hello\" or \"hi\". In Australia, many people say \"G'day\". In the countryside of the United States, people say \"Howdy\". People in the Muslim world say \"As-salamu alaykum\". These words mean that you are happy to see someone.\n\nIf you were a kid in India, you would greet people with namaste. You press your two hands together. You hold them near your heart and bow your head a little. You can say namaste with or without the hand gesture. Many people in Nepal and South Asia also use it.\n\nKids in Japan and Korea often bow when they meet someone. In Thailand, people put their hands together near their nose and bow. This is called a wai. In many countries, people shake hands. Friends may wave, give a high five, or bump fists. A smile and a wave work in many places.",
+  "scholarBody": "A greeting is an act of communication that people use to make their presence known and to show attention to one another. Greetings exist in every known human culture, and they can be spoken, physical, or both. In English, \"hello\" and \"hi\" are common verbal greetings, while \"good morning\" and \"good evening\" change with the time of day. \"G'day\" is widely used in Australia, and \"Howdy\" is common in rural parts of the United States. The word \"hello\" was first used in writing about 1833. It likely came from older words such as \"hallo\" and \"hollo\". Thomas Edison helped make \"hello\" popular as a telephone greeting, and by the 1920s \"hi\" had become popular too.\n\nIf you were a kid in India, you would use the namaste greeting. You press your palms together and hold them near your chest or face, with a slight bow. Namaste comes from Sanskrit and literally means \"bowing to you\". It is used by people in Hindu, Buddhist, and Jain traditions. It can be spoken with or without the hand gesture, and people also use it to say goodbye.\n\nBowing is a traditional greeting in many parts of Asia, including Japan, Korea, and China. The depth of a bow can show respect. In Thailand, a wai places the palms together at about nose level while bowing, and the speaker says \"Sawadee ka\" or \"Sawadee krap\". In China, the gongshou greeting places the right fist in the palm of the left hand and shakes it two or three times. Elsewhere, people shake hands, wave, kiss cheeks, or touch noses. Cheek kissing is common in parts of Europe and Latin America. Two kisses are most common in France, though some regions use three or four.",
+  "facts": [
+    "Thomas Edison suggested \"Hello!\" as a telephone greeting in a letter on August 15, 1877.",
+    "Alexander Graham Bell answered early telephone calls by saying \"ahoy ahoy\".",
+    "The word \"hullo\", a cousin of hello, was written as early as 1803."
+  ],
+  "at_a_glance": [
+    {
+      "label": "English hellos",
+      "value": "Hello, hi, and hey"
+    },
+    {
+      "label": "Namaste",
+      "value": "Palms together near the chest"
+    },
+    {
+      "label": "Thai greeting",
+      "value": "A wai with a bow"
+    },
+    {
+      "label": "First written hello",
+      "value": "About 1833"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Greeting",
+      "meaning": "A greeting is a word or action that shows you are happy to see someone."
+    },
+    {
+      "word": "Namaste",
+      "meaning": "Namaste is a greeting from India where the palms are pressed together with a slight bow."
+    },
+    {
+      "word": "Wai",
+      "meaning": "A wai is a Thai greeting where the hands are pressed together near the nose while bowing."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is another way to say hello in Australia?",
+      "choices": [
+        "G'day",
+        "Howdy",
+        "Namaste"
+      ],
+      "answer": 0,
+      "because": "In the United States, people in the countryside often say \"Howdy\"."
+    },
+    {
+      "prompt": "Where is namaste a common greeting?",
+      "choices": [
+        "France",
+        "India",
+        "Japan"
+      ],
+      "answer": 1,
+      "because": "In Thailand, people greet with a wai, and in Japan many people bow."
+    },
+    {
+      "prompt": "What do kids in Japan and Korea often do when they meet?",
+      "choices": [
+        "Touch noses",
+        "Shake hands",
+        "Bow"
+      ],
+      "answer": 2,
+      "because": "A deep bow can show respect, while a small nod is a simple hello."
+    }
+  ],
+  "size_it_up": "The word \"Hello\" was first written about 1833, long before the telephone existed.",
+  "weird_but_true": "In rural Burundi, women greet each other with a complex interlocking vocal rhythm called akazehe.",
+  "more_photos": [
+    {
+      "file": "saying-hello-2.webp",
+      "alt": "Dark letters spell the word welcome in many languages on glass",
+      "caption": "A welcome wall in many languages"
+    }
+  ]
+}

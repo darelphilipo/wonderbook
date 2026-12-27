@@ -5735,6 +5735,151 @@
       ],
       "photoAlt": "A yellow school bus is parked beside a white school building",
       "photoFocus": "50% 50%"
+    },
+    {
+      "id": "saying-hello",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Saying Hello in Many Languages",
+      "hook": "How do kids say hello around the world?",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-japan",
+        "braille"
+      ],
+      "tags": [
+        "writing",
+        "inventions",
+        "cities"
+      ],
+      "search_words": [
+        "hello",
+        "greeting",
+        "greetings",
+        "namaste",
+        "wai",
+        "bow",
+        "wave",
+        "languages"
+      ],
+      "photoAlt": "A carved stone statue holds its palms together in a greeting by the sea",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "festivals-of-light",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Festivals of Light",
+      "hook": "How do light festivals brighten the world?",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-china",
+        "light-bulbs"
+      ],
+      "tags": [
+        "glow-and-light",
+        "colors",
+        "food"
+      ],
+      "search_words": [
+        "diwali",
+        "hanukkah",
+        "lantern",
+        "lanterns",
+        "festival",
+        "lights",
+        "krathong",
+        "dreidel"
+      ],
+      "photoAlt": "Many glowing sky lanterns float into the dark night sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "money-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Money Around the World",
+      "hook": "Why do people use different kinds of money?",
+      "related_ids": [
+        "kids-life-china",
+        "kids-life-turkey",
+        "petra"
+      ],
+      "tags": [
+        "trade",
+        "islands",
+        "ancient-wonders"
+      ],
+      "search_words": [
+        "money",
+        "coin",
+        "coins",
+        "currency",
+        "barter",
+        "rai",
+        "dollar",
+        "paper"
+      ],
+      "photoAlt": "A huge round rai stone with a hole in the middle stands on display",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "breakfasts-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Breakfasts Around the World",
+      "hook": "Why do kids eat different breakfasts around the world?",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-mexico",
+        "honeybee-dance"
+      ],
+      "tags": [
+        "food",
+        "farming",
+        "homes"
+      ],
+      "search_words": [
+        "breakfast",
+        "cereal",
+        "pancakes",
+        "croissant",
+        "miso",
+        "tortilla",
+        "eggs",
+        "oatmeal"
+      ],
+      "photoAlt": "Golden waffles are stacked on a white plate beside sliced strawberries",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "pets-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Pets Around the World",
+      "hook": "Why do kids keep pets around the world?",
+      "related_ids": [
+        "kids-life-peru",
+        "dogs",
+        "cats"
+      ],
+      "tags": [
+        "animal-talk",
+        "homes",
+        "farming"
+      ],
+      "search_words": [
+        "pet",
+        "pets",
+        "dog",
+        "cat",
+        "bird",
+        "fish",
+        "guinea",
+        "budgie"
+      ],
+      "photoAlt": "Three small budgies with yellow, blue, and green feathers perch together",
+      "photoFocus": "50% 50%"
     }
   ]
 }

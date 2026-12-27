@@ -1,0 +1,93 @@
+{
+  "habitat": "Kitchen tables and morning meals around the world",
+  "chunk_headings": [
+    "Morning meals",
+    "If you were a kid in Mexico",
+    "Light and big"
+  ],
+  "body": "Breakfast is the first meal of the day. It comes after a long night without food. Kids around the world eat many foods in the morning. In the United States, many kids eat cereal, toast, or pancakes. In France, many families eat bread or a croissant. In Japan, some kids eat rice porridge and miso soup. In Egypt, some families eat fava beans called ful.\n\nIf you were a kid in Mexico, you might eat eggs with tortillas, salsa, and beans. Some kids eat chilaquiles, fried tortilla pieces covered in salsa. Others eat cereal with milk. In the Netherlands, many kids eat bread with sweet toppings. In Canada, families may eat pancakes with maple syrup or a bowl of oatmeal.\n\nSome kids drink milk or juice. Some drink hot tea or cocoa. In the United Kingdom, a full breakfast can be big. It has eggs, bacon, and beans. A good breakfast gives kids energy for the day.",
+  "scholarBody": "Breakfast is the first meal of the day. People eat it in the morning after the long fast of sleep. The English word comes from \"break\" and \"fast\". It means to end the time without eating. Around the world, breakfast foods depend on local crops and customs. In the United States, common breakfasts include cold cereal with milk, toast, eggs, pancakes, waffles, and bagels. In Canada, families often eat oatmeal, eggs, maple bacon, or pancakes with maple syrup.\n\nIf you were a kid in Mexico, you would find tortillas, beans, and salsa on many breakfast tables. Eggs are often cooked with tomatoes and onions and served with tortillas and beans. This dish is called huevos rancheros. Another popular breakfast is chilaquiles. It is made of fried tortilla pieces covered in salsa and often topped with cheese, cream, or eggs. Some Mexican kids also eat cold cereal with milk.\n\nIn Japan, it is common to eat miso soup and rice porridge for breakfast. In Egypt, many people eat ful medames. This is a warm dish of cooked fava beans with olive oil, lemon, and bread. In the Netherlands, children often eat bread with hagelslag, small chocolate sprinkles, or peanut butter. In the United Kingdom, a full breakfast may have eggs, bacon, sausage, beans, mushrooms, and toast. French breakfasts tend to be lighter, often with a croissant, bread, or pain au chocolat.",
+  "facts": [
+    "Maple syrup was being made by Indigenous peoples in northeastern North America long before Europeans arrived.",
+    "The first breakfast sandwich recipe was published in a cookbook in 1897.",
+    "Tea eventually became more popular than chocolate as a breakfast drink in Britain."
+  ],
+  "at_a_glance": [
+    {
+      "label": "United States",
+      "value": "Cereal, toast, or pancakes"
+    },
+    {
+      "label": "Mexico",
+      "value": "Eggs with tortillas and salsa"
+    },
+    {
+      "label": "Japan",
+      "value": "Miso soup and rice porridge"
+    },
+    {
+      "label": "Netherlands",
+      "value": "Bread with sweet toppings"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Miso",
+      "meaning": "Miso soup is a warm soup that many people in Japan eat for breakfast."
+    },
+    {
+      "word": "Ful",
+      "meaning": "Ful is a dish of cooked fava beans eaten for breakfast in Egypt."
+    },
+    {
+      "word": "Hagelslag",
+      "meaning": "Hagelslag are sweet toppings that kids in the Netherlands sprinkle on bread."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is a common breakfast in Japan?",
+      "choices": [
+        "Croissants and brioche",
+        "Miso soup and rice porridge",
+        "Chilaquiles and salsa"
+      ],
+      "answer": 1,
+      "because": "French breakfasts often include a croissant, bread, or pain au chocolat."
+    },
+    {
+      "prompt": "Which country has chilaquiles for breakfast?",
+      "choices": [
+        "Canada",
+        "The United Kingdom",
+        "Mexico"
+      ],
+      "answer": 2,
+      "because": "Chilaquiles date back to the times of the Aztecs."
+    },
+    {
+      "prompt": "What sweet topping do some kids in the Netherlands put on bread?",
+      "choices": [
+        "Hagelslag",
+        "Maple syrup",
+        "Miso"
+      ],
+      "answer": 0,
+      "because": "Dutch breakfasts can also include cheese, cold cuts, or peanut butter."
+    }
+  ],
+  "size_it_up": "A full English breakfast fills a whole plate with eggs, sausage, beans, and toast.",
+  "weird_but_true": "In the Netherlands, many kids sprinkle sweet hagelslag topping on buttered bread for breakfast.",
+  "more_photos": [
+    {
+      "file": "breakfasts-around-the-world-2.webp",
+      "alt": "A full English breakfast plate holds eggs, sausage, bacon, beans, and toast",
+      "caption": "A full English breakfast"
+    },
+    {
+      "file": "breakfasts-around-the-world-3.webp",
+      "alt": "A bowl of cereal with raspberries sits beside orange juice and hot tea",
+      "caption": "Cereal with milk and berries"
+    }
+  ]
+}

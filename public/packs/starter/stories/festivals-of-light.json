@@ -1,0 +1,93 @@
+{
+  "habitat": "Homes, rivers, and night skies during festivals of light",
+  "chunk_headings": [
+    "Lamps for Diwali",
+    "If you were a kid in China",
+    "Candles and lanterns"
+  ],
+  "body": "Diwali is a big festival of lights in India. People clean and decorate their homes. They light small clay lamps called diyas. They make rangoli art on the floor. They use rice and flowers. Families wear new clothes. They share sweets and set off fireworks. People leave the lamps on all night. Hindus, Jains, and Sikhs all celebrate Diwali.\n\nIf you were a kid in China, you would celebrate the Lantern Festival. You would carry a paper lantern at night. You might solve riddles on the lanterns. Families eat sweet rice balls called tangyuan.\n\nJewish families celebrate Hanukkah for eight nights. Each night, they light one more candle on a special menorah. Kids spin a four-sided top called a dreidel. They eat potato pancakes. In Thailand, people float small baskets called krathong on the water. They also send sky lanterns into the sky. These festivals all use light to bring hope.",
+  "scholarBody": "A festival of lights is a time when people use lamps, candles, or lanterns to celebrate. Diwali is a Hindu festival of lights. It is also celebrated by Jains and Sikhs. The word Deepawali means rows of lighted lamps. The festival can last five or six days and usually falls in October or November. Families clean and decorate their homes with small oil lamps called diyas. They make rangoli, colorful floor patterns made from rice flour, flower petals, or colored sand. People wear new clothes, share sweets called mithai, set off fireworks, and gather for feasts.\n\nIf you were a kid in China, you would celebrate the Lantern Festival on the fifteenth day of the first month of the Chinese calendar. It comes with a full moon in February or early March and marks the end of the Chinese New Year season. Children go out at night carrying paper lanterns and solving riddles written on them. Lanterns are often shaped like animals and are almost always red for good luck. Families also eat tangyuan, sweet rice balls that stand for togetherness.\n\nHanukkah is an eight-day Jewish holiday that starts on the twenty-fifth day of Kislev on the Hebrew calendar. A Hanukkah menorah has nine branches. People light one candle on the first night, two on the second night, and so on until all eight are lit. A helper candle, called the shamash, lights the others. Kids play a four-sided top called a dreidel and eat fried foods such as latkes and jelly doughnuts called sufganiyot. In Thailand, Loy Krathong falls on the full moon of the twelfth lunar month, usually in November. People float small decorated baskets called krathong on rivers and ponds with candles and incense. In Chiang Mai, Loy Krathong is celebrated with Yi Peng, when sky lanterns float into the night.",
+  "facts": [
+    "Diwali celebrations can last five or six days, and the festival usually falls in October or November.",
+    "A Hanukkah menorah has one extra helper candle called the shamash.",
+    "Yi Peng sky lanterns are made from rice paper stretched over a bamboo frame."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Diwali lamps",
+      "value": "Small clay lamps called diyas"
+    },
+    {
+      "label": "Hanukkah nights",
+      "value": "Eight nights"
+    },
+    {
+      "label": "Lantern Festival",
+      "value": "Fifteenth day of the first month"
+    },
+    {
+      "label": "Thai floating lights",
+      "value": "Krathong baskets"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Diya",
+      "meaning": "A diya is a small clay oil lamp lit during Diwali."
+    },
+    {
+      "word": "Menorah",
+      "meaning": "A menorah is a candle holder with branches used during Hanukkah."
+    },
+    {
+      "word": "Krathong",
+      "meaning": "A krathong is a small floating basket with a candle used in Thailand."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which festival uses small clay lamps called diyas?",
+      "choices": [
+        "Hanukkah",
+        "Diwali",
+        "Loy Krathong"
+      ],
+      "answer": 1,
+      "because": "Diwali celebrations can last five or six days, and families share sweets."
+    },
+    {
+      "prompt": "How many nights does Hanukkah last?",
+      "choices": [
+        "Four nights",
+        "Eight nights",
+        "Ten nights"
+      ],
+      "answer": 1,
+      "because": "Each night, families light one more candle on a menorah."
+    },
+    {
+      "prompt": "What do children carry at the Lantern Festival?",
+      "choices": [
+        "Paper lanterns",
+        "Clay lamps",
+        "Sky lanterns"
+      ],
+      "answer": 0,
+      "because": "The lanterns are often red and shaped like animals for good luck."
+    }
+  ],
+  "size_it_up": "Hanukkah lasts eight nights, a little longer than a whole school week.",
+  "weird_but_true": "In Chengdu, a giant dragon lantern spirals up a 38-meter pole and breathes fireworks.",
+  "more_photos": [
+    {
+      "file": "festivals-of-light-2.webp",
+      "alt": "A small clay oil lamp glows with a tall bright flame",
+      "caption": "A clay diya lamp lit for Diwali"
+    },
+    {
+      "file": "festivals-of-light-3.webp",
+      "alt": "Powdered jelly doughnuts are piled on a white plate, one cut open",
+      "caption": "Sufganiyot jelly doughnuts for Hanukkah"
+    }
+  ]
+}

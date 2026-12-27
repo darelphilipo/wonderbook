@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #489
-- **Timestamp (UTC):** 2026-12-27T13:42:58.370Z
-- **Outcome:** `main` | **Duration:** 552s | **Exit:** 0
+# WonderBook Last Run Digest — Run #490
+- **Timestamp (UTC):** 2026-12-27T14:19:22.518Z
+- **Outcome:** `main` | **Duration:** 900s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -20,15 +20,15 @@ M .autopilot/state.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
  M scripts/pick-starter-photos.mjs
-?? public/media/articles/games-kids-play-2-thumb.webp
-?? public/media/articles/games-kids-play-2.webp
-?? public/media/articles/games-kids-play-3-thumb.webp
-?? public/media/articles/games-kids-play-3.webp
-?? public/media/articles/games-kids-play-thumb.webp
-?? public/media/articles/games-kids-play.webp
-?? public/media/articles/how-kids-get-to-school-2-thumb.webp
-?? public/media/articles/how-kids-get-to-school-2.webp
-?? public/media/articles/how-kids-get-to-school-3-thumb.webp
-?? public/media/articles/how-kids-get-to-school-3.webp
-?? public/media/articles/how-kids-get-to-school-thumb.webp
+?? public/media/articles/breakfasts-around-the-world-2-thumb.webp
+?? public/media/articles/breakfasts-around-the-world-2.webp
+?? public/media/articles/breakfasts-around-the-world-3-thumb.webp
+?? public/media/articles/breakfasts-around-the-world-3.webp
+?? public/media/articles/breakfasts-around-the-world-thumb.webp
+?? public/media/articles/breakfasts-around-the-world.webp
+?? public/media/articles/festivals-of-light-2-thumb.webp
+?? public/media/articles/festivals-of-light-2.webp
+?? public/media/articles/festivals-of-light-3-thumb.webp
+?? public/media/articles/festivals-of-light-3.webp
+?? public/media/articles/festivals-of-light-thumb.webp
 ```
