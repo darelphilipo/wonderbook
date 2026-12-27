@@ -52,14 +52,14 @@
       "because": "A rocket brings its own oxygen along, so it can burn fuel where there is no air."
     },
     {
-      "prompt": "What pushes a rocket forward as hot gas rushes out?",
+      "prompt": "What shoots out of the back to push a rocket forward?",
       "choices": [
-        "A bell-shaped nozzle",
-        "A pair of wings",
-        "A heavy anchor"
+        "Very hot gas",
+        "Icy cold water",
+        "Bright red light"
       ],
       "answer": 0,
-      "because": "The shaped nozzle makes the gas speed up, and the fast stream pushes the rocket."
+      "because": "The gas rushes one way, so the rocket is pushed the other way."
     },
     {
       "prompt": "Which rocket carried the first astronauts to land on the Moon?",
@@ -72,13 +72,18 @@
       "because": "The giant Saturn V launched Neil Armstrong and Edwin Aldrin toward the Moon in 1969."
     }
   ],
-  "size_it_up": "Some rockets zoom at about 30,000 kilometers per hour, far faster than a family car.",
-  "weird_but_true": "Tiny fireworks and giant space rockets both move by pushing hot gas out the back.",
+  "size_it_up": "Rockets near Earth travel at about 30,000 kilometers per hour, far faster than any airliner.",
+  "weird_but_true": "The rocket countdown clock was first shown in an old silent movie about a trip to the Moon.",
   "more_photos": [
     {
       "file": "rockets-2.webp",
       "alt": "A silver rocket booster lowers itself with a bright flame above a floating platform",
       "caption": "A rocket booster lands on a floating platform at sea"
+    },
+    {
+      "file": "rockets-3.webp",
+      "alt": "A tall thin rocket rises from its launch pad on a bright flame",
+      "caption": "A Soyuz rocket lifts off with a crew on board"
     }
   ]
 }

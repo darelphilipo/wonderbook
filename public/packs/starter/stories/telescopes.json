@@ -5,7 +5,7 @@
     "Early telescopes",
     "Eyes in space"
   ],
-  "body": "A telescope is a tool that makes faraway things look bigger, brighter and closer. Some telescopes use curved glass lenses. Others use curved mirrors. Both catch light from the sky and bend it to one point.\n\nThe first telescope was invented in the Netherlands in 1608. In 1609, Galileo heard about it and built his own. He was the first person to use a telescope to study the sky. In 1668, Isaac Newton built a working telescope that used a mirror.\n\nBig telescopes today sit on the ground or in space. The Hubble Space Telescope launched in 1990. Its main mirror is 2.4 meters across. At first, the mirror was shaped a little wrong, so its pictures were blurry. Astronauts fixed it in 1993. The James Webb Space Telescope launched in 2021 and studies infrared light.",
+  "body": "A telescope is a tool that makes faraway things look bigger, brighter and closer. Some telescopes use curved glass lenses. Others use curved mirrors. Both catch light from the sky and bring it to one point.\n\nThe first telescope was invented in the Netherlands in 1608. In 1609, Galileo heard about it and built his own. He was one of the first people to use a telescope to study the sky. In 1668, Isaac Newton built a working telescope that used a mirror.\n\nBig telescopes today sit on the ground or in space. The Hubble Space Telescope launched in 1990. Its main mirror is 2.4 meters across. At first, the mirror was shaped a little wrong, so its pictures were blurry. Astronauts fixed it in 1993. The James Webb Space Telescope launched in 2021 and studies infrared light.",
   "scholarBody": "A telescope gathers light from faraway objects and brings it to a focus. Then the object looks larger and brighter. Optical telescopes use curved glass lenses, curved mirrors, or a mix of both. A lens bends light as it passes through, while a mirror bounces light off its shiny surface. The wider the main lens or mirror, the more light it collects, so faint objects look clearer.\n\nThe first working telescopes were made in the Netherlands at the start of the 17th century. They used lenses. In 1609, Galileo Galilei built his own and pointed it at the sky. Isaac Newton built the first working reflecting telescope in 1668. It used a curved mirror instead of a lens. Later telescopes had mirrors larger than 10 meters across. Engineers are now working on designs of 30 to 40 meters.\n\nEarth's air blurs starlight, so many modern observatories work in space. The Hubble Space Telescope launched in 1990 with a 2.4 meter mirror. Its mirror was ground to the wrong shape by about 2.2 microns. Astronauts added small correcting mirrors during a shuttle repair mission in 1993. Hubble has been repaired by astronauts five times. The James Webb Space Telescope launched on 25 December 2021. It studies infrared light far beyond Earth. Radio telescopes use huge dishes to catch radio waves. Some dishes work together as an array to make sharper images.",
   "facts": [
     "The word telescope comes from Greek words that mean far seeing.",
@@ -48,7 +48,7 @@
     {
       "prompt": "What do all telescopes do with light from the sky?",
       "choices": [
-        "They bend it to one point",
+        "They bring it to one point",
         "They turn it into radio waves",
         "They keep it from reaching Earth"
       ],
@@ -56,7 +56,7 @@
       "because": "Glass lenses and curved mirrors both catch light from faraway objects and bring it together, so the view looks brighter."
     },
     {
-      "prompt": "Who first used a telescope to study the sky?",
+      "prompt": "Who built his own telescope in 1609 to study the sky?",
       "choices": [
         "Edwin Hubble",
         "Galileo Galilei",

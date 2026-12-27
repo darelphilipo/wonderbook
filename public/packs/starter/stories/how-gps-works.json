@@ -76,7 +76,7 @@
       "because": "The project began five years earlier, and a full group of 24 satellites followed later."
     }
   ],
-  "size_it_up": "A GPS satellite finishes two orbits in about one day, passing the same places twice.",
+  "size_it_up": "GPS satellites fly about 20,200 kilometers up, far higher than the International Space Station.",
   "weird_but_true": "The clocks on GPS satellites run a little faster each day than clocks on Earth, so GPS corrects them.",
   "more_photos": [
     {
@@ -86,8 +86,8 @@
     },
     {
       "file": "how-gps-works-3.webp",
-      "alt": "A satellite covered with dark solar panels stands inside a bright laboratory",
-      "caption": "An early GPS test satellite in a clean room"
+      "alt": "Three handheld GPS receivers with small screens lie on a wooden table",
+      "caption": "Handheld GPS receivers listen for signals from space"
     }
   ]
 }

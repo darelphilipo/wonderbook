@@ -26,7 +26,7 @@
       "value": "Periscope and sonar"
     },
     {
-      "label": "Deepest dive",
+      "label": "First to the deepest spot",
       "value": "Trieste in 1960"
     }
   ],
@@ -76,8 +76,8 @@
       "because": "The Trieste reached the Challenger Deep with Jacques Piccard and Don Walsh in 1960."
     }
   ],
-  "size_it_up": "The Trieste dived about 10,911 meters down, much deeper than a tall mountain.",
-  "weird_but_true": "Water carries sound very well, so a submarine can hear another ship far away.",
+  "size_it_up": "The Trieste dived about 10,911 meters down, which is deeper than Mount Everest is tall.",
+  "weird_but_true": "Some of the biggest submarines can stay under the sea for six months.",
   "more_photos": [
     {
       "file": "submarines-2.webp",

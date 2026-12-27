@@ -15044,7 +15044,7 @@
         }
       ],
       "size_it_up": "Your nose can recognize thousands of different smells, even in small amounts.",
-      "weird_but_true": "Some people can smell a strong odor in certain vegetables while others cannot smell it at all.",
+      "weird_but_true": "Ants leave smell trails on the ground so other ants can find the food.",
       "related_ids": [
         "taste-and-tongue",
         "sneezes",
@@ -15159,7 +15159,7 @@
           "because": "Babies can laugh before they learn to speak."
         }
       ],
-      "size_it_up": "In one study, people laughed about 18 times each day, and some laughed 89 times.",
+      "size_it_up": "In one study, people laughed about 18 times a day, about once for every hour they were awake.",
       "weird_but_true": "Laughing can make your eyes water, because tears are a reflex of laughter.",
       "related_ids": [
         "your-brain",
@@ -15186,7 +15186,7 @@
         {
           "file": "laughing-2.webp",
           "alt": "A kookaburra perches on a thin branch with a pale chest and blue wing spots",
-          "caption": "A kookaburra rests on a tree branch"
+          "caption": "A kookaburra's loud call sounds like people laughing"
         }
       ]
     },
@@ -15209,7 +15209,7 @@
       "facts": [
         "A newborn baby is usually about 50 centimeters long.",
         "Your height can be a little different from morning to night.",
-        "The tallest person on record was 272 centimeters tall."
+        "People in the Netherlands are among the tallest today, with young men averaging 183 centimeters."
       ],
       "at_a_glance": [
         {
@@ -15276,7 +15276,7 @@
           "because": "Doctors measure babies lying down before they can stand."
         }
       ],
-      "size_it_up": "People in the Netherlands are among the tallest today, with young men averaging 183 centimeters.",
+      "size_it_up": "The tallest person on record stood 272 centimeters tall, much taller than the front door of a house.",
       "weird_but_true": "Over the last 150 years, the average height in many countries has grown by up to 10 centimeters.",
       "related_ids": [
         "bones-and-skeleton",
@@ -15386,7 +15386,7 @@
           "because": "It also holds germs that make some vitamins for your body."
         }
       ],
-      "size_it_up": "If you stretched out your small intestine, it would be about six meters long.",
+      "size_it_up": "Stretched out, your small intestine would be about six meters long, longer than a family car.",
       "weird_but_true": "Your whole digestive tract is about 9 meters long, which is about as long as a bus.",
       "related_ids": [
         "taste-and-tongue",
@@ -15408,13 +15408,6 @@
         "villi",
         "enzymes",
         "chew"
-      ],
-      "more_photos": [
-        {
-          "file": "digestion-2.webp",
-          "alt": "The red trap of a Venus flytrap is open with thin trigger hairs inside",
-          "caption": "A Venus flytrap shows tiny trigger hairs"
-        }
       ]
     },
     {
@@ -15424,7 +15417,7 @@
       "title": "How Planes Fly",
       "hook": "How can a giant metal airplane lift into the sky?",
       "habitat": "High above the ground",
-      "photoAlt": "A silver passenger jet with red and blue stripes flies above fluffy white clouds",
+      "photoAlt": "A green biplane with a spinning propeller flies through a blue sky",
       "photoFocus": "50% 50%",
       "chunk_headings": [
         "Wings push air down",
@@ -15436,7 +15429,7 @@
       "facts": [
         "The wing shape of an airplane is called an airfoil.",
         "The first jet airliner, the de Havilland Comet, arrived in 1952.",
-        "Statistics show that riding in a plane is safer than driving in a car."
+        "Riding in a plane is safer than riding in a car."
       ],
       "at_a_glance": [
         {
@@ -15498,8 +15491,8 @@
           "because": "Orville and Wilbur Wright built the Wright Flyer and flew it that year."
         }
       ],
-      "size_it_up": "More than four billion passengers fly on airliners in a single year.",
-      "weird_but_true": "Wings work by pushing air down, so the air pushes the whole plane back up.",
+      "size_it_up": "Airliners carry over four billion passengers a year, about half the number of people on Earth.",
+      "weird_but_true": "In 1886, an inventor began a plane shaped like a bat and powered by steam.",
       "related_ids": [
         "wright-flyer",
         "international-space-station",
@@ -15525,8 +15518,8 @@
       "more_photos": [
         {
           "file": "how-planes-fly-2.webp",
-          "alt": "A green biplane with a spinning propeller flies through a blue sky",
-          "caption": "A propeller plane climbs through the clouds"
+          "alt": "A silver passenger jet with red and blue stripes flies above fluffy white clouds",
+          "caption": "A passenger jet flies above the clouds"
         },
         {
           "file": "how-planes-fly-3.webp",
@@ -15596,14 +15589,14 @@
           "because": "A rocket brings its own oxygen along, so it can burn fuel where there is no air."
         },
         {
-          "prompt": "What pushes a rocket forward as hot gas rushes out?",
+          "prompt": "What shoots out of the back to push a rocket forward?",
           "choices": [
-            "A bell-shaped nozzle",
-            "A pair of wings",
-            "A heavy anchor"
+            "Very hot gas",
+            "Icy cold water",
+            "Bright red light"
           ],
           "answer": 0,
-          "because": "The shaped nozzle makes the gas speed up, and the fast stream pushes the rocket."
+          "because": "The gas rushes one way, so the rocket is pushed the other way."
         },
         {
           "prompt": "Which rocket carried the first astronauts to land on the Moon?",
@@ -15616,8 +15609,8 @@
           "because": "The giant Saturn V launched Neil Armstrong and Edwin Aldrin toward the Moon in 1969."
         }
       ],
-      "size_it_up": "Some rockets zoom at about 30,000 kilometers per hour, far faster than a family car.",
-      "weird_but_true": "Tiny fireworks and giant space rockets both move by pushing hot gas out the back.",
+      "size_it_up": "Rockets near Earth travel at about 30,000 kilometers per hour, far faster than any airliner.",
+      "weird_but_true": "The rocket countdown clock was first shown in an old silent movie about a trip to the Moon.",
       "related_ids": [
         "how-planes-fly",
         "international-space-station",
@@ -15644,6 +15637,11 @@
           "file": "rockets-2.webp",
           "alt": "A silver rocket booster lowers itself with a bright flame above a floating platform",
           "caption": "A rocket booster lands on a floating platform at sea"
+        },
+        {
+          "file": "rockets-3.webp",
+          "alt": "A tall thin rocket rises from its launch pad on a bright flame",
+          "caption": "A Soyuz rocket lifts off with a crew on board"
         }
       ]
     },
@@ -15682,7 +15680,7 @@
           "value": "Periscope and sonar"
         },
         {
-          "label": "Deepest dive",
+          "label": "First to the deepest spot",
           "value": "Trieste in 1960"
         }
       ],
@@ -15732,8 +15730,8 @@
           "because": "The Trieste reached the Challenger Deep with Jacques Piccard and Don Walsh in 1960."
         }
       ],
-      "size_it_up": "The Trieste dived about 10,911 meters down, much deeper than a tall mountain.",
-      "weird_but_true": "Water carries sound very well, so a submarine can hear another ship far away.",
+      "size_it_up": "The Trieste dived about 10,911 meters down, which is deeper than Mount Everest is tall.",
+      "weird_but_true": "Some of the biggest submarines can stay under the sea for six months.",
       "related_ids": [
         "rockets",
         "mariana-trench",
@@ -15783,10 +15781,10 @@
         "Towers carry weight",
         "The Golden Gate"
       ],
-      "body": "A suspension bridge is a bridge that hangs from strong cables. Tall towers stand at each end. Thick main cables curve between the towers. Smaller cables hang down from the main cables to hold the road. The road is called the deck. The deck can hang level or curve up a little.\n\nWhen cars drive across, their weight pulls on the cables. The cables pull hard on the towers and the ground. The towers push down. This keeps the bridge strong and steady. Hangers are the small cables that hold up the road. They are also called suspenders.\n\nThe Golden Gate Bridge in California is a famous suspension bridge. It opened in 1937. Its red-orange paint helps drivers see it in fog. Before it was built, people crossed the bay by ferry. Workers started building it in 1933 and finished in 1937. Today, people drive, walk, and bike across it.",
+      "body": "A suspension bridge is a bridge that hangs from strong cables. Tall towers stand near each end. Thick main cables curve between the towers. Smaller cables hang down from the main cables to hold the road. The road is called the deck. The deck can hang level or curve up a little.\n\nWhen cars drive across, their weight pulls on the cables. The cables pull hard on the towers and the ground. The towers push down. This keeps the bridge strong and steady. Hangers are the small cables that hold up the road. They are also called suspenders.\n\nThe Golden Gate Bridge in California is a famous suspension bridge. It opened in 1937. Its red-orange paint helps drivers see it in fog. Before it was built, people crossed the bay by ferry. Workers started building it in 1933 and finished in 1937. Today, people drive, walk, and bike across it.",
       "scholarBody": "A suspension bridge is a kind of bridge whose deck hangs below main cables on vertical suspenders. The deck is the road or walkway. The main cables hang between tall towers and are anchored to the ground at each end. The weight of the deck and traffic produces tension in the main cables. That tension pulls down on the towers, which transfer the force to the ground. The deck can be level or arc upward for extra clearance. Suspension bridges can cross longer spans than any other kind of bridge.\n\nThe first modern suspension bridges of this kind were built in the early 19th century. In 1801, James Finley designed an iron chain bridge in Pennsylvania with a suspended deck. Later engineers used wire cables, which made even longer spans possible. The Manhattan Bridge opened in 1909 and became a model for many long-span bridges. Engineers can build these bridges above a waterway without extra supports below, which lets boats keep moving while the deck is lifted in sections.\n\nThe Golden Gate Bridge crosses the Golden Gate Strait in California between San Francisco and Marin County. Construction began on January 5, 1933 and ended in April 1937. The water in the middle was 102 meters deep, and strong currents and thick fog made the work difficult. Workers hung a safety net under the bridge during construction. The bridge was painted a red-orange color called International Orange so it could be seen in fog. The bridge was finished in April 1937 and still carries traffic today.",
       "facts": [
-        "The Akashi Kaikyo Bridge in Japan is the world's longest suspension bridge.",
+        "The Akashi Kaikyo Bridge in Japan took about ten years to build.",
         "The George Washington Bridge carries 106 million vehicles every year.",
         "In 1433, Thangtong Gyalpo built eight bridges in eastern Bhutan."
       ],
@@ -15854,7 +15852,7 @@
           "because": "The bright color stands out against the gray fog and blue water."
         }
       ],
-      "size_it_up": "The Golden Gate Bridge crosses water that is 102 meters deep in the middle.",
+      "size_it_up": "The water under the Golden Gate Bridge is 102 meters deep, enough to cover a tall building.",
       "weird_but_true": "One rope bridge built by the Inca, Queshuachaca, is still rebuilt once a year.",
       "related_ids": [
         "how-planes-fly",
@@ -16094,7 +16092,7 @@
           "because": "The project began five years earlier, and a full group of 24 satellites followed later."
         }
       ],
-      "size_it_up": "A GPS satellite finishes two orbits in about one day, passing the same places twice.",
+      "size_it_up": "GPS satellites fly about 20,200 kilometers up, far higher than the International Space Station.",
       "weird_but_true": "The clocks on GPS satellites run a little faster each day than clocks on Earth, so GPS corrects them.",
       "related_ids": [
         "international-space-station",
@@ -16125,8 +16123,8 @@
         },
         {
           "file": "how-gps-works-3.webp",
-          "alt": "A satellite covered with dark solar panels stands inside a bright laboratory",
-          "caption": "An early GPS test satellite in a clean room"
+          "alt": "Three handheld GPS receivers with small screens lie on a wooden table",
+          "caption": "Handheld GPS receivers listen for signals from space"
         }
       ]
     },
@@ -16211,8 +16209,8 @@
           "because": "Radio messages from Earth take a long time to reach another planet."
         }
       ],
-      "size_it_up": "About half of the world's robots work in Asia, and many are in Japan.",
-      "weird_but_true": "Baxter stops its arms right away if a person stands in the way.",
+      "size_it_up": "Elektro, a robot from 1939, was 2.1 meters tall, taller than most grown-ups.",
+      "weird_but_true": "A factory robot named Baxter stops its arms right away if a person gets in the way.",
       "related_ids": [
         "international-space-station",
         "mars-rovers",
@@ -16260,7 +16258,7 @@
         "Making electricity",
         "Wind farms today"
       ],
-      "body": "A wind turbine is a tall machine that turns wind into electricity. Strong wind pushes the blades and makes them spin. Most big turbines have three long blades. They sit high on a tall tower. The blades turn a shaft inside the tower. That slow turning is the first step.\n\nInside the tower is a gearbox. It makes the slow shaft spin much faster. The fast spin turns a generator. The generator makes electricity. Cables carry the electricity to power lines. Then it can travel to homes and schools. Small turbines can charge a battery. Some sit on hills or near the coast.\n\nMany turbines stand together in a wind farm. Their power joins on the same power lines. Long ago, people used windmills to grind grain and pump water. The first wind turbine that made electricity was shown in 1883. Today wind farms can sit on land or out in the sea.",
+      "body": "A wind turbine is a tall machine that turns wind into electricity. Strong wind pushes the blades and makes them spin. Most big turbines have three long blades. They sit high on a tall tower. The blades turn a shaft in a big box behind them. That slow turning is the first step.\n\nThe box also holds a gearbox. It makes the slow shaft spin much faster. The fast spin turns a generator. The generator makes electricity. Cables carry the electricity to power lines. Then it can travel to homes and schools. Small turbines can charge a battery. Some sit on hills or near the coast.\n\nMany turbines stand together in a wind farm. Their power joins on the same power lines. Long ago, people used windmills to grind grain and pump water. The first wind turbine that made electricity was shown in 1883. Today wind farms can sit on land or out in the sea.",
       "scholarBody": "A wind turbine is a machine that converts the kinetic energy of moving air into electrical energy. Most large turbines have three blades that face into the wind on top of a tall tower. A wind sensor and motor turn the top of the tower so the blades catch the breeze. The blades spin a shaft slowly. A gearbox makes the shaft spin about fifty times faster, turning a generator that makes electricity. Some newer turbines have no gearbox at all and drive the generator directly. Blades are usually made of glass fiber or carbon fiber and painted white so aircraft can see them.\n\nPeople have used wind to power machines for a long time. A wind wheel built by Hero of Alexandria long ago was one early example. By the 7th century, people in Sistan, in what is now Iran, built windmills with six to twelve sails to grind grain and lift water. The first wind turbine that made electricity was set up in Vienna in 1883 by Josef Friedlander. Its 6.6 meter wheel drove a dynamo and charged batteries. In 1887, James Blyth in Scotland used a small wind turbine to light his holiday home, and Charles Brush built an automatic turbine in the United States.\n\nToday hundreds of thousands of wind turbines stand in wind farms on land and offshore. Together they make over 1,136 gigawatts of power. No turbine can capture more than 59.3 percent of the wind's energy, a limit called Betz's law. Wind farms are built at least 300 meters from homes, where a turbine is no louder than a household air conditioner. A turbine can work for about 30 years, though its blades and gearbox may last about 25 years. Wind power makes no greenhouse gases while it runs, but the amount of power changes with the weather.",
       "facts": [
         "Some wind turbines have no gearbox at all.",
@@ -16331,7 +16329,7 @@
           "because": "People there used them to grind grain or draw up water."
         }
       ],
-      "size_it_up": "A wind turbine stands at least 300 meters from homes, so it stays quiet.",
+      "size_it_up": "The longest blades at sea reach 153 meters, longer than a soccer field.",
       "weird_but_true": "A 100 meter glass fiber blade could weigh up to 50 metric tons.",
       "related_ids": [
         "tornadoes",
@@ -16381,10 +16379,10 @@
         "Printers today"
       ],
       "body": "A 3D printer is a machine that makes real objects. It builds them one thin layer at a time. Most printers squeeze melted plastic from a tiny nozzle. The plastic cools and hardens in a line. Then the printer adds the next layer. It keeps going until the shape is done.\n\nFirst, a person draws the object on a computer. A 3D scanner can also make a model of a real thing. Next, the printer reads the file. It plans where to move and when to squeeze plastic. Some printers use powder or liquid instead. A few even print food like chocolate.\n\nThe first 3D printers were made in the 1980s. They cost a lot of money. Today small printers can sit at home or in a library. Doctors use printed models to help people. Museums print copies of old objects. Astronauts even print tools in space.",
-      "scholarBody": "3D printing, also called additive manufacturing, builds a three-dimensional object from a computer model. The printer adds material layer by layer under computer control instead of cutting it away. Fused deposition modeling, or FDM, is the most common method. It pushes a thin filament of melted thermoplastic through a nozzle. Other printers harden liquid resin with a laser or fuse powder with heat. Each layer is usually around 100 micrometers thick, about one tenth the width of a human hair. A small print can take less than an hour, while a large, detailed one can take many days.\n\nThe idea of printing objects was described in 1974 by David E. H. Jones in New Scientist. In 1986, Chuck Hull patented a process called stereolithography and started 3D Systems. His company released the first commercial printer, the SLA-1. In 1988, S. Scott Crump developed FDM, and his company Stratasys sold its first FDM machine in 1992. In the 1980s, a printer cost upwards of $300,000. In 2005, the RepRap project shared open source plans so people could build a printer that makes many of its own parts. After FDM patents expired in 2009, prices fell quickly. By 2020, an entry-level printer cost less than $200.\n\nEngineers use 3D printing to test new designs quickly. In 2016, Airbus delivered an engine with a 3D-printed fuel nozzle that replaced 20 parts with one and cut weight by 25 percent. Doctors use printed models and small supplies such as hearing aids and false teeth. Museums print copies of fragile objects and repair pieces for their collections. NASA studies printed food and tools for astronauts, where every gram of weight matters. In 2024, the University of Maine showed a giant printer that could build objects 29 meters long. Because it adds material only where it is needed, 3D printing also makes far less waste than cutting a solid block.",
+      "scholarBody": "3D printing, also called additive manufacturing, builds a three-dimensional object from a computer model. The printer adds material layer by layer under computer control instead of cutting it away. Fused deposition modeling, or FDM, is the most common method. It pushes a thin filament of melted thermoplastic through a nozzle. Other printers harden liquid resin with a laser or fuse powder with heat. Each layer is usually around 100 micrometers thick, about as thin as a sheet of paper. A small print can take less than an hour, while a large, detailed one can take many days.\n\nThe idea of printing objects was described in 1974 by David E. H. Jones in New Scientist. In 1986, Chuck Hull patented a process called stereolithography and started 3D Systems. His company released the first commercial printer, the SLA-1. In 1988, S. Scott Crump developed FDM, and his company Stratasys sold its first FDM machine in 1992. In the 1980s, a printer cost upwards of $300,000. In 2005, the RepRap project shared open source plans so people could build a printer that makes many of its own parts. After FDM patents expired in 2009, prices fell quickly. By 2020, an entry-level printer cost less than $200.\n\nEngineers use 3D printing to test new designs quickly. In 2016, Airbus delivered an engine with a 3D-printed fuel nozzle that replaced 20 parts with one and cut weight by 25 percent. Doctors use printed models and small supplies such as hearing aids and false teeth. Museums print copies of fragile objects and repair pieces for their collections. NASA studies printed food and tools for astronauts, where every gram of weight matters. In 2024, the University of Maine showed a giant printer that could build objects 29 meters long. Because it adds material only where it is needed, 3D printing also makes far less waste than cutting a solid block.",
       "facts": [
         "In the 1980s, a 3D printer cost over $300,000.",
-        "In 2024, the largest 3D printer could make objects 29 meters long.",
+        "A small print can take less than an hour, but a big one can take many days.",
         "Doctors use 3D printers to make hearing aids and false teeth."
       ],
       "at_a_glance": [
@@ -16451,7 +16449,7 @@
           "because": "False teeth are another big use, since printers can make many small shapes the same way."
         }
       ],
-      "size_it_up": "Each layer is about one tenth the thickness of a human hair.",
+      "size_it_up": "One giant 3D printer can make objects 29 meters long, longer than two buses parked in a row.",
       "weird_but_true": "The first open source 3D printer could print about 70 percent of its own parts.",
       "related_ids": [
         "international-space-station",
@@ -16571,7 +16569,7 @@
           "because": "They are common in low buildings of two to seven floors."
         }
       ],
-      "size_it_up": "A very tall building adds extra ropes once an elevator travels more than 30 meters.",
+      "size_it_up": "Fast elevators climb about 10 meters every second, passing about three floors.",
       "weird_but_true": "In 1998, about one in 12 million elevator rides had a small problem, such as a door that failed to open.",
       "related_ids": [
         "suspension-bridges",
@@ -16691,7 +16689,7 @@
           "because": "Workers began digging in 1988, and the two sides met under the sea in 1990."
         }
       ],
-      "size_it_up": "Eleven tunnel boring machines dug the Channel Tunnel from both sides.",
+      "size_it_up": "The Channel Tunnel is 50 kilometers long, so walking that far would take about ten hours.",
       "weird_but_true": "The two halves of the Channel Tunnel met so well that the whole tunnel was 2 centimeters shorter than planned.",
       "related_ids": [
         "suspension-bridges",
@@ -16811,7 +16809,7 @@
           "because": "Air made the ride much smoother than solid rubber tires."
         }
       ],
-      "size_it_up": "By the early 2000s, there were more than 1 billion bicycles in the world.",
+      "size_it_up": "A modern racing bike frame can weigh less than 1 kilogram, lighter than a big bottle of water.",
       "weird_but_true": "In 1884, Thomas Stevens rode and walked a penny-farthing across the United States in 103 days.",
       "related_ids": [
         "how-planes-fly",
@@ -16927,7 +16925,7 @@
           "because": "High doses of X-rays can hurt living cells, so doctors keep the dose small."
         }
       ],
-      "size_it_up": "Most X-rays have a wavelength between 0.01 and 10 nanometers, much shorter than visible light.",
+      "size_it_up": "Early hand X-rays took about half a minute, but X-ray machines today need only a moment.",
       "weird_but_true": "From the 1920s to the 1950s, some shoe shops used X-ray machines to check how shoes fit.",
       "related_ids": [
         "elevators",
@@ -16952,8 +16950,8 @@
       "more_photos": [
         {
           "file": "x-rays-2.webp",
-          "alt": "A colorful X-ray still life shows a wine bottle, glass, flower vase and candle",
-          "caption": "An X-ray picture can show hidden parts of everyday objects"
+          "alt": "An old brown X-ray picture shows the bones of a hand with a ring",
+          "caption": "An 1895 X-ray shows a hand wearing a ring"
         },
         {
           "file": "x-rays-3.webp",
@@ -16976,7 +16974,7 @@
         "Making a medicine",
         "How penicillin works"
       ],
-      "body": "Penicillin is a medicine that stops bacteria. It comes from a fuzzy mold. In 1928, Alexander Fleming saw the mold on a dish of germs. The germs near it stopped growing. The mold made a medicine that stopped them. He called it penicillin.\n\nFleming could not make pure penicillin in large amounts. In 1940, two helpers found a way to make it stronger. Factories then made lots of it. It saved many sick soldiers in the 1940s.\n\nPenicillin stops bacteria from making strong walls. Our own cells do not have these walls. So the medicine hurts germs but not our cells. Some bacteria can now stand up to penicillin. Scientists keep changing the medicine to fight them.",
+      "body": "Penicillin is a medicine that stops bacteria. It comes from a fuzzy mold. In 1928, Alexander Fleming saw the mold on a dish of germs. The germs near it stopped growing. The mold made a medicine that stopped them. He called it penicillin.\n\nFleming could not make pure penicillin in large amounts. In 1940, a team in England found a way to make it pure. Factories then made lots of it. It saved many sick soldiers in the 1940s.\n\nPenicillin stops bacteria from making strong walls. Our own cells do not have these walls. So the medicine hurts germs but not our cells. Some bacteria can now stand up to penicillin. Scientists keep changing the medicine to fight them.",
       "scholarBody": "Penicillin is a group of antibiotics made by mold fungi called Penicillium. It was one of the first medicines that could cure bacterial infections. Penicillin stops bacteria from building their cell walls. As a bacterium grows, its wall is constantly broken down and rebuilt. When penicillin blocks the links in that wall, the wall becomes weak. Water then flows into the bacterium, and the cell bursts. Human cells do not have cell walls, so the medicine does not attack them in the same way.\n\nIn 1928, Scottish doctor Alexander Fleming was studying bacteria at St Mary's Hospital in London. He had left some culture plates in his lab while on vacation. When he returned, one plate was covered in a fuzzy blue-green mold. Around the mold, the bacteria had disappeared. Fleming found that the mold released a substance that stopped the bacteria growing. He named this substance penicillin after the mold's genus, Penicillium. He published his findings in 1929. Fleming's notes do not prove how the mold got in. Spores may have drifted through an open window, but no one knows for sure.\n\nIn 1940, Howard Florey and Ernst Chain led a team at Oxford University. They purified penicillin and tested it in animals. Norman Heatley developed a way to measure its strength. The team could only make tiny amounts. Florey and Heatley flew to the United States with mold samples. Factories there learned to grow the mold in huge tanks. They made penicillin in time to help many soldiers. In 1945, Fleming, Florey and Chain shared the Nobel Prize in Physiology or Medicine. Today, penicillin is still used for some infections, but many bacteria now resist it. Some bacteria make enzymes called beta-lactamases that break the penicillin ring.",
       "facts": [
         "Fleming shared the 1945 Nobel Prize with Howard Florey and Ernst Chain.",
@@ -17098,7 +17096,7 @@
       "body": "A microwave oven is a machine that heats and cooks food. It uses microwaves, a kind of radio wave. The waves make water molecules in the food twist. That twisting makes heat. So the food gets hot.\n\nAn engineer named Percy Spencer worked with radar at a company called Raytheon. One day in 1945, a chocolate bar in his pocket melted near a radar set. He tested popcorn and an egg. Then he built a metal box to trap the waves and cook food.\n\nInside the oven, a part called a magnetron makes the microwaves. A turntable spins the food so it heats more evenly. The waves go about 2.5 centimeters into the food. Metal can make sparks. Cooks use glass or plastic dishes instead.",
       "scholarBody": "A microwave oven is an electric oven that cooks food with electromagnetic radiation called microwaves. Microwaves are radio waves with a frequency around 2.45 gigahertz. Water molecules in food have a slight electric charge at each end. The microwaves make these molecules turn back and forth very fast. That motion creates heat in a process called dielectric heating.\n\nPercy Spencer was an American engineer at Raytheon. In 1945, he noticed the effect while working near an active radar set. A candy bar in his pocket began to melt. Spencer tested popcorn. Then he tested an egg, which exploded. He trapped microwave energy inside a metal box to show that it could heat food. Raytheon filed a patent on October 8, 1945. The first commercial Radarange oven was sold in 1947. It stood almost 1.8 meters tall. In 1967, Amana introduced a smaller home model.\n\nA microwave oven makes its waves with a magnetron. This vacuum tube turns electric power into microwave energy. A short channel called a waveguide carries the waves into the metal cooking chamber. The chamber traps them inside. A turntable or a spinning stirrer moves the energy around so the food heats more evenly. Microwaves usually reach about 2.5 centimeters into food. The outer layer heats first. Then heat travels inward by conduction. Metal objects can reflect microwaves and cause sparks. Glass or plastic dishes are used instead. The oven door has a metal mesh that blocks microwaves but lets light through.",
       "facts": [
-        "Raytheon sold its first microwave oven in 1947. It was almost 1.8 meters tall and weighed 340 kilograms.",
+        "The first microwave oven for sale was called the Radarange, and it weighed 340 kilograms.",
         "The first small microwave oven for home kitchens was sold in 1967 for 495 dollars.",
         "By 1997, more than 90 percent of American households owned a microwave oven."
       ],
@@ -17166,7 +17164,7 @@
           "because": "The waves can be uneven inside the oven, so turning the food helps every side cook."
         }
       ],
-      "size_it_up": "Each water molecule in food can twist about 2.5 billion times every second.",
+      "size_it_up": "The first microwave oven for sale was almost 1.8 meters tall, about as tall as a grown-up.",
       "weird_but_true": "Raytheon paid Percy Spencer just 2 dollars for his microwave oven invention.",
       "related_ids": [
         "how-gps-works",
@@ -17197,8 +17195,8 @@
         },
         {
           "file": "microwave-oven-3.webp",
-          "alt": "A rainbow-colored DVD has a web of dark cracks across its shiny surface",
-          "caption": "A DVD's thin metal film cracked inside a microwave"
+          "alt": "A tall steel microwave oven stands on a tiled kitchen floor",
+          "caption": "One of the first microwave ovens stands in a ship kitchen"
         }
       ]
     },
@@ -17283,7 +17281,7 @@
           "because": "The free samples went to offices during a campaign called the Boise Blitz."
         }
       ],
-      "size_it_up": "A typical sticky note is 3 inches by 3 inches.",
+      "size_it_up": "A typical sticky note is 3 inches wide, about as wide as a grown-up's hand.",
       "weird_but_true": "People once covered a subway station wall with more than 50,000 sticky notes.",
       "related_ids": [
         "penicillin",
@@ -17336,7 +17334,7 @@
       "body": "Silly Putty is a soft toy that bounces, stretches and flows. It was made by accident in 1943. During that time, rubber was hard to get. James Wright, a scientist at General Electric, mixed silicone oil with a special powder. He got a gooey, bouncy goo. It stretched farther than rubber.\n\nThe putty acts like a liquid and a solid. Pull it slowly and it spreads like thick honey. Hit it sharply and it snaps. Roll it into a ball and it bounces. Press it on a comic page and the loose ink lifts off. Then you can stretch the picture out.\n\nIn 1949, a toy store owner showed the putty to Peter Hodgson. He packed it into plastic eggs and sold it for 1 dollar. After a magazine story ran, he sold more than 250,000 eggs in three days. In 1968, Apollo 8 astronauts took it into lunar orbit to hold tools in place.",
       "scholarBody": "Silly Putty is a toy made from a silicone polymer with unusual properties. It can bounce, stretch and flow like a liquid. The first putty was coral colored. It was made of silicone polymers, boric acid, silica and a little castor oil. Its main ingredient is a viscoelastic material that acts like a solid for a short time and like a thick liquid over a long time. This behavior is called viscoelasticity.\n\nWhen rubber became scarce, Japan controlled countries that grew rubber. The United States needed rubber for rafts, tires, boots and airplane parts, so scientists searched for a substitute. In 1943, James Wright was an inventor at General Electric in New Haven, Connecticut. He mixed boric acid with silicone oil. The result was a gooey, bouncy material. It stretched farther than rubber and did not grow mold. But it could not replace rubber in every job. Earl Warrick and Rob Roy McGregor at Dow Corning found a similar putty on their own.\n\nIn 1949, toy store owner Ruth Fallgatter showed the putty to Peter Hodgson. He packed 1 ounce pieces into plastic eggs and called it Silly Putty. At first it did not sell well. Then a New Yorker article about the toy came out. Hodgson sold more than 250,000 eggs in three days. In 1961, the toy went around the world. In 1968, Apollo 8 astronauts carried it into lunar orbit. They used it to hold tools in place where there is no gravity. Later, Binney and Smith, the maker of Crayola, bought the rights. Since 1950, more than 300 million eggs have been sold.",
       "facts": [
-        "A piece of Silly Putty weighs 13 grams and comes in an egg-shaped plastic container.",
+        "Some Silly Putty glows in the dark, and some shines like metal.",
         "Silly Putty production stopped for a time in 1951 when silicone was in short supply.",
         "Silly Putty joined the National Toy Hall of Fame on May 28, 2001."
       ],
@@ -17354,7 +17352,7 @@
           "value": "1968"
         },
         {
-          "label": "Original weight",
+          "label": "Weight today",
           "value": "13 grams"
         }
       ],
@@ -17400,7 +17398,7 @@
           "because": "In the spacecraft there is no gravity to keep tools from floating away."
         }
       ],
-      "size_it_up": "A standard piece of Silly Putty weighs 13 grams.",
+      "size_it_up": "One piece of Silly Putty weighs 13 grams, a little more than two sheets of paper.",
       "weird_but_true": "Scientists once used Silly Putty to help polish huge telescope mirrors.",
       "related_ids": [
         "sticky-notes",
@@ -17511,7 +17509,7 @@
           "because": "The whole first batch sold out in just 90 minutes at the Philadelphia department store in 1945."
         }
       ],
-      "size_it_up": "A machine can turn a long coil of steel wire into a Slinky in just 10 seconds.",
+      "size_it_up": "Pulled out straight, the wire in one Slinky would be about as long as two buses parked in a row.",
       "weird_but_true": "Drop a stretched Slinky and the bottom hangs in the air for a moment while the top falls.",
       "related_ids": [
         "sticky-notes",
@@ -17563,7 +17561,7 @@
       "body": "Velcro is a special fastener that sticks two things together. One side is covered with tiny hooks. The other side is covered with soft loops. Press the sides together and the hooks grab the loops. Pull them apart and you hear a ripping sound.\n\nGeorge de Mestral was a Swiss engineer. In 1941, he came back from a hunting trip in the Alps. Burrs from a burdock plant stuck to his clothes and his dog's fur. He looked at a burr under a microscope. Each burr had hundreds of tiny hooks. He had an idea to copy nature.\n\nMaking the fastener took ten years. He tried cotton first, then nylon. He trimmed the tops off nylon loops to make tiny hooks. He got a patent in Switzerland in 1955. At first, people did not want to use it. Then NASA put it on space suits and helmets.",
       "scholarBody": "Velcro is the brand name for a hook-and-loop fastener invented by Swiss engineer George de Mestral. One strip has tiny stiff hooks. The matching strip has soft loops. Press the strips together, and the hooks catch in the loops to make a temporary bond. Peeling them apart frees the hooks one by one, which makes the ripping sound. De Mestral named it from the French words velours, for velvet, and crochet, for hook.\n\nDe Mestral got the idea in 1941 after a hunting trip in the Alps with his dog. Burdock burrs stuck to his clothes and the dog's fur. Under a microscope, he saw hundreds of small hooks that caught on loops in fur and cloth. He thought he could copy this trick of nature. Cotton strips wore out fast, so he tried nylon. Nylon thread sewn under hot infrared light formed small hooks. Woven nylon loops kept their shape after heating. Then he trimmed the tops of the loops with shears to make the matching hooks.\n\nMaking the process work took ten years. De Mestral filed a Swiss patent in 1951, and it was granted in 1955. Clothing makers first rejected the fastener because it looked like cheap leftover fabric. Then the aerospace industry used it so astronauts could move in bulky space suits. Skiers, divers and makers of children's clothes soon used it too. NASA later put hook-and-loop fasteners all over the Space Shuttle and the International Space Station to keep objects from floating away. De Mestral joined the National Inventors Hall of Fame in 1999. His patent expired in 1978, and many copies entered the market.",
       "facts": [
-        "Each Space Shuttle carried 10,000 inches of special hook-and-loop fastener.",
+        "The name Velcro joins two French words, one for velvet and one for hook.",
         "A newspaper column first told readers about the fastener in 1958.",
         "Astronauts keep a small hook-and-loop patch inside their helmets to scratch their noses."
       ],
@@ -17627,7 +17625,7 @@
           "because": "Fasteners helped astronauts move in bulky suits, and NASA still uses them to stop tools from floating away."
         }
       ],
-      "size_it_up": "The fastening idea came in 1941, but the Swiss patent did not arrive until 1955.",
+      "size_it_up": "Each Space Shuttle carried enough hook-and-loop strips to stretch past two soccer fields in a row.",
       "weird_but_true": "A full-body hook-and-loop suit can hold a person to a covered wall for a jumping game.",
       "related_ids": [
         "slinky",
@@ -17679,13 +17677,13 @@
       "body": "A Popsicle is a frozen treat on a wooden stick. It is made from flavored water or juice. You freeze the liquid around the stick. Then you hold the stick and lick the ice. Popsicle is a brand name many people use for any ice pop.\n\nPeople say Frank Epperson invented it by accident in 1905. He was 11 years old and lived in California. He mixed soda powder and water in a cup. He left the cup on his porch with a stirring stick inside. That night the weather turned very cold. In the morning, the drink was frozen around the stick. His friends loved the treat. He first called it the Epsicle.\n\nLater, he sold the treat at an amusement park. In 1924, he got a patent for frozen ice on a stick. He changed the name to Popsicle after his children's nickname for it. In 1925, he sold the rights to another company.",
       "scholarBody": "An ice pop is a frozen treat made by freezing flavored liquid or cream around a wooden stick. Once it is solid, the stick works as a handle. People often call any ice pop a Popsicle, because that brand name became famous in the United States and Canada. Popsicle is now a brand of flavored, colored ice on a stick.\n\nFrank Epperson was 11 years old in 1905 when the idea is said to have begun. According to the popular story, he mixed powdered soda flavoring with water and left the cup on a porch overnight with a stirring stick in it. The next morning, the mixture had frozen to the stick. Some sources place the event in San Francisco and others in Oakland, California. A 2022 newspaper investigation found that San Francisco only reached freezing temperatures in 1922 between Epperson's birth and his patent, so the exact cold night is uncertain. Epperson first named the treat the Epsicle. In 1922 he served it at a fireman's ball, and in 1923 he sold it at Neptune Beach, an amusement park in Alameda, California.\n\nEpperson received a United States patent for frozen ice on a stick on August 19, 1924. He renamed the treat Popsicle, supposedly because of his children's nickname for it. In 1925 he sold the rights to the Joe Lowe Company of New York. By 1928, Epperson had earned royalties on more than 60 million Popsicle ice pops. Later owners sold the brand several times. In 1983, Epperson was 89 years old.",
       "facts": [
-        "By 1928, Epperson had earned royalties on more than 60 million ice pops.",
+        "In 1922, Epperson served his ice pops to a crowd at a fireman's ball.",
         "The Popsicle brand includes more than 30 different versions of the snack.",
         "Epperson received his patent for frozen ice on a stick on August 19, 1924."
       ],
       "at_a_glance": [
         {
-          "label": "Invented",
+          "label": "Said to be invented",
           "value": "1905"
         },
         {
@@ -17739,7 +17737,7 @@
           "because": "His kids kept asking for the treat by their own funny name, so he turned their words into Popsicle."
         }
       ],
-      "size_it_up": "In 1905, Epperson was just 11 years old when he made his frozen treat.",
+      "size_it_up": "By 1928, more than 60 million ice pops had sold, about one for every two people in the United States.",
       "weird_but_true": "A 2022 check found San Francisco did not freeze in 1905, when the famous story says the treat was invented.",
       "related_ids": [
         "microwave-oven",
@@ -17851,7 +17849,7 @@
           "because": "A finger can only feel a small area at one time, so tiny six-dot cells let readers move faster."
         }
       ],
-      "size_it_up": "Each braille dot is only about 0.02 inches high, about 0.5 millimeters.",
+      "size_it_up": "Each braille dot is about 0.5 millimeters high, about as thick as your fingernail.",
       "weird_but_true": "Braille has a special code for music, so blind musicians can read notes with their fingers.",
       "related_ids": [
         "velcro",
@@ -17878,6 +17876,11 @@
           "file": "braille-2.webp",
           "alt": "A black and silver braille writer machine with wooden keys on white",
           "caption": "A braille writer lets a person type raised dots"
+        },
+        {
+          "file": "braille-3.webp",
+          "alt": "A gray metal map has raised lines and rows of braille dots",
+          "caption": "A train station map you can read by touch"
         }
       ]
     },
@@ -17895,7 +17898,7 @@
         "A cold skate",
         "Warm and quiet"
       ],
-      "body": "Earmuffs are a pair of soft pads joined by a band that rests over your head. The pads cover both of your ears and keep them warm on cold winter days.\n\nChester Greenwood was a 15-year-old boy who lived in Maine. He tried to skate on ice, but his ears began to hurt in the cold. A scarf felt too thick and itchy, so he bent a piece of wire into two loops. His grandmother sewed soft velvet and warm fur onto each loop to make pads for his ears.\n\nPeople in his town wanted earmuffs too, so Chester opened a factory when he was 19. Some earmuffs today are made to warm ears, while ear defenders block loud sounds. Workers wear ear defenders near loud machines and at loud shows.",
+      "body": "Earmuffs are a pair of soft pads joined by a band that rests over your head. The pads cover both of your ears and keep them warm on cold winter days. Your ears stick out and have very little muscle, so they get cold fast. Wind makes them even colder.\n\nChester Greenwood was a 15-year-old boy who lived in Maine. He tried to skate on ice, but his ears began to hurt in the cold. A scarf felt too thick and itchy, so he bent a piece of wire into two loops. His grandmother sewed soft velvet and warm fur onto each loop to make pads for his ears.\n\nPeople in his town wanted earmuffs too, so Chester opened a factory when he was 19. Some earmuffs today are made to warm ears, while ear defenders block loud sounds. Workers wear ear defenders near loud machines and at loud shows.",
       "scholarBody": "Earmuffs are pads that cover the ears, held on by a band that goes over the top or behind the head. Thermal earmuffs are made to keep the ears warm. The ears stick out from the sides of the head and have very little muscle, so they can become cold long before the rest of the body. Wind makes them feel even colder. Warming only the ears with earmuffs can be more comfortable than a thick hat that makes the whole head hot.\n\nThermal earmuffs were invented by Chester Greenwood of Farmington, Maine, in 1873, when he was 15. The story says he had trouble ice skating because his ears hurt in the cold. After wrapping wire into ear loops, he asked his grandmother to sew tufts of fur between them. He later added a steel band and patented his improved ear protectors. He and local workers made them in the Farmington area for nearly 60 years.\n\nAcoustic earmuffs, also called ear defenders, protect hearing instead of warming ears. They are thought to have begun with leather flaps that aircraft pilots wore over their ears long ago, and in 1954 a more comfortable cushion design was made. Inside each hard cup, sound-deadening foam absorbs sound waves and turns their energy into heat. In a lab, a typical earmuff lowers noise by about 23 dB. Loud noise can damage the tiny hair cells in the inner ear, so workers wear defenders around loud machines. Some modern earmuffs use microphones and speakers to cancel steady low sounds.",
       "facts": [
         "Maine named December 21 Chester Greenwood Day in 1977.",
@@ -17958,7 +17961,7 @@
           "because": "Inside the cups, soft foam soaks up sound waves so loud noise cannot damage the tiny hair cells in the ear."
         }
       ],
-      "size_it_up": "Chester Greenwood made earmuffs in his town for nearly 60 years.",
+      "size_it_up": "Chester Greenwood made earmuffs in his town for nearly 60 years, longer than most people work.",
       "weird_but_true": "Chester Greenwood invented an umbrella holder for mail carriers, but he never patented it.",
       "related_ids": [
         "velcro",
@@ -17997,7 +18000,7 @@
         "Jump safe and high"
       ],
       "body": "A trampoline is a strong sheet of fabric stretched inside a metal frame. Coiled springs join the fabric to the frame. When you jump onto the fabric, the springs stretch and store energy. Then they pull back and push you up into the air. The fabric itself does not stretch much.\n\nGeorge Nissen and Larry Griswold built the first modern trampoline. Nissen was a gymnast. He watched trapeze artists drop into a net. He and Griswold stretched canvas on a steel frame. They used springs to hold it. Nissen heard a Spanish word for diving board in Mexico. He used a form of that word as the name.\n\nPeople soon used trampolines for fun and for sport. Pilots and astronauts trained on them to practice turning in the air. Trampolining became an Olympic sport. A trampoline can be dangerous if you land on your head or neck. Jump one at a time, and learn new flips with a trained coach.",
-      "scholarBody": "A trampoline is a device with a strong fabric bed stretched across a steel frame by many coiled springs. The bed itself is not elastic. When a jumper lands, the springs stretch and store energy. Then they shrink back and push the bed up. This launches the jumper into the air. The bed is usually made of strong fabric like woven polypropylene or canvas. A competitive frame can hold the bed with around 110 steel springs.\n\nGeorge Nissen and Larry Griswold were gymnasts at the University of Iowa. They built the first modern trampoline. Most accounts give the year 1936. They stretched canvas with metal rings around its edges across a steel frame using coiled springs. Nissen's own story says they made a prototype in 1934. Simple English sources give 1920 to 1922. The two had watched trapeze artists drop into safety nets. They wanted a tool to train tumblers. Nissen heard a Spanish word for diving board on a trip to Mexico in the late 1930s. He used an English form of it as a trademark. Later, the name became a common word for the device. The sport began as rebound tumbling.\n\nTrampolining became an Olympic medal sport in 2000. Skilled athletes can bounce up to 10 meters high and do twists and somersaults. Flight and space programs used trampolines to train pilots, navigators and astronauts. They practiced controlling their bodies in the air. Nissen also helped create Spaceball, a trampoline game used in NASA training. Safety matters a lot. Most injuries happen when more than one person jumps. Others happen when someone tries flips without training. Gyms use thick pads, trained spotters and strict rules. Safety nets can keep a single jumper from falling off.",
+      "scholarBody": "A trampoline is a device with a strong fabric bed stretched across a steel frame by many coiled springs. The bed itself is not elastic. When a jumper lands, the springs stretch and store energy. Then they shrink back and push the bed up. This launches the jumper into the air. The bed is usually made of strong fabric like woven polypropylene or canvas. A competitive frame can hold the bed with around 110 steel springs.\n\nGeorge Nissen and Larry Griswold were gymnasts at the University of Iowa. They built the first modern trampoline. Most accounts give the year 1936. They stretched canvas with metal rings around its edges across a steel frame using coiled springs. Nissen's own story says they made a prototype in 1934. The two had watched trapeze artists drop into safety nets. They wanted a tool to train tumblers. Nissen heard a Spanish word for diving board on a trip to Mexico in the late 1930s. He used an English form of it as a trademark. Later, the name became a common word for the device. The sport began as rebound tumbling.\n\nTrampolining became an Olympic medal sport in 2000. Skilled athletes can bounce up to 10 meters high and do twists and somersaults. Flight and space programs used trampolines to train pilots, navigators and astronauts. They practiced controlling their bodies in the air. Nissen also helped create Spaceball, a trampoline game used in NASA training. Safety matters a lot. Most injuries happen when more than one person jumps. Others happen when someone tries flips without training. Gyms use thick pads, trained spotters and strict rules. Safety nets can keep a single jumper from falling off.",
       "facts": [
         "George Nissen was 86 years old when trampolining became an Olympic sport in 2000.",
         "A competitive trampoline bed can be held up by around 110 steel springs.",
@@ -18059,7 +18062,7 @@
           "because": "Flips without training can end in a bad landing on the head or neck, so coaches teach tricks with pads and spotters."
         }
       ],
-      "size_it_up": "By 2014, at least 345 trampoline parks were open in the United States.",
+      "size_it_up": "Skilled jumpers can bounce up to 10 meters high, about as high as a three-story house.",
       "weird_but_true": "A blanket toss game like bouncing on a trampoline was played by Inuit people on a stretched walrus skin.",
       "related_ids": [
         "slinky",
@@ -18175,7 +18178,7 @@
           "because": "Bulbs get very hot while they are on and take time to cool, so touching the glass too soon can burn you."
         }
       ],
-      "size_it_up": "By 1945, about 795 million light bulbs were sold in the United States each year.",
+      "size_it_up": "In 1945, about 795 million light bulbs were sold in the United States, over five for each person.",
       "weird_but_true": "A machine built in 1939 could blow 1,000 glass light bulbs every minute.",
       "related_ids": [
         "x-rays",
@@ -18224,7 +18227,7 @@
         "Volta's first pile",
         "Kinds and safety"
       ],
-      "body": "A battery stores energy. It turns that energy into electric power. Inside each cell are two metal parts. A wet or soft layer sits between them. A wire joins the two ends. Then tiny electrons flow through the wire. This gives power to a flashlight or phone. A battery can be one cell or many cells.\n\nIn 1800, Alessandro Volta made the first battery. He stacked round disks of copper and zinc. Wet cloth or cardboard sat between the disks. His stack was called a voltaic pile. It made a steady flow of current. Before that, people could only make static electricity.\n\nSome batteries are used once and thrown away. Others can be recharged and used again. Small batteries keep their inside stuff in a paste. Never open a battery. Never put one in fire. Never try to charge a one-use battery. Ask an adult to recycle old batteries.",
+      "body": "A battery stores energy. It turns that energy into electric power. Inside each cell are two metal parts. A wet or soft layer sits between them. A wire joins the two ends. Then tiny electrons flow through the wire. This gives power to a flashlight or phone. A battery can be one cell or many cells.\n\nIn 1800, Alessandro Volta made the first battery. He stacked round disks of copper and zinc. Wet cloth or cardboard sat between the disks. His stack was called a voltaic pile. It made a steady flow of current. Before that, people could only make static electricity.\n\nSome batteries are used once and thrown away. Others can be recharged and used again. Small batteries keep their chemicals in a paste. Never open a battery. Never put one in fire. Never try to charge a one-use battery. Ask an adult to recycle old batteries.",
       "scholarBody": "A battery changes chemical energy into electrical energy. Inside each cell are two electrodes. They are called the anode and the cathode. An electrolyte sits between them. It may be a liquid, a paste, or a gel. At the anode, a chemical reaction releases electrons. A wire connects the two terminals. Electrons travel through the wire toward the cathode. This flow is an electric current. A battery does not store electricity on its own. The energy is held in the chemicals until the reaction starts.\n\nAlessandro Volta built the first battery in 1800. He stacked copper and zinc disks. Cloth or cardboard soaked in salt water sat between them. Each cell in his voltaic pile made a small voltage. Joining cells in series added their voltages together. Volta's pile gave the first steady electric current. It also helped Humphry Davy isolate new chemical elements. Earlier, Luigi Galvani saw that two different metals made a frog's leg twitch. Volta said the electricity came from the metals and the wet material between them.\n\nModern batteries come in two main groups. Primary batteries are used once. Their chemical reactions are hard to undo. Secondary batteries are rechargeable. Running electric current backward can restore their chemicals. Their capacity still drops over many cycles. Alkaline cells make about 1.5 volts. Lithium cells can make 3 volts or more. Large batteries may hold liquid acid. They can make hydrogen gas when overcharged. Keep them safe and never open them. Some batteries hold harmful chemicals that need careful recycling. A short circuit or too much heat can cause a fire or an explosion.",
       "facts": [
         "Charging a one-use battery can make harmful material leak out.",
@@ -18291,7 +18294,7 @@
           "because": "The chemicals inside are not made to be reversed, so charging it can damage the battery and release dangerous substances."
         }
       ],
-      "size_it_up": "In 2024, a test car battery charged from 10% to 80% in five minutes.",
+      "size_it_up": "The biggest battery banks fill whole rooms, while a watch battery is as small as a button.",
       "weird_but_true": "The Oxford Electric Bell has been ringing since 1840 on its original pair of batteries.",
       "related_ids": [
         "light-bulbs",
@@ -18340,7 +18343,7 @@
         "From ice to fridge",
         "Freezers and safety"
       ],
-      "body": "Your fridge keeps food cold. It does not make cold. It moves heat out. A heat pump and a motor do this job. The warmth leaves through coils on the back. Cold air stays inside. This slows down germs, so food spoils more slowly.\n\nLong ago, people kept food in ice houses and iceboxes filled with blocks of ice. In 1834, Jacob Perkins built a machine that used a pump and gas to make cold. In 1854, James Harrison built a machine to make ice. In 1913, electric fridges were made for homes. By 1927, a General Electric fridge had sold over a million units.\n\nA freezer keeps food frozen at about minus 18 degrees Celsius. Today, fridges have a magnet in the door seal. The door can push open from the inside. That keeps a person safe. Never climb inside an old fridge or freezer. Ask an adult to take the door off one that is not used.",
+      "body": "Your fridge keeps food cold. It does not make cold. It moves heat out. A heat pump and a motor do this job. The warmth leaves through coils on the back. Cold air stays inside. This slows down germs, so food spoils more slowly.\n\nLong ago, people kept food in ice houses and iceboxes filled with blocks of ice. In 1834, Jacob Perkins built a machine that used a pump and gas to cool things. In 1854, James Harrison built a machine to make ice. In 1913, electric fridges were made for homes. By 1927, a General Electric fridge had sold over a million units.\n\nA freezer keeps food frozen at about minus 18 degrees Celsius. Today, fridges have a magnet in the door seal. The door can push open from the inside. That keeps a person safe. Never climb inside an old fridge or freezer. Ask an adult to take the door off one that is not used.",
       "scholarBody": "A refrigerator keeps food cold by moving heat from the inside to the room outside. Most home fridges use a vapor compression cycle. A cooling gas is squeezed by a compressor to high pressure. It then flows through coils on the back and gives off heat as it turns into a liquid. Next it passes through a tiny valve into an evaporator coil inside the cabinet. The sudden drop in pressure makes part of the liquid evaporate, and that takes heat from the air around it. A fan blows the chilled air over the shelves. The gas then returns to the compressor and the cycle repeats.\n\nPeople cooled food with ice long before electric fridges. Ancient engineers in Iran built thick domed coolers that stored winter ice and used moving air to stay cool. In 1755, William Cullen showed that a pump could make a little ice. In 1834, Jacob Perkins built the first working vapor compression system. James Harrison built a commercial ice-making machine in 1854 and later sold cooling systems to breweries and meat packers. In 1913, Frederick William Wolf Jr. made electric refrigerators for homes. Frigidaire introduced the first self-contained unit in 1923. General Electric's Monitor-Top, with its compressor on top, reached over a million units.\n\nFreezers keep food at minus 18 degrees Celsius or colder. Early fridges used gases that could leak and harm people. Freon made home units safer in the 1920s, but scientists later found that CFC gases damage the ozone layer. Newer refrigerants replaced them, and today's efficient fridges use much less energy than models from the 1970s. Safety also changed how doors work. An old latch could trap a person inside, so modern fridges use a magnetic gasket that lets the door push open from the inside. Never play inside any old fridge or freezer. About 99.5% of households in the United States own a refrigerator.",
       "facts": [
         "A 1922 home fridge with its cooling unit cost about $714.",
@@ -18394,7 +18397,7 @@
           "prompt": "What did Jacob Perkins build in 1834?",
           "choices": [
             "A box filled with winter ice",
-            "A machine that made cold",
+            "A machine that cooled things",
             "A lamp that used gas"
           ],
           "answer": 1,
@@ -18439,6 +18442,11 @@
           "file": "fridges-2.webp",
           "alt": "A white antique refrigerator with a round cooling unit on top",
           "caption": "An old refrigerator with a round top unit"
+        },
+        {
+          "file": "fridges-3.webp",
+          "alt": "A black pump, copper pipes and a fan sit under a fridge",
+          "caption": "This pump and fan help move heat out of a fridge"
         }
       ]
     },
@@ -18527,7 +18535,7 @@
           "because": "Sundback redesigned the teeth to lock in facing rows, so the zipper stayed closed under pull."
         }
       ],
-      "size_it_up": "Sundback's first zipper machine made a few hundred feet of fastener each day.",
+      "size_it_up": "Sundback's first machines made about 100 meters of zipper a day, about as long as a soccer field.",
       "weird_but_true": "In the 1930s, ads said zippers helped young children dress themselves.",
       "related_ids": [
         "velcro",
@@ -18581,7 +18589,7 @@
       "facts": [
         "The Gutenberg Bible sold for about three years of pay for a clerk.",
         "By 1500, presses in Western Europe had printed more than 20 million copies.",
-        "The oldest surviving book printed with metal letters is the Korean Jikji from 1377."
+        "Early presses in Europe could make up to 3,600 prints in one workday."
       ],
       "at_a_glance": [
         {
@@ -18696,7 +18704,7 @@
         "Early telescopes",
         "Eyes in space"
       ],
-      "body": "A telescope is a tool that makes faraway things look bigger, brighter and closer. Some telescopes use curved glass lenses. Others use curved mirrors. Both catch light from the sky and bend it to one point.\n\nThe first telescope was invented in the Netherlands in 1608. In 1609, Galileo heard about it and built his own. He was the first person to use a telescope to study the sky. In 1668, Isaac Newton built a working telescope that used a mirror.\n\nBig telescopes today sit on the ground or in space. The Hubble Space Telescope launched in 1990. Its main mirror is 2.4 meters across. At first, the mirror was shaped a little wrong, so its pictures were blurry. Astronauts fixed it in 1993. The James Webb Space Telescope launched in 2021 and studies infrared light.",
+      "body": "A telescope is a tool that makes faraway things look bigger, brighter and closer. Some telescopes use curved glass lenses. Others use curved mirrors. Both catch light from the sky and bring it to one point.\n\nThe first telescope was invented in the Netherlands in 1608. In 1609, Galileo heard about it and built his own. He was one of the first people to use a telescope to study the sky. In 1668, Isaac Newton built a working telescope that used a mirror.\n\nBig telescopes today sit on the ground or in space. The Hubble Space Telescope launched in 1990. Its main mirror is 2.4 meters across. At first, the mirror was shaped a little wrong, so its pictures were blurry. Astronauts fixed it in 1993. The James Webb Space Telescope launched in 2021 and studies infrared light.",
       "scholarBody": "A telescope gathers light from faraway objects and brings it to a focus. Then the object looks larger and brighter. Optical telescopes use curved glass lenses, curved mirrors, or a mix of both. A lens bends light as it passes through, while a mirror bounces light off its shiny surface. The wider the main lens or mirror, the more light it collects, so faint objects look clearer.\n\nThe first working telescopes were made in the Netherlands at the start of the 17th century. They used lenses. In 1609, Galileo Galilei built his own and pointed it at the sky. Isaac Newton built the first working reflecting telescope in 1668. It used a curved mirror instead of a lens. Later telescopes had mirrors larger than 10 meters across. Engineers are now working on designs of 30 to 40 meters.\n\nEarth's air blurs starlight, so many modern observatories work in space. The Hubble Space Telescope launched in 1990 with a 2.4 meter mirror. Its mirror was ground to the wrong shape by about 2.2 microns. Astronauts added small correcting mirrors during a shuttle repair mission in 1993. Hubble has been repaired by astronauts five times. The James Webb Space Telescope launched on 25 December 2021. It studies infrared light far beyond Earth. Radio telescopes use huge dishes to catch radio waves. Some dishes work together as an array to make sharper images.",
       "facts": [
         "The word telescope comes from Greek words that mean far seeing.",
@@ -18739,7 +18747,7 @@
         {
           "prompt": "What do all telescopes do with light from the sky?",
           "choices": [
-            "They bend it to one point",
+            "They bring it to one point",
             "They turn it into radio waves",
             "They keep it from reaching Earth"
           ],
@@ -18747,7 +18755,7 @@
           "because": "Glass lenses and curved mirrors both catch light from faraway objects and bring it together, so the view looks brighter."
         },
         {
-          "prompt": "Who first used a telescope to study the sky?",
+          "prompt": "Who built his own telescope in 1609 to study the sky?",
           "choices": [
             "Edwin Hubble",
             "Galileo Galilei",
@@ -18821,7 +18829,7 @@
       "scholarBody": "A clock is a device that measures time and displays it. Some clocks only show the time, while others also show the date, set an alarm or run a stopwatch. Every clock needs a steady beat or motion to count time. That steady motion is called an oscillator. A pendulum, a balance wheel, a tuning fork or a quartz crystal can all keep that beat.\n\nA sundial shows time by the shadow of the Sun. Water clocks are among the oldest time tools. In an outflow water clock, water drains slowly from a marked container. In an inflow water clock, water fills a marked container while marks show the hours. Ancient water clocks were used in Babylon, Egypt, Persia, India and China. In Europe, the first mechanical clocks appeared around 1300. They used weights, gears and a verge escapement. A pendulum clock by Christiaan Huygens around 1656 made clocks much more accurate.\n\nElectric clocks came later. The electric clock was patented in 1840, and electronic clocks spread in the 20th century. Digital clocks use quartz crystals that vibrate when charged with electricity. Their vibration frequency stays the same, so they can keep steady time. Atomic clocks use the waves that atoms give off. They are the most precise clocks in the world. A mechanical tower clock in Salisbury Cathedral was built in 1386. It is considered the world's oldest surviving mechanical clock that strikes the hours.",
       "facts": [
         "The word clock comes from an old word for bell.",
-        "The Salisbury Cathedral clock was built in 1386 and still strikes the hours.",
+        "The clock in Salisbury Cathedral was built in 1386 and can still be seen today.",
         "Many digital clocks correct themselves using radio signals."
       ],
       "at_a_glance": [
@@ -18888,7 +18896,7 @@
           "because": "When electricity charges a quartz crystal, its vibration frequency stays the same."
         }
       ],
-      "size_it_up": "Su Song's clock tower was about ten meters high.",
+      "size_it_up": "Su Song's clock tower in China was about ten meters high, as tall as a three-story house.",
       "weird_but_true": "In 1206, an engineer named Al-Jazari built a water clock shaped like an elephant.",
       "related_ids": [
         "batteries",

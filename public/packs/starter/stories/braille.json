@@ -68,13 +68,18 @@
       "because": "A finger can only feel a small area at one time, so tiny six-dot cells let readers move faster."
     }
   ],
-  "size_it_up": "Each braille dot is only about 0.02 inches high, about 0.5 millimeters.",
+  "size_it_up": "Each braille dot is about 0.5 millimeters high, about as thick as your fingernail.",
   "weird_but_true": "Braille has a special code for music, so blind musicians can read notes with their fingers.",
   "more_photos": [
     {
       "file": "braille-2.webp",
       "alt": "A black and silver braille writer machine with wooden keys on white",
       "caption": "A braille writer lets a person type raised dots"
+    },
+    {
+      "file": "braille-3.webp",
+      "alt": "A gray metal map has raised lines and rows of braille dots",
+      "caption": "A train station map you can read by touch"
     }
   ]
 }

@@ -4175,35 +4175,24 @@
     "notes": "Real photograph chosen by the owner, cropped to 800x533 WebP, EXIF stripped."
   },
   {
-    "file": "public/media/articles/digestion-2.webp",
-    "article": "digestion",
-    "title": "Venus Flytrap showing trigger hairs.jpg",
-    "author": "Noah Elhardt",
-    "license": "CC BY-SA 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_showing_trigger_hairs.jpg",
-    "shot": "space",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
-  },
-  {
     "file": "public/media/articles/how-planes-fly.webp",
-    "article": "how-planes-fly",
-    "title": "American Boeing 737-800 N923NN DCA VA1.jpg",
-    "author": "Acroterion",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:American_Boeing_737-800_N923NN_DCA_VA1.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
-  },
-  {
-    "file": "public/media/articles/how-planes-fly-2.webp",
     "article": "how-planes-fly",
     "title": "Antonov An-2 in Vitebsk.jpg",
     "author": "Serge Serebro , Vitebsk Popular News",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Antonov_An-2_in_Vitebsk.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-planes-fly-2.webp",
+    "article": "how-planes-fly",
+    "title": "American Boeing 737-800 N923NN DCA VA1.jpg",
+    "author": "Acroterion",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Boeing_737-800_N923NN_DCA_VA1.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -4239,6 +4228,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:CRS-8_first_stage_landing_(25787998624).jpg",
     "shot": "space",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/rockets-3.webp",
+    "article": "rockets",
+    "title": "Soyuz TMA-9 launch.jpg",
+    "author": "Bill Ingalls",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Soyuz_TMA-9_launch.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/submarines.webp",
@@ -4364,13 +4364,13 @@
   {
     "file": "public/media/articles/how-gps-works-3.webp",
     "article": "how-gps-works",
-    "title": "Navigation Technology Satellite – II.jpg",
-    "author": "U.S. Navy",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg",
+    "title": "GPS Receivers.jpg",
+    "author": "Stefan Kühn",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:GPS_Receivers.jpg",
     "shot": "object",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/robots.webp",
@@ -4584,13 +4584,13 @@
   {
     "file": "public/media/articles/x-rays-2.webp",
     "article": "x-rays",
-    "title": "Color X-ray photogram.jpg",
-    "author": "NickSpiker",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Color_X-ray_photogram.jpg",
-    "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "title": "First medical X-ray by Wilhelm Röntgen of his wife Anna Bertha Ludwig's hand - 18951222.jpg",
+    "author": "Wilhelm Röntgen",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:First_medical_X-ray_by_Wilhelm_R%C3%B6ntgen_of_his_wife_Anna_Bertha_Ludwig%27s_hand_-_18951222.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/x-rays-3.webp",
@@ -4661,13 +4661,13 @@
   {
     "file": "public/media/articles/microwave-oven-3.webp",
     "article": "microwave-oven",
-    "title": "RainbowDVD.jpg",
-    "author": "en:User:PiccoloNamek",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:RainbowDVD.jpg",
+    "title": "Raytheon RadaRange NS Savannah MD1.jpg",
+    "author": "Acroterion",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raytheon_RadaRange_NS_Savannah_MD1.jpg",
     "shot": "object",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/sticky-notes.webp",
@@ -4846,6 +4846,17 @@
     "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
+    "file": "public/media/articles/braille-3.webp",
+    "article": "braille",
+    "title": "Bahnhofsplan für Blinde, Hannover Hbf, Ausschnitt Eingangsbereich.jpg",
+    "author": "Geogast",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bahnhofsplan_f%C3%BCr_Blinde,_Hannover_Hbf,_Ausschnitt_Eingangsbereich.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
     "file": "public/media/articles/earmuffs.webp",
     "article": "earmuffs",
     "title": "Velvet mink earmuffs (1).jpg",
@@ -4976,6 +4987,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Antique_refrigerator_-_Hemingway_House.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/fridges-3.webp",
+    "article": "fridges",
+    "title": "Refrigeration comp and coil.jpg",
+    "author": "Kristoferb",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Refrigeration_comp_and_coil.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/zippers.webp",

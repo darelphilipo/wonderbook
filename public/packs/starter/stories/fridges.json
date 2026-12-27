@@ -5,7 +5,7 @@
     "From ice to fridge",
     "Freezers and safety"
   ],
-  "body": "Your fridge keeps food cold. It does not make cold. It moves heat out. A heat pump and a motor do this job. The warmth leaves through coils on the back. Cold air stays inside. This slows down germs, so food spoils more slowly.\n\nLong ago, people kept food in ice houses and iceboxes filled with blocks of ice. In 1834, Jacob Perkins built a machine that used a pump and gas to make cold. In 1854, James Harrison built a machine to make ice. In 1913, electric fridges were made for homes. By 1927, a General Electric fridge had sold over a million units.\n\nA freezer keeps food frozen at about minus 18 degrees Celsius. Today, fridges have a magnet in the door seal. The door can push open from the inside. That keeps a person safe. Never climb inside an old fridge or freezer. Ask an adult to take the door off one that is not used.",
+  "body": "Your fridge keeps food cold. It does not make cold. It moves heat out. A heat pump and a motor do this job. The warmth leaves through coils on the back. Cold air stays inside. This slows down germs, so food spoils more slowly.\n\nLong ago, people kept food in ice houses and iceboxes filled with blocks of ice. In 1834, Jacob Perkins built a machine that used a pump and gas to cool things. In 1854, James Harrison built a machine to make ice. In 1913, electric fridges were made for homes. By 1927, a General Electric fridge had sold over a million units.\n\nA freezer keeps food frozen at about minus 18 degrees Celsius. Today, fridges have a magnet in the door seal. The door can push open from the inside. That keeps a person safe. Never climb inside an old fridge or freezer. Ask an adult to take the door off one that is not used.",
   "scholarBody": "A refrigerator keeps food cold by moving heat from the inside to the room outside. Most home fridges use a vapor compression cycle. A cooling gas is squeezed by a compressor to high pressure. It then flows through coils on the back and gives off heat as it turns into a liquid. Next it passes through a tiny valve into an evaporator coil inside the cabinet. The sudden drop in pressure makes part of the liquid evaporate, and that takes heat from the air around it. A fan blows the chilled air over the shelves. The gas then returns to the compressor and the cycle repeats.\n\nPeople cooled food with ice long before electric fridges. Ancient engineers in Iran built thick domed coolers that stored winter ice and used moving air to stay cool. In 1755, William Cullen showed that a pump could make a little ice. In 1834, Jacob Perkins built the first working vapor compression system. James Harrison built a commercial ice-making machine in 1854 and later sold cooling systems to breweries and meat packers. In 1913, Frederick William Wolf Jr. made electric refrigerators for homes. Frigidaire introduced the first self-contained unit in 1923. General Electric's Monitor-Top, with its compressor on top, reached over a million units.\n\nFreezers keep food at minus 18 degrees Celsius or colder. Early fridges used gases that could leak and harm people. Freon made home units safer in the 1920s, but scientists later found that CFC gases damage the ozone layer. Newer refrigerants replaced them, and today's efficient fridges use much less energy than models from the 1970s. Safety also changed how doors work. An old latch could trap a person inside, so modern fridges use a magnetic gasket that lets the door push open from the inside. Never play inside any old fridge or freezer. About 99.5% of households in the United States own a refrigerator.",
   "facts": [
     "A 1922 home fridge with its cooling unit cost about $714.",
@@ -59,7 +59,7 @@
       "prompt": "What did Jacob Perkins build in 1834?",
       "choices": [
         "A box filled with winter ice",
-        "A machine that made cold",
+        "A machine that cooled things",
         "A lamp that used gas"
       ],
       "answer": 1,
@@ -83,6 +83,11 @@
       "file": "fridges-2.webp",
       "alt": "A white antique refrigerator with a round cooling unit on top",
       "caption": "An old refrigerator with a round top unit"
+    },
+    {
+      "file": "fridges-3.webp",
+      "alt": "A black pump, copper pipes and a fan sit under a fridge",
+      "caption": "This pump and fan help move heat out of a fridge"
     }
   ]
 }
