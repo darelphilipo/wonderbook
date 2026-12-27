@@ -5823,5 +5823,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Korean_noodles-Kongguksu-01.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ghana.webp",
+    "article": "kids-life-ghana",
+    "title": "Ghanaian Delicacy- Etor.jpg",
+    "author": "Green Coast Foods GH",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ghanaian_Delicacy-_Etor.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ghana-2.webp",
+    "article": "kids-life-ghana",
+    "title": "Waakye 2.jpg",
+    "author": "M_nunoo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Waakye_2.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ghana-3.webp",
+    "article": "kids-life-ghana",
+    "title": "Grilled tilapia with banku.jpg",
+    "author": "sshreeves",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grilled_tilapia_with_banku.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-argentina.webp",
+    "article": "kids-life-argentina",
+    "title": "Empanadas argentinas de carne cortada a cuchillo y al horno.jpg",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_de_carne_cortada_a_cuchillo_y_al_horno.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-argentina-2.webp",
+    "article": "kids-life-argentina",
+    "title": "Kaa mate.JPG",
+    "author": "Hugo.arg 09:21, 17 February 2008 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaa_mate.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-argentina-3.webp",
+    "article": "kids-life-argentina",
+    "title": "Flan casero con dulce de leche.JPG",
+    "author": "Ganímedes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flan_casero_con_dulce_de_leche.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-finland.webp",
+    "article": "kids-life-finland",
+    "title": "Lohikeitto.jpg",
+    "author": "Tuijasal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lohikeitto.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-finland-2.webp",
+    "article": "kids-life-finland",
+    "title": "Midsummer bonfire closeup.jpg",
+    "author": "Janne Karaste",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Midsummer_bonfire_closeup.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-finland-3.webp",
+    "article": "kids-life-finland",
+    "title": "Leipäjuusto cheese with cloudberry jam.jpg",
+    "author": "Teemu Rajala",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Leip%C3%A4juusto_cheese_with_cloudberry_jam.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

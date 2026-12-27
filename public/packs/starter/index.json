@@ -5344,6 +5344,96 @@
         "chuseok",
         "k-pop"
       ]
+    },
+    {
+      "id": "kids-life-ghana",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ghana",
+      "hook": "How do kids learn, eat and celebrate in Ghana?",
+      "photoAlt": "A silver bowl of orange mashed yam holds red peanuts and two white boiled eggs",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-nigeria",
+        "kids-life-kenya",
+        "ancient-olympics",
+        "diamonds"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "clothes"
+      ],
+      "search_words": [
+        "ghana",
+        "accra",
+        "fufu",
+        "kente",
+        "jollof",
+        "waakye",
+        "oware",
+        "homowo"
+      ]
+    },
+    {
+      "id": "kids-life-argentina",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Argentina",
+      "hook": "How do kids learn, eat and play in Argentina?",
+      "photoAlt": "A dark plate holds golden baked half-moon empanadas on a red tablecloth",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-peru",
+        "kids-life-brazil",
+        "machu-picchu",
+        "salt-flats"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "argentina",
+        "buenos aires",
+        "mate",
+        "empanadas",
+        "dulce de leche",
+        "tango",
+        "football",
+        "patagonia"
+      ]
+    },
+    {
+      "id": "kids-life-finland",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Finland",
+      "hook": "How do kids learn and play in Finland?",
+      "photoAlt": "A bowl of creamy salmon soup holds pink salmon chunks, carrots and leeks",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-norway",
+        "northern-lights",
+        "glaciers"
+      ],
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "homes"
+      ],
+      "search_words": [
+        "finland",
+        "helsinki",
+        "sauna",
+        "midsummer",
+        "salmon soup",
+        "rye bread",
+        "ice hockey",
+        "lapland"
+      ]
     }
   ]
 }

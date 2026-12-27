@@ -1,0 +1,93 @@
+{
+  "habitat": "A Nordic country in northern Europe with forests and many lakes",
+  "chunk_headings": [
+    "A Nordic country",
+    "If you were a kid in Finland",
+    "Saunas, snow and snacks"
+  ],
+  "body": "Finland is a country in northern Europe. It has many forests and almost 180,000 lakes. The capital city is Helsinki. Most people speak Finnish. Swedish is also an official language. In the north, some Sami kids speak Sami and herd reindeer.\n\nIf you were a kid in Finland, you would go to comprehensive school for nine years. Classes are small. You would learn Finnish, Swedish and English. Every school day includes a free hot lunch. After school, you could play ice hockey or go skiing. Many families also go to a sauna to relax.\n\nFamilies eat rye bread and warm porridge for breakfast. Salmon soup is a favorite meal. Cloudberry jam is served with a soft cheese. In summer, many families go to a small cottage by a lake. At Midsummer, they light a bonfire at midnight. At Christmas, Santa Claus is called Joulupukki.",
+  "scholarBody": "Finland is a Nordic country in northern Europe. It lies between Sweden, Norway, Russia and the Gulf of Finland. About 5.6 million people live there, and the capital is Helsinki. Most people speak Finnish, while Swedish is the other official language. In Lapland, the Sámi people speak their own languages and herd reindeer. Finland is covered with pine forests and has almost 180,000 lakes. The largest lake is Saimaa. Halti, the highest mountain, rises 1,328 meters. In winter, snow covers the land and the northern lights glow in Lapland.\n\nChildren in Finland start preschool at age six and begin comprehensive school at age seven. Comprehensive school lasts nine years. Classes are small, usually with twenty pupils or fewer. Students learn Finnish or Swedish, plus English and another language. Every school day includes a free hot lunch, and school books and trips are free too. After comprehensive school, many students go to upper secondary school or vocational school. Schools are free and run by local towns.\n\nFinnish families enjoy nature and often have a summer cottage by a lake. Many homes have a sauna, a hot wooden room heated to about 60 to 100 degrees Celsius. People sit inside to relax and sometimes tap their skin lightly with birch branches. At Midsummer, families light a bonfire at midnight. At Christmas, families eat rice porridge and wait for Joulupukki, the Finnish Santa Claus. Traditional foods include dark rye bread, porridge, salmon soup, meatballs and cloudberry jam with bread cheese. Berries like bilberries and lingonberries grow in the forests. Ice hockey, skiing and football are popular sports.",
+  "facts": [
+    "Finland became independent from Russia on 6 December 1917.",
+    "The brown bear is the national animal, and the swan is the national bird.",
+    "Finland drinks more coffee per person than any other country."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Helsinki"
+    },
+    {
+      "label": "Official languages",
+      "value": "Finnish and Swedish"
+    },
+    {
+      "label": "National animal",
+      "value": "Brown bear"
+    },
+    {
+      "label": "Popular sport",
+      "value": "Ice hockey"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Sauna",
+      "meaning": "A sauna is a hot room where people sit and relax."
+    },
+    {
+      "word": "Midsummer",
+      "meaning": "Midsummer is a Finnish summer festival with bonfires and cottages by lakes."
+    },
+    {
+      "word": "Cloudberry",
+      "meaning": "A cloudberry is a golden Arctic berry used in jams and desserts."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital city of Finland?",
+      "choices": [
+        "Helsinki",
+        "Tampere",
+        "Turku"
+      ],
+      "answer": 0,
+      "because": "Helsinki is the capital, and Tampere is the second largest city."
+    },
+    {
+      "prompt": "How many years does comprehensive school last in Finland?",
+      "choices": [
+        "Six years",
+        "Nine years",
+        "Twelve years"
+      ],
+      "answer": 1,
+      "because": "Students study many subjects during those years, including art, music and languages."
+    },
+    {
+      "prompt": "Which festival is celebrated with bonfires at midnight in Finland?",
+      "choices": [
+        "Midsummer",
+        "Christmas",
+        "Independence Day"
+      ],
+      "answer": 0,
+      "because": "Many families spend Midsummer at a summer cottage beside a lake."
+    }
+  ],
+  "size_it_up": "Winter in Finland can drop to -40 °C, much colder than a home freezer.",
+  "weird_but_true": "Finland publishes more children's books than any other country in the world.",
+  "more_photos": [
+    {
+      "file": "kids-life-finland-2.webp",
+      "alt": "Bright orange flames rise from a pile of burning logs",
+      "caption": "A Midsummer bonfire in Finland"
+    },
+    {
+      "file": "kids-life-finland-3.webp",
+      "alt": "A round cheese with toasted brown spots sits on a dark plate with orange jam",
+      "caption": "Cloudberry jam with bread cheese"
+    }
+  ]
+}

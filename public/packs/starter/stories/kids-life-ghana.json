@@ -1,0 +1,93 @@
+{
+  "habitat": "A warm country on the Gulf of Guinea in West Africa",
+  "chunk_headings": [
+    "A West African country",
+    "If you were a kid in Ghana",
+    "Food, games and festivals"
+  ],
+  "body": "Ghana is a country in West Africa. It sits on the Gulf of Guinea. The capital city is Accra. The land has plains, low hills and a few rivers. Lake Volta is a huge lake in the east.\n\nIf you were a kid in Ghana, you would start primary school at age six. Primary school lasts six years. You would learn English, math, science and Ghanaian languages. The school year runs from August to May. Many kids play football. It is the most popular sport in Ghana. Kids also play a game called Oware.\n\nFamilies eat starchy foods with soup or stew. Fufu is pounded cassava and plantain. Banku is a ball of corn and cassava dough. Kenkey is corn dough wrapped in leaves. Waakye is rice and beans. Jollof rice is cooked in a tomato stew. At the Homowo festival in August, people dance the Gome. At the Damba festival, people wear bright smocks.",
+  "scholarBody": "Ghana is a country in West Africa that sits on the Gulf of Guinea. It borders Togo, Burkina Faso and Ivory Coast, and its land covers 238,500 square kilometers. The capital city is Accra, and about 33.48 million people live in the country. The south is warm and wet, while the north is hot and dry. Lake Volta is the world's largest artificial lake. Mount Afadjato is 885 meters tall.\n\nChildren in Ghana start school at age four, and basic school lasts 12 years. It is free and includes kindergarten and six years of primary school. After that, students go to junior high school for three years. The school year runs from August to May, with 40 weeks in primary and 45 weeks in junior high. Lessons are mostly in English, which is the official language. Kids also learn Twi, Fante, Ga, Dagbani or Ewe, and primary classes include math, science, social studies and music.\n\nFamilies in Ghana eat starchy foods with soup or stew. Cassava and plantain are common in the south, and millet and sorghum are common in the north. Fufu is pounded cassava and plantain served with soup, while banku is a ball of corn and cassava dough. Kenkey is corn dough wrapped in leaves, and waakye is rice cooked with beans. Jollof rice is cooked in a tomato stew, and etor is mashed yam with palm oil, peanuts and eggs. Kente cloth is woven by men in bright narrow strips. At the Homowo festival in August, people dance the Gome, and at the Damba festival, people wear bright smocks. Football is the most popular sport, and kids also play Oware.",
+  "facts": [
+    "Ghana is divided into 16 regions and 275 districts.",
+    "The main exports are gold, timber, cocoa and diamonds.",
+    "Ghana's national football team is called the Black Stars."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Accra"
+    },
+    {
+      "label": "Official language",
+      "value": "English"
+    },
+    {
+      "label": "Popular food",
+      "value": "Fufu"
+    },
+    {
+      "label": "National sport",
+      "value": "Football"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Fufu",
+      "meaning": "Fufu is a soft dish made from pounded cassava, plantain or yam, served with soup."
+    },
+    {
+      "word": "Kente",
+      "meaning": "Kente is a bright cloth woven outdoors in narrow strips with complex patterns."
+    },
+    {
+      "word": "Homowo",
+      "meaning": "Homowo is a Ga festival held in August with the Gome dance."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What is the capital city of Ghana?",
+      "choices": [
+        "Accra",
+        "Cape Coast",
+        "Tamale"
+      ],
+      "answer": 0,
+      "because": "Accra is the capital city, and the Ga-Adangbe people live in the Greater Accra Region."
+    },
+    {
+      "prompt": "How many years does primary school last in Ghana?",
+      "choices": [
+        "Four years",
+        "Six years",
+        "Ten years"
+      ],
+      "answer": 1,
+      "because": "After six years of primary school, students go to junior high school for three years."
+    },
+    {
+      "prompt": "Which food is made from pounded cassava and plantain?",
+      "choices": [
+        "Banku",
+        "Kenkey",
+        "Fufu"
+      ],
+      "answer": 2,
+      "because": "Fufu is always served with a Ghanaian soup, and it can be made from yam too."
+    }
+  ],
+  "size_it_up": "Basic education in Ghana is free and lasts 12 years, from kindergarten to junior high school.",
+  "weird_but_true": "Ghana became the first African nation to win the FIFA U-20 World Cup in 2009.",
+  "more_photos": [
+    {
+      "file": "kids-life-ghana-2.webp",
+      "alt": "A leaf holds rice and beans with spaghetti, sauce and a boiled egg",
+      "caption": "Waakye, rice cooked with beans"
+    },
+    {
+      "file": "kids-life-ghana-3.webp",
+      "alt": "A grilled fish topped with peppers and onions lies beside two white mounds of banku",
+      "caption": "Grilled tilapia with banku"
+    }
+  ]
+}

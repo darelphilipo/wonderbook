@@ -121,6 +121,8 @@ const PREFERRED_FILES = {
   'kids-life-greenland': 'Nuuk, Greenland (P-070650-00-07).jpg',
   'kids-life-new-zealand': 'Pavlova garnished with cream and strawberries.jpg',
   'kids-life-vietnam': 'Vietnamese family daily meal.jpg',
+  'kids-life-argentina': 'Empanadas argentinas de carne cortada a cuchillo y al horno.jpg',
+  'kids-life-finland': 'Lohikeitto.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -992,6 +994,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Korean noodles-Kongguksu-01.jpg',
       alt: 'A silver bowl holds thin white noodles in pale broth with carrot and cucumber strips',
       caption: 'Kongguksu, a cold noodle soup',
+    },
+  ],
+  'kids-life-ghana': [
+    {
+      fileTitle: 'Waakye 2.jpg',
+      alt: 'A leaf holds rice and beans with spaghetti, sauce and a boiled egg',
+      caption: 'Waakye, rice cooked with beans',
+    },
+    {
+      fileTitle: 'Grilled tilapia with banku.jpg',
+      alt: 'A grilled fish topped with peppers and onions lies beside two white mounds of banku',
+      caption: 'Grilled tilapia with banku',
+    },
+  ],
+  'kids-life-argentina': [
+    {
+      fileTitle: 'Kaa mate.JPG',
+      alt: 'A metal straw rests in a mate cup filled with green yerba mate leaves',
+      caption: 'Mate, a drink sipped through a metal straw',
+    },
+    {
+      fileTitle: 'Flan casero con dulce de leche.JPG',
+      alt: 'A white plate holds a golden custard topped with caramel sauce',
+      caption: 'Flan with dulce de leche',
+    },
+  ],
+  'kids-life-finland': [
+    {
+      fileTitle: 'Midsummer bonfire closeup.jpg',
+      alt: 'Bright orange flames rise from a pile of burning logs',
+      caption: 'A Midsummer bonfire in Finland',
+    },
+    {
+      fileTitle: 'Leipäjuusto cheese with cloudberry jam.jpg',
+      alt: 'A round cheese with toasted brown spots sits on a dark plate with orange jam',
+      caption: 'Cloudberry jam with bread cheese',
     },
   ],
   'kids-life-new-zealand': [

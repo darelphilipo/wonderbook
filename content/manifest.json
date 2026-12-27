@@ -5118,6 +5118,87 @@
         "cities",
         "writing"
       ]
+    },
+    {
+      "id": "kids-life-ghana",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ghana",
+      "en_wiki": "Culture of Ghana",
+      "simple_wiki": "Ghana",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Ghanaian food festival Ghana",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-nigeria",
+        "kids-life-kenya",
+        "ancient-olympics",
+        "diamonds"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Ghana from the cached sources: a West African country on the Gulf of Guinea, Accra and Kumasi, English and local languages, six-year primary school, foods such as fufu, banku, kenkey, waakye and jollof rice, kente cloth, football, Oware, Homowo and Damba festivals, and Lake Volta.",
+      "tags": [
+        "food",
+        "cities",
+        "clothes"
+      ]
+    },
+    {
+      "id": "kids-life-argentina",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Argentina",
+      "en_wiki": "Culture of Argentina",
+      "simple_wiki": "Argentina",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Argentine food festival Argentina",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-peru",
+        "kids-life-brazil",
+        "machu-picchu",
+        "salt-flats"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Argentina from the cached sources: a South American country with the Pampas, Patagonia and the Andes, Spanish and other languages, free compulsory school, mate, asado, empanadas, dulce de leche, tango, football and pato.",
+      "tags": [
+        "food",
+        "cities",
+        "farming"
+      ]
+    },
+    {
+      "id": "kids-life-finland",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Finland",
+      "en_wiki": "Culture of Finland",
+      "simple_wiki": "Finland",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Finnish food festival Finland",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-norway",
+        "northern-lights",
+        "glaciers"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Finland from the cached sources: a Nordic country of forests and many lakes, Helsinki, Finnish and Swedish, comprehensive school with free lunches, sauna, Midsummer bonfires and Christmas, rye bread, salmon soup, cloudberry jam, ice hockey and skiing.",
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "homes"
+      ]
     }
   ],
   "planned_expansion_packs": [
