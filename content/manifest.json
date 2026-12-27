@@ -3828,6 +3828,87 @@
         "inventions",
         "record-breakers"
       ]
+    },
+    {
+      "id": "suspension-bridges",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Suspension Bridges",
+      "en_wiki": "Suspension bridge",
+      "simple_wiki": "Suspension bridge",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "suspension bridge",
+      "has_existing_photo": false,
+      "related_ids": [
+        "how-planes-fly",
+        "roman-aqueducts",
+        "great-wall"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how towers, main cables and hangers hold up the road, the Golden Gate Bridge story and long-span engineering. No suicide, crisis signs, accidents or graphic deaths.",
+      "tags": [
+        "builders",
+        "inventions",
+        "explorers",
+        "record-breakers"
+      ]
+    },
+    {
+      "id": "maglev-trains",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Maglev Trains",
+      "en_wiki": "Maglev",
+      "simple_wiki": "Maglev train",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "maglev train",
+      "has_existing_photo": false,
+      "related_ids": [
+        "how-planes-fly",
+        "submarines",
+        "great-wall"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how magnets levitate and propel the train, the Shanghai and Japan speed records, and the first Birmingham line. No accidents, injuries, war or political disputes.",
+      "tags": [
+        "speed",
+        "inventions",
+        "record-breakers",
+        "explorers"
+      ]
+    },
+    {
+      "id": "how-gps-works",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "How GPS Works",
+      "en_wiki": "Global Positioning System",
+      "simple_wiki": "Global Positioning System",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "GPS satellite",
+      "has_existing_photo": false,
+      "related_ids": [
+        "international-space-station",
+        "james-webb-telescope",
+        "how-planes-fly"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how satellites, clocks and radio signals let receivers find a position, plus civilian uses and accuracy. No weapons, war stories or political disputes.",
+      "tags": [
+        "inventions",
+        "spacecraft",
+        "explorers",
+        "speed"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -1,0 +1,93 @@
+{
+  "habitat": "Over rivers, bays, and deep valleys",
+  "chunk_headings": [
+    "Cables hold the deck",
+    "Towers carry weight",
+    "The Golden Gate"
+  ],
+  "body": "A suspension bridge is a bridge that hangs from strong cables. Tall towers stand at each end. Thick main cables curve between the towers. Smaller cables hang down from the main cables to hold the road. The road is called the deck. The deck can hang level or curve up a little.\n\nWhen cars drive across, their weight pulls on the cables. The cables pull hard on the towers and the ground. The towers push down. This keeps the bridge strong and steady. Hangers are the small cables that hold up the road. They are also called suspenders.\n\nThe Golden Gate Bridge in California is a famous suspension bridge. It opened in 1937. Its red-orange paint helps drivers see it in fog. Before it was built, people crossed the bay by ferry. Workers started building it in 1933 and finished in 1937. Today, people drive, walk, and bike across it.",
+  "scholarBody": "A suspension bridge is a kind of bridge whose deck hangs below main cables on vertical suspenders. The deck is the road or walkway. The main cables hang between tall towers and are anchored to the ground at each end. The weight of the deck and traffic produces tension in the main cables. That tension pulls down on the towers, which transfer the force to the ground. The deck can be level or arc upward for extra clearance. Suspension bridges can cross longer spans than any other kind of bridge.\n\nThe first modern suspension bridges of this kind were built in the early 19th century. In 1801, James Finley designed an iron chain bridge in Pennsylvania with a suspended deck. Later engineers used wire cables, which made even longer spans possible. The Manhattan Bridge opened in 1909 and became a model for many long-span bridges. Engineers can build these bridges above a waterway without extra supports below, which lets boats keep moving while the deck is lifted in sections.\n\nThe Golden Gate Bridge crosses the Golden Gate Strait in California between San Francisco and Marin County. Construction began on January 5, 1933 and ended in April 1937. The water in the middle was 102 meters deep, and strong currents and thick fog made the work difficult. Workers hung a safety net under the bridge during construction. The bridge was painted a red-orange color called International Orange so it could be seen in fog. The bridge was finished in April 1937 and still carries traffic today.",
+  "facts": [
+    "The Akashi Kaikyo Bridge in Japan is the world's longest suspension bridge.",
+    "The George Washington Bridge carries 106 million vehicles every year.",
+    "In 1433, Thangtong Gyalpo built eight bridges in eastern Bhutan."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Main support",
+      "value": "Tall towers and thick cables"
+    },
+    {
+      "label": "Road holder",
+      "value": "Small hanging cables"
+    },
+    {
+      "label": "Famous example",
+      "value": "Golden Gate Bridge"
+    },
+    {
+      "label": "Opened",
+      "value": "1937"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Suspension bridge",
+      "meaning": "A suspension bridge is a bridge whose road hangs from strong cables."
+    },
+    {
+      "word": "Deck",
+      "meaning": "The deck is the road or path that cars and people cross."
+    },
+    {
+      "word": "Suspenders",
+      "meaning": "Suspenders are the small cables that hang down and hold up the deck."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What holds up the road deck on a suspension bridge?",
+      "choices": [
+        "Strong cables",
+        "Wooden poles",
+        "Stone arches"
+      ],
+      "answer": 0,
+      "because": "Thick main cables hang between tall towers, and small hangers connect them to the deck."
+    },
+    {
+      "prompt": "Which famous bridge opened in 1937?",
+      "choices": [
+        "The Akashi Kaikyo Bridge",
+        "The Golden Gate Bridge",
+        "The Manhattan Bridge"
+      ],
+      "answer": 1,
+      "because": "It crosses the Golden Gate Strait in California and is painted a bright red-orange color."
+    },
+    {
+      "prompt": "Why is the Golden Gate Bridge painted red-orange?",
+      "choices": [
+        "To keep the steel warm",
+        "To make it shine at night",
+        "To help drivers see it in fog"
+      ],
+      "answer": 2,
+      "because": "The bright color stands out against the gray fog and blue water."
+    }
+  ],
+  "size_it_up": "The Golden Gate Bridge crosses water that is 102 meters deep in the middle.",
+  "weird_but_true": "One rope bridge built by the Inca, Queshuachaca, is still rebuilt once a year.",
+  "more_photos": [
+    {
+      "file": "suspension-bridges-2.webp",
+      "alt": "A stone tower holds long metal chains on Clifton Suspension Bridge",
+      "caption": "The chains and tower of Clifton Suspension Bridge"
+    },
+    {
+      "file": "suspension-bridges-3.webp",
+      "alt": "A blue-gray suspension bridge with tall towers rises above trees and city buildings",
+      "caption": "The Manhattan Bridge in New York City"
+    }
+  ]
+}

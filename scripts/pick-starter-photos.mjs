@@ -151,6 +151,9 @@ const PREFERRED_FILES = {
   quicksand: 'Quicksand in Courthouse Wash (9737357112).jpg',
   'rogue-waves': 'Wea03621 - Flickr - NOAA Photo Library.jpg',
   'salt-flats': 'Salar de Uyuni-5 (53641294827).jpg',
+  'suspension-bridges': 'Golden Gate Bridge as seen from Battery East.jpg',
+  'maglev-trains': 'A maglev train coming out, Pudong International Airport, Shanghai.jpg',
+  'how-gps-works': 'GPS-0012 San Diego Air & Space Museum.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -981,6 +984,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'CRS-8 first stage landing (25787998624).jpg',
       alt: 'A silver rocket booster lowers itself with a bright flame above a floating platform',
       caption: 'A rocket booster lands on a floating platform at sea',
+    },
+  ],
+  'suspension-bridges': [
+    {
+      fileTitle: 'Chains on Clifton Suspension Bridge, Bristol.jpg',
+      alt: 'A stone tower holds long metal chains on Clifton Suspension Bridge',
+      caption: 'The chains and tower of Clifton Suspension Bridge',
+    },
+    {
+      fileTitle: 'Manhattan Bridge 2007.jpg',
+      alt: 'A blue-gray suspension bridge with tall towers rises above trees and city buildings',
+      caption: 'The Manhattan Bridge in New York City',
+    },
+  ],
+  'maglev-trains': [
+    {
+      fileTitle: 'Changsha Maglev Express Train.jpg',
+      alt: 'A red and white maglev train rides an elevated concrete guideway under a blue sky',
+      caption: 'The Changsha Maglev Express in China',
+    },
+    {
+      fileTitle: 'Linimo approaching Banpaku Kinen Koen, towards Fujigaoka Station.jpg',
+      alt: 'A silver and green maglev train rides an elevated track with wooded hills behind it',
+      caption: 'The Linimo line in Aichi, Japan',
+    },
+  ],
+  'how-gps-works': [
+    {
+      fileTitle: '160921-F-0000U-001.jpg',
+      alt: 'A gold GPS satellite with its solar panels open sits inside a dark test chamber',
+      caption: 'A GPS Block II satellite tested for space',
+    },
+    {
+      fileTitle: 'Navigation Technology Satellite – II.jpg',
+      alt: 'A satellite covered with dark solar panels stands inside a bright laboratory',
+      caption: 'An early GPS test satellite in a clean room',
     },
   ],
   'knights-and-castles': [

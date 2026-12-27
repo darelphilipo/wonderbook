@@ -3922,6 +3922,94 @@
         "underwater",
         "ocean"
       ]
+    },
+    {
+      "id": "suspension-bridges",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Suspension Bridges",
+      "hook": "How do tall towers and thin cables hold up a bridge?",
+      "photoAlt": "A red suspension bridge with tall towers stretches over blue water above a brick fort",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "how-planes-fly",
+        "roman-aqueducts",
+        "great-wall"
+      ],
+      "tags": [
+        "builders",
+        "inventions",
+        "explorers",
+        "record-breakers"
+      ],
+      "search_words": [
+        "bridge",
+        "bridges",
+        "golden gate",
+        "cables",
+        "towers",
+        "suspension"
+      ]
+    },
+    {
+      "id": "maglev-trains",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Maglev Trains",
+      "hook": "How can a train float above the track with no wheels?",
+      "photoAlt": "A white maglev train with blue and orange stripes glides along a raised track near an airport",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "how-planes-fly",
+        "submarines",
+        "great-wall"
+      ],
+      "tags": [
+        "speed",
+        "inventions",
+        "record-breakers",
+        "explorers"
+      ],
+      "search_words": [
+        "maglev",
+        "train",
+        "trains",
+        "magnets",
+        "floating",
+        "guideway",
+        "speed",
+        "shanghai"
+      ]
+    },
+    {
+      "id": "how-gps-works",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "How GPS Works",
+      "hook": "How does a phone know where you are on Earth?",
+      "photoAlt": "A gold GPS satellite test vehicle with dark solar panels hangs inside a museum hall",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "international-space-station",
+        "james-webb-telescope",
+        "how-planes-fly"
+      ],
+      "tags": [
+        "inventions",
+        "spacecraft",
+        "explorers",
+        "speed"
+      ],
+      "search_words": [
+        "gps",
+        "satellite",
+        "satellites",
+        "signal",
+        "signals",
+        "phone",
+        "smartphone",
+        "position"
+      ]
     }
   ]
 }

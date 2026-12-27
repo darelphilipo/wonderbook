@@ -1,0 +1,93 @@
+{
+  "habitat": "High above Earth and inside your phone",
+  "chunk_headings": [
+    "Signals from space",
+    "Finding your place",
+    "How GPS grew"
+  ],
+  "body": "GPS stands for Global Positioning System. It is a group of satellites that circle Earth. They send radio signals down to the ground. A phone or car catches the signals with a small GPS receiver.\n\nEach satellite carries an atomic clock. It sends the time and its own place in a radio signal. The receiver checks how long the signal took to arrive. Radio waves travel very fast. From the time, the receiver can work out its distance from each satellite. It needs signals from at least four satellites to find where it is.\n\nGPS can tell you where you are, how fast you go, and which way you head. It helps people drive, hike, sail, and fly. Today, most GPS receivers sit inside smartphones. The satellites are about 20,200 kilometers above Earth. Their signals can reach almost anywhere.",
+  "scholarBody": "GPS stands for Global Positioning System. It is a network of satellites that orbit Earth and send radio signals to receivers on the ground, in the air, and on the water. The satellites fly about 20,200 kilometers above Earth. Each one orbits Earth about twice a day. One orbit takes about 11 hours and 58 minutes. A small receiver, like the one in a phone, listens for these signals to find its position.\n\nEach GPS satellite carries an atomic clock and a computer that knows its own position. It broadcasts a signal that says where it is and what time the signal left. The receiver records the time the signal arrives. It compares the two times to learn how long the signal traveled. Radio waves move at the speed of light, so that time shows the distance. By measuring distances from at least four satellites, the receiver can work out where it is on Earth and what time it is. Its position can update many times each second.\n\nThe GPS project began in 1973 with the United States government. The first test satellite launched in 1978, and a full group of 24 satellites began operating in 1993. In 1988, the system was opened for civilian use. At first, a feature called Selective Availability added errors to civilian signals. Accuracy was only about 100 meters. That feature was turned off in May 2000. Everyday accuracy improved to about 5 meters. Modern GPS uses 31 satellites. Smartphones can also use Wi-Fi signals to reach about 4.9 meters.",
+  "facts": [
+    "The GPS project started in 1973.",
+    "The first GPS prototype satellite launched in 1978.",
+    "A full group of 24 satellites began operating in 1993."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Orbit height",
+      "value": "About 20,200 kilometers"
+    },
+    {
+      "label": "One orbit",
+      "value": "11 hours and 58 minutes"
+    },
+    {
+      "label": "Satellites needed",
+      "value": "At least four"
+    },
+    {
+      "label": "First test satellite",
+      "value": "1978"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "GPS",
+      "meaning": "GPS stands for Global Positioning System, a group of satellites that helps people find where they are."
+    },
+    {
+      "word": "Receiver",
+      "meaning": "A receiver is a device that catches radio signals and turns them into information."
+    },
+    {
+      "word": "Atomic clock",
+      "meaning": "An atomic clock is a very exact clock that keeps time by watching atoms."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "How does a GPS receiver find its distance from a satellite?",
+      "choices": [
+        "By checking signal color",
+        "By timing the signal",
+        "By measuring signal sound"
+      ],
+      "answer": 1,
+      "because": "Radio waves travel at the speed of light, so the delay shows how far they went."
+    },
+    {
+      "prompt": "How many satellites does a GPS receiver need at once?",
+      "choices": [
+        "At least two",
+        "At least three",
+        "At least four"
+      ],
+      "answer": 2,
+      "because": "The extra signal helps the receiver correct its own clock and find its height."
+    },
+    {
+      "prompt": "When did the first GPS test satellite launch?",
+      "choices": [
+        "In 1973",
+        "In 1978",
+        "In 1993"
+      ],
+      "answer": 1,
+      "because": "The project began five years earlier, and a full group of 24 satellites followed later."
+    }
+  ],
+  "size_it_up": "A GPS satellite finishes two orbits in about one day, passing the same places twice.",
+  "weird_but_true": "The clocks on GPS satellites run a little faster each day than clocks on Earth, so GPS corrects them.",
+  "more_photos": [
+    {
+      "file": "how-gps-works-2.webp",
+      "alt": "A gold GPS satellite with its solar panels open sits inside a dark test chamber",
+      "caption": "A GPS Block II satellite tested for space"
+    },
+    {
+      "file": "how-gps-works-3.webp",
+      "alt": "A satellite covered with dark solar panels stands inside a bright laboratory",
+      "caption": "An early GPS test satellite in a clean room"
+    }
+  ]
+}

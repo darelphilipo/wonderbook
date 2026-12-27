@@ -24,6 +24,7 @@ dromaeosaur
 dugongs
 dux
 elastin
+electrodynamic
 electrolocation
 electroreceptor
 elektron

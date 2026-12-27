@@ -1,0 +1,93 @@
+{
+  "habitat": "On magnetic guideways between cities",
+  "chunk_headings": [
+    "Floating on magnets",
+    "Guideway and coils",
+    "Fastest trains"
+  ],
+  "body": "Maglev trains are trains that float on magnets. The word maglev is short for magnetic levitation. Strong magnets lift the train a tiny bit above the track. Then other magnets push and pull it forward. The train does not roll on wheels.\n\nThe track is called a guideway. Coils of wire line the guideway and make changing magnetic fields. These fields push the train from behind and pull it from the front. Because the train floats, there is little friction. It can glide very fast and very quietly.\n\nIn 2015, a maglev train in Japan set a world record of 603 kilometers per hour. In Shanghai, China, a maglev train once carried passengers at 431 kilometers per hour. It covered 30.5 kilometers in 7 minutes and 20 seconds. Today, these special trains run on a few short lines. Still, they show how fast trains may travel one day.",
+  "scholarBody": "Maglev is short for magnetic levitation. A maglev train is a rail vehicle that floats above its track instead of rolling on wheels. Magnets in the train and the guideway create magnetic fields that lift it. The guideway is the special track that holds the coils. A linear motor pushes the train forward by switching the coils on and off. Some systems use electromagnetic suspension. In these, magnets on the train pull upward toward steel rails above them. Others use electrodynamic suspension, where moving magnets push away from coils in the track. Because no wheels touch the track, friction is very low and the ride is smooth and fast.\n\nThe first commercial maglev opened near Birmingham, England, in 1984. It ran on a 600 meter track between the airport and a railway station. Its top speed was 42 kilometers per hour. The system closed in 1995. German engineers later built the Transrapid system. In Shanghai, China, a Transrapid maglev line opened for passengers in 2004. It links Pudong International Airport with the city. From 2002 until 2021, the Shanghai maglev held the record for the fastest passenger train in service. It reached 431 kilometers per hour and covered 30.5 kilometers in 7 minutes and 20 seconds.\n\nIn Japan, engineers tested a powerful maglev called the L0 Series. On 21 April 2015, it set a crewed speed record of 603 kilometers per hour in Yamanashi Prefecture. Japan also opened the Linimo line in 2005, which runs at up to 100 kilometers per hour. China opened the Changsha maglev in 2016. Today, only six maglev systems operate around the world: four in China, one in Japan, and one in South Korea. Maglev trains cost more to build than regular trains because they need special guideways. Still, they show how magnetic forces can move people quickly.",
+  "facts": [
+    "The first commercial maglev opened near Birmingham, England, in 1984.",
+    "British engineer Eric Laithwaite built the first full-size linear motor in the late 1940s.",
+    "Only six maglev systems operate in the world: four in China, one in Japan, and one in South Korea."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Float height",
+      "value": "1 to 10 centimeters"
+    },
+    {
+      "label": "Top speed",
+      "value": "603 kilometers per hour"
+    },
+    {
+      "label": "First line",
+      "value": "Birmingham, 1984"
+    },
+    {
+      "label": "Record line",
+      "value": "Shanghai, China"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Maglev",
+      "meaning": "A maglev is a train that floats on magnets instead of rolling on wheels."
+    },
+    {
+      "word": "Guideway",
+      "meaning": "A guideway is the special track that holds the coils and guides a maglev train."
+    },
+    {
+      "word": "Levitation",
+      "meaning": "Levitation means holding something up in the air without touching it."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What lifts a maglev train above the track?",
+      "choices": [
+        "Strong magnets",
+        "Big rubber wheels",
+        "Warm air"
+      ],
+      "answer": 0,
+      "because": "Coils in the guideway make magnetic fields that push the train upward."
+    },
+    {
+      "prompt": "How fast did a maglev train go in Japan in 2015?",
+      "choices": [
+        "42 kilometers per hour",
+        "431 kilometers per hour",
+        "603 kilometers per hour"
+      ],
+      "answer": 2,
+      "because": "The L0 Series test train set a world speed record on a track in Yamanashi."
+    },
+    {
+      "prompt": "What is the track called that holds a maglev train's coils?",
+      "choices": [
+        "The guideway",
+        "The runway",
+        "The highway"
+      ],
+      "answer": 0,
+      "because": "The word comes from the way the special track guides the train along its path."
+    }
+  ],
+  "size_it_up": "The first maglev track was 600 meters long, about the length of six soccer fields.",
+  "weird_but_true": "The German Transrapid maglev can keep floating on battery power until it slows to 10 kilometers per hour.",
+  "more_photos": [
+    {
+      "file": "maglev-trains-2.webp",
+      "alt": "A red and white maglev train rides an elevated concrete guideway under a blue sky",
+      "caption": "The Changsha Maglev Express in China"
+    },
+    {
+      "file": "maglev-trains-3.webp",
+      "alt": "A silver and green maglev train rides an elevated track with wooded hills behind it",
+      "caption": "The Linimo line in Aichi, Japan"
+    }
+  ]
+}

@@ -4272,5 +4272,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:USS_Plunger_-_NH_85735_-_cropped.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/suspension-bridges.webp",
+    "article": "suspension-bridges",
+    "title": "Golden Gate Bridge as seen from Battery East.jpg",
+    "author": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/suspension-bridges-2.webp",
+    "article": "suspension-bridges",
+    "title": "Chains on Clifton Suspension Bridge, Bristol.jpg",
+    "author": "Joe D",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chains_on_Clifton_Suspension_Bridge,_Bristol.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/suspension-bridges-3.webp",
+    "article": "suspension-bridges",
+    "title": "Manhattan Bridge 2007.jpg",
+    "author": "Original uploader was Dav5nyc at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_2007.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/maglev-trains.webp",
+    "article": "maglev-trains",
+    "title": "A maglev train coming out, Pudong International Airport, Shanghai.jpg",
+    "author": "User Alex Needham (own photography) on en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:A_maglev_train_coming_out,_Pudong_International_Airport,_Shanghai.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/maglev-trains-2.webp",
+    "article": "maglev-trains",
+    "title": "Changsha Maglev Express Train.jpg",
+    "author": "Baycrest",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Changsha_Maglev_Express_Train.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/maglev-trains-3.webp",
+    "article": "maglev-trains",
+    "title": "Linimo approaching Banpaku Kinen Koen, towards Fujigaoka Station.jpg",
+    "author": "Chris 73",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Linimo_approaching_Banpaku_Kinen_Koen,_towards_Fujigaoka_Station.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-gps-works.webp",
+    "article": "how-gps-works",
+    "title": "GPS-0012 San Diego Air & Space Museum.jpg",
+    "author": "Blervis",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:GPS-0012_San_Diego_Air_%26_Space_Museum.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-gps-works-2.webp",
+    "article": "how-gps-works",
+    "title": "160921-F-0000U-001.jpg",
+    "author": "AEDC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:160921-F-0000U-001.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-gps-works-3.webp",
+    "article": "how-gps-works",
+    "title": "Navigation Technology Satellite – II.jpg",
+    "author": "U.S. Navy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]

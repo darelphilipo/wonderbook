@@ -15768,6 +15768,367 @@
           "caption": "A man stands on an early submarine"
         }
       ]
+    },
+    {
+      "id": "suspension-bridges",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Suspension Bridges",
+      "hook": "How do tall towers and thin cables hold up a bridge?",
+      "habitat": "Over rivers, bays, and deep valleys",
+      "photoAlt": "A red suspension bridge with tall towers stretches over blue water above a brick fort",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Cables hold the deck",
+        "Towers carry weight",
+        "The Golden Gate"
+      ],
+      "body": "A suspension bridge is a bridge that hangs from strong cables. Tall towers stand at each end. Thick main cables curve between the towers. Smaller cables hang down from the main cables to hold the road. The road is called the deck. The deck can hang level or curve up a little.\n\nWhen cars drive across, their weight pulls on the cables. The cables pull hard on the towers and the ground. The towers push down. This keeps the bridge strong and steady. Hangers are the small cables that hold up the road. They are also called suspenders.\n\nThe Golden Gate Bridge in California is a famous suspension bridge. It opened in 1937. Its red-orange paint helps drivers see it in fog. Before it was built, people crossed the bay by ferry. Workers started building it in 1933 and finished in 1937. Today, people drive, walk, and bike across it.",
+      "scholarBody": "A suspension bridge is a kind of bridge whose deck hangs below main cables on vertical suspenders. The deck is the road or walkway. The main cables hang between tall towers and are anchored to the ground at each end. The weight of the deck and traffic produces tension in the main cables. That tension pulls down on the towers, which transfer the force to the ground. The deck can be level or arc upward for extra clearance. Suspension bridges can cross longer spans than any other kind of bridge.\n\nThe first modern suspension bridges of this kind were built in the early 19th century. In 1801, James Finley designed an iron chain bridge in Pennsylvania with a suspended deck. Later engineers used wire cables, which made even longer spans possible. The Manhattan Bridge opened in 1909 and became a model for many long-span bridges. Engineers can build these bridges above a waterway without extra supports below, which lets boats keep moving while the deck is lifted in sections.\n\nThe Golden Gate Bridge crosses the Golden Gate Strait in California between San Francisco and Marin County. Construction began on January 5, 1933 and ended in April 1937. The water in the middle was 102 meters deep, and strong currents and thick fog made the work difficult. Workers hung a safety net under the bridge during construction. The bridge was painted a red-orange color called International Orange so it could be seen in fog. The bridge was finished in April 1937 and still carries traffic today.",
+      "facts": [
+        "The Akashi Kaikyo Bridge in Japan is the world's longest suspension bridge.",
+        "The George Washington Bridge carries 106 million vehicles every year.",
+        "In 1433, Thangtong Gyalpo built eight bridges in eastern Bhutan."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Main support",
+          "value": "Tall towers and thick cables"
+        },
+        {
+          "label": "Road holder",
+          "value": "Small hanging cables"
+        },
+        {
+          "label": "Famous example",
+          "value": "Golden Gate Bridge"
+        },
+        {
+          "label": "Opened",
+          "value": "1937"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Suspension bridge",
+          "meaning": "A suspension bridge is a bridge whose road hangs from strong cables."
+        },
+        {
+          "word": "Deck",
+          "meaning": "The deck is the road or path that cars and people cross."
+        },
+        {
+          "word": "Suspenders",
+          "meaning": "Suspenders are the small cables that hang down and hold up the deck."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What holds up the road deck on a suspension bridge?",
+          "choices": [
+            "Strong cables",
+            "Wooden poles",
+            "Stone arches"
+          ],
+          "answer": 0,
+          "because": "Thick main cables hang between tall towers, and small hangers connect them to the deck."
+        },
+        {
+          "prompt": "Which famous bridge opened in 1937?",
+          "choices": [
+            "The Akashi Kaikyo Bridge",
+            "The Golden Gate Bridge",
+            "The Manhattan Bridge"
+          ],
+          "answer": 1,
+          "because": "It crosses the Golden Gate Strait in California and is painted a bright red-orange color."
+        },
+        {
+          "prompt": "Why is the Golden Gate Bridge painted red-orange?",
+          "choices": [
+            "To keep the steel warm",
+            "To make it shine at night",
+            "To help drivers see it in fog"
+          ],
+          "answer": 2,
+          "because": "The bright color stands out against the gray fog and blue water."
+        }
+      ],
+      "size_it_up": "The Golden Gate Bridge crosses water that is 102 meters deep in the middle.",
+      "weird_but_true": "One rope bridge built by the Inca, Queshuachaca, is still rebuilt once a year.",
+      "related_ids": [
+        "how-planes-fly",
+        "roman-aqueducts",
+        "great-wall"
+      ],
+      "tags": [
+        "builders",
+        "inventions",
+        "explorers",
+        "record-breakers"
+      ],
+      "search_words": [
+        "bridge",
+        "bridges",
+        "golden gate",
+        "cables",
+        "towers",
+        "suspension"
+      ],
+      "more_photos": [
+        {
+          "file": "suspension-bridges-2.webp",
+          "alt": "A stone tower holds long metal chains on Clifton Suspension Bridge",
+          "caption": "The chains and tower of Clifton Suspension Bridge"
+        },
+        {
+          "file": "suspension-bridges-3.webp",
+          "alt": "A blue-gray suspension bridge with tall towers rises above trees and city buildings",
+          "caption": "The Manhattan Bridge in New York City"
+        }
+      ]
+    },
+    {
+      "id": "maglev-trains",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Maglev Trains",
+      "hook": "How can a train float above the track with no wheels?",
+      "habitat": "On magnetic guideways between cities",
+      "photoAlt": "A white maglev train with blue and orange stripes glides along a raised track near an airport",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Floating on magnets",
+        "Guideway and coils",
+        "Fastest trains"
+      ],
+      "body": "Maglev trains are trains that float on magnets. The word maglev is short for magnetic levitation. Strong magnets lift the train a tiny bit above the track. Then other magnets push and pull it forward. The train does not roll on wheels.\n\nThe track is called a guideway. Coils of wire line the guideway and make changing magnetic fields. These fields push the train from behind and pull it from the front. Because the train floats, there is little friction. It can glide very fast and very quietly.\n\nIn 2015, a maglev train in Japan set a world record of 603 kilometers per hour. In Shanghai, China, a maglev train once carried passengers at 431 kilometers per hour. It covered 30.5 kilometers in 7 minutes and 20 seconds. Today, these special trains run on a few short lines. Still, they show how fast trains may travel one day.",
+      "scholarBody": "Maglev is short for magnetic levitation. A maglev train is a rail vehicle that floats above its track instead of rolling on wheels. Magnets in the train and the guideway create magnetic fields that lift it. The guideway is the special track that holds the coils. A linear motor pushes the train forward by switching the coils on and off. Some systems use electromagnetic suspension. In these, magnets on the train pull upward toward steel rails above them. Others use electrodynamic suspension, where moving magnets push away from coils in the track. Because no wheels touch the track, friction is very low and the ride is smooth and fast.\n\nThe first commercial maglev opened near Birmingham, England, in 1984. It ran on a 600 meter track between the airport and a railway station. Its top speed was 42 kilometers per hour. The system closed in 1995. German engineers later built the Transrapid system. In Shanghai, China, a Transrapid maglev line opened for passengers in 2004. It links Pudong International Airport with the city. From 2002 until 2021, the Shanghai maglev held the record for the fastest passenger train in service. It reached 431 kilometers per hour and covered 30.5 kilometers in 7 minutes and 20 seconds.\n\nIn Japan, engineers tested a powerful maglev called the L0 Series. On 21 April 2015, it set a crewed speed record of 603 kilometers per hour in Yamanashi Prefecture. Japan also opened the Linimo line in 2005, which runs at up to 100 kilometers per hour. China opened the Changsha maglev in 2016. Today, only six maglev systems operate around the world: four in China, one in Japan, and one in South Korea. Maglev trains cost more to build than regular trains because they need special guideways. Still, they show how magnetic forces can move people quickly.",
+      "facts": [
+        "The first commercial maglev opened near Birmingham, England, in 1984.",
+        "British engineer Eric Laithwaite built the first full-size linear motor in the late 1940s.",
+        "Only six maglev systems operate in the world: four in China, one in Japan, and one in South Korea."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Float height",
+          "value": "1 to 10 centimeters"
+        },
+        {
+          "label": "Top speed",
+          "value": "603 kilometers per hour"
+        },
+        {
+          "label": "First line",
+          "value": "Birmingham, 1984"
+        },
+        {
+          "label": "Record line",
+          "value": "Shanghai, China"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Maglev",
+          "meaning": "A maglev is a train that floats on magnets instead of rolling on wheels."
+        },
+        {
+          "word": "Guideway",
+          "meaning": "A guideway is the special track that holds the coils and guides a maglev train."
+        },
+        {
+          "word": "Levitation",
+          "meaning": "Levitation means holding something up in the air without touching it."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What lifts a maglev train above the track?",
+          "choices": [
+            "Strong magnets",
+            "Big rubber wheels",
+            "Warm air"
+          ],
+          "answer": 0,
+          "because": "Coils in the guideway make magnetic fields that push the train upward."
+        },
+        {
+          "prompt": "How fast did a maglev train go in Japan in 2015?",
+          "choices": [
+            "42 kilometers per hour",
+            "431 kilometers per hour",
+            "603 kilometers per hour"
+          ],
+          "answer": 2,
+          "because": "The L0 Series test train set a world speed record on a track in Yamanashi."
+        },
+        {
+          "prompt": "What is the track called that holds a maglev train's coils?",
+          "choices": [
+            "The guideway",
+            "The runway",
+            "The highway"
+          ],
+          "answer": 0,
+          "because": "The word comes from the way the special track guides the train along its path."
+        }
+      ],
+      "size_it_up": "The first maglev track was 600 meters long, about the length of six soccer fields.",
+      "weird_but_true": "The German Transrapid maglev can keep floating on battery power until it slows to 10 kilometers per hour.",
+      "related_ids": [
+        "how-planes-fly",
+        "submarines",
+        "great-wall"
+      ],
+      "tags": [
+        "speed",
+        "inventions",
+        "record-breakers",
+        "explorers"
+      ],
+      "search_words": [
+        "maglev",
+        "train",
+        "trains",
+        "magnets",
+        "floating",
+        "guideway",
+        "speed",
+        "shanghai"
+      ],
+      "more_photos": [
+        {
+          "file": "maglev-trains-2.webp",
+          "alt": "A red and white maglev train rides an elevated concrete guideway under a blue sky",
+          "caption": "The Changsha Maglev Express in China"
+        },
+        {
+          "file": "maglev-trains-3.webp",
+          "alt": "A silver and green maglev train rides an elevated track with wooded hills behind it",
+          "caption": "The Linimo line in Aichi, Japan"
+        }
+      ]
+    },
+    {
+      "id": "how-gps-works",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "How GPS Works",
+      "hook": "How does a phone know where you are on Earth?",
+      "habitat": "High above Earth and inside your phone",
+      "photoAlt": "A gold GPS satellite test vehicle with dark solar panels hangs inside a museum hall",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Signals from space",
+        "Finding your place",
+        "How GPS grew"
+      ],
+      "body": "GPS stands for Global Positioning System. It is a group of satellites that circle Earth. They send radio signals down to the ground. A phone or car catches the signals with a small GPS receiver.\n\nEach satellite carries an atomic clock. It sends the time and its own place in a radio signal. The receiver checks how long the signal took to arrive. Radio waves travel very fast. From the time, the receiver can work out its distance from each satellite. It needs signals from at least four satellites to find where it is.\n\nGPS can tell you where you are, how fast you go, and which way you head. It helps people drive, hike, sail, and fly. Today, most GPS receivers sit inside smartphones. The satellites are about 20,200 kilometers above Earth. Their signals can reach almost anywhere.",
+      "scholarBody": "GPS stands for Global Positioning System. It is a network of satellites that orbit Earth and send radio signals to receivers on the ground, in the air, and on the water. The satellites fly about 20,200 kilometers above Earth. Each one orbits Earth about twice a day. One orbit takes about 11 hours and 58 minutes. A small receiver, like the one in a phone, listens for these signals to find its position.\n\nEach GPS satellite carries an atomic clock and a computer that knows its own position. It broadcasts a signal that says where it is and what time the signal left. The receiver records the time the signal arrives. It compares the two times to learn how long the signal traveled. Radio waves move at the speed of light, so that time shows the distance. By measuring distances from at least four satellites, the receiver can work out where it is on Earth and what time it is. Its position can update many times each second.\n\nThe GPS project began in 1973 with the United States government. The first test satellite launched in 1978, and a full group of 24 satellites began operating in 1993. In 1988, the system was opened for civilian use. At first, a feature called Selective Availability added errors to civilian signals. Accuracy was only about 100 meters. That feature was turned off in May 2000. Everyday accuracy improved to about 5 meters. Modern GPS uses 31 satellites. Smartphones can also use Wi-Fi signals to reach about 4.9 meters.",
+      "facts": [
+        "The GPS project started in 1973.",
+        "The first GPS prototype satellite launched in 1978.",
+        "A full group of 24 satellites began operating in 1993."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Orbit height",
+          "value": "About 20,200 kilometers"
+        },
+        {
+          "label": "One orbit",
+          "value": "11 hours and 58 minutes"
+        },
+        {
+          "label": "Satellites needed",
+          "value": "At least four"
+        },
+        {
+          "label": "First test satellite",
+          "value": "1978"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "GPS",
+          "meaning": "GPS stands for Global Positioning System, a group of satellites that helps people find where they are."
+        },
+        {
+          "word": "Receiver",
+          "meaning": "A receiver is a device that catches radio signals and turns them into information."
+        },
+        {
+          "word": "Atomic clock",
+          "meaning": "An atomic clock is a very exact clock that keeps time by watching atoms."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "How does a GPS receiver find its distance from a satellite?",
+          "choices": [
+            "By checking signal color",
+            "By timing the signal",
+            "By measuring signal sound"
+          ],
+          "answer": 1,
+          "because": "Radio waves travel at the speed of light, so the delay shows how far they went."
+        },
+        {
+          "prompt": "How many satellites does a GPS receiver need at once?",
+          "choices": [
+            "At least two",
+            "At least three",
+            "At least four"
+          ],
+          "answer": 2,
+          "because": "The extra signal helps the receiver correct its own clock and find its height."
+        },
+        {
+          "prompt": "When did the first GPS test satellite launch?",
+          "choices": [
+            "In 1973",
+            "In 1978",
+            "In 1993"
+          ],
+          "answer": 1,
+          "because": "The project began five years earlier, and a full group of 24 satellites followed later."
+        }
+      ],
+      "size_it_up": "A GPS satellite finishes two orbits in about one day, passing the same places twice.",
+      "weird_but_true": "The clocks on GPS satellites run a little faster each day than clocks on Earth, so GPS corrects them.",
+      "related_ids": [
+        "international-space-station",
+        "james-webb-telescope",
+        "how-planes-fly"
+      ],
+      "tags": [
+        "inventions",
+        "spacecraft",
+        "explorers",
+        "speed"
+      ],
+      "search_words": [
+        "gps",
+        "satellite",
+        "satellites",
+        "signal",
+        "signals",
+        "phone",
+        "smartphone",
+        "position"
+      ],
+      "more_photos": [
+        {
+          "file": "how-gps-works-2.webp",
+          "alt": "A gold GPS satellite with its solar panels open sits inside a dark test chamber",
+          "caption": "A GPS Block II satellite tested for space"
+        },
+        {
+          "file": "how-gps-works-3.webp",
+          "alt": "A satellite covered with dark solar panels stands inside a bright laboratory",
+          "caption": "An early GPS test satellite in a clean room"
+        }
+      ]
     }
   ]
 }
