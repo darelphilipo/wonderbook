@@ -1,0 +1,93 @@
+{
+  "habitat": "A green island country in Europe with farms, music, and old stories",
+  "chunk_headings": [
+    "An island in Europe",
+    "If you were a kid in Ireland",
+    "Food, music and festivals"
+  ],
+  "body": "Ireland is a country on the island of Ireland. It sits in Europe. It shares the island with Northern Ireland. The Atlantic Ocean is on its west coast. Dublin is the capital city. Most people speak English. Many people also learn Irish. Some families speak Irish at home.\n\nIf you were a kid in Ireland, you would go to primary school. Many children start Junior Infants at age 4 or 5. Primary school has 8 years. Children must stay in school until age 16. The school day starts around 9 o'clock. Younger kids finish between 1 and 2 o'clock. Older kids finish between 2 and 3 o'clock.\n\nFamilies eat soda bread with butter. They enjoy Irish stew and colcannon. Some kids eat boxty or coddle. On Saint Patrick's Day, towns hold parades and music. At Halloween, kids dress up and go door to door. Many kids learn Irish dancing and music.",
+  "scholarBody": "Ireland is a European country that covers most of the island of Ireland. It shares the island with Northern Ireland. The Atlantic Ocean lies to the west, and Ireland is a member of the European Union. Dublin is the capital, and Cork is the second largest city. About 5.3 million people live in Ireland. English is the main language, and Irish is the first official language. The Irish language is taught in all schools and is still spoken at home in some areas known as the Gaeltacht. Ireland has 26 traditional counties and only about 10 percent forest cover.\n\nChildren in Ireland usually start primary school at age 4 or 5. They begin in Junior Infants, then move through Senior Infants and First to Sixth Class. Primary school has 8 years. Most children attend primary school from age 4 to 12, but school is not compulsory until age 6. Irish and English are both taught, and some schools teach all subjects in Irish. They are called Gaelscoileanna. Primary school starts between 8:30 and 9:20 in the morning. Younger children finish between 1:10 and 2:00, while older children finish between 2:10 and 3:00. Secondary school runs from about age 12 to 18.\n\nIrish food is built on fresh vegetables, fish, dairy, and potatoes. Families eat soda bread with butter, Irish stew, coddle, boxty, and colcannon. Seafood chowder is popular along the coast. Saint Patrick's Day is on March 17 and is celebrated with parades and festivals. It honors Saint Patrick, who is said to have used a shamrock to explain the Trinity. Halloween is on October 31 and comes from the Gaelic festival Samhain. Children wear costumes and go door to door for treats, and families light bonfires. Irish music and dance are famous around the world. Ireland has also produced four Nobel Prize winners in literature, including W. B. Yeats and Seamus Heaney.",
+  "facts": [
+    "Four writers from Ireland have won the Nobel Prize for Literature.",
+    "Ireland has 26 traditional counties.",
+    "Only about 10 percent of Ireland is covered with forests."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Continent",
+      "value": "Europe"
+    },
+    {
+      "label": "Capital",
+      "value": "Dublin"
+    },
+    {
+      "label": "Languages",
+      "value": "Irish and English"
+    },
+    {
+      "label": "National holiday",
+      "value": "Saint Patrick's Day"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Junior Infants",
+      "meaning": "Junior Infants is the first class for young children in Irish primary school."
+    },
+    {
+      "word": "Colcannon",
+      "meaning": "Colcannon is a traditional Irish potato dish served at meals."
+    },
+    {
+      "word": "Coddle",
+      "meaning": "Coddle is a traditional Irish stew made with sausage and bacon."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "How many years are in Irish primary school?",
+      "choices": [
+        "6 years",
+        "8 years",
+        "12 years"
+      ],
+      "answer": 1,
+      "because": "Children begin in Junior Infants and finish in Sixth Class before secondary school."
+    },
+    {
+      "prompt": "Which holiday is celebrated on October 31 in Ireland?",
+      "choices": [
+        "Saint Patrick's Day",
+        "Christmas",
+        "Halloween"
+      ],
+      "answer": 2,
+      "because": "It comes from the old Gaelic festival Samhain, when people lit bonfires."
+    },
+    {
+      "prompt": "Which language do many Irish kids learn at school along with English?",
+      "choices": [
+        "Irish",
+        "French",
+        "Spanish"
+      ],
+      "answer": 0,
+      "because": "Some families speak Irish at home in areas called the Gaeltacht."
+    }
+  ],
+  "size_it_up": "Primary school in Ireland has 8 years, about the same as first through eighth grade.",
+  "weird_but_true": "Long ago in Ireland, children carved faces into turnips to make lanterns for Halloween.",
+  "more_photos": [
+    {
+      "file": "kids-life-ireland-2.webp",
+      "alt": "Slices of brown soda bread stand in a basket with small butter packets",
+      "caption": "Brown soda bread with butter"
+    },
+    {
+      "file": "kids-life-ireland-3.webp",
+      "alt": "A white bowl is filled with creamy mashed potatoes mixed with dark green leaves",
+      "caption": "Colcannon, a traditional Irish potato dish"
+    }
+  ]
+}

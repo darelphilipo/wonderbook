@@ -22202,6 +22202,603 @@
           "caption": "Gomen besiga, a greens and beef dish with injera"
         }
       ]
+    },
+    {
+      "id": "kids-life-chile",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Chile",
+      "hook": "How do kids in Chile learn, eat, and play?",
+      "habitat": "A long, thin country along the Pacific Ocean in South America",
+      "photoAlt": "Two golden baked empanadas rest on a blue-rimmed plate",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A long, thin land",
+        "If you were a kid in Chile",
+        "Food, dance and football"
+      ],
+      "body": "Chile is a long, thin country. It is in South America. It runs along the Pacific Ocean. The Andes Mountains are on its east side. The Atacama Desert in the north is very dry. The middle of Chile is good for crops. Many people live near Santiago. Most people speak Spanish.\n\nIf you were a kid in Chile, you would go to school. Primary school has 8 grades. It is for children aged 6 to 13. Secondary school has 4 grades. It is for teens aged 14 to 18. Some students take practical lessons. Many families enjoy las onces. It is a late afternoon break with bread and tea.\n\nFamilies eat empanadas with beef and onions. They also enjoy sopaipillas. These are fried dough snacks. A popular hot dog is the completo. It has tomato, avocado, and mayonnaise. On holidays, families dance the cueca. Football is the most popular sport. Kids play in the street and cheer the team.",
+      "scholarBody": "Chile stretches over 4,630 kilometers from north to south along the western edge of South America. At its widest point it is only 430 kilometers across. The Andes Mountains line its eastern border, and the Pacific Ocean lies to the west. The Atacama Desert in the north is one of the driest places on Earth. The central valley has a mild climate that is good for farming. Most Chileans speak Spanish. The country has a mix of Spanish and indigenous Mapuche culture. Gabriela Mistral was the first Latin American writer to win a Nobel Prize for Literature.\n\nChildren in Chile start primary school at age 6 and finish at age 13. Primary school has 8 grades. Secondary school lasts 4 grades, for students aged 14 to 18. The law makes primary and secondary school mandatory for all Chileans. Older students choose between a track for university and a technical track. Some study science, while others learn electricity, mechanics, or metal assembly. After secondary school, students may go to a university, a professional institute, or a technical center. Families often gather for las onces, a late afternoon meal of bread and tea.\n\nChilean food depends on where families live. Along the coast, cooks use fish and seafood from the Humboldt Current. Paila marina is a seafood stew. Caldillo de congrio is a fish stew. In the central valley, families eat cazuela, a soup of meat and vegetables. Pastel de choclo is a corn pie. Empanadas are stuffed with meat, onion, cheese, or seafood. They can be baked or fried. Sopaipillas are fried dough disks made with flour and pumpkin or animal fat. Desserts include dulce de leche and German-style kuchen. Around the September holidays, families eat empanadas and dance the cueca. Football is the most popular sport, and Chile hosted the 1962 FIFA World Cup. Skiing in the Andes and surfing along the coast are also popular.",
+      "facts": [
+        "Chile is the largest producer of copper in the world.",
+        "Chile is divided into 16 regions, and each region is split into provinces and communes.",
+        "Gabriela Mistral was the first Latin American to win a Nobel Prize for Literature."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Continent",
+          "value": "South America"
+        },
+        {
+          "label": "Capital",
+          "value": "Santiago"
+        },
+        {
+          "label": "Main language",
+          "value": "Spanish"
+        },
+        {
+          "label": "National dance",
+          "value": "Cueca"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Cueca",
+          "meaning": "The cueca is the national dance of Chile."
+        },
+        {
+          "word": "Sopaipilla",
+          "meaning": "A sopaipilla is a fried dough snack sold on the street."
+        },
+        {
+          "word": "Once",
+          "meaning": "Las onces is a late afternoon break with bread and tea."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which dance is the national dance of Chile?",
+          "choices": [
+            "Cueca",
+            "Flamenco",
+            "Salsa"
+          ],
+          "answer": 0,
+          "because": "The cueca first appeared in 1824 and is still danced at national holidays."
+        },
+        {
+          "prompt": "How many grades are in Chilean primary school?",
+          "choices": [
+            "4 grades",
+            "8 grades",
+            "12 grades"
+          ],
+          "answer": 1,
+          "because": "Primary school is for children aged 6 to 13, and secondary school comes next."
+        },
+        {
+          "prompt": "Which ocean runs along the west side of Chile?",
+          "choices": [
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Pacific Ocean"
+          ],
+          "answer": 2,
+          "because": "The cold Humboldt Current brings fish and shellfish close to the shore."
+        }
+      ],
+      "size_it_up": "The Atacama Desert gets less than 0.05 millimeters of rain a year, roughly a few drops from a straw.",
+      "weird_but_true": "Chile controls Easter Island, which sits far out in the Pacific Ocean and is part of Polynesia.",
+      "related_ids": [
+        "kids-life-peru",
+        "kids-life-argentina",
+        "volcanoes",
+        "easter-island-moai"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "volcanoes-and-mountains",
+        "islands"
+      ],
+      "search_words": [
+        "chile",
+        "santiago",
+        "empanada",
+        "cueca",
+        "sopaipilla",
+        "andes",
+        "atacama"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-chile-2.webp",
+          "alt": "A clear cup of amber drink holds wheat grains at the bottom and a large peach",
+          "caption": "Mote con huesillo, a sweet wheat and peach drink"
+        },
+        {
+          "file": "kids-life-chile-3.webp",
+          "alt": "A white plate is piled with golden fried dough patties beside a bowl of brown sauce",
+          "caption": "Sopaipillas on a plate with sweet sauce"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-turkey",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Turkey",
+      "hook": "How do kids in Turkey start their day?",
+      "habitat": "A country that links Europe and Asia, with coasts on three seas",
+      "photoAlt": "A white plate holds small dumplings covered in white yogurt, red pepper, and green herbs",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land in two continents",
+        "If you were a kid in Turkey",
+        "Breakfast, school and sweets"
+      ],
+      "body": "Turkey is a country in both Europe and Asia. It has land on two continents. The Black Sea is to its north. The Mediterranean Sea is to its south. The capital city is Ankara. The biggest city is Istanbul. Most people speak Turkish.\n\nIf you were a kid in Turkey, you would start primary school at age 6. You would stay in school for 12 years. The school years are split into three blocks of 4 years. Some schools teach English. Some kids learn German, French, or Spanish. Many public schools are free.\n\nFamilies eat a big breakfast with cheese, olives, eggs, tomatoes, and bread. They drink Turkish tea. A favorite dish is manti, small dumplings with yogurt. Kids love baklava, a sweet pastry with nuts. Some families eat kebab or doner. Turkish delight is a chewy sweet. In summer, kids enjoy dondurma, a stretchy ice cream.",
+      "scholarBody": "Turkey lies on two continents. Most of its land is on the Anatolian Peninsula in Asia, and a smaller part is in Europe. It borders the Black Sea to the north and the Mediterranean Sea to the south. The country is divided into 81 provinces, and each province is split into districts. Ankara is the capital, while Istanbul is the largest city. Istanbul is the only city in the world with land on two different continents. Most people speak Turkish, which uses the Latin alphabet. Turkey is a republic, and its money is the Turkish lira.\n\nChildren in Turkey must go to school for 12 years. Since 2012, the school system has been called 4+4+4. Students spend 4 years in the first level of primary school, 4 years in the second level, and 4 years in secondary school. Children begin first grade in September after their sixth birthday. In the first four grades, students study Turkish, mathematics, life knowledge, and a foreign language. At fourth grade, science and social studies replace life knowledge. English is the most common foreign language, though some schools teach German, French, or Spanish. Public primary schools are free. The reading and writing rate in Turkey is about 98.3 percent.\n\nTurkish breakfast is a large meal. Families set out white cheese, olives, eggs, tomatoes, cucumbers, honey, and bread. A favorite egg dish is menemen, made with tomatoes, green peppers, onion, and eggs. Turkish tea is always served with breakfast. The word kahvalti means before coffee. For lunch or dinner, families eat soup, vegetables, rice, bulgur, and meat dishes. Manti are small dumplings filled with meat and topped with yogurt. Kebabs and doner are popular, and desserts include baklava made with pistachios or walnuts. Dondurma is a stretchy ice cream. Lokum, or Turkish delight, is a chewy sweet eaten after meals.",
+      "facts": [
+        "Turkey is divided into 81 provinces, and these are split into 973 districts.",
+        "About 98.3 percent of people in Turkey can read and write.",
+        "Istanbul is the only city in the world with land on two continents."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Continent",
+          "value": "Europe and Asia"
+        },
+        {
+          "label": "Capital",
+          "value": "Ankara"
+        },
+        {
+          "label": "Largest city",
+          "value": "Istanbul"
+        },
+        {
+          "label": "Language",
+          "value": "Turkish"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Manti",
+          "meaning": "Manti are small dumplings filled with meat and served with yogurt."
+        },
+        {
+          "word": "Baklava",
+          "meaning": "Baklava is a sweet pastry made with thin layers of dough and nuts."
+        },
+        {
+          "word": "Dondurma",
+          "meaning": "Dondurma is a stretchy Turkish ice cream."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "How many years do children in Turkey go to school?",
+          "choices": [
+            "8 years",
+            "12 years",
+            "4 years"
+          ],
+          "answer": 1,
+          "because": "The school years are split into three blocks of 4 years called 4+4+4."
+        },
+        {
+          "prompt": "Which city is the capital of Turkey?",
+          "choices": [
+            "Istanbul",
+            "Izmir",
+            "Ankara"
+          ],
+          "answer": 2,
+          "because": "Ankara is in the central region of the country, while Istanbul is the biggest city."
+        },
+        {
+          "prompt": "Which sweet is a chewy Turkish candy?",
+          "choices": [
+            "Turkish delight",
+            "Baklava",
+            "Dondurma"
+          ],
+          "answer": 0,
+          "because": "Lokum was eaten after meals in Ottoman times and is still a favorite sweet."
+        }
+      ],
+      "size_it_up": "Students in Turkey go to school for 12 years, about the same as kindergarten through high school.",
+      "weird_but_true": "The Turkish word for breakfast, kahvalti, literally means before coffee.",
+      "related_ids": [
+        "kids-life-italy",
+        "kids-life-egypt",
+        "kids-life-morocco",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "trade",
+        "farming"
+      ],
+      "search_words": [
+        "turkiye",
+        "istanbul",
+        "ankara",
+        "manti",
+        "baklava",
+        "dondurma",
+        "turkish"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-turkey-2.webp",
+          "alt": "A table is spread with simit bread rings, white cheese, olives, tomatoes, greens, nuts, and tea",
+          "caption": "A Turkish breakfast spread with simit and tea"
+        },
+        {
+          "file": "kids-life-turkey-3.webp",
+          "alt": "Three golden pieces of layered baklava pastry sit on a white plate with forks",
+          "caption": "Baklava, a sweet layered pastry with nuts"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-ireland",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ireland",
+      "hook": "How do kids in Ireland spend their school day?",
+      "habitat": "A green island country in Europe with farms, music, and old stories",
+      "photoAlt": "A bowl of Irish beef stew with chunks of meat, carrots, and potatoes",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "An island in Europe",
+        "If you were a kid in Ireland",
+        "Food, music and festivals"
+      ],
+      "body": "Ireland is a country on the island of Ireland. It sits in Europe. It shares the island with Northern Ireland. The Atlantic Ocean is on its west coast. Dublin is the capital city. Most people speak English. Many people also learn Irish. Some families speak Irish at home.\n\nIf you were a kid in Ireland, you would go to primary school. Many children start Junior Infants at age 4 or 5. Primary school has 8 years. Children must stay in school until age 16. The school day starts around 9 o'clock. Younger kids finish between 1 and 2 o'clock. Older kids finish between 2 and 3 o'clock.\n\nFamilies eat soda bread with butter. They enjoy Irish stew and colcannon. Some kids eat boxty or coddle. On Saint Patrick's Day, towns hold parades and music. At Halloween, kids dress up and go door to door. Many kids learn Irish dancing and music.",
+      "scholarBody": "Ireland is a European country that covers most of the island of Ireland. It shares the island with Northern Ireland. The Atlantic Ocean lies to the west, and Ireland is a member of the European Union. Dublin is the capital, and Cork is the second largest city. About 5.3 million people live in Ireland. English is the main language, and Irish is the first official language. The Irish language is taught in all schools and is still spoken at home in some areas known as the Gaeltacht. Ireland has 26 traditional counties and only about 10 percent forest cover.\n\nChildren in Ireland usually start primary school at age 4 or 5. They begin in Junior Infants, then move through Senior Infants and First to Sixth Class. Primary school has 8 years. Most children attend primary school from age 4 to 12, but school is not compulsory until age 6. Irish and English are both taught, and some schools teach all subjects in Irish. They are called Gaelscoileanna. Primary school starts between 8:30 and 9:20 in the morning. Younger children finish between 1:10 and 2:00, while older children finish between 2:10 and 3:00. Secondary school runs from about age 12 to 18.\n\nIrish food is built on fresh vegetables, fish, dairy, and potatoes. Families eat soda bread with butter, Irish stew, coddle, boxty, and colcannon. Seafood chowder is popular along the coast. Saint Patrick's Day is on March 17 and is celebrated with parades and festivals. It honors Saint Patrick, who is said to have used a shamrock to explain the Trinity. Halloween is on October 31 and comes from the Gaelic festival Samhain. Children wear costumes and go door to door for treats, and families light bonfires. Irish music and dance are famous around the world. Ireland has also produced four Nobel Prize winners in literature, including W. B. Yeats and Seamus Heaney.",
+      "facts": [
+        "Four writers from Ireland have won the Nobel Prize for Literature.",
+        "Ireland has 26 traditional counties.",
+        "Only about 10 percent of Ireland is covered with forests."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Continent",
+          "value": "Europe"
+        },
+        {
+          "label": "Capital",
+          "value": "Dublin"
+        },
+        {
+          "label": "Languages",
+          "value": "Irish and English"
+        },
+        {
+          "label": "National holiday",
+          "value": "Saint Patrick's Day"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Junior Infants",
+          "meaning": "Junior Infants is the first class for young children in Irish primary school."
+        },
+        {
+          "word": "Colcannon",
+          "meaning": "Colcannon is a traditional Irish potato dish served at meals."
+        },
+        {
+          "word": "Coddle",
+          "meaning": "Coddle is a traditional Irish stew made with sausage and bacon."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "How many years are in Irish primary school?",
+          "choices": [
+            "6 years",
+            "8 years",
+            "12 years"
+          ],
+          "answer": 1,
+          "because": "Children begin in Junior Infants and finish in Sixth Class before secondary school."
+        },
+        {
+          "prompt": "Which holiday is celebrated on October 31 in Ireland?",
+          "choices": [
+            "Saint Patrick's Day",
+            "Christmas",
+            "Halloween"
+          ],
+          "answer": 2,
+          "because": "It comes from the old Gaelic festival Samhain, when people lit bonfires."
+        },
+        {
+          "prompt": "Which language do many Irish kids learn at school along with English?",
+          "choices": [
+            "Irish",
+            "French",
+            "Spanish"
+          ],
+          "answer": 0,
+          "because": "Some families speak Irish at home in areas called the Gaeltacht."
+        }
+      ],
+      "size_it_up": "Primary school in Ireland has 8 years, about the same as first through eighth grade.",
+      "weird_but_true": "Long ago in Ireland, children carved faces into turnips to make lanterns for Halloween.",
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-finland",
+        "kids-life-norway",
+        "viking-longships"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "islands",
+        "farming"
+      ],
+      "search_words": [
+        "ireland",
+        "dublin",
+        "irish",
+        "st patrick",
+        "soda bread",
+        "halloween",
+        "samhain"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-ireland-2.webp",
+          "alt": "Slices of brown soda bread stand in a basket with small butter packets",
+          "caption": "Brown soda bread with butter"
+        },
+        {
+          "file": "kids-life-ireland-3.webp",
+          "alt": "A white bowl is filled with creamy mashed potatoes mixed with dark green leaves",
+          "caption": "Colcannon, a traditional Irish potato dish"
+        }
+      ]
+    },
+    {
+      "id": "homes-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Homes Around the World",
+      "hook": "How do kids build homes around the world?",
+      "habitat": "Many kinds of houses built to fit the land, weather, and water around them",
+      "photoAlt": "White yurts stand on a wide grassy plain under a big cloudy sky",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Homes for every place",
+        "If you were a kid in a yurt",
+        "Mud, wood and snow"
+      ],
+      "body": "People build homes from natural materials found close by. In a hot, dry place, families may build with mud and clay. In a forest, they may build with wood. The weather and the land help decide the shape of a home. Some homes sit on the ground. Some stand high on stilts. Others can be packed up and moved.\n\nIf you were a kid in a yurt, you would live in a round tent. Yurts are used by nomad families in the grasslands of Central Asia. The frame is made of wood. The cover is made of felt from sheep wool. An entire yurt can be taken apart and built again in about 2 hours.\n\nIn cold places, families once built igloos from blocks of snow. An igloo is shaped like a dome. Snow keeps heat inside, so it can feel warm. Other kids live in homes on wooden stilts. Stilts keep a home above floods and water.",
+      "scholarBody": "A house is a residential building made for people to live in. Builders use materials that can be found close to the place where the home is built. In hot, dry regions, families may construct walls from mud and clay. In damp regions, they may weave thin sticks and cover them with clay, a traditional method called wattle and daub. In forested areas, builders use timber from trees. In places with abundant stone, cottages and castles may be constructed of stone. A roof protects the rooms from rain and sun, while walls keep out wind and cold.\n\nA yurt is a portable round tent that can be taken apart and moved. In Mongolia it is known as a ger. Yurt families are nomads who live on the grasslands of Central Asia. The circular frame is constructed from wood, because trees are scarce on the treeless steppe. The outer cover is felt manufactured from sheep wool. The parts can be packed on camels or yaks and rebuilt at another site. Constructing a yurt takes approximately 2 hours. Stilt houses stand on tall posts above the ground or water. They protect homes from flooding and prevent small animals from entering. Stilt houses are common in Southeast Asia, Central America, South America, and parts of Africa. In Arctic regions, some homes are raised on stilts to prevent the frozen ground beneath them from melting.\n\nAn igloo is a shelter constructed from blocks of snow stacked in a dome. Inuit people in the far north of Canada and Greenland traditionally built igloos. Snow contains tiny pockets of air, which make it an effective insulator. Outside, the temperature may reach -45 °C, while body heat alone can keep the interior near -7 °C. A large igloo could contain up to five rooms and accommodate 20 people. Occasionally, a clear block of freshwater ice was inserted to admit light.",
+      "facts": [
+        "A yurt is called a ger in Mongolian.",
+        "A large igloo could have up to five rooms and hold 20 people.",
+        "Igloos were used most often in the far north of Canada and Greenland."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Yurt cover",
+          "value": "Felt from sheep wool"
+        },
+        {
+          "label": "Igloo",
+          "value": "Dome of snow blocks"
+        },
+        {
+          "label": "Stilts",
+          "value": "Posts above flood water"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Yurt",
+          "meaning": "A yurt is a round tent with a wooden frame and felt cover that can be moved."
+        },
+        {
+          "word": "Igloo",
+          "meaning": "An igloo is a home shaped like a dome and built from blocks of snow."
+        },
+        {
+          "word": "Stilts",
+          "meaning": "Stilts are tall wooden posts that hold a house above the ground or water."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is a yurt covered with?",
+          "choices": [
+            "Felt from sheep wool",
+            "Thin sheets of ice",
+            "Layers of tree bark"
+          ],
+          "answer": 0,
+          "because": "The light wooden frame can be taken apart and carried on camels or yaks."
+        },
+        {
+          "prompt": "Why do some homes stand on stilts?",
+          "choices": [
+            "To catch more sun",
+            "To stay above floods",
+            "To make rooms bigger"
+          ],
+          "answer": 1,
+          "because": "Stilts also keep small animals and pests on the ground from climbing inside."
+        },
+        {
+          "prompt": "Which material keeps an igloo warm?",
+          "choices": [
+            "Thin glass panes",
+            "Wooden boards",
+            "Blocks of snow"
+          ],
+          "answer": 2,
+          "because": "Snow traps tiny pockets of air, which help hold body heat inside."
+        }
+      ],
+      "size_it_up": "A large igloo could hold 20 people, about one whole classroom of kids.",
+      "weird_but_true": "In the Inuit language, the word igloo can mean any kind of home, even a tent.",
+      "related_ids": [
+        "kids-life-mongolia",
+        "kids-life-greenland",
+        "kids-life-canada",
+        "knights-and-castles"
+      ],
+      "tags": [
+        "homes",
+        "builders",
+        "ice-and-cold",
+        "weather"
+      ],
+      "search_words": [
+        "homes",
+        "yurt",
+        "igloo",
+        "stilts",
+        "mongolia",
+        "snow",
+        "tent"
+      ],
+      "more_photos": [
+        {
+          "file": "homes-around-the-world-2.webp",
+          "alt": "Tall wooden posts hold thatched houses above a muddy riverbank where wooden boats rest",
+          "caption": "Stilt houses beside a river in Cambodia"
+        },
+        {
+          "file": "homes-around-the-world-3.webp",
+          "alt": "The curved snow walls of an igloo surround a round entrance glowing with blue light",
+          "caption": "Inside an igloo made of snow blocks"
+        }
+      ]
+    },
+    {
+      "id": "school-lunches",
+      "category": "world",
+      "tier": "iconic",
+      "title": "School Lunches Around the World",
+      "hook": "How do kids eat lunch at school around the world?",
+      "habitat": "School lunch trays, classroom meals, and lunch boxes in many countries",
+      "photoAlt": "Two open bento boxes filled with rice, fried foods, and greens sit on a patterned cloth",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Lunch at school",
+        "If you were a kid in Japan",
+        "Lunches around the world"
+      ],
+      "body": "Many schools serve a hot meal at midday. Kids may not have time to go home for lunch. Some meals are free. Some cost a little money. School meals help kids stay healthy and ready to learn.\n\nIf you were a kid in Japan, you would eat lunch in your classroom. Students wear white coats and caps. They serve food to their classmates. The meal may have rice, soup, fish, or curry. Almost all elementary students eat school lunch.\n\nIn India, public schools give kids a free lunch. In South Korea, lunches include soup, kimchi, and meat, fish, or vegetables. In Finland, hot meals are free for every student. Some kids bring a bento, a boxed lunch with rice, fish or meat, and vegetables in small compartments.",
+      "scholarBody": "School meals are meals served to students during the school day. The first school lunches are thought to have been served in Munich, Germany, in 1790. Benjamin Thompson, also called Count Rumford, started them at his Poor People's Institute, where working children were given meals and lessons. In the United Kingdom, the first National School Meals Policy was published in 1941 and set rules for balanced meals. In the United States, Philadelphia and Boston started school lunches first, and the federal government joined during the Great Depression. The permanent National School Lunch Program began in 1946. Today it serves more than 31 million children each school day in over 101,000 schools. Worldwide, an estimated 380 million school children receive school meals.\n\nIn Japan, school lunches were extended to all elementary schools in 1952 and to junior high schools after the School Lunch Law of 1954. As of 2004, 99 percent of elementary students and 82 percent of junior high students ate school lunch. Students put on white coats and caps and serve their classmates in the classroom. The food is grown locally, and parents pay about 250 to 300 yen per meal. In India, the Midday Meal Scheme gives free lunches at government schools. Each child gets milk and soup or vegetables with curry. During the 2013-2014 school year, the scheme covered 104 million children in 1.16 million schools.\n\nIn Finland, free hot meals are served to all pupils every school day. In South Korea, all elementary schools and most middle and high schools serve free lunch. Meals include soup, kimchi, and meat, fish, or vegetable banchan. A bento is a Japanese lunch box with separate compartments for rice, fish or meat, and vegetables.",
+      "facts": [
+        "The first school lunches were served in Munich, Germany, in 1790.",
+        "During the 2013-2014 school year, India's school meal program covered 104 million children.",
+        "The United States National School Lunch Program serves more than 31 million children each school day."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First school lunches",
+          "value": "Munich, 1790"
+        },
+        {
+          "label": "Free meals for all",
+          "value": "Finland and India"
+        },
+        {
+          "label": "Japan",
+          "value": "Students serve classmates"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Bento",
+          "meaning": "A bento is a packed lunch in a box with rice, fish or meat, and vegetables."
+        },
+        {
+          "word": "Kimchi",
+          "meaning": "Kimchi is a Korean side dish made from vegetables."
+        },
+        {
+          "word": "Banchan",
+          "meaning": "Banchan are small side dishes served with a Korean meal."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Where were the first school lunches served?",
+          "choices": [
+            "Munich, Germany",
+            "Paris, France",
+            "London, England"
+          ],
+          "answer": 0,
+          "because": "Benjamin Thompson started them at his institute for children who worked there."
+        },
+        {
+          "prompt": "Which country gives free lunch to public school kids?",
+          "choices": [
+            "Japan",
+            "India",
+            "France"
+          ],
+          "answer": 1,
+          "because": "Its Midday Meal Scheme also provides milk and vegetables with the meal."
+        },
+        {
+          "prompt": "What do Japanese students do at lunch?",
+          "choices": [
+            "They go home to eat",
+            "They buy food at a shop",
+            "They serve their classmates"
+          ],
+          "answer": 2,
+          "because": "They put on white coats and caps, and everyone eats together in the classroom."
+        }
+      ],
+      "size_it_up": "In Japan, about 99 percent of elementary students eat school lunch, nearly every kid in school.",
+      "weird_but_true": "Some bento lunches are packed to look like flowers, dolls, or leaves.",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-india",
+        "kids-life-south-korea",
+        "digestion"
+      ],
+      "tags": [
+        "food",
+        "farming",
+        "cities"
+      ],
+      "search_words": [
+        "lunch",
+        "lunches",
+        "bento",
+        "japan",
+        "india",
+        "kimchi",
+        "korea",
+        "meals"
+      ],
+      "more_photos": [
+        {
+          "file": "school-lunches-2.webp",
+          "alt": "A metal tray holds rice, kimchi, seasoned meat, vegetables, and dark soup",
+          "caption": "A South Korean school lunch tray"
+        },
+        {
+          "file": "school-lunches-3.webp",
+          "alt": "A white plate holds a burger, potato wedges, melon, sprouts, and a carton of milk",
+          "caption": "A school lunch plate in Washington, D.C."
+        }
+      ]
     }
   ]
 }

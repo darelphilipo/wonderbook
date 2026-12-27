@@ -6021,5 +6021,170 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gomen_besiga.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-chile.webp",
+    "article": "kids-life-chile",
+    "title": "Empanada de pino.jpg",
+    "author": "J B from Champaign, IL, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Empanada_de_pino.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-chile-2.webp",
+    "article": "kids-life-chile",
+    "title": "Mote con huesillo.jpg",
+    "author": "Nellu Mazilu from Mobile, Terra, Sol, Milky Way",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mote_con_huesillo.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-chile-3.webp",
+    "article": "kids-life-chile",
+    "title": "Sopaipillas chilenas.jpg",
+    "author": "Warko2006",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Sopaipillas_chilenas.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-turkey.webp",
+    "article": "kids-life-turkey",
+    "title": "Manti of Kayseri.jpg",
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manti_of_Kayseri.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-turkey-2.webp",
+    "article": "kids-life-turkey",
+    "title": "Breakfast in Turkey.jpg",
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_in_Turkey.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-turkey-3.webp",
+    "article": "kids-life-turkey",
+    "title": "Baklava - Turkish special, 80-ply.JPEG",
+    "author": "Kultigin",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Baklava_-_Turkish_special,_80-ply.JPEG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ireland.webp",
+    "article": "kids-life-ireland",
+    "title": "Irish Beef Stew (34046928633).jpg",
+    "author": "A Healthier Michigan from Detroit, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irish_Beef_Stew_(34046928633).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ireland-2.webp",
+    "article": "kids-life-ireland",
+    "title": "Brown Bread and Irish Butter.JPG",
+    "author": "Benreis",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brown_Bread_and_Irish_Butter.JPG",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-ireland-3.webp",
+    "article": "kids-life-ireland",
+    "title": "Colcannon (5532418361).jpg",
+    "author": "VegaTeam",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colcannon_(5532418361).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/homes-around-the-world.webp",
+    "article": "homes-around-the-world",
+    "title": "Jurty na stepie pomiędzy Ułan Bator a Karakorum 03.JPG",
+    "author": "Marcin Konsek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jurty_na_stepie_pomi%C4%99dzy_U%C5%82an_Bator_a_Karakorum_03.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/homes-around-the-world-2.webp",
+    "article": "homes-around-the-world",
+    "title": "Tonle Sap stilt houses.JPG",
+    "author": "Dmitry A. Mottl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tonle_Sap_stilt_houses.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/homes-around-the-world-3.webp",
+    "article": "homes-around-the-world",
+    "title": "Igloo interior.JPG",
+    "author": "Clayoquot",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Igloo_interior.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/school-lunches.webp",
+    "article": "school-lunches",
+    "title": "Home made Bento.jpg",
+    "author": "The original uploader was Kunchan at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Home_made_Bento.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 54), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/school-lunches-2.webp",
+    "article": "school-lunches",
+    "title": "A South Korean school lunch.jpg",
+    "author": "570cjk",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_South_Korean_school_lunch.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/school-lunches-3.webp",
+    "article": "school-lunches",
+    "title": "Lunch at DC Public Schools on 2012-10-09.jpg",
+    "author": "DC Central Kitchen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lunch_at_DC_Public_Schools_on_2012-10-09.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

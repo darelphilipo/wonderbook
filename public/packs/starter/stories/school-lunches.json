@@ -1,0 +1,89 @@
+{
+  "habitat": "School lunch trays, classroom meals, and lunch boxes in many countries",
+  "chunk_headings": [
+    "Lunch at school",
+    "If you were a kid in Japan",
+    "Lunches around the world"
+  ],
+  "body": "Many schools serve a hot meal at midday. Kids may not have time to go home for lunch. Some meals are free. Some cost a little money. School meals help kids stay healthy and ready to learn.\n\nIf you were a kid in Japan, you would eat lunch in your classroom. Students wear white coats and caps. They serve food to their classmates. The meal may have rice, soup, fish, or curry. Almost all elementary students eat school lunch.\n\nIn India, public schools give kids a free lunch. In South Korea, lunches include soup, kimchi, and meat, fish, or vegetables. In Finland, hot meals are free for every student. Some kids bring a bento, a boxed lunch with rice, fish or meat, and vegetables in small compartments.",
+  "scholarBody": "School meals are meals served to students during the school day. The first school lunches are thought to have been served in Munich, Germany, in 1790. Benjamin Thompson, also called Count Rumford, started them at his Poor People's Institute, where working children were given meals and lessons. In the United Kingdom, the first National School Meals Policy was published in 1941 and set rules for balanced meals. In the United States, Philadelphia and Boston started school lunches first, and the federal government joined during the Great Depression. The permanent National School Lunch Program began in 1946. Today it serves more than 31 million children each school day in over 101,000 schools. Worldwide, an estimated 380 million school children receive school meals.\n\nIn Japan, school lunches were extended to all elementary schools in 1952 and to junior high schools after the School Lunch Law of 1954. As of 2004, 99 percent of elementary students and 82 percent of junior high students ate school lunch. Students put on white coats and caps and serve their classmates in the classroom. The food is grown locally, and parents pay about 250 to 300 yen per meal. In India, the Midday Meal Scheme gives free lunches at government schools. Each child gets milk and soup or vegetables with curry. During the 2013-2014 school year, the scheme covered 104 million children in 1.16 million schools.\n\nIn Finland, free hot meals are served to all pupils every school day. In South Korea, all elementary schools and most middle and high schools serve free lunch. Meals include soup, kimchi, and meat, fish, or vegetable banchan. A bento is a Japanese lunch box with separate compartments for rice, fish or meat, and vegetables.",
+  "facts": [
+    "The first school lunches were served in Munich, Germany, in 1790.",
+    "During the 2013-2014 school year, India's school meal program covered 104 million children.",
+    "The United States National School Lunch Program serves more than 31 million children each school day."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First school lunches",
+      "value": "Munich, 1790"
+    },
+    {
+      "label": "Free meals for all",
+      "value": "Finland and India"
+    },
+    {
+      "label": "Japan",
+      "value": "Students serve classmates"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Bento",
+      "meaning": "A bento is a packed lunch in a box with rice, fish or meat, and vegetables."
+    },
+    {
+      "word": "Kimchi",
+      "meaning": "Kimchi is a Korean side dish made from vegetables."
+    },
+    {
+      "word": "Banchan",
+      "meaning": "Banchan are small side dishes served with a Korean meal."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Where were the first school lunches served?",
+      "choices": [
+        "Munich, Germany",
+        "Paris, France",
+        "London, England"
+      ],
+      "answer": 0,
+      "because": "Benjamin Thompson started them at his institute for children who worked there."
+    },
+    {
+      "prompt": "Which country gives free lunch to public school kids?",
+      "choices": [
+        "Japan",
+        "India",
+        "France"
+      ],
+      "answer": 1,
+      "because": "Its Midday Meal Scheme also provides milk and vegetables with the meal."
+    },
+    {
+      "prompt": "What do Japanese students do at lunch?",
+      "choices": [
+        "They go home to eat",
+        "They buy food at a shop",
+        "They serve their classmates"
+      ],
+      "answer": 2,
+      "because": "They put on white coats and caps, and everyone eats together in the classroom."
+    }
+  ],
+  "size_it_up": "In Japan, about 99 percent of elementary students eat school lunch, nearly every kid in school.",
+  "weird_but_true": "Some bento lunches are packed to look like flowers, dolls, or leaves.",
+  "more_photos": [
+    {
+      "file": "school-lunches-2.webp",
+      "alt": "A metal tray holds rice, kimchi, seasoned meat, vegetables, and dark soup",
+      "caption": "A South Korean school lunch tray"
+    },
+    {
+      "file": "school-lunches-3.webp",
+      "alt": "A white plate holds a burger, potato wedges, melon, sprouts, and a carton of milk",
+      "caption": "A school lunch plate in Washington, D.C."
+    }
+  ]
+}

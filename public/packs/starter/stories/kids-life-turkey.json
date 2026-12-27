@@ -1,0 +1,93 @@
+{
+  "habitat": "A country that links Europe and Asia, with coasts on three seas",
+  "chunk_headings": [
+    "Land in two continents",
+    "If you were a kid in Turkey",
+    "Breakfast, school and sweets"
+  ],
+  "body": "Turkey is a country in both Europe and Asia. It has land on two continents. The Black Sea is to its north. The Mediterranean Sea is to its south. The capital city is Ankara. The biggest city is Istanbul. Most people speak Turkish.\n\nIf you were a kid in Turkey, you would start primary school at age 6. You would stay in school for 12 years. The school years are split into three blocks of 4 years. Some schools teach English. Some kids learn German, French, or Spanish. Many public schools are free.\n\nFamilies eat a big breakfast with cheese, olives, eggs, tomatoes, and bread. They drink Turkish tea. A favorite dish is manti, small dumplings with yogurt. Kids love baklava, a sweet pastry with nuts. Some families eat kebab or doner. Turkish delight is a chewy sweet. In summer, kids enjoy dondurma, a stretchy ice cream.",
+  "scholarBody": "Turkey lies on two continents. Most of its land is on the Anatolian Peninsula in Asia, and a smaller part is in Europe. It borders the Black Sea to the north and the Mediterranean Sea to the south. The country is divided into 81 provinces, and each province is split into districts. Ankara is the capital, while Istanbul is the largest city. Istanbul is the only city in the world with land on two different continents. Most people speak Turkish, which uses the Latin alphabet. Turkey is a republic, and its money is the Turkish lira.\n\nChildren in Turkey must go to school for 12 years. Since 2012, the school system has been called 4+4+4. Students spend 4 years in the first level of primary school, 4 years in the second level, and 4 years in secondary school. Children begin first grade in September after their sixth birthday. In the first four grades, students study Turkish, mathematics, life knowledge, and a foreign language. At fourth grade, science and social studies replace life knowledge. English is the most common foreign language, though some schools teach German, French, or Spanish. Public primary schools are free. The reading and writing rate in Turkey is about 98.3 percent.\n\nTurkish breakfast is a large meal. Families set out white cheese, olives, eggs, tomatoes, cucumbers, honey, and bread. A favorite egg dish is menemen, made with tomatoes, green peppers, onion, and eggs. Turkish tea is always served with breakfast. The word kahvalti means before coffee. For lunch or dinner, families eat soup, vegetables, rice, bulgur, and meat dishes. Manti are small dumplings filled with meat and topped with yogurt. Kebabs and doner are popular, and desserts include baklava made with pistachios or walnuts. Dondurma is a stretchy ice cream. Lokum, or Turkish delight, is a chewy sweet eaten after meals.",
+  "facts": [
+    "Turkey is divided into 81 provinces, and these are split into 973 districts.",
+    "About 98.3 percent of people in Turkey can read and write.",
+    "Istanbul is the only city in the world with land on two continents."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Continent",
+      "value": "Europe and Asia"
+    },
+    {
+      "label": "Capital",
+      "value": "Ankara"
+    },
+    {
+      "label": "Largest city",
+      "value": "Istanbul"
+    },
+    {
+      "label": "Language",
+      "value": "Turkish"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Manti",
+      "meaning": "Manti are small dumplings filled with meat and served with yogurt."
+    },
+    {
+      "word": "Baklava",
+      "meaning": "Baklava is a sweet pastry made with thin layers of dough and nuts."
+    },
+    {
+      "word": "Dondurma",
+      "meaning": "Dondurma is a stretchy Turkish ice cream."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "How many years do children in Turkey go to school?",
+      "choices": [
+        "8 years",
+        "12 years",
+        "4 years"
+      ],
+      "answer": 1,
+      "because": "The school years are split into three blocks of 4 years called 4+4+4."
+    },
+    {
+      "prompt": "Which city is the capital of Turkey?",
+      "choices": [
+        "Istanbul",
+        "Izmir",
+        "Ankara"
+      ],
+      "answer": 2,
+      "because": "Ankara is in the central region of the country, while Istanbul is the biggest city."
+    },
+    {
+      "prompt": "Which sweet is a chewy Turkish candy?",
+      "choices": [
+        "Turkish delight",
+        "Baklava",
+        "Dondurma"
+      ],
+      "answer": 0,
+      "because": "Lokum was eaten after meals in Ottoman times and is still a favorite sweet."
+    }
+  ],
+  "size_it_up": "Students in Turkey go to school for 12 years, about the same as kindergarten through high school.",
+  "weird_but_true": "The Turkish word for breakfast, kahvalti, literally means before coffee.",
+  "more_photos": [
+    {
+      "file": "kids-life-turkey-2.webp",
+      "alt": "A table is spread with simit bread rings, white cheese, olives, tomatoes, greens, nuts, and tea",
+      "caption": "A Turkish breakfast spread with simit and tea"
+    },
+    {
+      "file": "kids-life-turkey-3.webp",
+      "alt": "Three golden pieces of layered baklava pastry sit on a white plate with forks",
+      "caption": "Baklava, a sweet layered pastry with nuts"
+    }
+  ]
+}

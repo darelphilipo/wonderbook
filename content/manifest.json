@@ -5282,6 +5282,145 @@
         "cities",
         "farming"
       ]
+    },
+    {
+      "id": "kids-life-chile",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Chile",
+      "en_wiki": "Culture of Chile",
+      "simple_wiki": "Chile",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Chilean food festival Chile",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-peru",
+        "kids-life-argentina",
+        "volcanoes",
+        "easter-island-moai"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Chile from the cached sources: a long, thin South American country along the Pacific, the Andes and Atacama Desert, Spanish, primary and secondary school, las onces, empanadas, sopaipillas, completo hot dogs, cueca, rodeo and football.",
+      "tags": [
+        "food",
+        "cities",
+        "volcanoes-and-mountains",
+        "islands"
+      ]
+    },
+    {
+      "id": "kids-life-turkey",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Turkey",
+      "en_wiki": "Culture of Turkey",
+      "simple_wiki": "Turkey",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Turkish food festival Turkey",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-italy",
+        "kids-life-egypt",
+        "kids-life-morocco",
+        "roman-aqueducts"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Turkey from the cached sources: a country on two continents, Ankara and Istanbul, 81 provinces, 12 years of school with the 4+4+4 system, Turkish breakfast, tea, manti, kebab, baklava, lokum and dondurma.",
+      "tags": [
+        "food",
+        "cities",
+        "trade",
+        "farming"
+      ]
+    },
+    {
+      "id": "kids-life-ireland",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ireland",
+      "en_wiki": "Culture of Ireland",
+      "simple_wiki": "Republic of Ireland",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Irish food festival Ireland",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-finland",
+        "kids-life-norway",
+        "viking-longships"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Ireland from the cached sources: an island country in Europe, Dublin, English and Irish, Junior Infants to Sixth Class, the school day, soda bread, Irish stew, colcannon, boxty, Saint Patrick's Day and Halloween.",
+      "tags": [
+        "food",
+        "cities",
+        "islands",
+        "farming"
+      ]
+    },
+    {
+      "id": "homes-around-the-world",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Homes Around the World",
+      "en_wiki": "House",
+      "simple_wiki": "House",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "yurt",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-mongolia",
+        "kids-life-greenland",
+        "kids-life-canada",
+        "knights-and-castles"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe different homes around the world from the cached sources: houses built from local materials, yurts on the Central Asian grasslands, stilt houses above floods and water, and igloos built from snow blocks in the Arctic.",
+      "tags": [
+        "homes",
+        "builders",
+        "ice-and-cold",
+        "weather"
+      ]
+    },
+    {
+      "id": "school-lunches",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "School Lunches Around the World",
+      "en_wiki": "School meal",
+      "simple_wiki": "School meal",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "bento box lunch",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-india",
+        "kids-life-south-korea",
+        "digestion"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe school lunches around the world from the cached sources: why schools serve midday meals, Japan's classroom lunches served by students, free meals in India and Finland, school lunch programs in the United States and South Korea, and bento boxed lunches.",
+      "tags": [
+        "food",
+        "farming",
+        "cities"
+      ]
     }
   ],
   "planned_expansion_packs": [

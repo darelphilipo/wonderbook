@@ -1,0 +1,93 @@
+{
+  "habitat": "A long, thin country along the Pacific Ocean in South America",
+  "chunk_headings": [
+    "A long, thin land",
+    "If you were a kid in Chile",
+    "Food, dance and football"
+  ],
+  "body": "Chile is a long, thin country. It is in South America. It runs along the Pacific Ocean. The Andes Mountains are on its east side. The Atacama Desert in the north is very dry. The middle of Chile is good for crops. Many people live near Santiago. Most people speak Spanish.\n\nIf you were a kid in Chile, you would go to school. Primary school has 8 grades. It is for children aged 6 to 13. Secondary school has 4 grades. It is for teens aged 14 to 18. Some students take practical lessons. Many families enjoy las onces. It is a late afternoon break with bread and tea.\n\nFamilies eat empanadas with beef and onions. They also enjoy sopaipillas. These are fried dough snacks. A popular hot dog is the completo. It has tomato, avocado, and mayonnaise. On holidays, families dance the cueca. Football is the most popular sport. Kids play in the street and cheer the team.",
+  "scholarBody": "Chile stretches over 4,630 kilometers from north to south along the western edge of South America. At its widest point it is only 430 kilometers across. The Andes Mountains line its eastern border, and the Pacific Ocean lies to the west. The Atacama Desert in the north is one of the driest places on Earth. The central valley has a mild climate that is good for farming. Most Chileans speak Spanish. The country has a mix of Spanish and indigenous Mapuche culture. Gabriela Mistral was the first Latin American writer to win a Nobel Prize for Literature.\n\nChildren in Chile start primary school at age 6 and finish at age 13. Primary school has 8 grades. Secondary school lasts 4 grades, for students aged 14 to 18. The law makes primary and secondary school mandatory for all Chileans. Older students choose between a track for university and a technical track. Some study science, while others learn electricity, mechanics, or metal assembly. After secondary school, students may go to a university, a professional institute, or a technical center. Families often gather for las onces, a late afternoon meal of bread and tea.\n\nChilean food depends on where families live. Along the coast, cooks use fish and seafood from the Humboldt Current. Paila marina is a seafood stew. Caldillo de congrio is a fish stew. In the central valley, families eat cazuela, a soup of meat and vegetables. Pastel de choclo is a corn pie. Empanadas are stuffed with meat, onion, cheese, or seafood. They can be baked or fried. Sopaipillas are fried dough disks made with flour and pumpkin or animal fat. Desserts include dulce de leche and German-style kuchen. Around the September holidays, families eat empanadas and dance the cueca. Football is the most popular sport, and Chile hosted the 1962 FIFA World Cup. Skiing in the Andes and surfing along the coast are also popular.",
+  "facts": [
+    "Chile is the largest producer of copper in the world.",
+    "Chile is divided into 16 regions, and each region is split into provinces and communes.",
+    "Gabriela Mistral was the first Latin American to win a Nobel Prize for Literature."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Continent",
+      "value": "South America"
+    },
+    {
+      "label": "Capital",
+      "value": "Santiago"
+    },
+    {
+      "label": "Main language",
+      "value": "Spanish"
+    },
+    {
+      "label": "National dance",
+      "value": "Cueca"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Cueca",
+      "meaning": "The cueca is the national dance of Chile."
+    },
+    {
+      "word": "Sopaipilla",
+      "meaning": "A sopaipilla is a fried dough snack sold on the street."
+    },
+    {
+      "word": "Once",
+      "meaning": "Las onces is a late afternoon break with bread and tea."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Which dance is the national dance of Chile?",
+      "choices": [
+        "Cueca",
+        "Flamenco",
+        "Salsa"
+      ],
+      "answer": 0,
+      "because": "The cueca first appeared in 1824 and is still danced at national holidays."
+    },
+    {
+      "prompt": "How many grades are in Chilean primary school?",
+      "choices": [
+        "4 grades",
+        "8 grades",
+        "12 grades"
+      ],
+      "answer": 1,
+      "because": "Primary school is for children aged 6 to 13, and secondary school comes next."
+    },
+    {
+      "prompt": "Which ocean runs along the west side of Chile?",
+      "choices": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean"
+      ],
+      "answer": 2,
+      "because": "The cold Humboldt Current brings fish and shellfish close to the shore."
+    }
+  ],
+  "size_it_up": "The Atacama Desert gets less than 0.05 millimeters of rain a year, roughly a few drops from a straw.",
+  "weird_but_true": "Chile controls Easter Island, which sits far out in the Pacific Ocean and is part of Polynesia.",
+  "more_photos": [
+    {
+      "file": "kids-life-chile-2.webp",
+      "alt": "A clear cup of amber drink holds wheat grains at the bottom and a large peach",
+      "caption": "Mote con huesillo, a sweet wheat and peach drink"
+    },
+    {
+      "file": "kids-life-chile-3.webp",
+      "alt": "A white plate is piled with golden fried dough patties beside a bowl of brown sauce",
+      "caption": "Sopaipillas on a plate with sweet sauce"
+    }
+  ]
+}

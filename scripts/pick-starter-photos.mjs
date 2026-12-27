@@ -126,6 +126,11 @@ const PREFERRED_FILES = {
   'kids-life-nepal': 'Plateful of Momo in Nepal.jpg',
   'kids-life-philippines': 'Pansit canton.jpg',
   'kids-life-ethiopia': 'Injera with eight kinds of stew.jpg',
+  'kids-life-chile': 'Empanada de pino.jpg',
+  'kids-life-turkey': 'Manti of Kayseri.jpg',
+  'kids-life-ireland': 'Irish Beef Stew (34046928633).jpg',
+  'homes-around-the-world': 'Jurty na stepie pomiędzy Ułan Bator a Karakorum 03.JPG',
+  'school-lunches': 'Home made Bento.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -1069,6 +1074,66 @@ export const EXTRA_PICKS = {
       fileTitle: 'Gomen besiga.jpg',
       alt: 'Chopped greens and pieces of meat with carrots and onions fill a platter ringed by rolled injera',
       caption: 'Gomen besiga, a greens and beef dish with injera',
+    },
+  ],
+  'kids-life-chile': [
+    {
+      fileTitle: 'Mote con huesillo.jpg',
+      alt: 'A clear cup of amber drink holds wheat grains at the bottom and a large peach',
+      caption: 'Mote con huesillo, a sweet wheat and peach drink',
+    },
+    {
+      fileTitle: 'Sopaipillas chilenas.jpg',
+      alt: 'A white plate is piled with golden fried dough patties beside a bowl of brown sauce',
+      caption: 'Sopaipillas on a plate with sweet sauce',
+    },
+  ],
+  'kids-life-turkey': [
+    {
+      fileTitle: 'Breakfast in Turkey.jpg',
+      alt: 'A table is spread with simit bread rings, white cheese, olives, tomatoes, greens, nuts, and tea',
+      caption: 'A Turkish breakfast spread with simit and tea',
+    },
+    {
+      fileTitle: 'Baklava - Turkish special, 80-ply.JPEG',
+      alt: 'Three golden pieces of layered baklava pastry sit on a white plate with forks',
+      caption: 'Baklava, a sweet layered pastry with nuts',
+    },
+  ],
+  'kids-life-ireland': [
+    {
+      fileTitle: 'Brown Bread and Irish Butter.JPG',
+      alt: 'Slices of brown soda bread stand in a basket with small butter packets',
+      caption: 'Brown soda bread with butter',
+    },
+    {
+      fileTitle: 'Colcannon (5532418361).jpg',
+      alt: 'A white bowl is filled with creamy mashed potatoes mixed with dark green leaves',
+      caption: 'Colcannon, a traditional Irish potato dish',
+    },
+  ],
+  'homes-around-the-world': [
+    {
+      fileTitle: 'Tonle Sap stilt houses.JPG',
+      alt: 'Tall wooden posts hold thatched houses above a muddy riverbank where wooden boats rest',
+      caption: 'Stilt houses beside a river in Cambodia',
+    },
+    {
+      fileTitle: 'Igloo interior.JPG',
+      alt: 'The curved snow walls of an igloo surround a round entrance glowing with blue light',
+      caption: 'Inside an igloo made of snow blocks',
+    },
+  ],
+  'school-lunches': [
+    {
+      fileTitle: 'A South Korean school lunch.jpg',
+      alt: 'A metal tray holds rice, kimchi, seasoned meat, vegetables, and dark soup',
+      caption: 'A South Korean school lunch tray',
+    },
+    {
+      fileTitle: 'Lunch at DC Public Schools on 2012-10-09.jpg',
+      alt: 'A white plate holds a burger, potato wedges, melon, sprouts, and a carton of milk',
+      caption: 'A school lunch plate in Washington, D.C.',
     },
   ],
   'kids-life-new-zealand': [

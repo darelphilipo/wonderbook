@@ -5524,6 +5524,156 @@
         "teff",
         "meskel"
       ]
+    },
+    {
+      "id": "kids-life-chile",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Chile",
+      "hook": "How do kids in Chile learn, eat, and play?",
+      "photoAlt": "Two golden baked empanadas rest on a blue-rimmed plate",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-peru",
+        "kids-life-argentina",
+        "volcanoes",
+        "easter-island-moai"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "volcanoes-and-mountains",
+        "islands"
+      ],
+      "search_words": [
+        "chile",
+        "santiago",
+        "empanada",
+        "cueca",
+        "sopaipilla",
+        "andes",
+        "atacama"
+      ]
+    },
+    {
+      "id": "kids-life-turkey",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Turkey",
+      "hook": "How do kids in Turkey start their day?",
+      "photoAlt": "A white plate holds small dumplings covered in white yogurt, red pepper, and green herbs",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-italy",
+        "kids-life-egypt",
+        "kids-life-morocco",
+        "roman-aqueducts"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "trade",
+        "farming"
+      ],
+      "search_words": [
+        "turkiye",
+        "istanbul",
+        "ankara",
+        "manti",
+        "baklava",
+        "dondurma",
+        "turkish"
+      ]
+    },
+    {
+      "id": "kids-life-ireland",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Ireland",
+      "hook": "How do kids in Ireland spend their school day?",
+      "photoAlt": "A bowl of Irish beef stew with chunks of meat, carrots, and potatoes",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-iceland",
+        "kids-life-finland",
+        "kids-life-norway",
+        "viking-longships"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "islands",
+        "farming"
+      ],
+      "search_words": [
+        "ireland",
+        "dublin",
+        "irish",
+        "st patrick",
+        "soda bread",
+        "halloween",
+        "samhain"
+      ]
+    },
+    {
+      "id": "homes-around-the-world",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Homes Around the World",
+      "hook": "How do kids build homes around the world?",
+      "photoAlt": "White yurts stand on a wide grassy plain under a big cloudy sky",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-mongolia",
+        "kids-life-greenland",
+        "kids-life-canada",
+        "knights-and-castles"
+      ],
+      "tags": [
+        "homes",
+        "builders",
+        "ice-and-cold",
+        "weather"
+      ],
+      "search_words": [
+        "homes",
+        "yurt",
+        "igloo",
+        "stilts",
+        "mongolia",
+        "snow",
+        "tent"
+      ]
+    },
+    {
+      "id": "school-lunches",
+      "category": "world",
+      "tier": "iconic",
+      "title": "School Lunches Around the World",
+      "hook": "How do kids eat lunch at school around the world?",
+      "photoAlt": "Two open bento boxes filled with rice, fried foods, and greens sit on a patterned cloth",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-india",
+        "kids-life-south-korea",
+        "digestion"
+      ],
+      "tags": [
+        "food",
+        "farming",
+        "cities"
+      ],
+      "search_words": [
+        "lunch",
+        "lunches",
+        "bento",
+        "japan",
+        "india",
+        "kimchi",
+        "korea",
+        "meals"
+      ]
     }
   ]
 }
