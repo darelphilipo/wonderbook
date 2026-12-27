@@ -27,6 +27,16 @@ ul {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+.wb-btn,
+.button-primary,
+.tabbar__label {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+
 ul {
   padding: 0;
   list-style: none;

@@ -32,7 +32,7 @@
   min-width: 0;
   overflow: hidden;
   border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--paper, var(--surface-card));
   box-shadow: 0 var(--edge) 0 var(--lip-card);
 }

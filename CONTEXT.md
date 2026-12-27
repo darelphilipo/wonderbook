@@ -8,7 +8,7 @@
 - **Copy & Media:** US kid English, zero em dashes in Kid; media CC0/PD/CC BY/CC BY-SA; no NC/ND/AI.
 
 ## Tech Stack & 2026 Android Baseline
-- **Web:** Vite 7 + React 19 + TS (`base: './'`, no StrictMode); Atkinson Hyperlegible + Phosphor.
+- **Web:** Vite 7 + React 19 + TS (`base: './'`, no StrictMode); Lexend 700 titles/buttons/tabs + Atkinson Hyperlegible body with plain 0; Phosphor.
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics 8.0.2, app 8.1.2, tts 8.0.2.
 - **Audio:** 9 earcons; 56px mute; lazy `SoundLab` (4 habitats + shelf groups, 1 clip, wave, fair Guess, credits); Rex pop.
 - **Compliance:** `AndroidManifest.xml` strips `AD_ID` (`tools:node="remove"`), keeps `INTERNET`, backup off.

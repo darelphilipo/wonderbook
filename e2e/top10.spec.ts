@@ -451,6 +451,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     expect(VISIBLE_TAB_IDS).toHaveLength(4);
     const tabs = nav.locator('.tabbar__button');
     await expect(tabs).toHaveCount(4);
+    let previousLabelRight = 0;
     for (let index = 0; index < VISIBLE_TAB_IDS.length; index += 1) {
       const tabId = VISIBLE_TAB_IDS[index];
       const button = tabs.nth(index);
@@ -477,6 +478,12 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
       expect(metrics.fontSize).toBeGreaterThanOrEqual(14);
       expect(metrics.lines).toBe(1);
       expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1);
+      expect(metrics.left).toBeGreaterThanOrEqual(box.x - 1);
+      expect(metrics.right).toBeLessThanOrEqual(box.x + box.width + 1);
+      if (index > 0) {
+        expect(metrics.left).toBeGreaterThanOrEqual(previousLabelRight);
+      }
+      previousLabelRight = metrics.right;
       expect(metrics.left).toBeGreaterThanOrEqual(-1);
       expect(metrics.right).toBeLessThanOrEqual(361);
     }

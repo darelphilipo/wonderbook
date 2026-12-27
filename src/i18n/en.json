@@ -873,7 +873,7 @@
       {
         "title": "App tools",
         "points": [
-          "Atkinson Hyperlegible font is used under the SIL Open Font License 1.1. Our plain 0 is made from it under the same license.",
+          "Atkinson Hyperlegible font is used under the SIL Open Font License 1.1. Our plain 0 is made from it under the same license. Lexend, the title font, uses the same license.",
           "Phosphor Icons is used under the MIT License.",
           "React, Capacitor and its community plugins, MiniSearch and AutoAnimate are used under the MIT License. canvas-confetti is used under the ISC License.",
           "WonderBook works fully offline with no ads and no accounts."

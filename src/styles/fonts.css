@@ -16,3 +16,11 @@
   src: url('./fonts/wonderbook-zero-700.woff2?no-inline') format('woff2');
   unicode-range: U+30;
 }
+
+/* Lexend is the title and button font (OFL.txt). */
+@font-face {
+  font-family: 'Lexend';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/lexend-700.woff2?no-inline') format('woff2');
+}

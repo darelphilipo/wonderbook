@@ -634,6 +634,23 @@
   white-space: nowrap;
 }
 
+/* T-NEW2: Lexend is wider, so at Extra large text on small phones the four
+   tab labels get their own column width instead of spilling past their
+   buttons into the next tab. */
+@media (max-width: 389px) {
+  :root[data-text-size='xlarge'] .tabbar {
+    grid-auto-columns: minmax(56px, auto);
+    justify-content: space-between;
+    gap: 2px;
+    padding-inline: calc(4px + var(--wb-safe-left))
+      calc(4px + var(--wb-safe-right));
+  }
+
+  :root[data-text-size='xlarge'] .tabbar__button {
+    padding-inline: 0;
+  }
+}
+
 /* ---------- Overlay / parental gate / discovery story ---------- */
 
 .overlay {

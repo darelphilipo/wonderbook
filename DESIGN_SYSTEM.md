@@ -102,6 +102,7 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
 
 ## 6. Type Scale & Reading Comfort
+- **Two Fonts:** Titles, buttons, labels and tab labels use `--font-head` (`Lexend` 700); story text and everything a kid reads as a sentence stays in `--font-body` (`Atkinson Hyperlegible` with the plain 0). The drawing page keeps `--radius-sm` corners so stamps near a corner are not cut off.
 - **Five Type Tokens Only:** All app text, Parents' Corner and setup included, uses only the type scale tokens in `src/styles/tokens.css` (`14, 16, 19, 24, 32px`). No one-off `font-size` values in components or feature CSS.
 - **14px Floor:** Nothing a kid reads is smaller than `14px`: eyebrows, badges, counts, labels, hints and captions included.
 - **Story Text Size:** Story body text is at least `16px` (`18px` at the Explorer level, ages 6 to 8), and the reader text-size setting only ever makes it larger.
