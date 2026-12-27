@@ -9,7 +9,8 @@
     "dinosaurs",
     "body",
     "earth",
-    "machines"
+    "machines",
+    "world"
   ],
   "tags": [
     "ocean",
@@ -4544,6 +4545,89 @@
         "homes",
         "tiny-wonders",
         "trade"
+      ]
+    },
+    {
+      "id": "kids-life-japan",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Japan",
+      "en_wiki": "Culture of Japan",
+      "simple_wiki": "Japan",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Japanese food festival Japan",
+      "has_existing_photo": false,
+      "related_ids": [
+        "volcanoes",
+        "earthquakes",
+        "samurai-armor",
+        "maglev-trains"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Japan from the cached sources: islands and cities, school and cram schools, home meals and tatami rooms, food, festivals and popular sports.",
+      "tags": [
+        "islands",
+        "food",
+        "cities",
+        "homes"
+      ]
+    },
+    {
+      "id": "kids-life-brazil",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Brazil",
+      "en_wiki": "Culture of Brazil",
+      "simple_wiki": "Brazil",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Brazilian food festival Brazil",
+      "has_existing_photo": false,
+      "related_ids": [
+        "amazon-rainforest",
+        "machu-picchu",
+        "ancient-olympics",
+        "galapagos-islands"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Brazil from the cached sources: cities and the Amazon, school, family food and cafés, birthday sweets, Carnival music and sports.",
+      "tags": [
+        "rivers",
+        "food",
+        "forests",
+        "cities"
+      ]
+    },
+    {
+      "id": "kids-life-egypt",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Egypt",
+      "en_wiki": "Culture of Egypt",
+      "simple_wiki": "Egypt",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Egyptian food festival Egypt",
+      "has_existing_photo": false,
+      "related_ids": [
+        "pyramids-of-giza",
+        "ancient-egyptian-mummies",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Egypt from the cached sources: the Nile and desert, school week and holidays, bread and breakfast foods, family meals and Ramadan, football and music.",
+      "tags": [
+        "rivers",
+        "deserts",
+        "food",
+        "cities"
       ]
     }
   ],

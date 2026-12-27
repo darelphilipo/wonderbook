@@ -2610,6 +2610,42 @@ export const EXTRA_PICKS = {
       caption: 'A sundial tells time by the shadow of the Sun',
     },
   ],
+  'kids-life-japan': [
+    {
+      fileTitle: 'Lake Kawaguchiko Sakura Mount Fuji 3.JPG',
+      alt: 'Snow-capped Mount Fuji rises behind pink cherry blossoms beside a calm lake',
+      caption: 'Mount Fuji behind cherry blossoms and a lake',
+    },
+    {
+      fileTitle: 'Green Wagashi 04.jpg',
+      alt: 'Green Japanese sweets with red bean paste sit beside a white kettle',
+      caption: 'Green sweets filled with red bean paste',
+    },
+  ],
+  'kids-life-brazil': [
+    {
+      fileTitle: 'Brazilian pastel.jpg',
+      alt: 'Two golden fried pastries sit in a paper wrapper, one broken open with melted cheese',
+      caption: 'Fried pastries filled with melted cheese',
+    },
+    {
+      fileTitle: 'Churrasco carioca.jpg',
+      alt: 'Skewers of meat and chicken grill over hot coals with bread and sausages',
+      caption: 'Meat skewers cooking on a Brazilian grill',
+    },
+  ],
+  'kids-life-egypt': [
+    {
+      fileTitle: 'Egyptian-food-13.jpg',
+      alt: 'A slice of golden layered Egyptian pastry sits on a white plate',
+      caption: 'Flaky layered pastry served on a plate',
+    },
+    {
+      fileTitle: 'Egypt bookofthedead.jpg',
+      alt: 'An ancient Egyptian painting on a scroll shows figures making offerings beside rows of symbols',
+      caption: 'An ancient Egyptian painting with figures and symbols',
+    },
+  ],
 };
 
 /**

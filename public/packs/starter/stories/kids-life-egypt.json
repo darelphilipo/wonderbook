@@ -1,0 +1,93 @@
+{
+  "habitat": "Cairo, the Nile River and the desert",
+  "chunk_headings": [
+    "Land and river",
+    "If you were a kid in Egypt",
+    "Food and football"
+  ],
+  "body": "Egypt is a country in North Africa. The capital is Cairo. The Nile River runs through Egypt. About 110 million people live there. Most people live near the Nile or the sea. Much of Egypt is dry desert.\n\nIf you were a kid in Egypt, you would go to school from age 4 to 14. Most schools run Sunday to Thursday. Kids learn Arabic. Many also learn English or French. Summer break runs from June to September. At home, families eat soft pita bread at almost every meal.\n\nFor breakfast, many people eat ful medames. It is a warm dish of mashed broad beans. Koshary is a mix of rice, lentils and pasta. Molokhiya is a green soup made from jute leaves. Tea is the national drink. Football is the most popular sport. Families also gather for Ramadan meals and sweet desserts.",
+  "scholarBody": "Egypt is a country in North Africa. Its capital is Cairo, the largest city, and Alexandria is the second-largest city. The Nile River flows through Egypt. About 110 million people live in the country. About 95% of them live near the Mediterranean Sea or along the Nile River. Most of Egypt is desert, so the rest of the land is nearly empty. Arabic is the official language. Many people speak Egyptian Arabic, and students also learn English, French or German at school.\n\nIf you were a kid in Egypt, school would be required from ages 4 to 14. Children spend two years in kindergarten, six years in primary school and three years in preparatory school. Most schools run from Sunday to Thursday, with a Friday and Saturday weekend. Summer vacation runs from mid-June to mid-September, and winter vacation lasts from mid-January to early February. Secondary school takes three years for students aged 15 to 17. Many children also take private tutoring after school. Football is the most popular sport, and basketball, handball, squash and tennis are also popular. Egyptian pop music is widely loved by young people.\n\nBread is eaten at almost every meal. Egyptians use soft pita bread to scoop up stews and dips. Ful medames is a breakfast of mashed broad beans, often served with eggs. Rice-stuffed vegetables and grape leaves are also popular. Koshary mixes rice, lentils, pasta and fried onions. Molokhiya is a green soup made from chopped jute leaves. Families eat their main meal at lunch and a lighter snack in the evening. Tea is the national drink, often flavored with mint. Sweet desserts include pastries made with nuts, honey and syrup. During Ramadan, many families gather after sunset to share a meal and special sweets.",
+  "facts": [
+    "There are more than 60 kinds of bread in Egypt.",
+    "The Egyptian national football team has won the African Cup of Nations 7 times.",
+    "Cairo has a metro system with 3 lines."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Cairo"
+    },
+    {
+      "label": "Main river",
+      "value": "Nile River"
+    },
+    {
+      "label": "Official language",
+      "value": "Arabic"
+    },
+    {
+      "label": "Popular dish",
+      "value": "Koshary"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Ful medames",
+      "meaning": "Ful medames is a warm breakfast of mashed broad beans."
+    },
+    {
+      "word": "Koshary",
+      "meaning": "Koshary is a mix of rice, lentils and pasta."
+    },
+    {
+      "word": "Molokhiya",
+      "meaning": "Molokhiya is a green soup made from jute leaves."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why do most people in Egypt live near the Nile River?",
+      "choices": [
+        "Because the rest of Egypt is desert",
+        "Because the Nile is very cold",
+        "Because Egypt has no cities"
+      ],
+      "answer": 0,
+      "because": "Most of Egypt is dry desert, so people live near the Nile River and the coast."
+    },
+    {
+      "prompt": "What is ful medames made from?",
+      "choices": [
+        "Rice and pasta",
+        "Mashed broad beans",
+        "Chopped jute leaves"
+      ],
+      "answer": 1,
+      "because": "Ful medames is a warm breakfast dish of mashed broad beans."
+    },
+    {
+      "prompt": "Which sport is the most popular in Egypt?",
+      "choices": [
+        "Tennis",
+        "Squash",
+        "Football"
+      ],
+      "answer": 2,
+      "because": "Football is the most popular sport in Egypt, and the national team has won the African Cup of Nations 7 times."
+    }
+  ],
+  "size_it_up": "About 95 out of every 100 people in Egypt live near the Nile River or the sea.",
+  "weird_but_true": "Ancient Egyptians wrote with picture signs, and they started the first known school called the House of Life.",
+  "more_photos": [
+    {
+      "file": "kids-life-egypt-2.webp",
+      "alt": "A slice of golden layered Egyptian pastry sits on a white plate",
+      "caption": "Flaky layered pastry served on a plate"
+    },
+    {
+      "file": "kids-life-egypt-3.webp",
+      "alt": "An ancient Egyptian painting on a scroll shows figures making offerings beside rows of symbols",
+      "caption": "An ancient Egyptian painting with figures and symbols"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "habitat": "Cities, farms and rainforests in Brazil",
+  "chunk_headings": [
+    "Land and river",
+    "If you were a kid in Brazil",
+    "Food and Carnival"
+  ],
+  "body": "Brazil is the biggest country in South America. Its capital is Brasilia. Its biggest city is Sao Paulo. The Amazon River runs through Brazil. It is the second longest river in the world. Most people speak Portuguese.\n\nKids go to school from age 6 to 17. They learn Portuguese, math, science, history and art. Some kids learn English too. Many families eat rice and beans each day. The national dish is feijoada. It is a stew of black beans and pork.\n\nKids love brigadeiro at birthday parties. They are made with condensed milk and cocoa. At corner shops, kids eat coxinha. It is a small savory snack. Before Easter, people enjoy Carnival. They listen to samba music. They dance too. Brazil hosted the 2014 FIFA World Cup and the 2016 Summer Olympics.",
+  "scholarBody": "Brazil is the largest country in South America and the fifth-largest in the world by area. It covers about 8,514,877 square kilometers and has about 212 million people. Its capital is Brasilia, and its most populous city is Sao Paulo. The Amazon River flows through Brazil. It is the second longest river in the world. The Amazon Rainforest covers about 40% of the land. The official language is Portuguese, spoken by about 99% of the people. Brazil was a colony of Portugal for over three centuries.\n\nIf you were a kid in Brazil, school would be required from ages 6 to 17. Elementary school lasts nine years. Each school year has at least 200 days. Kids study Portuguese, history, geography, science, math, arts and gym. In the later years, many kids learn English. High school takes three years. Some rural schools plan their year around planting and harvesting. Music and dance are a big part of daily life. Samba is the national music style.\n\nFood changes from one region to another. A common lunch is rice and beans with meat. Feijoada is the national dish. It is a stew of black beans and pork. It often comes with rice, greens and orange. Kids enjoy brigadeiro at parties. This sweet candy is made from condensed milk and cocoa. Street markets sell snacks like pastel. In some states, families eat tapioca flatbreads for breakfast. Tropical fruits like mango and papaya go into fresh juices. Carnival is the most famous holiday. It comes forty-six days before Easter and lasts almost a week. People dance to samba in coastal cities. Brazil hosted the 2014 FIFA World Cup and the 2016 Summer Olympics.",
+  "facts": [
+    "Brazil is the fifth-largest country in the world by area.",
+    "The Amazon Rainforest covers about 40% of Brazil's land area.",
+    "Brazil has about 212 million people."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Brasilia"
+    },
+    {
+      "label": "Biggest city",
+      "value": "Sao Paulo"
+    },
+    {
+      "label": "Official language",
+      "value": "Portuguese"
+    },
+    {
+      "label": "National dish",
+      "value": "Feijoada"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Feijoada",
+      "meaning": "Feijoada is a stew of black beans and pork."
+    },
+    {
+      "word": "Brigadeiro",
+      "meaning": "Brigadeiro is a sweet chocolate candy for parties."
+    },
+    {
+      "word": "Coxinha",
+      "meaning": "Coxinha is a small savory snack sold at corner shops."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why do most people in Brazil speak Portuguese?",
+      "choices": [
+        "Because Portugal ruled Brazil long ago",
+        "Because Brazil borders Portugal",
+        "Because Portuguese is the only language in South America"
+      ],
+      "answer": 0,
+      "because": "Brazil was a colony of Portugal, so Portuguese became the main language."
+    },
+    {
+      "prompt": "Which food is Brazil's national dish?",
+      "choices": [
+        "Brigadeiro",
+        "Feijoada",
+        "Coxinha"
+      ],
+      "answer": 1,
+      "because": "Feijoada is a stew of black beans and pork, often served with rice and orange."
+    },
+    {
+      "prompt": "What is Brazil's most famous holiday?",
+      "choices": [
+        "Easter",
+        "Christmas",
+        "Carnival"
+      ],
+      "answer": 2,
+      "because": "Carnival lasts almost a week and is filled with samba music and dancing."
+    }
+  ],
+  "size_it_up": "Brazil's school year has at least 200 days, more than half the days in a year.",
+  "weird_but_true": "Brazil is the only country in the Americas where Portuguese is an official language.",
+  "more_photos": [
+    {
+      "file": "kids-life-brazil-2.webp",
+      "alt": "Two golden fried pastries sit in a paper wrapper, one broken open with melted cheese",
+      "caption": "Fried pastries filled with melted cheese"
+    },
+    {
+      "file": "kids-life-brazil-3.webp",
+      "alt": "Skewers of meat and chicken grill over hot coals with bread and sausages",
+      "caption": "Meat skewers cooking on a Brazilian grill"
+    }
+  ]
+}

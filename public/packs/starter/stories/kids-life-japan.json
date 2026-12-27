@@ -1,0 +1,93 @@
+{
+  "habitat": "Islands, cities and towns in Japan",
+  "chunk_headings": [
+    "Island country",
+    "If you were a kid in Japan",
+    "Food and play"
+  ],
+  "body": "Japan is a group of islands in East Asia. Most people live on four big islands. About 6,000 small islands lie around them. Tokyo is the capital and biggest city. About 90% of people live near the coast. Many families ride fast bullet trains. Fast bullet trains link many cities.\n\nSchool starts in April. Classes run from Monday to Friday. Kids get a six-week summer break. They study Japanese, math, science, music and art. Some kids go to cram school in the evening. At home, families take off their shoes. Then they walk on tatami mats.\n\nRice is a staple food in Japan. Meals often come with miso soup, fish and pickled vegetables. Many kids love dorayaki. These sweet pancakes are filled with red bean paste. On hot days, families enjoy kakigori, a shaved ice treat. Baseball is the most popular sport. Many kids also play video games or read manga.",
+  "scholarBody": "Japan is an island country in East Asia. Four big islands make up most of the land: Honshu, Hokkaido, Shikoku and Kyushu. About 6,000 smaller islands lie around them. Mountains cover the middle of the islands, so many people live on the flat coast. About 90% of people live on just 10% of the land. Tokyo is the capital and biggest city. Mount Fuji is 3,776 meters high. About 1,500 earthquakes shake Japan every year. Fast bullet trains called Shinkansen connect cities on Honshu and Kyushu.\n\nMost kids start the school year in April. Classes run from Monday to Friday. The year has two or three terms and a six-week summer break. School is compulsory for nine years: six years of primary school and three years of lower secondary school. Kids study Japanese, social studies, mathematics, science, music, fine arts, health and physical education. Starting in April 2011, English became a required part of elementary school. Some students go to private evening classes called cram schools to prepare for entrance tests. At home, families take off their shoes before walking on tatami mats. Many kids play baseball, the most popular sport. Kids also enjoy video games, manga and anime.\n\nJapanese meals are built around rice, miso soup and side dishes. Pickled vegetables, fish and rolled egg dishes are common. Noodles made from buckwheat or wheat are popular, and noodle soup is a favorite modern dish. Sushi is rice with vinegar and other foods. Families often eat from small bowls, with rice on the left and miso soup on the right. Traditional sweets often use sweet red bean paste. Many kids love dorayaki, sweet pancakes filled with red bean paste. Green tea ice cream is a favorite flavor. At summer festivals, people enjoy kakigori, a shaved ice dessert with syrup. Cherry blossom is thought to be the national flower.",
+  "facts": [
+    "Starting in April 2011, English became a required part of elementary school.",
+    "Honshu, the biggest island of Japan, is the seventh largest island in the world.",
+    "The Japanese people call their country Nihon, which means the origin of the Sun."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Tokyo"
+    },
+    {
+      "label": "Big islands",
+      "value": "Four"
+    },
+    {
+      "label": "People near the coast",
+      "value": "About 90%"
+    },
+    {
+      "label": "School begins",
+      "value": "April"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Miso",
+      "meaning": "Miso is a thick soup made from soybeans."
+    },
+    {
+      "word": "Dorayaki",
+      "meaning": "Dorayaki are small sweet pancakes filled with red bean paste."
+    },
+    {
+      "word": "Kakigori",
+      "meaning": "Kakigori is a cold treat made from shaved ice and syrup."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why do some kids go to a cram school?",
+      "choices": [
+        "To study more after school",
+        "To play baseball with friends",
+        "To buy sweets at a festival"
+      ],
+      "answer": 0,
+      "because": "Evening classes at cram schools help students prepare for entrance tests."
+    },
+    {
+      "prompt": "Where do most people in Japan live?",
+      "choices": [
+        "High on the mountains",
+        "Near the coast",
+        "In far dry deserts"
+      ],
+      "answer": 1,
+      "because": "About 90% of people live on the narrow flat land beside the sea."
+    },
+    {
+      "prompt": "What sweet treat do kids enjoy at summer festivals?",
+      "choices": [
+        "Warm red bean soup",
+        "Fried rice balls",
+        "Shaved ice with syrup"
+      ],
+      "answer": 2,
+      "because": "This cool dessert is called kakigori and is flavored with syrup or condensed milk."
+    }
+  ],
+  "size_it_up": "Japan has about 1,500 earthquakes each year, or about four every day.",
+  "weird_but_true": "Japanese writing mixes Chinese characters with two other sets of letters.",
+  "more_photos": [
+    {
+      "file": "kids-life-japan-2.webp",
+      "alt": "Snow-capped Mount Fuji rises behind pink cherry blossoms beside a calm lake",
+      "caption": "Mount Fuji behind cherry blossoms and a lake"
+    },
+    {
+      "file": "kids-life-japan-3.webp",
+      "alt": "Green Japanese sweets with red bean paste sit beside a white kettle",
+      "caption": "Green sweets filled with red bean paste"
+    }
+  ]
+}

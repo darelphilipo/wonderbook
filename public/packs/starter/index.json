@@ -4710,6 +4710,98 @@
         "quartz",
         "atomic clock"
       ]
+    },
+    {
+      "id": "kids-life-japan",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Japan",
+      "hook": "How do kids in Japan learn and play?",
+      "photoAlt": "A Japanese breakfast tray with rice, grilled fish, rolled egg, miso soup and tofu",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "volcanoes",
+        "earthquakes",
+        "samurai-armor",
+        "maglev-trains"
+      ],
+      "tags": [
+        "islands",
+        "food",
+        "cities",
+        "homes"
+      ],
+      "search_words": [
+        "japan",
+        "japanese",
+        "school",
+        "food",
+        "miso",
+        "sushi",
+        "ramen",
+        "trains"
+      ]
+    },
+    {
+      "id": "kids-life-brazil",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Brazil",
+      "hook": "How do kids in Brazil learn, eat and play?",
+      "photoAlt": "The golden facade of the Teatro Municipal theater in Sao Paulo at dusk",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "amazon-rainforest",
+        "machu-picchu",
+        "ancient-olympics",
+        "galapagos-islands"
+      ],
+      "tags": [
+        "rivers",
+        "food",
+        "forests",
+        "cities"
+      ],
+      "search_words": [
+        "brazil",
+        "school",
+        "food",
+        "samba",
+        "carnival",
+        "feijoada",
+        "brigadeiro",
+        "coxinha"
+      ]
+    },
+    {
+      "id": "kids-life-egypt",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Egypt",
+      "hook": "How do kids in Egypt learn, eat and play?",
+      "photoAlt": "Three large pyramids rise from the sandy desert under a clear blue sky",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "pyramids-of-giza",
+        "ancient-egyptian-mummies",
+        "sahara-desert"
+      ],
+      "tags": [
+        "rivers",
+        "deserts",
+        "food",
+        "cities"
+      ],
+      "search_words": [
+        "egypt",
+        "cairo",
+        "nile",
+        "school",
+        "food",
+        "koshary",
+        "ramadan",
+        "football"
+      ]
     }
   ]
 }

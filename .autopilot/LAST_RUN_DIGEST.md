@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #478
-- **Timestamp (UTC):** 2026-12-27T04:10:35.703Z
-- **Outcome:** `main` | **Duration:** 418s | **Exit:** 0
+# WonderBook Last Run Digest — Run #479
+- **Timestamp (UTC):** 2026-12-27T08:36:01.087Z
+- **Outcome:** `main` | **Duration:** 1026s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -8,7 +8,6 @@
 ```
 M .autopilot/state.json
  M CONTEXT.md
- M README.md
  M TASKS.md
  M content/manifest.json
  M content/review/starter-photos.html
@@ -19,16 +18,17 @@ M .autopilot/state.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
  M scripts/pick-starter-photos.mjs
-?? public/media/articles/clocks-2-thumb.webp
-?? public/media/articles/clocks-2.webp
-?? public/media/articles/clocks-3-thumb.webp
-?? public/media/articles/clocks-3.webp
-?? public/media/articles/clocks-thumb.webp
-?? public/media/articles/clocks.webp
-?? public/media/articles/telescopes-2-thumb.webp
-?? public/media/articles/telescopes-2.webp
-?? public/media/articles/telescopes-3-thumb.webp
-?? public/media/articles/telescopes-3.webp
-?? public/media/articles/telescopes-thumb.webp
-?? public/media/articles/telescopes.webp
+?? public/media/articles/kids-life-brazil-2-thumb.webp
+?? public/media/articles/kids-life-brazil-2.webp
+?? public/media/articles/kids-life-brazil-3-thumb.webp
+?? public/media/articles/kids-life-brazil-3.webp
+?? public/media/articles/kids-life-brazil-thumb.webp
+?? public/media/articles/kids-life-brazil.webp
+?? public/media/articles/kids-life-egypt-2-thumb.webp
+?? public/media/articles/kids-life-egypt-2.webp
+?? public/media/articles/kids-life-egypt-3-thumb.webp
+?? public/media/articles/kids-life-egypt-3.webp
+?? public/media/articles/kids-life-egypt-thumb.webp
+?? public/media/articles/kids-life-egypt.webp
+?? public/media/articles/kids-life-japan-2-thumb.webp
 ```

@@ -5130,5 +5130,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Garden_sundial_MN_2007.JPG",
     "shot": "space",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 70), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-japan.webp",
+    "article": "kids-life-japan",
+    "title": "Breakfast at Tamahan Ryokan, Kyoto.jpg",
+    "author": "MichaelMaggs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_at_Tamahan_Ryokan,_Kyoto.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-japan-2.webp",
+    "article": "kids-life-japan",
+    "title": "Lake Kawaguchiko Sakura Mount Fuji 3.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_3.JPG",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-japan-3.webp",
+    "article": "kids-life-japan",
+    "title": "Green Wagashi 04.jpg",
+    "author": "Douglas Perkins",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_Wagashi_04.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-brazil.webp",
+    "article": "kids-life-brazil",
+    "title": "Teatro Municipal de São Paulo 8.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_8.jpg",
+    "shot": "model",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-brazil-2.webp",
+    "article": "kids-life-brazil",
+    "title": "Brazilian pastel.jpg",
+    "author": "BuenosAiresPhotographer",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brazilian_pastel.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-brazil-3.webp",
+    "article": "kids-life-brazil",
+    "title": "Churrasco carioca.jpg",
+    "author": "Leonardo \"Leguas\" Carvalho",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Churrasco_carioca.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-egypt.webp",
+    "article": "kids-life-egypt",
+    "title": "All Gizah Pyramids.jpg",
+    "author": "Ricardo Liberato",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-egypt-2.webp",
+    "article": "kids-life-egypt",
+    "title": "Egyptian-food-13.jpg",
+    "author": "Mohamed Ouda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Egyptian-food-13.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-egypt-3.webp",
+    "article": "kids-life-egypt",
+    "title": "Egypt bookofthedead.jpg",
+    "author": "Unknown artist Unknown artist",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Egypt_bookofthedead.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]
