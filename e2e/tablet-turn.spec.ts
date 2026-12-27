@@ -130,7 +130,7 @@ test('header buttons and their lips stay inside the header', async ({
     );
   expect(lips).toHaveLength(3);
   for (const lip of lips) {
-    expect(lip.shadow).toMatch(/ 0px 2px 0px 0px$/);
+    expect(lip.shadow).toMatch(/ 0px 0px 0px 0px$/);
     // The brass line is the last 2px of the header.
     expect(lip.bottom + 2).toBeLessThanOrEqual(header.y + header.height - 2);
   }

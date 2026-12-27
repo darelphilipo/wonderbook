@@ -17,8 +17,8 @@
 - **Budget:** JS <=190 KB, CSS <=28 KB gzip; build rejects story body in JS
 
 ## Active Architecture & State Keys
-- **New look:** T-PREP1/2 + T-NEW1/1b done (tokens, card/heart, Day/Space colors, contrast, native system bars); see `design/redesign/`.
-- **Styles:** per-feature; Day pale blue/white + Space navy, yellow buttons, edge/press; 56px; 0s reduced motion.
+- **New look:** T-PREP1/2 + T-NEW1/1b/2/3 (palettes, bars, Lexend, flat pills/medallions); see `design/redesign/`.
+- **Styles:** Day pale blue/white + Space navy, flat pills, 0 edge, scale press; 56px; 0s reduced motion.
 - **Storage Keys (guarded, versioned):**
   - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`; theme applied pre-render.
   - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
@@ -43,11 +43,11 @@
 - **Wonder Trail:** Picked needs read/heart, skips Discovery; seeded ties; top 3 span 2+ shelves; same/linked reasons; related goesWell.
 - **Surprise Me:** shelf/favorite pool; unread unseen first; 4th least-explored; keeps other-shelf ids.
 - **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears bar; end `I read it!` above `Play again` (read hides); star+Rex.
-- **Notebook:** autosave 200/300; 8 colors (phone 7px, tablet 2x4, yellow ring); 375-389 Size+Tools; Undo/Redo/New; stamps; smooth (`smooth: true`; old straight).
+- **Notebook:** autosave 200/300; 8 colors (phone 7px, tablet 2x4, yellow ring); 375-389 Size+Tools; Undo/Redo/New; stamps; smooth strokes.
 - **Notebook parts:** `notebookCanvas.ts`, board/tools/stamps/actions/saved-notice, hooks; lazy; layout paint.
 - **My saves:** dated cards; 1/2 equal cols; empty 56px Start; keeps pages; linked delete warns.
 - **Fill:** `fillRegion` marks visited; one stroke on top, replays Undo/paper/resize/load.
-- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/credits/reset; lazy panels; privacy matched.
+- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/reset; lazy panels; privacy matched.
 - **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
 - **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; cross-shelf link.
 - **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no repeats, Back first.

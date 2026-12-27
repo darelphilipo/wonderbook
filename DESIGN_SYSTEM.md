@@ -19,8 +19,8 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 ## 1. Core Visual Grammar
 - **Zero Parent Copy in Kid Mode:** Never display parent-facing claims on kid screens: marketing ("100% offline", "No ads, no accounts", "Offline Field Guide", "Shelf being stocked") and privacy or storage reassurance ("Saved on this device", "Your page stays on this device", "Nothing is saved"). Those belong in Parent Setup, Parents' Corner and the Play Store listing only.
 - **Discovery-of-the-Day Hero (Top of Explore):** Lead with a framed circular real photograph (gilded/brass double border + soft drop shadow) paired with a short *"Today's Discovery"* curiosity hook and a tactile *"Read story"* primary button (the one primary button on that card, see section 7).
-- **Jewel-Toned Glossy Medallions:** Primary category cards and navigation icons sit inside circular medallions with a radial top-left gloss highlight, crisp ring border, and grounded shadow, never thin monochrome wireframes.
-- **Tactile 3D Press States (.wb-btn):** Primary kid buttons and cards use `border: 2px solid`, a thick bottom lip (`box-shadow: 0 4px 0 <shade>`), `>= 56x56 px` touch targets, and depress (`translateY(3px)`, `box-shadow: 0 1px 0`) on `:active`.
+- **Flat Jewel Medallions:** Primary category cards and navigation icons sit inside circular medallions with one flat jewel fill, no gloss highlight, ring border or drop shadow, never thin monochrome wireframes.
+- **Flat Round Press States (.wb-btn):** Primary kid buttons and cards use a solid fill or 1px `--border-card` line, `border-radius: var(--radius-pill)`, no bottom lip or shadow, `>= 56x56 px` touch targets, and shrink a little (`scale(0.97)`) on `:active`. Disabled buttons still fade to 55% and stay flat; picked chips keep their own fill or 2px jewel border in both looks.
 
 ## 2. Color Tokens (src/styles/tokens.css)
 
@@ -67,10 +67,9 @@ The app is moving to a new look, one small task at a time. The plan, the order a
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid rgba(255, 255, 255, 0.85);
-      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45) 0%, transparent 45%),
-                  linear-gradient(145deg, var(--medallion-light), var(--medallion-dark));
-      box-shadow: 0 4px 0 var(--medallion-lip), 0 6px 12px rgba(0, 0, 0, 0.18);
+      border: 0;
+      background: var(--medallion-dark);
+      box-shadow: none;
     }
 
     .wb-hero-frame {
@@ -111,8 +110,8 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 
 ## 7. Buttons, Exits & Grouping
 - **Three Button Roles, One Look Each:**
-  - *Primary:* gold `.wb-btn--gold`, 3D lip. At most one per card or screen area, for the main next step.
-  - *Secondary:* cream `.wb-btn`, 3D lip, for everything else a kid taps.
+  - *Primary:* gold `.wb-btn--gold`, flat pill, dark blue text, shrinks a little when pressed. At most one per card or screen area, for the main next step.
+  - *Secondary:* white `.wb-btn--ghost`, flat pill with a 2px `--border-card` line, shrinks a little when pressed, for everything else a kid taps.
   - *Text link:* only inside cards, for "Read story" style links.
   The same action always uses the same role and wording everywhere (for example "Read story" is a text link on every card and the primary button only on the Today's Discovery hero).
 - **Same Job, Same Look:** A control that does the same job (heart, Back, close X, header button, story button, section label) has the same icon size, shape, text size and casing on every screen and both viewports. Reuse the existing class for that job instead of copying and tweaking it. Icon sizes use `--icon-sm`, `--icon-md` or `--icon-lg`, corners use `--radius-*` (including `--radius-pill`) or `50%`, and colors come from `src/styles/tokens.css` (drawing paint colors are the only exception). One icon also has one meaning: a star is a quiz star, a medal is the level, a trophy is Top 10.

@@ -5673,7 +5673,7 @@ test.describe('WonderBook explore feature', () => {
     expect(titleBox!.x).toBeGreaterThan(navBox!.x + navBox!.width);
   });
 
-  test('read-only preview pills stay flat while tappable controls keep 3D bevels', async ({
+  test('read-only preview pills stay flat while tappable controls have their own fill', async ({
     page,
   }) => {
     await page.goto('/');
@@ -5725,32 +5725,35 @@ test.describe('WonderBook explore feature', () => {
     expect(preview.chipDotBackground).toBe('none');
     expect(preview.cardShadow).not.toMatch(/0px 4px 0px/);
 
-    // Tappable controls keep their tactile 3D bottom lip.
+    // Tappable controls are flat with a fill of their own.
     for (const selector of [
       '.shelf-cat[data-category="all"]',
       '.shelf__fav-filter',
       '.shelf-card',
     ]) {
-      const shadow = await page
+      const style = await page
         .locator(selector)
         .first()
-        .evaluate((node) => getComputedStyle(node).boxShadow);
-      expect(shadow, selector).not.toBe('none');
-      expect(shadow, selector).toMatch(/0px [234]px 0px/);
+        .evaluate((node) => {
+          const { backgroundColor, boxShadow } = getComputedStyle(node);
+          return { backgroundColor, boxShadow };
+        });
+      expect(style.backgroundColor, selector).not.toBe('rgba(0, 0, 0, 0)');
+      expect(style.boxShadow, selector).not.toMatch(/0px [234]px 0px/);
     }
 
-    // Empty-search story picks are 56px tappable buttons with a real bevel.
+    // Empty-search story picks are 56px flat buttons with their own fill.
     await shelf.getByRole('searchbox').fill('zzzz');
     const tryCard = shelf.locator('[data-shelf-try-card]').first();
     await expect(tryCard).toBeVisible();
     const tryCardStyle = await tryCard.evaluate((node) => {
       const box = node.getBoundingClientRect();
       return {
-        shadow: getComputedStyle(node).boxShadow,
+        background: getComputedStyle(node).backgroundColor,
         height: box.height,
       };
     });
-    expect(tryCardStyle.shadow).toMatch(/0px [234]px 0px/);
+    expect(tryCardStyle.background).not.toBe('rgba(0, 0, 0, 0)');
     expect(tryCardStyle.height).toBeGreaterThanOrEqual(56);
 
     // A suggested story still opens and Android / browser Back closes it.
@@ -13817,14 +13820,11 @@ test.describe('Shelf colors come from the shelf list', () => {
         const mark = getComputedStyle(
           node.querySelector('.shelf-cat__mark')!,
         );
-        return { count: count.color, medallion: mark.backgroundImage };
+        return { count: count.color, medallion: mark.backgroundColor };
       });
       const expected = SHELF_COLORS[category];
       expect(normalizeCssColor(colors.count), `${category} chip count`).toBe(
         normalizeCssColor(expected.lip),
-      );
-      expect(colors.medallion, `${category} chip medallion`).toContain(
-        expected.light,
       );
       expect(colors.medallion, `${category} chip medallion`).toContain(
         expected.dark,

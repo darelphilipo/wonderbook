@@ -89,7 +89,7 @@ button {
   white-space: nowrap;
 }
 
-/* ---------- Tactile 3D buttons (.wb-btn) ---------- */
+/* ---------- Flat round buttons (.wb-btn) ---------- */
 
 .wb-btn,
 .button-primary {
@@ -100,18 +100,16 @@ button {
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 12px 22px;
-  border: 2px solid var(--brand-lip);
-  border-radius: var(--radius-md);
-  background: linear-gradient(180deg, var(--brand), var(--brand-deep));
+  border: 2px solid var(--brand-deep);
+  border-radius: var(--radius-pill);
+  background: var(--brand-deep);
   color: var(--ink-on-jewel);
   font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow:
-    0 var(--edge) 0 var(--brand-lip),
-    0 6px 12px rgba(16, 32, 63, 0.16);
+  box-shadow: none;
   transition:
     transform 120ms ease,
     box-shadow 120ms ease,
@@ -128,24 +126,18 @@ button {
 .wb-btn:active,
 .button-primary:active {
   transform: var(--press);
-  box-shadow:
-    0 var(--edge-pressed) 0 var(--brand-lip),
-    0 2px 4px rgba(16, 32, 63, 0.12);
+  box-shadow: none;
 }
 
 .wb-btn--gold {
-  border-color: var(--jewel-brass-lip);
+  border-color: var(--gold-btn-light);
   background: linear-gradient(180deg, var(--gold-btn-light), var(--gold-btn-dark));
   color: var(--ink-on-gold);
-  box-shadow:
-    0 var(--edge) 0 var(--jewel-brass-lip),
-    0 6px 12px rgba(16, 32, 63, 0.25);
+  box-shadow: none;
 }
 
 .wb-btn--gold:active {
-  box-shadow:
-    0 var(--edge-pressed) 0 var(--jewel-brass-lip),
-    0 2px 4px rgba(16, 32, 63, 0.2);
+  box-shadow: none;
 }
 
 .wb-btn--ghost,
@@ -157,12 +149,12 @@ button {
   min-height: var(--tap);
   padding: 12px 22px;
   border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--surface-card);
   color: var(--ink-secondary);
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 var(--edge) 0 var(--lip-card);
+  box-shadow: none;
   transition:
     transform 120ms ease,
     box-shadow 120ms ease,
@@ -179,7 +171,7 @@ button {
 .wb-btn--ghost:active,
 .button-ghost:active {
   transform: var(--press);
-  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
+  box-shadow: none;
 }
 
 /* T-FIX37a: disabled buttons look faded and flat so a kid never taps a dead
@@ -228,14 +220,10 @@ button {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  border: 0;
   color: var(--ink-on-jewel);
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
-    linear-gradient(145deg, var(--medallion-light), var(--medallion-dark));
-  box-shadow:
-    0 var(--edge) 0 var(--medallion-lip),
-    0 6px 12px rgba(0, 0, 0, 0.18);
+  background: var(--medallion-dark);
+  box-shadow: none;
 }
 
 .wb-medallion svg {
