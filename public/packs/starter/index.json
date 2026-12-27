@@ -4359,6 +4359,93 @@
         "betty james",
         "richard james"
       ]
+    },
+    {
+      "id": "velcro",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Velcro",
+      "hook": "How do tiny hooks on burrs become a no-button fastener?",
+      "photoAlt": "Rows of tiny black hooks on a hook-and-loop fastener seen up close",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "slinky",
+        "sticky-notes",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "clothes",
+        "spacecraft"
+      ],
+      "search_words": [
+        "velcro",
+        "hook and loop",
+        "burrs",
+        "burdock",
+        "fastener",
+        "george de mestral",
+        "ripping sound",
+        "space suit"
+      ]
+    },
+    {
+      "id": "popsicle",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Popsicle",
+      "hook": "How did a cup left on a porch become a frozen treat?",
+      "photoAlt": "A red berry ice pop on a yellow stick beside a pink mold and berries",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "microwave-oven",
+        "silly-putty",
+        "taste-and-tongue"
+      ],
+      "tags": [
+        "inventions",
+        "food",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "popsicle",
+        "ice pop",
+        "ice lolly",
+        "frozen treat",
+        "frank epperson",
+        "epsicle",
+        "ice on a stick",
+        "popsicle stick"
+      ]
+    },
+    {
+      "id": "braille",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Braille",
+      "hook": "How can dots you feel with a finger let you read?",
+      "photoAlt": "A fingertip lightly touches raised braille dots on a white page",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "velcro",
+        "sticky-notes",
+        "your-brain"
+      ],
+      "tags": [
+        "inventions",
+        "writing",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "braille",
+        "blind",
+        "raised dots",
+        "louis braille",
+        "braille book",
+        "night writing",
+        "touch reading",
+        "six dot cell"
+      ]
     }
   ]
 }

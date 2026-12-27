@@ -4230,6 +4230,84 @@
         "gravity",
         "spacecraft"
       ]
+    },
+    {
+      "id": "velcro",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Velcro",
+      "en_wiki": "Hook-and-loop fastener",
+      "simple_wiki": "Velcro",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "hook and loop fastener macro",
+      "has_existing_photo": false,
+      "related_ids": [
+        "slinky",
+        "sticky-notes",
+        "astronaut-life"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on George de Mestral copying burdock burrs, how tiny hooks catch soft loops, the ten years it took to make nylon hooks and loops, and why NASA's space suits made the fastener popular. No trademark lawsuits or company money details.",
+      "tags": [
+        "inventions",
+        "clothes",
+        "spacecraft"
+      ]
+    },
+    {
+      "id": "popsicle",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Popsicle",
+      "en_wiki": "Popsicle (brand)",
+      "simple_wiki": "Popsicle",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "ice pops",
+      "has_existing_photo": false,
+      "related_ids": [
+        "microwave-oven",
+        "silly-putty",
+        "taste-and-tongue"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Frank Epperson and the story of the frozen soda mix, marking the porch story as a popular legend sources disagree about, the 1924 patent, naming it Popsicle, and how it became a common snack. No company buyouts or financial troubles.",
+      "tags": [
+        "inventions",
+        "food",
+        "ice-and-cold"
+      ]
+    },
+    {
+      "id": "braille",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Braille",
+      "en_wiki": "Braille",
+      "simple_wiki": "Braille",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "braille book page",
+      "has_existing_photo": false,
+      "related_ids": [
+        "velcro",
+        "sticky-notes",
+        "your-brain"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on Louis Braille losing his sight as a young child, Charles Barbier's night writing, and how Braille shrank the code to a six-dot cell at age 15. Describe the dots and reading by touch. Keep the childhood accident brief and not graphic.",
+      "tags": [
+        "inventions",
+        "writing",
+        "tiny-wonders"
+      ]
     }
   ],
   "planned_expansion_packs": [

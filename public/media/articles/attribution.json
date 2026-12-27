@@ -4756,5 +4756,93 @@
     "source": "https://commons.wikimedia.org/wiki/File:Silver_Slinky_Toy.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/velcro.webp",
+    "article": "velcro",
+    "title": "Hook and loop fastener - macro photograph of \"hooks\".jpg",
+    "author": "Kamranki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hook_and_loop_fastener_-_macro_photograph_of_%22hooks%22.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/velcro-2.webp",
+    "article": "velcro",
+    "title": "Burdock Hooks.jpg",
+    "author": "Prosthetic Head",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burdock_Hooks.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/velcro-3.webp",
+    "article": "velcro",
+    "title": "Velcro Loops.jpg",
+    "author": "Alexander Klink",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Velcro_Loops.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/popsicle.webp",
+    "article": "popsicle",
+    "title": "Fruit ice lollies (8588758339).jpg",
+    "author": "Lablascovegmenu from London",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fruit_ice_lollies_(8588758339).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/popsicle-2.webp",
+    "article": "popsicle",
+    "title": "Your Popsicle's Melting (Flickr ab051412)",
+    "author": "Auntie K",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/10129828@N00/3671322447",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/popsicle-3.webp",
+    "article": "popsicle",
+    "title": "Cucumber, elderflower and mint ice pop from Nicepops (18159920902).jpg",
+    "author": "Ruth Hartnup from Vancouver, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cucumber,_elderflower_and_mint_ice_pop_from_Nicepops_(18159920902).jpg",
+    "shot": "alive",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/braille.webp",
+    "article": "braille",
+    "title": "Reading Braille.jpg",
+    "author": "Stefan Malmesjö",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reading_Braille.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/braille-2.webp",
+    "article": "braille",
+    "title": "Hall-Braille writer (Martin Howard Collection).jpg",
+    "author": "Martin Howard",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hall-Braille_writer_(Martin_Howard_Collection).jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   }
 ]

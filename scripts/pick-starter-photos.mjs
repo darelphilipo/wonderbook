@@ -162,6 +162,7 @@ const PREFERRED_FILES = {
   'microwave-oven': '1971rr4.jpg',
   'sticky-notes': 'Postitmosiac.jpg',
   'silly-putty': 'Big dsc05433.jpg',
+  braille: 'Reading Braille.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2476,6 +2477,37 @@ export const EXTRA_PICKS = {
       fileTitle: 'Silver Slinky Toy.jpg',
       alt: 'A silver metal Slinky arches beside its purple Original Slinky box',
       caption: 'An original Slinky arch beside its purple box',
+    },
+  ],
+  velcro: [
+    {
+      fileTitle: 'Burdock Hooks.jpg',
+      alt: 'Several brown burdock burrs covered with tiny hooked spines on a green stem',
+      caption: 'Burdock burrs that gave de Mestral his idea',
+    },
+    {
+      fileTitle: 'Velcro Loops.jpg',
+      alt: 'A fuzzy black loop side of a fastener strip on a gray background',
+      caption: 'The soft loop side that catches the tiny hooks',
+    },
+  ],
+  popsicle: [
+    {
+      fileTitle: 'Your Popsicle\'s Melting (Flickr ab051412)',
+      alt: 'An orange ice pop with a frosty coating sits on a wooden stick',
+      caption: 'A bright orange ice pop on its wooden stick',
+    },
+    {
+      fileTitle: 'Cucumber, elderflower and mint ice pop from Nicepops (18159920902).jpg',
+      alt: 'A hand holds a green mint ice pop on a wooden stick',
+      caption: 'A cold green ice pop on a stick',
+    },
+  ],
+  braille: [
+    {
+      fileTitle: 'Hall-Braille writer (Martin Howard Collection).jpg',
+      alt: 'A black and silver braille writer machine with wooden keys on white',
+      caption: 'A braille writer lets a person type raised dots',
     },
   ],
 };

@@ -1,0 +1,89 @@
+{
+  "habitat": "Shoes, backpacks, jackets, space suits and classrooms",
+  "chunk_headings": [
+    "What is it?",
+    "How it was born",
+    "Ten years to make"
+  ],
+  "body": "Velcro is a special fastener that sticks two things together. One side is covered with tiny hooks. The other side is covered with soft loops. Press the sides together and the hooks grab the loops. Pull them apart and you hear a ripping sound.\n\nGeorge de Mestral was a Swiss engineer. In 1941, he came back from a hunting trip in the Alps. Burrs from a burdock plant stuck to his clothes and his dog's fur. He looked at a burr under a microscope. Each burr had hundreds of tiny hooks. He had an idea to copy nature.\n\nMaking the fastener took ten years. He tried cotton first, then nylon. He trimmed the tops off nylon loops to make tiny hooks. He got a patent in Switzerland in 1955. At first, people did not want to use it. Then NASA put it on space suits and helmets.",
+  "scholarBody": "Velcro is the brand name for a hook-and-loop fastener invented by Swiss engineer George de Mestral. One strip has tiny stiff hooks. The matching strip has soft loops. Press the strips together, and the hooks catch in the loops to make a temporary bond. Peeling them apart frees the hooks one by one, which makes the ripping sound. De Mestral named it from the French words velours, for velvet, and crochet, for hook.\n\nDe Mestral got the idea in 1941 after a hunting trip in the Alps with his dog. Burdock burrs stuck to his clothes and the dog's fur. Under a microscope, he saw hundreds of small hooks that caught on loops in fur and cloth. He thought he could copy this trick of nature. Cotton strips wore out fast, so he tried nylon. Nylon thread sewn under hot infrared light formed small hooks. Woven nylon loops kept their shape after heating. Then he trimmed the tops of the loops with shears to make the matching hooks.\n\nMaking the process work took ten years. De Mestral filed a Swiss patent in 1951, and it was granted in 1955. Clothing makers first rejected the fastener because it looked like cheap leftover fabric. Then the aerospace industry used it so astronauts could move in bulky space suits. Skiers, divers and makers of children's clothes soon used it too. NASA later put hook-and-loop fasteners all over the Space Shuttle and the International Space Station to keep objects from floating away. De Mestral joined the National Inventors Hall of Fame in 1999. His patent expired in 1978, and many copies entered the market.",
+  "facts": [
+    "Each Space Shuttle carried 10,000 inches of special hook-and-loop fastener.",
+    "A newspaper column first told readers about the fastener in 1958.",
+    "Astronauts keep a small hook-and-loop patch inside their helmets to scratch their noses."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Invented",
+      "value": "1941"
+    },
+    {
+      "label": "Patent granted",
+      "value": "1955"
+    },
+    {
+      "label": "Hall of Fame",
+      "value": "1999"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Burr",
+      "meaning": "A burr is a seed head covered with tiny hooks that stick to fur and cloth."
+    },
+    {
+      "word": "Fastener",
+      "meaning": "A fastener is something that holds two parts together, like a button or a zipper."
+    },
+    {
+      "word": "Patent",
+      "meaning": "A patent is an official paper that says an inventor made a new thing."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What covers the two sides of a hook-and-loop fastener?",
+      "choices": [
+        "Tiny hooks and soft loops",
+        "Tiny magnets and steel plates",
+        "Sticky glue and smooth tape"
+      ],
+      "answer": 0,
+      "because": "When you press the strips together, each stiff hook catches in a soft loop until you peel them apart."
+    },
+    {
+      "prompt": "What made George de Mestral think of the fastener?",
+      "choices": [
+        "A zipper broke on his winter coat",
+        "Burrs stuck to his clothes and dog",
+        "A button fell off his shirt"
+      ],
+      "answer": 1,
+      "because": "He looked at a burr under a microscope and saw hundreds of tiny hooks that caught on loops."
+    },
+    {
+      "prompt": "Who helped make hook-and-loop fasteners famous by using them in space?",
+      "choices": [
+        "Toy makers in Paris",
+        "Farmers in Canada",
+        "NASA astronauts"
+      ],
+      "answer": 2,
+      "because": "Fasteners helped astronauts move in bulky suits, and NASA still uses them to stop tools from floating away."
+    }
+  ],
+  "size_it_up": "The fastening idea came in 1941, but the Swiss patent did not arrive until 1955.",
+  "weird_but_true": "A full-body hook-and-loop suit can hold a person to a covered wall for a jumping game.",
+  "more_photos": [
+    {
+      "file": "velcro-2.webp",
+      "alt": "Several brown burdock burrs covered with tiny hooked spines on a green stem",
+      "caption": "Burdock burrs that gave de Mestral his idea"
+    },
+    {
+      "file": "velcro-3.webp",
+      "alt": "A fuzzy black loop side of a fastener strip on a gray background",
+      "caption": "The soft loop side that catches the tiny hooks"
+    }
+  ]
+}

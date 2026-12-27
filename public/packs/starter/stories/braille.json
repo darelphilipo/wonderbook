@@ -1,0 +1,80 @@
+{
+  "habitat": "Books, signs, music sheets, medicine boxes and classrooms",
+  "chunk_headings": [
+    "What is Braille?",
+    "Louis's big idea",
+    "Dots in use"
+  ],
+  "body": "Braille is a way to read and write using dots. The dots are raised bumps on paper that you feel with the tip of your finger. Each group of dots stands for a letter or a number. Blind people use braille to read books, signs, and music.\n\nLouis Braille was a boy in France. An accident at age 3 made him blind. He went to a school for blind children in Paris. A soldier named Charles Barbier visited the school. He had made a code of dots for soldiers to use at night. His code was hard to learn, so Louis made it simpler. In 1824, when he was 15, he made the six-dot cell.\n\nEach braille cell has six dots in two columns. Different dots are raised for each letter. In 1829, Louis published his system and added dots for music. A slate and stylus let people write braille by hand. Today braille is on books and signs.",
+  "scholarBody": "Braille is a tactile writing system used by people who are blind or have low vision. The reader moves a fingertip across rows of raised dots embossed on paper. Each character is built from a rectangular cell of six dots arranged in two columns of three rows. Different combinations represent letters, numbers, punctuation, and musical notes. Because a finger can only feel one cell at a time, the compact six-dot cell allows fast reading.\n\nLouis Braille was born in Coupvray, France, in 1809. At age 3, an accident in his father's workshop left him blind. He attended the National Institute for Blind Youth in Paris. In 1821, Charles Barbier visited the school to demonstrate night writing, a code of twelve dots and dashes designed for soldiers to send silent messages at night. Barbier used sounds rather than letters. Braille saw that the large symbols were hard to read by touch and reworked the idea into a smaller six-dot cell based on the French alphabet. In 1824, at age 15, he had developed the code. He published it in 1829, and a revised version followed in 1837.\n\nBraille can be written by hand using a slate and stylus, or on a machine called a braille writer. Computers can emboss braille pages or show braille dots that can change. English braille uses shortened signs called contractions to save space and help people read faster. Some newer displays use eight-dot cells, which add two extra dots so capital letters and computer characters can be shown in one cell. The system has been adapted to many languages around the world.",
+  "facts": [
+    "The letter w was left out of Louis Braille's first alphabet because French did not use it.",
+    "A standard braille page is about 11 inches by 11 inches and has about 25 lines.",
+    "A six-dot braille cell can make 64 different dot patterns."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Code made",
+      "value": "1824"
+    },
+    {
+      "label": "Dots per cell",
+      "value": "6"
+    },
+    {
+      "label": "Published",
+      "value": "1829"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Cell",
+      "meaning": "A cell is the small six-dot box that holds one braille letter."
+    },
+    {
+      "word": "Stylus",
+      "meaning": "A stylus is a pointed tool used to press dots into paper."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What do the raised dots of braille stand for?",
+      "choices": [
+        "Letters and numbers",
+        "Colors and shapes",
+        "Musical notes only"
+      ],
+      "answer": 0,
+      "because": "Different dots in each cell stand for a letter, a number, or a punctuation mark that a finger can feel."
+    },
+    {
+      "prompt": "How old was Louis Braille when he made his six-dot code?",
+      "choices": [
+        "3 years old",
+        "15 years old",
+        "33 years old"
+      ],
+      "answer": 1,
+      "because": "He finished the six-dot cell in 1824, when he was just 15, and he published it in 1829."
+    },
+    {
+      "prompt": "Why did Louis Braille make a smaller cell than night writing?",
+      "choices": [
+        "The paper was much too small",
+        "Soldiers asked for fewer dots",
+        "A finger could not feel a big shape"
+      ],
+      "answer": 2,
+      "because": "A finger can only feel a small area at one time, so tiny six-dot cells let readers move faster."
+    }
+  ],
+  "size_it_up": "Each braille dot is only about 0.02 inches high, about 0.5 millimeters.",
+  "weird_but_true": "Braille has a special code for music, so blind musicians can read notes with their fingers.",
+  "more_photos": [
+    {
+      "file": "braille-2.webp",
+      "alt": "A black and silver braille writer machine with wooden keys on white",
+      "caption": "A braille writer lets a person type raised dots"
+    }
+  ]
+}

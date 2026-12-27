@@ -17545,6 +17545,341 @@
           "caption": "An original Slinky arch beside its purple box"
         }
       ]
+    },
+    {
+      "id": "velcro",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Velcro",
+      "hook": "How do tiny hooks on burrs become a no-button fastener?",
+      "habitat": "Shoes, backpacks, jackets, space suits and classrooms",
+      "photoAlt": "Rows of tiny black hooks on a hook-and-loop fastener seen up close",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What is it?",
+        "How it was born",
+        "Ten years to make"
+      ],
+      "body": "Velcro is a special fastener that sticks two things together. One side is covered with tiny hooks. The other side is covered with soft loops. Press the sides together and the hooks grab the loops. Pull them apart and you hear a ripping sound.\n\nGeorge de Mestral was a Swiss engineer. In 1941, he came back from a hunting trip in the Alps. Burrs from a burdock plant stuck to his clothes and his dog's fur. He looked at a burr under a microscope. Each burr had hundreds of tiny hooks. He had an idea to copy nature.\n\nMaking the fastener took ten years. He tried cotton first, then nylon. He trimmed the tops off nylon loops to make tiny hooks. He got a patent in Switzerland in 1955. At first, people did not want to use it. Then NASA put it on space suits and helmets.",
+      "scholarBody": "Velcro is the brand name for a hook-and-loop fastener invented by Swiss engineer George de Mestral. One strip has tiny stiff hooks. The matching strip has soft loops. Press the strips together, and the hooks catch in the loops to make a temporary bond. Peeling them apart frees the hooks one by one, which makes the ripping sound. De Mestral named it from the French words velours, for velvet, and crochet, for hook.\n\nDe Mestral got the idea in 1941 after a hunting trip in the Alps with his dog. Burdock burrs stuck to his clothes and the dog's fur. Under a microscope, he saw hundreds of small hooks that caught on loops in fur and cloth. He thought he could copy this trick of nature. Cotton strips wore out fast, so he tried nylon. Nylon thread sewn under hot infrared light formed small hooks. Woven nylon loops kept their shape after heating. Then he trimmed the tops of the loops with shears to make the matching hooks.\n\nMaking the process work took ten years. De Mestral filed a Swiss patent in 1951, and it was granted in 1955. Clothing makers first rejected the fastener because it looked like cheap leftover fabric. Then the aerospace industry used it so astronauts could move in bulky space suits. Skiers, divers and makers of children's clothes soon used it too. NASA later put hook-and-loop fasteners all over the Space Shuttle and the International Space Station to keep objects from floating away. De Mestral joined the National Inventors Hall of Fame in 1999. His patent expired in 1978, and many copies entered the market.",
+      "facts": [
+        "Each Space Shuttle carried 10,000 inches of special hook-and-loop fastener.",
+        "A newspaper column first told readers about the fastener in 1958.",
+        "Astronauts keep a small hook-and-loop patch inside their helmets to scratch their noses."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Invented",
+          "value": "1941"
+        },
+        {
+          "label": "Patent granted",
+          "value": "1955"
+        },
+        {
+          "label": "Hall of Fame",
+          "value": "1999"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Burr",
+          "meaning": "A burr is a seed head covered with tiny hooks that stick to fur and cloth."
+        },
+        {
+          "word": "Fastener",
+          "meaning": "A fastener is something that holds two parts together, like a button or a zipper."
+        },
+        {
+          "word": "Patent",
+          "meaning": "A patent is an official paper that says an inventor made a new thing."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What covers the two sides of a hook-and-loop fastener?",
+          "choices": [
+            "Tiny hooks and soft loops",
+            "Tiny magnets and steel plates",
+            "Sticky glue and smooth tape"
+          ],
+          "answer": 0,
+          "because": "When you press the strips together, each stiff hook catches in a soft loop until you peel them apart."
+        },
+        {
+          "prompt": "What made George de Mestral think of the fastener?",
+          "choices": [
+            "A zipper broke on his winter coat",
+            "Burrs stuck to his clothes and dog",
+            "A button fell off his shirt"
+          ],
+          "answer": 1,
+          "because": "He looked at a burr under a microscope and saw hundreds of tiny hooks that caught on loops."
+        },
+        {
+          "prompt": "Who helped make hook-and-loop fasteners famous by using them in space?",
+          "choices": [
+            "Toy makers in Paris",
+            "Farmers in Canada",
+            "NASA astronauts"
+          ],
+          "answer": 2,
+          "because": "Fasteners helped astronauts move in bulky suits, and NASA still uses them to stop tools from floating away."
+        }
+      ],
+      "size_it_up": "The fastening idea came in 1941, but the Swiss patent did not arrive until 1955.",
+      "weird_but_true": "A full-body hook-and-loop suit can hold a person to a covered wall for a jumping game.",
+      "related_ids": [
+        "slinky",
+        "sticky-notes",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "clothes",
+        "spacecraft"
+      ],
+      "search_words": [
+        "velcro",
+        "hook and loop",
+        "burrs",
+        "burdock",
+        "fastener",
+        "george de mestral",
+        "ripping sound",
+        "space suit"
+      ],
+      "more_photos": [
+        {
+          "file": "velcro-2.webp",
+          "alt": "Several brown burdock burrs covered with tiny hooked spines on a green stem",
+          "caption": "Burdock burrs that gave de Mestral his idea"
+        },
+        {
+          "file": "velcro-3.webp",
+          "alt": "A fuzzy black loop side of a fastener strip on a gray background",
+          "caption": "The soft loop side that catches the tiny hooks"
+        }
+      ]
+    },
+    {
+      "id": "popsicle",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Popsicle",
+      "hook": "How did a cup left on a porch become a frozen treat?",
+      "habitat": "Freezer aisles, ice cream trucks, parks and summer picnics",
+      "photoAlt": "A red berry ice pop on a yellow stick beside a pink mold and berries",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What is it?",
+        "An icy accident",
+        "Pops and patents"
+      ],
+      "body": "A Popsicle is a frozen treat on a wooden stick. It is made from flavored water or juice. You freeze the liquid around the stick. Then you hold the stick and lick the ice. Popsicle is a brand name many people use for any ice pop.\n\nPeople say Frank Epperson invented it by accident in 1905. He was 11 years old and lived in California. He mixed soda powder and water in a cup. He left the cup on his porch with a stirring stick inside. That night the weather turned very cold. In the morning, the drink was frozen around the stick. His friends loved the treat. He first called it the Epsicle.\n\nLater, he sold the treat at an amusement park. In 1924, he got a patent for frozen ice on a stick. He changed the name to Popsicle after his children's nickname for it. In 1925, he sold the rights to another company.",
+      "scholarBody": "An ice pop is a frozen treat made by freezing flavored liquid or cream around a wooden stick. Once it is solid, the stick works as a handle. People often call any ice pop a Popsicle, because that brand name became famous in the United States and Canada. Popsicle is now a brand of flavored, colored ice on a stick.\n\nFrank Epperson was 11 years old in 1905 when the idea is said to have begun. According to the popular story, he mixed powdered soda flavoring with water and left the cup on a porch overnight with a stirring stick in it. The next morning, the mixture had frozen to the stick. Some sources place the event in San Francisco and others in Oakland, California. A 2022 newspaper investigation found that San Francisco only reached freezing temperatures in 1922 between Epperson's birth and his patent, so the exact cold night is uncertain. Epperson first named the treat the Epsicle. In 1922 he served it at a fireman's ball, and in 1923 he sold it at Neptune Beach, an amusement park in Alameda, California.\n\nEpperson received a United States patent for frozen ice on a stick on August 19, 1924. He renamed the treat Popsicle, supposedly because of his children's nickname for it. In 1925 he sold the rights to the Joe Lowe Company of New York. By 1928, Epperson had earned royalties on more than 60 million Popsicle ice pops. Later owners sold the brand several times. In 1983, Epperson was 89 years old.",
+      "facts": [
+        "By 1928, Epperson had earned royalties on more than 60 million ice pops.",
+        "The Popsicle brand includes more than 30 different versions of the snack.",
+        "Epperson received his patent for frozen ice on a stick on August 19, 1924."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Invented",
+          "value": "1905"
+        },
+        {
+          "label": "Inventor age",
+          "value": "11"
+        },
+        {
+          "label": "Patent",
+          "value": "1924"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Brand",
+          "meaning": "A brand is a name owned by a company for its products."
+        },
+        {
+          "word": "Patent",
+          "meaning": "A patent is an official paper that says an inventor made a new thing."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What did Epperson leave on his porch?",
+          "choices": [
+            "A bowl of ice cream with a spoon",
+            "A cup of soda mix with a stick",
+            "A glass of lemonade with no straw"
+          ],
+          "answer": 1,
+          "because": "The drink froze around the stick overnight, which made it easy to hold and lick."
+        },
+        {
+          "prompt": "When did Epperson get a patent for his frozen treat?",
+          "choices": [
+            "1924",
+            "1905",
+            "1965"
+          ],
+          "answer": 0,
+          "because": "The United States patent was granted on August 19, 1924, and it covered frozen ice on a stick."
+        },
+        {
+          "prompt": "Why did the treat get the name Popsicle?",
+          "choices": [
+            "His children had a nickname for it",
+            "A store in New York named it",
+            "A newspaper held a contest"
+          ],
+          "answer": 0,
+          "because": "His kids kept asking for the treat by their own funny name, so he turned their words into Popsicle."
+        }
+      ],
+      "size_it_up": "In 1905, Epperson was just 11 years old when he made his frozen treat.",
+      "weird_but_true": "A 2022 check found San Francisco did not freeze in 1905, when the famous story says the treat was invented.",
+      "related_ids": [
+        "microwave-oven",
+        "silly-putty",
+        "taste-and-tongue"
+      ],
+      "tags": [
+        "inventions",
+        "food",
+        "ice-and-cold"
+      ],
+      "search_words": [
+        "popsicle",
+        "ice pop",
+        "ice lolly",
+        "frozen treat",
+        "frank epperson",
+        "epsicle",
+        "ice on a stick",
+        "popsicle stick"
+      ],
+      "more_photos": [
+        {
+          "file": "popsicle-2.webp",
+          "alt": "An orange ice pop with a frosty coating sits on a wooden stick",
+          "caption": "A bright orange ice pop on its wooden stick"
+        },
+        {
+          "file": "popsicle-3.webp",
+          "alt": "A hand holds a green mint ice pop on a wooden stick",
+          "caption": "A cold green ice pop on a stick"
+        }
+      ]
+    },
+    {
+      "id": "braille",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Braille",
+      "hook": "How can dots you feel with a finger let you read?",
+      "habitat": "Books, signs, music sheets, medicine boxes and classrooms",
+      "photoAlt": "A fingertip lightly touches raised braille dots on a white page",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What is Braille?",
+        "Louis's big idea",
+        "Dots in use"
+      ],
+      "body": "Braille is a way to read and write using dots. The dots are raised bumps on paper that you feel with the tip of your finger. Each group of dots stands for a letter or a number. Blind people use braille to read books, signs, and music.\n\nLouis Braille was a boy in France. An accident at age 3 made him blind. He went to a school for blind children in Paris. A soldier named Charles Barbier visited the school. He had made a code of dots for soldiers to use at night. His code was hard to learn, so Louis made it simpler. In 1824, when he was 15, he made the six-dot cell.\n\nEach braille cell has six dots in two columns. Different dots are raised for each letter. In 1829, Louis published his system and added dots for music. A slate and stylus let people write braille by hand. Today braille is on books and signs.",
+      "scholarBody": "Braille is a tactile writing system used by people who are blind or have low vision. The reader moves a fingertip across rows of raised dots embossed on paper. Each character is built from a rectangular cell of six dots arranged in two columns of three rows. Different combinations represent letters, numbers, punctuation, and musical notes. Because a finger can only feel one cell at a time, the compact six-dot cell allows fast reading.\n\nLouis Braille was born in Coupvray, France, in 1809. At age 3, an accident in his father's workshop left him blind. He attended the National Institute for Blind Youth in Paris. In 1821, Charles Barbier visited the school to demonstrate night writing, a code of twelve dots and dashes designed for soldiers to send silent messages at night. Barbier used sounds rather than letters. Braille saw that the large symbols were hard to read by touch and reworked the idea into a smaller six-dot cell based on the French alphabet. In 1824, at age 15, he had developed the code. He published it in 1829, and a revised version followed in 1837.\n\nBraille can be written by hand using a slate and stylus, or on a machine called a braille writer. Computers can emboss braille pages or show braille dots that can change. English braille uses shortened signs called contractions to save space and help people read faster. Some newer displays use eight-dot cells, which add two extra dots so capital letters and computer characters can be shown in one cell. The system has been adapted to many languages around the world.",
+      "facts": [
+        "The letter w was left out of Louis Braille's first alphabet because French did not use it.",
+        "A standard braille page is about 11 inches by 11 inches and has about 25 lines.",
+        "A six-dot braille cell can make 64 different dot patterns."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Code made",
+          "value": "1824"
+        },
+        {
+          "label": "Dots per cell",
+          "value": "6"
+        },
+        {
+          "label": "Published",
+          "value": "1829"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Cell",
+          "meaning": "A cell is the small six-dot box that holds one braille letter."
+        },
+        {
+          "word": "Stylus",
+          "meaning": "A stylus is a pointed tool used to press dots into paper."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What do the raised dots of braille stand for?",
+          "choices": [
+            "Letters and numbers",
+            "Colors and shapes",
+            "Musical notes only"
+          ],
+          "answer": 0,
+          "because": "Different dots in each cell stand for a letter, a number, or a punctuation mark that a finger can feel."
+        },
+        {
+          "prompt": "How old was Louis Braille when he made his six-dot code?",
+          "choices": [
+            "3 years old",
+            "15 years old",
+            "33 years old"
+          ],
+          "answer": 1,
+          "because": "He finished the six-dot cell in 1824, when he was just 15, and he published it in 1829."
+        },
+        {
+          "prompt": "Why did Louis Braille make a smaller cell than night writing?",
+          "choices": [
+            "The paper was much too small",
+            "Soldiers asked for fewer dots",
+            "A finger could not feel a big shape"
+          ],
+          "answer": 2,
+          "because": "A finger can only feel a small area at one time, so tiny six-dot cells let readers move faster."
+        }
+      ],
+      "size_it_up": "Each braille dot is only about 0.02 inches high, about 0.5 millimeters.",
+      "weird_but_true": "Braille has a special code for music, so blind musicians can read notes with their fingers.",
+      "related_ids": [
+        "velcro",
+        "sticky-notes",
+        "your-brain"
+      ],
+      "tags": [
+        "inventions",
+        "writing",
+        "tiny-wonders"
+      ],
+      "search_words": [
+        "braille",
+        "blind",
+        "raised dots",
+        "louis braille",
+        "braille book",
+        "night writing",
+        "touch reading",
+        "six dot cell"
+      ],
+      "more_photos": [
+        {
+          "file": "braille-2.webp",
+          "alt": "A black and silver braille writer machine with wooden keys on white",
+          "caption": "A braille writer lets a person type raised dots"
+        }
+      ]
     }
   ]
 }
