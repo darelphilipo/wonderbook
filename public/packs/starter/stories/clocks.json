@@ -1,0 +1,93 @@
+{
+  "habitat": "Homes, towers, wrists and phones",
+  "chunk_headings": [
+    "Marking the hours",
+    "Water and gears",
+    "Tiny steady beats"
+  ],
+  "body": "A clock is a tool that measures time and shows it. Some clocks have hands on a round face. Others show numbers on a screen. All clocks need a steady beat or motion to count the time.\n\nLong ago, people used water clocks and sundials. A sundial shows time by the shadow of the Sun. A water clock lets water flow slowly from one pot into another. As the water rises, marks on the pot show how much time has passed.\n\nLater clocks used falling weights, springs, pendulums and gears. A pendulum swings back and forth at a steady beat. Today many clocks use a quartz crystal. When electricity passes through it, the crystal shakes at a very steady rate. Atomic clocks use atoms and are the most precise clocks in the world.",
+  "scholarBody": "A clock is a device that measures time and displays it. Some clocks only show the time, while others also show the date, set an alarm or run a stopwatch. Every clock needs a steady beat or motion to count time. That steady motion is called an oscillator. A pendulum, a balance wheel, a tuning fork or a quartz crystal can all keep that beat.\n\nA sundial shows time by the shadow of the Sun. Water clocks are among the oldest time tools. In an outflow water clock, water drains slowly from a marked container. In an inflow water clock, water fills a marked container while marks show the hours. Ancient water clocks were used in Babylon, Egypt, Persia, India and China. In Europe, the first mechanical clocks appeared around 1300. They used weights, gears and a verge escapement. A pendulum clock by Christiaan Huygens around 1656 made clocks much more accurate.\n\nElectric clocks came later. The electric clock was patented in 1840, and electronic clocks spread in the 20th century. Digital clocks use quartz crystals that vibrate when charged with electricity. Their vibration frequency stays the same, so they can keep steady time. Atomic clocks use the waves that atoms give off. They are the most precise clocks in the world. A mechanical tower clock in Salisbury Cathedral was built in 1386. It is considered the world's oldest surviving mechanical clock that strikes the hours.",
+  "facts": [
+    "The word clock comes from an old word for bell.",
+    "The Salisbury Cathedral clock was built in 1386 and still strikes the hours.",
+    "Many digital clocks correct themselves using radio signals."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Oldest water clocks",
+      "value": "16th century BC"
+    },
+    {
+      "label": "First mechanical",
+      "value": "around 1300"
+    },
+    {
+      "label": "Pendulum clock",
+      "value": "1656"
+    },
+    {
+      "label": "Electric clock",
+      "value": "1840"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Gear",
+      "meaning": "A gear is a wheel with teeth that turns another wheel."
+    },
+    {
+      "word": "Pendulum",
+      "meaning": "A pendulum is a weight that swings back and forth under a clock."
+    },
+    {
+      "word": "Crystal",
+      "meaning": "A crystal is a hard solid with a regular pattern inside."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why does a clock need a steady beat or motion?",
+      "choices": [
+        "To keep the room warm",
+        "To measure time evenly",
+        "To make the hands shine"
+      ],
+      "answer": 1,
+      "because": "Every clock counts time by repeating one steady motion, such as the swing of a pendulum or the shake of a crystal."
+    },
+    {
+      "prompt": "How does a water clock show how much time has passed?",
+      "choices": [
+        "By water boiling on a fire",
+        "By water freezing into ice",
+        "By water draining or filling"
+      ],
+      "answer": 2,
+      "because": "Water flows slowly at a steady rate, so marks on the container show the passing hours."
+    },
+    {
+      "prompt": "What makes quartz clocks keep steady time?",
+      "choices": [
+        "A crystal shakes at a steady rate",
+        "A weight swings in the air",
+        "A candle burns down slowly"
+      ],
+      "answer": 0,
+      "because": "When electricity charges a quartz crystal, its vibration frequency stays the same."
+    }
+  ],
+  "size_it_up": "Su Song's clock tower was about ten meters high.",
+  "weird_but_true": "In 1206, an engineer named Al-Jazari built a water clock shaped like an elephant.",
+  "more_photos": [
+    {
+      "file": "clocks-2.webp",
+      "alt": "A black digital clock radio shows 12:17 in bright red numbers on a wooden table",
+      "caption": "A digital clock shows the time with glowing numbers"
+    },
+    {
+      "file": "clocks-3.webp",
+      "alt": "A round stone sundial stands in a garden with small green plants around it",
+      "caption": "A sundial tells time by the shadow of the Sun"
+    }
+  ]
+}

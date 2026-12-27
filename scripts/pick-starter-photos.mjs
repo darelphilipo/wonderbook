@@ -170,6 +170,8 @@ const PREFERRED_FILES = {
   fridges: 'Open refrigerator with food at night.jpg',
   zippers: 'Two Way Open Ended Zipper.jpg',
   'printing-press': 'Gutenberg press.png',
+  telescopes: 'Hubble telescope 2009.jpg',
+  clocks: 'Matthew Norman carriage clock with winding key.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2582,6 +2584,30 @@ export const EXTRA_PICKS = {
       fileTitle: "One of Toledo Blade's Big Presses, Toledo, Ohio - DPLA - ac45dd72060a183713cbf7f487305972 (page 1) (cropped).jpg",
       alt: 'A worker stands beside a huge old newspaper press with a roll of paper',
       caption: 'A huge newspaper press prints a long roll of paper',
+    },
+  ],
+  telescopes: [
+    {
+      fileTitle: 'Hubble mirror polishing.jpg',
+      alt: 'A huge round mirror sits in a lab beside a polishing machine and a worker',
+      caption: "Hubble's huge mirror is polished in a lab",
+    },
+    {
+      fileTitle: 'Newton telescope replica 1668.jpg',
+      alt: 'A replica of an old brass and wooden telescope rests on a round wooden stand',
+      caption: "A replica of Newton's first reflecting telescope",
+    },
+  ],
+  clocks: [
+    {
+      fileTitle: 'Digital-clock-radio-basic hf.jpg',
+      alt: 'A black digital clock radio shows 12:17 in bright red numbers on a wooden table',
+      caption: 'A digital clock shows the time with glowing numbers',
+    },
+    {
+      fileTitle: 'Garden sundial MN 2007.JPG',
+      alt: 'A round stone sundial stands in a garden with small green plants around it',
+      caption: 'A sundial tells time by the shadow of the Sun',
     },
   ],
 };

@@ -4650,6 +4650,66 @@
         "bible",
         "printer"
       ]
+    },
+    {
+      "id": "telescopes",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Telescopes",
+      "hook": "How can a glass tube make faraway stars look closer?",
+      "photoAlt": "The Hubble Space Telescope floats above the curved edge of Earth in black space",
+      "photoFocus": "50% 45%",
+      "related_ids": [
+        "james-webb-telescope",
+        "eyes-and-color",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "telescopes",
+        "glow-and-light",
+        "stars"
+      ],
+      "search_words": [
+        "telescope",
+        "hubble",
+        "galileo",
+        "lens",
+        "mirror",
+        "space telescope",
+        "radio telescope",
+        "stars"
+      ]
+    },
+    {
+      "id": "clocks",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Clocks",
+      "hook": "How can a bowl of water tell the time of day?",
+      "photoAlt": "A gold carriage clock with a white face and a small winding key",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "batteries",
+        "printing-press",
+        "sun"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "tiny-wonders",
+        "trade"
+      ],
+      "search_words": [
+        "clock",
+        "clocks",
+        "pendulum",
+        "water clock",
+        "gears",
+        "sundial",
+        "quartz",
+        "atomic clock"
+      ]
     }
   ]
 }

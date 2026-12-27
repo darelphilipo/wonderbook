@@ -5042,5 +5042,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:One_of_Toledo_Blade%27s_Big_Presses,_Toledo,_Ohio_-_DPLA_-_ac45dd72060a183713cbf7f487305972_(page_1)_(cropped).jpg",
     "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 70), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/telescopes.webp",
+    "article": "telescopes",
+    "title": "Hubble telescope 2009.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_telescope_2009.jpg",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/telescopes-2.webp",
+    "article": "telescopes",
+    "title": "Hubble mirror polishing.jpg",
+    "author": "NASA Marshall Space Flight Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_mirror_polishing.jpg",
+    "shot": "space",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/telescopes-3.webp",
+    "article": "telescopes",
+    "title": "Newton telescope replica 1668.jpg",
+    "author": "The Science Museum UK",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Newton_telescope_replica_1668.jpg",
+    "shot": "model",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/clocks.webp",
+    "article": "clocks",
+    "title": "Matthew Norman carriage clock with winding key.jpg",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matthew_Norman_carriage_clock_with_winding_key.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/clocks-2.webp",
+    "article": "clocks",
+    "title": "Digital-clock-radio-basic hf.jpg",
+    "author": "Tysto (Derek Jensen)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Digital-clock-radio-basic_hf.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/clocks-3.webp",
+    "article": "clocks",
+    "title": "Garden sundial MN 2007.JPG",
+    "author": "SEWilco",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_sundial_MN_2007.JPG",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 70), EXIF stripped."
   }
 ]

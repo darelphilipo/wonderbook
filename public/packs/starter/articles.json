@@ -18681,6 +18681,248 @@
           "caption": "A huge newspaper press prints a long roll of paper"
         }
       ]
+    },
+    {
+      "id": "telescopes",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Telescopes",
+      "hook": "How can a glass tube make faraway stars look closer?",
+      "habitat": "On the ground and in space",
+      "photoAlt": "The Hubble Space Telescope floats above the curved edge of Earth in black space",
+      "photoFocus": "50% 45%",
+      "chunk_headings": [
+        "Light gatherers",
+        "Early telescopes",
+        "Eyes in space"
+      ],
+      "body": "A telescope is a tool that makes faraway things look bigger, brighter and closer. Some telescopes use curved glass lenses. Others use curved mirrors. Both catch light from the sky and bend it to one point.\n\nThe first telescope was invented in the Netherlands in 1608. In 1609, Galileo heard about it and built his own. He was the first person to use a telescope to study the sky. In 1668, Isaac Newton built a working telescope that used a mirror.\n\nBig telescopes today sit on the ground or in space. The Hubble Space Telescope launched in 1990. Its main mirror is 2.4 meters across. At first, the mirror was shaped a little wrong, so its pictures were blurry. Astronauts fixed it in 1993. The James Webb Space Telescope launched in 2021 and studies infrared light.",
+      "scholarBody": "A telescope gathers light from faraway objects and brings it to a focus. Then the object looks larger and brighter. Optical telescopes use curved glass lenses, curved mirrors, or a mix of both. A lens bends light as it passes through, while a mirror bounces light off its shiny surface. The wider the main lens or mirror, the more light it collects, so faint objects look clearer.\n\nThe first working telescopes were made in the Netherlands at the start of the 17th century. They used lenses. In 1609, Galileo Galilei built his own and pointed it at the sky. Isaac Newton built the first working reflecting telescope in 1668. It used a curved mirror instead of a lens. Later telescopes had mirrors larger than 10 meters across. Engineers are now working on designs of 30 to 40 meters.\n\nEarth's air blurs starlight, so many modern observatories work in space. The Hubble Space Telescope launched in 1990 with a 2.4 meter mirror. Its mirror was ground to the wrong shape by about 2.2 microns. Astronauts added small correcting mirrors during a shuttle repair mission in 1993. Hubble has been repaired by astronauts five times. The James Webb Space Telescope launched on 25 December 2021. It studies infrared light far beyond Earth. Radio telescopes use huge dishes to catch radio waves. Some dishes work together as an array to make sharper images.",
+      "facts": [
+        "The word telescope comes from Greek words that mean far seeing.",
+        "The Hubble Space Telescope is named after the astronomer Edwin Hubble.",
+        "Radio telescopes use huge dishes to collect radio waves from space."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First telescope",
+          "value": "1608"
+        },
+        {
+          "label": "Hubble launch",
+          "value": "1990"
+        },
+        {
+          "label": "Hubble mirror",
+          "value": "2.4 meters"
+        },
+        {
+          "label": "Webb launch",
+          "value": "2021"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Lens",
+          "meaning": "A lens is a curved piece of glass that bends light."
+        },
+        {
+          "word": "Mirror",
+          "meaning": "A mirror is a smooth surface that bounces light back."
+        },
+        {
+          "word": "Focus",
+          "meaning": "Focus is the point where light comes together to make a clear picture."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What do all telescopes do with light from the sky?",
+          "choices": [
+            "They bend it to one point",
+            "They turn it into radio waves",
+            "They keep it from reaching Earth"
+          ],
+          "answer": 0,
+          "because": "Glass lenses and curved mirrors both catch light from faraway objects and bring it together, so the view looks brighter."
+        },
+        {
+          "prompt": "Who first used a telescope to study the sky?",
+          "choices": [
+            "Edwin Hubble",
+            "Galileo Galilei",
+            "Isaac Newton"
+          ],
+          "answer": 1,
+          "because": "Galileo heard about the new Dutch telescope and built his own version in 1609, then pointed it at the stars."
+        },
+        {
+          "prompt": "Why were Hubble's first pictures blurry?",
+          "choices": [
+            "Its mirror was the wrong shape",
+            "Its lens was covered in dust",
+            "It flew too close to the Sun"
+          ],
+          "answer": 0,
+          "because": "Its curved mirror did not bend the light to one point, so stars spread into fuzzy blobs until astronauts added small correcting mirrors."
+        }
+      ],
+      "size_it_up": "The Hubble Space Telescope is about as long as a large school bus.",
+      "weird_but_true": "Hubble's first mirror was shaped wrong by only 2.2 microns, about 1/50th as thick as a piece of paper.",
+      "related_ids": [
+        "james-webb-telescope",
+        "eyes-and-color",
+        "astronaut-life"
+      ],
+      "tags": [
+        "inventions",
+        "telescopes",
+        "glow-and-light",
+        "stars"
+      ],
+      "search_words": [
+        "telescope",
+        "hubble",
+        "galileo",
+        "lens",
+        "mirror",
+        "space telescope",
+        "radio telescope",
+        "stars"
+      ],
+      "more_photos": [
+        {
+          "file": "telescopes-2.webp",
+          "alt": "A huge round mirror sits in a lab beside a polishing machine and a worker",
+          "caption": "Hubble's huge mirror is polished in a lab"
+        },
+        {
+          "file": "telescopes-3.webp",
+          "alt": "A replica of an old brass and wooden telescope rests on a round wooden stand",
+          "caption": "A replica of Newton's first reflecting telescope"
+        }
+      ]
+    },
+    {
+      "id": "clocks",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Clocks",
+      "hook": "How can a bowl of water tell the time of day?",
+      "habitat": "Homes, towers, wrists and phones",
+      "photoAlt": "A gold carriage clock with a white face and a small winding key",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Marking the hours",
+        "Water and gears",
+        "Tiny steady beats"
+      ],
+      "body": "A clock is a tool that measures time and shows it. Some clocks have hands on a round face. Others show numbers on a screen. All clocks need a steady beat or motion to count the time.\n\nLong ago, people used water clocks and sundials. A sundial shows time by the shadow of the Sun. A water clock lets water flow slowly from one pot into another. As the water rises, marks on the pot show how much time has passed.\n\nLater clocks used falling weights, springs, pendulums and gears. A pendulum swings back and forth at a steady beat. Today many clocks use a quartz crystal. When electricity passes through it, the crystal shakes at a very steady rate. Atomic clocks use atoms and are the most precise clocks in the world.",
+      "scholarBody": "A clock is a device that measures time and displays it. Some clocks only show the time, while others also show the date, set an alarm or run a stopwatch. Every clock needs a steady beat or motion to count time. That steady motion is called an oscillator. A pendulum, a balance wheel, a tuning fork or a quartz crystal can all keep that beat.\n\nA sundial shows time by the shadow of the Sun. Water clocks are among the oldest time tools. In an outflow water clock, water drains slowly from a marked container. In an inflow water clock, water fills a marked container while marks show the hours. Ancient water clocks were used in Babylon, Egypt, Persia, India and China. In Europe, the first mechanical clocks appeared around 1300. They used weights, gears and a verge escapement. A pendulum clock by Christiaan Huygens around 1656 made clocks much more accurate.\n\nElectric clocks came later. The electric clock was patented in 1840, and electronic clocks spread in the 20th century. Digital clocks use quartz crystals that vibrate when charged with electricity. Their vibration frequency stays the same, so they can keep steady time. Atomic clocks use the waves that atoms give off. They are the most precise clocks in the world. A mechanical tower clock in Salisbury Cathedral was built in 1386. It is considered the world's oldest surviving mechanical clock that strikes the hours.",
+      "facts": [
+        "The word clock comes from an old word for bell.",
+        "The Salisbury Cathedral clock was built in 1386 and still strikes the hours.",
+        "Many digital clocks correct themselves using radio signals."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Oldest water clocks",
+          "value": "16th century BC"
+        },
+        {
+          "label": "First mechanical",
+          "value": "around 1300"
+        },
+        {
+          "label": "Pendulum clock",
+          "value": "1656"
+        },
+        {
+          "label": "Electric clock",
+          "value": "1840"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Gear",
+          "meaning": "A gear is a wheel with teeth that turns another wheel."
+        },
+        {
+          "word": "Pendulum",
+          "meaning": "A pendulum is a weight that swings back and forth under a clock."
+        },
+        {
+          "word": "Crystal",
+          "meaning": "A crystal is a hard solid with a regular pattern inside."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Why does a clock need a steady beat or motion?",
+          "choices": [
+            "To keep the room warm",
+            "To measure time evenly",
+            "To make the hands shine"
+          ],
+          "answer": 1,
+          "because": "Every clock counts time by repeating one steady motion, such as the swing of a pendulum or the shake of a crystal."
+        },
+        {
+          "prompt": "How does a water clock show how much time has passed?",
+          "choices": [
+            "By water boiling on a fire",
+            "By water freezing into ice",
+            "By water draining or filling"
+          ],
+          "answer": 2,
+          "because": "Water flows slowly at a steady rate, so marks on the container show the passing hours."
+        },
+        {
+          "prompt": "What makes quartz clocks keep steady time?",
+          "choices": [
+            "A crystal shakes at a steady rate",
+            "A weight swings in the air",
+            "A candle burns down slowly"
+          ],
+          "answer": 0,
+          "because": "When electricity charges a quartz crystal, its vibration frequency stays the same."
+        }
+      ],
+      "size_it_up": "Su Song's clock tower was about ten meters high.",
+      "weird_but_true": "In 1206, an engineer named Al-Jazari built a water clock shaped like an elephant.",
+      "related_ids": [
+        "batteries",
+        "printing-press",
+        "sun"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "tiny-wonders",
+        "trade"
+      ],
+      "search_words": [
+        "clock",
+        "clocks",
+        "pendulum",
+        "water clock",
+        "gears",
+        "sundial",
+        "quartz",
+        "atomic clock"
+      ],
+      "more_photos": [
+        {
+          "file": "clocks-2.webp",
+          "alt": "A black digital clock radio shows 12:17 in bright red numbers on a wooden table",
+          "caption": "A digital clock shows the time with glowing numbers"
+        },
+        {
+          "file": "clocks-3.webp",
+          "alt": "A round stone sundial stands in a garden with small green plants around it",
+          "caption": "A sundial tells time by the shadow of the Sun"
+        }
+      ]
     }
   ]
 }

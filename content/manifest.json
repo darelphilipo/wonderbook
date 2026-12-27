@@ -4491,6 +4491,60 @@
         "writing",
         "trade"
       ]
+    },
+    {
+      "id": "telescopes",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Telescopes",
+      "en_wiki": "Telescope",
+      "simple_wiki": "Telescope",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "observatory telescope",
+      "has_existing_photo": false,
+      "related_ids": [
+        "james-webb-telescope",
+        "eyes-and-color",
+        "astronaut-life"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how lenses and mirrors gather light into one focus, the 1608 telescope from the Netherlands, Galileo's sky observations in 1609, Newton's 1668 reflector, and modern space telescopes including Hubble and Webb.",
+      "tags": [
+        "inventions",
+        "telescopes",
+        "glow-and-light",
+        "stars"
+      ]
+    },
+    {
+      "id": "clocks",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Clocks",
+      "en_wiki": "Clock",
+      "simple_wiki": "Clock",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "clock mechanism gears",
+      "has_existing_photo": false,
+      "related_ids": [
+        "batteries",
+        "printing-press",
+        "sun"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how clocks keep a steady beat with water, pendulums, springs, gears and quartz crystals, early water clocks and sundials, the first mechanical clocks around 1300, Huygens's 1656 pendulum clock, and atomic clocks.",
+      "tags": [
+        "inventions",
+        "homes",
+        "tiny-wonders",
+        "trade"
+      ]
     }
   ],
   "planned_expansion_packs": [
