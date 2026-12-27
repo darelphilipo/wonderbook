@@ -4371,5 +4371,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/robots.webp",
+    "article": "robots",
+    "title": "Factory Automation Robotics Palettizing Bread.jpg",
+    "author": "KUKA Roboter GmbH, Bachmann",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Factory_Automation_Robotics_Palettizing_Bread.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 70), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/robots-2.webp",
+    "article": "robots",
+    "title": "Shadow Hand Bulb large.jpg",
+    "author": "Richard Greenhill and Hugo Elias (myself) of the Shadow Robot Company",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Shadow_Hand_Bulb_large.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/robots-3.webp",
+    "article": "robots",
+    "title": "FANUC 6-axis welding robots.jpg",
+    "author": "Phasmatisnox",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/wind-turbines.webp",
+    "article": "wind-turbines",
+    "title": "NunobikiWindFarm200704294.jpg",
+    "author": "BehBeh at Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:NunobikiWindFarm200704294.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/wind-turbines-2.webp",
+    "article": "wind-turbines",
+    "title": "Wb deichh drei kuhs.jpg",
+    "author": "Dirk Ingo Franke",
+    "license": "CC BY-SA 2.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Wb_deichh_drei_kuhs.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/wind-turbines-3.webp",
+    "article": "wind-turbines",
+    "title": "آسباد نشتیفان.jpg",
+    "author": "MorvaridiMeraj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D8%A2%D8%B3%D8%A8%D8%A7%D8%AF_%D9%86%D8%B4%D8%AA%DB%8C%D9%81%D8%A7%D9%86.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/3d-printers.webp",
+    "article": "3d-printers",
+    "title": "3D Drucker – CeBIT 2016 02.jpg",
+    "author": "Frank Schwichtenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3D_Drucker_%E2%80%93_CeBIT_2016_02.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/3d-printers-2.webp",
+    "article": "3d-printers",
+    "title": "23DPrinter-34.jpg",
+    "author": "ChristelmPeters",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:23DPrinter-34.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/3d-printers-3.webp",
+    "article": "3d-printers",
+    "title": "3D Print of Lion Face 1.jpg",
+    "author": "Sumanbargavr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3D_Print_of_Lion_Face_1.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   }
 ]

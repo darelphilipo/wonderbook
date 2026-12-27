@@ -1022,6 +1022,42 @@ export const EXTRA_PICKS = {
       caption: 'An early GPS test satellite in a clean room',
     },
   ],
+  robots: [
+    {
+      fileTitle: 'Shadow Hand Bulb large.jpg',
+      alt: 'A black robot hand holds a clear light bulb with care',
+      caption: 'A robot hand holds a light bulb',
+    },
+    {
+      fileTitle: 'FANUC 6-axis welding robots.jpg',
+      alt: 'Yellow factory robot arms weld metal frames inside a bright workshop',
+      caption: 'Robot arms weld metal car frames',
+    },
+  ],
+  'wind-turbines': [
+    {
+      fileTitle: 'Wb deichh drei kuhs.jpg',
+      alt: 'Three brown and white cows stand in a green field with a wind turbine behind them',
+      caption: 'Cows graze in a field near a wind turbine',
+    },
+    {
+      fileTitle: 'آسباد نشتیفان.jpg',
+      alt: 'Tall clay windmills with wooden blades stand in a row under a blue sky',
+      caption: 'Old windmills in Nashtifan, Iran',
+    },
+  ],
+  '3d-printers': [
+    {
+      fileTitle: '23DPrinter-34.jpg',
+      alt: 'A huge gantry 3D printer stands inside a large research workshop',
+      caption: "The world's largest 3D printer at the University of Maine",
+    },
+    {
+      fileTitle: '3D Print of Lion Face 1.jpg',
+      alt: 'A golden 3D-printed lion face with a curly mane sits on a table',
+      caption: 'A golden lion face made by a 3D printer',
+    },
+  ],
   'knights-and-castles': [
     {
       fileTitle: '2023 Turaida castle 2.jpg',

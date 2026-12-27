@@ -1,0 +1,89 @@
+{
+  "habitat": "Factories, homes, hospitals and faraway planets",
+  "chunk_headings": [
+    "What robots do",
+    "Strong arms at work",
+    "From Unimate to today"
+  ],
+  "body": "A robot is a machine that can move and work. A computer program tells it what to do. Some robots are controlled by people, but others work on their own. Many robots do not look like people. They have arms, wheels, or tools for one special job.\n\nMany factory robots are strong metal arms. They lift heavy parts and put them in place. Some weld car parts or stack boxes. Workers program them to repeat the same move. Robots can work where it is too hot, too deep, or too far for people. A Mars rover explores the dusty ground alone because radio signals take a long time to reach Earth.\n\nThe first factory robot was Unimate. George Devol built it in 1954. It lifted hot metal pieces for General Motors. Robots help at home too. A robot vacuum cleans floors by itself. Some help doctors do careful work. Others look like people, but they still follow a program.",
+  "scholarBody": "A robot is a machine that can carry out a series of actions by itself. Most robots follow a computer program, but some are guided by a person with a controller. Experts do not always agree on which machines count as robots. Most share a few abilities: they sense the world, move, and do physical work. Many are not shaped like people. An industrial robot is often a jointed metal arm fixed to a factory floor, with a gripper or tool at the end. Robots built to look like people are called humanoid robots.\n\nThe word robot came from a Czech play called R.U.R., published in 1920 by Karel Capek. It comes from a Czech word for work. The first programmable factory robot was the Unimate. George Devol built it in 1954, and General Motors used it to lift hot metal parts from a metal casting machine in 1961. Other early robots could follow light or find their way back to a charging station. Today most robots work in factories, where they weld, paint, pack, and move goods.\n\nRobots also go where people cannot easily work. Rovers on Mars drive and drill while scientists send commands across space. Because radio signals take minutes to travel between Earth and Mars, a rover must make some choices on its own. In hospitals, small robot tools help doctors perform careful operations. Robots also clean floors in homes, guide packages in warehouses, and explore the deep sea. Around half of the world's industrial robots are in Asia. Engineers keep improving sensors and hands, but robots still only do what their design and programs allow.",
+  "facts": [
+    "The word robot came from a Czech play in 1920.",
+    "Engineers in Bristol built three-wheeled tortoise robots in 1948.",
+    "TOPIO is a humanoid robot that can play ping pong."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First factory robot",
+      "value": "Unimate"
+    },
+    {
+      "label": "Built in",
+      "value": "1954"
+    },
+    {
+      "label": "Where most robots work",
+      "value": "Factories"
+    },
+    {
+      "label": "Share in Asia",
+      "value": "About half"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Robot",
+      "meaning": "A robot is a machine that can move and do jobs by following a program."
+    },
+    {
+      "word": "Industrial robot",
+      "meaning": "An industrial robot is a factory robot made to do work such as lifting or welding."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What tells a robot what to do?",
+      "choices": [
+        "A radio song",
+        "A computer program",
+        "A paper map"
+      ],
+      "answer": 1,
+      "because": "A program is a set of steps, and a person can change it for a new job."
+    },
+    {
+      "prompt": "What did the Unimate robot lift in a factory?",
+      "choices": [
+        "Hot metal pieces",
+        "Glass water cups",
+        "Wooden toy blocks"
+      ],
+      "answer": 0,
+      "because": "The metal was too hot for workers to touch, so the robot took over."
+    },
+    {
+      "prompt": "Why can a Mars rover make some choices on its own?",
+      "choices": [
+        "It has no camera",
+        "It is very light",
+        "Signals take time"
+      ],
+      "answer": 2,
+      "because": "Radio messages from Earth take a long time to reach another planet."
+    }
+  ],
+  "size_it_up": "About half of the world's robots work in Asia, and many are in Japan.",
+  "weird_but_true": "Baxter stops its arms right away if a person stands in the way.",
+  "more_photos": [
+    {
+      "file": "robots-2.webp",
+      "alt": "A black robot hand holds a clear light bulb with care",
+      "caption": "A robot hand holds a light bulb"
+    },
+    {
+      "file": "robots-3.webp",
+      "alt": "Yellow robot arms weld a long metal frame inside a workshop",
+      "caption": "Robot arms weld a metal frame"
+    }
+  ]
+}

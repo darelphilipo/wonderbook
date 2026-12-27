@@ -3909,6 +3909,87 @@
         "explorers",
         "speed"
       ]
+    },
+    {
+      "id": "robots",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Robots",
+      "en_wiki": "Robot",
+      "simple_wiki": "Robot",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "robot",
+      "has_existing_photo": false,
+      "related_ids": [
+        "international-space-station",
+        "mars-rovers",
+        "beating-heart"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how robots sense, move and do jobs in factories, homes, hospitals and space, plus the Unimate story. No weapons, military robots, job-loss worries or scary robot rebellion.",
+      "tags": [
+        "robots",
+        "inventions",
+        "builders",
+        "explorers"
+      ]
+    },
+    {
+      "id": "wind-turbines",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Wind Turbines",
+      "en_wiki": "Wind turbine",
+      "simple_wiki": "Wind turbine",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "wind turbines",
+      "has_existing_photo": false,
+      "related_ids": [
+        "tornadoes",
+        "how-planes-fly",
+        "great-wall"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how wind turns blades and a generator to make electricity, wind farms and the long history of windmills. No protests, politics or bird-death details.",
+      "tags": [
+        "weather",
+        "builders",
+        "inventions",
+        "speed"
+      ]
+    },
+    {
+      "id": "3d-printers",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "3D Printers",
+      "en_wiki": "3D printing",
+      "simple_wiki": "3D printing",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "3D printer",
+      "has_existing_photo": false,
+      "related_ids": [
+        "international-space-station",
+        "bones-and-skeleton",
+        "rockets"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on printing objects layer by layer from plastic and other materials, helping doctors, museums and space, and the early inventors. No 3D-printed guns or scary medical photos.",
+      "tags": [
+        "inventions",
+        "builders",
+        "explorers",
+        "robots"
+      ]
     }
   ],
   "planned_expansion_packs": [

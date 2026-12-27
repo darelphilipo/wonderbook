@@ -16129,6 +16129,362 @@
           "caption": "An early GPS test satellite in a clean room"
         }
       ]
+    },
+    {
+      "id": "robots",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Robots",
+      "hook": "How can a machine move and do a job on its own?",
+      "habitat": "Factories, homes, hospitals and faraway planets",
+      "photoAlt": "Orange robot arms stack yellow trays of bread in a factory",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What robots do",
+        "Strong arms at work",
+        "From Unimate to today"
+      ],
+      "body": "A robot is a machine that can move and work. A computer program tells it what to do. Some robots are controlled by people, but others work on their own. Many robots do not look like people. They have arms, wheels, or tools for one special job.\n\nMany factory robots are strong metal arms. They lift heavy parts and put them in place. Some weld car parts or stack boxes. Workers program them to repeat the same move. Robots can work where it is too hot, too deep, or too far for people. A Mars rover explores the dusty ground alone because radio signals take a long time to reach Earth.\n\nThe first factory robot was Unimate. George Devol built it in 1954. It lifted hot metal pieces for General Motors. Robots help at home too. A robot vacuum cleans floors by itself. Some help doctors do careful work. Others look like people, but they still follow a program.",
+      "scholarBody": "A robot is a machine that can carry out a series of actions by itself. Most robots follow a computer program, but some are guided by a person with a controller. Experts do not always agree on which machines count as robots. Most share a few abilities: they sense the world, move, and do physical work. Many are not shaped like people. An industrial robot is often a jointed metal arm fixed to a factory floor, with a gripper or tool at the end. Robots built to look like people are called humanoid robots.\n\nThe word robot came from a Czech play called R.U.R., published in 1920 by Karel Capek. It comes from a Czech word for work. The first programmable factory robot was the Unimate. George Devol built it in 1954, and General Motors used it to lift hot metal parts from a metal casting machine in 1961. Other early robots could follow light or find their way back to a charging station. Today most robots work in factories, where they weld, paint, pack, and move goods.\n\nRobots also go where people cannot easily work. Rovers on Mars drive and drill while scientists send commands across space. Because radio signals take minutes to travel between Earth and Mars, a rover must make some choices on its own. In hospitals, small robot tools help doctors perform careful operations. Robots also clean floors in homes, guide packages in warehouses, and explore the deep sea. Around half of the world's industrial robots are in Asia. Engineers keep improving sensors and hands, but robots still only do what their design and programs allow.",
+      "facts": [
+        "The word robot came from a Czech play in 1920.",
+        "Engineers in Bristol built three-wheeled tortoise robots in 1948.",
+        "TOPIO is a humanoid robot that can play ping pong."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First factory robot",
+          "value": "Unimate"
+        },
+        {
+          "label": "Built in",
+          "value": "1954"
+        },
+        {
+          "label": "Where most robots work",
+          "value": "Factories"
+        },
+        {
+          "label": "Share in Asia",
+          "value": "About half"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Robot",
+          "meaning": "A robot is a machine that can move and do jobs by following a program."
+        },
+        {
+          "word": "Industrial robot",
+          "meaning": "An industrial robot is a factory robot made to do work such as lifting or welding."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What tells a robot what to do?",
+          "choices": [
+            "A radio song",
+            "A computer program",
+            "A paper map"
+          ],
+          "answer": 1,
+          "because": "A program is a set of steps, and a person can change it for a new job."
+        },
+        {
+          "prompt": "What did the Unimate robot lift in a factory?",
+          "choices": [
+            "Hot metal pieces",
+            "Glass water cups",
+            "Wooden toy blocks"
+          ],
+          "answer": 0,
+          "because": "The metal was too hot for workers to touch, so the robot took over."
+        },
+        {
+          "prompt": "Why can a Mars rover make some choices on its own?",
+          "choices": [
+            "It has no camera",
+            "It is very light",
+            "Signals take time"
+          ],
+          "answer": 2,
+          "because": "Radio messages from Earth take a long time to reach another planet."
+        }
+      ],
+      "size_it_up": "About half of the world's robots work in Asia, and many are in Japan.",
+      "weird_but_true": "Baxter stops its arms right away if a person stands in the way.",
+      "related_ids": [
+        "international-space-station",
+        "mars-rovers",
+        "beating-heart"
+      ],
+      "tags": [
+        "robots",
+        "inventions",
+        "builders",
+        "explorers"
+      ],
+      "search_words": [
+        "robot",
+        "robots",
+        "machine",
+        "unimate",
+        "rover",
+        "factory",
+        "android"
+      ],
+      "more_photos": [
+        {
+          "file": "robots-2.webp",
+          "alt": "A black robot hand holds a clear light bulb with care",
+          "caption": "A robot hand holds a light bulb"
+        },
+        {
+          "file": "robots-3.webp",
+          "alt": "Yellow robot arms weld a long metal frame inside a workshop",
+          "caption": "Robot arms weld a metal frame"
+        }
+      ]
+    },
+    {
+      "id": "wind-turbines",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Wind Turbines",
+      "hook": "How does the wind make electricity for your home?",
+      "habitat": "Windy hills, coastlines and the open sea",
+      "photoAlt": "Three white wind turbines rise over brown hills with patches of snow",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Blades catch the wind",
+        "Making electricity",
+        "Wind farms today"
+      ],
+      "body": "A wind turbine is a tall machine that turns wind into electricity. Strong wind pushes the blades and makes them spin. Most big turbines have three long blades. They sit high on a tall tower. The blades turn a shaft inside the tower. That slow turning is the first step.\n\nInside the tower is a gearbox. It makes the slow shaft spin much faster. The fast spin turns a generator. The generator makes electricity. Cables carry the electricity to power lines. Then it can travel to homes and schools. Small turbines can charge a battery. Some sit on hills or near the coast.\n\nMany turbines stand together in a wind farm. Their power joins on the same power lines. Long ago, people used windmills to grind grain and pump water. The first wind turbine that made electricity was shown in 1883. Today wind farms can sit on land or out in the sea.",
+      "scholarBody": "A wind turbine is a machine that converts the kinetic energy of moving air into electrical energy. Most large turbines have three blades that face into the wind on top of a tall tower. A wind sensor and motor turn the top of the tower so the blades catch the breeze. The blades spin a shaft slowly. A gearbox makes the shaft spin about fifty times faster, turning a generator that makes electricity. Some newer turbines have no gearbox at all and drive the generator directly. Blades are usually made of glass fiber or carbon fiber and painted white so aircraft can see them.\n\nPeople have used wind to power machines for a long time. A wind wheel built by Hero of Alexandria long ago was one early example. By the 7th century, people in Sistan, in what is now Iran, built windmills with six to twelve sails to grind grain and lift water. The first wind turbine that made electricity was set up in Vienna in 1883 by Josef Friedlander. Its 6.6 meter wheel drove a dynamo and charged batteries. In 1887, James Blyth in Scotland used a small wind turbine to light his holiday home, and Charles Brush built an automatic turbine in the United States.\n\nToday hundreds of thousands of wind turbines stand in wind farms on land and offshore. Together they make over 1,136 gigawatts of power. No turbine can capture more than 59.3 percent of the wind's energy, a limit called Betz's law. Wind farms are built at least 300 meters from homes, where a turbine is no louder than a household air conditioner. A turbine can work for about 30 years, though its blades and gearbox may last about 25 years. Wind power makes no greenhouse gases while it runs, but the amount of power changes with the weather.",
+      "facts": [
+        "Some wind turbines have no gearbox at all.",
+        "The first practical windmills spun in Sistan, now part of Iran.",
+        "A wind turbine's blades and gearbox may last about 25 years."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Average offshore hub height",
+          "value": "124 meters"
+        },
+        {
+          "label": "First electricity turbine",
+          "value": "1883"
+        },
+        {
+          "label": "Quiet distance from homes",
+          "value": "300 meters"
+        },
+        {
+          "label": "Turbine lifetime",
+          "value": "About 30 years"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Wind turbine",
+          "meaning": "A wind turbine is a machine that turns the wind into electricity."
+        },
+        {
+          "word": "Generator",
+          "meaning": "A generator is a machine that makes electricity when something spins it."
+        },
+        {
+          "word": "Gearbox",
+          "meaning": "A gearbox is a set of gears that makes a slow turn much faster."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What makes the blades of a wind turbine spin?",
+          "choices": [
+            "A small motor",
+            "Moving wind",
+            "Hot sunlight"
+          ],
+          "answer": 1,
+          "because": "The wind pushes the blades, and their shape helps them turn smoothly."
+        },
+        {
+          "prompt": "What does the generator inside a wind turbine make?",
+          "choices": [
+            "Electricity",
+            "Pure water",
+            "Fresh bread"
+          ],
+          "answer": 0,
+          "because": "A gearbox first speeds up the shaft so the generator can turn quickly."
+        },
+        {
+          "prompt": "Where were the first practical windmills built?",
+          "choices": [
+            "In Vienna",
+            "In Scotland",
+            "In Sistan"
+          ],
+          "answer": 2,
+          "because": "People there used them to grind grain or draw up water."
+        }
+      ],
+      "size_it_up": "A wind turbine stands at least 300 meters from homes, so it stays quiet.",
+      "weird_but_true": "A 100 meter glass fiber blade could weigh up to 50 metric tons.",
+      "related_ids": [
+        "tornadoes",
+        "how-planes-fly",
+        "great-wall"
+      ],
+      "tags": [
+        "weather",
+        "builders",
+        "inventions",
+        "speed"
+      ],
+      "search_words": [
+        "wind",
+        "turbine",
+        "turbines",
+        "windmill",
+        "windmills",
+        "electricity",
+        "power"
+      ],
+      "more_photos": [
+        {
+          "file": "wind-turbines-2.webp",
+          "alt": "Three brown and white cows stand in a green field with a wind turbine behind them",
+          "caption": "Cows graze in a field near a wind turbine"
+        },
+        {
+          "file": "wind-turbines-3.webp",
+          "alt": "Old mud brick windmills with tall wooden frames stand on a hill",
+          "caption": "Old windmills in Nashtifan, Iran"
+        }
+      ]
+    },
+    {
+      "id": "3d-printers",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "3D Printers",
+      "hook": "How can a machine print a real toy you can hold?",
+      "habitat": "Homes, libraries, workshops and space",
+      "photoAlt": "A 3D printer builds an orange vase from melted plastic filament",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Layers make the shape",
+        "From screen to object",
+        "Printers today"
+      ],
+      "body": "A 3D printer is a machine that makes real objects. It builds them one thin layer at a time. Most printers squeeze melted plastic from a tiny nozzle. The plastic cools and hardens in a line. Then the printer adds the next layer. It keeps going until the shape is done.\n\nFirst, a person draws the object on a computer. A 3D scanner can also make a model of a real thing. Next, the printer reads the file. It plans where to move and when to squeeze plastic. Some printers use powder or liquid instead. A few even print food like chocolate.\n\nThe first 3D printers were made in the 1980s. They cost a lot of money. Today small printers can sit at home or in a library. Doctors use printed models to help people. Museums print copies of old objects. Astronauts even print tools in space.",
+      "scholarBody": "3D printing, also called additive manufacturing, builds a three-dimensional object from a computer model. The printer adds material layer by layer under computer control instead of cutting it away. Fused deposition modeling, or FDM, is the most common method. It pushes a thin filament of melted thermoplastic through a nozzle. Other printers harden liquid resin with a laser or fuse powder with heat. Each layer is usually around 100 micrometers thick, about one tenth the width of a human hair. A small print can take less than an hour, while a large, detailed one can take many days.\n\nThe idea of printing objects was described in 1974 by David E. H. Jones in New Scientist. In 1986, Chuck Hull patented a process called stereolithography and started 3D Systems. His company released the first commercial printer, the SLA-1. In 1988, S. Scott Crump developed FDM, and his company Stratasys sold its first FDM machine in 1992. In the 1980s, a printer cost upwards of $300,000. In 2005, the RepRap project shared open source plans so people could build a printer that makes many of its own parts. After FDM patents expired in 2009, prices fell quickly. By 2020, an entry-level printer cost less than $200.\n\nEngineers use 3D printing to test new designs quickly. In 2016, Airbus delivered an engine with a 3D-printed fuel nozzle that replaced 20 parts with one and cut weight by 25 percent. Doctors use printed models and small supplies such as hearing aids and false teeth. Museums print copies of fragile objects and repair pieces for their collections. NASA studies printed food and tools for astronauts, where every gram of weight matters. In 2024, the University of Maine showed a giant printer that could build objects 29 meters long. Because it adds material only where it is needed, 3D printing also makes far less waste than cutting a solid block.",
+      "facts": [
+        "In the 1980s, a 3D printer cost over $300,000.",
+        "In 2024, the largest 3D printer could make objects 29 meters long.",
+        "Doctors use 3D printers to make hearing aids and false teeth."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First FDM printer sold",
+          "value": "1992"
+        },
+        {
+          "label": "Most common method",
+          "value": "FDM"
+        },
+        {
+          "label": "Largest printer length",
+          "value": "29 meters"
+        },
+        {
+          "label": "Home printer price by 2020",
+          "value": "Under $200"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "3D printer",
+          "meaning": "A 3D printer is a machine that builds an object layer by layer."
+        },
+        {
+          "word": "Nozzle",
+          "meaning": "A nozzle is a small opening where melted plastic comes out."
+        },
+        {
+          "word": "Scanner",
+          "meaning": "A scanner is a machine that measures a real thing to make a computer model."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "How does a 3D printer build an object?",
+          "choices": [
+            "By cutting a block",
+            "One layer at a time",
+            "By folding paper"
+          ],
+          "answer": 1,
+          "because": "Each new layer sits on the last one and cools into place."
+        },
+        {
+          "prompt": "What does a 3D printer do after it reads a computer file?",
+          "choices": [
+            "Plans its moves",
+            "Paints a box",
+            "Washes a cup"
+          ],
+          "answer": 0,
+          "because": "The printer follows the model slice by slice and puts plastic where needed."
+        },
+        {
+          "prompt": "What can doctors make with a 3D printer?",
+          "choices": [
+            "Pencil cases",
+            "Soccer balls",
+            "Hearing aids"
+          ],
+          "answer": 2,
+          "because": "False teeth are another big use, since printers can make many small shapes the same way."
+        }
+      ],
+      "size_it_up": "Each layer is about one tenth the thickness of a human hair.",
+      "weird_but_true": "The first open source 3D printer could print about 70 percent of its own parts.",
+      "related_ids": [
+        "international-space-station",
+        "bones-and-skeleton",
+        "rockets"
+      ],
+      "tags": [
+        "inventions",
+        "builders",
+        "explorers",
+        "robots"
+      ],
+      "search_words": [
+        "printer",
+        "printers",
+        "printing",
+        "plastic",
+        "layer",
+        "model",
+        "toy"
+      ],
+      "more_photos": [
+        {
+          "file": "3d-printers-2.webp",
+          "alt": "A huge gantry 3D printer stands inside a large research workshop",
+          "caption": "The world's largest 3D printer at the University of Maine"
+        },
+        {
+          "file": "3d-printers-3.webp",
+          "alt": "A golden 3D-printed lion face with a curly mane sits on a table",
+          "caption": "A golden lion face made by a 3D printer"
+        }
+      ]
     }
   ]
 }

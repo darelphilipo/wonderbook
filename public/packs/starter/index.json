@@ -4010,6 +4010,93 @@
         "smartphone",
         "position"
       ]
+    },
+    {
+      "id": "robots",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Robots",
+      "hook": "How can a machine move and do a job on its own?",
+      "photoAlt": "Orange robot arms stack yellow trays of bread in a factory",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "international-space-station",
+        "mars-rovers",
+        "beating-heart"
+      ],
+      "tags": [
+        "robots",
+        "inventions",
+        "builders",
+        "explorers"
+      ],
+      "search_words": [
+        "robot",
+        "robots",
+        "machine",
+        "unimate",
+        "rover",
+        "factory",
+        "android"
+      ]
+    },
+    {
+      "id": "wind-turbines",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Wind Turbines",
+      "hook": "How does the wind make electricity for your home?",
+      "photoAlt": "Three white wind turbines rise over brown hills with patches of snow",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "tornadoes",
+        "how-planes-fly",
+        "great-wall"
+      ],
+      "tags": [
+        "weather",
+        "builders",
+        "inventions",
+        "speed"
+      ],
+      "search_words": [
+        "wind",
+        "turbine",
+        "turbines",
+        "windmill",
+        "windmills",
+        "electricity",
+        "power"
+      ]
+    },
+    {
+      "id": "3d-printers",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "3D Printers",
+      "hook": "How can a machine print a real toy you can hold?",
+      "photoAlt": "A 3D printer builds an orange vase from melted plastic filament",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "international-space-station",
+        "bones-and-skeleton",
+        "rockets"
+      ],
+      "tags": [
+        "inventions",
+        "builders",
+        "explorers",
+        "robots"
+      ],
+      "search_words": [
+        "printer",
+        "printers",
+        "printing",
+        "plastic",
+        "layer",
+        "model",
+        "toy"
+      ]
     }
   ]
 }

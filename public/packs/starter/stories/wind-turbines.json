@@ -1,0 +1,93 @@
+{
+  "habitat": "Windy hills, coastlines and the open sea",
+  "chunk_headings": [
+    "Blades catch the wind",
+    "Making electricity",
+    "Wind farms today"
+  ],
+  "body": "A wind turbine is a tall machine that turns wind into electricity. Strong wind pushes the blades and makes them spin. Most big turbines have three long blades. They sit high on a tall tower. The blades turn a shaft inside the tower. That slow turning is the first step.\n\nInside the tower is a gearbox. It makes the slow shaft spin much faster. The fast spin turns a generator. The generator makes electricity. Cables carry the electricity to power lines. Then it can travel to homes and schools. Small turbines can charge a battery. Some sit on hills or near the coast.\n\nMany turbines stand together in a wind farm. Their power joins on the same power lines. Long ago, people used windmills to grind grain and pump water. The first wind turbine that made electricity was shown in 1883. Today wind farms can sit on land or out in the sea.",
+  "scholarBody": "A wind turbine is a machine that converts the kinetic energy of moving air into electrical energy. Most large turbines have three blades that face into the wind on top of a tall tower. A wind sensor and motor turn the top of the tower so the blades catch the breeze. The blades spin a shaft slowly. A gearbox makes the shaft spin about fifty times faster, turning a generator that makes electricity. Some newer turbines have no gearbox at all and drive the generator directly. Blades are usually made of glass fiber or carbon fiber and painted white so aircraft can see them.\n\nPeople have used wind to power machines for a long time. A wind wheel built by Hero of Alexandria long ago was one early example. By the 7th century, people in Sistan, in what is now Iran, built windmills with six to twelve sails to grind grain and lift water. The first wind turbine that made electricity was set up in Vienna in 1883 by Josef Friedlander. Its 6.6 meter wheel drove a dynamo and charged batteries. In 1887, James Blyth in Scotland used a small wind turbine to light his holiday home, and Charles Brush built an automatic turbine in the United States.\n\nToday hundreds of thousands of wind turbines stand in wind farms on land and offshore. Together they make over 1,136 gigawatts of power. No turbine can capture more than 59.3 percent of the wind's energy, a limit called Betz's law. Wind farms are built at least 300 meters from homes, where a turbine is no louder than a household air conditioner. A turbine can work for about 30 years, though its blades and gearbox may last about 25 years. Wind power makes no greenhouse gases while it runs, but the amount of power changes with the weather.",
+  "facts": [
+    "Some wind turbines have no gearbox at all.",
+    "The first practical windmills spun in Sistan, now part of Iran.",
+    "A wind turbine's blades and gearbox may last about 25 years."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Average offshore hub height",
+      "value": "124 meters"
+    },
+    {
+      "label": "First electricity turbine",
+      "value": "1883"
+    },
+    {
+      "label": "Quiet distance from homes",
+      "value": "300 meters"
+    },
+    {
+      "label": "Turbine lifetime",
+      "value": "About 30 years"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Wind turbine",
+      "meaning": "A wind turbine is a machine that turns the wind into electricity."
+    },
+    {
+      "word": "Generator",
+      "meaning": "A generator is a machine that makes electricity when something spins it."
+    },
+    {
+      "word": "Gearbox",
+      "meaning": "A gearbox is a set of gears that makes a slow turn much faster."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What makes the blades of a wind turbine spin?",
+      "choices": [
+        "A small motor",
+        "Moving wind",
+        "Hot sunlight"
+      ],
+      "answer": 1,
+      "because": "The wind pushes the blades, and their shape helps them turn smoothly."
+    },
+    {
+      "prompt": "What does the generator inside a wind turbine make?",
+      "choices": [
+        "Electricity",
+        "Pure water",
+        "Fresh bread"
+      ],
+      "answer": 0,
+      "because": "A gearbox first speeds up the shaft so the generator can turn quickly."
+    },
+    {
+      "prompt": "Where were the first practical windmills built?",
+      "choices": [
+        "In Vienna",
+        "In Scotland",
+        "In Sistan"
+      ],
+      "answer": 2,
+      "because": "People there used them to grind grain or draw up water."
+    }
+  ],
+  "size_it_up": "A wind turbine stands at least 300 meters from homes, so it stays quiet.",
+  "weird_but_true": "A 100 meter glass fiber blade could weigh up to 50 metric tons.",
+  "more_photos": [
+    {
+      "file": "wind-turbines-2.webp",
+      "alt": "Three brown and white cows stand in a green field with a wind turbine behind them",
+      "caption": "Cows graze in a field near a wind turbine"
+    },
+    {
+      "file": "wind-turbines-3.webp",
+      "alt": "Old mud brick windmills with tall wooden frames stand on a hill",
+      "caption": "Old windmills in Nashtifan, Iran"
+    }
+  ]
+}
