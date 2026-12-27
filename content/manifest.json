@@ -4629,6 +4629,87 @@
         "food",
         "cities"
       ]
+    },
+    {
+      "id": "kids-life-india",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in India",
+      "en_wiki": "Culture of India",
+      "simple_wiki": "India",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Indian food festival India",
+      "has_existing_photo": false,
+      "related_ids": [
+        "mount-everest",
+        "elephants",
+        "mars-rovers"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in India from the cached sources: peninsula and monsoon, rivers, villages, schools and midday meals, languages, home foods, festivals, cricket and old games.",
+      "tags": [
+        "rivers",
+        "food",
+        "cities",
+        "farming"
+      ]
+    },
+    {
+      "id": "kids-life-iceland",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Iceland",
+      "en_wiki": "Culture of Iceland",
+      "simple_wiki": "Iceland",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Icelandic food festival Iceland",
+      "has_existing_photo": false,
+      "related_ids": [
+        "volcanoes",
+        "glaciers",
+        "geysers"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Iceland from the cached sources: island and geothermal heat, rift and volcanoes, compulsory school and sports, home foods, baking and festivals.",
+      "tags": [
+        "islands",
+        "ice-and-cold",
+        "food",
+        "homes"
+      ]
+    },
+    {
+      "id": "kids-life-australia",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Australia",
+      "en_wiki": "Culture of Australia",
+      "simple_wiki": "Australia",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Australian food festival Australia",
+      "has_existing_photo": false,
+      "related_ids": [
+        "platypus",
+        "coral-reefs",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Australia from the cached sources: island continent and desert, coastal cities, compulsory school and uniforms, the School of the Air, food, sport, ANZAC Day and Aboriginal and Torres Strait Islander cultures.",
+      "tags": [
+        "islands",
+        "deserts",
+        "food",
+        "cities"
+      ]
     }
   ],
   "planned_expansion_packs": [

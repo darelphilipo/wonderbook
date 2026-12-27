@@ -5229,5 +5229,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Egypt_bookofthedead.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-india.webp",
+    "article": "kids-life-india",
+    "title": "Dosa Classic.jpg",
+    "author": "Prakrutim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dosa_Classic.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-india-2.webp",
+    "article": "kids-life-india",
+    "title": "Kheer.jpg",
+    "author": "stu spivack",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kheer.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-india-3.webp",
+    "article": "kids-life-india",
+    "title": "Bisi Bele Bath (Bisibelebath).JPG",
+    "author": "Food and Remedy, LLC",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bisi_Bele_Bath_(Bisibelebath).JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-iceland.webp",
+    "article": "kids-life-iceland",
+    "title": "Islandská kuchyně.jpg",
+    "author": "Bedinek",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Islandsk%C3%A1_kuchyn%C4%9B.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-iceland-2.webp",
+    "article": "kids-life-iceland",
+    "title": "IcelandicHorseInWinter.jpg",
+    "author": "Andreas Tille",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IcelandicHorseInWinter.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-iceland-3.webp",
+    "article": "kids-life-iceland",
+    "title": "Laufabrauð before and after frying.jpg",
+    "author": "Surya Mjöll",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laufabrau%C3%B0_before_and_after_frying.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-australia.webp",
+    "article": "kids-life-australia",
+    "title": "Fish and Chips Ocean Foods Drummoyne.jpg",
+    "author": "Mw12310",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_and_Chips_Ocean_Foods_Drummoyne.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-australia-2.webp",
+    "article": "kids-life-australia",
+    "title": "Golden-wattle.jpg",
+    "author": "Bidgee",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden-wattle.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-australia-3.webp",
+    "article": "kids-life-australia",
+    "title": "Fairy Bread.jpg",
+    "author": "Gemsling",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Fairy_Bread.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

@@ -1,0 +1,93 @@
+{
+  "habitat": "Cities, villages, rivers and coast in India",
+  "chunk_headings": [
+    "Land and monsoon",
+    "If you were a kid in India",
+    "Food, festivals and sports"
+  ],
+  "body": "India is a huge country in South Asia. It is a peninsula, so water surrounds it on three sides. The Himalayas rise in the north. The Ganges and other rivers flow across the land. Each summer, monsoon winds bring four months of rain.\n\nFree school is the law for kids aged 6 to 14. Many villages have a school. Some kids learn Hindi and English. Others learn Tamil, Bengali or another language. India has 23 official languages. Many kids eat a free midday meal at school. At home, families may speak many languages.\n\nRice, roti and dal are common foods. Roti is a round bread cooked on a hot pan. Dal is a thick lentil soup. Kids love sweet mangoes and cold yogurt drinks. Diwali is a festival of lights. Families light small lamps and share sweets. Cricket is the most popular sport. Kids also play running games and chess.",
+  "scholarBody": "India is a large country in South Asia and the main part of the Indian subcontinent. It is a peninsula, which means water meets it on three sides. The Arabian Sea lies to the west, the Indian Ocean to the south and the Bay of Bengal to the east. The Himalayas rise across the north and hold some of the tallest mountains in the world. The Ganges, the Brahmaputra and other rivers cross the land. Each summer, the monsoon usually brings four months of rain.\n\nUnder the Right to Education Act of 2009, free education is the law for children aged 6 to 14. About 96.5% of rural children in that age group were enrolled in school in 2012. Many students study math, science, social science, languages and physical education. Classes often use English and a regional language such as Tamil or Bengali. The Midday Meal Scheme provides free lunches for children. It is part of the government's rural childcare program.\n\nMeals vary by region, but rice or wheat bread with lentils and vegetables is common. Many dishes use spices such as turmeric, cumin and ginger. In the south, kids may eat rice with lentil soup, while families in the north often eat roti with dal. Street stalls sell many kinds of snacks. Sweet dishes made with milk, sugar and nuts are popular at festivals. Diwali, the festival of lights, is celebrated with small lamps and sweets. Holi is a festival of colors. Cricket is the most popular sport, and kids also play chess and hockey. They also play old games across India.",
+  "facts": [
+    "India has 1,625 languages spoken across the country.",
+    "Indian hockey teams have won eight Olympic gold medals.",
+    "India sent a spacecraft to Mars in 2014."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "New Delhi"
+    },
+    {
+      "label": "Official languages",
+      "value": "Hindi and English"
+    },
+    {
+      "label": "National animal",
+      "value": "Tiger"
+    },
+    {
+      "label": "Free school ages",
+      "value": "6 to 14"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Roti",
+      "meaning": "Roti is a round bread cooked on a hot pan."
+    },
+    {
+      "word": "Dal",
+      "meaning": "Dal is a thick soup made from lentils."
+    },
+    {
+      "word": "Diwali",
+      "meaning": "Diwali is a festival of lights with small lamps and sweets."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why does India get heavy rain each summer?",
+      "choices": [
+        "Monsoon winds bring rain",
+        "Snow falls from the Himalayas",
+        "Rivers dry up in the heat"
+      ],
+      "answer": 0,
+      "because": "Winds from the Indian Ocean carry wet air to India during the monsoon."
+    },
+    {
+      "prompt": "What is a peninsula?",
+      "choices": [
+        "A country with only mountains",
+        "Land with water on three sides",
+        "A long river in the north"
+      ],
+      "answer": 1,
+      "because": "India touches the Arabian Sea, the Bay of Bengal and the Indian Ocean."
+    },
+    {
+      "prompt": "What do families share at Diwali?",
+      "choices": [
+        "Cold yogurt drinks",
+        "Small lamps and sweets",
+        "Fresh mangoes from trees"
+      ],
+      "answer": 1,
+      "because": "This festival of lights is celebrated by Hindus, Sikhs, Buddhists and Jains."
+    }
+  ],
+  "size_it_up": "India's 23 official languages could give every kid in a class of 23 a different language.",
+  "weird_but_true": "The Indian movie industry makes about 1,000 movies a year, about twice as many as Hollywood.",
+  "more_photos": [
+    {
+      "file": "kids-life-india-2.webp",
+      "alt": "A white bowl of creamy rice pudding is topped with nuts",
+      "caption": "Sweet rice pudding with nuts"
+    },
+    {
+      "file": "kids-life-india-3.webp",
+      "alt": "A plate of orange rice and lentils sits beside three small bowls of salads and sauce",
+      "caption": "Rice and lentils with three small bowls of sides"
+    }
+  ]
+}

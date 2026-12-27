@@ -1,0 +1,93 @@
+{
+  "habitat": "Island continent, coast, desert and bush in Australia",
+  "chunk_headings": [
+    "An island continent",
+    "If you were a kid in Australia",
+    "Food, sport and celebrations"
+  ],
+  "body": "Australia is an island country. It sits in the south half of the world. It is the sixth biggest country by land area. Much of the middle is hot, dry desert. So most people live near the sea. The capital is Canberra. About 27 million people live in Australia.\n\nIf you were a kid in Australia, you would start school at five or six. Most finish at 15 or 17. The school year runs from January to December. Most kids wear a uniform. They learn English, math, science, art and sport. Kids far from towns learn at the School of the Air.\n\nFamilies cook lamb or chicken on a barbecue. They eat fish and chips, fruit and milk. Kids play cricket, rugby, netball and Australian rules football. Some swim and surf at the beach. On ANZAC Day, families think of soldiers from long ago. Kids learn about Aboriginal and Torres Strait Islander peoples. They are the first people of Australia.",
+  "scholarBody": "Australia is an island country. It sits in the Southern Hemisphere. The Indian Ocean is to its west. The Pacific Ocean is to its east. Australia is the sixth biggest country by land area. It lies on the Indo-Australian plate. Tasmania is part of it. Much of the middle is hot desert. Only the east, west and south coasts get enough rain. Farms and cities grew there. About 27 million people live in Australia. About 85% of them live near the east coast. The capital city is Canberra. The largest city is Sydney.\n\nSchool in Australia is compulsory. Kids start between age five or six and fifteen to seventeen. The age depends on the state or territory. The school year usually starts in late January or early February. It ends in December. Most schools ask students to wear a uniform. Students learn English, math, science and social studies. They study arts, technology, health and foreign languages. About two-thirds of students go to government schools. The rest go to non-government schools. Some kids live far from towns. They can use the School of the Air. It began with radio lessons in 1951. Phone classes began in 2005. Online classes were added from 2007 to 2009.\n\nAustralian food comes from many cultures. Families enjoy lamb, beef or chicken from the barbecue. They eat seafood, fish and chips, fruit and milk. Many people drink tea or coffee. Sport is a big part of life in Australia. The weather is good for outdoor games. Popular sports include cricket, rugby and netball. Kids play Australian rules football. Some learn to swim and surf. Australia hosted the Summer Olympics in 1956 and 2000. On ANZAC Day, people remember soldiers who fought long ago. Aboriginal and Torres Strait Islander peoples are the first people of Australia. They have lived there for tens of thousands of years. Their cultures include ancient stories, the didgeridoo and the boomerang.",
+  "facts": [
+    "Australia became one country on 1 January 1901.",
+    "The Sydney Opera House opened in 1973.",
+    "Between 200 and 300 Aboriginal languages were spoken before European settlers came."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Capital",
+      "value": "Canberra"
+    },
+    {
+      "label": "Largest city",
+      "value": "Sydney"
+    },
+    {
+      "label": "School ages",
+      "value": "About 5 to 17"
+    },
+    {
+      "label": "National flower",
+      "value": "Golden wattle"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Barbecue",
+      "meaning": "A barbecue is a meal cooked outdoors over a fire or grill."
+    },
+    {
+      "word": "Netball",
+      "meaning": "Netball is a team game where players throw a ball through a high hoop."
+    },
+    {
+      "word": "School of the Air",
+      "meaning": "The School of the Air gives lessons to kids who live far from towns."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why do most Australians live near the coast?",
+      "choices": [
+        "The middle of the land is hot desert",
+        "The mountains are too high to cross",
+        "The coast has no rain at all"
+      ],
+      "answer": 0,
+      "because": "Only the east, west and south coasts get enough rain for farms and cities, while the middle is mostly dry."
+    },
+    {
+      "prompt": "Which school helps kids who live far from towns?",
+      "choices": [
+        "The Sydney Opera House",
+        "The School of the Air",
+        "The Blue Mountains School"
+      ],
+      "answer": 1,
+      "because": "This program began with radio lessons in 1951 and now offers online classes."
+    },
+    {
+      "prompt": "When do families in Australia remember soldiers who fought long ago?",
+      "choices": [
+        "At Christmas dinner",
+        "On their birthday",
+        "On ANZAC Day"
+      ],
+      "answer": 2,
+      "because": "ANZAC Day is held every year to remember the Australian and New Zealand soldiers who fought long ago."
+    }
+  ],
+  "size_it_up": "Australia has six states and two territories, like six red slices and two green slices in a lunchbox.",
+  "weird_but_true": "The duck-billed platypus and the echidna are two mammals found only in Australia and New Guinea.",
+  "more_photos": [
+    {
+      "file": "kids-life-australia-2.webp",
+      "alt": "Clusters of fluffy yellow wattle blossoms and green leaves fill a branch against a clear blue sky",
+      "caption": "Golden wattle, Australia's national flower"
+    },
+    {
+      "file": "kids-life-australia-3.webp",
+      "alt": "Pieces of white bread spread with butter and covered in colorful sprinkles are piled high",
+      "caption": "Fairy bread, a favorite party treat"
+    }
+  ]
+}

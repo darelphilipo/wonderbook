@@ -4802,6 +4802,96 @@
         "ramadan",
         "football"
       ]
+    },
+    {
+      "id": "kids-life-india",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in India",
+      "hook": "How do kids in India learn, eat and play?",
+      "photoAlt": "Two folded golden pancakes lie on a banana leaf with a dollop of butter and two bowls of chutney and pickle",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "mount-everest",
+        "elephants",
+        "mars-rovers"
+      ],
+      "tags": [
+        "rivers",
+        "food",
+        "cities",
+        "farming"
+      ],
+      "search_words": [
+        "india",
+        "indian",
+        "diwali",
+        "roti",
+        "dal",
+        "cricket",
+        "hindi",
+        "monsoon"
+      ]
+    },
+    {
+      "id": "kids-life-iceland",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Iceland",
+      "hook": "How do kids in Iceland stay warm and play?",
+      "photoAlt": "A plate holds a piece of dark rye bread and thin slices of meat beside a bowl of white skyr",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "volcanoes",
+        "glaciers",
+        "geysers"
+      ],
+      "tags": [
+        "islands",
+        "ice-and-cold",
+        "food",
+        "homes"
+      ],
+      "search_words": [
+        "iceland",
+        "icelandic",
+        "skyr",
+        "geyser",
+        "glacier",
+        "volcano",
+        "school",
+        "handball"
+      ]
+    },
+    {
+      "id": "kids-life-australia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Australia",
+      "hook": "How do kids in Australia learn, eat and play?",
+      "photoAlt": "A golden battered fish fillet lies on chips with lemon wedges in a takeaway box",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "platypus",
+        "coral-reefs",
+        "sahara-desert"
+      ],
+      "tags": [
+        "islands",
+        "deserts",
+        "food",
+        "cities"
+      ],
+      "search_words": [
+        "australia",
+        "canberra",
+        "sydney",
+        "desert",
+        "cricket",
+        "barbecue",
+        "school",
+        "anzac"
+      ]
     }
   ]
 }

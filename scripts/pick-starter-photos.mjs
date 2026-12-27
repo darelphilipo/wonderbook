@@ -105,6 +105,9 @@ const PREFERRED_FILES = {
   'jumping-spider': 'Maratus volans 152652557.jpg',
   'cats': 'Siam lilacpoint.jpg',
   'pirates': 'Pirate Ship (10257622805).jpg',
+  'kids-life-india': 'Dosa Classic.jpg',
+  'kids-life-iceland': 'Islandská kuchyně.jpg',
+  'kids-life-australia': 'Fish and Chips Ocean Foods Drummoyne.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -2644,6 +2647,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Egypt bookofthedead.jpg',
       alt: 'An ancient Egyptian painting on a scroll shows figures making offerings beside rows of symbols',
       caption: 'An ancient Egyptian painting with figures and symbols',
+    },
+  ],
+  'kids-life-india': [
+    {
+      fileTitle: 'Kheer.jpg',
+      alt: 'A white bowl of creamy rice pudding is topped with nuts',
+      caption: 'Sweet rice pudding with nuts',
+    },
+    {
+      fileTitle: 'Bisi Bele Bath (Bisibelebath).JPG',
+      alt: 'A plate of rice, lentils and vegetables is served with a crisp side',
+      caption: 'Rice, lentils and vegetables on one plate',
+    },
+  ],
+  'kids-life-iceland': [
+    {
+      fileTitle: 'IcelandicHorseInWinter.jpg',
+      alt: 'A stocky brown horse with a long golden mane stands in patchy snow with mountains behind',
+      caption: 'An Icelandic horse standing in thin snow',
+    },
+    {
+      fileTitle: 'Laufabrauð before and after frying.jpg',
+      alt: 'Two round leaf breads show cut patterns before and after frying',
+      caption: 'Leaf bread before and after frying',
+    },
+  ],
+  'kids-life-australia': [
+    {
+      fileTitle: 'Golden-wattle.jpg',
+      alt: 'Bright yellow golden wattle blossoms cover a branch beside a river',
+      caption: 'Golden wattle, Australia\'s national flower',
+    },
+    {
+      fileTitle: 'Fairy Bread.jpg',
+      alt: 'Triangles of white bread covered with colorful sprinkles sit on a plate',
+      caption: 'Fairy bread, a favorite party treat',
     },
   ],
 };
