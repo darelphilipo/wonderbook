@@ -513,7 +513,7 @@ export function ArticleReader({
               onClick={onToggleFavorite}
             >
               <Heart
-                weight={isFavorite ? 'fill' : 'duotone'}
+                weight={isFavorite ? 'fill' : 'bold'}
                 aria-hidden="true"
                 focusable="false"
               />

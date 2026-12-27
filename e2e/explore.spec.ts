@@ -1644,21 +1644,21 @@ test.describe('WonderBook explore feature', () => {
     );
     expect(brokenPlates).toEqual([]);
 
-    // The card plate is a calm field-guide crop, not a squashed image: 16:9
-    // on phones so a whole card fits on the first screen, 3:2 on tablets.
+    // T-NEW5: the photo fills the whole card and the card is at least 4:3,
+    // never a flat 16:9 strip.
     const firstPlate = shelf.locator(
       '[data-article-card="blue-whale"] [data-article-photo]',
     );
     await expect(firstPlate).toBeVisible();
     const plateBox = await firstPlate.boundingBox();
+    const firstCardBox = await shelf
+      .locator('[data-article-card="blue-whale"]')
+      .boundingBox();
     expect(plateBox).not.toBeNull();
-    if (testInfo.project.name === 'phone') {
-      expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.72);
-      expect(plateBox!.width / plateBox!.height).toBeLessThan(1.84);
-    } else {
-      expect(plateBox!.width / plateBox!.height).toBeGreaterThan(1.42);
-      expect(plateBox!.width / plateBox!.height).toBeLessThan(1.58);
-    }
+    expect(firstCardBox).not.toBeNull();
+    expect(plateBox!.width / plateBox!.height).toBeLessThanOrEqual(4 / 3 + 0.02);
+    expect(Math.abs(plateBox!.width - firstCardBox!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(plateBox!.height - firstCardBox!.height)).toBeLessThanOrEqual(1);
 
     // Every subject tile plus "All" is a 56px+ kid target.
     const tiles = shelf.locator('.shelf-cat');
@@ -5030,13 +5030,15 @@ test.describe('WonderBook explore feature', () => {
     };
 
     const gold = await computedToken(page, '--accent-gold-ink');
-    for (const selector of ['.hero-card__eyebrow', '.shelf-card__more']) {
-      const result = await measure(selector);
-      expect(normalizeCssColor(result.color), selector).toBe(
-        normalizeCssColor(gold),
-      );
-      expect(result.ratio, selector).toBeGreaterThanOrEqual(4.5);
-    }
+    const eyebrow = await measure('.hero-card__eyebrow');
+    expect(normalizeCssColor(eyebrow.color)).toBe(normalizeCssColor(gold));
+    expect(eyebrow.ratio).toBeGreaterThanOrEqual(4.5);
+
+    const badge = await measure('.shelf-card__badge');
+    expect(normalizeCssColor(badge.color)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    expect(badge.ratio).toBeGreaterThanOrEqual(4.5);
 
     const surfaceCard = await computedToken(page, '--surface-card');
     const placeholder = await page
@@ -5118,7 +5120,8 @@ test.describe('WonderBook explore feature', () => {
       '.shelf-cat__count',
       '.shelf__results',
       '.shelf-card__badge',
-      '.shelf-card__more',
+      '.shelf-card__title',
+      '.shelf-card__hook',
       '.tabbar__label',
     ]) {
       await expectScaleSize(selector);
@@ -5430,38 +5433,216 @@ test.describe('WonderBook explore feature', () => {
     expect(filteredOrder.gap).toBeGreaterThanOrEqual(0);
     expect(filteredOrder.gap).toBeLessThanOrEqual(20);
 
-    // Favorite star is an opaque 56px bordered button with a clear edge.
+    // T-NEW5: the heart is an opaque 56px white circle top right with a dark
+    // heart icon, and turns to the red fill when saved.
     const card = shelf.locator('[data-article-card]').first();
+    const cardBox = (await card.boundingBox())!;
     const fav = card.locator('[data-favorite-toggle]');
     const favBox = await fav.boundingBox();
     expect(favBox).not.toBeNull();
     expect(favBox!.width).toBeGreaterThanOrEqual(56);
     expect(favBox!.height).toBeGreaterThanOrEqual(56);
-    const surfaceCard = await computedToken(page, '--surface-card');
-    const inkSecondary = await computedToken(page, '--ink-secondary');
-    const goldInk = await computedToken(page, '--accent-gold-ink');
+    expect(favBox!.x + favBox!.width).toBeGreaterThan(
+      cardBox.x + cardBox.width * 0.75,
+    );
+    expect(favBox!.y).toBeLessThan(cardBox.y + 24);
+    const white = await computedToken(page, '--ink-on-jewel');
+    const ink = await computedToken(page, '--brand-lip');
+    const savedHeart = await computedToken(page, '--heart-fill');
     const readFav = () =>
       fav.evaluate((node) => {
         const style = getComputedStyle(node);
         return {
           borderWidth: style.borderTopWidth,
-          borderColor: style.borderTopColor,
           background: style.backgroundColor,
+          color: style.color,
+          radius: style.borderTopLeftRadius,
+          shadow: style.boxShadow,
         };
       });
     const idle = await readFav();
-    expect(parseFloat(idle.borderWidth)).toBeGreaterThanOrEqual(2);
-    expect(idle.background).toBe(surfaceCard);
-    expect(idle.borderColor).toBe(inkSecondary);
-    expect(contrastRatio(idle.borderColor, surfaceCard)).toBeGreaterThanOrEqual(
-      3,
+    expect(parseFloat(idle.borderWidth)).toBe(0);
+    expect(idle.background).toBe(white);
+    expect(idle.color).toBe(ink);
+    expect(idle.radius).toBe('50%');
+    expect(idle.shadow).toBe('none');
+    expect(contrastRatio(idle.color, idle.background)).toBeGreaterThanOrEqual(
+      4.5,
     );
     await fav.click();
     await expect(fav).toHaveAttribute('aria-pressed', 'true');
-    // The border eases to the saved gold edge; wait out the 160ms transition.
-    await expect
-      .poll(async () => (await readFav()).borderColor)
-      .toBe(goldInk);
+    await expect.poll(async () => (await readFav()).color).toBe(savedHeart);
+  });
+
+  test('photo story cards open with Back while the heart only saves the story', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const firstCard = shelf.locator('[data-article-card]').first();
+    const id = (await firstCard.getAttribute('data-article-card'))!;
+    const title = (
+      await firstCard.locator('.shelf-card__title').innerText()
+    ).trim();
+    const heart = firstCard.locator(`[data-favorite-toggle="${id}"]`);
+
+    // T-NEW5: a save pops the heart once, never opens a story, and unsaving
+    // removes the pop and keeps the kid on Explore.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addStyleTag({
+      content: '.shelf-card__fav--pop { animation-duration: 5s !important; }',
+    });
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect(heart).toHaveClass(/shelf-card__fav--pop/);
+    const animations = await heart.evaluate((node) =>
+      node
+        .getAnimations()
+        .map((animation) => (animation as CSSAnimation).animationName),
+    );
+    expect(animations).toContain('heart-pop');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(shelf).toBeVisible();
+
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(heart).not.toHaveClass(/shelf-card__fav--pop/);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+
+    // The whole photo card opens the same story and Back returns to the card.
+    await firstCard.locator(`[data-article-open="${id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: title });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+    await expect(
+      shelf.locator(`[data-article-card="${id}"] [data-article-open="${id}"]`),
+    ).toBeVisible();
+  });
+
+  test('photo story cards fit at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(shelf.locator('[data-article-card]').first()).toBeVisible();
+    await page.evaluate(() => document.fonts?.ready);
+
+    const report = await shelf.evaluate((root) => {
+      const cards = Array.from(
+        root.querySelectorAll<HTMLElement>('[data-article-card]'),
+      );
+      const issues: string[] = [];
+      for (const card of cards) {
+        const box = card.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) continue;
+        const id = card.getAttribute('data-article-card') ?? '?';
+        if (box.width / box.height > 4 / 3 + 0.02) {
+          issues.push(`${id} ratio ${box.width / box.height}`);
+        }
+        if (box.left < -1 || box.right > window.innerWidth + 1) {
+          issues.push(`${id} outside viewport`);
+        }
+        for (const selector of [
+          '.shelf-card__badge',
+          '.shelf-card__title',
+          '.shelf-card__hook',
+        ]) {
+          const element = card.querySelector<HTMLElement>(selector);
+          if (!element) continue;
+          const rect = element.getBoundingClientRect();
+          if (
+            rect.left < box.left - 1 ||
+            rect.right > box.right + 1 ||
+            rect.top < box.top - 1 ||
+            rect.bottom > box.bottom + 1
+          ) {
+            issues.push(`${id} ${selector} outside card`);
+          }
+          if (
+            element.scrollWidth > element.clientWidth + 1 ||
+            element.scrollHeight > element.clientHeight + 1
+          ) {
+            issues.push(`${id} ${selector} clipped`);
+          }
+        }
+        const heart = card.querySelector<HTMLElement>('[data-favorite-toggle]');
+        const heartBox = heart?.getBoundingClientRect();
+        if (!heartBox) {
+          issues.push(`${id} heart missing`);
+        } else {
+          if (heartBox.width < 56 || heartBox.height < 56) {
+            issues.push(`${id} heart small`);
+          }
+          if (
+            heartBox.right > box.right + 1 ||
+            heartBox.top < box.top - 1 ||
+            heartBox.bottom > box.bottom + 1
+          ) {
+            issues.push(`${id} heart outside card`);
+          }
+        }
+      }
+      const first = cards[0]?.getBoundingClientRect();
+      const tabbar = root.ownerDocument
+        .querySelector('.tabbar')
+        ?.getBoundingClientRect();
+      return {
+        issues,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        firstTop: first?.top ?? 0,
+        tabbarTop: tabbar?.top ?? 0,
+      };
+    });
+    expect(report.issues).toEqual([]);
+    expect(report.overflow).toBeLessThanOrEqual(1);
+    expect(report.firstTop).toBeLessThan(report.tabbarTop);
+
+    // The yellow Read mark stays inside the card and clear of the heart.
+    await shelf.getByRole('searchbox').fill('Blue Whale');
+    const readCard = shelf.locator('[data-article-card="blue-whale"]');
+    await expect(readCard).toBeVisible();
+    await readCard.scrollIntoViewIfNeeded();
+    const stampFit = await readCard.evaluate((card) => {
+      const cardBox = card.getBoundingClientRect();
+      const stamp = card.querySelector<HTMLElement>('[data-read-stamp]');
+      const heart = card.querySelector<HTMLElement>('[data-favorite-toggle]');
+      const stampBox = stamp?.getBoundingClientRect();
+      const heartBox = heart?.getBoundingClientRect();
+      return {
+        stampInside:
+          Boolean(stampBox) &&
+          stampBox!.left >= cardBox.left - 1 &&
+          stampBox!.right <= cardBox.right + 1 &&
+          stampBox!.top >= cardBox.top - 1 &&
+          stampBox!.bottom <= cardBox.bottom + 1,
+        stampClearOfHeart:
+          Boolean(stampBox && heartBox) &&
+          stampBox!.right <= heartBox!.left + 1,
+      };
+    });
+    expect(stampFit).toEqual({ stampInside: true, stampClearOfHeart: true });
   });
 
   test('Explore uses one primary and one secondary style, no Try this card, and pinned Read story links', async ({
@@ -5557,32 +5738,47 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf.locator('[data-shelf-try-card]')).toHaveCount(0);
     await expect(shelf.locator('[data-days-old-open]')).toHaveCount(0);
 
-    // The Read story link sits at the bottom of every card.
+    // T-NEW5: story cards have no separate Read story link; the whole photo
+    // card is one button, with the text block aligned to the bottom.
     const firstCard = shelf.locator('[data-article-card]').first();
     const cardBox = (await firstCard.boundingBox())!;
-    const moreBox = (await firstCard.locator('.shelf-card__more').boundingBox())!;
-    const bottomGap = cardBox.y + cardBox.height - (moreBox.y + moreBox.height);
-    expect(bottomGap).toBeGreaterThanOrEqual(10);
-    expect(bottomGap).toBeLessThanOrEqual(20);
+    await expect(firstCard.locator('[class$="__more"]')).toHaveCount(0);
+    await expect(
+      firstCard.getByText(copy.explore.openStory, { exact: true }),
+    ).toHaveCount(0);
+    const openButton = firstCard.locator('[data-article-open]');
+    const openBox = (await openButton.boundingBox())!;
+    expect(Math.abs(openBox.x - cardBox.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(openBox.y - cardBox.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(openBox.width - cardBox.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(openBox.height - cardBox.height)).toBeLessThanOrEqual(1);
+    const textBox = (await firstCard.locator('.shelf-card__text').boundingBox())!;
+    const textGap = cardBox.y + cardBox.height - (textBox.y + textBox.height);
+    expect(textGap).toBeGreaterThanOrEqual(12);
+    expect(textGap).toBeLessThanOrEqual(24);
 
-    // On tablet cards share a row, so the pinned links line up too.
+    // On tablet cards share a row and their bottom text lines up too.
     if (testInfo.project.name === 'tablet') {
-      const rowLinks = await Promise.all(
+      const rowCards = await Promise.all(
         [0, 1].map(async (index) => {
           const card = shelf.locator('[data-article-card]').nth(index);
-          const cardBox = (await card.boundingBox())!;
-          const linkBox = (await card.locator('.shelf-card__more').boundingBox())!;
+          const box = (await card.boundingBox())!;
+          const text = (await card.locator('.shelf-card__text').boundingBox())!;
           return {
-            cardY: cardBox.y,
-            linkBottom: linkBox.y + linkBox.height,
+            cardY: box.y,
+            cardHeight: box.height,
+            textBottom: text.y + text.height,
           };
         }),
       );
       expect(
-        Math.abs(rowLinks[0].cardY - rowLinks[1].cardY),
+        Math.abs(rowCards[0].cardY - rowCards[1].cardY),
       ).toBeLessThanOrEqual(1);
       expect(
-        Math.abs(rowLinks[0].linkBottom - rowLinks[1].linkBottom),
+        Math.abs(rowCards[0].cardHeight - rowCards[1].cardHeight),
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(rowCards[0].textBottom - rowCards[1].textBottom),
       ).toBeLessThanOrEqual(1);
     }
 
@@ -9895,16 +10091,28 @@ test.describe('WonderBook progress model', () => {
     expect(copy.explore.readStamp).toBe('Read');
     await expect(stamp).toHaveCSS('font-size', '14px');
 
-    // Green stamp with AA contrast for its light text.
+    // T-NEW5: yellow stamp top-left with dark ink, and a check mark.
     const stampStyles = await stamp.evaluate((node) => {
       const style = getComputedStyle(node);
-      return { color: style.color, background: style.backgroundColor };
+      return {
+        color: style.color,
+        background: style.backgroundColor,
+        radius: parseFloat(style.borderTopLeftRadius),
+      };
     });
+    expect(
+      normalizeCssColor(stampStyles.background),
+    ).toBe(normalizeCssColor(await computedToken(page, '--accent-gold')));
+    expect(
+      normalizeCssColor(stampStyles.color),
+    ).toBe(normalizeCssColor(await computedToken(page, '--ink-on-gold')));
+    expect(stampStyles.radius).toBeGreaterThan(100);
     expect(
       contrastRatio(stampStyles.color, stampStyles.background),
     ).toBeGreaterThanOrEqual(4.5);
+    await expect(stamp.locator('svg')).toBeVisible();
 
-    // Stamp sits on the bottom-left of the photo; the heart stays top-right.
+    // Stamp sits on the top-left of the photo; the heart is top-right.
     const stampBox = await stamp.boundingBox();
     const photo = card.locator(`[data-article-photo="${article.id}"]`);
     const photoBox = await photo.boundingBox();
@@ -9915,13 +10123,19 @@ test.describe('WonderBook progress model', () => {
     expect(photoBox).not.toBeNull();
     expect(heartBox).not.toBeNull();
     expect(stampBox!.x).toBeGreaterThanOrEqual(photoBox!.x);
+    expect(stampBox!.y).toBeGreaterThanOrEqual(photoBox!.y);
     expect(stampBox!.x + stampBox!.width / 2).toBeLessThan(
       photoBox!.x + photoBox!.width / 2,
     );
+    expect(heartBox!.x + heartBox!.width / 2).toBeGreaterThan(
+      photoBox!.x + photoBox!.width / 2,
+    );
+    expect(stampBox!.y).toBeLessThan(photoBox!.y + 30);
+    expect(heartBox!.y).toBeLessThan(photoBox!.y + 30);
+    expect(stampBox!.x + stampBox!.width).toBeLessThanOrEqual(heartBox!.x);
     expect(stampBox!.y + stampBox!.height).toBeLessThanOrEqual(
       photoBox!.y + photoBox!.height + 1,
     );
-    expect(heartBox!.y + heartBox!.height / 2).toBeLessThan(stampBox!.y);
 
     // Full colour: no grey filter, fade or reorder.
     await expect(photo).toHaveCSS('opacity', '1');
@@ -13836,11 +14050,15 @@ test.describe('Shelf colors come from the shelf list', () => {
         .locator(`[data-article-card][data-category="${category}"]`)
         .first();
       await expect(card).toBeVisible();
-      const color = await card
-        .locator('.shelf-card__badge')
-        .evaluate((node) => getComputedStyle(node).color);
-      expect(normalizeCssColor(color), `${category} card badge`).toBe(
-        normalizeCssColor(SHELF_COLORS[category].lip),
+      const badge = await card.locator('.shelf-card__badge').evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { color: style.color, background: style.backgroundColor };
+      });
+      expect(normalizeCssColor(badge.background), `${category} card badge`).toBe(
+        normalizeCssColor(SHELF_COLORS[category].dark),
+      );
+      expect(normalizeCssColor(badge.color), `${category} card badge ink`).toBe(
+        normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
       );
     }
 
@@ -13855,11 +14073,17 @@ test.describe('Shelf colors come from the shelf list', () => {
     await expect(trail).toBeVisible();
     const trailCard = trail.locator('[data-trail-card]').first();
     const trailCategory = (await trailCard.getAttribute('data-category'))!;
-    const trailColor = await trailCard
+    const trailBadge = await trailCard
       .locator('.shelf-trail-card__badge')
-      .evaluate((node) => getComputedStyle(node).color);
-    expect(normalizeCssColor(trailColor), 'trail card badge').toBe(
-      normalizeCssColor(SHELF_COLORS[trailCategory].lip),
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { color: style.color, background: style.backgroundColor };
+      });
+    expect(normalizeCssColor(trailBadge.background), 'trail card badge').toBe(
+      normalizeCssColor(SHELF_COLORS[trailCategory].dark),
+    );
+    expect(normalizeCssColor(trailBadge.color), 'trail card badge ink').toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
     );
 
     // Reader eyebrow and Keep exploring badges keep their shelf colors.

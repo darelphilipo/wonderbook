@@ -151,7 +151,7 @@ export function ExploreControls({
       onClick={onToggleFavorites}
     >
       <Heart
-        weight={favoritesOnly ? 'fill' : 'duotone'}
+        weight={favoritesOnly ? 'fill' : 'bold'}
         aria-hidden="true"
         focusable="false"
       />
@@ -172,7 +172,7 @@ export function ExploreControls({
     >
       <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
         <Heart
-          weight={favoritesOnly ? 'fill' : 'duotone'}
+          weight={favoritesOnly ? 'fill' : 'bold'}
           focusable="false"
         />
       </span>

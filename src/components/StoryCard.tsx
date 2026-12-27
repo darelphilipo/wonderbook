@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArrowRight, CheckCircle } from '@phosphor-icons/react';
+import { Check } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import { articleThumbSrc, type StoryIndexEntry } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
@@ -30,8 +30,10 @@ type StoryCardProps = {
 };
 
 /**
- * T-PREP2: one story card shared by ExploreShelf and ExploreTrail. Every
- * class, data attribute, label and tab order matches the two old copies.
+ * T-NEW5: one photo story card shared by ExploreShelf and ExploreTrail.
+ * The real photo fills the card, the title and line sit in white on a dark
+ * fade, the heart is a 56px white circle top right and a read story shows a
+ * yellow Read mark top left. Every old class and data attribute stays.
  */
 export function StoryCard({
   article,
@@ -70,32 +72,31 @@ export function StoryCard({
             style={photoFocusStyle(article)}
             {...{ [dataNames.photo]: article.id }}
           />
+          <span className={`${prefix}__fade`} aria-hidden="true" />
           {read && (
             <span
               className="shelf-read-stamp"
               data-read-stamp={article.id}
               aria-hidden="true"
             >
-              <CheckCircle weight="fill" focusable="false" />
+              <Check weight="bold" focusable="false" />
               <span>{copy.explore.readStamp}</span>
             </span>
           )}
         </span>
-        <span className={`${prefix}__badge`}>
-          {copy.explore.categories[article.category]}
-        </span>
-        <span className={`${prefix}__title`}>{article.title}</span>
-        <span
-          className={lineClassName}
-          {...(dataNames.line
-            ? { [dataNames.line.name]: dataNames.line.value }
-            : {})}
-        >
-          {line}
-        </span>
-        <span className={`${prefix}__more`} aria-hidden="true">
-          {copy.explore.openStory}
-          <ArrowRight weight="bold" focusable="false" />
+        <span className={`${prefix}__text`}>
+          <span className={`${prefix}__badge`}>
+            {copy.explore.categories[article.category]}
+          </span>
+          <span className={`${prefix}__title`}>{article.title}</span>
+          <span
+            className={lineClassName}
+            {...(dataNames.line
+              ? { [dataNames.line.name]: dataNames.line.value }
+              : {})}
+          >
+            {line}
+          </span>
         </span>
         {read && (
           <span className="sr-only">{copy.explore.readStampSpoken}</span>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Heart } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 
@@ -11,8 +12,9 @@ type FavoriteButtonProps = {
 };
 
 /**
- * T-PREP2: the one story-card heart shared by ExploreShelf and ExploreTrail.
- * Same class, label, pressed state and tab position as before.
+ * T-PREP2 / T-NEW5: the one story-card heart shared by ExploreShelf and
+ * ExploreTrail. A white 56px circle top right on the photo card, with a small
+ * one-time pop when a story is saved.
  */
 export function FavoriteButton({
   articleId,
@@ -21,10 +23,11 @@ export function FavoriteButton({
   dataName,
   onToggle,
 }: FavoriteButtonProps) {
+  const [popping, setPopping] = useState(false);
   return (
     <button
       type="button"
-      className="wb-btn wb-btn--ghost shelf-card__fav"
+      className={`wb-btn wb-btn--ghost shelf-card__fav${popping ? ' shelf-card__fav--pop' : ''}`}
       {...{ [dataName]: articleId }}
       aria-pressed={saved}
       aria-label={
@@ -32,10 +35,14 @@ export function FavoriteButton({
           ? format(copy.explore.removeFavorite, { title })
           : format(copy.explore.saveFavorite, { title })
       }
-      onClick={onToggle}
+      onClick={() => {
+        setPopping(!saved);
+        onToggle();
+      }}
+      onAnimationEnd={() => setPopping(false)}
     >
       <Heart
-        weight={saved ? 'fill' : 'duotone'}
+        weight={saved ? 'fill' : 'bold'}
         aria-hidden="true"
         focusable="false"
       />

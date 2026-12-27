@@ -373,103 +373,233 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/* T-NEW5: one photo story card shared by Explore and Picked for you. The
+   real photo fills the card, text sits in white on a dark fade, the heart is
+   a 56px white circle top right and a read story gets a yellow Read pill top
+   left. A card is at least 4:3 (min-height 75% of its width) and grows when
+   Extra large text needs more room. */
+.shelf-card,
 .shelf-trail-card {
   position: relative;
   display: flex;
-  flex: 0 0 min(240px, 74vw);
   flex-direction: column;
-  border: 2px solid var(--border-card);
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
   border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
+  background: var(--brand-lip);
+  box-shadow: none;
+  container-type: inline-size;
+}
+
+.shelf-trail-card {
+  flex: 0 0 min(240px, 74vw);
   scroll-snap-align: start;
 }
 
+.shelf-card__open,
 .shelf-trail-card__open {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: flex-start;
+  gap: 4px;
   width: 100%;
-  min-height: var(--tap);
-  padding: 0 0 12px;
+  min-height: 75cqw;
+  padding: calc(var(--tap) + 22px) 18px 18px;
   border: 0;
   border-radius: inherit;
   background: transparent;
-  color: inherit;
+  color: var(--ink-on-jewel);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
 }
 
+.shelf-card__open:focus-visible,
 .shelf-trail-card__open:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: -3px;
 }
 
+.shelf-card__media,
 .shelf-trail-card__media {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
-  width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
-  background: var(--surface-sunk);
+  border-radius: inherit;
+  background: var(--brand-lip);
 }
 
+.shelf-card__photo,
 .shelf-trail-card__photo {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
 }
 
+.shelf-card__fade,
+.shelf-trail-card__fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 62%;
+  display: block;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--brand-lip) 96%, transparent) 0%,
+    color-mix(in srgb, var(--brand-lip) 94%, transparent) 40%,
+    color-mix(in srgb, var(--brand-lip) 86%, transparent) 62%,
+    color-mix(in srgb, var(--brand-lip) 55%, transparent) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.shelf-card__text,
+.shelf-trail-card__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.shelf-card__badge,
 .shelf-trail-card__badge {
   display: inline-block;
-  margin: 10px 14px 0;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: color-mix(in srgb, var(--cat-lip), var(--ink-on-jewel) var(--ink-lift));
+  background: var(--cat-dark);
+  color: var(--ink-on-jewel);
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.05em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
+.shelf-card__title,
 .shelf-trail-card__title {
-  margin: 6px 14px 0;
-  color: var(--ink-primary);
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
   font-size: var(--text-md);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+.shelf-card__hook,
+.shelf-trail-card__reason {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-size: var(--text-base);
+  line-height: 1.35;
 }
 
 .shelf-trail-card__reason {
-  margin: 8px 14px 0;
-  color: var(--ink-secondary);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.3;
 }
 
-.shelf-trail-card__more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 14px 0;
-  margin-top: auto;
-  padding-top: 8px;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
+.shelf-card__hook strong {
+  color: var(--ink-on-jewel);
   font-weight: 700;
 }
 
-.shelf-trail-card__more svg {
-  width: 16px;
-  height: 16px;
+/* Yellow Read mark top left, with a check and dark ink for AA contrast. */
+.shelf-read-stamp {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  color: var(--ink-on-gold);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: none;
+}
+
+.shelf-read-stamp svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: none;
+}
+
+/* T-NEW5: the heart is a white 56px circle top right and pops once on save. */
+.shelf-card__fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-on-jewel);
+  color: var(--brand-lip);
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
+}
+
+.shelf-card__fav svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.shelf-card__fav:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.shelf-card__fav[aria-pressed='true'] {
+  background: var(--ink-on-jewel);
+  color: var(--heart-fill);
+}
+
+.shelf-card__fav--pop {
+  animation: heart-pop var(--move) ease-out;
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-card__fav--pop {
+    animation: none;
+  }
 }
 
 /* T-POLISH17: at 360px tighten search padding so `Find a story` shows in full
@@ -508,8 +638,8 @@
   }
 }
 
-/* T-FIX14: phones keep each pick about 100px tall, as a photo thumb beside the
-   title and reason, so the first story card still peeks above the tab bar. */
+/* T-NEW5: phones keep each Picked for you card compact (4:3 at 176px) so
+   the whole pick row and the first story photo still fit the first screen. */
 @media (max-width: 599px) {
   .shelf-trail {
     gap: 6px;
@@ -521,78 +651,43 @@
   }
 
   .shelf-trail-card {
-    flex: 0 0 min(300px, 78vw);
-    flex-direction: row;
-    align-items: stretch;
+    flex: 0 0 min(176px, 50vw);
   }
 
   .shelf-trail-card__open {
-    display: grid;
-    flex: 1;
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    align-content: center;
-    align-items: center;
-    gap: 4px 10px;
-    min-width: 0;
-    padding: 8px;
+    gap: 0;
+    padding: 65px 10px 3px;
   }
 
-  .shelf-trail-card__media {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    width: 64px;
-    border-radius: var(--radius-thumb-inner);
-  }
-
-  .shelf-trail-card__photo {
-    width: 64px;
-    height: 64px;
-    aspect-ratio: auto;
-  }
-
-  /* Fit the Read stamp inside the 64px phone thumb; text stays 14px. */
-  .shelf-trail-card__media .shelf-read-stamp {
-    bottom: 4px;
-    left: 4px;
-    gap: 2px;
-    padding: 2px 5px;
-  }
-
-  .shelf-trail-card__media .shelf-read-stamp svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .shelf-trail-card__badge,
-  .shelf-trail-card__more {
+  .shelf-trail-card__badge {
     display: none;
   }
 
   .shelf-trail-card__title {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
     font-size: var(--text-base);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+    line-height: 1.05;
   }
 
   .shelf-trail-card__reason {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 0;
     font-size: var(--text-sm);
-    line-height: 1.25;
+    line-height: 1.05;
   }
 
-  /* The heart sits in the row instead of on top of the title. */
+  .shelf-trail-card__media .shelf-read-stamp {
+    top: 8px;
+    left: 8px;
+    gap: 2px;
+    padding: 2px 6px 2px 5px;
+  }
+
+  .shelf-trail-card__media .shelf-read-stamp svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+
   .shelf-trail-card .shelf-card__fav {
-    position: static;
-    flex: none;
-    align-self: center;
-    margin-right: 8px;
-    box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
+    top: 7px;
+    right: 8px;
   }
 }
 
@@ -797,195 +892,9 @@
   max-width: 360px;
 }
 
-.shelf-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
-}
-
-.shelf-card__open {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  width: 100%;
-  min-height: var(--tap);
-  padding: 0 0 14px;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  color: inherit;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.shelf-card__open:focus-visible {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: -3px;
-}
-
-/* Real field-guide plate at the top of every card; bundled, never fetched. */
-.shelf-card__media {
-  position: relative;
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
-  background: var(--surface-sunk);
-}
-
-/* T-POLISH11: a small green Read stamp on the photo corner; the card and its
-   photo stay in full colour so a favourite story never looks switched off. */
-.shelf-read-stamp {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 9px 3px 7px;
-  border-radius: var(--radius-pill);
-  background: var(--brand);
-  color: var(--ink-on-jewel);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.2;
-  box-shadow: 0 var(--edge-small) 0 var(--brand-lip);
-}
-
-.shelf-read-stamp svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-
-.shelf-card__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  transition: transform 260ms ease;
-}
-
-.shelf-card__open:active .shelf-card__photo {
-  transform: scale(1.02);
-}
-
-.shelf-card__badge {
-  display: inline-block;
-  margin: 12px 16px 0;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: color-mix(in srgb, var(--cat-lip), var(--ink-on-jewel) var(--ink-lift));
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.shelf-card__title {
-  margin: 6px 16px 0;
-  color: var(--ink-primary);
-  font-size: var(--text-md);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.shelf-card__hook {
-  margin: 4px 16px 0;
-  color: var(--ink-secondary);
-  font-size: var(--text-base);
-  line-height: 1.35;
-}
-
-.shelf-card__hook strong {
-  color: var(--ink-primary);
-  font-weight: 700;
-}
-
-/* Pin the Read story link to the bottom so cards in one row line up. */
-.shelf-card__more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 16px 0;
-  margin-top: auto;
-  padding-top: 8px;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.shelf-card__more svg {
-  width: 16px;
-  height: 16px;
-}
-
-.shelf-card__fav {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap);
-  height: var(--tap);
-  min-width: var(--tap);
-  min-height: var(--tap);
-  padding: 0;
-  border: 2px solid var(--ink-secondary);
-  border-radius: 50%;
-  /* Sits on top of a real photo, so give it a clear opaque button edge. */
-  background: var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    0 6px 14px rgba(16, 32, 63, 0.25);
-  color: var(--ink-secondary);
-  cursor: pointer;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 120ms ease;
-}
-
-.shelf-card__fav svg {
-  width: var(--icon-md);
-  height: var(--icon-md);
-}
-
-.shelf-card__fav:focus-visible {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: 2px;
-}
-
-.shelf-card__fav[aria-pressed='true'] {
-  border-color: var(--accent-gold-ink);
-  background: color-mix(in srgb, var(--accent-gold) 18%, var(--surface-card));
-  color: var(--accent-gold-ink);
-}
-
-
-/* T-POLISH17: phone shelf photos are 16:9 and the shelf gap is a little
-   tighter, so the whole first card fits above the bottom bar. Tablets keep
-   the 3:2 field-guide crop and 16px gap. */
 @media (max-width: 899px) {
   .shelf {
     gap: 12px;
-  }
-
-  .shelf-card__photo {
-    aspect-ratio: 16 / 9;
   }
 }
 

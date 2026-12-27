@@ -108,6 +108,8 @@
   /* Bright gold fill for primary buttons so dark ink clears 7:1 contrast. */
   --gold-btn-light: #ffc72e;
   --gold-btn-dark: #ffc72e;
+  /* Saved heart fill on the white card circle (T-NEW5). */
+  --heart-fill: #d3264b;
   /* Calmer brass for the header sound switch so it never outshines content. */
   --sound-brass-light: #b4c1ea;
   --sound-brass-dark: #98a9dc;

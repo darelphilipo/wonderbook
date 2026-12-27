@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
+import { articlePhotoFile } from '../src/content/explore';
 import { THEMES } from '../src/content/themes';
 import {
+  FULL_STORIES,
   copy,
   reloadSettled,
   seedKidMode,
@@ -62,8 +64,12 @@ type ContrastFailure = {
 const MIN_NORMAL_RATIO = 4.5;
 const MIN_LARGE_RATIO = 3;
 
-async function collectTextTargets(page: Page): Promise<Collected> {
-  return page.evaluate(() => {
+async function collectTextTargets(
+  page: Page,
+  scopeSelector = 'body',
+): Promise<Collected> {
+  return page.evaluate((scope) => {
+    const root = document.querySelector(scope) ?? document.body;
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA']);
@@ -202,7 +208,7 @@ async function collectTextTargets(page: Page): Promise<Collected> {
 
     const targets: TextTarget[] = [];
     const walker = document.createTreeWalker(
-      document.body,
+      root,
       NodeFilter.SHOW_TEXT,
     );
     let node = walker.nextNode();
@@ -238,11 +244,13 @@ async function collectTextTargets(page: Page): Promise<Collected> {
 
     // Empty search / form fields show placeholder text, which needs the same
     // real-pixel contrast check as regular text.
-    for (const field of Array.from(
-      document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-        'input[placeholder], textarea[placeholder]',
-      ),
-    )) {
+    for (const field of scope === 'body'
+      ? Array.from(
+          document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+            'input[placeholder], textarea[placeholder]',
+          ),
+        )
+      : []) {
       if (field.value || field.disabled || field.closest('[inert]')) continue;
       const placeholder = field.placeholder.trim();
       if (!placeholder) continue;
@@ -263,7 +271,7 @@ async function collectTextTargets(page: Page): Promise<Collected> {
     }
 
     return { targets, dpr: window.devicePixelRatio || 1 };
-  });
+  }, scopeSelector);
 }
 
 function parseColor(value: string): [number, number, number, number] | null {
@@ -323,9 +331,10 @@ function contrastRatio(
 async function checkVisibleTextContrast(
   page: Page,
   screen: string,
+  scopeSelector = 'body',
 ): Promise<{ checked: number; failures: ContrastFailure[] }> {
   await page.evaluate(() => document.fonts.ready);
-  const { targets, dpr } = await collectTextTargets(page);
+  const { targets, dpr } = await collectTextTargets(page, scopeSelector);
   expect(targets.length, `${screen} should have visible text`).toBeGreaterThan(
     0,
   );
@@ -416,9 +425,17 @@ async function expectThemeContrast(
   page: Page,
   theme: string,
   screen: string,
+  scopeSelector = 'body',
+  minChecked = 6,
 ): Promise<void> {
-  const { checked, failures } = await checkVisibleTextContrast(page, screen);
-  expect(checked, `${screen} checked too few text boxes`).toBeGreaterThan(5);
+  const { checked, failures } = await checkVisibleTextContrast(
+    page,
+    screen,
+    scopeSelector,
+  );
+  expect(checked, `${screen} checked too few text boxes`).toBeGreaterThanOrEqual(
+    minChecked,
+  );
   expect(
     failures,
     `${screen} low contrast text in ${theme}:\n${failures
@@ -575,6 +592,94 @@ test.describe('WonderBook themes (T10b)', () => {
   }) => {
     await checkMainScreenContrast(page, 'space');
   });
+
+  for (const look of ['day', 'space'] as const) {
+    test(`${look === 'day' ? 'Day' : 'Space'} photo story cards keep real-pixel contrast on light and dark photos`, async ({
+      page,
+    }) => {
+      // Three very light photos and three very dark photos, all real cards.
+      const photoIds = [
+        'bones-and-skeleton',
+        'batteries',
+        'printing-press',
+        'black-holes',
+        'jupiter-red-spot',
+        'voyager-1',
+      ];
+      const stories = photoIds.map((id) => {
+        const story = FULL_STORIES.find((article) => article.id === id);
+        expect(story, id).toBeTruthy();
+        return story!;
+      });
+      const lumas = await Promise.all(
+        stories.map(async (article) => {
+          const thumb = articlePhotoFile(article).replace(
+            /\.webp$/i,
+            '-thumb.webp',
+          );
+          const stats = await sharp(`public/media/articles/${thumb}`).stats();
+          return (
+            0.2126 * stats.channels[0].mean +
+            0.7152 * stats.channels[1].mean +
+            0.0722 * stats.channels[2].mean
+          );
+        }),
+      );
+      expect(lumas.filter((luma) => luma > 180)).toHaveLength(3);
+      expect(lumas.filter((luma) => luma < 60)).toHaveLength(3);
+
+      await seedSeenBadges(page);
+      await page.addInitScript((ids) => {
+        window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+      }, photoIds);
+      await page.goto('/');
+      if (look === 'space') {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+      } else {
+        await expect(page.locator('html')).not.toHaveAttribute(
+          'data-theme',
+          /.*/,
+        );
+      }
+
+      const theme = look === 'day' ? 'Day' : 'Space';
+      const shelf = page.locator('[data-explore-shelf]');
+      const search = shelf.getByRole('searchbox');
+      await expect(search).toBeVisible();
+      for (const article of stories) {
+        await search.fill(article.title);
+        const card = shelf.locator(`[data-article-card="${article.id}"]`);
+        await expect(card).toBeVisible();
+        await card.evaluate((node) =>
+          node.scrollIntoView({ block: 'center' }),
+        );
+        const { checked, failures } = await checkVisibleTextContrast(
+          page,
+          `${theme} card ${article.id}`,
+          `[data-article-card="${article.id}"]`,
+        );
+        expect(
+          checked,
+          `${theme} card ${article.id} checked too few text boxes`,
+        ).toBeGreaterThanOrEqual(3);
+        expect(
+          failures,
+          `${theme} card ${article.id} low contrast text:\n${failures
+            .map(
+              (failure) =>
+                `- "${failure.text}" ${failure.label} color ${failure.color} on ${failure.background} = ${failure.ratio}:1 (needs ${failure.required}:1)`,
+            )
+            .join('\n')}`,
+        ).toEqual([]);
+      }
+    });
+  }
 
   test('Pick a look switches the app at once, saves, and keeps Space after reload and text size change', async ({
     page,

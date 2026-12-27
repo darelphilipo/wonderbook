@@ -1028,8 +1028,11 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(regular.card!.bottom).toBeLessThanOrEqual(
       regular.tabbar!.top + 0.5,
     );
-    expect(regular.photoRatio).toBeGreaterThan(1.7);
-    expect(regular.photoRatio).toBeLessThan(1.86);
+    // T-NEW5: the real photo fills the card, the card is at least 4:3, and
+    // the first card still fits above the bottom bar at 390.
+    expect(regular.photoRatio).toBeLessThanOrEqual(4 / 3 + 0.02);
+    expect(Math.abs(regular.photo!.width - regular.card!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(regular.photo!.height - regular.card!.height)).toBeLessThanOrEqual(1);
 
     // Phone controls: Surprise me sits beside search; with no saved heart yet,
     // My favorites is the last chip after the topic shelves (T-KID1).
@@ -2223,8 +2226,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
 
-    const exploreStyles = await shelf
-      .locator('.hero-card__cta, .shelf-card__more, .shelf-trail-card__more')
+    const heroStyles = await shelf
+      .locator('.hero-card__cta')
       .evaluateAll((nodes) =>
         nodes.map((node) => {
           const style = getComputedStyle(node);
@@ -2235,18 +2238,23 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           };
         }),
       );
-    expect(exploreStyles.length).toBeGreaterThanOrEqual(3);
-    for (const style of exploreStyles) {
+    expect(heroStyles.length).toBeGreaterThanOrEqual(1);
+    for (const style of heroStyles) {
       expect(style.text).toBe(copy.explore.openStory);
       expect(style.transform).toBe('none');
     }
-    for (const selector of ['.shelf-card__more', '.shelf-trail-card__more']) {
-      const spacing = await shelf
-        .locator(selector)
-        .first()
-        .evaluate((node) => getComputedStyle(node).letterSpacing);
-      expect(spacing, selector).toBe('normal');
-    }
+    // T-NEW5: story cards no longer carry a Read story text link; the whole
+    // photo card is the open button.
+    await expect(
+      shelf.locator(
+        '[data-article-card] [class$="__more"], [data-trail-card] [class$="__more"]',
+      ),
+    ).toHaveCount(0);
+    const cardOpen = shelf
+      .locator('[data-article-card] [data-article-open]')
+      .first();
+    await expect(cardOpen.getByText(copy.explore.openStory)).toHaveCount(0);
+    expect(await cardOpen.getAttribute('aria-label')).toBeNull();
 
     await shelf.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog').last();
