@@ -1,0 +1,93 @@
+{
+  "habitat": "School buses, bikes, and walking routes around the world",
+  "chunk_headings": [
+    "Yellow school buses",
+    "If you were a kid in the Netherlands",
+    "Walking and biking buses"
+  ],
+  "body": "Many kids ride a school bus to school. In the United States and Canada, most school buses are yellow. Yellow is easy to see in early morning and late afternoon light. A school bus has red lights and a stop arm. The stop arm swings out to tell cars to stop. This keeps kids safe as they get on and off.\n\nIf you were a kid in the Netherlands, you would likely walk or bike to school. Most elementary school kids live close to school, so they walk. Kids who live farther away ride bikes. High school students usually ride bikes too.\n\nSome kids walk to school in a group called a walking bus. One grown-up leads at the front, and another follows at the back. Kids join at stops along the way. A bike bus is the same idea, but on bicycles. Around the world, kids get to school by bus, bike, van, and on foot.",
+  "scholarBody": "A school bus is a bus owned or hired by a school to carry students. In the United States and Canada, most are painted school bus yellow. This color was chosen in 1939 at a meeting led by Frank W. Cyr. That meeting set 44 standards for school buses, and yellow was chosen because it was easy to see in dawn and dusk light. School buses also have flashing warning lights, a stop arm that swings out, and crossing arms. Passing a stopped school bus is against the law in many places.\n\nIf you were a kid in the Netherlands, you would likely walk or bike to school. Nearly all elementary school kids go on foot because they live close to school, while students who live farther away travel by bike. Most high school students also ride bicycles. Some students with disabilities can get a taxi ride paid for by the city, and college students may receive a travel card for public transport.\n\nIn many countries, kids get to school in different ways. In Argentina, some children ride white and orange vans that pick up students from different schools. In Hong Kong, young children ride in smaller nanny vans with a bus mother who helps the driver, while in Finland kids who live more than 5 kilometers away may get a bus or taxi ride. In Japan, walking buses started no later than 1962. In a walking bus, two grown-ups walk with a group of children along a set route, with stops and pick-up times like a real bus. In Auckland, New Zealand, 230 walking buses carried more than 4,000 children in 2007. A bike bus is the same idea on bicycles.",
+  "facts": [
+    "In 1869, Massachusetts became the first state to add school transportation to public education.",
+    "In 1939, a meeting set 44 standards for school buses, including the yellow color.",
+    "Children in Finland who ride a school bus are limited to 80 kilometers per hour."
+  ],
+  "at_a_glance": [
+    {
+      "label": "School bus color",
+      "value": "Yellow in the United States and Canada"
+    },
+    {
+      "label": "First walking bus",
+      "value": "Japan, by 1962"
+    },
+    {
+      "label": "Auckland walking buses",
+      "value": "230 routes in 2007"
+    },
+    {
+      "label": "Largest walking bus",
+      "value": "1,905 people in 2012"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "School bus",
+      "meaning": "A school bus is a bus that carries kids to and from school."
+    },
+    {
+      "word": "Walking bus",
+      "meaning": "A walking bus is a group of kids who walk to school together with grown-ups."
+    },
+    {
+      "word": "Stop arm",
+      "meaning": "A stop arm is a sign that swings out from a bus to tell cars to stop."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Why are school buses in the United States and Canada yellow?",
+      "choices": [
+        "They are easy to see in dim light",
+        "Yellow is the cheapest paint",
+        "Yellow matches school colors"
+      ],
+      "answer": 0,
+      "because": "A 1939 meeting chose yellow and set 44 standards for school buses."
+    },
+    {
+      "prompt": "How do most high school students in the Netherlands get to school?",
+      "choices": [
+        "By school bus",
+        "By bike",
+        "By taxi"
+      ],
+      "answer": 1,
+      "because": "Dutch elementary kids usually walk, while older students ride bikes."
+    },
+    {
+      "prompt": "Where did the first walking bus start no later than 1962?",
+      "choices": [
+        "Canada",
+        "Finland",
+        "Japan"
+      ],
+      "answer": 2,
+      "because": "Walking buses later spread to Britain, New Zealand, and other countries."
+    }
+  ],
+  "size_it_up": "A full-size school bus can seat 66 to 90 kids, about three classrooms of students.",
+  "weird_but_true": "Near Bogotá, some kids ride a zip line across the Rio Negro to get to school.",
+  "more_photos": [
+    {
+      "file": "how-kids-get-to-school-2.webp",
+      "alt": "A white and yellow nanny van with a yellow stripe sits under green trees",
+      "caption": "A nanny van used to carry kids to school"
+    },
+    {
+      "file": "how-kids-get-to-school-3.webp",
+      "alt": "A black-and-white photo shows a horse beside an old wooden school wagon",
+      "caption": "An old horse-drawn school wagon"
+    }
+  ]
+}

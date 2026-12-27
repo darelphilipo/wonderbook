@@ -6186,5 +6186,71 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lunch_at_DC_Public_Schools_on_2012-10-09.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/games-kids-play.webp",
+    "article": "games-kids-play",
+    "title": "DeltaKite.JPG",
+    "author": "Jonathunder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DeltaKite.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/games-kids-play-2.webp",
+    "article": "games-kids-play",
+    "title": "Amarelinhacefet.jpg",
+    "author": "Andrevruas",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amarelinhacefet.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/games-kids-play-3.webp",
+    "article": "games-kids-play",
+    "title": "Lachender Drachen in Sternform.JPG",
+    "author": "( Claus Ableiter ) , Panoramafreiheit und mündlich eingeholte Erlaubnis des Konstrukteurs, der den Drachen auch steigen lies.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lachender_Drachen_in_Sternform.JPG",
+    "shot": "space",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-kids-get-to-school.webp",
+    "article": "how-kids-get-to-school",
+    "title": "Blue Bird TC2000RE.jpg",
+    "author": "Demis Gallisto",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Bird_TC2000RE.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-kids-get-to-school-2.webp",
+    "article": "how-kids-get-to-school",
+    "title": "NannyVan20060727-DSCN4031.jpg",
+    "author": "No machine-readable author provided. Tomchiukc assumed (based on copyright claims).",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NannyVan20060727-DSCN4031.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/how-kids-get-to-school-3.webp",
+    "article": "how-kids-get-to-school",
+    "title": "Country District School Wagon.jpg",
+    "author": "Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Country_District_School_Wagon.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

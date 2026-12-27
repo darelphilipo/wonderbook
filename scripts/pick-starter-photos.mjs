@@ -131,6 +131,8 @@ const PREFERRED_FILES = {
   'kids-life-ireland': 'Irish Beef Stew (34046928633).jpg',
   'homes-around-the-world': 'Jurty na stepie pomiędzy Ułan Bator a Karakorum 03.JPG',
   'school-lunches': 'Home made Bento.jpg',
+  'games-kids-play': 'DeltaKite.JPG',
+  'how-kids-get-to-school': 'Blue Bird TC2000RE.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -1122,6 +1124,30 @@ export const EXTRA_PICKS = {
       fileTitle: 'Igloo interior.JPG',
       alt: 'The curved snow walls of an igloo surround a round entrance glowing with blue light',
       caption: 'Inside an igloo made of snow blocks',
+    },
+  ],
+  'how-kids-get-to-school': [
+    {
+      fileTitle: 'NannyVan20060727-DSCN4031.jpg',
+      alt: 'A white and yellow nanny van with a yellow stripe sits under green trees',
+      caption: 'A nanny van used to carry kids to school',
+    },
+    {
+      fileTitle: 'Country District School Wagon.jpg',
+      alt: 'A black-and-white photo shows a horse beside an old wooden school wagon',
+      caption: 'An old horse-drawn school wagon',
+    },
+  ],
+  'games-kids-play': [
+    {
+      fileTitle: 'Amarelinhacefet.jpg',
+      alt: 'A hopscotch court made of pale mosaic stones is set into a stone pavement',
+      caption: 'A hopscotch court built into a walkway',
+    },
+    {
+      fileTitle: 'Lachender Drachen in Sternform.JPG',
+      alt: 'A teal star-shaped kite with a smiling face floats in a pale blue sky',
+      caption: 'A smiling star-shaped kite in the sky',
     },
   ],
   'school-lunches': [

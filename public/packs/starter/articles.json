@@ -22799,6 +22799,249 @@
           "caption": "A school lunch plate in Washington, D.C."
         }
       ]
+    },
+    {
+      "id": "games-kids-play",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Games Kids Play",
+      "hook": "How do kids play hopscotch, marbles, tag, and kites?",
+      "habitat": "Playgrounds, streets, and open fields around the world",
+      "chunk_headings": [
+        "Hopscotch on the ground",
+        "If you were a kid in India",
+        "Tag, kites, and marbles"
+      ],
+      "body": "Kids around the world play games with simple things. In hopscotch, they draw squares on the ground. Then they toss a small stone or coin into a square. They hop over the squares and pick it up. Some squares are single, so kids hop on one foot. Side-by-side squares are for two feet. If a player steps on a line, the turn ends.\n\nIf you were a kid in India, you might fly a kite on Makar Sankranti. Kites are flown for fun in many countries. Kids also call hopscotch Stapu or Kit Kit in India. They play it outside with friends.\n\nIn tag, one player chases the others and tries to touch them. The person who is touched becomes \"it\" for the next round. Kids play tag under many names, such as tig, chasey, or berek. Marbles are small balls of glass or clay. Kids roll them in games and collect them for their colors.",
+      "scholarBody": "Hopscotch is a playground game popular in many countries. Players toss a small marker, often called a piggy or lagger, into a court of numbered squares. The court can be scratched in dirt or drawn with chalk on pavement. Single squares must be hopped on one foot, while side-by-side squares are straddled. A player turns around at the home base and hops back to retrieve the marker. If a player steps on a line, misses a square, or loses balance, the turn ends. The first player to finish every numbered square wins. The earliest English records date to the late seventeenth century, under names such as scotch-hopper. In France the game is called marelle, and in Mexico it is called bebeleche.\n\nIf you were a kid in India, you might fly a kite on Makar Sankranti and play hopscotch outside. In Hindi-speaking areas the game is called Stapu or Kit Kit. Children hop on one foot and throw a marker into the right square. Tag is called running and catching, and some teams play kho-kho. Kites have spread into other Asian countries like India, Japan, and Korea.\n\nTag is played in many parts of the world under different names. In the United Kingdom it is called tig or it, while children in Poland call it berek. Freeze tag adds a simple rule: tagged players stay still until a teammate touches them. Marbles are small glass or clay toys used in games of the same name, and children often collect them for their colors. Kites are tethered flying objects that children fly for fun and competitions. They were created in China about 2,800 years ago, then spread to India, Japan, and Korea. Early kites used silk sails and bamboo frames. Modern kites often use nylon and carbon fiber.",
+      "facts": [
+        "Tag-like games were played at least as far back as the fourth century BC.",
+        "Marbles can be made from glass, clay, steel, plastic, or agate.",
+        "In Ghana, children call hopscotch tumatu."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Games",
+          "value": "Hopscotch, marbles, tag, kites"
+        },
+        {
+          "label": "Hopscotch court",
+          "value": "Chalk or scratched dirt"
+        },
+        {
+          "label": "Tag in India",
+          "value": "Running and catching"
+        },
+        {
+          "label": "First kites",
+          "value": "China"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Hopscotch",
+          "meaning": "Hopscotch is a game where players hop through numbered squares and pick up a marker."
+        },
+        {
+          "word": "Tag",
+          "meaning": "Tag is a game where one player chases and touches the others."
+        },
+        {
+          "word": "Marbles",
+          "meaning": "Marbles are small glass or clay balls used for games."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What do players toss into a hopscotch square?",
+          "choices": [
+            "A small stone",
+            "A long rope",
+            "A paper kite"
+          ],
+          "answer": 0,
+          "because": "Players often use a coin, bean bag, or small chain too."
+        },
+        {
+          "prompt": "How do players hop over side-by-side squares?",
+          "choices": [
+            "On one foot",
+            "With two feet",
+            "On their hands"
+          ],
+          "answer": 1,
+          "because": "Single squares use one foot, while paired squares let each foot land in one box."
+        },
+        {
+          "prompt": "Which country flies kites on Makar Sankranti?",
+          "choices": [
+            "Chile",
+            "India",
+            "Ireland"
+          ],
+          "answer": 1,
+          "because": "The kite spread from China to India, Japan, and Korea long ago."
+        }
+      ],
+      "size_it_up": "A common marble is about half an inch wide, narrower than a bottle cap.",
+      "weird_but_true": "The fastest hopscotch game in the record books took 1 minute and 2 seconds.",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-japan",
+        "kids-life-ghana",
+        "ancient-olympics"
+      ],
+      "tags": [
+        "colors",
+        "flight",
+        "inventions"
+      ],
+      "search_words": [
+        "hopscotch",
+        "marbles",
+        "tag",
+        "kite",
+        "kites",
+        "chase",
+        "playground",
+        "games"
+      ],
+      "more_photos": [
+        {
+          "file": "games-kids-play-2.webp",
+          "alt": "A hopscotch court made of pale mosaic stones is set into a stone pavement",
+          "caption": "A hopscotch court built into a walkway"
+        },
+        {
+          "file": "games-kids-play-3.webp",
+          "alt": "A teal star-shaped kite with a smiling face floats in a pale blue sky",
+          "caption": "A smiling star-shaped kite in the sky"
+        }
+      ],
+      "photoAlt": "A colorful woven delta kite shaped like a triangle flies against a clear blue sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "how-kids-get-to-school",
+      "category": "world",
+      "tier": "iconic",
+      "title": "How Kids Get to School",
+      "hook": "How do kids get to school around the world?",
+      "habitat": "School buses, bikes, and walking routes around the world",
+      "chunk_headings": [
+        "Yellow school buses",
+        "If you were a kid in the Netherlands",
+        "Walking and biking buses"
+      ],
+      "body": "Many kids ride a school bus to school. In the United States and Canada, most school buses are yellow. Yellow is easy to see in early morning and late afternoon light. A school bus has red lights and a stop arm. The stop arm swings out to tell cars to stop. This keeps kids safe as they get on and off.\n\nIf you were a kid in the Netherlands, you would likely walk or bike to school. Most elementary school kids live close to school, so they walk. Kids who live farther away ride bikes. High school students usually ride bikes too.\n\nSome kids walk to school in a group called a walking bus. One grown-up leads at the front, and another follows at the back. Kids join at stops along the way. A bike bus is the same idea, but on bicycles. Around the world, kids get to school by bus, bike, van, and on foot.",
+      "scholarBody": "A school bus is a bus owned or hired by a school to carry students. In the United States and Canada, most are painted school bus yellow. This color was chosen in 1939 at a meeting led by Frank W. Cyr. That meeting set 44 standards for school buses, and yellow was chosen because it was easy to see in dawn and dusk light. School buses also have flashing warning lights, a stop arm that swings out, and crossing arms. Passing a stopped school bus is against the law in many places.\n\nIf you were a kid in the Netherlands, you would likely walk or bike to school. Nearly all elementary school kids go on foot because they live close to school, while students who live farther away travel by bike. Most high school students also ride bicycles. Some students with disabilities can get a taxi ride paid for by the city, and college students may receive a travel card for public transport.\n\nIn many countries, kids get to school in different ways. In Argentina, some children ride white and orange vans that pick up students from different schools. In Hong Kong, young children ride in smaller nanny vans with a bus mother who helps the driver, while in Finland kids who live more than 5 kilometers away may get a bus or taxi ride. In Japan, walking buses started no later than 1962. In a walking bus, two grown-ups walk with a group of children along a set route, with stops and pick-up times like a real bus. In Auckland, New Zealand, 230 walking buses carried more than 4,000 children in 2007. A bike bus is the same idea on bicycles.",
+      "facts": [
+        "In 1869, Massachusetts became the first state to add school transportation to public education.",
+        "In 1939, a meeting set 44 standards for school buses, including the yellow color.",
+        "Children in Finland who ride a school bus are limited to 80 kilometers per hour."
+      ],
+      "at_a_glance": [
+        {
+          "label": "School bus color",
+          "value": "Yellow in the United States and Canada"
+        },
+        {
+          "label": "First walking bus",
+          "value": "Japan, by 1962"
+        },
+        {
+          "label": "Auckland walking buses",
+          "value": "230 routes in 2007"
+        },
+        {
+          "label": "Largest walking bus",
+          "value": "1,905 people in 2012"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "School bus",
+          "meaning": "A school bus is a bus that carries kids to and from school."
+        },
+        {
+          "word": "Walking bus",
+          "meaning": "A walking bus is a group of kids who walk to school together with grown-ups."
+        },
+        {
+          "word": "Stop arm",
+          "meaning": "A stop arm is a sign that swings out from a bus to tell cars to stop."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Why are school buses in the United States and Canada yellow?",
+          "choices": [
+            "They are easy to see in dim light",
+            "Yellow is the cheapest paint",
+            "Yellow matches school colors"
+          ],
+          "answer": 0,
+          "because": "A 1939 meeting chose yellow and set 44 standards for school buses."
+        },
+        {
+          "prompt": "How do most high school students in the Netherlands get to school?",
+          "choices": [
+            "By school bus",
+            "By bike",
+            "By taxi"
+          ],
+          "answer": 1,
+          "because": "Dutch elementary kids usually walk, while older students ride bikes."
+        },
+        {
+          "prompt": "Where did the first walking bus start no later than 1962?",
+          "choices": [
+            "Canada",
+            "Finland",
+            "Japan"
+          ],
+          "answer": 2,
+          "because": "Walking buses later spread to Britain, New Zealand, and other countries."
+        }
+      ],
+      "size_it_up": "A full-size school bus can seat 66 to 90 kids, about three classrooms of students.",
+      "weird_but_true": "Near Bogotá, some kids ride a zip line across the Rio Negro to get to school.",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-argentina",
+        "kids-life-new-zealand",
+        "kids-life-finland",
+        "bicycles"
+      ],
+      "tags": [
+        "cities",
+        "inventions",
+        "speed"
+      ],
+      "search_words": [
+        "school",
+        "bus",
+        "buses",
+        "walking",
+        "biking",
+        "commute",
+        "van",
+        "students"
+      ],
+      "more_photos": [
+        {
+          "file": "how-kids-get-to-school-2.webp",
+          "alt": "A white and yellow nanny van with a yellow stripe sits under green trees",
+          "caption": "A nanny van used to carry kids to school"
+        },
+        {
+          "file": "how-kids-get-to-school-3.webp",
+          "alt": "A black-and-white photo shows a horse beside an old wooden school wagon",
+          "caption": "An old horse-drawn school wagon"
+        }
+      ],
+      "photoAlt": "A yellow school bus is parked beside a white school building",
+      "photoFocus": "50% 50%"
     }
   ]
 }

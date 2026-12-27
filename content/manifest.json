@@ -5421,6 +5421,61 @@
         "farming",
         "cities"
       ]
+    },
+    {
+      "id": "games-kids-play",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Games Kids Play",
+      "en_wiki": "Hopscotch",
+      "simple_wiki": "Hopscotch",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "hopscotch court chalk",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-japan",
+        "kids-life-ghana",
+        "ancient-olympics"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe games kids play around the world from the cached sources: hopscotch courts and rules, marbles, tag and its many names, kites in India on Makar Sankranti and their history from China, and daily play for a kid in India.",
+      "tags": [
+        "colors",
+        "flight",
+        "inventions"
+      ]
+    },
+    {
+      "id": "how-kids-get-to-school",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "How Kids Get to School",
+      "en_wiki": "Student transport",
+      "simple_wiki": "School bus",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "school bus",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-argentina",
+        "kids-life-new-zealand",
+        "kids-life-finland",
+        "bicycles"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe how kids get to school around the world from the cached sources: yellow school buses and their safety features, walking buses and bike buses, kids walking or biking in the Netherlands, and school vans and buses in Finland, Hong Kong, Argentina, and New Zealand.",
+      "tags": [
+        "cities",
+        "inventions",
+        "speed"
+      ]
     }
   ],
   "planned_expansion_packs": [

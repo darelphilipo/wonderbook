@@ -5674,6 +5674,67 @@
         "korea",
         "meals"
       ]
+    },
+    {
+      "id": "games-kids-play",
+      "category": "world",
+      "tier": "iconic",
+      "title": "Games Kids Play",
+      "hook": "How do kids play hopscotch, marbles, tag, and kites?",
+      "related_ids": [
+        "kids-life-india",
+        "kids-life-japan",
+        "kids-life-ghana",
+        "ancient-olympics"
+      ],
+      "tags": [
+        "colors",
+        "flight",
+        "inventions"
+      ],
+      "search_words": [
+        "hopscotch",
+        "marbles",
+        "tag",
+        "kite",
+        "kites",
+        "chase",
+        "playground",
+        "games"
+      ],
+      "photoAlt": "A colorful woven delta kite shaped like a triangle flies against a clear blue sky",
+      "photoFocus": "50% 50%"
+    },
+    {
+      "id": "how-kids-get-to-school",
+      "category": "world",
+      "tier": "iconic",
+      "title": "How Kids Get to School",
+      "hook": "How do kids get to school around the world?",
+      "related_ids": [
+        "kids-life-japan",
+        "kids-life-argentina",
+        "kids-life-new-zealand",
+        "kids-life-finland",
+        "bicycles"
+      ],
+      "tags": [
+        "cities",
+        "inventions",
+        "speed"
+      ],
+      "search_words": [
+        "school",
+        "bus",
+        "buses",
+        "walking",
+        "biking",
+        "commute",
+        "van",
+        "students"
+      ],
+      "photoAlt": "A yellow school bus is parked beside a white school building",
+      "photoFocus": "50% 50%"
     }
   ]
 }
