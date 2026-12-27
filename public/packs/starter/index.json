@@ -4241,6 +4241,95 @@
         "dish",
         "antibiotic"
       ]
+    },
+    {
+      "id": "microwave-oven",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Microwave Oven",
+      "hook": "How does a microwave oven cook food so fast?",
+      "photoAlt": "A vintage chrome microwave oven has two round dials and a mesh door window",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "how-gps-works",
+        "x-rays",
+        "lightning"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "food",
+        "builders"
+      ],
+      "search_words": [
+        "microwave",
+        "microwave oven",
+        "radio wave",
+        "magnetron",
+        "popcorn",
+        "percy spencer",
+        "kitchen",
+        "heat"
+      ]
+    },
+    {
+      "id": "sticky-notes",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Sticky Notes",
+      "hook": "How does a weak glue make a tiny note stick?",
+      "photoAlt": "A wall mosaic made of colorful sticky notes shows two orange fish and pink flowers",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "penicillin",
+        "x-rays",
+        "how-memory-works"
+      ],
+      "tags": [
+        "inventions",
+        "writing",
+        "homes",
+        "colors"
+      ],
+      "search_words": [
+        "sticky note",
+        "sticky notes",
+        "post-it",
+        "post it",
+        "glue",
+        "bookmark",
+        "paper",
+        "office"
+      ]
+    },
+    {
+      "id": "silly-putty",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Silly Putty",
+      "hook": "Why can silly putty bounce, stretch and flow like a liquid?",
+      "photoAlt": "A smooth lump of shiny silver putty sits on a pale gray surface",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "sticky-notes",
+        "moon-footprints",
+        "quicksand"
+      ],
+      "tags": [
+        "inventions",
+        "colors",
+        "spacecraft"
+      ],
+      "search_words": [
+        "silly putty",
+        "putty",
+        "bouncy toy",
+        "silicone",
+        "rubber",
+        "egg",
+        "stretch",
+        "apollo"
+      ]
     }
   ]
 }

@@ -17080,6 +17080,355 @@
           "caption": "Penicillium mold growing on an orange"
         }
       ]
+    },
+    {
+      "id": "microwave-oven",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Microwave Oven",
+      "hook": "How does a microwave oven cook food so fast?",
+      "habitat": "Kitchens, cafeterias and restaurants around the world",
+      "photoAlt": "A vintage chrome microwave oven has two round dials and a mesh door window",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "What does it do?",
+        "How was it found?",
+        "How does it heat?"
+      ],
+      "body": "A microwave oven is a machine that heats and cooks food. It uses microwaves, a kind of radio wave. The waves make water molecules in the food twist. That twisting makes heat. So the food gets hot.\n\nAn engineer named Percy Spencer worked with radar at a company called Raytheon. One day in 1945, a chocolate bar in his pocket melted near a radar set. He tested popcorn and an egg. Then he built a metal box to trap the waves and cook food.\n\nInside the oven, a part called a magnetron makes the microwaves. A turntable spins the food so it heats more evenly. The waves go about 2.5 centimeters into the food. Metal can make sparks. Cooks use glass or plastic dishes instead.",
+      "scholarBody": "A microwave oven is an electric oven that cooks food with electromagnetic radiation called microwaves. Microwaves are radio waves with a frequency around 2.45 gigahertz. Water molecules in food have a slight electric charge at each end. The microwaves make these molecules turn back and forth very fast. That motion creates heat in a process called dielectric heating.\n\nPercy Spencer was an American engineer at Raytheon. In 1945, he noticed the effect while working near an active radar set. A candy bar in his pocket began to melt. Spencer tested popcorn. Then he tested an egg, which exploded. He trapped microwave energy inside a metal box to show that it could heat food. Raytheon filed a patent on October 8, 1945. The first commercial Radarange oven was sold in 1947. It stood almost 1.8 meters tall. In 1967, Amana introduced a smaller home model.\n\nA microwave oven makes its waves with a magnetron. This vacuum tube turns electric power into microwave energy. A short channel called a waveguide carries the waves into the metal cooking chamber. The chamber traps them inside. A turntable or a spinning stirrer moves the energy around so the food heats more evenly. Microwaves usually reach about 2.5 centimeters into food. The outer layer heats first. Then heat travels inward by conduction. Metal objects can reflect microwaves and cause sparks. Glass or plastic dishes are used instead. The oven door has a metal mesh that blocks microwaves but lets light through.",
+      "facts": [
+        "Raytheon sold its first microwave oven in 1947. It was almost 1.8 meters tall and weighed 340 kilograms.",
+        "The first small microwave oven for home kitchens was sold in 1967 for 495 dollars.",
+        "By 1997, more than 90 percent of American households owned a microwave oven."
+      ],
+      "at_a_glance": [
+        {
+          "label": "First sold",
+          "value": "1947"
+        },
+        {
+          "label": "First home model",
+          "value": "1967"
+        },
+        {
+          "label": "Typical cooking power",
+          "value": "600 to 1200 watts"
+        },
+        {
+          "label": "Microwave frequency",
+          "value": "2.45 gigahertz"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Microwave",
+          "meaning": "A microwave is a very short radio wave that can heat food."
+        },
+        {
+          "word": "Magnetron",
+          "meaning": "A magnetron is a vacuum tube inside a microwave oven that makes microwaves."
+        },
+        {
+          "word": "Molecule",
+          "meaning": "A molecule is a tiny group of atoms, and water is made of molecules that can twist."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What part inside a microwave oven makes the microwaves?",
+          "choices": [
+            "The magnetron tube",
+            "The glass turntable",
+            "The timer switch"
+          ],
+          "answer": 0,
+          "because": "The magnetron is a vacuum tube that works a bit like a radio transmitter."
+        },
+        {
+          "prompt": "Why did Percy Spencer realize food could be cooked by microwaves?",
+          "choices": [
+            "A metal box began to glow",
+            "A candy bar melted in his pocket",
+            "A turntable started to spin"
+          ],
+          "answer": 1,
+          "because": "He was working near an active radar set when a candy bar in his pocket began to melt."
+        },
+        {
+          "prompt": "Why does a microwave oven turn the food on a turntable?",
+          "choices": [
+            "To brown the top of food",
+            "To cool the magnetron down",
+            "To heat the food more evenly"
+          ],
+          "answer": 2,
+          "because": "The waves can be uneven inside the oven, so turning the food helps every side cook."
+        }
+      ],
+      "size_it_up": "Each water molecule in food can twist about 2.5 billion times every second.",
+      "weird_but_true": "Raytheon paid Percy Spencer just 2 dollars for his microwave oven invention.",
+      "related_ids": [
+        "how-gps-works",
+        "x-rays",
+        "lightning"
+      ],
+      "tags": [
+        "inventions",
+        "homes",
+        "food",
+        "builders"
+      ],
+      "search_words": [
+        "microwave",
+        "microwave oven",
+        "radio wave",
+        "magnetron",
+        "popcorn",
+        "percy spencer",
+        "kitchen",
+        "heat"
+      ],
+      "more_photos": [
+        {
+          "file": "microwave-oven-2.webp",
+          "alt": "Many old microwave ovens are stacked in rows against a wooden wall",
+          "caption": "Many microwave ovens gathered in one place"
+        },
+        {
+          "file": "microwave-oven-3.webp",
+          "alt": "A rainbow-colored DVD has a web of dark cracks across its shiny surface",
+          "caption": "A DVD's thin metal film cracked inside a microwave"
+        }
+      ]
+    },
+    {
+      "id": "sticky-notes",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Sticky Notes",
+      "hook": "How does a weak glue make a tiny note stick?",
+      "habitat": "Classrooms, offices, kitchens and art studios",
+      "photoAlt": "A wall mosaic made of colorful sticky notes shows two orange fish and pink flowers",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Weak glue on paper",
+        "Glue made by mistake",
+        "The notes take off"
+      ],
+      "body": "A sticky note is a small piece of paper with a strip of weak glue on the back. The glue lets the note stick to a page or a wall. It also lets you peel the note off and stick it again.\n\nIn 1968, a scientist named Spencer Silver worked at a company called Three M. He tried to make a strong glue, but he made a weak one instead. Nobody knew what to do with it. In 1974, his coworker Arthur Fry used the glue to hold a bookmark in his songbook at church.\n\nAt first, Three M called the notes Press 'n Peel and tested them in four cities in 1977. Sales were slow. A year later, the company gave free notes to offices in Boise, Idaho. More than 90 percent of the people who got them said they would buy them. Soon sticky notes were sold across the United States.",
+      "scholarBody": "A sticky note is a small sheet of paper with a strip of low-tack pressure-sensitive adhesive along one edge. Unlike strong glue, this adhesive forms a weak bond that can be pulled away and used again. The notes were invented at the American company 3M. Spencer Silver, a chemist there, was trying to make a strong adhesive for aircraft in 1968. Instead he created tiny acrylic spheres that stuck only where they touched a surface. The glue held papers together but allowed them to be pulled apart without tearing.\n\nFor years Silver looked for a use for his weak glue. In 1974, Arthur Fry, a chemical engineer at 3M, heard Silver speak about it. Fry sang in church, and his paper bookmarks kept falling out of his songbook. He put Silver's glue on a bookmark to hold it in place. The bookmark stayed put and peeled off without leaving a mark. Fry then used the glue on small pieces of paper. The first notes were canary yellow because that was the color of scrap paper in the lab next door.\n\n3M tested the product in four cities in 1977 under the name Press 'n Peel. The results were disappointing. A year later the company tried a new name, Post-it Note, and handed out free samples to offices in Boise, Idaho. More than 90 percent of people who received samples said they would buy the notes. Post-it notes launched across the United States in 1980, and in Canada and Europe in 1981. Today they come in many colors, shapes and sizes, including stronger Super Sticky kinds that hold on vertical surfaces. A typical note is 3 inches by 3 inches, and a typical pad holds 100 sheets.",
+      "facts": [
+        "Spencer Silver received a patent for his weak glue in 1972.",
+        "The first sticky notes were canary yellow because of scrap paper in the lab next door.",
+        "Arthur Fry patented the Post-it note in 1993."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Weak glue invented",
+          "value": "1968"
+        },
+        {
+          "label": "First tested",
+          "value": "1977"
+        },
+        {
+          "label": "Launched across the US",
+          "value": "1980"
+        },
+        {
+          "label": "Typical note size",
+          "value": "3 inches by 3 inches"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Adhesive",
+          "meaning": "An adhesive is a glue or sticky material that holds things together."
+        },
+        {
+          "word": "Canary yellow",
+          "meaning": "Canary yellow is a bright yellow color named after a small yellow bird."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What kind of glue did Spencer Silver make by accident?",
+          "choices": [
+            "A very strong glue",
+            "A weak reusable glue",
+            "A glue that needs heat"
+          ],
+          "answer": 1,
+          "because": "He wanted a strong glue for aircraft, but his glue held papers lightly and could be used again."
+        },
+        {
+          "prompt": "What did Arthur Fry first use the weak glue for?",
+          "choices": [
+            "To fix a broken cup",
+            "To stick a poster to a wall",
+            "To hold a bookmark in his songbook"
+          ],
+          "answer": 2,
+          "because": "His paper bookmarks kept falling out while he sang in church."
+        },
+        {
+          "prompt": "What happened when the company gave out free sticky notes in Boise?",
+          "choices": [
+            "Most people said they would buy them",
+            "People said the glue was too strong",
+            "Very few people tried them"
+          ],
+          "answer": 0,
+          "because": "The free samples went to offices during a campaign called the Boise Blitz."
+        }
+      ],
+      "size_it_up": "A typical sticky note is 3 inches by 3 inches.",
+      "weird_but_true": "People once covered a subway station wall with more than 50,000 sticky notes.",
+      "related_ids": [
+        "penicillin",
+        "x-rays",
+        "how-memory-works"
+      ],
+      "tags": [
+        "inventions",
+        "writing",
+        "homes",
+        "colors"
+      ],
+      "search_words": [
+        "sticky note",
+        "sticky notes",
+        "post-it",
+        "post it",
+        "glue",
+        "bookmark",
+        "paper",
+        "office"
+      ],
+      "more_photos": [
+        {
+          "file": "sticky-notes-2.webp",
+          "alt": "Green and pink sticky notes are spread across two white posters on a wall",
+          "caption": "Sticky notes help a group share ideas"
+        },
+        {
+          "file": "sticky-notes-3.webp",
+          "alt": "A black-and-white microscope image shows many tiny round beads and thin strands",
+          "caption": "The reusable glue on a sticky note seen up close"
+        }
+      ]
+    },
+    {
+      "id": "silly-putty",
+      "category": "machines",
+      "tier": "iconic",
+      "title": "Silly Putty",
+      "hook": "Why can silly putty bounce, stretch and flow like a liquid?",
+      "habitat": "Toy store shelves, classrooms, playrooms and space missions",
+      "photoAlt": "A smooth lump of shiny silver putty sits on a pale gray surface",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A bouncing accident",
+        "Stretch, bounce, flow",
+        "From toys to space"
+      ],
+      "body": "Silly Putty is a soft toy that bounces, stretches and flows. It was made by accident in 1943. During that time, rubber was hard to get. James Wright, a scientist at General Electric, mixed silicone oil with a special powder. He got a gooey, bouncy goo. It stretched farther than rubber.\n\nThe putty acts like a liquid and a solid. Pull it slowly and it spreads like thick honey. Hit it sharply and it snaps. Roll it into a ball and it bounces. Press it on a comic page and the loose ink lifts off. Then you can stretch the picture out.\n\nIn 1949, a toy store owner showed the putty to Peter Hodgson. He packed it into plastic eggs and sold it for 1 dollar. After a magazine story ran, he sold more than 250,000 eggs in three days. In 1968, Apollo 8 astronauts took it into lunar orbit to hold tools in place.",
+      "scholarBody": "Silly Putty is a toy made from a silicone polymer with unusual properties. It can bounce, stretch and flow like a liquid. The first putty was coral colored. It was made of silicone polymers, boric acid, silica and a little castor oil. Its main ingredient is a viscoelastic material that acts like a solid for a short time and like a thick liquid over a long time. This behavior is called viscoelasticity.\n\nWhen rubber became scarce, Japan controlled countries that grew rubber. The United States needed rubber for rafts, tires, boots and airplane parts, so scientists searched for a substitute. In 1943, James Wright was an inventor at General Electric in New Haven, Connecticut. He mixed boric acid with silicone oil. The result was a gooey, bouncy material. It stretched farther than rubber and did not grow mold. But it could not replace rubber in every job. Earl Warrick and Rob Roy McGregor at Dow Corning found a similar putty on their own.\n\nIn 1949, toy store owner Ruth Fallgatter showed the putty to Peter Hodgson. He packed 1 ounce pieces into plastic eggs and called it Silly Putty. At first it did not sell well. Then a New Yorker article about the toy came out. Hodgson sold more than 250,000 eggs in three days. In 1961, the toy went around the world. In 1968, Apollo 8 astronauts carried it into lunar orbit. They used it to hold tools in place where there is no gravity. Later, Binney and Smith, the maker of Crayola, bought the rights. Since 1950, more than 300 million eggs have been sold.",
+      "facts": [
+        "A piece of Silly Putty weighs 13 grams and comes in an egg-shaped plastic container.",
+        "Silly Putty production stopped for a time in 1951 when silicone was in short supply.",
+        "Silly Putty joined the National Toy Hall of Fame on May 28, 2001."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Invented",
+          "value": "1943"
+        },
+        {
+          "label": "First sold as a toy",
+          "value": "1949"
+        },
+        {
+          "label": "Flown to lunar orbit",
+          "value": "1968"
+        },
+        {
+          "label": "Original weight",
+          "value": "13 grams"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Silicone",
+          "meaning": "Silicone is a soft, rubbery material made by people."
+        },
+        {
+          "word": "Polymer",
+          "meaning": "A polymer is a long chain of tiny building blocks that makes up a plastic."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What did James Wright get when he mixed silicone oil with another chemical?",
+          "choices": [
+            "A strong rubber tire",
+            "A gooey, bouncy goo",
+            "Hard clear glass"
+          ],
+          "answer": 1,
+          "because": "He was trying to make a rubber substitute when rubber was in short supply."
+        },
+        {
+          "prompt": "What happens if you pull Silly Putty slowly?",
+          "choices": [
+            "It snaps in two",
+            "It stretches out slowly",
+            "It turns to stone"
+          ],
+          "answer": 1,
+          "because": "When you pull it slowly, the putty acts like a thick liquid."
+        },
+        {
+          "prompt": "Why did Apollo 8 astronauts bring Silly Putty on their trip?",
+          "choices": [
+            "To hold tools in place",
+            "To clean their space helmets",
+            "To bounce it on the Moon"
+          ],
+          "answer": 0,
+          "because": "In the spacecraft there is no gravity to keep tools from floating away."
+        }
+      ],
+      "size_it_up": "A standard piece of Silly Putty weighs 13 grams.",
+      "weird_but_true": "Scientists once used Silly Putty to help polish huge telescope mirrors.",
+      "related_ids": [
+        "sticky-notes",
+        "moon-footprints",
+        "quicksand"
+      ],
+      "tags": [
+        "inventions",
+        "colors",
+        "spacecraft"
+      ],
+      "search_words": [
+        "silly putty",
+        "putty",
+        "bouncy toy",
+        "silicone",
+        "rubber",
+        "egg",
+        "stretch",
+        "apollo"
+      ],
+      "more_photos": [
+        {
+          "file": "silly-putty-2.webp",
+          "alt": "A gray loop of putty stretches down through a hole in a glass table",
+          "caption": "Silly Putty slowly flows like a thick liquid"
+        }
+      ]
     }
   ]
 }

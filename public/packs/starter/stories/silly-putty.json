@@ -1,0 +1,84 @@
+{
+  "habitat": "Toy store shelves, classrooms, playrooms and space missions",
+  "chunk_headings": [
+    "A bouncing accident",
+    "Stretch, bounce, flow",
+    "From toys to space"
+  ],
+  "body": "Silly Putty is a soft toy that bounces, stretches and flows. It was made by accident in 1943. During that time, rubber was hard to get. James Wright, a scientist at General Electric, mixed silicone oil with a special powder. He got a gooey, bouncy goo. It stretched farther than rubber.\n\nThe putty acts like a liquid and a solid. Pull it slowly and it spreads like thick honey. Hit it sharply and it snaps. Roll it into a ball and it bounces. Press it on a comic page and the loose ink lifts off. Then you can stretch the picture out.\n\nIn 1949, a toy store owner showed the putty to Peter Hodgson. He packed it into plastic eggs and sold it for 1 dollar. After a magazine story ran, he sold more than 250,000 eggs in three days. In 1968, Apollo 8 astronauts took it into lunar orbit to hold tools in place.",
+  "scholarBody": "Silly Putty is a toy made from a silicone polymer with unusual properties. It can bounce, stretch and flow like a liquid. The first putty was coral colored. It was made of silicone polymers, boric acid, silica and a little castor oil. Its main ingredient is a viscoelastic material that acts like a solid for a short time and like a thick liquid over a long time. This behavior is called viscoelasticity.\n\nWhen rubber became scarce, Japan controlled countries that grew rubber. The United States needed rubber for rafts, tires, boots and airplane parts, so scientists searched for a substitute. In 1943, James Wright was an inventor at General Electric in New Haven, Connecticut. He mixed boric acid with silicone oil. The result was a gooey, bouncy material. It stretched farther than rubber and did not grow mold. But it could not replace rubber in every job. Earl Warrick and Rob Roy McGregor at Dow Corning found a similar putty on their own.\n\nIn 1949, toy store owner Ruth Fallgatter showed the putty to Peter Hodgson. He packed 1 ounce pieces into plastic eggs and called it Silly Putty. At first it did not sell well. Then a New Yorker article about the toy came out. Hodgson sold more than 250,000 eggs in three days. In 1961, the toy went around the world. In 1968, Apollo 8 astronauts carried it into lunar orbit. They used it to hold tools in place where there is no gravity. Later, Binney and Smith, the maker of Crayola, bought the rights. Since 1950, more than 300 million eggs have been sold.",
+  "facts": [
+    "A piece of Silly Putty weighs 13 grams and comes in an egg-shaped plastic container.",
+    "Silly Putty production stopped for a time in 1951 when silicone was in short supply.",
+    "Silly Putty joined the National Toy Hall of Fame on May 28, 2001."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Invented",
+      "value": "1943"
+    },
+    {
+      "label": "First sold as a toy",
+      "value": "1949"
+    },
+    {
+      "label": "Flown to lunar orbit",
+      "value": "1968"
+    },
+    {
+      "label": "Original weight",
+      "value": "13 grams"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Silicone",
+      "meaning": "Silicone is a soft, rubbery material made by people."
+    },
+    {
+      "word": "Polymer",
+      "meaning": "A polymer is a long chain of tiny building blocks that makes up a plastic."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What did James Wright get when he mixed silicone oil with another chemical?",
+      "choices": [
+        "A strong rubber tire",
+        "A gooey, bouncy goo",
+        "Hard clear glass"
+      ],
+      "answer": 1,
+      "because": "He was trying to make a rubber substitute when rubber was in short supply."
+    },
+    {
+      "prompt": "What happens if you pull Silly Putty slowly?",
+      "choices": [
+        "It snaps in two",
+        "It stretches out slowly",
+        "It turns to stone"
+      ],
+      "answer": 1,
+      "because": "When you pull it slowly, the putty acts like a thick liquid."
+    },
+    {
+      "prompt": "Why did Apollo 8 astronauts bring Silly Putty on their trip?",
+      "choices": [
+        "To hold tools in place",
+        "To clean their space helmets",
+        "To bounce it on the Moon"
+      ],
+      "answer": 0,
+      "because": "In the spacecraft there is no gravity to keep tools from floating away."
+    }
+  ],
+  "size_it_up": "A standard piece of Silly Putty weighs 13 grams.",
+  "weird_but_true": "Scientists once used Silly Putty to help polish huge telescope mirrors.",
+  "more_photos": [
+    {
+      "file": "silly-putty-2.webp",
+      "alt": "A gray loop of putty stretches down through a hole in a glass table",
+      "caption": "Silly Putty slowly flows like a thick liquid"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "habitat": "Classrooms, offices, kitchens and art studios",
+  "chunk_headings": [
+    "Weak glue on paper",
+    "Glue made by mistake",
+    "The notes take off"
+  ],
+  "body": "A sticky note is a small piece of paper with a strip of weak glue on the back. The glue lets the note stick to a page or a wall. It also lets you peel the note off and stick it again.\n\nIn 1968, a scientist named Spencer Silver worked at a company called Three M. He tried to make a strong glue, but he made a weak one instead. Nobody knew what to do with it. In 1974, his coworker Arthur Fry used the glue to hold a bookmark in his songbook at church.\n\nAt first, Three M called the notes Press 'n Peel and tested them in four cities in 1977. Sales were slow. A year later, the company gave free notes to offices in Boise, Idaho. More than 90 percent of the people who got them said they would buy them. Soon sticky notes were sold across the United States.",
+  "scholarBody": "A sticky note is a small sheet of paper with a strip of low-tack pressure-sensitive adhesive along one edge. Unlike strong glue, this adhesive forms a weak bond that can be pulled away and used again. The notes were invented at the American company 3M. Spencer Silver, a chemist there, was trying to make a strong adhesive for aircraft in 1968. Instead he created tiny acrylic spheres that stuck only where they touched a surface. The glue held papers together but allowed them to be pulled apart without tearing.\n\nFor years Silver looked for a use for his weak glue. In 1974, Arthur Fry, a chemical engineer at 3M, heard Silver speak about it. Fry sang in church, and his paper bookmarks kept falling out of his songbook. He put Silver's glue on a bookmark to hold it in place. The bookmark stayed put and peeled off without leaving a mark. Fry then used the glue on small pieces of paper. The first notes were canary yellow because that was the color of scrap paper in the lab next door.\n\n3M tested the product in four cities in 1977 under the name Press 'n Peel. The results were disappointing. A year later the company tried a new name, Post-it Note, and handed out free samples to offices in Boise, Idaho. More than 90 percent of people who received samples said they would buy the notes. Post-it notes launched across the United States in 1980, and in Canada and Europe in 1981. Today they come in many colors, shapes and sizes, including stronger Super Sticky kinds that hold on vertical surfaces. A typical note is 3 inches by 3 inches, and a typical pad holds 100 sheets.",
+  "facts": [
+    "Spencer Silver received a patent for his weak glue in 1972.",
+    "The first sticky notes were canary yellow because of scrap paper in the lab next door.",
+    "Arthur Fry patented the Post-it note in 1993."
+  ],
+  "at_a_glance": [
+    {
+      "label": "Weak glue invented",
+      "value": "1968"
+    },
+    {
+      "label": "First tested",
+      "value": "1977"
+    },
+    {
+      "label": "Launched across the US",
+      "value": "1980"
+    },
+    {
+      "label": "Typical note size",
+      "value": "3 inches by 3 inches"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Adhesive",
+      "meaning": "An adhesive is a glue or sticky material that holds things together."
+    },
+    {
+      "word": "Canary yellow",
+      "meaning": "Canary yellow is a bright yellow color named after a small yellow bird."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What kind of glue did Spencer Silver make by accident?",
+      "choices": [
+        "A very strong glue",
+        "A weak reusable glue",
+        "A glue that needs heat"
+      ],
+      "answer": 1,
+      "because": "He wanted a strong glue for aircraft, but his glue held papers lightly and could be used again."
+    },
+    {
+      "prompt": "What did Arthur Fry first use the weak glue for?",
+      "choices": [
+        "To fix a broken cup",
+        "To stick a poster to a wall",
+        "To hold a bookmark in his songbook"
+      ],
+      "answer": 2,
+      "because": "His paper bookmarks kept falling out while he sang in church."
+    },
+    {
+      "prompt": "What happened when the company gave out free sticky notes in Boise?",
+      "choices": [
+        "Most people said they would buy them",
+        "People said the glue was too strong",
+        "Very few people tried them"
+      ],
+      "answer": 0,
+      "because": "The free samples went to offices during a campaign called the Boise Blitz."
+    }
+  ],
+  "size_it_up": "A typical sticky note is 3 inches by 3 inches.",
+  "weird_but_true": "People once covered a subway station wall with more than 50,000 sticky notes.",
+  "more_photos": [
+    {
+      "file": "sticky-notes-2.webp",
+      "alt": "Green and pink sticky notes are spread across two white posters on a wall",
+      "caption": "Sticky notes help a group share ideas"
+    },
+    {
+      "file": "sticky-notes-3.webp",
+      "alt": "A black-and-white microscope image shows many tiny round beads and thin strands",
+      "caption": "The reusable glue on a sticky note seen up close"
+    }
+  ]
+}

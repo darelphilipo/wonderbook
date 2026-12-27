@@ -1,7 +1,7 @@
-# WonderBook Last Run Digest — Run #471
-- **Timestamp (UTC):** 2026-12-27T01:34:39.175Z
-- **Outcome:** `main` | **Duration:** 940s | **Exit:** 0
-- **Timeout:** no | **Rate Limited:** no | **Tokens:** 83 tokens
+# WonderBook Last Run Digest — Run #472
+- **Timestamp (UTC):** 2026-12-27T02:02:23.341Z
+- **Outcome:** `main` | **Duration:** 816s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** n/a
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
@@ -19,16 +19,16 @@ M .autopilot/state.json
  M public/packs/starter/search-explorer.json
  M public/packs/starter/search-scholar.json
  M scripts/pick-starter-photos.mjs
-?? public/media/articles/bicycles-2-thumb.webp
-?? public/media/articles/bicycles-2.webp
-?? public/media/articles/bicycles-3-thumb.webp
-?? public/media/articles/bicycles-3.webp
-?? public/media/articles/bicycles-thumb.webp
-?? public/media/articles/bicycles.webp
-?? public/media/articles/elevators-2-thumb.webp
-?? public/media/articles/elevators-2.webp
-?? public/media/articles/elevators-3-thumb.webp
-?? public/media/articles/elevators-3.webp
-?? public/media/articles/elevators-thumb.webp
-?? public/media/articles/elevators.webp
+?? public/media/articles/microwave-oven-2-thumb.webp
+?? public/media/articles/microwave-oven-2.webp
+?? public/media/articles/microwave-oven-3-thumb.webp
+?? public/media/articles/microwave-oven-3.webp
+?? public/media/articles/microwave-oven-thumb.webp
+?? public/media/articles/microwave-oven.webp
+?? public/media/articles/silly-putty-2-thumb.webp
+?? public/media/articles/silly-putty-2.webp
+?? public/media/articles/silly-putty-thumb.webp
+?? public/media/articles/silly-putty.webp
+?? public/media/articles/sticky-notes-2-thumb.webp
+?? public/media/articles/sticky-notes-2.webp
 ```

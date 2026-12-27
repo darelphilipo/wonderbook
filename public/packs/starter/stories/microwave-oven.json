@@ -1,0 +1,93 @@
+{
+  "habitat": "Kitchens, cafeterias and restaurants around the world",
+  "chunk_headings": [
+    "What does it do?",
+    "How was it found?",
+    "How does it heat?"
+  ],
+  "body": "A microwave oven is a machine that heats and cooks food. It uses microwaves, a kind of radio wave. The waves make water molecules in the food twist. That twisting makes heat. So the food gets hot.\n\nAn engineer named Percy Spencer worked with radar at a company called Raytheon. One day in 1945, a chocolate bar in his pocket melted near a radar set. He tested popcorn and an egg. Then he built a metal box to trap the waves and cook food.\n\nInside the oven, a part called a magnetron makes the microwaves. A turntable spins the food so it heats more evenly. The waves go about 2.5 centimeters into the food. Metal can make sparks. Cooks use glass or plastic dishes instead.",
+  "scholarBody": "A microwave oven is an electric oven that cooks food with electromagnetic radiation called microwaves. Microwaves are radio waves with a frequency around 2.45 gigahertz. Water molecules in food have a slight electric charge at each end. The microwaves make these molecules turn back and forth very fast. That motion creates heat in a process called dielectric heating.\n\nPercy Spencer was an American engineer at Raytheon. In 1945, he noticed the effect while working near an active radar set. A candy bar in his pocket began to melt. Spencer tested popcorn. Then he tested an egg, which exploded. He trapped microwave energy inside a metal box to show that it could heat food. Raytheon filed a patent on October 8, 1945. The first commercial Radarange oven was sold in 1947. It stood almost 1.8 meters tall. In 1967, Amana introduced a smaller home model.\n\nA microwave oven makes its waves with a magnetron. This vacuum tube turns electric power into microwave energy. A short channel called a waveguide carries the waves into the metal cooking chamber. The chamber traps them inside. A turntable or a spinning stirrer moves the energy around so the food heats more evenly. Microwaves usually reach about 2.5 centimeters into food. The outer layer heats first. Then heat travels inward by conduction. Metal objects can reflect microwaves and cause sparks. Glass or plastic dishes are used instead. The oven door has a metal mesh that blocks microwaves but lets light through.",
+  "facts": [
+    "Raytheon sold its first microwave oven in 1947. It was almost 1.8 meters tall and weighed 340 kilograms.",
+    "The first small microwave oven for home kitchens was sold in 1967 for 495 dollars.",
+    "By 1997, more than 90 percent of American households owned a microwave oven."
+  ],
+  "at_a_glance": [
+    {
+      "label": "First sold",
+      "value": "1947"
+    },
+    {
+      "label": "First home model",
+      "value": "1967"
+    },
+    {
+      "label": "Typical cooking power",
+      "value": "600 to 1200 watts"
+    },
+    {
+      "label": "Microwave frequency",
+      "value": "2.45 gigahertz"
+    }
+  ],
+  "word_to_know": [
+    {
+      "word": "Microwave",
+      "meaning": "A microwave is a very short radio wave that can heat food."
+    },
+    {
+      "word": "Magnetron",
+      "meaning": "A magnetron is a vacuum tube inside a microwave oven that makes microwaves."
+    },
+    {
+      "word": "Molecule",
+      "meaning": "A molecule is a tiny group of atoms, and water is made of molecules that can twist."
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "What part inside a microwave oven makes the microwaves?",
+      "choices": [
+        "The magnetron tube",
+        "The glass turntable",
+        "The timer switch"
+      ],
+      "answer": 0,
+      "because": "The magnetron is a vacuum tube that works a bit like a radio transmitter."
+    },
+    {
+      "prompt": "Why did Percy Spencer realize food could be cooked by microwaves?",
+      "choices": [
+        "A metal box began to glow",
+        "A candy bar melted in his pocket",
+        "A turntable started to spin"
+      ],
+      "answer": 1,
+      "because": "He was working near an active radar set when a candy bar in his pocket began to melt."
+    },
+    {
+      "prompt": "Why does a microwave oven turn the food on a turntable?",
+      "choices": [
+        "To brown the top of food",
+        "To cool the magnetron down",
+        "To heat the food more evenly"
+      ],
+      "answer": 2,
+      "because": "The waves can be uneven inside the oven, so turning the food helps every side cook."
+    }
+  ],
+  "size_it_up": "Each water molecule in food can twist about 2.5 billion times every second.",
+  "weird_but_true": "Raytheon paid Percy Spencer just 2 dollars for his microwave oven invention.",
+  "more_photos": [
+    {
+      "file": "microwave-oven-2.webp",
+      "alt": "Many old microwave ovens are stacked in rows against a wooden wall",
+      "caption": "Many microwave ovens gathered in one place"
+    },
+    {
+      "file": "microwave-oven-3.webp",
+      "alt": "A rainbow-colored DVD has a web of dark cracks across its shiny surface",
+      "caption": "A DVD's thin metal film cracked inside a microwave"
+    }
+  ]
+}

@@ -4124,6 +4124,86 @@
         "tiny-wonders",
         "super-powers"
       ]
+    },
+    {
+      "id": "microwave-oven",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Microwave Oven",
+      "en_wiki": "Microwave oven",
+      "simple_wiki": "Microwave oven",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "microwave oven",
+      "has_existing_photo": false,
+      "related_ids": [
+        "how-gps-works",
+        "x-rays",
+        "lightning"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how microwaves heat water molecules, how Percy Spencer discovered the heating effect, how a magnetron and turntable work, and how microwave ovens made cooking faster at home. No radiation scares or burn close-ups.",
+      "tags": [
+        "inventions",
+        "homes",
+        "food",
+        "builders"
+      ]
+    },
+    {
+      "id": "sticky-notes",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Sticky Notes",
+      "en_wiki": "Post-it note",
+      "simple_wiki": "Post-it note",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "sticky notes colorful",
+      "has_existing_photo": false,
+      "related_ids": [
+        "penicillin",
+        "x-rays",
+        "how-memory-works"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on how a weak reusable glue was made by accident, how Arthur Fry used it for bookmarks, and how sticky notes became a tool for school, offices and art. No trademark lawsuits or protest politics.",
+      "tags": [
+        "inventions",
+        "writing",
+        "homes",
+        "colors"
+      ]
+    },
+    {
+      "id": "silly-putty",
+      "category": "machines",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "Silly Putty",
+      "en_wiki": "Silly Putty",
+      "simple_wiki": "Silly Putty",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "silly putty",
+      "has_existing_photo": false,
+      "related_ids": [
+        "sticky-notes",
+        "moon-footprints",
+        "quicksand"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Focus on the accidental invention during World War II rubber research, its strange bouncy and slow-flowing properties, its egg-shaped package, and how children and astronauts used it. No patent disputes or brand lawsuits.",
+      "tags": [
+        "inventions",
+        "colors",
+        "spacecraft"
+      ]
     }
   ],
   "planned_expansion_packs": [

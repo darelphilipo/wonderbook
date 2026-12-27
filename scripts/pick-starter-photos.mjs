@@ -159,6 +159,9 @@ const PREFERRED_FILES = {
   bicycles: 'Loaded touring bicycle.JPG',
   'x-rays': 'X-RayOfNeedlefish-1.jpg',
   penicillin: 'Il Penicillium in piastra.jpg',
+  'microwave-oven': '1971rr4.jpg',
+  'sticky-notes': 'Postitmosiac.jpg',
+  'silly-putty': 'Big dsc05433.jpg',
 };
 
 /** Extra Commons searches for topics whose generic query returns drawings only. */
@@ -2430,6 +2433,37 @@ export const EXTRA_PICKS = {
       fileTitle: 'Reflection on the Salar de Uyuni, bolivia.jpg',
       alt: 'A white off-road car stands on a mirror-like salt flat under a pastel sky',
       caption: 'A car reflects on the flooded salt flat at sunset',
+    },
+  ],
+  'microwave-oven': [
+    {
+      fileTitle: 'Wall of microwaves.JPG',
+      alt: 'Many old microwave ovens are stacked in rows against a wooden wall',
+      caption: 'Many microwave ovens gathered in one place',
+    },
+    {
+      fileTitle: 'RainbowDVD.jpg',
+      alt: 'A rainbow-colored DVD has a web of dark cracks across its shiny surface',
+      caption: "A DVD's thin metal film cracked inside a microwave",
+    },
+  ],
+  'sticky-notes': [
+    {
+      fileTitle: 'Post-it note adhesive.jpg',
+      alt: 'A black-and-white microscope image shows many tiny round beads and thin strands',
+      caption: 'The reusable glue on a sticky note seen up close',
+    },
+    {
+      fileTitle: 'Structured Data on Commons data modelling session at the Wikimania 2019 Hackathon - post it notes 02.jpg',
+      alt: 'Green and pink sticky notes are spread across two white posters on a wall',
+      caption: 'Sticky notes help a group share ideas',
+    },
+  ],
+  'silly-putty': [
+    {
+      fileTitle: 'Silly putty dripping.jpg',
+      alt: 'A gray loop of putty stretches down through a hole in a glass table',
+      caption: 'Silly Putty slowly flows like a thick liquid',
     },
   ],
 };

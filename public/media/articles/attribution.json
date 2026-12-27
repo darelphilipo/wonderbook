@@ -4635,5 +4635,93 @@
     "source": "https://commons.wikimedia.org/wiki/File:Penicillium_20200526a.jpg",
     "shot": "object",
     "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/microwave-oven.webp",
+    "article": "microwave-oven",
+    "title": "1971rr4.jpg",
+    "author": "Pamperchu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1971rr4.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/microwave-oven-2.webp",
+    "article": "microwave-oven",
+    "title": "Wall of microwaves.JPG",
+    "author": "Daniel Christensen ( talk )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wall_of_microwaves.JPG",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/microwave-oven-3.webp",
+    "article": "microwave-oven",
+    "title": "RainbowDVD.jpg",
+    "author": "en:User:PiccoloNamek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:RainbowDVD.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sticky-notes.webp",
+    "article": "sticky-notes",
+    "title": "Postitmosiac.jpg",
+    "author": "Russell Elbert",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Postitmosiac.jpg",
+    "shot": "alive",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sticky-notes-2.webp",
+    "article": "sticky-notes",
+    "title": "Structured Data on Commons data modelling session at the Wikimania 2019 Hackathon - post it notes 02.jpg",
+    "author": "Sandra Fauconnier",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Structured_Data_on_Commons_data_modelling_session_at_the_Wikimania_2019_Hackathon_-_post_it_notes_02.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/sticky-notes-3.webp",
+    "article": "sticky-notes",
+    "title": "Post-it note adhesive.jpg",
+    "author": "Margalob",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Post-it_note_adhesive.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/silly-putty.webp",
+    "article": "silly-putty",
+    "title": "Big dsc05433.jpg",
+    "author": "plastelina.sk",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_dsc05433.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/silly-putty-2.webp",
+    "article": "silly-putty",
+    "title": "Silly putty dripping.jpg",
+    "author": "Glitch010101",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Silly_putty_dripping.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   }
 ]
