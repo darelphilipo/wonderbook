@@ -5493,5 +5493,104 @@
     "source": "https://commons.wikimedia.org/wiki/File:Date_Squares.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-norway.webp",
+    "article": "kids-life-norway",
+    "title": "Får i kål.jpg",
+    "author": "Jarvin",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:F%C3%A5r_i_k%C3%A5l.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-norway-2.webp",
+    "article": "kids-life-norway",
+    "title": "Krumkaker.JPG",
+    "author": "Jonathunder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Krumkaker.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-norway-3.webp",
+    "article": "kids-life-norway",
+    "title": "Bryggen (6-2007).jpg",
+    "author": "Frédéric de Goldschmidt www.frederic.net",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Bryggen_(6-2007).jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-mongolia.webp",
+    "article": "kids-life-mongolia",
+    "title": "Buuz.jpg",
+    "author": "Mizu_Basyo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buuz.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-mongolia-2.webp",
+    "article": "kids-life-mongolia",
+    "title": "Mongolian Cuisine 02.JPG",
+    "author": "Brücke-Osteuropa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Mongolian_Cuisine_02.JPG",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-mongolia-3.webp",
+    "article": "kids-life-mongolia",
+    "title": "Amarbayasgalant monastery temple 01.JPG",
+    "author": "Bogomolov.PL",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Amarbayasgalant_monastery_temple_01.JPG",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-morocco.webp",
+    "article": "kids-life-morocco",
+    "title": "Moroccan tajine with meat.jpg",
+    "author": "Marco Almbauer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_tajine_with_meat.jpg",
+    "shot": "object",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-morocco-2.webp",
+    "article": "kids-life-morocco",
+    "title": "Moroccan mint tea on a traditional tray.jpg",
+    "author": "Munfarid1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_mint_tea_on_a_traditional_tray.jpg",
+    "shot": "object",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+  },
+  {
+    "file": "public/media/articles/kids-life-morocco-3.webp",
+    "article": "kids-life-morocco",
+    "title": "Place-el-haouta-fountain-chefchaouen-morocco.jpg",
+    "author": "Badr Rachadi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Place-el-haouta-fountain-chefchaouen-morocco.jpg",
+    "shot": "place",
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   }
 ]

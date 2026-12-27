@@ -5042,6 +5042,99 @@
         "english",
         "inuit"
       ]
+    },
+    {
+      "id": "kids-life-norway",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Norway",
+      "hook": "How do kids in Norway learn, eat and play?",
+      "photoAlt": "A white plate holds potatoes, cabbage and braised mutton in golden broth",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-iceland",
+        "northern-lights",
+        "viking-longships",
+        "glaciers"
+      ],
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "cities",
+        "homes"
+      ],
+      "search_words": [
+        "norway",
+        "oslo",
+        "fjord",
+        "sandwich",
+        "matpakke",
+        "skiing",
+        "bergen",
+        "northern lights"
+      ]
+    },
+    {
+      "id": "kids-life-mongolia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Mongolia",
+      "hook": "How do kids in Mongolia learn, eat and play?",
+      "photoAlt": "A round bamboo steamer holds white steamed dumplings on a red table",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-norway",
+        "great-wall",
+        "giant-pandas",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "homes",
+        "clothes",
+        "weather"
+      ],
+      "search_words": [
+        "mongolia",
+        "ulaanbaatar",
+        "ger",
+        "yurt",
+        "steppe",
+        "buuz",
+        "naadam",
+        "gobi"
+      ]
+    },
+    {
+      "id": "kids-life-morocco",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Morocco",
+      "hook": "How do kids in Morocco learn, eat and play?",
+      "photoAlt": "A brown clay tagine holds meat with dark prunes, almonds and sesame seeds",
+      "photoFocus": "50% 50%",
+      "related_ids": [
+        "kids-life-egypt",
+        "kids-life-norway",
+        "kids-life-mongolia",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "clothes",
+        "homes"
+      ],
+      "search_words": [
+        "morocco",
+        "rabat",
+        "casablanca",
+        "couscous",
+        "tajine",
+        "atay",
+        "berber",
+        "jellaba"
+      ]
     }
   ]
 }

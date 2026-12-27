@@ -4845,6 +4845,90 @@
         "cities",
         "weather"
       ]
+    },
+    {
+      "id": "kids-life-norway",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Norway",
+      "en_wiki": "Culture of Norway",
+      "simple_wiki": "Norway",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Norwegian food festival Norway",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-iceland",
+        "northern-lights",
+        "viking-longships",
+        "glaciers"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Norway from the cached sources: fjords and coast, free school from 6 to 16, Bokmål and Nynorsk, smørbrød and matpakke, fish and cabbage stew, skiing, Constitution Day and midsummer bonfires.",
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "cities",
+        "homes"
+      ]
+    },
+    {
+      "id": "kids-life-mongolia",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Mongolia",
+      "en_wiki": "Culture of Mongolia",
+      "simple_wiki": "Mongolia",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Mongolian food festival Mongolia",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-norway",
+        "great-wall",
+        "giant-pandas",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Mongolia from the cached sources: steppe and gers, nomadic families, school from age 6, Mongolian language, buuz dumplings and dairy foods, Naadam sports and Tsagaan Sar.",
+      "tags": [
+        "food",
+        "homes",
+        "clothes",
+        "weather"
+      ]
+    },
+    {
+      "id": "kids-life-morocco",
+      "category": "world",
+      "pack": "starter",
+      "tier": "iconic",
+      "title": "A Kid's Life in Morocco",
+      "en_wiki": "Culture of Morocco",
+      "simple_wiki": "Morocco",
+      "media_priority": [
+        "wikimedia"
+      ],
+      "media_query": "Moroccan food festival Morocco",
+      "has_existing_photo": false,
+      "related_ids": [
+        "kids-life-egypt",
+        "kids-life-norway",
+        "kids-life-mongolia",
+        "sahara-desert"
+      ],
+      "sound_lab_candidate": false,
+      "safe_angle": "Describe today's daily life in Morocco from the cached sources: coast and mountains, school to age 13, Arabic and Berber, couscous and tajine, mint tea, jellaba, Ramadan, Eid and Yennayer.",
+      "tags": [
+        "food",
+        "cities",
+        "clothes",
+        "homes"
+      ]
     }
   ],
   "planned_expansion_packs": [

@@ -112,6 +112,9 @@ const PREFERRED_FILES = {
   'kids-life-mexico': '001 Tacos de carnitas, carne asada y al pastor.jpg',
   'kids-life-china': 'Baozi Chengdu.JPG',
   'kids-life-canada': 'MapleSyrupProduction.jpg',
+  'kids-life-norway': 'Får i kål.jpg',
+  'kids-life-mongolia': 'Buuz.jpg',
+  'kids-life-morocco': 'Moroccan tajine with meat.jpg',
   'sneezes': 'Sneeze.JPG',
   'beating-heart': 'Dresden, Deutsches Hygiene-Museum, anatomisches Modell, Herz.jpg',
   'your-brain': 'Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg',
@@ -2735,6 +2738,42 @@ export const EXTRA_PICKS = {
       fileTitle: 'Chinese New Year Lion Dance.jpg',
       alt: 'A colorful lion dance costume with bright red and gold details fills the frame',
       caption: 'A bright lion dance costume',
+    },
+  ],
+  'kids-life-morocco': [
+    {
+      fileTitle: 'Moroccan mint tea on a traditional tray.jpg',
+      alt: 'A silver teapot pours amber mint tea into a patterned glass on a silver tray',
+      caption: 'Mint tea served on a silver tray',
+    },
+    {
+      fileTitle: 'Place-el-haouta-fountain-chefchaouen-morocco.jpg',
+      alt: 'A white and bright blue fountain stands in a sunny stone square with blue houses and green mountains behind',
+      caption: 'Place El Haouta in Chefchaouen',
+    },
+  ],
+  'kids-life-mongolia': [
+    {
+      fileTitle: 'Mongolian Cuisine 02.JPG',
+      alt: 'A white plate holds steamed dumplings beside two golden fried meat pastries',
+      caption: 'Buuz dumplings and fried khuushuur pastries',
+    },
+    {
+      fileTitle: 'Amarbayasgalant monastery temple 01.JPG',
+      alt: 'A colorful wooden temple with a red roof stands on a grassy hill under a bright sky',
+      caption: 'Amarbayasgalant monastery temple',
+    },
+  ],
+  'kids-life-norway': [
+    {
+      fileTitle: 'Krumkaker.JPG',
+      alt: 'Golden rolled cookies dusted with powdered sugar rest on a wooden board',
+      caption: 'Krumkaker rolled cookies with powdered sugar',
+    },
+    {
+      fileTitle: 'Bryggen (6-2007).jpg',
+      alt: 'Colorful wooden wharf buildings stand behind boats in a harbor under a blue sky',
+      caption: 'Bryggen wharf in Bergen',
     },
   ],
   'kids-life-canada': [

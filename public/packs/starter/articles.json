@@ -20264,6 +20264,372 @@
           "caption": "Sweet date square bars"
         }
       ]
+    },
+    {
+      "id": "kids-life-norway",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Norway",
+      "hook": "How do kids in Norway learn, eat and play?",
+      "habitat": "Fjords, mountains, forests and sea in Norway",
+      "photoAlt": "A white plate holds potatoes, cabbage and braised mutton in golden broth",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "A land of fjords",
+        "If you were a kid in Norway",
+        "Food and outdoor fun"
+      ],
+      "body": "Norway is a long country in the north of Europe. It is the western part of the Scandinavian peninsula. The sea meets its coast in deep, narrow fjords. The capital city is Oslo. About 5 million people live in Norway.\n\nIf you were a kid in Norway, you would start school at age 6. Most kids go to a free local school until age 16. The school year starts in mid-August and ends in late June. Kids learn math, English, science, music and art.\n\nFamilies eat open sandwiches called smørbrød. Many kids bring a matpakke lunch to school. At home, families enjoy fish, potatoes and cabbage stew. Many Norwegians love the outdoors. They hike in the forests and ski in the snow.",
+      "scholarBody": "Norway is a country in northern Europe. It forms the western part of the Scandinavian peninsula. The North Sea and the Atlantic Ocean lie to the west. Sweden, Finland and Russia border it to the east. Its coast is famous for fjords, deep and narrow strips of sea between steep cliffs. About 5 million people live in Norway. The capital is Oslo. Bergen and Trondheim are other large cities. The country is known for its wooden buildings, such as Bryggen, a row of narrow wooden wharf buildings in Bergen. The Urnes Stave Church is on the UNESCO World Heritage List.\n\nChildren in Norway must go to school from age 6 to 16. Primary and lower secondary school are free. Most schools are run by local governments. The school year runs from mid-August to late June, with a long summer holiday and a Christmas break. In the first year, children spend much time playing educational games and learning the alphabet, basic math and English. Norwegian has two official written forms, Bokmål and Nynorsk. In the north, Sami children learn Sami as their first language. Many classes take a trip to a camp school for at least three nights.\n\nNorwegian food has long relied on fish and farm food. Families eat cod, salmon, herring, cheese, bread and porridge. Smørbrød are open-faced sandwiches. Many kids bring matpakke, a packed lunch of simple sandwiches wrapped in paper. Mutton and cabbage stew is the national dish, and steamed mutton ribs are a Christmas favorite. Krumkaker are thin rolled cookies. Norway has a strong outdoor life. Many people own skis and go hiking in the mountains. On 17 May, children march in Constitution Day parades. Families also light bonfires for midsummer.",
+      "facts": [
+        "The Gokstad ship from the Viking Age is shown in a Norwegian museum.",
+        "Norway's constitution was signed on 17 May 1814.",
+        "The city of Bergen has about 272,000 people."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Oslo"
+        },
+        {
+          "label": "School ages",
+          "value": "6 to 16"
+        },
+        {
+          "label": "Languages",
+          "value": "Bokmål and Nynorsk"
+        },
+        {
+          "label": "Popular food",
+          "value": "Smørbrød"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Fjord",
+          "meaning": "A fjord is a deep, narrow strip of sea between steep cliffs."
+        },
+        {
+          "word": "Smørbrød",
+          "meaning": "Smørbrød is a Norwegian open sandwich with toppings on a slice of bread."
+        },
+        {
+          "word": "Matpakke",
+          "meaning": "Matpakke is a packed lunch of simple sandwiches that kids bring to school."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which city is the capital of Norway?",
+          "choices": [
+            "Oslo",
+            "Bergen",
+            "Trondheim"
+          ],
+          "answer": 0,
+          "because": "Oslo is the city with the most people, and it became the capital in 1814."
+        },
+        {
+          "prompt": "At what age do kids in Norway start school?",
+          "choices": [
+            "Age 4",
+            "Age 6",
+            "Age 8"
+          ],
+          "answer": 1,
+          "because": "Children stay in free local schools until age 16."
+        },
+        {
+          "prompt": "Which lunch do many Norwegian kids pack for school?",
+          "choices": [
+            "Open sandwiches",
+            "A hot noodle soup",
+            "A sweet pancake roll"
+          ],
+          "answer": 0,
+          "because": "Each sandwich is often wrapped in small sheets of wax paper."
+        }
+      ],
+      "size_it_up": "The Norwegian school summer holiday lasts about eight weeks, like a whole extra season.",
+      "weird_but_true": "The oldest known photograph in Norway was taken back in 1840.",
+      "related_ids": [
+        "kids-life-iceland",
+        "northern-lights",
+        "viking-longships",
+        "glaciers"
+      ],
+      "tags": [
+        "food",
+        "ice-and-cold",
+        "cities",
+        "homes"
+      ],
+      "search_words": [
+        "norway",
+        "oslo",
+        "fjord",
+        "sandwich",
+        "matpakke",
+        "skiing",
+        "bergen",
+        "northern lights"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-norway-2.webp",
+          "alt": "Golden rolled cookies dusted with powdered sugar rest on a wooden board",
+          "caption": "Krumkaker rolled cookies with powdered sugar"
+        },
+        {
+          "file": "kids-life-norway-3.webp",
+          "alt": "Colorful wooden wharf buildings stand behind boats in a harbor under a blue sky",
+          "caption": "Bryggen wharf in Bergen"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-mongolia",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Mongolia",
+      "hook": "How do kids in Mongolia learn, eat and play?",
+      "habitat": "Open steppe, mountains and the Gobi Desert in Mongolia",
+      "photoAlt": "A round bamboo steamer holds white steamed dumplings on a red table",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land of blue sky",
+        "If you were a kid in Mongolia",
+        "Food, games and festivals"
+      ],
+      "body": "Mongolia is a country in East Asia. It has no sea coast. Russia is to the north, and China is to the south. Much of the land is open grassland called steppe. The Gobi Desert lies in the south. The capital is Ulaanbaatar. About half of the people live there.\n\nIf you were a kid in Mongolia, you would start school at age 6. The school year begins on 1 September. Many kids learn to read and write in Mongolian. Some families live in round tents called gers. They move with their animals to fresh grass.\n\nFamilies eat lots of meat and milk. A favorite food is buuz, a steamed dumpling filled with meat. Kids also enjoy fried meat pastries. In summer, families go to the Naadam festival. They watch horse races, wrestling and archery. Kids play with sheep anklebones as game pieces.",
+      "scholarBody": "Mongolia is a landlocked country in East Asia. Russia lies to its north, and China lies to its south and southeast. It is the 18th biggest country in the world. About 2,791,272 people live there, and it has the lowest population density of any independent country. Much of the land is grassy steppe. Mountains rise in the north and west, while the Gobi Desert covers the south. The capital is Ulaanbaatar, where about half of all people live. The climate has long, very cold winters and mild summers. Mongolia is called the Land of the Eternal Blue Sky because it has over 250 sunny days a year.\n\nChildren in Mongolia usually begin school at age 6. General education lasts 12 years, and nine years are compulsory. The school year starts on 1 September. Some children from the countryside stay at boarding schools in district centers during the week. Most people speak Mongolian, written today with the Cyrillic alphabet. Schools are slowly bringing back the traditional Mongolian script. Many families still live in a ger, a round tent with a wooden frame and felt cover. About 30 percent of people are nomadic or semi-nomadic, moving with their herds of sheep, goats, cattle, horses and camels. Kids play chess, checkers and games with small sheep anklebones.\n\nMongolian food is built on meat and dairy products from herds. Families eat mutton, cheese, dried curds and noodles. Buuz are steamed dumplings filled with meat, and Khuushuur are fried meat pastries. Boortsog are sweet fried biscuits eaten on special days. The biggest festival is Naadam, held each year from July 11 to 13. People watch horse racing, wrestling and archery. Families also celebrate Tsagaan Sar, the lunar new year, by visiting relatives, sharing gifts and eating many buuz. A child reaches a big milestone at the first haircut, usually between ages three and five.",
+      "facts": [
+        "Mongolia is the 18th biggest country in the world.",
+        "The Naadam festival runs from July 11 to 13 each year.",
+        "Mongolia has over 250 sunny days a year."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Ulaanbaatar"
+        },
+        {
+          "label": "Home",
+          "value": "Ger (yurt)"
+        },
+        {
+          "label": "Popular food",
+          "value": "Buuz"
+        },
+        {
+          "label": "Big festival",
+          "value": "Naadam"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Ger",
+          "meaning": "A ger is a round tent home with a wooden frame and felt cover."
+        },
+        {
+          "word": "Steppe",
+          "meaning": "Steppe is wide, dry grassland with few trees."
+        },
+        {
+          "word": "Buuz",
+          "meaning": "Buuz are steamed dumplings filled with minced meat."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What is the capital of Mongolia?",
+          "choices": [
+            "Darkhan",
+            "Ulaanbaatar",
+            "Erdenet"
+          ],
+          "answer": 1,
+          "because": "Its name means red hero, and about half of all Mongolians live there."
+        },
+        {
+          "prompt": "What is a ger?",
+          "choices": [
+            "A fried meat pastry",
+            "A round tent home",
+            "A kind of horse race"
+          ],
+          "answer": 1,
+          "because": "Even some families in the capital city live in gers today."
+        },
+        {
+          "prompt": "Which food is a steamed dumpling filled with meat?",
+          "choices": [
+            "Boortsog",
+            "Airag",
+            "Buuz"
+          ],
+          "answer": 2,
+          "because": "Families in the city often eat them, and they are popular at Tsagaan Sar."
+        }
+      ],
+      "size_it_up": "Mongolia's western tip comes within 38 kilometers of Kazakhstan, even though the two countries do not touch.",
+      "weird_but_true": "Mongolian children once played an ice game on frozen rivers that is like curling.",
+      "related_ids": [
+        "kids-life-norway",
+        "great-wall",
+        "giant-pandas",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "homes",
+        "clothes",
+        "weather"
+      ],
+      "search_words": [
+        "mongolia",
+        "ulaanbaatar",
+        "ger",
+        "yurt",
+        "steppe",
+        "buuz",
+        "naadam",
+        "gobi"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-mongolia-2.webp",
+          "alt": "A white plate holds steamed dumplings beside two golden fried meat pastries",
+          "caption": "Buuz dumplings and fried khuushuur pastries"
+        },
+        {
+          "file": "kids-life-mongolia-3.webp",
+          "alt": "A colorful wooden temple with a red roof stands on a grassy hill under a bright sky",
+          "caption": "Amarbayasgalant monastery temple"
+        }
+      ]
+    },
+    {
+      "id": "kids-life-morocco",
+      "category": "world",
+      "tier": "iconic",
+      "title": "A Kid's Life in Morocco",
+      "hook": "How do kids in Morocco learn, eat and play?",
+      "habitat": "Coasts, mountains, farms and cities in Morocco",
+      "photoAlt": "A brown clay tagine holds meat with dark prunes, almonds and sesame seeds",
+      "photoFocus": "50% 50%",
+      "chunk_headings": [
+        "Land by two seas",
+        "If you were a kid in Morocco",
+        "Food, family and festivals"
+      ],
+      "body": "Morocco is a country in North Africa. The Atlantic Ocean is on its west. The sea is on its north. The capital city is Rabat. The biggest city is Casablanca. Many people live near the coast or on farms. Other parts have mountains and deserts.\n\nIf you were a kid in Morocco, you would start school at 6. Kids stay in school until age 13. Kids learn in Arabic and French. Many families also speak Berber.\n\nFamilies eat couscous on Fridays. A tajine is a stew of meat and vegetables. Kids dip bread in a tomato soup called harira. Families drink sweet mint tea called atay. At Ramadan and Eid, families share big meals. At the Amazigh New Year, a dish hides a lucky charm.",
+      "scholarBody": "Morocco is a country in the Maghreb region of North Africa. The Mediterranean Sea lies to its north, and the Atlantic Ocean lies to its west. Algeria is to the east and Mauritania to the south. The land has fertile plains, forests, cold mountains, dry areas and deserts. Morocco covers 446,550 square kilometers. About 34 million people live there, most near the coast or on fertile farms. The capital is Rabat, home to about 1.2 million people. Casablanca is the biggest city, with nearly 4 million people. School is compulsory for Moroccan children up to age 13. In 1963, education was made compulsory for children aged 6 to 13. Public schools teach in Arabic and French, and English is being added in more schools. The official languages are Arabic and Berber. Most Moroccans speak Moroccan Arabic, and about a quarter speak a Berber language. French is used in companies, universities and some TV channels.\n\nMoroccan food mixes Arab, Berber and Mediterranean cooking. Couscous is a staple, often served on Friday with vegetables and chickpeas. Tajine is a slow-cooked stew of meat, vegetables and spices. Pastilla is a pie that can be sweet or salty. Families drink mint tea, called atay, from small glasses. Harira is a tomato soup, and chebakia are sweet sesame cookies dipped in it.\n\nMany Moroccans wear a jellaba, a long loose hooded robe, and soft yellow leather slippers called balgha. Homes often have tiled patios and fountains that keep rooms cool. Zellige mosaic tiles cover walls and fountains. During Ramadan and Eid, families gather for big meals. At Yennayer, families share couscous or barley porridge with a lucky charm hidden inside.",
+      "facts": [
+        "The oldest university in the world is in Fes, Morocco.",
+        "Children in Morocco must attend school until age 13.",
+        "Mint tea, called atay, is widely seen as Morocco's national drink."
+      ],
+      "at_a_glance": [
+        {
+          "label": "Capital",
+          "value": "Rabat"
+        },
+        {
+          "label": "Biggest city",
+          "value": "Casablanca"
+        },
+        {
+          "label": "Languages",
+          "value": "Arabic and Berber"
+        },
+        {
+          "label": "National drink",
+          "value": "Mint tea"
+        }
+      ],
+      "word_to_know": [
+        {
+          "word": "Tajine",
+          "meaning": "A tajine is a slow-cooked stew of meat, vegetables and spices."
+        },
+        {
+          "word": "Couscous",
+          "meaning": "Couscous is a staple food made of tiny steamed grains of wheat."
+        },
+        {
+          "word": "Jellaba",
+          "meaning": "A jellaba is a long, loose hooded robe worn in Morocco."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Which city is the capital of Morocco?",
+          "choices": [
+            "Casablanca",
+            "Rabat",
+            "Marrakesh"
+          ],
+          "answer": 1,
+          "because": "Rabat is the capital, while Casablanca is the biggest city."
+        },
+        {
+          "prompt": "Until what age must kids in Morocco go to school?",
+          "choices": [
+            "Age 10",
+            "Age 13",
+            "Age 16"
+          ],
+          "answer": 1,
+          "because": "In 1963, school was made compulsory for children aged 6 to 13."
+        },
+        {
+          "prompt": "Which drink is called atay in Morocco?",
+          "choices": [
+            "Sweet mint tea",
+            "Tomato soup",
+            "Barley porridge"
+          ],
+          "answer": 0,
+          "because": "Families drink mint tea from small glasses at home and at celebrations."
+        }
+      ],
+      "size_it_up": "Casablanca has nearly 4 million people, but the capital Rabat has only about 1.2 million.",
+      "weird_but_true": "At the Amazigh New Year, families hide a lucky charm inside a shared dish.",
+      "related_ids": [
+        "kids-life-egypt",
+        "kids-life-norway",
+        "kids-life-mongolia",
+        "sahara-desert"
+      ],
+      "tags": [
+        "food",
+        "cities",
+        "clothes",
+        "homes"
+      ],
+      "search_words": [
+        "morocco",
+        "rabat",
+        "casablanca",
+        "couscous",
+        "tajine",
+        "atay",
+        "berber",
+        "jellaba"
+      ],
+      "more_photos": [
+        {
+          "file": "kids-life-morocco-2.webp",
+          "alt": "A silver teapot and a glass of amber mint tea sit on a silver tray",
+          "caption": "Mint tea on a silver tray"
+        },
+        {
+          "file": "kids-life-morocco-3.webp",
+          "alt": "A white and bright blue fountain stands in a sunny stone square with blue houses and green mountains behind",
+          "caption": "Place El Haouta in Chefchaouen"
+        }
+      ]
     }
   ]
 }
