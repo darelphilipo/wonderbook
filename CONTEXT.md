@@ -46,7 +46,7 @@
 - **Sounds:** 18 clips; Back/close play `back`; Solar System plays `space-open`/`planet` (stops on close/mute); voice/Sound Lab keeps only wins at 0.35.
 - **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
-- **My Trophies:** `LevelCard`, stamps, badges, Pick a look, Days Old. Levels in `content/levels.ts`, never go down.
+- **My Trophies:** `MyTrophies` loads progress; `LevelCard`, `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.
 - **Parents' Corner:** `ParentSetup` first, then PIN or sum gate; readers, voice, log, timer, reset, credits, privacy.
 - **Timer:** `useReadingTime` counts only with a story open; `TimeUp` closes with Back.
 

@@ -338,3 +338,4 @@
 - [x] **T11b:** Parents' Corner now shows a 7-day Daily Reading Log and 15/30/45m Screen-Time Timer with a friendly Back-aware Time's Up card; parents dual-viewport pass.
 - [x] **T11a:** Parents' Corner now has a two-step Reset local data control that clears every `wonderbook.*` key and returns to first-launch setup; parents dual-viewport 22 pass.
 - [x] **T-NEW1:** Ran step1-colors for Day and Space palettes, shared Day/Space real-pixel contrast test, updated docs; build, typecheck and named tests pass.
+- [x] **T-NEW1b:** Added `platform/systemBars.ts` matching Android status/navigation bar icons to Day/Space on boot, theme change and resume; fake-bridge tests pass phone and tablet.
