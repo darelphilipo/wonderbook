@@ -1,18 +1,16 @@
-# WonderBook Last Run Digest — Run #550
-- **Timestamp (UTC):** 2026-12-28T21:50:39.635Z
-- **Outcome:** `main` | **Duration:** 185s | **Exit:** 0
-- **Timeout:** no | **Rate Limited:** no | **Tokens:** 161 tokens
-- **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
+# WonderBook Last Run Digest — Run #551
+- **Timestamp (UTC):** 2026-12-28T22:01:43.411Z
+- **Outcome:** `no-op` | **Duration:** 3s | **Exit:** 1
+- **Timeout:** no | **Rate Limited:** yes | **Tokens:** n/a
+- **Review:** OFF | **Build:** skip | **Smoke E2E:** skip
 
 ## Changed Files
 ```
-M .autopilot/DONE_ARCHIVE.md
- M .autopilot/state.json
- M CONTEXT.md
- M README.md
- M TASKS.md
- M e2e/sound-lab.spec.ts
- M public/media/sounds/attribution.json
- M public/media/sounds/sounds.json
-?? public/media/sounds/train.webp
+M .autopilot/state.json
+```
+
+## OpenCode Signal / Error Tail
+```
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+> build · deepseek-v4.1-flash-free
 ```
