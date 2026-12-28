@@ -341,3 +341,4 @@
 - [x] **T-NEW1b:** Added `platform/systemBars.ts` matching Android status/navigation bar icons to Day/Space on boot, theme change and resume; fake-bridge tests pass phone and tablet.
 - [x] **T-NEW2:** Ran step2-font for Lexend titles/buttons/tabs, rounder corners (notebook keeps small), fixed 360 xlarge tab label room, updated docs; tests pass.
 - [x] **T-NEW3:** Ran step3-buttons for zero edges, scale press, round `.wb-btn` pills and flat medallions; checked both looks and updated DESIGN_SYSTEM 1/3/7; named tests pass.
+- [x] **T-NEW4:** Rebuilt bottom bar and rail as flat card bars with bold/filled icons and a 64x34 phone or 68x44 rail yellow pill that grows in 200ms; build, typecheck and named tests pass.

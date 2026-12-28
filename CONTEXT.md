@@ -12,7 +12,7 @@
 - **Still old:** top header, Today's Discovery, shelf chips, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.

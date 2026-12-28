@@ -1,4 +1,3 @@
-import { useAutoAnimate } from '@formkit/auto-animate/react';
 import {
   Suspense,
   useCallback,
@@ -41,7 +40,7 @@ import { ArticleReader, StoryHistoryStep } from './ArticleReader';
 import { ExploreControls } from './ExploreControls';
 import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
-import { StoryCard } from './StoryCard';
+import { StoryGrid } from './StoryGrid';
 import {
   clearStoryAnchor,
   loadExploreFilters,
@@ -153,22 +152,8 @@ export function ExploreShelf({
   // T-MOTION1: the story grid only glides while a kid un-hearts stories in
   // My favorites with no search typed. Shelf switches, search typing and
   // Picked for you stay still. The library follows reduced motion, and the
-  // guard below keeps the enable switch from overriding it.
+  // guard in StoryGrid keeps the enable switch from overriding it.
   const gridMotionOn = favoritesOnly && query.trim().length === 0;
-  const [gridRef, setGridMotion] = useAutoAnimate<HTMLUListElement>({
-    duration: 220,
-    easing: 'ease-out',
-  });
-  // Disable in a layout effect so a shelf tap turns motion off before the
-  // list swaps, then enable after the filter's own render has settled.
-  useLayoutEffect(() => {
-    if (!gridMotionOn) setGridMotion(false);
-  }, [gridMotionOn, setGridMotion]);
-  useEffect(() => {
-    if (!gridMotionOn) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setGridMotion(true);
-  }, [gridMotionOn, setGridMotion]);
 
   useEffect(() => {
     rememberExploreFilters({ query, category, favoritesOnly, visibleCount });
@@ -577,56 +562,19 @@ export function ExploreShelf({
           />
         )
       ) : (
-        <>
-          <ul className="shelf__grid" ref={gridRef}>
-            {shownResults.map((article) => (
-            <StoryCard
-              key={article.id}
-              article={article}
-              prefix="shelf-card"
-              lineClassName="shelf-card__hook"
-              line={
-                matchLines?.[article.id] ? (
-                  <>
-                    {matchLines[article.id].before}
-                    <strong>{matchLines[article.id].match}</strong>
-                    {matchLines[article.id].after}
-                  </>
-                ) : (
-                  article.hook
-                )
-              }
-              dataNames={{
-                card: 'data-article-card',
-                open: 'data-article-open',
-                photo: 'data-article-photo',
-                favorite: 'data-favorite-toggle',
-                line: matchLines?.[article.id]
-                  ? { name: 'data-search-match', value: article.id }
-                  : undefined,
-              }}
-              saved={favorites.includes(article.id)}
-              read={readIds.includes(article.id)}
-              onOpen={(tapped) =>
-                showArticle(article.id, undefined, false, false, tapped)
-              }
-              onToggleFavorite={() => toggleFavorite(article.id)}
-            />
-            ))}
-          </ul>
-          {hasMoreResults && (
-            <div className="shelf__more-row">
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost shelf__more"
-                data-show-more
-                onClick={showMoreResults}
-              >
-                {copy.explore.showMore}
-              </button>
-            </div>
-          )}
-        </>
+        <StoryGrid
+          shownResults={shownResults}
+          matchLines={matchLines}
+          favorites={favorites}
+          readIds={readIds}
+          motionOn={gridMotionOn}
+          hasMoreResults={hasMoreResults}
+          onOpen={(articleId, tapped) =>
+            showArticle(articleId, undefined, false, false, tapped)
+          }
+          onToggleFavorite={toggleFavorite}
+          onShowMore={showMoreResults}
+        />
       )}
 
       {activeArticle && (
