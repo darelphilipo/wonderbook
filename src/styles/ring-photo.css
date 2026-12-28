@@ -1,0 +1,38 @@
+/* T-NEW7b: round story photo with a yellow progress ring on a pale track. */
+
+.ring-photo {
+  position: relative;
+  flex: none;
+}
+
+.ring-photo__img {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ring-photo__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring-photo__track,
+.ring-photo__done {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ring-photo__track {
+  stroke: var(--ink-on-jewel);
+  stroke-opacity: 0.28;
+}
+
+.ring-photo__done {
+  stroke: var(--accent-gold);
+  stroke-linecap: round;
+}

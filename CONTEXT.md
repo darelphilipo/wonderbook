@@ -8,11 +8,12 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards, Today's Discovery photo, shelf page (`ShelfPage`, its own scroll place in `explorePlace`).
+- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards, Today's Discovery photo, shelf page (`ShelfPage`, its own scroll place in `explorePlace`, `RingPhoto`).
 - **Still old:** top header, shelf chips, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `StoryTools`, `StoryFacts`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shelf photos:** each shelf in `shelves.ts` names a real `photoStory` on that shelf; `scripts/test-shelves.mjs` checks it.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.

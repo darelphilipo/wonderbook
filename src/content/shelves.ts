@@ -49,6 +49,8 @@ export type ShelfDefinition = {
   speed: boolean;
   /** Words a kid can type in search to show this whole shelf. */
   searchAliases: readonly string[];
+  /** A real story on this shelf whose photo fills its ring photo. */
+  photoStory: string;
 };
 
 export const SHELVES = [
@@ -59,6 +61,7 @@ export const SHELVES = [
     icon: 'PawPrint',
     speed: true,
     searchAliases: ['animal', 'animals'],
+    photoStory: 'lions',
   },
   {
     id: 'space',
@@ -67,6 +70,7 @@ export const SHELVES = [
     icon: 'Planet',
     speed: false,
     searchAliases: ['space'],
+    photoStory: 'saturn-rings',
   },
   {
     id: 'history',
@@ -75,6 +79,7 @@ export const SHELVES = [
     icon: 'Bank',
     speed: false,
     searchAliases: ['history'],
+    photoStory: 'samurai-armor',
   },
   {
     id: 'dinosaurs',
@@ -83,6 +88,7 @@ export const SHELVES = [
     icon: 'Footprints',
     speed: true,
     searchAliases: ['dinosaur', 'dinosaurs', 'dino', 'dinos'],
+    photoStory: 'tyrannosaurus-rex',
   },
   {
     id: 'body',
@@ -91,6 +97,7 @@ export const SHELVES = [
     icon: 'Heartbeat',
     speed: false,
     searchAliases: ['body', 'bodies'],
+    photoStory: 'your-brain',
   },
   {
     id: 'earth',
@@ -99,6 +106,7 @@ export const SHELVES = [
     icon: 'Leaf',
     speed: false,
     searchAliases: ['earth', 'nature'],
+    photoStory: 'lightning',
   },
   {
     id: 'machines',
@@ -107,6 +115,7 @@ export const SHELVES = [
     icon: 'Gear',
     speed: false,
     searchAliases: ['machine', 'machines', 'invention', 'inventions'],
+    photoStory: 'rockets',
   },
   {
     id: 'world',
@@ -115,6 +124,7 @@ export const SHELVES = [
     icon: 'Globe',
     speed: false,
     searchAliases: ['world', 'countries', 'country'],
+    photoStory: 'kids-life-japan',
   },
 ] as const satisfies readonly ShelfDefinition[];
 

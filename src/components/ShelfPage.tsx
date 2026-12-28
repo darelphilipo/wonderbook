@@ -6,11 +6,12 @@ import {
   countReadByCategory,
 } from '../content/explore';
 import type { TrailSignals } from '../content/recommend';
-import { shelfColorStyle } from '../content/shelves';
+import { shelfById, shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { useExploreList } from '../hooks/useExploreList';
 import type { CategoryFilter } from './ExploreSearch';
 import { ExploreEmptySearch } from './ExploreSearch';
+import { RingPhoto } from './RingPhoto';
 import { StoryGrid } from './StoryGrid';
 import { loadExploreVisibleCount } from './explorePlace';
 import type { ReadingLevel } from '../storage/preferences';
@@ -33,7 +34,7 @@ type ShelfPageProps = {
 /**
  * T-NEW7a: one shelf, All stories or My favorites as its own page inside
  * Explore. The window scrolls, the old header and bottom bar stay, and Back
- * is the one exit. The ring photo and page buttons arrive in T-NEW7b.
+ * is the one exit. T-NEW7b adds the ring photo on shelf pages only.
  */
 export function ShelfPage({
   category,
@@ -99,6 +100,12 @@ export function ShelfPage({
       ? STARTER_ARTICLES.filter((article) => readIds.includes(article.id))
           .length
       : countReadByCategory(readIds, category);
+  const photoStory = isPlainPage
+    ? undefined
+    : STARTER_ARTICLES.find(
+        (article) => article.id === shelfById(category)?.photoStory,
+      );
+  const done = totalOnPage > 0 ? readOnPage / totalOnPage : 0;
 
   const showMoreResults = () => {
     keepScrollRef.current = window.scrollY;
@@ -123,6 +130,11 @@ export function ShelfPage({
         >
           <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
         </button>
+        {photoStory && (
+          <div className="shelf-page__ring" data-shelf-ring>
+            <RingPhoto photo={photoStory} size={268} done={done} />
+          </div>
+        )}
         <div className="shelf-page__head">
           <h2
             className="shelf-page__title"

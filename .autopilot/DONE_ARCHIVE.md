@@ -348,3 +348,5 @@
 - [x] **T-SFX1b:** Added `back` on Back/close, `space-open`/`planet` in Solar System with stop-on-close/mute/planet, quiet reading/Sound Lab rules and sound.spec tests; build, typecheck and tests pass.
 - [x] **T-PREP5a:** Split `MyTrophies.tsx` into `TrophyLooks` and `TrophyBadges` with plain props; build, typecheck, named tests on both viewports and affected-tests pass.
 - [x] **T-PREP5b:** Moved Days Old and My stamps styles into `days-old.css` and `stamps.css` unchanged, imported after `trophies.css`; build, typecheck, named and affected tests pass.
+- [x] **T-PREP3b:** Moved the Explore story grid, My favorites glide motion and Show more into `StoryGrid.tsx` through props with no behavior or style change.
+- [x] **T-PREP3a:** Moved Explore list rules into `useExploreList` (search index, filters, matching lines, Show more); build, typecheck, named tests and affected-tests pass.

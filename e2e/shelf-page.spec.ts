@@ -154,6 +154,138 @@ test.describe('WonderBook explore feature: shelf page', () => {
       .toBe(homePlace);
   });
 
+  for (const mode of ['none', 'some', 'all'] as const) {
+    test(`shelf page ring matches the read count with ${mode} read (T-NEW7b)`, async ({
+      page,
+    }) => {
+      const animals = STARTER_ARTICLES.filter(
+        (article) => article.category === 'animals',
+      );
+      const readIds =
+        mode === 'none'
+          ? []
+          : mode === 'all'
+            ? animals.map((article) => article.id)
+            : animals.slice(0, 3).map((article) => article.id);
+      await seedSeenBadges(page);
+      await page.addInitScript(
+        ({ reads, favorite }) => {
+          if (window.localStorage.getItem('wonderbook.read.v1') === null) {
+            window.localStorage.setItem(
+              'wonderbook.read.v1',
+              JSON.stringify(reads),
+            );
+          }
+          if (window.localStorage.getItem('wonderbook.favorites.v1') === null) {
+            window.localStorage.setItem(
+              'wonderbook.favorites.v1',
+              JSON.stringify([favorite]),
+            );
+          }
+        },
+        { reads: readIds, favorite: animals[0].id },
+      );
+      await page.goto('/');
+      await pickShelf(page, 'animals');
+
+      const ring = page.locator('[data-shelf-page] [data-shelf-ring]');
+      await expect(ring).toBeVisible();
+      const ringPhoto = ring.locator('[data-ring-photo]');
+      await expect(ringPhoto).toHaveAttribute('aria-hidden', 'true');
+      const expected = readIds.length / animals.length;
+      const done = Number(await ringPhoto.getAttribute('data-ring-done'));
+      expect(done).toBeCloseTo(expected, 5);
+      await expect
+        .poll(() =>
+          ringPhoto
+            .locator('img')
+            .evaluate((node) => (node as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+
+      const circles = ringPhoto.locator('svg circle');
+      await expect(circles).toHaveCount(mode === 'none' ? 1 : 2);
+      if (mode !== 'none') {
+        const stroke = await circles
+          .nth(1)
+          .evaluate((node) => getComputedStyle(node).stroke);
+        const gold = await computedToken(page, '--accent-gold');
+        expect(normalizeCssColor(stroke)).toBe(normalizeCssColor(gold));
+        const dash = await circles.nth(1).getAttribute('stroke-dasharray');
+        expect(parseFloat(dash ?? '')).toBeCloseTo(expected * 100, 3);
+      }
+    });
+  }
+
+  test('All stories and My favorites shelf pages have no ring (T-NEW7b)', async ({
+    page,
+  }) => {
+    const animal = STARTER_ARTICLES.find(
+      (article) => article.category === 'animals',
+    )!;
+    await page.addInitScript((favorite) => {
+      if (window.localStorage.getItem('wonderbook.favorites.v1') !== null) {
+        return;
+      }
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify([favorite]),
+      );
+    }, animal.id);
+    await page.goto('/');
+    await pickShelf(page, 'all');
+    await expect(page.locator('[data-shelf-ring]')).toHaveCount(0);
+
+    await page.locator('[data-shelf-back]').click();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await page.locator('.shelf__fav-filter').click();
+    const favoritesPage = page.locator('[data-shelf-page]');
+    await expect(favoritesPage).toBeVisible();
+    await expect(favoritesPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.favorites,
+    );
+    await expect(favoritesPage.locator('[data-shelf-ring]')).toHaveCount(0);
+  });
+
+  test('Kids Around the World stays clear of the ring photo at 360 with Extra large text (T-NEW7b)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts?.ready);
+    await pickShelf(page, 'world');
+
+    const title = page.locator('[data-shelf-page-title]');
+    await expect(title).toHaveText(copy.explore.categories.world);
+    const ring = page.locator('[data-shelf-page] [data-shelf-ring]');
+    await expect(ring).toBeVisible();
+    const titleBox = (await title.boundingBox())!;
+    const photoBox = (await ring.locator('img').boundingBox())!;
+    expect(photoBox.x).toBeGreaterThanOrEqual(
+      titleBox.x + titleBox.width - 1,
+    );
+    expect(photoBox.x + photoBox.width).toBeGreaterThan(360);
+    expect(
+      await title.evaluate(
+        (node) => node.scrollWidth <= node.clientWidth + 1,
+      ),
+    ).toBe(true);
+  });
+
   test('every home chip opens its own page with title, count, color and Back (T-NEW7a)', async ({
     page,
   }) => {

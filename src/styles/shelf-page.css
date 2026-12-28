@@ -60,11 +60,22 @@
   height: var(--icon-lg);
 }
 
+.shelf-page__ring {
+  position: absolute;
+  top: 34px;
+  right: -58px;
+  pointer-events: none;
+  transform-origin: top right;
+}
+
 .shelf-page__head {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  max-width: calc(100% - 200px);
 }
 
 .shelf-page__title {
@@ -104,6 +115,26 @@
   background: var(--surface-card);
 }
 
+@media (max-width: 899px) {
+  :root[data-text-size='large'] .shelf-page__ring {
+    right: -65px;
+    transform: scale(0.9);
+  }
+
+  :root[data-text-size='large'] .shelf-page__head {
+    max-width: calc(100% - 170px);
+  }
+
+  :root[data-text-size='xlarge'] .shelf-page__ring {
+    right: -70px;
+    transform: scale(0.78);
+  }
+
+  :root[data-text-size='xlarge'] .shelf-page__head {
+    max-width: calc(100% - 130px);
+  }
+}
+
 @media (min-width: 900px) {
   .shelf-page__top {
     min-height: 240px;
@@ -114,6 +145,16 @@
   .shelf-page__back {
     top: 32px;
     left: calc(36px + var(--wb-safe-left));
+  }
+
+  .shelf-page__ring {
+    top: 18px;
+    right: -48px;
+    transform: scale(0.75);
+  }
+
+  .shelf-page__head {
+    max-width: calc(100% - 230px);
   }
 
   .shelf-page__sheet {

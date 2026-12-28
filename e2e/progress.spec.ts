@@ -127,6 +127,7 @@ test.describe('WonderBook progress model', () => {
       icon: 'PawPrint',
       speed: false,
       searchAliases: ['test-shelf'],
+      photoStory: 'lions',
     };
     const shelves = [...SHELVES, testShelf];
 
@@ -328,6 +329,7 @@ test.describe('WonderBook progress model', () => {
       icon: 'PawPrint',
       speed: false,
       searchAliases: ['small-shelf'],
+      photoStory: 'lions',
     };
     const shelves = [...SHELVES, smallShelf];
     const base = calculateProgress(EMPTY, shelves);
