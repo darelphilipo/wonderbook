@@ -2226,7 +2226,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
 
-    const heroStyles = await shelf
+    const heroStyles = await page
       .locator('.hero-card__cta')
       .evaluateAll((nodes) =>
         nodes.map((node) => {

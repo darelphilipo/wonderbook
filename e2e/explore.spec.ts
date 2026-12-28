@@ -6728,12 +6728,16 @@ test.describe('WonderBook explore feature', () => {
     ).toBe('none');
     await expect(trailWrap).toHaveAttribute('data-fade-left', 'false');
     await expect(trailWrap).toHaveAttribute('data-fade-right', 'true');
+    // T-NEW5: compact trail cards leave only two snap stops, so turn snap off
+    // just for this middle-position check that both edges can fade at once.
     await trailList.evaluate((node) => {
+      node.style.scrollSnapType = 'none';
       node.scrollLeft = (node.scrollWidth - node.clientWidth) / 2;
     });
     await expect(trailWrap).toHaveAttribute('data-fade-left', 'true');
     await expect(trailWrap).toHaveAttribute('data-fade-right', 'true');
     await trailList.evaluate((node) => {
+      node.style.scrollSnapType = '';
       node.scrollLeft = 0;
     });
     await expect(trailWrap).toHaveAttribute('data-fade-left', 'false');
