@@ -339,3 +339,4 @@
 - [x] **T11a:** Parents' Corner now has a two-step Reset local data control that clears every `wonderbook.*` key and returns to first-launch setup; parents dual-viewport 22 pass.
 - [x] **T-NEW1:** Ran step1-colors for Day and Space palettes, shared Day/Space real-pixel contrast test, updated docs; build, typecheck and named tests pass.
 - [x] **T-NEW1b:** Added `platform/systemBars.ts` matching Android status/navigation bar icons to Day/Space on boot, theme change and resume; fake-bridge tests pass phone and tablet.
+- [x] **T-NEW2:** Ran step2-font for Lexend titles/buttons/tabs, rounder corners (notebook keeps small), fixed 360 xlarge tab label room, updated docs; tests pass.
