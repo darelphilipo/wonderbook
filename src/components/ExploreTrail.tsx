@@ -41,9 +41,12 @@ export function ExploreTrail({
       data-picked-for-you
       aria-labelledby="shelf-trail-label"
     >
-      <p className="shelf-trail__label" id="shelf-trail-label">
+      <h2
+        className="shelf-tiles__title shelf-trail__label"
+        id="shelf-trail-label"
+      >
         {copy.explore.pickedForYou}
-      </p>
+      </h2>
       <div
         className="shelf-scroll-wrap shelf-trail__wrap"
         ref={wrapRef}

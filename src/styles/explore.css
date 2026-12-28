@@ -286,14 +286,6 @@
 
 /* T-NEW8c: Pick a shelf heading and shelf tiles (two across on phones,
    four across on tablets). Each tile is one flat shelf color. */
-.shelf-trail__list {
-  scrollbar-width: none;
-}
-
-.shelf-trail__list::-webkit-scrollbar {
-  display: none;
-}
-
 .shelf-tiles__title {
   margin: 0;
   color: var(--ink-primary);
@@ -498,32 +490,29 @@
 .shelf-trail {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
   min-width: 0;
   max-width: 100%;
 }
 
-.shelf-trail__label {
-  margin: 0;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* Phone: one horizontal, snap-scrolling row of 3 picks. */
-/* T-FIX65: same swipe-row room for card lips and shadows on phones. */
+/* Phone: one horizontal, snap-scrolling row of 3 big photo picks. The snap
+   padding keeps a snapped card clear of the 28px edge fade. */
 .shelf-trail__list {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
-  margin: -7px -7px -3px;
-  padding: 7px;
+  margin: 0;
+  padding: 0;
   overflow-x: auto;
   list-style: none;
-  scroll-padding-left: 7px;
+  scroll-padding-inline: 28px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.shelf-trail__list::-webkit-scrollbar {
+  display: none;
 }
 
 /* T-NEW5: one photo story card shared by Explore and Picked for you. The
@@ -546,7 +535,8 @@
 }
 
 .shelf-trail-card {
-  flex: 0 0 min(240px, 74vw);
+  flex: 0 0 min(250px, 78vw);
+  min-height: 300px;
   scroll-snap-align: start;
 }
 
@@ -576,6 +566,11 @@
 .shelf-trail-card__open:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: -3px;
+}
+
+.shelf-trail-card__open {
+  gap: 6px;
+  min-height: 300px;
 }
 
 .shelf-card__media,
@@ -649,6 +644,11 @@
   line-height: 1.15;
 }
 
+.shelf-trail-card__title {
+  font-size: var(--text-lg);
+  line-height: 1.15;
+}
+
 .shelf-card__hook,
 .shelf-trail-card__reason {
   margin: 0;
@@ -658,9 +658,9 @@
 }
 
 .shelf-trail-card__reason {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.35;
 }
 
 .shelf-card__hook strong {
@@ -786,59 +786,6 @@
 
   .shelf__search-row .shelf__surprise span {
     display: none;
-  }
-}
-
-/* T-NEW5: phones keep each Picked for you card compact (4:3 at 176px) so
-   the whole pick row and the first story photo still fit the first screen. */
-@media (max-width: 599px) {
-  .shelf-trail {
-    gap: 6px;
-  }
-
-  .shelf-trail__list {
-    gap: 10px;
-    margin-bottom: -4px;
-  }
-
-  .shelf-trail-card {
-    flex: 0 0 min(176px, 50vw);
-  }
-
-  .shelf-trail-card__open {
-    gap: 0;
-    padding: 65px 10px 3px;
-  }
-
-  .shelf-trail-card__badge {
-    display: none;
-  }
-
-  .shelf-trail-card__title {
-    font-size: var(--text-base);
-    line-height: 1.05;
-  }
-
-  .shelf-trail-card__reason {
-    font-size: var(--text-sm);
-    line-height: 1.05;
-  }
-
-  .shelf-trail-card__media .shelf-read-stamp {
-    top: 8px;
-    left: 8px;
-    gap: 2px;
-    padding: 2px 6px 2px 5px;
-  }
-
-  .shelf-trail-card__media .shelf-read-stamp svg {
-    width: var(--icon-sm);
-    height: var(--icon-sm);
-  }
-
-  .shelf-trail-card .shelf-card__fav {
-    top: 7px;
-    right: 8px;
   }
 }
 
@@ -1044,7 +991,8 @@
 }
 
 @media (max-width: 899px) {
-  .shelf {
+  .shelf,
+  .shelf-trail {
     gap: 12px;
   }
 }
@@ -1058,7 +1006,8 @@
 /* ---------- Tablet: Explore shelf grid ---------- */
 
 @media (min-width: 900px) {
-  .shelf {
+  .shelf,
+  .shelf-trail {
     gap: 16px;
     padding-right: calc(36px + var(--wb-safe-right));
     padding-left: calc(36px + var(--wb-safe-left));
@@ -1127,6 +1076,7 @@
   .shelf-trail__list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 14px;
     margin: 0;
     overflow: visible;

@@ -357,3 +357,4 @@
 - [x] **T-SOUND2d (How It Works Sounds):** Added rocket, clock, train, wind turbine and airplane clips with photos, facts and credits; build, typecheck and named tests pass.
 - [x] **T-NEW6 (New Look: Today's Discovery Photo):** Today's Discovery is a big edge-to-edge photo with dark fade, yellow eyebrow, white title/hook, gold Read story, white 56px heart and white sheet 32px over it; tests pass.
 - [x] **T-NEW7a (New Look: A Shelf Is Its Own Page):** Every shelf, All stories and My favorites open as their own page with Back and their own scroll place; the Discovery photo is clear again.
+- [x] **T-NEW7b (New Look: The Ring Photo on the Shelf Page):** Added `RingPhoto`, `photoStory` per shelf plus script test, and shelf-page ring with 0/some/all read and xlarge text tests.

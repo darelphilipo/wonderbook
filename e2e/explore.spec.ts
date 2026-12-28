@@ -2469,7 +2469,7 @@ test.describe('WonderBook explore feature', () => {
     ).toBeLessThanOrEqual(1);
   });
 
-  test('shelf chip row and Picked for you keep lips and rings inside their box (T-FIX65)', async ({
+  test('shelf tiles stay inside their box and Picked for you cards swipe inside their wrap (T-NEW9a)', async ({
     page,
   }, testInfo) => {
     await page.addInitScript(() => {
@@ -2493,6 +2493,8 @@ test.describe('WonderBook explore feature', () => {
           right: box.right,
           top: box.top,
           bottom: box.bottom,
+          width: box.width,
+          height: box.height,
           paddingTop: parseFloat(style.paddingTop),
           paddingRight: parseFloat(style.paddingRight),
           paddingBottom: parseFloat(style.paddingBottom),
@@ -2507,6 +2509,7 @@ test.describe('WonderBook explore feature', () => {
         tileRing: read('.shelf-tile [data-ring-photo]'),
         trail: read('.shelf-trail__list'),
         trailCard: read('.shelf-trail-card'),
+        trailWrap: read('.shelf-trail__wrap'),
       };
     });
 
@@ -2518,19 +2521,24 @@ test.describe('WonderBook explore feature', () => {
     expect(look.tileRing.left).toBeGreaterThanOrEqual(look.tile.left - 0.5);
     expect(look.tileRing.right).toBeLessThanOrEqual(look.tile.right + 0.5);
     expect(look.tileRing.bottom).toBeLessThanOrEqual(look.tile.bottom + 0.5);
+    expect(look.trailCard.height).toBeGreaterThanOrEqual(300);
+    expect(look.trailCard.width).toBeGreaterThanOrEqual(200);
+    expect(look.trailCard.top).toBeGreaterThanOrEqual(look.trail.top - 0.5);
+    expect(look.trailCard.bottom).toBeLessThanOrEqual(look.trail.bottom + 0.5);
     if (testInfo.project.name === 'phone') {
       for (const row of [look.tiles, look.trail]) {
-        expect(row.paddingTop).toBeGreaterThanOrEqual(0);
-        expect(row.paddingRight).toBeGreaterThanOrEqual(0);
+        expect(row.paddingTop).toBe(0);
+        expect(row.paddingRight).toBe(0);
+        expect(row.paddingBottom).toBe(0);
+        expect(row.paddingLeft).toBe(0);
       }
-      expect(look.trail.paddingTop).toBeGreaterThanOrEqual(7);
-      expect(look.trail.paddingRight).toBeGreaterThanOrEqual(7);
-      expect(look.trail.paddingBottom).toBeGreaterThanOrEqual(7);
-      expect(look.trail.paddingLeft).toBeGreaterThanOrEqual(7);
-      expect(look.trailCard.left - look.trail.left).toBeGreaterThanOrEqual(7);
-      expect(look.trailCard.top - look.trail.top).toBeGreaterThanOrEqual(7);
-      expect(look.trail.bottom - look.trailCard.bottom).toBeGreaterThanOrEqual(
-        4,
+      expect(look.trail.overflowX).toMatch(/auto|scroll/);
+      expect(Math.abs(look.trailCard.width - 250)).toBeLessThanOrEqual(1);
+      expect(look.trailCard.left).toBeGreaterThanOrEqual(
+        look.trailWrap.left - 0.5,
+      );
+      expect(look.trailCard.right).toBeLessThanOrEqual(
+        look.trailWrap.right + 0.5,
       );
     } else {
       expect(look.tiles.overflowX).toBe('visible');

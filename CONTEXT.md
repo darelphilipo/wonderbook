@@ -8,7 +8,7 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), home rows (`ExploreRows`: My favorites + All stories), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`).
+- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), home rows (`ExploreRows`: My favorites + All stories), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`), Picked for you cards (`ExploreTrail`, 250x300, own heading).
 - **Still old:** top header, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.

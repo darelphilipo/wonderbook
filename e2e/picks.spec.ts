@@ -45,6 +45,9 @@ test.describe('WonderBook explore feature: picks', () => {
 
     // A new kid sees no story grid or Picked for you row on the home part.
     await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
+    await expect(
+      shelf.getByRole('heading', { name: copy.explore.pickedForYou }),
+    ).toHaveCount(0);
     await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
     await expect(shelf.locator('[data-show-more]')).toHaveCount(0);
 
@@ -79,6 +82,12 @@ test.describe('WonderBook explore feature: picks', () => {
     await expect(trail).toBeVisible();
     const cards = trail.locator('[data-trail-card]');
     await expect(cards).toHaveCount(3);
+    await expect(
+      trail.getByRole('heading', {
+        level: 2,
+        name: copy.explore.pickedForYou,
+      }),
+    ).toBeVisible();
 
     // Today's Discovery never repeats in Picked for you, and every card has a
     // real reason (never a cold-start shelf filler).
@@ -1239,7 +1248,7 @@ test.describe('Wonder Trail in the app', () => {
       format(copy.explore.trail.reasons.read, { title: 'Cheetah' }),
     );
 
-    // Reasons are plain 14px text, not a pill.
+    // Reasons are plain 16px text, not a pill.
     const reasonStyle = await cards
       .first()
       .locator('[data-trail-reason]')
@@ -1252,7 +1261,7 @@ test.describe('Wonder Trail in the app', () => {
           backgroundColor: style.backgroundColor,
         };
       });
-    expect(reasonStyle.fontSize).toBe('14px');
+    expect(reasonStyle.fontSize).toBe('16px');
     expect(reasonStyle.borderTopWidth).toBe('0px');
     expect(reasonStyle.borderRadius).toBe('0px');
     expect(reasonStyle.backgroundColor).toBe('rgba(0, 0, 0, 0)');
@@ -1391,5 +1400,445 @@ test.describe('Wonder Trail in the app', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+});
+
+test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('Picked for you uses the Pick a shelf heading and big photo cards', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+
+    const heading = trail.getByRole('heading', {
+      level: 2,
+      name: copy.explore.pickedForYou,
+    });
+    await expect(heading).toBeVisible();
+    const textStyle = (locator: typeof heading) =>
+      locator.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          fontSize: style.fontSize,
+          fontWeight: style.fontWeight,
+          fontFamily: style.fontFamily,
+          color: style.color,
+          letterSpacing: style.letterSpacing,
+          lineHeight: style.lineHeight,
+        };
+      });
+    expect(await textStyle(heading)).toEqual(
+      await textStyle(shelf.locator('[data-shelf-tiles-title]')),
+    );
+
+    const gaps = await shelf.evaluate((root) => {
+      const rect = (selector: string) =>
+        root.querySelector(selector)!.getBoundingClientRect();
+      const shelfHeading = rect('[data-shelf-tiles-title]');
+      const tiles = rect('.shelf-tiles');
+      const trailHeading = rect('.shelf-trail__label');
+      const trailList = rect('.shelf-trail__list');
+      return {
+        tiles: tiles.top - shelfHeading.bottom,
+        trail: trailList.top - trailHeading.bottom,
+      };
+    });
+    expect(Math.abs(gaps.trail - gaps.tiles)).toBeLessThanOrEqual(1);
+
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      const box = (await card.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(300);
+      if (testInfo.project.name === 'phone') {
+        expect(Math.abs(box.width - 250)).toBeLessThanOrEqual(1);
+      } else {
+        expect(box.width).toBeGreaterThanOrEqual(200);
+      }
+      const fit = await card.evaluate((node) => {
+        const cardBox = node.getBoundingClientRect();
+        const title = node.querySelector<HTMLElement>(
+          '.shelf-trail-card__title',
+        )!;
+        const reason = node.querySelector<HTMLElement>(
+          '[data-trail-reason]',
+        )!;
+        const titleBox = title.getBoundingClientRect();
+        const reasonBox = reason.getBoundingClientRect();
+        return {
+          titleClipped:
+            title.scrollWidth > title.clientWidth + 1 ||
+            title.scrollHeight > title.clientHeight + 1,
+          reasonClipped:
+            reason.scrollWidth > reason.clientWidth + 1 ||
+            reason.scrollHeight > reason.clientHeight + 1,
+          inside:
+            titleBox.left >= cardBox.left - 1 &&
+            titleBox.right <= cardBox.right + 1 &&
+            reasonBox.left >= cardBox.left - 1 &&
+            reasonBox.right <= cardBox.right + 1 &&
+            reasonBox.bottom <= cardBox.bottom + 1,
+        };
+      });
+      expect(fit.titleClipped).toBe(false);
+      expect(fit.reasonClipped).toBe(false);
+      expect(fit.inside).toBe(true);
+    }
+
+    const list = trail.locator('.shelf-trail__list');
+    const metrics = await list.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+      overflowX: getComputedStyle(node).overflowX,
+    }));
+    if (testInfo.project.name === 'phone') {
+      expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
+      expect(['auto', 'scroll']).toContain(metrics.overflowX);
+    } else {
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1);
+      expect(metrics.overflowX).toBe('visible');
+    }
+  });
+
+  test('Picked for you shows heading and cards for a kid with 10 reads', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    const reads = [
+      ...FULL_STORIES.filter((article) => article.category === 'animals').slice(
+        0,
+        3,
+      ),
+      ...FULL_STORIES.filter((article) => article.category === 'space').slice(
+        0,
+        3,
+      ),
+      ...FULL_STORIES.filter((article) => article.category === 'history').slice(
+        0,
+        2,
+      ),
+      ...FULL_STORIES.filter(
+        (article) => article.category === 'dinosaurs',
+      ).slice(0, 2),
+    ].map((article) => article.id);
+    expect(reads).toHaveLength(10);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, reads);
+    await page.goto('/');
+
+    const trail = page.locator(
+      '[data-explore-shelf] [data-picked-for-you]',
+    );
+    await expect(trail).toBeVisible();
+    await expect(
+      trail.getByRole('heading', {
+        level: 2,
+        name: copy.explore.pickedForYou,
+      }),
+    ).toBeVisible();
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      const box = (await card.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(300);
+      expect(box.width).toBeGreaterThanOrEqual(200);
+      const reason = (
+        await card.locator('[data-trail-reason]').innerText()
+      ).trim();
+      expect(reason.length).toBeGreaterThan(0);
+      expect(reason).not.toContain('—');
+    }
+  });
+
+  test('Picked for you still shows heading and read cards when every story is read', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    const allIds = FULL_STORIES.map((article) => article.id);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, allIds);
+    await page.goto('/');
+
+    const trail = page.locator(
+      '[data-explore-shelf] [data-picked-for-you]',
+    );
+    await expect(trail).toBeVisible();
+    await expect(
+      trail.getByRole('heading', {
+        level: 2,
+        name: copy.explore.pickedForYou,
+      }),
+    ).toBeVisible();
+    const cards = trail.locator('[data-trail-card]');
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      const box = (await card.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(300);
+      expect(box.width).toBeGreaterThanOrEqual(200);
+      const id = await card.getAttribute('data-trail-card');
+      expect(id).not.toBeNull();
+      await expect(card.locator(`[data-read-stamp="${id}"]`)).toBeVisible();
+      const reason = (
+        await card.locator('[data-trail-reason]').innerText()
+      ).trim();
+      expect(reason.length).toBeGreaterThan(0);
+    }
+  });
+
+  for (const size of [
+    { width: 390, height: 844, textSize: 'regular' },
+    { width: 360, height: 740, textSize: 'xlarge' },
+  ] as const) {
+    test(`Picked for you cards fit and swipe clear of the fade at ${size.width}x${size.height} ${size.textSize} text`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+      await page.addInitScript(
+        ({ textSize }) => {
+          window.localStorage.setItem(
+            'wonderbook.preferences.v1',
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize,
+              setupComplete: true,
+            }),
+          );
+          window.localStorage.setItem(
+            'wonderbook.favorites.v1',
+            JSON.stringify(['blue-whale']),
+          );
+        },
+        { textSize: size.textSize },
+      );
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-text-size',
+        size.textSize,
+      );
+      await page.evaluate(() => document.fonts?.ready);
+
+      const trail = page.locator(
+        '[data-explore-shelf] [data-picked-for-you]',
+      );
+      await expect(
+        trail.getByRole('heading', {
+          level: 2,
+          name: copy.explore.pickedForYou,
+        }),
+      ).toBeVisible();
+      const cards = trail.locator('[data-trail-card]');
+      await expect(cards).toHaveCount(3);
+
+      const layout = await trail.evaluate((root) => {
+        const list = root.querySelector<HTMLElement>('.shelf-trail__list')!;
+        const rows = [
+          ...root.querySelectorAll<HTMLElement>('[data-trail-card]'),
+        ].map((card) => {
+          const box = card.getBoundingClientRect();
+          const title = card.querySelector<HTMLElement>(
+            '.shelf-trail-card__title',
+          )!;
+          const reason = card.querySelector<HTMLElement>(
+            '[data-trail-reason]',
+          )!;
+          const text = card.querySelector<HTMLElement>(
+            '.shelf-trail-card__text',
+          )!;
+          const textBox = text.getBoundingClientRect();
+          const titleStyle = getComputedStyle(title);
+          const reasonStyle = getComputedStyle(reason);
+          return {
+            width: box.width,
+            height: box.height,
+            titleClipped:
+              title.scrollWidth > title.clientWidth + 1 ||
+              title.scrollHeight > title.clientHeight + 1,
+            reasonClipped:
+              reason.scrollWidth > reason.clientWidth + 1 ||
+              reason.scrollHeight > reason.clientHeight + 1,
+            textInside:
+              textBox.left >= box.left - 1 &&
+              textBox.right <= box.right + 1 &&
+              textBox.top >= box.top - 1 &&
+              textBox.bottom <= box.bottom + 1,
+            titleOverflow: titleStyle.overflow,
+            titleTextOverflow: titleStyle.textOverflow,
+            titleLineClamp: titleStyle.getPropertyValue('-webkit-line-clamp'),
+            titleWrap: titleStyle.overflowWrap,
+            titleWordBreak: titleStyle.wordBreak,
+            reasonOverflow: reasonStyle.overflow,
+            reasonTextOverflow: reasonStyle.textOverflow,
+            reasonLineClamp:
+              reasonStyle.getPropertyValue('-webkit-line-clamp'),
+            reasonWrap: reasonStyle.overflowWrap,
+            reasonWordBreak: reasonStyle.wordBreak,
+          };
+        });
+        return {
+          listHeight: list.getBoundingClientRect().height,
+          rows,
+          overflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+
+      expect(layout.overflow).toBeLessThanOrEqual(1);
+      expect(layout.rows).toHaveLength(3);
+      for (const row of layout.rows) {
+        expect(Math.abs(row.width - 250)).toBeLessThanOrEqual(1);
+        expect(row.height).toBeGreaterThanOrEqual(300);
+        expect(row.titleClipped).toBe(false);
+        expect(row.reasonClipped).toBe(false);
+        expect(row.textInside).toBe(true);
+        expect(row.titleOverflow).not.toMatch(/hidden|clip/);
+        expect(row.reasonOverflow).not.toMatch(/hidden|clip/);
+        expect(row.titleTextOverflow).not.toBe('ellipsis');
+        expect(row.reasonTextOverflow).not.toBe('ellipsis');
+        expect(row.titleLineClamp).not.toMatch(/[1-9]/);
+        expect(row.reasonLineClamp).not.toMatch(/[1-9]/);
+        expect(row.titleWrap).not.toBe('anywhere');
+        expect(row.reasonWrap).not.toBe('anywhere');
+        expect(row.titleWordBreak).not.toBe('break-all');
+        expect(row.reasonWordBreak).not.toBe('break-all');
+      }
+      expect(layout.listHeight).toBeGreaterThanOrEqual(
+        Math.max(...layout.rows.map((row) => row.height)) - 1,
+      );
+
+      const list = trail.locator('.shelf-trail__list');
+      const wrap = trail.locator('.shelf-trail__wrap');
+      for (let index = 0; index < 3; index += 1) {
+        const card = cards.nth(index);
+        await list.evaluate((node, itemIndex) => {
+          const element = node as HTMLElement;
+          const item = element.querySelectorAll<HTMLElement>(
+            '[data-trail-card]',
+          )[itemIndex];
+          const raw = item.offsetLeft - 28;
+          element.scrollTo({
+            left: Math.max(
+              0,
+              Math.min(raw, element.scrollWidth - element.clientWidth),
+            ),
+            behavior: 'instant',
+          });
+        }, index);
+        await expect
+          .poll(() =>
+            card.evaluate((element) => {
+              const elementList = element.closest(
+                '.shelf-trail__list',
+              ) as HTMLElement;
+              const elementWrap = element.closest(
+                '.shelf-trail__wrap',
+              ) as HTMLElement;
+              const box = element.getBoundingClientRect();
+              const listBox = elementList.getBoundingClientRect();
+              const leftFade =
+                elementWrap.dataset.fadeLeft === 'true' ? 28 : 0;
+              const rightFade =
+                elementWrap.dataset.fadeRight === 'true' ? 28 : 0;
+              return (
+                box.left >= listBox.left + leftFade - 1 &&
+                box.right <= listBox.right - rightFade + 1 &&
+                box.top >= listBox.top - 1 &&
+                box.bottom <= listBox.bottom + 1
+              );
+            }),
+          )
+          .toBe(true);
+        const fade = await wrap.evaluate((node) => ({
+          left: (node as HTMLElement).dataset.fadeLeft,
+          right: (node as HTMLElement).dataset.fadeRight,
+        }));
+        if (index === 0) expect(fade.left).toBe('false');
+        if (index === 2) expect(fade.right).toBe('false');
+      }
+    });
+  }
+
+  test('Back from a picked story keeps the same place and card', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const trail = shelf.locator('[data-picked-for-you]');
+    const list = trail.locator('.shelf-trail__list');
+    const cards = trail.locator('[data-trail-card]');
+    await expect(trail).toBeVisible();
+    await expect(cards).toHaveCount(3);
+
+    const phone = testInfo.project.name === 'phone';
+    const index = phone ? 1 : 0;
+    if (phone) {
+      await list.evaluate((node, itemIndex) => {
+        const element = node as HTMLElement;
+        const item = element.querySelectorAll<HTMLElement>(
+          '[data-trail-card]',
+        )[itemIndex];
+        element.scrollTo({
+          left: Math.max(0, item.offsetLeft - 28),
+          behavior: 'instant',
+        });
+      }, index);
+      const targetCard = cards.nth(index);
+      await expect
+        .poll(async () => {
+          const [cardBox, listBox] = await Promise.all([
+            targetCard.boundingBox(),
+            list.boundingBox(),
+          ]);
+          return Math.round(cardBox!.x - listBox!.x);
+        })
+        .toBe(28);
+    }
+    await trail.scrollIntoViewIfNeeded();
+    const target = cards.nth(index);
+    const id = await target.getAttribute('data-trail-card');
+    expect(id).not.toBeNull();
+    const before = (await target.boundingBox())!;
+    const beforeScrollLeft = await list.evaluate((node) => node.scrollLeft);
+    const beforePageY = await page.evaluate(() => window.scrollY);
+
+    await target.locator('[data-trail-open]').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+    await expect(trail).toBeVisible();
+
+    const sameCard = trail.locator(`[data-trail-card="${id}"]`);
+    await expect(sameCard).toBeVisible();
+    const after = (await sameCard.boundingBox())!;
+    expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(2);
+    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(2);
+    expect(await list.evaluate((node) => node.scrollLeft)).toBe(
+      beforeScrollLeft,
+    );
+    expect(await page.evaluate(() => window.scrollY)).toBe(beforePageY);
   });
 });
