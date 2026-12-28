@@ -127,8 +127,8 @@ Only these lines of DESIGN_SYSTEM.md change, each in the task named here. Every 
 | Bright gold only for the main button | Also behind the picked tab and on progress rings | T-NEW4, T-NEW7 |
 | `Read story` text link on every card | The whole photo card opens the story | T-NEW5 |
 | A row of story cards on the first phone screen | The first screen shows Today's Discovery with its button, and the start of the shelves | T-NEW6 |
-| Shelf chips with My favorites after All | Shelf tiles, with My favorites as its own row | T-NEW8, T-NEW9 |
-| Search and Surprise me share one row | Search is its own page, Surprise me is a card | T-NEW9, T-NEW10 |
+| Shelf chips with My favorites after All | Shelf tiles, with My favorites as its own row | T-NEW8b, T-NEW8c |
+| Search and Surprise me share one row | Search is its own page, Surprise me is a card | T-NEW9b, T-NEW10 |
 | Read aloud button in the top story bar | In the bottom story bar | T-NEW13 |
 | Header across the top, 64px, header buttons | No header. Its buttons live in My Trophies | T-NEW21 |
 
@@ -167,8 +167,11 @@ The owner checks the app on a real phone at each STOP before the next group move
 | T-NEW6 | Today's Discovery becomes the big top photo with the white sheet | explore |
 | T-NEW7 | A shelf opens as its own page with its own Back (a), then `RingPhoto` and the two buttons (b). The page comes before the tiles, so a tap never changes a list far below | shelf-page |
 | T-PREP6 | Tests open stories and search through shared helpers, before the long list leaves Explore (a and b) | |
-| T-NEW8 | Shelf chips become tiles | explore |
-| T-NEW9 | Order of the rest: Picked for you, Surprise me, My favorites, All stories | explore |
+| T-NEW8a | The long story list leaves the home part | explore |
+| T-NEW8b | My favorites and All stories become rows | explore |
+| T-NEW8c | Shelf chips become tiles | explore |
+| T-NEW9a | Picked for you gets its heading and big cards | explore |
+| T-NEW9b | The yellow Surprise me card and the order of the parts | explore |
 | T-NEW10 | Search opens as its own page (a), then results as rows (b) | search |
 | T-NEW11 | Explore on tablets | explore-tablet |
 | STOP 2 | Phone and tablet check | |
