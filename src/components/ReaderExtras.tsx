@@ -142,7 +142,7 @@ export function ReaderExtras({ story }: ReaderExtrasProps) {
           aria-label={copy.explore.mysteryLabel}
         >
           <span className="wb-medallion reader__mystery-mark" aria-hidden="true">
-            <QuestionMark weight="duotone" focusable="false" />
+            <QuestionMark weight="bold" focusable="false" />
           </span>
           <div className="reader__mystery-body">
             <p className="reader__mystery-label" data-reader-mystery-label>

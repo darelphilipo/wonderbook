@@ -207,12 +207,15 @@ export function ReadersPanel({
                   {copy.readers.edit}
                 </button>
                 {isActive ? (
-                  <p
-                    className="reader-row__blocked"
-                    data-reader-delete-blocked
-                  >
-                    {copy.readers.deleteBlocked}
-                  </p>
+                  // With one reader there is nobody to change to, so say nothing.
+                  profiles.length > 1 && (
+                    <p
+                      className="reader-row__blocked"
+                      data-reader-delete-blocked
+                    >
+                      {copy.readers.deleteBlocked}
+                    </p>
+                  )
                 ) : (
                   <button
                     type="button"

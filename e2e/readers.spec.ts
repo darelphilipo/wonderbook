@@ -554,9 +554,8 @@ test("readers stay out of Kid Mode and open first behind the gate", async ({
   await expect(row).toHaveAttribute('data-reader-picture', 'paw');
   await expect(panel.locator('[data-reader-edit="p1"]')).toBeVisible();
   await expect(panel.locator('[data-reader-delete="p1"]')).toHaveCount(0);
-  await expect(panel.locator('[data-reader-delete-blocked]')).toHaveText(
-    copy.readers.deleteBlocked,
-  );
+  // One reader has nobody to change to, so the delete note stays away.
+  await expect(panel.locator('[data-reader-delete-blocked]')).toHaveCount(0);
   await expect(panel.locator('[data-readers-add]')).toBeVisible();
   await expect(page.locator('[data-parents-settings-for]')).toHaveCount(0);
 
