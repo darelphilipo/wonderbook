@@ -12,6 +12,12 @@ type RingPhotoProps = {
   size: number;
   /** How much is done, from 0 to 1. */
   done: number;
+  /**
+   * The part of the circle a kid can see when the rest is off the screen, in
+   * degrees clockwise from the top. The yellow only runs along this part, so it
+   * grows with every story. Leave it out when the whole circle shows.
+   */
+  seenArc?: { from: number; sweep: number };
   className?: string;
 };
 
@@ -20,8 +26,16 @@ type RingPhotoProps = {
  * track. It is decoration only (`aria-hidden`) because the words beside it
  * say the same count. With nothing done only the track shows, never a dot.
  */
-export function RingPhoto({ photo, size, done, className }: RingPhotoProps) {
+export function RingPhoto({
+  photo,
+  size,
+  done,
+  seenArc,
+  className,
+}: RingPhotoProps) {
   const clamped = Number.isFinite(done) ? Math.min(1, Math.max(0, done)) : 0;
+  // All done is always the full circle.
+  const arc = seenArc && clamped < 1 ? seenArc : { from: 0, sweep: 360 };
   return (
     <div
       className={`ring-photo${className ? ` ${className}` : ''}`}
@@ -55,8 +69,8 @@ export function RingPhoto({ photo, size, done, className }: RingPhotoProps) {
             cy="50"
             r="47.5"
             pathLength="100"
-            strokeDasharray={`${clamped * 100} 100`}
-            transform="rotate(-90 50 50)"
+            strokeDasharray={`${(clamped * arc.sweep) / 3.6} 100`}
+            transform={`rotate(${arc.from - 90} 50 50)`}
           />
         )}
       </svg>

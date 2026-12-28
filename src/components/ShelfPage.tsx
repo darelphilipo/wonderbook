@@ -39,6 +39,10 @@ type ShelfPageProps = {
   onVisibleCountChange: (count: number) => void;
 };
 
+/** The right side of the ring is off the screen and the sheet can cover its
+ * bottom, so the yellow runs from the bottom left up to the right edge. */
+const SHELF_RING_SEEN = { from: 225, sweep: 150 };
+
 /**
  * T-NEW7a: one shelf, All stories or My favorites as its own page inside
  * Explore. The window scrolls, the old header and bottom bar stay, and Back
@@ -152,7 +156,12 @@ export function ShelfPage({
         </button>
         {photoStory && (
           <div className="shelf-page__ring" data-shelf-ring>
-            <RingPhoto photo={photoStory} size={268} done={done} />
+            <RingPhoto
+              photo={photoStory}
+              size={268}
+              done={done}
+              seenArc={SHELF_RING_SEEN}
+            />
           </div>
         )}
         <div className="shelf-page__head">

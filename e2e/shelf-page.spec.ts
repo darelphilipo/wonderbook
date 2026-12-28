@@ -212,8 +212,85 @@ test.describe('WonderBook explore feature: shelf page', () => {
         const gold = await computedToken(page, '--accent-gold');
         expect(normalizeCssColor(stroke)).toBe(normalizeCssColor(gold));
         const dash = await circles.nth(1).getAttribute('stroke-dasharray');
-        expect(parseFloat(dash ?? '')).toBeCloseTo(expected * 100, 3);
+        // Some read: the yellow runs along the 150 degrees a kid can see.
+        // All read: the full circle.
+        const full = mode === 'all' ? 100 : 150 / 3.6;
+        expect(parseFloat(dash ?? '')).toBeCloseTo(expected * full, 3);
       }
+    });
+  }
+
+  for (const [width, height, textSize] of [
+    [390, 844, 'regular'],
+    [360, 740, 'large'],
+    [360, 740, 'xlarge'],
+    [1024, 768, 'regular'],
+    [1200, 640, 'xlarge'],
+  ] as const) {
+    test(`every story read shows on the shelf ring at ${width}x${height} with ${textSize} text`, async ({
+      page,
+    }) => {
+      test.skip(
+        test.info().project.name !== (width < 900 ? 'phone' : 'tablet'),
+        'sets its own size, so once is enough',
+      );
+      const story = STARTER_ARTICLES.find(
+        (article) => article.category === 'space',
+      )!;
+      await seedSeenBadges(page);
+      await page.addInitScript(
+        ({ id, size }) => {
+          window.localStorage.setItem(
+            'wonderbook.preferences.v1',
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize: size,
+              setupComplete: true,
+            }),
+          );
+          window.localStorage.setItem(
+            'wonderbook.read.v1',
+            JSON.stringify([id]),
+          );
+        },
+        { id: story.id, size: textSize },
+      );
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts?.ready);
+
+      // A one line name (the sheet covers the bottom of the ring) and the
+      // longest name.
+      for (const shelf of ['space', 'world']) {
+        await pickShelf(page, shelf);
+        const hidden = await page
+          .locator('[data-shelf-page] [data-ring-photo]')
+          .evaluate((ring) => {
+            const circle = ring.querySelector<SVGCircleElement>('circle')!;
+            const box = circle.getScreenCTM()!;
+            const sheet = document
+              .querySelector('.shelf-page__sheet')!
+              .getBoundingClientRect();
+            const bad: string[] = [];
+            // Every point where the yellow can end, from the first story on.
+            for (let degrees = 225; degrees <= 375; degrees += 5) {
+              const turn = ((degrees - 90) * Math.PI) / 180;
+              const point = new DOMPoint(
+                50 + 47.5 * Math.cos(turn),
+                50 + 47.5 * Math.sin(turn),
+              ).matrixTransform(box);
+              if (point.x > window.innerWidth || point.y > sheet.top) {
+                bad.push(`${degrees} at ${point.x},${point.y}`);
+              }
+            }
+            return bad;
+          });
+        expect(hidden, shelf).toEqual([]);
+      }
+
+      await pickShelf(page, 'space');
+      const arc = page.locator('[data-shelf-page] .ring-photo__done');
+      await expect(arc).toHaveAttribute('transform', 'rotate(135 50 50)');
     });
   }
 
