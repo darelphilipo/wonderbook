@@ -443,22 +443,20 @@
   object-fit: cover;
 }
 
-.shelf-card__fade,
-.shelf-trail-card__fade {
+/* The dark fade grows with the words: it is solid behind the title and hook,
+   then clears behind the shelf badge, which has a color of its own. */
+.shelf-card__text::before,
+.shelf-trail-card__text::before {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 62%;
-  display: block;
+  inset: -12px -18px -18px;
+  z-index: -1;
   background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--brand-lip) 96%, transparent) 0%,
-    color-mix(in srgb, var(--brand-lip) 94%, transparent) 40%,
-    color-mix(in srgb, var(--brand-lip) 86%, transparent) 62%,
-    color-mix(in srgb, var(--brand-lip) 55%, transparent) 82%,
-    transparent 100%
+    to bottom,
+    transparent 0,
+    color-mix(in srgb, var(--brand-lip) 82%, transparent) 38px,
+    color-mix(in srgb, var(--brand-lip) 92%, transparent) 100%
   );
+  content: '';
   pointer-events: none;
 }
 

@@ -72,7 +72,6 @@ export function StoryCard({
             style={photoFocusStyle(article)}
             {...{ [dataNames.photo]: article.id }}
           />
-          <span className={`${prefix}__fade`} aria-hidden="true" />
           {read && (
             <span
               className="shelf-read-stamp"
