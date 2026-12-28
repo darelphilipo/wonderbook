@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -26,16 +29,41 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build Web, Sync Capacitor & Compile APK
+        id: apk
+        shell: bash
         run: |
-          if [ ! -d android ]; then
-            echo "Android Capacitor project not initialized yet — skipping APK build."
-            exit 0
-          fi
-          npm ci || npm install
-          npm run build
-          npx cap sync android
-          npm run verify:android
-          cd android && chmod +x gradlew && ./gradlew lintDebug assembleDebug
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          {
+            npm ci || npm install
+            npm run build
+            npx cap sync android
+            npm run verify:android
+            cd android
+            chmod +x gradlew
+            # The second try is for downloads that fail now and then.
+            ./gradlew lintDebug assembleDebug || { sleep 20; ./gradlew lintDebug assembleDebug; }
+          } 2>&1 | tee /tmp/apk.log
+
+      - name: Feed a Broken Android Build Back to the Next Run (Priority #0)
+        if: failure() && steps.apk.conclusion == 'failure'
+        run: |
+          {
+            echo "The Android app did not build from commit \`${{ steps.apk.outputs.commit }}\`."
+            echo ""
+            echo '```text'
+            tail -n 60 /tmp/apk.log | cut -c1-300
+            echo '```'
+            echo ""
+            echo "Fix the cause, run \`npm run build\` and \`npm run verify:android\`, then delete this part of the file."
+          } > /tmp/android-failure.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git reset -q --hard
+          git pull --rebase origin main
+          node .github/scripts/failures.mjs android /tmp/android-failure.md
+          git add .autopilot/regression-failures.md
+          git commit -m "chore(android): record broken APK build for Priority #0 auto-fix"
+          bash .github/scripts/ci-push.sh
 
       - name: Publish Rolling Latest APK (Permanent URL)
         if: hashFiles('android/app/build/outputs/apk/debug/app-debug.apk') != ''
@@ -43,6 +71,6 @@ jobs:
         with:
           tag_name: dev-latest
           name: "WonderBook Latest Dev APK"
-          body: "Automated Android build from commit ${{ github.sha }}. Bookmark this URL for 1-tap sideloading or track with Obtainium."
+          body: "Automated Android build from commit ${{ steps.apk.outputs.commit }}. Bookmark this URL for 1-tap sideloading or track with Obtainium."
           prerelease: true
           files: android/app/build/outputs/apk/debug/app-debug.apk

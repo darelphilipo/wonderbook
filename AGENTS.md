@@ -33,7 +33,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Strictly allowlist `CC0`, `Public Domain`, `CC BY`, and `CC BY-SA` (hard-reject `NC`/`ND`/AI-generated media), enforce zero em dashes and readability bounds, and wire `scripts/validate-content.mjs` into `npm run build` as a hard QA gate.
 8. **i18n Ready:** Keep all UI copy in `src/i18n/en.json` (no hardcoded display strings in components).
 9. **Workflow & Telemetry Protection:**
-   - **Never edit `.github/workflows/`** (`GITHUB_TOKEN` cannot push workflow files).
+   - **Never edit anything in `.github/`** (the workflows and the scripts that save and check your work; edits there are undone).
    - **Never edit `RUN_LOG.md` or `.autopilot/state.json`** (CI manages them automatically).
    - **Git Attribution Rule:** Never run `git commit` or `git push`. Leave edits unstaged for CI Verify.
 
@@ -42,7 +42,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 ## Mandatory 6-Step Execution Protocol (Every Run)
 
 ### Step 0 — Priority #0 & Audit (Prevent Duplicate Effort)
-1. Check **`.autopilot/regression-failures.md`** first. If it exists, fixing those failures is **Priority #0** (overrides `TASKS.md`).
+1. Check **`.autopilot/regression-failures.md`** first. If it exists, fixing those failures is **Priority #0** (overrides `TASKS.md`). It can have a web part and an Android part: fix both, and delete only the part you fixed. If the last row of `RUN_LOG.md` says `checkpoint` or `no-op`, read `.autopilot/LAST_RUN_DIGEST.md` to see why that run saved nothing, and do not repeat it.
 2. Check **`.autopilot/review-fixes.md`** next. If it exists, resolve those reviewer findings before picking a new task.
 3. Check **`PLAN_RESPONSE.md`**. If it exists, follow the human-approved plan inside it for the active task, and delete `PLAN_RESPONSE.md` once its tasks are queued/completed.
 4. Read `CONTEXT.md`, `TASKS.md`, and the last 5 rows of `RUN_LOG.md`, and inspect `git log -n 5 --stat`.

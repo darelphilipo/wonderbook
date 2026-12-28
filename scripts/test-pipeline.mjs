@@ -1,0 +1,117 @@
+/**
+ * Acts out what can go wrong when a run saves its work, in throwaway git
+ * folders: nothing may be lost, and a failed save may never look like a good
+ * one. Also checks the list of failures the next run fixes first.
+ */
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
+
+const script = path.resolve('.github/scripts/ci-push.sh');
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-pipeline-'));
+const env = {
+  ...process.env,
+  GIT_CONFIG_GLOBAL: '/dev/null',
+  GIT_AUTHOR_NAME: 't',
+  GIT_AUTHOR_EMAIL: 't@example.com',
+  GIT_COMMITTER_NAME: 't',
+  GIT_COMMITTER_EMAIL: 't@example.com',
+  CI_PUSH_WAIT: '0',
+};
+for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE']) delete env[name];
+const git = (cwd, ...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: 'pipe' }).trim();
+const write = (cwd, file, text) => {
+  fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+  fs.writeFileSync(path.join(cwd, file), text);
+};
+const commit = (cwd, files, message) => {
+  for (const [file, text] of Object.entries(files)) write(cwd, file, text);
+  git(cwd, 'add', '-A');
+  git(cwd, 'commit', '-qm', message);
+};
+let count = 0;
+/** Two people start from the same main; `other` pushes first, then `mine` saves. */
+function clash(other, mine) {
+  const dir = path.join(root, String((count += 1)));
+  fs.mkdirSync(dir);
+  git(dir, 'init', '-q', '--bare', '-b', 'main', 'origin.git');
+  const [a, b] = ['a', 'b'].map((name) => path.join(dir, name));
+  git(dir, 'clone', '-q', 'origin.git', 'a');
+  git(a, 'checkout', '-q', '-B', 'main');
+  commit(a, { 'TASKS.md': 'one\n', '.autopilot/state.json': '{"n":0}\n', 'RUN_LOG.md': 'log\n' }, 'start');
+  git(a, 'push', '-q', 'origin', 'main');
+  git(dir, 'clone', '-q', 'origin.git', 'b');
+  if (other) {
+    commit(b, other, 'other');
+    git(b, 'push', '-q', 'origin', 'main');
+  }
+  commit(a, mine, 'mine');
+  const before = git(a, 'rev-parse', 'HEAD');
+  const code = spawnSync('bash', [script], { cwd: a, env, encoding: 'utf8' }).status;
+  git(a, 'fetch', '-q', 'origin');
+  return { a, code, before, onMain: (file) => git(a, 'show', `origin/main:${file}`) };
+}
+
+try {
+  let r = clash(null, { 'work.txt': 'w\n' });
+  assert.equal(r.code, 0);
+  assert.equal(r.onMain('work.txt'), 'w');
+
+  r = clash({ 'photo.txt': 'p\n' }, { 'work.txt': 'w\n' });
+  assert.equal(r.code, 0, 'different files are joined');
+  assert.equal(r.onMain('photo.txt') + r.onMain('work.txt'), 'pw');
+
+  r = clash(
+    { '.autopilot/state.json': '{"n":9}\n', 'photo.txt': 'p\n' },
+    { '.autopilot/state.json': '{"n":1}\n', 'work.txt': 'w\n' },
+  );
+  assert.equal(r.code, 0, 'a clash in the state file alone never stops a save');
+  assert.equal(r.onMain('.autopilot/state.json'), '{"n":1}');
+  assert.equal(r.onMain('photo.txt') + r.onMain('work.txt'), 'pw');
+
+  r = clash({ 'TASKS.md': 'theirs\n' }, { 'TASKS.md': 'mine\n', 'work.txt': 'w\n' });
+  assert.equal(r.code, 3, 'a real clash is never reported as saved');
+  assert.equal(r.onMain('TASKS.md'), 'theirs', 'the other change stays');
+  assert.equal(git(r.a, 'rev-parse', 'HEAD'), r.before, 'the work is still there to keep');
+  assert.equal(git(r.a, 'status', '--porcelain'), '');
+} finally {
+  fs.rmSync(root, { recursive: true, force: true });
+}
+
+// The web check and the Android check never delete each other's findings.
+const both = updateFailures(updateFailures('', 'android', 'app crashed'), 'web-fail', '- test A');
+assert.match(both, /test A[\s\S]*app crashed/);
+const androidOnly = updateFailures(both, 'web-pass');
+assert.match(androidOnly, /app crashed/);
+assert.doesNotMatch(androidOnly, /test A/);
+assert.equal(updateFailures(updateFailures('', 'web-fail', 'x'), 'web-pass'), '');
+const twice = updateFailures(updateFailures(both, 'android', 'second crash'), 'web-fail', '- test B');
+assert.doesNotMatch(twice, /app crashed|test A/, 'old findings are replaced, not piled up');
+
+const result = (status, message) => ({ status, projectName: 'phone', results: [{ error: { message } }] });
+const results = {
+  suites: [{ specs: [], suites: [{ specs: [
+    { file: 'a.spec.ts', title: 'one', tests: [result('unexpected', '\u001b[31mTimeout\u001b[39m\n of 30s')] },
+    { file: 'a.spec.ts', title: 'two', tests: [result('expected', '')] },
+  ] }] }],
+};
+assert.deepEqual(failingTests(results), ['- **a.spec.ts :: one** (phone): Timeout of 30s']);
+
+const halves = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-halves-'));
+try {
+  write(halves, 'full-check-half-1/exit.txt', '1\n');
+  write(halves, 'full-check-half-1/results.json', JSON.stringify(results));
+  write(halves, 'full-check-half-2/exit.txt', '1\n');
+  write(halves, 'full-check-half-2/results.json', '');
+  write(halves, 'full-check-half-2/stderr.txt', 'server did not start');
+  assert.match(readHalves(halves), /:: one[\s\S]*server did not start/);
+  write(halves, 'full-check-half-1/exit.txt', '0\n');
+  assert.doesNotMatch(readHalves(halves), /:: one/);
+} finally {
+  fs.rmSync(halves, { recursive: true, force: true });
+}
+
+console.log('pipeline: saving and failure list tests passed.');

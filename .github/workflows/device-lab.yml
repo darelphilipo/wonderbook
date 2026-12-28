@@ -29,6 +29,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Verify Firebase secrets are configured
         id: check_secrets
@@ -137,11 +140,8 @@ jobs:
       - name: Feed Test Lab failures back to next Autopilot run (Priority #0)
         if: steps.check_secrets.outputs.ready == 'true' && steps.testlab.outputs.exit_code == '10'
         run: |
-          mkdir -p .autopilot
           {
-            echo "# Priority #0 — Firebase Test Lab Android Crash/Failure"
-            echo ""
-            echo "Firebase Test Lab Robo crawl failed (exit code \`${{ steps.testlab.outputs.exit_code }}\`) on commit \`${{ github.sha }}\`."
+            echo "Firebase Test Lab Robo crawl failed (exit code \`${{ steps.testlab.outputs.exit_code }}\`) on the latest dev APK."
             echo "- **Devices tested:** \`${{ steps.devices.outputs.phone_model }}\` (API ${{ steps.devices.outputs.phone_version }} portrait), \`${{ steps.devices.outputs.tablet_model }}\` (API ${{ steps.devices.outputs.tablet_version }} landscape)"
             if [ -n "${{ steps.testlab.outputs.results_url }}" ]; then
               echo "- **Firebase Console (screenshots & logcat):** ${{ steps.testlab.outputs.results_url }}"
@@ -152,14 +152,15 @@ jobs:
             tail -n 60 /tmp/testlab.log
             echo '```'
             echo ""
-            echo "Diagnose and fix the Android crash/ANR/WebView issue, verify \`npm run build\` + Playwright smoke pass, and delete this file."
-          } > .autopilot/regression-failures.md
+            echo "Diagnose and fix the Android crash/ANR/WebView issue, verify \`npm run build\` + Playwright smoke pass, and delete this part of the file."
+          } > /tmp/android-failure.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
+          git pull --rebase origin main
+          node .github/scripts/failures.mjs android /tmp/android-failure.md
           git add .autopilot/regression-failures.md
           git commit -m "chore(test-lab): log Priority #0 Android device failure from Firebase Test Lab" || true
-          git push origin main
+          bash .github/scripts/ci-push.sh
           exit 1
 
       - name: Fail job on infra error

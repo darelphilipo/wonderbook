@@ -97,7 +97,7 @@ jobs:
               if [ -s /tmp/checkpoint.patch ] && git apply --check /tmp/checkpoint.patch && git apply /tmp/checkpoint.patch; then
                 [ -f package-lock.json ] && npm ci --no-audit --no-fund > /dev/null 2>&1 || true
                 echo "Resumed checkpoint from run ${RUN_NO}:"; git status --short
-                NOTE="${TASKS_CHANGED}RESUME FIRST: run ${RUN_NO} timed out after build and smoke passed, and its unfinished work is already in your working tree (see git status and git diff). Do NOT start over or pick a new task. Check what that task still needs, finish it, run npm run build, npm run typecheck and only the touched spec(s), then update TASKS.md and CONTEXT.md as usual."
+                NOTE="${TASKS_CHANGED}RESUME FIRST: run ${RUN_NO} passed build and smoke but could not be saved to main in time, and its work is already in your working tree (see git status and git diff). Do NOT start over or pick a new task. Check what that task still needs, finish it, run npm run build, npm run typecheck and only the touched spec(s), then update TASKS.md and CONTEXT.md as usual."
               else
                 echo "Checkpoint from run ${RUN_NO} no longer applies cleanly; starting fresh."
               fi
@@ -133,6 +133,7 @@ jobs:
           PROMPT="Follow AGENTS.md strictly. Step 0: Check .autopilot/regression-failures.md (Priority #0), .autopilot/review-fixes.md, PLAN_RESPONSE.md, CONTEXT.md, TASKS.md, and git log -n 5. Step 1: Resume In Progress or pick ONE small completable chunk (hint: '${TASK_HINT}'). Apply .autopilot/research/<id>.md if present. Respect the Complexity Gate: if schema/native-plugin/multi-file/2x-failure, run scripts/bundle-plan-context.mjs to create PLAN_REQUEST.md and stop. Step 2: Implement cleanly for BOTH Android Phone (390x844) and Tablet (1024x768) with useOverlayHistory Back support and dual-viewport Playwright tests. Step 3: Run npm run build, npm run typecheck, and ONLY your touched Playwright spec(s). Step 4-6: Update CONTEXT.md (<=3 bullets), README.md if user-facing, and TASKS.md. Never run git commit/push."
           if [ -n "$RESUME_NOTE" ]; then PROMPT="$RESUME_NOTE $PROMPT"; fi
           if tail -n 1 RUN_LOG.md | grep -Eq 's [|] yes [|].*[|] no-op [|]'; then PROMPT="The last run used all its time reading and saved nothing. Read only the files this task names, and make your first file edit within 5 minutes. If the task is too big, do one small part and split the rest in TASKS.md. $PROMPT"; fi
+          if [ -z "$RESUME_NOTE" ] && tail -n 1 RUN_LOG.md | grep -Eq '[|] (checkpoint|no-op) [|]$'; then PROMPT="The last run saved no work. Read .autopilot/LAST_RUN_DIGEST.md first to see why, and do not repeat what failed there. $PROMPT"; fi
 
           set +e
           timeout --signal=INT --kill-after=60s 22m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT"             2>&1 | tee /tmp/opencode-run.log
@@ -178,8 +179,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           # Always protect workflows
-          git checkout -- .github/workflows/ 2>/dev/null || true
-          git clean -fd .github/workflows/ 2>/dev/null || true
+          git checkout -- .github/ 2>/dev/null || true
+          git clean -fd .github/ 2>/dev/null || true
 
           # Handle Complexity Gate / Gemini Planning Pause
           if [ -f PLAN_REQUEST.md ]; then
@@ -192,7 +193,7 @@ jobs:
             "
             git add PLAN_REQUEST.md .autopilot/state.json TASKS.md
             git commit -m "chore(plan): pause autopilot and generate PLAN_REQUEST.md (#${{ github.run_number }})"
-            git pull --rebase --autostash origin main && git push origin main
+            bash .github/scripts/ci-push.sh
             gh label create "needs-human-plan" --color "D93F0B" --description "Autopilot paused awaiting Gemini plan" 2>/dev/null || true
             gh issue create               --title "Autopilot Paused: Planning Needed (Run #${{ github.run_number }})"               --label "needs-human-plan"               --body "Autopilot hit the Complexity Gate and generated \`PLAN_REQUEST.md\` on \`main\`.\n\n1. Copy \`PLAN_REQUEST.md\` into Gemini.\n2. Reply to this issue with \`/plan <paste Gemini plan>\`.\n\nThe bot will save your plan, close this issue, and the Cloudflare Worker will automatically resume."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
@@ -257,7 +258,7 @@ jobs:
             if ('${OUTCOME}' === 'main') {
               s.consecutive_failures=0;
               s.commits_since_regression=(s.commits_since_regression||0)+1;
-            } else if ('${OUTCOME}' === 'checkpoint' || ('${RUN_TIMED_OUT}' === 'yes' && '${RUN_RATE_LIMITED}' !== 'yes')) {
+            } else if ('${OUTCOME}' === 'checkpoint' || '${RUN_RATE_LIMITED}' !== 'yes') {
               s.consecutive_failures=(s.consecutive_failures||0)+1;
             }
             fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
@@ -286,7 +287,28 @@ jobs:
           if [ "$OUTCOME" = "main" ]; then
             git add -A
             git commit -m "feat(opencode): autonomous run #${{ github.run_number }} (${RUN_DURATION})"
-            git pull --rebase origin main && git push origin main
+            if ! bash .github/scripts/ci-push.sh; then
+              # Someone changed the same lines on main. Keep this work as a
+              # checkpoint, so the next run puts it back and finishes the save.
+              git commit -q --amend -m "wip(opencode): checkpoint #${{ github.run_number }} (build=${BUILD_STATUS}, e2e=${E2E_STATUS})"
+              git push -f origin HEAD:refs/heads/wip/opencode-checkpoint
+              KEPT=$(git rev-parse HEAD)
+              git fetch origin main && git reset --hard origin/main
+              git checkout "$KEPT" -- RUN_LOG.md .autopilot/LAST_RUN_DIGEST.md
+              sed -i '$ s/| main |$/| checkpoint |/' RUN_LOG.md
+              echo "Could not be saved: main changed in the same lines. The work is kept on wip/opencode-checkpoint." >> .autopilot/LAST_RUN_DIGEST.md
+              node -e "
+                const fs=require('fs');
+                const s=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
+                s.last_run_at=new Date().toISOString(); s.last_outcome='checkpoint';
+                s.consecutive_failures=1;
+                fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
+              "
+              git add RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
+              git commit -m "chore(telemetry): log checkpoint run #${{ github.run_number }}"
+              bash .github/scripts/ci-push.sh
+              exit 1
+            fi
             echo "pushed=true" >> "$GITHUB_OUTPUT"
             echo "run_regression=${RUN_REG}" >> "$GITHUB_OUTPUT"
             echo "native_changed=${NATIVE_CHANGED}" >> "$GITHUB_OUTPUT"
@@ -300,7 +322,7 @@ jobs:
             git checkout wip/opencode-checkpoint -- RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
             git add RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
             git commit -m "chore(telemetry): log checkpoint run #${{ github.run_number }}" || true
-            git push origin main || true
+            bash .github/scripts/ci-push.sh || true
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             echo "run_regression=false" >> "$GITHUB_OUTPUT"
             exit 1
@@ -308,8 +330,7 @@ jobs:
             git add RUN_LOG.md .autopilot/state.json .autopilot/LAST_RUN_DIGEST.md
             if ! git diff --cached --quiet; then
               git commit -m "chore(telemetry): log no-op run #${{ github.run_number }}"
-              git pull --rebase origin main 2>/dev/null || true
-              git push origin main
+              bash .github/scripts/ci-push.sh
             fi
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             echo "run_regression=false" >> "$GITHUB_OUTPUT"

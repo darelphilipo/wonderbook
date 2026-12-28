@@ -49,7 +49,7 @@ jobs:
 
           git add -A
           git commit -m "chore(plan): apply human Gemini plan from issue #${ISSUE_NUM} and resume autopilot"
-          git pull --rebase origin main && git push origin main
+          bash .github/scripts/ci-push.sh
 
           gh issue comment "${ISSUE_NUM}" --body "Saved your plan to \`PLAN_RESPONSE.md\`, cleared \`PLAN_REQUEST.md\`, and unpaused Autopilot. The Cloudflare Worker will kick off the next run automatically!"
           gh issue close "${ISSUE_NUM}"
@@ -93,12 +93,12 @@ jobs:
           PROMPT="Follow AGENTS.md strictly. Fulfill GitHub Issue #${{ github.event.issue.number }} (${ISSUE_TITLE}): ${ISSUE_BODY}. Command: ${COMMENT_BODY}. Run npm run build and touched dual-viewport Playwright specs."
           timeout --signal=INT --kill-after=60s 18m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT" || true
 
-          git checkout -- .github/workflows/ 2>/dev/null || true
+          git checkout -- .github/ 2>/dev/null || true
           if git status --porcelain | grep -q .; then
             git add -A
             git commit -m "feat(opencode): address issue #${{ github.event.issue.number }}"
             git push -f origin "$BRANCH"
-            PR_URL=$(gh pr create --fill --base main --head "$BRANCH" --title "OpenCode: ${{ github.event.issue.title }}" || gh pr view "$BRANCH" --json url -q .url)
+            PR_URL=$(gh pr create --fill --base main --head "$BRANCH" --title "OpenCode: ${ISSUE_TITLE}" || gh pr view "$BRANCH" --json url -q .url)
             gh issue comment "${{ github.event.issue.number }}" --body "OpenCode finished and opened PR: ${PR_URL}"
           else
             gh issue comment "${{ github.event.issue.number }}" --body "OpenCode ran but no file changes were needed."
