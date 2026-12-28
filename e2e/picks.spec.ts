@@ -24,7 +24,6 @@ import {
   FULL_STORIES,
   copy,
   openAllStories,
-  searchFor,
   seedKidMode,
   showAllCards,
   seedSeenBadges,
@@ -375,14 +374,18 @@ test.describe('WonderBook explore feature: picks', () => {
       oldReason,
     );
 
-    // The story list no longer lives on Explore home, so find the hearted
-    // story through search and un-heart it there.
-    await searchFor(page, 'Blue Whale');
-    const heart = shelf.locator('[data-favorite-toggle="blue-whale"]');
+    // The story list no longer lives on Explore home, so open My favorites
+    // and un-heart the saved story on its card.
+    await page.locator('.shelf__fav-filter').click();
+    const shelfPage = page.locator('[data-shelf-page]');
+    await expect(shelfPage).toBeVisible();
+    const heart = shelfPage.locator('[data-favorite-toggle="blue-whale"]');
     await expect(heart).toHaveAttribute('aria-pressed', 'true');
     await heart.click();
-    await expect(heart).toHaveAttribute('aria-pressed', 'false');
-    await page.locator('[data-search-back]').click();
+    await expect(
+      shelfPage.locator('[data-article-card="blue-whale"]'),
+    ).toHaveCount(0);
+    await page.locator('[data-shelf-back]').click();
     // The old "Because you liked Blue Whale" line is gone and, with no hearts
     // or reads left, so is the Picked for you row.
     await expect(page.getByText(oldReason)).toHaveCount(0);

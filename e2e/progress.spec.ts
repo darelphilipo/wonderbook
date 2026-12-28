@@ -2162,7 +2162,7 @@ test.describe('WonderBook progress model', () => {
           .locator('.discovery-hero__cta')
           .boundingBox())!;
         const searchRowBox = (await page
-          .locator('.discovery-hero + .shelf .shelf__search')
+          .locator('[data-discovery-hero] [data-search-open]')
           .boundingBox())!;
         const sheetBox = (await page
           .locator('[data-explore-shelf]')

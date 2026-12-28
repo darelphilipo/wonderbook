@@ -13,7 +13,6 @@ import {
   copy,
   normalizeCssColor,
   seedKidMode,
-  searchFor,
 } from './helpers';
 
 /** Checks a reader body against story text, with or without chunk headings. */
@@ -501,10 +500,13 @@ test.describe('WonderBook explore feature: discovery', () => {
       )
       .toContain(discovery.id);
 
-    // Find the same story's own card through search and check its heart.
+    // The same story's own card on My favorites shows the shared heart.
+    const openFavorites = async () => {
+      await page.locator('.shelf__fav-filter').click();
+      await expect(page.locator('[data-shelf-page]')).toBeVisible();
+    };
     const shelf = page.locator('[data-explore-shelf]');
-    await searchFor(page, discovery.title);
-    await expect(page.locator('[data-discovery-hero]')).toHaveCount(0);
+    await openFavorites();
     const card = shelf.locator(`[data-article-card="${discovery.id}"]`);
     await expect(card).toBeVisible();
     const cardHeart = card.locator(
@@ -521,13 +523,13 @@ test.describe('WonderBook explore feature: discovery', () => {
       'aria-pressed',
       'true',
     );
-    await searchFor(page, discovery.title);
+    await openFavorites();
     await expect(
       shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
     ).toHaveAttribute('aria-pressed', 'true');
 
-    // Back from the search page brings the hero back; tap its heart again.
-    await page.locator('[data-search-back]').click();
+    // Back from My favorites brings the hero back; tap its heart again.
+    await page.locator('[data-shelf-back]').click();
     await expect(page.locator('[data-discovery-hero]')).toBeVisible();
     await page.locator('[data-discovery-favorite]').click();
     await expect(page.locator('[data-discovery-favorite]')).toHaveAttribute(
@@ -539,10 +541,8 @@ test.describe('WonderBook explore feature: discovery', () => {
         page.evaluate(() => localStorage.getItem('wonderbook.favorites.v1')),
       )
       .not.toContain(discovery.id);
-    await searchFor(page, discovery.title);
-    await expect(
-      shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
-    ).toHaveAttribute('aria-pressed', 'false');
+    await openFavorites();
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
   });
 
   test('rotates Today\'s Discovery by local date from bundled stories', async ({

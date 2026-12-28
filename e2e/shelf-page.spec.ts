@@ -930,7 +930,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
 
   test('favorites use the same heart on cards, filter and reader', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.addInitScript(() => {
       window.localStorage.setItem(
         'wonderbook.favorites.v1',
@@ -941,7 +941,9 @@ test.describe('WonderBook explore feature: shelf page', () => {
 
     const shelf = page.locator('[data-explore-shelf]');
     const filterHeart = shelf.locator(
-      '.shelf__fav-filter .shelf-row__icon--heart, .shelf__fav-filter > svg',
+      testInfo.project.name === 'tablet'
+        ? '.shelf-head .shelf__fav-filter svg'
+        : '.shelf-rows .shelf__fav-filter .shelf-row__icon--heart',
     );
     await expect(filterHeart).toBeVisible();
     const pathMarkup = (locator: typeof filterHeart) =>

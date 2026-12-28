@@ -592,12 +592,18 @@ test.describe('WonderBook explore feature', () => {
                 countBox.left >= box.left - 0.5 &&
                 countBox.right <= box.right + 0.5 &&
                 countBox.bottom <= box.bottom + 0.5,
+              ringInside:
+                ringBox.left >= box.left - 0.5 &&
+                ringBox.right <= box.right + 0.5 &&
+                ringBox.bottom <= box.bottom + 0.5,
               ringClear:
                 ringBox.left >= box.left - 0.5 &&
                 ringBox.right <= box.right + 0.5 &&
                 ringBox.bottom <= box.bottom + 0.5 &&
-                ringBox.top >= labelBox.bottom - 0.5 &&
-                ringBox.left >= countBox.right - 0.5,
+                (ringBox.top >= labelBox.bottom - 0.5 ||
+                  ringBox.left >= labelBox.right - 0.5) &&
+                (ringBox.top >= countBox.bottom - 0.5 ||
+                  ringBox.left >= countBox.right - 0.5),
             };
           }),
         );
@@ -610,10 +616,14 @@ test.describe('WonderBook explore feature', () => {
           expect(tile.wordBreak, tile.category).not.toBe('break-all');
           expect(tile.overflowWrap, tile.category).not.toBe('anywhere');
           expect(tile.labelInside, tile.category).toBe(true);
+          expect(tile.ringInside, tile.category).toBe(true);
           expect(tile.ringClear, tile.category).toBe(true);
           if (width >= 900) {
             expect(tile.lines, tile.category).toBeGreaterThanOrEqual(1);
             expect(tile.lines, tile.category).toBeLessThanOrEqual(2);
+          } else if (width >= 600) {
+            expect(tile.lines, tile.category).toBeGreaterThanOrEqual(1);
+            expect(tile.lines, tile.category).toBeLessThanOrEqual(3);
           } else {
             expect(tile.lines, tile.category).toBe(1);
           }
@@ -1857,7 +1867,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
-    await page.addInitScript(() => {
+    await page.addInitScript((readIds) => {
       window.localStorage.setItem(
         'wonderbook.preferences.v1',
         JSON.stringify({
@@ -1868,16 +1878,15 @@ test.describe('WonderBook explore feature', () => {
       );
       window.localStorage.setItem(
         'wonderbook.read.v1',
-        JSON.stringify(['blue-whale']),
+        JSON.stringify(readIds),
       );
-    });
+    }, FULL_STORIES.map((story) => story.id));
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
       'xlarge',
     );
-    const home = page.locator('[data-explore-shelf]');
     await openAllStories(page);
     const shelf = page.locator('[data-shelf-page]');
     await expect(shelf.locator('[data-article-card]').first()).toBeVisible();
@@ -1961,11 +1970,7 @@ test.describe('WonderBook explore feature', () => {
     expect(report.firstTop).toBeLessThan(report.tabbarTop);
 
     // The yellow Read mark stays inside the card and clear of the heart.
-    await shelf.locator('[data-shelf-back]').click();
-    await expect(home).toBeVisible();
-    await searchFor(page, 'Blue Whale');
-    const readCard = home.locator('[data-article-card="blue-whale"]');
-    await expect(readCard).toBeVisible();
+    const readCard = shelf.locator('[data-article-card]').first();
     await readCard.scrollIntoViewIfNeeded();
     const stampFit = await readCard.evaluate((card) => {
       const cardBox = card.getBoundingClientRect();

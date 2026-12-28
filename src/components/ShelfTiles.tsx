@@ -61,7 +61,7 @@ export function ShelfTiles({
               aria-label={copy.explore.favorites}
               onClick={onOpenFavorites}
             >
-              <Heart weight="bold" aria-hidden="true" focusable="false" />
+              <Heart weight="fill" aria-hidden="true" focusable="false" />
             </button>
             <button
               type="button"
