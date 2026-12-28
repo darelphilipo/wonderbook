@@ -692,15 +692,20 @@ test.describe('WonderBook explore feature', () => {
       }));
       expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth + 1);
 
-      // Surprise me sits to the right of the search box in the same row.
+      // T-NEW9b: the search box takes the whole row, and Surprise me moved
+      // to the yellow Cannot pick? card below Picked for you.
       const search = (await shelf.locator('.shelf__search').boundingBox())!;
-      const surprise = (await shelf
-        .locator('[data-surprise-me]')
+      const searchRow = (await shelf
+        .locator('.shelf__search-row')
         .boundingBox())!;
-      expect(Math.abs(surprise.y - search.y)).toBeLessThan(1);
-      expect(surprise.x).toBeGreaterThanOrEqual(search.x + search.width);
+      expect(Math.abs(search.width - searchRow.width)).toBeLessThanOrEqual(1);
       expect(search.height).toBeGreaterThanOrEqual(56);
-      expect(surprise.height).toBeGreaterThanOrEqual(56);
+      await expect(
+        shelf.locator('.shelf__search-row [data-surprise-me]'),
+      ).toHaveCount(0);
+      await expect(
+        shelf.locator('[data-surprise-card] [data-surprise-me]'),
+      ).toHaveCount(1);
 
       const tabbar = (await page.locator('.tabbar').boundingBox())!;
       const cta = (await page
@@ -710,7 +715,6 @@ test.describe('WonderBook explore feature', () => {
       // search row above the bottom bar at both phone sizes.
       expect(cta.y + cta.height).toBeLessThanOrEqual(tabbar.y);
       expect(search.y + search.height).toBeLessThanOrEqual(tabbar.y);
-      expect(surprise.y + surprise.height).toBeLessThanOrEqual(tabbar.y);
       const firstTile = (await shelf
         .locator('.shelf-tiles .shelf-cat')
         .first()
@@ -1987,10 +1991,39 @@ test.describe('WonderBook explore feature', () => {
     await expect(gold).toHaveCount(1);
     await expect(gold).toHaveText(copy.discovery.cta);
 
-    // Every other Explore shortcut shares the cream .wb-btn--ghost style.
-    const surprise = shelf.locator('[data-surprise-me]').first();
-    await expect(surprise).toHaveClass(/\bwb-btn\b/);
-    await expect(surprise).toHaveClass(/\bwb-btn--ghost\b/);
+    // T-NEW9b: Surprise me sits in the yellow Cannot pick? card with Rex
+    // peeking, and its dark blue button is a 56px flat kid target.
+    const surpriseCard = shelf.locator('[data-surprise-card]');
+    await expect(surpriseCard).toBeVisible();
+    await expect(
+      surpriseCard.getByRole('heading', { name: copy.explore.cannotPick }),
+    ).toBeVisible();
+    const cardStyle = await surpriseCard.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { background: style.backgroundColor, shadow: style.boxShadow };
+    });
+    expect(normalizeCssColor(cardStyle.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--accent-gold')),
+    );
+    expect(cardStyle.shadow).toBe('none');
+    await expect(surpriseCard.locator('[data-rex-pose="peeking"]')).toBeVisible();
+    const surprise = surpriseCard.locator('[data-surprise-me]');
+    await expect(surprise).toHaveText(copy.explore.surpriseMe);
+    await expect(surprise).toHaveAttribute(
+      'aria-label',
+      copy.explore.surpriseMe,
+    );
+    const surpriseBox = (await surprise.boundingBox())!;
+    expect(surpriseBox.height).toBeGreaterThanOrEqual(56);
+    expect(surpriseBox.width).toBeGreaterThanOrEqual(56);
+    const surpriseStyle = await surprise.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { background: style.backgroundColor, shadow: style.boxShadow };
+    });
+    expect(normalizeCssColor(surpriseStyle.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--bg-header')),
+    );
+    expect(surpriseStyle.shadow).toBe('none');
 
     // T-NEW8b: My favorites and All stories are their own canvas rows,
     // stacked in that order, at least 72px high with an arrow.
@@ -2017,15 +2050,14 @@ test.describe('WonderBook explore feature', () => {
       await expect(row.locator('svg').last()).toBeVisible();
     }
 
-    // Search and Surprise me share one row on both widths.
-    const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
-    const surpriseBox = (await surprise.boundingBox())!;
-    expect(Math.abs(surpriseBox.y - searchBox.y)).toBeLessThanOrEqual(1);
-    const searchGap = surpriseBox.x - (searchBox.x + searchBox.width);
-    expect(searchGap).toBeGreaterThanOrEqual(7);
-    expect(searchGap).toBeLessThanOrEqual(9);
+    // T-NEW9b: the search box takes the whole row on both widths.
+    const searchField = (await shelf.locator('.shelf__search').boundingBox())!;
+    const searchRow = (await shelf
+      .locator('.shelf__search-row')
+      .boundingBox())!;
+    expect(Math.abs(searchField.width - searchRow.width)).toBeLessThanOrEqual(1);
     if (testInfo.project.name === 'tablet') {
-      expect(searchBox.width).toBeGreaterThanOrEqual(300);
+      expect(searchField.width).toBeGreaterThanOrEqual(300);
     }
 
     // Days Old moved to My Trophies, so Explore has no Try this card.
@@ -2546,5 +2578,233 @@ test.describe('WonderBook explore feature', () => {
       expect(look.tiles.paddingLeft).toBe(0);
       expect(look.trail.paddingLeft).toBe(0);
     }
+  });
+
+  for (const state of [
+    { name: 'a new kid', reads: 0, favorites: 0 },
+    { name: 'a kid with 10 reads', reads: 10, favorites: 3 },
+    { name: 'a kid who read everything', reads: FULL_STORIES.length, favorites: 4 },
+  ]) {
+    test(`Explore home order and equal gaps for ${state.name} (T-NEW9b)`, async ({
+      page,
+    }, testInfo) => {
+      await seedSeenBadges(page);
+      const readIds = FULL_STORIES.slice(0, state.reads).map(
+        (article) => article.id,
+      );
+      const favoriteIds = FULL_STORIES.slice(0, state.favorites).map(
+        (article) => article.id,
+      );
+      await page.addInitScript(
+        (data) => {
+          window.localStorage.setItem(
+            'wonderbook.read.v1',
+            JSON.stringify(data.readIds),
+          );
+          window.localStorage.setItem(
+            'wonderbook.favorites.v1',
+            JSON.stringify(data.favoriteIds),
+          );
+        },
+        { readIds, favoriteIds },
+      );
+      await page.goto('/');
+      const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+      await expect(home).toBeVisible();
+      await expect(home.locator('[data-surprise-card]')).toBeVisible();
+
+      const layout = await home.evaluate((node) => {
+        const rectOf = (el: Element) => {
+          const box = el.getBoundingClientRect();
+          return {
+            top: box.top,
+            bottom: box.bottom,
+            left: box.left,
+            right: box.right,
+          };
+        };
+        const pick = (selector: string) => {
+          const el = node.querySelector(selector);
+          return el ? { selector, rect: rectOf(el) } : null;
+        };
+        const blocks = [
+          pick('.shelf__search-row'),
+          pick('.shelf-tiles__title'),
+          pick('.shelf-tiles'),
+          pick('[data-picked-for-you] .shelf-trail__label'),
+          pick('[data-picked-for-you] .shelf-trail__list'),
+          pick('[data-surprise-card]'),
+          pick('.shelf-rows .shelf__fav-filter'),
+          pick('.shelf-rows [data-category="all"]'),
+        ].filter((block): block is { selector: string; rect: ReturnType<typeof rectOf> } => Boolean(block));
+        return {
+          blocks,
+          rowGap: parseFloat(getComputedStyle(node).rowGap),
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+
+      expect(layout.overflow).toBeLessThanOrEqual(1);
+      expect(layout.blocks.length).toBeGreaterThanOrEqual(6);
+      expect(layout.blocks.map((block) => block.selector)).toContain(
+        '.shelf__search-row',
+      );
+      expect(layout.blocks.map((block) => block.selector)).toContain(
+        '[data-surprise-card]',
+      );
+      expect(layout.blocks.map((block) => block.selector)).toContain(
+        '.shelf-rows [data-category="all"]',
+      );
+      // Search row, Pick a shelf heading and tiles, Picked for you (when it
+      // shows), the yellow card, My favorites, then All stories, in order.
+      for (let index = 1; index < layout.blocks.length; index += 1) {
+        const previous = layout.blocks[index - 1];
+        const current = layout.blocks[index];
+        expect(
+          current.rect.top,
+          `${previous.selector} -> ${current.selector}`,
+        ).toBeGreaterThanOrEqual(previous.rect.bottom - 0.5);
+        expect(
+          current.rect.top - previous.rect.bottom,
+          `${previous.selector} -> ${current.selector} gap`,
+        ).toBeGreaterThanOrEqual(layout.rowGap - 1);
+        expect(
+          current.rect.top - previous.rect.bottom,
+          `${previous.selector} -> ${current.selector} gap`,
+        ).toBeLessThanOrEqual(layout.rowGap + 1);
+      }
+
+      // The last row scrolls clear above the bottom bar on both viewports.
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      const lastBottom = await home
+        .locator('.shelf-rows [data-category="all"]')
+        .evaluate((node) => node.getBoundingClientRect().bottom);
+      const viewportBottom =
+        testInfo.project.name === 'phone'
+          ? (await page.locator('.tabbar').boundingBox())!.y
+          : page.viewportSize()!.height;
+      expect(lastBottom).toBeLessThanOrEqual(viewportBottom);
+    });
+  }
+
+  test('Surprise me in the yellow card opens a story and Back keeps the place (T-NEW9b)', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await page.addInitScript((ids) => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(ids),
+      );
+    }, FULL_STORIES.slice(0, 3).map((article) => article.id));
+    await page.goto('/');
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const card = home.locator('[data-surprise-card]');
+    const surprise = card.locator('[data-surprise-me]');
+    await expect(card).toBeVisible();
+    await expect(home.locator('[data-picked-for-you]')).toBeVisible();
+
+    // While words are typed, the yellow card hides.
+    await searchFor(page, 'whale');
+    await expect(card).toBeHidden();
+    await page.getByRole('button', { name: copy.explore.clearSearch }).click();
+    await expect(card).toBeVisible();
+    await expect(surprise).toHaveText(copy.explore.surpriseMe);
+
+    await surprise.evaluate((node) =>
+      node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+    );
+    const before = await page.evaluate(() => window.scrollY);
+    await surprise.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#article-reader-title')).not.toHaveText('');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(card).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(before);
+  });
+
+  test('yellow card words stay clear of Rex at 360x740 with Extra large text (T-NEW9b)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale', 'saturn']),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    const card = page.locator('[data-surprise-card]');
+    await expect(card).toBeVisible();
+    await card.evaluate((node) =>
+      node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+    );
+    const fit = await card.evaluate((node) => {
+      const box = (el: Element) => el.getBoundingClientRect();
+      const cardBox = box(node);
+      const title = box(node.querySelector('.surprise-card__title')!);
+      const button = box(node.querySelector('[data-surprise-me]')!);
+      const rex = box(node.querySelector('[data-rex-pose="peeking"]')!);
+      const label = node.querySelector('[data-surprise-me] span') as HTMLElement;
+      const labelBox = label.getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        cardLeft: cardBox.left,
+        cardRight: cardBox.right,
+        titleIn:
+          title.left >= cardBox.left - 0.5 &&
+          title.right <= cardBox.right + 0.5 &&
+          title.top >= cardBox.top - 0.5 &&
+          title.bottom <= cardBox.bottom + 0.5,
+        buttonIn:
+          button.left >= cardBox.left - 0.5 &&
+          button.right <= cardBox.right + 0.5 &&
+          button.top >= cardBox.top - 0.5 &&
+          button.bottom <= cardBox.bottom + 0.5,
+        buttonHigh: button.height >= 56,
+        labelIn:
+          labelBox.width > 0 &&
+          labelBox.left >= button.left - 0.5 &&
+          labelBox.right <= button.right + 0.5,
+        labelClipped:
+          label.scrollWidth > label.clientWidth + 1 ||
+          label.scrollHeight > label.clientHeight + 1,
+        rexOverTitle:
+          rex.left < title.right - 0.5 &&
+          rex.right > title.left + 0.5 &&
+          rex.top < title.bottom - 0.5 &&
+          rex.bottom > title.top + 0.5,
+        rexOverButton:
+          rex.left < button.right - 0.5 &&
+          rex.right > button.left + 0.5 &&
+          rex.top < button.bottom - 0.5 &&
+          rex.bottom > button.top + 0.5,
+      };
+    });
+    expect(fit.overflow).toBeLessThanOrEqual(1);
+    expect(fit.cardLeft).toBeGreaterThanOrEqual(0);
+    expect(fit.cardRight).toBeLessThanOrEqual(360);
+    expect(fit.titleIn).toBe(true);
+    expect(fit.buttonIn).toBe(true);
+    expect(fit.buttonHigh).toBe(true);
+    expect(fit.labelIn).toBe(true);
+    expect(fit.labelClipped).toBe(false);
+    expect(fit.rexOverTitle).toBe(false);
+    expect(fit.rexOverButton).toBe(false);
   });
 });

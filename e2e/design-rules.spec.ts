@@ -948,6 +948,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           })(),
           search: rect('.shelf__search'),
           surprise: rect('[data-surprise-me]'),
+          surpriseCard: rect('[data-surprise-card]'),
           favRow: rect('.shelf-rows .shelf__fav-filter'),
           allRow: rect('.shelf-rows [data-category="all"]'),
           animalsChip: rect('.shelf-tiles [data-category="animals"]'),
@@ -1013,13 +1014,21 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       regular.tabbar!.top,
     );
 
-    // Phone controls: Surprise me sits beside search; the shelf tiles sit two
-    // across below, and My favorites and All stories sit in their own rows.
+    // Phone controls: search takes the whole row, Surprise me lives in the
+    // yellow card (T-NEW9b), the shelf tiles sit two across below, and
+    // My favorites and All stories sit in their own rows.
     expect(regular.search).not.toBeNull();
+    expect(regular.searchRow).not.toBeNull();
     expect(regular.surprise).not.toBeNull();
-    expect(Math.abs(regular.surprise!.top - regular.search!.top)).toBeLessThan(1);
+    expect(regular.search!.width).toBeCloseTo(regular.searchRow!.width, 0);
     expect(regular.surprise!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
-    expect(regular.surprise!.left).toBeGreaterThanOrEqual(regular.search!.right);
+    expect(regular.surpriseCard).not.toBeNull();
+    expect(regular.surprise!.top).toBeGreaterThanOrEqual(
+      regular.surpriseCard!.top,
+    );
+    expect(regular.surprise!.bottom).toBeLessThanOrEqual(
+      regular.surpriseCard!.bottom + 0.5,
+    );
     expect(regular.favRow).not.toBeNull();
     expect(regular.allRow).not.toBeNull();
     expect(regular.animalsChip).not.toBeNull();
@@ -1110,6 +1119,13 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         const surpriseStyle = getComputedStyle(surpriseLabel);
         const surpriseBox = surprise.getBoundingClientRect();
         const icon = surprise.querySelector('svg')!.getBoundingClientRect();
+        const card = surprise.closest('[data-surprise-card]') as HTMLElement;
+        const cardBox = card.getBoundingClientRect();
+        const title = card.querySelector('.surprise-card__title')!;
+        const rex = card.querySelector('[data-rex-pose="peeking"]')!;
+        const rexBox = rex.getBoundingClientRect();
+        const titleBox = title.getBoundingClientRect();
+        const cardOverflow = getComputedStyle(card).overflow;
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
           topbar: rect(document.querySelector('.topbar')!),
@@ -1121,6 +1137,14 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             nameBox.height > 0,
           nameRight: nameBox.right,
           starLeft: rect(document.querySelector('[data-trophies-trigger]')!).left,
+          card: {
+            left: cardBox.left,
+            right: cardBox.right,
+            top: cardBox.top,
+            width: cardBox.width,
+            height: cardBox.height,
+            overflow: cardOverflow,
+          },
           surprise: {
             left: surpriseBox.left,
             right: surpriseBox.right,
@@ -1134,7 +1158,18 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           surpriseText: surpriseLabel.textContent?.trim() ?? '',
           surpriseAria: surprise.getAttribute('aria-label'),
           icon: { width: icon.width, height: icon.height },
+          rexOverlapsTitle:
+            rexBox.left < titleBox.right - 0.5 &&
+            rexBox.right > titleBox.left + 0.5 &&
+            rexBox.top < titleBox.bottom - 0.5 &&
+            rexBox.bottom > titleBox.top + 0.5,
+          rexOverlapsButton:
+            rexBox.left < surpriseBox.right - 0.5 &&
+            rexBox.right > surpriseBox.left + 0.5 &&
+            rexBox.top < surpriseBox.bottom - 0.5 &&
+            rexBox.bottom > surpriseBox.top + 0.5,
           search: rect(document.querySelector('.shelf__search')!),
+          searchRow: rect(document.querySelector('.shelf__search-row')!),
           placeholderWidth,
           inputContentWidth,
         };
@@ -1163,25 +1198,25 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(view.actions.right, label).toBeLessThanOrEqual(
         view.topbar.right + 0.5,
       );
+      // The search box owns the whole row and the yellow card holds
+      // Surprise me without Rex covering its words, even on small phones.
+      expect(view.search.width, label).toBeCloseTo(view.searchRow.width, 0);
+      expect(view.card.left, label).toBeGreaterThanOrEqual(0);
+      expect(view.card.right, label).toBeLessThanOrEqual(size.width);
       expect(view.surprise.height, label).toBeGreaterThanOrEqual(56);
       expect(view.surprise.width, label).toBeGreaterThanOrEqual(56);
       expect(view.surprise.right, label).toBeLessThanOrEqual(size.width);
-      if (phone) {
-        expect(Math.abs(view.surprise.top - view.search.top), label).toBeLessThan(1);
-        expect(view.surprise.left, label).toBeGreaterThanOrEqual(view.search.right);
-      }
+      expect(view.rexOverlapsTitle, label).toBe(false);
+      expect(view.rexOverlapsButton, label).toBe(false);
       expect(view.surpriseAria, label).toBe(copy.explore.surpriseMe);
       expect(view.surpriseText, label).toBe(copy.explore.surpriseMe);
+      expect(view.surpriseLabelVisible, label).toBe(true);
+      expect(view.icon.width, label).toBeGreaterThanOrEqual(20);
+      expect(view.icon.height, label).toBeGreaterThanOrEqual(20);
       if (size.width < 360) {
         expect(view.nameVisible, label).toBe(false);
-        expect(view.surpriseLabelVisible, label).toBe(false);
-        expect(Math.round(view.surprise.width), label).toBe(56);
-        expect(Math.round(view.surprise.height), label).toBe(56);
-        expect(view.icon.width, label).toBeGreaterThanOrEqual(20);
-        expect(view.icon.height, label).toBeGreaterThanOrEqual(20);
       } else {
         expect(view.nameVisible, label).toBe(true);
-        expect(view.surpriseLabelVisible, label).toBe(true);
         expect(view.starLeft - view.nameRight, label).toBeGreaterThanOrEqual(6);
       }
     }

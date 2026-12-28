@@ -8,11 +8,11 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), home rows (`ExploreRows`: My favorites + All stories), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`), Picked for you cards (`ExploreTrail`, 250x300, own heading).
+- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`), Picked for you cards (`ExploreTrail`, 250x300, own heading), yellow `Cannot pick?` card (`SurpriseCard`) with Rex peeking and the full-width search row (home order: Discovery, search, Pick a shelf, Picked for you, card, My favorites, All stories with equal gaps).
 - **Still old:** top header, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Shelf photos:** each shelf in `shelves.ts` names a real `photoStory` on that shelf; `scripts/test-shelves.mjs` checks it.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.

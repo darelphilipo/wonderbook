@@ -157,7 +157,7 @@
   align-items: center;
 }
 
-/* One 56px row: search, then Surprise me. */
+/* T-NEW9b: the search box takes the whole row. */
 .shelf__search-row {
   display: flex;
   align-items: center;
@@ -168,10 +168,6 @@
 .shelf__search-row .shelf__search {
   flex: 1 1 auto;
   min-width: 0;
-}
-
-.shelf__search-row .shelf__surprise {
-  flex: 0 0 auto;
 }
 
 .shelf__search-icon {
@@ -370,32 +366,91 @@
   justify-self: end;
 }
 
-/* One secondary button style across Explore: cream .wb-btn--ghost pills.
-   Bright gold stays only on Today's Discovery's primary Read story button. */
-.shelf__surprise {
-  flex: 1 1 0;
-  justify-content: center;
+/* T-NEW9b: the yellow "Cannot pick?" card. Words stay in their own column
+   beside Rex, so he never covers them at 360px with Extra large text. */
+.surprise-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
   gap: 8px;
   min-width: 0;
-  min-height: var(--tap);
-  padding: 0 10px;
-  border-radius: var(--radius-pill);
-  font-family: inherit;
-  font-size: var(--text-sm);
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-gold);
+  color: var(--ink-on-gold);
+  overflow: hidden;
+}
+
+.surprise-card[hidden] {
+  display: none;
+}
+
+.surprise-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.surprise-card__title {
+  margin: 0;
+  color: var(--ink-on-gold);
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.shelf__surprise svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  color: var(--ink-secondary);
+.surprise-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  min-width: min(200px, 100%);
+  min-height: var(--tap);
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-header);
+  color: var(--ink-on-header);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
 }
 
-.shelf__surprise:focus-visible {
-  outline: 3px solid var(--accent-brass);
+.surprise-card__btn:active {
+  transform: var(--press);
+}
+
+.surprise-card__btn:focus-visible {
+  outline: 3px solid var(--bg-header);
   outline-offset: 2px;
+}
+
+.surprise-card__btn svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: currentColor;
+}
+
+.surprise-card .surprise-card__rex {
+  flex: 0 0 auto;
+  width: 40%;
+  max-width: 170px;
+  height: auto;
+  margin: 0 -30px -36px 0;
 }
 
 /* T-NEW8b: My favorites and All stories rows at the end of Explore home.
@@ -773,23 +828,6 @@
   }
 }
 
-/* T-POLISH20a: below 360px Surprise me becomes one 56px icon button so the
-   search hint still has room for all its words. */
-@media (max-width: 359px) {
-  .shelf__search-row .shelf__surprise {
-    width: var(--tap);
-    min-width: var(--tap);
-    height: var(--tap);
-    min-height: var(--tap);
-    padding: 0;
-    gap: 0;
-  }
-
-  .shelf__search-row .shelf__surprise span {
-    display: none;
-  }
-}
-
 /* T15: Solar System Orrery doorway on the Space shelf. Calm parchment card
    with a jewel medallion, one short line and a 56px tactile button. */
 .orrery-entry {
@@ -993,7 +1031,8 @@
 
 @media (max-width: 899px) {
   .shelf,
-  .shelf-trail {
+  .shelf-trail,
+  .shelf-rows {
     gap: 12px;
   }
 }
@@ -1008,7 +1047,8 @@
 
 @media (min-width: 900px) {
   .shelf,
-  .shelf-trail {
+  .shelf-trail,
+  .shelf-rows {
     gap: 16px;
     padding-right: calc(36px + var(--wb-safe-right));
     padding-left: calc(36px + var(--wb-safe-left));
@@ -1055,11 +1095,6 @@
   /* Explore shelf: shelf tiles sit four across on tablets (T-NEW8c). */
   .shelf-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .shelf__surprise {
-    flex: 0 0 auto;
-    padding: 0 12px;
   }
 
   .shelf__grid {

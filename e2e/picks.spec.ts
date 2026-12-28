@@ -114,7 +114,7 @@ test.describe('WonderBook explore feature: picks', () => {
 
   test('Surprise Me opens a random unread story and stays Back-aware', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await seedSeenBadges(page);
     // Pure helpers: the read list only grows, and Surprise Me keeps its own
     // cycle list separate from read.v1.
@@ -152,28 +152,23 @@ test.describe('WonderBook explore feature: picks', () => {
     await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // Surprise me sits beside search; the two rows are big kid targets.
+    // T-NEW9b: Surprise me lives in the yellow card above My favorites, and
+    // the search box takes the whole row on its own.
     const favBox = await favorites.boundingBox();
     const surpriseBox = await surprise.boundingBox();
+    const cardBox = await shelf.locator('[data-surprise-card]').boundingBox();
     expect(favBox).not.toBeNull();
     expect(surpriseBox).not.toBeNull();
+    expect(cardBox).not.toBeNull();
     expect(favBox!.width).toBeGreaterThanOrEqual(56);
     expect(favBox!.height).toBeGreaterThanOrEqual(72);
     expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
     expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
     const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
-    expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
-    expect(surpriseBox!.x).toBeGreaterThanOrEqual(
-      searchBox.x + searchBox.width,
-    );
-    if (testInfo.project.name === 'tablet') {
-      const barBox = await shelf.locator('.shelf__search-row').boundingBox();
-      expect(barBox).not.toBeNull();
-      expect(surpriseBox!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
-      expect(surpriseBox!.x + surpriseBox!.width).toBeLessThanOrEqual(
-        barBox!.x + barBox!.width + 1,
-      );
-    }
+    const searchRow = (await shelf.locator('.shelf__search-row').boundingBox())!;
+    expect(Math.abs(searchBox.width - searchRow.width)).toBeLessThanOrEqual(1);
+    expect(searchRow.height).toBeGreaterThanOrEqual(56);
 
     await surprise.click();
     const dialog = page.getByRole('dialog', { name: target.title });
@@ -247,7 +242,7 @@ test.describe('WonderBook explore feature: picks', () => {
 
   test('Surprise Me opens different stories from Explore home and keeps the cycle', async ({
     page,
-  }, testInfo) => {
+  }) => {
     const favorites = ['animals', 'history', 'dinosaurs'].map((category) =>
       FULL_STORIES.find((article) => article.category === category)!,
     );
@@ -267,29 +262,22 @@ test.describe('WonderBook explore feature: picks', () => {
     await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // Surprise me is a chunky 56px+ kid target beside search; the rows below
-    // carry My favorites and All stories.
+    // T-NEW9b: Surprise me is a chunky 56px+ kid target in the yellow card
+    // above My favorites and All stories, and search owns the whole row.
     const favBox = await favoritesButton.boundingBox();
     const surpriseBox = await surprise.boundingBox();
+    const cardBox = await home.locator('[data-surprise-card]').boundingBox();
     expect(favBox).not.toBeNull();
     expect(surpriseBox).not.toBeNull();
+    expect(cardBox).not.toBeNull();
     expect(favBox!.width).toBeGreaterThanOrEqual(56);
     expect(favBox!.height).toBeGreaterThanOrEqual(72);
     expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
     expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
     const searchBox = (await home.locator('.shelf__search').boundingBox())!;
-    expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
-    expect(surpriseBox!.x).toBeGreaterThanOrEqual(
-      searchBox.x + searchBox.width,
-    );
-    if (testInfo.project.name === 'tablet') {
-      const barBox = await home.locator('.shelf__search-row').boundingBox();
-      expect(barBox).not.toBeNull();
-      expect(surpriseBox!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
-      expect(surpriseBox!.x + surpriseBox!.width).toBeLessThanOrEqual(
-        barBox!.x + barBox!.width + 1,
-      );
-    }
+    const searchRow = (await home.locator('.shelf__search-row').boundingBox())!;
+    expect(Math.abs(searchBox.width - searchRow.width)).toBeLessThanOrEqual(1);
 
     const readSeeded = await page.evaluate(() =>
       window.localStorage.getItem('wonderbook.read.v1'),

@@ -44,6 +44,7 @@ import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
 import { ShelfPage } from './ShelfPage';
 import { StoryGrid } from './StoryGrid';
+import { SurpriseCard } from './SurpriseCard';
 import {
   EXPLORE_PAGE_SIZE,
   clearStoryAnchor,
@@ -547,7 +548,6 @@ export function ExploreShelf({
               onClear={clearSearch}
               readIds={readIds}
               onOpenShelf={(id) => openShelfPage(id, false)}
-              onSurprise={surpriseMe}
             />
 
             {!searchQueryOn && pickedForYou.length > 0 && (
@@ -562,6 +562,8 @@ export function ExploreShelf({
                 onToggleFavorite={toggleFavorite}
               />
             )}
+
+            <SurpriseCard hidden={searchQueryOn} onSurprise={surpriseMe} />
 
             {!searchQueryOn && (
               <ExploreRows
