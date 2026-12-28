@@ -43,7 +43,7 @@
 - **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
 - **Sound Lab:** lazy; 4 habitats, then shelf groups (My Body has 6 clips); Guess the Sound has 3 fair choices, no repeats.
-- **Sounds:** 19 clips (8 animal, 6 body, 5 earth); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
+- **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
 - **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
 - **My Trophies:** `MyTrophies` loads progress; `LevelCard`, `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.

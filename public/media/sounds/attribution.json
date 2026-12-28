@@ -341,5 +341,65 @@
     "source": "Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eruption_of_Mount_St._Helens,_heard_from_140_miles_away.wav",
     "notes": "Mount St. Helens eruption rumble recorded from 140 miles away by freesound user DaveInCamas, CC BY 3.0. Trimmed to 7.01 s, mono Opus, -16 LUFS, 29 KB."
+  },
+  {
+    "id": "rocket",
+    "kind": "audio",
+    "file": "public/media/sounds/rocket.ogg",
+    "title": "Apollo 8 liftoff.ogg",
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_8_liftoff.ogg",
+    "notes": "Apollo 8 launch recording from NASA, PD-USGov-NASA. Trimmed to 6.50 s, mono Opus, -16 LUFS, 31 KB."
+  },
+  {
+    "id": "clock",
+    "kind": "audio",
+    "file": "public/media/sounds/clock.ogg",
+    "title": "Clock (tic tac).ogg",
+    "author": "Saaabaaato",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg",
+    "notes": "Clock ticking recorded by Saaabaaato, own work, CC0. Trimmed to 6.00 s, mono Opus, -16 LUFS, 25 KB."
+  },
+  {
+    "id": "train",
+    "kind": "audio",
+    "file": "public/media/sounds/train.ogg",
+    "title": "WWS Steamlocomotive.ogg",
+    "author": "Work With Sounds / Konrad Gutkowski",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WWS_Steamlocomotive.ogg",
+    "notes": "Steam locomotive Anna No. 6 recorded by Konrad Gutkowski for Work With Sounds, CC BY 4.0. Trimmed to 7.00 s, mono Opus, -16 LUFS, 29 KB."
+  },
+  {
+    "id": "wind-turbine",
+    "kind": "audio",
+    "file": "public/media/sounds/wind-turbine.ogg",
+    "title": "WWS WindTurbine.ogg",
+    "author": "Work With Sounds / Werstas",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WWS_WindTurbine.ogg",
+    "notes": "Virtsu2 wind farm turbine recorded by Leena Ahonen for Work With Sounds / Werstas, CC BY 4.0. Trimmed to 7.00 s, mono Opus, -16 LUFS, 31 KB."
+  },
+  {
+    "id": "airplane",
+    "kind": "audio",
+    "file": "public/media/sounds/airplane.ogg",
+    "title": "Jet airliner overhead.ogg",
+    "author": "Jud McCranie",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jet_airliner_overhead.ogg",
+    "notes": "Jet airliner passing overhead recorded by Jud McCranie, own work, CC BY-SA 4.0. Trimmed to 7.00 s, mono Opus, -16 LUFS, 30 KB."
   }
 ]

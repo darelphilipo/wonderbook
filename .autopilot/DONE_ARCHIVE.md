@@ -346,3 +346,4 @@
 - [x] **T-FIX69:** Fixed 3 Priority #0 tests after T-NEW5 photo cards: hero CTA scope, trail fade with snap off, facts scoped to list; build, typecheck and named tests pass.
 - [x] **T-SFX1a:** Copied 15 new sfx, added 3-tap rotation, tab/right/star/badge/level-up sounds, win stop rules and credits copy; build and tests pass.
 - [x] **T-SFX1b:** Added `back` on Back/close, `space-open`/`planet` in Solar System with stop-on-close/mute/planet, quiet reading/Sound Lab rules and sound.spec tests; build, typecheck and tests pass.
+- [x] **T-PREP5a:** Split `MyTrophies.tsx` into `TrophyLooks` and `TrophyBadges` with plain props; build, typecheck, named tests on both viewports and affected-tests pass.

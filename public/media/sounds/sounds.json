@@ -357,6 +357,101 @@
         "source": "Wikimedia Commons",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eruption_of_Mount_St._Helens,_heard_from_140_miles_away.wav"
       }
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "shelf": "machines",
+      "photo": "media/articles/rockets.webp",
+      "photoAlt": "A white space shuttle climbs into a dark blue sky with bright flames behind it.",
+      "audio": "media/sounds/rocket.ogg",
+      "durationSec": 6.51,
+      "fact": "A rocket carries its own oxygen so it can burn fuel in space.",
+      "factSource": "https://en.wikipedia.org/wiki/Rocket",
+      "story": "rockets",
+      "credit": {
+        "title": "Apollo 8 liftoff.ogg",
+        "author": "NASA",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_8_liftoff.ogg"
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "shelf": "machines",
+      "photo": "media/articles/clocks.webp",
+      "photoAlt": "A gold carriage clock with a white face and a small winding key.",
+      "audio": "media/sounds/clock.ogg",
+      "durationSec": 6.01,
+      "fact": "Many clocks count time with a quartz crystal that vibrates at a steady rate.",
+      "factSource": "https://en.wikipedia.org/wiki/Clock",
+      "story": "clocks",
+      "credit": {
+        "title": "Clock (tic tac).ogg",
+        "author": "Saaabaaato",
+        "license": "CC0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg"
+      }
+    },
+    {
+      "id": "train",
+      "name": "Train",
+      "shelf": "machines",
+      "photo": "media/articles/maglev-trains.webp",
+      "photoAlt": "A white maglev train with blue and orange stripes glides along a raised track near an airport.",
+      "audio": "media/sounds/train.ogg",
+      "durationSec": 7.01,
+      "fact": "A steam train uses hot steam to push the wheels and pull heavy cars.",
+      "factSource": "https://en.wikipedia.org/wiki/Steam_locomotive",
+      "story": "maglev-trains",
+      "credit": {
+        "title": "WWS Steamlocomotive.ogg",
+        "author": "Work With Sounds / Konrad Gutkowski",
+        "license": "CC BY 4.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WWS_Steamlocomotive.ogg"
+      }
+    },
+    {
+      "id": "wind-turbine",
+      "name": "Wind Turbine",
+      "shelf": "machines",
+      "photo": "media/articles/wind-turbines.webp",
+      "photoAlt": "Three white wind turbines rise over brown hills with patches of snow.",
+      "audio": "media/sounds/wind-turbine.ogg",
+      "durationSec": 7.01,
+      "fact": "A wind turbine turns moving air into electricity with its spinning blades.",
+      "factSource": "https://en.wikipedia.org/wiki/Wind_turbine",
+      "story": "wind-turbines",
+      "credit": {
+        "title": "WWS WindTurbine.ogg",
+        "author": "Work With Sounds / Werstas",
+        "license": "CC BY 4.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WWS_WindTurbine.ogg"
+      }
+    },
+    {
+      "id": "airplane",
+      "name": "Airplane",
+      "shelf": "machines",
+      "photo": "media/articles/how-planes-fly.webp",
+      "photoAlt": "A green biplane with a spinning propeller flies through a blue sky.",
+      "audio": "media/sounds/airplane.ogg",
+      "durationSec": 7.01,
+      "fact": "A jet engine pushes air backward to move an airplane forward.",
+      "factSource": "https://en.wikipedia.org/wiki/Jet_engine",
+      "story": "how-planes-fly",
+      "credit": {
+        "title": "Jet airliner overhead.ogg",
+        "author": "Jud McCranie",
+        "license": "CC BY-SA 4.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jet_airliner_overhead.ogg"
+      }
     }
   ]
 }

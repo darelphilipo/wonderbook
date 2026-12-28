@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-SOUND2d (How It Works Sounds):** After T-SOUND2c, same way, 5 to 6 sounds with `shelf: "machines"`, such as a rocket launch, a clock, a train and a wind turbine. Then check Sound Lab with all groups on phone and tablet.
 
 ## New Look, Later Steps (Do Not Pick)
 > The owner looks at the app on a real phone at each STOP in `design/redesign/PLAN.md`, then moves the next group to `## Queue` with its full task text.
@@ -28,6 +27,7 @@
 
 ## Done
 
+- [x] **T-SOUND2d (How It Works Sounds):** Added rocket, clock, train, wind turbine and airplane clips with photos, facts and credits; build, typecheck and named tests pass.
 - [x] **T-SOUND2c (Wild Earth Sounds):** Added thunder, rain, wind, geyser and volcano clips with photos and credits; build, typecheck and named Sound Lab and credits tests pass.
 - [x] **T-SOUND2b (My Body Sounds):** Added heartbeat, sneeze, yawn, laughing, breathing, snoring clips; skipped hiccup (no 4 s+ free clip); build, typecheck and named tests pass.
 - [x] **T-PREP4b:** Moved the reader bar to `StoryTools.tsx` and Quick facts to `StoryFacts.tsx` with plain props and no visible change; build, typecheck and named tests pass.
@@ -35,7 +35,6 @@
 - [x] **T-PREP3b:** Moved the Explore story grid, My favorites glide motion and Show more into `StoryGrid.tsx` through props with no behavior or style change.
 - [x] **T-PREP3a:** Moved Explore list rules into `useExploreList` (search index, filters, matching lines, Show more); build, typecheck, named tests and affected-tests pass.
 - [x] **T-PREP5b:** Moved Days Old and My stamps styles into `days-old.css` and `stamps.css` unchanged, imported after `trophies.css`; build, typecheck, named and affected tests pass.
-- [x] **T-PREP5a:** Split `MyTrophies.tsx` into `TrophyLooks` and `TrophyBadges` with plain props; build, typecheck, named tests on both viewports and affected-tests pass.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
