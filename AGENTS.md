@@ -4,9 +4,9 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 
 ## Non-Negotiable Product, UX & Play Families Constraints
 - **Simple Kid English & Zero Em Dashes:** All Kid Mode app UI text (headers, buttons, labels, hints, badges — everything outside Parents' Corner) must use the simplest school-kid English possible (short common words, zero fluff). **Never use em dashes (`—`) anywhere** in `src/i18n/en.json` or UI components.
-0. **Follow `DESIGN_SYSTEM.md` strictly, section 0 (The New Look) first:** Pale blue Day page (`#EEF2FA`) with white cards (`#FFFFFF`) and dark blue header (`#10203F`), jewel-toned glossy `.wb-medallion` icons, tactile 3D `.wb-btn` press states, framed circular Discovery-of-the-Day hero, commercial-safe CC0/MIT/CC BY assets, and ZERO parent marketing copy ("100% offline", "No ads") inside Kid Mode.
+0. **Follow `DESIGN_SYSTEM.md` strictly, section 0 (The New Look) first:** Pale blue Day page (`#EEF2FA`) with white cards (`#FFFFFF`) and dark blue header (`#10203F`), flat `.wb-medallion` icons in one shelf color, flat round `.wb-btn` buttons that shrink a little when pressed (no 3D edge, no gloss, no wood or parchment), real photos that lead, commercial-safe CC0/MIT/CC BY assets, and ZERO parent marketing copy ("100% offline", "No ads") inside Kid Mode.
 1. **Strictly Ages 6–12 (Museum / NatGeo Kids Field Guide Tone):**
-   - Pale blue Day default (`#EEF2FA`) with white cards (`#FFFFFF`), real photography, crisp typography (`Atkinson Hyperlegible`), color-coded topic badges, and tactile 3D buttons.
+   - Pale blue Day default (`#EEF2FA`) with white cards (`#FFFFFF`), real photography, Lexend for titles and buttons with `Atkinson Hyperlegible` for reading text, color-coded topic badges, and flat round buttons.
    - **Never** use preschool/toddler cartoon clutter, farm-animal toddler soundboards, or AI-generated photos/videos.
    - **4 Big Tabs Max:** `Explore`, `Sound Lab`, `Top 10`, `Field Notebook`. Keep `Parents' Corner` tucked away as a low-contrast lock icon in the top corner.
 2. **100% Offline, Zero Ads, Zero Login, Zero PII (Google Play Families Policy):**
@@ -122,7 +122,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
   - Keep the task in `In Progress` in `TASKS.md` with a `**Handoff:**` bullet stating what is done, what remains, and exact file/line to resume from.
 
 ### Step 5 — Concise `CONTEXT.md` & `README.md` Sync
-- Keep `CONTEXT.md` **under 80 lines AND under 6 KB**: update existing bullets in place (1 line, <= 160 chars) instead of appending per-task history paragraphs; prune obsolete notes.
+- Keep `CONTEXT.md` **under 80 lines AND under 6 KB**: update existing bullets in place (1 line, <= 160 chars) instead of appending per-task history paragraphs; prune obsolete notes. It says where things are and what to reuse, in plain words, never task history or exact sizes that the code already holds. Every T-NEW task moves its part from `Still old` to `Moved so far` there, and every new shared component or helper joins `Shared parts` or `Tests`.
 - Update `README.md` (`## What WonderBook Does`) when shipping user-facing features.
 
 ### Step 6 — Close Out Task

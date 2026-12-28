@@ -1,63 +1,55 @@
-# WonderBook — Architecture & Context
+# WonderBook: Architecture & Context
 
 ## Product Lock
-- **Target:** Ages 6–12 (Play Families). Pale blue Day (`#EEF2FA`), white cards, dark header.
-- **Store:** `Ad-Free Offline Kids Encyclopedia`.
-- **4 Tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook + Parents' Corner lock; live tabs only.
-- **Monetization:** Free Starter + bundled Packs + Pass (Billing `>= 8.0`); buy/restore/rate (Play page) gated.
-- **Copy & Media:** US kid English, zero em dashes in Kid; media CC0/PD/CC BY/CC BY-SA; no NC/ND/AI.
+- **Target:** ages 6 to 12 (Play Families), phones and tablets. Store name `Ad-Free Offline Kids Encyclopedia`.
+- **4 tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook, plus Parents' Corner behind the lock.
+- **Money:** free Starter, bundled Packs and Pass (Billing `>= 8.0`); buy, restore and rate only behind the Parent Gate.
+- **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only, no NC/ND/AI.
 
-## Tech Stack & 2026 Android Baseline
-- **Web:** Vite 7 + React 19 + TS (`base: './'`, no StrictMode); Lexend 700 titles/buttons/tabs + Atkinson Hyperlegible body with plain 0; Phosphor.
-- **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics 8.0.2, app 8.1.2, tts 8.0.2.
-- **Audio:** 18 sfx (3 taps, tab, right, star, badge, level-up); wins stop each other/mute/hidden; 56px mute; lazy `SoundLab`; Rex pop.
-- **Compliance:** `AndroidManifest.xml` strips `AD_ID`, keeps `INTERNET`, backup off.
-- **Tests:** Playwright phone/tablet/wide; reloadSettled; saved-data; contrast; smoke/full/APK.
-- **Gates:** .so 16 KB + APK/AAB; Lighthouse ≥90, CLS <0.1; madge/jscpd <1%; dist <=150 MB.
-- **Budget:** JS <=215 KB, CSS <=28 KB gzip; no story body in JS
+## New Look (rebuild in progress)
+- **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
+- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards.
+- **Still old:** top header, Today's Discovery, shelf chips, story page, quiz, My Trophies, other tabs, Parents' Corner.
+- **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
+- **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
+- **Shared parts:** `StoryCard`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
+- **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
+- **Clock icons:** `platform/systemBars.ts` matches them to the look; change it when a screen top changes color.
+- **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, parents, readers.
+- **Tests:** `e2e/helpers.ts` finds buttons (`goToTrophies`, `pickShelf`, `computedToken`); end with `affected-tests.mjs`.
 
-## Active Architecture & State Keys
-- **New look:** T-PREP1/2 + T-NEW1–5 (palettes, bars, Lexend, pills, yellow tabs, photo cards); `design/redesign/`.
-- **Styles:** Day pale blue/white + Space navy, flat pills, 0 edge, scale press; 56px; tabs 64x34 phone / 68x44 rail yellow pill, 200ms, 0s reduced motion.
-- **Storage Keys (guarded, versioned):**
-  - `wonderbook.preferences.v1`: `{ readingLevel, textSize, setupComplete, theme }`.
-  - `wonderbook.favorites.v1`, `wonderbook.stars.v1`: favorite IDs, saved quiz star IDs.
-  - `wonderbook.surprise.v1` (`recommend.ts`): `{ cycle, picks }` v2; old arrays load.
-  - `wonderbook.read.v1` / `scholar.v1`: finished/Scholar read IDs, only grow.
-  - `wonderbook.reader.v1`: `{ scaleIndex }` (0.9/1/1.15/1.3 rem).
-  - `wonderbook.sound.v1` (`sound.ts`): mute; `wonderbook.voice.v1` (`voice.ts`): `{ speed, voiceURI }`.
-  - `wonderbook.gate.v1` (tries/rest) + `pin.v1` salted SHA-256 PIN, bad = sum; 3 tries.
-  - `notebook.v1` flag; drawings IndexedDB (600px, max 200); `cards.v1` Fact Cards (max 300); full refuses, no trim.
-  - `wonderbook.{readinglog,days,screentime,today}.v1`: log, days, timer, today's.
-- **Kid progress I/O (`storage/kidProgress.ts`):** `loadIdList`/`saveIdList` + JSON.
-- **Storage & readers:** `localStore.ts` door, per reader (`profiles.ts`, `p2~`); SQLite copy; switch reloads; `ReadersPanel` (4 max).
-- **Overlays & Back (`useOverlayHistory`, `Modal`):** Back/layer; trap/Escape/inert; title X; stale PIN cut.
-- **Bar Repaint (`useBarRepaint.ts`):** fixed phone topbar + shell pad; repaint on tab/visibility, lazy, overlay close.
-- **Error screens:** `ErrorBoundary` app/story/part (`resetKey`, Back); lazy parts stay small.
-- **Photo Lightbox:** tap zoom (2.5/4x pan), 1x swipe + 56px arrows, count/credit; one Back closes.
-- **Explore:** 24 photo cards + Show more; 8 shelves (hide <10); 4:3+ photo fill, dark fade text, white heart top-right, yellow Read mark; reasons.
-- **Small phones (<360px):** hide name; icon-only Surprise; 6px gap 360+; compact Discovery; 19px logo <390.
-- **Reader:** 3:2 hero ≤45vh; 14px caption; 18px gap; 2 even/1 ≤420px; swap; stamp; sr `, read`.
-- **Read Aloud:** offline English; highlight/follow; bar + section play/pause; Parents' speed/voice; Read Myself Only hides it.
-- **Search:** index on focus, 3+; 1-typo 4+; shelf starts; title-start leads; bold hits; glossary; restore waits.
-- **Wonder Trail:** Picked needs read/heart, skips Discovery; seeded ties; top 3 span 2+ shelves; same/linked reasons; related goesWell.
-- **Surprise Me:** shelf/favorite pool; unread unseen first; 4th least-explored; keeps other-shelf ids.
-- **Quick Quiz:** 3 questions; `Your pick`; fade 4.5:1; Next clears bar; end `I read it!` above `Play again`; star+Rex.
-- **Notebook:** autosave 200/300; 8 colors (phone 7px, tablet 2x4, yellow ring); 375-389 Size+Tools; Undo/Redo/New; stamps; smooth strokes.
-- **Notebook parts:** `notebookCanvas.ts`, board/tools/stamps/actions, hooks; lazy; layout paint.
-- **My saves:** dated cards; 1/2 equal cols; empty 56px Start; keeps pages; delete warns.
-- **Fill:** `fillRegion` marks visited; one stroke on top, replays Undo/resize/load.
-- **Parents' Corner:** `ParentSetup` (optional PIN) -> *Hand to Kid*; PIN/sum gate, 30s rest, level/text/sound/log/timer/reset; lazy; privacy matched.
-- **Reading Log & Timer:** `forceTimeUp` over limit (tap opens next day); `useReadingTime` re-reads day; Back `TimeUp`.
-- **Keep exploring:** 2 Back-aware cards with story thumbs; each hop adds a Back step; cross-shelf link.
-- **Guess the Sound (`GuessSound.tsx`, `soundGame.ts`):** 3 tiles, calm timer, forgiving picks, no repeats, Back first.
-- **Days Old (`DaysOld.tsx`):** 56px steppers + hint, 16px values fit `September` at 360, Back.
-- **Progress/Trophies:** 10/all; jewels; closest; lone last; confetti 48; stamps; looks: Storybook/Space free.
-- **Levels:** XP 10/5/5, 15*(L-1)^1.4 to L100; `level.v1` floor+card; header Medal; `LevelCard` first; goal/done bar.
-- **Content:** 198 stories + Orrery; My Body 30, Wild Earth 29, How It Works 30, World 40; content gates.
-- **Prefetch:** 4m T-CU2 photos (5 topics, 8 choices); picker 1 req, Retry-After, 1920w, safe wait.
-- **Top 10:** lazy 9 lists (incl. inventions); cards (phone/tablet); scroll/Back.
-- **Card thumbs:** `make-thumbs.mjs` 400x267 `-thumb.webp` <=20 KB; top10/cards/search/stamps.
-- **Story files:** `index.json` for cards/search; cached loaders; `useStory`; `FULL_STORIES`.
-- **Photos:** extra 0-2 `{file,alt,caption}`; gate; paleoart alt; wide whole/blur; space black; clear PNG on white.
-- **Dino models:** 11 models, 2 skeletons; `<id>-2.webp`; category first; alt/focus.
+## Tech Stack & Gates
+- **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
+- **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics, app, tts. No `AD_ID`, backup off.
+- **Build gates:** content, script tests, tokens, madge, jscpd <1%, JS <=215 KB, CSS <=28 KB gzip, dist <=150 MB.
+- **Checks:** smoke each run; full + APK every 5; Lighthouse >=90; `saved-data.json` proves old saves still open.
+
+## Saved Data (never wiped)
+- **One door:** `storage/localStore.ts`, plain keys `wonderbook.<name>.v1`, per reader (`profiles.ts`, 4 max), SQLite safe copy.
+- **Preferences:** `preferences` `{ readingLevel, textSize, setupComplete, theme }`, `reader` `{ scaleIndex }`, `sound`, `voice`.
+- **Progress:** `favorites`, `stars`, `read`, `scholar`, `level`, `badges`, `days`, `readinglog`, `screentime`, `today`, `surprise`.
+- **Grown-ups:** `gate` (tries, rest), `pin` (salted SHA-256; broken means the sum).
+- **Notebook:** drawings in IndexedDB (max 200), `cards` (max 300); full says so, nothing is trimmed.
+
+## Screens
+- **Back:** `useOverlayHistory` and `Modal` close one layer per Back, keep focus inside and make the page behind inert.
+- **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
+- **Explore (`ExploreShelf`):** 24 cards + Show more; 8 shelves (hidden below 10 stories); keeps filters and scroll.
+- **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
+- **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; matched sentence shown.
+- **Story (`ArticleReader`, `ReaderBody`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.
+- **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
+- **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
+- **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
+- **Sound Lab:** lazy; 4 habitats, then shelf groups; Guess the Sound has 3 fair choices, no repeats.
+- **Tap sounds (`sound.ts`):** 18 files in `media/sfx`; wins stop each other, mute or leaving the app stops all.
+- **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
+- **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
+- **My Trophies:** `LevelCard`, stamps, badges, Pick a look, Days Old. Levels in `content/levels.ts`, never go down.
+- **Parents' Corner:** `ParentSetup` first, then PIN or sum gate; readers, voice, log, timer, reset, credits, privacy.
+- **Timer:** `useReadingTime` counts only with a story open; `TimeUp` closes with Back.
+
+## Content
+- **198 stories, 8 shelves + Solar System:** `index.json` for cards and search, one file per story via `storyLoader`.
+- **Photos:** main + 0 to 2 extras, 400x267 thumbs (`make-thumbs.mjs`), credits in `attribution.json`.
