@@ -8,7 +8,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
 } from 'react';
 import {
@@ -33,23 +32,13 @@ import {
 } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
 import { preloadStory } from '../content/storyLoader';
-import { buildSpeech } from '../content/speechText';
 import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { useStory } from '../hooks/useStory';
+import { useStorySpeech } from '../hooks/useStorySpeech';
 import { hapticTap } from '../platform/haptics';
-import {
-  getReadAloudState,
-  pause,
-  play,
-  resume,
-  stop,
-  subscribe,
-} from '../platform/readAloud';
 import { playSound } from '../platform/sound';
-import { onSavedChange } from '../storage/localStore';
-import { loadPreferences, type ReadingLevel } from '../storage/preferences';
-import { loadSoundMuted } from '../storage/sound';
+import type { ReadingLevel } from '../storage/preferences';
 import { factsWithoutSizeRepeats, photoFocusStyle } from '../content/articleText';
 import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
@@ -61,8 +50,6 @@ import { ReaderExtras, ReaderWeird } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
 import { ReaderSizeControl } from './ReaderSizeControl';
 import { StoryFactCard } from './StoryFactCard';
-
-const SOUND_STORAGE_KEY = 'wonderbook.sound.v1';
 
 /**
  * T-FIX24: one Back step per Keep exploring hop. The reader Modal owns the
@@ -126,22 +113,9 @@ export function ArticleReader({
   );
   const [factCardOpen, setFactCardOpen] = useState(false);
   const [factCardSaved, setFactCardSaved] = useState(false);
-  const readAloudState = useSyncExternalStore(subscribe, getReadAloudState);
   const voiceAvailable = useOfflineVoiceAvailable();
-  const [soundMuted, setSoundMuted] = useState<boolean>(() =>
-    loadSoundMuted(),
-  );
-  // T11: the grown-up can hide Read Aloud for this reader.
-  const [readMyselfOnly, setReadMyselfOnly] = useState<boolean>(
-    () => loadPreferences().readMyselfOnly,
-  );
-  const [soundNotice, setSoundNotice] = useState(false);
-  const [endDismissed, setEndDismissed] = useState(false);
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
-  const lastSpeechSectionRef = useRef<number | null>(null);
-  const manualSpeechSectionRef = useRef<number | null>(null);
-  const programmaticScrollUntilRef = useRef(0);
   const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
   const showScholarOffer =
     readingLevel === 'explorer' && storyRead && !scholarPreview;
@@ -149,39 +123,6 @@ export function ArticleReader({
     () => (story ? storyBodyParts(story, readerTier) : null),
     [story, readerTier],
   );
-  const speechSections = useMemo(
-    () => parts?.sections ?? [],
-    [parts],
-  );
-  const speechItems = useMemo(
-    () => buildSpeech(article.title, speechSections),
-    [article.title, speechSections],
-  );
-  const speechActive = readAloudState.storyId === article.id;
-  const speechStatus = speechActive ? readAloudState.status : 'idle';
-  const wrapping =
-    speechActive &&
-    (readAloudState.status === 'playing' || readAloudState.status === 'paused');
-  const activeSentenceIndex = wrapping ? readAloudState.itemIndex : null;
-  const activeSpeechItem = wrapping
-    ? speechItems[readAloudState.itemIndex]
-    : undefined;
-  const titleActive = wrapping && activeSpeechItem?.kind === 'title';
-  const speechFailed = speechActive && readAloudState.failed;
-  const showSpeechEnd =
-    !readMyselfOnly &&
-    speechActive &&
-    readAloudState.finished &&
-    !endDismissed &&
-    Boolean(story && parts);
-  const playingSpeechIndex =
-    speechActive && readAloudState.status === 'playing'
-      ? readAloudState.itemIndex
-      : null;
-  const playingSpeechSection =
-    playingSpeechIndex === null
-      ? null
-      : (speechItems[playingSpeechIndex]?.section ?? null);
 
   // T-FIX13: the kid's own tap on "I read it!" marks the story read. The list
   // only grows, so a finished story never goes back to unread.
@@ -214,147 +155,30 @@ export function ArticleReader({
     setFactCardSaved(false);
   }, [article.id]);
 
-  // T5b-3a-2: a new story or reading level stops the voice and clears notes.
-  useEffect(() => {
-    stop();
-    lastSpeechSectionRef.current = null;
-    manualSpeechSectionRef.current = null;
-    setEndDismissed(false);
-    setSoundNotice(false);
-  }, [article.id, readerTier]);
-
-  // Leaving the reader (Back, tab tap, Time's Up) stops the voice.
-  useEffect(
-    () => () => {
-      stop();
-    },
-    [],
-  );
-
-  // Opening Make a fact card stops the voice; photos and quiz leave it alone.
-  useEffect(() => {
-    if (!factCardOpen) return;
-    if (getReadAloudState().status !== 'idle') stop();
-  }, [factCardOpen]);
-
-  // T11: Read Myself Only hides the voice controls and stops any voice.
-  useEffect(() => {
-    return onSavedChange((key) => {
-      if (!key.endsWith('.preferences.v1')) return;
-      setReadMyselfOnly(loadPreferences().readMyselfOnly);
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!readMyselfOnly) return;
-    if (getReadAloudState().status !== 'idle') stop();
-  }, [readMyselfOnly]);
-
-  // Turning sound off stops the voice right away, matching the header switch.
-  useEffect(() => {
-    const syncSound = () => {
-      const muted = loadSoundMuted();
-      setSoundMuted(muted);
-      if (muted) {
-        if (getReadAloudState().status !== 'idle') stop();
-      } else {
-        setSoundNotice(false);
-      }
-    };
-    return onSavedChange((key) => {
-      if (key === SOUND_STORAGE_KEY) syncSound();
-    });
-  }, []);
-
-  // Follow the sentence being read only when it leaves the visible area.
-  useEffect(() => {
-    if (playingSpeechIndex === null || playingSpeechSection === null) return;
-    if (lastSpeechSectionRef.current !== playingSpeechSection) {
-      lastSpeechSectionRef.current = playingSpeechSection;
-      manualSpeechSectionRef.current = null;
-    }
-    if (manualSpeechSectionRef.current === playingSpeechSection) return;
-    const reader = readerRef.current;
-    const body = reader?.closest<HTMLElement>('[data-modal-body]');
-    if (!reader || !body) return;
-    const sentence = reader.querySelector<HTMLElement>(
-      '[data-reader-sentence-active="true"]',
-    );
-    if (!sentence) return;
-    const bodyRect = body.getBoundingClientRect();
-    const rect = sentence.getBoundingClientRect();
-    const edge = 16;
-    if (
-      rect.top >= bodyRect.top + edge &&
-      rect.bottom <= bodyRect.bottom - edge
-    ) {
-      return;
-    }
-    const reduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    const target =
-      body.scrollTop +
-      (rect.top - bodyRect.top) -
-      Math.max(edge, (body.clientHeight - rect.height) / 2);
-    programmaticScrollUntilRef.current =
-      performance.now() + (reduced ? 100 : 900);
-    body.scrollTo({
-      top: Math.max(0, target),
-      behavior: reduced ? 'auto' : 'smooth',
-    });
-  }, [
-    playingSpeechIndex,
-    playingSpeechSection,
+  const {
+    canReadAloud,
     speechItems,
-    article.id,
+    speechStatus,
+    speechSection,
+    activeSentenceIndex,
+    wrapping,
+    titleActive,
+    soundMuted,
+    showSoundOffNotice,
+    showSpeechFailedNotice,
+    showSpeechEnd,
+    toggleReadAloud,
+    dismissSpeechEnd,
+  } = useStorySpeech({
+    articleId: article.id,
+    title: article.title,
+    sections: parts?.sections,
+    storyReady: Boolean(story && parts),
     readerTier,
-  ]);
-
-  // A kid scrolling away by hand is not pulled back until the next section.
-  useEffect(() => {
-    const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
-    if (!body) return;
-    const markManual = () => {
-      if (getReadAloudState().status === 'idle') return;
-      manualSpeechSectionRef.current = lastSpeechSectionRef.current;
-    };
-    const onScroll = () => {
-      if (performance.now() < programmaticScrollUntilRef.current) return;
-      markManual();
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (
-        event.key === 'ArrowUp' ||
-        event.key === 'ArrowDown' ||
-        event.key === 'PageUp' ||
-        event.key === 'PageDown' ||
-        event.key === 'Home' ||
-        event.key === 'End' ||
-        event.key === ' '
-      ) {
-        markManual();
-      }
-    };
-    body.addEventListener('scroll', onScroll, { passive: true });
-    body.addEventListener('wheel', markManual, { passive: true });
-    body.addEventListener('touchmove', markManual, { passive: true });
-    body.addEventListener('keydown', onKey);
-    return () => {
-      body.removeEventListener('scroll', onScroll);
-      body.removeEventListener('wheel', markManual);
-      body.removeEventListener('touchmove', markManual);
-      body.removeEventListener('keydown', onKey);
-    };
-  }, [article.id]);
-
-  // Reset follow bookkeeping when playback goes idle or finishes.
-  useEffect(() => {
-    if (readAloudState.status === 'idle') {
-      lastSpeechSectionRef.current = null;
-      manualSpeechSectionRef.current = null;
-    }
-  }, [readAloudState.status, article.id, readerTier]);
+    factCardOpen,
+    voiceAvailable,
+    readerRef,
+  });
 
   const changeScale = (next: number) => {
     setScaleIndex(next);
@@ -402,41 +226,8 @@ export function ArticleReader({
     onMarkScholarRead(article.id);
   }, [article.id, onMarkScholarRead, scholarPreview, scholarRead, story]);
 
-  // T5b-3a-2 / T5b-3b: one tap plays, pauses or keeps going from the same
-  // sentence. The bar button pauses any playback; a section button toggles
-  // only its own part and stops anything else that was playing.
-  const canReadAloud = voiceAvailable && !readMyselfOnly;
-  const toggleReadAloud = (
-    startAt = 0,
-    sectionIndex: number | null = null,
-  ) => {
-    if (readMyselfOnly || !story || !parts || !speechItems.length) return;
-    if (loadSoundMuted()) {
-      setSoundMuted(true);
-      setSoundNotice(true);
-      return;
-    }
-    setSoundNotice(false);
-    const current = getReadAloudState();
-    const active =
-      current.storyId === article.id &&
-      (sectionIndex == null || current.section === sectionIndex);
-    if (active && current.status !== 'idle') {
-      if (current.status === 'playing') pause();
-      else resume();
-    } else {
-      setEndDismissed(false);
-      play(speechItems, startAt, {
-        storyId: article.id,
-        section: sectionIndex,
-      });
-    }
-    playSound('tap');
-    void hapticTap();
-  };
-
   const goToStoryTop = () => {
-    setEndDismissed(true);
+    dismissSpeechEnd();
     playSound('tap');
     void hapticTap();
     scrollReaderToTop();
@@ -640,7 +431,7 @@ export function ArticleReader({
                 parts={parts}
                 speechItems={speechItems}
                 activeSentenceIndex={activeSentenceIndex}
-                speechSection={readAloudState.section}
+                speechSection={speechSection}
                 speechStatus={canReadAloud ? speechStatus : null}
                 soundMuted={soundMuted}
                 onReadSection={toggleReadAloud}
@@ -648,7 +439,7 @@ export function ArticleReader({
               />
             )}
 
-            {!readMyselfOnly && soundNotice && (
+            {showSoundOffNotice && (
               <p
                 className="reader__voice-note"
                 role="status"
@@ -657,7 +448,7 @@ export function ArticleReader({
                 {copy.explore.readAloudSoundOff}
               </p>
             )}
-            {!readMyselfOnly && speechFailed && !soundNotice && (
+            {showSpeechFailedNotice && (
               <p
                 className="reader__voice-note"
                 role="status"

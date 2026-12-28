@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-PREP4a (Get Ready: Split Read Aloud Out of the Story):** After T-PREP3b. Nothing a kid sees, hears or taps may change: every class, `data-` name, label, tab order, saved key and effect order stays, and no new behavior is added. `ArticleReader.tsx` is over 870 lines. Move read aloud to `src/hooks/useStorySpeech.ts`: the speech items, the state that follows the voice, following the sentence on the page, the sound notice, and `toggleReadAloud`. Only `src/platform/readAloud.ts` still talks to the speech plugin, and the voice still stops when the story closes or changes, when the longer story opens and when the app is left. `I read it!` and the stamp stay where they are. Tests by name on both viewports (narrow with `-g`): the Read Aloud tests that play, pause, follow a sentence and close the story. Then `node scripts/affected-tests.mjs`: its first list must be empty.
 - [ ] **T-PREP4b (Get Ready: Split the Story Top):** After T-PREP4a. Nothing a kid sees, hears or taps may change: every class, `data-` name, label, tab order, saved key and effect order stays, and no new behavior is added. Move the bar of `ArticleReader.tsx` (Back, Read Aloud, the heart, text size) to `StoryTools.tsx`, and the facts part (Quick facts and Size It Up) to `StoryFacts.tsx`. Plain props, no state moves. Everything about finishing a story stays in `ArticleReader.tsx`. Tests by name on both viewports (narrow with `-g`): `I read it`, and the reader bar tests on Back, the heart and text size. Then `node scripts/affected-tests.mjs`: its first list must be empty.
 - [ ] **T-SOUND2b (My Body Sounds):** After T-PREP4b. If Wikimedia keeps answering that it is too busy, do not wait: leave a Handoff line, move this task to the end of the Queue and finish. Add 5 to 6 real recordings with `shelf: "body"` and the `story` id they fit, such as a heartbeat, a sneeze, a yawn, laughing and breathing. Follow CONTENT_RULES section 4 Audio. Skip a sound with no good free recording and name it in the summary, never use a stand-in that is something else. Set `alike` for any two that are hard to tell apart. List the new clips in the Done line, because the owner listens to every one. If the 22 minutes run short, finish the clips you have and leave a Handoff line.
 - [ ] **T-SOUND2c (Wild Earth Sounds):** After T-SOUND2b, same way, 5 to 6 sounds with `shelf: "earth"`, such as thunder, rain, wind, a geyser and a volcano.
@@ -32,6 +31,7 @@
 
 ## Done
 
+- [x] **T-PREP4a:** Moved Read Aloud state, sentence following, sound notice and toggle from `ArticleReader` to `useStorySpeech`; build, typecheck and read-aloud tests on both viewports pass.
 - [x] **T-PREP3b:** Moved the Explore story grid, My favorites glide motion and Show more into `StoryGrid.tsx` through props with no behavior or style change.
 - [x] **T-PREP3a:** Moved Explore list rules into `useExploreList` (search index, filters, matching lines, Show more); build, typecheck, named tests and affected-tests pass.
 - [x] **T-PREP5b:** Moved Days Old and My stamps styles into `days-old.css` and `stamps.css` unchanged, imported after `trophies.css`; build, typecheck, named and affected tests pass.
@@ -39,7 +39,6 @@
 - [x] **T-SFX1b:** Added `back` on Back/close, `space-open`/`planet` in Solar System with stop-on-close/mute/planet, quiet reading/Sound Lab rules and sound.spec tests; build, typecheck and tests pass.
 - [x] **T-SFX1a:** Copied 15 new sfx, added 3-tap rotation, tab/right/star/badge/level-up sounds, win stop rules and credits copy; build and tests pass.
 - [x] **T-FIX69:** Fixed 3 Priority #0 tests after T-NEW5 photo cards: hero CTA scope, trail fade with snap off, facts scoped to list; build, typecheck and named tests pass.
-- [x] **T-NEW5:** Made shared `StoryCard` a 4:3+ photo card with fade text, white heart circle pop, yellow Read mark and no Read story link; updated docs and tests on both viewports.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

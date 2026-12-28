@@ -38,7 +38,7 @@
 - **Explore (`ExploreShelf`, `useExploreList`):** 24 cards + Show more; 8 shelves (hidden below 10 stories); keeps filters and scroll.
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; matched sentence shown.
-- **Story (`ArticleReader`, `ReaderBody`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.
+- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
