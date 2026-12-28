@@ -8,6 +8,10 @@
  * navigation bar follows the bottom of the page, dark icons in Day and light
  * icons in Space.
  *
+ * Before Android 15 our page stops short of the bars and Android paints both
+ * strips black itself. The safe area at the top is then 0, and both bars always
+ * need light icons, whatever page is open.
+ *
  * Built like `haptics.ts`: nothing happens on the web, the plugin is checked
  * first and every call swallows its own errors so boot and theme changes are
  * never blocked.
@@ -25,6 +29,15 @@ let reapplyInstalled = false;
 /** The page that covers the header now, or null while the header is on top. */
 let coveringPanel: HTMLElement | null = null;
 let statusStyle: SystemBarsStyle | null = null;
+let wasUnderBars = false;
+
+/** True when our page runs under the bars, so the icons sit on our colors. */
+function isPageUnderBars(): boolean {
+  const top = getComputedStyle(document.documentElement).getPropertyValue(
+    '--wb-safe-top',
+  );
+  return parseFloat(top) > 0;
+}
 
 /** Red, green and blue from 0 to 255, or null for a see-through color. */
 function readColor(value: string): number[] | null {
@@ -36,7 +49,7 @@ function readColor(value: string): number[] | null {
 
 function statusBarStyle(): SystemBarsStyle {
   const panel = coveringPanel;
-  if (!panel?.isConnected) return SystemBarsStyle.Dark;
+  if (!isPageUnderBars() || !panel?.isConnected) return SystemBarsStyle.Dark;
   const bar = panel.querySelector<HTMLElement>('[data-modal-bar]');
   const color =
     (bar && readColor(getComputedStyle(bar).backgroundColor)) ??
@@ -70,11 +83,14 @@ async function setBar(
 }
 
 async function applySystemBars(theme: ThemeId): Promise<void> {
+  wasUnderBars = isPageUnderBars();
   statusStyle = statusBarStyle();
   await setBar(SystemBarType.StatusBar, statusStyle);
   await setBar(
     SystemBarType.NavigationBar,
-    theme === 'space' ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+    theme === 'space' || !wasUnderBars
+      ? SystemBarsStyle.Dark
+      : SystemBarsStyle.Light,
   );
 }
 
@@ -87,6 +103,10 @@ function installReapply(): void {
         void applySystemBars(activeTheme);
       }
     });
+    // Android writes the safe area onto <html> a moment after the page starts.
+    new MutationObserver(() => {
+      if (isPageUnderBars() !== wasUnderBars) void applySystemBars(activeTheme);
+    }).observe(document.documentElement, { attributeFilter: ['style'] });
     // Android can reset the bars on resume and may miss the page event, so
     // also listen to the native app state, the same way appHidden.ts does.
     void import('@capacitor/app')

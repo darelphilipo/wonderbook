@@ -1014,6 +1014,7 @@ test.describe('WonderBook themes (T10b)', () => {
   test('Android system bar icons match Day and Space looks', async ({
     page,
   }) => {
+    await seedSafeTop(page, 36);
     await page.addInitScript(() => {
       type NativeCall = {
         plugin: string;
@@ -1103,13 +1104,31 @@ test.describe('WonderBook themes (T10b)', () => {
     expect((await styles()).slice(0, 2)).toEqual(spaceStyles);
   });
 
-  test('Android clock icons stay readable on full pages in both looks', async ({
-    page,
-  }) => {
+  /** Android writes the safe area onto <html>; 0 means it paints the bars. */
+  async function seedSafeTop(page: Page, top: number): Promise<void> {
+    await page.addInitScript((inset) => {
+      const write = () => {
+        if (!document.documentElement) return false;
+        document.documentElement.style.setProperty(
+          '--safe-area-inset-top',
+          `${inset}px`,
+        );
+        return true;
+      };
+      if (write()) return;
+      const observer = new MutationObserver(() => {
+        if (write()) observer.disconnect();
+      });
+      observer.observe(document, { childList: true });
+    }, top);
+  }
+
+  /** Records every icon style sent to Android, by bar. */
+  async function recordBarStyles(page: Page): Promise<void> {
     await page.addInitScript(() => {
-      const sent: string[] = [];
+      const sent: Record<string, string> = {};
       Object.assign(window, {
-        __statusStyles: sent,
+        __barStyles: sent,
         androidBridge: { postMessage() {} },
         Capacitor: {
           PluginHeaders: [
@@ -1124,22 +1143,50 @@ test.describe('WonderBook themes (T10b)', () => {
             _method: string,
             options: { bar?: string; style?: string },
           ) => {
-            if (options?.bar === 'StatusBar') sent.push(options.style ?? '');
+            if (options?.bar) sent[options.bar] = options.style ?? '';
             return Promise.resolve('callback-id');
           },
         },
       });
     });
+  }
+
+  const barStyle = (page: Page, bar: 'StatusBar' | 'NavigationBar') =>
+    page.evaluate(
+      (name) =>
+        (window as unknown as { __barStyles: Record<string, string> })
+          .__barStyles[name],
+      bar,
+    );
+
+  test('Android icons stay light when Android paints its own black bars', async ({
+    page,
+  }) => {
+    await seedSafeTop(page, 0);
+    await recordBarStyles(page);
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect.poll(() => barStyle(page, 'NavigationBar')).toBe('DARK');
+    await goToTrophies(page);
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(await barStyle(page, 'StatusBar')).toBe('DARK');
+
+    // The safe area can arrive late, and then the icons follow our page.
+    await page.evaluate(() =>
+      document.documentElement.style.setProperty('--safe-area-inset-top', '36px'),
+    );
+    await expect.poll(() => barStyle(page, 'StatusBar')).toBe('LIGHT');
+    await expect.poll(() => barStyle(page, 'NavigationBar')).toBe('LIGHT');
+  });
+
+  test('Android clock icons stay readable on full pages in both looks', async ({
+    page,
+  }) => {
+    await seedSafeTop(page, 36);
+    await recordBarStyles(page);
     const expectIcons = (style: 'LIGHT' | 'DARK') =>
-      expect
-        .poll(() =>
-          page.evaluate(() =>
-            (
-              window as unknown as { __statusStyles: string[] }
-            ).__statusStyles.at(-1),
-          ),
-        )
-        .toBe(style);
+      expect.poll(() => barStyle(page, 'StatusBar')).toBe(style);
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expectIcons('DARK');
@@ -1155,6 +1202,13 @@ test.describe('WonderBook themes (T10b)', () => {
     await expectIcons('LIGHT');
     await page.goBack();
     await expect(trophies).toBeHidden();
+    await expectIcons('DARK');
+
+    // Parents' Corner starts as a small dialog and grows into a full page.
+    const parents = await unlockParents(page);
+    await expectIcons('LIGHT');
+    await page.goBack();
+    await expect(parents).toBeHidden();
     await expectIcons('DARK');
 
     // A story keeps the header, and the photo viewer is dark.

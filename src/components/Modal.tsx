@@ -251,6 +251,16 @@ export function Modal({
     };
   }, []);
 
+  // Parents' Corner opens as a small dialog and grows into a full page once the
+  // sum is right, so the clock icons must hear about the change.
+  useEffect(() => {
+    const open = openModalStack.find((modal) => modal.id === modalIdRef.current);
+    const coversHeader = variant === 'fullscreen';
+    if (!open || open.coversHeader === coversHeader) return;
+    open.coversHeader = coversHeader;
+    notifyOverlayChange();
+  }, [variant]);
+
   useEffect(() => {
     if (resetKey === undefined) return;
     const panel = panelRef.current;
