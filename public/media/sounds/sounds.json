@@ -264,6 +264,99 @@
         "source": "Wikimedia Commons",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snore_man_50_years_160_kg.ogg"
       }
+    },
+    {
+      "id": "thunder",
+      "name": "Thunder",
+      "shelf": "earth",
+      "photo": "media/articles/lightning.webp",
+      "photoAlt": "Bright lightning bolts flash over the sea beside a long pier and lighthouse.",
+      "audio": "media/sounds/thunder.ogg",
+      "durationSec": 7.21,
+      "fact": "Thunder is the sound made when lightning heats the air very fast.",
+      "factSource": "https://en.wikipedia.org/wiki/Thunder",
+      "story": "lightning",
+      "credit": {
+        "title": "Thunder 01.ogg",
+        "author": "Amuzujoe",
+        "license": "CC BY-SA 4.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thunder_01.ogg"
+      }
+    },
+    {
+      "id": "rain",
+      "name": "Rain",
+      "shelf": "earth",
+      "photo": "media/sounds/rain.webp",
+      "photoAlt": "Heavy rain falls in white streaks in front of a small wooden cabin.",
+      "audio": "media/sounds/rain.ogg",
+      "durationSec": 8.01,
+      "fact": "Rain is water drops that get heavy in a cloud and fall to the ground.",
+      "factSource": "https://en.wikipedia.org/wiki/Rain",
+      "credit": {
+        "title": "Rain and thunder (1).ogg",
+        "author": "ezwa",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg"
+      }
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "shelf": "earth",
+      "photo": "media/sounds/wind.webp",
+      "photoAlt": "An orange windsock hangs from a tall pole against a cloudy sky.",
+      "audio": "media/sounds/wind.ogg",
+      "durationSec": 5.56,
+      "fact": "Wind is just air moving from one place to another.",
+      "factSource": "https://en.wikipedia.org/wiki/Wind",
+      "credit": {
+        "title": "Strong winds before the Rain.ogg",
+        "author": "SAgbley",
+        "license": "CC BY-SA 4.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strong_winds_before_the_Rain.ogg"
+      }
+    },
+    {
+      "id": "geyser",
+      "name": "Geyser",
+      "shelf": "earth",
+      "photo": "media/articles/geysers.webp",
+      "photoAlt": "A tall white geyser shoots steam high into a clear blue sky.",
+      "audio": "media/sounds/geyser.ogg",
+      "durationSec": 7.01,
+      "fact": "Old Faithful shoots hot water 44 meters high, taller than most trees.",
+      "factSource": "https://en.wikipedia.org/wiki/Old_Faithful",
+      "story": "geysers",
+      "credit": {
+        "title": "Yellowstone sound library - Big Anemone Geyser - 001.mp3",
+        "author": "NPS & MSU Acoustic Atlas / Peter Comley",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Big_Anemone_Geyser_-_001.mp3"
+      }
+    },
+    {
+      "id": "volcano",
+      "name": "Volcano",
+      "shelf": "earth",
+      "photo": "media/articles/volcanoes.webp",
+      "photoAlt": "Bright orange lava bursts and splashes inside a dark volcanic crater.",
+      "audio": "media/sounds/volcano.ogg",
+      "durationSec": 7.01,
+      "fact": "A volcano is an opening where hot lava, ash and gases escape.",
+      "factSource": "https://en.wikipedia.org/wiki/Volcano",
+      "story": "volcanoes",
+      "credit": {
+        "title": "Eruption of Mount St. Helens, heard from 140 miles away.wav",
+        "author": "DaveInCamas (Freesound)",
+        "license": "CC BY 3.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eruption_of_Mount_St._Helens,_heard_from_140_miles_away.wav"
+      }
     }
   ]
 }

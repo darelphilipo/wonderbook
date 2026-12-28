@@ -996,6 +996,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'Chorus cicada.jpg',
       'Human heart beating at 61 bpm',
       'Snore man 50 years 160 kg.ogg',
+      'Thunder 01.ogg',
+      'Rain and thunder (1).ogg',
+      'Strong winds before the Rain.ogg',
+      'Yellowstone sound library - Big Anemone Geyser',
+      'Eruption of Mount St. Helens',
     ]) {
       await expect(soundGroup).not.toContainText(rawName);
     }
