@@ -344,3 +344,4 @@
 - [x] **T-NEW4:** Rebuilt bottom bar and rail as flat card bars with bold/filled icons and a 64x34 phone or 68x44 rail yellow pill that grows in 200ms; build, typecheck and named tests pass.
 - [x] **T-NEW5:** Made shared `StoryCard` a 4:3+ photo card with fade text, white heart circle pop, yellow Read mark and no Read story link; updated docs and tests on both viewports.
 - [x] **T-FIX69:** Fixed 3 Priority #0 tests after T-NEW5 photo cards: hero CTA scope, trail fade with snap off, facts scoped to list; build, typecheck and named tests pass.
+- [x] **T-SFX1a:** Copied 15 new sfx, added 3-tap rotation, tab/right/star/badge/level-up sounds, win stop rules and credits copy; build and tests pass.

@@ -45,6 +45,14 @@ const visibleBadgeTotal = BADGE_RULES.filter((rule) => {
   );
 }).length;
 
+function soundDisplayName(sound: {
+  id: string;
+  animal?: string;
+  name?: string;
+}): string {
+  return sound.name ?? sound.animal ?? sound.id;
+}
+
 /** Builds the same salted SHA-256 PIN record the app stores (T-PIN1a). */
 async function pinRecord(pin: string): Promise<string> {
   const salt = '00112233445566778899aabbccddeeff';
@@ -964,7 +972,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const soundNames = new Map<string, string>(
       soundsData.sounds.map((sound): [string, string] => [
         sound.id,
-        sound.animal,
+        soundDisplayName(sound),
       ]),
     );
     for (const credit of soundAttribution) {
@@ -986,6 +994,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'Spotted owlet.ogg',
       '439280 schots angry-tiger.wav',
       'Chorus cicada.jpg',
+      'Human heart beating at 61 bpm',
+      'Snore man 50 years 160 kg.ogg',
     ]) {
       await expect(soundGroup).not.toContainText(rawName);
     }

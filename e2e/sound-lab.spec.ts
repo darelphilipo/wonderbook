@@ -16,7 +16,24 @@ type LabProbe = {
   __labPauses: string[];
 };
 
-const SOUNDS = soundsData.sounds;
+type SoundRow = {
+  id: string;
+  animal?: string;
+  name?: string;
+  habitat?: string;
+  shelf?: string;
+  photo: string;
+  photoAlt: string;
+  audio: string;
+  durationSec: number;
+  fact: string;
+  story?: string;
+  alike?: string[];
+};
+
+const SOUNDS: SoundRow[] = soundsData.sounds;
+const HABITATS = ['Ocean', 'Jungle', 'Savanna', 'Woodland'] as const;
+const SHELVES = ['body', 'earth', 'machines'] as const;
 
 function soundName(sound: { animal?: string; name?: string }): string {
   return sound.name ?? sound.animal ?? '';
@@ -98,28 +115,41 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     await expect(page.getByText(copy.tabs.sounds.blurb)).toBeVisible();
     await expect(page.locator('.panel__chips')).toHaveCount(0);
 
-    // Four habitat groups in a stable order, every clip placed in its group.
+    // Habitat groups first, then shelf groups that have sounds, in a stable
+    // order, with every clip placed in its group.
+    const expectedGroups = [
+      ...HABITATS.filter((habitat) =>
+        SOUNDS.some((sound) => sound.habitat === habitat),
+      ),
+      ...SHELVES.filter((shelf) => SOUNDS.some((sound) => sound.shelf === shelf)),
+    ];
     const groups = page.locator('[data-sound-group]');
-    await expect(groups).toHaveCount(4);
+    await expect(groups).toHaveCount(expectedGroups.length);
     expect(
       await groups.evaluateAll((nodes) =>
         nodes.map((node) => node.getAttribute('data-sound-group')),
       ),
-    ).toEqual(['Ocean', 'Jungle', 'Savanna', 'Woodland']);
+    ).toEqual(expectedGroups);
 
     const tiles = page.locator('[data-sound-tile]');
     await expect(tiles).toHaveCount(SOUNDS.length);
-    for (const habitat of ['Ocean', 'Jungle', 'Savanna', 'Woodland'] as const) {
-      const group = page.locator(`[data-sound-group="${habitat}"]`);
+    for (const groupName of expectedGroups) {
+      const group = page.locator(`[data-sound-group="${groupName}"]`);
+      const isHabitat = (HABITATS as readonly string[]).includes(groupName);
+      const heading = isHabitat
+        ? copy.soundsLab.habitats[groupName as (typeof HABITATS)[number]]
+        : copy.explore.categories[groupName as (typeof SHELVES)[number]];
       await expect(
         group.getByRole('heading', {
           level: 2,
-          name: copy.soundsLab.habitats[habitat],
+          name: heading,
         }),
       ).toBeVisible();
-      const expectedIds = SOUNDS.filter((sound) => sound.habitat === habitat).map(
-        (sound) => sound.id,
-      );
+      const expectedIds = SOUNDS.filter((sound) =>
+        isHabitat
+          ? sound.habitat === groupName
+          : sound.shelf === groupName,
+      ).map((sound) => sound.id);
       expect(
         await group
           .locator('[data-sound-tile]')
@@ -129,7 +159,7 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       ).toEqual(expectedIds);
     }
 
-    // Every card has its real photo, animal name, fact and a 56px target.
+    // Every card has its real photo, sound name, fact and a 56px target.
     for (const sound of SOUNDS) {
       const tile = page.locator(`[data-sound-tile="${sound.id}"]`);
       await expect(tile).toBeVisible();
@@ -351,7 +381,7 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     await seedKidMode(page);
     const added = [
       {
-        id: 'heartbeat',
+        id: 'test-heartbeat',
         name: 'Heartbeat',
         shelf: 'body',
         photo: 'media/sounds/orca.webp',
@@ -360,10 +390,10 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
         durationSec: 5.61,
         fact: 'A heart beats about 100,000 times a day.',
         story: 'beating-heart',
-        alike: ['breathing'],
+        alike: ['test-breathing'],
       },
       {
-        id: 'breathing',
+        id: 'test-breathing',
         name: 'Breathing',
         shelf: 'body',
         photo: 'media/sounds/owl.webp',
@@ -371,10 +401,10 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
         audio: 'media/sounds/orca.ogg',
         durationSec: 5.01,
         fact: 'You breathe in and out all day long.',
-        alike: ['heartbeat'],
+        alike: ['test-heartbeat'],
       },
       {
-        id: 'rain',
+        id: 'test-rain',
         name: 'Rain',
         shelf: 'earth',
         photo: 'media/sounds/tiger.webp',
@@ -423,13 +453,16 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
         fact: 'This row should never show.',
       },
     ];
+    const baseHabitatSounds = SOUNDS.filter(
+      (sound) => sound.habitat !== undefined,
+    );
     await page.route('**/media/sounds/sounds.json', (route) =>
       route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
           ...soundsData,
-          sounds: [...soundsData.sounds, ...added],
+          sounds: [...baseHabitatSounds, ...added],
         }),
       }),
     );
@@ -440,16 +473,20 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       .getByRole('button', { name: copy.tabs.sounds.label })
       .click();
     await expect(page.locator('[data-sound-tile]')).toHaveCount(
-      SOUNDS.length + 3,
+      baseHabitatSounds.length + 3,
     );
 
+    const baseGroups = HABITATS.filter((habitat) =>
+      baseHabitatSounds.some((sound) => sound.habitat === habitat),
+    );
+    const expectedGroups = [...baseGroups, 'body', 'earth'];
     const groups = page.locator('[data-sound-group]');
-    await expect(groups).toHaveCount(6);
+    await expect(groups).toHaveCount(expectedGroups.length);
     expect(
       await groups.evaluateAll((nodes) =>
         nodes.map((node) => node.getAttribute('data-sound-group')),
       ),
-    ).toEqual(['Ocean', 'Jungle', 'Savanna', 'Woodland', 'body', 'earth']);
+    ).toEqual(expectedGroups);
     for (const shelf of ['body', 'earth'] as const) {
       const group = page.locator(`[data-sound-group="${shelf}"]`);
       await expect(
@@ -460,8 +497,11 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       ).toBeVisible();
     }
     await expect(page.locator('[data-sound-group="machines"]')).toHaveCount(0);
+    await expect(
+      page.locator('[data-sound-group="body"] [data-sound-tile]'),
+    ).toHaveCount(2);
 
-    const heartbeat = page.locator('[data-sound-tile="heartbeat"]');
+    const heartbeat = page.locator('[data-sound-tile="test-heartbeat"]');
     await expect(heartbeat).toBeVisible();
     await expect(heartbeat).toContainText('Heartbeat');
     await expect(heartbeat).toContainText('A heart beats about 100,000 times a day.');

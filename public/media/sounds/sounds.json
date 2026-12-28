@@ -144,6 +144,126 @@
         "source": "Wikimedia Commons",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spotted_owlet.ogg"
       }
+    },
+    {
+      "id": "heartbeat",
+      "name": "Heartbeat",
+      "shelf": "body",
+      "photo": "media/articles/beating-heart.webp",
+      "photoAlt": "A stethoscope lies beside a small wooden heart on a dark table.",
+      "audio": "media/sounds/heartbeat.ogg",
+      "durationSec": 5,
+      "fact": "Your heart beats about 72 times a minute when you rest.",
+      "factSource": "https://en.wikipedia.org/wiki/Heart",
+      "story": "beating-heart",
+      "credit": {
+        "title": "Human heart beating at 61 bpm (Cc-by-3.0).ogg",
+        "author": "Benboncan at Freesound.org",
+        "license": "CC BY 3.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Human_heart_beating_at_61_bpm_(Cc-by-3.0).ogg"
+      }
+    },
+    {
+      "id": "sneeze",
+      "name": "Sneeze",
+      "shelf": "body",
+      "photo": "media/articles/sneezes.webp",
+      "photoAlt": "A man sneezes and a cloud of tiny drops sprays into the air.",
+      "audio": "media/sounds/sneeze.ogg",
+      "durationSec": 4.55,
+      "fact": "A sneeze helps clear dust and mucus from your nose.",
+      "factSource": "https://en.wikipedia.org/wiki/Sneeze",
+      "story": "sneezes",
+      "credit": {
+        "title": "Sneezing 0.ogg",
+        "author": "ezwa",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sneezing_0.ogg"
+      }
+    },
+    {
+      "id": "yawn",
+      "name": "Yawn",
+      "shelf": "body",
+      "photo": "media/articles/yawning.webp",
+      "photoAlt": "A lion with a thick orange mane yawns with its mouth wide open.",
+      "audio": "media/sounds/yawn.ogg",
+      "durationSec": 4.3,
+      "fact": "Yawns can be catching. Seeing or hearing a yawn can make you yawn too.",
+      "factSource": "https://en.wikipedia.org/wiki/Yawn",
+      "story": "yawning",
+      "credit": {
+        "title": "Yawning 1.ogg",
+        "author": "ezwa",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yawning_1.ogg"
+      }
+    },
+    {
+      "id": "laughing",
+      "name": "Laughing",
+      "shelf": "body",
+      "photo": "media/sounds/laughing.webp",
+      "photoAlt": "An older man and woman laugh together indoors.",
+      "audio": "media/sounds/laughing.ogg",
+      "durationSec": 6.5,
+      "fact": "Laughter is catching. Hearing other people laugh can make you laugh too.",
+      "factSource": "https://en.wikipedia.org/wiki/Laughter",
+      "story": "laughing",
+      "credit": {
+        "title": "Laughter.ogg",
+        "author": "ezwa",
+        "license": "Public domain",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laughter.ogg"
+      }
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing",
+      "shelf": "body",
+      "photo": "media/articles/lungs-and-breathing.webp",
+      "photoAlt": "A museum model shows the lungs and rib cage inside a chest.",
+      "audio": "media/sounds/breathing.ogg",
+      "durationSec": 6.5,
+      "fact": "You breathe in and out all day and night, even while you sleep.",
+      "factSource": "https://en.wikipedia.org/wiki/Breathing",
+      "story": "lungs-and-breathing",
+      "alike": [
+        "snoring"
+      ],
+      "credit": {
+        "title": "Ujjayi.ogg",
+        "author": "Lcporschen",
+        "license": "CC0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ujjayi.ogg"
+      }
+    },
+    {
+      "id": "snoring",
+      "name": "Snoring",
+      "shelf": "body",
+      "photo": "media/articles/sleep-and-dreams-2.webp",
+      "photoAlt": "An orange cat sleeps curled up on a white towel.",
+      "audio": "media/sounds/snoring.ogg",
+      "durationSec": 5,
+      "fact": "Snoring happens when air makes soft parts in your throat flutter as you sleep.",
+      "factSource": "https://en.wikipedia.org/wiki/Snoring",
+      "story": "sleep-and-dreams",
+      "alike": [
+        "breathing"
+      ],
+      "credit": {
+        "title": "Snore man 50 years 160 kg.ogg",
+        "author": "Vladlen666",
+        "license": "CC BY-SA 3.0",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snore_man_50_years_160_kg.ogg"
+      }
     }
   ]
 }

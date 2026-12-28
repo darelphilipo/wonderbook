@@ -172,5 +172,90 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:059_Spotted_owlet_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg",
     "shot": "alive",
     "notes": "Spotted owlet in Keoladeo National Park, India. Cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "id": "heartbeat",
+    "kind": "audio",
+    "file": "public/media/sounds/heartbeat.ogg",
+    "title": "Human heart beating at 61 bpm (Cc-by-3.0).ogg",
+    "author": "Benboncan at Freesound.org",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Human_heart_beating_at_61_bpm_(Cc-by-3.0).ogg",
+    "notes": "Processed audio recording of a human heartbeat, original by Benboncan at Freesound.org. Trimmed to 5.00 s, mono Opus, -16 LUFS, 30 KB."
+  },
+  {
+    "id": "sneeze",
+    "kind": "audio",
+    "file": "public/media/sounds/sneeze.ogg",
+    "title": "Sneezing 0.ogg",
+    "author": "ezwa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sneezing_0.ogg",
+    "notes": "Natural sneeze recorded by ezwa for PDSounds (record 693). Trimmed to 4.55 s, mono Opus, -16 LUFS, 25 KB."
+  },
+  {
+    "id": "yawn",
+    "kind": "audio",
+    "file": "public/media/sounds/yawn.ogg",
+    "title": "Yawning 1.ogg",
+    "author": "ezwa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yawning_1.ogg",
+    "notes": "Natural yawn recorded by ezwa for PDSounds (record 463). Trimmed to 4.30 s, mono Opus, -16 LUFS, 25 KB."
+  },
+  {
+    "id": "laughing",
+    "kind": "audio",
+    "file": "public/media/sounds/laughing.ogg",
+    "title": "Laughter.ogg",
+    "author": "ezwa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laughter.ogg",
+    "notes": "Natural laughter recorded by ezwa for PDSounds (record 137). Trimmed to 6.50 s, mono Opus, -16 LUFS, 43 KB."
+  },
+  {
+    "id": "laughing",
+    "kind": "photo",
+    "file": "public/media/sounds/laughing.webp",
+    "title": "Smích v každém věku.png",
+    "author": "Pavel.motejzik",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sm%C3%ADch_v_ka%C5%BEd%C3%A9m_v%C4%9Bku.png",
+    "shot": "alive",
+    "notes": "An older man and woman laugh together indoors. Cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
+    "id": "breathing",
+    "kind": "audio",
+    "file": "public/media/sounds/breathing.ogg",
+    "title": "Ujjayi.ogg",
+    "author": "Lcporschen",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ujjayi.ogg",
+    "notes": "Sound of ujjayi breathing, own work by Lcporschen, CC0. Trimmed to 6.50 s, mono Opus, -16 LUFS, 37 KB."
+  },
+  {
+    "id": "snoring",
+    "kind": "audio",
+    "file": "public/media/sounds/snoring.ogg",
+    "title": "Snore man 50 years 160 kg.ogg",
+    "author": "Vladlen666",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snore_man_50_years_160_kg.ogg",
+    "notes": "Snoring recording by Vladlen666, CC BY-SA 3.0. Trimmed to 5.00 s, mono Opus, -16 LUFS, 34 KB."
   }
 ]

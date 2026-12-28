@@ -42,7 +42,7 @@
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
-- **Sound Lab:** lazy; 4 habitats, then shelf groups; Guess the Sound has 3 fair choices, no repeats.
+- **Sound Lab:** lazy; 4 habitats, then shelf groups (My Body has 6 clips); Guess the Sound has 3 fair choices, no repeats.
 - **Sounds:** 18 clips; Back/close play `back`; Solar System plays `space-open`/`planet` (stops on close/mute); voice/Sound Lab keeps only wins at 0.35.
 - **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
