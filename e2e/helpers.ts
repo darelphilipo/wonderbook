@@ -302,14 +302,23 @@ export function parentsButton(page: Page): Locator {
   return page.locator('[data-parents-trigger]');
 }
 
-/** The Explore search box. Update here when search moves to its own page. */
-export function searchBox(page: Page): Locator {
-  return page.locator('#explore-search');
+/** The Explore search box on its own page. Opens the page when not open. */
+export async function searchBox(page: Page): Promise<Locator> {
+  const box = page.locator('#explore-search');
+  if ((await box.count()) === 0) {
+    const open = page.locator('[data-search-open]');
+    if (await open.isVisible()) {
+      await open.click();
+      await expect(box).toBeVisible();
+    }
+  }
+  return box;
 }
 
-/** Type words into the Explore search box. */
+/** Type words into the Explore search box, opening its page when needed. */
 export async function searchFor(page: Page, words: string): Promise<void> {
-  await searchBox(page).fill(words);
+  const box = await searchBox(page);
+  await box.fill(words);
 }
 
 /** Scroll a button to the middle, clear of the floating badge card and the
@@ -324,6 +333,11 @@ export async function tapInView(locator: Locator): Promise<void> {
 
 /** Open the All stories page from Explore home and wait for its first card. */
 export async function openAllStories(page: Page): Promise<void> {
+  const searchBack = page.locator('[data-search-back]');
+  if (await searchBack.isVisible()) {
+    await searchBack.click();
+    await expect(searchBack).toBeHidden();
+  }
   const shelfPage = page.locator('[data-shelf-page]');
   if (!(await shelfPage.isVisible())) {
     await tapInView(
@@ -336,6 +350,11 @@ export async function openAllStories(page: Page): Promise<void> {
 
 /** Open one shelf page on Explore, or `all`, from the home part. */
 export async function pickShelf(page: Page, shelf: string): Promise<void> {
+  const searchBack = page.locator('[data-search-back]');
+  if (await searchBack.isVisible()) {
+    await searchBack.click();
+    await expect(searchBack).toBeHidden();
+  }
   const back = page.locator('[data-shelf-back]');
   if (await back.isVisible()) {
     await back.click();

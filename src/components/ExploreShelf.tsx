@@ -28,22 +28,20 @@ import {
   trailReasonText,
   type TrailPick,
 } from '../content/recommend';
-import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { preloadStory } from '../content/storyLoader';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
-import { useExploreList } from '../hooks/useExploreList';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
 import { DiscoveryHero } from './DiscoveryHero';
 import { ExploreControls } from './ExploreControls';
 import { ExploreRows } from './ExploreRows';
-import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
+import type { CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
+import { SearchPage } from './SearchPage';
 import { ShelfPage } from './ShelfPage';
-import { StoryGrid } from './StoryGrid';
 import { SurpriseCard } from './SurpriseCard';
 import {
   EXPLORE_PAGE_SIZE,
@@ -53,6 +51,7 @@ import {
   rememberExploreFilters,
   rememberExploreScroll,
   rememberStoryAnchor,
+  resetExploreSearchPage,
   resetExploreShelfPage,
   restoreExploreScroll,
   type ExploreView,
@@ -108,7 +107,9 @@ export function ExploreShelf({
   // T-FIX49: come back from another tab on the same page, shelf, My favorites
   // switch and search words instead of resetting to the home part.
   const [initialFilters] = useState(loadExploreFilters);
-  const [initialHomeCount] = useState(() => loadExploreVisibleCount('home'));
+  const [restoreSearchOnMount, setRestoreSearchOnMount] = useState(
+    initialFilters.view === 'search',
+  );
   const [view, setView] = useState<ExploreView>(initialFilters.view);
   const [query, setQuery] = useState(initialFilters.query);
   const [category, setCategory] = useState<CategoryFilter>(
@@ -123,7 +124,11 @@ export function ExploreShelf({
   const [shelfVisibleCount, setShelfVisibleCount] = useState(() =>
     loadExploreVisibleCount('shelf'),
   );
+  const [searchVisibleCount, setSearchVisibleCount] = useState(() =>
+    loadExploreVisibleCount('search'),
+  );
   const focusShelfTitleRef = useRef(initialFilters.view !== 'shelf');
+  const focusSearchOnOpenRef = useRef(false);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   // T-FIX24: opened story ids, oldest first. Every Keep exploring hop adds
@@ -139,30 +144,6 @@ export function ExploreShelf({
   } | null>(null);
   const [orreryOpen, setOrreryOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  // T-PREP3a: list rules (search index, filters, matching lines, Show more)
-  // live in useExploreList. Scroll keeping stays here.
-  const {
-    shownResults,
-    total,
-    matchLines,
-    loading: searchPending,
-    searchIndex,
-    searchSettled,
-    matchLinesWaiting,
-    visibleCount,
-    showMore,
-    onSearchFocus,
-  } = useExploreList({
-    query,
-    shelf: 'all',
-    favoritesOnly: false,
-    favorites,
-    readingLevel,
-    initialVisibleCount: initialHomeCount,
-  });
-  // T-SCALE7: adding cards never moves the page; keepScrollRef holds the spot.
-  const keepScrollRef = useRef<number | null>(null);
-
   useEffect(() => {
     rememberExploreFilters({
       view,
@@ -170,7 +151,12 @@ export function ExploreShelf({
       favoritesOnly,
       shelfFavoritesOnly,
       query,
-      visibleCount: view === 'home' ? visibleCount : shelfVisibleCount,
+      visibleCount:
+        view === 'shelf'
+          ? shelfVisibleCount
+          : view === 'search'
+            ? searchVisibleCount
+            : EXPLORE_PAGE_SIZE,
     });
   }, [
     view,
@@ -178,18 +164,9 @@ export function ExploreShelf({
     favoritesOnly,
     shelfFavoritesOnly,
     query,
-    visibleCount,
     shelfVisibleCount,
+    searchVisibleCount,
   ]);
-
-  // T-SCALE7: adding cards never moves the page. Keep the exact scroll spot
-  // after Show more adds its 24 cards below.
-  useLayoutEffect(() => {
-    if (keepScrollRef.current === null) return;
-    const scrollY = keepScrollRef.current;
-    keepScrollRef.current = null;
-    window.scrollTo(0, scrollY);
-  }, [visibleCount]);
 
   // T-SCALE2b-3b: Today's Discovery is a small local file, so load its text
   // once Explore opens so the first tap shows straight away.
@@ -221,9 +198,6 @@ export function ExploreShelf({
     return () => window.cancelAnimationFrame(frame);
   }, [openArticleId, view]);
 
-  const searchQueryOn = query.trim().length > 0;
-  const hasMoreResults = total > visibleCount;
-
   // T-NEW7a: the home part and a shelf page each keep their own scroll place.
   // A page opens at its top; Back returns the home part to where it was, and
   // a tab switch that remounts a shelf page restores that page's place.
@@ -244,7 +218,13 @@ export function ExploreShelf({
       window.scrollTo(0, 0);
       return;
     }
-    if (previous === 'shelf') {
+    if (view === 'search') {
+      if (previous !== null && previous !== 'search') {
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+    if (previous === 'shelf' || previous === 'search') {
       restoredScrollRef.current = false;
     }
   }, [view]);
@@ -252,33 +232,16 @@ export function ExploreShelf({
   // T-FIX38b: coming back to Explore after a tab switch keeps the home place
   // where the kid left it, and returning from a story keeps the opened card
   // at the same height even when the Picked for you row changes height.
-  // T-FIX49: with search words restored, wait for the search index so the
-  // scroll target lands on the full result list instead of a shorter fallback.
-  // T-FIX53: also wait for the matching sentences, since swapping a hook for
-  // a sentence changes card heights and would shift the restored scroll.
   useLayoutEffect(() => {
     if (view !== 'home' || restoredScrollRef.current) return;
-    if (searchQueryOn && (!searchSettled || matchLinesWaiting)) return;
     restoredScrollRef.current = true;
     restoreExploreScroll('home');
-  }, [
-    view,
-    searchQueryOn,
-    searchSettled,
-    matchLinesWaiting,
-    matchLines,
-  ]);
+  }, [view]);
 
   useEffect(() => {
     if (view !== 'home' || !restoredScrollRef.current) return;
     clearStoryAnchor('home');
-  }, [
-    view,
-    searchQueryOn,
-    searchSettled,
-    matchLinesWaiting,
-    matchLines,
-  ]);
+  }, [view]);
 
   // T-POLISH8b: Picked for you waits for a first read or heart, skips Today's
   // Discovery, and only shows cards with a real reason from the kid's trail.
@@ -473,7 +436,45 @@ export function ExploreShelf({
     setView('home');
   }, [query]);
 
-  useOverlayHistory(view === 'shelf', closeShelfPage);
+  const closeSearchPage = useCallback(() => {
+    playSound('tap');
+    void hapticTap();
+    rememberExploreFilters({
+      view: 'home',
+      query: '',
+    });
+    setQuery('');
+    setView('home');
+    nextPickRound();
+  }, [nextPickRound]);
+
+  const openSearchPage = () => {
+    playSound('tap');
+    void hapticTap();
+    rememberExploreScroll('home');
+    clearStoryAnchor('home');
+    resetExploreSearchPage();
+    setSearchVisibleCount(EXPLORE_PAGE_SIZE);
+    rememberExploreFilters({
+      view: 'search',
+      query: '',
+      visibleCount: EXPLORE_PAGE_SIZE,
+    });
+    setQuery('');
+    setRestoreSearchOnMount(false);
+    focusSearchOnOpenRef.current = true;
+    setView('search');
+    nextPickRound();
+  };
+
+  const handleSearchFocus = useCallback(() => {
+    focusSearchOnOpenRef.current = false;
+  }, []);
+
+  useOverlayHistory(
+    view !== 'home',
+    view === 'search' ? closeSearchPage : closeShelfPage,
+  );
 
   const openShelfPage = (
     nextCategory: CategoryFilter,
@@ -501,15 +502,6 @@ export function ExploreShelf({
     nextPickRound();
   };
 
-  // T-FIX33: the way out of an empty search keeps the words and focuses the
-  // search box so the kid can try again.
-  const searchAllStories = () => {
-    playSound('tap');
-    void hapticTap();
-    nextPickRound();
-    searchRef.current?.focus();
-  };
-
   const clearSearch = () => {
     playSound('tap');
     setQuery('');
@@ -517,40 +509,24 @@ export function ExploreShelf({
     searchRef.current?.focus();
   };
 
-  const showMoreResults = () => {
-    playSound('tap');
-    void hapticTap();
-    keepScrollRef.current = window.scrollY;
-    showMore();
-  };
-
   return (
     <>
       {view === 'home' ? (
         <>
-          {!searchQueryOn && (
-            <DiscoveryHero
-              discovery={discovery}
-              onOpen={onOpenDiscovery}
-              saved={favorites.includes(discovery.id)}
-              onToggleFavorite={() => toggleFavorite(discovery.id)}
-            />
-          )}
+          <DiscoveryHero
+            discovery={discovery}
+            onOpen={onOpenDiscovery}
+            saved={favorites.includes(discovery.id)}
+            onToggleFavorite={() => toggleFavorite(discovery.id)}
+            onOpenSearch={openSearchPage}
+          />
           <div className="shelf" data-explore-shelf>
             <ExploreControls
-              searchRef={searchRef}
-              query={query}
-              onQueryChange={(value) => {
-                setQuery(value);
-                nextPickRound();
-              }}
-              onSearchFocus={onSearchFocus}
-              onClear={clearSearch}
               readIds={readIds}
               onOpenShelf={(id) => openShelfPage(id, false)}
             />
 
-            {!searchQueryOn && pickedForYou.length > 0 && (
+            {pickedForYou.length > 0 && (
               <ExploreTrail
                 isPhone={isPhone}
                 pickedForYou={pickedForYou}
@@ -563,67 +539,40 @@ export function ExploreShelf({
               />
             )}
 
-            <SurpriseCard hidden={searchQueryOn} onSurprise={surpriseMe} />
+            <SurpriseCard hidden={false} onSurprise={surpriseMe} />
 
-            {!searchQueryOn && (
-              <ExploreRows
-                favoritesCount={favorites.length}
-                readIds={readIds}
-                onOpenFavorites={() => openShelfPage('all', true)}
-                onOpenAll={() => openShelfPage('all', false)}
-              />
-            )}
-
-            {searchQueryOn && (
-              <>
-                {total > 0 && (
-                  <p
-                    className="shelf__results"
-                    data-shelf-results
-                    aria-live="polite"
-                  >
-                    {total === 1
-                      ? copy.explore.resultOne
-                      : format(copy.explore.results, { count: total })}
-                  </p>
-                )}
-
-                {total === 0 ? (
-                  searchPending ? null : (
-                    <ExploreEmptySearch
-                      query={query}
-                      category="all"
-                      favoritesOnly={false}
-                      favorites={favorites}
-                      readingLevel={readingLevel}
-                      searchIndex={searchIndex}
-                      trailSignals={trailSignals}
-                      onOpenArticle={(articleId, tapped) =>
-                        showArticle(articleId, undefined, false, false, tapped)
-                      }
-                      onSearchAll={searchAllStories}
-                      onSurpriseMe={surpriseMe}
-                    />
-                  )
-                ) : (
-                  <StoryGrid
-                    shownResults={shownResults}
-                    matchLines={matchLines}
-                    favorites={favorites}
-                    readIds={readIds}
-                    motionOn={false}
-                    hasMoreResults={hasMoreResults}
-                    onOpen={(articleId, tapped) =>
-                      showArticle(articleId, undefined, false, false, tapped)
-                    }
-                    onToggleFavorite={toggleFavorite}
-                    onShowMore={showMoreResults}
-                  />
-                )}
-              </>
-            )}
+            <ExploreRows
+              favoritesCount={favorites.length}
+              readIds={readIds}
+              onOpenFavorites={() => openShelfPage('all', true)}
+              onOpenAll={() => openShelfPage('all', false)}
+            />
           </div>
         </>
+      ) : view === 'search' ? (
+        <SearchPage
+          inputRef={searchRef}
+          query={query}
+          onQueryChange={(value) => {
+            setQuery(value);
+            nextPickRound();
+          }}
+          onClear={clearSearch}
+          onBack={closeSearchPage}
+          focusOnOpen={focusSearchOnOpenRef.current}
+          onFocusHandled={handleSearchFocus}
+          favorites={favorites}
+          readIds={readIds}
+          readingLevel={readingLevel}
+          trailSignals={trailSignals}
+          restoreOnMount={restoreSearchOnMount}
+          onOpenArticle={(articleId, tapped) =>
+            showArticle(articleId, undefined, false, false, tapped)
+          }
+          onToggleFavorite={toggleFavorite}
+          onSurpriseMe={surpriseMe}
+          onVisibleCountChange={setSearchVisibleCount}
+        />
       ) : (
         <ShelfPage
           category={category}

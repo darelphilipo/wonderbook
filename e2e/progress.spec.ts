@@ -2187,7 +2187,7 @@ test.describe('WonderBook progress model', () => {
     }
   });
 
-  test('typing a search tucks Today\'s Discovery away, then brings it back', async ({
+  test('search opens its own page and Back brings Today\'s Discovery back', async ({
     page,
   }) => {
     await seedSeenBadges(page);
@@ -2195,34 +2195,35 @@ test.describe('WonderBook progress model', () => {
     await page.goto('/');
 
     const hero = page.locator('[data-discovery-hero]');
-    const shelf = page.locator('[data-explore-shelf]');
-    const searchRow = shelf.locator('.shelf__search');
+    const searchOpen = page.locator('[data-search-open]');
     await expect(hero).toBeVisible();
-
     const heroBox = await hero.boundingBox();
-    const beforeSearch = await searchRow.boundingBox();
     expect(heroBox).not.toBeNull();
-    expect(beforeSearch).not.toBeNull();
 
-    // Typing hides it, so results start right under the search box.
-    await searchFor(page, 'whale');
+    // Tapping the round Search stories button on the photo opens a white
+    // search page with the box focused and the photo gone.
+    await searchOpen.click();
+    const searchPage = page.locator('[data-search-page]');
+    await expect(searchPage).toBeVisible();
+    await expect(page.locator('#explore-search')).toBeFocused();
     await expect(hero).toHaveCount(0);
-    await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
-    const afterSearch = await searchRow.boundingBox();
-    expect(afterSearch).not.toBeNull();
-    // T-NEW6: the sheet overlapped the hero by 32px, so removing the photo
-    // lifts the search box by the hero height minus that overlap.
-    expect(beforeSearch!.y - afterSearch!.y).toBeCloseTo(
-      heroBox!.height - 32,
-      0,
-    );
+    await expect(searchPage.locator('[data-surprise-card]')).toBeVisible();
 
-    // Clearing the search brings Today's Discovery right back.
-    await shelf
+    const search = await searchBox(page);
+    await search.fill('whale');
+    await expect(searchPage.locator('[data-shelf-results]')).toBeVisible();
+    await expect(searchPage.locator('[data-shelf-empty]')).toHaveCount(0);
+
+    // Clearing words leaves only the yellow card; Back returns home and
+    // clears the words.
+    await searchPage
       .getByRole('button', { name: copy.explore.clearSearch })
       .click();
+    await expect(searchPage.locator('[data-article-card]')).toHaveCount(0);
+    await expect(searchPage.locator('[data-surprise-card]')).toBeVisible();
+    await page.locator('[data-search-back]').click();
     await expect(hero).toBeVisible();
-    await expect(searchBox(page)).toHaveValue('');
+    await expect(searchPage).toHaveCount(0);
   });
 
   test('read stories keep full colour and show a Read stamp on every card', async ({

@@ -1971,7 +1971,7 @@ test.describe('WonderBook explore feature: story', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
 
     // Empty search: the magnifying Rex turns a typo into a next step.
     await search.fill('zzzz');
@@ -2013,6 +2013,8 @@ test.describe('WonderBook explore feature: story', () => {
     // Clearing the search removes the fallback and its mascot.
     await search.fill('');
     await expect(empty).toHaveCount(0);
+    await page.locator('[data-search-back]').click();
+    await expect(page.locator('[data-search-page]')).toHaveCount(0);
 
     // Reader: one Rex per story. The peeking mascot on Word to know stays;
     // Quick facts carry no mascot at all.
@@ -2190,7 +2192,7 @@ test.describe('WonderBook explore feature: story', () => {
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
 
     // In Petra "pressed" is only in the glossary meaning, so a hit proves the
     // mini-glossary is part of search and not just reader decoration.
@@ -2204,6 +2206,7 @@ test.describe('WonderBook explore feature: story', () => {
     ).toBeVisible();
     await search.fill('');
     await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
+    await page.locator('[data-search-back]').click();
 
     await openAllStories(page);
     await showAllCards(page.locator('[data-shelf-page]'));

@@ -660,7 +660,7 @@ test.describe('WonderBook themes (T10b)', () => {
 
       const theme = look === 'day' ? 'Day' : 'Space';
       const shelf = page.locator('[data-explore-shelf]');
-      const search = searchBox(page);
+      const search = await searchBox(page);
       await expect(search).toBeVisible();
       for (const article of stories) {
         await search.fill(article.title);
@@ -792,6 +792,54 @@ test.describe('WonderBook themes (T10b)', () => {
 
         const hero = page.locator('[data-discovery-hero]');
         await expect(hero).toBeVisible();
+        const searchButton = hero.locator('[data-search-open]');
+        await expect(searchButton).toBeVisible();
+        const heroBox = (await hero.boundingBox())!;
+        const buttonBox = (await searchButton.boundingBox())!;
+        const viewport = page.viewportSize()!;
+        expect(buttonBox.width).toBeGreaterThanOrEqual(56);
+        expect(buttonBox.height).toBeGreaterThanOrEqual(56);
+        expect(buttonBox.x).toBeGreaterThanOrEqual(heroBox.x);
+        expect(buttonBox.y).toBeGreaterThanOrEqual(heroBox.y);
+        expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(
+          heroBox.x + heroBox.width,
+        );
+        expect(buttonBox.y + buttonBox.height).toBeLessThanOrEqual(
+          heroBox.y + heroBox.height,
+        );
+        expect(buttonBox.x).toBeGreaterThanOrEqual(0);
+        expect(buttonBox.y).toBeGreaterThanOrEqual(0);
+        expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(
+          viewport.width,
+        );
+        expect(buttonBox.y + buttonBox.height).toBeLessThanOrEqual(
+          viewport.height,
+        );
+        // Nothing covers any part of the button on light or dark photos.
+        expect(
+          await searchButton.evaluate((node) => {
+            const box = node.getBoundingClientRect();
+            const cx = box.left + box.width / 2;
+            const cy = box.top + box.height / 2;
+            const radius = Math.min(box.width, box.height) / 2;
+            const reach = radius * 0.55;
+            const points = [
+              [cx, cy],
+              [cx - reach, cy],
+              [cx + reach, cy],
+              [cx, cy - reach],
+              [cx, cy + reach],
+              [cx - reach * 0.7, cy - reach * 0.7],
+              [cx + reach * 0.7, cy - reach * 0.7],
+              [cx - reach * 0.7, cy + reach * 0.7],
+              [cx + reach * 0.7, cy + reach * 0.7],
+            ];
+            return points.every(([x, y]) => {
+              const hit = document.elementFromPoint(x, y);
+              return hit !== null && (hit === node || node.contains(hit));
+            });
+          }),
+        ).toBe(true);
         await expect(hero.locator('[data-discovery-title]')).toHaveText(
           article.title,
         );

@@ -458,7 +458,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
           total: entry.total,
         }),
       );
-      await expect(searchBox(page)).toHaveCount(0);
+      await expect(await searchBox(page)).toHaveCount(0);
       await expect(shelfPage.locator('[data-shelf-results]')).toHaveText(
         entry.total === 1
           ? copy.explore.resultOne
@@ -673,7 +673,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await dinoPage.locator('[data-shelf-back]').click();
     await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     await search.fill('dinosaur');
     await expect(home.locator('[data-shelf-results]')).toHaveText(
       dinoResultsLabel,
@@ -887,9 +887,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-category')));
     expect(chipCategories).toEqual([...EXPLORE_CATEGORIES]);
     await expect(home.locator('.shelf-tiles .shelf__fav-filter')).toHaveCount(0);
-    await expect(
-      home.locator('.shelf__search-row .shelf__fav-filter'),
-    ).toHaveCount(0);
+    await expect(home.locator('.shelf__search')).toHaveCount(0);
     await expect(home.locator('.shelf-tiles')).toBeVisible();
     const rows = await home
       .locator('.shelf-rows > button')
@@ -1337,25 +1335,26 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await shelfPage.locator('[data-shelf-back]').click();
     await expect(home).toBeVisible();
 
-    // Search words on home come back with the full result list and scroll place.
-    const search = searchBox(page);
+    // Search words come back on their own page with the full list and place.
+    const search = await searchBox(page);
+    const searchPage = page.locator('[data-search-page]');
     await search.fill('water');
-    await expect(home.locator('[data-shelf-results]')).toHaveText(
+    await expect(searchPage.locator('[data-shelf-results]')).toHaveText(
       format(copy.explore.results, { count: waterCount }),
     );
     // T-FIX53: fact-only matches swap their hook for a matching sentence
     // after the index loads; wait for that layout before reading the scroll.
-    await expect(home.locator('[data-search-match]').first()).toBeVisible();
-    await showAllCards(home);
-    await expect(home.locator('[data-article-card]')).toHaveCount(waterCount);
+    await expect(searchPage.locator('[data-search-match]').first()).toBeVisible();
+    await showAllCards(searchPage);
+    await expect(searchPage.locator('[data-article-card]')).toHaveCount(waterCount);
     const searchScroll = await scrollToEnd();
     expect(searchScroll).toBeGreaterThan(0);
     await notebookTab.click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     await exploreTab.click();
-    await expect(home).toBeVisible();
-    await expect(searchBox(page)).toHaveValue('water');
-    await expect(home.locator('[data-article-card]')).toHaveCount(waterCount);
+    await expect(searchPage).toBeVisible();
+    await expect(await searchBox(page)).toHaveValue('water');
+    await expect(searchPage.locator('[data-article-card]')).toHaveCount(waterCount);
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
       .toBe(searchScroll);
@@ -1372,7 +1371,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await expect(
       home.locator('.shelf-tiles [aria-pressed], .shelf-tiles [data-active]'),
     ).toHaveCount(0);
-    await expect(searchBox(page)).toHaveValue('');
+    await expect(page.locator('[data-search-page]')).toHaveCount(0);
     await expect(home.locator('[data-article-card]')).toHaveCount(0);
     await expect(home.locator('[data-show-more]')).toHaveCount(0);
     await expect(home.locator('.shelf-cat').first()).toBeVisible();

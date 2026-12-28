@@ -14,6 +14,7 @@ import {
   seedKidMode,
   searchBox,
   searchFor,
+  tapInView,
 } from './helpers';
 
 test.describe('WonderBook explore feature: search', () => {
@@ -53,7 +54,7 @@ test.describe('WonderBook explore feature: search', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     const cards = shelf.locator('[data-article-card]');
 
     // "ant" starts words like "Antarctic", "ants" and "antelopes", but must
@@ -122,7 +123,7 @@ test.describe('WonderBook explore feature: search', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     const cards = shelf.locator('[data-article-card]');
 
     await search.fill('wale');
@@ -191,7 +192,7 @@ test.describe('WonderBook explore feature: search', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     const cards = shelf.locator('[data-article-card]');
 
     // Best match first, not pack order: Great White Shark leads shark.
@@ -279,7 +280,7 @@ test.describe('WonderBook explore feature: search', () => {
     await page.goto('/');
 
     let shelf = page.locator('[data-explore-shelf]');
-    let search = searchBox(page);
+    let search = await searchBox(page);
 
     // Typos of 4+ letters still find the right story.
     await search.fill('wale');
@@ -309,7 +310,7 @@ test.describe('WonderBook explore feature: search', () => {
     });
     await reloadSettled(page);
     shelf = page.locator('[data-explore-shelf]');
-    search = searchBox(page);
+    search = await searchBox(page);
     const cards = shelf.locator('[data-article-card]');
     await search.fill('whale');
     await expectOnlyRealMatches(cards, 'whale', 'scholar');
@@ -327,7 +328,7 @@ test.describe('WonderBook explore feature: search', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
 
     await search.fill('xylophone');
     const empty = shelf.locator('[data-shelf-empty]');
@@ -400,9 +401,15 @@ test.describe('WonderBook explore feature: search', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
 
-    // The favorites-empty state also offers picks and Surprise Me.
+    // Clearing words shows only the yellow Cannot pick? card on search.
     await search.fill('');
-    await shelf.locator('.shelf__fav-filter').click();
+    await expect(shelf.locator('[data-surprise-card]')).toBeVisible();
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-empty]')).toHaveCount(0);
+
+    // Back from search returns home; the favorites-empty state offers picks.
+    await page.locator('[data-search-back]').click();
+    await page.locator('.shelf-rows .shelf__fav-filter').click();
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
     await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
@@ -413,9 +420,11 @@ test.describe('WonderBook explore feature: search', () => {
   }) => {
     await page.goto('/');
 
-    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const search = searchBox(page);
-    const empty = home.locator('[data-shelf-empty]');
+    const home = page
+      .locator('[data-explore-shelf]')
+      .filter({ hasNot: page.locator('[data-shelf-page], [data-search-page]') });
+    const search = await searchBox(page);
+    const empty = page.locator('[data-explore-shelf] [data-shelf-empty]');
     const spaceChip = home.locator('.shelf-cat[data-category="space"]');
 
     // Search on the home part always searches every shelf, even without a
@@ -438,14 +447,15 @@ test.describe('WonderBook explore feature: search', () => {
     expect(copy.explore.noResults).toBe('Nothing found. Try one of these:');
 
     // Back to home and open Space: a shelf page has its title and no search.
-    await search.fill('');
+    await page.locator('[data-search-back]').click();
+    await expect(home).toBeVisible();
     await spaceChip.click();
     const spacePage = page.locator('[data-shelf-page]');
     await expect(spacePage).toBeVisible();
     await expect(spacePage.locator('[data-shelf-page-title]')).toHaveText(
       copy.explore.categories.space,
     );
-    await expect(searchBox(page)).toHaveCount(0);
+    await expect(await searchBox(page)).toHaveCount(0);
     await expect(spacePage.locator('[data-shelf-page-title]')).toBeFocused();
     await spacePage.locator('[data-shelf-back]').click();
     await expect(home).toBeVisible();
@@ -462,16 +472,17 @@ test.describe('WonderBook explore feature: search', () => {
     });
     await page.goto('/');
 
-    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const home = page
+      .locator('[data-explore-shelf]')
+      .filter({ hasNot: page.locator('[data-shelf-page], [data-search-page]') });
     const favorites = home.locator('.shelf__fav-filter');
-    const search = searchBox(page);
     await favorites.click();
     const favoritesPage = page.locator('[data-shelf-page]');
     await expect(favoritesPage).toBeVisible();
     await expect(favoritesPage.locator('[data-shelf-page-title]')).toHaveText(
       copy.explore.favorites,
     );
-    await expect(searchBox(page)).toHaveCount(0);
+    await expect(await searchBox(page)).toHaveCount(0);
     await expect(
       favoritesPage.locator('[data-article-card="great-white-shark"]'),
     ).toBeVisible();
@@ -482,9 +493,95 @@ test.describe('WonderBook explore feature: search', () => {
     // Back home, search still looks past My favorites at all stories.
     await favoritesPage.locator('[data-shelf-back]').click();
     await expect(home).toBeVisible();
+    const search = await searchBox(page);
     await search.fill('whale');
-    await expect(home.locator('[data-article-card="blue-whale"]')).toBeVisible();
+    await expect(
+      page.locator('[data-article-card="blue-whale"]'),
+    ).toBeVisible();
     await expect(search).toHaveValue('whale');
+  });
+
+  test('search page focuses on tap, keeps words, Show more and place through a story, and Back clears to home with a badge waiting', async ({
+    page,
+  }) => {
+    const stories = FULL_STORIES;
+    expect(stories.length).toBeGreaterThan(24);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [stories[0].id]);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    const home = page.locator('.shelf');
+    const homePlace = await page.evaluate(() => window.scrollY);
+    expect(homePlace).toBe(0);
+
+    // The round button opens its own page and puts focus in the box in the
+    // same tap. With no words typed, only the yellow Cannot pick? card shows.
+    await page.locator('[data-search-open]').click();
+    const searchPage = page.locator('[data-search-page]');
+    await expect(searchPage).toBeVisible();
+    const input = page.locator('#explore-search');
+    await expect(input).toBeFocused();
+    await expect(searchPage.locator('[data-surprise-card]')).toBeVisible();
+    await expect(searchPage.locator('[data-article-card]')).toHaveCount(0);
+    await expect(searchPage.locator('[data-shelf-results]')).toHaveCount(0);
+
+    // Search looks in every story, Show more adds the rest, and the page
+    // scrolls with the window.
+    await input.fill('the');
+    await expect(searchPage.locator('[data-shelf-results]')).toBeVisible();
+    await expect(searchPage.locator('[data-article-card]').first()).toBeVisible();
+    await expect(searchPage.locator('[data-show-more]')).toBeVisible();
+    while (await searchPage.locator('[data-show-more]').count()) {
+      await tapInView(searchPage.locator('[data-show-more]'));
+    }
+    const allResults = await searchPage.locator('[data-article-card]').count();
+    expect(allResults).toBeGreaterThan(24);
+    await expect(searchPage.locator('[data-show-more]')).toHaveCount(0);
+
+    const target = searchPage.locator('[data-article-card]').last();
+    await target.evaluate((node) =>
+      node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+    );
+    const searchPlace = await page.evaluate(() => window.scrollY);
+    expect(searchPlace).toBeGreaterThan(0);
+
+    await target.locator('[data-article-open]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(searchPage).toBeVisible();
+    await expect(input).toHaveValue('the');
+    await expect(searchPage.locator('[data-article-card]')).toHaveCount(
+      allResults,
+    );
+    await expect(searchPage.locator('[data-show-more]')).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(searchPlace);
+    // Coming back from a story does not reopen the keyboard.
+    await expect(input).not.toBeFocused();
+
+    // Back closes the search page, clears the words and returns to the home
+    // part with the badge card still waiting.
+    await page.goBack();
+    await expect(searchPage).toHaveCount(0);
+    await expect(home).toBeVisible();
+    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+    expect(await page.evaluate(() => window.scrollY)).toBe(homePlace);
+
+    await page.locator('[data-search-open]').click();
+    await expect(page.locator('#explore-search')).toHaveValue('');
+    await expect(page.locator('[data-search-page] [data-surprise-card]')).toBeVisible();
   });
 });
 
@@ -507,7 +604,6 @@ test.describe('Search loads its index on first use', () => {
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
     await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
     await expect(shelf.locator('[data-show-more]')).toHaveCount(0);
     expect(requested).toEqual([]);
@@ -515,7 +611,9 @@ test.describe('Search loads its index on first use', () => {
     const responsePromise = page.waitForResponse((response) =>
       response.url().includes('/packs/starter/search-explorer.json'),
     );
-    await search.click();
+    await page.locator('[data-search-open]').click();
+    const search = await searchBox(page);
+    await expect(search).toBeFocused();
     const response = await responsePromise;
     expect(response.ok()).toBe(true);
     await expect.poll(() => requested.length).toBe(1);
@@ -537,7 +635,7 @@ test.describe('Search loads its index on first use', () => {
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     const empty = shelf.locator('[data-shelf-empty]');
 
     // Simple title match works before the index arrives.
@@ -579,7 +677,7 @@ test.describe('Search loads its index on first use', () => {
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
 
     await search.fill('whale');
     await expect(
@@ -639,7 +737,7 @@ test.describe('Search says why', () => {
         await reloadSettled(page);
       }
       const shelf = page.locator('[data-explore-shelf]');
-      const search = searchBox(page);
+      const search = await searchBox(page);
       const cards = shelf.locator('[data-article-card]');
       for (const [query, id] of everydaySearches) {
         await search.fill(query);
@@ -659,7 +757,7 @@ test.describe('Search says why', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
 
     await search.fill('dog');
     const mummies = shelf.locator(
@@ -818,7 +916,7 @@ test.describe('Search says why', () => {
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     const words: Array<[string, string]> = [
       ['sarsen', 'stonehenge'],
       ['moat', 'knights-and-castles'],

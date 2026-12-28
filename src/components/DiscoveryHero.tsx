@@ -1,4 +1,4 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import type { DiscoveryPick } from '../content/explore';
 import { copy } from '../i18n';
@@ -12,6 +12,8 @@ type DiscoveryHeroProps = {
   /** T-NEW6: Today's Discovery heart shares Explore's saved stories. */
   saved: boolean;
   onToggleFavorite: () => void;
+  /** T-NEW10a: opens the search page from the photo's top right corner. */
+  onOpenSearch: () => void;
 };
 
 /**
@@ -23,6 +25,7 @@ export function DiscoveryHero({
   onOpen,
   saved,
   onToggleFavorite,
+  onOpenSearch,
 }: DiscoveryHeroProps) {
   return (
     <section
@@ -44,6 +47,15 @@ export function DiscoveryHero({
         data-discovery-photo
         onClick={onOpen}
       />
+      <button
+        type="button"
+        className="discovery-hero__search"
+        data-search-open
+        aria-label={copy.explore.searchLabel}
+        onClick={onOpenSearch}
+      >
+        <MagnifyingGlass weight="bold" aria-hidden="true" focusable="false" />
+      </button>
       <div className="discovery-hero__content">
         <div className="discovery-hero__fade" aria-hidden="true" />
         <p className="discovery-hero__eyebrow" onClick={onOpen}>

@@ -146,7 +146,7 @@ test.describe('WonderBook explore feature: discovery', () => {
         marginTop: style.marginTop,
       };
     });
-    const searchRowBox = (await sheet.locator('.shelf__search-row').boundingBox())!;
+    const searchButtonBox = (await page.locator('[data-search-open]').boundingBox())!;
 
     // The photo box fills the whole hero, edge to edge in the content column.
     expect(photoBox.x).toBeCloseTo(heroBox.x, 0);
@@ -193,11 +193,12 @@ test.describe('WonderBook explore feature: discovery', () => {
       );
       expect(heroBox.height).toBeGreaterThanOrEqual(431);
       expect(heroBox.height).toBeLessThanOrEqual(433);
-      // At 390x844 Read story and the search row both show above the bar.
+      // At 390x844 Read story and the round Search stories button both show
+      // above the bar, with Search on the photo.
       const navBox = (await page.locator('.tabbar').boundingBox())!;
       expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(navBox.y);
-      expect(searchRowBox.y).toBeGreaterThan(sheetBox.y);
-      expect(searchRowBox.y + searchRowBox.height).toBeLessThanOrEqual(navBox.y);
+      expect(searchButtonBox.y).toBeGreaterThanOrEqual(heroBox.y);
+      expect(searchButtonBox.y + searchButtonBox.height).toBeLessThanOrEqual(navBox.y);
     } else {
       expect(heroBox.height).toBeLessThanOrEqual(300);
       expect(heroBox.height).toBeGreaterThanOrEqual(299);
@@ -223,13 +224,13 @@ test.describe('WonderBook explore feature: discovery', () => {
     await expect(sheet).toBeVisible();
     const heroBox = (await hero.boundingBox())!;
     const sheetBox = (await sheet.boundingBox())!;
-    const searchBox = (await sheet.locator('.shelf__search-row').boundingBox())!;
+    const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
     const firstChipBox = (await sheet.locator('.shelf-cat').first().boundingBox())!;
 
     expect(heroBox.height).toBeLessThanOrEqual(300);
     expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
-    expect(searchBox.y).toBeGreaterThanOrEqual(0);
-    expect(searchBox.y + searchBox.height).toBeLessThanOrEqual(640);
+    expect(searchButton.y).toBeGreaterThanOrEqual(0);
+    expect(searchButton.y + searchButton.height).toBeLessThanOrEqual(640);
     // The shelf starts showing, with the first shelf tile on screen.
     expect(firstChipBox.y).toBeLessThan(640);
     await expect(sheet.locator('[data-article-card]')).toHaveCount(0);
@@ -386,7 +387,7 @@ test.describe('WonderBook explore feature: discovery', () => {
         .querySelector<HTMLElement>('.discovery-hero__cta')!
         .getBoundingClientRect();
       const searchRow = document
-        .querySelector<HTMLElement>('.shelf__search-row')!
+        .querySelector<HTMLElement>('[data-search-open]')!
         .getBoundingClientRect();
       const tabbar = document
         .querySelector<HTMLElement>('.tabbar')!
@@ -490,10 +491,8 @@ test.describe('WonderBook explore feature: discovery', () => {
       shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
     ).toHaveAttribute('aria-pressed', 'true');
 
-    // Bringing the hero back and tapping its heart again unsaves the story.
-    await shelf
-      .getByRole('button', { name: copy.explore.clearSearch })
-      .click();
+    // Back from the search page brings the hero back; tap its heart again.
+    await page.locator('[data-search-back]').click();
     await expect(page.locator('[data-discovery-hero]')).toBeVisible();
     await page.locator('[data-discovery-favorite]').click();
     await expect(page.locator('[data-discovery-favorite]')).toHaveAttribute(

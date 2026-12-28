@@ -860,8 +860,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
-    await expect(search).toHaveValue('');
+    await expect(page.locator('[data-search-open]')).toBeVisible();
+    await expect(shelf.locator('.shelf__search')).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
     await page.evaluate(() => document.fonts?.ready);
 
@@ -873,9 +873,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           ),
       );
 
-    const measure = () =>
-      searchBox(page).evaluate((inputNode) => {
-        const input = inputNode as HTMLInputElement;
+    const measure = async () =>
+      page.evaluate(() => {
         const rect = (selector: string) => {
           const el = document.querySelector(selector);
           if (!el) return null;
@@ -904,26 +903,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             height: box.height,
           };
         };
-        const inputStyle = getComputedStyle(input);
-        const probe = document.createElement('span');
-        probe.textContent = input.placeholder;
-        probe.style.position = 'absolute';
-        probe.style.visibility = 'hidden';
-        probe.style.whiteSpace = 'nowrap';
-        probe.style.fontFamily = inputStyle.fontFamily;
-        probe.style.fontSize = inputStyle.fontSize;
-        probe.style.fontWeight = inputStyle.fontWeight;
-        probe.style.letterSpacing = inputStyle.letterSpacing;
-        document.body.append(probe);
-        const placeholderWidth = probe.getBoundingClientRect().width;
-        probe.remove();
-        const inputContentWidth =
-          input.getBoundingClientRect().width -
-          parseFloat(inputStyle.borderLeftWidth) -
-          parseFloat(inputStyle.borderRightWidth) -
-          parseFloat(inputStyle.paddingLeft) -
-          parseFloat(inputStyle.paddingRight);
-
         const name = document.querySelector('.wordmark__name')!;
         const nameStyle = getComputedStyle(name);
         const nameBox = name.getBoundingClientRect();
@@ -936,7 +915,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           hero: rect('[data-discovery-hero]'),
           sheet: rect('[data-explore-shelf]'),
           cta: rect('.discovery-hero__cta'),
-          searchRow: rect('.shelf__search-row'),
+          searchButton: rect('[data-search-open]'),
           card: boxOf(card),
           photo: photoBox,
           title: boxOf(title),
@@ -946,7 +925,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             const results = document.querySelector('[data-shelf-results]');
             return !results || results.hasAttribute('hidden');
           })(),
-          search: rect('.shelf__search'),
           surprise: rect('[data-surprise-me]'),
           surpriseCard: rect('[data-surprise-card]'),
           favRow: rect('.shelf-rows .shelf__fav-filter'),
@@ -958,8 +936,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           ).gridTemplateColumns
             .split(' ')
             .filter(Boolean).length,
-          placeholderWidth,
-          inputContentWidth,
           nameText: name.textContent?.trim() ?? '',
           nameVisible:
             nameStyle.display !== 'none' &&
@@ -1001,7 +977,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(regular.hero).not.toBeNull();
     expect(regular.sheet).not.toBeNull();
     expect(regular.cta).not.toBeNull();
-    expect(regular.searchRow).not.toBeNull();
+    expect(regular.searchButton).not.toBeNull();
     expect(regular.card).toBeNull();
     expect(regular.tabbar).not.toBeNull();
     expect(regular.hero!.width).toBeCloseTo(390, 0);
@@ -1010,17 +986,16 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       0,
     );
     expect(regular.cta!.bottom).toBeLessThanOrEqual(regular.tabbar!.top);
-    expect(regular.searchRow!.bottom).toBeLessThanOrEqual(
+    expect(regular.searchButton!.bottom).toBeLessThanOrEqual(
       regular.tabbar!.top,
     );
 
-    // Phone controls: search takes the whole row, Surprise me lives in the
-    // yellow card (T-NEW9b), the shelf tiles sit two across below, and
-    // My favorites and All stories sit in their own rows.
-    expect(regular.search).not.toBeNull();
-    expect(regular.searchRow).not.toBeNull();
+    // Phone controls: round Search stories sits top right on the Discovery
+    // photo, Surprise me lives in the yellow card, the shelf tiles sit two
+    // across below, and My favorites and All stories sit in their own rows.
+    expect(regular.searchButton!.width).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(regular.searchButton!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
     expect(regular.surprise).not.toBeNull();
-    expect(regular.search!.width).toBeCloseTo(regular.searchRow!.width, 0);
     expect(regular.surprise!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
     expect(regular.surpriseCard).not.toBeNull();
     expect(regular.surprise!.top).toBeGreaterThanOrEqual(
@@ -1047,15 +1022,11 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const narrow = await expectHeaderFits();
     expect(narrow.hero).not.toBeNull();
     expect(narrow.cta).not.toBeNull();
-    expect(narrow.searchRow).not.toBeNull();
+    expect(narrow.searchButton).not.toBeNull();
     expect(narrow.tabbar).not.toBeNull();
     expect(narrow.hero!.width).toBeCloseTo(360, 0);
     expect(narrow.cta!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top);
-    expect(narrow.searchRow!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top);
-    expect(narrow.inputContentWidth).toBeGreaterThan(0);
-    expect(narrow.placeholderWidth).toBeLessThanOrEqual(
-      narrow.inputContentWidth + 0.5,
-    );
+    expect(narrow.searchButton!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top);
 
   });
 
@@ -1063,7 +1034,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }, testInfo) => {
     const shelf = page.locator('[data-explore-shelf]');
-    const search = searchBox(page);
+    const search = await searchBox(page);
     await expect(search).toHaveValue('');
     if (testInfo.project.name === 'phone') {
       await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
@@ -1078,8 +1049,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           ),
       );
 
-    const measure = () =>
-      searchBox(page).evaluate((inputNode) => {
+    const measure = async () =>
+      (await searchBox(page)).evaluate((inputNode) => {
         const input = inputNode as HTMLInputElement;
         const rect = (el: Element) => {
           const r = el.getBoundingClientRect();
@@ -1169,7 +1140,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             rexBox.top < surpriseBox.bottom - 0.5 &&
             rexBox.bottom > surpriseBox.top + 0.5,
           search: rect(document.querySelector('.shelf__search')!),
-          searchRow: rect(document.querySelector('.shelf__search-row')!),
           placeholderWidth,
           inputContentWidth,
         };
@@ -1198,9 +1168,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(view.actions.right, label).toBeLessThanOrEqual(
         view.topbar.right + 0.5,
       );
-      // The search box owns the whole row and the yellow card holds
-      // Surprise me without Rex covering its words, even on small phones.
-      expect(view.search.width, label).toBeCloseTo(view.searchRow.width, 0);
+      // The search box fits its hint and the yellow card holds Surprise me
+      // without Rex covering its words, even on small phones.
+      expect(view.search.width, label).toBeGreaterThanOrEqual(200);
       expect(view.card.left, label).toBeGreaterThanOrEqual(0);
       expect(view.card.right, label).toBeLessThanOrEqual(size.width);
       expect(view.surprise.height, label).toBeGreaterThanOrEqual(56);
@@ -1249,7 +1219,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         'data-text-size',
         textSize,
       );
-      const search = searchBox(page);
+      const search = await searchBox(page);
       await expect(search).toHaveAttribute(
         'placeholder',
         copy.explore.searchPlaceholder,
@@ -1258,8 +1228,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       for (const size of sizes) {
         await page.setViewportSize(size);
         await page.evaluate(() => document.fonts?.ready);
-        const measure = await searchBox(page)
-          .evaluate((node) => {
+        const measure = await (await searchBox(page)).evaluate((node) => {
             const input = node as HTMLInputElement;
             const style = getComputedStyle(input);
             const probe = document.createElement('span');
@@ -1309,8 +1278,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const shelfLook = await page.locator('[data-explore-shelf]').evaluate(
       (node) => {
         const grid = node.querySelector('.shelf__grid')!;
+        const body = node.querySelector('.search-page__body')!;
         return {
-          gap: getComputedStyle(node).gap,
+          gap: getComputedStyle(body).gap,
           gridGap: getComputedStyle(grid).gap,
           gridColumns: getComputedStyle(grid).gridTemplateColumns
             .split(' ')

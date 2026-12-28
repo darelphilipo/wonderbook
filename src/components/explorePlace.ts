@@ -20,7 +20,7 @@ type StoryAnchor = {
 /** T-SCALE7: how many story cards a list shows before `Show more`. */
 export const EXPLORE_PAGE_SIZE = 24;
 
-export type ExploreView = 'home' | 'shelf';
+export type ExploreView = 'home' | 'shelf' | 'search';
 
 export type ExploreFilters = {
   view: ExploreView;
@@ -57,11 +57,14 @@ function newPlace(): ExplorePlaceState {
 
 let homePlace: ExplorePlaceState = newPlace();
 let shelfPlace: ExplorePlaceState = newPlace();
+let searchPlace: ExplorePlaceState = newPlace();
 let savedFilters: ExploreFilters = { ...EMPTY_FILTERS };
 let activeView: ExploreView = 'home';
 
 function placeFor(view: ExploreView): ExplorePlaceState {
-  return view === 'shelf' ? shelfPlace : homePlace;
+  if (view === 'shelf') return shelfPlace;
+  if (view === 'search') return searchPlace;
+  return homePlace;
 }
 
 function anchorSelector(element: HTMLElement): string | null {
@@ -185,10 +188,16 @@ export function resetExploreShelfPage(): void {
   shelfPlace = newPlace();
 }
 
+/** A newly opened search page starts at the top with 24 cards again. */
+export function resetExploreSearchPage(): void {
+  searchPlace = newPlace();
+}
+
 /** Forget everything after a local data reset. */
 export function forgetExplorePlace(): void {
   homePlace = newPlace();
   shelfPlace = newPlace();
+  searchPlace = newPlace();
   savedFilters = { ...EMPTY_FILTERS };
   activeView = 'home';
 }

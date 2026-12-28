@@ -97,10 +97,10 @@ test.describe('WonderBook wide tablet layout', () => {
     // clear of the right safe area.
     const shelfBox = (await page.locator('[data-explore-shelf]').boundingBox())!;
     expect(shelfBox.x + shelfBox.width).toBeLessThanOrEqual(WIDE.width);
-    const shelfRow = (await page
-      .locator('[data-explore-shelf] .shelf__search-row')
-      .boundingBox())!;
-    expect(shelfRow.x + shelfRow.width).toBeLessThanOrEqual(WIDE.width - 16);
+    const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
+    expect(searchButton.x + searchButton.width).toBeLessThanOrEqual(
+      WIDE.width - 16,
+    );
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       width: window.innerWidth,

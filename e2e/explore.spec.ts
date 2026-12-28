@@ -135,20 +135,22 @@ test.describe('WonderBook explore feature', () => {
       text: discovery.title,
     });
 
-    // Search sits on the white sheet, which overlaps the photo's bottom edge.
+    // Search is a round button top right on the Discovery photo; the white
+    // sheet overlaps the photo's bottom edge and has no search row.
     const heroBox = await page.locator('[data-discovery-hero]').boundingBox();
     const sheetBox = await page
       .locator('[data-explore-shelf]')
       .boundingBox();
-    const searchBox = await page
-      .locator('[data-explore-shelf] form')
+    const searchButton = await page
+      .locator('[data-search-open]')
       .boundingBox();
     expect(heroBox).not.toBeNull();
     expect(sheetBox).not.toBeNull();
-    expect(searchBox).not.toBeNull();
+    expect(searchButton).not.toBeNull();
     expect(Math.abs(sheetBox!.y - (heroBox!.y + heroBox!.height - 32))).toBeLessThanOrEqual(1);
-    expect(searchBox!.y).toBeGreaterThan(sheetBox!.y);
-    expect(searchBox!.y).toBeLessThan(heroBox!.y + heroBox!.height);
+    expect(searchButton!.y).toBeGreaterThanOrEqual(heroBox!.y);
+    expect(searchButton!.y + searchButton!.height).toBeLessThan(heroBox!.y + heroBox!.height);
+    await expect(page.locator('.shelf__search')).toHaveCount(0);
   });
 
   test('a new kid sees shelf sizes with no zeros and Level 1 in the header', async ({
@@ -692,17 +694,12 @@ test.describe('WonderBook explore feature', () => {
       }));
       expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth + 1);
 
-      // T-NEW9b: the search box takes the whole row, and Surprise me moved
-      // to the yellow Cannot pick? card below Picked for you.
-      const search = (await shelf.locator('.shelf__search').boundingBox())!;
-      const searchRow = (await shelf
-        .locator('.shelf__search-row')
-        .boundingBox())!;
-      expect(Math.abs(search.width - searchRow.width)).toBeLessThanOrEqual(1);
+      // T-NEW10a: round Search stories sits on the photo, and Surprise me is
+      // in the yellow Cannot pick? card below Picked for you.
+      const search = (await page.locator('[data-search-open]').boundingBox())!;
+      expect(search.width).toBeGreaterThanOrEqual(56);
       expect(search.height).toBeGreaterThanOrEqual(56);
-      await expect(
-        shelf.locator('.shelf__search-row [data-surprise-me]'),
-      ).toHaveCount(0);
+      await expect(page.locator('.shelf__search')).toHaveCount(0);
       await expect(
         shelf.locator('[data-surprise-card] [data-surprise-me]'),
       ).toHaveCount(1);
@@ -711,8 +708,8 @@ test.describe('WonderBook explore feature', () => {
       const cta = (await page
         .locator('.discovery-hero__cta')
         .boundingBox())!;
-      // T-NEW6: Today's Discovery shows Read story and the white sheet's
-      // search row above the bottom bar at both phone sizes.
+      // T-NEW6: Today's Discovery shows Read story and the round Search
+      // button above the bottom bar at both phone sizes.
       expect(cta.y + cta.height).toBeLessThanOrEqual(tabbar.y);
       expect(search.y + search.height).toBeLessThanOrEqual(tabbar.y);
       const firstTile = (await shelf
@@ -831,7 +828,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Search narrows the shelf and can come up empty without breaking.
-    const search = searchBox(page);
+    const search = await searchBox(page);
     await expect(search).toHaveAttribute(
       'placeholder',
       copy.explore.searchPlaceholder,
@@ -870,6 +867,8 @@ test.describe('WonderBook explore feature', () => {
     await clear.click();
     await expect(cards).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(shelf.locator('[data-surprise-card]')).toBeVisible();
+    await page.locator('[data-search-back]').click();
     await expect(shelf.locator('.shelf-cat').first()).toBeVisible();
 
     // Subject tiles open their own page with only that shelf's stories.
@@ -1028,13 +1027,18 @@ test.describe('WonderBook explore feature', () => {
       .poll(() => page.evaluate(() => window.scrollY))
       .toBe(homePlace);
 
-    // Typing shows search results; clearing brings the home part back.
+    // Typing opens the search page with results; clearing shows only the
+    // yellow card and Back returns home where the kid left it.
     await searchFor(page, 'whale');
-    await expect(home.locator('[data-article-card]').first()).toBeVisible();
-    await expect(home.locator('[data-shelf-results]')).toBeVisible();
-    await home.getByRole('button', { name: copy.explore.clearSearch }).click();
-    await expect(home.locator('[data-article-card]')).toHaveCount(0);
-    await expect(home.locator('[data-shelf-results]')).toHaveCount(0);
+    const searchPage = page.locator('[data-search-page]');
+    await expect(searchPage.locator('[data-article-card]').first()).toBeVisible();
+    await expect(searchPage.locator('[data-shelf-results]')).toBeVisible();
+    await searchPage.getByRole('button', { name: copy.explore.clearSearch }).click();
+    await expect(searchPage.locator('[data-article-card]')).toHaveCount(0);
+    await expect(searchPage.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(searchPage.locator('[data-surprise-card]')).toBeVisible();
+    await page.locator('[data-search-back]').click();
+    await expect(home).toBeVisible();
     await expect(home.locator('[data-picked-for-you]')).toBeVisible();
   });
 
@@ -1219,7 +1223,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Search result cards use the small thumbnails.
-    const search = searchBox(page);
+    const search = await searchBox(page);
     await search.fill('whale');
     const searchPhotos = shelf.locator(
       '[data-article-card] [data-article-photo]',
@@ -1387,13 +1391,12 @@ test.describe('WonderBook explore feature', () => {
       normalizeCssColor(await computedToken(page, '--accent-gold')),
     );
 
-    const surfaceCard = await computedToken(page, '--surface-card');
-    const placeholder = await searchBox(page)
-      .evaluate((node) => ({
+    const searchSurface = await computedToken(page, '--bg-canvas');
+    const placeholder = await (await searchBox(page)).evaluate((node) => ({
         color: getComputedStyle(node, '::placeholder').color,
         background: getComputedStyle(node).backgroundColor,
       }));
-    expect(placeholder.background).toBe(surfaceCard);
+    expect(placeholder.background).toBe(searchSurface);
     expect(placeholder.color).toBe(await computedToken(page, '--ink-faint'));
     const faintInfo = contrastRatio(placeholder.color, placeholder.background);
     expect(faintInfo).toBeGreaterThanOrEqual(4.8);
@@ -1494,7 +1497,7 @@ test.describe('WonderBook explore feature', () => {
     ]) {
       await expectScaleSize(selector);
     }
-    await searchBox(page).fill('');
+    await (await searchBox(page)).fill('');
 
     // Reader text, Word to know and "Question 1 of 3".
     const whale = FULL_STORIES.find(
@@ -2050,15 +2053,11 @@ test.describe('WonderBook explore feature', () => {
       await expect(row.locator('svg').last()).toBeVisible();
     }
 
-    // T-NEW9b: the search box takes the whole row on both widths.
-    const searchField = (await shelf.locator('.shelf__search').boundingBox())!;
-    const searchRow = (await shelf
-      .locator('.shelf__search-row')
-      .boundingBox())!;
-    expect(Math.abs(searchField.width - searchRow.width)).toBeLessThanOrEqual(1);
-    if (testInfo.project.name === 'tablet') {
-      expect(searchField.width).toBeGreaterThanOrEqual(300);
-    }
+    // T-NEW10a: Search is a round 56px button top right on the photo.
+    const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
+    expect(searchButton.width).toBeGreaterThanOrEqual(56);
+    expect(searchButton.height).toBeGreaterThanOrEqual(56);
+    await expect(shelf.locator('.shelf__search')).toHaveCount(0);
 
     // Days Old moved to My Trophies, so Explore has no Try this card.
     await expect(shelf.locator('[data-shelf-try-card]')).toHaveCount(0);
@@ -2628,7 +2627,6 @@ test.describe('WonderBook explore feature', () => {
           return el ? { selector, rect: rectOf(el) } : null;
         };
         const blocks = [
-          pick('.shelf__search-row'),
           pick('.shelf-tiles__title'),
           pick('.shelf-tiles'),
           pick('[data-picked-for-you] .shelf-trail__label'),
@@ -2645,18 +2643,15 @@ test.describe('WonderBook explore feature', () => {
       });
 
       expect(layout.overflow).toBeLessThanOrEqual(1);
-      expect(layout.blocks.length).toBeGreaterThanOrEqual(6);
-      expect(layout.blocks.map((block) => block.selector)).toContain(
-        '.shelf__search-row',
-      );
+      expect(layout.blocks.length).toBeGreaterThanOrEqual(5);
       expect(layout.blocks.map((block) => block.selector)).toContain(
         '[data-surprise-card]',
       );
       expect(layout.blocks.map((block) => block.selector)).toContain(
         '.shelf-rows [data-category="all"]',
       );
-      // Search row, Pick a shelf heading and tiles, Picked for you (when it
-      // shows), the yellow card, My favorites, then All stories, in order.
+      // Pick a shelf heading and tiles, Picked for you (when it shows), the
+      // yellow card, My favorites, then All stories, in order.
       for (let index = 1; index < layout.blocks.length; index += 1) {
         const previous = layout.blocks[index - 1];
         const current = layout.blocks[index];

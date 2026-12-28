@@ -74,6 +74,42 @@
   pointer-events: none;
 }
 
+.discovery-hero__search {
+  position: absolute;
+  top: 16px;
+  right: calc(20px + var(--wb-safe-right));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow: none;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
+}
+
+.discovery-hero__search:active {
+  transform: var(--press-small);
+}
+
+.discovery-hero__search:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.discovery-hero__search svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
 .discovery-hero__content {
   position: relative;
   z-index: 2;
@@ -157,18 +193,6 @@
   align-items: center;
 }
 
-/* T-NEW9b: the search box takes the whole row. */
-.shelf__search-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.shelf__search-row .shelf__search {
-  flex: 1 1 auto;
-  min-width: 0;
-}
 
 .shelf__search-icon {
   position: absolute;

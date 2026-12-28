@@ -8,7 +8,7 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`), Picked for you cards (`ExploreTrail`, 250x300, own heading), yellow `Cannot pick?` card (`SurpriseCard`) with Rex peeking and the full-width search row (home order: Discovery, search, Pick a shelf, Picked for you, card, My favorites, All stories with equal gaps).
+- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, search page (`SearchPage`, `Search stories` on Discovery, focused box, yellow card, own Back, kept words/place), shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`), Picked cards (`ExploreTrail`, 250x300, own heading), yellow `Cannot pick?` card (`SurpriseCard`) with Rex peeking (home order: Discovery, Pick a shelf, Picked cards, card, My favorites, All stories).
 - **Still old:** top header, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
@@ -18,7 +18,7 @@
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
 - **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
-- **Tests:** one file per subject (`explore`, `discovery`, `shelf-page`, `search`, `story`, `story-more`, `picks`, ...); `e2e/helpers.ts` finds buttons and places (`goToTrophies`, `pickShelf`, `openAllStories`, `tapInView`, `searchBox`, `searchFor`, `computedToken`); end with `affected-tests.mjs`.
+- **Tests:** one file per subject (`explore`, `discovery`, `shelf-page`, `search`, `story`, `story-more`, `picks`, ...); `e2e/helpers.ts` finds buttons and places (`goToTrophies`, `pickShelf`, `openAllStories`, `tapInView`, `searchBox`/`searchFor` (open the search page when closed), `computedToken`); end with `affected-tests.mjs`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
@@ -36,7 +36,7 @@
 ## Screens
 - **Back:** `useOverlayHistory` and `Modal` close one layer per Back, keep focus inside and make the page behind inert.
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
-- **Explore (`ExploreShelf`, `useExploreList`):** `view` is `home` or `shelf`; full list + Show more only on shelf pages or typed search; 24 cards + Show more; 8 shelves (hidden below 10 stories).
+- **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf pages or the search page; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; matched sentence shown.
 - **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.

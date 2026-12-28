@@ -10,6 +10,7 @@ import {
   seedKidMode,
   soundButton,
   openAllStories,
+  searchBox,
   searchFor,
 } from './helpers';
 
@@ -207,6 +208,8 @@ test.describe('WonderBook bundled earcons', () => {
     await pauseBetweenTaps();
     await page.getByRole('button', { name: copy.explore.clearSearch }).click();
     await expect(page.locator('[data-shelf-empty]')).toHaveCount(0);
+    await page.locator('[data-search-back]').click();
+    await expect(page.locator('[data-search-page]')).toHaveCount(0);
 
     // Opening a story and the discovery story uses their own earcons.
     await pauseBetweenTaps();
@@ -661,5 +664,47 @@ test.describe('WonderBook bundled earcons', () => {
       total += bytes;
     }
     expect(total, 'total sfx folder size').toBeLessThan(200 * 1024);
+  });
+
+  test('search page works with sound off and plays no clips', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as EventProbe;
+      probe.__soundEvents = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__soundEvents.push(`play:${this.src.split('/').pop()}`);
+        return originalPlay.call(this);
+      };
+    });
+    await page.goto('/');
+    const mute = soundButton(page);
+    await mute.click();
+    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    await page.evaluate(() => {
+      (window as unknown as EventProbe).__soundEvents.length = 0;
+    });
+
+    await page.locator('[data-search-open]').click();
+    const searchPage = page.locator('[data-search-page]');
+    await expect(searchPage).toBeVisible();
+    const search = await searchBox(page);
+    await expect(search).toBeFocused();
+    await search.fill('whale');
+    const card = searchPage.locator('[data-article-card="blue-whale"]');
+    await expect(card).toBeVisible();
+    await card.locator('[data-article-open]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(searchPage).toBeVisible();
+    await expect(search).toHaveValue('whale');
+    await page.locator('[data-search-back]').click();
+    await expect(searchPage).toHaveCount(0);
+    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+
+    expect(await soundEvents(page)).toEqual([]);
   });
 });

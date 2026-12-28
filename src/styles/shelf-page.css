@@ -293,3 +293,79 @@
     max-width: 560px;
   }
 }
+
+
+/* T-NEW10a: Search is its own white page with a round Back and the search
+   box in the top row. The window scrolls and the bars stay on screen. */
+.search-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  padding: 20px calc(20px + var(--wb-safe-right))
+    calc(24px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));
+  background: var(--surface-card);
+}
+
+.search-page__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.search-page__back.shelf-page__back {
+  position: static;
+  flex: none;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+.search-page__top .shelf__search {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.search-page .shelf__search-input {
+  border: 2px solid transparent;
+  background: var(--bg-canvas);
+  box-shadow: none;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.search-page .shelf__search-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(36, 70, 127, 0.18);
+}
+
+.search-page .shelf__search-icon {
+  left: 18px;
+  width: 24px;
+  height: 24px;
+  color: var(--ink-primary);
+}
+
+.search-page .shelf__search-input {
+  padding: 10px 64px 10px 52px;
+}
+
+.search-page__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+@media (min-width: 900px) {
+  .search-page {
+    padding-right: calc(36px + var(--wb-safe-right));
+    padding-left: calc(36px + var(--wb-safe-left));
+  }
+
+  .search-page__body {
+    gap: 16px;
+  }
+}

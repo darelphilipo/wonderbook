@@ -165,10 +165,9 @@ test.describe('WonderBook explore feature: picks', () => {
     expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
     expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
     expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
-    const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
-    const searchRow = (await shelf.locator('.shelf__search-row').boundingBox())!;
-    expect(Math.abs(searchBox.width - searchRow.width)).toBeLessThanOrEqual(1);
-    expect(searchRow.height).toBeGreaterThanOrEqual(56);
+    const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
+    expect(searchButton.width).toBeGreaterThanOrEqual(56);
+    expect(searchButton.height).toBeGreaterThanOrEqual(56);
 
     await surprise.click();
     const dialog = page.getByRole('dialog', { name: target.title });
@@ -275,9 +274,9 @@ test.describe('WonderBook explore feature: picks', () => {
     expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
     expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
     expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
-    const searchBox = (await home.locator('.shelf__search').boundingBox())!;
-    const searchRow = (await home.locator('.shelf__search-row').boundingBox())!;
-    expect(Math.abs(searchBox.width - searchRow.width)).toBeLessThanOrEqual(1);
+    const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
+    expect(searchButton.width).toBeGreaterThanOrEqual(56);
+    expect(searchButton.height).toBeGreaterThanOrEqual(56);
 
     const readSeeded = await page.evaluate(() =>
       window.localStorage.getItem('wonderbook.read.v1'),
@@ -351,7 +350,7 @@ test.describe('WonderBook explore feature: picks', () => {
     await expect(heart).toHaveAttribute('aria-pressed', 'true');
     await heart.click();
     await expect(heart).toHaveAttribute('aria-pressed', 'false');
-    await searchFor(page, '');
+    await page.locator('[data-search-back]').click();
     // The old "Because you liked Blue Whale" line is gone and, with no hearts
     // or reads left, so is the Picked for you row.
     await expect(page.getByText(oldReason)).toHaveCount(0);
