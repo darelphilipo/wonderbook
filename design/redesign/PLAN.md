@@ -165,7 +165,7 @@ The owner checks the app on a real phone at each STOP before the next group move
 | **B. Explore** | **The old header stays for now** | |
 | T-PREP3 | Split `ExploreShelf.tsx`: the list rules (filters, search, matching lines, Show more) move to `useExploreList`, the grid to `StoryGrid`. The pop-up styles leave `shell.css` for `modal.css` | |
 | T-NEW6 | Today's Discovery becomes the big top photo with the white sheet | explore |
-| T-NEW7 | A shelf opens as its own page with its own Back (a), then `RingPhoto` and the two buttons (b). The page comes before the tiles, so a tap never changes a list far below | shelf-page |
+| T-NEW7 | A shelf opens as its own page with its own Back (a), then `RingPhoto` (b), the two buttons (c) and the big and small cards (d). The page comes before the tiles, so a tap never changes a list far below | shelf-page |
 | T-PREP6 | Tests open stories and search through shared helpers, before the long list leaves Explore (a and b) | |
 | T-NEW8a | The long story list leaves the home part | explore |
 | T-NEW8b | My favorites and All stories become rows | explore |
