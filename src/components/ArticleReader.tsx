@@ -11,9 +11,7 @@ import {
   type CSSProperties,
 } from 'react';
 import {
-  ArrowLeft,
   CheckCircle,
-  Heart,
   MagnifyingGlassPlus,
   NotePencil,
 } from '@phosphor-icons/react';
@@ -39,17 +37,18 @@ import { useStorySpeech } from '../hooks/useStorySpeech';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import type { ReadingLevel } from '../storage/preferences';
-import { factsWithoutSizeRepeats, photoFocusStyle } from '../content/articleText';
+import { photoFocusStyle } from '../content/articleText';
 import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { QuickQuiz } from './QuickQuiz';
-import { ReadAloudButton, useOfflineVoiceAvailable } from './ReadAloudButton';
+import { useOfflineVoiceAvailable } from './ReadAloudButton';
 import { ReaderBody, storyBodyParts } from './ReaderBody';
 import { ReaderExtras, ReaderWeird } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
-import { ReaderSizeControl } from './ReaderSizeControl';
 import { StoryFactCard } from './StoryFactCard';
+import { StoryFacts } from './StoryFacts';
+import { StoryTools } from './StoryTools';
 
 /**
  * T-FIX24: one Back step per Keep exploring hop. The reader Modal owns the
@@ -233,10 +232,6 @@ export function ArticleReader({
     scrollReaderToTop();
   };
 
-  const favoriteLabel = isFavorite
-    ? format(copy.explore.removeFavorite, { title: article.title })
-    : format(copy.explore.saveFavorite, { title: article.title });
-
   // T-FIX24: never offer a hop straight back to the story just left while
   // other stories can fill the two next-read cards.
   const avoidPrevious = previousArticleId ? [previousArticleId] : [];
@@ -264,7 +259,6 @@ export function ArticleReader({
       JSON.stringify([question.prompt, question.choices, question.answer]),
     )
     .join('|')}`;
-  const quickFacts = story ? factsWithoutSizeRepeats(story) : [];
   const morePhotos = parts?.morePhotos ?? [];
 
   return (
@@ -276,50 +270,22 @@ export function ArticleReader({
         resetKey={article.id}
         barClassName="reader__bar"
         topBar={
-        <div className="reader__nav">
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost reader__back"
-            data-reader-back
-            onClick={() => {
+          <StoryTools
+            articleId={article.id}
+            title={article.title}
+            isFavorite={isFavorite}
+            canReadAloud={canReadAloud}
+            speechStatus={speechStatus}
+            soundMuted={soundMuted}
+            onToggleReadAloud={toggleReadAloud}
+            onToggleFavorite={onToggleFavorite}
+            scaleIndex={scaleIndex}
+            onScaleChange={changeScale}
+            onBack={() => {
               playSound('back');
               onClose();
             }}
-          >
-            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.explore.readerBack}</span>
-          </button>
-
-          <div className="reader__bar-tools">
-            {canReadAloud && (
-              <ReadAloudButton
-                status={speechStatus}
-                muted={soundMuted}
-                onPress={toggleReadAloud}
-              />
-            )}
-            <button
-              type="button"
-              className="reader__tool"
-              data-reader-favorite
-              aria-pressed={isFavorite}
-              aria-label={favoriteLabel}
-              onClick={onToggleFavorite}
-            >
-              <Heart
-                weight={isFavorite ? 'fill' : 'bold'}
-                aria-hidden="true"
-                focusable="false"
-              />
-            </button>
-
-            <ReaderSizeControl
-              key={article.id}
-              scaleIndex={scaleIndex}
-              onScaleChange={changeScale}
-            />
-          </div>
-        </div>
+          />
       }
     >
       <div
@@ -479,21 +445,7 @@ export function ArticleReader({
 
           <ReaderWeird fact={story.weird_but_true} />
 
-          <div className="reader__facts" data-reader-facts>
-            <p className="story__facts-label">{copy.explore.factsLabel}</p>
-            <ul className="story__facts">
-              {story.size_it_up?.trim() && (
-                <li className="story__fact" data-reader-size-it-up>
-                  {story.size_it_up.trim()}
-                </li>
-              )}
-              {quickFacts.map((fact) => (
-                <li key={fact} className="story__fact">
-                  {fact}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <StoryFacts story={story} />
             {scholarPreview && (
               <div
                 className="reader__scholar reader__scholar--bottom"

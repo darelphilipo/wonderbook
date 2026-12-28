@@ -1,6 +1,6 @@
-# WonderBook Last Run Digest — Run #515
-- **Timestamp (UTC):** 2026-12-28T04:36:50.177Z
-- **Outcome:** `main` | **Duration:** 238s | **Exit:** 0
+# WonderBook Last Run Digest — Run #516
+- **Timestamp (UTC):** 2026-12-28T04:50:33.104Z
+- **Outcome:** `main` | **Duration:** 136s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 161 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
@@ -11,5 +11,6 @@ M .autopilot/DONE_ARCHIVE.md
  M CONTEXT.md
  M TASKS.md
  M src/components/ArticleReader.tsx
-?? src/hooks/useStorySpeech.ts
+?? src/components/StoryFacts.tsx
+?? src/components/StoryTools.tsx
 ```
