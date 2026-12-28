@@ -179,8 +179,8 @@ The owner checks the app on a real phone at each STOP before the next group move
 | T-PREP4 | Split `ArticleReader.tsx`: read aloud and finish rules move to hooks, then the top, the tools and the facts become their own parts | |
 | T-NEW12 | Story top photo, title and white sheet | story |
 | T-NEW13 | The bottom story bar | story |
-| T-NEW14 | Fact boxes, photos, Keep exploring | story |
-| T-NEW15 | Quick quiz | quiz |
+| T-NEW14 | Done early, before STOP 2: color boxes (a), Size it up, facts and photos (b), Keep exploring (c) | story |
+| T-NEW15 | Done early, before STOP 2: the quiz opens as its own page (a), then its new look (b) | story, quiz |
 | T-NEW16 | Story on tablets | story-tablet |
 | T-NEW17 | New badge and level cards | new-badge |
 | STOP 3 | Phone check, with Listen on | |
