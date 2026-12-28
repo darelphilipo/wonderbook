@@ -44,8 +44,8 @@ export function DiscoveryHero({
         data-discovery-photo
         onClick={onOpen}
       />
-      <div className="discovery-hero__fade" aria-hidden="true" />
       <div className="discovery-hero__content">
+        <div className="discovery-hero__fade" aria-hidden="true" />
         <p className="discovery-hero__eyebrow" onClick={onOpen}>
           {copy.discovery.eyebrow}
         </p>

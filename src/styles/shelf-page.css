@@ -1,0 +1,124 @@
+/* T-NEW7a: one shelf, All stories or My favorites as its own Explore page. */
+
+.shelf-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  background: var(--surface-card);
+}
+
+.shelf-page__top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  padding: 112px calc(20px + var(--wb-safe-right)) 54px
+    calc(20px + var(--wb-safe-left));
+  overflow: hidden;
+  background: var(--cat-dark, var(--bg-header));
+  color: var(--ink-on-jewel);
+}
+
+/* All stories and My favorites use the dark blue header, never a shelf jewel. */
+.shelf-page__top--plain {
+  background: var(--bg-header);
+}
+
+.shelf-page__back {
+  position: absolute;
+  top: 40px;
+  left: calc(20px + var(--wb-safe-left));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-on-jewel);
+  box-shadow: none;
+  color: var(--bg-header);
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
+}
+
+.shelf-page__back:active {
+  transform: var(--press-small);
+}
+
+.shelf-page__back:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.shelf-page__back svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.shelf-page__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.shelf-page__title {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.shelf-page__title:focus {
+  outline: none;
+}
+
+.shelf-page__count {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.shelf-page__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: calc(var(--radius-sheet) * -1);
+  padding: 24px calc(20px + var(--wb-safe-right))
+    calc(24px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--surface-card);
+}
+
+@media (min-width: 900px) {
+  .shelf-page__top {
+    min-height: 240px;
+    padding: 104px calc(36px + var(--wb-safe-right)) 48px
+      calc(36px + var(--wb-safe-left));
+  }
+
+  .shelf-page__back {
+    top: 32px;
+    left: calc(36px + var(--wb-safe-left));
+  }
+
+  .shelf-page__sheet {
+    gap: 16px;
+    padding: 24px calc(36px + var(--wb-safe-right))
+      calc(24px + var(--wb-safe-bottom)) calc(36px + var(--wb-safe-left));
+  }
+}

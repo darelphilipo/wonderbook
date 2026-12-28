@@ -46,6 +46,7 @@ const EXIT_SELECTOR = [
   '[data-parents-back]',
   '[data-orrery-back]',
   '[data-orrery-card-back]',
+  '[data-shelf-back]',
   '[data-error-action="app"]',
 ].join(', ');
 
@@ -1366,6 +1367,16 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.getByRole('searchbox').fill('xyzzy');
     await expect(page.locator('[data-shelf-empty]')).toBeVisible();
     await checkExploreRules(page, 'empty search');
+
+    // A shelf page has one Back exit and keeps the same clean kid rules.
+    await page.getByRole('searchbox').fill('');
+    await pickShelf(page, 'space');
+    const shelfPage = await scan(page, '.app-shell');
+    expectCleanScreen(shelfPage);
+    expect
+      .soft(shelfPage.exits, 'Exactly one exit on a shelf page')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'Space shelf page');
   });
 
   test('same slot keeps the same icon, button and label look (T-STYLE1a)', async ({
@@ -2074,8 +2085,15 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         return lowest;
       }, rootSelector);
 
-    // Explore: the last row of story cards stays above the gesture bar.
-    expect(await lowestAtEnd('.content')).toBeLessThan(limit);
+    // Explore: the last row of story cards stays above the gesture bar. The
+    // white sheet itself runs to the bottom edge, so measure what is on it.
+    expect(await lowestAtEnd('[data-explore-shelf]')).toBeLessThan(limit);
+
+    // A shelf page: the same, inside its own sheet.
+    await pickShelf(page, 'space');
+    expect(await lowestAtEnd('.shelf-page__sheet')).toBeLessThan(limit);
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toBeHidden();
 
     // Reader: scroll the full-page story to the end.
     await page.locator('[data-article-open]').first().click();

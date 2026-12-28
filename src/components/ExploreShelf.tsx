@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from 'react';
-import { ArrowRight, Planet } from '@phosphor-icons/react';
 import {
   STARTER_ARTICLES,
   type DiscoveryPick,
@@ -29,26 +28,32 @@ import {
   trailReasonText,
   type TrailPick,
 } from '../content/recommend';
-import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { preloadStory } from '../content/storyLoader';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useExploreList } from '../hooks/useExploreList';
+import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
 import { DiscoveryHero } from './DiscoveryHero';
 import { ExploreControls } from './ExploreControls';
 import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
+import { ShelfPage } from './ShelfPage';
 import { StoryGrid } from './StoryGrid';
 import {
+  EXPLORE_PAGE_SIZE,
   clearStoryAnchor,
   loadExploreFilters,
+  loadExploreVisibleCount,
   rememberExploreFilters,
+  rememberExploreScroll,
   rememberStoryAnchor,
+  resetExploreShelfPage,
   restoreExploreScroll,
+  type ExploreView,
 } from './explorePlace';
 import { lazyPart } from '../platform/lazyPart';
 import type { ReadingLevel } from '../storage/preferences';
@@ -58,14 +63,11 @@ const LazyOrrery = lazyPart(() =>
 );
 
 /**
- * Explore shelf: search, jewel category grid, story cards and a local Favorites
- * shelf. Nothing is fetched at runtime: stories ship in the bundle, so this
- * works with the radio off. The compact reader is Back-aware, keeps one Back
- * button on the left plus a favorite heart and a small `Aa` size popover on the
- * right; the reading level comes from the grown-up's setup, so no Explorer /
- * Scholar row eats the top of the phone screen. Tapping the hero photo opens
- * the T5b-2 photo zoom lightbox; the Days Old mini-activity lives in My
- * Trophies (T-POLISH6); Read Aloud arrives in T5b-3.
+ * Explore shelf: search, jewel category chips, story cards and a local
+ * Favorites shelf. T-NEW7a splits Explore into the home part and one shelf
+ * page (All stories, a shelf or My favorites) that opens in place of filtering
+ * the home part. Nothing is fetched at runtime: stories ship in the bundle, so
+ * this works with the radio off.
  */
 type ExploreShelfProps = {
   readingLevel: ReadingLevel;
@@ -101,15 +103,20 @@ export function ExploreShelf({
   storyCloseRequest = 0,
 }: ExploreShelfProps) {
   const isPhone = usePhoneLayout();
-  // T-FIX49: come back from another tab on the same shelf, My favorites
-  // switch and search words instead of resetting the list to All.
+  // T-FIX49: come back from another tab on the same page, shelf, My favorites
+  // switch and search words instead of resetting to the home part.
   const [initialFilters] = useState(loadExploreFilters);
+  const [initialHomeCount] = useState(() => loadExploreVisibleCount('home'));
+  const [view, setView] = useState<ExploreView>(initialFilters.view);
   const [query, setQuery] = useState(initialFilters.query);
   const [category, setCategory] = useState<CategoryFilter>(
     initialFilters.category,
   );
   const [favoritesOnly, setFavoritesOnly] = useState(
     initialFilters.favoritesOnly,
+  );
+  const [shelfVisibleCount, setShelfVisibleCount] = useState(() =>
+    loadExploreVisibleCount('shelf'),
   );
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
@@ -141,24 +148,31 @@ export function ExploreShelf({
     onSearchFocus,
   } = useExploreList({
     query,
-    shelf: category,
-    favoritesOnly,
+    shelf: 'all',
+    favoritesOnly: false,
     favorites,
     readingLevel,
-    initialVisibleCount: initialFilters.visibleCount,
+    initialVisibleCount: initialHomeCount,
   });
   // T-SCALE7: adding cards never moves the page; keepScrollRef holds the spot.
   const keepScrollRef = useRef<number | null>(null);
 
-  // T-MOTION1: the story grid only glides while a kid un-hearts stories in
-  // My favorites with no search typed. Shelf switches, search typing and
-  // Picked for you stay still. The library follows reduced motion, and the
-  // guard in StoryGrid keeps the enable switch from overriding it.
-  const gridMotionOn = favoritesOnly && query.trim().length === 0;
-
   useEffect(() => {
-    rememberExploreFilters({ query, category, favoritesOnly, visibleCount });
-  }, [query, category, favoritesOnly, visibleCount]);
+    rememberExploreFilters({
+      view,
+      category,
+      favoritesOnly,
+      query,
+      visibleCount: view === 'home' ? visibleCount : shelfVisibleCount,
+    });
+  }, [
+    view,
+    category,
+    favoritesOnly,
+    query,
+    visibleCount,
+    shelfVisibleCount,
+  ]);
 
   // T-SCALE7: adding cards never moves the page. Keep the exact scroll spot
   // after Show more adds its 24 cards below.
@@ -180,47 +194,83 @@ export function ExploreShelf({
   useLayoutEffect(() => {
     const isOpen = openArticleId !== null;
     if (wasOpenRef.current && !isOpen) {
-      restoreExploreScroll();
+      restoreExploreScroll(view);
       restoreAfterCloseRef.current = true;
     }
     wasOpenRef.current = isOpen;
-  }, [openArticleId]);
+  }, [openArticleId, view]);
 
   useEffect(() => {
     if (!restoreAfterCloseRef.current) return;
     restoreAfterCloseRef.current = false;
     // The story modal restores body scrolling in its own cleanup, so run once
-    // more after it closes to be sure the shelf lands in place.
-    restoreExploreScroll();
+    // more after it closes to be sure the list lands in place.
+    restoreExploreScroll(view);
     const frame = window.requestAnimationFrame(() => {
-      restoreExploreScroll();
-      clearStoryAnchor();
+      restoreExploreScroll(view);
+      clearStoryAnchor(view);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [openArticleId]);
+  }, [openArticleId, view]);
 
   const searchQueryOn = query.trim().length > 0;
   const hasMoreResults = total > visibleCount;
 
-  // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
+  // T-NEW7a: the home part and a shelf page each keep their own scroll place.
+  // A page opens at its top; Back returns the home part to where it was, and
+  // a tab switch that remounts a shelf page restores that page's place.
+  const prevViewRef = useRef<ExploreView | null>(null);
+  const restoredScrollRef = useRef(false);
+  useLayoutEffect(() => {
+    const previous = prevViewRef.current;
+    prevViewRef.current = view;
+    if (view === 'shelf') {
+      if (previous === null) {
+        restoreExploreScroll('shelf');
+        const frame = window.requestAnimationFrame(() => {
+          restoreExploreScroll('shelf');
+          clearStoryAnchor('shelf');
+        });
+        return () => window.cancelAnimationFrame(frame);
+      }
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (previous === 'shelf') {
+      restoredScrollRef.current = false;
+    }
+  }, [view]);
+
+  // T-FIX38b: coming back to Explore after a tab switch keeps the home place
   // where the kid left it, and returning from a story keeps the opened card
   // at the same height even when the Picked for you row changes height.
   // T-FIX49: with search words restored, wait for the search index so the
   // scroll target lands on the full result list instead of a shorter fallback.
   // T-FIX53: also wait for the matching sentences, since swapping a hook for
   // a sentence changes card heights and would shift the restored scroll.
-  const restoredScrollRef = useRef(false);
   useLayoutEffect(() => {
-    if (restoredScrollRef.current) return;
+    if (view !== 'home' || restoredScrollRef.current) return;
     if (searchQueryOn && (!searchSettled || matchLinesWaiting)) return;
     restoredScrollRef.current = true;
-    restoreExploreScroll();
-  }, [searchQueryOn, searchSettled, matchLinesWaiting, matchLines]);
+    restoreExploreScroll('home');
+  }, [
+    view,
+    searchQueryOn,
+    searchSettled,
+    matchLinesWaiting,
+    matchLines,
+  ]);
 
   useEffect(() => {
-    if (!restoredScrollRef.current) return;
-    clearStoryAnchor();
-  }, [searchQueryOn, searchSettled, matchLinesWaiting, matchLines]);
+    if (view !== 'home' || !restoredScrollRef.current) return;
+    clearStoryAnchor('home');
+  }, [
+    view,
+    searchQueryOn,
+    searchSettled,
+    matchLinesWaiting,
+    matchLines,
+  ]);
 
   // T-POLISH8b: Picked for you waits for a first read or heart, skips Today's
   // Discovery, and only shows cards with a real reason from the kid's trail.
@@ -253,9 +303,6 @@ export function ExploreShelf({
     setPickRound((round) => round + 1);
   }, []);
 
-  const hasFilter =
-    query.trim().length > 0 || category !== 'all' || favoritesOnly;
-
   const activeArticle = STARTER_ARTICLES.find(
     (article) => article.id === openArticleId,
   );
@@ -285,7 +332,7 @@ export function ExploreShelf({
       tapped?: HTMLElement | null,
     ) => {
       if (readingBlocked && onReadingBlocked()) return;
-      if (!asHop) rememberStoryAnchor(id, tapped);
+      if (!asHop) rememberStoryAnchor(id, view, tapped);
       if (!silent) playSound('story-open');
       void hapticTap();
       setTrailReason(
@@ -297,7 +344,7 @@ export function ExploreShelf({
         return [...current, id];
       });
     },
-    [readingBlocked, onReadingBlocked],
+    [readingBlocked, onReadingBlocked, view],
   );
 
   const openNextArticle = useCallback(
@@ -341,9 +388,10 @@ export function ExploreShelf({
 
   const surpriseMe = () => {
     if (readingBlocked && onReadingBlocked()) return;
+    const onShelfPage = view === 'shelf';
     const { pick } = pickSurpriseFromStorage(Math.random, {
-      category,
-      favoritesOnly,
+      category: onShelfPage && !favoritesOnly ? category : 'all',
+      favoritesOnly: onShelfPage && favoritesOnly,
       favoriteIds: favorites,
       skipId: discoveryId,
     });
@@ -394,13 +442,51 @@ export function ExploreShelf({
     if (wasSaved && pickReasonNamesStory(pickedForYou, id)) nextPickRound();
   };
 
-  // T-FIX33: the way out of a shelf or My favorites that hides the matches.
-  // The words the kid typed stay, so the results they wanted appear at once.
+  const closeShelfPage = useCallback(() => {
+    playSound('tap');
+    void hapticTap();
+    resetExploreShelfPage();
+    rememberExploreFilters({
+      view: 'home',
+      category: 'all',
+      favoritesOnly: false,
+      query,
+    });
+    setCategory('all');
+    setFavoritesOnly(false);
+    setView('home');
+  }, [query]);
+
+  useOverlayHistory(view === 'shelf', closeShelfPage);
+
+  const openShelfPage = (
+    nextCategory: CategoryFilter,
+    nextFavoritesOnly: boolean,
+  ) => {
+    playSound('tap');
+    void hapticTap();
+    rememberExploreScroll('home');
+    clearStoryAnchor('home');
+    resetExploreShelfPage();
+    rememberExploreFilters({
+      view: 'shelf',
+      category: nextCategory,
+      favoritesOnly: nextFavoritesOnly,
+      query,
+      visibleCount: EXPLORE_PAGE_SIZE,
+    });
+    setShelfVisibleCount(EXPLORE_PAGE_SIZE);
+    setCategory(nextCategory);
+    setFavoritesOnly(nextFavoritesOnly);
+    setView('shelf');
+    nextPickRound();
+  };
+
+  // T-FIX33: the way out of an empty search keeps the words and focuses the
+  // search box so the kid can try again.
   const searchAllStories = () => {
     playSound('tap');
     void hapticTap();
-    setCategory('all');
-    setFavoritesOnly(false);
     nextPickRound();
     searchRef.current?.focus();
   };
@@ -412,26 +498,6 @@ export function ExploreShelf({
     searchRef.current?.focus();
   };
 
-  const pickShelf = (id: CategoryFilter) => {
-    playSound('tap');
-    void hapticTap();
-    setCategory(id);
-    // T-FIX21: picking a shelf shows every story on it, so My favorites turns
-    // off instead of stacking a second filter.
-    setFavoritesOnly(false);
-    nextPickRound();
-  };
-
-  const toggleFavoritesFilter = () => {
-    playSound('tap');
-    void hapticTap();
-    // T-FIX21: My favorites shows every saved story, so the shelf goes back to
-    // All. Turning a shelf on later turns favorites off.
-    setFavoritesOnly((current) => !current);
-    setCategory('all');
-    nextPickRound();
-  };
-
   const showMoreResults = () => {
     playSound('tap');
     void hapticTap();
@@ -441,135 +507,115 @@ export function ExploreShelf({
 
   return (
     <>
-      {!searchQueryOn && (
-        <DiscoveryHero
-          discovery={discovery}
-          onOpen={onOpenDiscovery}
-          saved={favorites.includes(discovery.id)}
-          onToggleFavorite={() => toggleFavorite(discovery.id)}
-        />
-      )}
-      <div className="shelf" data-explore-shelf>
-      <ExploreControls
-        isPhone={isPhone}
-        searchRef={searchRef}
-        query={query}
-        onQueryChange={(value) => {
-          setQuery(value);
-          nextPickRound();
-        }}
-        onSearchFocus={onSearchFocus}
-        onClear={clearSearch}
-        category={category}
-        favoritesOnly={favoritesOnly}
-        favoritesCount={favorites.length}
-        readIds={readIds}
-        onPickAll={() => pickShelf('all')}
-        onPickShelf={pickShelf}
-        onToggleFavorites={toggleFavoritesFilter}
-        onSurprise={surpriseMe}
-      />
-
-      {!hasFilter && pickedForYou.length > 0 && (
-        <ExploreTrail
-          isPhone={isPhone}
-          pickedForYou={pickedForYou}
-          favorites={favorites}
-          readIds={readIds}
-          onOpen={(id, reasonText, tapped) =>
-            showArticle(id, reasonText, false, false, tapped)
-          }
-          onToggleFavorite={toggleFavorite}
-        />
-      )}
-
-      {/* T15: the Space shelf leads with the lazy Solar System Orrery. It sits
-          above the count so the result count joins directly to the grid. */}
-      {category === 'space' &&
-        !favoritesOnly &&
-        !searchQueryOn &&
-        total > 0 && (
-          <section
-            className="orrery-entry"
-            data-orrery-entry
-            style={shelfColorStyle('space')}
-            aria-labelledby="orrery-entry-title"
-          >
-            <span
-              className="wb-medallion orrery-entry__mark"
-              aria-hidden="true"
-            >
-              <Planet weight="duotone" focusable="false" />
-            </span>
-            <div className="orrery-entry__body">
-              <h2 className="orrery-entry__title" id="orrery-entry-title">
-                {copy.orrery.title}
-              </h2>
-              <p className="orrery-entry__line">{copy.orrery.entryLine}</p>
-            </div>
-            <button
-              type="button"
-              className="wb-btn orrery-entry__open"
-              data-orrery-open
-              onClick={() => {
-                playSound('space-open');
-                void hapticTap();
-                setOrreryOpen(true);
+      {view === 'home' ? (
+        <>
+          {!searchQueryOn && (
+            <DiscoveryHero
+              discovery={discovery}
+              onOpen={onOpenDiscovery}
+              saved={favorites.includes(discovery.id)}
+              onToggleFavorite={() => toggleFavorite(discovery.id)}
+            />
+          )}
+          <div className="shelf" data-explore-shelf>
+            <ExploreControls
+              isPhone={isPhone}
+              searchRef={searchRef}
+              query={query}
+              onQueryChange={(value) => {
+                setQuery(value);
+                nextPickRound();
               }}
-            >
-              <span>{copy.orrery.open}</span>
-              <ArrowRight
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
+              onSearchFocus={onSearchFocus}
+              onClear={clearSearch}
+              favoritesCount={favorites.length}
+              readIds={readIds}
+              onOpenAll={() => openShelfPage('all', false)}
+              onOpenShelf={(id) => openShelfPage(id, false)}
+              onOpenFavorites={() => openShelfPage('all', true)}
+              onSurprise={surpriseMe}
+            />
+
+            {!searchQueryOn && pickedForYou.length > 0 && (
+              <ExploreTrail
+                isPhone={isPhone}
+                pickedForYou={pickedForYou}
+                favorites={favorites}
+                readIds={readIds}
+                onOpen={(id, reasonText, tapped) =>
+                  showArticle(id, reasonText, false, false, tapped)
+                }
+                onToggleFavorite={toggleFavorite}
               />
-            </button>
-          </section>
-        )}
+            )}
 
-      {total > 0 && (
-        <p
-          className="shelf__results"
-          data-shelf-results
-          aria-live="polite"
-          hidden={isPhone && !hasFilter}
-        >
-          {total === 1
-            ? copy.explore.resultOne
-            : format(copy.explore.results, { count: total })}
-        </p>
-      )}
+            {total > 0 && (
+              <p
+                className="shelf__results"
+                data-shelf-results
+                aria-live="polite"
+                hidden={isPhone && !searchQueryOn}
+              >
+                {total === 1
+                  ? copy.explore.resultOne
+                  : format(copy.explore.results, { count: total })}
+              </p>
+            )}
 
-      {total === 0 ? (
-        searchPending ? null : (
-          <ExploreEmptySearch
-            query={query}
-            category={category}
-            favoritesOnly={favoritesOnly}
-            favorites={favorites}
-            readingLevel={readingLevel}
-            searchIndex={searchIndex}
-            trailSignals={trailSignals}
-            onOpenArticle={(articleId, tapped) =>
-              showArticle(articleId, undefined, false, false, tapped)
-            }
-            onSearchAll={searchAllStories}
-            onSurpriseMe={surpriseMe}
-          />
-        )
+            {total === 0 ? (
+              searchPending ? null : (
+                <ExploreEmptySearch
+                  query={query}
+                  category="all"
+                  favoritesOnly={false}
+                  favorites={favorites}
+                  readingLevel={readingLevel}
+                  searchIndex={searchIndex}
+                  trailSignals={trailSignals}
+                  onOpenArticle={(articleId, tapped) =>
+                    showArticle(articleId, undefined, false, false, tapped)
+                  }
+                  onSearchAll={searchAllStories}
+                  onSurpriseMe={surpriseMe}
+                />
+              )
+            ) : (
+              <StoryGrid
+                shownResults={shownResults}
+                matchLines={matchLines}
+                favorites={favorites}
+                readIds={readIds}
+                motionOn={false}
+                hasMoreResults={hasMoreResults}
+                onOpen={(articleId, tapped) =>
+                  showArticle(articleId, undefined, false, false, tapped)
+                }
+                onToggleFavorite={toggleFavorite}
+                onShowMore={showMoreResults}
+              />
+            )}
+          </div>
+        </>
       ) : (
-        <StoryGrid
-          shownResults={shownResults}
-          matchLines={matchLines}
+        <ShelfPage
+          category={category}
+          favoritesOnly={favoritesOnly}
           favorites={favorites}
           readIds={readIds}
-          motionOn={gridMotionOn}
-          hasMoreResults={hasMoreResults}
-          onOpen={(articleId, tapped) =>
+          readingLevel={readingLevel}
+          trailSignals={trailSignals}
+          onBack={closeShelfPage}
+          onOpenArticle={(articleId, tapped) =>
             showArticle(articleId, undefined, false, false, tapped)
           }
           onToggleFavorite={toggleFavorite}
-          onShowMore={showMoreResults}
+          onOpenOrrery={() => {
+            playSound('space-open');
+            void hapticTap();
+            setOrreryOpen(true);
+          }}
+          onSurpriseMe={surpriseMe}
+          onVisibleCountChange={setShelfVisibleCount}
         />
       )}
 
@@ -612,7 +658,6 @@ export function ExploreShelf({
           </Suspense>
         </ErrorBoundary>
       )}
-      </div>
     </>
   );
 }

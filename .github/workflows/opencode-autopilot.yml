@@ -79,13 +79,13 @@ jobs:
             timeout --signal=INT --kill-after=30s 3m               opencode run --model opencode/deepseek-v4.1-flash-free "$DISTILL_PROMPT" || true
           fi
 
-      - name: Resume Last Checkpoint (Once, Only If Build & Smoke Passed)
+      - name: Resume Last Checkpoint (Twice at Most, Only If Build & Smoke Passed)
         id: resume
         run: |
           NOTE=""
           LAST=$(node -e "const s=require('./.autopilot/state.json');console.log((s.last_outcome||'')+' '+(s.consecutive_failures||0))")
           RUN_NO=$(git log -1 --format=%s --grep='chore(telemetry): log checkpoint run #' | grep -o '#[0-9]*' || true)
-          if [ "$LAST" = "checkpoint 1" ] && [ -n "$RUN_NO" ] && git fetch -q origin wip/opencode-checkpoint 2>/dev/null; then
+          if { [ "$LAST" = "checkpoint 1" ] || [ "$LAST" = "checkpoint 2" ]; } && [ -n "$RUN_NO" ] && git fetch -q origin wip/opencode-checkpoint 2>/dev/null; then
             SUBJECT=$(git log -1 --format=%s FETCH_HEAD)
             if echo "$SUBJECT" | grep -q "checkpoint ${RUN_NO} (build=pass, e2e=pass)"; then
               git diff --binary FETCH_HEAD~1 FETCH_HEAD -- . ':!RUN_LOG.md' ':!.autopilot/state.json' ':!.autopilot/LAST_RUN_DIGEST.md' ':!.github/workflows' > /tmp/checkpoint.patch

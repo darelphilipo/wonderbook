@@ -531,34 +531,24 @@ test.describe('Badges show the way (T-LEVEL1d)', () => {
 
     await spaceButton.click();
     await expect(dialog).toBeHidden();
-    // The kid lands at the top with the whole Space chip in view, however far
-    // down the shelf was before.
+    // The kid lands on the Space shelf page at the top, with its title and
+    // only its stories, however far down the home shelf was before.
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    const chip = page.locator('.shelf-cat[data-category="space"]');
-    await expect
-      .poll(() =>
-        chip.evaluate((node) => {
-          const row = node.parentElement!.getBoundingClientRect();
-          const box = node.getBoundingClientRect();
-          // Clear of the 28px edge fade too, not only inside the row.
-          return box.left >= row.left + 26 && box.right <= row.right - 26;
-        }),
-      )
-      .toBe(true);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    const spacePage = page.locator('[data-shelf-page]');
+    await expect(spacePage).toBeVisible();
+    await expect(spacePage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.space,
+    );
     await expect(
-      page.locator('button[data-category="space"][aria-pressed="true"]'),
+      spacePage.locator(`[data-article-open="${spaceStory.id}"]`),
     ).toBeVisible();
     await expect(
-      page.locator(`[data-article-open="${spaceStory.id}"]`),
-    ).toBeVisible();
-    await expect(
-      page.locator(`[data-article-open="${animal.id}"]`),
+      spacePage.locator(`[data-article-open="${animal.id}"]`),
     ).toHaveCount(0);
 
-    await overlayTrimmed();
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await expect(spacePage).toHaveCount(0);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
     // A drawing badge opens the Field Notebook.
@@ -594,16 +584,18 @@ test.describe('Badges show the way (T-LEVEL1d)', () => {
       )
       .click();
     await expect(readingDialog).toBeHidden();
+    const allPage = page.locator('[data-shelf-page]');
+    await expect(allPage).toBeVisible();
+    await expect(allPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.allStories,
+    );
+    await showAllCards(allPage);
     await expect(
-      page.locator('button[data-category="all"][aria-pressed="true"]'),
+      allPage.locator(`[data-article-open="${animal.id}"]`),
     ).toBeVisible();
-    await showAllCards(page.locator('[data-explore-shelf]'));
-    await expect(
-      page.locator(`[data-article-open="${animal.id}"]`),
-    ).toBeVisible();
-    await overlayTrimmed();
     await page.goBack();
     await expect(readingDialog).toBeHidden();
+    await expect(allPage).toHaveCount(0);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 });

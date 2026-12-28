@@ -104,14 +104,13 @@ test.describe('Solar System Orrery', () => {
     expect(openBox.width).toBeGreaterThanOrEqual(56);
     expect(openBox.height).toBeGreaterThanOrEqual(56);
 
-    // Only the Space shelf shows the doorway.
+    // Only the Space shelf page shows the doorway; Explore home never does.
     await pickShelf(page, 'animals');
     await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
-    await pickShelf(page, 'space');
-    await expect(entry).toBeVisible();
-    await page.getByRole('searchbox').fill('saturn');
+    await page.locator('[data-shelf-back]').click();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(page.locator('[data-orrery-entry]')).toHaveCount(0);
-    await page.getByRole('searchbox').fill('');
+    await page.locator('.shelf-cat[data-category="space"]').click();
     await expect(entry).toBeVisible();
 
     // The lazy chunk is not requested until the kid opens the orrery.

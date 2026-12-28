@@ -366,10 +366,15 @@ test.describe('WonderBook bundled earcons', () => {
       (window as unknown as SoundProbe).__soundPlays.length = 0;
     });
 
-    // Picking a shelf plays a tap every time; four taps wrap back around.
+    // Picking a shelf and stepping Back each play a tap; four taps wrap
+    // back around.
     const allChip = page.locator('[data-category="all"]');
-    for (let index = 0; index < 4; index += 1) {
+    for (let index = 0; index < 2; index += 1) {
       await allChip.click();
+      await expect(page.locator('[data-shelf-page]')).toBeVisible();
+      await page.waitForTimeout(90);
+      await page.locator('[data-shelf-back]').click();
+      await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
       await page.waitForTimeout(90);
     }
     const played = await page.evaluate(() =>

@@ -1,4 +1,3 @@
-import { useLayoutEffect } from 'react';
 import type { RefObject } from 'react';
 import {
   Bank,
@@ -22,8 +21,8 @@ import {
 } from '../content/explore';
 import { shelfColorStyle, type ShelfIcon, type ShelfId } from '../content/shelves';
 import { copy, format } from '../i18n';
-import { scrollRowItemIntoView, useScrollFade } from '../hooks/useScrollFade';
-import { ExploreSearch, type CategoryFilter } from './ExploreSearch';
+import { useScrollFade } from '../hooks/useScrollFade';
+import { ExploreSearch } from './ExploreSearch';
 
 const SHELF_ICONS = {
   PawPrint,
@@ -59,13 +58,11 @@ type ExploreControlsProps = {
   onQueryChange: (value: string) => void;
   onSearchFocus: () => void;
   onClear: () => void;
-  category: CategoryFilter;
-  favoritesOnly: boolean;
   favoritesCount: number;
   readIds: string[];
-  onPickAll: () => void;
-  onPickShelf: (id: ShelfId) => void;
-  onToggleFavorites: () => void;
+  onOpenAll: () => void;
+  onOpenShelf: (id: ShelfId) => void;
+  onOpenFavorites: () => void;
   onSurprise: () => void;
 };
 
@@ -74,6 +71,7 @@ type ExploreControlsProps = {
  * beside the search box and My favorites right after All in the shelf row so
  * the first story card fits above the bottom bar. Tablets put both buttons
  * beside the search box, above the 5-up shelf grid.
+ * T-NEW7a: every chip opens its own list page, so none stays picked on home.
  */
 export function ExploreControls({
   isPhone,
@@ -82,13 +80,11 @@ export function ExploreControls({
   onQueryChange,
   onSearchFocus,
   onClear,
-  category,
-  favoritesOnly,
   favoritesCount,
   readIds,
-  onPickAll,
-  onPickShelf,
-  onToggleFavorites,
+  onOpenAll,
+  onOpenShelf,
+  onOpenFavorites,
   onSurprise,
 }: ExploreControlsProps) {
   const anyRead = readIds.length > 0;
@@ -97,27 +93,8 @@ export function ExploreControls({
   const favoritesAfterAll = startedWithFavorites();
   const { wrapRef: catsWrapRef, rowRef: catsRef } = useScrollFade<HTMLDivElement>(
     isPhone,
-    [readIds, favoritesCount, category, favoritesOnly],
+    [readIds, favoritesCount],
   );
-
-  // T-POLISH20b: when Explore opens or the shelf changes, bring the picked
-  // chip fully into view inside its own row. Only the row scrolls sideways,
-  // so the page scroll place never moves.
-  useLayoutEffect(() => {
-    const row = catsRef.current;
-    if (!isPhone || !row) return;
-    const active = row.querySelector<HTMLElement>('[data-active="true"]');
-    if (!active) return;
-    // 30px clears the 28px edge fade, which would otherwise cover the chip.
-    scrollRowItemIntoView(row, active, 30);
-  }, [
-    isPhone,
-    catsRef,
-    category,
-    favoritesOnly,
-    favoritesCount,
-    readIds,
-  ]);
 
   const search = (
     <ExploreSearch
@@ -146,15 +123,9 @@ export function ExploreControls({
     <button
       type="button"
       className="wb-btn wb-btn--ghost shelf__fav-filter"
-      data-active={favoritesOnly}
-      aria-pressed={favoritesOnly}
-      onClick={onToggleFavorites}
+      onClick={onOpenFavorites}
     >
-      <Heart
-        weight={favoritesOnly ? 'fill' : 'bold'}
-        aria-hidden="true"
-        focusable="false"
-      />
+      <Heart weight="bold" aria-hidden="true" focusable="false" />
       <span>{copy.explore.favorites}</span>
       {favoritesCount > 0 && (
         <span className="shelf__fav-count">{favoritesCount}</span>
@@ -166,15 +137,10 @@ export function ExploreControls({
     <button
       type="button"
       className="shelf-fav-chip shelf__fav-filter"
-      data-active={favoritesOnly}
-      aria-pressed={favoritesOnly}
-      onClick={onToggleFavorites}
+      onClick={onOpenFavorites}
     >
       <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
-        <Heart
-          weight={favoritesOnly ? 'fill' : 'bold'}
-          focusable="false"
-        />
+        <Heart weight="bold" focusable="false" />
       </span>
       <span className="shelf-cat__body">
         <span className="shelf-cat__label">{copy.explore.favorites}</span>
@@ -212,9 +178,7 @@ export function ExploreControls({
             className="shelf-cat"
             style={shelfColorStyle('all')}
             data-category="all"
-            data-active={!favoritesOnly && category === 'all'}
-            aria-pressed={!favoritesOnly && category === 'all'}
-            onClick={onPickAll}
+            onClick={onOpenAll}
           >
             <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
               <SquaresFour weight="duotone" focusable="false" />
@@ -246,9 +210,7 @@ export function ExploreControls({
                 className="shelf-cat"
                 style={shelfColorStyle(id)}
                 data-category={id}
-                data-active={category === id}
-                aria-pressed={category === id}
-                onClick={() => onPickShelf(id)}
+                onClick={() => onOpenShelf(id)}
               >
                 <span className="shelf-cat__mark wb-medallion" aria-hidden="true">
                   <Icon weight="duotone" focusable="false" />

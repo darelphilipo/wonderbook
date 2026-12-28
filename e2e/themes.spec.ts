@@ -689,6 +689,49 @@ test.describe('WonderBook themes (T10b)', () => {
     });
   }
 
+  test('the Discovery photo stays clear above its words on a light photo', async ({
+    page,
+  }, testInfo) => {
+    const id = LIGHT_DARK_PHOTO_IDS[0];
+    const thumb = `public/media/articles/${id}-thumb.webp`;
+    const luma = (stats: { channels: { mean: number }[] }) =>
+      0.2126 * stats.channels[0].mean +
+      0.7152 * stats.channels[1].mean +
+      0.0722 * stats.channels[2].mean;
+    expect(luma(await sharp(thumb).stats())).toBeGreaterThan(180);
+    const day = DISCOVERY_ROTATION.findIndex(
+      (_pick, index) =>
+        todaysDiscovery(new Date(2026, 0, 1 + index, 12)).id === id,
+    );
+    expect(day).toBeGreaterThanOrEqual(0);
+    await seedSeenBadges(page);
+    await page.clock.setFixedTime(new Date(2026, 0, 1 + day, 12).getTime());
+    await page.goto('/');
+    const photo = page.locator('[data-discovery-photo]');
+    await expect
+      .poll(() =>
+        photo.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    const box = (await page.locator('[data-discovery-hero]').boundingBox())!;
+    const phone = testInfo.project.name === 'phone';
+    // Phones: the strip under the header. Tablets: the right side.
+    const clip = phone
+      ? { x: box.x, y: box.y + 12, width: box.width, height: 60 }
+      : {
+          x: box.x + box.width * 0.8,
+          y: box.y + 20,
+          width: box.width * 0.18,
+          height: 200,
+        };
+    const shot = await page.screenshot({ clip });
+    expect(luma(await sharp(shot).stats())).toBeGreaterThan(110);
+
+    // A tap on the dark part opens the story too, like a tap on the photo.
+    await page.mouse.click(box.x + 8, box.y + box.height - 60);
+    await expect(page.getByRole('dialog')).toBeVisible();
+  });
+
   for (const look of ['day', 'space'] as const) {
     test(`${look === 'day' ? 'Day' : 'Space'} Discovery hero keeps real-pixel contrast on 6 light and dark photos`, async ({
       page,

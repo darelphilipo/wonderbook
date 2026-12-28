@@ -8,7 +8,7 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards, Today's Discovery photo.
+- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards, Today's Discovery photo, shelf page (`ShelfPage`, its own scroll place in `explorePlace`).
 - **Still old:** top header, shelf chips, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
@@ -35,7 +35,7 @@
 ## Screens
 - **Back:** `useOverlayHistory` and `Modal` close one layer per Back, keep focus inside and make the page behind inert.
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
-- **Explore (`ExploreShelf`, `useExploreList`):** 24 cards + Show more; 8 shelves (hidden below 10 stories); keeps filters and scroll.
+- **Explore (`ExploreShelf`, `useExploreList`):** `view` is `home` or `shelf`; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; matched sentence shown.
 - **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.

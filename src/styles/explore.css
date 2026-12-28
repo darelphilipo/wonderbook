@@ -37,32 +37,39 @@
   justify-content: flex-end;
   min-height: 432px;
   overflow: hidden;
-  background: var(--brand-lip);
+  /* Keeps the photo, fade and words together under the sheet's round top. */
+  isolation: isolate;
+  background: rgb(8, 16, 36);
 }
 
+/* The box fills the whole part, so a tap anywhere opens the story. The padding
+   keeps the picture itself in the top part, so its subject sits above the
+   words. */
 .discovery-hero__photo {
   position: absolute;
   inset: 0;
   z-index: 0;
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
+  padding-bottom: 132px;
   object-fit: cover;
   cursor: pointer;
 }
 
-/* Dark enough behind every text box (including Extra large) to keep white
-   and yellow type at 4.5:1 or more over even the lightest photo. */
+/* The fade belongs to the words, not to the photo: it starts just above the
+   first line and grows with Extra large text, so the picture stays clear above
+   it while white and yellow type keep 4.5:1 over even the lightest photo. */
 .discovery-hero__fade {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   background: linear-gradient(
-    to top,
-    rgba(8, 16, 36, 0.96) 0%,
-    rgba(8, 16, 36, 0.94) 58%,
-    rgba(8, 16, 36, 0.82) 80%,
-    rgba(8, 16, 36, 0.25) 100%
+    to bottom,
+    rgba(8, 16, 36, 0) 0,
+    rgba(8, 16, 36, 0.8) 88px,
+    rgb(8, 16, 36) 190px
   );
   pointer-events: none;
 }
@@ -75,7 +82,7 @@
   align-items: flex-start;
   gap: 12px;
   width: 100%;
-  padding: 120px calc(20px + var(--wb-safe-right)) 52px
+  padding: 96px calc(20px + var(--wb-safe-right)) 52px
     calc(20px + var(--wb-safe-left));
   pointer-events: none;
 }
@@ -285,9 +292,7 @@
   margin: -7px -7px -3px;
   padding: 7px;
   overflow-x: auto;
-  /* T-POLISH25: no snap on the chip row, so bringing the picked chip into
-     view is never pulled back past the row edge. Picked for you keeps its
-     own scroll snap. */
+  /* T-POLISH25: no snap on the chip row; Picked for you keeps its own snap. */
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -314,7 +319,7 @@
   gap: 8px;
   min-height: var(--tap);
   padding: 8px 10px;
-  /* Quiet 1.5px edge so only the chosen subject reads as the raised tile. */
+  /* T-NEW7a: every home shelf chip keeps one quiet edge; it opens a page. */
   border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
@@ -389,14 +394,6 @@
   white-space: nowrap;
 }
 
-.shelf-cat[data-active='true'],
-.shelf-fav-chip[data-active='true'] {
-  border-width: 2px;
-  border-color: var(--cat-dark);
-  background: color-mix(in srgb, var(--cat-light) 12%, var(--surface-card));
-  box-shadow: 0 var(--edge-mid) 0 var(--cat-lip);
-}
-
 /* One secondary button style across Explore: cream .wb-btn--ghost pills.
    Bright gold stays only on Today's Discovery's primary Read story button. */
 .shelf__fav-filter,
@@ -428,15 +425,6 @@
   outline-offset: 2px;
 }
 
-.shelf__fav-filter[data-active='true'] {
-  border-color: var(--accent-gold-ink);
-  color: var(--accent-gold-ink);
-}
-
-.shelf__fav-filter[data-active='true'] svg {
-  color: var(--accent-gold-ink);
-}
-
 .shelf__fav-count {
   padding: 1px 8px;
   border-radius: var(--radius-pill);
@@ -464,15 +452,6 @@
 }
 
 .shelf-fav-chip.shelf__fav-filter .shelf-cat__mark svg {
-  color: var(--ink-on-jewel);
-}
-
-.shelf-fav-chip.shelf__fav-filter[data-active='true'] {
-  border-color: var(--cat-dark);
-  color: var(--ink-primary);
-}
-
-.shelf-fav-chip.shelf__fav-filter[data-active='true'] .shelf-cat__mark svg {
   color: var(--ink-on-jewel);
 }
 
@@ -1053,7 +1032,23 @@
     min-height: 300px;
   }
 
+  /* Wide screens: words on the left, the clear photo on the right. */
+  .discovery-hero__photo {
+    padding: 0 0 0 36%;
+  }
+
+  .discovery-hero__fade {
+    background: linear-gradient(
+      to right,
+      rgb(8, 16, 36) 36%,
+      rgba(8, 16, 36, 0.8) 52%,
+      rgba(8, 16, 36, 0) 72%
+    );
+  }
+
   .discovery-hero__content {
+    flex: 1;
+    justify-content: flex-end;
     gap: 8px;
     padding-top: 44px;
     padding-right: calc(36px + var(--wb-safe-right));

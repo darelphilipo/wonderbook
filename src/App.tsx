@@ -288,6 +288,7 @@ export default function App() {
       if (target.tab === 'explore') {
         forgetExplorePlace();
         rememberExploreFilters({
+          view: 'shelf',
           category: target.shelf,
           favoritesOnly: false,
           query: '',

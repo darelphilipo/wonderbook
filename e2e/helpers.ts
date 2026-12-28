@@ -302,9 +302,15 @@ export function parentsButton(page: Page): Locator {
   return page.locator('[data-parents-trigger]');
 }
 
-/** Show one shelf on Explore, or `all`. */
+/** Open one shelf page on Explore, or `all`, from the home part. */
 export async function pickShelf(page: Page, shelf: string): Promise<void> {
+  const back = page.locator('[data-shelf-back]');
+  if (await back.isVisible()) {
+    await back.click();
+    await expect(back).toBeHidden();
+  }
   await page
     .locator(`[data-explore-shelf] .shelf-cat[data-category="${shelf}"]`)
     .click();
+  await expect(page.locator('[data-shelf-page]')).toBeVisible();
 }

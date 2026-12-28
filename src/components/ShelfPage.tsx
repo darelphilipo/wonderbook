@@ -1,0 +1,218 @@
+import { useLayoutEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, Planet } from '@phosphor-icons/react';
+import {
+  STARTER_ARTICLES,
+  countByCategory,
+  countReadByCategory,
+} from '../content/explore';
+import type { TrailSignals } from '../content/recommend';
+import { shelfColorStyle } from '../content/shelves';
+import { copy, format } from '../i18n';
+import { useExploreList } from '../hooks/useExploreList';
+import type { CategoryFilter } from './ExploreSearch';
+import { ExploreEmptySearch } from './ExploreSearch';
+import { StoryGrid } from './StoryGrid';
+import { loadExploreVisibleCount } from './explorePlace';
+import type { ReadingLevel } from '../storage/preferences';
+
+type ShelfPageProps = {
+  category: CategoryFilter;
+  favoritesOnly: boolean;
+  favorites: string[];
+  readIds: string[];
+  readingLevel: ReadingLevel;
+  trailSignals: TrailSignals;
+  onBack: () => void;
+  onOpenArticle: (articleId: string, tapped: HTMLElement | null) => void;
+  onToggleFavorite: (articleId: string) => void;
+  onOpenOrrery: () => void;
+  onSurpriseMe: () => void;
+  onVisibleCountChange: (count: number) => void;
+};
+
+/**
+ * T-NEW7a: one shelf, All stories or My favorites as its own page inside
+ * Explore. The window scrolls, the old header and bottom bar stay, and Back
+ * is the one exit. The ring photo and page buttons arrive in T-NEW7b.
+ */
+export function ShelfPage({
+  category,
+  favoritesOnly,
+  favorites,
+  readIds,
+  readingLevel,
+  trailSignals,
+  onBack,
+  onOpenArticle,
+  onToggleFavorite,
+  onOpenOrrery,
+  onSurpriseMe,
+  onVisibleCountChange,
+}: ShelfPageProps) {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const keepScrollRef = useRef<number | null>(null);
+  const list = useExploreList({
+    query: '',
+    shelf: favoritesOnly ? 'all' : category,
+    favoritesOnly,
+    favorites,
+    readingLevel,
+    initialVisibleCount: loadExploreVisibleCount('shelf'),
+  });
+
+  useLayoutEffect(() => {
+    titleRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  useLayoutEffect(() => {
+    onVisibleCountChange(list.visibleCount);
+  }, [list.visibleCount, onVisibleCountChange]);
+
+  // Adding cards never moves the page. Keep the exact scroll spot after Show
+  // more adds its next 24 cards below.
+  useLayoutEffect(() => {
+    if (keepScrollRef.current === null) return;
+    const scrollY = keepScrollRef.current;
+    keepScrollRef.current = null;
+    window.scrollTo(0, scrollY);
+  }, [list.visibleCount]);
+
+  const isPlainPage = favoritesOnly || category === 'all';
+  const isSpacePage = !favoritesOnly && category === 'space';
+  const title = favoritesOnly
+    ? copy.explore.favorites
+    : category === 'all'
+      ? copy.explore.allStories
+      : copy.explore.categories[category];
+  const totalOnPage = favoritesOnly
+    ? STARTER_ARTICLES.filter((article) => favorites.includes(article.id))
+        .length
+    : category === 'all'
+      ? STARTER_ARTICLES.length
+      : countByCategory(category);
+  const readOnPage = favoritesOnly
+    ? STARTER_ARTICLES.filter(
+        (article) =>
+          favorites.includes(article.id) && readIds.includes(article.id),
+      ).length
+    : category === 'all'
+      ? STARTER_ARTICLES.filter((article) => readIds.includes(article.id))
+          .length
+      : countReadByCategory(readIds, category);
+
+  const showMoreResults = () => {
+    keepScrollRef.current = window.scrollY;
+    list.showMore();
+  };
+
+  return (
+    <div className="shelf-page" data-explore-shelf data-shelf-page>
+      <header
+        className={`shelf-page__top${
+          isPlainPage ? ' shelf-page__top--plain' : ''
+        }`}
+        style={isPlainPage ? undefined : shelfColorStyle(category)}
+        data-shelf-page-top
+      >
+        <button
+          type="button"
+          className="shelf-page__back"
+          data-shelf-back
+          aria-label={copy.explore.back}
+          onClick={onBack}
+        >
+          <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+        </button>
+        <div className="shelf-page__head">
+          <h2
+            className="shelf-page__title"
+            id="shelf-page-title"
+            ref={titleRef}
+            tabIndex={-1}
+            data-shelf-page-title
+          >
+            {title}
+          </h2>
+          <p className="shelf-page__count" data-shelf-read-count>
+            {format(copy.explore.shelfReadCount, {
+              current: readOnPage,
+              total: totalOnPage,
+            })}
+          </p>
+        </div>
+      </header>
+
+      <div className="shelf-page__sheet">
+        {isSpacePage && list.total > 0 && (
+          <section
+            className="orrery-entry"
+            data-orrery-entry
+            style={shelfColorStyle('space')}
+            aria-labelledby="orrery-entry-title"
+          >
+            <span
+              className="wb-medallion orrery-entry__mark"
+              aria-hidden="true"
+            >
+              <Planet weight="duotone" focusable="false" />
+            </span>
+            <div className="orrery-entry__body">
+              <h2 className="orrery-entry__title" id="orrery-entry-title">
+                {copy.orrery.title}
+              </h2>
+              <p className="orrery-entry__line">{copy.orrery.entryLine}</p>
+            </div>
+            <button
+              type="button"
+              className="wb-btn orrery-entry__open"
+              data-orrery-open
+              onClick={onOpenOrrery}
+            >
+              <span>{copy.orrery.open}</span>
+              <ArrowRight
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
+          </section>
+        )}
+
+        {list.total > 0 && (
+          <p className="shelf__results" data-shelf-results aria-live="polite">
+            {list.total === 1
+              ? copy.explore.resultOne
+              : format(copy.explore.results, { count: list.total })}
+          </p>
+        )}
+
+        {list.total === 0 ? (
+          <ExploreEmptySearch
+            query=""
+            category={favoritesOnly ? 'all' : category}
+            favoritesOnly={favoritesOnly}
+            favorites={favorites}
+            readingLevel={readingLevel}
+            searchIndex={list.searchIndex}
+            trailSignals={trailSignals}
+            onOpenArticle={onOpenArticle}
+            onSearchAll={() => undefined}
+            onSurpriseMe={onSurpriseMe}
+          />
+        ) : (
+          <StoryGrid
+            shownResults={list.shownResults}
+            matchLines={list.matchLines}
+            favorites={favorites}
+            readIds={readIds}
+            motionOn={favoritesOnly}
+            hasMoreResults={list.total > list.visibleCount}
+            onOpen={onOpenArticle}
+            onToggleFavorite={onToggleFavorite}
+            onShowMore={showMoreResults}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

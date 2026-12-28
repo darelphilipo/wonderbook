@@ -53,7 +53,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 2. Scope work to **one small, completable chunk** (< 15 minutes). Split oversized tasks into `T#a`, `T#b` in `TASKS.md`. Make the first file edit within 8 minutes: read only the files the task names plus the lesson file it needs (table in Step 2), never print all of `content/sources/` or every story, and save each finished part right away. If a task needs facts for many stories or cannot be met with the stories we have, do not keep searching: write what is missing in a `**Handoff:**` line in `TASKS.md` and split the task.
 3. **Apply Pre-Flight Research:** If `.autopilot/research/<task-id>.md` exists, apply its **Concrete UX Tweaks** and strictly respect its **Out of Scope** list.
 4. **Complexity Gate (Auto-Pause for Gemini Planning):**
-   - If the active task modifies the SQLite schema, adds a new Capacitor native plugin, touches > 5 core files, or has failed twice, **DO NOT write application code**. The number of files does not count for T-NEW, T-PREP and T-SFX tasks, or for a task whose text says its plan is approved.
+   - If the active task modifies the SQLite schema, adds a new Capacitor native plugin, touches > 5 core files, or has failed twice, **DO NOT write application code**. The number of files does not count for T-NEW, T-PREP and T-SFX tasks, or for a task whose text says its plan is approved. A run that only ran out of time does not count as failed: its work comes back up to two times, so finish that work.
    - Instead, run:
      `node scripts/bundle-plan-context.mjs <task-id> "<concise reason>" <relevant_file_1> <relevant_file_2> ...`
    - Leave `PLAN_REQUEST.md` in the repo root and exit cleanly. CI will pause Autopilot and notify the repo owner.
