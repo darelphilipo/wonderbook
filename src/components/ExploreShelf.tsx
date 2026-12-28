@@ -11,7 +11,6 @@ import {
 import { ArrowRight, Planet } from '@phosphor-icons/react';
 import {
   STARTER_ARTICLES,
-  filterArticleMatches,
   loadFavorites,
   loadReadIds,
   loadScholarReadIds,
@@ -34,14 +33,9 @@ import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
-import { loadStory, preloadStory } from '../content/storyLoader';
-import {
-  isStoryTextOnlyMatch,
-  matchingStorySentence,
-  type SentenceMatch,
-} from '../content/searchMatch';
+import { preloadStory } from '../content/storyLoader';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
-import { useStorySearch } from '../hooks/useStorySearch';
+import { useExploreList } from '../hooks/useExploreList';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
 import { ExploreControls } from './ExploreControls';
@@ -49,7 +43,6 @@ import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
 import { StoryCard } from './StoryCard';
 import {
-  EXPLORE_PAGE_SIZE,
   clearStoryAnchor,
   loadExploreFilters,
   rememberExploreFilters,
@@ -112,33 +105,12 @@ export function ExploreShelf({
   // switch and search words instead of resetting the list to All.
   const [initialFilters] = useState(loadExploreFilters);
   const [query, setQuery] = useState(initialFilters.query);
-  const [searchWanted, setSearchWanted] = useState(false);
-  const [searchAttempt, setSearchAttempt] = useState(0);
   const [category, setCategory] = useState<CategoryFilter>(
     initialFilters.category,
   );
   const [favoritesOnly, setFavoritesOnly] = useState(
     initialFilters.favoritesOnly,
   );
-  // T-SCALE7: show 24 cards at a time. A new shelf, search or favorites filter
-  // starts at 24 again, while coming back from a story keeps how many were
-  // shown. The list is kept for the current app session like the filters.
-  const filterKey = `${category}|${favoritesOnly}|${query.trim()}`;
-  const [pageState, setPageState] = useState(() => ({
-    key: `${initialFilters.category}|${initialFilters.favoritesOnly}|${initialFilters.query.trim()}`,
-    count: Math.max(EXPLORE_PAGE_SIZE, initialFilters.visibleCount),
-  }));
-  const visibleCount =
-    pageState.key === filterKey ? pageState.count : EXPLORE_PAGE_SIZE;
-  const keepScrollRef = useRef<number | null>(null);
-  // A shelf picked earlier starts at 24 again when the kid comes back to it.
-  useEffect(() => {
-    setPageState((current) =>
-      current.key === filterKey
-        ? current
-        : { key: filterKey, count: EXPLORE_PAGE_SIZE },
-    );
-  }, [filterKey]);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   // T-FIX24: opened story ids, oldest first. Every Keep exploring hop adds
@@ -154,6 +126,29 @@ export function ExploreShelf({
   } | null>(null);
   const [orreryOpen, setOrreryOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  // T-PREP3a: list rules (search index, filters, matching lines, Show more)
+  // live in useExploreList. Scroll keeping stays here.
+  const {
+    shownResults,
+    total,
+    matchLines,
+    loading: searchPending,
+    searchIndex,
+    searchSettled,
+    matchLinesWaiting,
+    visibleCount,
+    showMore,
+    onSearchFocus,
+  } = useExploreList({
+    query,
+    shelf: category,
+    favoritesOnly,
+    favorites,
+    readingLevel,
+    initialVisibleCount: initialFilters.visibleCount,
+  });
+  // T-SCALE7: adding cards never moves the page; keepScrollRef holds the spot.
+  const keepScrollRef = useRef<number | null>(null);
 
   // T-MOTION1: the story grid only glides while a kid un-hearts stories in
   // My favorites with no search typed. Shelf switches, search typing and
@@ -218,102 +213,8 @@ export function ExploreShelf({
     return () => window.cancelAnimationFrame(frame);
   }, [openArticleId]);
 
-  // T-SCALE2b-3c: load the reading level's search index only once the kid
-  // taps the search box or there is already text in it.
   const searchQueryOn = query.trim().length > 0;
-  const { index: searchIndex, settled: searchSettled } = useStorySearch(
-    readingLevel,
-    searchWanted || searchQueryOn,
-    searchAttempt,
-  );
-
-  const matchedResults = useMemo(
-    () =>
-      filterArticleMatches({
-        query,
-        category,
-        favoritesOnly,
-        favorites,
-        readingLevel,
-        searchIndex,
-      }),
-    [query, category, favoritesOnly, favorites, readingLevel, searchIndex],
-  );
-  const results = useMemo(
-    () => matchedResults.map((item) => item.article),
-    [matchedResults],
-  );
-  const shownResults = results.slice(0, visibleCount);
-  const hasMoreResults = results.length > visibleCount;
-
-  // T-FIX53: for the first 10 results that matched only in facts, word
-  // meanings or story text, load the cached story file and show one matching
-  // sentence on the card in place of the hook. Until it loads (or if no
-  // sentence is found) the hook stays, so the card keeps its size.
-  const matchCandidates = useMemo(
-    () =>
-      searchQueryOn
-        ? matchedResults
-            .filter((item) => isStoryTextOnlyMatch(item.matchedFields))
-            .slice(0, 10)
-            .map((item) => ({
-              id: item.article.id,
-              fields: item.matchedFields,
-            }))
-        : [],
-    [matchedResults, searchQueryOn],
-  );
-  const matchKey = `${readingLevel}|${query.trim().toLowerCase()}|${matchCandidates
-    .map((candidate) => candidate.id)
-    .join(',')}`;
-  const [matchState, setMatchState] = useState<{
-    key: string;
-    lines: Record<string, SentenceMatch>;
-  }>({ key: '', lines: {} });
-
-  useEffect(() => {
-    if (matchCandidates.length === 0) {
-      setMatchState((current) =>
-        current.key === '' && Object.keys(current.lines).length === 0
-          ? current
-          : { key: '', lines: {} },
-      );
-      return;
-    }
-    let cancelled = false;
-    const key = matchKey;
-    Promise.all(
-      matchCandidates.map(async ({ id, fields }) => {
-        try {
-          const story = await loadStory(id);
-          return [
-            id,
-            matchingStorySentence(
-              story,
-              query,
-              readingLevel,
-              fields,
-            ),
-          ] as const;
-        } catch {
-          return [id, null] as const;
-        }
-      }),
-    ).then((entries) => {
-      if (cancelled) return;
-      const lines: Record<string, SentenceMatch> = {};
-      for (const [id, line] of entries) {
-        if (line) lines[id] = line;
-      }
-      setMatchState({ key, lines });
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [matchKey, matchCandidates, query, readingLevel]);
-
-  const matchLines =
-    matchState.key === matchKey ? matchState.lines : null;
+  const hasMoreResults = total > visibleCount;
 
   // T-FIX38b: coming back to Explore after a tab switch puts the shelf back
   // where the kid left it, and returning from a story keeps the opened card
@@ -323,8 +224,6 @@ export function ExploreShelf({
   // T-FIX53: also wait for the matching sentences, since swapping a hook for
   // a sentence changes card heights and would shift the restored scroll.
   const restoredScrollRef = useRef(false);
-  const matchLinesWaiting =
-    searchQueryOn && matchCandidates.length > 0 && matchLines === null;
   useLayoutEffect(() => {
     if (restoredScrollRef.current) return;
     if (searchQueryOn && (!searchSettled || matchLinesWaiting)) return;
@@ -374,10 +273,6 @@ export function ExploreShelf({
   // T-POLISH16b: while the search box has text, Today's Discovery steps
   // aside so results start right under the search box.
   const searching = searchQueryOn;
-  // T-SCALE2b-3c: wait for the index instead of flashing "Nothing found" when
-  // the quick match has no hits yet.
-  const searchPending = searching && !searchSettled && results.length === 0;
-
   useEffect(() => {
     onSearchActiveChange?.(searching);
   }, [searching, onSearchActiveChange]);
@@ -569,10 +464,7 @@ export function ExploreShelf({
     playSound('tap');
     void hapticTap();
     keepScrollRef.current = window.scrollY;
-    setPageState({
-      key: filterKey,
-      count: visibleCount + EXPLORE_PAGE_SIZE,
-    });
+    showMore();
   };
 
   return (
@@ -585,12 +477,7 @@ export function ExploreShelf({
           setQuery(value);
           nextPickRound();
         }}
-        onSearchFocus={() => {
-          setSearchWanted(true);
-          if (searchSettled && !searchIndex) {
-            setSearchAttempt((count) => count + 1);
-          }
-        }}
+        onSearchFocus={onSearchFocus}
         onClear={clearSearch}
         category={category}
         favoritesOnly={favoritesOnly}
@@ -620,7 +507,7 @@ export function ExploreShelf({
       {category === 'space' &&
         !favoritesOnly &&
         !searching &&
-        results.length > 0 && (
+        total > 0 && (
           <section
             className="orrery-entry"
             data-orrery-entry
@@ -659,20 +546,20 @@ export function ExploreShelf({
           </section>
         )}
 
-      {results.length > 0 && (
+      {total > 0 && (
         <p
           className="shelf__results"
           data-shelf-results
           aria-live="polite"
           hidden={isPhone && !hasFilter}
         >
-          {results.length === 1
+          {total === 1
             ? copy.explore.resultOne
-            : format(copy.explore.results, { count: results.length })}
+            : format(copy.explore.results, { count: total })}
         </p>
       )}
 
-      {results.length === 0 ? (
+      {total === 0 ? (
         searchPending ? null : (
           <ExploreEmptySearch
             query={query}

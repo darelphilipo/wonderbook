@@ -35,7 +35,7 @@
 ## Screens
 - **Back:** `useOverlayHistory` and `Modal` close one layer per Back, keep focus inside and make the page behind inert.
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
-- **Explore (`ExploreShelf`):** 24 cards + Show more; 8 shelves (hidden below 10 stories); keeps filters and scroll.
+- **Explore (`ExploreShelf`, `useExploreList`):** 24 cards + Show more; 8 shelves (hidden below 10 stories); keeps filters and scroll.
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; matched sentence shown.
 - **Story (`ArticleReader`, `ReaderBody`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.
