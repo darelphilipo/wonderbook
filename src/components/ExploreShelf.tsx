@@ -121,6 +121,7 @@ export function ExploreShelf({
   const [shelfVisibleCount, setShelfVisibleCount] = useState(() =>
     loadExploreVisibleCount('shelf'),
   );
+  const focusShelfTitleRef = useRef(initialFilters.view !== 'shelf');
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [readIds, setReadIds] = useState<string[]>(loadReadIds);
   // T-FIX24: opened story ids, oldest first. Every Keep exploring hop adds
@@ -493,6 +494,7 @@ export function ExploreShelf({
     setCategory(nextCategory);
     setFavoritesOnly(nextFavoritesOnly);
     setShelfFavoritesOnly(false);
+    focusShelfTitleRef.current = true;
     setView('shelf');
     nextPickRound();
   };
@@ -564,50 +566,53 @@ export function ExploreShelf({
               />
             )}
 
-            {total > 0 && (
-              <p
-                className="shelf__results"
-                data-shelf-results
-                aria-live="polite"
-                hidden={isPhone && !searchQueryOn}
-              >
-                {total === 1
-                  ? copy.explore.resultOne
-                  : format(copy.explore.results, { count: total })}
-              </p>
-            )}
+            {searchQueryOn && (
+              <>
+                {total > 0 && (
+                  <p
+                    className="shelf__results"
+                    data-shelf-results
+                    aria-live="polite"
+                  >
+                    {total === 1
+                      ? copy.explore.resultOne
+                      : format(copy.explore.results, { count: total })}
+                  </p>
+                )}
 
-            {total === 0 ? (
-              searchPending ? null : (
-                <ExploreEmptySearch
-                  query={query}
-                  category="all"
-                  favoritesOnly={false}
-                  favorites={favorites}
-                  readingLevel={readingLevel}
-                  searchIndex={searchIndex}
-                  trailSignals={trailSignals}
-                  onOpenArticle={(articleId, tapped) =>
-                    showArticle(articleId, undefined, false, false, tapped)
-                  }
-                  onSearchAll={searchAllStories}
-                  onSurpriseMe={surpriseMe}
-                />
-              )
-            ) : (
-              <StoryGrid
-                shownResults={shownResults}
-                matchLines={matchLines}
-                favorites={favorites}
-                readIds={readIds}
-                motionOn={false}
-                hasMoreResults={hasMoreResults}
-                onOpen={(articleId, tapped) =>
-                  showArticle(articleId, undefined, false, false, tapped)
-                }
-                onToggleFavorite={toggleFavorite}
-                onShowMore={showMoreResults}
-              />
+                {total === 0 ? (
+                  searchPending ? null : (
+                    <ExploreEmptySearch
+                      query={query}
+                      category="all"
+                      favoritesOnly={false}
+                      favorites={favorites}
+                      readingLevel={readingLevel}
+                      searchIndex={searchIndex}
+                      trailSignals={trailSignals}
+                      onOpenArticle={(articleId, tapped) =>
+                        showArticle(articleId, undefined, false, false, tapped)
+                      }
+                      onSearchAll={searchAllStories}
+                      onSurpriseMe={surpriseMe}
+                    />
+                  )
+                ) : (
+                  <StoryGrid
+                    shownResults={shownResults}
+                    matchLines={matchLines}
+                    favorites={favorites}
+                    readIds={readIds}
+                    motionOn={false}
+                    hasMoreResults={hasMoreResults}
+                    onOpen={(articleId, tapped) =>
+                      showArticle(articleId, undefined, false, false, tapped)
+                    }
+                    onToggleFavorite={toggleFavorite}
+                    onShowMore={showMoreResults}
+                  />
+                )}
+              </>
             )}
           </div>
         </>
@@ -633,6 +638,7 @@ export function ExploreShelf({
           }}
           onSurpriseMe={surpriseMe}
           onVisibleCountChange={setShelfVisibleCount}
+          autoFocusTitle={focusShelfTitleRef.current}
         />
       )}
 

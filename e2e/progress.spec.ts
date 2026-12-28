@@ -2144,9 +2144,8 @@ test.describe('WonderBook progress model', () => {
 
     const isPhone = page.viewportSize()!.width < 900;
     const pick = page.locator('.shelf-trail img').first();
-    const photo = page.locator('[data-article-card] img').first();
     await expect(pick).toBeVisible();
-    await expect(photo).toBeVisible();
+    await expect(page.locator('[data-article-card]')).toHaveCount(0);
     const hero = page.locator('[data-discovery-hero]');
     await expect(hero).toBeVisible();
     const sizes = isPhone ? [[360, 740], [390, 844]] : [[1024, 768]];
@@ -2246,8 +2245,7 @@ test.describe('WonderBook progress model', () => {
     await expect(firstStory).toHaveCount(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await page.goBack();
-    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(page.locator('[data-shelf-page]')).toBeVisible();
 
     const stamp = card.locator(`[data-read-stamp="${article.id}"]`);
     await expect(stamp).toBeVisible();
@@ -2318,6 +2316,8 @@ test.describe('WonderBook progress model', () => {
     );
 
     // Search results keep the same stamp on the read story.
+    await shelf.locator('[data-shelf-back]').click();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await searchFor(page, article.title);
     await expect(card).toBeVisible();
     await expect(

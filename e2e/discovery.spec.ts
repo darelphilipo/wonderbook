@@ -224,14 +224,15 @@ test.describe('WonderBook explore feature: discovery', () => {
     const heroBox = (await hero.boundingBox())!;
     const sheetBox = (await sheet.boundingBox())!;
     const searchBox = (await sheet.locator('.shelf__search-row').boundingBox())!;
-    const firstCardBox = (await sheet.locator('[data-article-card]').first().boundingBox())!;
+    const firstChipBox = (await sheet.locator('.shelf-cat').first().boundingBox())!;
 
     expect(heroBox.height).toBeLessThanOrEqual(300);
     expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
     expect(searchBox.y).toBeGreaterThanOrEqual(0);
     expect(searchBox.y + searchBox.height).toBeLessThanOrEqual(640);
-    // The shelf starts showing, with part of its first story card on screen.
-    expect(firstCardBox.y).toBeLessThan(640);
+    // The shelf starts showing, with the first shelf chip on screen.
+    expect(firstChipBox.y).toBeLessThan(640);
+    await expect(sheet.locator('[data-article-card]')).toHaveCount(0);
   });
 
   test('Discovery text never overlaps the Read story button or the sheet on small phones', async ({

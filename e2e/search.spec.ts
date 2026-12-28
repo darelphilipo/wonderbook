@@ -508,9 +508,8 @@ test.describe('Search loads its index on first use', () => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
     const search = searchBox(page);
-    await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      Math.min(24, FULL_STORIES.length),
-    );
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
+    await expect(shelf.locator('[data-show-more]')).toHaveCount(0);
     expect(requested).toEqual([]);
 
     const responsePromise = page.waitForResponse((response) =>

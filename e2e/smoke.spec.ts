@@ -134,7 +134,8 @@ test.describe('WonderBook app shell', () => {
     const notebookSize = await boxOf(notebookTab);
     const exploreSize = await boxOf(exploreTab);
 
-    // Scroll Explore down so the switch has a real scroll place to keep.
+    // Open All stories and scroll it down so the switch has a real place.
+    await openAllStories(page);
     const scrolledTo = await page.evaluate(() => {
       window.scrollTo(0, document.documentElement.scrollHeight);
       return window.scrollY;
@@ -414,6 +415,7 @@ test.describe('WonderBook app shell', () => {
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       await page.goto('/');
+      await openAllStories(page);
       const topbar = page.locator('.topbar');
       const tabbar = page.locator('.tabbar');
       const firstCard = page.locator('[data-article-card]').first();

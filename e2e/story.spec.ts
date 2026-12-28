@@ -2200,11 +2200,10 @@ test.describe('WonderBook explore feature: story', () => {
       shelf.locator('[data-article-card="petra"]'),
     ).toBeVisible();
     await search.fill('');
-    await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      Math.min(24, FULL_STORIES.length),
-    );
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
 
-    await showAllCards(shelf);
+    await openAllStories(page);
+    await showAllCards(page.locator('[data-shelf-page]'));
     await shelf
       .locator('[data-article-card="petra"] [data-article-open]')
       .click();

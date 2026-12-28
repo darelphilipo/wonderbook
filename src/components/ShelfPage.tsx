@@ -37,6 +37,8 @@ type ShelfPageProps = {
   onOpenOrrery: () => void;
   onSurpriseMe: () => void;
   onVisibleCountChange: (count: number) => void;
+  /** T-NEW8a: focus the title on a fresh open, not after a tab return. */
+  autoFocusTitle: boolean;
 };
 
 /** The right side of the ring is off the screen and the sheet can cover its
@@ -63,6 +65,7 @@ export function ShelfPage({
   onOpenOrrery,
   onSurpriseMe,
   onVisibleCountChange,
+  autoFocusTitle,
 }: ShelfPageProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const keepScrollRef = useRef<number | null>(null);
@@ -76,8 +79,8 @@ export function ShelfPage({
   });
 
   useLayoutEffect(() => {
-    titleRef.current?.focus({ preventScroll: true });
-  }, []);
+    if (autoFocusTitle) titleRef.current?.focus({ preventScroll: true });
+  }, [autoFocusTitle]);
 
   useLayoutEffect(() => {
     onVisibleCountChange(list.visibleCount);

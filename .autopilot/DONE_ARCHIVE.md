@@ -354,3 +354,4 @@
 - [x] **T-PREP4b:** Moved the reader bar to `StoryTools.tsx` and Quick facts to `StoryFacts.tsx` with plain props and no visible change; build, typecheck and named tests pass.
 - [x] **T-SOUND2b (My Body Sounds):** Added heartbeat, sneeze, yawn, laughing, breathing, snoring clips; skipped hiccup (no 4 s+ free clip); build, typecheck and named tests pass.
 - [x] **T-SOUND2c (Wild Earth Sounds):** Added thunder, rain, wind, geyser and volcano clips with photos and credits; build, typecheck and named Sound Lab and credits tests pass.
+- [x] **T-SOUND2d (How It Works Sounds):** Added rocket, clock, train, wind turbine and airplane clips with photos, facts and credits; build, typecheck and named tests pass.

@@ -18,6 +18,7 @@ import {
   normalizeCssColor,
   reloadSettled,
   seedKidMode,
+  seedSeenBadges,
   showAllCards,
   trophiesButton,
   goToTrophies,
@@ -697,13 +698,17 @@ test.describe('WonderBook explore feature', () => {
 
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf).toBeVisible();
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
 
-    const cards = shelf.locator('[data-article-card]');
-    await showAllCards(shelf);
-    await expect(cards).toHaveCount(FULL_STORIES.length);
+    // The full story list lives on All stories, not the home part.
+    await openAllStories(page);
+    const allPage = page.locator('[data-shelf-page]');
+    const allCards = allPage.locator('[data-article-card]');
+    await showAllCards(allPage);
+    await expect(allCards).toHaveCount(FULL_STORIES.length);
 
     // Every card leads with its own bundled real photo, never a remote URL.
-    const plates = await cards.evaluateAll((nodes) =>
+    const plates = await allCards.evaluateAll((nodes) =>
       nodes.map((node) => ({
         id: node.getAttribute('data-article-card') ?? '',
         src:
@@ -737,19 +742,22 @@ test.describe('WonderBook explore feature', () => {
 
     // T-NEW5: the photo fills the whole card and the card is at least 4:3,
     // never a flat 16:9 strip.
-    const firstPlate = shelf.locator(
+    const firstPlate = allPage.locator(
       '[data-article-card="blue-whale"] [data-article-photo]',
     );
     await expect(firstPlate).toBeVisible();
     const plateBox = await firstPlate.boundingBox();
-    const firstCardBox = await shelf
+    const firstCardBox = await allPage
       .locator('[data-article-card="blue-whale"]')
       .boundingBox();
     expect(plateBox).not.toBeNull();
     expect(firstCardBox).not.toBeNull();
-    expect(plateBox!.width / plateBox!.height).toBeLessThanOrEqual(4 / 3 + 0.02);
     expect(Math.abs(plateBox!.width - firstCardBox!.width)).toBeLessThanOrEqual(1);
     expect(Math.abs(plateBox!.height - firstCardBox!.height)).toBeLessThanOrEqual(1);
+    await allPage.locator('[data-shelf-back]').click();
+    await expect(allPage).toHaveCount(0);
+    await expect(shelf).toBeVisible();
+    const cards = shelf.locator('[data-article-card]');
 
     // Every subject tile plus "All" is a 56px+ kid target.
     const tiles = shelf.locator('.shelf-cat');
@@ -798,6 +806,14 @@ test.describe('WonderBook explore feature', () => {
     await expect(
       shelf.locator('[data-article-card="blue-whale"]'),
     ).toBeVisible();
+    // T-NEW5: a standard story card stays at least 4:3, never a flat 16:9 strip.
+    const searchPlate = await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-photo]')
+      .boundingBox();
+    expect(searchPlate).not.toBeNull();
+    expect(searchPlate!.width / searchPlate!.height).toBeLessThanOrEqual(
+      4 / 3 + 0.02,
+    );
     const found = await cards.count();
     await expect(shelf.locator('[data-shelf-results]')).toHaveText(
       found === 1 ? copy.explore.resultOne : `${found} stories`,
@@ -816,13 +832,9 @@ test.describe('WonderBook explore feature', () => {
     expect(clearBox!.height).toBeGreaterThanOrEqual(56);
 
     await clear.click();
-    await showAllCards(shelf);
-    await expect(cards).toHaveCount(FULL_STORIES.length);
-    if (testInfo.project.name === 'phone') {
-      await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
-    } else {
-      await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
-    }
+    await expect(cards).toHaveCount(0);
+    await expect(shelf.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(shelf.locator('.shelf-cat').first()).toBeVisible();
 
     // Subject tiles open their own page with only that shelf's stories.
     await pickShelf(page, 'space');
@@ -887,12 +899,18 @@ test.describe('WonderBook explore feature', () => {
 
     await reloadSettled(page);
     const reloadedShelf = page.locator('[data-explore-shelf]');
+    await expect(reloadedShelf.locator('[data-article-card]')).toHaveCount(0);
     await expect(reloadedShelf.locator('.shelf__fav-count')).toHaveText('1');
+    await pickShelf(page, 'space');
+    const spaceAfterReload = page.locator('[data-shelf-page]');
     await expect(
-      reloadedShelf.locator(
+      spaceAfterReload.locator(
         '[data-article-card="saturn-rings"] [data-favorite-toggle]',
       ),
     ).toHaveAttribute('aria-pressed', 'true');
+    await spaceAfterReload.locator('[data-shelf-back]').click();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(reloadedShelf).toBeVisible();
 
     await reloadedShelf
       .getByRole('button', { name: new RegExp(copy.explore.favorites) })
@@ -912,12 +930,85 @@ test.describe('WonderBook explore feature', () => {
     ).toBeVisible();
   });
 
+  test('Explore home hides the story list without search and keeps its place (T-NEW8a)', async ({
+    page,
+  }, testInfo) => {
+    await seedSeenBadges(page);
+    await page.goto('/');
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+
+    // A new kid has no story list, count line or Show more on the home part.
+    await expect(home).toBeVisible();
+    await expect(home.locator('[data-article-card]')).toHaveCount(0);
+    await expect(home.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(home.locator('[data-show-more]')).toHaveCount(0);
+    await expect(home.locator('[data-picked-for-you]')).toHaveCount(0);
+
+    // A kid with 10 reads still sees no list, but does see Picked for you.
+    const readIds = [
+      ...FULL_STORIES.filter((article) => article.category === 'animals').slice(0, 3),
+      ...FULL_STORIES.filter((article) => article.category === 'space').slice(0, 3),
+      ...FULL_STORIES.filter((article) => article.category === 'history').slice(0, 2),
+      ...FULL_STORIES.filter((article) => article.category === 'dinosaurs').slice(0, 2),
+    ].map((article) => article.id);
+    expect(readIds).toHaveLength(10);
+    await page.evaluate((ids) => {
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, readIds);
+    await reloadSettled(page);
+    await expect(home.locator('[data-article-card]')).toHaveCount(0);
+    await expect(home.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(home.locator('[data-show-more]')).toHaveCount(0);
+    await expect(home.locator('[data-picked-for-you]')).toBeVisible();
+
+    // The last thing on the home part clears the bottom bar at the end.
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
+    const homePlace = await page.evaluate(() => window.scrollY);
+    const trailBottom = await home
+      .locator('[data-picked-for-you]')
+      .evaluate((node) => node.getBoundingClientRect().bottom);
+    const viewportBottom =
+      testInfo.project.name === 'phone'
+        ? (await page.locator('.tabbar').boundingBox())!.y
+        : page.viewportSize()!.height;
+    expect(trailBottom).toBeLessThanOrEqual(viewportBottom);
+
+    // All stories opens the full list, and Back returns to the same place.
+    await home
+      .locator('.shelf-cat[data-category="all"]')
+      .evaluate((node) => (node as HTMLElement).click());
+    const allPage = page.locator('[data-shelf-page]');
+    await expect(allPage).toBeVisible();
+    await expect(allPage.locator('[data-article-card]')).toHaveCount(
+      Math.min(24, FULL_STORIES.length),
+    );
+    await expect(allPage.locator('[data-show-more]')).toBeVisible();
+    await allPage.locator('[data-shelf-back]').click();
+    await expect(allPage).toHaveCount(0);
+    await expect(home).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(homePlace);
+
+    // Typing shows search results; clearing brings the home part back.
+    await searchFor(page, 'whale');
+    await expect(home.locator('[data-article-card]').first()).toBeVisible();
+    await expect(home.locator('[data-shelf-results]')).toBeVisible();
+    await home.getByRole('button', { name: copy.explore.clearSearch }).click();
+    await expect(home.locator('[data-article-card]')).toHaveCount(0);
+    await expect(home.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(home.locator('[data-picked-for-you]')).toBeVisible();
+  });
+
   test('Explore starts with Blue Whale, round-robins shelves and holds order after a read (T-KID1)', async ({
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
 
-    const shelf = page.locator('[data-explore-shelf]');
+    const shelf = page.locator('[data-shelf-page]');
     const cardIds = () =>
       shelf
         .locator('[data-article-card]')
@@ -988,8 +1079,9 @@ test.describe('WonderBook explore feature', () => {
       { ids: readIds, celebrated },
     );
     await page.goto('/');
+    await openAllStories(page);
 
-    const shelf = page.locator('[data-explore-shelf]');
+    const shelf = page.locator('[data-shelf-page]');
     const cardIds = () =>
       shelf
         .locator('[data-article-card]')
@@ -1055,10 +1147,13 @@ test.describe('WonderBook explore feature', () => {
 
     const shelf = page.locator('[data-explore-shelf]');
     const thumbSrc = /\/media\/articles\/[a-z0-9-]+-thumb\.webp$/;
+    await expect(shelf.locator('[data-article-photo]')).toHaveCount(0);
 
     // A big card on a sharp phone screen loads the 800px photo. An older or
     // simpler screen gets the small 400x267 one.
-    const firstPhoto = shelf.locator('[data-article-photo]').first();
+    await openAllStories(page);
+    const allPage = page.locator('[data-shelf-page]');
+    const firstPhoto = allPage.locator('[data-article-photo]').first();
     await expect
       .poll(() => firstPhoto.evaluate((node) => (node as HTMLImageElement).currentSrc))
       .toMatch(
@@ -1068,8 +1163,8 @@ test.describe('WonderBook explore feature', () => {
       );
 
     // Every story card names its small 400x267 thumbnail as its plain photo.
-    await showAllCards(shelf);
-    const cardSrcs = await shelf
+    await showAllCards(allPage);
+    const cardSrcs = await allPage
       .locator('[data-article-card] [data-article-photo]')
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src') ?? ''));
     expect(cardSrcs).toHaveLength(FULL_STORIES.length);
@@ -1077,6 +1172,8 @@ test.describe('WonderBook explore feature', () => {
       expect(src).toMatch(thumbSrc);
       expect(src.endsWith('-thumb.webp')).toBe(true);
     }
+    await allPage.locator('[data-shelf-back]').click();
+    await expect(shelf).toBeVisible();
 
     // Picked for you cards use the small thumbnails too.
     const trailPhotos = shelf.locator('[data-picked-for-you] [data-trail-photo]');
@@ -1135,6 +1232,7 @@ test.describe('WonderBook explore feature', () => {
       );
     });
     await page.goto('/');
+    await openAllStories(page);
 
     const shelf = page.locator('[data-explore-shelf]');
     await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
@@ -1147,6 +1245,7 @@ test.describe('WonderBook explore feature', () => {
 
     // After a cold start the shown favorites still skip the unknown story.
     await reloadSettled(page);
+    await openAllStories(page);
     await expect(
       shelf.locator('[data-favorite-toggle="blue-whale"]'),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -1341,10 +1440,6 @@ test.describe('WonderBook explore feature', () => {
       '.discovery-hero__cta',
       '.shelf-cat__label',
       '.shelf-cat__count',
-      '.shelf__results',
-      '.shelf-card__badge',
-      '.shelf-card__title',
-      '.shelf-card__hook',
       '.tabbar__label',
     ]) {
       await expectScaleSize(selector);
@@ -1352,6 +1447,18 @@ test.describe('WonderBook explore feature', () => {
     expect(await sizeOf('.discovery-hero__eyebrow')).toBeGreaterThanOrEqual(14);
     expect(await sizeOf('.shelf-cat__label')).toBeGreaterThanOrEqual(14);
     expect(await sizeOf('.shelf-cat__count')).toBeGreaterThanOrEqual(14);
+
+    // Typed search shows the result count and story cards on the home part.
+    await searchFor(page, 'whale');
+    for (const selector of [
+      '.shelf__results',
+      '.shelf-card__badge',
+      '.shelf-card__title',
+      '.shelf-card__hook',
+    ]) {
+      await expectScaleSize(selector);
+    }
+    await searchBox(page).fill('');
 
     // Reader text, Word to know and "Question 1 of 3".
     const whale = FULL_STORIES.find(
@@ -1412,7 +1519,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('category tiles stay compact, count sits above grid, favorites read as buttons', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
 
@@ -1441,9 +1548,14 @@ test.describe('WonderBook explore feature', () => {
       expect(mark!.height).toBeLessThanOrEqual(38);
     }
 
-    // Count label sits directly above the story grid, and is hidden on a
-    // phone when no search or filter is on because the All chip has the count.
-    const results = shelf.locator('[data-shelf-results]');
+    // The home part shows no story list or count when no words are typed.
+    await expect(shelf.locator('[data-shelf-results]')).toHaveCount(0);
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
+
+    // The count label sits directly above the story grid on All stories.
+    await openAllStories(page);
+    const shelfPage = page.locator('[data-shelf-page]');
+    const results = shelfPage.locator('[data-shelf-results]');
     const readResults = () =>
       results.evaluate((node) => {
         const grid = node.parentElement!.querySelector('.shelf__grid')!;
@@ -1454,15 +1566,11 @@ test.describe('WonderBook explore feature', () => {
           gap: gridBox.top - box.bottom,
         };
       });
-    if (testInfo.project.name === 'phone') {
-      await expect(results).toBeHidden();
-    } else {
-      await expect(results).toHaveText(`${FULL_STORIES.length} stories`);
-      const order = await readResults();
-      expect(order.directlyBeforeGrid).toBe(true);
-      expect(order.gap).toBeGreaterThanOrEqual(0);
-      expect(order.gap).toBeLessThanOrEqual(20);
-    }
+    await expect(results).toHaveText(`${FULL_STORIES.length} stories`);
+    const order = await readResults();
+    expect(order.directlyBeforeGrid).toBe(true);
+    expect(order.gap).toBeGreaterThanOrEqual(0);
+    expect(order.gap).toBeLessThanOrEqual(20);
 
     // Filtering updates the count and keeps it above the shorter grid.
     const spaceCount = FULL_STORIES.filter(
@@ -1478,7 +1586,7 @@ test.describe('WonderBook explore feature', () => {
 
     // T-NEW5: the heart is an opaque 56px white circle top right with a dark
     // heart icon, and turns to the red fill when saved.
-    const card = shelf.locator('[data-article-card]').first();
+    const card = shelfPage.locator('[data-article-card]').first();
     const cardBox = (await card.boundingBox())!;
     const fav = card.locator('[data-favorite-toggle]');
     const favBox = await fav.boundingBox();
@@ -1589,7 +1697,9 @@ test.describe('WonderBook explore feature', () => {
       'data-text-size',
       'xlarge',
     );
-    const shelf = page.locator('[data-explore-shelf]');
+    const home = page.locator('[data-explore-shelf]');
+    await openAllStories(page);
+    const shelf = page.locator('[data-shelf-page]');
     await expect(shelf.locator('[data-article-card]').first()).toBeVisible();
     await page.evaluate(() => document.fonts?.ready);
 
@@ -1615,6 +1725,8 @@ test.describe('WonderBook explore feature', () => {
         ]) {
           const element = card.querySelector<HTMLElement>(selector);
           if (!element) continue;
+          // Small shelf cards hide their hook on purpose, including at xlarge.
+          if (getComputedStyle(element).display === 'none') continue;
           const rect = element.getBoundingClientRect();
           if (
             rect.left < box.left - 1 ||
@@ -1669,8 +1781,10 @@ test.describe('WonderBook explore feature', () => {
     expect(report.firstTop).toBeLessThan(report.tabbarTop);
 
     // The yellow Read mark stays inside the card and clear of the heart.
+    await shelf.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
     await searchFor(page, 'Blue Whale');
-    const readCard = shelf.locator('[data-article-card="blue-whale"]');
+    const readCard = home.locator('[data-article-card="blue-whale"]');
     await expect(readCard).toBeVisible();
     await readCard.scrollIntoViewIfNeeded();
     const stampFit = await readCard.evaluate((card) => {
@@ -1709,8 +1823,8 @@ test.describe('WonderBook explore feature', () => {
     // On phones My favorites is the shelf chip right after All instead.
     const ghostSelectors =
       testInfo.project.name === 'phone'
-        ? ['[data-surprise-me]', '.shelf-card__fav']
-        : ['.shelf__fav-filter', '[data-surprise-me]', '.shelf-card__fav'];
+        ? ['[data-surprise-me]']
+        : ['.shelf__fav-filter', '[data-surprise-me]'];
     for (const selector of ghostSelectors) {
       const control = shelf.locator(selector).first();
       await expect(control).toHaveClass(/\bwb-btn\b/);
@@ -1789,7 +1903,12 @@ test.describe('WonderBook explore feature', () => {
 
     // T-NEW5: story cards have no separate Read story link; the whole photo
     // card is one button, with the text block aligned to the bottom.
-    const firstCard = shelf.locator('[data-article-card]').first();
+    await openAllStories(page);
+    const shelfPage = page.locator('[data-shelf-page]');
+    const cardFav = shelfPage.locator('.shelf-card__fav').first();
+    await expect(cardFav).toHaveClass(/\bwb-btn\b/);
+    await expect(cardFav).toHaveClass(/\bwb-btn--ghost\b/);
+    const firstCard = shelfPage.locator('[data-article-card]').first();
     const cardBox = (await firstCard.boundingBox())!;
     await expect(firstCard.locator('[class$="__more"]')).toHaveCount(0);
     await expect(
@@ -1810,7 +1929,7 @@ test.describe('WonderBook explore feature', () => {
     if (testInfo.project.name === 'tablet') {
       const rowCards = await Promise.all(
         [0, 1].map(async (index) => {
-          const card = shelf.locator('[data-article-card]').nth(index);
+          const card = shelfPage.locator('[data-article-card]').nth(index);
           const box = (await card.boundingBox())!;
           const text = (await card.locator('.shelf-card__text').boundingBox())!;
           return {

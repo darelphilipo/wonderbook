@@ -4,6 +4,7 @@ import {
   reloadSettled,
   showAllCards,
   goToTrophies,
+  openAllStories,
 } from './helpers';
 
 /** T10a: siblings share one device and never see or change each other's things. */
@@ -97,6 +98,7 @@ test.beforeEach(async ({ page }) => {
 test('two kids never see or change what the other one saved', async ({ page }) => {
   const readId = (JSON.parse(OLD['wonderbook.read.v1']) as string[])[0];
   const stamp = page.locator(`[data-read-stamp="${readId}"]`);
+  await openAllStories(page);
   await showAllCards(page.locator('[data-explore-shelf]'));
   await expect(stamp).toHaveCount(1);
   const before = await storage(page);
@@ -128,6 +130,7 @@ test('two kids never see or change what the other one saved', async ({ page }) =
 
   await profiles(page, (api) => api.chooseProfile('p1'));
   await reloadSettled(page);
+  await openAllStories(page);
   await showAllCards(page.locator('[data-explore-shelf]'));
   await expect(stamp).toHaveCount(1);
   expect(await drawingCount(page)).toBe(savedData.notebookPages.length);

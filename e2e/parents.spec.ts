@@ -3162,7 +3162,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(dialog).toBeHidden();
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf).toBeVisible();
-    await showAllCards(shelf);
+    await openAllStories(page);
+    await showAllCards(page.locator('[data-shelf-page]'));
     await expect(page.locator('[data-read-stamp="blue-whale"]')).toHaveCount(1);
     await expect(
       page.locator('[data-favorite-toggle="blue-whale"]'),
@@ -3494,18 +3495,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         .replace('{total}', String(total));
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf).toBeVisible();
-    await showAllCards(shelf);
-
-    for (const id of readIds) {
-      await expect(
-        shelf.locator(
-          `[data-article-card="${id}"] [data-read-stamp="${id}"]`,
-        ),
-      ).toHaveCount(1);
-    }
-    await expect(
-      shelf.locator('[data-article-card="axolotl"] [data-read-stamp]'),
-    ).toHaveCount(0);
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-read-progress="all"]')).toHaveText(
       progressText(stats.stories.total, FULL_STORIES.length),
     );
@@ -3519,6 +3509,19 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         ),
       );
     }
+
+    await openAllStories(page);
+    await showAllCards(shelf);
+    for (const id of readIds) {
+      await expect(
+        shelf.locator(
+          `[data-article-card="${id}"] [data-read-stamp="${id}"]`,
+        ),
+      ).toHaveCount(1);
+    }
+    await expect(
+      shelf.locator('[data-article-card="axolotl"] [data-read-stamp]'),
+    ).toHaveCount(0);
 
     for (const id of favoriteIds) {
       const article = FULL_STORIES.find((item) => item.id === id)!;

@@ -234,6 +234,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* A full-width card stays at least 4:3 at Extra large text too. */
+  :root[data-text-size='xlarge']
+    .shelf__grid--big-small
+    > .shelf-card:not(:nth-child(5n + 1))
+    .shelf-card__open {
+    min-height: 75cqw;
+  }
+
   :root[data-text-size='large'] .shelf-page__ring {
     right: -65px;
     transform: scale(0.9);

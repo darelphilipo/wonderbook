@@ -42,14 +42,12 @@ test.describe('WonderBook explore feature: picks', () => {
     const shelf = page.locator('[data-explore-shelf]');
     const discovery = todaysDiscovery();
 
-    // A new kid sees the plain story grid, with no Picked for you row yet.
+    // A new kid sees no story grid or Picked for you row on the home part.
     await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
-    await expect(shelf.locator('[data-article-card]')).toHaveCount(
-      Math.min(24, FULL_STORIES.length),
-    );
-    await expect(shelf.locator('[data-show-more]')).toBeVisible();
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(0);
+    await expect(shelf.locator('[data-show-more]')).toHaveCount(0);
 
-    // Heart one story from the same shelf as Today's Discovery.
+    // Heart one story from the same shelf as Today's Discovery on All stories.
     const discoveryArticle = FULL_STORIES.find(
       (article) => article.id === discovery.id,
     )!;
@@ -59,9 +57,22 @@ test.describe('WonderBook explore feature: picks', () => {
         article.id !== discovery.id,
     )!;
     expect(heartStory).toBeTruthy();
-    await shelf
+    await openAllStories(page);
+    const allPage = page.locator('[data-shelf-page]');
+    const columnsOf = (scope: typeof shelf, selector: string) =>
+      scope.locator(selector).evaluate((node) => {
+        const value = getComputedStyle(node).gridTemplateColumns;
+        return value.split(' ').filter(Boolean).length;
+      });
+    if (testInfo.project.name === 'tablet') {
+      expect(await columnsOf(allPage, '.shelf__grid')).toBe(3);
+    }
+    await allPage
       .locator(`[data-favorite-toggle="${heartStory.id}"]`)
       .click();
+    await allPage.locator('[data-shelf-back]').click();
+    await expect(allPage).toHaveCount(0);
+    await expect(shelf).toBeVisible();
 
     const trail = shelf.locator('[data-picked-for-you]');
     await expect(trail).toBeVisible();
@@ -87,13 +98,7 @@ test.describe('WonderBook explore feature: picks', () => {
     }
 
     if (testInfo.project.name === 'tablet') {
-      const columnsOf = (selector: string) =>
-        shelf.locator(selector).evaluate((node) => {
-          const value = getComputedStyle(node).gridTemplateColumns;
-          return value.split(' ').filter(Boolean).length;
-        });
-      expect(await columnsOf('.shelf__grid')).toBe(3);
-      expect(await columnsOf('.shelf-trail__list')).toBe(3);
+      expect(await columnsOf(shelf, '.shelf-trail__list')).toBe(3);
     }
   });
 
