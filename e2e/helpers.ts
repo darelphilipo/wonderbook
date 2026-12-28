@@ -302,6 +302,17 @@ export function parentsButton(page: Page): Locator {
   return page.locator('[data-parents-trigger]');
 }
 
+/** Open the All stories page from Explore home and wait for its first card. */
+export async function openAllStories(page: Page): Promise<void> {
+  await page
+    .locator('[data-explore-shelf] .shelf-cat[data-category="all"]')
+    .click();
+  await expect(page.locator('[data-shelf-page]')).toBeVisible();
+  await expect(
+    page.locator('[data-shelf-page] [data-article-card]').first(),
+  ).toBeVisible();
+}
+
 /** Open one shelf page on Explore, or `all`, from the home part. */
 export async function pickShelf(page: Page, shelf: string): Promise<void> {
   const back = page.locator('[data-shelf-back]');

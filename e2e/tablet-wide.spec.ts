@@ -93,8 +93,14 @@ test.describe('WonderBook wide tablet layout', () => {
     // No dead space: Explore uses at least 85% of the screen width and the page
     // never scrolls sideways.
     expect(contentBox.width / WIDE.width).toBeGreaterThanOrEqual(0.85);
+    // The sheet itself is edge-to-edge, while the controls inside it keep
+    // clear of the right safe area.
     const shelfBox = (await page.locator('[data-explore-shelf]').boundingBox())!;
-    expect(shelfBox.x + shelfBox.width).toBeLessThanOrEqual(WIDE.width - 16);
+    expect(shelfBox.x + shelfBox.width).toBeLessThanOrEqual(WIDE.width);
+    const shelfRow = (await page
+      .locator('[data-explore-shelf] .shelf__search-row')
+      .boundingBox())!;
+    expect(shelfRow.x + shelfRow.width).toBeLessThanOrEqual(WIDE.width - 16);
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       width: window.innerWidth,

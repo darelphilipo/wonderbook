@@ -1,6 +1,12 @@
 /* Make a fact card from a story. */
 import { expect, test } from '@playwright/test';
-import { FULL_STORIES, copy, reloadSettled, seedKidMode } from './helpers';
+import {
+  FULL_STORIES,
+  copy,
+  openAllStories,
+  reloadSettled,
+  seedKidMode,
+} from './helpers';
 
 test.describe('WonderBook explore feature: fact card', () => {
   test.beforeEach(async ({ page }) => {
@@ -11,6 +17,7 @@ test.describe('WonderBook explore feature: fact card', () => {
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const story = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
@@ -157,6 +164,7 @@ test.describe('WonderBook explore feature: fact card', () => {
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const story = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
@@ -239,6 +247,7 @@ test.describe('WonderBook explore feature: fact card', () => {
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const story = FULL_STORIES.find(
       (article) => article.id === 'pyramids-of-giza',
@@ -287,6 +296,7 @@ test.describe('WonderBook explore feature: fact card', () => {
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const story = FULL_STORIES.find(
       (article) => article.id === 'saturn-rings',

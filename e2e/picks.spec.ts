@@ -20,7 +20,14 @@ import {
   trailReasonText,
 } from '../src/content/recommend';
 import { format } from '../src/i18n';
-import { FULL_STORIES, copy, seedKidMode, showAllCards, seedSeenBadges } from './helpers';
+import {
+  FULL_STORIES,
+  copy,
+  openAllStories,
+  seedKidMode,
+  showAllCards,
+  seedSeenBadges,
+} from './helpers';
 
 test.describe('WonderBook explore feature: picks', () => {
   test.beforeEach(async ({ page }) => {
@@ -1263,6 +1270,7 @@ test.describe('Wonder Trail in the app', () => {
   }) => {
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
@@ -1285,6 +1293,10 @@ test.describe('Wonder Trail in the app', () => {
     }
     await page.goBack();
     await expect(reader).toBeHidden();
+    // One more Back leaves the All stories page for the Explore home part.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(shelf).toBeVisible();
 
     // Surprise Me comes from the Wonder Trail engine and shows its pick reason.
     await shelf.locator('[data-surprise-me]').click();
@@ -1331,6 +1343,7 @@ test.describe('Wonder Trail in the app', () => {
       );
     });
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1351,6 +1364,9 @@ test.describe('Wonder Trail in the app', () => {
     );
     await page.goBack();
     await expect(reader).toBeHidden();
+    // One more Back leaves the All stories page for Explore home.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
@@ -1365,6 +1381,7 @@ test.describe('Wonder Trail in the app', () => {
       );
     });
     await page.goto('/');
+    await openAllStories(page);
     await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator('[data-article-open="easter-island-moai"]').first().click();
     const reader = page.getByRole('dialog', {
