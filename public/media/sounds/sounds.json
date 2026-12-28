@@ -398,15 +398,14 @@
     },
     {
       "id": "train",
-      "name": "Train",
+      "name": "Steam Train",
       "shelf": "machines",
-      "photo": "media/articles/maglev-trains.webp",
-      "photoAlt": "A white maglev train with blue and orange stripes glides along a raised track near an airport.",
+      "photo": "media/sounds/train.webp",
+      "photoAlt": "A black steam train pulls red cars across a bridge over a river, with a tall cloud of smoke above it.",
       "audio": "media/sounds/train.ogg",
       "durationSec": 7.01,
       "fact": "A steam train uses hot steam to push the wheels and pull heavy cars.",
       "factSource": "https://en.wikipedia.org/wiki/Steam_locomotive",
-      "story": "maglev-trains",
       "credit": {
         "title": "WWS Steamlocomotive.ogg",
         "author": "Work With Sounds / Konrad Gutkowski",

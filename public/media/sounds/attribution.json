@@ -379,6 +379,18 @@
     "notes": "Steam locomotive Anna No. 6 recorded by Konrad Gutkowski for Work With Sounds, CC BY 4.0. Trimmed to 7.00 s, mono Opus, -16 LUFS, 29 KB."
   },
   {
+    "id": "train",
+    "kind": "photo",
+    "file": "public/media/sounds/train.webp",
+    "title": "JA1271 crossing the Otaki River.jpg",
+    "author": "Karora",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JA1271_crossing_the_Otaki_River.jpg",
+    "notes": "NZR JA class 1271 steam locomotive crossing the Otaki River, New Zealand. Cropped to 800x533 WebP, EXIF stripped."
+  },
+  {
     "id": "wind-turbine",
     "kind": "audio",
     "file": "public/media/sounds/wind-turbine.ogg",

@@ -1,18 +1,18 @@
-# WonderBook Last Run Digest — Run #549
-- **Timestamp (UTC):** 2026-12-28T21:24:40.526Z
-- **Outcome:** `main` | **Duration:** 385s | **Exit:** 0
+# WonderBook Last Run Digest — Run #550
+- **Timestamp (UTC):** 2026-12-28T21:50:39.635Z
+- **Outcome:** `main` | **Duration:** 185s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 161 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-D .autopilot/regression-failures.md
+M .autopilot/DONE_ARCHIVE.md
  M .autopilot/state.json
- M e2e/discovery.spec.ts
- M e2e/explore.spec.ts
- M e2e/picks.spec.ts
- M e2e/progress.spec.ts
- M e2e/shelf-page.spec.ts
- M e2e/themes.spec.ts
- M src/components/ShelfTiles.tsx
+ M CONTEXT.md
+ M README.md
+ M TASKS.md
+ M e2e/sound-lab.spec.ts
+ M public/media/sounds/attribution.json
+ M public/media/sounds/sounds.json
+?? public/media/sounds/train.webp
 ```

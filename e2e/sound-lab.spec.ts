@@ -4,6 +4,7 @@ import {
   copy,
   seedKidMode,
   soundButton,
+  tapInView,
 } from './helpers';
 import { format } from '../src/i18n';
 import {
@@ -373,6 +374,82 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     ).toHaveCount(0);
     await expect(page.locator('[data-sound-wave]')).toHaveCount(0);
     expect((await labAudio(page)).plays.length).toBe(playsBeforeReturn);
+  });
+
+  test('plays the Steam Train clip and photo in Sound Lab and Guess the Sound', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await installAudioProbe(page);
+    const train = SOUNDS.find((sound) => sound.id === 'train')!;
+    expect(train.name).toBe('Steam Train');
+    expect(train.story).toBeUndefined();
+    const subset = ['train', 'rocket', 'wind-turbine'].map(
+      (id) => SOUNDS.find((sound) => sound.id === id)!,
+    );
+    await page.route('**/media/sounds/sounds.json', (route) =>
+      route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({ sounds: subset }),
+      }),
+    );
+    await page.addInitScript(() => {
+      Math.random = () => 0.999999;
+    });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+
+    const tile = page.locator('[data-sound-tile="train"]');
+    await expect(tile).toContainText('Steam Train');
+    await expect(tile.locator('img')).toHaveAttribute(
+      'src',
+      /media\/sounds\/train\.webp$/,
+    );
+    await expect(tile.locator('img')).toHaveAttribute('alt', train.photoAlt);
+    await expect
+      .poll(() =>
+        tile.locator('img').evaluate((image) => {
+          const img = image as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      )
+      .toBe(true);
+    await tapInView(tile);
+    await expect
+      .poll(async () =>
+        (await labAudio(page)).plays.some(
+          (src) => soundIdFromSrc(src) === 'train',
+        ),
+      )
+      .toBe(true);
+    await tapInView(tile);
+
+    const playsBeforeGame = (await labAudio(page)).plays.length;
+    await tapInView(page.locator('[data-sound-game-open]'));
+    const game = page.locator('[data-guess-sound]');
+    await expect(game).toBeVisible();
+    await expect
+      .poll(async () => {
+        const plays = (await labAudio(page)).plays;
+        return (
+          plays.length > playsBeforeGame &&
+          soundIdFromSrc(plays[plays.length - 1]) === 'train'
+        );
+      })
+      .toBe(true);
+    const choice = page.locator('[data-guess-choice="train"]');
+    await expect(choice.locator('img')).toHaveAttribute(
+      'src',
+      /media\/sounds\/train\.webp$/,
+    );
+    await expect(choice.locator('img')).toHaveAttribute('alt', train.photoAlt);
+    await tapInView(choice);
+    await expect(game).toHaveAttribute('data-guess-solved', 'true');
+    await expect(page.locator('[data-guess-correct]')).toContainText(
+      'Steam Train',
+    );
   });
 
   test('adds shelf groups after habitats from the sound data route', async ({
