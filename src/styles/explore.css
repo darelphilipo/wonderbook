@@ -3,9 +3,145 @@
 /* ---------- Explore shelf: search, jewel categories, story cards ---------- */
 
 .shelf {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 26px calc(16px + var(--wb-safe-right))
+    calc(24px + var(--wb-safe-bottom)) calc(16px + var(--wb-safe-left));
+  background: var(--surface-card);
+}
+
+/* T-NEW6: Explore is edge to edge, with Today's Discovery photo under the
+   old header and the white shelf sheet sliding 32px up over the photo. */
+.content.content--explore {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panel[data-tab='explore'] {
+  gap: 0;
+}
+
+.discovery-hero + .shelf {
+  margin-top: -32px;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+}
+
+.discovery-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 432px;
+  overflow: hidden;
+  background: var(--brand-lip);
+}
+
+.discovery-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* Dark enough behind every text box (including Extra large) to keep white
+   and yellow type at 4.5:1 or more over even the lightest photo. */
+.discovery-hero__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(8, 16, 36, 0.96) 0%,
+    rgba(8, 16, 36, 0.94) 58%,
+    rgba(8, 16, 36, 0.82) 80%,
+    rgba(8, 16, 36, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.discovery-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 120px calc(20px + var(--wb-safe-right)) 52px
+    calc(20px + var(--wb-safe-left));
+  pointer-events: none;
+}
+
+.discovery-hero__eyebrow {
+  margin: 0;
+  color: var(--accent-gold);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: pretty;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.discovery-hero__title {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.discovery-hero__hook {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: pretty;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.discovery-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  pointer-events: auto;
+}
+
+.discovery-hero__cta {
+  gap: 10px;
+  min-height: calc(var(--tap) + 4px);
+  padding: 0 26px;
+  font-size: var(--text-base);
+  white-space: nowrap;
+}
+
+.discovery-hero__cta svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.discovery-hero .discovery-hero__fav {
+  position: static;
+  flex: none;
 }
 
 .shelf__search {
@@ -905,10 +1041,35 @@
 /* ---------- Tablet: Explore shelf grid ---------- */
 
 @media (min-width: 900px) {
-  /* Explore shelf: five category tiles in one row, two story cards per row. */
   .shelf {
     gap: 16px;
+    padding-right: calc(36px + var(--wb-safe-right));
+    padding-left: calc(36px + var(--wb-safe-left));
   }
+
+  /* T-NEW6 tablet placeholder: same photo and sheet, at most 300px high so
+     shelves still show at 1200x640. T-NEW11 gives tablets their own layout. */
+  .discovery-hero {
+    min-height: 300px;
+  }
+
+  .discovery-hero__content {
+    gap: 8px;
+    padding-top: 44px;
+    padding-right: calc(36px + var(--wb-safe-right));
+    padding-bottom: 52px;
+    padding-left: calc(36px + var(--wb-safe-left));
+  }
+
+  .discovery-hero__eyebrow {
+    font-size: var(--text-sm);
+  }
+
+  .discovery-hero__hook {
+    font-size: var(--text-base);
+  }
+
+  /* Explore shelf: five category tiles in one row, two story cards per row. */
 
   .shelf__cats {
     display: grid;

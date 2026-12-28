@@ -8,8 +8,8 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards.
-- **Still old:** top header, Today's Discovery, shelf chips, story page, quiz, My Trophies, other tabs, Parents' Corner.
+- **Moved so far:** colors, clock icons, title font, buttons, bottom bar and side bar, story cards, Today's Discovery photo.
+- **Still old:** top header, shelf chips, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `StoryTools`, `StoryFacts`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.

@@ -891,7 +891,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     }
   });
 
-  test('Explore stories start on the first phone screen at 390 and 360 (T-POLISH17)', async ({
+  test('Explore Discovery and controls start on the first phone screen at 390 and 360 (T-NEW6)', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
@@ -970,6 +970,10 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         const photoBox = boxOf(photo);
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
+          hero: rect('[data-discovery-hero]'),
+          sheet: rect('[data-explore-shelf]'),
+          cta: rect('.discovery-hero__cta'),
+          searchRow: rect('.shelf__search-row'),
           card: boxOf(card),
           photo: photoBox,
           title: boxOf(title),
@@ -1018,18 +1022,28 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       return view;
     };
 
-    // 390x844: the whole first story card clears the bottom bar.
+    // 390x844: Today's Discovery shows Read story and the search row above
+    // the bottom bar on the white sheet.
     await page.setViewportSize({ width: 390, height: 844 });
     await waitFrames();
     const regular = await expectHeaderFits();
     expect(regular.resultsHidden).toBe(true);
+    expect(regular.hero).not.toBeNull();
+    expect(regular.sheet).not.toBeNull();
+    expect(regular.cta).not.toBeNull();
+    expect(regular.searchRow).not.toBeNull();
     expect(regular.card).not.toBeNull();
     expect(regular.tabbar).not.toBeNull();
-    expect(regular.card!.bottom).toBeLessThanOrEqual(
-      regular.tabbar!.top + 0.5,
+    expect(regular.hero!.width).toBeCloseTo(390, 0);
+    expect(regular.sheet!.top).toBeCloseTo(
+      regular.hero!.bottom - 32,
+      0,
     );
-    // T-NEW5: the real photo fills the card, the card is at least 4:3, and
-    // the first card still fits above the bottom bar at 390.
+    expect(regular.cta!.bottom).toBeLessThanOrEqual(regular.tabbar!.top);
+    expect(regular.searchRow!.bottom).toBeLessThanOrEqual(
+      regular.tabbar!.top,
+    );
+    // T-NEW5: the real photo still fills the shelf card and keeps 4:3.
     expect(regular.photoRatio).toBeLessThanOrEqual(4 / 3 + 0.02);
     expect(Math.abs(regular.photo!.width - regular.card!.width)).toBeLessThanOrEqual(1);
     expect(Math.abs(regular.photo!.height - regular.card!.height)).toBeLessThanOrEqual(1);
@@ -1054,16 +1068,20 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(regular.fadeLeft).toBe('false');
     expect(regular.fadeRight).toBe('true');
 
-    // 360x740: the first card photo and title clear the bottom bar, the
-    // search hint shows in full, and the WonderBook name is not cut off.
+    // 360x740: Read story and the search row still clear the bottom bar,
+    // the search hint shows in full, and the WonderBook name is not cut off.
     await page.setViewportSize({ width: 360, height: 740 });
     await waitFrames();
     const narrow = await expectHeaderFits();
+    expect(narrow.hero).not.toBeNull();
+    expect(narrow.cta).not.toBeNull();
+    expect(narrow.searchRow).not.toBeNull();
     expect(narrow.photo).not.toBeNull();
     expect(narrow.title).not.toBeNull();
     expect(narrow.tabbar).not.toBeNull();
-    expect(narrow.photo!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top + 0.5);
-    expect(narrow.title!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top + 0.5);
+    expect(narrow.hero!.width).toBeCloseTo(360, 0);
+    expect(narrow.cta!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top);
+    expect(narrow.searchRow!.bottom).toBeLessThanOrEqual(narrow.tabbar!.top);
     expect(narrow.inputContentWidth).toBeGreaterThan(0);
     expect(narrow.placeholderWidth).toBeLessThanOrEqual(
       narrow.inputContentWidth + 0.5,
@@ -1393,7 +1411,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     }
 
     // Read story is 16px with a 22px icon on phone and tablet.
-    const heroCta = await styles('.hero-card__cta');
+    const heroCta = await styles('.discovery-hero__cta');
     expect(heroCta.fontSize).toBe(16);
     expect(heroCta.svgWidth).toBe(22);
 
@@ -2227,7 +2245,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
 
     const heroStyles = await page
-      .locator('.hero-card__cta')
+      .locator('.discovery-hero__cta')
       .evaluateAll((nodes) =>
         nodes.map((node) => {
           const style = getComputedStyle(node);

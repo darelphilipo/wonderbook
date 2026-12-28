@@ -1,59 +1,89 @@
 import { ArrowRight } from '@phosphor-icons/react';
+import { photoFocusStyle } from '../content/articleText';
 import type { DiscoveryPick } from '../content/explore';
 import { copy } from '../i18n';
+import { FavoriteButton } from './FavoriteButton';
 
 type DiscoveryHeroProps = {
   /** Today's Discovery pick, with its own photo, title and hook. */
   discovery: DiscoveryPick;
   /** Opens the full story reader; also used by the photo, title and hook. */
   onOpen: () => void;
+  /** T-NEW6: Today's Discovery heart shares Explore's saved stories. */
+  saved: boolean;
+  onToggleFavorite: () => void;
 };
 
 /**
- * T-ARCH9: the Today's Discovery hero card, moved out of App with the same
- * copy, markup, data hooks and tap targets.
+ * T-NEW6: Today's Discovery becomes a big edge-to-edge photo under the old
+ * header, with the white Explore sheet sliding up over its bottom edge.
  */
-export function DiscoveryHero({ discovery, onOpen }: DiscoveryHeroProps) {
+export function DiscoveryHero({
+  discovery,
+  onOpen,
+  saved,
+  onToggleFavorite,
+}: DiscoveryHeroProps) {
   return (
     <section
-      className="hero-card"
+      className="discovery-hero"
       data-discovery-hero
       aria-labelledby="discovery-title"
     >
       <img
-        className="hero-card__photo wb-hero-frame"
+        className="discovery-hero__photo"
         src={discovery.photoSrc}
+        srcSet={`${discovery.photoThumbSrc} 400w, ${discovery.photoSrc} 800w`}
+        sizes="(min-width: 900px) 876px, 100vw"
         alt={discovery.photoAlt}
         width="800"
         height="800"
         loading="eager"
         decoding="async"
+        style={photoFocusStyle(discovery)}
         data-discovery-photo
         onClick={onOpen}
       />
-      <div className="hero-card__body">
-        <p className="hero-card__eyebrow">{copy.discovery.eyebrow}</p>
+      <div className="discovery-hero__fade" aria-hidden="true" />
+      <div className="discovery-hero__content">
+        <p className="discovery-hero__eyebrow" onClick={onOpen}>
+          {copy.discovery.eyebrow}
+        </p>
         <h2
-          className="hero-card__title"
+          className="discovery-hero__title"
           id="discovery-title"
           data-discovery-title
           onClick={onOpen}
         >
           {discovery.title}
         </h2>
-        <p className="hero-card__hook" data-discovery-hook onClick={onOpen}>
-          {discovery.hook}
-        </p>
-        <button
-          type="button"
-          className="wb-btn wb-btn--gold hero-card__cta"
-          data-discovery-trigger
-          aria-haspopup="dialog"
+        <p
+          className="discovery-hero__hook"
+          data-discovery-hook
           onClick={onOpen}
         >
-          {copy.discovery.cta}
-          <ArrowRight weight="bold" aria-hidden="true" />
-        </button>
+          {discovery.hook}
+        </p>
+        <div className="discovery-hero__actions">
+          <button
+            type="button"
+            className="wb-btn wb-btn--gold discovery-hero__cta"
+            data-discovery-trigger
+            aria-haspopup="dialog"
+            onClick={onOpen}
+          >
+            {copy.discovery.cta}
+            <ArrowRight weight="bold" aria-hidden="true" />
+          </button>
+          <FavoriteButton
+            articleId={discovery.id}
+            title={discovery.title}
+            saved={saved}
+            dataName="data-discovery-favorite"
+            className="discovery-hero__fav"
+            onToggle={onToggleFavorite}
+          />
+        </div>
       </div>
     </section>
   );

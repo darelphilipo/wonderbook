@@ -347,3 +347,4 @@
 - [x] **T-SFX1a:** Copied 15 new sfx, added 3-tap rotation, tab/right/star/badge/level-up sounds, win stop rules and credits copy; build and tests pass.
 - [x] **T-SFX1b:** Added `back` on Back/close, `space-open`/`planet` in Solar System with stop-on-close/mute/planet, quiet reading/Sound Lab rules and sound.spec tests; build, typecheck and tests pass.
 - [x] **T-PREP5a:** Split `MyTrophies.tsx` into `TrophyLooks` and `TrophyBadges` with plain props; build, typecheck, named tests on both viewports and affected-tests pass.
+- [x] **T-PREP5b:** Moved Days Old and My stamps styles into `days-old.css` and `stamps.css` unchanged, imported after `trophies.css`; build, typecheck, named and affected tests pass.

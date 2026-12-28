@@ -10,7 +10,6 @@ import {
 import { AppHeader } from './components/AppHeader';
 import { BadgeCelebration } from './components/BadgeCelebration';
 import { crashIfRequested, ErrorBoundary } from './components/ErrorBoundary';
-import { DiscoveryHero } from './components/DiscoveryHero';
 import {
   celebrationKey,
   mergeCelebrations,
@@ -135,8 +134,6 @@ export default function App() {
   const [readersOpen, setReadersOpen] = useState(false);
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
-  // T-POLISH16b: Today's Discovery hides while the kid types a search.
-  const [exploreSearching, setExploreSearching] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
   const [notebookDrawing, setNotebookDrawing] = useState(false);
@@ -617,7 +614,11 @@ export default function App() {
         onOpenParents={openParents}
       />
 
-      <main id="main" className="content" tabIndex={-1}>
+      <main
+        id="main"
+        className={tabId === 'explore' ? 'content content--explore' : 'content'}
+        tabIndex={-1}
+      >
         {currentCelebration && (
           <BadgeCelebration
             celebration={currentCelebration}
@@ -635,10 +636,6 @@ export default function App() {
             <h1 className="sr-only" id={`tab-title-${tabId}`}>
               {tab.title}
             </h1>
-          )}
-
-          {tabId === 'explore' && !exploreSearching && (
-            <DiscoveryHero discovery={discovery} onOpen={openDiscovery} />
           )}
 
           {tabId !== 'explore' && tabId !== 'notebook' && (
@@ -663,8 +660,9 @@ export default function App() {
               requestedArticleId={discoveryRequest}
               onRequestHandled={clearDiscoveryRequest}
               discoveryId={discovery.id}
+              discovery={discovery}
+              onOpenDiscovery={openDiscovery}
               storyCloseRequest={storyCloseRequest}
-              onSearchActiveChange={setExploreSearching}
             />
           ) : tabId === 'notebook' ? (
             <ErrorBoundary variant="part">

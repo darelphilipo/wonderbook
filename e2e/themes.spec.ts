@@ -1,6 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
-import { articlePhotoFile } from '../src/content/explore';
+import {
+  DISCOVERY_ROTATION,
+  articlePhotoFile,
+  articlePhotoSrc,
+  todaysDiscovery,
+} from '../src/content/explore';
 import { THEMES } from '../src/content/themes';
 import {
   FULL_STORIES,
@@ -63,6 +68,16 @@ type ContrastFailure = {
 
 const MIN_NORMAL_RATIO = 4.5;
 const MIN_LARGE_RATIO = 3;
+
+/** Three very light and three very dark real photos used for contrast checks. */
+const LIGHT_DARK_PHOTO_IDS = [
+  'bones-and-skeleton',
+  'batteries',
+  'printing-press',
+  'black-holes',
+  'jupiter-red-spot',
+  'voyager-1',
+];
 
 async function collectTextTargets(
   page: Page,
@@ -598,14 +613,7 @@ test.describe('WonderBook themes (T10b)', () => {
       page,
     }) => {
       // Three very light photos and three very dark photos, all real cards.
-      const photoIds = [
-        'bones-and-skeleton',
-        'batteries',
-        'printing-press',
-        'black-holes',
-        'jupiter-red-spot',
-        'voyager-1',
-      ];
+      const photoIds = LIGHT_DARK_PHOTO_IDS;
       const stories = photoIds.map((id) => {
         const story = FULL_STORIES.find((article) => article.id === id);
         expect(story, id).toBeTruthy();
@@ -671,6 +679,103 @@ test.describe('WonderBook themes (T10b)', () => {
         expect(
           failures,
           `${theme} card ${article.id} low contrast text:\n${failures
+            .map(
+              (failure) =>
+                `- "${failure.text}" ${failure.label} color ${failure.color} on ${failure.background} = ${failure.ratio}:1 (needs ${failure.required}:1)`,
+            )
+            .join('\n')}`,
+        ).toEqual([]);
+      }
+    });
+  }
+
+  for (const look of ['day', 'space'] as const) {
+    test(`${look === 'day' ? 'Day' : 'Space'} Discovery hero keeps real-pixel contrast on 6 light and dark photos`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      const stories = LIGHT_DARK_PHOTO_IDS.map((id) => {
+        const story = FULL_STORIES.find((article) => article.id === id);
+        expect(story, id).toBeTruthy();
+        return story!;
+      });
+      const lumas = await Promise.all(
+        stories.map(async (article) => {
+          const thumb = articlePhotoFile(article).replace(
+            /\.webp$/i,
+            '-thumb.webp',
+          );
+          const stats = await sharp(`public/media/articles/${thumb}`).stats();
+          return (
+            0.2126 * stats.channels[0].mean +
+            0.7152 * stats.channels[1].mean +
+            0.0722 * stats.channels[2].mean
+          );
+        }),
+      );
+      expect(lumas.filter((luma) => luma > 180)).toHaveLength(3);
+      expect(lumas.filter((luma) => luma < 60)).toHaveLength(3);
+
+      await seedSeenBadges(page);
+      const theme = look === 'day' ? 'Day' : 'Space';
+      for (const article of stories) {
+        let pickDate: Date | null = null;
+        for (let day = 0; day < DISCOVERY_ROTATION.length; day += 1) {
+          const date = new Date(2026, 0, 1 + day, 12);
+          if (todaysDiscovery(date).id === article.id) {
+            pickDate = date;
+            break;
+          }
+        }
+        expect(pickDate, article.id).not.toBeNull();
+        await page.clock.setFixedTime(pickDate!.getTime());
+        await page.goto('/');
+        if (look === 'space') {
+          await page.evaluate(() =>
+            document.documentElement.setAttribute('data-theme', 'space'),
+          );
+          await expect(page.locator('html')).toHaveAttribute(
+            'data-theme',
+            'space',
+          );
+        } else {
+          await expect(page.locator('html')).not.toHaveAttribute(
+            'data-theme',
+            /.*/,
+          );
+        }
+
+        const hero = page.locator('[data-discovery-hero]');
+        await expect(hero).toBeVisible();
+        await expect(hero.locator('[data-discovery-title]')).toHaveText(
+          article.title,
+        );
+        await expect(hero.locator('[data-discovery-hook]')).toHaveText(
+          article.hook,
+        );
+        const photo = hero.locator('[data-discovery-photo]');
+        await expect(photo).toHaveAttribute('src', articlePhotoSrc(article));
+        await expect
+          .poll(() =>
+            photo.evaluate((node) => {
+              const img = node as HTMLImageElement;
+              return img.complete && img.naturalWidth > 0;
+            }),
+          )
+          .toBe(true);
+
+        const { checked, failures } = await checkVisibleTextContrast(
+          page,
+          `${theme} Discovery hero ${article.id}`,
+          '[data-discovery-hero]',
+        );
+        expect(
+          checked,
+          `${theme} Discovery hero ${article.id} checked too few text boxes`,
+        ).toBeGreaterThanOrEqual(3);
+        expect(
+          failures,
+          `${theme} Discovery hero ${article.id} low contrast text:\n${failures
             .map(
               (failure) =>
                 `- "${failure.text}" ${failure.label} color ${failure.color} on ${failure.background} = ${failure.ratio}:1 (needs ${failure.required}:1)`,

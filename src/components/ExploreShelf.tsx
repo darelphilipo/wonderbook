@@ -10,6 +10,7 @@ import {
 import { ArrowRight, Planet } from '@phosphor-icons/react';
 import {
   STARTER_ARTICLES,
+  type DiscoveryPick,
   loadFavorites,
   loadReadIds,
   loadScholarReadIds,
@@ -37,6 +38,7 @@ import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useExploreList } from '../hooks/useExploreList';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
+import { DiscoveryHero } from './DiscoveryHero';
 import { ExploreControls } from './ExploreControls';
 import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
@@ -77,13 +79,11 @@ type ExploreShelfProps = {
   requestedArticleId: string | null;
   onRequestHandled: () => void;
   discoveryId: string;
+  /** T-NEW6: Today's Discovery photo lives in Explore so the heart shares favorites. */
+  discovery: DiscoveryPick;
+  onOpenDiscovery: () => void;
   /** Bumped when the kid taps a tab while a story is open (T-FIX20). */
   storyCloseRequest?: number;
-  /**
-   * T-POLISH16b: tells App to tuck Today's Discovery away while the kid is
-   * typing in search, so results start right under the search box.
-   */
-  onSearchActiveChange?: (active: boolean) => void;
 };
 
 export function ExploreShelf({
@@ -96,8 +96,9 @@ export function ExploreShelf({
   requestedArticleId,
   onRequestHandled,
   discoveryId,
+  discovery,
+  onOpenDiscovery,
   storyCloseRequest = 0,
-  onSearchActiveChange,
 }: ExploreShelfProps) {
   const isPhone = usePhoneLayout();
   // T-FIX49: come back from another tab on the same shelf, My favorites
@@ -254,20 +255,6 @@ export function ExploreShelf({
 
   const hasFilter =
     query.trim().length > 0 || category !== 'all' || favoritesOnly;
-
-  // T-POLISH16b: while the search box has text, Today's Discovery steps
-  // aside so results start right under the search box.
-  const searching = searchQueryOn;
-  useEffect(() => {
-    onSearchActiveChange?.(searching);
-  }, [searching, onSearchActiveChange]);
-
-  useEffect(
-    () => () => {
-      onSearchActiveChange?.(false);
-    },
-    [onSearchActiveChange],
-  );
 
   const activeArticle = STARTER_ARTICLES.find(
     (article) => article.id === openArticleId,
@@ -453,7 +440,16 @@ export function ExploreShelf({
   };
 
   return (
-    <div className="shelf" data-explore-shelf>
+    <>
+      {!searchQueryOn && (
+        <DiscoveryHero
+          discovery={discovery}
+          onOpen={onOpenDiscovery}
+          saved={favorites.includes(discovery.id)}
+          onToggleFavorite={() => toggleFavorite(discovery.id)}
+        />
+      )}
+      <div className="shelf" data-explore-shelf>
       <ExploreControls
         isPhone={isPhone}
         searchRef={searchRef}
@@ -491,7 +487,7 @@ export function ExploreShelf({
           above the count so the result count joins directly to the grid. */}
       {category === 'space' &&
         !favoritesOnly &&
-        !searching &&
+        !searchQueryOn &&
         total > 0 && (
           <section
             className="orrery-entry"
@@ -616,6 +612,7 @@ export function ExploreShelf({
           </Suspense>
         </ErrorBoundary>
       )}
-    </div>
+      </div>
+    </>
   );
 }

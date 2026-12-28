@@ -5,7 +5,7 @@
 import type { StoryBody, StoryIndexEntry } from './explore';
 
 export function photoFocusStyle(
-  article: StoryIndexEntry,
+  article: Pick<StoryIndexEntry, 'photoFocus'>,
 ): { objectPosition: string } | undefined {
   return article.photoFocus
     ? { objectPosition: article.photoFocus }

@@ -8,6 +8,8 @@ type FavoriteButtonProps = {
   saved: boolean;
   /** The data attribute name used by the card that owns this heart. */
   dataName: string;
+  /** Optional modifier for the same shared heart in another spot. */
+  className?: string;
   onToggle: () => void;
 };
 
@@ -21,13 +23,14 @@ export function FavoriteButton({
   title,
   saved,
   dataName,
+  className,
   onToggle,
 }: FavoriteButtonProps) {
   const [popping, setPopping] = useState(false);
   return (
     <button
       type="button"
-      className={`wb-btn wb-btn--ghost shelf-card__fav${popping ? ' shelf-card__fav--pop' : ''}`}
+      className={`wb-btn wb-btn--ghost shelf-card__fav${className ? ` ${className}` : ''}${popping ? ' shelf-card__fav--pop' : ''}`}
       {...{ [dataName]: articleId }}
       aria-pressed={saved}
       aria-label={

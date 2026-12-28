@@ -110,9 +110,9 @@ test.describe('WonderBook explore feature', () => {
     await seedKidMode(page);
   });
 
-  test('leads Explore with a framed real-photo discovery and no parent marketing', async ({
+  test('Discovery leads Explore as an edge-to-edge photo with a white sheet and no parent marketing', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const discovery = todaysDiscovery();
     await page.goto('/');
 
@@ -126,22 +126,52 @@ test.describe('WonderBook explore feature', () => {
       const style = getComputedStyle(img);
       return {
         loaded: img.complete && img.naturalWidth > 0,
-        radius: style.borderRadius,
+        radius: style.borderTopLeftRadius,
+        fit: style.objectFit,
+        loading: img.loading,
+        position: style.objectPosition,
       };
     });
     expect(photoInfo.loaded).toBe(true);
-    expect(photoInfo.radius).toBe('50%');
+    expect(photoInfo.radius).toBe('0px');
+    expect(photoInfo.fit).toBe('cover');
+    expect(photoInfo.loading).toBe('eager');
+    expect(photoInfo.position).toBe(discovery.photoFocus ?? '50% 50%');
+    await expect(photo).toHaveAttribute(
+      'srcset',
+      new RegExp(`${discovery.photoThumbSrc.replace(/^\.\//, '.*')} 400w`),
+    );
+    await expect(photo).toHaveAttribute(
+      'srcset',
+      new RegExp(`${discovery.photoSrc.replace(/^\.\//, '.*')} 800w`),
+    );
+
+    const heroBox = (await hero.boundingBox())!;
+    const photoBox = (await photo.boundingBox())!;
+    expect(photoBox.x).toBeCloseTo(heroBox.x, 0);
+    expect(photoBox.y).toBeCloseTo(heroBox.y, 0);
+    expect(photoBox.width).toBeCloseTo(heroBox.width, 0);
+    expect(photoBox.height).toBeCloseTo(heroBox.height, 0);
+    if (testInfo.project.name === 'phone') {
+      expect(heroBox.x).toBeLessThanOrEqual(1);
+      expect(heroBox.width).toBeGreaterThanOrEqual(
+        (page.viewportSize()?.width ?? 0) - 1,
+      );
+    }
 
     await expect(
       hero.getByRole('button', { name: copy.discovery.cta }),
     ).toBeVisible();
+    const heart = hero.locator('[data-discovery-favorite]');
+    await expect(heart).toBeVisible();
+    const heartBox = (await heart.boundingBox())!;
+    expect(Math.round(heartBox.width)).toBe(56);
+    expect(Math.round(heartBox.height)).toBe(56);
 
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
     await expect(nav.locator('.wb-medallion')).toHaveCount(
       VISIBLE_TAB_IDS.length,
     );
-    await expect(page.locator('.wb-hero-frame')).toBeVisible();
-
     for (const phrase of [
       '100% offline',
       'Offline field guide',
@@ -208,17 +238,23 @@ test.describe('WonderBook explore feature', () => {
       text: discovery.title,
     });
 
-    // Search sits directly under the discovery banner, above the cards.
+    // Search sits on the white sheet, which overlaps the photo's bottom edge.
     const heroBox = await page.locator('[data-discovery-hero]').boundingBox();
+    const sheetBox = await page
+      .locator('[data-explore-shelf]')
+      .boundingBox();
     const searchBox = await page
       .locator('[data-explore-shelf] form')
       .boundingBox();
     expect(heroBox).not.toBeNull();
+    expect(sheetBox).not.toBeNull();
     expect(searchBox).not.toBeNull();
-    expect(searchBox!.y).toBeGreaterThanOrEqual(heroBox!.y + heroBox!.height - 1);
+    expect(Math.abs(sheetBox!.y - (heroBox!.y + heroBox!.height - 32))).toBeLessThanOrEqual(1);
+    expect(searchBox!.y).toBeGreaterThan(sheetBox!.y);
+    expect(searchBox!.y).toBeLessThan(heroBox!.y + heroBox!.height);
   });
 
-  test('discovery banner stays compact so stories show above the fold', async ({
+  test('Discovery photo is 432px on phones with a --surface-card sheet 32px over it (T-NEW6)', async ({
     page,
   }, testInfo) => {
     const discovery = todaysDiscovery();
@@ -226,58 +262,122 @@ test.describe('WonderBook explore feature', () => {
 
     const hero = page.locator('[data-discovery-hero]');
     await expect(hero).toBeVisible();
-    const heroBox = await hero.boundingBox();
-    const photoBox = await hero
+    const heroBox = (await hero.boundingBox())!;
+    const photoBox = (await hero
       .getByRole('img', { name: discovery.photoAlt })
-      .boundingBox();
-    const titleBox = await hero.locator('.hero-card__title').boundingBox();
-    const ctaBox = await hero
-      .getByRole('button', { name: copy.discovery.cta })
-      .boundingBox();
-    expect(heroBox).not.toBeNull();
-    expect(photoBox).not.toBeNull();
-    expect(titleBox).not.toBeNull();
-    expect(ctaBox).not.toBeNull();
+      .boundingBox())!;
+    const cta = hero.getByRole('button', { name: copy.discovery.cta });
+    const ctaBox = (await cta.boundingBox())!;
+    const heart = hero.locator('[data-discovery-favorite]');
+    const heartBox = (await heart.boundingBox())!;
+    const heartStyle = await heart.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        background: style.backgroundColor,
+        color: style.color,
+        radius: style.borderTopLeftRadius,
+      };
+    });
+    const sheet = page.locator('[data-explore-shelf]');
+    const sheetBox = (await sheet.boundingBox())!;
+    const sheetStyle = await sheet.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        background: style.backgroundColor,
+        radiusLeft: style.borderTopLeftRadius,
+        radiusRight: style.borderTopRightRadius,
+        marginTop: style.marginTop,
+      };
+    });
+    const searchRowBox = (await sheet.locator('.shelf__search-row').boundingBox())!;
 
-    // The banner stays a card with a 56px Read story target.
-    expect(ctaBox!.height).toBeGreaterThanOrEqual(56);
+    // The photo fills the whole hero, edge to edge inside the content column.
+    expect(photoBox.x).toBeCloseTo(heroBox.x, 0);
+    expect(photoBox.y).toBeCloseTo(heroBox.y, 0);
+    expect(photoBox.width).toBeCloseTo(heroBox.width, 0);
+    expect(photoBox.height).toBeCloseTo(heroBox.height, 0);
+
+    // Yellow Read story is a 56px+ target, beside the white 56px heart.
+    expect(ctaBox.height).toBeGreaterThanOrEqual(56);
+    expect(Math.round(heartBox.width)).toBe(56);
+    expect(Math.round(heartBox.height)).toBe(56);
+    expect(heartStyle.radius).toBe('50%');
+    expect(normalizeCssColor(heartStyle.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    expect(normalizeCssColor(heartStyle.color)).toBe(
+      normalizeCssColor(await computedToken(page, '--brand-lip')),
+    );
+    expect(heartBox.x).toBeGreaterThanOrEqual(ctaBox.x + ctaBox.width);
+    expect(Math.abs(heartBox.y + heartBox.height / 2 - (ctaBox.y + ctaBox.height / 2))).toBeLessThanOrEqual(3);
+
+    // The white sheet slides 32px over the photo with round top corners.
+    expect(sheetStyle.background).toBe(await computedToken(page, '--surface-card'));
+    expect(sheetStyle.background).toBe(
+      normalizeCssColor(await computedToken(page, '--surface-card')),
+    );
+    expect(sheetStyle.radiusLeft).toBe('32px');
+    expect(sheetStyle.radiusRight).toBe('32px');
+    expect(sheetStyle.marginTop).toBe('-32px');
+    expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
+    expect(sheetBox.x).toBeCloseTo(heroBox.x, 0);
+    expect(sheetBox.width).toBeCloseTo(heroBox.width, 0);
+
+    // T-POLISH5: slim header, one-line app name and no tagline.
+    const bar = (await page.locator('.topbar').boundingBox())!;
+    expect(bar.height).toBeLessThanOrEqual(64);
+    await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
 
     if (testInfo.project.name === 'phone') {
-      // T-POLISH4a: phones stack text above a full-width button beside the 80px photo.
-      expect(photoBox!.width).toBeLessThanOrEqual(84);
-      expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
-      expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
-      expect(ctaBox!.width).toBeGreaterThanOrEqual(heroBox!.width - 50);
-      expect(heroBox!.height).toBeLessThanOrEqual(220);
-      // T-POLISH5: slim header, one-line app name and no tagline on phones.
-      const bar = await page.locator('.topbar').boundingBox();
-      expect(bar!.height).toBeLessThanOrEqual(64);
-      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
-
-      // The first story card peeks above the bottom bar on a 390x844 phone.
-      const navBox = await page.locator('.tabbar').boundingBox();
-      const firstCardBox = await page
-        .locator('[data-article-card]')
-        .first()
-        .boundingBox();
-      expect(navBox).not.toBeNull();
-      expect(firstCardBox).not.toBeNull();
-      expect(firstCardBox!.y).toBeLessThan(navBox!.y);
-      expect(navBox!.y - firstCardBox!.y).toBeGreaterThanOrEqual(56);
+      expect(heroBox.y).toBeGreaterThanOrEqual(bar.height - 1);
+      expect(heroBox.x).toBeLessThanOrEqual(1);
+      expect(heroBox.width).toBeGreaterThanOrEqual(
+        (page.viewportSize()?.width ?? 0) - 1,
+      );
+      expect(heroBox.height).toBeGreaterThanOrEqual(431);
+      expect(heroBox.height).toBeLessThanOrEqual(433);
+      // At 390x844 Read story and the search row both show above the bar.
+      const navBox = (await page.locator('.tabbar').boundingBox())!;
+      expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(navBox.y);
+      expect(searchRowBox.y).toBeGreaterThan(sheetBox.y);
+      expect(searchRowBox.y + searchRowBox.height).toBeLessThanOrEqual(navBox.y);
     } else {
-      // Tablet keeps the roomy Discovery card with its large framed photo.
-      expect(heroBox!.height).toBeGreaterThanOrEqual(200);
-      expect(photoBox!.width).toBeGreaterThanOrEqual(150);
-      expect(photoBox!.x + photoBox!.width).toBeLessThanOrEqual(titleBox!.x + 1);
-      expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
-      // T-POLISH5: the same slim 64px header on tablets, tagline removed.
-      const bar = await page.locator('.topbar').boundingBox();
-      expect(bar!.height).toBeLessThanOrEqual(64);
-      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
+      expect(heroBox.height).toBeLessThanOrEqual(300);
+      expect(heroBox.height).toBeGreaterThanOrEqual(299);
+      const railBox = (await page.locator('.tabbar').boundingBox())!;
+      expect(heroBox.x).toBeCloseTo(railBox.x + railBox.width, 0);
+      expect(heroBox.x + heroBox.width).toBeCloseTo(
+        page.viewportSize()!.width,
+        0,
+      );
     }
   });
 
-  test('Discovery text never overlaps the Read story button on small phones', async ({
+  test('Discovery tablet keeps the white sheet and shelves at 1200x640 (T-NEW6)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
+    await page.setViewportSize({ width: 1200, height: 640 });
+    await page.goto('/');
+
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(hero).toBeVisible();
+    const sheet = page.locator('[data-explore-shelf]');
+    await expect(sheet).toBeVisible();
+    const heroBox = (await hero.boundingBox())!;
+    const sheetBox = (await sheet.boundingBox())!;
+    const searchBox = (await sheet.locator('.shelf__search-row').boundingBox())!;
+    const firstCardBox = (await sheet.locator('[data-article-card]').first().boundingBox())!;
+
+    expect(heroBox.height).toBeLessThanOrEqual(300);
+    expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
+    expect(searchBox.y).toBeGreaterThanOrEqual(0);
+    expect(searchBox.y + searchBox.height).toBeLessThanOrEqual(640);
+    // The shelf starts showing, with part of its first story card on screen.
+    expect(firstCardBox.y).toBeLessThan(640);
+  });
+
+  test('Discovery text never overlaps the Read story button or the sheet on small phones', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
@@ -291,6 +391,7 @@ test.describe('WonderBook explore feature', () => {
       await page.goto('/');
       const hero = page.locator('[data-discovery-hero]');
       await expect(hero).toBeVisible();
+      const sheet = page.locator('[data-explore-shelf]');
 
       const box = async (selector: string) => {
         const value = await hero.locator(selector).boundingBox();
@@ -298,45 +399,40 @@ test.describe('WonderBook explore feature', () => {
         return value!;
       };
       const card = (await hero.boundingBox())!;
+      const sheetBox = (await sheet.boundingBox())!;
       const photo = (await hero
         .getByRole('img', { name: discovery.photoAlt })
         .boundingBox())!;
-      const eyebrow = await box('.hero-card__eyebrow');
-      const title = await box('.hero-card__title');
-      const hook = await box('.hero-card__hook');
+      const eyebrow = await box('.discovery-hero__eyebrow');
+      const title = await box('.discovery-hero__title');
+      const hook = await box('.discovery-hero__hook');
       const cta = (await hero
         .getByRole('button', { name: copy.discovery.cta })
         .boundingBox())!;
+      const heart = await box('.discovery-hero__fav');
 
-      // Eyebrow, title and hook all finish above the button at both widths.
-      for (const textBox of [eyebrow, title, hook]) {
-        expect(textBox.y + textBox.height).toBeLessThanOrEqual(cta.y + 0.5);
-        expect(textBox.x).toBeGreaterThanOrEqual(card.x);
+      // All text and actions sit inside the photo and above the white sheet.
+      for (const textBox of [eyebrow, title, hook, cta, heart]) {
+        expect(textBox.x).toBeGreaterThanOrEqual(card.x - 0.5);
         expect(textBox.x + textBox.width).toBeLessThanOrEqual(
           card.x + card.width + 0.5,
+        );
+        expect(textBox.y).toBeGreaterThanOrEqual(card.y - 0.5);
+        expect(textBox.y + textBox.height).toBeLessThanOrEqual(
+          sheetBox.y + 0.5,
         );
       }
       expect(title.y).toBeGreaterThanOrEqual(eyebrow.y + eyebrow.height - 0.5);
       expect(hook.y).toBeGreaterThanOrEqual(title.y + title.height - 0.5);
-      expect(photo.x + photo.width).toBeLessThanOrEqual(eyebrow.x + 0.5);
-      expect(photo.y + photo.height).toBeLessThanOrEqual(cta.y + 0.5);
+      expect(cta.y).toBeGreaterThanOrEqual(hook.y + hook.height - 0.5);
 
-      // Photo is 80px and Read story spans the full inner card width.
-      expect(photo.width).toBeGreaterThanOrEqual(79);
-      expect(photo.width).toBeLessThanOrEqual(81);
-      const inset = await hero.evaluate((node) => {
-        const style = getComputedStyle(node);
-        return {
-          left: parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth),
-          right:
-            parseFloat(style.paddingRight) + parseFloat(style.borderRightWidth),
-        };
-      });
-      expect(cta.x).toBeLessThanOrEqual(card.x + inset.left + 1);
-      expect(cta.x + cta.width).toBeGreaterThanOrEqual(
-        card.x + card.width - inset.right - 1,
-      );
+      // The photo is the full edge-to-edge backdrop and Read story is 56px+.
+      expect(photo.x).toBeCloseTo(card.x, 0);
+      expect(photo.y).toBeCloseTo(card.y, 0);
+      expect(photo.width).toBeGreaterThanOrEqual(viewport.width - 1);
+      expect(photo.height).toBeCloseTo(card.height, 0);
       expect(cta.height).toBeGreaterThanOrEqual(56);
+      expect(cta.x).toBeGreaterThanOrEqual(card.x + 20);
 
       // No sideways overflow and no truncated tagline on narrow phones.
       const overflow = await page.evaluate(
@@ -347,6 +443,214 @@ test.describe('WonderBook explore feature', () => {
       // An empty favorites count stays hidden until a story is hearted.
       await expect(page.locator('.shelf__fav-count')).toHaveCount(0);
     }
+  });
+
+  test('Discovery grows with Extra large text at 360x740 without cutting text (T-NEW6)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    // The pick with the tallest Extra large layout in the bundled rotation.
+    const pickId = 'ancient-egyptian-mummies';
+    let pickDate: Date | null = null;
+    for (let day = 0; day < 400; day += 1) {
+      const date = new Date(2026, 0, 1 + day, 12);
+      if (todaysDiscovery(date).id === pickId) {
+        pickDate = date;
+        break;
+      }
+    }
+    expect(pickDate).not.toBeNull();
+    const discovery = todaysDiscovery(pickDate!);
+
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.clock.install({ time: pickDate!.getTime() });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await page.evaluate(() => document.fonts?.ready);
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(
+      hero.getByRole('heading', { level: 2, name: discovery.title }),
+    ).toBeVisible();
+    await expect(hero.locator('.discovery-hero__hook')).toHaveText(
+      discovery.hook,
+    );
+
+    const layout = await page.evaluate(() => {
+      const root = document.querySelector<HTMLElement>('[data-discovery-hero]')!;
+      const heroBox = root.getBoundingClientRect();
+      const sheet = document
+        .querySelector<HTMLElement>('[data-explore-shelf]')!
+        .getBoundingClientRect();
+      const boxes = [
+        '.discovery-hero__eyebrow',
+        '.discovery-hero__title',
+        '.discovery-hero__hook',
+        '.discovery-hero__actions',
+      ].map((selector) => {
+        const element = root.querySelector<HTMLElement>(selector)!;
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const textRects = [...range.getClientRects()].map((line) => ({
+          left: line.left,
+          right: line.right,
+          top: line.top,
+          bottom: line.bottom,
+        }));
+        return {
+          selector,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+          overflow: style.overflow,
+          lineClamp: style.getPropertyValue('-webkit-line-clamp'),
+          textRects,
+        };
+      });
+      const cta = root
+        .querySelector<HTMLElement>('.discovery-hero__cta')!
+        .getBoundingClientRect();
+      const searchRow = document
+        .querySelector<HTMLElement>('.shelf__search-row')!
+        .getBoundingClientRect();
+      const tabbar = document
+        .querySelector<HTMLElement>('.tabbar')!
+        .getBoundingClientRect();
+      return {
+        hero: {
+          left: heroBox.left,
+          right: heroBox.right,
+          top: heroBox.top,
+          bottom: heroBox.bottom,
+          width: heroBox.width,
+          height: heroBox.height,
+        },
+        sheetTop: sheet.top,
+        boxes,
+        ctaBottom: cta.bottom,
+        searchBottom: searchRow.bottom,
+        tabbarTop: tabbar.top,
+      };
+    });
+
+    // With Extra large text the photo part grows past its 432px phone height.
+    expect(layout.hero.height).toBeGreaterThan(432);
+    expect(layout.hero.left).toBeLessThanOrEqual(1);
+    expect(layout.hero.width).toBeGreaterThanOrEqual(359);
+    expect(
+      Math.abs(layout.sheetTop - (layout.hero.bottom - 32)),
+    ).toBeLessThanOrEqual(1);
+
+    for (const box of layout.boxes) {
+      const label = box.selector;
+      expect(box.left, label).toBeGreaterThanOrEqual(layout.hero.left - 1);
+      expect(box.right, label).toBeLessThanOrEqual(layout.hero.right + 1);
+      expect(box.top, label).toBeGreaterThanOrEqual(layout.hero.top - 1);
+      expect(box.bottom, label).toBeLessThanOrEqual(layout.sheetTop + 0.5);
+      expect(box.scrollWidth, label).toBeLessThanOrEqual(box.clientWidth + 1);
+      expect(box.overflow, label).not.toMatch(/hidden|clip/);
+      expect(box.lineClamp, label).not.toMatch(/[1-9]/);
+      for (const line of box.textRects) {
+        expect(line.left, label).toBeGreaterThanOrEqual(layout.hero.left - 1);
+        expect(line.right, label).toBeLessThanOrEqual(layout.hero.right + 1);
+        expect(line.top, label).toBeGreaterThanOrEqual(layout.hero.top - 1);
+        expect(line.bottom, label).toBeLessThanOrEqual(layout.hero.bottom + 1);
+      }
+    }
+    for (let index = 1; index < layout.boxes.length; index += 1) {
+      expect(layout.boxes[index].top).toBeGreaterThanOrEqual(
+        layout.boxes[index - 1].bottom - 0.5,
+      );
+    }
+    expect(layout.ctaBottom).toBeLessThanOrEqual(layout.sheetTop);
+    expect(layout.searchBottom).toBeLessThanOrEqual(layout.tabbarTop);
+  });
+
+  test('Discovery heart saves the story and shows pressed on its shelf card (T-NEW6)', async ({
+    page,
+  }) => {
+    const discovery = todaysDiscovery();
+    await page.goto('/');
+    const heroHeart = page.locator('[data-discovery-favorite]');
+    await expect(heroHeart).toBeVisible();
+    await expect(heroHeart).toHaveAttribute(
+      'data-discovery-favorite',
+      discovery.id,
+    );
+    await expect(heroHeart).toHaveAttribute('aria-pressed', 'false');
+    expect(
+      (await heroHeart.getAttribute('class'))?.split(' '),
+    ).toContain('shelf-card__fav');
+
+    await heroHeart.click();
+    await expect(heroHeart).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(() =>
+        page.evaluate(() => localStorage.getItem('wonderbook.favorites.v1')),
+      )
+      .toContain(discovery.id);
+
+    // Find the same story's own card through search and check its heart.
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf.getByRole('searchbox').fill(discovery.title);
+    await expect(page.locator('[data-discovery-hero]')).toHaveCount(0);
+    const card = shelf.locator(`[data-article-card="${discovery.id}"]`);
+    await expect(card).toBeVisible();
+    const cardHeart = card.locator(
+      `[data-favorite-toggle="${discovery.id}"]`,
+    );
+    await expect(cardHeart).toHaveAttribute('aria-pressed', 'true');
+    expect(
+      (await cardHeart.getAttribute('class'))?.split(' '),
+    ).toContain('shelf-card__fav');
+
+    // Reloading keeps the shared heart saved on the hero and the card.
+    await page.reload();
+    await expect(page.locator('[data-discovery-favorite]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await shelf.getByRole('searchbox').fill(discovery.title);
+    await expect(
+      shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    // Bringing the hero back and tapping its heart again unsaves the story.
+    await shelf
+      .getByRole('button', { name: copy.explore.clearSearch })
+      .click();
+    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+    await page.locator('[data-discovery-favorite]').click();
+    await expect(page.locator('[data-discovery-favorite]')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await expect
+      .poll(() =>
+        page.evaluate(() => localStorage.getItem('wonderbook.favorites.v1')),
+      )
+      .not.toContain(discovery.id);
+    await shelf.getByRole('searchbox').fill(discovery.title);
+    await expect(
+      shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
+    ).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('a new kid sees shelf sizes with no zeros and Level 1 in the header', async ({
@@ -1252,7 +1556,7 @@ test.describe('WonderBook explore feature', () => {
     expect(new Set(icons).size).toBe(icons.length);
   });
 
-  test('phone keeps shelf chips and actions in single rows so stories show sooner', async ({
+  test('phone keeps Discovery, search and shelf chips above the bottom bar (T-NEW6)', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
@@ -1314,21 +1618,14 @@ test.describe('WonderBook explore feature', () => {
       expect(surprise.height).toBeGreaterThanOrEqual(56);
 
       const tabbar = (await page.locator('.tabbar').boundingBox())!;
-      const trail = (await shelf
-        .locator('[data-picked-for-you]')
+      const cta = (await page
+        .locator('.discovery-hero__cta')
         .boundingBox())!;
-      const firstCard = (await shelf
-        .locator('[data-article-card]')
-        .first()
-        .boundingBox())!;
-      if (width === 360) {
-        // 360x740: the whole Picked for you row clears the bottom bar.
-        expect(trail.y + trail.height).toBeLessThanOrEqual(tabbar.y + 1);
-      } else {
-        // 390x844: the first story card peeks above the bottom bar.
-        expect(firstCard.y).toBeLessThan(tabbar.y);
-        expect(tabbar.y - firstCard.y).toBeGreaterThanOrEqual(56);
-      }
+      // T-NEW6: Today's Discovery shows Read story and the white sheet's
+      // search row above the bottom bar at both phone sizes.
+      expect(cta.y + cta.height).toBeLessThanOrEqual(tabbar.y);
+      expect(search.y + search.height).toBeLessThanOrEqual(tabbar.y);
+      expect(surprise.y + surprise.height).toBeLessThanOrEqual(tabbar.y);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -5041,9 +5338,14 @@ test.describe('WonderBook explore feature', () => {
     };
 
     const gold = await computedToken(page, '--accent-gold-ink');
-    const eyebrow = await measure('.hero-card__eyebrow');
-    expect(normalizeCssColor(eyebrow.color)).toBe(normalizeCssColor(gold));
-    expect(eyebrow.ratio).toBeGreaterThanOrEqual(4.5);
+    // T-NEW6: Today's Discovery eyebrow is yellow over the dark photo fade;
+    // the real-pixel test in themes.spec.ts checks its ratio on real photos.
+    const eyebrowColor = await page
+      .locator('.discovery-hero__eyebrow')
+      .evaluate((node) => getComputedStyle(node).color);
+    expect(normalizeCssColor(eyebrowColor)).toBe(
+      normalizeCssColor(await computedToken(page, '--accent-gold')),
+    );
 
     const badge = await measure('.shelf-card__badge');
     expect(normalizeCssColor(badge.color)).toBe(
@@ -5125,8 +5427,10 @@ test.describe('WonderBook explore feature', () => {
 
     // Today's Discovery eyebrow and category labels/counts.
     for (const selector of [
-      '.hero-card__eyebrow',
-      '.hero-card__hook',
+      '.discovery-hero__eyebrow',
+      '.discovery-hero__title',
+      '.discovery-hero__hook',
+      '.discovery-hero__cta',
       '.shelf-cat__label',
       '.shelf-cat__count',
       '.shelf__results',
@@ -5137,7 +5441,7 @@ test.describe('WonderBook explore feature', () => {
     ]) {
       await expectScaleSize(selector);
     }
-    expect(await sizeOf('.hero-card__eyebrow')).toBeGreaterThanOrEqual(14);
+    expect(await sizeOf('.discovery-hero__eyebrow')).toBeGreaterThanOrEqual(14);
     expect(await sizeOf('.shelf-cat__label')).toBeGreaterThanOrEqual(14);
     expect(await sizeOf('.shelf-cat__count')).toBeGreaterThanOrEqual(14);
 
@@ -9994,7 +10298,7 @@ test.describe('WonderBook progress model', () => {
     expect(copy.progress.celebration.dismiss).not.toContain('—');
   });
 
-  test('a returning kid sees picks and a story photo on the first screen', async ({
+  test('a returning kid sees Discovery and picks on the first screen (T-NEW6)', async ({
     page,
   }) => {
     await seedSeenBadges(page);
@@ -10019,19 +10323,33 @@ test.describe('WonderBook progress model', () => {
     const photo = page.locator('[data-article-card] img').first();
     await expect(pick).toBeVisible();
     await expect(photo).toBeVisible();
+    const hero = page.locator('[data-discovery-hero]');
+    await expect(hero).toBeVisible();
     const sizes = isPhone ? [[360, 740], [390, 844]] : [[1024, 768]];
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      const floor = isPhone
-        ? (await page.locator('[data-tab="explore"]').last().boundingBox())!.y
-        : height;
       const pickBox = (await pick.boundingBox())!;
       if (isPhone) {
-        expect(pickBox.y + pickBox.height).toBeLessThan(floor);
-        const box = (await photo.boundingBox())!;
-        expect(floor - box.y).toBeGreaterThanOrEqual(100);
+        const floor = (await page
+          .locator('[data-tab="explore"]')
+          .last()
+          .boundingBox())!.y;
+        const ctaBox = (await page
+          .locator('.discovery-hero__cta')
+          .boundingBox())!;
+        const searchBox = (await page
+          .locator('.discovery-hero + .shelf .shelf__search')
+          .boundingBox())!;
+        const sheetBox = (await page
+          .locator('[data-explore-shelf]')
+          .boundingBox())!;
+        // T-NEW6: Read story and the search row clear the bottom bar.
+        expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(floor);
+        expect(searchBox.y + searchBox.height).toBeLessThanOrEqual(floor);
+        // Picked for you stays right below the hero sheet, never moved above it.
+        expect(pickBox.y).toBeGreaterThanOrEqual(sheetBox.y);
       } else {
-        expect(floor - pickBox.y).toBeGreaterThanOrEqual(80);
+        expect(height - pickBox.y).toBeGreaterThanOrEqual(80);
       }
     }
   });
@@ -10059,8 +10377,11 @@ test.describe('WonderBook progress model', () => {
     await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
     const afterSearch = await searchBox.boundingBox();
     expect(afterSearch).not.toBeNull();
-    expect(beforeSearch!.y - afterSearch!.y).toBeGreaterThan(
-      heroBox!.height - 1,
+    // T-NEW6: the sheet overlapped the hero by 32px, so removing the photo
+    // lifts the search box by the hero height minus that overlap.
+    expect(beforeSearch!.y - afterSearch!.y).toBeCloseTo(
+      heroBox!.height - 32,
+      0,
     );
 
     // Clearing the search brings Today's Discovery right back.

@@ -353,7 +353,9 @@ export type DiscoveryPick = {
   title: string;
   hook: string;
   photoSrc: string;
+  photoThumbSrc: string;
   photoAlt: string;
+  photoFocus?: string;
 };
 
 /**
@@ -419,7 +421,9 @@ export const DISCOVERY_ROTATION: DiscoveryPick[] = DISCOVERY_ORDER.map(
     title: article.title,
     hook: article.hook,
     photoSrc: articlePhotoSrc(article),
+    photoThumbSrc: articleThumbSrc(article),
     photoAlt: articlePhotoAlt(article),
+    photoFocus: article.photoFocus,
   }),
 );
 

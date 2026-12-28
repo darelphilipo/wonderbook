@@ -127,6 +127,8 @@
   --radius-input: 14px;
   --radius-md: 20px;
   --radius-lg: 28px;
+  /* T-NEW6: round top of the Explore sheet over Today's Discovery photo. */
+  --radius-sheet: 32px;
   --radius-pill: 999px;
   --radius-card-inner: calc(var(--radius-lg) - 2px);
   --radius-thumb-inner: calc(var(--radius-md) - 2px);
