@@ -913,16 +913,21 @@ test.describe('WonderBook explore feature', () => {
     const dialog = page.getByRole('dialog', { name: saturn.title });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText(saturn.facts[0])).toBeVisible();
-    // Quick Facts are calm flat callouts, never 3D tappable buttons.
+    // Quick Facts are calm flat soft boxes, never 3D tappable buttons.
     const factStyle = await dialog
       .locator('.story__fact')
       .first()
       .evaluate((node) => {
         const style = getComputedStyle(node);
-        return { shadow: style.boxShadow, borderLeft: style.borderLeftWidth };
+        return {
+          shadow: style.boxShadow,
+          borderLeft: style.borderLeftWidth,
+          radius: style.borderRadius,
+        };
       });
     expect(factStyle.shadow).toBe('none');
-    expect(parseFloat(factStyle.borderLeft)).toBeGreaterThanOrEqual(2);
+    expect(parseFloat(factStyle.borderLeft)).toBe(0);
+    expect(parseFloat(factStyle.radius)).toBeCloseTo(20, 0);
     await expect(dialog.locator('[data-reader-back]')).toBeVisible();
     await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
     await expect(
@@ -1397,7 +1402,6 @@ test.describe('WonderBook explore feature', () => {
       return { ...raw, ratio: contrastRatio(raw.color, raw.background) };
     };
 
-    const gold = await computedToken(page, '--accent-gold-ink');
     // T-NEW6: Today's Discovery eyebrow is yellow over the dark photo fade;
     // the real-pixel test in themes.spec.ts checks its ratio on real photos.
     const eyebrowColor = await page
@@ -1433,7 +1437,9 @@ test.describe('WonderBook explore feature', () => {
     const factsLabel = await reader.locator('.story__facts-label').evaluate(
       (node) => getComputedStyle(node).color,
     );
-    expect(normalizeCssColor(factsLabel)).toBe(normalizeCssColor(gold));
+    expect(normalizeCssColor(factsLabel)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-primary')),
+    );
     await page.goBack();
     await expect(reader).toBeHidden();
     // One more Back leaves All stories for the Explore home part.

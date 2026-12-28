@@ -8,7 +8,7 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, all Explore parts (Discovery, tiles, picks, yellow card, rows, search, shelf pages), story cards, story color boxes (Weird, Mystery, Word to know).
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story boxes (Weird, Mystery, Word to know, Size it up), Quick facts boxes, More photos heading.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** top header, rest of story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.

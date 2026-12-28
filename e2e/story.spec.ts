@@ -1132,11 +1132,15 @@ test.describe('WonderBook explore feature: story', () => {
     };
 
     const expectSizeItUp = async (dialog: Locator) => {
+      const sizeBox = dialog.locator('[data-reader-size-it-up]');
+      await expect(sizeBox).toBeVisible();
+      await expect(sizeBox).toHaveAttribute('data-reader-size-it-up', 'true');
+      await expect(sizeBox).toContainText(chunkStory.size_it_up);
+      await expect(sizeBox.locator('.reader__size-up-label')).toHaveText(
+        copy.explore.sizeItUp,
+      );
       const facts = dialog.locator('[data-reader-facts] .story__fact');
-      const first = facts.first();
-      await expect(first).toHaveAttribute('data-reader-size-it-up', 'true');
-      await expect(first).toContainText(chunkStory.size_it_up);
-      await expect(facts).toHaveCount(1 + chunkStory.facts.length);
+      await expect(facts).toHaveCount(chunkStory.facts.length);
       await expect(
         dialog.locator('[data-reader-facts] .story__fact svg'),
       ).toHaveCount(0);
@@ -1147,19 +1151,45 @@ test.describe('WonderBook explore feature: story', () => {
             node.querySelectorAll<HTMLElement>('.story__fact'),
           );
           const firstStyle = getComputedStyle(items[0]);
+          const sizeEl = node.querySelector<HTMLElement>(
+            '[data-reader-size-it-up]',
+          )!;
+          const sizeStyle = getComputedStyle(sizeEl);
+          const label = node.querySelector('.story__facts-label')!;
           const boxes = items.map((item) => item.getBoundingClientRect());
           return {
             fontSize: parseFloat(firstStyle.fontSize),
+            borderLeft: parseFloat(firstStyle.borderLeftWidth),
+            radius: parseFloat(firstStyle.borderRadius),
+            factBackground: firstStyle.backgroundColor,
             lefts: boxes.map((box) => box.left),
             rights: boxes.map((box) => box.right),
             icons: node.querySelectorAll('.story__fact svg').length,
+            sizeBeforeFacts: Boolean(
+              sizeEl.compareDocumentPosition(label) &
+                Node.DOCUMENT_POSITION_FOLLOWING,
+            ),
+            sizeBackground: sizeStyle.backgroundColor,
+            sizeColor: sizeStyle.color,
             viewport: window.innerWidth,
             pageOverflow:
               document.documentElement.scrollWidth - window.innerWidth,
           };
         });
       expect(metrics.fontSize).toBeGreaterThanOrEqual(16);
+      expect(metrics.borderLeft).toBe(0);
+      expect(metrics.radius).toBeCloseTo(20, 0);
       expect(metrics.icons).toBe(0);
+      expect(metrics.sizeBeforeFacts).toBe(true);
+      expect(normalizeCssColor(metrics.sizeBackground)).toBe(
+        normalizeCssColor(await computedToken(page, '--jewel-notebook-dark')),
+      );
+      expect(normalizeCssColor(metrics.sizeColor)).toBe(
+        normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+      );
+      expect(normalizeCssColor(metrics.factBackground)).toBe(
+        normalizeCssColor(await computedToken(page, '--surface-sunk')),
+      );
       for (const left of metrics.lefts) {
         expect(Math.abs(left - metrics.lefts[0])).toBeLessThanOrEqual(1);
       }
@@ -1225,6 +1255,261 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(reader).toBeHidden();
   });
 
+  test('Size it up and Quick facts use the new boxes on phone and tablet', async ({
+    page,
+  }, testInfo) => {
+    const longestFact =
+      [...FULL_STORIES]
+        .flatMap((article) => article.facts ?? [])
+        .sort((a, b) => b.length - a.length)[0] ?? 'The test fact is very long.';
+    const factStory = {
+      id: 'test-new-facts',
+      category: 'animals',
+      title: 'Test New Facts',
+      hook: 'How do the new facts look?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'The test story has facts and a size box.\n\nIt has a second part too.',
+      scholarBody:
+        'The test story has facts and a size box for Scholar readers.\n\nIt has a second part too.',
+      chunk_headings: ['First part', 'Second part'],
+      size_it_up: 'It is about as long as two and a half school buses parked in a row.',
+      facts: [longestFact, 'A short fact.', 'A middle-sized fact for the last row.'],
+    };
+    const noSizeStory = {
+      ...factStory,
+      id: 'test-no-size-box',
+      title: 'Test No Size Box',
+      size_it_up: undefined,
+      facts: ['One plain fact without a size box.'],
+    };
+    await injectStories(page, [factStory, noSizeStory]);
+    await page.goto('/');
+    await openAllStories(page);
+    const shelf = page.locator('[data-explore-shelf]');
+    const openStory = async (id: string, title: string): Promise<Locator> => {
+      await shelf.locator(`[data-article-card="${id}"] [data-article-open]`).click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    const reader = await openStory(factStory.id, factStory.title);
+    const factsBox = reader.locator('[data-reader-facts]');
+    await expect(factsBox).toBeVisible();
+    const sizeBox = factsBox.locator('[data-reader-size-it-up]');
+    await expect(sizeBox).toBeVisible();
+    await expect(sizeBox.locator('.reader__size-up-label')).toHaveText(
+      copy.explore.sizeItUp,
+    );
+    await expect(sizeBox.locator('.reader__size-up-text')).toHaveText(
+      factStory.size_it_up,
+    );
+    const facts = factsBox.locator('.story__fact');
+    await expect(facts).toHaveCount(3);
+    for (let index = 0; index < factStory.facts.length; index += 1) {
+      await expect(facts.nth(index)).toHaveText(factStory.facts[index]);
+    }
+
+    const style = await factsBox.evaluate((node) => {
+      const sizeEl = node.querySelector<HTMLElement>('[data-reader-size-it-up]')!;
+      const sizeText = sizeEl.querySelector<HTMLElement>('.reader__size-up-text')!;
+      const label = node.querySelector<HTMLElement>('.story__facts-label')!;
+      const firstFact = node.querySelector<HTMLElement>('.story__fact')!;
+      const ls = getComputedStyle(label);
+      const ss = getComputedStyle(sizeEl);
+      const sts = getComputedStyle(sizeText);
+      const fs = getComputedStyle(firstFact);
+      return {
+        sizeBeforeLabel: Boolean(
+          sizeEl.compareDocumentPosition(label) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+        sizeBackground: ss.backgroundColor,
+        sizeColor: ss.color,
+        sizeTextColor: sts.color,
+        sizeTextSize: parseFloat(sts.fontSize),
+        labelSize: parseFloat(ls.fontSize),
+        labelTransform: ls.textTransform,
+        labelFamily: ls.fontFamily,
+        labelColor: ls.color,
+        factBackground: fs.backgroundColor,
+        factRadius: parseFloat(fs.borderRadius),
+        factBorderLeft: parseFloat(fs.borderLeftWidth),
+        factShadow: fs.boxShadow,
+      };
+    });
+    expect(style.sizeBeforeLabel).toBe(true);
+    expect(normalizeCssColor(style.sizeBackground)).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-explore-dark')),
+    );
+    expect(normalizeCssColor(style.sizeColor)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    expect(normalizeCssColor(style.sizeTextColor)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    expect(style.sizeTextSize).toBeGreaterThanOrEqual(16);
+    const mdSize = await factsBox.evaluate((node) => {
+      const probe = document.createElement('span');
+      probe.style.fontSize = 'var(--text-md)';
+      node.append(probe);
+      const size = parseFloat(getComputedStyle(probe).fontSize);
+      probe.remove();
+      return size;
+    });
+    expect(style.labelSize).toBeCloseTo(mdSize, 1);
+    expect(style.labelTransform).toBe('none');
+    expect(style.labelFamily).toContain('Lexend');
+    expect(normalizeCssColor(style.labelColor)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-primary')),
+    );
+    expect(normalizeCssColor(style.factBackground)).toBe(
+      normalizeCssColor(await computedToken(page, '--surface-sunk')),
+    );
+    expect(style.factRadius).toBeCloseTo(20, 0);
+    expect(style.factBorderLeft).toBe(0);
+    expect(style.factShadow).toBe('none');
+
+    const layout = await factsBox.evaluate((node) => {
+      const list = node.querySelector('.reader__facts .story__facts')!;
+      const listBox = list.getBoundingClientRect();
+      const boxes = [...node.querySelectorAll<HTMLElement>('.story__fact')].map(
+        (item) => {
+          const rect = item.getBoundingClientRect();
+          return {
+            top: rect.top,
+            bottom: rect.bottom,
+            left: rect.left,
+            right: rect.right,
+            width: rect.width,
+            height: rect.height,
+            fits:
+              item.scrollWidth <= item.clientWidth + 1 &&
+              item.scrollHeight <= item.clientHeight + 1,
+          };
+        },
+      );
+      return {
+        boxes,
+        listBottom: listBox.bottom,
+        viewport: window.innerWidth,
+        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(layout.pageOverflow).toBeLessThanOrEqual(1);
+    for (const box of layout.boxes) {
+      expect(box.fits).toBe(true);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(layout.viewport + 1);
+    }
+    const tablet = (testInfo.project.name === 'tablet') || layout.viewport >= 900;
+    if (tablet) {
+      const [first, second, third] = layout.boxes;
+      expect(Math.abs(first.top - second.top)).toBeLessThanOrEqual(1);
+      expect(third.top).toBeGreaterThanOrEqual(first.bottom + 9);
+      expect(Math.abs(third.left - first.left)).toBeLessThanOrEqual(1);
+      expect(Math.abs(first.width - second.width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(third.width - first.width)).toBeLessThanOrEqual(1);
+      expect(second.height).toBeLessThan(first.height - 4);
+      expect(Math.abs(third.top - first.bottom - 10)).toBeLessThanOrEqual(1);
+      expect(Math.abs(layout.listBottom - third.bottom)).toBeLessThanOrEqual(1);
+    } else {
+      for (let index = 1; index < layout.boxes.length; index += 1) {
+        expect(layout.boxes[index].left).toBeCloseTo(layout.boxes[0].left, 0);
+        expect(layout.boxes[index].top).toBeGreaterThanOrEqual(
+          layout.boxes[index - 1].bottom + 9,
+        );
+      }
+      expect(
+        Math.abs(layout.listBottom - layout.boxes[2].bottom),
+      ).toBeLessThanOrEqual(1);
+    }
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    const plain = await openStory(noSizeStory.id, noSizeStory.title);
+    await expect(plain.locator('[data-reader-size-it-up]')).toHaveCount(0);
+    await expect(plain.locator('[data-reader-facts] .story__fact')).toHaveText(
+      noSizeStory.facts,
+    );
+    await page.goBack();
+    await expect(plain).toBeHidden();
+  });
+
+  test('the longest Quick fact never cuts at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'Phone size only');
+    const longestFact =
+      [...FULL_STORIES]
+        .flatMap((article) => article.facts ?? [])
+        .sort((a, b) => b.length - a.length)[0] ?? 'The test fact is very long.';
+    const story = {
+      id: 'test-long-fact',
+      category: 'space',
+      title: 'Test Long Fact',
+      hook: 'Does the longest fact fit?',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test story has a very long fact.',
+      scholarBody: 'The test story has a very long fact for older readers.',
+      size_it_up: 'It is about as wide as a school bus parked at the curb.',
+      facts: [longestFact, 'Builders used 250,000 stones.'],
+    };
+    await injectStories(page, [story]);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open="test-long-fact"]').click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+    const factsBox = reader.locator('[data-reader-facts]');
+    await factsBox.scrollIntoViewIfNeeded();
+    const fit = await factsBox.evaluate((node) => {
+      const items = [
+        ...node.querySelectorAll<HTMLElement>(
+          '.story__fact, .reader__size-up-text, .reader__size-up-label, .story__facts-label',
+        ),
+      ];
+      return {
+        clipped: items
+          .filter(
+            (el) =>
+              el.scrollWidth > el.clientWidth + 1 ||
+              el.scrollHeight > el.clientHeight + 1,
+          )
+          .map((el) => el.textContent),
+        minFont: Math.min(
+          ...items.map((el) => parseFloat(getComputedStyle(el).fontSize)),
+        ),
+        left: Math.min(...items.map((el) => el.getBoundingClientRect().left)),
+        right: Math.max(
+          ...items.map((el) => el.getBoundingClientRect().right),
+        ),
+        viewport: window.innerWidth,
+        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(fit.clipped).toEqual([]);
+    expect(fit.minFont).toBeGreaterThanOrEqual(16);
+    expect(fit.left).toBeGreaterThanOrEqual(0);
+    expect(fit.right).toBeLessThanOrEqual(fit.viewport + 1);
+    expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
   test('Quick facts skips bullets that repeat a size_it_up number', async ({
     page,
   }) => {
@@ -1261,13 +1546,14 @@ test.describe('WonderBook explore feature: story', () => {
 
     // T-POLISH16a: the ruler row keeps its numbers, and only bullets with a
     // new number or meaning survive (commas compare as the same value).
+    const sizeBox = reader.locator('[data-reader-size-it-up]');
+    await expect(sizeBox).toHaveAttribute('data-reader-size-it-up', 'true');
+    await expect(sizeBox).toContainText(dedupeStory.size_it_up);
     const facts = reader.locator('[data-reader-facts] .story__fact');
-    await expect(facts).toHaveCount(4);
-    await expect(facts.nth(0)).toHaveAttribute('data-reader-size-it-up', 'true');
-    await expect(facts.nth(0)).toContainText(dedupeStory.size_it_up);
-    await expect(facts.nth(1)).toHaveText('No two test towers look the same.');
-    await expect(facts.nth(2)).toHaveText('Builders used 250,000 stones.');
-    await expect(facts.nth(3)).toHaveText('It took 9 years to build.');
+    await expect(facts).toHaveCount(3);
+    await expect(facts.nth(0)).toHaveText('No two test towers look the same.');
+    await expect(facts.nth(1)).toHaveText('Builders used 250,000 stones.');
+    await expect(facts.nth(2)).toHaveText('It took 9 years to build.');
 
     await page.goBack();
     await expect(reader).toBeHidden();

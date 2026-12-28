@@ -13,6 +13,7 @@ import {
   contrastRatio,
   copy,
   injectStories,
+  normalizeCssColor,
   seedKidMode,
   openAllStories,
   showAllCards,
@@ -905,6 +906,98 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(otherReader.locator('[data-reader-more-photos]')).toHaveCount(
       0,
     );
+  });
+
+  test('More photos has the new heading and rounded corners and Back keeps the reader place', async ({
+    page,
+  }) => {
+    const longParagraph = (label: string) =>
+      `${label} tells a long test story about the sea so the page has to scroll a lot. `.repeat(
+        4,
+      ).trim();
+    const story = {
+      id: 'test-new-photo-look',
+      category: 'animals',
+      title: 'Test New Photo Look',
+      hook: 'How do the extra photos look now?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: `${longParagraph('Part one')}\n\n${longParagraph('Part two')}\n\n${longParagraph('Part three')}\n\n${longParagraph('Part four')}`,
+      scholarBody: `${longParagraph('Part one')}\n\n${longParagraph('Part two')}\n\n${longParagraph('Part three')}\n\n${longParagraph('Part four')}`,
+      chunk_headings: ['First part', 'Second part', 'Third part', 'Fourth part'],
+      facts: ['Extra photos have rounded corners.'],
+      more_photos: [
+        {
+          file: 'blue-whale-2.webp',
+          alt: 'A blue whale lifts its tail out of the ocean',
+          caption: 'A blue whale shows its tail',
+        },
+        {
+          file: 'blue-whale-3.webp',
+          alt: 'A blue whale blows a spray of water',
+          caption: 'A blue whale blows air and water',
+        },
+      ],
+    };
+    await injectStories(page, [story]);
+    await page.goto('/');
+    await openAllStories(page);
+    await page
+      .locator('[data-article-card="test-new-photo-look"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+
+    const strip = reader.locator('[data-reader-more-photos]');
+    await strip.scrollIntoViewIfNeeded();
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('[data-reader-more-label]')).toHaveText(
+      copy.explore.morePhotos,
+    );
+    await expect(strip.locator('[data-more-photo-caption]')).toHaveCount(2);
+    const style = await strip.evaluate((node) => {
+      const label = node.querySelector<HTMLElement>('[data-reader-more-label]')!;
+      const btn = node.querySelector<HTMLElement>('[data-more-photo]')!;
+      const probe = document.createElement('span');
+      probe.style.fontSize = 'var(--text-md)';
+      node.append(probe);
+      const md = parseFloat(getComputedStyle(probe).fontSize);
+      probe.remove();
+      const ls = getComputedStyle(label);
+      const bs = getComputedStyle(btn);
+      return {
+        labelSize: parseFloat(ls.fontSize),
+        md,
+        labelTransform: ls.textTransform,
+        labelFamily: ls.fontFamily,
+        labelColor: ls.color,
+        radius: parseFloat(bs.borderRadius),
+        border: parseFloat(bs.borderTopWidth),
+      };
+    });
+    expect(style.labelSize).toBeCloseTo(style.md, 1);
+    expect(style.labelTransform).toBe('none');
+    expect(style.labelFamily).toContain('Lexend');
+    expect(normalizeCssColor(style.labelColor)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-primary')),
+    );
+    expect(style.radius).toBeCloseTo(20, 0);
+    expect(style.border).toBe(0);
+
+    const body = reader.locator('.modal__body');
+    const before = await body.evaluate((node) => node.scrollTop);
+    expect(before).toBeGreaterThan(0);
+    await strip.locator('[data-more-photo]').first().click();
+    const lightbox = page.locator('.overlay__panel--lightbox');
+    await expect(lightbox).toBeVisible();
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    const after = await body.evaluate((node) => node.scrollTop);
+    expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
   });
 
   test('More photos keeps equal 18px gaps and shares the row with one or two photos (T-POLISH21)', async ({

@@ -445,7 +445,7 @@ export function ArticleReader({
 
           <ReaderWeird fact={story.weird_but_true} />
 
-          <StoryFacts story={story} />
+          <StoryFacts story={story} category={article.category} />
             {scholarPreview && (
               <div
                 className="reader__scholar reader__scholar--bottom"

@@ -362,11 +362,72 @@
   margin-top: 18px;
 }
 
+/* T-NEW14b: Size it up leaves the list and becomes its own shelf-dark box. */
+.reader__size-up {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--cat-dark);
+  color: var(--ink-on-jewel);
+}
+
+.reader__size-up-label {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.reader__size-up-text {
+  margin: 0;
+  color: var(--ink-on-jewel);
+  font-size: var(--text-md);
+  line-height: 1.45;
+}
+
 .reader__facts .story__facts-label {
+  margin: 0 0 12px;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.reader__size-up + .story__facts-label {
+  margin-top: 18px;
+}
+
+/* T-NEW14b: full-sentence facts sit in soft boxes, one per row on phones
+   and two across on tablets, each as tall as its own words. */
+.reader__facts .story__facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
   margin-top: 0;
 }
 
+@media (min-width: 900px) {
+  .reader__facts .story__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .reader__facts .story__fact {
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: none;
   font-size: inherit;
   font-weight: 400;
 }
@@ -414,12 +475,14 @@
    small row of tappable 3:2 thumbnails with their captions underneath. One
    extra fills the row; two split it evenly on phone and tablet. */
 .reader__more-label {
-  margin: 0 0 8px;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
+  margin: 0 0 12px;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .reader__more-list {
@@ -445,10 +508,10 @@
   min-height: var(--tap);
   padding: 0;
   overflow: hidden;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: var(--radius-md);
   background: var(--surface-sunk);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
+  box-shadow: none;
   cursor: zoom-in;
   transition:
     transform 120ms ease,
