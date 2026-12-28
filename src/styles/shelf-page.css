@@ -115,6 +115,83 @@
   background: var(--surface-card);
 }
 
+/* T-NEW7c: Surprise me and My favorites side by side at the top of the sheet. */
+.shelf-page__actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shelf-page__actions .wb-btn {
+  flex: 1 1 0;
+  gap: 6px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.shelf-page__actions .wb-btn svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.shelf-page__actions .shelf-page__surprise svg {
+  color: var(--ink-on-gold);
+}
+
+.shelf-page__actions .shelf-page__favorites {
+  border-color: color-mix(
+    in srgb,
+    var(--jewel-explore-dark) 22%,
+    var(--border-card)
+  );
+  background: color-mix(
+    in srgb,
+    var(--jewel-explore-light) 16%,
+    var(--surface-card)
+  );
+  color: var(--ink-primary);
+}
+
+.shelf-page__actions .shelf-page__favorites svg {
+  color: var(--ink-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shelf-page__actions .shelf-page__favorites:hover {
+    background: color-mix(
+      in srgb,
+      var(--jewel-explore-light) 24%,
+      var(--surface-card)
+    );
+  }
+}
+
+.shelf-page__actions .shelf-page__favorites[aria-pressed='true'] {
+  border-color: var(--ink-primary);
+  background: color-mix(
+    in srgb,
+    var(--jewel-explore-light) 34%,
+    var(--surface-card)
+  );
+}
+
+.shelf-page__actions .wb-btn:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
 @media (max-width: 899px) {
   :root[data-text-size='large'] .shelf-page__ring {
     right: -65px;
@@ -161,5 +238,9 @@
     gap: 16px;
     padding: 24px calc(36px + var(--wb-safe-right))
       calc(24px + var(--wb-safe-bottom)) calc(36px + var(--wb-safe-left));
+  }
+
+  .shelf-page__actions {
+    max-width: 560px;
   }
 }

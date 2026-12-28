@@ -115,6 +115,9 @@ export function ExploreShelf({
   const [favoritesOnly, setFavoritesOnly] = useState(
     initialFilters.favoritesOnly,
   );
+  const [shelfFavoritesOnly, setShelfFavoritesOnly] = useState(
+    initialFilters.shelfFavoritesOnly,
+  );
   const [shelfVisibleCount, setShelfVisibleCount] = useState(() =>
     loadExploreVisibleCount('shelf'),
   );
@@ -162,6 +165,7 @@ export function ExploreShelf({
       view,
       category,
       favoritesOnly,
+      shelfFavoritesOnly,
       query,
       visibleCount: view === 'home' ? visibleCount : shelfVisibleCount,
     });
@@ -169,6 +173,7 @@ export function ExploreShelf({
     view,
     category,
     favoritesOnly,
+    shelfFavoritesOnly,
     query,
     visibleCount,
     shelfVisibleCount,
@@ -442,6 +447,12 @@ export function ExploreShelf({
     if (wasSaved && pickReasonNamesStory(pickedForYou, id)) nextPickRound();
   };
 
+  const toggleShelfFavorites = () => {
+    playSound('tap');
+    void hapticTap();
+    setShelfFavoritesOnly((current) => !current);
+  };
+
   const closeShelfPage = useCallback(() => {
     playSound('tap');
     void hapticTap();
@@ -450,10 +461,12 @@ export function ExploreShelf({
       view: 'home',
       category: 'all',
       favoritesOnly: false,
+      shelfFavoritesOnly: false,
       query,
     });
     setCategory('all');
     setFavoritesOnly(false);
+    setShelfFavoritesOnly(false);
     setView('home');
   }, [query]);
 
@@ -472,12 +485,14 @@ export function ExploreShelf({
       view: 'shelf',
       category: nextCategory,
       favoritesOnly: nextFavoritesOnly,
+      shelfFavoritesOnly: false,
       query,
       visibleCount: EXPLORE_PAGE_SIZE,
     });
     setShelfVisibleCount(EXPLORE_PAGE_SIZE);
     setCategory(nextCategory);
     setFavoritesOnly(nextFavoritesOnly);
+    setShelfFavoritesOnly(false);
     setView('shelf');
     nextPickRound();
   };
@@ -600,6 +615,7 @@ export function ExploreShelf({
         <ShelfPage
           category={category}
           favoritesOnly={favoritesOnly}
+          shelfFavoritesOnly={shelfFavoritesOnly}
           favorites={favorites}
           readIds={readIds}
           readingLevel={readingLevel}
@@ -609,6 +625,7 @@ export function ExploreShelf({
             showArticle(articleId, undefined, false, false, tapped)
           }
           onToggleFavorite={toggleFavorite}
+          onToggleShelfFavorites={toggleShelfFavorites}
           onOpenOrrery={() => {
             playSound('space-open');
             void hapticTap();

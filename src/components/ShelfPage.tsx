@@ -1,5 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, Planet } from '@phosphor-icons/react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Heart,
+  Planet,
+  Shuffle,
+} from '@phosphor-icons/react';
 import {
   STARTER_ARTICLES,
   countByCategory,
@@ -19,6 +25,7 @@ import type { ReadingLevel } from '../storage/preferences';
 type ShelfPageProps = {
   category: CategoryFilter;
   favoritesOnly: boolean;
+  shelfFavoritesOnly: boolean;
   favorites: string[];
   readIds: string[];
   readingLevel: ReadingLevel;
@@ -26,6 +33,7 @@ type ShelfPageProps = {
   onBack: () => void;
   onOpenArticle: (articleId: string, tapped: HTMLElement | null) => void;
   onToggleFavorite: (articleId: string) => void;
+  onToggleShelfFavorites: () => void;
   onOpenOrrery: () => void;
   onSurpriseMe: () => void;
   onVisibleCountChange: (count: number) => void;
@@ -39,6 +47,7 @@ type ShelfPageProps = {
 export function ShelfPage({
   category,
   favoritesOnly,
+  shelfFavoritesOnly,
   favorites,
   readIds,
   readingLevel,
@@ -46,6 +55,7 @@ export function ShelfPage({
   onBack,
   onOpenArticle,
   onToggleFavorite,
+  onToggleShelfFavorites,
   onOpenOrrery,
   onSurpriseMe,
   onVisibleCountChange,
@@ -55,7 +65,7 @@ export function ShelfPage({
   const list = useExploreList({
     query: '',
     shelf: favoritesOnly ? 'all' : category,
-    favoritesOnly,
+    favoritesOnly: favoritesOnly || shelfFavoritesOnly,
     favorites,
     readingLevel,
     initialVisibleCount: loadExploreVisibleCount('shelf'),
@@ -80,6 +90,16 @@ export function ShelfPage({
 
   const isPlainPage = favoritesOnly || category === 'all';
   const isSpacePage = !favoritesOnly && category === 'space';
+  const isShelfPage = !favoritesOnly && category !== 'all';
+  const shelfHasFavorite =
+    isShelfPage &&
+    STARTER_ARTICLES.some(
+      (article) =>
+        article.category === category && favorites.includes(article.id),
+    );
+  const showFavoritesToggle =
+    isShelfPage && (shelfHasFavorite || shelfFavoritesOnly);
+  const showSurprise = !favoritesOnly || list.total > 0;
   const title = favoritesOnly
     ? copy.explore.favorites
     : category === 'all'
@@ -155,6 +175,43 @@ export function ShelfPage({
       </header>
 
       <div className="shelf-page__sheet">
+        {(showSurprise || showFavoritesToggle) && (
+          <div className="shelf-page__actions" data-shelf-page-actions>
+            {showSurprise && (
+              <button
+                type="button"
+                className="wb-btn wb-btn--gold shelf-page__surprise"
+                data-surprise-me
+                aria-label={copy.explore.surpriseMe}
+                onClick={onSurpriseMe}
+              >
+                <Shuffle
+                  weight="bold"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{copy.explore.surpriseMe}</span>
+              </button>
+            )}
+            {showFavoritesToggle && (
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost shelf-page__favorites"
+                data-shelf-favorites-toggle
+                aria-pressed={shelfFavoritesOnly}
+                onClick={onToggleShelfFavorites}
+              >
+                <Heart
+                  weight={shelfFavoritesOnly ? 'fill' : 'bold'}
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{copy.explore.favorites}</span>
+              </button>
+            )}
+          </div>
+        )}
+
         {isSpacePage && list.total > 0 && (
           <section
             className="orrery-entry"
@@ -202,7 +259,7 @@ export function ShelfPage({
           <ExploreEmptySearch
             query=""
             category={favoritesOnly ? 'all' : category}
-            favoritesOnly={favoritesOnly}
+            favoritesOnly={favoritesOnly || shelfFavoritesOnly}
             favorites={favorites}
             readingLevel={readingLevel}
             searchIndex={list.searchIndex}

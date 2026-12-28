@@ -1472,6 +1472,197 @@ test.describe('WonderBook explore feature: shelf page', () => {
       ).toHaveCount(0);
     }
   });
+
+  test('shelf page Surprise me and My favorites switch work and stay on the shelf (T-NEW7c)', async ({
+    page,
+  }) => {
+    const animal = FULL_STORIES.find(
+      (article) => article.category === 'animals',
+    )!;
+    const otherShelf = FULL_STORIES.find(
+      (article) => article.category === 'space',
+    )!;
+    await page.addInitScript(
+      (ids) => {
+        if (window.localStorage.getItem('wonderbook.favorites.v1') !== null) {
+          return;
+        }
+        window.localStorage.setItem(
+          'wonderbook.favorites.v1',
+          JSON.stringify(ids),
+        );
+      },
+      [animal.id, otherShelf.id],
+    );
+    await seedSeenBadges(page);
+    await page.goto('/');
+    await pickShelf(page, 'animals');
+
+    const shelfPage = page.locator('[data-shelf-page]');
+    const surprise = shelfPage.locator('[data-surprise-me]');
+    const favoritesToggle = shelfPage.locator(
+      '[data-shelf-favorites-toggle]',
+    );
+    const cards = shelfPage.locator('[data-article-card]');
+    await expect(surprise).toBeVisible();
+    await expect(surprise).toContainText(copy.explore.surpriseMe);
+    await expect(favoritesToggle).toBeVisible();
+    await expect(favoritesToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(favoritesToggle).toContainText(copy.explore.favorites);
+
+    // On: only this shelf's saved stories show.
+    await favoritesToggle.click();
+    await expect(favoritesToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(1);
+    await expect(shelfPage.locator(`[data-article-card="${animal.id}"]`)).toBeVisible();
+
+    // The choice stays after opening and closing a story.
+    await shelfPage.locator(`[data-article-open="${animal.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: animal.title });
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toBeVisible();
+    await expect(favoritesToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(1);
+
+    // The choice stays across a tab change.
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.animals,
+    );
+    await expect(favoritesToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(1);
+
+    // Off: the whole shelf comes back.
+    await favoritesToggle.click();
+    await expect(favoritesToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(() => cards.count()).toBeGreaterThan(1);
+
+    // Surprise me picks from this shelf and leaves the shelf page behind it.
+    await surprise.click();
+    const surpriseReader = page.getByRole('dialog');
+    await expect(surpriseReader).toBeVisible();
+    await expect(
+      surpriseReader.locator('[data-reader-eyebrow]'),
+    ).toHaveAttribute('data-category', 'animals');
+    await page.goBack();
+    await expect(surpriseReader).toBeHidden();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.animals,
+    );
+    await expect(surprise).toBeVisible();
+    await expect(favoritesToggle).toBeVisible();
+  });
+
+  test('shelf page hides My favorites with no saved story and empties My favorites on All and My favorites pages (T-NEW7c)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await pickShelf(page, 'animals');
+    const shelfPage = page.locator('[data-shelf-page]');
+    const actions = shelfPage.locator('[data-shelf-page-actions]');
+    const surprise = shelfPage.locator('[data-surprise-me]');
+    await expect(shelfPage.locator('[data-shelf-favorites-toggle]')).toHaveCount(0);
+    await expect(surprise).toBeVisible();
+    const rowBox = (await actions.boundingBox())!;
+    const surpriseBox = (await surprise.boundingBox())!;
+    expect(Math.abs(surpriseBox.width - rowBox.width)).toBeLessThanOrEqual(1);
+
+    // All stories has only Surprise me.
+    await shelfPage.locator('[data-shelf-back]').click();
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    await home.locator('.shelf-cat[data-category="all"]').click();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.allStories,
+    );
+    await expect(shelfPage.locator('[data-surprise-me]')).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-favorites-toggle]')).toHaveCount(0);
+
+    // An empty My favorites page has neither button.
+    await shelfPage.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
+    await home.locator('.shelf__fav-filter').click();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.favorites,
+    );
+    await expect(shelfPage.locator('[data-shelf-empty-note]')).toHaveText(
+      copy.explore.favoritesEmpty,
+    );
+    await expect(shelfPage.locator('[data-shelf-page-actions]')).toHaveCount(0);
+    await expect(shelfPage.locator('[data-surprise-me]')).toHaveCount(0);
+    await expect(shelfPage.locator('[data-shelf-favorites-toggle]')).toHaveCount(0);
+  });
+
+  test('shelf page buttons stay whole at 360 with Extra large text (T-NEW7c)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    const animal = FULL_STORIES.find(
+      (article) => article.category === 'animals',
+    )!;
+    await page.addInitScript((id) => {
+      if (window.localStorage.getItem('wonderbook.favorites.v1') === null) {
+        window.localStorage.setItem(
+          'wonderbook.favorites.v1',
+          JSON.stringify([id]),
+        );
+      }
+    }, animal.id);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts?.ready);
+    await pickShelf(page, 'animals');
+
+    const buttons = page.locator('[data-shelf-page-actions] .wb-btn');
+    await expect(buttons).toHaveCount(2);
+    const boxes = [
+      (await buttons.nth(0).boundingBox())!,
+      (await buttons.nth(1).boundingBox())!,
+    ];
+    for (const box of boxes) {
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(360.5);
+    }
+    expect(boxes[0].x + boxes[0].width).toBeLessThanOrEqual(boxes[1].x + 1);
+    const overflow = await buttons.evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        clientWidth: node.clientWidth,
+        scrollWidth: node.scrollWidth,
+        clientHeight: node.clientHeight,
+        scrollHeight: node.scrollHeight,
+        spanFits: Array.from(node.querySelectorAll('span')).every(
+          (span) => span.scrollWidth <= span.clientWidth + 1,
+        ),
+      })),
+    );
+    for (const box of overflow) {
+      expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth + 1);
+      expect(box.scrollHeight).toBeLessThanOrEqual(box.clientHeight + 1);
+      expect(box.spanFits).toBe(true);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  });
 });
 
 test.describe('Explore card glide', () => {

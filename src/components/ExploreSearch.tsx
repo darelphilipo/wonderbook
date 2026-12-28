@@ -131,7 +131,7 @@ export function ExploreEmptySearch({
     <div className="shelf__empty" data-shelf-empty>
       <RexMascot pose="magnifying" className="rex--empty" />
       <p data-shelf-empty-note>
-        {favoritesOnly && !query && category === 'all'
+        {favoritesOnly && !query
           ? copy.explore.favoritesEmpty
           : emptyHelp?.kind === 'favorites'
             ? format(copy.explore.noFavoriteMatches, {

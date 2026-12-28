@@ -26,6 +26,8 @@ export type ExploreFilters = {
   view: ExploreView;
   category: CategoryFilter;
   favoritesOnly: boolean;
+  /** T-NEW7c: the shelf page shows only this shelf's saved stories. */
+  shelfFavoritesOnly: boolean;
   query: string;
   visibleCount: number;
 };
@@ -40,6 +42,7 @@ const EMPTY_FILTERS: ExploreFilters = {
   view: 'home',
   category: 'all',
   favoritesOnly: false,
+  shelfFavoritesOnly: false,
   query: '',
   visibleCount: EXPLORE_PAGE_SIZE,
 };
