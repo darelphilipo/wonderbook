@@ -184,7 +184,8 @@ test.describe('WonderBook bundled earcons', () => {
     await expect(mute).toHaveAttribute('aria-pressed', 'true');
     await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
 
-    // Favorite on/off uses two distinct clips.
+    // Favorite on/off uses two distinct clips (the card lives on All stories).
+    await openAllStories(page);
     const favorite = page.locator(
       `[data-favorite-toggle="${article.id}"]`,
     );
@@ -193,6 +194,8 @@ test.describe('WonderBook bundled earcons', () => {
     await pauseBetweenTaps();
     await favorite.click();
     await hasPlayed('/media/sfx/favorite-off.mp3');
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
 
     // Rex pops in on an empty search and plays the quiet rex-pop earcon.
     await pauseBetweenTaps();
@@ -276,6 +279,7 @@ test.describe('WonderBook bundled earcons', () => {
     await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
 
+    await openAllStories(page);
     await favorite.click();
     await pauseBetweenTaps();
     expect((await getProbe()).plays).toEqual([]);
@@ -326,10 +330,10 @@ test.describe('WonderBook bundled earcons', () => {
     expect(readsAtBoot).toBeLessThanOrEqual(1);
 
     // A handful of real taps (favorite, story, discovery, mute) play audio.
+    await openAllStories(page);
     const favorite = page.locator(`[data-favorite-toggle="${article.id}"]`);
     await favorite.click();
     await page.waitForTimeout(90);
-    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
@@ -353,6 +357,7 @@ test.describe('WonderBook bundled earcons', () => {
     await mute.click();
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
     await page.waitForTimeout(90);
+    await openAllStories(page);
     await favorite.click();
 
     expect(await readCount()).toBe(readsAtBoot);

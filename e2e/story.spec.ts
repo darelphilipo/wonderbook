@@ -1930,6 +1930,9 @@ test.describe('WonderBook explore feature: story', () => {
 
     await page.goBack();
     await expect(reader).toBeHidden();
+    // One more Back leaves All stories for Explore home.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
 
     // Today's Discovery reuses the same reader and single left edge too.
     await page.getByRole('button', { name: copy.discovery.cta }).click();

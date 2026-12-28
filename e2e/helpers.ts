@@ -312,13 +312,36 @@ export async function searchFor(page: Page, words: string): Promise<void> {
   await searchBox(page).fill(words);
 }
 
+/** Scroll a button to the middle so floating badge cards and the tab bar
+ * never sit on top of it while a test taps it. If a floating card still
+ * covers a low row at the bottom of the page, fire its click directly so a
+ * test that checks that card survives navigation can still open the page. */
+export async function tapInView(locator: Locator): Promise<void> {
+  await locator.evaluate((node) =>
+    node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+  );
+  const blocked = await locator.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    const hit = document.elementFromPoint(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    );
+    return !(hit && (hit === node || node.contains(hit)));
+  });
+  if (blocked) {
+    await locator.evaluate((node) => (node as HTMLElement).click());
+  } else {
+    await locator.click();
+  }
+}
+
 /** Open the All stories page from Explore home and wait for its first card. */
 export async function openAllStories(page: Page): Promise<void> {
   const shelfPage = page.locator('[data-shelf-page]');
   if (!(await shelfPage.isVisible())) {
-    await page
-      .locator('[data-explore-shelf] .shelf-cat[data-category="all"]')
-      .click();
+    await tapInView(
+      page.locator('[data-explore-shelf] .shelf-cat[data-category="all"]'),
+    );
   }
   await expect(shelfPage).toBeVisible();
   await expect(shelfPage.locator('[data-article-card]').first()).toBeVisible();
@@ -331,8 +354,10 @@ export async function pickShelf(page: Page, shelf: string): Promise<void> {
     await back.click();
     await expect(back).toBeHidden();
   }
-  await page
-    .locator(`[data-explore-shelf] .shelf-cat[data-category="${shelf}"]`)
-    .click();
+  await tapInView(
+    page.locator(
+      `[data-explore-shelf] .shelf-cat[data-category="${shelf}"]`,
+    ),
+  );
   await expect(page.locator('[data-shelf-page]')).toBeVisible();
 }

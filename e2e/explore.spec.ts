@@ -1383,12 +1383,6 @@ test.describe('WonderBook explore feature', () => {
       normalizeCssColor(await computedToken(page, '--accent-gold')),
     );
 
-    const badge = await measure('.shelf-card__badge');
-    expect(normalizeCssColor(badge.color)).toBe(
-      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
-    );
-    expect(badge.ratio).toBeGreaterThanOrEqual(4.5);
-
     const surfaceCard = await computedToken(page, '--surface-card');
     const placeholder = await searchBox(page)
       .evaluate((node) => ({
@@ -1404,6 +1398,12 @@ test.describe('WonderBook explore feature', () => {
       (article) => article.id === 'blue-whale',
     )!;
     await openAllStories(page);
+    // Story cards live on All stories now, so measure their topic badge here.
+    const badge = await measure('.shelf-card__badge');
+    expect(normalizeCssColor(badge.color)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    expect(badge.ratio).toBeGreaterThanOrEqual(4.5);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();

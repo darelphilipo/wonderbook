@@ -419,15 +419,13 @@ test.describe('WonderBook explore feature: story more', () => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
 
-    // Switching to Notebook and back restores the shelf scroll position.
+    // Switching to Notebook and back restores the home scroll position.
     const scrolledTo = await page.evaluate(() => {
-      const card = document.querySelector<HTMLElement>(
-        '[data-article-open="blue-whale"]',
-      );
-      const cardTop = card
-        ? card.getBoundingClientRect().top + window.scrollY
+      const rows = document.querySelector<HTMLElement>('[data-explore-rows]');
+      const rowsTop = rows
+        ? rows.getBoundingClientRect().top + window.scrollY
         : 0;
-      window.scrollTo(0, Math.max(0, cardTop - 110));
+      window.scrollTo(0, Math.max(0, rowsTop - 140));
       return window.scrollY;
     });
     expect(scrolledTo).toBeGreaterThan(0);
@@ -437,27 +435,33 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(shelf).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
 
-    // A fresh kid has no Picked for you row yet. Open a card lower down and
-    // heart the story, which makes that row appear above the grid.
-    const openedTop = await page.evaluate(() => {
-      const card = document.querySelector<HTMLElement>(
-        '[data-article-open="pyramids-of-giza"]',
-      );
-      const cardTop = card
-        ? card.getBoundingClientRect().top + window.scrollY
-        : 0;
+    // The story list now lives on All stories. Open a card lower down after
+    // one Show more, then run a 3-story Keep exploring chain from it.
+    await openAllStories(page);
+    const shelfPage = page.locator('[data-shelf-page]');
+    const cardSelector =
+      '[data-shelf-page] [data-article-open="pyramids-of-giza"]';
+    const more = shelfPage.locator('[data-show-more]');
+    while (
+      (await shelfPage.locator(cardSelector).count()) === 0 &&
+      (await more.count()) > 0
+    ) {
+      await more.click();
+    }
+    const openedTop = await page.evaluate((selector) => {
+      const card = document.querySelector<HTMLElement>(selector)!;
+      const cardTop = card.getBoundingClientRect().top + window.scrollY;
       window.scrollTo(0, Math.max(0, cardTop - 120));
-      return (
-        document
-          .querySelector<HTMLElement>('[data-article-open="pyramids-of-giza"]')!
-          .getBoundingClientRect().top
-      );
-    });
+      return document.querySelector<HTMLElement>(selector)!.getBoundingClientRect()
+        .top;
+    }, cardSelector);
     const beforeChain = await page.evaluate(() => window.scrollY);
     expect(beforeChain).toBeGreaterThan(0);
-    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
 
-    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    const card = shelfPage.locator(
+      '[data-article-open="pyramids-of-giza"]',
+    );
+    await card.click();
     const reader = page.getByRole('dialog');
     await expect(reader).toBeVisible();
     const heart = reader.locator('[data-reader-favorite]');
@@ -477,7 +481,7 @@ test.describe('WonderBook explore feature: story more', () => {
       titleFor(nextId!),
     );
 
-    // Back walks the whole chain and then returns to Explore.
+    // Back walks the whole chain and returns to the same spot on All stories.
     await page.goBack();
     await expect(reader.locator('#article-reader-title')).toHaveText(
       titleFor('petra'),
@@ -488,38 +492,34 @@ test.describe('WonderBook explore feature: story more', () => {
     );
     await page.goBack();
     await expect(reader).toBeHidden();
-    await expect(shelf).toBeVisible();
+    await expect(shelfPage).toBeVisible();
 
-    // Picked for you now appears, moving the grid down. The opened card stays
-    // at the same height on screen instead of landing about 110px off.
-    await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
     const cardTop = () =>
-      page.evaluate(() => {
-        const card = document.querySelector<HTMLElement>(
-          '[data-article-open="pyramids-of-giza"]',
-        );
-        return card ? card.getBoundingClientRect().top : 0;
-      });
+      page.evaluate((selector) => {
+        const node = document.querySelector<HTMLElement>(selector);
+        return node ? node.getBoundingClientRect().top : 0;
+      }, cardSelector);
     await expect
       .poll(async () => Math.abs((await cardTop()) - openedTop))
       .toBeLessThanOrEqual(1);
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(
-      beforeChain,
-    );
+    expect(await page.evaluate(() => window.scrollY)).toBe(beforeChain);
 
-    // Closing from the reader's Back button works the same way when clearing
-    // the heart makes Picked for you disappear again.
-    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    // Closing from the reader's Back button also keeps the same place.
+    await card.click();
     await expect(reader).toBeVisible();
     await heart.click();
     await expect(heart).toHaveAttribute('aria-pressed', 'false');
     await reader.locator('[data-reader-back]').click();
     await expect(reader).toBeHidden();
-    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
     await expect
       .poll(async () => Math.abs((await cardTop()) - openedTop))
       .toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => window.scrollY)).toBe(beforeChain);
+
+    // Back to Explore home: with no heart or read left there are no picks.
+    await page.goBack();
+    await expect(shelfPage).toBeHidden();
+    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
   });
 
   test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({

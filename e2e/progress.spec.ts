@@ -2173,7 +2173,16 @@ test.describe('WonderBook progress model', () => {
         // Picked for you stays right below the hero sheet, never moved above it.
         expect(pickBox.y).toBeGreaterThanOrEqual(sheetBox.y);
       } else {
-        expect(height - pickBox.y).toBeGreaterThanOrEqual(80);
+        // T-NEW8c: the shelf tiles sit above Picked for you and the row spans
+        // the page with no sideways overflow. T-NEW11 moves picks beside them.
+        const sheetBox = (await page
+          .locator('[data-explore-shelf]')
+          .boundingBox())!;
+        expect(pickBox.y).toBeGreaterThanOrEqual(sheetBox.y);
+        expect(pickBox.x).toBeGreaterThanOrEqual(0);
+        expect(pickBox.x + pickBox.width).toBeLessThanOrEqual(width);
+        await pick.scrollIntoViewIfNeeded();
+        await expect(pick).toBeInViewport();
       }
     }
   });
