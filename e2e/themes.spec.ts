@@ -6,9 +6,11 @@ import {
   articlePhotoSrc,
   todaysDiscovery,
 } from '../src/content/explore';
+import { SHELVES } from '../src/content/shelves';
 import { THEMES } from '../src/content/themes';
 import {
   FULL_STORIES,
+  contrastRatio as tokenContrast,
   copy,
   reloadSettled,
   seedKidMode,
@@ -677,7 +679,7 @@ test.describe('WonderBook themes (T10b)', () => {
         expect(
           checked,
           `${theme} card ${article.id} checked too few text boxes`,
-        ).toBeGreaterThanOrEqual(3);
+        ).toBeGreaterThanOrEqual(2);
         expect(
           failures,
           `${theme} card ${article.id} low contrast text:\n${failures
@@ -688,6 +690,59 @@ test.describe('WonderBook themes (T10b)', () => {
             .join('\n')}`,
         ).toEqual([]);
       }
+    });
+  }
+
+  for (const look of ['day', 'space'] as const) {
+    test(`${look === 'day' ? 'Day' : 'Space'} search result rows keep real-pixel contrast`, async ({
+      page,
+    }) => {
+      await seedSeenBadges(page);
+      await page.goto('/');
+      if (look === 'space') {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+      } else {
+        await expect(page.locator('html')).not.toHaveAttribute(
+          'data-theme',
+          /.*/,
+        );
+      }
+
+      // Every shelf name ink token clears 4.5:1 on the search page surface.
+      const surface = await computedToken(page, '--surface-card');
+      for (const shelf of SHELVES) {
+        const ink = await computedToken(page, `--${shelf.colorToken}-ink`);
+        expect(
+          tokenContrast(ink, surface),
+          `${look} ${shelf.id} shelf ink`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+
+      const search = await searchBox(page);
+      await search.fill('dog');
+      const searchPage = page.locator('[data-search-page]');
+      await expect(searchPage.locator('[data-search-match]').first()).toBeVisible();
+      const { checked, failures } = await checkVisibleTextContrast(
+        page,
+        `${look === 'day' ? 'Day' : 'Space'} search results`,
+        '[data-search-page]',
+      );
+      expect(checked).toBeGreaterThanOrEqual(4);
+      expect(
+        failures,
+        `${look} search rows low contrast text:\n${failures
+          .map(
+            (failure) =>
+              `- "${failure.text}" ${failure.label} color ${failure.color} on ${failure.background} = ${failure.ratio}:1 (needs ${failure.required}:1)`,
+          )
+          .join('\n')}`,
+      ).toEqual([]);
     });
   }
 

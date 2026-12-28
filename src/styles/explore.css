@@ -1013,33 +1013,12 @@
   line-height: 1.25;
 }
 
-.shelf__empty-surprise {
-  align-self: stretch;
-  margin-top: 8px;
-}
-
-/* T-FIX33: way out of a shelf or My favorites that hides the matches. */
-.shelf__empty-search-all {
-  align-self: stretch;
-  margin-top: 8px;
-}
-
 .shelf__grid {
   display: grid;
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* On tablets these are normal buttons, not bars across the whole screen. */
-@media (min-width: 700px) {
-  .shelf__empty-surprise,
-  .shelf__empty-search-all {
-    align-self: center;
-    width: 100%;
-    max-width: 320px;
-  }
 }
 
 /* T-SCALE7: one calm 56px button under the 24-card page. */

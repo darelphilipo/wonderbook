@@ -102,6 +102,16 @@
   --jewel-world-dark: #b52a79;
   --jewel-world-lip: #7f1b54;
 
+  /* Shelf-name text on light surfaces (T-NEW10b): 4.5:1+ on the card. */
+  --jewel-explore-ink: #157347;
+  --jewel-notebook-ink: #3a41c6;
+  --jewel-wonders-ink: #b8372d;
+  --jewel-dino-ink: #0a7470;
+  --jewel-body-ink: #7440c4;
+  --jewel-earth-ink: #a94b08;
+  --jewel-machines-ink: #3b566e;
+  --jewel-world-ink: #b52a79;
+
   --jewel-brass-light: #ffc72e;
   --jewel-brass-dark: #9a6400;
   --jewel-brass-lip: #6b4500;
@@ -190,4 +200,13 @@
   --brand-ink: #b9c7ff;
   --brand-ink-strong: #d7dfff;
   --ink-lift: 66%;
+  /* Shelf-name text on the dark card: light inks that clear 4.5:1. */
+  --jewel-explore-ink: #86e0b0;
+  --jewel-notebook-ink: #aeb4ff;
+  --jewel-wonders-ink: #ff9d94;
+  --jewel-dino-ink: #7de0da;
+  --jewel-body-ink: #c9a8ff;
+  --jewel-earth-ink: #ffb26b;
+  --jewel-machines-ink: #a9c8e6;
+  --jewel-world-ink: #ff9dd3;
 }

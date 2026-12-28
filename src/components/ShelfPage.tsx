@@ -269,16 +269,10 @@ export function ShelfPage({
 
         {list.total === 0 ? (
           <ExploreEmptySearch
-            query=""
             category={favoritesOnly ? 'all' : category}
             favoritesOnly={favoritesOnly || shelfFavoritesOnly}
-            favorites={favorites}
-            readingLevel={readingLevel}
-            searchIndex={list.searchIndex}
             trailSignals={trailSignals}
             onOpenArticle={onOpenArticle}
-            onSearchAll={() => undefined}
-            onSurpriseMe={onSurpriseMe}
           />
         ) : (
           <StoryGrid

@@ -561,7 +561,6 @@ export function ExploreShelf({
           onBack={closeSearchPage}
           focusOnOpen={focusSearchOnOpenRef.current}
           onFocusHandled={handleSearchFocus}
-          favorites={favorites}
           readIds={readIds}
           readingLevel={readingLevel}
           trailSignals={trailSignals}
@@ -569,7 +568,6 @@ export function ExploreShelf({
           onOpenArticle={(articleId, tapped) =>
             showArticle(articleId, undefined, false, false, tapped)
           }
-          onToggleFavorite={toggleFavorite}
           onSurpriseMe={surpriseMe}
           onVisibleCountChange={setSearchVisibleCount}
         />

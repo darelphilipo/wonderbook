@@ -1,20 +1,14 @@
 import type { RefObject } from 'react';
 import { useMemo } from 'react';
-import { MagnifyingGlass, Shuffle, X } from '@phosphor-icons/react';
+import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
-import {
-  articleThumbSrc,
-  emptySearchHelp,
-  type ExploreCategory,
-} from '../content/explore';
+import { articleThumbSrc, type ExploreCategory } from '../content/explore';
 import {
   TRAIL_PICK_LIMIT,
   tryAgainStories,
   type TrailSignals,
 } from '../content/recommend';
-import type { StorySearch } from '../content/storySearch';
-import type { ReadingLevel } from '../storage/preferences';
-import { copy, format } from '../i18n';
+import { copy } from '../i18n';
 import { RexMascot } from './RexMascot';
 
 export type CategoryFilter = ExploreCategory | 'all';
@@ -77,51 +71,25 @@ export function ExploreSearch({
 }
 
 type ExploreEmptySearchProps = {
-  query: string;
   category: CategoryFilter;
   favoritesOnly: boolean;
-  favorites: string[];
-  readingLevel: ReadingLevel;
-  searchIndex: StorySearch | null;
   trailSignals: TrailSignals;
   onOpenArticle: (articleId: string, tapped: HTMLElement | null) => void;
-  onSearchAll: () => void;
-  onSurpriseMe: () => void;
 };
 
 /**
- * T-ARCH7: the empty search help, moved out of ExploreShelf with the same
- * copy, markup, data hooks and behavior.
+ * T-NEW10b: the calm empty state for a search or empty My favorites page.
+ * Search no longer runs inside a shelf or My favorites, so there is no shelf
+ * message or search-all escape. The search page shows its yellow Cannot pick?
+ * card after these three picks.
  */
 export function ExploreEmptySearch({
-  query,
   category,
   favoritesOnly,
-  favorites,
-  readingLevel,
-  searchIndex,
   trailSignals,
   onOpenArticle,
-  onSearchAll,
-  onSurpriseMe,
 }: ExploreEmptySearchProps) {
-  // T-FIX33: an empty search on a shelf or in My favorites says why and offers
-  // a way back to All, but only when the same words do find stories there.
-  const emptyHelp = useMemo(
-    () =>
-      emptySearchHelp({
-        query,
-        category,
-        favoritesOnly,
-        favorites,
-        readingLevel,
-        searchIndex,
-      }),
-    [query, category, favoritesOnly, favorites, readingLevel, searchIndex],
-  );
-
-  // Empty search suggestions stay available to a new kid too (T-FIX17), and
-  // T-FIX33 keeps them on the shelf the kid is looking at.
+  // Empty search suggestions stay available to a new kid too (T-FIX17).
   const tryPicks = useMemo(
     () => tryAgainStories(trailSignals, category, TRAIL_PICK_LIMIT),
     [trailSignals, category],
@@ -131,34 +99,8 @@ export function ExploreEmptySearch({
     <div className="shelf__empty" data-shelf-empty>
       <RexMascot pose="magnifying" className="rex--empty" />
       <p data-shelf-empty-note>
-        {favoritesOnly && !query
-          ? copy.explore.favoritesEmpty
-          : emptyHelp?.kind === 'favorites'
-            ? format(copy.explore.noFavoriteMatches, {
-                query: query.trim(),
-              })
-            : emptyHelp?.kind === 'shelf'
-              ? format(copy.explore.noShelfMatches, {
-                  query: query.trim(),
-                  shelf: copy.explore.categories[emptyHelp.category],
-                })
-              : copy.explore.noResults}
+        {favoritesOnly ? copy.explore.favoritesEmpty : copy.explore.noResults}
       </p>
-      {emptyHelp && (
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost shelf__empty-search-all"
-          data-shelf-search-all
-          onClick={onSearchAll}
-        >
-          <MagnifyingGlass
-            weight="bold"
-            aria-hidden="true"
-            focusable="false"
-          />
-          <span>{copy.explore.searchAllStories}</span>
-        </button>
-      )}
       {tryPicks.length > 0 && (
         <div className="shelf__try" data-shelf-try>
           <ul className="shelf__try-list">
@@ -196,15 +138,6 @@ export function ExploreEmptySearch({
           </ul>
         </div>
       )}
-      <button
-        type="button"
-        className="wb-btn wb-btn--ghost shelf__empty-surprise"
-        data-shelf-empty-surprise
-        onClick={onSurpriseMe}
-      >
-        <Shuffle weight="duotone" aria-hidden="true" focusable="false" />
-        <span>{copy.explore.surpriseMe}</span>
-      </button>
     </div>
   );
 }

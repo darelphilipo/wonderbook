@@ -1277,22 +1277,23 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await searchFor(page, 'whale');
     const shelfLook = await page.locator('[data-explore-shelf]').evaluate(
       (node) => {
-        const grid = node.querySelector('.shelf__grid')!;
+        const grid = node.querySelector('.search-results')!;
         const body = node.querySelector('.search-page__body')!;
+        const row = node.querySelector<HTMLElement>('.search-row__open')!;
         return {
           gap: getComputedStyle(body).gap,
           gridGap: getComputedStyle(grid).gap,
           gridColumns: getComputedStyle(grid).gridTemplateColumns
             .split(' ')
             .filter(Boolean).length,
+          rowHeight: row.getBoundingClientRect().height,
         };
       },
     );
-    expect(shelfLook).toEqual({
-      gap: tablet ? '16px' : '12px',
-      gridGap: tablet ? '16px' : '12px',
-      gridColumns: tablet ? 3 : 1,
-    });
+    expect(shelfLook.gap).toBe(tablet ? '16px' : '12px');
+    expect(shelfLook.gridGap).toBe(tablet ? '16px' : '12px');
+    expect(shelfLook.gridColumns).toBe(tablet ? 2 : 1);
+    expect(shelfLook.rowHeight).toBeGreaterThanOrEqual(104);
 
     await searchFor(page, 'xyzzy');
     await expect(page.locator('[data-shelf-empty]')).toBeVisible();

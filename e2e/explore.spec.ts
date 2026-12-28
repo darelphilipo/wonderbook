@@ -1487,13 +1487,12 @@ test.describe('WonderBook explore feature', () => {
     expect(await sizeOf('.shelf-cat__label')).toBeGreaterThanOrEqual(14);
     expect(await sizeOf('.shelf-cat__count')).toBeGreaterThanOrEqual(14);
 
-    // Typed search shows the result count and story cards on the home part.
+    // Typed search opens its page with the result count and tall result rows.
     await searchFor(page, 'whale');
     for (const selector of [
       '.shelf__results',
-      '.shelf-card__badge',
-      '.shelf-card__title',
-      '.shelf-card__hook',
+      '.search-row__title',
+      '.search-row__shelf',
     ]) {
       await expectScaleSize(selector);
     }

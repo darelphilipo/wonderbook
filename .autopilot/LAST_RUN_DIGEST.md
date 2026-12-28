@@ -1,49 +1,30 @@
-# WonderBook Last Run Digest — Run #546
-- **Timestamp (UTC):** 2026-12-28T19:33:57.511Z
-- **Outcome:** `no-op` | **Duration:** 100s | **Exit:** 1
-- **Timeout:** no | **Rate Limited:** yes | **Tokens:** 161 tokens
-- **Review:** OFF | **Build:** skip | **Smoke E2E:** skip
+# WonderBook Last Run Digest — Run #547
+- **Timestamp (UTC):** 2026-12-28T20:33:10.121Z
+- **Outcome:** `main` | **Duration:** 887s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** 161 tokens
+- **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-M .autopilot/state.json
-```
-
-## OpenCode Signal / Error Tail
-```
-352-): Promise<{ checked: number; failures: ContrastFailure[] }> {
-388-  const failures: ContrastFailure[] = [];
-428-      failures.push({
-429-        text: target.text,
-438-  return { checked: targets.length, failures };
-448:  const { checked, failures } = await checkVisibleTextContrast(
-457-    failures,
-458-    `${screen} low contrast text in ${theme}:\n${failures
-460-        (failure) =>
-461-          `- "${failure.text}" ${failure.label} color ${failure.color} on ${failure.background} = ${failure.ratio}:1 (needs ${failure.required}:1)`,
- * It ends with an error while the first list is not empty.
-Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
-    await expect(card).toBeHidden();
-    await page.getByRole('button', { name: copy.explore.clearSearch }).click();
-    await expect(card).toBeVisible();
-    await expect(surprise).toHaveText(copy.explore.surpriseMe);
-    await surprise.evaluate((node) =>
-      node.scrollIntoView({ block: 'center', inline: 'nearest' }),
-    );
-    const before = await page.evaluate(() => window.scrollY);
-    await surprise.click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.locator('#article-reader-title')).not.toHaveText('');
-    await page.goBack();
-    await expect(dialog).toBeHidden();
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBe(before);
-  });
-  test('yellow card words stay clear of Rex at 360x740 with Extra large text (T-NEW9b)', async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
-> build · deepseek-v4.1-flash-free
+M .autopilot/DONE_ARCHIVE.md
+ M .autopilot/state.json
+ M CONTEXT.md
+ M DESIGN_SYSTEM.md
+ M README.md
+ M TASKS.md
+ M e2e/design-rules.spec.ts
+ M e2e/explore.spec.ts
+ M e2e/search.spec.ts
+ M e2e/themes.spec.ts
+ M src/components/ExploreSearch.tsx
+ M src/components/ExploreShelf.tsx
+ M src/components/SearchPage.tsx
+ M src/components/ShelfPage.tsx
+ M src/content/explore.ts
+ M src/content/shelves.ts
+ M src/i18n/en.json
+ M src/styles/explore.css
+ M src/styles/shelf-page.css
+ M src/styles/tokens.css
+?? src/components/SearchResults.tsx
 ```

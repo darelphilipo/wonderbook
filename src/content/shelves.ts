@@ -128,6 +128,7 @@ export type ShelfColorStyle = CSSProperties & {
   '--cat-light': string;
   '--cat-dark': string;
   '--cat-lip': string;
+  '--cat-ink': string;
 };
 
 /**
@@ -141,6 +142,7 @@ export function shelfColorStyle(category: string): ShelfColorStyle {
     '--cat-light': `var(--${token}-light)`,
     '--cat-dark': `var(--${token}-dark)`,
     '--cat-lip': `var(--${token}-lip)`,
+    '--cat-ink': `var(--${token}-ink)`,
   };
 }
 

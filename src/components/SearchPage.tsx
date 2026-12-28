@@ -5,13 +5,16 @@ import { copy, format } from '../i18n';
 import { useExploreList } from '../hooks/useExploreList';
 import type { ReadingLevel } from '../storage/preferences';
 import { ExploreEmptySearch, ExploreSearch } from './ExploreSearch';
-import { StoryGrid } from './StoryGrid';
+import { SearchResults } from './SearchResults';
 import { SurpriseCard } from './SurpriseCard';
 import {
   clearStoryAnchor,
   loadExploreVisibleCount,
   restoreExploreScroll,
 } from './explorePlace';
+
+/** Search never filters by favorites, so one stable empty list keeps memos stable. */
+const NO_FAVORITES: string[] = [];
 
 type SearchPageProps = {
   inputRef: RefObject<HTMLInputElement | null>;
@@ -21,13 +24,11 @@ type SearchPageProps = {
   onBack: () => void;
   focusOnOpen: boolean;
   onFocusHandled: () => void;
-  favorites: string[];
   readIds: string[];
   readingLevel: ReadingLevel;
   trailSignals: TrailSignals;
   restoreOnMount: boolean;
   onOpenArticle: (articleId: string, tapped: HTMLElement | null) => void;
-  onToggleFavorite: (articleId: string) => void;
   onSurpriseMe: () => void;
   onVisibleCountChange: (count: number) => void;
 };
@@ -46,13 +47,11 @@ export function SearchPage({
   onBack,
   focusOnOpen,
   onFocusHandled,
-  favorites,
   readIds,
   readingLevel,
   trailSignals,
   restoreOnMount,
   onOpenArticle,
-  onToggleFavorite,
   onSurpriseMe,
   onVisibleCountChange,
 }: SearchPageProps) {
@@ -62,7 +61,7 @@ export function SearchPage({
     query,
     shelf: 'all',
     favoritesOnly: false,
-    favorites,
+    favorites: NO_FAVORITES,
     readingLevel,
     initialVisibleCount: loadExploreVisibleCount('search'),
   });
@@ -126,8 +125,6 @@ export function SearchPage({
       </header>
 
       <div className="search-page__body">
-        <SurpriseCard hidden={queryOn} onSurprise={onSurpriseMe} />
-
         {queryOn && (
           <>
             {list.total > 0 && (
@@ -141,33 +138,28 @@ export function SearchPage({
             {list.total === 0 ? (
               list.loading ? null : (
                 <ExploreEmptySearch
-                  query={query}
                   category="all"
                   favoritesOnly={false}
-                  favorites={favorites}
-                  readingLevel={readingLevel}
-                  searchIndex={list.searchIndex}
                   trailSignals={trailSignals}
                   onOpenArticle={onOpenArticle}
-                  onSearchAll={() => inputRef.current?.focus()}
-                  onSurpriseMe={onSurpriseMe}
                 />
               )
             ) : (
-              <StoryGrid
+              <SearchResults
                 shownResults={list.shownResults}
                 matchLines={list.matchLines}
-                favorites={favorites}
                 readIds={readIds}
-                motionOn={false}
                 hasMoreResults={list.total > list.visibleCount}
                 onOpen={onOpenArticle}
-                onToggleFavorite={onToggleFavorite}
                 onShowMore={showMoreResults}
               />
             )}
           </>
         )}
+        <SurpriseCard
+          hidden={queryOn && (list.loading || list.total > 0)}
+          onSurprise={onSurpriseMe}
+        />
       </div>
     </div>
   );

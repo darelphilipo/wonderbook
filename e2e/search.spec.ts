@@ -7,9 +7,12 @@ import {
   matchingStorySentence,
   sentenceWithMatch,
 } from '../src/content/searchMatch';
+import { shelfById } from '../src/content/shelves';
 import {
   FULL_STORIES,
+  computedToken,
   copy,
+  normalizeCssColor,
   reloadSettled,
   seedKidMode,
   searchBox,
@@ -183,7 +186,151 @@ test.describe('WonderBook explore feature: search', () => {
     const empty = shelf.locator('[data-shelf-empty]');
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
-    await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
+    await expect(shelf.locator('[data-surprise-card]')).toBeVisible();
+    await expect(shelf.locator('[data-surprise-me]')).toBeVisible();
+  });
+
+  test('search results are tall rows with photo, title and shelf color, two across on tablets', async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = await searchBox(page);
+    await search.fill('whale');
+
+    const results = shelf.locator('.search-results');
+    await expect(results.locator('.search-row').first()).toBeVisible();
+    const row = results.locator('.search-row').first();
+    await expect(row.locator('[data-article-card]')).toHaveCount(0);
+    await expect(row).toHaveAttribute('data-article-card', /.+/);
+    await expect(row.locator('[data-article-open]')).toHaveCount(1);
+    await expect(row.locator('[data-favorite-toggle]')).toHaveCount(0);
+    const readRow = shelf.locator('[data-article-card="blue-whale"]');
+    await expect(readRow.locator('[data-read-stamp="blue-whale"]')).toBeVisible();
+    await expect(readRow.locator('[data-read-stamp="blue-whale"]')).toHaveText(
+      copy.explore.readStamp,
+    );
+
+    const openBox = await row.locator('.search-row__open').boundingBox();
+    expect(openBox).not.toBeNull();
+    expect(openBox!.height).toBeGreaterThanOrEqual(104);
+    const photoBox = await row.locator('.search-row__photo').boundingBox();
+    expect(photoBox).not.toBeNull();
+    expect(Math.round(photoBox!.width)).toBe(116);
+    expect(Math.round(photoBox!.height)).toBe(92);
+    expect(photoBox!.x).toBeLessThan(
+      (await row.locator('.search-row__title').boundingBox())!.x,
+    );
+
+    const category = (await row.getAttribute('data-category'))!;
+    const shelfDef = shelfById(category);
+    expect(shelfDef, category).toBeTruthy();
+    const expectedInk = await computedToken(
+      page,
+      `--${shelfDef!.colorToken}-ink`,
+    );
+    const actualInk = await row
+      .locator('.search-row__shelf')
+      .evaluate((node) => getComputedStyle(node).color);
+    expect(normalizeCssColor(actualInk)).toBe(normalizeCssColor(expectedInk));
+
+    const columns = await results.evaluate(
+      (node) =>
+        getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean)
+          .length,
+    );
+    expect(columns).toBe(testInfo.project.name === 'tablet' ? 2 : 1);
+  });
+
+  test('longest search title fits at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const longestTitle = [...FULL_STORIES].sort(
+      (a, b) => b.title.length - a.title.length,
+    )[0];
+    const longestWord = [...FULL_STORIES].sort(
+      (a, b) =>
+        Math.max(...b.title.split(/\s+/).map((word) => word.length)) -
+        Math.max(...a.title.split(/\s+/).map((word) => word.length)),
+    )[0];
+    expect(longestTitle.id).toBeTruthy();
+    expect(longestWord.id).toBeTruthy();
+
+    for (const story of [longestTitle, longestWord]) {
+      const search = await searchBox(page);
+      await search.fill(story.title);
+      const row = page.locator(
+        `[data-search-page] [data-article-card="${story.id}"]`,
+      );
+      await expect(row).toBeVisible();
+      await expect(row.locator('.search-row__title')).toHaveText(story.title);
+
+      const report = await row.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const open = node.querySelector<HTMLElement>('.search-row__open')!;
+        const title = node.querySelector<HTMLElement>('.search-row__title')!;
+        const shelf = node.querySelector<HTMLElement>('.search-row__shelf')!;
+        const rectOf = (element: HTMLElement) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            left: rect.left,
+            right: rect.right,
+            top: rect.top,
+            bottom: rect.bottom,
+            clipped:
+              element.scrollWidth > element.clientWidth + 1 ||
+              element.scrollHeight > element.clientHeight + 1,
+          };
+        };
+        return {
+          pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+          rowWidth: box.width,
+          height: box.height,
+          openClipped: open.scrollWidth > open.clientWidth + 1,
+          title: rectOf(title),
+          shelf: rectOf(shelf),
+          row: { left: box.left, right: box.right },
+        };
+      });
+      expect(report.pageOverflow).toBeLessThanOrEqual(0);
+      expect(report.height).toBeGreaterThanOrEqual(104);
+      expect(report.openClipped).toBe(false);
+      for (const part of [report.title, report.shelf]) {
+        expect(part.clipped, story.id).toBe(false);
+        expect(part.left, story.id).toBeGreaterThanOrEqual(
+          report.row.left - 1,
+        );
+        expect(part.right, story.id).toBeLessThanOrEqual(report.row.right + 1);
+      }
+    }
   });
 
   test('ranked search puts the best match first and knows shelf starts and extra words', async ({
@@ -376,12 +523,18 @@ test.describe('WonderBook explore feature: search', () => {
       );
     }
 
-    const surprise = empty.locator('[data-shelf-empty-surprise]');
+    const surpriseCard = shelf.locator('[data-surprise-card]');
+    const surprise = surpriseCard.locator('[data-surprise-me]');
+    await expect(surpriseCard).toBeVisible();
     await expect(surprise).toBeVisible();
     await expect(surprise).toContainText(copy.explore.surpriseMe);
     const surpriseBox = await surprise.boundingBox();
     expect(surpriseBox).not.toBeNull();
     expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    // The yellow card follows the picks, in place of its own Surprise button.
+    const cardBox = await surpriseCard.boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(cardBox!.y).toBeGreaterThan(emptyBox!.y + emptyBox!.height - 1);
     // A normal button on tablets, never a bar across the whole screen.
     if (testInfo.project.name === 'tablet') {
       expect(surpriseBox!.width).toBeLessThanOrEqual(320);
@@ -412,7 +565,9 @@ test.describe('WonderBook explore feature: search', () => {
     await page.locator('.shelf-rows .shelf__fav-filter').click();
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
-    await expect(empty.locator('[data-shelf-empty-surprise]')).toBeVisible();
+    await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(
+      copy.explore.favoritesEmpty,
+    );
   });
 
   test('empty search on Explore searches every story and a shelf page has no search box', async ({
@@ -543,6 +698,8 @@ test.describe('WonderBook explore feature: search', () => {
     await expect(searchPage.locator('[data-show-more]')).toHaveCount(0);
 
     const target = searchPage.locator('[data-article-card]').last();
+    const targetId = await target.getAttribute('data-article-card');
+    expect(targetId).toBeTruthy();
     await target.evaluate((node) =>
       node.scrollIntoView({ block: 'center', inline: 'nearest' }),
     );
@@ -559,6 +716,9 @@ test.describe('WonderBook explore feature: search', () => {
     await expect(searchPage.locator('[data-article-card]')).toHaveCount(
       allResults,
     );
+    await expect(
+      searchPage.locator(`[data-article-card="${targetId}"]`),
+    ).toBeVisible();
     await expect(searchPage.locator('[data-show-more]')).toHaveCount(0);
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
@@ -752,7 +912,7 @@ test.describe('Search says why', () => {
     }
   });
 
-  test('dog shows a matching sentence with dogs in bold on Mummies, and whale keeps the Blue Whale hook', async ({
+  test('dog shows a matching sentence with dogs in bold on Mummies, and whale keeps its title row', async ({
     page,
   }) => {
     await page.goto('/');
@@ -775,25 +935,27 @@ test.describe('Search says why', () => {
         Number(getComputedStyle(node).fontWeight),
       ),
     ).toBeGreaterThanOrEqual(700);
-    const mummiesStory = FULL_STORIES.find(
-      (article) => article.id === 'ancient-egyptian-mummies',
-    )!;
     await expect(line).toContainText('dogs');
-    await expect(mummies.locator('.shelf-card__hook')).not.toHaveText(
-      mummiesStory.hook,
+    await expect(mummies.locator('.search-row__title')).toHaveText(
+      FULL_STORIES.find(
+        (article) => article.id === 'ancient-egyptian-mummies',
+      )!.title,
     );
 
     await search.fill('whale');
     const blue = shelf.locator('[data-article-card="blue-whale"]');
     await expect(blue).toBeVisible();
-    const whale = FULL_STORIES.find(
+    const whaleStory = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
-    await expect(blue.locator('.shelf-card__hook')).toHaveText(whale.hook);
+    await expect(blue.locator('.search-row__title')).toHaveText('Blue Whale');
+    await expect(blue.locator('.search-row__shelf')).toHaveText(
+      copy.explore.categories[whaleStory.category],
+    );
     await expect(blue.locator('[data-search-match]')).toHaveCount(0);
   });
 
-  test('the card keeps its size while the matching line loads', async ({
+  test('the matching sentence adds a third line and grows the row after it loads', async ({
     page,
   }) => {
     let release!: () => void;
@@ -807,9 +969,6 @@ test.describe('Search says why', () => {
         await route.continue();
       },
     );
-    const mummiesStory = FULL_STORIES.find(
-      (article) => article.id === 'ancient-egyptian-mummies',
-    )!;
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
@@ -818,17 +977,17 @@ test.describe('Search says why', () => {
       '[data-article-card="ancient-egyptian-mummies"]',
     );
     await expect(mummies).toBeVisible();
-    await expect(mummies.locator('.shelf-card__hook')).toHaveText(
-      mummiesStory.hook,
-    );
+    await expect(mummies.locator('[data-search-match]')).toHaveCount(0);
     const loadingBox = await mummies.boundingBox();
-    expect(loadingBox?.height ?? 0).toBeGreaterThan(0);
+    expect(loadingBox?.height ?? 0).toBeGreaterThanOrEqual(104);
 
     release();
     await expect(mummies.locator('[data-search-match]')).toBeVisible();
-    await expect(mummies.locator('.shelf-card__hook strong')).toHaveText(
+    await expect(mummies.locator('.search-row__match strong')).toHaveText(
       'dogs',
     );
+    const loadedBox = await mummies.boundingBox();
+    expect(loadedBox!.height).toBeGreaterThan(loadingBox!.height + 1);
   });
 
   test('matching sentence finds a word at the start, middle and end of a story', () => {

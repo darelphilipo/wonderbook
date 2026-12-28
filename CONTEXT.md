@@ -8,17 +8,17 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home hides its story list, search page (`SearchPage`, `Search stories` on Discovery, focused box, yellow card, own Back, kept words/place), shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`, big and small cards), shelf tiles (`ShelfTiles`, `Pick a shelf`, small `RingPhoto`), Picked cards (`ExploreTrail`, 250x300, own heading), yellow `Cannot pick?` card (`SurpriseCard`) with Rex peeking (home order: Discovery, Pick a shelf, Picked cards, card, My favorites, All stories).
+- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home story list hidden, search page (`SearchPage`, `SearchResults` tall rows, `Search stories` on Discovery, own Back, kept words/place), shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`), shelf tiles (`ShelfTiles`, `Pick a shelf`, `RingPhoto`), Picked cards (`ExploreTrail`, 250x300), yellow `Cannot pick?` card (`SurpriseCard`) with Rex peeking (home order: Discovery, Pick a shelf, Picked cards, card, My favorites, All stories).
 - **Still old:** top header, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
-- **Shelf photos:** each shelf in `shelves.ts` names a real `photoStory` on that shelf; `scripts/test-shelves.mjs` checks it.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shelf photos:** each shelf in `shelves.ts` names a real `photoStory`; `scripts/test-shelves.mjs` checks it.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
-- **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
+- **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
 - **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
-- **Tests:** one file per subject (`explore`, `discovery`, `shelf-page`, `search`, `story`, `story-more`, `picks`, ...); `e2e/helpers.ts` finds buttons and places (`goToTrophies`, `pickShelf`, `openAllStories`, `tapInView`, `searchBox`/`searchFor` (open the search page when closed), `computedToken`); end with `affected-tests.mjs`.
+- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (`goToTrophies`, `pickShelf`, `openAllStories`, `tapInView`, `searchBox`/`searchFor`, `computedToken`); end with `affected-tests.mjs`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
@@ -38,7 +38,7 @@
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf pages or the search page; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
-- **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; matched sentence shown.
+- **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall result rows with shelf ink, matched sentence as a third line.
 - **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 2 next stories.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
