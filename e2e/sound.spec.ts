@@ -1,10 +1,11 @@
 import { readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { SOUND_IDS } from '../src/platform/sound';
 import {
   copy,
+  pickShelf,
   reloadSettled,
   seedKidMode,
   soundButton,
@@ -23,7 +24,87 @@ type EventProbe = {
   __soundEvents: string[];
 };
 
+type QuietProbe = {
+  __quietPlays: Array<{ file: string; volume: number }>;
+};
+
 const article = STARTER_ARTICLES[0];
+
+/** Keep a fake voice busy forever so Read Aloud stays in its playing state. */
+async function installFakeSpeech(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    class FakeUtterance {
+      text = '';
+      lang = '';
+      rate = 1;
+      pitch = 1;
+      volume = 1;
+      voice: unknown = null;
+      onend: (() => void) | null = null;
+      onerror: ((event: unknown) => void) | null = null;
+    }
+    const voices = [
+      {
+        voiceURI: 'fake-en',
+        name: 'Fake English',
+        lang: 'en-US',
+        localService: true,
+        default: true,
+      },
+    ];
+    const synth = {
+      getVoices: () => voices,
+      speak: () => undefined,
+      cancel: () => undefined,
+      pause: () => undefined,
+      resume: () => undefined,
+      onvoiceschanged: null,
+    };
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      configurable: true,
+      value: FakeUtterance,
+    });
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: synth,
+    });
+  });
+}
+
+async function installEventProbe(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const probe = window as unknown as EventProbe;
+    probe.__soundEvents = [];
+    const originalPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      probe.__soundEvents.push(`play:${this.src.split('/').pop()}`);
+      return originalPlay.call(this);
+    };
+    const originalPause = HTMLMediaElement.prototype.pause;
+    HTMLMediaElement.prototype.pause = function () {
+      probe.__soundEvents.push(`pause:${this.src.split('/').pop()}`);
+      return originalPause.call(this);
+    };
+  });
+}
+
+async function soundEvents(page: Page): Promise<string[]> {
+  return page.evaluate(
+    () => (window as unknown as EventProbe).__soundEvents,
+  );
+}
+
+async function playCount(page: Page, file: string): Promise<number> {
+  return (await soundEvents(page)).filter(
+    (event) => event === `play:${file}`,
+  ).length;
+}
+
+async function stoppedAfterPlay(page: Page, file: string): Promise<boolean> {
+  const list = await soundEvents(page);
+  const lastPlay = list.lastIndexOf(`play:${file}`);
+  return lastPlay >= 0 && list.slice(lastPlay + 1).includes(`pause:${file}`);
+}
 
 test.describe('WonderBook bundled earcons', () => {
   // Rex only plays its rex-pop earcon when motion is allowed.
@@ -383,6 +464,166 @@ test.describe('WonderBook bundled earcons', () => {
       });
       document.dispatchEvent(new Event('visibilitychange'));
     });
+  });
+
+  test('a reader Back plays the back clip once, and Android Back does too', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as SoundProbe;
+      probe.__soundPlays = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__soundPlays.push(this.src);
+        return originalPlay.call(this);
+      };
+    });
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    const backPlays = async () =>
+      (
+        await page.evaluate(
+          () => (window as unknown as SoundProbe).__soundPlays,
+        )
+      ).filter((src) => src.endsWith('/media/sfx/back.mp3')).length;
+
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expect(reader).toBeVisible();
+    await page.waitForTimeout(90);
+    await page.locator('[data-reader-back]').click();
+    await expect(reader).toBeHidden();
+    await expect.poll(backPlays).toBe(1);
+    await page.waitForTimeout(120);
+    expect(await backPlays()).toBe(1);
+
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    await expect(reader).toBeVisible();
+    await page.waitForTimeout(90);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect.poll(backPlays).toBe(2);
+  });
+
+  test('the Solar System opening clip stops on Android Back, mute, its button and a planet tap', async ({
+    page,
+  }) => {
+    await installEventProbe(page);
+    await page.goto('/');
+    await pickShelf(page, 'space');
+    const entry = page.locator('[data-orrery-entry]');
+    await expect(entry).toBeVisible();
+    await page.evaluate(() => {
+      (window as unknown as EventProbe).__soundEvents.length = 0;
+    });
+
+    const openOrrery = async (expectedPlays: number) => {
+      await page.waitForTimeout(90);
+      await page.locator('[data-orrery-open]').click();
+      await expect(page.locator('[data-orrery]')).toBeVisible();
+      await expect
+        .poll(() => playCount(page, 'space-open.mp3'))
+        .toBe(expectedPlays);
+    };
+
+    // Android Back closes the Solar System and stops its opening clip.
+    await openOrrery(1);
+    await page.goBack();
+    await expect(page.locator('[data-orrery]')).toHaveCount(0);
+    await expect.poll(() => stoppedAfterPlay(page, 'space-open.mp3')).toBe(
+      true,
+    );
+
+    // The on-screen Back button also stops it.
+    await openOrrery(2);
+    await page.waitForTimeout(90);
+    await page.locator('[data-orrery-back]').click();
+    await expect(page.locator('[data-orrery]')).toHaveCount(0);
+    await expect.poll(() => stoppedAfterPlay(page, 'space-open.mp3')).toBe(
+      true,
+    );
+
+    // Muting while the Solar System is open silences its opening clip.
+    await openOrrery(3);
+    await soundButton(page).dispatchEvent('click');
+    await expect(soundButton(page)).toHaveAttribute(
+      'data-sound-state',
+      'muted',
+    );
+    await expect.poll(() => stoppedAfterPlay(page, 'space-open.mp3')).toBe(
+      true,
+    );
+    await soundButton(page).dispatchEvent('click');
+    await expect(soundButton(page)).toHaveAttribute('data-sound-state', 'on');
+    await page.waitForTimeout(90);
+    await page.locator('[data-orrery-back]').click();
+    await expect(page.locator('[data-orrery]')).toHaveCount(0);
+
+    // A planet tap replaces the opening clip with the planet clip.
+    await openOrrery(4);
+    await page.waitForTimeout(90);
+    await page.locator('[data-orrery-planet="earth"]').click();
+    await expect(page.locator('[data-orrery-card="earth"]')).toBeVisible();
+    await expect.poll(() => playCount(page, 'planet.mp3')).toBe(1);
+    await expect.poll(() => stoppedAfterPlay(page, 'space-open.mp3')).toBe(
+      true,
+    );
+  });
+
+  test('a small tap stays silent and a win plays softly while the voice reads', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page);
+    await page.addInitScript(() => {
+      const probe = window as unknown as QuietProbe;
+      probe.__quietPlays = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__quietPlays.push({
+          file: this.src.split('/').pop() ?? '',
+          volume: this.volume,
+        });
+        return originalPlay.call(this);
+      };
+    });
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: article.title });
+    await expect(reader).toBeVisible();
+    const readButton = reader.locator('[data-read-aloud]');
+    await expect(readButton).toBeVisible();
+    await page.waitForTimeout(90);
+    await page.evaluate(() => {
+      (window as unknown as QuietProbe).__quietPlays.length = 0;
+    });
+
+    await readButton.click();
+    await expect(readButton).toHaveAttribute('data-read-aloud-state', 'playing');
+    await page.locator('[data-reader-size-toggle]').click();
+    await expect(reader.locator('[data-reader-size-pop]')).toBeVisible();
+    await page.waitForTimeout(100);
+    expect(
+      await page.evaluate(
+        () => (window as unknown as QuietProbe).__quietPlays,
+      ),
+    ).toEqual([]);
+
+    // A win sound is still allowed, but quietly.
+    await page.evaluate(async () => {
+      const url = '/src/platform/sound.ts';
+      const sound = (await import(/* @vite-ignore */ url)) as {
+        playSound: (id: string, options?: { force?: boolean }) => void;
+      };
+      sound.playSound('star', { force: true });
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => (window as unknown as QuietProbe).__quietPlays,
+        ),
+      )
+      .toEqual([{ file: 'star.mp3', volume: 0.35 }]);
   });
 
   test('every bundled sfx clip stays under 40 KB and the folder stays under 200 KB', () => {

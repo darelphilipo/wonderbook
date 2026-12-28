@@ -16,6 +16,7 @@
  */
 import { onAppHidden } from './appHidden';
 import type { SpeechItem } from '../content/speechText';
+import { setQuietAudio } from './sound';
 import { loadVoiceSettings } from '../storage/voice';
 
 type TextToSpeechModule = typeof import('@capacitor-community/text-to-speech');
@@ -101,7 +102,11 @@ function setState(patch: Partial<ReadAloudState>): void {
   ) {
     return;
   }
+  const wasPlaying = state.status === 'playing';
   state = next;
+  if (wasPlaying !== (next.status === 'playing')) {
+    setQuietAudio('speech', next.status === 'playing');
+  }
   for (const listener of [...listeners]) {
     try {
       listener(state);

@@ -54,7 +54,12 @@ import {
   requestAppExit,
 } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
-import { playSound, preloadSounds, stopWinSounds } from './platform/sound';
+import {
+  playSound,
+  preloadSounds,
+  stopSpaceOpen,
+  stopWinSounds,
+} from './platform/sound';
 import { stopSoundLab } from './platform/soundLab';
 import {
   loadLevelProgress,
@@ -236,10 +241,11 @@ export default function App() {
       saveSoundMuted(next);
       applySoundMuted(next);
       setSoundMuted(next);
-      // Turning sound off also silences the Sound Lab and any win tune right away.
+      // Turning sound off also silences Sound Lab, wins and the Solar System clip.
       if (next) {
         stopSoundLab();
         stopWinSounds();
+        stopSpaceOpen();
       }
       // Turning sound back on plays a small confirmation tap.
       if (!next) playSound('tap');

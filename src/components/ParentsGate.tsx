@@ -314,7 +314,10 @@ export function ParentsGate({
               type="button"
               className="wb-btn wb-btn--ghost reader__back"
               data-parents-back
-              onClick={onClose}
+              onClick={() => {
+                playSound('back');
+                onClose();
+              }}
             >
               <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
               <span>{copy.explore.readerBack}</span>

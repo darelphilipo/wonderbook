@@ -38,15 +38,35 @@ const TAP_IDS: readonly SoundId[] = ['tap', 'tap-2', 'tap-3'];
 /** Win sounds stop each other, and a quiet tap never cuts one off. */
 const WIN_IDS: readonly SoundId[] = ['star', 'badge', 'level-up'];
 
+/** Loud opening/win sounds stop each other instead of piling up. */
+const STOP_TOGETHER_IDS: readonly SoundId[] = [...WIN_IDS, 'space-open'];
+
+const LOUD_VOLUME = 0.7;
+const QUIET_WIN_VOLUME = 0.35;
+
 /** Minimum gap between two earcons so button-mashing stays calm. */
 const THROTTLE_MS = 60;
 
 const audioCache = new Map<SoundId, HTMLAudioElement>();
+const quietSources = new Set<string>();
 let lastPlayedAt = -Infinity;
 let nextTapIndex = 0;
 
 function isWinSound(id: SoundId): boolean {
   return WIN_IDS.includes(id);
+}
+
+function stopsTogether(id: SoundId): boolean {
+  return STOP_TOGETHER_IDS.includes(id);
+}
+
+/**
+ * One small switch the voice and Sound Lab players share. While either one
+ * plays, only win sounds play (softly) and every small tap stays silent.
+ */
+export function setQuietAudio(source: string, active: boolean): void {
+  if (active) quietSources.add(source);
+  else quietSources.delete(source);
 }
 
 function silence(audio: HTMLAudioElement): void {
@@ -66,8 +86,19 @@ export function stopWinSounds(): void {
   }
 }
 
-// No win tune keeps playing after Home or a screen lock.
-onAppHidden(stopWinSounds);
+/** Stop the Solar System opening clip (close, planet tap, mute). */
+export function stopSpaceOpen(): void {
+  const audio = audioCache.get('space-open');
+  if (audio) silence(audio);
+}
+
+function stopLoudSounds(): void {
+  stopWinSounds();
+  stopSpaceOpen();
+}
+
+// No win tune or opening clip keeps playing after Home or a screen lock.
+onAppHidden(stopLoudSounds);
 
 function soundUrl(id: SoundId): string {
   const base = import.meta.env.BASE_URL || './';
@@ -115,6 +146,9 @@ function isMuted(): boolean {
 export function playSound(id: SoundId, options: { force?: boolean } = {}): void {
   if (isMuted()) return;
 
+  const quiet = quietSources.size > 0;
+  if (quiet && !isWinSound(id)) return;
+
   const win = isWinSound(id);
   const now =
     typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -124,11 +158,12 @@ export function playSound(id: SoundId, options: { force?: boolean } = {}): void 
     id === 'tap' ? TAP_IDS[nextTapIndex % TAP_IDS.length] : id;
   const audio = getAudio(actualId);
   if (!audio) return;
+  audio.volume = quiet ? QUIET_WIN_VOLUME : LOUD_VOLUME;
 
   if (id === 'tap') nextTapIndex = (nextTapIndex + 1) % TAP_IDS.length;
-  if (win) {
-    // A win is the biggest sound in one tap: stop other wins and small clips,
-    // while a quiet tap never stops a win.
+  if (stopsTogether(id)) {
+    // A win or the Solar System opening is the biggest sound in one tap: stop
+    // the other loud clips and small ones, while a quiet tap never cuts it off.
     for (const [otherId, other] of audioCache) {
       if (otherId !== actualId) silence(other);
     }

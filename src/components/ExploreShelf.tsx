@@ -644,7 +644,7 @@ export function ExploreShelf({
               className="wb-btn orrery-entry__open"
               data-orrery-open
               onClick={() => {
-                playSound('tap');
+                playSound('space-open');
                 void hapticTap();
                 setOrreryOpen(true);
               }}

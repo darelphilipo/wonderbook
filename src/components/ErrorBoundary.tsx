@@ -79,7 +79,7 @@ function StoryErrorScreen({ onBack }: { onBack: () => void }) {
             className="wb-btn wb-btn--ghost reader__back"
             data-reader-back
             onClick={() => {
-              playSound('tap');
+              playSound('back');
               void hapticTap();
               onBack();
             }}

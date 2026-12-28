@@ -9,6 +9,7 @@
  */
 import { loadSoundMuted } from '../storage/sound';
 import { onAppHidden } from './appHidden';
+import { setQuietAudio } from './sound';
 
 type ActiveSound = {
   id: string;
@@ -19,6 +20,7 @@ let active: ActiveSound | null = null;
 const listeners = new Set<() => void>();
 
 function emit(): void {
+  setQuietAudio('soundLab', active !== null);
   for (const listener of [...listeners]) listener();
 }
 

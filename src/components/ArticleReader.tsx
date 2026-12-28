@@ -70,7 +70,10 @@ const SOUND_STORAGE_KEY = 'wonderbook.sound.v1';
  * back through the story trail one story at a time.
  */
 export function StoryHistoryStep({ onBack }: { onBack: () => void }) {
-  useOverlayHistory(true, onBack);
+  useOverlayHistory(true, () => {
+    playSound('back');
+    onBack();
+  });
   return null;
 }
 
@@ -488,7 +491,7 @@ export function ArticleReader({
             className="wb-btn wb-btn--ghost reader__back"
             data-reader-back
             onClick={() => {
-              playSound('tap');
+              playSound('back');
               onClose();
             }}
           >

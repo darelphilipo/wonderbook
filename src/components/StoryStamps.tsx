@@ -60,8 +60,12 @@ export function StoryStamps({
   });
 
   const close = () => {
-    playSound('tap');
     onClose();
+  };
+
+  const goBack = () => {
+    playSound('back');
+    close();
   };
 
   return (
@@ -77,7 +81,7 @@ export function StoryStamps({
             type="button"
             className="wb-btn wb-btn--ghost reader__back"
             data-story-stamps-back
-            onClick={close}
+            onClick={goBack}
           >
             <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
             <span>{copy.trophies.back}</span>

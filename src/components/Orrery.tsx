@@ -27,7 +27,7 @@ import { storyPhotoSrc } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
-import { playSound } from '../platform/sound';
+import { playSound, stopSpaceOpen } from '../platform/sound';
 import { Modal } from './Modal';
 
 type OrreryProps = {
@@ -93,6 +93,9 @@ export function Orrery({ onClose }: OrreryProps) {
     paint();
   }, [paint]);
 
+  // The opening clip belongs to this screen: stop it however the screen closes.
+  useEffect(() => stopSpaceOpen, []);
+
   useEffect(() => {
     if (!playing || cardId !== null) return;
     if (document.hidden) return;
@@ -154,7 +157,8 @@ export function Orrery({ onClose }: OrreryProps) {
   };
 
   const openPlanet = (planet: OrreryPlanet) => {
-    playSound('tap');
+    stopSpaceOpen();
+    playSound('planet');
     void hapticTap();
     setFocusedId(planet.id);
     setCardId(planet.id);
@@ -177,7 +181,7 @@ export function Orrery({ onClose }: OrreryProps) {
   };
 
   const leaveOrrery = () => {
-    playSound('tap');
+    playSound('back');
     void hapticTap();
     onClose();
   };
@@ -348,7 +352,7 @@ export function Orrery({ onClose }: OrreryProps) {
                 className="wb-btn wb-btn--ghost reader__back"
                 data-orrery-card-back
                 onClick={() => {
-                  playSound('tap');
+                  playSound('back');
                   void hapticTap();
                   closeCard();
                 }}

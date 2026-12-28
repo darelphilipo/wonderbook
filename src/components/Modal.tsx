@@ -1,7 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useBarTint } from '../hooks/barTint';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
+import { playSound } from '../platform/sound';
 import {
   OverlayCloseButton,
   backdropDismissHandlers,
@@ -145,7 +146,11 @@ export function Modal({
   onCloseRef.current = onClose;
 
   const tint = useBarTint();
-  useOverlayHistory(true, onClose);
+  const closeWithBackSound = useCallback(() => {
+    playSound('back');
+    onCloseRef.current();
+  }, []);
+  useOverlayHistory(true, closeWithBackSound);
 
   useEffect(() => {
     openerRef.current =
@@ -180,7 +185,7 @@ export function Modal({
       const isTopModal =
         openModalStack[openModalStack.length - 1]?.id === modalIdRef.current;
       if (event.key === 'Escape') {
-        if (isTopModal) onCloseRef.current();
+        if (isTopModal) closeWithBackSound();
         return;
       }
       if (!isTopModal) return;
@@ -261,7 +266,7 @@ export function Modal({
   const barClass = ['modal__bar', barClassName].filter(Boolean).join(' ');
   const backdropHandlers = backdropDismissHandlers(
     backdropPressRef.current,
-    onClose,
+    closeWithBackSound,
   );
 
   return createPortal(
@@ -287,7 +292,9 @@ export function Modal({
           <>
             <div className={barClass} data-modal-bar data-repaint={tint}>
               {topBar}
-              {topBar ? null : <OverlayCloseButton onClose={onClose} />}
+              {topBar ? null : (
+                <OverlayCloseButton onClose={closeWithBackSound} />
+              )}
             </div>
             <div className="modal__body" data-modal-body ref={bodyRef}>
               {children}
@@ -295,7 +302,7 @@ export function Modal({
           </>
         ) : (
           <>
-            <OverlayCloseButton onClose={onClose} />
+            <OverlayCloseButton onClose={closeWithBackSound} />
             {children}
           </>
         )}

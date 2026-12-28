@@ -46,8 +46,12 @@ export function NotebookStampPicker({
   );
 
   const close = () => {
-    playSound('tap');
     onClose();
+  };
+
+  const goBack = () => {
+    playSound('back');
+    close();
   };
 
   return (
@@ -63,7 +67,7 @@ export function NotebookStampPicker({
             type="button"
             className="wb-btn wb-btn--ghost reader__back"
             data-notebook-stamps-back
-            onClick={close}
+            onClick={goBack}
           >
             <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
             <span>{copy.notebook.entriesBack}</span>

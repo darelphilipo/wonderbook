@@ -205,9 +205,13 @@ export function MyTrophies({
   }, []);
 
   const close = () => {
-    playSound('tap');
     void hapticTap();
     onClose();
+  };
+
+  const goBack = () => {
+    playSound('back');
+    close();
   };
 
   const closeDaysOld = useCallback(() => setDaysOldOpen(false), []);
@@ -243,7 +247,7 @@ export function MyTrophies({
             type="button"
             className="wb-btn wb-btn--ghost reader__back"
             data-trophies-back
-            onClick={close}
+            onClick={goBack}
           >
             <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
             <span>{copy.trophies.back}</span>

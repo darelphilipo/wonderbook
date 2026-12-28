@@ -69,7 +69,7 @@ export function TimeUp({ minutes, onClose }: TimeUpProps) {
           className="wb-btn wb-btn--gold overlay__dismiss"
           data-time-up-close
           onClick={() => {
-            playSound('tap');
+            playSound('back');
             void hapticTap();
             onClose();
           }}

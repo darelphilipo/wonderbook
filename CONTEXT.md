@@ -43,7 +43,7 @@
 - **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
 - **Sound Lab:** lazy; 4 habitats, then shelf groups; Guess the Sound has 3 fair choices, no repeats.
-- **Tap sounds (`sound.ts`):** 18 files in `media/sfx`; wins stop each other, mute or leaving the app stops all.
+- **Sounds:** 18 clips; Back/close play `back`; Solar System plays `space-open`/`planet` (stops on close/mute); voice/Sound Lab keeps only wins at 0.35.
 - **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
 - **My Trophies:** `LevelCard`, stamps, badges, Pick a look, Days Old. Levels in `content/levels.ts`, never go down.

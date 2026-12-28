@@ -119,8 +119,17 @@ export function MyEntries({
   }, []);
 
   const close = () => {
-    playSound('tap');
     onClose();
+  };
+
+  const goBack = () => {
+    playSound('back');
+    close();
+  };
+
+  const startDrawing = () => {
+    playSound('tap');
+    close();
   };
 
   const deleteCard = (card: NotebookCard) => {
@@ -152,6 +161,11 @@ export function MyEntries({
     setViewerPage(null);
     setViewerArmed(false);
     setViewerError(null);
+  };
+
+  const goViewerBack = () => {
+    playSound('back');
+    closeViewer();
   };
 
   const deleteDrawing = async () => {
@@ -229,7 +243,7 @@ export function MyEntries({
               type="button"
               className="wb-btn wb-btn--ghost reader__back"
               data-notebook-entries-back
-              onClick={close}
+              onClick={goBack}
             >
               <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
               <span>{copy.notebook.entriesBack}</span>
@@ -276,7 +290,7 @@ export function MyEntries({
                 type="button"
                 className="wb-btn entries__start"
                 data-notebook-entries-start
-                onClick={close}
+                onClick={startDrawing}
               >
                 {copy.notebook.entriesStart}
               </button>
@@ -513,7 +527,7 @@ export function MyEntries({
                 type="button"
                 className="wb-btn wb-btn--ghost reader__back"
                 data-notebook-drawing-back
-                onClick={closeViewer}
+                onClick={goViewerBack}
               >
                 <ArrowLeft
                   weight="bold"

@@ -191,8 +191,12 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
       : '';
 
   const close = () => {
-    playSound('tap');
     onClose();
+  };
+
+  const goBack = () => {
+    playSound('back');
+    close();
   };
 
   return (
@@ -208,7 +212,7 @@ export function DaysOld({ onClose }: { onClose: () => void }) {
             type="button"
             className="wb-btn wb-btn--ghost reader__back"
             data-days-old-back
-            onClick={close}
+            onClick={goBack}
           >
             <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
             <span>{copy.daysOld.close}</span>

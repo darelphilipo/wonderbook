@@ -137,7 +137,7 @@ export function GuessSound({
   );
 
   const close = useCallback(() => {
-    playSound('tap');
+    playSound('back');
     onClose();
   }, [onClose]);
 
