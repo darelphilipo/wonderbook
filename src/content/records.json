@@ -22,14 +22,14 @@
       "records": [
         {"story": "olympus-mons", "what": "Olympus Mons, a volcano on Mars", "value": "27 km", "amount": 27000, "from": "27 km"},
         {"story": "mount-everest", "what": "Mount Everest", "value": "8,848 m", "amount": 8848, "from": "8,848 meters"},
-        {"story": "kids-life-argentina", "what": "Aconcagua", "value": "6,960 m", "amount": 6960, "from": "6,960 meters"},
-        {"story": "kids-life-kenya", "what": "Mount Kenya", "value": "5,199 m", "amount": 5199, "from": "5,199 meters"},
         {"story": "volcanoes", "what": "Mauna Loa", "value": "4,196 m", "amount": 4196, "from": "4,196 meters"},
         {"story": "kids-life-japan", "what": "Mount Fuji", "value": "3,776 m", "amount": 3776, "from": "3,776 meters"},
-        {"story": "sahara-desert", "what": "Emi Koussi", "value": "3,415 m", "amount": 3415, "from": "3,415 meters"},
-        {"story": "kids-life-philippines", "what": "Mount Apo", "value": "2,954 m", "amount": 2954, "from": "2,954 meters"},
-        {"story": "galapagos-islands", "what": "Volcan Wolf", "value": "1,700 m", "amount": 1700, "from": "1,700 meters"},
-        {"story": "kids-life-finland", "what": "Halti", "value": "1,328 m", "amount": 1328, "from": "1,328 meters"}
+        {"story": "pyramids-of-giza", "what": "The Great Pyramid when it was new", "value": "146.5 m", "amount": 146.5, "from": "146.5 meters"},
+        {"story": "roman-aqueducts", "what": "A Roman water bridge in France", "value": "48.8 m", "amount": 48.8, "from": "48.8 meters"},
+        {"story": "geysers", "what": "Water shooting from Old Faithful", "value": "44 m", "amount": 44, "from": "44 meters"},
+        {"story": "petra", "what": "The Treasury in Petra", "value": "37 m", "amount": 37, "from": "37 meters"},
+        {"story": "rogue-waves", "what": "A giant wave in the North Sea", "value": "25.6 m", "amount": 25.6, "from": "25.6 meters"},
+        {"story": "brachiosaurus", "what": "Brachiosaurus", "value": "Up to 16 m", "amount": 16, "from": "Up to 16 meters"}
       ]
     },
     {

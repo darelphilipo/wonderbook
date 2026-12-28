@@ -4,7 +4,7 @@
  */
 import { ArrowRight } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
-import { articleThumbSrc, type StoryIndexEntry } from '../content/explore';
+import { articlePhotoSrc, articleThumbSrc, type StoryIndexEntry } from '../content/explore';
 import {
   loadTrailSignals,
   nextReadReasonText,
@@ -57,6 +57,8 @@ export function ReaderNextReads({
                 <img
                   className="reader__next-photo"
                   src={articleThumbSrc(next)}
+                  srcSet={`${articleThumbSrc(next)} 400w, ${articlePhotoSrc(next)} 800w`}
+                  sizes="(min-width: 900px) 33vw, 100vw"
                   alt=""
                   width="400"
                   height="267"

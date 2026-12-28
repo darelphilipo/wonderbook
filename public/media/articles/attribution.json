@@ -63,7 +63,7 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
     "shot": "alive",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 3:2, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/tardigrade.webp",
@@ -140,7 +140,7 @@
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Pod_Monodon_monoceros.jpg",
     "shot": "alive",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 3:2, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/firefly-glow.webp",

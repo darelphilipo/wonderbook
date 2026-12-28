@@ -110,6 +110,17 @@ export function Top10({
   const { wrapRef: rowWrapRef, rowRef: rowRef } =
     useScrollFade<HTMLUListElement>(!isPhone, [activeList?.id]);
 
+  // The row of list buttons fades at an edge that still has more, and the
+  // picked button is always in view, also after coming back to the tab.
+  const { wrapRef: listsWrapRef, rowRef: listsRowRef } =
+    useScrollFade<HTMLDivElement>(true, [lists]);
+
+  useLayoutEffect(() => {
+    const row = listsRowRef.current;
+    const picked = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row && picked) scrollRowItemIntoView(row, picked, 32);
+  }, [activeList?.id, listsRowRef]);
+
   useEffect(() => {
     if (!activeList) return;
     if (activeList.id !== selectedListId) setSelectedListId(activeList.id);
@@ -283,27 +294,30 @@ export function Top10({
 
       {lists && lists.length > 0 && activeList && (
         <>
-          <div
-            className="top10__lists"
-            role="group"
-            aria-label={copy.top10.listsLabel}
-          >
-            {lists.map((list) => {
-              const selected = list.id === activeList.id;
-              return (
-                <button
-                  key={list.id}
-                  type="button"
-                  className="top10__list-btn"
-                  data-top10-pick={list.id}
-                  data-list-id={list.id}
-                  aria-pressed={selected}
-                  onClick={() => pickList(list.id)}
-                >
-                  {list.title}
-                </button>
-              );
-            })}
+          <div className="shelf-scroll-wrap" ref={listsWrapRef} data-top10-lists-wrap>
+            <div
+              className="top10__lists"
+              ref={listsRowRef}
+              role="group"
+              aria-label={copy.top10.listsLabel}
+            >
+              {lists.map((list) => {
+                const selected = list.id === activeList.id;
+                return (
+                  <button
+                    key={list.id}
+                    type="button"
+                    className="top10__list-btn"
+                    data-top10-pick={list.id}
+                    data-list-id={list.id}
+                    aria-pressed={selected}
+                    onClick={() => pickList(list.id)}
+                  >
+                    {list.title}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div

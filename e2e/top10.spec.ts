@@ -240,6 +240,27 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await expect(page.locator('[data-top10-card]')).toHaveCount(10);
   });
 
+  test('the list buttons fade where more is hidden and the picked one stays in view', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await openTop10(page);
+    const wrap = page.locator('[data-top10-lists-wrap]');
+    await expect(wrap).toHaveAttribute('data-fade-left', 'false');
+    await expect(wrap).toHaveAttribute('data-fade-right', 'true');
+    const last = wrap.locator('[data-top10-pick]').last();
+    await last.click();
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.explore.label })
+      .click();
+    await openTop10(page);
+    await expect(last).toHaveAttribute('aria-pressed', 'true');
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await expect(wrap).toHaveAttribute('data-fade-left', 'true');
+    await expect(wrap).toHaveAttribute('data-fade-right', 'false');
+  });
+
   test('tablets show one sideways row of large cards with the shared fade and keyboard reach while phones stay stacked', async ({
     page,
   }, testInfo) => {

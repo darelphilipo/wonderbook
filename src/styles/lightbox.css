@@ -47,6 +47,11 @@
   pointer-events: none;
 }
 
+/* The shared bar redraw tint must never paint this see-through bar white. */
+.modal__bar.lightbox__bar[data-repaint] {
+  background: transparent;
+}
+
 .lightbox__bar .overlay__close {
   position: static;
   margin: 0;

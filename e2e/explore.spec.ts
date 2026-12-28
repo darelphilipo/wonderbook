@@ -2020,7 +2020,18 @@ test.describe('WonderBook explore feature', () => {
     const shelf = page.locator('[data-explore-shelf]');
     const thumbSrc = /\/media\/articles\/[a-z0-9-]+-thumb\.webp$/;
 
-    // Every story card uses its small 400x267 thumbnail, never the full plate.
+    // A big card on a sharp phone screen loads the 800px photo. An older or
+    // simpler screen gets the small 400x267 one.
+    const firstPhoto = shelf.locator('[data-article-photo]').first();
+    await expect
+      .poll(() => firstPhoto.evaluate((node) => (node as HTMLImageElement).currentSrc))
+      .toMatch(
+        (page.viewportSize()?.width ?? 0) < 900
+          ? /articles\/[a-z0-9-]+(?<!-thumb)\.webp$/
+          : thumbSrc,
+      );
+
+    // Every story card names its small 400x267 thumbnail as its plain photo.
     await showAllCards(shelf);
     const cardSrcs = await shelf
       .locator('[data-article-card] [data-article-photo]')
@@ -6371,7 +6382,8 @@ test.describe('WonderBook explore feature', () => {
           width: box.width,
         };
       });
-      expect(photoInfo.src).toContain(`${pick.id}-thumb.webp`);
+      // A sharp phone screen loads the 800px photo, others the small one.
+      expect(photoInfo.src).toMatch(new RegExp(`${pick.id}(-thumb)?\\.webp$`));
       expect(photoInfo.objectFit).toBe('cover');
       expect(
         Math.abs(photoInfo.ratio - 3 / 2),

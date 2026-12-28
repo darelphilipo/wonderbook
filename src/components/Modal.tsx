@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useBarTint } from '../hooks/barTint';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { playSound } from '../platform/sound';
+import { setCoveringPanel } from '../platform/systemBars';
 import {
   OverlayCloseButton,
   backdropDismissHandlers,
@@ -37,6 +38,7 @@ const FOCUSABLE_SELECTOR = [
 type OpenModal = {
   id: symbol;
   isPage: boolean;
+  coversHeader: boolean;
   overlay: HTMLElement;
   panel: HTMLElement;
 };
@@ -67,6 +69,8 @@ export function subscribeOverlayChange(listener: () => void): () => void {
 }
 
 function notifyOverlayChange(): void {
+  const covering = openModalStack.filter((modal) => modal.coversHeader);
+  setCoveringPanel(covering[covering.length - 1]?.panel ?? null);
   for (const listener of overlayListeners) listener();
 }
 
@@ -167,7 +171,13 @@ export function Modal({
     const modalId = modalIdRef.current as symbol;
     const isPage = variant === 'page';
     if (panel && overlay) {
-      openModalStack.push({ id: modalId, isPage, overlay, panel });
+      openModalStack.push({
+        id: modalId,
+        isPage,
+        coversHeader: variant === 'fullscreen',
+        overlay,
+        panel,
+      });
     }
     openModalCount += 1;
     if (openModalCount === 1) {

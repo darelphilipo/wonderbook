@@ -1103,6 +1103,94 @@ test.describe('WonderBook themes (T10b)', () => {
     expect((await styles()).slice(0, 2)).toEqual(spaceStyles);
   });
 
+  test('Android clock icons stay readable on full pages in both looks', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const sent: string[] = [];
+      Object.assign(window, {
+        __statusStyles: sent,
+        androidBridge: { postMessage() {} },
+        Capacitor: {
+          PluginHeaders: [
+            {
+              name: 'SystemBars',
+              methods: [{ name: 'setStyle', rtype: 'promise' }],
+            },
+            { name: 'App', methods: [{ name: 'addListener', rtype: 'promise' }] },
+          ],
+          nativePromise: (
+            _plugin: string,
+            _method: string,
+            options: { bar?: string; style?: string },
+          ) => {
+            if (options?.bar === 'StatusBar') sent.push(options.style ?? '');
+            return Promise.resolve('callback-id');
+          },
+        },
+      });
+    });
+    const expectIcons = (style: 'LIGHT' | 'DARK') =>
+      expect
+        .poll(() =>
+          page.evaluate(() =>
+            (
+              window as unknown as { __statusStyles: string[] }
+            ).__statusStyles.at(-1),
+          ),
+        )
+        .toBe(style);
+    // A phone page covers the header. On tablets the header stays on top.
+    const isPhone = (page.viewportSize()?.width ?? 0) < 900;
+
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expectIcons('DARK');
+
+    // LIGHT means dark icons for a light page.
+    await goToTrophies(page);
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await expectIcons(isPhone ? 'LIGHT' : 'DARK');
+    await trophies.locator('[data-theme-option="space"]').click();
+    await expectIcons('DARK');
+    await trophies.locator('[data-theme-option="storybook"]').click();
+    await expectIcons(isPhone ? 'LIGHT' : 'DARK');
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await expectIcons('DARK');
+
+    // A story keeps the header, and the photo viewer is dark.
+    await page.locator('[data-article-open]').first().click();
+    await page.locator('[data-reader-photo-open], .reader__hero button').first().click();
+    await expect(page.locator('[data-photo-lightbox]')).toBeVisible();
+    await expectIcons('DARK');
+    // Neither side of the bar redraw may paint the see-through bar.
+    for (const side of ['a', 'b']) {
+      expect(
+        await page.locator('.lightbox__bar').evaluate((bar, value) => {
+          bar.setAttribute('data-repaint', value);
+          return getComputedStyle(bar).backgroundColor;
+        }, side),
+      ).toBe('rgba(0, 0, 0, 0)');
+    }
+  });
+
+  test('a full page ends above the Android buttons', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() =>
+      document.documentElement.style.setProperty('--safe-area-inset-bottom', '48px'),
+    );
+    await goToTrophies(page);
+    const body = page.locator('.overlay__panel--fullscreen .modal__body');
+    await expect(body).toBeVisible();
+    const gap = await body.evaluate(
+      (node) => window.innerHeight - node.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeGreaterThanOrEqual(48);
+    expect(gap).toBeLessThan(52);
+  });
+
   test('web sends no Android system bar styles', async ({ page }) => {
     await page.addInitScript(() => {
       const calls: unknown[] = [];

@@ -3,8 +3,10 @@
  *
  * Android colors the clock and battery icons by the phone's own dark mode
  * unless the app asks for a style. While the dark header is on top the status
- * bar always gets light icons (`Dark`); the navigation bar follows the bottom
- * of the page, dark icons in Day and light icons in Space.
+ * bar gets light icons (`Dark`). A page that fills a phone screen covers the
+ * header, so then the icons follow the color at the top of that page. The
+ * navigation bar follows the bottom of the page, dark icons in Day and light
+ * icons in Space.
  *
  * Built like `haptics.ts`: nothing happens on the web, the plugin is checked
  * first and every call swallows its own errors so boot and theme changes are
@@ -20,6 +22,34 @@ import type { ThemeId } from '../content/themes';
 
 let activeTheme: ThemeId = 'storybook';
 let reapplyInstalled = false;
+/** The page that covers the header now, or null while the header is on top. */
+let coveringPanel: HTMLElement | null = null;
+let statusStyle: SystemBarsStyle | null = null;
+
+/** Red, green and blue from 0 to 255, or null for a see-through color. */
+function readColor(value: string): number[] | null {
+  const parts = (value.replace(/^color\(\w+/, '').match(/[\d.]+/g) ?? []).map(Number);
+  if (parts.length < 3 || parts[3] === 0) return null;
+  const scale = value.startsWith('color(') ? 255 : 1;
+  return parts.slice(0, 3).map((part) => part * scale);
+}
+
+function statusBarStyle(): SystemBarsStyle {
+  const panel = coveringPanel;
+  // On tablets a page is a centered sheet, so the header stays under the clock.
+  if (!panel?.isConnected || panel.offsetWidth < window.innerWidth) {
+    return SystemBarsStyle.Dark;
+  }
+  const bar = panel.querySelector<HTMLElement>('[data-modal-bar]');
+  const color =
+    (bar && readColor(getComputedStyle(bar).backgroundColor)) ??
+    readColor(getComputedStyle(panel).backgroundColor);
+  if (!color) return SystemBarsStyle.Dark;
+  const [red, green, blue] = color;
+  return 0.299 * red + 0.587 * green + 0.114 * blue > 140
+    ? SystemBarsStyle.Light
+    : SystemBarsStyle.Dark;
+}
 
 function isSystemBarsAvailable(): boolean {
   try {
@@ -43,7 +73,8 @@ async function setBar(
 }
 
 async function applySystemBars(theme: ThemeId): Promise<void> {
-  await setBar(SystemBarType.StatusBar, SystemBarsStyle.Dark);
+  statusStyle = statusBarStyle();
+  await setBar(SystemBarType.StatusBar, statusStyle);
   await setBar(
     SystemBarType.NavigationBar,
     theme === 'space' ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
@@ -79,4 +110,14 @@ export async function matchSystemBars(theme: ThemeId): Promise<void> {
   if (!isSystemBarsAvailable()) return;
   installReapply();
   await applySystemBars(theme);
+}
+
+/** Tell the clock icons which full-screen page is on top. Safe no-op on web. */
+export function setCoveringPanel(panel: HTMLElement | null): void {
+  coveringPanel = panel;
+  if (!isSystemBarsAvailable()) return;
+  const next = statusBarStyle();
+  if (next === statusStyle) return;
+  statusStyle = next;
+  void setBar(SystemBarType.StatusBar, next);
 }

@@ -988,7 +988,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+  border-radius: var(--radius-thumb-inner) var(--radius-thumb-inner) 0 0;
   background: var(--surface-sunk);
 }
 

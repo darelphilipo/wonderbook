@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Check } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
-import { articleThumbSrc, type StoryIndexEntry } from '../content/explore';
+import { articlePhotoSrc, articleThumbSrc, type StoryIndexEntry } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
 import { copy } from '../i18n';
 import { FavoriteButton } from './FavoriteButton';
@@ -64,6 +64,8 @@ export function StoryCard({
           <img
             className={`${prefix}__photo`}
             src={articleThumbSrc(article)}
+            srcSet={`${articleThumbSrc(article)} 400w, ${articlePhotoSrc(article)} 800w`}
+            sizes="(min-width: 900px) 33vw, 100vw"
             alt=""
             width="400"
             height="267"

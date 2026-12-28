@@ -15,7 +15,7 @@
 - **Shared parts:** `StoryCard`, `FavoriteButton`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
-- **Clock icons:** `platform/systemBars.ts` matches them to the look; change it when a screen top changes color.
+- **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
 - **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
 - **Tests:** `e2e/helpers.ts` finds buttons (`goToTrophies`, `pickShelf`, `computedToken`); end with `affected-tests.mjs`.
 

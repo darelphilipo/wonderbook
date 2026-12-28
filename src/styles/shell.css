@@ -1233,3 +1233,14 @@
 .overlay__panel > .error-part {
   padding-top: calc(var(--tap) + 12px);
 }
+
+/* A full page stops above Android's buttons, and its own color fills the strip
+   behind them, so words never show through under the buttons. */
+.overlay__panel--fullscreen:not(.overlay__panel--page, .overlay__panel--lightbox) {
+  padding-bottom: var(--wb-safe-bottom);
+}
+
+.overlay__panel--fullscreen:not(.overlay__panel--page, .overlay__panel--lightbox)
+  > .modal__body {
+  --wb-safe-bottom: 0px;
+}
