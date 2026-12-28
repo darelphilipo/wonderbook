@@ -127,7 +127,6 @@ test.describe('WonderBook progress model', () => {
       id: 'test-shelf',
       labelKey: 'test-shelf',
       colorToken: 'jewel-test',
-      icon: 'PawPrint',
       speed: false,
       searchAliases: ['test-shelf'],
       photoStory: 'lions',
@@ -329,7 +328,6 @@ test.describe('WonderBook progress model', () => {
       id: 'small-shelf',
       labelKey: 'small-shelf',
       colorToken: 'jewel-test',
-      icon: 'PawPrint',
       speed: false,
       searchAliases: ['small-shelf'],
       photoStory: 'lions',
@@ -1039,36 +1037,37 @@ test.describe('WonderBook progress model', () => {
       `0 of ${dinosaurs.length}`,
     );
 
-    // The stacked label and `2 of 6` pill fit inside every tile on a 390px
-    // phone and a 1024px tablet, and the tile stays a compact 56px target.
+    // The label and `2 of 6` count fit inside every tile, and every tile is
+    // at least 160px high on a 390px phone and a 1024px tablet.
     for (const category of EXPLORE_CATEGORIES) {
       const tile = shelf.locator(
-        `.shelf__cats .shelf-cat[data-category="${category}"]`,
+        `.shelf-tiles .shelf-cat[data-category="${category}"]`,
       );
       const fit = await tile.evaluate((node) => {
         const label = node.querySelector('.shelf-cat__label') as HTMLElement;
-        const pill = node.querySelector('.shelf-cat__count') as HTMLElement;
+        const count = node.querySelector('.shelf-cat__count') as HTMLElement;
         const tileBox = node.getBoundingClientRect();
-        const pillBox = pill.getBoundingClientRect();
+        const countBox = count.getBoundingClientRect();
+        const ringBox = node
+          .querySelector('[data-ring-photo]')!
+          .getBoundingClientRect();
         return {
           labelClipped: label.scrollWidth > label.clientWidth + 1,
-          pillInside:
-            pillBox.left >= tileBox.left - 0.5 &&
-            pillBox.right <= tileBox.right + 0.5,
+          countInside:
+            countBox.left >= tileBox.left - 0.5 &&
+            countBox.right <= tileBox.right + 0.5 &&
+            countBox.bottom <= tileBox.bottom + 0.5,
+          ringInside:
+            ringBox.right <= tileBox.right + 0.5 &&
+            ringBox.bottom <= tileBox.bottom + 0.5,
           tileHeight: tileBox.height,
-          twoLines: Array.from(
-            node.parentElement!.querySelectorAll('.shelf-cat__label'),
-          ).some((other) => {
-            const line = parseFloat(getComputedStyle(other).lineHeight);
-            return other.getBoundingClientRect().height > line * 1.5;
-          }),
         };
       });
       expect(fit.labelClipped, `${category} label fits`).toBe(false);
-      expect(fit.pillInside, `${category} progress fits`).toBe(true);
-      // A long shelf name on two lines makes the whole row taller.
-      expect(fit.tileHeight, `${category} tile height`).toBeLessThanOrEqual(
-        fit.twoLines ? 76 : 60,
+      expect(fit.countInside, `${category} progress fits`).toBe(true);
+      expect(fit.ringInside, `${category} ring fits`).toBe(true);
+      expect(fit.tileHeight, `${category} tile height`).toBeGreaterThanOrEqual(
+        160,
       );
     }
 

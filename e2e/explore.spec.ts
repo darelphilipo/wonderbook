@@ -311,78 +311,129 @@ test.describe('WonderBook explore feature', () => {
     await page.goto('/');
 
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const chips = home.locator('.shelf__cats .shelf-cat');
-    const row = home.locator('.shelf__cats');
+    const grid = home.locator('.shelf-tiles');
+    const tiles = grid.locator('.shelf-cat');
+    await expect(home.locator('[data-shelf-tiles-title]')).toHaveText(
+      copy.explore.pickShelf,
+    );
 
-    // All 8 shelves, each a 56px target. Phones keep one swipeable row and
-    // tablets wrap into at most two rows with every chip on screen.
-    await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length);
-    const chipBoxes = await chips.evaluateAll((nodes) =>
+    const isTablet = testInfo.project.name === 'tablet';
+    const columns = isTablet ? 4 : 2;
+
+    await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length);
+    const tileBoxes = await tiles.evaluateAll((nodes) =>
       nodes.map((node) => {
         const box = node.getBoundingClientRect();
+        const label = node
+          .querySelector('.shelf-cat__label')!
+          .getBoundingClientRect();
+        const count = node
+          .querySelector('.shelf-cat__count')!
+          .getBoundingClientRect();
+        const ring = node
+          .querySelector('[data-ring-photo]')!
+          .getBoundingClientRect();
+        const ringSrc =
+          node.querySelector('[data-ring-photo] img')?.getAttribute('src') ?? '';
         return {
           category: node.getAttribute('data-category'),
           x: box.x,
           y: box.y,
           width: box.width,
           height: box.height,
+          labelInside:
+            label.left >= box.left - 0.5 &&
+            label.right <= box.right + 0.5 &&
+            label.top >= box.top - 0.5,
+          countInside:
+            count.left >= box.left - 0.5 &&
+            count.right <= box.right + 0.5 &&
+            count.bottom <= box.bottom + 0.5,
+          ringInside:
+            ring.left >= box.left - 0.5 &&
+            ring.right <= box.right + 0.5 &&
+            ring.bottom <= box.bottom + 0.5,
+          ringClear:
+            ring.top >= label.bottom - 0.5 &&
+            ring.left >= count.right - 0.5,
+          ringSrc,
         };
       }),
     );
-    for (const box of chipBoxes) {
-      expect(box.height).toBeGreaterThanOrEqual(56);
-      expect(box.width).toBeGreaterThanOrEqual(56);
+    for (const box of tileBoxes) {
+      expect(box.width, box.category ?? '').toBeGreaterThanOrEqual(56);
+      expect(box.height, box.category ?? '').toBeGreaterThanOrEqual(160);
+      expect(box.labelInside, box.category ?? '').toBe(true);
+      expect(box.countInside, box.category ?? '').toBe(true);
+      expect(box.ringInside, box.category ?? '').toBe(true);
+      expect(box.ringClear, box.category ?? '').toBe(true);
     }
-    // T-CU1: every shelf chip has its own medallion icon, never shared.
-    const chipIcons = await chips.evaluateAll((nodes) =>
-      nodes.map((node) => node.querySelector('.shelf-cat__mark')?.innerHTML ?? ''),
+    // Every shelf tile carries its own real shelf photo, never a shared one.
+    expect(tileBoxes.every((box) => box.ringSrc.length > 0)).toBe(true);
+    expect(new Set(tileBoxes.map((box) => box.ringSrc)).size).toBe(
+      tileBoxes.length,
     );
-    expect(chipIcons.every((icon) => icon.length > 0)).toBe(true);
-    expect(new Set(chipIcons).size).toBe(chipIcons.length);
+
+    const gridLook = await grid.evaluate((node) => ({
+      columns: getComputedStyle(node).gridTemplateColumns
+        .split(' ')
+        .filter(Boolean).length,
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(gridLook.columns).toBe(columns);
+    expect(gridLook.scrollWidth).toBeLessThanOrEqual(gridLook.clientWidth + 1);
+
+    // Two across on phones, four across on tablets, every tile fully on screen.
+    const rows = new Map<number, typeof tileBoxes>();
+    for (const box of tileBoxes) {
+      const top = Math.round(box.y);
+      rows.set(top, [...(rows.get(top) ?? []), box]);
+    }
+    expect(rows.size).toBe(Math.ceil(EXPLORE_CATEGORIES.length / columns));
+    const viewportWidth = page.viewportSize()!.width;
+    for (const row of rows.values()) {
+      expect(row).toHaveLength(columns);
+      for (let index = 0; index < row.length; index += 1) {
+        expect(row[index].x).toBeGreaterThanOrEqual(0);
+        expect(row[index].x + row[index].width).toBeLessThanOrEqual(
+          viewportWidth + 1,
+        );
+        if (index > 0) {
+          const prev = row[index - 1];
+          expect(row[index].x).toBeGreaterThanOrEqual(
+            prev.x + prev.width - 0.5,
+          );
+        }
+      }
+    }
+    // No two tiles overlap.
+    for (let i = 0; i < tileBoxes.length; i += 1) {
+      for (let j = i + 1; j < tileBoxes.length; j += 1) {
+        const a = tileBoxes[i];
+        const b = tileBoxes[j];
+        const overlap =
+          a.x < b.x + b.width &&
+          b.x < a.x + a.width &&
+          a.y < b.y + b.height &&
+          b.y < a.y + a.height;
+        expect(overlap, `${a.category}/${b.category}`).toBe(false);
+      }
+    }
+
     const pageTitle = (category: string) =>
       copy.explore.categories[category as keyof typeof copy.explore.categories];
-    if (testInfo.project.name === 'phone') {
-      expect(new Set(chipBoxes.map((box) => Math.round(box.y))).size).toBe(1);
-      const measure = await row.evaluate((node) => ({
-        scrollWidth: node.scrollWidth,
-        clientWidth: node.clientWidth,
-      }));
-      expect(measure.scrollWidth).toBeGreaterThan(measure.clientWidth);
-      for (const box of chipBoxes) {
-        const category = box.category!;
-        await row.locator(`[data-category="${category}"]`).click();
-        const opened = page.locator('[data-shelf-page]');
-        await expect(opened).toBeVisible();
-        await expect(opened.locator('[data-shelf-page-title]')).toHaveText(
-          pageTitle(category),
-        );
-        await opened.locator('[data-shelf-back]').click();
-        await expect(opened).toHaveCount(0);
-        await expect(home).toBeVisible();
-      }
-    } else {
-      const rowCount = new Set(chipBoxes.map((box) => Math.round(box.y))).size;
-      expect(rowCount).toBeLessThanOrEqual(2);
-      const measure = await row.evaluate((node) => ({
-        scrollWidth: node.scrollWidth,
-        clientWidth: node.clientWidth,
-      }));
-      expect(measure.scrollWidth).toBeLessThanOrEqual(measure.clientWidth + 1);
-      for (const box of chipBoxes) {
-        expect(box.x + box.width).toBeLessThanOrEqual(TABLET.width);
-      }
-      for (const box of chipBoxes) {
-        const category = box.category!;
-        await row.locator(`[data-category="${category}"]`).click();
-        const opened = page.locator('[data-shelf-page]');
-        await expect(opened).toBeVisible();
-        await expect(opened.locator('[data-shelf-page-title]')).toHaveText(
-          pageTitle(category),
-        );
-        await opened.locator('[data-shelf-back]').click();
-        await expect(opened).toHaveCount(0);
-        await expect(home).toBeVisible();
-      }
+    for (const box of tileBoxes) {
+      const category = box.category!;
+      await grid.locator(`[data-category="${category}"]`).click();
+      const opened = page.locator('[data-shelf-page]');
+      await expect(opened).toBeVisible();
+      await expect(opened.locator('[data-shelf-page-title]')).toHaveText(
+        pageTitle(category),
+      );
+      await opened.locator('[data-shelf-back]').click();
+      await expect(opened).toHaveCount(0);
+      await expect(home).toBeVisible();
     }
 
     // All stories: first 24 cards, then 24 more with Show more while the
@@ -495,8 +546,8 @@ test.describe('WonderBook explore feature', () => {
         await page.goto('/');
 
         const shelf = page.locator('[data-explore-shelf]');
-        const chips = shelf.locator('.shelf__cats .shelf-cat');
-        await expect(chips).toHaveCount(SHELVES.length);
+        const tiles = shelf.locator('.shelf-tiles .shelf-cat');
+        await expect(tiles).toHaveCount(SHELVES.length);
         await page.evaluate(() => document.fonts?.ready);
 
         const expected = new Map<string, string>(
@@ -504,7 +555,7 @@ test.describe('WonderBook explore feature', () => {
             (item) => [item.id, copy.explore.categories[item.labelKey]] as const,
           ),
         );
-        const measured = await chips.evaluateAll((nodes) =>
+        const measured = await tiles.evaluateAll((nodes) =>
           nodes.map((node) => {
             const label = node.querySelector<HTMLElement>(
               '.shelf-cat__label',
@@ -512,9 +563,11 @@ test.describe('WonderBook explore feature', () => {
             const count = node.querySelector<HTMLElement>(
               '.shelf-cat__count',
             )!;
+            const ring = node.querySelector<HTMLElement>('[data-ring-photo]')!;
             const box = node.getBoundingClientRect();
             const labelBox = label.getBoundingClientRect();
             const countBox = count.getBoundingClientRect();
+            const ringBox = ring.getBoundingClientRect();
             const lineHeight =
               parseFloat(getComputedStyle(label).lineHeight) ||
               parseFloat(getComputedStyle(label).fontSize) * 1.2;
@@ -526,42 +579,56 @@ test.describe('WonderBook explore feature', () => {
               width: box.width,
               height: box.height,
               lines: Math.round(labelBox.height / lineHeight),
-              labelClipped: label.scrollWidth > label.clientWidth + 1,
+              labelClipped:
+                label.scrollWidth > label.clientWidth + 1 ||
+                label.scrollHeight > label.clientHeight + 1,
+              wordBreak: getComputedStyle(label).wordBreak,
+              overflowWrap: getComputedStyle(label).overflowWrap,
               labelInside:
                 labelBox.left >= box.left - 0.5 &&
                 labelBox.right <= box.right + 0.5 &&
+                labelBox.top >= box.top - 0.5 &&
                 countBox.left >= box.left - 0.5 &&
                 countBox.right <= box.right + 0.5 &&
                 countBox.bottom <= box.bottom + 0.5,
+              ringClear:
+                ringBox.left >= box.left - 0.5 &&
+                ringBox.right <= box.right + 0.5 &&
+                ringBox.bottom <= box.bottom + 0.5 &&
+                ringBox.top >= labelBox.bottom - 0.5 &&
+                ringBox.left >= countBox.right - 0.5,
             };
           }),
         );
 
-        for (const chip of measured) {
-          expect(chip.text, chip.category).toBe(expected.get(chip.category));
-          expect(chip.width, chip.category).toBeGreaterThanOrEqual(56);
-          expect(chip.height, chip.category).toBeGreaterThanOrEqual(56);
-          expect(chip.labelClipped, chip.category).toBe(false);
-          expect(chip.labelInside, chip.category).toBe(true);
+        for (const tile of measured) {
+          expect(tile.text, tile.category).toBe(expected.get(tile.category));
+          expect(tile.width, tile.category).toBeGreaterThanOrEqual(56);
+          expect(tile.height, tile.category).toBeGreaterThanOrEqual(160);
+          expect(tile.labelClipped, tile.category).toBe(false);
+          expect(tile.wordBreak, tile.category).not.toBe('break-all');
+          expect(tile.overflowWrap, tile.category).not.toBe('anywhere');
+          expect(tile.labelInside, tile.category).toBe(true);
+          expect(tile.ringClear, tile.category).toBe(true);
           if (width >= 900) {
-            expect(chip.lines, chip.category).toBeGreaterThanOrEqual(1);
-            expect(chip.lines, chip.category).toBeLessThanOrEqual(2);
+            expect(tile.lines, tile.category).toBeGreaterThanOrEqual(1);
+            expect(tile.lines, tile.category).toBeLessThanOrEqual(2);
           } else {
-            expect(chip.lines, chip.category).toBe(1);
+            expect(tile.lines, tile.category).toBe(1);
           }
         }
 
         // Every tile on one grid row shares the same height.
         const rows = new Map<number, typeof measured>();
-        for (const chip of measured) {
-          const top = Math.round(chip.y);
-          rows.set(top, [...(rows.get(top) ?? []), chip]);
+        for (const tile of measured) {
+          const top = Math.round(tile.y);
+          rows.set(top, [...(rows.get(top) ?? []), tile]);
         }
         for (const row of rows.values()) {
-          const heights = row.map((chip) => chip.height);
-          expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(
-            1,
-          );
+          const heights = row.map((tile) => tile.height);
+          expect(
+            Math.max(...heights) - Math.min(...heights),
+          ).toBeLessThanOrEqual(1);
         }
 
         expect(
@@ -570,18 +637,12 @@ test.describe('WonderBook explore feature', () => {
           ),
         ).toBeLessThanOrEqual(1);
 
-        if (width >= 900) {
-          expect(rows.size).toBeGreaterThanOrEqual(1);
-          expect(measured.some((chip) => chip.lines === 2)).toBe(true);
-          const rowOverflow = await shelf
-            .locator('.shelf__cats')
-            .evaluate(
-              (node) => node.scrollWidth - node.clientWidth,
-            );
-          expect(rowOverflow).toBeLessThanOrEqual(1);
-        } else {
-          expect(rows.size).toBe(1);
-        }
+        const columns = width >= 900 ? 4 : 2;
+        expect(rows.size).toBe(Math.ceil(SHELVES.length / columns));
+        const gridOverflow = await shelf
+          .locator('.shelf-tiles')
+          .evaluate((node) => node.scrollWidth - node.clientWidth);
+        expect(gridOverflow).toBeLessThanOrEqual(1);
       });
     }
   }
@@ -607,26 +668,29 @@ test.describe('WonderBook explore feature', () => {
     const measureRow = async (width: number, height: number) => {
       await page.setViewportSize({ width, height });
 
-      // The 56px shelf chips share one sideways-scrolling row, shelves only.
-      const chips = shelf.locator('.shelf__cats .shelf-cat');
-      await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length);
-      const boxes = [];
-      for (const chip of await chips.all()) {
-        boxes.push((await chip.boundingBox())!);
-      }
+      // Shelf tiles sit two across below the search row, never sideways.
+      const tiles = shelf.locator('.shelf-tiles .shelf-cat');
+      await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length);
+      const boxes = await tiles.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return { x: box.x, y: box.y, width: box.width, height: box.height };
+        }),
+      );
+      expect(new Set(boxes.map((box) => Math.round(box.y))).size).toBe(
+        Math.ceil(EXPLORE_CATEGORIES.length / 2),
+      );
       for (const box of boxes) {
-        expect(box.height).toBeGreaterThanOrEqual(56);
-        expect(box.height).toBeLessThanOrEqual(60);
-        expect(Math.abs(box.y - boxes[0].y)).toBeLessThan(1);
+        expect(box.height).toBeGreaterThanOrEqual(160);
+        expect(box.width).toBeGreaterThanOrEqual(56);
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
       }
-      for (let index = 1; index < boxes.length; index += 1) {
-        expect(boxes[index].x).toBeGreaterThan(boxes[index - 1].x);
-      }
-      const cats = await shelf.locator('.shelf__cats').evaluate((node) => ({
+      const grid = await shelf.locator('.shelf-tiles').evaluate((node) => ({
         scrollWidth: node.scrollWidth,
         clientWidth: node.clientWidth,
       }));
-      expect(cats.scrollWidth).toBeGreaterThan(cats.clientWidth);
+      expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth + 1);
 
       // Surprise me sits to the right of the search box in the same row.
       const search = (await shelf.locator('.shelf__search').boundingBox())!;
@@ -647,6 +711,11 @@ test.describe('WonderBook explore feature', () => {
       expect(cta.y + cta.height).toBeLessThanOrEqual(tabbar.y);
       expect(search.y + search.height).toBeLessThanOrEqual(tabbar.y);
       expect(surprise.y + surprise.height).toBeLessThanOrEqual(tabbar.y);
+      const firstTile = (await shelf
+        .locator('.shelf-tiles .shelf-cat')
+        .first()
+        .boundingBox())!;
+      expect(firstTile.y).toBeLessThan(tabbar.y);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -726,40 +795,35 @@ test.describe('WonderBook explore feature', () => {
     await expect(shelf).toBeVisible();
     const cards = shelf.locator('[data-article-card]');
 
-    // Every subject tile is a 56px+ kid target.
-    const tiles = shelf.locator('.shelf__cats .shelf-cat');
+    // Every subject tile is a 56px+ kid target, at least 160px high.
+    const tiles = shelf.locator('.shelf-tiles .shelf-cat');
     await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length);
     for (const tile of await tiles.all()) {
       const box = await tile.boundingBox();
       expect(box).not.toBeNull();
-      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(160);
+      expect(box!.width).toBeGreaterThanOrEqual(56);
     }
 
-    // T-POLISH8a: both layouts keep the tiles in one row; tablets fit them
-    // all, phones scroll sideways.
-    const firstTile = await shelf
-      .locator('.shelf__cats .shelf-cat')
-      .first()
-      .boundingBox();
-    const lastTile = await shelf
-      .locator('.shelf__cats .shelf-cat[data-category="dinosaurs"]')
-      .boundingBox();
-    expect(firstTile).not.toBeNull();
-    expect(lastTile).not.toBeNull();
-    expect(Math.abs(lastTile!.y - firstTile!.y)).toBeLessThan(4);
-    expect(lastTile!.x).toBeGreaterThan(firstTile!.x);
-    const catsRow = await shelf.locator('.shelf__cats').evaluate((node) => ({
+    // T-NEW8c: two tiles across on phones, four across on tablets, no
+    // sideways scrolling and every tile fits the screen.
+    const gridLook = await shelf.locator('.shelf-tiles').evaluate((node) => ({
+      columns: getComputedStyle(node).gridTemplateColumns
+        .split(' ')
+        .filter(Boolean).length,
       scrollWidth: node.scrollWidth,
       clientWidth: node.clientWidth,
     }));
-
-    if (testInfo.project.name === 'tablet') {
-      expect(lastTile!.x + lastTile!.width).toBeLessThanOrEqual(
-        TABLET.width,
+    expect(gridLook.columns).toBe(
+      testInfo.project.name === 'tablet' ? 4 : 2,
+    );
+    expect(gridLook.scrollWidth).toBeLessThanOrEqual(gridLook.clientWidth + 1);
+    for (const tile of await tiles.all()) {
+      const box = (await tile.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(
+        page.viewportSize()!.width + 1,
       );
-      expect(catsRow.scrollWidth).toBeLessThanOrEqual(catsRow.clientWidth + 1);
-    } else {
-      expect(catsRow.scrollWidth).toBeGreaterThan(catsRow.clientWidth);
     }
 
     // Search narrows the shelf and can come up empty without breaking.
@@ -1485,37 +1549,171 @@ test.describe('WonderBook explore feature', () => {
     await expect(trophies).toBeHidden();
   });
 
+  test('shelf tiles keep long names whole at 360x740 with Extra large text (T-NEW8c)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    const tiles = page.locator('[data-explore-shelf] .shelf-tiles .shelf-cat');
+    await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length);
+    for (const category of ['dinosaurs', 'world']) {
+      const fit = await page
+        .locator(
+          `[data-explore-shelf] .shelf-tiles .shelf-cat[data-category="${category}"]`,
+        )
+        .evaluate((node) => {
+          const box = node.getBoundingClientRect();
+          const label = node
+            .querySelector<HTMLElement>('.shelf-cat__label')!;
+          const count = node
+            .querySelector<HTMLElement>('.shelf-cat__count')!;
+          const ring = node
+            .querySelector<HTMLElement>('[data-ring-photo]')!;
+          const l = label.getBoundingClientRect();
+          const c = count.getBoundingClientRect();
+          const r = ring.getBoundingClientRect();
+          const overlaps = (a: DOMRect, b: DOMRect) =>
+            a.left < b.right &&
+            b.left < a.right &&
+            a.top < b.bottom &&
+            b.top < a.bottom;
+          return {
+            height: box.height,
+            clipped:
+              label.scrollWidth > label.clientWidth + 1 ||
+              l.right > box.right + 0.5 ||
+              c.right > box.right + 0.5,
+            wordBreak: getComputedStyle(label).wordBreak,
+            overflowWrap: getComputedStyle(label).overflowWrap,
+            labelRingOverlap: overlaps(l, r),
+            countRingOverlap: overlaps(c, r),
+            inside:
+              l.left >= box.left - 0.5 &&
+              c.left >= box.left - 0.5 &&
+              c.bottom <= box.bottom + 0.5 &&
+              r.right <= box.right + 0.5 &&
+              r.bottom <= box.bottom + 0.5,
+          };
+        });
+      expect(fit.height, category).toBeGreaterThanOrEqual(160);
+      expect(fit.clipped, category).toBe(false);
+      expect(fit.wordBreak, category).not.toBe('break-all');
+      expect(fit.overflowWrap, category).not.toBe('anywhere');
+      expect(fit.labelRingOverlap, category).toBe(false);
+      expect(fit.countRingOverlap, category).toBe(false);
+      expect(fit.inside, category).toBe(true);
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+  });
+
+  test('shelf tile words pass contrast in both looks (T-NEW8c)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const tiles = page.locator('.shelf-tiles .shelf-cat');
+    await expect(tiles.first()).toBeVisible();
+    for (const look of ['day', 'space'] as const) {
+      await page.evaluate((next) => {
+        if (next === 'space') {
+          document.documentElement.setAttribute('data-theme', 'space');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      }, look);
+      const pairs = await tiles.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const tileStyle = getComputedStyle(node);
+          const label = getComputedStyle(
+            node.querySelector('.shelf-cat__label')!,
+          );
+          const count = getComputedStyle(
+            node.querySelector('.shelf-cat__count')!,
+          );
+          return {
+            category: node.getAttribute('data-category') ?? '',
+            background: tileStyle.backgroundColor,
+            label: label.color,
+            count: count.color,
+          };
+        }),
+      );
+      for (const pair of pairs) {
+        expect(
+          contrastRatio(pair.label, pair.background),
+          `${look} ${pair.category} label`,
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+          contrastRatio(pair.count, pair.background),
+          `${look} ${pair.category} count`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   test('category tiles stay compact, count sits above grid, favorites read as buttons', async ({
     page,
   }) => {
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
 
-    // Compact category tiles: the 56px floor is covered above; verify the
-    // new upper bounds and compact medallion footprint here.
-    for (const tile of await shelf.locator('.shelf__cats .shelf-cat').all()) {
-      const box = await tile.boundingBox();
-      expect(box).not.toBeNull();
-      // Every name on one line keeps the row at 60px; a long shelf name may
-      // take two lines and then its whole row grows with it.
-      const lines = Math.max(
-        ...(await shelf
-          .locator('.shelf__cats .shelf-cat__label')
-          .evaluateAll((nodes) =>
-            nodes.map((node) =>
-              Math.round(
-                node.getBoundingClientRect().height /
-                  parseFloat(getComputedStyle(node).lineHeight),
-              ),
-            ),
-          )),
-      );
-      expect(lines).toBeLessThanOrEqual(2);
-      expect(box!.height).toBeLessThanOrEqual(lines === 2 ? 76 : 60);
-      const mark = await tile.locator('.shelf-cat__mark').boundingBox();
-      expect(mark).not.toBeNull();
-      expect(mark!.width).toBeLessThanOrEqual(38);
-      expect(mark!.height).toBeLessThanOrEqual(38);
+    // T-NEW8c: shelf tiles are at least 160px high with a small ring photo
+    // that never overlaps the name or count.
+    await expect(shelf.locator('[data-shelf-tiles-title]')).toHaveText(
+      copy.explore.pickShelf,
+    );
+    const tiles = shelf.locator('.shelf-tiles .shelf-cat');
+    await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length);
+    for (const tile of await tiles.all()) {
+      const look = await tile.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const label = node
+          .querySelector('.shelf-cat__label')!
+          .getBoundingClientRect();
+        const count = node
+          .querySelector('.shelf-cat__count')!
+          .getBoundingClientRect();
+        const ring = node
+          .querySelector('[data-ring-photo]')!
+          .getBoundingClientRect();
+        const overlaps = (a: DOMRect, b: DOMRect) =>
+          a.left < b.right &&
+          b.left < a.right &&
+          a.top < b.bottom &&
+          b.top < a.bottom;
+        return {
+          height: box.height,
+          ringWidth: ring.width,
+          ringHeight: ring.height,
+          ringInside:
+            ring.left >= box.left - 0.5 &&
+            ring.right <= box.right + 0.5 &&
+            ring.top >= box.top - 0.5 &&
+            ring.bottom <= box.bottom + 0.5,
+          labelRingOverlap: overlaps(label, ring),
+          countRingOverlap: overlaps(count, ring),
+        };
+      });
+      expect(look.height).toBeGreaterThanOrEqual(160);
+      expect(look.ringWidth).toBeLessThanOrEqual(72);
+      expect(look.ringHeight).toBeLessThanOrEqual(72);
+      expect(look.ringInside).toBe(true);
+      expect(look.labelRingOverlap).toBe(false);
+      expect(look.countRingOverlap).toBe(false);
     }
 
     // The home part shows no story list or count when no words are typed.
@@ -1980,22 +2178,27 @@ test.describe('WonderBook explore feature', () => {
       '[data-explore-shelf]:not([data-shelf-page])',
     );
 
-    // Read-only pills on subject tiles are flat tinted labels: no hard bottom
-    // lip, gloss dot or shadow.
+    // Tile counts sit in white on the flat shelf color, with no pill, lip,
+    // gloss dot or shadow.
     const shelfCount = await shelf
-      .locator('.shelf-cat__count')
+      .locator('.shelf-tile .shelf-cat__count')
       .first()
       .evaluate((node) => {
         const style = getComputedStyle(node);
+        const tileStyle = getComputedStyle(node.closest('.shelf-tile')!);
         return {
           boxShadow: style.boxShadow,
           background: style.backgroundColor,
           radius: parseFloat(style.borderTopLeftRadius),
+          tileShadow: tileStyle.boxShadow,
+          tileBackground: tileStyle.backgroundColor,
         };
       });
     expect(shelfCount.boxShadow).toBe('none');
-    expect(shelfCount.background).not.toBe('rgba(0, 0, 0, 0)');
-    expect(shelfCount.radius).toBeGreaterThan(100);
+    expect(shelfCount.background).toBe('rgba(0, 0, 0, 0)');
+    expect(shelfCount.radius).toBe(0);
+    expect(shelfCount.tileShadow).toBe('none');
+    expect(shelfCount.tileBackground).not.toBe('rgba(0, 0, 0, 0)');
 
     // Story card badges on All stories stay flat tinted labels too.
     await openAllStories(page);
@@ -2299,33 +2502,40 @@ test.describe('WonderBook explore feature', () => {
       };
       return {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
-        cats: read('.shelf__cats'),
-        chip: read('.shelf-cat'),
+        tiles: read('.shelf-tiles'),
+        tile: read('.shelf-tile'),
+        tileRing: read('.shelf-tile [data-ring-photo]'),
         trail: read('.shelf-trail__list'),
         trailCard: read('.shelf-trail-card'),
       };
     });
 
     expect(look.overflow).toBeLessThanOrEqual(1);
+    expect(look.tile.left).toBeGreaterThanOrEqual(look.tiles.left - 0.5);
+    expect(look.tile.right).toBeLessThanOrEqual(look.tiles.right + 0.5);
+    expect(look.tile.top).toBeGreaterThanOrEqual(look.tiles.top - 0.5);
+    expect(look.tile.bottom).toBeLessThanOrEqual(look.tiles.bottom + 0.5);
+    expect(look.tileRing.left).toBeGreaterThanOrEqual(look.tile.left - 0.5);
+    expect(look.tileRing.right).toBeLessThanOrEqual(look.tile.right + 0.5);
+    expect(look.tileRing.bottom).toBeLessThanOrEqual(look.tile.bottom + 0.5);
     if (testInfo.project.name === 'phone') {
-      for (const row of [look.cats, look.trail]) {
-        expect(row.paddingTop).toBeGreaterThanOrEqual(7);
-        expect(row.paddingRight).toBeGreaterThanOrEqual(7);
-        expect(row.paddingBottom).toBeGreaterThanOrEqual(7);
-        expect(row.paddingLeft).toBeGreaterThanOrEqual(7);
+      for (const row of [look.tiles, look.trail]) {
+        expect(row.paddingTop).toBeGreaterThanOrEqual(0);
+        expect(row.paddingRight).toBeGreaterThanOrEqual(0);
       }
-      expect(look.chip.left - look.cats.left).toBeGreaterThanOrEqual(7);
-      expect(look.chip.top - look.cats.top).toBeGreaterThanOrEqual(7);
-      expect(look.cats.bottom - look.chip.bottom).toBeGreaterThanOrEqual(4);
+      expect(look.trail.paddingTop).toBeGreaterThanOrEqual(7);
+      expect(look.trail.paddingRight).toBeGreaterThanOrEqual(7);
+      expect(look.trail.paddingBottom).toBeGreaterThanOrEqual(7);
+      expect(look.trail.paddingLeft).toBeGreaterThanOrEqual(7);
       expect(look.trailCard.left - look.trail.left).toBeGreaterThanOrEqual(7);
       expect(look.trailCard.top - look.trail.top).toBeGreaterThanOrEqual(7);
       expect(look.trail.bottom - look.trailCard.bottom).toBeGreaterThanOrEqual(
         4,
       );
     } else {
-      expect(look.cats.overflowX).toBe('visible');
+      expect(look.tiles.overflowX).toBe('visible');
       expect(look.trail.overflowX).toBe('visible');
-      expect(look.cats.paddingLeft).toBe(0);
+      expect(look.tiles.paddingLeft).toBe(0);
       expect(look.trail.paddingLeft).toBe(0);
     }
   });

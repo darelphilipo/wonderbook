@@ -7,16 +7,6 @@
  */
 import type { CSSProperties } from 'react';
 
-export type ShelfIcon =
-  | 'PawPrint'
-  | 'Planet'
-  | 'Bank'
-  | 'Footprints'
-  | 'Heartbeat'
-  | 'Leaf'
-  | 'Gear'
-  | 'Globe';
-
 /**
  * T-CU1: a shelf stays hidden everywhere until it has at least this many
  * bundled stories. One shared rule prevents empty or half-stocked shelves
@@ -43,8 +33,6 @@ export type ShelfDefinition = {
   labelKey: string;
   /** Stem of the shelf jewel color tokens (`--<colorToken>-light|dark|lip`). */
   colorToken: string;
-  /** Icon name mapped to a Phosphor icon by the shelf chips. */
-  icon: ShelfIcon;
   /** True when fact cards on this shelf show the Speed picker. */
   speed: boolean;
   /** Words a kid can type in search to show this whole shelf. */
@@ -58,7 +46,6 @@ export const SHELVES = [
     id: 'animals',
     labelKey: 'animals',
     colorToken: 'jewel-explore',
-    icon: 'PawPrint',
     speed: true,
     searchAliases: ['animal', 'animals'],
     photoStory: 'lions',
@@ -67,7 +54,6 @@ export const SHELVES = [
     id: 'space',
     labelKey: 'space',
     colorToken: 'jewel-notebook',
-    icon: 'Planet',
     speed: false,
     searchAliases: ['space'],
     photoStory: 'saturn-rings',
@@ -76,7 +62,6 @@ export const SHELVES = [
     id: 'history',
     labelKey: 'history',
     colorToken: 'jewel-wonders',
-    icon: 'Bank',
     speed: false,
     searchAliases: ['history'],
     photoStory: 'samurai-armor',
@@ -85,7 +70,6 @@ export const SHELVES = [
     id: 'dinosaurs',
     labelKey: 'dinosaurs',
     colorToken: 'jewel-dino',
-    icon: 'Footprints',
     speed: true,
     searchAliases: ['dinosaur', 'dinosaurs', 'dino', 'dinos'],
     photoStory: 'tyrannosaurus-rex',
@@ -94,7 +78,6 @@ export const SHELVES = [
     id: 'body',
     labelKey: 'body',
     colorToken: 'jewel-body',
-    icon: 'Heartbeat',
     speed: false,
     searchAliases: ['body', 'bodies'],
     photoStory: 'your-brain',
@@ -103,7 +86,6 @@ export const SHELVES = [
     id: 'earth',
     labelKey: 'earth',
     colorToken: 'jewel-earth',
-    icon: 'Leaf',
     speed: false,
     searchAliases: ['earth', 'nature'],
     photoStory: 'lightning',
@@ -112,7 +94,6 @@ export const SHELVES = [
     id: 'machines',
     labelKey: 'machines',
     colorToken: 'jewel-machines',
-    icon: 'Gear',
     speed: false,
     searchAliases: ['machine', 'machines', 'invention', 'inventions'],
     photoStory: 'rockets',
@@ -121,7 +102,6 @@ export const SHELVES = [
     id: 'world',
     labelKey: 'world',
     colorToken: 'jewel-world',
-    icon: 'Globe',
     speed: false,
     searchAliases: ['world', 'countries', 'country'],
     photoStory: 'kids-life-japan',

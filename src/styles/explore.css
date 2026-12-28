@@ -284,111 +284,97 @@
   --row-fade-right: 28px;
 }
 
-/* T-FIX65: room inside the clipped swipe row for the chip lip, focus ring
-   and medallion shadow; negative margins keep the same layout footprint. */
-.shelf__cats {
-  display: flex;
-  gap: 8px;
-  margin: -7px -7px -3px;
-  padding: 7px;
-  overflow-x: auto;
-  /* T-POLISH25: no snap on the chip row; Picked for you keeps its own snap. */
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.shelf__cats,
+/* T-NEW8c: Pick a shelf heading and shelf tiles (two across on phones,
+   four across on tablets). Each tile is one flat shelf color. */
 .shelf-trail__list {
   scrollbar-width: none;
 }
 
-.shelf__cats::-webkit-scrollbar,
 .shelf-trail__list::-webkit-scrollbar {
   display: none;
 }
 
-/* T-SCALE3b: each shelf chip, card, trail card and reader badge sets its own
-   --cat-light / --cat-dark / --cat-lip from shelves.ts and tokens.css, so one
-   rule per part covers every shelf. */
-
-.shelf-cat {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--tap);
-  padding: 8px 10px;
-  /* T-NEW7a: every home shelf chip keeps one quiet edge; it opens a page. */
-  border: 1.5px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
+.shelf-tiles__title {
+  margin: 0;
   color: var(--ink-primary);
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 120ms ease;
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
-.shelf-cat:active {
+.shelf-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shelf-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: end;
+  column-gap: 8px;
+  row-gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 160px;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--cat-dark);
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--move-fast) ease;
+}
+
+.shelf-tile:active {
   transform: var(--press-small);
 }
 
-.shelf-cat:focus-visible {
+.shelf-tile:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 2px;
 }
 
-.shelf-cat__mark {
-  --medallion-light: var(--cat-light);
-  --medallion-dark: var(--cat-dark);
-  --medallion-lip: var(--cat-lip);
-  flex: none;
-  width: 36px;
-  height: 36px;
-}
-
-.shelf-cat__mark svg {
-  width: 20px;
-  height: 20px;
-}
-
-/* Label + read progress stack beside the medallion, so `2 of 6` never
-   squeezes the shelf name on a 390px phone. */
-.shelf-cat__body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-}
-
-.shelf-cat__label {
+.shelf-tile .shelf-cat__label {
+  grid-column: 1 / -1;
+  align-self: start;
   max-width: 100%;
-  overflow: hidden;
-  font-size: var(--text-sm);
+  color: var(--ink-on-jewel);
+  font-size: var(--text-md);
   font-weight: 700;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
-.shelf-cat__count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* 6px side padding keeps two-digit counts like `60 stories` compact inside
-     the tile while the webfont is still swapping in (T14a-5). */
-  padding: 0 6px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--cat-light) 16%, var(--surface-raised));
-  color: color-mix(in srgb, var(--cat-lip), var(--ink-on-jewel) var(--ink-lift));
+.shelf-tile .shelf-cat__count {
+  grid-column: 1;
+  justify-self: start;
+  align-self: end;
+  max-width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-on-jewel);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.shelf-tile__ring {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  justify-self: end;
 }
 
 /* One secondary button style across Explore: cream .wb-btn--ghost pills.
@@ -1116,30 +1102,9 @@
     font-size: var(--text-base);
   }
 
-  /* Explore shelf: five category tiles in one row, two story cards per row. */
-
-  .shelf__cats {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-
-  .shelf-cat {
-    min-width: 0;
-    padding: 8px 10px;
-  }
-
-  /* T-CU1b: longer shelf names like `Kids Around the World` wrap to a second
-     line instead of being cut with `...`. Grid rows stretch every tile on the
-     row to the same height. */
-  .shelf-cat__label {
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
+  /* Explore shelf: shelf tiles sit four across on tablets (T-NEW8c). */
+  .shelf-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .shelf__surprise {
@@ -1174,26 +1139,5 @@
 
   .shelf__empty .rex--empty {
     width: 120px;
-  }
-}
-
-/* T-CU1b: at narrow tablet widths 5 columns leave too little room for a
-   two-line shelf name, so use 4 columns. Bigger text needs the wider tiles
-   until the screen reaches 1100px. */
-@media (min-width: 900px) and (max-width: 981px) {
-  .shelf__cats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  :root[data-text-size='large'] .shelf__cats,
-  :root[data-text-size='xlarge'] .shelf__cats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 982px) and (max-width: 1099px) {
-  :root[data-text-size='large'] .shelf__cats,
-  :root[data-text-size='xlarge'] .shelf__cats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

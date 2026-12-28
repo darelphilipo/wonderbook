@@ -81,7 +81,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await page.goBack();
     await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(page.locator('.shelf__cats')).toBeVisible();
+    await expect(page.locator('.shelf-tiles')).toBeVisible();
     await expect(badge).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute(
       'data-exit-requested',
@@ -102,6 +102,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
     await expect(home.locator('[data-picked-for-you]')).toBeVisible();
+    await page.evaluate(() => document.fonts?.ready);
     const homePlace = await page.evaluate(() => {
       window.scrollTo(0, document.documentElement.scrollHeight);
       return window.scrollY;
@@ -157,7 +158,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await page.goBack();
     await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(page.locator('.shelf__cats')).toBeVisible();
+    await expect(page.locator('.shelf-tiles')).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
       .toBe(homePlace);
@@ -503,7 +504,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       expect(backBox.height).toBeGreaterThanOrEqual(56);
       await back.click();
       await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
-      await expect(page.locator('.shelf__cats')).toBeVisible();
+      await expect(page.locator('.shelf-tiles')).toBeVisible();
     }
   });
 
@@ -825,7 +826,6 @@ test.describe('WonderBook explore feature: shelf page', () => {
     page,
   }) => {
     for (const shelf of SHELVES) {
-      expect(shelf.icon.length).toBeGreaterThan(0);
       expect(copy.explore.categories[shelf.labelKey]).toBeTruthy();
       expect(copy.trophies.shelves[shelf.id]).toBeTruthy();
       const example = copy.explore.factCardPlaceholders[shelf.id];
@@ -847,7 +847,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     expect(copy.explore.trail.reasons.shelfReason.body).toBe(
       'More about your body',
     );
-    expect(new Set(SHELVES.map((shelf) => shelf.icon)).size).toBe(
+    expect(new Set(SHELVES.map((shelf) => shelf.photoStory)).size).toBe(
       SHELVES.length,
     );
 
@@ -883,14 +883,14 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
     const chipCategories = await home
-      .locator('.shelf__cats .shelf-cat')
+      .locator('.shelf-tiles .shelf-cat')
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-category')));
     expect(chipCategories).toEqual([...EXPLORE_CATEGORIES]);
-    await expect(home.locator('.shelf__cats .shelf__fav-filter')).toHaveCount(0);
+    await expect(home.locator('.shelf-tiles .shelf__fav-filter')).toHaveCount(0);
     await expect(
       home.locator('.shelf__search-row .shelf__fav-filter'),
     ).toHaveCount(0);
-    await expect(home.locator('.shelf__cats-wrap')).toBeVisible();
+    await expect(home.locator('.shelf-tiles')).toBeVisible();
     const rows = await home
       .locator('.shelf-rows > button')
       .evaluateAll((nodes) =>
@@ -903,7 +903,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       { category: null, isFavorite: true },
       { category: 'all', isFavorite: false },
     ]);
-    const chipBox = (await home.locator('.shelf__cats-wrap').boundingBox())!;
+    const chipBox = (await home.locator('.shelf-tiles').boundingBox())!;
     const favBox = (await home.locator('.shelf-rows .shelf__fav-filter').boundingBox())!;
     const allBox = (await home.locator('.shelf-rows [data-category="all"]').boundingBox())!;
     expect(favBox.y).toBeGreaterThanOrEqual(chipBox.y + chipBox.height);
@@ -996,7 +996,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await shelfPage.locator('[data-shelf-back]').click();
     await expect(home).toBeVisible();
     await expect(
-      home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+      home.locator('.shelf-tiles [aria-pressed], .shelf-tiles [data-active]'),
     ).toHaveCount(0);
     await animalsChip.click();
     await expect(shelfPage).toBeVisible();
@@ -1009,90 +1009,89 @@ test.describe('WonderBook explore feature: shelf page', () => {
     ).toHaveCount(1);
   });
 
-  test('subject chips keep quiet edges with read progress pills and open their shelf page', async ({
+  test('subject tiles keep white words, ring photos and open their shelf page', async ({
     page,
   }) => {
     await page.goto('/');
 
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const quietChip = home.locator('.shelf-cat[data-category="space"]');
+    const quietTile = home.locator('.shelf-tile[data-category="space"]');
+    await expect(home.locator('[data-shelf-tiles-title]')).toHaveText(
+      copy.explore.pickShelf,
+    );
     await expect(
-      home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+      home.locator('.shelf-tiles [aria-pressed], .shelf-tiles [data-active]'),
     ).toHaveCount(0);
 
-    const readChip = (selector: string) =>
+    const readTile = (selector: string) =>
       page.locator(selector).evaluate((node) => {
         const style = getComputedStyle(node);
         const badge = node.querySelector('.shelf-cat__count')!;
         const label = node.querySelector('.shelf-cat__label')!;
-        const mark = node.querySelector('.shelf-cat__mark')!;
+        const ring = node.querySelector('[data-ring-photo]')!;
         const badgeStyle = getComputedStyle(badge);
-        const chip = node.getBoundingClientRect();
+        const labelStyle = getComputedStyle(label);
+        const tile = node.getBoundingClientRect();
         const badgeBox = badge.getBoundingClientRect();
         const labelBox = label.getBoundingClientRect();
-        const markBox = mark.getBoundingClientRect();
+        const ringBox = ring.getBoundingClientRect();
         return {
+          background: style.backgroundColor,
           borderWidth: style.borderTopWidth,
-          borderColor: style.borderTopColor,
           badgeText: badge.textContent?.trim() ?? '',
           badgeFontSize: parseFloat(badgeStyle.fontSize),
-          badgePadding: parseFloat(badgeStyle.paddingRight),
-          badgeHeight: badgeBox.height,
-          badgeWidth: badgeBox.width,
-          badgeWhiteSpace: badgeStyle.whiteSpace,
-          // Progress stacks under the label, left aligned beside the medallion.
-          gapFromLabel: badgeBox.top - labelBox.bottom,
-          leftAlign: Math.abs(badgeBox.left - labelBox.left),
-          insideChip:
-            badgeBox.left >= chip.left - 0.5 &&
-            badgeBox.right <= chip.right + 0.5,
-          clearOfMark: badgeBox.left >= markBox.right - 1,
+          badgeColor: badgeStyle.color,
+          labelColor: labelStyle.color,
+          ringWidth: ringBox.width,
+          ringHasPhoto: !!ring.querySelector('img'),
+          insideTile:
+            badgeBox.left >= tile.left - 0.5 &&
+            badgeBox.right <= tile.right + 0.5 &&
+            badgeBox.bottom <= tile.bottom + 0.5 &&
+            labelBox.left >= tile.left - 0.5 &&
+            labelBox.right <= tile.right + 0.5 &&
+            ringBox.right <= tile.right + 0.5 &&
+            ringBox.bottom <= tile.bottom + 0.5,
+          clearOfRing:
+            badgeBox.right <= ringBox.left + 0.5 &&
+            labelBox.bottom <= ringBox.top + 0.5,
+          minHeight: tile.height,
         };
       });
 
-    const active = await readChip('.shelf-cat[data-category="animals"]');
-    const quiet = await readChip('.shelf-cat[data-category="space"]');
-
-    // T-NEW7a: every home chip has the same quiet 1.5px edge, never a picked one.
-    // Chromium floors fractional border widths, so a 1.5px quiet edge computes to 1px.
-    for (const chip of [active, quiet]) {
-      expect(parseFloat(chip.borderWidth)).toBeGreaterThanOrEqual(1);
-      expect(parseFloat(chip.borderWidth)).toBeLessThan(2);
-    }
-    expect(active.borderColor).toBe(quiet.borderColor);
-
-    // Fresh local data shows each shelf's size with no zeros.
-    expect(active.badgeText).toBe(
-      `${
-        FULL_STORIES.filter((article) => article.category === 'animals')
-          .length
-      } stories`,
+    const animals = await readTile('.shelf-tile[data-category="animals"]');
+    const space = await readTile('.shelf-tile[data-category="space"]');
+    const animalsToken = SHELVES.find(
+      (shelf) => shelf.id === 'animals',
+    )!.colorToken;
+    const spaceColorToken = SHELVES.find((shelf) => shelf.id === 'space')!.colorToken;
+    expect(normalizeCssColor(animals.background)).toBe(
+      normalizeCssColor(await computedToken(page, `--${animalsToken}-dark`)),
     );
-    expect(quiet.badgeText).toBe(
-      `${
-        FULL_STORIES.filter((article) => article.category === 'space')
-          .length
-      } stories`,
+    expect(normalizeCssColor(space.background)).toBe(
+      normalizeCssColor(await computedToken(page, `--${spaceColorToken}-dark`)),
     );
-
-    for (const chip of [active, quiet]) {
-      // Progress pills stay readable (14px floor), one line, under the label.
-      expect(chip.badgeText).toMatch(/^\d+ stories$/);
-      expect(chip.badgeFontSize).toBeGreaterThanOrEqual(14);
-      expect(chip.badgeWhiteSpace).toBe('nowrap');
-      expect(chip.badgePadding).toBeLessThanOrEqual(7.5);
-      expect(chip.badgeHeight).toBeLessThanOrEqual(26);
-      // 90px leaves room for a wider fallback font before Atkinson swaps in.
-      expect(chip.badgeWidth).toBeLessThanOrEqual(90);
-      expect(chip.gapFromLabel).toBeGreaterThanOrEqual(-1);
-      expect(chip.gapFromLabel).toBeLessThanOrEqual(4);
-      expect(chip.leftAlign).toBeLessThanOrEqual(1);
-      expect(chip.insideChip).toBe(true);
-      expect(chip.clearOfMark).toBe(true);
+    for (const tile of [animals, space]) {
+      expect(tile.borderWidth).toBe('0px');
+      expect(tile.badgeText).toMatch(/^\d+ stories$/);
+      expect(tile.badgeFontSize).toBeGreaterThanOrEqual(14);
+      expect(tile.badgeColor).toBe('rgb(255, 255, 255)');
+      expect(tile.labelColor).toBe('rgb(255, 255, 255)');
+      expect(tile.ringWidth).toBeLessThanOrEqual(72);
+      expect(tile.ringHasPhoto).toBe(true);
+      expect(tile.insideTile).toBe(true);
+      expect(tile.clearOfRing).toBe(true);
+      expect(tile.minHeight).toBeGreaterThanOrEqual(160);
     }
+    expect(animals.badgeText).toBe(
+      `${FULL_STORIES.filter((article) => article.category === 'animals').length} stories`,
+    );
+    expect(space.badgeText).toBe(
+      `${FULL_STORIES.filter((article) => article.category === 'space').length} stories`,
+    );
 
     // Tapping Space opens its page in the Space color with its title and count.
-    await quietChip.click();
+    await quietTile.click();
     const spacePage = page.locator('[data-shelf-page]');
     await expect(spacePage).toBeVisible();
     await expect(spacePage.locator('[data-shelf-page-title]')).toHaveText(
@@ -1110,7 +1109,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       .locator('[data-shelf-page-top]')
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(normalizeCssColor(topColor)).toBe(normalizeCssColor(expectedTop));
-    await expect(spacePage.locator('.shelf__cats')).toHaveCount(0);
+    await expect(spacePage.locator('.shelf-tiles')).toHaveCount(0);
 
     // A story still opens a Back-aware reader and Back returns to the page.
     await spacePage.locator('[data-article-open="saturn-rings"]').click();
@@ -1132,7 +1131,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
   }) => {
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const chips = home.locator('.shelf__cats .shelf-cat');
+    const chips = home.locator('.shelf-tiles .shelf-cat');
     await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length);
 
     type ChipStyle = {
@@ -1157,14 +1156,16 @@ test.describe('WonderBook explore feature: shelf page', () => {
       );
 
     const before = await readChips();
-    const idle = before.find((chip) => chip.category === 'space')!;
     for (const chip of before) {
-      // Only the press animates; every home chip shares the same quiet look.
+      // Only the press animates; each tile wears its own flat shelf color.
       expect(chip.transition).toBe('transform');
       expect(chip.active).toBeNull();
-      expect(chip.background).toBe(idle.background);
-      expect(chip.border).toBe(idle.border);
+      expect(chip.background).not.toBe('rgba(0, 0, 0, 0)');
+      expect(chip.border).toBe(before[0].border);
     }
+    expect(new Set(before.map((chip) => chip.background)).size).toBeGreaterThan(
+      1,
+    );
     await expect(chips.locator('[aria-pressed]')).toHaveCount(0);
 
     // Tap Space: its page opens on the very next frame with the Space color.
@@ -1195,7 +1196,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
                   pageNode.querySelector<HTMLElement>('[data-shelf-page-top]')!,
                 ).backgroundColor
               : '',
-            chips: document.querySelectorAll('.shelf__cats .shelf-cat').length,
+            chips: document.querySelectorAll('.shelf-tiles .shelf-cat').length,
           });
         });
       });
@@ -1238,7 +1239,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
 
     // Open Space, scroll down, switch to Notebook and back: the page stays
     // open with its title and lands at the same scroll place.
-    const spaceChip = home.locator('.shelf__cats [data-category="space"]');
+    const spaceChip = home.locator('.shelf-tiles [data-category="space"]');
     await spaceChip.click();
     await expect(shelfPage).toBeVisible();
     await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
@@ -1326,7 +1327,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await expect(home).toBeVisible();
     await expect(shelfPage).toHaveCount(0);
     await expect(
-      home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+      home.locator('.shelf-tiles [aria-pressed], .shelf-tiles [data-active]'),
     ).toHaveCount(0);
     await expect(searchBox(page)).toHaveValue('');
     await expect(home.locator('[data-article-card]')).toHaveCount(0);
@@ -1346,11 +1347,11 @@ test.describe('WonderBook explore feature: shelf page', () => {
     });
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const row = home.locator('.shelf__cats');
+    const row = home.locator('.shelf-tiles');
     const dino = row.locator('[data-category="dinosaurs"]');
 
-    // Picked for you hides its scroll bar and shows the same edge fade as the
-    // shelf row, only at edges that still have cards past them.
+    // Picked for you hides its scroll bar and shows its edge fade, only at
+    // edges that still have cards past them.
     const trail = home.locator('[data-picked-for-you]');
     await expect(trail).toBeVisible();
     const trailList = trail.locator('.shelf-trail__list');
@@ -1426,7 +1427,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
   test('every shelf chip opens its own page at the top and a Space Expert jump opens Space at 390 and 360 (T-POLISH25)', async ({
     page,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== 'phone', 'phone chip row only');
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.favorites.v1')) return;
       window.localStorage.setItem(
@@ -1443,15 +1444,10 @@ test.describe('WonderBook explore feature: shelf page', () => {
       await page.setViewportSize(size);
       await page.goto('/');
       const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-      const row = home.locator('.shelf__cats');
+      const row = home.locator('.shelf-tiles');
       await expect(row).toBeVisible();
 
-      // The chip row no longer snaps, while Picked for you keeps its snap.
-      await expect
-        .poll(() =>
-          row.evaluate((node) => getComputedStyle(node).scrollSnapType),
-        )
-        .toBe('none');
+      // Picked for you keeps its snaps while the shelf tiles are a plain grid.
       await expect
         .poll(() =>
           home
@@ -1459,6 +1455,11 @@ test.describe('WonderBook explore feature: shelf page', () => {
             .evaluate((node) => getComputedStyle(node).scrollSnapType),
         )
         .toBe('x mandatory');
+      await expect
+        .poll(() =>
+          row.evaluate((node) => getComputedStyle(node).display),
+        )
+        .toBe('grid');
 
       // Every shelf chip opens its own page at the top, with its name at the
       // top and the title focused, then Back returns to the home row.
@@ -1516,7 +1517,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
   test('My favorites opens its own page and stays open after a tab switch at 390 and 360 (T-FIX63)', async ({
     page,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== 'phone', 'phone chip row only');
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
     for (const size of [
       { width: 390, height: 844 },
       { width: 360, height: 740 },
@@ -1528,7 +1529,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       await expect(favorites).toBeVisible();
       // No home shelf chip looks picked any more.
       await expect(
-        home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+        home.locator('.shelf-tiles [aria-pressed], .shelf-tiles [data-active]'),
       ).toHaveCount(0);
 
       // Trigger the chip directly so Playwright never scrolls the row for us.
@@ -1558,7 +1559,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       await expect(shelfPage).toHaveCount(0);
       await expect(home).toBeVisible();
       await expect(
-        home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+        home.locator('.shelf-tiles [aria-pressed], .shelf-tiles [data-active]'),
       ).toHaveCount(0);
     }
   });
@@ -2021,25 +2022,38 @@ test.describe('Shelf colors come from the shelf list', () => {
 
     for (const category of EXPLORE_CATEGORIES) {
       const tile = shelf.locator(
-        `.shelf__cats .shelf-cat[data-category="${category}"]`,
+        `.shelf-tiles .shelf-cat[data-category="${category}"]`,
       );
       await expect(tile).toBeVisible();
       const colors = await tile.evaluate((node) => {
+        const style = getComputedStyle(node);
+        const label = getComputedStyle(
+          node.querySelector('.shelf-cat__label')!,
+        );
         const count = getComputedStyle(
           node.querySelector('.shelf-cat__count')!,
         );
-        const mark = getComputedStyle(
-          node.querySelector('.shelf-cat__mark')!,
-        );
-        return { count: count.color, medallion: mark.backgroundColor };
+        return {
+          background: style.backgroundColor,
+          label: label.color,
+          count: count.color,
+          hasRing: !!node.querySelector('[data-ring-photo] img'),
+        };
       });
       const expected = SHELF_COLORS[category];
-      expect(normalizeCssColor(colors.count), `${category} chip count`).toBe(
-        normalizeCssColor(expected.lip),
-      );
-      expect(colors.medallion, `${category} chip medallion`).toContain(
-        expected.dark,
-      );
+      expect(
+        normalizeCssColor(colors.background),
+        `${category} tile background`,
+      ).toBe(normalizeCssColor(expected.dark));
+      expect(
+        normalizeCssColor(colors.label),
+        `${category} tile label`,
+      ).toBe(normalizeCssColor('rgb(255, 255, 255)'));
+      expect(
+        normalizeCssColor(colors.count),
+        `${category} tile count`,
+      ).toBe(normalizeCssColor('rgb(255, 255, 255)'));
+      expect(colors.hasRing, `${category} tile ring`).toBe(true);
     }
 
     await openAllStories(page);

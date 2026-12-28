@@ -537,7 +537,6 @@ export function ExploreShelf({
           )}
           <div className="shelf" data-explore-shelf>
             <ExploreControls
-              isPhone={isPhone}
               searchRef={searchRef}
               query={query}
               onQueryChange={(value) => {

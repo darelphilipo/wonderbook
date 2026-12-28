@@ -107,8 +107,8 @@ test.describe('WonderBook wide tablet layout', () => {
     }));
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
 
-    // Home shows one chip per open shelf plus the All stories row.
-    await expect(page.locator('.shelf__cats .shelf-cat')).toHaveCount(
+    // Home shows one tile per open shelf plus the All stories row.
+    await expect(page.locator('.shelf-tiles .shelf-cat')).toHaveCount(
       EXPLORE_CATEGORIES.length,
     );
     await expect(page.locator('.shelf-rows [data-category="all"]')).toHaveCount(

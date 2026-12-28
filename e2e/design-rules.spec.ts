@@ -397,48 +397,6 @@ async function seedSavedDrawing(page: Page): Promise<void> {
   }, PINNED_THUMB);
 }
 
-/**
- * Biggest color jump (0 to 255) between the page just outside a scrolling row
- * and the first pixels inside its cut edge, read from a real screenshot.
- */
-async function rowEdgeStep(
-  page: Page,
-  row: Locator,
-  side: 'left' | 'right',
-): Promise<number> {
-  const box = (await row.boundingBox())!;
-  const edge = side === 'left' ? box.x : box.x + box.width;
-  const shot = await page.screenshot({
-    clip: { x: Math.round(edge) - 3, y: box.y + 8, width: 6, height: box.height - 16 },
-    scale: 'css',
-  });
-  return page.evaluate(
-    async ({ data, outside, inside }) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${data}`;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext('2d')!;
-      context.drawImage(image, 0, 0);
-      let worst = 0;
-      for (let y = 0; y < image.height; y += 1) {
-        const a = context.getImageData(outside, y, 1, 1).data;
-        const b = context.getImageData(inside, y, 1, 1).data;
-        for (let c = 0; c < 3; c += 1) {
-          worst = Math.max(worst, Math.abs(a[c] - b[c]));
-        }
-      }
-      return worst;
-    },
-    {
-      data: shot.toString('base64'),
-      outside: side === 'left' ? 1 : 4,
-      inside: side === 'left' ? 3 : 2,
-    },
-  );
-}
 
 /** Mark notebook First Drawing / First Fact Card cards as already seen. */
 async function markBadgesSeen(page: Page, ids: string[]): Promise<void> {
@@ -972,7 +930,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         const actions = rect('.topbar__actions')!;
         const topbar = rect('.topbar')!;
         const wordmarkText = document.querySelector('.wordmark__text')!;
-        const catsWrap = document.querySelector('.shelf__cats-wrap')!;
         const photoBox = boxOf(photo);
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -993,8 +950,13 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           surprise: rect('[data-surprise-me]'),
           favRow: rect('.shelf-rows .shelf__fav-filter'),
           allRow: rect('.shelf-rows [data-category="all"]'),
-          animalsChip: rect('.shelf__cats [data-category="animals"]'),
-          dinosaursChip: rect('.shelf__cats [data-category="dinosaurs"]'),
+          animalsChip: rect('.shelf-tiles [data-category="animals"]'),
+          spaceChip: rect('.shelf-tiles [data-category="space"]'),
+          tileColumns: getComputedStyle(
+            document.querySelector('.shelf-tiles')!,
+          ).gridTemplateColumns
+            .split(' ')
+            .filter(Boolean).length,
           placeholderWidth,
           inputContentWidth,
           nameText: name.textContent?.trim() ?? '',
@@ -1011,8 +973,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           actionsLeft: actions.left,
           actionsRight: actions.right,
           topbarRight: topbar.right,
-          fadeLeft: catsWrap.getAttribute('data-fade-left'),
-          fadeRight: catsWrap.getAttribute('data-fade-right'),
         };
       });
 
@@ -1053,8 +1013,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       regular.tabbar!.top,
     );
 
-    // Phone controls: Surprise me sits beside search; the chip row holds only
-    // shelves, and My favorites and All stories sit in their own rows below.
+    // Phone controls: Surprise me sits beside search; the shelf tiles sit two
+    // across below, and My favorites and All stories sit in their own rows.
     expect(regular.search).not.toBeNull();
     expect(regular.surprise).not.toBeNull();
     expect(Math.abs(regular.surprise!.top - regular.search!.top)).toBeLessThan(1);
@@ -1063,15 +1023,13 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(regular.favRow).not.toBeNull();
     expect(regular.allRow).not.toBeNull();
     expect(regular.animalsChip).not.toBeNull();
-    expect(regular.dinosaursChip).not.toBeNull();
+    expect(regular.spaceChip).not.toBeNull();
+    expect(regular.tileColumns).toBe(2);
     expect(regular.favRow!.height).toBeGreaterThanOrEqual(72);
     expect(regular.allRow!.height).toBeGreaterThanOrEqual(72);
     expect(regular.allRow!.top).toBeGreaterThanOrEqual(regular.favRow!.bottom - 0.5);
-    expect(regular.animalsChip!.right).toBeLessThanOrEqual(regular.dinosaursChip!.left);
-
-    // Fade only at an edge that still has chips past it.
-    expect(regular.fadeLeft).toBe('false');
-    expect(regular.fadeRight).toBe('true');
+    expect(Math.abs(regular.animalsChip!.top - regular.spaceChip!.top)).toBeLessThan(1);
+    expect(regular.animalsChip!.right).toBeLessThanOrEqual(regular.spaceChip!.left);
 
     // 360x740: Read story and the search row still clear the bottom bar,
     // the search hint shows in full, and the WonderBook name is not cut off.
@@ -1090,45 +1048,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       narrow.inputContentWidth + 0.5,
     );
 
-    const cats = shelf.locator('.shelf__cats');
-    const catsWrap = shelf.locator('.shelf__cats-wrap');
-    await cats.evaluate((row) => {
-      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2;
-    });
-    await expect
-      .poll(() => catsWrap.getAttribute('data-fade-left'))
-      .toBe('true');
-    await expect
-      .poll(() => catsWrap.getAttribute('data-fade-right'))
-      .toBe('true');
-    await cats.evaluate((row) => {
-      row.scrollLeft = row.scrollWidth;
-    });
-    await expect
-      .poll(() => catsWrap.getAttribute('data-fade-right'))
-      .toBe('false');
-    await expect
-      .poll(() => catsWrap.getAttribute('data-fade-left'))
-      .toBe('true');
-    await expect
-      .poll(() =>
-        cats.evaluate((node) => ({
-          left: getComputedStyle(node).getPropertyValue('--row-fade-left'),
-          right: getComputedStyle(node).getPropertyValue('--row-fade-right'),
-        })),
-      )
-      .toEqual({ left: '28px', right: '0px' });
-    // The row itself fades, so its cut edge shows the plain page: the two
-    // outside pixels are almost the same as the page right next to them.
-    await cats.evaluate((row) => {
-      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2;
-    });
-    await expect(catsWrap).toHaveAttribute('data-fade-right', 'true');
-    for (const side of ['left', 'right'] as const) {
-      await expect
-        .poll(() => rowEdgeStep(page, cats, side), { timeout: 5_000 })
-        .toBeLessThanOrEqual(24);
-    }
   });
 
   test('Explore fits small phones and keeps both words from 360 up (T-POLISH20a)', async ({
@@ -1342,10 +1261,15 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
     // T-ARCH6: the tablet shelf grid rules moved to explore.css unchanged.
     const tablet = (page.viewportSize()?.width ?? 0) >= 900;
-    const catsDisplay = await page
-      .locator('[data-explore-shelf] .shelf__cats')
-      .evaluate((node) => getComputedStyle(node).display);
-    expect(catsDisplay).toBe(tablet ? 'grid' : 'flex');
+    const tilesLook = await page
+      .locator('[data-explore-shelf] .shelf-tiles')
+      .evaluate((node) => ({
+        display: getComputedStyle(node).display,
+        columns: getComputedStyle(node).gridTemplateColumns
+          .split(' ')
+          .filter(Boolean).length,
+      }));
+    expect(tilesLook).toEqual({ display: 'grid', columns: tablet ? 4 : 2 });
     await searchFor(page, 'whale');
     const shelfLook = await page.locator('[data-explore-shelf]').evaluate(
       (node) => {

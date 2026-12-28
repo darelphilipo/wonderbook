@@ -230,7 +230,7 @@ test.describe('WonderBook explore feature: discovery', () => {
     expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
     expect(searchBox.y).toBeGreaterThanOrEqual(0);
     expect(searchBox.y + searchBox.height).toBeLessThanOrEqual(640);
-    // The shelf starts showing, with the first shelf chip on screen.
+    // The shelf starts showing, with the first shelf tile on screen.
     expect(firstChipBox.y).toBeLessThan(640);
     await expect(sheet.locator('[data-article-card]')).toHaveCount(0);
   });
