@@ -469,18 +469,6 @@ export function saveFavorites(ids: string[]): void {
   saveIdList(FAVORITES_KEY, next);
 }
 
-/**
- * T-KID1: whether this app start already had a saved heart. Phones keep the
- * My favorites chip last in the shelf row until the next start after a first
- * heart is saved, so the topic shelves show sooner for a brand-new kid.
- */
-const STARTUP_HAS_FAVORITES = loadFavorites().length > 0;
-
-/** True when the app started with at least one saved favorite. */
-export function startedWithFavorites(): boolean {
-  return STARTUP_HAS_FAVORITES;
-}
-
 const READ_KEY = 'wonderbook.read.v1';
 
 /** Reads finished story ids, dropping anything the current pack no longer ships. */

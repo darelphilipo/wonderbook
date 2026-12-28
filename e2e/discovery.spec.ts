@@ -298,8 +298,8 @@ test.describe('WonderBook explore feature: discovery', () => {
       );
       expect(overflow).toBeLessThanOrEqual(1);
 
-      // An empty favorites count stays hidden until a story is hearted.
-      await expect(page.locator('.shelf__fav-count')).toHaveCount(0);
+      // The My favorites row shows its count even before a story is hearted.
+      await expect(page.locator('.shelf__fav-count')).toHaveText('0');
     }
   });
 

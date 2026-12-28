@@ -1,5 +1,5 @@
 /* Shelf pages, My favorites, shelf rules and colors. */
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
 import { MIN_SHELF_STORIES, SHELVES } from '../src/content/shelves';
 import { format } from '../src/i18n';
@@ -877,85 +877,56 @@ test.describe('WonderBook explore feature: shelf page', () => {
     expect(new Set(icons).size).toBe(icons.length);
   });
 
-  test('My favorites chip stays last on phones until a start with a saved heart (T-KID1)', async ({
+  test('chip row holds only shelves while the two rows sit last at every look (T-NEW8b)', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
-    const rowIds = (scope: Locator) =>
-      scope
-        .locator('.shelf__cats .shelf-cat, .shelf__cats .shelf__fav-filter')
-        .evaluateAll((nodes) =>
-          nodes.map(
-            (node) => node.getAttribute('data-category') ?? 'favorites',
-          ),
-        );
-
-    const shelf = page.locator('[data-explore-shelf]');
-    const heartBlueWhale = async () => {
-      await openAllStories(page);
-      await page.locator('[data-favorite-toggle="blue-whale"]').click();
-      await page.locator('[data-shelf-back]').click();
-      await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
-      await expect(shelf).toBeVisible();
-    };
-    if (testInfo.project.name === 'phone') {
-      expect(await rowIds(shelf)).toEqual([
-        'all',
-        ...EXPLORE_CATEGORIES,
-        'favorites',
-      ]);
-      // Saving a first heart keeps the same row for this app start.
-      await heartBlueWhale();
-      expect(await rowIds(shelf)).toEqual([
-        'all',
-        ...EXPLORE_CATEGORIES,
-        'favorites',
-      ]);
-      // The next app start puts My favorites right after All.
-      await reloadSettled(page);
-      const reloaded = page.locator('[data-explore-shelf]');
-      expect(await rowIds(reloaded)).toEqual([
-        'all',
-        'favorites',
-        ...EXPLORE_CATEGORIES,
-      ]);
-      const allBox = (await reloaded
-        .locator('.shelf__cats [data-category="all"]')
-        .boundingBox())!;
-      const favBox = (await reloaded
-        .locator('.shelf__cats .shelf__fav-filter')
-        .boundingBox())!;
-      const animalsBox = (await reloaded
-        .locator('.shelf__cats [data-category="animals"]')
-        .boundingBox())!;
-      expect(Math.abs(favBox.y - allBox.y)).toBeLessThanOrEqual(1);
-      expect(favBox.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
-      expect(favBox.x + favBox.width).toBeLessThanOrEqual(animalsBox.x);
-    } else {
-      // Tablets keep My favorites beside search, not in the shelf row.
-      expect(await rowIds(shelf)).toEqual(['all', ...EXPLORE_CATEGORIES]);
-      await expect(
-        shelf.locator('.shelf__search-row .shelf__fav-filter'),
-      ).toHaveCount(1);
-      await heartBlueWhale();
-      await reloadSettled(page);
-      const reloaded = page.locator('[data-explore-shelf]');
-      await expect(
-        reloaded.locator('.shelf__search-row .shelf__fav-filter'),
-      ).toHaveCount(1);
-      await expect(
-        reloaded.locator('.shelf__search-row .shelf__fav-count'),
-      ).toHaveText('1');
-    }
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const chipCategories = await home
+      .locator('.shelf__cats .shelf-cat')
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-category')));
+    expect(chipCategories).toEqual([...EXPLORE_CATEGORIES]);
+    await expect(home.locator('.shelf__cats .shelf__fav-filter')).toHaveCount(0);
+    await expect(
+      home.locator('.shelf__search-row .shelf__fav-filter'),
+    ).toHaveCount(0);
+    await expect(home.locator('.shelf__cats-wrap')).toBeVisible();
+    const rows = await home
+      .locator('.shelf-rows > button')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          category: node.getAttribute('data-category'),
+          isFavorite: node.classList.contains('shelf__fav-filter'),
+        })),
+      );
+    expect(rows).toEqual([
+      { category: null, isFavorite: true },
+      { category: 'all', isFavorite: false },
+    ]);
+    const chipBox = (await home.locator('.shelf__cats-wrap').boundingBox())!;
+    const favBox = (await home.locator('.shelf-rows .shelf__fav-filter').boundingBox())!;
+    const allBox = (await home.locator('.shelf-rows [data-category="all"]').boundingBox())!;
+    expect(favBox.y).toBeGreaterThanOrEqual(chipBox.y + chipBox.height);
+    expect(allBox.y).toBeGreaterThanOrEqual(favBox.y + favBox.height);
+    expect(favBox.height).toBeGreaterThanOrEqual(72);
+    expect(allBox.height).toBeGreaterThanOrEqual(72);
   });
 
   test('favorites use the same heart on cards, filter and reader', async ({
     page,
   }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const filterHeart = shelf.locator('.shelf__fav-filter svg');
+    const filterHeart = shelf.locator(
+      '.shelf__fav-filter .shelf-row__icon--heart',
+    );
     await expect(filterHeart).toBeVisible();
     const pathMarkup = (locator: typeof filterHeart) =>
       locator.evaluate((node) => node.innerHTML);
@@ -1079,7 +1050,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
         };
       });
 
-    const active = await readChip('.shelf-cat[data-category="all"]');
+    const active = await readChip('.shelf-cat[data-category="animals"]');
     const quiet = await readChip('.shelf-cat[data-category="space"]');
 
     // T-NEW7a: every home chip has the same quiet 1.5px edge, never a picked one.
@@ -1091,7 +1062,12 @@ test.describe('WonderBook explore feature: shelf page', () => {
     expect(active.borderColor).toBe(quiet.borderColor);
 
     // Fresh local data shows each shelf's size with no zeros.
-    expect(active.badgeText).toBe(`${FULL_STORIES.length} stories`);
+    expect(active.badgeText).toBe(
+      `${
+        FULL_STORIES.filter((article) => article.category === 'animals')
+          .length
+      } stories`,
+    );
     expect(quiet.badgeText).toBe(
       `${
         FULL_STORIES.filter((article) => article.category === 'space')
@@ -1156,8 +1132,8 @@ test.describe('WonderBook explore feature: shelf page', () => {
   }) => {
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const chips = home.locator('.shelf-cat');
-    await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length + 1);
+    const chips = home.locator('.shelf__cats .shelf-cat');
+    await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length);
 
     type ChipStyle = {
       category: string | null;
@@ -1459,9 +1435,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       );
     });
     const titleFor = (category: string) =>
-      category === 'all'
-        ? copy.explore.allStories
-        : copy.explore.categories[category as keyof typeof copy.explore.categories];
+      copy.explore.categories[category as keyof typeof copy.explore.categories];
     for (const size of [
       { width: 390, height: 844 },
       { width: 360, height: 740 },
@@ -1486,9 +1460,9 @@ test.describe('WonderBook explore feature: shelf page', () => {
         )
         .toBe('x mandatory');
 
-      // Every chip opens its own page at the top, with its name at the top
-      // and the title focused, then Back returns to the home row.
-      for (const category of ['all', ...EXPLORE_CATEGORIES]) {
+      // Every shelf chip opens its own page at the top, with its name at the
+      // top and the title focused, then Back returns to the home row.
+      for (const category of EXPLORE_CATEGORIES) {
         await row
           .locator(`[data-category="${category}"]`)
           .evaluate((node) => (node as HTMLElement).click());
@@ -1503,6 +1477,21 @@ test.describe('WonderBook explore feature: shelf page', () => {
         await expect(shelfPage).toHaveCount(0);
         await expect(home).toBeVisible();
       }
+
+      // The All stories row opens the same page from the end of home.
+      await home
+        .locator('.shelf-rows [data-category="all"]')
+        .evaluate((node) => (node as HTMLElement).click());
+      const allShelfPage = page.locator('[data-shelf-page]');
+      await expect(allShelfPage).toBeVisible();
+      await expect(allShelfPage.locator('[data-shelf-page-title]')).toHaveText(
+        copy.explore.allStories,
+      );
+      await expect(allShelfPage.locator('[data-shelf-page-title]')).toBeFocused();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      await allShelfPage.locator('[data-shelf-back]').click();
+      await expect(allShelfPage).toHaveCount(0);
+      await expect(home).toBeVisible();
 
       // Space Expert in My Trophies opens the Space shelf page at the top.
       await goToTrophies(page);
@@ -1535,7 +1524,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       await page.setViewportSize(size);
       await page.goto('/');
       const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-      const favorites = home.locator('.shelf__cats .shelf__fav-filter');
+      const favorites = home.locator('.shelf-rows .shelf__fav-filter');
       await expect(favorites).toBeVisible();
       // No home shelf chip looks picked any more.
       await expect(
@@ -2030,9 +2019,9 @@ test.describe('Shelf colors come from the shelf list', () => {
     expect(new Set(usedColors).size).toBe(usedColors.length - 1);
     const shelf = page.locator('[data-explore-shelf]');
 
-    for (const category of ['all', ...EXPLORE_CATEGORIES]) {
+    for (const category of EXPLORE_CATEGORIES) {
       const tile = shelf.locator(
-        `.shelf-cat[data-category="${category}"]`,
+        `.shelf__cats .shelf-cat[data-category="${category}"]`,
       );
       await expect(tile).toBeVisible();
       const colors = await tile.evaluate((node) => {

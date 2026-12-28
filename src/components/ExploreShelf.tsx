@@ -39,6 +39,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { ArticleReader, StoryHistoryStep } from './ArticleReader';
 import { DiscoveryHero } from './DiscoveryHero';
 import { ExploreControls } from './ExploreControls';
+import { ExploreRows } from './ExploreRows';
 import { ExploreEmptySearch, type CategoryFilter } from './ExploreSearch';
 import { ExploreTrail } from './ExploreTrail';
 import { ShelfPage } from './ShelfPage';
@@ -545,11 +546,8 @@ export function ExploreShelf({
               }}
               onSearchFocus={onSearchFocus}
               onClear={clearSearch}
-              favoritesCount={favorites.length}
               readIds={readIds}
-              onOpenAll={() => openShelfPage('all', false)}
               onOpenShelf={(id) => openShelfPage(id, false)}
-              onOpenFavorites={() => openShelfPage('all', true)}
               onSurprise={surpriseMe}
             />
 
@@ -563,6 +561,15 @@ export function ExploreShelf({
                   showArticle(id, reasonText, false, false, tapped)
                 }
                 onToggleFavorite={toggleFavorite}
+              />
+            )}
+
+            {!searchQueryOn && (
+              <ExploreRows
+                favoritesCount={favorites.length}
+                readIds={readIds}
+                onOpenFavorites={() => openShelfPage('all', true)}
+                onOpenAll={() => openShelfPage('all', false)}
               />
             )}
 

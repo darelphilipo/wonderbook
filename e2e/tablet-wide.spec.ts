@@ -107,7 +107,16 @@ test.describe('WonderBook wide tablet layout', () => {
     }));
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
 
-    // A 1280px column fits three story cards side by side, not two.
+    // Home shows one chip per open shelf plus the All stories row.
+    await expect(page.locator('.shelf__cats .shelf-cat')).toHaveCount(
+      EXPLORE_CATEGORIES.length,
+    );
+    await expect(page.locator('.shelf-rows [data-category="all"]')).toHaveCount(
+      1,
+    );
+
+    // A 1280px column on All stories fits three story cards side by side, not two.
+    await openAllStories(page);
     const columns = await page
       .locator('.shelf__grid')
       .evaluate((node) => {
@@ -115,11 +124,6 @@ test.describe('WonderBook wide tablet layout', () => {
         return value.split(' ').filter(Boolean).length;
       });
     expect(columns).toBeGreaterThanOrEqual(3);
-
-    // One tile per open shelf, plus All.
-    await expect(page.locator('.shelf-cat')).toHaveCount(
-      EXPLORE_CATEGORIES.length + 1,
-    );
   });
 
   test('opens a wide full-page story with uncropped heads and Back closes it', async ({

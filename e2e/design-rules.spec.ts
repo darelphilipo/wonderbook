@@ -991,8 +991,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           })(),
           search: rect('.shelf__search'),
           surprise: rect('[data-surprise-me]'),
-          allChip: rect('.shelf__cats [data-category="all"]'),
-          favChip: rect('.shelf__cats .shelf__fav-filter'),
+          favRow: rect('.shelf-rows .shelf__fav-filter'),
+          allRow: rect('.shelf-rows [data-category="all"]'),
           animalsChip: rect('.shelf__cats [data-category="animals"]'),
           dinosaursChip: rect('.shelf__cats [data-category="dinosaurs"]'),
           placeholderWidth,
@@ -1053,21 +1053,21 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       regular.tabbar!.top,
     );
 
-    // Phone controls: Surprise me sits beside search; with no saved heart yet,
-    // My favorites is the last chip after the topic shelves (T-KID1).
+    // Phone controls: Surprise me sits beside search; the chip row holds only
+    // shelves, and My favorites and All stories sit in their own rows below.
     expect(regular.search).not.toBeNull();
     expect(regular.surprise).not.toBeNull();
     expect(Math.abs(regular.surprise!.top - regular.search!.top)).toBeLessThan(1);
     expect(regular.surprise!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
     expect(regular.surprise!.left).toBeGreaterThanOrEqual(regular.search!.right);
-    expect(regular.allChip).not.toBeNull();
-    expect(regular.favChip).not.toBeNull();
+    expect(regular.favRow).not.toBeNull();
+    expect(regular.allRow).not.toBeNull();
     expect(regular.animalsChip).not.toBeNull();
     expect(regular.dinosaursChip).not.toBeNull();
-    expect(regular.favChip!.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
-    expect(Math.abs(regular.favChip!.top - regular.allChip!.top)).toBeLessThan(1);
-    expect(regular.animalsChip!.left).toBeGreaterThanOrEqual(regular.allChip!.right);
-    expect(regular.favChip!.left).toBeGreaterThanOrEqual(regular.dinosaursChip!.right);
+    expect(regular.favRow!.height).toBeGreaterThanOrEqual(72);
+    expect(regular.allRow!.height).toBeGreaterThanOrEqual(72);
+    expect(regular.allRow!.top).toBeGreaterThanOrEqual(regular.favRow!.bottom - 0.5);
+    expect(regular.animalsChip!.right).toBeLessThanOrEqual(regular.dinosaursChip!.left);
 
     // Fade only at an edge that still has chips past it.
     expect(regular.fadeLeft).toBe('false');

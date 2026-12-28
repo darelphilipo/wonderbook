@@ -1041,8 +1041,10 @@ test.describe('WonderBook progress model', () => {
 
     // The stacked label and `2 of 6` pill fit inside every tile on a 390px
     // phone and a 1024px tablet, and the tile stays a compact 56px target.
-    for (const category of ['all', ...EXPLORE_CATEGORIES]) {
-      const tile = shelf.locator(`.shelf-cat[data-category="${category}"]`);
+    for (const category of EXPLORE_CATEGORIES) {
+      const tile = shelf.locator(
+        `.shelf__cats .shelf-cat[data-category="${category}"]`,
+      );
       const fit = await tile.evaluate((node) => {
         const label = node.querySelector('.shelf-cat__label') as HTMLElement;
         const pill = node.querySelector('.shelf-cat__count') as HTMLElement;

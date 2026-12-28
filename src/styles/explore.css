@@ -157,7 +157,7 @@
   align-items: center;
 }
 
-/* One 56px row: search, then Surprise me (and My favorites on tablets). */
+/* One 56px row: search, then Surprise me. */
 .shelf__search-row {
   display: flex;
   align-items: center;
@@ -311,8 +311,7 @@
    --cat-light / --cat-dark / --cat-lip from shelves.ts and tokens.css, so one
    rule per part covers every shelf. */
 
-.shelf-cat,
-.shelf-fav-chip {
+.shelf-cat {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -331,13 +330,11 @@
   transition: transform 120ms ease;
 }
 
-.shelf-cat:active,
-.shelf-fav-chip:active {
+.shelf-cat:active {
   transform: var(--press-small);
 }
 
-.shelf-cat:focus-visible,
-.shelf-fav-chip:focus-visible {
+.shelf-cat:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 2px;
 }
@@ -396,7 +393,6 @@
 
 /* One secondary button style across Explore: cream .wb-btn--ghost pills.
    Bright gold stays only on Today's Discovery's primary Read story button. */
-.shelf__fav-filter,
 .shelf__surprise {
   flex: 1 1 0;
   justify-content: center;
@@ -411,7 +407,6 @@
   white-space: nowrap;
 }
 
-.shelf__fav-filter svg,
 .shelf__surprise svg {
   width: 20px;
   height: 20px;
@@ -419,40 +414,97 @@
   color: var(--ink-secondary);
 }
 
-.shelf__fav-filter:focus-visible,
 .shelf__surprise:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 2px;
 }
 
-.shelf__fav-count {
-  padding: 1px 8px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-raised));
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
+/* T-NEW8b: My favorites and All stories rows at the end of Explore home.
+   Each row is one big canvas-colored button with its arrow. */
+.shelf-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-/* T-POLISH17: on phones My favorites is a chip right after All, using the
-   same chip look with its brass jewel medallion. */
-.shelf-fav-chip {
-  --cat-light: var(--jewel-brass-light);
-  --cat-dark: var(--jewel-brass-dark);
-  --cat-lip: var(--jewel-brass-lip);
+.shelf-row.shelf-cat,
+.shelf-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  box-shadow: none;
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
 }
 
-.shelf-fav-chip.shelf__fav-filter {
-  flex: 0 0 auto;
-  justify-content: flex-start;
+.shelf-row:active {
+  transform: var(--press-small);
+}
+
+.shelf-row:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.shelf-row__icon {
+  flex: none;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--ink-primary);
+}
+
+.shelf-row__icon--heart {
+  color: var(--heart-fill);
+}
+
+.shelf-row__label {
+  flex: 1;
   min-width: 0;
-  min-height: var(--tap);
-  padding: 8px 10px;
-  border-radius: var(--radius-md);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.shelf-row .shelf-cat__label {
+  max-width: none;
+  overflow: visible;
+  font-size: var(--text-md);
+  text-overflow: clip;
   white-space: normal;
 }
 
-.shelf-fav-chip.shelf__fav-filter .shelf-cat__mark svg {
-  color: var(--ink-on-jewel);
+.shelf-row__count {
+  flex: none;
+  color: var(--ink-secondary);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.shelf-row .shelf-cat__count {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+}
+
+.shelf-row__arrow {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--ink-primary);
 }
 
 /* ---------- Wonder Trail: Picked for you (T-RECO2) ---------- */
@@ -1090,7 +1142,6 @@
     white-space: normal;
   }
 
-  .shelf__fav-filter,
   .shelf__surprise {
     flex: 0 0 auto;
     padding: 0 12px;

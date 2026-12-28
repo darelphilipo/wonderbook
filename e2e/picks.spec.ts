@@ -142,36 +142,27 @@ test.describe('WonderBook explore feature: picks', () => {
     await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // Both are chunky 56px+ kid targets in their phone or tablet slots.
+    // Surprise me sits beside search; the two rows are big kid targets.
     const favBox = await favorites.boundingBox();
     const surpriseBox = await surprise.boundingBox();
     expect(favBox).not.toBeNull();
     expect(surpriseBox).not.toBeNull();
-    for (const box of [favBox!, surpriseBox!]) {
-      expect(box.width).toBeGreaterThanOrEqual(56);
-      expect(box.height).toBeGreaterThanOrEqual(56);
-    }
+    expect(favBox!.width).toBeGreaterThanOrEqual(56);
+    expect(favBox!.height).toBeGreaterThanOrEqual(72);
+    expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
+    expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
+    expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
+    expect(surpriseBox!.x).toBeGreaterThanOrEqual(
+      searchBox.x + searchBox.width,
+    );
     if (testInfo.project.name === 'tablet') {
       const barBox = await shelf.locator('.shelf__search-row').boundingBox();
       expect(barBox).not.toBeNull();
-      for (const box of [favBox!, surpriseBox!]) {
-        expect(box.x).toBeGreaterThanOrEqual(barBox!.x - 1);
-        expect(box.x + box.width).toBeLessThanOrEqual(
-          barBox!.x + barBox!.width + 1,
-        );
-      }
-      expect(favBox!.x + favBox!.width).toBeLessThanOrEqual(surpriseBox!.x + 1);
-    } else {
-      const searchBox = (await shelf.locator('.shelf__search').boundingBox())!;
-      const allBox = (await shelf
-        .locator('.shelf__cats [data-category="all"]')
-        .boundingBox())!;
-      expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
-      expect(surpriseBox!.x).toBeGreaterThanOrEqual(
-        searchBox.x + searchBox.width,
+      expect(surpriseBox!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+      expect(surpriseBox!.x + surpriseBox!.width).toBeLessThanOrEqual(
+        barBox!.x + barBox!.width + 1,
       );
-      expect(Math.abs(favBox!.y - allBox.y)).toBeLessThan(1);
-      expect(favBox!.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
     }
 
     await surprise.click();
@@ -266,36 +257,28 @@ test.describe('WonderBook explore feature: picks', () => {
     await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // Both are chunky 56px+ kid targets in their phone or tablet slots.
+    // Surprise me is a chunky 56px+ kid target beside search; the rows below
+    // carry My favorites and All stories.
     const favBox = await favoritesButton.boundingBox();
     const surpriseBox = await surprise.boundingBox();
     expect(favBox).not.toBeNull();
     expect(surpriseBox).not.toBeNull();
-    for (const box of [favBox!, surpriseBox!]) {
-      expect(box.width).toBeGreaterThanOrEqual(56);
-      expect(box.height).toBeGreaterThanOrEqual(56);
-    }
+    expect(favBox!.width).toBeGreaterThanOrEqual(56);
+    expect(favBox!.height).toBeGreaterThanOrEqual(72);
+    expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
+    expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    const searchBox = (await home.locator('.shelf__search').boundingBox())!;
+    expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
+    expect(surpriseBox!.x).toBeGreaterThanOrEqual(
+      searchBox.x + searchBox.width,
+    );
     if (testInfo.project.name === 'tablet') {
       const barBox = await home.locator('.shelf__search-row').boundingBox();
       expect(barBox).not.toBeNull();
-      for (const box of [favBox!, surpriseBox!]) {
-        expect(box.x).toBeGreaterThanOrEqual(barBox!.x - 1);
-        expect(box.x + box.width).toBeLessThanOrEqual(
-          barBox!.x + barBox!.width + 1,
-        );
-      }
-      expect(favBox!.x + favBox!.width).toBeLessThanOrEqual(surpriseBox!.x + 1);
-    } else {
-      const searchBox = (await home.locator('.shelf__search').boundingBox())!;
-      const allBox = (await home
-        .locator('.shelf__cats [data-category="all"]')
-        .boundingBox())!;
-      expect(Math.abs(surpriseBox!.y - searchBox.y)).toBeLessThan(1);
-      expect(surpriseBox!.x).toBeGreaterThanOrEqual(
-        searchBox.x + searchBox.width,
+      expect(surpriseBox!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+      expect(surpriseBox!.x + surpriseBox!.width).toBeLessThanOrEqual(
+        barBox!.x + barBox!.width + 1,
       );
-      expect(Math.abs(favBox!.y - allBox.y)).toBeLessThan(1);
-      expect(favBox!.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
     }
 
     const readSeeded = await page.evaluate(() =>
