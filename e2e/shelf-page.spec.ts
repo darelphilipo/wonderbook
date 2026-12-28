@@ -11,6 +11,7 @@ import {
   normalizeCssColor,
   reloadSettled,
   seedKidMode,
+  openAllStories,
   showAllCards,
   unlockParents,
   seedSeenBadges,
@@ -949,6 +950,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
       locator.evaluate((node) => node.innerHTML);
     expect(await pathMarkup(filterHeart)).toBe(await pathMarkup(cardHeart));
 
+    await openAllStories(page);
     await shelf
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -1953,6 +1955,7 @@ test.describe('Explore card glide', () => {
   }) => {
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog');
     await expect(reader).toBeVisible();
@@ -2070,6 +2073,7 @@ test.describe('Shelf colors come from the shelf list', () => {
     );
 
     // Reader eyebrow and Keep exploring badges keep their shelf colors.
+    await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: 'Blue Whale' });
     await expect(reader).toBeVisible();

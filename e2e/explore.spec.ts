@@ -21,6 +21,7 @@ import {
   showAllCards,
   trophiesButton,
   goToTrophies,
+  openAllStories,
   pickShelf,
 } from './helpers';
 
@@ -1270,6 +1271,7 @@ test.describe('WonderBook explore feature', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1279,6 +1281,9 @@ test.describe('WonderBook explore feature', () => {
     expect(normalizeCssColor(factsLabel)).toBe(normalizeCssColor(gold));
     await page.goBack();
     await expect(reader).toBeHidden();
+    // One more Back leaves All stories for the Explore home part.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
 
     // Today's Discovery opens the same reader with a readable topic eyebrow.
     const discovery = todaysDiscovery();
@@ -1351,6 +1356,7 @@ test.describe('WonderBook explore feature', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1514,6 +1520,7 @@ test.describe('WonderBook explore feature', () => {
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const firstCard = shelf.locator('[data-article-card]').first();
     const id = (await firstCard.getAttribute('data-article-card'))!;

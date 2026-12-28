@@ -3,8 +3,6 @@
 > Tasks tagged with `[research]` trigger Pre-Flight Reddit/Web UX research (`.autopilot/research/<id>.md`) automatically before coding.
 
 ## In Progress
-- [ ] **T-PREP6a (Get Ready: Tests Open Stories Through Helpers):** After T-NEW7d. Tests only, nothing in `src/` changes. In T-NEW8a the long story list leaves the Explore home part, and about 150 test lines open a story straight from it. Add `openAllStories(page)` to `e2e/helpers.ts`: it opens the All stories page through the `All` button and waits for its first card. In `explore`, `discovery`, `shelf-page`, `search`, `story`, `story-more`, `fact-card` and `picks`, every test that uses `data-article-card` or `data-article-open` of the long list with no shelf picked and no words typed calls it first. Do the same inside shared functions first, since many tests use one. Leave alone tests that check the home part itself, Picked for you, Discovery or typed search. Never weaken or remove a check. A test that then counts one more Back step says so in the test. Work one file at a time, and run its changed tests by name with `--project=phone` before the next. If time runs short, leave a Handoff line with the last test name done; the app works either way.
-  - **Handoff:** Added `openAllStories(page)` to `e2e/helpers.ts`. Done on phone: `fact-card.spec.ts` (4 tests) and `picks.spec.ts` (3 tests: Surprise Me and Keep exploring show engine reason lines with Back, Keep exploring never names the open story in its reason line, Easter Island next cards never name Giant Squid and Back closes the story). `discovery.spec.ts` checked: its matches are only Discovery or typed search, so no change. Left: `explore`, `shelf-page`, `search`, `story`, `story-more`.
 
 ## Queue
 - [ ] **T-PREP6b (Get Ready: The Other Test Files):** After T-PREP6a. Tests only, nothing in `src/` changes. Use `openAllStories(page)` the same way in `progress`, `quiz`, `trophies`, `days-old`, `design-rules`, `levels`, `tablet-wide`, `tablet-turn`, `sound`, `themes`, `parents`, `read-aloud`, `readers` and `smoke`. Then add `searchFor(page, words)` and `searchBox(page)` to `e2e/helpers.ts` and use them in every test that finds the Explore search box itself (about 40 lines, look for `searchbox` and `#explore-search`), because T-NEW10a moves the box. Add both helpers to the `Tests` line in `CONTEXT.md`. Keep `smoke.spec.ts` under 45 seconds. Run every changed test by name on both viewports, a file at a time.
@@ -38,6 +36,7 @@
 
 ## Done
 
+- [x] **T-PREP6a (Get Ready: Tests Open Stories Through Helpers):** Added `openAllStories(page)` and used it to make the home-list story tests in `fact-card`, `picks`, `explore`, `shelf-page`, `story` and `story-more` open All stories first, keeping home/Picked/search checks; typecheck, build and named phone tests pass.
 - [x] **T-NEW7d (New Look: Big and Small Cards on Shelf Pages):** Shelf pages on phones now mix full-width cards with four small title-only cards, keep the pattern after Show more, and fit every title at 360 with Extra large text; tablets keep 3 columns.
 - [x] **T-NEW7c (New Look: The Two Shelf Page Buttons):** Added shelf page `Surprise me` and shelf-only `My favorites` switch with filtering, persistence, and both-viewport tests; build, typecheck and named tests pass.
 - [x] **T-NEW7b (New Look: The Ring Photo on the Shelf Page):** Added `RingPhoto`, `photoStory` per shelf plus script test, and shelf-page ring with 0/some/all read and xlarge text tests.
@@ -45,7 +44,6 @@
 - [x] **T-NEW6 (New Look: Today's Discovery Photo):** Today's Discovery is a big edge-to-edge photo with dark fade, yellow eyebrow, white title/hook, gold Read story, white 56px heart and white sheet 32px over it; tests pass.
 - [x] **T-SOUND2d (How It Works Sounds):** Added rocket, clock, train, wind turbine and airplane clips with photos, facts and credits; build, typecheck and named tests pass.
 - [x] **T-SOUND2c (Wild Earth Sounds):** Added thunder, rain, wind, geyser and volcano clips with photos and credits; build, typecheck and named Sound Lab and credits tests pass.
-- [x] **T-SOUND2b (My Body Sounds):** Added heartbeat, sneeze, yawn, laughing, breathing, snoring clips; skipped hiccup (no 4 s+ free clip); build, typecheck and named tests pass.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

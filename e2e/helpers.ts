@@ -304,13 +304,14 @@ export function parentsButton(page: Page): Locator {
 
 /** Open the All stories page from Explore home and wait for its first card. */
 export async function openAllStories(page: Page): Promise<void> {
-  await page
-    .locator('[data-explore-shelf] .shelf-cat[data-category="all"]')
-    .click();
-  await expect(page.locator('[data-shelf-page]')).toBeVisible();
-  await expect(
-    page.locator('[data-shelf-page] [data-article-card]').first(),
-  ).toBeVisible();
+  const shelfPage = page.locator('[data-shelf-page]');
+  if (!(await shelfPage.isVisible())) {
+    await page
+      .locator('[data-explore-shelf] .shelf-cat[data-category="all"]')
+      .click();
+  }
+  await expect(shelfPage).toBeVisible();
+  await expect(shelfPage.locator('[data-article-card]').first()).toBeVisible();
 }
 
 /** Open one shelf page on Explore, or `all`, from the home part. */

@@ -14,6 +14,7 @@ import {
   copy,
   injectStories,
   seedKidMode,
+  openAllStories,
   showAllCards,
 } from './helpers';
 
@@ -59,6 +60,7 @@ test.describe('WonderBook explore feature: story more', () => {
     expect(pick).toBeTruthy();
 
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     await showAllCards(shelf);
     await shelf
@@ -123,6 +125,7 @@ test.describe('WonderBook explore feature: story more', () => {
     const next = relatedStories(whale);
 
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     await shelf
       .locator('[data-article-card="blue-whale"] [data-article-open]')
@@ -237,6 +240,7 @@ test.describe('WonderBook explore feature: story more', () => {
     const next = relatedStories(whale);
 
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     await shelf
       .locator('[data-article-card="blue-whale"] [data-article-open]')
@@ -331,7 +335,9 @@ test.describe('WonderBook explore feature: story more', () => {
     const titleFor = (id: string) =>
       FULL_STORIES.find((article) => article.id === id)!.title;
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
+    await showAllCards(shelf);
     const reader = page.getByRole('dialog');
 
     // Keep Explore scrolled down before opening Pyramids of Giza, the start of
@@ -524,6 +530,7 @@ test.describe('WonderBook explore feature: story more', () => {
     )!;
     const viewport = testInfo.project.name === 'phone' ? PHONE : TABLET;
     await page.goto('/');
+    await openAllStories(page);
 
     const shelf = page.locator('[data-explore-shelf]');
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -724,6 +731,7 @@ test.describe('WonderBook explore feature: story more', () => {
     };
     await injectStories(page, [noExtras]);
     await page.goto('/');
+    await openAllStories(page);
 
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
@@ -943,6 +951,7 @@ test.describe('WonderBook explore feature: story more', () => {
     await injectStories(page, [twoPhotoStory, onePhotoStory]);
     for (const entry of cases) {
       await page.goto('/');
+      await openAllStories(page);
       await page.locator(`[data-article-open="${entry.id}"]`).click();
       const reader = page.getByRole('dialog', { name: entry.title });
       await expect(reader).toBeVisible();
@@ -1048,6 +1057,7 @@ test.describe('WonderBook explore feature: story more', () => {
     };
     await injectStories(page, [story]);
     await page.goto('/');
+    await openAllStories(page);
 
     const shelf = page.locator('[data-explore-shelf]');
     const card = shelf.locator('[data-article-card="test-bad-extra-photo"]');
