@@ -2176,15 +2176,23 @@ test.describe('Shelf colors come from the shelf list', () => {
       ),
       'reader eyebrow',
     ).toBe(normalizeCssColor(SHELF_COLORS.animals.dark));
-    const nextBadge = reader.locator('.reader__next-badge').first();
+    const nextBadge = reader.locator('[data-reader-next] .shelf-card__badge').first();
     await expect(nextBadge).toBeVisible();
-    const nextCategory = (await nextBadge.getAttribute('data-category'))!;
+    const nextCategory = (await nextBadge.evaluate((node) =>
+      node.closest('[data-category]')!.getAttribute('data-category'),
+    ))!;
+    expect(
+      normalizeCssColor(
+        await nextBadge.evaluate((node) => getComputedStyle(node).backgroundColor),
+      ),
+      'next story badge',
+    ).toBe(normalizeCssColor(SHELF_COLORS[nextCategory].dark));
     expect(
       normalizeCssColor(
         await nextBadge.evaluate((node) => getComputedStyle(node).color),
       ),
-      'next story badge',
-    ).toBe(normalizeCssColor(SHELF_COLORS[nextCategory].dark));
+      'next story badge ink',
+    ).toBe(normalizeCssColor(await computedToken(page, '--ink-on-jewel')));
 
     await page.goBack();
     await expect(reader).toBeHidden();

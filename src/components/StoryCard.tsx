@@ -10,7 +10,7 @@ export type StoryCardDataNames = {
   card: string;
   open: string;
   photo: string;
-  favorite: string;
+  favorite?: string;
   /** Optional data attribute on the line under the title. */
   line?: { name: string; value: string | boolean };
 };
@@ -23,10 +23,14 @@ type StoryCardProps = {
   lineClassName: string;
   line: ReactNode;
   dataNames: StoryCardDataNames;
-  saved: boolean;
-  read: boolean;
+  saved?: boolean;
+  read?: boolean;
+  /** T-NEW14c: some cards only open a story and leave the heart out. */
+  hideFavorite?: boolean;
+  /** Load the photo right away in small galleries such as Keep exploring. */
+  eager?: boolean;
   onOpen: (tapped: HTMLElement | null) => void;
-  onToggleFavorite: () => void;
+  onToggleFavorite?: () => void;
 };
 
 /**
@@ -41,8 +45,10 @@ export function StoryCard({
   lineClassName,
   line,
   dataNames,
-  saved,
-  read,
+  saved = false,
+  read = false,
+  hideFavorite = false,
+  eager = false,
   onOpen,
   onToggleFavorite,
 }: StoryCardProps) {
@@ -69,7 +75,7 @@ export function StoryCard({
             alt=""
             width="400"
             height="267"
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             style={photoFocusStyle(article)}
             {...{ [dataNames.photo]: article.id }}
@@ -104,13 +110,15 @@ export function StoryCard({
         )}
       </button>
 
-      <FavoriteButton
-        articleId={article.id}
-        title={article.title}
-        saved={saved}
-        dataName={dataNames.favorite}
-        onToggle={onToggleFavorite}
-      />
+      {!hideFavorite && dataNames.favorite && onToggleFavorite && (
+        <FavoriteButton
+          articleId={article.id}
+          title={article.title}
+          saved={saved}
+          dataName={dataNames.favorite}
+          onToggle={onToggleFavorite}
+        />
+      )}
     </li>
   );
 }

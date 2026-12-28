@@ -1560,7 +1560,7 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(shelf).toBeVisible();
   });
 
-  test('Weird but true! shows open above Quick facts and Keep exploring shows question hooks', async ({
+  test('Weird but true! shows open above Quick facts and Keep exploring shows photo cards', async ({
     page,
   }, testInfo) => {
     const weirdFact =
@@ -1700,74 +1700,40 @@ test.describe('WonderBook explore feature: story', () => {
     reader = await openStory('test-host', hostStory.title);
     await expect(reader.locator('[data-reader-weird]')).toHaveCount(0);
 
-    // Keep exploring shows a question hook, capped at 2 lines, and hides a
-    // plain hook that is not a question.
+    // T-NEW14c: Keep exploring cards are photo cards with a title and a
+    // reason line. Question hooks and the Read story line are gone.
     const nextSection = reader.locator('[data-reader-next]');
     const questionCard = nextSection.locator(
       `[data-reader-next-story="${questionStory.id}"]`,
     );
     await expect(questionCard).toBeVisible();
-    const question = questionCard.locator('[data-reader-next-hook]');
-    await expect(question).toHaveText(questionHook);
-    const hookStyle = await question.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return {
-        lineClamp: style.webkitLineClamp,
-        overflow: style.overflow,
-        clientHeight: node.clientHeight,
-        scrollHeight: node.scrollHeight,
-        lineHeight: parseFloat(style.lineHeight),
-      };
-    });
-    expect(hookStyle.lineClamp).toBe('2');
-    expect(hookStyle.overflow).toBe('hidden');
-    expect(hookStyle.clientHeight).toBeLessThanOrEqual(
-      hookStyle.lineHeight * 2 + 2,
+    await expect(questionCard.locator('.shelf-card__title')).toHaveText(
+      questionStory.title,
     );
-    expect(hookStyle.scrollHeight).toBeGreaterThan(hookStyle.clientHeight);
+    await expect(questionCard.locator('[data-reader-next-reason]')).not.toBeEmpty();
+    await expect(questionCard.locator('[class*="next-hook"]')).toHaveCount(0);
+    await expect(questionCard.locator('[class*="next-more"]')).toHaveCount(0);
+    await expect(questionCard.locator('.shelf-card__fav')).toHaveCount(0);
 
     const plainCard = nextSection.locator(
       `[data-reader-next-story="${weirdStory.id}"]`,
     );
     await expect(plainCard).toBeVisible();
-    await expect(plainCard.locator('[data-reader-next-hook]')).toHaveCount(0);
+    await expect(plainCard.locator('.shelf-card__title')).toHaveText(
+      weirdStory.title,
+    );
+    await expect(plainCard.locator('[data-reader-next-reason]')).not.toBeEmpty();
+    await expect(plainCard.locator('[class*="next-hook"]')).toHaveCount(0);
 
-    // T-POLISH16a: `Read story` pins to the bottom of each card, and the two
-    // tablet cards stretch to the same height even with one question hook.
-    const questionMore = questionCard.locator('[data-reader-next-more]');
-    const plainMore = plainCard.locator('[data-reader-next-more]');
-    await expect(questionMore).toHaveText(copy.explore.openStory);
-    await expect(plainMore).toHaveText(copy.explore.openStory);
-    const questionBox = await questionCard.boundingBox();
-    const plainBox = await plainCard.boundingBox();
-    const questionMoreBox = await questionMore.boundingBox();
-    const plainMoreBox = await plainMore.boundingBox();
-    expect(questionBox).not.toBeNull();
-    expect(plainBox).not.toBeNull();
-    expect(questionMoreBox).not.toBeNull();
-    expect(plainMoreBox).not.toBeNull();
-    for (const [cardBox, moreBox] of [
-      [questionBox!, questionMoreBox!],
-      [plainBox!, plainMoreBox!],
-    ]) {
-      const gapAtBottom = cardBox.y + cardBox.height - (moreBox.y + moreBox.height);
-      expect(gapAtBottom).toBeGreaterThanOrEqual(8);
-      expect(gapAtBottom).toBeLessThanOrEqual(22);
-    }
-    if (testInfo.project.name === 'phone') {
-      expect(plainBox!.y).toBeGreaterThanOrEqual(
-        questionBox!.y + questionBox!.height - 1,
-      );
-    } else {
-      expect(Math.abs(questionBox!.height - plainBox!.height)).toBeLessThanOrEqual(
-        2,
-      );
-      expect(
-        Math.abs(questionMoreBox!.y - plainMoreBox!.y),
-      ).toBeLessThanOrEqual(2);
-      expect(plainBox!.x).toBeGreaterThanOrEqual(
-        questionBox!.x + questionBox!.width - 1,
-      );
+    const nextCards = nextSection.locator('[data-reader-next-story]');
+    expect(await nextCards.count()).toBeGreaterThanOrEqual(2);
+    for (const card of await nextCards.all()) {
+      const box = await card.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      await expect(card.locator('.shelf-card__title')).toBeVisible();
+      await expect(card.locator('[data-reader-next-reason]')).toBeVisible();
+      await expect(card.locator('[data-reader-next-reason]')).not.toBeEmpty();
     }
 
     const nextFit = await nextSection.evaluate((node) => ({

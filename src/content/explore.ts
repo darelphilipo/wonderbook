@@ -778,10 +778,10 @@ export function countReadByCategory(
 }
 
 /** How many "Keep exploring" next-read cards the reader shows. */
-export const READER_RELATED_COUNT = 2;
+export const READER_RELATED_COUNT = 3;
 
 /**
- * Two calm next-read cards for the end of a story. A pack can name ids in
+ * Three calm next-read cards for the end of a story. A pack can name ids in
  * `related`; any gap fills from the same subject first, then the rest of the
  * shelf. The order is stable for a story, so reopening it never shuffles the
  * cards, and the current story is never suggested back. T-FIX24: optional
@@ -818,7 +818,7 @@ export function relatedStories(
     add(sameSubject[(articleIndex + step) % sameSubject.length]);
   }
 
-  // A tiny pack with one story per subject still fills both cards.
+  // A tiny pack with one story per subject still fills all three cards.
   for (const candidate of STARTER_ARTICLES) add(candidate);
 
   return picked;

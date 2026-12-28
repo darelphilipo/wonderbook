@@ -2235,19 +2235,26 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await shelf.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog').last();
     await expect(reader).toBeVisible();
-    const nextStyles = await reader
-      .locator('[data-reader-next-more]')
-      .evaluateAll((nodes) =>
-        nodes.map((node) => ({
-          text: (node.textContent ?? '').trim().replace(/\s+/g, ' '),
-          transform: getComputedStyle(node).textTransform,
-        })),
-      );
-    expect(nextStyles.length).toBeGreaterThan(0);
-    for (const style of nextStyles) {
-      expect(style.text).toBe(copy.explore.openStory);
-      expect(style.transform).toBe('none');
+    // T-NEW14c: Keep exploring photo cards have no Read story link either.
+    await expect(
+      reader.locator(
+        '[data-reader-next] [class$="__more"], [data-reader-next] [class*="next-hook"]',
+      ),
+    ).toHaveCount(0);
+    const nextCards = reader.locator('[data-reader-next-story]');
+    await expect(nextCards.first()).toBeVisible();
+    for (const card of await nextCards.all()) {
+      expect(await card.getAttribute('aria-label')).toBeNull();
+      await expect(card.locator('.shelf-card__title')).toBeVisible();
+      await expect(card.locator('[data-reader-next-reason]')).toBeVisible();
     }
+    const nextLabel = reader.locator('[data-reader-next-label]');
+    expect(
+      (await nextLabel.innerText()).trim(),
+    ).toBe(copy.explore.keepExploring);
+    expect(
+      await nextLabel.evaluate((node) => getComputedStyle(node).textTransform),
+    ).toBe('none');
     await page.goBack();
     await expect(reader).toBeHidden();
   });

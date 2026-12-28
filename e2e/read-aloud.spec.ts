@@ -498,7 +498,7 @@ test.describe('Read Aloud button', () => {
       .toBe(1);
     const cancelBeforeHop = await fake(page).cancelCount();
     const nextCard = story.locator('[data-reader-next-story]').first();
-    const nextTitle = await nextCard.locator('.reader__next-title').innerText();
+    const nextTitle = await nextCard.locator('.shelf-card__title').innerText();
     await nextCard.click();
     await expect(story.locator('#article-reader-title')).toHaveText(nextTitle);
     await expect(story.locator('[data-reader-body]')).toBeVisible();
@@ -1643,7 +1643,7 @@ test.describe('Read One Section (T5b-3b)', () => {
     await seedKidMode(page);
     const { shelf, story } = await openWhale(page);
     const nextCard = story.locator('[data-reader-next-story]').first();
-    const nextTitle = await nextCard.locator('.reader__next-title').innerText();
+    const nextTitle = await nextCard.locator('.shelf-card__title').innerText();
     await nextCard.click();
     await expect(story.locator('#article-reader-title')).toHaveText(nextTitle);
     await expect(story.locator('[data-reader-body]')).toBeVisible();

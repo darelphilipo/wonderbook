@@ -1313,7 +1313,7 @@ test.describe('Wonder Trail in the app', () => {
     await expect(reader).toBeVisible();
     await expect(reader.locator('[data-reader-reason]')).toHaveCount(0);
     const nextCards = reader.locator('[data-reader-next-story]');
-    await expect(nextCards).toHaveCount(2);
+    await expect(nextCards).toHaveCount(READER_RELATED_COUNT);
     for (const card of await nextCards.all()) {
       const reason = card.locator('[data-reader-next-reason]');
       await expect(reason).toBeVisible();

@@ -15,6 +15,7 @@ import {
   injectStories,
   normalizeCssColor,
   seedKidMode,
+  seedSeenBadges,
   openAllStories,
   showAllCards,
 } from './helpers';
@@ -47,7 +48,7 @@ test.describe('WonderBook explore feature: story more', () => {
     await seedKidMode(page);
   });
 
-  test('a Space story shows its question hook on a Keep exploring card', async ({
+  test('T-NEW14c: a Space story shows photo cards without question hooks', async ({
     page,
   }) => {
     const spaceStory = FULL_STORIES.find(
@@ -69,16 +70,18 @@ test.describe('WonderBook explore feature: story more', () => {
       .click();
     const dialog = page.getByRole('dialog', { name: spaceStory.title });
     await expect(dialog).toBeVisible();
+    const section = dialog.locator('[data-reader-next]');
+    await expect(section.locator('[class*="next-hook"]')).toHaveCount(0);
+    await expect(section.locator('[class*="next-more"]')).toHaveCount(0);
     const card = dialog.locator(`[data-reader-next-story="${pick.id}"]`);
     await expect(card).toBeVisible();
-    await expect(card.locator('[data-reader-next-hook]')).toHaveText(
-      pick.hook.trim(),
-    );
+    await expect(card.locator('.shelf-card__title')).toHaveText(pick.title);
+    await expect(card.locator('[data-reader-next-reason]')).not.toBeEmpty();
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
 
-  test('reader ends with two Keep exploring cards that open the next story at the top', async ({
+  test('reader ends with three Keep exploring photo cards that open the next story at the top', async ({
     page,
   }, testInfo) => {
     // Every Starter story suggests two other real stories, never itself.
@@ -148,35 +151,43 @@ test.describe('WonderBook explore feature: story more', () => {
       const card = section.locator(`[data-reader-next-story="${pick.id}"]`);
       await expect(card).toBeVisible();
       const badge = copy.explore.categories[pick.category];
-      // The accessible name comes from the visible badge, title and CTA, so
+      // The accessible name comes from the visible badge, title and reason, so
       // speech-input users can read what is on screen (WCAG 2.5.3).
       expect(await card.getAttribute('aria-label')).toBeNull();
+      const reason = (await card
+        .locator('[data-reader-next-reason]')
+        .innerText()).trim();
+      expect(reason.length).toBeGreaterThan(0);
       await expect(card).toHaveAccessibleName(
         new RegExp(
           `${escapeRegExp(badge)}.*${escapeRegExp(pick.title)}.*${escapeRegExp(
-            copy.explore.openStory,
+            reason,
           )}`,
         ),
       );
       await expect(card).toContainText(badge);
       await expect(card).toContainText(pick.title);
-      if (pick.hook.trim().endsWith('?')) {
-        await expect(card.locator('[data-reader-next-hook]')).toHaveText(
-          pick.hook.trim(),
-        );
-      } else {
-        await expect(card.locator('[data-reader-next-hook]')).toHaveCount(0);
-      }
+      await expect(card.locator('[class*="next-hook"]')).toHaveCount(0);
+      await expect(card.locator('[class*="next-more"]')).toHaveCount(0);
+      await expect(card.locator('.shelf-card__fav')).toHaveCount(0);
     }
 
-    // Both cards are chunky 56px targets that fit the reading sheet.
+    // Cards are chunky 56px photo targets that fit the reading sheet.
     const panelBox = await dialog.boundingBox();
-    const firstBox = await cards.nth(0).boundingBox();
-    const secondBox = await cards.nth(1).boundingBox();
+    const boxes = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+        };
+      }),
+    );
     expect(panelBox).not.toBeNull();
-    expect(firstBox).not.toBeNull();
-    expect(secondBox).not.toBeNull();
-    for (const box of [firstBox!, secondBox!]) {
+    expect(boxes).toHaveLength(READER_RELATED_COUNT);
+    for (const box of boxes) {
       expect(box.height).toBeGreaterThanOrEqual(56);
       expect(box.width).toBeLessThanOrEqual(panelBox!.width);
     }
@@ -185,16 +196,26 @@ test.describe('WonderBook explore feature: story more', () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
 
-    // Phone stacks the cards; tablet puts them side by side.
+    // Phone: the first card is wide and the next two sit side by side.
+    // Tablet: three across on one row.
     if (testInfo.project.name === 'phone') {
-      expect(secondBox!.y).toBeGreaterThanOrEqual(
-        firstBox!.y + firstBox!.height - 1,
+      expect(boxes[0].width).toBeGreaterThan(boxes[1].width + 10);
+      expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2);
+      expect(boxes[2].x).toBeGreaterThanOrEqual(
+        boxes[1].x + boxes[1].width - 1,
+      );
+      expect(boxes[1].y).toBeGreaterThanOrEqual(
+        boxes[0].y + boxes[0].height - 1,
       );
     } else {
-      expect(Math.abs(secondBox!.y - firstBox!.y)).toBeLessThan(2);
-      expect(secondBox!.x).toBeGreaterThanOrEqual(
-        firstBox!.x + firstBox!.width - 1,
-      );
+      for (const box of boxes.slice(1)) {
+        expect(Math.abs(box.y - boxes[0].y)).toBeLessThan(2);
+      }
+      for (let index = 1; index < boxes.length; index += 1) {
+        expect(boxes[index].x).toBeGreaterThanOrEqual(
+          boxes[index - 1].x + boxes[index - 1].width - 1,
+        );
+      }
     }
 
     // Reading down the story, then tapping a card swaps the story and lands
@@ -306,23 +327,33 @@ test.describe('WonderBook explore feature: story more', () => {
       // A sharp phone screen loads the 800px photo, others the small one.
       expect(photoInfo.src).toMatch(new RegExp(`${pick.id}(-thumb)?\\.webp$`));
       expect(photoInfo.objectFit).toBe('cover');
-      expect(
-        Math.abs(photoInfo.ratio - 3 / 2),
-        `${pick.id} thumbnail shape`,
-      ).toBeLessThanOrEqual(0.03);
       expect(photoInfo.width).toBeGreaterThan(0);
       const photoBox = await photo.boundingBox();
       const titleBox = await card
-        .locator('.reader__next-title')
+        .locator('.shelf-card__title')
+        .boundingBox();
+      const reasonBox = await card
+        .locator('[data-reader-next-reason]')
         .boundingBox();
       expect(photoBox).not.toBeNull();
       expect(titleBox).not.toBeNull();
-      expect(photoBox!.y + photoBox!.height).toBeLessThanOrEqual(
-        titleBox!.y + 1,
-      );
+      expect(reasonBox).not.toBeNull();
       const cardBox = await card.boundingBox();
+      expect(cardBox).not.toBeNull();
       expect(cardBox!.height).toBeGreaterThanOrEqual(56);
-      expect(cardBox!.width).toBeLessThanOrEqual(photoBox!.width + 34);
+      // The photo fills the whole card and the words sit over its fade.
+      expect(photoBox!.width).toBeGreaterThanOrEqual(cardBox!.width - 1);
+      expect(photoBox!.height).toBeGreaterThanOrEqual(cardBox!.height - 1);
+      expect(titleBox!.y).toBeGreaterThanOrEqual(photoBox!.y - 1);
+      expect(titleBox!.y + titleBox!.height).toBeLessThanOrEqual(
+        cardBox!.y + cardBox!.height + 1,
+      );
+      expect(reasonBox!.y).toBeGreaterThanOrEqual(
+        titleBox!.y + titleBox!.height - 1,
+      );
+      expect(reasonBox!.y + reasonBox!.height).toBeLessThanOrEqual(
+        cardBox!.y + cardBox!.height + 1,
+      );
     }
 
     await page.goBack();
@@ -1180,4 +1211,192 @@ test.describe('WonderBook explore feature: story more', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
   });
+
+  test('T-NEW14c: Keep exploring heading and photo card layout fit phone and tablet', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: 'Blue Whale' });
+    await expect(reader).toBeVisible();
+    const section = reader.locator('[data-reader-next]');
+    await expect(section).toBeVisible();
+    const label = section.locator('[data-reader-next-label]');
+    await expect(label).toHaveText(copy.explore.keepExploring);
+    const styles = await label.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        fontSize: style.fontSize,
+        fontFamily: style.fontFamily,
+        textTransform: style.textTransform,
+      };
+    });
+    const tokens = await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.fontSize = 'var(--text-md)';
+      probe.style.fontFamily = 'var(--font-head)';
+      document.body.append(probe);
+      const style = getComputedStyle(probe);
+      const out = { fontSize: style.fontSize, fontFamily: style.fontFamily };
+      probe.remove();
+      return out;
+    });
+    expect(styles.fontSize).toBe(tokens.fontSize);
+    expect(styles.fontFamily).toBe(tokens.fontFamily);
+    expect(styles.textTransform).toBe('none');
+
+    const cards = section.locator('[data-reader-next-story]');
+    await expect(cards).toHaveCount(READER_RELATED_COUNT);
+    const viewport = page.viewportSize()!;
+    const boxes = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+      }),
+    );
+    for (const box of boxes) {
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.x).toBeGreaterThanOrEqual(-1);
+      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
+    }
+    if (testInfo.project.name === 'phone') {
+      expect(boxes[0].width).toBeGreaterThan(boxes[1].width + 10);
+      expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2);
+      expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width - 1);
+      expect(boxes[1].y).toBeGreaterThanOrEqual(boxes[0].y + boxes[0].height - 1);
+    } else {
+      expect(Math.abs(boxes[1].y - boxes[0].y)).toBeLessThan(2);
+      expect(Math.abs(boxes[2].y - boxes[0].y)).toBeLessThan(2);
+      expect(boxes[1].x).toBeGreaterThanOrEqual(boxes[0].x + boxes[0].width - 1);
+      expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width - 1);
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  test('T-NEW14c: a kid who read everything still gets next cards that make sense', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await page.addInitScript((ids) => {
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, FULL_STORIES.map((article) => article.id));
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: 'Blue Whale' });
+    await expect(reader).toBeVisible();
+    const cards = reader.locator('[data-reader-next-story]');
+    await expect(cards).toHaveCount(READER_RELATED_COUNT);
+    const ids = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('data-reader-next-story')),
+    );
+    expect(new Set(ids).size).toBe(READER_RELATED_COUNT);
+    for (const card of await cards.all()) {
+      const id = await card.getAttribute('data-reader-next-story');
+      expect(id).not.toBe('blue-whale');
+      await expect(card.locator('.shelf-card__title')).toBeVisible();
+      await expect(card.locator('[data-reader-next-reason]')).not.toBeEmpty();
+      await expect(card.locator('[class*="next-hook"]')).toHaveCount(0);
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  for (const textSize of ['large', 'xlarge'] as const) {
+    test(`T-NEW14c: Keep exploring cards stack one per row at 360x740 with ${textSize} text`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'phone', 'sets its own phone size');
+      await page.addInitScript((size) => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: size,
+            setupComplete: true,
+          }),
+        );
+      }, textSize);
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-text-size',
+        textSize,
+      );
+      await openAllStories(page);
+      const shelf = page.locator('[data-shelf-page]');
+      const host = FULL_STORIES.map((article) => ({
+        article,
+        picks: relatedStories(article),
+      }))
+        .filter((entry) => entry.picks.length === READER_RELATED_COUNT)
+        .sort(
+          (left, right) =>
+            Math.max(...right.picks.map((pick) => pick.title.length)) -
+            Math.max(...left.picks.map((pick) => pick.title.length)),
+        )[0].article;
+      await showAllCards(shelf);
+      const hostCard = shelf.locator(`[data-article-open="${host.id}"]`);
+      await hostCard.scrollIntoViewIfNeeded();
+      await hostCard.click();
+      const reader = page.getByRole('dialog', { name: host.title });
+      await expect(reader).toBeVisible();
+      const section = reader.locator('[data-reader-next]');
+      await expect(section).toBeVisible();
+      const cards = section.locator('[data-reader-next-story]');
+      await expect(cards).toHaveCount(READER_RELATED_COUNT);
+      const boxes = await cards.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const rect = node.getBoundingClientRect();
+          return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+        }),
+      );
+      for (let index = 0; index < boxes.length; index += 1) {
+        const box = boxes[index];
+        expect(box.x).toBeGreaterThanOrEqual(-1);
+        expect(box.x + box.width).toBeLessThanOrEqual(360 + 1);
+        if (index > 0) {
+          expect(box.y).toBeGreaterThanOrEqual(
+            boxes[index - 1].y + boxes[index - 1].height - 1,
+          );
+          expect(Math.abs(box.x - boxes[0].x)).toBeLessThan(2);
+        }
+      }
+      const fits = await cards.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const card = node.closest('.shelf-card')!;
+          const title = node.querySelector('.shelf-card__title')!;
+          const reason = node.querySelector('[data-reader-next-reason]')!;
+          const cardBox = card.getBoundingClientRect();
+          const inside = (child: Element) => {
+            const box = child.getBoundingClientRect();
+            return (
+              box.left >= cardBox.left - 1 &&
+              box.right <= cardBox.right + 1 &&
+              box.top >= cardBox.top - 1 &&
+              box.bottom <= cardBox.bottom + 1
+            );
+          };
+          return {
+            cardOverflow: card.scrollHeight - card.clientHeight,
+            titleOverflow: title.scrollWidth - title.clientWidth,
+            reasonOverflow: reason.scrollWidth - reason.clientWidth,
+            titleInside: inside(title),
+            reasonInside: inside(reason),
+          };
+        }),
+      );
+      for (const fit of fits) {
+        expect(fit.cardOverflow).toBeLessThanOrEqual(1);
+        expect(fit.titleOverflow).toBeLessThanOrEqual(1);
+        expect(fit.reasonOverflow).toBeLessThanOrEqual(1);
+        expect(fit.titleInside).toBe(true);
+        expect(fit.reasonInside).toBe(true);
+      }
+      await page.goBack();
+      await expect(reader).toBeHidden();
+    });
+  }
 });

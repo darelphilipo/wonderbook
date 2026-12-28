@@ -365,3 +365,4 @@
 - [x] **T-NEW8a (New Look: The Story List Leaves the Home Part):** Explore home hides the story list, count and Show more until typing; moved home-list checks to All stories; build, typecheck and both-viewport tests pass.
 - [x] **T-NEW8b (New Look: My Favorites and All Stories Rows):** Added `ExploreRows` with My favorites (red heart, count) and All stories rows at the end of Explore home; removed the All/favorites chips and old favorites button; tests pass on both viewports.
 - [x] **T-NEW8c (New Look: Shelf Tiles):** Replaced the Explore chip row with a `Pick a shelf` heading and shelf-color tile grid (2 phone, 4 tablet) with name, count and small `RingPhoto`; removed chip styles and icons.
+- [x] **T-NEW9a (New Look: Picked for You Cards):** Gave Picked for you a Pick a shelf heading and 250x300 sideways photo cards that grow with text; tests pass on both viewports.
