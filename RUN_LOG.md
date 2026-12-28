@@ -510,3 +510,4 @@
 | 2026-12-28 09:54 | #525 | 1320s | yes | no | 161 tokens | OFF | pass | pass | checkpoint |
 | 2026-12-28 10:25 | #526 | 1320s | yes | no | 161 tokens | OFF | pass | pass | checkpoint |
 | 2026-12-28 10:54 | #527 | 1320s | yes | no | 161 tokens | OFF | fail | skip | checkpoint |
+| 2026-12-28 11:02 | #528 | 2s | no | yes | n/a | OFF | skip | skip | no-op |
