@@ -326,6 +326,8 @@
     "readAloudGoTop": "Go to the top",
     "readPart": "Read this part:",
     "quizTitle": "Quick quiz",
+    "quizBoxLine": "{count} questions. Win a star.",
+    "quizStart": "Start",
     "quizProgress": "{current} of {total}",
     "quizCorrect": "Right!",
     "quizWrong": "Nice try! It is {answer}.",

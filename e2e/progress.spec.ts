@@ -27,6 +27,7 @@ import {
   seedKidMode,
   showAllCards,
   openAllStories,
+  openQuiz,
   seedSeenBadges,
   trophiesButton,
   parentsButton,
@@ -763,8 +764,8 @@ test.describe('WonderBook progress model', () => {
     expect(buttonStyle.background).toContain('linear-gradient');
     expect(buttonStyle.iconWidth).toBeGreaterThanOrEqual(20);
 
-    // The button sits after the Quick Quiz and just above Keep exploring.
-    const quiz = dialog.locator('[data-reader-quiz]');
+    // The button sits after the Quick Quiz card and just above Keep exploring.
+    const quiz = dialog.locator('[data-quiz-card]');
     const next = dialog.locator('[data-reader-next]');
     const readItBox = await readIt.boundingBox();
     expect(readItBox).not.toBeNull();
@@ -1844,7 +1845,7 @@ test.describe('WonderBook progress model', () => {
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
-    const quiz = reader.locator('[data-reader-quiz]');
+    const quiz = await openQuiz(page);
     const badge = page.locator('[data-badge-celebration="first-star"]');
     const questions = whale.quiz!;
 
@@ -1865,14 +1866,17 @@ test.describe('WonderBook progress model', () => {
     }
 
     await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
-    await expect(badge).toBeVisible();
+    // T-FIX38c: the First Star card waits while the full-page quiz is open.
+    await expect(badge).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
     await expect(reader).toBeVisible();
+    await expect(badge).toBeVisible();
 
     // Back closes only the First Star card and leaves the story open.
     await page.goBack();
     await expect(badge).toHaveCount(0);
     await expect(reader).toBeVisible();
-
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();

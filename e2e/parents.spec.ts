@@ -26,6 +26,7 @@ import {
   seedKidMode,
   showAllCards,
   openAllStories,
+  openQuiz,
   unlockParents,
   seedSeenBadges,
   trophiesButton,
@@ -2283,7 +2284,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
 
-    const quiz = reader.locator('[data-reader-quiz]');
+    const quiz = await openQuiz(page);
     for (let index = 0; index < whale.quiz!.length; index += 1) {
       const question = whale.quiz![index];
       await quiz
@@ -2296,9 +2297,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await quiz.locator('[data-quiz-next]').click();
       }
     }
+    await quiz.locator('[data-quiz-read-it]').click();
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
     const readIt = reader.locator('[data-reader-read-it]');
-    await readIt.scrollIntoViewIfNeeded();
-    await readIt.locator('[data-read-it]').click();
     await expect(readIt).toHaveAttribute('data-story-read', 'true');
 
     expect(

@@ -331,6 +331,20 @@ export async function tapInView(locator: Locator): Promise<void> {
   await locator.click();
 }
 
+/** Open the quiz full page from an open story (T-NEW15a). */
+export async function openQuiz(page: Page): Promise<Locator> {
+  const card = page.locator('[data-quiz-card]');
+  await expect(card).toBeVisible();
+  const opener = card.locator('[data-quiz-open]');
+  await opener.evaluate((node) =>
+    node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+  );
+  await opener.click();
+  const quiz = page.locator('[data-quiz-page] [data-reader-quiz]');
+  await expect(quiz).toBeVisible();
+  return quiz;
+}
+
 /** Open the All stories page from Explore home and wait for its first card. */
 export async function openAllStories(page: Page): Promise<void> {
   const searchBack = page.locator('[data-search-back]');

@@ -11,6 +11,7 @@ import {
   showAllCards,
   trophiesButton,
   openAllStories,
+  openQuiz,
 } from './helpers';
 
 const STARS_KEY = 'wonderbook.stars.v1';
@@ -79,8 +80,29 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
 
-    const quiz = reader.locator('[data-reader-quiz]');
-    await expect(quiz).toBeVisible();
+    // T-NEW15a: the story holds one yellow quiz card that opens the quiz page.
+    const card = page.locator('[data-quiz-card]');
+    await expect(card).toContainText(copy.explore.quizTitle);
+    await expect(card.locator('[data-quiz-card-line]')).toHaveText(
+      copy.explore.quizBoxLine.replace('{count}', '3'),
+    );
+    const openButton = card.locator('[data-quiz-open]');
+    await expect(openButton).toHaveText(copy.explore.quizStart);
+    const openBox = await openButton.boundingBox();
+    expect(openBox).not.toBeNull();
+    expect(openBox!.height).toBeGreaterThanOrEqual(56);
+    const cardStyle = await card.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { background: style.backgroundColor, color: style.color };
+    });
+    expect(normalizeCssColor(cardStyle.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--accent-gold')),
+    );
+    expect(cardStyle.color).toBe(
+      await computedToken(page, '--ink-on-gold'),
+    );
+
+    const quiz = await openQuiz(page);
     await expect(quiz.locator('#reader-quiz-title')).toHaveText(
       copy.explore.quizTitle,
     );
@@ -202,12 +224,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
         const noteBox = await feedback.boundingBox();
         if (!nextBox || !noteBox) return false;
         const viewport = page.viewportSize()!;
-        const phone = viewport.width < 900;
-        const tabbarBox = phone
-          ? await page.locator('.tabbar').boundingBox()
-          : null;
-        const limit =
-          phone && tabbarBox ? tabbarBox.y - 4 : viewport.height;
+        const limit = viewport.height;
         // 1px tolerance for subpixel scroll rounding at the page edge.
         return (
           nextBox.y >= 0 &&
@@ -298,26 +315,38 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     expect(retryBox).not.toBeNull();
     expect(retryBox!.height).toBeGreaterThanOrEqual(56);
 
-    // T-FIX54a: First Star shows over the story; Back closes only the card.
+    // T-FIX38c: First Star waits while the full-page quiz is open. Back closes
+    // only the quiz, then First Star shows over the story, then Back closes it.
     const starBadge = page.locator('[data-badge-celebration="first-star"]');
+    await expect(starBadge).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
     await expect(starBadge).toBeVisible();
     await page.goBack();
     await expect(starBadge).toHaveCount(0);
     await expect(reader).toBeVisible();
 
-    // One more Back closes the reader instead of leaving the app.
+    // The next Back closes the reader instead of leaving the app.
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
-    // Reopening the story remembers the saved star on the quiz header.
+    // Reopening the story shows the saved star line and Play again button.
     await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     await expect(reader).toBeVisible();
-    await expect(quiz.locator('[data-quiz-saved]')).toContainText(
+    await expect(card.locator('[data-quiz-card-saved]')).toContainText(
       copy.explore.quizSaved,
     );
-    await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
+    await expect(card.locator('[data-quiz-open]')).toHaveText(
+      copy.explore.quizTryAgain,
+    );
+    const reopenQuiz = await openQuiz(page);
+    await expect(reopenQuiz.locator('[data-quiz-saved]')).toContainText(
+      copy.explore.quizSaved,
+    );
+    await expect(reopenQuiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(1),
     );
   });
@@ -333,8 +362,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
-    const quiz = reader.locator('[data-reader-quiz]');
-    await expect(quiz).toBeVisible();
+    const quiz = await openQuiz(page);
     const answerAll = async () => {
       const questions = whale.quiz!;
       for (let index = 0; index < questions.length; index += 1) {
@@ -362,10 +390,8 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       ),
     ).toEqual([]);
 
-    // The First Star card may open on the last answer; dismiss it to tap.
+    // New cards wait while the full-page quiz is open (T-FIX38c).
     const firstStar = page.locator('[data-badge-celebration="first-star"]');
-    await expect(firstStar).toBeVisible();
-    await firstStar.locator('[data-badge-dismiss]').click();
     await expect(firstStar).toHaveCount(0);
 
     const quizRead = quiz.locator('[data-quiz-read-it]');
@@ -381,13 +407,9 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       retryBox!.y + 1,
     );
 
-    // It sits fully in view without scrolling, clear of the phone bottom bar.
+    // It sits fully in view without scrolling on the quiz page.
     const viewport = page.viewportSize()!;
-    const phone = viewport.width < 900;
-    const tabbarBox = phone
-      ? await page.locator('.tabbar').boundingBox()
-      : null;
-    const limit = phone && tabbarBox ? tabbarBox.y : viewport.height;
+    const limit = viewport.height;
     expect(quizReadBox!.y).toBeGreaterThanOrEqual(0);
     expect(quizReadBox!.y + quizReadBox!.height).toBeLessThanOrEqual(
       limit + 1,
@@ -396,6 +418,17 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     // Tapping it stamps the story in both places and updates the saved read.
     await quizRead.click();
     await expect(quiz.locator('[data-quiz-read-it]')).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
+        ),
+      )
+      .toEqual([whale.id]);
+    await expect(firstStar).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
     const readIt = reader.locator('[data-reader-read-it]');
     await expect(readIt).toHaveAttribute('data-story-read', 'true');
     await expect(readIt.locator('[data-read-it]')).toHaveCount(0);
@@ -404,14 +437,9 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(
       stamp.locator(`[data-read-it-stamp="${whale.id}"]`),
     ).toBeVisible();
-    await expect
-      .poll(() =>
-        page.evaluate(() =>
-          JSON.parse(localStorage.getItem('wonderbook.read.v1') ?? '[]'),
-        ),
-      )
-      .toEqual([whale.id]);
-
+    await expect(firstStar).toBeVisible();
+    await firstStar.locator('[data-badge-dismiss]').click();
+    await expect(firstStar).toHaveCount(0);
     const firstStory = page.locator(
       '[data-badge-celebration="first-story"]',
     );
@@ -433,7 +461,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.locator('[data-article-open="blue-whale"]').click();
     const again = page.getByRole('dialog', { name: whale.title });
     await expect(again).toBeVisible();
-    const againQuiz = again.locator('[data-reader-quiz]');
+    const againQuiz = await openQuiz(page);
     const questions = whale.quiz!;
     for (let index = 0; index < questions.length; index += 1) {
       const question = questions[index];
@@ -449,6 +477,9 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     }
     await expect(againQuiz.locator('[data-quiz-done]')).toBeVisible();
     await expect(againQuiz.locator('[data-quiz-read-it]')).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(again).toBeVisible();
     await expect(again.locator('[data-read-it]')).toHaveCount(0);
     await expect(again.locator('[data-read-it-done]')).toBeVisible();
   });
@@ -482,8 +513,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
-    const quiz = reader.locator('[data-reader-quiz]');
-    await expect(quiz).toBeVisible();
+    const quiz = await openQuiz(page);
     const questions = whale.quiz!;
     for (let index = 0; index < questions.length; index += 1) {
       const question = questions[index];
@@ -506,6 +536,10 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(trigger).toHaveAccessibleName('Level 2');
 
     const firstStar = page.locator('[data-badge-celebration="first-star"]');
+    await expect(firstStar).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
     await expect(firstStar).toBeVisible();
     await firstStar.locator('[data-badge-dismiss]').click();
     await expect(firstStar).toHaveCount(0);
@@ -536,10 +570,13 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
-    const quiz = reader.locator('[data-reader-quiz]');
+    let quiz = await openQuiz(page);
     await expect(quiz.locator('[data-quiz-question]')).toHaveText(
       whale.quiz![0].prompt,
     );
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
 
     // Explorer kids finish the story then try the Scholar version. Opening the
     // longer story does not count it until the kid taps I read it! there.
@@ -551,9 +588,12 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await firstStory.locator('[data-badge-dismiss]').click();
     await expect(firstStory).toHaveCount(0);
     await reader.locator('[data-try-scholar]').click();
+    quiz = await openQuiz(page);
     await expect(quiz.locator('[data-quiz-question]')).toHaveText(
       whale.quiz![0].prompt,
     );
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
     expect(await storedScholar()).toEqual([]);
     await reader.locator('[data-read-it]').click();
     await expect.poll(storedScholar).toEqual(['blue-whale']);
@@ -578,10 +618,13 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await openAllStories(page);
     await page.locator('[data-article-open="cheetah"]').click();
     const scholarReader = page.getByRole('dialog', { name: cheetah.title });
-    const scholarQuiz = scholarReader.locator('[data-reader-quiz]');
+    const scholarQuiz = await openQuiz(page);
     await expect(scholarQuiz.locator('[data-quiz-question]')).toHaveText(
       cheetah.quiz![0].prompt,
     );
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(scholarReader).toBeVisible();
     await scholarReader.locator('[data-read-it]').click();
     await expect.poll(storedScholar).toEqual(['blue-whale', 'cheetah']);
     await page.goBack();
@@ -601,7 +644,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
-    const quiz = reader.locator('[data-reader-quiz]');
+    let quiz = await openQuiz(page);
     const choose = (text: string) =>
       quiz.getByRole('button', { name: text, exact: true });
 
@@ -624,7 +667,10 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
     await expect(quiz.locator('[data-quiz-result]')).toHaveText(wrongNote);
 
-    // Mark the shorter story read so the longer-story offer appears, then swap.
+    // Back closes only the quiz; marking the shorter story read comes next.
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
     await reader.locator('[data-read-it]').click();
     const firstStory = page.locator(
       '[data-badge-celebration="first-story"]',
@@ -639,6 +685,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       'data-reader-tier',
       'scholar',
     );
+    quiz = await openQuiz(page);
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(2),
     );
@@ -652,11 +699,14 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(quiz.locator('[data-quiz-next]')).toBeVisible();
 
     // Swap back to the shorter story: still on question 2, answer kept.
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
     await reader.locator('[data-read-shorter="top"]').click();
     await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'explorer',
     );
+    quiz = await openQuiz(page);
     await expect(quiz.locator('[data-quiz-progress]')).toHaveText(
       quizProgress(2),
     );
@@ -675,6 +725,8 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
 
     await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await page.goBack();
     await expect(reader).toBeHidden();
   });
 
@@ -690,8 +742,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
-    const quiz = reader.locator('[data-reader-quiz]');
-    await expect(quiz).toBeVisible();
+    const quiz = await openQuiz(page);
     const choose = (text: string) =>
       quiz.getByRole('button', { name: text, exact: true });
 
@@ -716,10 +767,9 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       quiz.locator('[data-quiz-done] [data-rex-pose="celebrating"]'),
     ).toHaveCount(1);
 
-    // T-FIX54a: dismiss the First Star card before retrying the quiz.
+    // T-FIX38c: First Star waits while the full-page quiz is open, so Play
+    // again works right away and the card shows once the quiz closes.
     const starBadge = page.locator('[data-badge-celebration="first-star"]');
-    await expect(starBadge).toBeVisible();
-    await starBadge.locator('[data-badge-dismiss]').click();
     await expect(starBadge).toHaveCount(0);
 
     await quiz.locator('[data-quiz-retry]').click();
@@ -779,6 +829,13 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
 
     expect(await quiz.innerText()).not.toContain('—');
 
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(starBadge).toBeVisible();
+    await page.goBack();
+    await expect(starBadge).toHaveCount(0);
+    await expect(reader).toBeVisible();
     await page.goBack();
     await expect(reader).toBeHidden();
   });

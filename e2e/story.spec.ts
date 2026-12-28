@@ -939,7 +939,7 @@ test.describe('WonderBook explore feature: story', () => {
       const order = await dialog.evaluate((node) => {
         const glossary = node.querySelector('[data-reader-glossary]');
         const mystery = node.querySelector('[data-reader-mystery]');
-        const quiz = node.querySelector('[data-reader-quiz]');
+        const quiz = node.querySelector('[data-quiz-card]');
         if (!glossary || !mystery || !quiz) return false;
         const follows = (a: Element, b: Element) =>
           Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -2528,7 +2528,7 @@ test.describe('WonderBook explore feature: story', () => {
         hook: '.reader__hook',
         prose: '[data-reader-body]',
         facts: '[data-reader-facts]',
-        quiz: '[data-reader-quiz]',
+        quiz: '[data-quiz-card]',
         next: '[data-reader-next]',
       };
       return Object.fromEntries(
@@ -3179,7 +3179,7 @@ test.describe('Story reader loads its own text', () => {
       '[data-reader-weird]',
       '[data-reader-glossary]',
       '[data-reader-mystery]',
-      '[data-reader-quiz]',
+      '[data-quiz-card]',
       '[data-reader-read-it]',
       '[data-reader-fact-card]',
       '[data-reader-scholar-offer]',
@@ -3198,7 +3198,7 @@ test.describe('Story reader loads its own text', () => {
     await expect(reader.locator('[data-reader-facts]')).toContainText(
       whaleFact,
     );
-    await expect(reader.locator('[data-reader-quiz]')).toBeVisible();
+    await expect(reader.locator('[data-quiz-card]')).toBeVisible();
     await expect(reader.locator('[data-read-it]')).toBeVisible();
   });
 

@@ -471,10 +471,15 @@ export default function App() {
       shownCelebrationRef.current === currentCelebrationKey)
       ? celebrationCandidate
       : undefined;
+  const shownCelebrationKey = currentCelebration
+    ? celebrationKey(currentCelebration)
+    : undefined;
 
+  // T-FIX38c: remember only a card that actually showed. A card held back by a
+  // blocking pop-up must keep waiting if progress changes again before close.
   useEffect(() => {
-    shownCelebrationRef.current = currentCelebrationKey;
-  }, [currentCelebrationKey]);
+    shownCelebrationRef.current = shownCelebrationKey;
+  }, [shownCelebrationKey]);
 
   // Play the milestone earcon once per badge or level card. The card is only
   // marked as seen in `dismissCelebration` (T-FIX40), so a card the kid never

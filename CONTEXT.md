@@ -8,9 +8,9 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story boxes (Weird, Mystery, Word to know, Size it up), Quick facts boxes, More photos heading, Keep exploring photo cards.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story boxes (Weird, Mystery, Word to know, Size it up), Quick facts boxes, More photos heading, Keep exploring photo cards, yellow Quick quiz card, full-page quiz frame.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
-- **Still old:** top header, rest of story page, quiz, My Trophies, other tabs, Parents' Corner.
+- **Still old:** top header, rest of story page, quiz inner look, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
@@ -19,7 +19,7 @@
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
 - **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
-- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (`goToTrophies`, `pickShelf`, `openAllStories`, `tapInView`, `searchBox`/`searchFor`, `computedToken`); end with `affected-tests.mjs`.
+- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (`goToTrophies`, `pickShelf`, `openAllStories`, `openQuiz`, `tapInView`, `searchBox`/`searchFor`, `computedToken`); end with `affected-tests.mjs`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
@@ -42,7 +42,7 @@
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall result rows with shelf ink, matched sentence as a third line.
 - **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 3 next photo cards.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
-- **Quiz:** 3 questions, star at the end, `I read it!` above `Play again`.
+- **Quiz:** yellow Quick quiz card opens fullscreen quiz page; ArticleReader keeps quiz place; 3 questions, star on last answer, `I read it!` above `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
 - **Sound Lab:** lazy; 4 habitats, shelf groups (My Body 6 clips); Guess the Sound 3 fair choices, no repeats; Steam Train photo matches clip.
 - **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.

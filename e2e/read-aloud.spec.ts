@@ -10,6 +10,7 @@ import {
   unlockParents,
   soundButton,
   openAllStories,
+  openQuiz,
 } from './helpers';
 
 type FakeVoice = {
@@ -810,11 +811,15 @@ test.describe('Read Aloud button', () => {
     await expect(lightbox).toHaveCount(0);
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
 
-    await story.locator('[data-quiz-choice]').first().click();
+    const quiz = await openQuiz(page);
+    await quiz.locator('[data-quiz-choice]').first().click();
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
     await expect(
       story.locator('[data-reader-sentence-active="true"]'),
     ).toHaveCount(1);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(story).toBeVisible();
 
     const cancelBefore = await fake(page).cancelCount();
     await story.locator('[data-make-fact-card]').click();

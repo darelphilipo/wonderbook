@@ -14,6 +14,7 @@ import {
   CheckCircle,
   MagnifyingGlassPlus,
   NotePencil,
+  Star,
 } from '@phosphor-icons/react';
 import {
   READER_FONT_SCALES,
@@ -21,6 +22,7 @@ import {
   articlePhotoAlt,
   articlePhotoSrc,
   articleThumbSrc,
+  hasEarnedStar,
   loadReaderSettings,
   loadScholarReadIds,
   quizForTier,
@@ -41,7 +43,7 @@ import { photoFocusStyle } from '../content/articleText';
 import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
 import { PhotoLightbox } from './PhotoLightbox';
-import { QuickQuiz } from './QuickQuiz';
+import { QuickQuiz, type QuizState } from './QuickQuiz';
 import { useOfflineVoiceAvailable } from './ReadAloudButton';
 import { ReaderBody, storyBodyParts } from './ReaderBody';
 import { ReaderExtras, ReaderWeird } from './ReaderExtras';
@@ -112,6 +114,14 @@ export function ArticleReader({
   );
   const [factCardOpen, setFactCardOpen] = useState(false);
   const [factCardSaved, setFactCardSaved] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
+  const [quizState, setQuizState] = useState<QuizState>(() => ({
+    questionIndex: 0,
+    picked: null,
+    orders: [],
+    earnedNow: false,
+    starSaved: hasEarnedStar(article.id),
+  }));
   const voiceAvailable = useOfflineVoiceAvailable();
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
@@ -152,6 +162,14 @@ export function ArticleReader({
     setScholarRead(loadScholarReadIds().includes(article.id));
     setFactCardOpen(false);
     setFactCardSaved(false);
+    setQuizOpen(false);
+    setQuizState({
+      questionIndex: 0,
+      picked: null,
+      orders: [],
+      earnedNow: false,
+      starSaved: hasEarnedStar(article.id),
+    });
   }, [article.id]);
 
   const {
@@ -252,13 +270,6 @@ export function ArticleReader({
   if (error) throw error;
 
   const quizQuestions = story ? quizForTier(story, readerTier) : [];
-  // T-POLISH20c: switching between the shorter and longer story keeps the
-  // quiz question and answers, unless the longer version has other questions.
-  const quizKey = `${article.id}-${quizQuestions
-    .map((question) =>
-      JSON.stringify([question.prompt, question.choices, question.answer]),
-    )
-    .join('|')}`;
   const morePhotos = parts?.morePhotos ?? [];
 
   return (
@@ -466,15 +477,52 @@ export function ArticleReader({
         <ReaderExtras key={article.id} story={story} />
 
         {quizQuestions.length > 0 && (
-          <QuickQuiz
-            key={quizKey}
-            articleId={article.id}
-            questions={quizQuestions}
-            readDone={scholarPreview ? scholarRead : storyRead}
-            onReadIt={scholarPreview ? markScholarReadNow : markReadNow}
-            onStarEarned={onStarEarned}
-            onQuizFinished={onProgressChange}
-          />
+          <section
+            className="reader__quiz-card"
+            data-quiz-card
+            aria-labelledby="reader-quiz-card-title"
+          >
+            <div className="reader__quiz-card-body">
+              <h3
+                className="reader__quiz-card-title"
+                id="reader-quiz-card-title"
+              >
+                {copy.explore.quizTitle}
+              </h3>
+              {quizState.starSaved ? (
+                <p
+                  className="reader__quiz-card-line reader__quiz-card-star"
+                  data-quiz-card-saved
+                >
+                  <Star weight="fill" aria-hidden="true" focusable="false" />
+                  <span>{copy.explore.quizSaved}</span>
+                </p>
+              ) : (
+                <p className="reader__quiz-card-line" data-quiz-card-line>
+                  {format(copy.explore.quizBoxLine, {
+                    count: quizQuestions.length,
+                  })}
+                </p>
+              )}
+              <button
+                type="button"
+                className="wb-btn reader__quiz-start"
+                data-quiz-open
+                aria-haspopup="dialog"
+                onClick={() => {
+                  playSound('tap');
+                  void hapticTap();
+                  setQuizOpen(true);
+                }}
+              >
+                <span>
+                  {quizState.starSaved
+                    ? copy.explore.quizTryAgain
+                    : copy.explore.quizStart}
+                </span>
+              </button>
+            </div>
+          </section>
         )}
 
         {/* T-FIX13: a kid's own tap finishes the story, right above the next reads. */}
@@ -597,6 +645,29 @@ export function ArticleReader({
         </div>
       </div>
       </Modal>
+
+      {quizOpen && quizQuestions.length > 0 && story && (
+        <Modal
+          variant="fullscreen"
+          labelledBy="reader-quiz-title"
+          onClose={() => setQuizOpen(false)}
+          panelClassName="quiz-page__panel"
+          barClassName="quiz-page__bar"
+        >
+          <div className="quiz-page" data-quiz-page>
+            <QuickQuiz
+              articleId={article.id}
+              questions={quizQuestions}
+              readDone={scholarPreview ? scholarRead : storyRead}
+              state={quizState}
+              setState={setQuizState}
+              onReadIt={scholarPreview ? markScholarReadNow : markReadNow}
+              onStarEarned={onStarEarned}
+              onQuizFinished={onProgressChange}
+            />
+          </div>
+        </Modal>
+      )}
 
       {factCardOpen && story && (
         <StoryFactCard

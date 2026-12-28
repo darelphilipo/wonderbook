@@ -1,5 +1,88 @@
 /* ---------- Reader: Quick Quiz (T6a) ---------- */
 
+/* T-NEW15a: the story's yellow quiz card opens the quiz page. */
+.reader__quiz-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-gold);
+  color: var(--ink-on-gold);
+}
+
+.reader__quiz-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reader__quiz-card-title {
+  margin: 0;
+  color: var(--ink-on-gold);
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.reader__quiz-card-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink-on-gold);
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.reader__quiz-card-star {
+  font-weight: 700;
+}
+
+.reader__quiz-card-star svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  flex: none;
+}
+
+.reader__quiz-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: var(--tap);
+  padding: 0 26px;
+  border-color: var(--bg-header);
+  border-radius: var(--radius-pill);
+  background: var(--bg-header);
+  color: var(--ink-on-header);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reader__quiz-start:active {
+  transform: var(--press);
+}
+
+.reader__quiz-start:focus-visible {
+  outline: 3px solid var(--bg-header);
+  outline-offset: 2px;
+}
+
+/* The quiz page keeps the quiz look inside a full-screen Modal. */
+.quiz-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.quiz-page .reader__quiz {
+  margin-top: 0;
+}
+
 .reader__quiz {
   margin-top: 20px;
   padding: 14px;

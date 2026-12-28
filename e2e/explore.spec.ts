@@ -23,6 +23,7 @@ import {
   trophiesButton,
   goToTrophies,
   openAllStories,
+  openQuiz,
   pickShelf,
   searchBox,
   searchFor,
@@ -1538,11 +1539,14 @@ test.describe('WonderBook explore feature', () => {
       '.reader__glossary-label',
       '.reader__glossary-word',
       '.reader__glossary-meaning',
-      '[data-quiz-progress]',
     ]) {
       await expectScaleSize(selector);
     }
+    await openQuiz(page);
+    await expectScaleSize('[data-quiz-progress]');
     expect(await sizeOf('[data-quiz-progress]')).toBeGreaterThanOrEqual(14);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
     await page.goBack();
     await expect(reader).toBeHidden();
 

@@ -25,6 +25,7 @@ import {
   trophiesButton,
   goToTrophies,
   openAllStories,
+  openQuiz,
 } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
@@ -958,7 +959,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await reader.locator('[data-read-it]').click();
     await expect(reader.locator('[data-read-it-done]')).toBeVisible();
 
-    const quiz = reader.locator('[data-reader-quiz]');
+    const quiz = await openQuiz(page);
     const questions = whale.quiz!;
     for (let index = 0; index < questions.length; index += 1) {
       const question = questions[index];
@@ -974,10 +975,10 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     }
     await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
 
-    // The First Star badge shows first, then the Level 2 card waits its turn.
+    // T-FIX38c: cards wait while the full-page quiz is open. Once it closes,
+    // the First Star badge shows first, then the Level 2 card waits its turn.
     const firstStar = page.locator('[data-badge-celebration="first-star"]');
-    await expect(firstStar).toBeVisible();
-    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    await expect(firstStar).toHaveCount(0);
     const savedLevel = () =>
       page.evaluate(() =>
         JSON.parse(localStorage.getItem('wonderbook.level.v1') ?? 'null'),
@@ -987,6 +988,11 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
       highest: 2,
       celebrated: 1,
     });
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(firstStar).toBeVisible();
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
 
     await firstStar.locator('[data-badge-dismiss]').click();
     await expect(firstStar).toHaveCount(0);

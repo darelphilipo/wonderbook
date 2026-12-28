@@ -1,8 +1,10 @@
 /**
  * T-ARCH3b: Quick Quiz at the end of a story, moved out of ExploreShelf
  * without changing copy, markup or behavior.
+ * T-NEW15a: the quiz now opens in its own full page; its place is kept above
+ * the page so closing it, Back or switching reading levels keeps progress.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
 import {
   ArrowClockwise,
   ArrowRight,
@@ -12,13 +14,21 @@ import {
 } from '@phosphor-icons/react';
 import {
   earnStar,
-  hasEarnedStar,
   type QuizQuestion,
 } from '../content/explore';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { RexMascot } from './RexMascot';
+
+/** Quiz place kept above the quiz page (T-NEW15a). */
+export type QuizState = {
+  questionIndex: number;
+  picked: number | null;
+  orders: number[][];
+  earnedNow: boolean;
+  starSaved: boolean;
+};
 
 /** One retry always changes the order so a kid never just replays positions. */
 export function shuffleChoices(previous: number[]): number[] {
@@ -37,7 +47,7 @@ export function shuffleChoices(previous: number[]): number[] {
 }
 
 /**
- * Quick Quiz at the end of a story (T6a). Three calm questions, no timer and
+ * Quick Quiz page (T6a / T-NEW15a). Three calm questions, no timer and
  * no lost stars: a wrong pick shows the right answer plus a line from the
  * story, and the story star is saved the moment the last answer is picked.
  */
@@ -45,6 +55,8 @@ export function QuickQuiz({
   articleId,
   questions,
   readDone = false,
+  state,
+  setState,
   onReadIt,
   onStarEarned,
   onQuizFinished,
@@ -53,31 +65,31 @@ export function QuickQuiz({
   questions: QuizQuestion[];
   /** T-POLISH27a: hide the read button once the story already has its stamp. */
   readDone?: boolean;
+  state: QuizState;
+  setState: Dispatch<SetStateAction<QuizState>>;
   /** Same mark-read handler as the story's main I read it! button. */
   onReadIt?: () => void;
   onStarEarned?: () => void;
   /** T-FIX54a: check for earned badges right after the last answer. */
   onQuizFinished?: () => void;
 }) {
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [orders, setOrders] = useState<number[][]>(() =>
-    questions.map((question) => question.choices.map((_, index) => index)),
-  );
-  const [earnedNow, setEarnedNow] = useState(false);
-  const [starSaved, setStarSaved] = useState(() => hasEarnedStar(articleId));
   const nextRef = useRef<HTMLButtonElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
   const total = questions.length;
+  const safeIndex = Math.min(Math.max(state.questionIndex, 0), total - 1);
+  const questionIndex = safeIndex;
+  const picked = state.picked;
   const question = questions[questionIndex];
   const isLast = questionIndex === total - 1;
   const order =
-    orders[questionIndex] ?? question.choices.map((_, index) => index);
+    state.orders[questionIndex] ??
+    question.choices.map((_, index) => index);
   const answered = picked !== null;
   const correctOriginal = question.answer;
   const correctText = question.choices[correctOriginal];
   const pickedCorrect = answered && picked === correctOriginal;
+  const { earnedNow, starSaved } = state;
 
   const choose = (originalIndex: number) => {
     if (answered) return;
@@ -96,18 +108,19 @@ export function QuickQuiz({
       );
     }
     void hapticTap();
-    setPicked(originalIndex);
-    if (isLast) {
-      setStarSaved(true);
-      setEarnedNow(true);
-    }
+    setState((current) => ({
+      ...current,
+      picked: originalIndex,
+      starSaved: isLast ? true : current.starSaved,
+      earnedNow: isLast ? true : current.earnedNow,
+    }));
   };
 
   // T-POLISH19: after an answer, the note and Next button can land behind the
-  // phone tab bar. Keep Next above that bar, scrolling calmly unless the kid
-  // asked for reduced motion.
+  // bottom bar. Keep Next above it, scrolling calmly unless the kid asked for
+  // reduced motion.
   // T-POLISH27a: on the last answer keep the quiz end panel (with I read it!)
-  // clear of the phone tab bar too.
+  // clear of the bottom bar too.
   useEffect(() => {
     if (!answered) return;
     const frame = window.requestAnimationFrame(() => {
@@ -127,23 +140,28 @@ export function QuickQuiz({
   const nextQuestion = () => {
     playSound('tap');
     void hapticTap();
-    setQuestionIndex((index) => Math.min(index + 1, total - 1));
-    setPicked(null);
+    setState((current) => ({
+      ...current,
+      questionIndex: Math.min(current.questionIndex + 1, total - 1),
+      picked: null,
+    }));
   };
 
   const tryAgain = () => {
     playSound('tap');
     void hapticTap();
-    setOrders((current) =>
-      questions.map((item, index) => {
+    setState((current) => ({
+      questionIndex: 0,
+      picked: null,
+      orders: questions.map((item, index) => {
         const previous =
-          current[index] ?? item.choices.map((_, choiceIndex) => choiceIndex);
+          current.orders[index] ??
+          item.choices.map((_, choiceIndex) => choiceIndex);
         return shuffleChoices(previous);
       }),
-    );
-    setQuestionIndex(0);
-    setPicked(null);
-    setEarnedNow(false);
+      earnedNow: false,
+      starSaved: current.starSaved,
+    }));
   };
 
   return (
@@ -186,7 +204,7 @@ export function QuickQuiz({
       >
         {order.map((originalIndex) => {
           const isCorrect = originalIndex === correctOriginal;
-          const state = !answered
+          const stateName = !answered
             ? 'idle'
             : isCorrect
               ? 'correct'
@@ -200,7 +218,7 @@ export function QuickQuiz({
               type="button"
               className="reader__quiz-choice"
               data-quiz-choice
-              data-choice-state={state}
+              data-choice-state={stateName}
               data-choice-faded={faded ? 'true' : undefined}
               disabled={answered}
               onClick={() => choose(originalIndex)}
@@ -209,7 +227,7 @@ export function QuickQuiz({
               {answered && isCorrect && (
                 <CheckCircle weight="fill" aria-hidden="true" focusable="false" />
               )}
-              {state === 'wrong' && (
+              {stateName === 'wrong' && (
                 <span className="reader__quiz-pick" data-quiz-pick>
                   <CursorClick
                     weight="duotone"

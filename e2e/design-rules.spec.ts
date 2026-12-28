@@ -13,6 +13,7 @@ import {
   soundButton,
   pickShelf,
   openAllStories,
+  openQuiz,
   searchBox,
   searchFor,
 } from './helpers';
@@ -765,6 +766,12 @@ async function visitMainScreens(
   await page.locator('[data-article-open]').first().click();
   await expect(dialog).toBeVisible();
   await visit(`story ${tag}`);
+  await openQuiz(page);
+  await expect(page.locator('[data-quiz-page]')).toBeVisible();
+  await visit(`quiz ${tag}`);
+  await page.goBack();
+  await expect(page.locator('[data-quiz-page]')).toBeHidden();
+  await expect(dialog).toBeVisible();
   await page.goBack();
   await expect(dialog).toBeHidden();
 
@@ -1559,30 +1566,45 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(lightbox).toBeHidden();
     await expect(dialog).toBeVisible();
 
-    // Answer one quiz question so the feedback and Next button are checked too.
-    const choice = dialog.locator('[data-quiz-choice]').first();
-    if (await choice.count()) {
-      await choice.scrollIntoViewIfNeeded();
-      await choice.click();
+    // T-NEW15a: the quiz opens as its own full page with one exit.
+    const quiz = await openQuiz(page);
+    const quizDialog = page.locator('[role="dialog"][aria-modal="true"]');
+    const choice = quiz.locator('[data-quiz-choice]').first();
+    await choice.scrollIntoViewIfNeeded();
+    await choice.click();
 
-      // T-ARCH6: the Quick quiz rules moved to quiz.css unchanged.
-      const quizLook = await dialog.locator('.reader__quiz').evaluate((node) => {
-        const choices = node.querySelector('.reader__quiz-choices')!;
-        return {
-          padding: getComputedStyle(node).paddingTop,
-          columns: getComputedStyle(choices).gridTemplateColumns
-            .split(' ')
-            .filter(Boolean).length,
-          gap: getComputedStyle(choices).gap,
-        };
-      });
-      const tablet = (page.viewportSize()?.width ?? 0) >= 900;
-      expect(quizLook).toEqual({
-        padding: tablet ? '18px' : '14px',
-        columns: tablet ? 3 : 1,
-        gap: tablet ? '12px' : '10px',
-      });
-    }
+    // T-ARCH6: the Quick quiz rules moved to quiz.css unchanged.
+    const quizLook = await quiz.evaluate((node) => {
+      const choices = node.querySelector('.reader__quiz-choices')!;
+      return {
+        padding: getComputedStyle(node).paddingTop,
+        columns: getComputedStyle(choices).gridTemplateColumns
+          .split(' ')
+          .filter(Boolean).length,
+        gap: getComputedStyle(choices).gap,
+      };
+    });
+    const tablet = (page.viewportSize()?.width ?? 0) >= 900;
+    expect(quizLook).toEqual({
+      padding: tablet ? '18px' : '14px',
+      columns: tablet ? 3 : 1,
+      gap: tablet ? '12px' : '10px',
+    });
+    const quizResult = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(quizResult);
+    expect
+      .soft(quizResult.exits, 'Exactly one exit on the quiz page')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'quiz page');
+    await expectExitClear(
+      page,
+      'quiz page',
+      '[role="dialog"][aria-modal="true"] [data-overlay-close]',
+      '[role="dialog"][aria-modal="true"] .modal__body',
+    );
+    await page.goBack();
+    await expect(quizDialog).toBeHidden();
+    await expect(dialog).toBeVisible();
 
     const result = await scan(page, '[role="dialog"]');
     expectCleanScreen(result);
@@ -2040,6 +2062,11 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(await lowestAtEnd('[role="dialog"] .modal__body')).toBeLessThan(
       limit,
     );
+    await openQuiz(page);
+    expect(await lowestAtEnd('[data-quiz-page]')).toBeLessThan(limit);
+    await page.goBack();
+    await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    await expect(reader).toBeVisible();
     await page.goBack();
     await expect(reader).toBeHidden();
 
@@ -2097,6 +2124,62 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(reader).toBeVisible();
     await page.goBack();
     await expect(reader).toBeHidden();
+  });
+
+  test('quiz page keeps one exit and Back walks out past a waiting new badge card', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    await openQuiz(page);
+    const quizPage = page.locator('[data-quiz-page]');
+    const quiz = quizPage.locator('[data-reader-quiz]');
+    const badge = page.locator('[data-badge-celebration="first-star"]');
+    await expect(quizPage).toBeVisible();
+    await expect(badge).toHaveCount(0);
+
+    const quizResult = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(quizResult);
+    expect
+      .soft(quizResult.exits, 'Exactly one exit on the quiz page')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'quiz page');
+    await expectExitClear(
+      page,
+      'quiz page',
+      '[role="dialog"][aria-modal="true"] [data-overlay-close]',
+      '[role="dialog"][aria-modal="true"] .modal__body',
+    );
+
+    // Finish the quiz. The new badge is earned on the last answer and waits
+    // while the full-page quiz is open (T-FIX38c), so it never covers a tap.
+    while ((await quiz.locator('[data-quiz-done]').count()) === 0) {
+      await quiz.locator('[data-quiz-choice]').first().click();
+      const next = quiz.locator('[data-quiz-next]');
+      if (await next.count()) await next.click();
+    }
+    await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
+    await expect(badge).toHaveCount(0);
+    await expectTapsClear(page, 'quiz page after the last answer');
+
+    // Back closes only the quiz page; the waiting badge shows over the story.
+    await page.goBack();
+    await expect(quizPage).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expectTapsClear(page, 'story with the waiting badge card');
+
+    // The next Back closes only the badge card, then the last closes the story.
+    await page.goBack();
+    await expect(badge).toHaveCount(0);
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
   test('My stamps, My saves and the drawing preview follow the rules', async ({
