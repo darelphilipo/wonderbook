@@ -508,6 +508,8 @@ test.describe('WonderBook bundled earcons', () => {
   test('the Solar System opening clip stops on Android Back, mute, its button and a planet tap', async ({
     page,
   }) => {
+    // Keep planets still so Playwright can tap Earth while it is not moving.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await installEventProbe(page);
     await page.goto('/');
     await pickShelf(page, 'space');

@@ -50,25 +50,37 @@ import type { Profile } from '../storage/profiles';
 
 // T-FIX50: the story source list stays out of the main JS file until a
 // grown-up unlocks Parents' Corner.
-const CreditsPanel = lazy(() =>
+const loadCreditsPanel = () =>
   import('./CreditsPanel').then((module) => ({
     default: module.CreditsPanel,
-  })),
-);
+  }));
+const CreditsPanel = lazy(loadCreditsPanel);
 
 // T5b-3a-3: Read Aloud voice settings stay out of the main JS bundle.
-const VoicePanel = lazy(() =>
+const loadVoicePanel = () =>
   import('./VoicePanel').then((module) => ({
     default: module.VoicePanel,
-  })),
-);
+  }));
+const VoicePanel = lazy(loadVoicePanel);
 
 // T10a-3: sibling readers live behind the gate in their own small chunk.
-const ReadersPanel = lazy(() =>
+const loadReadersPanel = () =>
   import('./ReadersPanel').then((module) => ({
     default: module.ReadersPanel,
-  })),
-);
+  }));
+const ReadersPanel = lazy(loadReadersPanel);
+
+/** Loads all grown-up panels together so the unlocked page never jumps. */
+function preloadParentsPanels(): Promise<void> {
+  return Promise.all([
+    loadCreditsPanel(),
+    loadVoicePanel(),
+    loadReadersPanel(),
+  ]).then(
+    () => undefined,
+    () => undefined,
+  );
+}
 
 export type PreferencePatch = {
   readingLevel?: ReadingLevel;
@@ -178,6 +190,11 @@ export function ParentsGate({
     };
   }, []);
 
+  // Start loading the grown-up panels while the gate is still open.
+  useEffect(() => {
+    void preloadParentsPanels();
+  }, []);
+
   const locked = lockedUntil !== null;
   const activeIndex = profiles.findIndex((reader) => reader.id === activeId);
   const activeReader =
@@ -263,6 +280,8 @@ export function ParentsGate({
       setWrongTries(0);
       clearGateState();
       setLockedUntil(null);
+      await preloadParentsPanels();
+      if (!openRef.current || modeRef.current !== mode) return;
       setUnlocked(true);
       playSound('gate-unlock');
       void hapticSuccess();
@@ -332,21 +351,19 @@ export function ParentsGate({
         </h2>
 
         {unlocked ? (
-          <>
+          <Suspense fallback={null}>
             <p className="overlay__subtitle" id="parents-subtitle">
               {copy.parents.welcomeTitle}
             </p>
             <p className="overlay__body">{copy.parents.settingsBody}</p>
 
             <ErrorBoundary variant="part">
-              <Suspense fallback={null}>
-                <ReadersPanel
-                  profiles={profiles}
-                  activeId={activeId}
-                  readingLevel={readingLevel}
-                  onProfilesChange={onProfilesChange}
-                />
-              </Suspense>
+              <ReadersPanel
+                profiles={profiles}
+                activeId={activeId}
+                readingLevel={readingLevel}
+                onProfilesChange={onProfilesChange}
+              />
             </ErrorBoundary>
 
             <div className="parents-prefs" data-parents-prefs>
@@ -517,9 +534,7 @@ export function ParentsGate({
             </div>
 
             <ErrorBoundary variant="part">
-              <Suspense fallback={null}>
-                <VoicePanel readingLevel={readingLevel} />
-              </Suspense>
+              <VoicePanel readingLevel={readingLevel} />
             </ErrorBoundary>
 
             <ParentPinPanel />
@@ -535,9 +550,7 @@ export function ParentsGate({
             />
 
             <ErrorBoundary variant="part">
-              <Suspense fallback={null}>
-                <CreditsPanel />
-              </Suspense>
+              <CreditsPanel />
             </ErrorBoundary>
 
             <ParentsNotices />
@@ -609,7 +622,7 @@ export function ParentsGate({
                 </button>
               )}
             </section>
-          </>
+          </Suspense>
         ) : (
           <>
             <p className="overlay__subtitle" id="parents-subtitle">

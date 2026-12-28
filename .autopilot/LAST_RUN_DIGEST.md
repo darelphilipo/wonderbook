@@ -1,24 +1,14 @@
-# WonderBook Last Run Digest — Run #518
-- **Timestamp (UTC):** 2026-12-28T05:47:39.793Z
-- **Outcome:** `main` | **Duration:** 895s | **Exit:** 0
+# WonderBook Last Run Digest — Run #519
+- **Timestamp (UTC):** 2026-12-28T06:12:57.510Z
+- **Outcome:** `main` | **Duration:** 579s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 161 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-M .autopilot/DONE_ARCHIVE.md
+D .autopilot/regression-failures.md
  M .autopilot/state.json
  M CONTEXT.md
- M README.md
- M TASKS.md
- M e2e/parents.spec.ts
- M public/media/sounds/attribution.json
- M public/media/sounds/sounds.json
-?? public/media/sounds/geyser.ogg
-?? public/media/sounds/rain.ogg
-?? public/media/sounds/rain.webp
-?? public/media/sounds/thunder.ogg
-?? public/media/sounds/volcano.ogg
-?? public/media/sounds/wind.ogg
-?? public/media/sounds/wind.webp
+ M e2e/sound.spec.ts
+ M src/components/ParentsGate.tsx
 ```

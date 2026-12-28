@@ -47,7 +47,7 @@
 - **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
 - **My Trophies:** `MyTrophies` loads progress; `LevelCard`, `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.
-- **Parents' Corner:** `ParentSetup` first, then PIN or sum gate; readers, voice, log, timer, reset, credits, privacy.
+- **Parents' Corner:** `ParentSetup` first, then PIN or sum gate; lazy readers/voice/credits preload before unlock so the page never jumps; log, timer, reset, privacy.
 - **Timer:** `useReadingTime` counts only with a story open; `TimeUp` closes with Back.
 
 ## Content
